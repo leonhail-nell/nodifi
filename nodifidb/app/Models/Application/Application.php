@@ -1063,7 +1063,7 @@ class Application extends Model
     /* This is to determine what field should we use according to the application target */
     public function targetField()
     {
-        if (optional($this->target)->isAssister()){
+        if (optional($this->target)->isAssister()) {
             return 'actual';
         }
 
