@@ -2,7 +2,6 @@
 
 namespace App\Nodifi\Lenders;
 
-use App\Http\Controllers\EmailController;
 use App\Http\Helpers\LenderHelpers;
 use App\Models\Application\Application;
 use App\Models\Application\Lender;
@@ -159,18 +158,15 @@ abstract class BaseApi
         $url = $this->url.'/'.$endpoint;
 
         try {
-
             $response = $client->request('POST', $url, $request);
             $response = $response->getBody()->getContents();
 
             Log::info('Submit to lender '.$this->lender->name, [
                 'application' => $this->application->id,
                 'payload' => $request['body'],
-                'response' => $response
+                'response' => $response,
             ]);
-
         } catch (Exception $exception) {
-
             $this->lenderSubmission->update([
                 'external_data' => [
                     'errors' => $exception->getMessage(),
