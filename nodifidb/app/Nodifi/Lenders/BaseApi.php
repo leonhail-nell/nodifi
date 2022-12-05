@@ -110,9 +110,7 @@ abstract class BaseApi
             ]);
         }
 
-        if (! app()->isLocal()) {
-            $this->sendNotification($this->endpoint, $reason);
-        }
+        $this->sendNotification($this->endpoint, $reason);
 
         Log::error('Failed to submit application to lender', [
             'application' => $this->application->guid,
@@ -160,37 +158,29 @@ abstract class BaseApi
         $client = App::make(Client::class);
         $url = $this->url.'/'.$endpoint;
 
-        if (! app()->isLocal() && in_array($endpoint, $this->notifyEndpoints)) {
-            $nodifiURL = LenderHelpers::getApplicationURL($this->application);
-
-            $emailData = [
-                'to' => array_merge(config('mail.to.web_dev_support.address'), config('mail.to.product_owner.address')),
-                'subject' => ucfirst(config('app.env')).' - '.$this->lender->name.' JSON Request',
-                'body' => ['url' => $nodifiURL, 'body' => $request['body']],
-                'template' => 'emails/templates/bits/any',
-            ];
-
-            $email = new EmailController((object) $emailData);
-            $email->sendMail();
-        }
-
         try {
+
             $response = $client->request('POST', $url, $request);
             $response = $response->getBody()->getContents();
+
+            Log::info('Submit to lender '. $this->lender->name, [
+                'application' => $this->application->id,
+                'payload' => $request['body'],
+                'response' => $response
+            ]);
+
         } catch (Exception $exception) {
+
             $this->lenderSubmission->update([
                 'external_data' => [
                     'errors' => $exception->getMessage(),
                 ],
             ]);
 
-            if (! app()->isLocal() && in_array($endpoint, $this->notifyEndpoints)) {
-                $this->sendNotification($endpoint, $exception->getMessage(), $request);
-            }
+            $this->sendNotification($endpoint, $exception->getMessage(), $request);
 
-            Log::error('Unable to submit to lender', [
+            Log::error('Unable to submit to lender '. $this->lender->name, [
                 'application' => $this->application->id,
-                'lender' => $this->lender->name,
                 'message' => $exception->getMessage(),
                 'payload' => $request['body'],
             ]);
@@ -269,7 +259,6 @@ abstract class BaseApi
             'application' => $this->application,
             'api-endpoint' => $endpoint,
             'error-message' => $message,
-            'request-payload' => data_get($request, 'body'),
         ];
 
         LenderHelpers::sendErrorEmailNotif($data, $this->lender->name);
