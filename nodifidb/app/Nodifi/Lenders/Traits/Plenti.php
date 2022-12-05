@@ -286,8 +286,9 @@ trait Plenti
     public function getKnockOuts($loan, $person)
     {
         $excludeMonths = ['12', '24', '48', '72'];
+        $termMonths = $this->prefix.'_term_months';
 
-        if (in_array($loan->actual_term_months, $excludeMonths) || is_null($loan->actual_term_months)) {
+        if (in_array($termMonths, $excludeMonths) || is_null($termMonths)) {
             return 'Term Selected Not Acceptable';
         }
 
@@ -353,7 +354,7 @@ trait Plenti
                 $totalLoanAmount += $purchase->required_loan_amount;
             }
         } else {
-            $totalLoanAmount = $loan->actual_required_loan_amount;
+            $totalLoanAmount = $this->loan->getLoanAmount();
         }
 
         return (int) $totalLoanAmount;
@@ -485,10 +486,10 @@ trait Plenti
         $saleType = data_get($loan, 'sale_type');
 
         $loan = [
-            'amount' => data_get($loan, 'actual_required_loan_amount') ?? 0,
+            'amount' => $this->loan->getLoanAmount() ?? 0,
             'purpose' => data_get($enums, "purpose.{$personalLoanReason}"),
             'purposeReason' => data_get($enums, "purpose.{$personalLoanReason}") == 'Other' ? $personalLoanReason : null,
-            'term' => $this->mapTermInMonths(data_get($loan, 'actual_term_months')),
+            'term' => $this->mapTermInMonths(data_get($loan, "{$this->prefix}_term_months")),
             'financeType' => data_get($enums, "finance_type.{$saleType}"),
         ];
 

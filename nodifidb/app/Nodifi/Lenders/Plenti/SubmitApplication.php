@@ -164,7 +164,7 @@ class SubmitApplication extends BaseApi implements SubmitsApplications
                 ],
                 'broker' => [
                     'brokerEmail' => $this->credentials->brokerEmail,
-                    'brokerageAmount' => (string) (floor(data_get($loan, 'actual_broker_fee') ?? 0)),
+                    'brokerageAmount' => (string) (floor(data_get($loan, "{$this->prefix}_broker_fee") ?? 0)),
                     'rateDiscount' => (string) round($this->getDiscountRate(data_get($loan, 'customer_discount_rate'))) ?: 0,
                 ],
                 'debts' => array_values($debtsArr),
@@ -181,7 +181,7 @@ class SubmitApplication extends BaseApi implements SubmitsApplications
 
         //* Require the following attributes if actual_balloon is greater than 0
 
-        $balloonPayment = data_get($loan, 'actual_balloon');
+        $balloonPayment = data_get($loan, "{$this->prefix}_balloon");
 
         if (! empty($balloonPayment) && $this->loanType == 'asset') {
             $termsAndConditions = array_merge(
@@ -198,8 +198,8 @@ class SubmitApplication extends BaseApi implements SubmitsApplications
                 'balloonPaymentAmount' => (string) floor($balloonPayment ?? 0),
                 'balloonPaymentPercentage' => $this->getBalloonPaymentPercentage(
                     $balloonPayment,
-                    data_get($loan, 'actual_required_loan_amount'),
-                    $this->mapTermInMonths(data_get($loan, 'actual_term_months'))
+                    $this->loan->getLoanAmount(),
+                    $this->mapTermInMonths(data_get($loan, "{$this->prefix}_term_months"))
                 ),
                 'customerReason' => $loan->lender_plenti_customer_reason ?? null,
                 'customerReasonExplanation' => $loan->lender_plenti_customer_reason_explanation ?? null,
