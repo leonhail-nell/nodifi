@@ -167,7 +167,7 @@ abstract class BaseApi
             $response = $client->request('POST', $url, $request);
             $response = $response->getBody()->getContents();
 
-            Log::info('Submit to lender '. $this->lender->name, [
+            Log::info('Submit to lender '.$this->lender->name, [
                 'application' => $this->application->id,
                 'payload' => $request['body'],
                 'response' => $response
@@ -183,7 +183,7 @@ abstract class BaseApi
 
             $this->sendNotification($endpoint, $exception->getMessage(), $request);
 
-            Log::error('Unable to submit to lender '. $this->lender->name, [
+            Log::error('Unable to submit to lender '.$this->lender->name, [
                 'application' => $this->application->id,
                 'message' => $exception->getMessage(),
                 'payload' => $request['body'],
