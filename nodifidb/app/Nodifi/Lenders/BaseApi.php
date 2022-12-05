@@ -77,6 +77,9 @@ abstract class BaseApi
 
         //* Set the Default Quote Response
         $this->setDefaultQuoteResponse();
+
+        //* Set prefix for target field
+        $this->prefix = $this->application->targetField();
     }
 
     protected function data()

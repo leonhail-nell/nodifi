@@ -249,4 +249,13 @@ class Loan extends Model
     {
         return Loan::FOREIGN_KEY_NAME;
     }
+
+    public function getLoanAmount()
+    {
+        if ($this->target->isAssister()){
+            return $this->actual_required_loan_amount;
+        }
+
+        return $this->requested_required_loan_amount;
+    }
 }
