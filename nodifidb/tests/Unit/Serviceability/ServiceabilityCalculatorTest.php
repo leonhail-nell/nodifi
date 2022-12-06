@@ -2,7 +2,6 @@
 
 namespace Tests\Unit\Serviceability;
 
-use App\Models\Central\Lender;
 use App\Nodifi\Enum\LenderIdentifier;
 use App\Nodifi\Money\Money;
 use App\Nodifi\Serviceability\Calculator\Acl;

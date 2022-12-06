@@ -245,6 +245,34 @@ class StrictRulesTest extends TenantedTestCase
             ->assertStatus($status);
     }
 
+    /**
+     * @test
+     * @dataProvider primaryCountryOfCitizenshipProvider
+     */
+    public function it_validates_primary_country_of_citizenship_should_exists_in_country_enum(?string $name, int $statusCode)
+    {
+        /** @var \App\Models\Application\Application $application */
+        $application = FactoryHelpers::factory('applications')->create();
+
+        $this
+            ->withResourceType('people')
+            ->doCreate([
+                'type' => 'people',
+                'attributes' => [
+                    'primary-country-of-citizenship' => $name,
+                ],
+                'relationships' => [
+                    'application' => [
+                        'data' => [
+                            'type' => 'applications',
+                            'id' => (string) $application->getKey(),
+                        ],
+                    ],
+                ],
+            ])
+            ->assertStatus($statusCode);
+    }
+
     public function assetDescriptionProvider()
     {
         return [
@@ -307,6 +335,16 @@ class StrictRulesTest extends TenantedTestCase
             'Assister' => ['Assister', 200],
             'Enemy Target Locked' => ['Enemy Target Locked', 422],
             'Null' => [null, 200],
+        ];
+    }
+
+    public function primaryCountryOfCitizenshipProvider()
+    {
+        return [
+            'Korea, North' => ['Korea, North', 201],
+            'Korea, South' => ['Korea, South', 201],
+            'Non Existing' => ['Non Existing Value', 422],
+            'Null' => [null, 201],
         ];
     }
 }

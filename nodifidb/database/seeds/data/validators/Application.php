@@ -3,6 +3,7 @@
 use App\Nodifi\Enum\Values\ApplicationStage;
 use App\Nodifi\Enum\Values\ApplicationStatus;
 use App\Nodifi\Enum\Values\ApplicationTarget;
+use App\Rules\AcceptedEnum;
 
 $resource = 'applications';
 
@@ -134,9 +135,9 @@ return [
         'strict' => '1',
         'level' => 'field',
         'field_id' => '1-10', // target
-        'validator' => 'Laravel',
+        'validator' => 'Rule',
         'data' => [
-            'rule' => 'in:'.implode(',', ApplicationTarget::toValues()),
+            'rule' => [AcceptedEnum::class, ApplicationTarget::class],
         ],
     ],
     [
@@ -146,9 +147,9 @@ return [
         'strict' => '1',
         'level' => 'field',
         'field_id' => '1-13', // status
-        'validator' => 'Laravel',
+        'validator' => 'Rule',
         'data' => [
-            'rule' => 'in:'.implode(',', ApplicationStatus::toValues()),
+            'rule' => [AcceptedEnum::class, ApplicationStatus::class],
         ],
     ],
     [
@@ -158,9 +159,9 @@ return [
         'strict' => '1',
         'level' => 'field',
         'field_id' => '1-14', // stage
-        'validator' => 'Laravel',
+        'validator' => 'Rule',
         'data' => [
-             'rule' => 'in:'.implode(',', ApplicationStage::toValues()),
+             'rule' => [AcceptedEnum::class, ApplicationStage::class],
         ],
     ],
     [

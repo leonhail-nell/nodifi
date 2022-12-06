@@ -74,6 +74,11 @@ class ValidationRule extends Model
         return $this->validator === 'Laravel';
     }
 
+    public function isRule(): bool
+    {
+        return $this->validator === 'Rule';
+    }
+
     public function getValidationFieldNameAttribute(): ?string
     {
         return str_replace('_', '-', $this->field->name ?? null);

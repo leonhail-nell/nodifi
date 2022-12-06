@@ -60,10 +60,10 @@ class RequiredByKindsValidator extends Validator implements ValidatorInterface
                 }
             }
         } else {
-            $kind = Kind::find($resource->kind_id);
+            $kind = Kind::find($resource->kind_id)->name ?? null;
             $assertField = (! isset($resource->$field) || $resource->$field === '') ? true : false;
             if (! $assertField) {
-                $this->message = $this->makeMessage(false, "The field '{$field}' must be null for {$validation_rule->resource} of kind '{$kind->name}'");
+                $this->message = $this->makeMessage(false, "The field '{$field}' must be null for {$validation_rule->resource} of kind '{$kind}'");
 
                 return false;
             }

@@ -5,6 +5,11 @@
  * ! CHANGE THE FIELD's VALUE HERE. or
  * ! we parse this file in the artisan command and update it there.
  */
+
+use App\Nodifi\Enum\Values\Country as CountryEnum;
+use App\Nodifi\Enum\Values\Gender;
+use App\Rules\AcceptedEnum;
+
 $resource = 'people';
 
 return [
@@ -1157,9 +1162,9 @@ return [
         'strict' => '1',
         'level' => 'field',
         'field_id' => '4-25', // gender"
-        'validator' => 'Laravel',
+        'validator' => 'Rule',
         'data' => [
-            'rule' => 'in:'.implode(',', config('values.genders')),
+            'rule' => [AcceptedEnum::class, Gender::class],
         ],
     ],
     [
@@ -1569,9 +1574,9 @@ return [
         'strict' => '1',
         'level' => 'field',
         'field_id' => '4-12', // secondary_country_of_citizenship
-        'validator' => 'Laravel',
+        'validator' => 'Rule',
         'data' => [
-            'rule' => 'in:'.implode(',', config('values.countries')),
+            'rule' => [AcceptedEnum::class, CountryEnum::class],
         ],
     ],
     [
@@ -1581,9 +1586,9 @@ return [
         'strict' => '1',
         'level' => 'field',
         'field_id' => '4-20', // drivers_licence_state
-        'validator' => 'Laravel',
+        'validator' => 'Rule',
         'data' => [
-            'rule' => 'in:'.implode(',', config('values.states')),
+            'rule' => [AcceptedEnum::class, 'config:values.states'],
         ],
     ],
     [
@@ -1593,9 +1598,9 @@ return [
         'strict' => '1',
         'level' => 'field',
         'field_id' => '4-26', // credit_status
-        'validator' => 'Laravel',
+        'validator' => 'Rule',
         'data' => [
-            'rule' => 'in:'.implode(',', config('values.credit_statuses')),
+            'rule' => [AcceptedEnum::class, 'config:values.credit_statuses'],
         ],
     ],
     [
@@ -1605,9 +1610,9 @@ return [
         'strict' => '1',
         'level' => 'field',
         'field_id' => '4-5', // marital_status
-        'validator' => 'Laravel',
+        'validator' => 'Rule',
         'data' => [
-            'rule' => 'in:'.implode(',', config('values.marital_statuses')),
+            'rule' => [AcceptedEnum::class, 'config:values.marital_statuses'],
         ],
     ],
     [
@@ -1617,9 +1622,9 @@ return [
         'strict' => '1',
         'level' => 'field',
         'field_id' => '4-11', // primary_country_of_citizenship
-        'validator' => 'Laravel',
+        'validator' => 'Rule',
         'data' => [
-            'rule' => 'in:'.implode(',', config('values.countries')),
+            'rule' => [AcceptedEnum::class, CountryEnum::class],
         ],
     ],
     [
@@ -1689,9 +1694,9 @@ return [
         'strict' => '1',
         'level' => 'field',
         'field_id' => '4-29', // visa
-        'validator' => 'Laravel',
+        'validator' => 'Rule',
         'data' => [
-            'rule' => 'in:'.implode(',', config('values.visas')),
+            'rule' => [AcceptedEnum::class, 'config:values.visas'],
         ],
     ],
     [
@@ -1833,9 +1838,9 @@ return [
         'strict' => '1',
         'level' => 'field',
         'field_id' => '4-30', // lender_plenti_residency
-        'validator' => 'Laravel',
+        'validator' => 'Rule',
         'data' => [
-            'rule' => 'in:'.implode(',', config('values.lenders.plenti.residency')),
+            'rule' => [AcceptedEnum::class, 'config:values.lenders.plenti.residency'],
         ],
     ],
     [
@@ -1869,9 +1874,9 @@ return [
         'strict' => '1',
         'level' => 'field',
         'field_id' => '4-31', // lender_society_one_visa_status
-        'validator' => 'Laravel',
+        'validator' => 'Rule',
         'data' => [
-            'rule' => 'in:'.implode(',', config('values.lenders.society_one.visa_status')),
+            'rule' => [AcceptedEnum::class, 'config:values.lenders.society_one.visa_status'],
         ],
     ],
     [
