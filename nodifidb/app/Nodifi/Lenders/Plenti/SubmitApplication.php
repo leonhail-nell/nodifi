@@ -164,8 +164,8 @@ class SubmitApplication extends BaseApi implements SubmitsApplications
                 ],
                 'broker' => [
                     'brokerEmail' => $this->credentials->brokerEmail,
-                    'brokerageAmount' => (string) (floor(data_get($loan, "{$this->prefix}_broker_fee") ?? 0)),
-                    'rateDiscount' => (string) round($this->getDiscountRate(data_get($loan, 'customer_discount_rate'))) ?: 0,
+                    'brokerageAmount' => (string) (floor(data_get($loan, "{$this->prefix}_broker_fee") ?: 0)),
+                    'rateDiscount' => (string) round($this->getDiscountRate(data_get($loan, 'customer_discount_rate') ?: 0)),
                 ],
                 'debts' => array_values($debtsArr),
                 'loan' => $this->getLoan($application, $this->loanType, $this->enums),
