@@ -198,7 +198,7 @@ class SubmitApplication extends BaseApi implements SubmitsApplications
                 'balloonPaymentAmount' => (string) floor($balloonPayment ?? 0),
                 'balloonPaymentPercentage' => $this->getBalloonPaymentPercentage(
                     $balloonPayment,
-                    $this->loan->lender_loan_amount ?: 0,
+                    $loan->lender_loan_amount ?: 0,
                     ($this->mapTermInMonths(data_get($loan, "{$this->prefix}_term_months")) ?: '')
                 ),
                 'customerReason' => $loan->lender_plenti_customer_reason ?? null,
