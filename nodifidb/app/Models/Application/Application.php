@@ -1059,4 +1059,14 @@ class Application extends Model
 
         return ! is_null($this->loan->actual_lender_quote_algorithm_slug);
     }
+
+    /* This is to determine what field should we use according to the application target */
+    public function targetField(): string
+    {
+        if (optional($this->target)->isAssister()) {
+            return 'actual';
+        }
+
+        return 'quoted';
+    }
 }
