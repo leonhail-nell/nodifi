@@ -1,0 +1,29 @@
+{
+  "$id": "purchases.index",
+  "type": "object",
+  "title": "Purchase List",
+  "required": [
+    "data",
+    "meta",
+    "links"
+  ],
+  "x-stoplight": {
+    "id": "g3l9bo5v4xqvu"
+  },
+  "additionalProperties": false,
+  "properties": {
+    "data": {
+      "type": "array",
+      "items": {
+        "$ref": "./purchase.json"
+      }
+    },
+    "meta": {
+      "$ref": "./meta/pagination.json"
+    },
+    "links": {
+      "$ref": "./meta/links.json"
+    }
+  },
+  "description": "Return a paginated list of purchase resources."
+}
