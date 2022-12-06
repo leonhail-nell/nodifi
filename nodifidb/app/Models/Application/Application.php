@@ -1061,7 +1061,7 @@ class Application extends Model
     }
 
     /* This is to determine what field should we use according to the application target */
-    public function targetField() : string
+    public function targetField(): string
     {
         if (optional($this->target)->isAssister()) {
             return 'actual';

@@ -353,7 +353,7 @@ trait Plenti
                 $totalLoanAmount += $purchase->required_loan_amount;
             }
         } else {
-            $totalLoanAmount = $this->loan->lender_loan_amount;
+            $totalLoanAmount = $this->loan->lender_loan_amount ?: 0;
         }
 
         return (int) $totalLoanAmount;
@@ -485,7 +485,7 @@ trait Plenti
         $saleType = data_get($loan, 'sale_type');
 
         $loan = [
-            'amount' => $this->loan->lender_loan_amount ?? 0,
+            'amount' => $this->loan->lender_loan_amount ?: 0,
             'purpose' => data_get($enums, "purpose.{$personalLoanReason}"),
             'purposeReason' => data_get($enums, "purpose.{$personalLoanReason}") == 'Other' ? $personalLoanReason : null,
             'term' => $this->mapTermInMonths(data_get($loan, "{$this->prefix}_term_months")),
