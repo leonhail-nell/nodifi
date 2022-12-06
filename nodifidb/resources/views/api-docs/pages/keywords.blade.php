@@ -51,6 +51,7 @@
 								On <b>consumer applications</b>, this will be the <code>people</code> record that has the <code>Applicant</code> part with the highest <a href="#part-priorities" target="_self">priority</a>.</p>
 								<p>
 								On <b>commercial applications</b> this will be the <code>businesses</code> record that has the <code>Applicant</code> part (there should only ever be 1 <code>Applicant</code> part on a commercial application). 
+								But this is not always the case, for example a sole trader app is a commercial app, but the primary applicant is a person.
 								</p>
 								<p>
 								The primary applicant's information is generally of greater importance/priority than any additional entities on the application, so this keyword, and variations of it (see below), are used frequently.
