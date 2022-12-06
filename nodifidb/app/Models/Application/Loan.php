@@ -250,12 +250,21 @@ class Loan extends Model
         return Loan::FOREIGN_KEY_NAME;
     }
 
-    public function getLoanAmount()
+    public function getLenderLoanAmountAttribute()
     {
-        if ($this->target->isAssister()) {
+        if (optional($this->target)->isAssister()) {
             return $this->actual_required_loan_amount;
         }
 
         return $this->requested_required_loan_amount;
+    }
+
+    public function getLenderPaymentFrequencyAttribute()
+    {
+        if (optional($this->target)->isAssister()) {
+            return $this->actual_payment_frequency;
+        }
+
+        return $this->requested_payment_frequency;
     }
 }
