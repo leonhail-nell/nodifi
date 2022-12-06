@@ -55,9 +55,9 @@ class AccessSeeker
 
         return array_merge($debtsDetails, $applicantDetails, [
             'loan_purpose' => $this->enums['loan_purpose'][$this->loan->personal_loan_reason],
-            'loan_amount' => $this->loan->getLoanAmount(),
+            'loan_amount' => $this->loan->lender_loan_amount ?: 0,
             'term_in_months' => $this->loan->$this->prefix.'_term_months',
-            'billing_frequency' => $this->enums['billing_frequency'][$this->loan->$this->prefix.'_payment_frequency'],
+            'billing_frequency' => $this->enums['billing_frequency'][$this->loan->lender_payment_frequency],
             'joint_application' => $isJointApplication,
 
             'no_of_debts' => $numOfDebts,
