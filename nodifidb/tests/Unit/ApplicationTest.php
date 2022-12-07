@@ -25,6 +25,13 @@ class ApplicationTest extends TenantedTestCase
         Model::unguard();
     }
 
+    protected function tearDown(): void
+    {
+        parent::tearDown();
+
+        Model::reguard();
+    }
+
     /** @test */
     public function it_generates_a_guid_when_creating_a_new_application_record()
     {
