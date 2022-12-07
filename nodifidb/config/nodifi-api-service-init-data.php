@@ -110,6 +110,10 @@ return [
             'default' => 'lender-submission-pepper-1',
         ],
 
+        'lender-submission-morris' => [
+            'default' => 'lender-submission-morris-1',
+        ],
+
         // ASSISTER FLOW
         'assister-view-consumer-asset' => [
             'default' => 'assister-view-consumer-asset',

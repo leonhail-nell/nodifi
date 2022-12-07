@@ -719,7 +719,11 @@ class BaseData
             'description' => 'Lender submission flows for pepper lender',
             'config' => 'common/lender-submission-pepper-1.json',
         ],
-
+        [
+            'slug' => 'lender-submission-morris-1',
+            'description' => 'Lender submission flows for morris lender',
+            'config' => 'common/lender-submission-morris-1.json',
+        ],
         // version 5 flows
         [
             'slug' => 'b2c-consumer-asset-5',

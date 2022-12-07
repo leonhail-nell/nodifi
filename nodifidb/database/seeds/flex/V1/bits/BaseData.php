@@ -151,6 +151,8 @@ class BaseData
         ['name' => 'LenderPepperEntities1'],
         ['name' => 'LenderPepperDisclaimers1'],
         ['name' => 'LivingExpenseEditor1'],
+        ['name' => 'LenderMorrisApplicant1'],
+        ['name' => 'LenderMorrisIncome1'],
 
     ];
 
