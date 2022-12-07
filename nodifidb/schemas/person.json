@@ -1,5 +1,521 @@
 {
-    "$id": "person",
-    "type": "object",
-    "properties": {}
+  "type": "object",
+  "$id": "person",
+  "title": "Person",
+  "description": "The person resource definition.",
+  "additionalProperties": false,
+  "properties": {
+    "type": {
+      "type": "string",
+      "default": "term-groups",
+      "readOnly": true
+    },
+    "id": {
+      "type": "string",
+      "format": "int64",
+      "example": "1"
+    },
+    "relationships": {
+      "type": "object"
+    },
+    "attributes": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "first-name": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 40,
+          "example": "John"
+        },
+        "middle-name": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "last-name": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 40,
+          "example": "Smith"
+        },
+        "date-of-birth": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "\\d{4}-\\d{2}-\\d{2}",
+          "example": "1990-10-08"
+        },
+        "marital-status": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "enum": [
+            "Single",
+            "Married",
+            "DeFacto",
+            "Separated",
+            "Divorced",
+            "Widowed",
+            "Other",
+            null
+          ],
+          "example": "DeFacto",
+          "maxLength": 255
+        },
+        "number-of-dependants": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "example": 3
+        },
+        "age-of-dependants": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 255,
+          "example": "12, 13, 16"
+        },
+        "mobile-phone": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "example": "1412 345 678",
+          "maxLength": 255
+        },
+        "other-phone": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 255,
+          "example": "08 8888 8888"
+        },
+        "email": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "example": "johnsmith125435@gmail.com",
+          "maxLength": 255
+        },
+        "primary-country-of-citizenship": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 255,
+          "example": "Kyrgyzstan"
+        },
+        "secondary-country-of-citizenship": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 255,
+          "example": "New Zealand"
+        },
+        "visa-expiry-date": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "example": "2025-04-07",
+          "pattern": "\\d{4}-\\d{2}-\\d{2}"
+        },
+        "previous-bankrupt": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 20,
+          "example": "Yes"
+        },
+        "bankruptcy-status": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "example": "No",
+          "maxLength": 255
+        },
+        "bankruptcy-declared-date": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "example": "2019-05-01",
+          "pattern": "\\d{4}-\\d{2}-\\d{2}"
+        },
+        "bankruptcy-discharge-date": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "\\d{4}-\\d{2}-\\d{2}",
+          "example": "2019-07-01"
+        },
+        "medicare-number": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "example": "1234 5678 1",
+          "maxLength": 20
+        },
+        "medicare-expiry": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "example": "2022-12-15",
+          "pattern": "\\d{4}-\\d{2}-\\d{2}"
+        },
+        "medicare-colour-of-card": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "enum": [
+            "Green",
+            "Blue",
+            "Yellow",
+            null
+          ]
+        },
+        "medicare-position-on-card": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "example": 1
+        },
+        "drivers-licence-number": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 20,
+          "example": "C1001"
+        },
+        "drivers-licence-state": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 255,
+          "enum": [
+            "Australian Capital Territory",
+            "New South Wales",
+            "Northern Territory",
+            "Queensland",
+            "South Australia",
+            "Tasmania",
+            "Victoria",
+            "Western Australia",
+            "Outside Australia",
+            null
+          ],
+          "example": "South Australia"
+        },
+        "drivers-licence-card-number": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 255,
+          "example": "3"
+        },
+        "drivers-licence-expiry": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "\\d{4}-\\d{2}-\\d{2}",
+          "example": "2022-12-08"
+        },
+        "passport-number": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 100,
+          "example": "PT89172346"
+        },
+        "passport-expiry": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "example": "2022-12-15",
+          "pattern": "\\d{4}-\\d{2}-\\d{2}"
+        },
+        "passport-issue-date": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "\\d{4}-\\d{2}-\\d{2}",
+          "example": "2022-08-08"
+        },
+        "passport-country-of-issue": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "example": "Australia"
+        },
+        "gender": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "enum": [
+            "Male",
+            "Female",
+            "Other",
+            null
+          ],
+          "example": "Male"
+        },
+        "credit-status": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 255,
+          "example": "No Infringements",
+          "enum": [
+            "No Infringements",
+            "Paid Infringements",
+            "Unpaid Infringements",
+            "Unsure",
+            null
+          ]
+        },
+        "comprehensive-credit-score": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": -999,
+          "maximum": 1200,
+          "example": 890
+        },
+        "comprehensive-credit-score-source": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "visa": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "enum": [
+            "010",
+            "020",
+            "030",
+            "040",
+            "041",
+            "050",
+            "051",
+            "100",
+            "101",
+            "102",
+            "103",
+            "114",
+            "115",
+            "116",
+            "117",
+            "119",
+            "120",
+            "121",
+            "124",
+            "132",
+            "143",
+            "151",
+            "155",
+            "157",
+            "160",
+            "165",
+            "173",
+            "175",
+            "176",
+            "186",
+            "187",
+            "188",
+            "189",
+            "190",
+            "200",
+            "201",
+            "202",
+            "203",
+            "204",
+            "300",
+            "309",
+            "400",
+            "401",
+            "402",
+            "403",
+            "405",
+            "406",
+            "407",
+            "408",
+            "410",
+            "411",
+            "415",
+            "416",
+            "417",
+            "419",
+            "420",
+            "421",
+            "422",
+            "423",
+            "426",
+            "427",
+            "428",
+            "444",
+            "445",
+            "456",
+            "457",
+            "459",
+            "461",
+            "462",
+            "475",
+            "476",
+            "482",
+            "485",
+            "487",
+            "488",
+            "489",
+            "495",
+            "496",
+            "500",
+            "570",
+            "571",
+            "572",
+            "573",
+            "574",
+            "575",
+            "576",
+            "580",
+            "590",
+            "600",
+            "601",
+            "602",
+            "651",
+            "675",
+            "676",
+            "679",
+            "685",
+            "771",
+            "790",
+            "801",
+            "802",
+            "804",
+            "820",
+            "835",
+            "836",
+            "837",
+            "838",
+            "845",
+            "846",
+            "855",
+            "856",
+            "857",
+            "858",
+            "864",
+            "866",
+            "884",
+            "885",
+            "886",
+            "887",
+            "888",
+            "890",
+            "891",
+            "892",
+            "893",
+            "942",
+            "956",
+            "976",
+            "977",
+            "988",
+            null
+          ],
+          "maxLength": 255,
+          "example": "010"
+        },
+        "lender-plenti-residency": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "enum": [
+            "auNzCitizen",
+            "auPermanentResident",
+            "onVisa",
+            null
+          ],
+          "example": "onVisa"
+        },
+        "lender-plenti-forsee-repayment": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "enum": [
+            1,
+            0,
+            null
+          ],
+          "example": 1
+        },
+        "lender-society-one-visa-status": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "enum": [
+            "Australian Citizen",
+            "New Zealand Citizen",
+            "Permanent Resident",
+            "Student Visa",
+            "Working Visa",
+            "Other",
+            null
+          ],
+          "example": "Australian Citizen"
+        },
+        "created-at": {
+          "type": "string",
+          "example": "2022-11-21 23:56:34",
+          "pattern": "\\d{4}-\\d{2}-\\d{2} \\d{2}:\\d{2}:\\d{2}",
+          "readOnly": true
+        },
+        "updated-at": {
+          "type": "string",
+          "pattern": "\\d{4}-\\d{2}-\\d{2} \\d{2}:\\d{2}:\\d{2}",
+          "example": "2022-11-21 23:56:34",
+          "readOnly": true
+        }
+      }
+    }
+  },
+  "required": [
+    "type",
+    "id",
+    "attributes"
+  ]
 }

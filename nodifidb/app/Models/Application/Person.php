@@ -2,10 +2,15 @@
 
 namespace App\Models\Application;
 
+use App\Models\Concerns\CastsEnums;
+use App\Nodifi\Enum\Values\Country;
+use App\Nodifi\Lixi\Enum\MedicareCardColour;
 use Illuminate\Database\Eloquent\Model;
 
 class Person extends Model
 {
+    use CastsEnums;
+
     // foreign key name
     protected const FOREIGN_KEY_NAME = 'people_id';
 
@@ -35,20 +40,24 @@ class Person extends Model
         'bankruptcy_declared_date',
         'bankruptcy_discharge_date',
         'medicare_number',
+        'medicare_expiry',
+        'medicare_colour_of_card',
+        'medicare_position_on_card',
         'drivers_licence_number',
         'drivers_licence_state',
         'drivers_licence_card_number',
         'drivers_licence_expiry',
         'passport_number',
         'passport_expiry',
+        'passport_issue_date',
+        'passport_country_of_issue',
         'gender',
         'credit_status',
         'visa',
         'comprehensive_credit_score',
         'lender_plenti_residency',
-        'lender_society_one_visa_status',
-        'position_on_card',
         'lender_plenti_forsee_repayment',
+        'lender_society_one_visa_status',
     ];
 
     /**
@@ -84,23 +93,27 @@ class Person extends Model
         'bankruptcy_declared_date' => 'datetime:Y-m-d',
         'bankruptcy_discharge_date' => 'datetime:Y-m-d',
         'medicare_number' => 'string',
+        'medicare_expiry' => 'date:Y-m-d',
+        'medicare_colour_of_card' => 'string',
+        'medicare_position_on_card' => 'integer',
         'drivers_licence_number' => 'string',
         'drivers_licence_state' => 'string',
         'drivers_licence_card_number' => 'string',
         'drivers_licence_expiry' => 'datetime:Y-m-d',
         'passport_number' => 'string',
         'passport_expiry' => 'datetime:Y-m-d',
+        'passport_issue_date' => 'date:Y-m-d',
+        'passport_country_of_issue' => 'string',
         'gender' => 'string',
         'credit_status' => 'string',
         'comprehensive_credit_score' => 'integer',
         'comprehensive_credit_score_source' => 'string',
         'visa' => 'string',
         'lender_plenti_residency' => 'string',
+        'lender_plenti_forsee_repayment' => 'integer',
         'lender_society_one_visa_status' => 'string',
         'created_at' => 'datetime',
         'updated_at' => 'datetime',
-        'position_on_card' => 'integer',
-        'lender_plenti_forsee_repayment' => 'integer',
     ];
 
     /*
@@ -132,6 +145,42 @@ class Person extends Model
     public function getCasts()
     {
         return $this->casts;
+    }
+
+    /**
+     * @param  \App\Nodifi\Enum\Values\MedicareCardColour|string|null  $medicareColourOfCard
+     *
+     * @throws \BadMethodCallException
+     */
+    public function setMedicareColourOfCardAttribute($medicareColourOfCard)
+    {
+        $this->attributes['medicare_colour_of_card'] = $this->setEnum(MedicareCardColour::class, $medicareColourOfCard);
+    }
+
+    /**
+     * @throws \BadMethodCallException
+     */
+    public function getMedicareColourOfCardAttribute(): ?MedicareCardColour
+    {
+        return $this->getEnum(MedicareCardColour::class, $this->attributes['medicare_colour_of_card'] ?? null);
+    }
+
+    /**
+     * @param  \App\Nodifi\Enum\Values\Country|string|null  $country
+     *
+     * @throws \BadMethodCallException
+     */
+    public function setPassportCountryOfIssueAttribute($country)
+    {
+        $this->attributes['passport_country_of_issue'] = $this->setEnum(Country::class, $country);
+    }
+
+    /**
+     * @throws \BadMethodCallException
+     */
+    public function getPassportCountryOfIssueAttribute(): ?Country
+    {
+        return $this->getEnum(Country::class, $this->attributes['passport_country_of_issue'] ?? null);
     }
 
     /**

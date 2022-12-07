@@ -946,4 +946,9 @@ return [
         'nodifi-referral-hub',
         'nectar-referral-hub',
     ],
+    'medicare_colour_of_cards' => [
+        'Green',
+        'Blue',
+        'Yellow',
+    ],
 ];

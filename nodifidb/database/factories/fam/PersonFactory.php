@@ -6,6 +6,7 @@ use App\Models\Application\Person;
 use App\Nodifi\Enum\Kinds\Person as PersonEnum;
 use App\Nodifi\Enum\Values\Country;
 use App\Nodifi\Enum\Values\CreditStatus;
+use App\Nodifi\Enum\Values\MedicareColourOfCard;
 use App\Nodifi\Enum\Values\State;
 use App\Nodifi\Lixi\Enum\Gender;
 use App\Nodifi\Lixi\Enum\MaritalStatus;
@@ -33,16 +34,24 @@ $factory->define(Person::class, function (Faker $faker) {
         'bankruptcy_declared_date' => $faker->date(),
         'bankruptcy_discharge_date' => $faker->date(),
         'medicare_number' => $faker->ean13(),
+        'medicare_expiry' => $faker->date('Y-m-d'),
+        'medicare_colour_of_card' => $faker->randomElement(MedicareColourOfCard::toValues()),
+        'medicare_position_on_card' => 1,
         'drivers_licence_state' => State::southAustralia()->value,
         'drivers_licence_number' => $faker->ean8(),
         'drivers_licence_card_number' => $faker->isbn13(),
         'drivers_licence_expiry' => $faker->date(),
         'passport_number' => $faker->isbn13(),
         'passport_expiry' => $faker->date(),
+        'passport_issue_date' => $faker->date(),
+        'passport_country_of_issue' => Country::australia(),
         'gender' => $faker->randomElement(config('values.genders')),
         'credit_status' => CreditStatus::noInfringements()->value,
         'visa' => '010',
+        'comprehensive_credit_score' => 500,
         'lender_plenti_forsee_repayment' => $faker->randomElement([0, 1]),
+        'lender_plenti_residency' => $faker->randomElement(config('values.lenders.plenti.residency')),
+        'lender_society_one_visa_status' => $faker->randomElement(config('values.lenders.society_one.visa_status')),
     ];
 });
 

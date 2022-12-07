@@ -1,0 +1,13 @@
+{
+  "$id": "people.show",
+  "title": "Individual person resource",
+  "description": "Describes the format of a person resource",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "data": {
+      "$ref": "./person.json"
+    }
+  },
+  "required": ["data"]
+}
