@@ -2104,9 +2104,9 @@ return [
         'strict' => '1',
         'level' => 'field',
         'field_id' => '4-37', // medicare_colour_of_card
-        'validator' => 'Laravel',
+        'validator' => 'Rule',
         'data' => [
-            'rule' => 'in:'.implode(',', MedicareColourOfCard::toValues()),
+            'rule' => [AcceptedEnum::class, MedicareColourOfCard::class],
         ],
     ],
 ];
