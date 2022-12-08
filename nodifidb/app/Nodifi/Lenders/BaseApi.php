@@ -2,6 +2,7 @@
 
 namespace App\Nodifi\Lenders;
 
+use App\Http\Controllers\EmailController;
 use App\Http\Helpers\LenderHelpers;
 use App\Models\Application\Application;
 use App\Models\Application\Lender;
@@ -15,8 +16,10 @@ use GuzzleHttp\Client;
 use Illuminate\Contracts\Support\Arrayable;
 use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\Config;
+use Illuminate\Support\Facades\Crypt;
 use Illuminate\Support\Facades\Date;
 use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Facades\Validator;
 use RuntimeException;
 
@@ -57,12 +60,16 @@ abstract class BaseApi
 
     protected ?string $url;
 
+    private string $traceId;
+
     public function __construct(Application $application, string $lenderSlug)
     {
         $this->application = $application;
         $this->lenderSlug = $lenderSlug;
 
         $this->lender = Lender::fromQuoteAlgorithmSlug($lenderSlug);
+
+        $this->traceId = 'lender-submission-'.$this->lender->id.'-'.date('Ymdhs');
 
         $this->lenderSubmission = $this->application->getActiveLenderSubmissionFromLenderSlug($this->lenderSlug);
         //* Load all the enums
@@ -116,6 +123,7 @@ abstract class BaseApi
         $this->sendNotification($this->endpoint, $reason);
 
         Log::error('Failed to submit application to lender', [
+            'trace-id' => $this->traceId,
             'application' => $this->application->guid,
             'lender' => $this->lenderSlug,
             'reason' => $reason,
@@ -161,15 +169,30 @@ abstract class BaseApi
         $client = App::make(Client::class);
         $url = $this->url.'/'.$endpoint;
 
+        if (! app()->isLocal() && in_array($endpoint, $this->notifyEndpoints)) {
+            $nodifiURL = LenderHelpers::getApplicationURL($this->application);
+
+            $emailData = [
+                'to' => array_merge(config('mail.to.web_dev_support.address'), config('mail.to.product_owner.address')),
+                'subject' => ucfirst(config('app.env')).' - Lender Submission JSON Request',
+                'body' => ['url' => $nodifiURL, 'body' => 'Trace ID: '.$this->traceId],
+                'template' => 'emails/templates/bits/any',
+            ];
+
+            $email = new EmailController((object) $emailData);
+            $email->sendMail();
+        }
+
         try {
             $response = $client->request('POST', $url, $request);
             $response = $response->getBody()->getContents();
 
-            Log::info('Submit to lender '.$this->lender->name, [
+            Log::info('Submit to lender with trace id:'.$this->traceId, [
                 'application' => $this->application->id,
-                'payload' => $request['body'],
                 'response' => $response,
             ]);
+
+            
         } catch (Exception $exception) {
             $this->lenderSubmission->update([
                 'external_data' => [
@@ -179,17 +202,21 @@ abstract class BaseApi
 
             $this->sendNotification($endpoint, $exception->getMessage(), $request);
 
-            Log::error('Unable to submit to lender '.$this->lender->name, [
+            Log::error('Unable to submit to lender with trace id:'.$this->traceId, [
                 'application' => $this->application->id,
                 'message' => $exception->getMessage(),
-                'payload' => $request['body'],
             ]);
 
-            return [
+            $response = [
                 'code' => 500,
                 'message' => "{$this->lender->name} unable to run. {$exception->getMessage()}",
             ];
         }
+
+        Storage::put(
+            'trace/'.$this->traceId,
+            Crypt::encryptString(json_encode($request['body']))
+        );
 
         return $response;
     }
@@ -243,6 +270,7 @@ abstract class BaseApi
             $this->updateApplication();
         } else {
             Log::error('Unable to save external reference and external data', [
+                'trace-id' => $this->traceId,
                 'lender' => $this->lenderSlug,
                 'application' => $this->application->id,
               ]);
@@ -259,6 +287,7 @@ abstract class BaseApi
             'application' => $this->application,
             'api-endpoint' => $endpoint,
             'error-message' => $message,
+            'trace-id' => $this->traceId,
         ];
 
         LenderHelpers::sendErrorEmailNotif($data, $this->lender->name);
