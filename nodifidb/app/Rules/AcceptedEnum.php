@@ -2,12 +2,18 @@
 
 namespace App\Rules;
 
+use BadMethodCallException;
 use Illuminate\Contracts\Validation\Rule;
+use Illuminate\Support\Str;
+use InvalidArgumentException;
+use Spatie\Enum\Enum;
 
 class AcceptedEnum implements Rule
 {
     /** @var class-string<\Spatie\Enum\Enum>|callable */
     protected $enum;
+
+    protected ?string $value;
 
     /**
      * @param  class-string<\Spatie\Enum\Enum>|callable  $enum
@@ -19,11 +25,13 @@ class AcceptedEnum implements Rule
 
     public function passes($attribute, $value)
     {
-        if (is_callable($this->enum)) {
-            return call_user_func($this->enum, $value);
+        $this->value = $value;
+
+        if ($this->isConfigEnum()) {
+            return $this->validateConfigEnum();
         }
 
-        return in_array($value, array_keys(call_user_func([$this->enum, 'toArray'])));
+        return $this->validateEnum();
     }
 
     public function message()
@@ -37,8 +45,71 @@ class AcceptedEnum implements Rule
         return $message;
     }
 
+    private function isConfigEnum(): bool
+    {
+        if (is_callable($this->enum)) {
+            return false;
+        }
+
+        return Str::startsWith($this->enum ?: '', 'config:');
+    }
+
+    private function validateConfigEnum(): bool
+    {
+        $key = $this->configKey();
+
+        if (blank($values = config($key))) {
+            throw new InvalidArgumentException("Configuration key `{$key}` does not exist.");
+        }
+
+        return in_array($this->value, $values);
+    }
+
     protected function options(): string
     {
-        return implode('`, `', array_keys(call_user_func([$this->enum, 'toArray'])));
+        if ($this->isConfigEnum()) {
+            $options = config($this->configKey());
+        } else {
+            $options = array_keys(call_user_func([$this->enum, 'toArray']));
+        }
+
+        return implode('`, `', $options);
+    }
+
+    private function configKey(): string
+    {
+        return Str::after($this->enum, 'config:');
+    }
+
+    /**
+     * @throws \InvalidArgumentException
+     */
+    private function validateEnum(): bool
+    {
+        if (blank($this->enum)) {
+            throw new InvalidArgumentException('No enum class passed.');
+        }
+
+        if (is_callable($this->enum)) {
+            return call_user_func($this->enum, $this->value);
+        }
+
+        if (! class_exists($this->enum)) {
+            throw new InvalidArgumentException("Enum `{$this->enum}` does not exist.");
+        }
+
+        if (! is_subclass_of($this->enum, Enum::class)) {
+            throw new InvalidArgumentException(
+                sprintf('Enum `%s` must extend `%s`', $this->enum, Enum::class)
+            );
+        }
+
+        try {
+            call_user_func_array([$this->enum, 'from'], [$this->value]);
+
+            return true;
+        } catch (BadMethodCallException $e) {
+            return false;
+        }
     }
 }

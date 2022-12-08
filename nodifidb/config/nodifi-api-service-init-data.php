@@ -110,6 +110,10 @@ return [
             'default' => 'lender-submission-pepper-1',
         ],
 
+        'lender-submission-morris' => [
+            'default' => 'lender-submission-morris-1',
+        ],
+
         // ASSISTER FLOW
         'assister-view-consumer-asset' => [
             'default' => 'assister-view-consumer-asset',
@@ -136,11 +140,11 @@ return [
         ],
 
         'assister-view-consumer-personal-bid' => [
-            'default' => 'assister-view-consumer-personal-bid',
+            'default' => 'assister-view-consumer-personal-bid-1',
         ],
 
         'assister-view-consumer-asset-bid' => [
-            'default' => 'assister-view-consumer-asset-bid',
+            'default' => 'assister-view-consumer-asset-bid-1',
         ],
 
         'assister-edit-consumer-asset' => [
@@ -168,11 +172,11 @@ return [
         ],
 
         'assister-edit-consumer-personal-bid' => [
-            'default' => 'assister-edit-consumer-personal-bid',
+            'default' => 'assister-edit-consumer-personal-bid-1',
         ],
 
         'assister-edit-consumer-asset-bid' => [
-            'default' => 'assister-edit-consumer-asset-bid',
+            'default' => 'assister-edit-consumer-asset-bid-1',
         ],
 
         // MARKETING FLOWS

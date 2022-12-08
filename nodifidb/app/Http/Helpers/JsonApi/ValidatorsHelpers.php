@@ -47,11 +47,21 @@ class ValidatorsHelpers
 
     public static function getStrictRules($resourceType): array
     {
-        return ValidationRule::strictRules($resourceType)->get()
-            ->filter->isLaravel()
+        return ValidationRule::strictRules($resourceType)
+            ->whereIn('validator', ['Laravel', 'Rule'])
+            ->get()
             ->groupBy->validation_field_name
             ->mapWithKeys(fn (Collection $rules, string $field) => [
-                $field => $rules->pluck('data.rule')->implode('|'),
+                $field => $rules->map(function (ValidationRule $validationRule) {
+                    if ($validationRule->isLaravel()) {
+                        return explode('|', $validationRule->data['rule']);
+                    } elseif ($validationRule->isRule()) {
+                        $config = data_get($validationRule->data, 'rule');
+                        $ruleClass = array_shift($config);
+
+                        return new $ruleClass(...$config);
+                    }
+                })->filter()->values()->flatten()->toArray(),
             ])
             ->toArray();
     }

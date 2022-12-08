@@ -132,6 +132,93 @@ class PersonTest extends TenantedTestCase
         $this->assertSame($comprehensiveCreditScore, $person->fresh()->comprehensive_credit_score);
     }
 
+    /**
+     * @test
+     * @dataProvider medicareColourOfCardProvider
+     */
+    public function it_will_check_the_valid_medicare_colour_of_card_enum_values(?string $colour)
+    {
+        /* @var \App\Models\Application\Person $people */
+        $people = FactoryHelpers::factory('people')->create([
+            'medicare_colour_of_card' => $colour,
+        ]);
+
+        $this
+            ->withResourceType('people')
+            ->doRead($people->getKey())
+            ->assertOk()
+            ->assertJson([
+                'data' => [
+                    'attributes' => [
+                        'medicare-colour-of-card' => $colour,
+                    ],
+                ],
+            ]);
+    }
+
+    /**
+     * @test
+     * @dataProvider validCountriesDataProvider
+     */
+    public function it_will_check_the_valid_country_enum_values(?string $country, int $status)
+    {
+        /** @var \App\Models\Application\Application $application */
+        $application = FactoryHelpers::factory('applications')->create();
+        $this
+            ->withResourceType('people')
+            ->doCreate([
+                'type' => 'people',
+                'attributes' => [
+                    'first-name' => 'John',
+                    'middle-name' => 'Jonah',
+                    'last-name' => 'Jameson',
+                    'passport-country-of-issue' => $country,
+                ],
+                'relationships' => [
+                    'application' => [
+                        'data' => [
+                            'type' => 'applications',
+                            'id' => (string) $application->getKey(),
+                        ],
+                    ],
+                ],
+            ])
+            ->assertStatus($status);
+    }
+
+    /** @test */
+    public function it_can_create_a_people_resource_with_first_name_and_last_name_only()
+    {
+        /** @var \App\Models\Application\Application $application */
+        $application = FactoryHelpers::factory('applications')->create();
+
+        $this
+            ->withResourceType('people')
+            ->doCreate([
+                'type' => 'people',
+                'attributes' => [
+                    'first_name' => 'John',
+                    'last_name' => 'Jameson',
+                ],
+                'relationships' => [
+                    'application' => [
+                        'data' => [
+                            'type' => 'applications',
+                            'id' => (string) $application->getKey(),
+                    ],
+                    ],
+                ],
+            ])
+            ->assertStatus(201);
+
+        $this->assertTrue(
+            Resources::getModel('people')->where([
+                'first_name' => 'John',
+                'last_name' => 'Jameson',
+            ])->exists()
+        );
+    }
+
     public function invalidCreditScoreDataProvider(): iterable
     {
         yield 'Invalid Negative Integer' => [-1000];
@@ -146,5 +233,25 @@ class PersonTest extends TenantedTestCase
         yield 'Positive Integer' => [1200];
         yield 'Value between -999 and 1200' => [850];
         yield 'Null' => [null];
+    }
+
+    public function medicareColourOfCardProvider(): iterable
+    {
+        yield 'Green' => ['Green'];
+        yield 'Blue' => ['Blue'];
+        yield 'Yellow' => ['Yellow'];
+        yield 'Null' => [null];
+    }
+
+    public function validCountriesDataProvider()
+    {
+        return [
+            'Australia' => ['Australia', 201],
+            'Indonesia' => ['Indonesia', 201],
+            'Philippines' => ['Philippines', 201],
+            'South Korea' => ['South Korea', 201],
+            'Invalid' => ['Invalid', 422],
+            'Null' => [null, 201],
+        ];
     }
 }

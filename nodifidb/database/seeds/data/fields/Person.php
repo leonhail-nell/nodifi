@@ -160,11 +160,31 @@ return [
     [
         'id' => '32',
         'active' => 1,
-        'name' => 'position_on_card',
+        'name' => 'medicare_position_on_card',
     ],
     [
         'id' => '33',
         'active' => 1,
         'name' => 'lender_plenti_forsee_repayment',
+    ],
+    [
+        'id' => '34',
+        'active' => 1,
+        'name' => 'passport_issue_date',
+    ],
+    [
+        'id' => '35',
+        'active' => 1,
+        'name' => 'passport_country_of_issue',
+    ],
+    [
+        'id' => '36',
+        'active' => 1,
+        'name' => 'medicare_expiry',
+    ],
+    [
+        'id' => '37',
+        'active' => 1,
+        'name' => 'medicare_colour_of_card',
     ],
 ];

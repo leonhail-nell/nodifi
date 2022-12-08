@@ -1,0 +1,17 @@
+{
+  "$id": "purchases.show",
+  "title": "Individual purchase resource",
+  "x-stoplight": {
+    "id": "r4ucr36uuk2co"
+  },
+  "type": "object",
+  "description": "Describes the format of an purchase resource.",
+  "properties": {
+    "data": {
+      "$ref": "./purchase.json"
+    }
+  },
+  "required": [
+    "data"
+  ]
+}

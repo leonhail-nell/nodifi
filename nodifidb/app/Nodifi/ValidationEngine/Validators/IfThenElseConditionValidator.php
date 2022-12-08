@@ -265,7 +265,7 @@ class IfThenElseConditionValidator extends Validator implements ValidatorInterfa
                         return;
                     }
                 } else {
-                    $value = $resource->$path;
+                    $value = $resource->$path ?? null;
                 }
             }
         } else {

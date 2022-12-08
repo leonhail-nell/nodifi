@@ -587,34 +587,14 @@ class Application extends Model
 
     public function primaryApplicant()
     {
-        $people = $this->people()->with('parentParts.kind')->get();
-
-        $primaryApplicant = null;
-        foreach ($people as $person) {
-            if ($person->isPrimaryApplicant()) {
-                $primaryApplicant = $person;
-                break;
-            }
-        }
-
-        return $primaryApplicant;
+        return $this->people()->primaryApplicant()->first();
     }
 
     // the same as the primary applicant, instead of a person, the business is the primary applicant
 
     public function primaryBusiness()
     {
-        $businesses = $this->businesses()->get();
-
-        $primaryBusiness = null;
-        foreach ($businesses as $business) {
-            if ($business->isPrimaryBusiness()) {
-                $primaryBusiness = $business;
-                break;
-            }
-        }
-
-        return $primaryBusiness;
+        return $this->businesses()->primaryBusiness()->first();
     }
 
     public function primaryApplicantId()
@@ -1058,5 +1038,15 @@ class Application extends Model
         }
 
         return ! is_null($this->loan->actual_lender_quote_algorithm_slug);
+    }
+
+    /* This is to determine what field should we use according to the application target */
+    public function targetField(): string
+    {
+        if (optional($this->target)->isAssister()) {
+            return 'actual';
+        }
+
+        return 'quoted';
     }
 }
