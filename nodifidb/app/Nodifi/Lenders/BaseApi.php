@@ -187,8 +187,6 @@ abstract class BaseApi
                 'application' => $this->application->id,
                 'response' => $response,
             ]);
-
-            
         } catch (Exception $exception) {
             $this->lenderSubmission->update([
                 'external_data' => [

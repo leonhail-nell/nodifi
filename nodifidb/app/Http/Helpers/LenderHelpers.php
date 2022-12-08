@@ -39,11 +39,9 @@ class LenderHelpers
 
     public static function getApplicationURL(Application $application)
     {
-        if ($application->flowStatuses()->doesntExist()) {
+        if (is_null($flowStatus = $application->flowStatuses->sortByDesc('created_at')->first())) {
             return;
         }
-
-        $flowStatus = $application->flowStatuses()->latest()->first();
 
         // https://medezi.nodificloud.com/medezi/flows/lender-submission-plenti-2/2/2510543e-baf6-0ffb-62aa-ed347f01f325
 
