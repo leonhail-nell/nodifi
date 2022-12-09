@@ -189,8 +189,12 @@ abstract class BaseApi
 
             Log::info('Submit to lender with trace id:'.$this->traceId, [
                 'application' => $this->application->id,
-                'response' => $response,
             ]);
+
+            Storage::put(
+                'traces/'.$this->traceId,
+                Crypt::encryptString(json_encode(['request' => $request['body'], 'response' => $response]))
+            );
         } catch (Exception $exception) {
             $this->lenderSubmission->update([
                 'external_data' => [
@@ -198,6 +202,10 @@ abstract class BaseApi
                 ],
             ]);
 
+            Storage::put(
+                'traces/'.$this->traceId,
+                Crypt::encryptString(json_encode($request['body']))
+            );
             $this->sendNotification($endpoint, $exception->getMessage(), $request);
 
             Log::error('Unable to submit to lender with trace id:'.$this->traceId, [
@@ -205,16 +213,11 @@ abstract class BaseApi
                 'message' => $exception->getMessage(),
             ]);
 
-            $response = [
+            return  [
                 'code' => 500,
                 'message' => "{$this->lender->name} unable to run. {$exception->getMessage()}",
             ];
         }
-
-        Storage::put(
-            'trace/'.$this->traceId,
-            Crypt::encryptString(json_encode($request['body']))
-        );
 
         return $response;
     }
