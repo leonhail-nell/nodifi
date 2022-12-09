@@ -63,15 +63,12 @@ abstract class BaseApi
 
     public function __construct(Application $application, string $lenderSlug)
     {
-
-       
-
         $this->application = $application;
         $this->lenderSlug = $lenderSlug;
 
         $this->lender = Lender::fromQuoteAlgorithmSlug($lenderSlug);
 
-        $this->traceId = $this->lender->id . '-'. request()->header('X-Request-ID');
+        $this->traceId = $this->lender->id.'-'.request()->header('X-Request-ID');
 
         $this->lenderSubmission = $this->application->getActiveLenderSubmissionFromLenderSlug($this->lenderSlug);
         //* Load all the enums
@@ -168,8 +165,6 @@ abstract class BaseApi
 
     protected function post($request, $endpoint)
     {
-     
-
         $client = App::make(Client::class);
         $url = $this->url.'/'.$endpoint;
 
