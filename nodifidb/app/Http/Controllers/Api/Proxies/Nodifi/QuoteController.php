@@ -116,6 +116,10 @@ class QuoteController extends NodifiApiController
                     $resource = $application->assets;
                 break;
 
+                case 'user_settings':
+                    $resource = $application;
+                break;
+
                 default:
                     $resource = $application->{$relationship}()->first();
                 break;

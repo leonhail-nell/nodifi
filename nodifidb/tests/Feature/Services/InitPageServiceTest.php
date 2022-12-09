@@ -68,6 +68,7 @@ class InitPageServiceTest extends TenantedTestCase
                         'can-select-tnf' => $user->userSetting->can_select_tnf,
                         'can-select-quote' => $user->userSetting->can_select_quote,
                         'can-select-application' => $user->userSetting->can_select_application,
+                        'asset-broker' => $user->userSetting->asset_broker,
                     ],
                 ],
             ]);
