@@ -51,7 +51,8 @@
           "can-select-scenario": 0,
           "can-select-tnf": 0,
           "can-select-quote": 0,
-          "can-select-application": 0
+          "can-select-application": 0,
+          "can-select-app-inspector": 0
         }
       },
       "user-groups": {
