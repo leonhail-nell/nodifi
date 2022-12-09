@@ -21,7 +21,8 @@
             "can-select-app-commercial-funding": 0,
             "attach-to-users-on-applications-created": 0,
             "attach-to-users-on-applications-updated": 0,
-            "can-select-app-inspector": 0
+            "can-select-app-inspector": 0,
+            "asset-broker": 0
         },
         "relationships": {
             "owner": {

@@ -52,7 +52,8 @@
           "can-select-tnf": 0,
           "can-select-quote": 0,
           "can-select-application": 0,
-          "can-select-app-inspector": 0
+          "can-select-app-inspector": 0,
+          "asset-broker": 0
         }
       },
       "user-groups": {

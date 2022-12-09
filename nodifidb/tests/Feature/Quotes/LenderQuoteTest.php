@@ -36,7 +36,10 @@ class LenderQuoteTest extends TenantedTestCase
         ]);
 
         /** @var \App\Models\Application\Application $application */
-        $application = FactoryHelpers::factory('applications')->state('consumer-individual')->create();
+        $application = FactoryHelpers::factory('applications')->states([
+            'consumer-individual',
+            'owned',
+        ])->create();
 
         $this->mockGuzzle([
             new Response(200, [], json_encode(['data' => ['token' => 'thisisthetoken']])),
