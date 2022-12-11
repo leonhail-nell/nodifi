@@ -816,6 +816,18 @@ class BaseData
             'config' => 'assister/assister-view-consumer-asset-bid.json',
         ],
 
+        [
+            'slug' => 'assister-view-consumer-personal-bid-1',
+            'description' => 'B2B full application for consumer personal loans (BID). Assister View Flow',
+            'config' => 'assister/assister-view-consumer-personal-bid-1.json',
+        ],
+
+        [
+            'slug' => 'assister-view-consumer-asset-bid-1',
+            'description' => 'B2B full application for consumer asset loans (BID). Assister View Flow',
+            'config' => 'assister/assister-view-consumer-asset-bid-1.json',
+        ],
+
         // Assister Edit
         [
             'slug' => 'assister-edit-consumer-asset',
@@ -863,6 +875,18 @@ class BaseData
             'slug' => 'assister-edit-consumer-asset-bid',
             'description' => 'B2B full application for consumer asset loans (BID). Assister Edit Flow',
             'config' => 'assister/assister-edit-consumer-asset-bid.json',
+        ],
+
+        [
+            'slug' => 'assister-edit-consumer-personal-bid-1',
+            'description' => 'B2B full application for consumer personal loans (BID). Assister Edit Flow',
+            'config' => 'assister/assister-edit-consumer-personal-bid-1.json',
+        ],
+
+        [
+            'slug' => 'assister-edit-consumer-asset-bid-1',
+            'description' => 'B2B full application for consumer asset loans (BID). Assister Edit Flow',
+            'config' => 'assister/assister-edit-consumer-asset-bid-1.json',
         ],
 
         // B2B View Flows

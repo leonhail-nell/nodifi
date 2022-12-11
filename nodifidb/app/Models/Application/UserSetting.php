@@ -40,6 +40,7 @@ class UserSetting extends Model
         'can_select_app_consumer_personal',
         'can_select_app_commercial_asset',
         'can_select_app_commercial_funding',
+        'asset_broker',
     ];
 
     /**
@@ -70,6 +71,7 @@ class UserSetting extends Model
         'can_select_app_consumer_personal' => 'integer',
         'can_select_app_commercial_asset' => 'integer',
         'can_select_app_commercial_funding' => 'integer',
+        'asset_broker' => 'integer',
     ];
 
     /**

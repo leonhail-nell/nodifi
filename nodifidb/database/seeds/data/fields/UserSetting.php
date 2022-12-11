@@ -23,4 +23,5 @@ return [
     ['id' => '17', 'active' => 1, 'name' => 'can_select_app_consumer_personal'],
     ['id' => '18', 'active' => 1, 'name' => 'can_select_app_commercial_asset'],
     ['id' => '19', 'active' => 1, 'name' => 'can_select_app_commercial_funding'],
+    ['id' => '20', 'active' => 1, 'name' => 'asset_broker'],
 ];

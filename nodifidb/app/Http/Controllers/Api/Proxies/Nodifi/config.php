@@ -212,6 +212,13 @@ $quotes = [
         'function' => 'setPropertyOwner',
     ],
 
+    //user settings
+    'asset_broker' => [
+        'resource' => 'user_settings',
+        'field' => null,
+        'function' => 'setAssetBroker',
+    ],
+
 ];
 
 $glassesGuides = [
