@@ -68,7 +68,7 @@ abstract class BaseApi
 
         $this->lender = Lender::fromQuoteAlgorithmSlug($lenderSlug);
 
-        $this->traceId = $this->lender->id.'-'.request()->header('X-Request-ID');
+        $this->traceId = request()->header('X-Request-ID');
 
         $this->lenderSubmission = $this->application->getActiveLenderSubmissionFromLenderSlug($this->lenderSlug);
         //* Load all the enums
