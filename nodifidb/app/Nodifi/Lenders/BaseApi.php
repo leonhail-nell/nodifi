@@ -230,7 +230,7 @@ abstract class BaseApi
             $response = $client->request('GET', $url, $request);
             $response = $response->getBody()->getContents();
         } catch (Exception $exception) {
-            Log::error('Application ID: '.$this->application->id.' | Lender '. $this->lenderSlug.' unable to run GET method: '.$exception->getMessage());
+            Log::error('Application ID: '.$this->application->id.' | Lender '.$this->lenderSlug.' unable to run GET method: '.$exception->getMessage());
 
             return [
                 'code' => 500,
@@ -290,7 +290,7 @@ abstract class BaseApi
             'trace-id' => $this->traceId,
         ];
 
-        LenderHelpers::sendErrorEmailNotif($data,  $this->lenderSlug);
+        LenderHelpers::sendErrorEmailNotif($data, $this->lenderSlug);
     }
 
     protected function commit(Application $application, string $termGroupSlug, array $termSlugs): array
