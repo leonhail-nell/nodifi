@@ -188,6 +188,7 @@ abstract class BaseApi
 
             Log::info('Submit to lender with trace id:'.$this->traceId, [
                 'application' => $this->application->id,
+                'lender-slug' => $this->lenderSlug,
             ]);
 
             Storage::put(
