@@ -8,6 +8,10 @@ use App\Nodifi\Lixi\LixiTraveler;
 use Tests\Concerns\FactoryHelpers;
 use Tests\TenantedTestCase;
 
+/**
+ * @group Lixi
+ * @group Services
+ */
 class AssociatePersonApplicantIncomeTest extends TenantedTestCase
 {
     /** @test */
@@ -29,7 +33,7 @@ class AssociatePersonApplicantIncomeTest extends TenantedTestCase
                 'address_id' => $address->getKey(),
                 'employment_contact_phone' => '0400000111',
                 'employer_name' => 'Nodifi Pty Ltd',
-                'employment_contact_person' => 'Nodifi Pty Ltd Mutton',
+                'employment_contact_person' => 'Jordan Mutton',
             ])->exists()
         );
     }

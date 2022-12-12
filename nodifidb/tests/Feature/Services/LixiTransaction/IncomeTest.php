@@ -129,7 +129,7 @@ class IncomeTest extends TenantedTestCase
         $this->assertTrue($application->people->pluck('incomes')->flatten(1)->contains(function (Income $income) {
             return $income->employment_contact_phone === '0400000111'
                 && $income->employer_name === 'Nodifi Pty Ltd'
-                && $income->employment_contact_person === 'Nodifi Pty Ltd Mutton';
+                && $income->employment_contact_person === 'Jordan Mutton';
         }));
     }
 
