@@ -36,8 +36,8 @@ class PersonNameTest extends TestCase
             '@Surname' => 'Dyrynda',
         ]);
 
-        $this->assertSame('Mr Mike Richard Dyrynda', $person->name());
-        $this->assertSame('Mr Mike Richard Dyrynda', (string) $person);
+        $this->assertSame('Mr Michael Richard Dyrynda', $person->name());
+        $this->assertSame('Mr Michael Richard Dyrynda', (string) $person);
     }
 
     /** @test */
