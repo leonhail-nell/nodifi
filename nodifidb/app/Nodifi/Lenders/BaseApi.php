@@ -125,7 +125,7 @@ abstract class BaseApi
         Log::error('Failed to submit application to lender', [
             'trace-id' => $this->traceId,
             'application' => $this->application->guid,
-            'lender' => $this->lenderSlug,
+            'lender-slug' => $this->lenderSlug,
             'reason' => $reason,
             'stacktrace' => optional($exception)->getTrace(),
         ]);
@@ -210,6 +210,7 @@ abstract class BaseApi
 
             Log::error('Unable to submit to lender with trace id:'.$this->traceId, [
                 'application' => $this->application->id,
+                'lender-slug' => $this->lenderSlug,
                 'message' => $exception->getMessage(),
             ]);
 
@@ -231,7 +232,8 @@ abstract class BaseApi
             $response = $client->request('GET', $url, $request);
             $response = $response->getBody()->getContents();
         } catch (Exception $exception) {
-            Log::error('Application ID: '.$this->application->id.' | Lender '.$this->lenderSlug.' unable to run GET method: '.$exception->getMessage());
+            Log::error('Application ID: '.$this->application->id.' | Unable to run GET method: '.$exception->getMessage(),
+            ['lender-slug' => $this->lenderSlug]);
 
             return [
                 'code' => 500,
