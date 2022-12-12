@@ -555,7 +555,7 @@ function logMessage($message) {
   fi
 
   echo "DD_ENV=prod" >> nodifidb/datadog.env
-  echo "DD_VERSION=$releaseName" >> nodifidb/datadog.env
+  echo "DD_VERSION={{$releaseName}}" >> nodifidb/datadog.env
   echo "DD_SERVICE=nodifi_data" >> nodifidb/datadog.env
 @endtask
 
