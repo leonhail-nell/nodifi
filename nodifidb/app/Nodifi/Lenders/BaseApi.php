@@ -59,7 +59,7 @@ abstract class BaseApi
 
     protected ?string $url;
 
-    private string $traceId;
+    private ?string $traceId;
 
     public function __construct(Application $application, string $lenderSlug)
     {
