@@ -103,7 +103,8 @@ function logMessage($message) {
   clean up
   link release
   setup workers
-  reload fpm
+  datadog env
+  restart fpm
   clean old releases
   clean old environment files
   display summary
@@ -120,7 +121,8 @@ function logMessage($message) {
   bless release
   clean up
   link release
-  reload fpm
+  datadog env
+  restart fpm
   reload workers
   clean old releases
   clean old environment files
@@ -422,6 +424,18 @@ function logMessage($message) {
   sudo systemctl reload {{ $PHP_VERSION }}-php-fpm.service
 @endtask
 
+@task('restart fpm', ['on' => 'remote', 'parallel' => true])
+  {{ logMessage("Restarting {$PHP_VERSION}-fpm...") }}
+
+  if ! command -v systemctl &> /dev/null; then
+    echo "systemd not present. Skipping."
+    exit 0
+  fi
+
+  # Reload FPM to force nginx to pick up the new symlink
+  sudo systemctl restart {{ $PHP_VERSION }}-php-fpm.service
+@endtask
+
 @task('clean old releases', ['on' => 'remote', 'parallel' => true])
     {{ logMessage('Cleaning old releases...') }}
 
@@ -528,6 +542,21 @@ function logMessage($message) {
   cd {{ $docRoot }}
 
   {{ $PHP }} artisan queue:retry {{ $jobId }}
+@endtask
+
+@task('datadog env', ['on' => 'remote', 'parallel' => true])
+  {{ logMessage('Setting up DataDog environment...') }}
+
+  cd {{ $releaseDir }}
+
+  if [ -f nodifidb/datadog.env ]; then
+    echo 'Datdog env already exists. Skipping.'
+    exit 0
+  fi
+
+  echo "DD_ENV=prod" >> nodifidb/datadog.env
+  echo "DD_VERSION=$releaseName" >> nodifidb/datadog.env
+  echo "DD_SERVICE=nodifi_data" >> nodifidb/datadog.env
 @endtask
 
 @import('deploy/tenants.blade.php')
