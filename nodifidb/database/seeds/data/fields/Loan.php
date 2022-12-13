@@ -293,4 +293,9 @@ return [
         'active' => 1,
         'name' => 'actual_lender_quote_algorithm_slug',
     ],
+    [
+        'id' => '59',
+        'active' => 1,
+        'name' => 'lender_pepper_risk_tier',
+    ],
 ];

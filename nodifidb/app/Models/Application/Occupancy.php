@@ -26,6 +26,7 @@ class Occupancy extends Model
         'residential_category',
         'occupancy_situation',
         'estimated_term_in_months',
+        'lender_pepper_is_mailing_residential',
     ];
 
     /**
@@ -48,6 +49,7 @@ class Occupancy extends Model
         'residential_category' => 'string',
         'occupancy_situation' => 'string',
         'estimated_term_in_months' => 'integer',
+        'lender_pepper_is_mailing_residential' => 'integer',
         'created_at' => 'datetime',
         'updated_at' => 'datetime',
     ];

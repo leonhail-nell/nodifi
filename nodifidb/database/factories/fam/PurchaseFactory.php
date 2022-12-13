@@ -64,6 +64,13 @@ $factory->state(Purchase::class, 'consumer-individual', function (Faker $faker) 
         'variant' => 'VTi (2WD) 5 SEATS',
         'nvic' => '07T421',
         'vendor_known' => 'No',
+        'vin' => 'similique',
+        'engine_number' => 19192376,
+        'registration_number' => 25679724,
+        'registration_state' => 'South Australia',
+        'compliance_date' => '2022-02-20',
+        'colour' => 'red',
+        'odometer' => 45000,
     ];
 });
 

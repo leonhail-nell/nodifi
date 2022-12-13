@@ -28,7 +28,8 @@
         "body_type": "Hatchback",
         "colour": "Black",
         "odometer": 69000,
-        "hours": 1000
+        "hours": 1000,
+        "compliance-date": "2021-02-01"
     }
     @else
     "attributes": @json($attributes)

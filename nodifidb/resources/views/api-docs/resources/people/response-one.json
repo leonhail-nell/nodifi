@@ -33,7 +33,33 @@
             "visa": "457",
             "lender-plenti-residency" : "auPermanentResident",
             "lender-society-one-visa-status": "Australian Citizen",
-            "lender-plenti-forsee-repayment" : 1
+            "lender-plenti-forsee-repayment" : 1,
+            "lender-pepper-residency" : "Citizen",
+            "lender-pepper-purpose" : "Refinance loan",
+            "lender-pepper-term-suit" : "Payoff as quickyly as possible",
+            "lender-pepper-term-suit-details" : "Sample detail",
+            "lender-pepper-loan-looking-for" : [
+                "Service",
+                "Broker Recommendation"
+            ],
+            "lender-pepper-foreseeable-change": 1,
+            "lender-pepper-change-expected" : "Extended unpaid leave",
+            "lender-pepper-loan-repayment-after-change" : "Foreseeable Changes details",
+            "lender-pepper-increase-loan-amount" : 1,
+            "lender-pepper-is-balloon-payment" : 1,
+            "lender-pepper-balloon-payment" : "Payout",
+            "lender-pepper-reduced-payment" : "Reduced Repayment",
+            "lender-pepper-detailed-reason-for-refinance" : "Sample details",
+            "lender-pepper-is-planning-to-retire" : 0,
+            "lender-pepper-how-repay-loan": [
+                "Sample"
+            ],
+            "lender-pepper-response": "Pension",
+            "lender-pepper-details": "Sample detail",
+            "lender-pepper-relationship": "Spouse",
+            "other-first-name": "Johnny",
+            "other-middle-name": "Wayne",
+            "other-last-name": "Smith"
         },
         "relationships": {
             "application": {

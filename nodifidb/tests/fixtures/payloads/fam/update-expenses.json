@@ -15,7 +15,22 @@
         "living-family-maintenance": null,
         "living-insurance": null,
         "living-education": null,
-        "living-other-living-expenses": null
+        "living-other-living-expenses": null,
+        "lender-now-finance-accommodations-payed-by-partner": null,
+        "lender-now-finance-living-expenses-payed-by-partner": null,
+        "lender-pepper-living-basic": null,
+        "lender-pepper-living-clothing": null,
+        "lender-pepper-living-household": null,
+        "lender-pepper-living-travel": null,
+        "lender-pepper-living-additional-vehicle": null,
+        "lender-pepper-living-utilities": null,
+        "lender-pepper-living-owner-occupied": null,
+        "lender-pepper-living-investment": null,
+        "lender-pepper-living-home-insurance": null,
+        "lender-pepper-living-vehicle-insurance": null,
+        "lender-pepper-living-life-insurance": null,
+        "lender-pepper-living-medical": null,
+        "lender-pepper-living-description": "Other description"
     }
     @else
     "attributes": @json($attributes)

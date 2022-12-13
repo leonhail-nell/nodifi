@@ -34,12 +34,12 @@ class ConnectorTypesTest extends TenantedTestCase
                     ],
                 ],
             ])
-            ->assertJsonCount(4, 'data')
+            ->assertJsonCount(5, 'data')
             ->assertJsonPath('data.1', [
-                'id' => '2',
-                'name' => 'Plenti Submission - Asset',
-                'description' => 'Submit a Plenti asset finance application',
-                'slug' => 'connector-submission-asset-plenti',
+                'id' => '5',
+                'name' => 'Pepper Submission - Asset',
+                'description' => 'Submit a Pepper asset finance application',
+                'slug' => 'connector-submission-asset-pepper',
             ]);
     }
 

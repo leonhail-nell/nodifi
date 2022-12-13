@@ -1,5 +1,7 @@
 <?php
 
+use App\Nodifi\Enum\Values\Lenders\Pepper\RiskTier;
+
 /**
  * ! NOTE: If a column/field name is updated,
  * ! CHANGE THE FIELD's VALUE HERE. or
@@ -1676,6 +1678,42 @@ return [
         'validator' => 'Laravel',
         'data' => [
             'rule' => 'exists:lender_quote_algorithms,slug',
+        ],
+    ],
+    [
+        'id' => '137',
+        'resource' => $resource,
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '2-59', // lender_pepper_risk_tier
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'nullable',
+        ],
+    ],
+    [
+        'id' => '138',
+        'resource' => $resource,
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '2-59', // lender_pepper_risk_tier
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'string',
+        ],
+    ],
+    [
+        'id' => '139',
+        'resource' => $resource,
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '2-59', // lender_pepper_risk_tier
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'in:'.implode(',', RiskTier::toValues()),
         ],
     ],
 ];

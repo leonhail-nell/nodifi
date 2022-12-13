@@ -2,6 +2,7 @@
 
 namespace App\Models\Application;
 
+use App\Nodifi\Enum\Kinds\Expense as ExpenseEnum;
 use Illuminate\Database\Eloquent\Model;
 
 class Expense extends Model
@@ -35,6 +36,19 @@ class Expense extends Model
         'living_other_living_expenses',
         'lender_now_finance_accommodations_payed_by_partner',
         'lender_now_finance_living_expenses_payed_by_partner',
+        'lender_pepper_living_basic',
+        'lender_pepper_living_clothing',
+        'lender_pepper_living_household',
+        'lender_pepper_living_travel',
+        'lender_pepper_living_additional_vehicle',
+        'lender_pepper_living_utilities',
+        'lender_pepper_living_owner_occupied',
+        'lender_pepper_living_investment',
+        'lender_pepper_living_home_insurance',
+        'lender_pepper_living_vehicle_insurance',
+        'lender_pepper_living_life_insurance',
+        'lender_pepper_living_medical',
+        'lender_pepper_living_description',
     ];
 
     /**
@@ -70,6 +84,19 @@ class Expense extends Model
         'living_other_living_expenses' => 'double',
         'lender_now_finance_accommodations_payed_by_partner' => 'double',
         'lender_now_finance_living_expenses_payed_by_partner' => 'double',
+        'lender_pepper_living_basic' => 'double',
+        'lender_pepper_living_clothing' => 'double',
+        'lender_pepper_living_household' => 'double',
+        'lender_pepper_living_travel' => 'double',
+        'lender_pepper_living_additional_vehicle' => 'double',
+        'lender_pepper_living_utilities' => 'double',
+        'lender_pepper_living_owner_occupied' => 'double',
+        'lender_pepper_living_investment' => 'double',
+        'lender_pepper_living_home_insurance' => 'double',
+        'lender_pepper_living_vehicle_insurance' => 'double',
+        'lender_pepper_living_life_insurance' => 'double',
+        'lender_pepper_living_medical' => 'double',
+        'lender_pepper_living_description' => 'string',
         'created_at' => 'datetime',
         'updated_at' => 'datetime',
     ];
@@ -184,5 +211,10 @@ class Expense extends Model
     public function doesntHavePerson($person): bool
     {
         return ! $this->hasPerson($person);
+    }
+
+    public function isLivingExpenses(): bool
+    {
+        return optional(ExpenseEnum::tryFrom($this->kind_id))->isLivingExpenses() ?: false;
     }
 }

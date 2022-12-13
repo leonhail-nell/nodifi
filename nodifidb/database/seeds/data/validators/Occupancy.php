@@ -244,4 +244,40 @@ return [
             'rule' => 'in:'.implode(',', config('values.occupancy_situations')),
         ],
     ],
+    [
+        'id' => '20',
+        'resource' => "$resource",
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '7-7', // lender_pepper_is_mailing_residential
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'nullable',
+        ],
+    ],
+    [
+        'id' => '21',
+        'resource' => "$resource",
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '7-7', // lender_pepper_is_mailing_residential
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'integer',
+        ],
+    ],
+    [
+        'id' => '22',
+        'resource' => "$resource",
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '7-7', // lender_pepper_is_mailing_residential
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'in:1,0',
+        ],
+    ],
 ];

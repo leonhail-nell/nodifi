@@ -35,7 +35,8 @@
             "hours": 7,
             "vendor-known": "Yes",
             "vendor-name": "Some Vendor",
-            "vendor-phone": "0811112222"
+            "vendor-phone": "0811112222",
+            "compliance-date": "2021-02-01"
         },
         "relationships": {
             "application": {

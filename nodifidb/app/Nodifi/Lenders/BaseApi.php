@@ -49,6 +49,7 @@ abstract class BaseApi
         'submit-application',
         'customerApplicationSubmission',
         'getCustomerAccessSeekerEligibility',
+        'applications/consumer',
     ];
 
     protected array $payload;

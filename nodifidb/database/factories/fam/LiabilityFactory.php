@@ -34,6 +34,8 @@ $factory->state(Liability::class, 'mortgage-investment', fn () => [
     'to_be_paid_out' => 'No',
     'credit_limit' => 12345,
     'amount_financed' => 54321,
+    'liability_description' => 'This is a test description.',
+    'financial_institution' => 'Resimac',
 ]);
 
 $factory->state(Liability::class, 'credit-card', fn () => [
@@ -42,6 +44,8 @@ $factory->state(Liability::class, 'credit-card', fn () => [
     'to_be_paid_out' => 'No',
     'credit_limit' => 12345,
     'amount_financed' => 54321,
+    'liability_description' => 'This is a test description.',
+    'financial_institution' => 'Resimac',
 ]);
 
 $factory

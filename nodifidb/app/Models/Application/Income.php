@@ -2,6 +2,8 @@
 
 namespace App\Models\Application;
 
+use App\Nodifi\Enum\Kinds\Income as KindsIncome;
+use App\Nodifi\Enum\Values\IncomeSituation;
 use Illuminate\Database\Eloquent\Model;
 
 class Income extends Model
@@ -61,6 +63,8 @@ class Income extends Model
         'lender_plenti_occupation',
         'lender_now_finance_partner_employed',
         'lender_society_one_occupation',
+        'lender_pepper_industry',
+        'lender_pepper_occupation',
     ];
 
     /**
@@ -121,6 +125,8 @@ class Income extends Model
         'lender_plenti_industry' => 'string',
         'lender_plenti_occupation' => 'string',
         'lender_now_finance_partner_employed' => 'string',
+        'lender_pepper_industry' => 'string',
+        'lender_pepper_occupation' => 'string',
         'lender_society_one_occupation' => 'string',
         'created_at' => 'datetime',
         'updated_at' => 'datetime',
@@ -142,7 +148,6 @@ class Income extends Model
             'assets' => null,
             'kind' => null,
             'validations' => null,
-
         ];
     }
 
@@ -210,5 +215,37 @@ class Income extends Model
     public static function foreignKeyName()
     {
         return Income::FOREIGN_KEY_NAME;
+    }
+
+    public function entityName(): ?string
+    {
+        if (is_null($type = KindsIncome::tryFrom($this->kind->name ?? null))) {
+            return $this->employer_name;
+        }
+
+        if ($type->isSelfEmployed()) {
+            return $this->business_name;
+        }
+
+        return $this->employer_name;
+    }
+
+    public function scopeCurrent($query): void
+    {
+        $query->where('income_situation', IncomeSituation::current()->value);
+    }
+
+    public function isCurrent(): bool
+    {
+        return optional(IncomeSituation::tryFrom($this->income_situation))->isCurrent() ?: false;
+    }
+
+    public function getPeriodInMonthsAttribute(): int
+    {
+        if (! empty($this->estimated_term_in_months)) {
+            return $this->estimated_term_in_months;
+        }
+
+        return optional($this->start_date)->diffInMonths($this->end_date) ?: 0;
     }
 }

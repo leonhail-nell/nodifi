@@ -10,6 +10,8 @@ class ConnectorType extends Model
 {
     public const NOW_FINANCE_PERSONAL = 'connector-submission-personal-now-finance';
 
+    public const PEPPER_ASSET = 'connector-submission-asset-pepper';
+
     public const PLENTI_ASSET = 'connector-submission-asset-plenti';
 
     public const PLENTI_PERSONAL = 'connector-submission-personal-plenti';

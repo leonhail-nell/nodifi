@@ -57,7 +57,8 @@
             "other-lender-name": "Sample PGATest",
             "actual-partner-split": 39000,
             "actual-total-amount-financed": 39000,
-            "actual-lender-quote-algorithm-slug": "api-asset-plenti"
+            "actual-lender-quote-algorithm-slug": "api-asset-plenti",
+            "lender-pepper-risk-tier": "A"
         },
         "relationships": {
             "application": {

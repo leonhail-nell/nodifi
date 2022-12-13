@@ -19,7 +19,20 @@
             "living-education": 94.63,
             "living-other-living-expenses": 3686396.28,
             "lender-now-finance-accommodations-payed-by-partner": 25.5,
-            "lender-now-finance-living-expenses-payed-by-partner": 25.5
+            "lender-now-finance-living-expenses-payed-by-partner": 25.5,
+            "lender-pepper-living-basic": 28.50,
+            "lender-pepper-living-clothing": 90.0,
+            "lender-pepper-living-household": 28.50,
+            "lender-pepper-living-travel": 100,
+            "lender-pepper-living-additional-vehicle": 29.50,
+            "lender-pepper-living-utilities": 28.50,
+            "lender-pepper-living-owner-occupied": 28.50,
+            "lender-pepper-living-investment": 0,
+            "lender-pepper-living-home-insurance": 0,
+            "lender-pepper-living-vehicle-insurance": 0,
+            "lender-pepper-living-life-insurance": 90,
+            "lender-pepper-living-medical": 0,
+            "lender-pepper-living-description": "Other description"
         },
         "relationships": {
             "application": {
