@@ -720,6 +720,11 @@ class BaseData
             'config' => 'common/lender-submission-pepper-1.json',
         ],
         [
+            'slug' => 'lender-submission-pepper-2',
+            'description' => 'Lender submission flows for pepper lender. More added steps',
+            'config' => 'common/lender-submission-pepper-2.json',
+        ],
+        [
             'slug' => 'lender-submission-morris-1',
             'description' => 'Lender submission flows for morris lender',
             'config' => 'common/lender-submission-morris-1.json',
