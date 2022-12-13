@@ -72,6 +72,7 @@ class QuoteSetting extends Model
         'payment_terms',
         'customer_discount_rate',
         'template',
+        'asset_broker',
     ];
 
     /**
@@ -134,6 +135,7 @@ class QuoteSetting extends Model
         'payment_terms' => 'string',
         'customer_discount_rate' => 'string',
         'template' => 'integer',
+        'asset_broker' => 'string',
         'created_at' => 'datetime',
         'updated_at' => 'datetime',
     ];

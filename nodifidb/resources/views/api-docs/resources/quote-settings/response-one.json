@@ -57,6 +57,7 @@
             "payment-terms": "In Arrears",
             "customer-discount-rate": "29",
             "template": "0",
+            "asset-broker": "No",
             "created-at": "2021-04-21 13:47:57",
             "updated-at": "2021-04-21 13:47:57"
         },
