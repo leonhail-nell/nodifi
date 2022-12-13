@@ -124,7 +124,7 @@ abstract class BaseApi
         Log::error('Failed to submit application to lender', [
             'trace-id' => $this->traceId,
             'application' => $this->application->guid,
-            'lender-slug' => $this->lenderSlug,
+            'lender' => $this->lenderSlug,
             'reason' => $reason,
             'stacktrace' => optional($exception)->getTrace(),
         ]);
