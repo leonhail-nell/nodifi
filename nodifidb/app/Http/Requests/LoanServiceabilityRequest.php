@@ -30,28 +30,28 @@ class LoanServiceabilityRequest extends FormRequest
                 'sometimes',
                 'nullable',
                 'numeric',
-                'gt:0',
+                'gte:0',
             ],
 
             'credit_card_limit' => [
                 'sometimes',
                 'nullable',
                 'numeric',
-                'gt:0',
+                'gte:0',
             ],
 
             'owner_occupied_mortgage_balance' => [
                 'sometimes',
                 'nullable',
                 'numeric',
-                'gt:0',
+                'gte:0',
             ],
 
             'other_liability_expenses' => [
                 'sometimes',
                 'nullable',
                 'numeric',
-                'gt:0',
+                'gte:0',
             ],
 
             'general_living_declared' => [
