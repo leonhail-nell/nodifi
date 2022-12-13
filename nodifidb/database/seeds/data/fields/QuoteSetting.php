@@ -57,4 +57,5 @@ return [
     ['id' => '51', 'active' => 1, 'name' => 'customer_discount_rate'],
     ['id' => '52', 'active' => 1, 'name' => 'guid'],
     ['id' => '53', 'active' => 1, 'name' => 'template'],
+    ['id' => '54', 'active' => 1, 'name' => 'asset_broker'],
 ];

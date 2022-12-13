@@ -64,15 +64,15 @@ class ServiceTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_requires_numeric_values_greater_than_zero_for_optional_fields()
+    public function it_requires_values_greater_than_zero_for_numeric_fields()
     {
         $this
             ->postJson(route('run-serviceability-calculator'), $this->serviceabilityInput([
-                'accommodation_expense' => 0,
-                'credit_card_limit' => 0,
-                'owner_occupied_mortgage_balance' => 0,
-                'other_liability_expenses' => 0,
-                'general_living_declared' => 0,
+                'accommodation_expense' => -1,
+                'credit_card_limit' => -1,
+                'owner_occupied_mortgage_balance' => -1,
+                'other_liability_expenses' => -1,
+                'general_living_declared' => -1,
                 'net_monthly_total_income_non_borrowing_spouse' => -1,
             ]), $this->authenticateAsActor())
             ->assertStatus(Response::HTTP_BAD_REQUEST)
@@ -84,6 +84,21 @@ class ServiceTest extends TenantedTestCase
                 'general_living_declared',
                 'net_monthly_total_income_non_borrowing_spouse',
             ]);
+    }
+
+    /** @test */
+    public function it_allows_zero_values_for_certain_numeric_fields()
+    {
+        $this
+            ->postJson(route('run-serviceability-calculator'), $this->serviceabilityInput([
+                'accommodation_expense' => 0,
+                'credit_card_limit' => 0,
+                'owner_occupied_mortgage_balance' => 0,
+                'other_liability_expenses' => 0,
+                'net_monthly_total_income_secondary_applicant' => 0,
+                'net_monthly_total_income_non_borrowing_spouse' => 0,
+            ]), $this->authenticateAsActor())
+            ->assertStatus(Response::HTTP_OK);
     }
 
     /**

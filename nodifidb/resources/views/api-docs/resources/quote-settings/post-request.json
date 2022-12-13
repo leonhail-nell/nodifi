@@ -52,7 +52,8 @@
             "description": "Some Description",
             "credit-score-range": "4",
             "payment-terms": "In Arrears",
-            "customer-discount-rate": "29"
+            "customer-discount-rate": "29",
+            "asset-broker": "No"
         }
     }
 }
