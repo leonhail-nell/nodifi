@@ -284,7 +284,7 @@ abstract class BaseApi
         }
 
         $data = [
-            'application' => $this->application->guid,
+            'application' => $this->application,
             'api-endpoint' => $endpoint,
             'error-message' => $message,
             'trace' => $this->traceId,
