@@ -188,7 +188,7 @@ abstract class BaseApi
             $response = $response->getBody()->getContents();
 
             Log::info('Submit to lender with trace id:'.$this->traceId, [
-                'application' => $this->application->id,
+                'application' => $this->application->guid,
                 'lender' => $this->lenderSlug,
             ]);
 
