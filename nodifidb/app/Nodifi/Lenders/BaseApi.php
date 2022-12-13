@@ -122,7 +122,7 @@ abstract class BaseApi
         $this->sendNotification($this->endpoint, $reason);
 
         Log::error('Failed to submit application to lender', [
-            'trace-id' => $this->traceId,
+            'trace' => $this->traceId,
             'application' => $this->application->guid,
             'lender' => $this->lenderSlug,
             'reason' => $reason,
@@ -186,15 +186,11 @@ abstract class BaseApi
             $response = $client->request('POST', $url, $request);
             $response = $response->getBody()->getContents();
 
-            Log::info('Submit to lender with trace id:'.$this->traceId, [
+            Log::info('Submit to lender', [
+                'trace' => $this->traceId,
                 'application' => $this->application->guid,
                 'lender' => $this->lenderSlug,
             ]);
-
-            Storage::put(
-                "traces/{$this->traceId}",
-                Crypt::encryptString(json_encode(['request' => $request['body'], 'response' => $response]))
-            );
         } catch (Exception $exception) {
             $this->lenderSubmission->update([
                 'external_data' => [
@@ -209,8 +205,8 @@ abstract class BaseApi
             $this->sendNotification($endpoint, $exception->getMessage(), $request);
 
             Log::error('Unable to submit to lender with trace id:'.$this->traceId, [
-                'application' => $this->application->id,
-                'lender-slug' => $this->lenderSlug,
+                'application' => $this->application->guid,
+                'lender' => $this->lenderSlug,
                 'message' => $exception->getMessage(),
             ]);
 
@@ -232,8 +228,8 @@ abstract class BaseApi
             $response = $client->request('GET', $url, $request);
             $response = $response->getBody()->getContents();
         } catch (Exception $exception) {
-            Log::error('Application ID: '.$this->application->id.' | Unable to run GET method: '.$exception->getMessage(),
-            ['lender-slug' => $this->lenderSlug]);
+            Log::error('Application ID: '.$this->application->guid.' | Unable to run GET method: '.$exception->getMessage(),
+            ['lender' => $this->lenderSlug]);
 
             return [
                 'code' => 500,
@@ -275,7 +271,7 @@ abstract class BaseApi
             Log::error('Unable to save external reference and external data', [
                 'trace' => $this->traceId,
                 'lender' => $this->lenderSlug,
-                'application' => $this->application->id,
+                'application' => $this->application->guid,
               ]);
         }
     }
@@ -287,7 +283,7 @@ abstract class BaseApi
         }
 
         $data = [
-            'application' => $this->application->guid,
+            'application' => $this->application,
             'api-endpoint' => $endpoint,
             'error-message' => $message,
             'trace' => $this->traceId,

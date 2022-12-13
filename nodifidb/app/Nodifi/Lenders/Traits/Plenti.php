@@ -489,7 +489,7 @@ trait Plenti
             'amount' => $loan->lender_loan_amount ?: 0,
             'purpose' => data_get($enums, "purpose.{$personalLoanReason}"),
             'purposeReason' => data_get($enums, "purpose.{$personalLoanReason}") == 'Other' ? $personalLoanReason : null,
-            'term' => $this->mapTermInMonths(data_get($loan, 'actual_term_months') ?: ''),
+            'term' => $this->mapTermInMonths(data_get($loan, "{$this->prefix}_term_months")),
             'financeType' => data_get($enums, "finance_type.{$saleType}"),
         ];
 
