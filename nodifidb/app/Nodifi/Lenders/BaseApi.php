@@ -290,7 +290,7 @@ abstract class BaseApi
             'application' => $this->application->guid,
             'api-endpoint' => $endpoint,
             'error-message' => $message,
-            'trace-id' => $this->traceId,
+            'trace' => $this->traceId,
         ];
 
         LenderHelpers::sendErrorEmailNotif($data, $this->lenderSlug);
