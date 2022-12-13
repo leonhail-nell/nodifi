@@ -274,7 +274,7 @@ abstract class BaseApi
             $this->updateApplication();
         } else {
             Log::error('Unable to save external reference and external data', [
-                'trace-id' => $this->traceId,
+                'trace' => $this->traceId,
                 'lender' => $this->lenderSlug,
                 'application' => $this->application->id,
               ]);
