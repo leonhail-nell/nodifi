@@ -192,7 +192,7 @@ abstract class BaseApi
             ]);
 
             Storage::put(
-                'traces/'.$this->traceId,
+                "traces/{$this->traceId}",
                 Crypt::encryptString(json_encode(['request' => $request['body'], 'response' => $response]))
             );
         } catch (Exception $exception) {
