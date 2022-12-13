@@ -1,0 +1,26 @@
+-
+    type: Salary
+    amount: !!float 119442
+    frequency: Monthly
+    owner: Primary
+-
+    type: Superannuation
+    amount: 266.5
+    frequency: Monthly
+    owner: Primary
+-
+    type: Salary
+    amount: !!float 12345
+    frequency: Monthly
+    owner: Co-borrower
+-
+    type: Pension
+    amount: !!float 54321
+    frequency: Monthly
+    owner: Co-borrower
+-
+    type: Other
+    amount: 266.5
+    frequency: Monthly
+    owner: Co-borrower
+    description: 'This is test addition notes Another test additional comments'

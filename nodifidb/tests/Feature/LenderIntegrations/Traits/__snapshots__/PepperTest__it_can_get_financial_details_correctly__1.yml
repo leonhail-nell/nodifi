@@ -1,0 +1,4 @@
+loanTermInMonths: '36'
+paymentFrequency: Monthly
+interestRate: !!float 13
+originationFee: !!float 990

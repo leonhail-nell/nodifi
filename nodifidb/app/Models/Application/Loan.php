@@ -75,6 +75,7 @@ class Loan extends Model
         'actual_partner_split',
         'actual_total_amount_financed',
         'actual_lender_quote_algorithm_slug',
+        'lender_pepper_risk_tier',
     ];
 
     /**
@@ -150,6 +151,7 @@ class Loan extends Model
         'actual_partner_split' => 'double',
         'actual_total_amount_financed' => 'double',
         'actual_lender_quote_algorithm_slug' => 'string',
+        'lender_pepper_risk_tier' => 'string',
         'created_at' => 'datetime',
         'updated_at' => 'datetime',
     ];

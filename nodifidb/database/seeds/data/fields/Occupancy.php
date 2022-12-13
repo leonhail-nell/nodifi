@@ -32,4 +32,9 @@ return [
         'active' => 1,
         'name' => 'residential_category',
     ],
+    [
+        'id' => '7',
+        'active' => 1,
+        'name' => 'lender_pepper_is_mailing_residential',
+    ],
 ];

@@ -498,6 +498,208 @@
           ],
           "example": "Australian Citizen"
         },
+        "lender-pepper-residency": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "enum": [
+            "Citizen",
+            "PR",
+            "Other",
+            null
+          ],
+          "example": "Citizen"
+        },
+        "lender-pepper-purpose": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "enum": [
+            "Purchase the asset",
+            "Purchase the asset plus finance insurances",
+            "Refinance loan on the asset",
+            "Refinance loan on the asset plus finance insurances",
+            null
+          ],
+          "example": "Purchase the asset"
+        },
+        "lender-pepper-term-suit": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "enum": [
+            "Want the maximum amount of time with the minimum repayment",
+            "Want to be able to pay off the loan over the selected term as it suits my budget",
+            "I want to pay off the loan as quickly as possible (and acknowledge that fees and charges apply for early payout of the loan)",
+            "I will be looking to sell the car/ trade in at the end of the loan term",
+            "Other",
+            null
+          ],
+          "example": "Want the maximum amount of time with the minimum repayment"
+        },
+        "lender-pepper-term-suit-details": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "example": "Details here for term suit"
+        },
+        "lender-pepper-loan-looking-for": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "example": null
+        },
+        "lender-pepper-foreseeable-change": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "example": 3
+        },
+        "lender-pepper-change-expected": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "enum": [
+            "End of employment contract/ loss of employment",
+            "Leaving employment",
+            "Increased debt repayment for a new/ existing loan",
+            "Large expenditure",
+            "Medical treatment/ illness",
+            "Extended unpaid leave (e.g. study or parental leave)",
+            "Change to family situation",
+            "Retirement",
+            "Buying a house",
+            "Other (please give details along with management strategy)",
+            null
+          ],
+          "example": "Leaving employment"
+        },
+        "lender-pepper-loan-repayment-after-change": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "example": "After change loan repayment sample"
+        },
+        "lender-pepper-increase-loan-amount": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "example": 1
+        },
+        "lender-pepper-is-balloon-payment": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "example": 1
+        },
+        "lender-pepper-balloon-payment": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "enum": [
+            "Payout",
+            "Refinance the loan",
+            "Sell the asset",
+            "Trade in for a new vehicle",
+            null
+          ],
+          "example": "Payout"
+        },
+        "lender-pepper-reduced-payment": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "enum": [
+            "Reduced Repayments",
+            "Lower Interest Rate",
+            "Dissatisfied with other lender",
+            "End of current loan term and wanting to extend loan term",
+            "Other",
+            null
+          ],
+          "example": "Lower Interest Rate"
+        },
+        "lender-pepper-detailed-reason-for-refinance": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "example": "Sample detailed reason for refinance"
+        },
+        "lender-pepper-is-planning-to-retire": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "example": 1
+        },
+        "lender-pepper-response": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "enum": [
+            "Pension",
+            "Superannuation",
+            "Income from other investments",
+            "Co-applicant’s income",
+            "Other",
+            null
+          ],
+          "example": "Pension"
+        },
+        "lender-pepper-details": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "example": "Sample details"
+        },
+        "lender-pepper-relationship": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "enum": [
+            "De Facto",
+            "Spouse",
+            null
+          ],
+          "example": "Spouse"
+        },
+        "other-first-name": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "example": "Wednesday"
+        },
+        "other-middle-name": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "example": null
+        },
+        "other-last-name": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "example": "Addams"
+        },
         "created-at": {
           "type": "string",
           "example": "2022-11-21 23:56:34",

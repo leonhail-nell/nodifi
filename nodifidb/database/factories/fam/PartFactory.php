@@ -29,6 +29,10 @@ $factory->state(Part::class, 'individual-priority-2', fn () => [
     'priority' => 2,
 ]);
 
+$factory->state(Part::class, 'non-borrowing-spouse', fn () => [
+    'kind_id' => PartEnum::nonBorrowingSpouse()->value,
+]);
+
 $factory->state(Part::class, 'director', fn () => [
     'kind_id' => PartEnum::director()->value,
     'priority' => 0,

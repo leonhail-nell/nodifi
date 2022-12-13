@@ -6,7 +6,8 @@
         "end-date": "{{ $endDate }}",
         @endisset
         "residential-situation": "Renter - Agent",
-        "occupancy-situation": "{{ $occupancySituation ?? 'Current' }}"
+        "occupancy-situation": "{{ $occupancySituation ?? 'Current' }}",
+        "lender-pepper-is-mailing-residential": 1
     },
     "relationships": {
         "application": {

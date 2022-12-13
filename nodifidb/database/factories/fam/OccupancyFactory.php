@@ -14,6 +14,7 @@ $factory->define(Occupancy::class, function (Faker $faker) {
         'residential_situation' => 'Mortgage - Owner Occupied',
         'occupancy_situation' => $faker->randomElement(['Current', 'Previous']),
         'estimated_term_in_months' => mt_rand(1, 12),
+        'lender_pepper_is_mailing_residential' => 1,
     ];
 });
 

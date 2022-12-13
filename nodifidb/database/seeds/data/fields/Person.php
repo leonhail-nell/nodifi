@@ -187,4 +187,104 @@ return [
         'active' => 1,
         'name' => 'medicare_colour_of_card',
     ],
+    [
+        'id' => '38',
+        'active' => 1,
+        'name' => 'lender_pepper_residency',
+    ],
+    [
+        'id' => '39',
+        'active' => 1,
+        'name' => 'lender_pepper_purpose',
+    ],
+    [
+        'id' => '40',
+        'active' => 1,
+        'name' => 'lender_pepper_term_suit',
+    ],
+    [
+        'id' => '41',
+        'active' => 1,
+        'name' => 'lender_pepper_term_suit_details',
+    ],
+    [
+        'id' => '42',
+        'active' => 1,
+        'name' => 'lender_pepper_loan_looking_for',
+    ],
+    [
+        'id' => '43',
+        'active' => 1,
+        'name' => 'lender_pepper_foreseeable_change',
+    ],
+    [
+        'id' => '44',
+        'active' => 1,
+        'name' => 'lender_pepper_change_expected',
+    ],
+    [
+        'id' => '45',
+        'active' => 1,
+        'name' => 'lender_pepper_loan_repayment_after_change',
+    ],
+    [
+        'id' => '46',
+        'active' => 1,
+        'name' => 'lender_pepper_increase_loan_amount',
+    ],
+    [
+        'id' => '47',
+        'active' => 1,
+        'name' => 'lender_pepper_is_balloon_payment',
+    ],
+    [
+        'id' => '48',
+        'active' => 1,
+        'name' => 'lender_pepper_balloon_payment',
+    ],
+    [
+        'id' => '49',
+        'active' => 1,
+        'name' => 'lender_pepper_reduced_payment',
+    ],
+    [
+        'id' => '50',
+        'active' => 1,
+        'name' => 'lender_pepper_detailed_reason_for_refinance',
+    ],
+    [
+        'id' => '51',
+        'active' => 1,
+        'name' => 'lender_pepper_is_planning_to_retire',
+    ],
+    [
+        'id' => '52',
+        'active' => 1,
+        'name' => 'lender_pepper_response',
+    ],
+    [
+        'id' => '53',
+        'active' => 1,
+        'name' => 'lender_pepper_details',
+    ],
+    [
+        'id' => '54',
+        'active' => 1,
+        'name' => 'lender_pepper_relationship',
+    ],
+    [
+        'id' => '55',
+        'active' => 1,
+        'name' => 'other_first_name',
+    ],
+    [
+        'id' => '56',
+        'active' => 1,
+        'name' => 'other_middle_name',
+    ],
+    [
+        'id' => '57',
+        'active' => 1,
+        'name' => 'other_last_name',
+    ],
 ];

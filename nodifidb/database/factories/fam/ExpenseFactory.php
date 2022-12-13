@@ -33,6 +33,7 @@ $factory->state(Expense::class, 'living-expenses', fn () => [
     'living_insurance' => 100,
     'living_education' => 100,
     'living_other_living_expenses' => 100,
+    'lender_pepper_living_description' => 'Test description',
 ]);
 
 $factory->state(Expense::class, 'mortgage-investment', fn () => [

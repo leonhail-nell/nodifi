@@ -217,4 +217,14 @@ return [
         'active' => 1,
         'name' => 'lender_society_one_occupation',
     ],
+    [
+        'id' => '44',
+        'active' => 1,
+        'name' => 'lender_pepper_industry',
+    ],
+    [
+        'id' => '45',
+        'active' => 1,
+        'name' => 'lender_pepper_occupation',
+    ],
 ];

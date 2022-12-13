@@ -452,6 +452,15 @@
                         "nod-asset-selfco-leasing",
                         null
                     ]
+                },
+                "lender-pepper-risk-tier": {
+                    "type": ["string", "null"],
+                    "enum": [
+                        "A",
+                        "B",
+                        "C",
+                        null
+                    ]
                 }
             },
             "required": []

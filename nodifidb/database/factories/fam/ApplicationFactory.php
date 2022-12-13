@@ -379,6 +379,16 @@ $factory
     });
 
 $factory
+    ->state(Application::class, 'with-loan-selected-lender-pepper-consumer', fn () => [])
+    ->afterCreatingState(Application::class, 'with-loan-selected-lender-pepper-consumer', function (Application $application) {
+        $application->loan()->save(
+            FactoryHelpers::factory('loans')->make([
+                'selected_lender_quote_algorithm_slug' => 'nod-asset-pepper-consumer',
+            ])
+        );
+    });
+
+$factory
     ->state(Application::class, 'with-flowStatuses', fn () => [])
     ->afterCreatingState(Application::class, 'with-flowStatuses', function (Application $application) {
         $application->flowStatuses()->save(
@@ -674,7 +684,7 @@ $factory
         $expense4->save();
 
         $application->purchases()->save(
-            FactoryHelpers::factory('purchases')->make()
+            FactoryHelpers::factory('purchases')->state('consumer-individual')->make()
         );
 
         $application->box()->save(
@@ -905,6 +915,176 @@ $factory
         $expense2->people()->attach($person);
         $expense2->liabilities()->attach($liability);
         $expense2->save();
+
+        $application->purchases()->save(
+            FactoryHelpers::factory('purchases')->state('consumer-individual')->make()
+        );
+
+        $application->box()->save(
+            FactoryHelpers::factory('boxes')->make()
+        );
+
+        Service::$routeName = 'calculate';
+
+        (new CalculateService([
+            'data' => [
+                'application-id' => $application->id,
+            ],
+        ], false))->run();
+    });
+
+$factory
+    ->state(Application::class, 'consumer-non-borrowing-spouse', fn () => [])
+    ->afterCreatingState(Application::class, 'consumer-non-borrowing-spouse', function (Application $application, Faker $faker) {
+        /** @var \App\Models\Application\Loan $loan */
+        $loan = $application->loan()->save(
+            FactoryHelpers::factory('loans')->state('consumer-joint')->make()
+        );
+
+        /** @var \App\Models\Application\Person $primaryPerson */
+        $primaryPerson = $application->people()->save(
+            FactoryHelpers::factory('people')->state('primary-person')->make()
+        );
+
+        /** @var \App\Models\Application\Part $partPriorityOne */
+        $partPriorityOne = $application->parts()->save(
+            FactoryHelpers::factory('parts')->state('individual-priority-1')->make()
+        );
+
+        $partPriorityOne->parent()->associate($loan);
+        $partPriorityOne->child()->associate($primaryPerson);
+        $partPriorityOne->save();
+
+        /** @var \App\Models\Application\Person $secondaryPerson */
+        $secondaryPerson = $application->people()->save(
+            FactoryHelpers::factory('people')->state('secondary-person')->make()
+        );
+
+        /** @var \App\Models\Application\Part $partPriorityTwo */
+        $partPriorityTwo = $application->parts()->save(
+            FactoryHelpers::factory('parts')->state('non-borrowing-spouse')->make()
+        );
+
+        $partPriorityTwo->parent()->associate($loan);
+        $partPriorityTwo->child()->associate($secondaryPerson);
+        $partPriorityTwo->save();
+
+        /** @var \App\Models\Application\Income $income1 */
+        $income1 = $application->incomes()->save(
+            FactoryHelpers::factory('incomes')->state('current-payg-employment')->make()
+        );
+
+        $income1->people()->attach($primaryPerson);
+        $income1->save();
+
+        /** @var \App\Models\Application\Income $income2 */
+        $income2 = $application->incomes()->save(
+            FactoryHelpers::factory('incomes')->state('secondary-superannuation')->make()
+        );
+
+        $income2->people()->attach($primaryPerson);
+        $income2->save();
+
+        /** @var \App\Models\Application\Income $income3 */
+        $income3 = $application->incomes()->save(
+            FactoryHelpers::factory('incomes')->state('current-self-employed')->make()
+        );
+
+        $income3->people()->attach($secondaryPerson);
+        $income3->save();
+
+        /** @var \App\Models\Application\Income $income4 */
+        $income4 = $application->incomes()->save(
+            FactoryHelpers::factory('incomes')->state('secondary-age-pension')->make()
+        );
+
+        $income4->people()->attach($secondaryPerson);
+        $income4->save();
+
+        /** @var \App\Models\Application\Income $income5 */
+        $income5 = $application->incomes()->save(
+            FactoryHelpers::factory('incomes')->state('secondary-workers-compensations')->make()
+        );
+
+        $income5->people()->attach($secondaryPerson);
+        $income5->save();
+
+        /** @var \App\Models\Application\Asset $asset1 */
+        $asset1 = $application->assets()->save(
+            FactoryHelpers::factory('assets')->state('investment-property')->make()
+        );
+
+        $asset1->people()->attach($primaryPerson);
+        $asset1->save();
+
+        /** @var \App\Models\Application\Asset $asset2 */
+        $asset2 = $application->assets()->save(
+            FactoryHelpers::factory('assets')->state('personal-account')->make()
+        );
+
+        $asset2->people()->attach($primaryPerson);
+        $asset2->save();
+
+        /** @var \App\Models\Application\Asset $asset3 */
+        $asset3 = $application->assets()->save(
+            FactoryHelpers::factory('assets')->state('owner-occupied')->make()
+        );
+
+        $asset3->people()->attach($primaryPerson);
+        $asset3->save();
+
+        /** @var \App\Models\Application\Liability $liability1 */
+        $liability1 = $application->liabilities()->save(
+            FactoryHelpers::factory('liabilities')->state('mortgage-investment')->make()
+        );
+
+        $liability1->people()->attach($primaryPerson);
+        $liability1->people()->attach($secondaryPerson);
+        $liability1->save();
+
+        /** @var \App\Models\Application\Liability $liability2 */
+        $liability2 = $application->liabilities()->save(
+            FactoryHelpers::factory('liabilities')->state('credit-card')->make()
+        );
+
+        $liability2->people()->attach($primaryPerson);
+        $liability2->save();
+
+        /** @var \App\Models\Application\Expense $expense1 */
+        $expense1 = $application->expenses()->save(
+            FactoryHelpers::factory('expenses')->state('mortgage-investment')->make()
+        );
+
+        $expense1->people()->attach($primaryPerson);
+        $expense1->people()->attach($secondaryPerson);
+        $expense1->liabilities()->attach($liability1);
+        $expense1->save();
+
+        /** @var \App\Models\Application\Expense $expense2 */
+        $expense2 = $application->expenses()->save(
+            FactoryHelpers::factory('expenses')->state('credit-card')->make()
+        );
+
+        $expense2->people()->attach($primaryPerson);
+        $expense2->liabilities()->attach($liability2);
+        $expense2->save();
+
+        /** @var \App\Models\Application\Expense $expense3 */
+        $expense3 = $application->expenses()->save(
+            FactoryHelpers::factory('expenses')->state('living-expenses')->make()
+        );
+
+        $expense3->people()->attach($primaryPerson);
+        $expense3->people()->attach($secondaryPerson);
+        $expense3->save();
+
+        /** @var \App\Models\Application\Expense $expense4 */
+        $expense4 = $application->expenses()->save(
+            FactoryHelpers::factory('expenses')->state('fuel-card')->make()
+        );
+
+        $expense4->people()->attach($primaryPerson);
+        $expense4->save();
 
         $application->purchases()->save(
             FactoryHelpers::factory('purchases')->state('consumer-individual')->make()

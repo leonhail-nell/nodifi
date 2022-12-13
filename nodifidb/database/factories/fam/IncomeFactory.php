@@ -65,6 +65,10 @@ $factory->state(Income::class, 'consumer-individual', fn () => [
     'lender_plenti_occupation' => 'CabinCrew',
     'employer_name' => 'Vianca`s Corporation',
     'gross_annual_income' => 54321,
+    'employment_contact_person' => 'Abbigail Casper',
+    'abn' => '98227389',
+    'lender_pepper_industry' => 'ACCOMMODATION AND FOOD SERVICES',
+    'lender_pepper_occupation' => 'Local Government Legislator',
 ]);
 
 $factory->state(Income::class, 'current-payg-employment', fn () => [
@@ -78,6 +82,8 @@ $factory->state(Income::class, 'current-payg-employment', fn () => [
     'lender_plenti_occupation' => 'CabinCrew',
     'employer_name' => 'Vianca`s Corporation For Company',
     'gross_annual_income' => 678910,
+    'lender_pepper_industry' => 'ACCOMMODATION AND FOOD SERVICES',
+    'lender_pepper_occupation' => 'Local Government Legislator',
 ]);
 
 $factory->state(Income::class, 'secondary-payg-employment', fn () => [
@@ -91,6 +97,7 @@ $factory->state(Income::class, 'current-self-employed', fn () => [
     'kind_id' => IncomeEnum::selfEmployed()->value,
     'income_situation' => IncomeSituation::current()->value,
     'net_monthly_amount' => 12345,
+    'additional_notes' => 'This is test addition notes',
 ]);
 
 $factory->state(Income::class, 'secondary-self-employed', fn () => [
@@ -114,6 +121,8 @@ $factory->state(Income::class, 'secondary-workers-compensations', fn () => [
     'income_situation' => IncomeSituation::secondary()->value,
     'net_income' => 123.00,
     'net_monthly_amount' => 266.50,
+    'additional_notes' => 'This is test addition notes',
+    'income_additional_comments' => 'Another test additional comments',
 ]);
 
 $factory->state(Income::class, 'secondary-superannuation', fn () => [
@@ -122,6 +131,8 @@ $factory->state(Income::class, 'secondary-superannuation', fn () => [
     'income_situation' => IncomeSituation::secondary()->value,
     'investment_income' => 123.00,
     'net_monthly_amount' => 266.50,
+    'additional_notes' => 'This is test addition notes',
+    'income_additional_comments' => 'Another test additional comments',
 ]);
 
 $factory

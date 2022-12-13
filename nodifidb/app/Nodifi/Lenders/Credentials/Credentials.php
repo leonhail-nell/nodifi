@@ -39,6 +39,7 @@ abstract class Credentials implements Arrayable, Jsonable, Stringable
         Plenti\Asset::LENDER_QUOTE_ALGORITHM => Plenti\Asset::class,
         Plenti\Personal::LENDER_QUOTE_ALGORITHM => Plenti\Personal::class,
         SocietyOne\Personal::LENDER_QUOTE_ALGORITHM => SocietyOne\Personal::class,
+        Pepper\Asset::LENDER_QUOTE_ALGORITHM => Pepper\Asset::class,
     ];
 
     abstract public static function default(): self;
@@ -102,6 +103,7 @@ abstract class Credentials implements Arrayable, Jsonable, Stringable
             ConnectorType::PLENTI_ASSET => Plenti\Asset::class,
             ConnectorType::PLENTI_PERSONAL => Plenti\Personal::class,
             ConnectorType::SOCIETY_ONE_PERSONAL => SocietyOne\Personal::class,
+            ConnectorType::PEPPER_ASSET => Pepper\Asset::class,
         ][$connectorType->slug] ?? null;
 
         throw_if(

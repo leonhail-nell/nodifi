@@ -1,0 +1,9 @@
+-
+    type: 'Investment Property'
+    value: !!float 123456
+-
+    type: Savings
+    value: !!float 54321
+-
+    type: 'Residential Property'
+    value: !!float 4321

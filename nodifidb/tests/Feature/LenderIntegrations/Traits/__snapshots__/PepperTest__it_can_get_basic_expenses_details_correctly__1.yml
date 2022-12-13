@@ -1,0 +1,44 @@
+-
+    type: Basic
+    amount: !!float 0
+    frequency: Monthly
+-
+    type: Basic
+    amount: !!float 100
+    frequency: Monthly
+-
+    type: Clothing
+    amount: !!float 0
+    frequency: Monthly
+-
+    type: Travel
+    amount: !!float 0
+    frequency: Monthly
+-
+    type: Utilities
+    amount: !!float 0
+    frequency: Monthly
+-
+    type: Utilities
+    amount: !!float 100
+    frequency: Monthly
+-
+    type: Entertainment
+    amount: !!float 100
+    frequency: Monthly
+-
+    type: Fees
+    amount: !!float 100
+    frequency: Monthly
+-
+    type: Fees
+    amount: !!float 100
+    frequency: Monthly
+-
+    type: HomeInsurance
+    amount: !!float 0
+    frequency: Monthly
+-
+    type: VehicleInsurance
+    amount: !!float 0
+    frequency: Monthly

@@ -54,6 +54,14 @@ class ConnectorTypesSeeder extends Seeder
                 'lender_submission_flow_slug' => 'lender-submission-society-one',
                 'active' => true,
             ],
+            [
+                'id' => 5,
+                'name' => 'Pepper Submission - Asset',
+                'description' => 'Submit a Pepper asset finance application',
+                'slug' => 'connector-submission-asset-pepper',
+                'lender_submission_flow_slug' => 'lender-submission-pepper',
+                'active' => true,
+            ],
         ]);
     }
 }

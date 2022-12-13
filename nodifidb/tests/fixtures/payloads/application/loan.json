@@ -25,7 +25,8 @@
         "bank-account-name": "Big Bux",
         "bank-account-number": "123456",
         "personal-loan-reason": "Debt Consolidation",
-        "finance-for-business-purposes": "No"
+        "finance-for-business-purposes": "No",
+        "lender-pepper-risk-tier": "A"
     },
     "relationships": {
         "application": {

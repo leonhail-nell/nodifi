@@ -30,7 +30,8 @@
         "hours": "1000",
         "vendor-known": "Yes",
         "vendor-name": "Vendorzzzzz",
-        "vendor-phone": "0899997777"
+        "vendor-phone": "0899997777",
+        "compliance-date": "2021-02-01"
     },
     @else
     "attributes": @json($attributes),

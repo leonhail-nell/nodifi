@@ -1383,4 +1383,16 @@ return [
             'rule' => 'nullable',
         ],
     ],
+    [
+        'id' => '116',
+        'resource' => $resource,
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '44-54', // asset_broker
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'string',
+        ],
+    ],
 ];

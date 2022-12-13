@@ -1,0 +1,23 @@
+<?php
+
+namespace App\Nodifi\Lenders\Pepper\Enum;
+
+use Spatie\Enum\Enum as BaseEnum;
+
+/**
+ * @method static self primary()
+ * @method static self coBorrower()
+ *
+ * @method static bool isPrimary(int|string $value = null)
+ * @method static bool isCoBorrower(int|string $value = null)
+ */
+class Owner extends BaseEnum
+{
+    protected static function values(): array
+    {
+        return [
+            'primary' => 'Primary',
+            'coBorrower' => 'Co-borrower',
+        ];
+    }
+}

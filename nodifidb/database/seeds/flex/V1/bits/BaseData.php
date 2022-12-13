@@ -151,6 +151,10 @@ class BaseData
         ['name' => 'LenderPepperEntities1'],
         ['name' => 'LenderPepperDisclaimers1'],
         ['name' => 'LivingExpenseEditor1'],
+        ['name' => 'LenderPepperCustomizations1'],
+        ['name' => 'LenderPepperExpenses1'],
+        ['name' => 'LenderPepperSecurity1'],
+        ['name' => 'LenderPepperDirectDebit1'],
         ['name' => 'LenderMorrisApplicant1'],
         ['name' => 'LenderMorrisIncome1'],
 

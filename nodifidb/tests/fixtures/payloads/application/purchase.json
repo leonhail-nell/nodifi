@@ -15,7 +15,8 @@
         "model": "{{ $model ?? "CR-V" }}",
         "variant": "{{ $variant ?? "VTi (2WD) 5 SEATS" }}",
         "nvic": "{{ $nvic ?? "07T421" }}",
-        "vendor-known": "No"
+        "vendor-known": "No",
+        "compliance-date": "2021-02-01"
     },
     "relationships": {
         "application": {

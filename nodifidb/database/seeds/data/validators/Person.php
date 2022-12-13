@@ -1,13 +1,13 @@
 <?php
 
-/**
+use App\Nodifi\Enum\Values\Country;
+use App\Nodifi\Enum\Values\Gender;
+/*
  * ! NOTE: If a column/field name is updated,
  * ! CHANGE THE FIELD's VALUE HERE. or
  * ! we parse this file in the artisan command and update it there.
  */
 
-use App\Nodifi\Enum\Values\Country;
-use App\Nodifi\Enum\Values\Gender;
 use App\Nodifi\Enum\Values\MedicareColourOfCard;
 use App\Rules\AcceptedEnum;
 
@@ -2107,6 +2107,690 @@ return [
         'validator' => 'Rule',
         'data' => [
             'rule' => [AcceptedEnum::class, MedicareColourOfCard::class],
+        ],
+    ],
+    [
+        'id' => '164',
+        'resource' => "$resource",
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '4-38', // lender_pepper_residency
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'string',
+        ],
+    ],
+    [
+        'id' => '165',
+        'resource' => "$resource",
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '4-38', // lender_pepper_residency
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'nullable',
+        ],
+    ],
+    [
+        'id' => '166',
+        'resource' => "$resource",
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '4-38', // lender_pepper_residency
+        'validator' => 'Rule',
+        'data' => [
+            'rule' => [AcceptedEnum::class, 'config:values.lenders.pepper.residency_status'],
+        ],
+    ],
+    [
+        'id' => '167',
+        'resource' => "$resource",
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '4-39', // lender_pepper_purpose
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'nullable',
+        ],
+    ],
+    [
+        'id' => '168',
+        'resource' => "$resource",
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '4-39', // lender_pepper_purpose
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'string',
+        ],
+    ],
+    [
+        'id' => '169',
+        'resource' => $resource,
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '4-39', // lender_pepper_purpose
+        'validator' => 'Rule',
+        'data' => [
+            'rule' => [AcceptedEnum::class, 'config:values.lenders.pepper.applicant_nccp.what_is_the_purpose_of_this_application'],
+        ],
+    ],
+    [
+        'id' => '170',
+        'resource' => "$resource",
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '4-40', // lender_pepper_term_suit
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'nullable',
+        ],
+    ],
+    [
+        'id' => '171',
+        'resource' => "$resource",
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '4-40', // lender_pepper_term_suit
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'string',
+        ],
+    ],
+    [
+        'id' => '172',
+        'resource' => "$resource",
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '4-40', // lender_pepper_term_suit
+        'validator' => 'Rule',
+        'data' => [
+            'rule' => [AcceptedEnum::class, 'config:values.lenders.pepper.applicant_nccp.why_does_this_loan_term_suit_your_requirements'],
+        ],
+    ],
+    [
+        'id' => '173',
+        'resource' => "$resource",
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '4-41', // lender_pepper_term_suit_details
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'nullable',
+        ],
+    ],
+    [
+        'id' => '174',
+        'resource' => "$resource",
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '4-41', // lender_pepper_term_suit_details
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'string',
+        ],
+    ],
+    [
+        'id' => '175',
+        'resource' => "$resource",
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '4-42', // lender_pepper_loan_looking_for
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'nullable',
+        ],
+    ],
+    [
+        'id' => '176',
+        'resource' => "$resource",
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '4-42', // lender_pepper_loan_looking_for
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'array',
+        ],
+    ],
+    [
+        'id' => '177',
+        'resource' => "$resource",
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '4-43', // lender_pepper_foreseeable_change
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'nullable',
+        ],
+    ],
+    [
+        'id' => '178',
+        'resource' => "$resource",
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '4-43', // lender_pepper_foreseeable_change
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'integer',
+        ],
+    ],
+    [
+        'id' => '179',
+        'resource' => "$resource",
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '4-43', // lender_pepper_foreseeable_change
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'in:1,0',
+        ],
+    ],
+    [
+        'id' => '180',
+        'resource' => "$resource",
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '4-44', // lender_pepper_change_expected
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'nullable',
+        ],
+    ],
+    [
+        'id' => '181',
+        'resource' => "$resource",
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '4-44', // lender_pepper_change_expected
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'string',
+        ],
+    ],
+    [
+        'id' => '182',
+        'resource' => "$resource",
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '4-44', // lender_pepper_change_expected
+        'validator' => 'Rule',
+        'data' => [
+            'rule' => [AcceptedEnum::class, 'config:values.lenders.pepper.applicant_nccp.type_of_change_expected'],
+        ],
+    ],
+    [
+        'id' => '183',
+        'resource' => "$resource",
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '4-45', // lender_pepper_loan_repayment_after_change
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'nullable',
+        ],
+    ],
+    [
+        'id' => '184',
+        'resource' => "$resource",
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '4-45', // lender_pepper_loan_repayment_after_change
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'string',
+        ],
+    ],
+    [
+        'id' => '185',
+        'resource' => "$resource",
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '4-46', // lender_pepper_increase_loan_amount
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'nullable',
+        ],
+    ],
+    [
+        'id' => '186',
+        'resource' => "$resource",
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '4-46', // lender_pepper_increase_loan_amount
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'integer',
+        ],
+    ],
+    [
+        'id' => '187',
+        'resource' => "$resource",
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '4-46', // lender_pepper_increase_loan_amount
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'in:1,0',
+        ],
+    ],
+    [
+        'id' => '188',
+        'resource' => "$resource",
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '4-47', // lender_pepper_is_balloon_payment
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'nullable',
+        ],
+    ],
+    [
+        'id' => '189',
+        'resource' => "$resource",
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '4-47', // lender_pepper_is_balloon_payment
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'integer',
+        ],
+    ],
+    [
+        'id' => '190',
+        'resource' => "$resource",
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '4-47', // lender_pepper_is_balloon_payment
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'in:1,0',
+        ],
+    ],
+    [
+        'id' => '191',
+        'resource' => "$resource",
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '4-48', // lender_pepper_balloon_payment
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'nullable',
+        ],
+    ],
+    [
+        'id' => '192',
+        'resource' => "$resource",
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '4-48', // lender_pepper_balloon_payment
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'string',
+        ],
+    ],
+    [
+        'id' => '193',
+        'resource' => "$resource",
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '4-48', // lender_pepper_balloon_payment
+        'validator' => 'Rule',
+        'data' => [
+            'rule' => [AcceptedEnum::class, 'config:values.lenders.pepper.applicant_nccp.what_to_do_with_balloon_payment_at_the_end_of_the_loan_term'],
+        ],
+    ],
+    [
+        'id' => '194',
+        'resource' => "$resource",
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '4-49', // lender_pepper_reduced_payment
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'nullable',
+        ],
+    ],
+    [
+        'id' => '195',
+        'resource' => "$resource",
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '4-49', // lender_pepper_reduced_payment
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'string',
+        ],
+    ],
+    [
+        'id' => '196',
+        'resource' => "$resource",
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '4-49', // lender_pepper_reduced_payment
+        'validator' => 'Rule',
+        'data' => [
+            'rule' => [AcceptedEnum::class, 'config:values.lenders.pepper.applicant_nccp.why_are_you_looking_at_refinancing'],
+        ],
+    ],
+    [
+        'id' => '197',
+        'resource' => "$resource",
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '4-50', // lender_pepper_detailed_reason_for_refinance
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'nullable',
+        ],
+    ],
+    [
+        'id' => '198',
+        'resource' => "$resource",
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '4-50', // lender_pepper_detailed_reason_for_refinance
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'nullable',
+        ],
+    ],
+    [
+        'id' => '199',
+        'resource' => "$resource",
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '4-51', // lender_pepper_is_planning_to_retire
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'nullable',
+        ],
+    ],
+    [
+        'id' => '200',
+        'resource' => "$resource",
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '4-51', // lender_pepper_is_planning_to_retire
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'integer',
+        ],
+    ],
+    [
+        'id' => '201',
+        'resource' => "$resource",
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '4-51', // lender_pepper_is_planning_to_retire
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'in:1,0',
+        ],
+    ],
+    [
+        'id' => '202',
+        'resource' => "$resource",
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '4-52', // lender_pepper_response
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'required_if:lender-pepper-is-planning-to-retire,1',
+        ],
+    ],
+    [
+        'id' => '203',
+        'resource' => "$resource",
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '4-52', // lender_pepper_response
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'string',
+        ],
+    ],
+    [
+        'id' => '204',
+        'resource' => "$resource",
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '4-52', // lender_pepper_response
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'nullable',
+        ],
+    ],
+    [
+        'id' => '205',
+        'resource' => "$resource",
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '4-52', // lender_pepper_response
+        'validator' => 'Rule',
+        'data' => [
+            'rule' => [AcceptedEnum::class, 'config:values.lenders.pepper.response'],
+        ],
+    ],
+    [
+        'id' => '206',
+        'resource' => "$resource",
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '4-53', // lender_pepper_details
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'required_if:lender-pepper-response,Other',
+        ],
+    ],
+    [
+        'id' => '207',
+        'resource' => "$resource",
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '4-53', // lender_pepper_details
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'string',
+        ],
+    ],
+    [
+        'id' => '208',
+        'resource' => "$resource",
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '4-53', // lender_pepper_details
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'nullable',
+        ],
+    ],
+    [
+        'id' => '209',
+        'resource' => "$resource",
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '4-54', // lender_pepper_relationship
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'string',
+        ],
+    ],
+    [
+        'id' => '210',
+        'resource' => "$resource",
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '4-54', // lender_pepper_relationship
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'nullable',
+        ],
+    ],
+    [
+        'id' => '211',
+        'resource' => "$resource",
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '4-54', // lender_pepper_relationship
+        'validator' => 'Rule',
+        'data' => [
+            'rule' => [AcceptedEnum::class, 'config:values.lenders.pepper.relationship'],
+        ],
+    ],
+    [
+        'id' => '212',
+        'resource' => "$resource",
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '4-55', // other_first_name
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'string',
+        ],
+    ],
+    [
+        'id' => '213',
+        'resource' => "$resource",
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '4-55', // other_first_name
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'nullable',
+        ],
+    ],
+    [
+        'id' => '214',
+        'resource' => "$resource",
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '4-55', // other_first_name"
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'max:40',
+        ],
+    ],
+    [
+        'id' => '215',
+        'resource' => "$resource",
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '4-56', // other_middle_name
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'string',
+        ],
+    ],
+    [
+        'id' => '216',
+        'resource' => "$resource",
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '4-56', // other_middle_name
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'nullable',
+        ],
+    ],
+    [
+        'id' => '217',
+        'resource' => "$resource",
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '4-56', // other_middle_name"
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'max:40',
+        ],
+    ],
+    [
+        'id' => '218',
+        'resource' => "$resource",
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '4-57', // other_last_name
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'string',
+        ],
+    ],
+    [
+        'id' => '219',
+        'resource' => "$resource",
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '4-57', // other_last_name
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'nullable',
+        ],
+    ],
+    [
+        'id' => '220',
+        'resource' => "$resource",
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '4-57', // other_last_name"
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'max:40',
         ],
     ],
 ];

@@ -109,6 +109,14 @@ return [
         'token-key' => env('NOWFINANCE_TOKEN_KEY'),
     ],
 
+    'pepper' => [
+        'url' => env('PEPPER_URL'),
+        'client-id' => env('PEPPER_CLIENT_ID'),
+        'client-secret' => env('PEPPER_CLIENT_SECRET'),
+        'loan-writer' => env('PEPPER_LOAN_WRITER'),
+        'merchant' => env('PEPPER_MERCHANT'),
+    ],
+
     'google' => [
         'client_id' => env('GOOGLE_CLIENT_ID'),
         'client_secret' => env('GOOGLE_CLIENT_SECRET'),

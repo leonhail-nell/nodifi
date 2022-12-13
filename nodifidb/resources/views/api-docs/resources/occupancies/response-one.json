@@ -8,7 +8,8 @@
             "residential-situation": "Renter - Private",
             "residential-category": "Renting",
             "occupancy-situation": "Previous",
-            "estimated-term-in-months": 10
+            "estimated-term-in-months": 10,
+            "lender-pepper-is-mailing-residential": 1
         },
         "relationships": {
             "application": {

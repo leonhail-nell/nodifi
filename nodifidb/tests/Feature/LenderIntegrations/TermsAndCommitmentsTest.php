@@ -77,6 +77,7 @@ class TermsAndCommitmentsTest extends TenantedTestCase
 
         $groupSlugs = ['plenti-asset-submission', 'society-pl-submission',
             'now-pl-submission-individual', 'now-pl-submission-joint',
+            'pepper-asset-submission',
         ];
 
         foreach ($groupSlugs as $slug) {
@@ -96,7 +97,7 @@ class TermsAndCommitmentsTest extends TenantedTestCase
 
         $actualCommittedTerms = $application->getCommittedTermsFromGroupSlug($groupSlug);
 
-        $this->assertEquals(4, $application->commitments->count());
+        $this->assertEquals(5, $application->commitments->count());
         $this->assertEqualsCanonicalizing($expectedCommitedTerms, $actualCommittedTerms->toArray());
         $this->assertEqualsCanonicalizing($expectedResult, LenderHelpers::getCommitmentTerms($actualCommittedTerms, $termSlugs));
     }
@@ -194,6 +195,22 @@ class TermsAndCommitmentsTest extends TenantedTestCase
                 'discretionary_expenses_acknowledgement' => true,
                 'electronic_communication_acknowledgement' => false,
                 'equifax_ve_acknowledgement' => true,
+            ],
+        ];
+
+        yield 'Pepper' => [
+            'pepper-asset-submission',
+            [
+                'pepper-privacy-001',
+                'pepper-broker-declaration-001',
+            ],
+            [
+                'privacyFlag' => 'pepper-privacy-001',
+                'brokerDeclaration' => 'pepper-broker-declaration-001',
+            ],
+            [
+                'privacyFlag' => true,
+                'brokerDeclaration' => true,
             ],
         ];
     }

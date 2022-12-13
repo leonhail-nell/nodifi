@@ -50,6 +50,9 @@ $factory->define(Person::class, function (Faker $faker) {
         'visa' => '010',
         'comprehensive_credit_score' => 500,
         'lender_plenti_forsee_repayment' => $faker->randomElement([0, 1]),
+        'other_first_name' => $faker->firstName(),
+        'other_middle_name' => $faker->lastName(),
+        'other_last_name' => $faker->lastName(),
         'lender_plenti_residency' => $faker->randomElement(config('values.lenders.plenti.residency')),
         'lender_society_one_visa_status' => $faker->randomElement(config('values.lenders.society_one.visa_status')),
     ];
@@ -107,18 +110,6 @@ $factory->state(Person::class, 'paid-infringements', function (Faker $faker) {
 
 $factory->state(Person::class, 'with-application', fn () => [
     'application_id' => FactoryHelpers::factory('applications'),
-]);
-
-$factory->state(Person::class, 'primary-person', fn () => [
-        'kind_id' => PersonEnum::individual()->value,
-        'first_name' => 'Jane',
-        'last_name' => 'Smith',
-]);
-
-$factory->state(Person::class, 'secondary-person', fn () => [
-    'kind_id' => PersonEnum::individual()->value,
-    'first_name' => 'John',
-    'last_name' => 'Smith',
 ]);
 
 $factory

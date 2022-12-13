@@ -3,6 +3,7 @@
 namespace App\Models\Application;
 
 use App\Models\Concerns\CastsEnums;
+use App\Nodifi\Enum\Kinds\Part;
 use App\Nodifi\Enum\Values\Country;
 use App\Nodifi\Lixi\Enum\MedicareCardColour;
 use Illuminate\Database\Eloquent\Model;
@@ -57,6 +58,26 @@ class Person extends Model
         'comprehensive_credit_score',
         'lender_plenti_residency',
         'lender_plenti_forsee_repayment',
+        'lender_pepper_residency',
+        'lender_pepper_purpose',
+        'lender_pepper_term_suit',
+        'lender_pepper_term_suit_details',
+        'lender_pepper_loan_looking_for',
+        'lender_pepper_foreseeable_change',
+        'lender_pepper_change_expected',
+        'lender_pepper_loan_repayment_after_change',
+        'lender_pepper_increase_loan_amount',
+        'lender_pepper_is_balloon_payment',
+        'lender_pepper_balloon_payment',
+        'lender_pepper_reduced_payment',
+        'lender_pepper_detailed_reason_for_refinance',
+        'lender_pepper_is_planning_to_retire',
+        'lender_pepper_response',
+        'lender_pepper_details',
+        'lender_pepper_relationship',
+        'other_first_name',
+        'other_middle_name',
+        'other_last_name',
         'lender_society_one_visa_status',
     ];
 
@@ -112,6 +133,26 @@ class Person extends Model
         'lender_plenti_residency' => 'string',
         'lender_plenti_forsee_repayment' => 'integer',
         'lender_society_one_visa_status' => 'string',
+        'lender_pepper_residency' => 'string',
+        'lender_pepper_purpose' => 'string',
+        'lender_pepper_term_suit' => 'string',
+        'lender_pepper_term_suit_details' => 'string',
+        'lender_pepper_loan_looking_for' => 'array',
+        'lender_pepper_foreseeable_change' => 'integer',
+        'lender_pepper_change_expected' => 'string',
+        'lender_pepper_loan_repayment_after_change' => 'string',
+        'lender_pepper_increase_loan_amount' => 'integer',
+        'lender_pepper_is_balloon_payment' => 'integer',
+        'lender_pepper_balloon_payment' => 'string',
+        'lender_pepper_reduced_payment' => 'string',
+        'lender_pepper_detailed_reason_for_refinance' => 'string',
+        'lender_pepper_is_planning_to_retire' => 'integer',
+        'lender_pepper_response' => 'string',
+        'lender_pepper_details' => 'string',
+        'lender_pepper_relationship' => 'string',
+        'other_first_name' => 'string',
+        'other_middle_name' => 'string',
+        'other_last_name' => 'string',
         'created_at' => 'datetime',
         'updated_at' => 'datetime',
     ];
@@ -319,6 +360,11 @@ class Person extends Model
         $kind = $part->kind()->first();
 
         return $kind->name == 'Non-Borrowing Spouse';
+    }
+
+    public function isBorrower(): bool
+    {
+        return ($this->parentParts->first()->kind_id ?? null) !== Part::nonBorrowingSpouse()->value;
     }
 
     public function scopePrimaryApplicant($query)
