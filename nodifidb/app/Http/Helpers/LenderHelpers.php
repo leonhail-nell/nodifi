@@ -66,7 +66,7 @@ class LenderHelpers
                     config('mail.to.sales_support.address')
                 ),
                 'subject' => ucfirst(config('app.env')).' - Lender Submission Error',
-                'body' => ['url' => $nodifiURL, 'application-id' => $data['application']->id, 'api-endpoint' => $data['api-endpoint'], 'error-message' => $data['error-message'], 'trace-id' => $data['trace']],
+                'body' => ['url' => $nodifiURL, 'application-id' => $data['application']->guid, 'api-endpoint' => $data['api-endpoint'], 'error-message' => $data['error-message'], 'trace-id' => $data['trace']],
                 'template' => 'emails/templates/bits/error-lender-api',
         ];
 
