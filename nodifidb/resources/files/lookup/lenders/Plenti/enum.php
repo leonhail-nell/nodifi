@@ -107,7 +107,7 @@ return [
         'Solar Energy' => 'SolarBattery',
         'Tax Debt' => 'DebtConsolidation',
         'Travel' => 'Car',
-        'Repairs' => 'Repairs',
+        'Vehicle Repairs' => 'Repairs',
         'Wedding' => 'Wedding',
     ],
     'state' => [
