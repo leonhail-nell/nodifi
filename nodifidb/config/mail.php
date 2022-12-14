@@ -101,6 +101,11 @@ return [
             'name' => env('MAIL_FROM_LM_NAME', 'Loan Market'),
         ],
 
+        'byob' => [
+            'address' => env('MAIL_FROM_BYOB_ADDRESS', 'byob@nodifi.com'),
+            'name' => env('MAIL_FROM_BYOB_NAME', 'BYOB'),
+        ],
+
         'loanmarket1' => [
             'address' => env('MAIL_FROM_LM1_ADDRESS', 'loanmarket@nodifi.com'),
             'name' => env('MAIL_FROM_LM1_NAME', 'Loan Market'),

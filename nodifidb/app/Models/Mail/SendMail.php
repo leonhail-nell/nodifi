@@ -43,7 +43,7 @@ class SendMail extends Mailable
         $domain = tenant()->domains;
         $tenant = explode('.', array_pop($domain))[0];
 
-        if (in_array($tenant, ['loanmarket', 'fast', 'plan', 'choice'])) {
+        if (in_array($tenant, ['loanmarket', 'fast', 'plan', 'choice', 'byob'])) {
             $tenant = 'nodifi';
         }
 

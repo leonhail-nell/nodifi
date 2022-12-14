@@ -47,6 +47,7 @@ return [
                 'dat_client_id' => env('ND_FAST_API_CLIENT_ID'),
                 'dat_client_secret' => env('ND_FAST_API_CLIENT_SECRET'),
         ],
+
         /*
          * Authenticate Loan Market tenant
          */
@@ -57,6 +58,18 @@ return [
                 'dat_password' => env('ND_LOANMARKET_API_PASSWORD'),
                 'dat_client_id' => env('ND_LOANMARKET_API_CLIENT_ID'),
                 'dat_client_secret' => env('ND_LOANMARKET_API_CLIENT_SECRET'),
+        ],
+
+        /*
+         * Authenticate BYOB tenant
+         */
+
+        'byob' => [
+                'dat_api_url' => env('ND_BYOB_API_URL'),
+                'dat_username' => env('ND_BYOB_API_USERNAME'),
+                'dat_password' => env('ND_BYOB_API_PASSWORD'),
+                'dat_client_id' => env('ND_BYOB_API_CLIENT_ID'),
+                'dat_client_secret' => env('ND_BYOB_API_CLIENT_SECRET'),
         ],
 
         /*
