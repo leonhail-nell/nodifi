@@ -169,20 +169,6 @@ abstract class BaseApi
         $client = App::make(Client::class);
         $url = $this->url.'/'.$endpoint;
 
-        if (! app()->isLocal() && in_array($endpoint, $this->notifyEndpoints)) {
-            $nodifiURL = LenderHelpers::getApplicationURL($this->application);
-
-            $emailData = [
-                'to' => array_merge(config('mail.to.web_dev_support.address'), config('mail.to.product_owner.address')),
-                'subject' => ucfirst(config('app.env')).' - Lender Submission JSON Request',
-                'body' => ['url' => $nodifiURL, 'body' => 'Trace ID: '.$this->traceId],
-                'template' => 'emails/templates/bits/any',
-            ];
-
-            $email = new EmailController((object) $emailData);
-            $email->sendMail();
-        }
-
         try {
             $response = $client->request('POST', $url, $request);
             $response = $response->getBody()->getContents();
@@ -200,7 +186,7 @@ abstract class BaseApi
             ]);
 
             Storage::put(
-                "traces/{$this->traceId}",
+                'traces/'.$this->traceId,
                 Crypt::encryptString(json_encode($request['body']))
             );
             $this->sendNotification($endpoint, $exception->getMessage(), $request);
