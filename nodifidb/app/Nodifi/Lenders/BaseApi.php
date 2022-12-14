@@ -196,7 +196,7 @@ abstract class BaseApi
                 'message' => $exception->getMessage(),
             ]);
 
-            return  [
+            return [
                 'code' => 500,
                 'message' => "{$this->lender->name} unable to run. {$exception->getMessage()}",
             ];
