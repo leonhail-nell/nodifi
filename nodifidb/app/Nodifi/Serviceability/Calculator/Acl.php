@@ -22,9 +22,4 @@ class Acl extends Macquarie
     {
         return Money::make(882);
     }
-
-    public function mortgageMultiplier(): string
-    {
-        return '0';
-    }
 }
