@@ -27,7 +27,7 @@ class MacquarieTest extends MacquarieHems
 
         $this->assertSameAmount(680, $calculator->minimumRentSingle());
         $this->assertSameAmount(680, $calculator->minimumRentPartnered());
-        $this->assertSameAmount(2600, $calculator->mortgagePercentage());
+        $this->assertSameAmount(3050, $calculator->mortgagePercentage());
 
         $this->assertSameAmount(0, $calculator->minimumGeneralLivingIndividual());
         $this->assertSameAmount(0, $calculator->minimumGeneralLivingJoint());
