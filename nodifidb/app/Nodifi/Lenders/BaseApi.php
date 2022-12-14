@@ -59,7 +59,7 @@ abstract class BaseApi
 
     protected ?string $url;
 
-    private ?string $traceId;
+    private string $traceId;
 
     public function __construct(Application $application, string $lenderSlug)
     {
@@ -185,7 +185,7 @@ abstract class BaseApi
             ]);
 
             Storage::put(
-                'traces/'.$this->traceId,
+                "traces/{$this->traceId}",
                 Crypt::encryptString(json_encode($request['body']))
             );
             $this->sendNotification($endpoint, $exception->getMessage(), $request);
