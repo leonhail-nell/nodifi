@@ -2,7 +2,6 @@
 
 namespace App\Nodifi\Lenders;
 
-use App\Http\Controllers\EmailController;
 use App\Http\Helpers\LenderHelpers;
 use App\Models\Application\Application;
 use App\Models\Application\Lender;
