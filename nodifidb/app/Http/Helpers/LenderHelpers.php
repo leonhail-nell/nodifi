@@ -68,7 +68,7 @@ class LenderHelpers
             'subject' => ucfirst(config('app.env')).' - Lender Submission Error',
             'body' => [
                 'url' => $nodifiURL,
-                'application-id' => $data['application']->guid,
+                'application-id' => data_get($data, 'application.guid'),
                 'api-endpoint' => $data['api-endpoint'],
                 'error-message' => $data['error-message'],
                 'trace-id' => $data['trace'],
