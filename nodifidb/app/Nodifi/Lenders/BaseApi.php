@@ -215,7 +215,7 @@ abstract class BaseApi
 
     protected function get($request, $endpoint)
     {
-        $client = new Client();
+        $client = App::make(Client::class);
         $url = $this->url.'/'.$endpoint;
 
         try {
