@@ -4,7 +4,6 @@ namespace App\Nodifi\Lixi;
 
 use App\Models\Application\Application;
 use App\Nodifi\Concerns\Makeable;
-use App\User;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Collection;
 
@@ -17,8 +16,6 @@ class LixiTraveler
     protected LixiPackage $package;
 
     protected Collection $famResources;
-
-    protected User $user;
 
     public function __construct()
     {
@@ -46,13 +43,6 @@ class LixiTraveler
         return $this;
     }
 
-    public function setUser(User $user): self
-    {
-        $this->user = $user;
-
-        return $this;
-    }
-
     public function getApplication(): Application
     {
         return $this->application;
@@ -66,11 +56,6 @@ class LixiTraveler
     public function getPackage(): LixiPackage
     {
         return $this->package;
-    }
-
-    public function getUser(): User
-    {
-        return $this->user;
     }
 
     public function hasFamResource(?string $key): bool
