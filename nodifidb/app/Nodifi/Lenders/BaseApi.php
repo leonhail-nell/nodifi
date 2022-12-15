@@ -139,7 +139,7 @@ abstract class BaseApi
             'logo-class' => $this->lender->logo,
             'supporting-docs' => [
                 'Please check with lender.',
-        ],
+            ],
             'quotable' => 'No',
             'actual-payment' => [],
             'variables' => [],
