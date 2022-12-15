@@ -14,12 +14,14 @@ use App\Nodifi\Facades\NodifiData;
 use Exception;
 use GuzzleHttp\Client;
 use Illuminate\Contracts\Support\Arrayable;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\Config;
 use Illuminate\Support\Facades\Date;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Facades\Validator;
+use Illuminate\Support\Str;
 use RuntimeException;
 
 abstract class BaseApi
@@ -63,15 +65,18 @@ abstract class BaseApi
 
     private string $traceId;
 
-    public function __construct(Application $application, string $lenderSlug, Encrypter $encrypter)
-    {
+    public function __construct(
+        Application $application,
+        string $lenderSlug,
+        Encrypter $encrypter,
+        Request $request
+    ) {
         $this->application = $application;
         $this->lenderSlug = $lenderSlug;
         $this->encrypter = $encrypter;
+        $this->traceId = $request->header('X-Request-ID', (string) Str::uuid());
 
         $this->lender = Lender::fromQuoteAlgorithmSlug($lenderSlug);
-
-        $this->traceId = request()->header('X-Request-ID');
 
         $this->lenderSubmission = $this->application->getActiveLenderSubmissionFromLenderSlug($this->lenderSlug);
         //* Load all the enums
