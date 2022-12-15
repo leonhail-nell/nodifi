@@ -1,0 +1,78 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Nodifi\Lenders\DataTransferObjects\SubmitApplication\SocietyOne;
+
+use App\Http\Helpers\LeadRelatedDataHelpers;
+use App\Models\Application\Liability;
+use App\Nodifi\Enum\Values\Lookups\SocietyOne\DebtType;
+use App\Nodifi\Enum\Values\Lookups\SocietyOne\Frequency;
+use App\Nodifi\Money\Money;
+use Illuminate\Support\Arr;
+use Spatie\DataTransferObject\FlexibleDataTransferObject;
+
+class Debt extends FlexibleDataTransferObject
+{
+    public Money $amountOwing;
+
+    public bool $consolidate;
+
+    public string $financialInstitution;
+
+    public bool $jointMortgage;
+
+    public Money $limit;
+
+    public Money $repaymentAmount;
+
+    public Frequency $repaymentFrequency;
+
+    public DebtType $type;
+
+    public function __construct(array $parameters = [])
+    {
+        parent::__construct(array_merge($parameters, [
+            'amountOwing' => Money::make(Arr::get($parameters, 'amountOwing')),
+            'limit' => Money::make(Arr::get($parameters, 'limit')),
+            'repaymentAmount' => Money::make(Arr::get($parameters, 'repaymentAmount')),
+            'repaymentFrequency' => Frequency::from(Arr::get($parameters, 'repaymentFrequency')),
+            'type' => DebtType::from(Arr::get($parameters, 'type')),
+        ]));
+    }
+
+    public static function fromModel(Liability $liability): self
+    {
+        $jointMortgage = false;
+        $kind = LeadRelatedDataHelpers::getMostParentKindName('Liability', $liability->kind->id);
+        $type = DebtType::fromNodifi($kind);
+        $sumClaimedMonthlyRepayment = $liability->expenses->sum('payment_amount');
+        $frequency = $liability->expenses->pluck('payment_frequency')->first();
+
+        if ($type->isMortgage() && $liability->people->count() > 1) {
+            $jointMortgage = $liability->people->filter->isNonBorrower()->isNotEmpty();
+        }
+
+        return new static([
+            'type' => $type,
+            'financialInstitution' => $liability->financial_institution,
+            'consolidate' => $type->equals(DebtType::mortgage()),
+            'limit' => $liability->credit_limit ?: 0,
+            'amountOwing' => $liability->amount_owing ?: 0,
+            'repaymentAmount' => $sumClaimedMonthlyRepayment ?: 0,
+            'repaymentFrequency' => Frequency::fromNodifi($frequency) ?: Frequency::monthly(),
+            'jointMortgage' => $jointMortgage,
+        ]);
+    }
+
+    public function toArray(): array
+    {
+        return array_merge(parent::toArray(), [
+            'amountOwing' => $this->amountOwing->toInteger(),
+            'limit' => $this->limit->toInteger(),
+            'repaymentAmount' => $this->repaymentAmount->toInteger(),
+            'repaymentFrequency' => (string) $this->repaymentFrequency,
+            'type' => (string) $this->type,
+        ]);
+    }
+}

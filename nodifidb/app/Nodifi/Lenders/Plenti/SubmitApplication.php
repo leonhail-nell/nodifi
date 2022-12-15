@@ -1,230 +1,29 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Nodifi\Lenders\Plenti;
 
-use App\Http\Helpers\DataHelpers;
-use App\Nodifi\Lenders\BaseApi;
+use App\Models\Application\Lender;
 use App\Nodifi\Lenders\Contracts\SubmitsApplications;
-use App\Nodifi\Lenders\Credentials\Credentials;
-use App\Nodifi\Lenders\Credentials\Plenti\Plenti as PlentiCredentials;
-use App\Nodifi\Lenders\Traits\Plenti;
-use Exception;
-use Illuminate\Support\Arr;
+use App\Nodifi\Lenders\Requests\Plenti\SubmitApplicationRequest;
+use App\Nodifi\Lenders\SubmitApplication as BaseSubmitApplication;
+use Sammyjo20\Saloon\Http\SaloonResponse;
 
-class SubmitApplication extends BaseApi implements SubmitsApplications
+class SubmitApplication extends BaseSubmitApplication implements SubmitsApplications
 {
-    use Plenti;
-
-    public string $endpoint = 'lenderApplication';
-
-    private $request;
-
-    private $param = '?version=v2';
-
-    private string $termGroup = 'plenti-asset-submission';
-
-    private PlentiCredentials $credentials;
-
-    protected function runLender()
+    protected function lender(): Lender
     {
-        try {
-            $this->credentials = Credentials::forApplication($this->application);
-
-            $this->setPayload();
-
-            $this->setRequest();
-
-            $endpoint = ($this->loanType == 'personal') ? $this->endpoint : $this->endpoint.$this->param;
-
-            $response = $this->post($this->request, $endpoint);
-
-            $response = json_decode($response, true);
-
-            $this->saveResponse($response, data_get($response, 'Id'));
-        } catch (Exception $exception) {
-            $this->failed(DataHelpers::makePrettyException($exception), $exception);
-        }
+        return Lender::firstWhere('slug', 'plenti');
     }
 
-    protected function setRequest()
+    protected function makeRequest(): ?SubmitApplicationRequest
     {
-        $this->request = [
-            'headers' => [
-                'Content-Type' => 'application/json',
-                'experience' => $this->credentials->experience(),
-                'partnerId' => $this->credentials->partnerId,
-            ],
-            'body' => json_encode($this->payload),
-        ];
+        return SubmitApplicationRequest::make($this->application);
     }
 
-    protected function setPayload()
+    protected function responseId(SaloonResponse $response): string
     {
-
-        // * Personal Data -------------------------------------
-        $application = $this->application;
-
-        $loan = $application->loan;
-
-        $people = $application->people;
-        $person = $application->getPrimaryPerson();
-
-        //* Quote -------------------------------------
-        $quote = $application->quote;
-
-        // * Spouse Income -------------------------------------
-        $spouse = $this->getNonBorrowerSpouse($people);
-
-        if (! is_null($spouse)) {
-            $spouseIncomes = $spouse->incomes;
-        }
-
-        // * Financial Objects -------------------------------------
-        $occupancies = $person->occupancies;
-        $purchase = $application->purchases->first();
-        $incomes = $person->incomes;
-        $expenses = $person->expenses;
-        $assets = $person->assets;
-        $liabilities = $person->liabilities;
-
-        // * Calculate Variables -------------------------------------
-        $address = $this->getCurrentAddressOccupancy($occupancies);
-        $income = $this->getCurrentIncome($incomes);
-
-        $employmentStartDate = (! empty($income->start_date)) ? date('Y-m-d\TH:i:s', strtotime($income->start_date)) : null;
-
-        $secondaryIncomes = $incomes->where('income_situation', 'Secondary');
-
-        $currentOccupanyStatus = data_get($address['Current Occupancy'], 'residential_situation');
-        $ownershipStatus = data_get($this->enums, "ownership_status.{$currentOccupanyStatus}");
-
-        // * Array Map -------------------------------------
-
-        $secIncomesArr = $this->getSecondaryIncomes($secondaryIncomes, $this->enums);
-        $employmentArr = $this->mapEmployment($income, $person, $this->enums);
-
-        $debtsArr = $this->mapDebts($liabilities, $this->enums, $this->loanType);
-
-        $broker = $application->owner;
-
-        $bsbNumber = ($this->isLocal) ? '085436' : data_get($loan, 'bank_bsb_number');
-
-        $personalLoanReason = data_get($loan, 'personal_loan_reason');
-
-        $this->payload = [
-
-            'Type' => 2,
-            'DefinitionName' => $this->loanType == 'personal' ? 'personalLoanBrokerApplication' : 'wholesaleApplication',
-            'Action' => 'RateEstimateCompleted',
-            'Application' => [
-                'applicant' => [
-                    'firstName' => $person->first_name,
-                    'middleName' => $this->isLocal ? 'FFFPPPFFFPFP RSONE' : $person->middle_name,
-                    'lastName' => $person->last_name,
-                    'dateOfBirth' => [
-                        'isoString' => date('Y-m-d\TH:i:s', strtotime($person->date_of_birth)),
-                    ],
-                    'maritalStatus' => $this->enums['marital_status'][$person->marital_status],
-                    'residency' => $person->lender_plenti_residency ?? null,
-                ],
-                'contact' => [
-                    'mobileNumber' => $person->mobile_phone,
-                    'email' => $person->email,
-                ],
-                'finances' => [
-                    'employment' => $employmentArr['type'] ?? 'Other',
-                    'income' => (string) $this->grossAnnualIncomeMapping($application),
-                    'numberOfDependants' => (string) ($this->mapNumberOfDependants($person->number_of_dependants) ?? 0),
-                ],
-                'address' => $this->formatAddress($address),
-                'expenses' => $this->getExpenses($application),
-                'housing' => [
-                    'ownershipStatus' => $ownershipStatus,
-                    'propertyValue' => (string) ($this->mapPropertyValue($assets, $ownershipStatus) ?? 0),
-                    'monthlyMortgage' => (string) ($this->mapMonthlyMortgage($expenses, $ownershipStatus) ?? 0),
-                    'mortgageBalance' => (string) ($this->mapMortgageBalance($liabilities, $ownershipStatus) ?? 0),
-                    'monthlyRent' => (string) ($this->mapMonthlyRent($expenses, $ownershipStatus) ?? 0),
-                ],
-                'income' => [
-                    'hasYTDDetail' => true,
-                    'employmentStartDate' => $employmentStartDate,
-                    'netIncome' => (string) $this->netMonthlyAmountMapping($application),
-                    'netIncomeFrequency' => 'Monthly',
-                    'spouseNetIncome' => (string) ((! blank($spouse)) ? $this->netMonthlyAmountMapping($application) : 0),
-                    'spouseNetIncomeFrequency' => 'Monthly',
-                    'hasOtherIncome' => $secIncomesArr != null ? true : false,
-                    'other' => $secIncomesArr ?? [],
-                ],
-                'employment' => [
-                    $employmentArr,
-                ],
-                'bank' => [
-                    'accountNumber' => $this->isLocal ? '263692563' : data_get($loan, 'bank_account_number'),
-                    'bsb' => $this->mapBsbNumber($bsbNumber, $this->loanType),
-                ],
-                'broker' => [
-                    'brokerEmail' => $this->credentials->brokerEmail,
-                    'brokerageAmount' => (string) (floor(data_get($loan, "{$this->prefix}_broker_fee") ?: 0)),
-                    'rateDiscount' => (string) round($this->getDiscountRate(data_get($loan, 'customer_discount_rate') ?: 0)),
-                ],
-                'debts' => array_values($debtsArr),
-                'loan' => $this->getLoan($application, $this->loanType, $this->enums),
-                'borrowerMetaInfo' => [
-                    'sourceFromApi' => true,
-                ],
-            ],
-        ];
-
-        $termSlugs = data_get($this->enums, "terms.{$this->loanType}");
-
-        $termsAndConditions = $this->commit($application, $this->termGroup, Arr::except($termSlugs, 'balloonPaymentConsentConfirmation'));
-
-        //* Require the following attributes if actual_balloon is greater than 0
-
-        $balloonPayment = data_get($loan, "{$this->prefix}_balloon");
-
-        if (! empty($balloonPayment) && $this->loanType == 'asset') {
-            $termsAndConditions = array_merge(
-                $termsAndConditions,
-                $this->commit(
-                    $application,
-                    $this->termGroup,
-                    Arr::only($termSlugs, 'balloonPaymentConsentConfirmation')
-                )
-            );
-
-            $baloonPayment = [
-                'enableBalloonPayment' => ! empty($balloonPayment),
-                'balloonPaymentAmount' => (string) floor($balloonPayment ?? 0),
-                'balloonPaymentPercentage' => $this->getBalloonPaymentPercentage(
-                    $balloonPayment,
-                    $loan->lender_loan_amount ?: 0,
-                    ($this->mapTermInMonths(data_get($loan, "{$this->prefix}_term_months")) ?: '')
-                ),
-                'customerReason' => $loan->lender_plenti_customer_reason ?? null,
-                'customerReasonExplanation' => $loan->lender_plenti_customer_reason_explanation ?? null,
-                'customerPaidMethodWhenLoanDue' => $loan->lender_plenti_customer_paid_method_when_loan_due ?? null,
-            ];
-
-            $this->payload['Application']['balloonPayment'] = $baloonPayment;
-        }
-
-        data_fill($this->payload, 'Application.termsAndConditions', $termsAndConditions);
-    }
-
-    private function sampleResponse()
-    {
-        return [
-                'Id' => '2306e8d8-792e-42fe-b24d-cb346415e42a',
-                'Errors' => [],
-                'IsCompleted' => false,
-                'Type' => 0,
-                '_links' => [
-                    0 => [
-                    'Rel' => '',
-                    'Href' => '/application/2306e8d8-792e-42fe-b24d-cb346415e42a',
-                    ],
-                ],
-            ];
+        return $response->json('Id') ?: '';
     }
 }

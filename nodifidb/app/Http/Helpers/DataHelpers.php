@@ -356,9 +356,9 @@ class DataHelpers
         return ($value) ?? 0;
     }
 
-    public static function getTheNearestNumber(array $groupOfNumbers, $actualNumber)
+    public static function getTheNearestNumber(array $groupOfNumbers, $actualNumber): int
     {
-        return Arr::last($groupOfNumbers, fn ($number) => $number <= $actualNumber) ?? Arr::last($groupOfNumbers);
+        return (int) Arr::last($groupOfNumbers, fn ($number) => $number <= $actualNumber) ?? Arr::last($groupOfNumbers);
     }
 
     public static function makePrettyException(Exception $e)

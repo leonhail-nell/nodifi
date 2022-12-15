@@ -21,4 +21,25 @@ class ExpenseTest extends TenantedTestCase
         $this->assertTrue($expense->hasPerson($person->getKey()));
         $this->assertFalse($expense->doesntHavePerson($person->getKey()));
     }
+
+    /**
+     * @test
+     * @dataProvider rentalExpensesProvider
+     */
+    public function it_identifies_rental_expenses(string $kind, bool $result)
+    {
+        /** @var \App\Models\Application\Expense */
+        $expense = FactoryHelpers::factory('expenses')->create([
+            'kind_id' => $kind,
+        ]);
+
+        $this->assertSame($result, $expense->isRental());
+    }
+
+    public function rentalExpensesProvider(): iterable
+    {
+        yield 'Agent' => ['11-8', true];
+        yield 'Private' => ['11-9', true];
+        yield 'Mortgage - Owner Occupied' => ['13-21', false];
+    }
 }

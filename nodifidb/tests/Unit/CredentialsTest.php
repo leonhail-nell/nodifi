@@ -9,8 +9,10 @@ use App\Nodifi\Lenders\Credentials\Exceptions\CredentialsException;
 use App\Nodifi\Lenders\Credentials\NowFinance\Personal as NowFinancePersonal;
 use App\Nodifi\Lenders\Credentials\Plenti\Asset as PlentiAsset;
 use App\Nodifi\Lenders\Credentials\Plenti\Personal as PlentiPersonal;
+use App\Nodifi\Lenders\Credentials\Plenti\Plenti;
 use App\Nodifi\Lenders\Credentials\SocietyOne\Personal as SocietyOnePersonal;
 use Illuminate\Validation\ValidationException;
+use RuntimeException;
 use Tests\TenantedTestCase;
 
 /**
@@ -229,6 +231,17 @@ class CredentialsTest extends TenantedTestCase
         );
     }
 
+    /** @test */
+    public function it_throws_exception_when_plenti_experience_not_set()
+    {
+        $this->expectException(RuntimeException::class);
+
+        /** @var \App\Nodifi\Lenders\Credentials\Plenti\Plenti */
+        $credentials = PlentiUnsetExperienceCredentials::default();
+
+        $credentials->experience();
+    }
+
     public function connectorTypesProvider(): iterable
     {
         yield 'Now Finance' => [
@@ -331,5 +344,16 @@ class CredentialsTest extends TenantedTestCase
                 'api_key' => 'default api key',
             ],
         ];
+    }
+}
+
+class PlentiUnsetExperienceCredentials extends Plenti
+{
+    public static function default(): Credentials
+    {
+        return static::make([
+            'partner-id' => 'foo',
+            'broker-email' => 'bar@baz',
+        ]);
     }
 }

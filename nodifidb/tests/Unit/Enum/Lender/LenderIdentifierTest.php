@@ -1,6 +1,6 @@
 <?php
 
-namespace Tests\Unit\Enum\Lenders;
+namespace Tests\Unit\Enum\Lender;
 
 use App\Models\Central\Lender;
 use App\Nodifi\Enum\LenderIdentifier;

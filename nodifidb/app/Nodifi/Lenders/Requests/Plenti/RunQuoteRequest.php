@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Nodifi\Lenders\Requests\Plenti;
 
 use App\Http\Helpers\Nodifi\Api\ProxyHelpers;

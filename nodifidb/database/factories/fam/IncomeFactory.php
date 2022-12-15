@@ -90,7 +90,18 @@ $factory->state(Income::class, 'secondary-payg-employment', fn () => [
     'kind_id' => IncomeEnum::paygEmployment()->value,
     'income_period' => Frequency::monthly()->value,
     'income_situation' => IncomeSituation::secondary()->value,
+    'employer_name' => 'Acme Company',
     'net_monthly_amount' => 119442.00,
+    'net_standard_pay' => 9988,
+]);
+
+$factory->state(Income::class, 'previous-payg-employment', fn () => [
+    'kind_id' => IncomeEnum::paygEmployment()->value,
+    'income_period' => Frequency::monthly()->value,
+    'income_situation' => IncomeSituation::previous()->value,
+    'employer_name' => 'Acme Company',
+    'net_monthly_amount' => 119442.00,
+    'net_standard_pay' => 9988,
 ]);
 
 $factory->state(Income::class, 'current-self-employed', fn () => [

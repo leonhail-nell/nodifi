@@ -2,12 +2,15 @@
 
 namespace App\Models\Application;
 
+use App\Models\Concerns\CalculatesAge;
 use App\Nodifi\Enum\Kinds\Income as KindsIncome;
 use App\Nodifi\Enum\Values\IncomeSituation;
 use Illuminate\Database\Eloquent\Model;
 
 class Income extends Model
 {
+    use CalculatesAge;
+
     // foreign key name
     protected const FOREIGN_KEY_NAME = 'income_id';
 
@@ -235,11 +238,6 @@ class Income extends Model
         $query->where('income_situation', IncomeSituation::current()->value);
     }
 
-    public function isCurrent(): bool
-    {
-        return optional(IncomeSituation::tryFrom($this->income_situation))->isCurrent() ?: false;
-    }
-
     public function getPeriodInMonthsAttribute(): int
     {
         if (! empty($this->estimated_term_in_months)) {
@@ -247,5 +245,30 @@ class Income extends Model
         }
 
         return optional($this->start_date)->diffInMonths($this->end_date) ?: 0;
+    }
+
+    public function getYearsAttribute(): int
+    {
+        return $this->diffDates($this->start_date, $this->end_date);
+    }
+
+    public function getMonthsAttribute(): int
+    {
+        return $this->diffDates($this->start_date, $this->end_date, true);
+    }
+
+    public function isCurrent(): bool
+    {
+        return optional(IncomeSituation::tryFrom($this->income_situation))->isCurrent() ?: false;
+    }
+
+    public function isSecondary(): bool
+    {
+        return optional(IncomeSituation::tryFrom($this->income_situation))->isSecondary() ?: false;
+    }
+
+    public function isPrevious(): bool
+    {
+        return optional(IncomeSituation::tryFrom($this->income_situation))->isPrevious() ?: false;
     }
 }

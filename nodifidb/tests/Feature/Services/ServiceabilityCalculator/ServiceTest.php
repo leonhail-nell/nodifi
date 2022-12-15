@@ -1,6 +1,6 @@
 <?php
 
-namespace Tests\Feature;
+namespace Tests\Feature\Services\ServiceabilityCalculator;
 
 use App\User;
 use Illuminate\Http\Response;

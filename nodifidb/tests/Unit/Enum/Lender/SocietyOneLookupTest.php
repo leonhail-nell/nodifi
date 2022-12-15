@@ -29,6 +29,15 @@ class SocietyOneLookupTest extends LookupTest
         }
     }
 
+    /** @test */
+    public function it_uses_correct_fallback_values()
+    {
+        EnumAssertions::assertSameEnumValue(Frequency::fromNodifi('does not exist'), 'Monthly');
+        EnumAssertions::assertSameEnumValue(IncomeType::fromNodifi('does not exist'), 'Other');
+        EnumAssertions::assertSameEnumValue(MaritalStatus::fromNodifi('does not exist'), 'Single');
+        EnumAssertions::assertSameEnumValue(Purpose::fromNodifi('does not exist'), 'Other purposes');
+    }
+
     public function lenderLookupProvider(): array
     {
         return [
