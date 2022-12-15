@@ -66,7 +66,6 @@ trait AuthenticatesApiUsers
     {
         $client = $this->createClient($user);
 
-        if (! blank($customHeaders)) {
             $token = $this
             ->withHeaders($customHeaders)
                 ->postJson(route('passport.token'), [
@@ -78,18 +77,6 @@ trait AuthenticatesApiUsers
 
                 ])
                 ->json('access_token', '');
-        } else {
-            $token = $this
-            ->postJson(route('passport.token'), [
-                    'client_id' => $client->id,
-                    'client_secret' => $client->secret,
-                    'username' => $user->username,
-                    'password' => $password,
-                    'grant_type' => 'password',
-
-                ])
-                ->json('access_token', '');
-        }
 
         return ['Authorization' => "Bearer {$token}"];
     }

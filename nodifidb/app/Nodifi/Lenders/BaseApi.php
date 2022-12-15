@@ -119,7 +119,9 @@ abstract class BaseApi
             ]);
         }
 
-        $this->sendNotification($this->endpoint, $reason);
+        if (! app()->isLocal()) {
+            $this->sendNotification($this->endpoint, $reason);
+        }
 
         Log::error('Failed to submit application to lender', [
             'trace' => $this->traceId,
