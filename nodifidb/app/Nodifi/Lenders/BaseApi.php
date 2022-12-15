@@ -6,6 +6,7 @@ use App\Http\Helpers\LenderHelpers;
 use App\Models\Application\Application;
 use App\Models\Application\Lender;
 use App\Models\Application\LenderSubmission;
+use App\Nodifi\Encryption\Encrypter;
 use App\Nodifi\Enum\Values\ApplicationStage;
 use App\Nodifi\Enum\Values\ApplicationStatus;
 use App\Nodifi\Enum\Values\LenderSubmissionStatus;
@@ -15,7 +16,6 @@ use GuzzleHttp\Client;
 use Illuminate\Contracts\Support\Arrayable;
 use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\Config;
-use Illuminate\Support\Facades\Crypt;
 use Illuminate\Support\Facades\Date;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Storage;
@@ -59,12 +59,15 @@ abstract class BaseApi
 
     protected ?string $url;
 
+    protected Encrypter $encrypter;
+
     private string $traceId;
 
-    public function __construct(Application $application, string $lenderSlug)
+    public function __construct(Application $application, string $lenderSlug, Encrypter $encrypter)
     {
         $this->application = $application;
         $this->lenderSlug = $lenderSlug;
+        $this->encrypter = $encrypter;
 
         $this->lender = Lender::fromQuoteAlgorithmSlug($lenderSlug);
 
@@ -187,7 +190,7 @@ abstract class BaseApi
 
             Storage::put(
                 "traces/{$this->traceId}",
-                Crypt::encryptString(json_encode($request['body']))
+                $this->encrypter->encryptString(json_encode($request['body']))
             );
             $this->sendNotification($endpoint, $exception->getMessage(), $request);
 
