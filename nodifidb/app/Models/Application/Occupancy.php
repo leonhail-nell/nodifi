@@ -2,10 +2,13 @@
 
 namespace App\Models\Application;
 
+use App\Models\Concerns\CalculatesAge;
 use Illuminate\Database\Eloquent\Model;
 
 class Occupancy extends Model
 {
+    use CalculatesAge;
+
     public const OCCUPANCY_CURRENT = 'Current';
 
     public const OCCUPANCY_PREVIOUS = 'Previous';
@@ -118,5 +121,15 @@ class Occupancy extends Model
     public function scopePrevious($query): void
     {
         $query->where('occupancy_situation', static::OCCUPANCY_PREVIOUS);
+    }
+
+    public function getYearsAttribute(): int
+    {
+        return $this->diffDates($this->start_date, $this->end_date);
+    }
+
+    public function getMonthsAttribute(): int
+    {
+        return $this->diffDates($this->start_date, $this->end_date, true);
     }
 }

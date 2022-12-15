@@ -56,6 +56,7 @@ return (new MattAllan\LaravelCodeStyle\Config())
         ],
         'ordered_interfaces' => true,
         'ordered_traits' => true,
+        'phpdoc_to_comment' => false,
         'psr_autoloading' => true,
         'return_type_declaration' => [
             'space_before' => 'none',

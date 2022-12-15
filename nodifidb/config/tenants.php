@@ -32,6 +32,16 @@ return [
             'logo_url' => env('APP_URL').'/assets/pdf/logo.png',
         ],
     ],
+    'byob' => [
+        'assisters' => [
+            'default' => 'nodifi-referral-hub',
+        ],
+        'bid' => [
+            'document_name' => 'Game Plan',
+            'primary_color' => '#00ABE6',
+            'logo_url' => env('APP_URL').'/assets/pdf/logo.png',
+        ],
+    ],
     'nectar' => [
         'assisters' => [
             'default' => 'nectar-referral-hub',

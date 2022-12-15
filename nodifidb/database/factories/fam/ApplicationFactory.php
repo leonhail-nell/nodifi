@@ -3,7 +3,9 @@
 /** @var \Illuminate\Database\Eloquent\Factory $factory */
 
 use App\Models\Application\Application;
+use App\Models\Application\Commitment;
 use App\Models\Application\Group;
+use App\Models\Application\Term;
 use App\Nodifi\Enum\Values\ApplicationStage;
 use App\Nodifi\Enum\Values\ApplicationStatus;
 use App\Nodifi\Enum\Values\ApplicationTarget;
@@ -278,6 +280,19 @@ $factory
         $application->lenderSubmissions()->save(
             FactoryHelpers::factory('lender-submissions')->make()
         );
+    });
+
+$factory
+    ->state(Application::class, 'with-commitments', fn () => [])
+    ->afterCreatingState(Application::class, 'with-commitments', function (Application $application) {
+        $commitment = $application->commitments()->save(
+            factory(Commitment::class)->make([
+                'committer_user_id' => $application->owner_user_id,
+                'application_id' => $application->id,
+            ])
+        );
+
+        $commitment->terms()->sync(Term::all());
     });
 
 $factory

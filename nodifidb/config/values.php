@@ -1015,6 +1015,7 @@ return [
         'choice',
         'fast',
         'loanmarket',
+        'byob',
         'plan',
         'nectar',
     ],

@@ -39,6 +39,15 @@ class PlentiLookupTest extends LookupTest
         $this->assertNull(FinanceType::fromNodifi('Variation'));
     }
 
+    /** @test */
+    public function it_uses_correct_fallback_values()
+    {
+        EnumAssertions::assertSameEnumValue(IncomeType::fromNodifi('does not exist'), 'Other');
+        EnumAssertions::assertSameEnumValue(MaritalStatus::fromNodifi('does not exist'), 'Other');
+        EnumAssertions::assertSameEnumValue(Provider::fromNodifi('does not exist'), 'Other');
+        EnumAssertions::assertSameEnumValue(Purpose::fromNodifi('does not exist'), 'Other');
+    }
+
     public function lenderLookupProvider(): array
     {
         return [

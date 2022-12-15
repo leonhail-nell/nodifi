@@ -201,7 +201,7 @@ trait AppPDF
             'Asset Value' => $asset->asset_value ?? 0,
             'Amount Owing' => $liability->amount_owing ?? 0,
             'Address' => self::getAddress($asset->address ?? null),
-            'Financial Institution' => $resource->financial_institution ?: $liability->financial_institution,
+            'Financial Institution' => $resource->financial_institution ?: $liability->financial_institution ?? null,
             'Monthly Payment' => self::getLiabilityMonthlyPayment($liability) ?? 0,
             'Credit Limit' => $liability->credit_limit ?? 0,
             'Year Make Model' => self::getCarDetails($asset ?? null),

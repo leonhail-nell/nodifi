@@ -23,6 +23,7 @@ trait B2bEnableSubmitMethod
             HybridOptionTenant::choice()->value,
             HybridOptionTenant::fast()->value,
             HybridOptionTenant::nectar()->value,
+            HybridOptionTenant::byob()->value,
         ]);
 
         if ($application->isCommercial() && $allPreviousStepsAreValid) {

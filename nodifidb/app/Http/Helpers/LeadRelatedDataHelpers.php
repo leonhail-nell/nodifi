@@ -15,6 +15,7 @@ class LeadRelatedDataHelpers
     const TENANT_GROUP_MAPPING = [
         'Nodifi' => 'NODIFI - NODI',
         'Loan Market' => 'LOAN MARKET - LMAF',
+        'BYOB' => 'LOAN MARKET - BYOB',
         'Plan' => 'LOAN MARKET - PLAN',
         'Fast' => 'LOAN MARKET - FAST',
         'Choice' => 'LOAN MARKET - CHCE',
@@ -502,6 +503,7 @@ class LeadRelatedDataHelpers
             case 'plan':
             case 'choice':
             case 'fast':
+            case 'byob':
                 return 'LMAF';
                 break;
             default:

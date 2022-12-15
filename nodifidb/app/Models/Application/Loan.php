@@ -2,8 +2,10 @@
 
 namespace App\Models\Application;
 
+use App\Nodifi\DataTransferObjects\LenderSubmissionFields;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Support\Str;
 
 class Loan extends Model
 {
@@ -268,5 +270,20 @@ class Loan extends Model
         }
 
         return $this->requested_payment_frequency;
+    }
+
+    public function getLenderSubmissionFieldsAttribute(): LenderSubmissionFields
+    {
+        return LenderSubmissionFields::fromModel($this);
+    }
+
+    public function isUnsecured(): bool
+    {
+        return Str::contains($this->selected_lender_quote_algorithm_slug ?: '', 'personal');
+    }
+
+    public function isSecured(): bool
+    {
+        return ! $this->isUnsecured();
     }
 }

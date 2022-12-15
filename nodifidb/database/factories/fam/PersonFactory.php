@@ -82,6 +82,7 @@ $factory->state(Person::class, 'consumer-individual', fn () => [
     'credit_status' => CreditStatus::noInfringements()->value,
     'comprehensive_credit_score' => '999',
     'lender_plenti_forsee_repayment' => 0,
+    'lender_society_one_visa_status' => 'Australian Citizen',
 ]);
 
 $factory->state(Person::class, 'primary-person', fn () => [

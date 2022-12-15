@@ -130,4 +130,12 @@ class Address extends Model
     {
         return Address::FOREIGN_KEY_NAME;
     }
+
+    public function getStreetAttribute(): string
+    {
+        return trim(vsprintf('%s %s', [
+            $this->street_name,
+            $this->street_type,
+        ]));
+    }
 }

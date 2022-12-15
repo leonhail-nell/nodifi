@@ -126,6 +126,7 @@ return [
         'NAB' => 'NAB',
         'Westpac' => 'Westpac',
         'Latitude' => 'Latitude/GE',
+        'Other' => 'Other',
     ],
     'terms' => [
         'personal' => [

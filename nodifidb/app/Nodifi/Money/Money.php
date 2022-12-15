@@ -25,6 +25,13 @@ class Money
             return;
         }
 
+        if ($amount instanceof Money) {
+            /** @var \Money\Money $amount */
+            $this->money = BaseMoney::AUD($amount->getAmount());
+
+            return;
+        }
+
         $this->money = BaseMoney::AUD(bcmul(100, $amount ?: 0));
     }
 

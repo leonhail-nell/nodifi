@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Nodifi\Lenders\Credentials\Concerns;
 
 use App\Nodifi\Encryption\Encrypter;

@@ -935,6 +935,7 @@ class Application extends Model
             case 'plan':
             case 'choice':
             case 'fast':
+            case 'byob':
                 return 'LMAF';
                 break;
             default:

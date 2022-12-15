@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Nodifi\Lenders\Connectors;
 
 use Sammyjo20\Saloon\Http\SaloonConnector;

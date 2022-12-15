@@ -15,7 +15,7 @@ use Illuminate\Support\Facades\Log;
 /**
  * Salesforce Account Provision Service.
  *
- * This service is setup specifically (and is strictly authoirsed) for loanmarket, plan, choice, fast tenants
+ * This service is setup specifically (and is strictly authoirsed) for loanmarket, plan, choice, fast, byob tenants
  *
  * It will allow anyone with read-all-users permissions to provision partners (groups) and users in Salesforce via this auth protected Nodifi endpoint
  */
@@ -23,7 +23,7 @@ class SalesforceAccountProvisionService extends Service
 {
     use EmailData;
 
-    const allowableTenants = ['plan', 'fast', 'choice', 'loanmarket'];
+    const allowableTenants = ['plan', 'fast', 'choice', 'loanmarket', 'byob'];
 
     protected $name = 'salesforce-account-provision';
 

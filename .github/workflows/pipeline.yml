@@ -84,14 +84,16 @@ jobs:
           CENTRAL_DB_HOST: 127.0.0.1
           NOWFINANCE_URL: https://nowfinance.lender.test
           NOWFINANCE_TOKEN_KEY: default-token-key
-          PLENTI_URL: https://plenti.lender.test
-          PLENTI_ASSET_PARTNER_ID: default-plenti-asset-partner-id
-          PLENTI_PERSONAL_PARTNER_ID: default-plenti-personal-partner-id
-          PLENTI_EMAIL: penti.personal@nodifi.test
-          SOCIETYONE_URL: https://societyone.lender.test
-          SOCIETYONE_AGGREGATOR_ID: default-society-one-aggregator-id
-          SOCIETYONE_BROKER_ID: default-society-one-broker-id
-          SOCIETYONE_API_KEY: default-society-one-api-key
+          PLENTI_MODE: development
+          PLENTI_URL: https://api.test.plenti.cloud
+          PLENTI_EMAIL: ${{secrets.PLENTI_EMAIL_UAT}}
+          PLENTI_PERSONAL_PARTNER_ID: ${{secrets.PLENTI_PERSONAL_PARTNER_ID_UAT}}
+          PLENTI_ASSET_PARTNER_ID: ${{secrets.PLENTI_ASSET_PARTNER_ID_UAT}}
+          SOCIETYONE_MODE: development
+          SOCIETYONE_URL: https://uat-partner-api.societyone.com.au
+          SOCIETYONE_AGGREGATOR_ID: ${{secrets.SOCIETYONE_AGGREGATOR_ID_UAT}}
+          SOCIETYONE_BROKER_ID: ${{secrets.SOCIETYONE_BROKER_ID_UAT}}
+          SOCIETYONE_API_KEY: ${{secrets.SOCIETYONE_API_KEY_UAT}}
           WKHTML_TO_PDF: /usr/bin/wkhtmltopdf
         run: |
           cd nodifidb

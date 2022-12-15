@@ -1,0 +1,22 @@
+additionalIncome:
+    - { amount: 9988, frequency: Monthly, name: 'Acme Company', type: Full-time }
+debts:
+    - { amountOwing: 99000, consolidate: true, financialInstitution: Afterpay, jointMortgage: false, limit: 12345, repaymentAmount: 1000, repaymentFrequency: Monthly, type: Mortgage }
+    - { amountOwing: 10000, consolidate: false, financialInstitution: Latitude, jointMortgage: false, limit: 12345, repaymentAmount: 2000, repaymentFrequency: Weekly, type: 'Credit Card/Overdraft' }
+expenses:
+    livingExpenses: 1000
+    rentAmount: 1733
+    rentFrequency: Monthly
+primaryIncome:
+    amount: 238884
+    frequency: Monthly
+    name: 'Vianca`s Corporation For Company'
+    partnerIncome: 0
+    type: Full-time
+quote:
+    amount: 20000
+    applicationId: test-quote-id
+    brokerServiceFee: 1100
+    loanType: Secured
+    repaymentFrequency: Monthly
+    term: 3

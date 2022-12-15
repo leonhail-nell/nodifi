@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Nodifi\Lenders\Credentials\Pepper;
 
 class Asset extends Pepper

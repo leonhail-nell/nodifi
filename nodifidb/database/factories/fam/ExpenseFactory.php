@@ -42,6 +42,12 @@ $factory->state(Expense::class, 'mortgage-investment', fn () => [
     'payment_amount' => 2000,
 ]);
 
+$factory->state(Expense::class, 'renter-agent', fn () => [
+    'kind_id' => ExpenseEnum::renterAgent()->value,
+    'payment_frequency' => Frequency::fortnightly()->value,
+    'payment_amount' => 800,
+]);
+
 $factory->state(Expense::class, 'credit-card', fn () => [
     'kind_id' => ExpenseEnum::creditCard()->value,
     'payment_frequency' => Frequency::fortnightly()->value,

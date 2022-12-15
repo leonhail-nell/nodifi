@@ -217,4 +217,12 @@ class Expense extends Model
     {
         return optional(ExpenseEnum::tryFrom($this->kind_id))->isLivingExpenses() ?: false;
     }
+
+    public function isRental(): bool
+    {
+        return in_array(ExpenseEnum::tryFrom($this->kind_id), [
+            ExpenseEnum::renterAgent(),
+            ExpenseEnum::renterPrivate(),
+        ]);
+    }
 }

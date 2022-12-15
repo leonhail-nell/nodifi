@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Nodifi\Lenders\Credentials\NowFinance;
 
 use App\Nodifi\Lenders\Credentials\Credentials;

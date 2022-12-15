@@ -18,6 +18,7 @@ trait includePreferenceAndPrioritiesForB2BConsumerMethod
             HybridOptionTenant::choice()->value,
             HybridOptionTenant::fast()->value,
             HybridOptionTenant::nectar()->value,
+            HybridOptionTenant::byob()->value,
         ]);
 
         return $hasHybridOptions ? $application->hybrid_tnf !== 1 : true;
