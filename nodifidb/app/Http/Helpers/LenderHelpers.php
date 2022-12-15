@@ -55,7 +55,7 @@ class LenderHelpers
         return collect(config('nodifi-api-service-init-data.flow_group'))->search(fn ($slugs) => in_array($flowSlug, $slugs)) ?: null;
     }
 
-    public static function sendErrorEmailNotif($data, $lenderName)
+    public static function sendErrorEmailNotif(array $data, string $lender)
     {
         $nodifiURL = self::getApplicationURL($data['application']);
 
@@ -72,6 +72,7 @@ class LenderHelpers
                 'api-endpoint' => $data['api-endpoint'],
                 'error-message' => $data['error-message'],
                 'trace-id' => $data['trace'],
+                'lender' => $lender,
             ],
             'template' => 'emails/templates/bits/error-lender-api',
         ];

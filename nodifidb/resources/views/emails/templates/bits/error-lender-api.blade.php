@@ -9,6 +9,7 @@
 			<p> Application URL: {{ $body['url'] }}</p>
 			<p> Application Id: {{ $body['application-id'] }}</p>
 			<p> API Endpoint: {{ $body['api-endpoint'] }}</p>
+			<p> Lender: {{ $body['lender'] }}</p>
 			<p> Error: {{ $body['error-message'] }}</p>
 		</div>
 	
