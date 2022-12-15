@@ -255,7 +255,7 @@ abstract class BaseApi
         return Validator::make($validatablePayload, $rules);
     }
 
-    protected function saveResponse(array $response, string $responseId)
+    protected function saveResponse(array $response, string $responseId): void
     {
         if (! empty($response)) {
             $this->lenderSubmission->update([
