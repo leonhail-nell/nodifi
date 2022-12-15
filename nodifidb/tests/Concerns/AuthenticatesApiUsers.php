@@ -62,19 +62,34 @@ trait AuthenticatesApiUsers
      * @param  string  $password
      * @return array<string, string>
      */
-    public function authenticateAs(User $user, string $password = 'secret'): array
+    public function authenticateAs(User $user, string $password = 'secret', array $customHeaders = []): array
     {
         $client = $this->createClient($user);
 
-        $token = $this
+        if (! blank($customHeaders)) {
+            $token = $this
+            ->withHeaders($customHeaders)
+                ->postJson(route('passport.token'), [
+                    'client_id' => $client->id,
+                    'client_secret' => $client->secret,
+                    'username' => $user->username,
+                    'password' => $password,
+                    'grant_type' => 'password',
+
+                ])
+                ->json('access_token', '');
+        } else {
+            $token = $this
             ->postJson(route('passport.token'), [
-                'client_id' => $client->id,
-                'client_secret' => $client->secret,
-                'username' => $user->username,
-                'password' => $password,
-                'grant_type' => 'password',
-            ])
-            ->json('access_token', '');
+                    'client_id' => $client->id,
+                    'client_secret' => $client->secret,
+                    'username' => $user->username,
+                    'password' => $password,
+                    'grant_type' => 'password',
+
+                ])
+                ->json('access_token', '');
+        }
 
         return ['Authorization' => "Bearer {$token}"];
     }
