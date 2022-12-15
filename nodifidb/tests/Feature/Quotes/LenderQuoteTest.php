@@ -71,7 +71,9 @@ class LenderQuoteTest extends TenantedTestCase
                         ],
                     ],
                 ],
-            ], $this->authenticateAs($this->resolveActor('admin'), 'secret', ['X-Request-ID' => 'lender-test']))
+            ], array_merge($this->authenticateAs($this->resolveActor('admin'), 'secret'), [
+                'X-Request-ID' => 'lender-test',
+            ]))
             ->tap(function (TestResponse $response) use ($lender, $assertions) {
                 // As the lender quote data that comes from our integrations is double-encoded
                 // we need to manually decode it, then assert against the returned dataset.
