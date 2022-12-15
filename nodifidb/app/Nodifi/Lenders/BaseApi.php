@@ -202,7 +202,7 @@ abstract class BaseApi
                 $this->sendNotification($endpoint, $exception->getMessage(), $request);
             }
 
-            Log::error('Unable to submit application to lender', [
+            Log::error('Unable to submit lender POST request', [
                 'trace' => $this->traceId,
                 'application' => $this->application->guid,
                 'lender' => $this->lenderSlug,
@@ -227,7 +227,7 @@ abstract class BaseApi
             $response = $client->request('GET', $url, $request);
             $response = $response->getBody()->getContents();
         } catch (Exception $exception) {
-            Log::error('Unable to run GET method', [
+            Log::error('Unable to submit lender GET request', [
                 'trace' => $this->traceId,
                 'application' => $this->application->guid,
                 'lender' => $this->lenderSlug,
