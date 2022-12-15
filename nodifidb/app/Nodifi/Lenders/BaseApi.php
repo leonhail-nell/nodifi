@@ -282,14 +282,12 @@ abstract class BaseApi
             return;
         }
 
-        $data = [
+        LenderHelpers::sendErrorEmailNotif([
             'application' => $this->application,
             'api-endpoint' => $endpoint,
             'error-message' => $message,
             'trace' => $this->traceId,
-        ];
-
-        LenderHelpers::sendErrorEmailNotif($data, $this->lenderSlug);
+        ], $this->lenderSlug);
     }
 
     protected function commit(Application $application, string $termGroupSlug, array $termSlugs): array
