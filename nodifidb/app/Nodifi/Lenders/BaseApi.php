@@ -276,7 +276,7 @@ abstract class BaseApi
         ]);
     }
 
-    private function sendNotification(string $endpoint, string $message, array $request = []): void
+    private function sendNotification(string $endpoint, string $message): void
     {
         if (blank($message) || $message == 'null') {
             return;
