@@ -120,7 +120,7 @@ abstract class BaseApi
             'external_data' => $externalData,
         ]);
 
-        if ($this->application->target->isLender()) {
+        if (optional($this->application->target)->isLender() ?: false) {
             $this->application->update([
                 'status' => ApplicationStatus::draft(),
                 'stage' => ApplicationStage::submissionToTargetFailed(),
