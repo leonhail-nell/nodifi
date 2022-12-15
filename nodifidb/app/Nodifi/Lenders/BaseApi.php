@@ -192,8 +192,10 @@ abstract class BaseApi
                 "traces/{$this->traceId}",
                 $this->encrypter->encryptString(json_encode($request['body']))
             );
-            $this->sendNotification($endpoint, $exception->getMessage(), $request);
 
+            if (! app()->isLocal()) {
+                $this->sendNotification($endpoint, $exception->getMessage(), $request);
+            }
 
             Log::error('Unable to submit application to lender', [
                 'trace' => $this->traceId,
