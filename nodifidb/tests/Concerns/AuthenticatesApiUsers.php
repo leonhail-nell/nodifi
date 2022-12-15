@@ -66,7 +66,7 @@ trait AuthenticatesApiUsers
     {
         $client = $this->createClient($user);
 
-            $token = $this
+        $token = $this
             ->withHeaders($customHeaders)
                 ->postJson(route('passport.token'), [
                     'client_id' => $client->id,
