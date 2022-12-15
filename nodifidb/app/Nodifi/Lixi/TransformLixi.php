@@ -21,7 +21,6 @@ use App\Nodifi\Lixi\Actions\AssociatesCalculation;
 use App\Nodifi\Lixi\Actions\AssociateTrustApplicants;
 use App\Nodifi\Lixi\Actions\BroadcastsCreation;
 use App\Nodifi\Lixi\Actions\CreateApplication;
-use App\User;
 use Illuminate\Pipeline\Pipeline;
 use Illuminate\Support\Facades\App;
 
@@ -31,9 +30,9 @@ class TransformLixi
 
     protected LixiTraveler $traveler;
 
-    public function __construct(LixiPackage $package, User $user)
+    public function __construct(LixiPackage $package)
     {
-        $this->traveler = LixiTraveler::make()->setLixiPackage($package)->setUser($user);
+        $this->traveler = LixiTraveler::make()->setLixiPackage($package);
     }
 
     public function toNodifi(): Application
