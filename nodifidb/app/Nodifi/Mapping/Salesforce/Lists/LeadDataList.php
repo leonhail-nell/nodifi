@@ -6,6 +6,7 @@ use App\Http\Controllers\SalesforceDataController;
 use App\Http\Helpers\LeadRelatedDataHelpers as Helpers;
 use App\Models\Application\Application;
 use App\Nodifi\Enum\Values\Form;
+use App\Nodifi\Enum\Values\PaymentTerm;
 use App\Nodifi\Mapping\Salesforce\ApplicationData;
 
 class LeadDataList
@@ -262,7 +263,7 @@ class LeadDataList
             'Inbound_Submission_Comments__c' => $attributes['submission-comments'],
             'Client_Ideal_Repayment__c' => number_format((float) $attributes['quoted-monthly-payments'], 2, '.', ''),
             'Term_Requested__c' => $attributes['quoted-term-months'] ? $attributes['quoted-term-months'].' months' : null,
-            'Payment_Terms__c' => $attributes['quoted-payment-terms'],
+            'Payment_Terms__c' => (string) data_get($attributes, 'quoted-payment-terms', PaymentTerm::inArrears()),
             'Balloon_Requested__c' => $attributes['quoted-balloon'],
             'Mentioned_Rate__c' => $attributes['quoted-customer-rate'],
             'Scenario__c' => data_get($this->sub->external_data, 'sf-case'),

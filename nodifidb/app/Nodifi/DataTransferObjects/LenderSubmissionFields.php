@@ -55,7 +55,7 @@ class LenderSubmissionFields extends DataTransferObject
             'brokerCommissionIncGst' => data_get($loan, "{$prefix}_broker_commission_inc_gst"),
             'brokerFee' => data_get($loan, "{$prefix}_broker_fee"),
             'monthlyPayments' => data_get($loan, "{$prefix}_monthly_payments"),
-            'paymentTerms' => data_get($loan, "{$prefix}_payment_terms"),
+            'paymentTerms' => data_get($loan, "{$prefix}_payment_terms", PaymentTerm::inArrears()),
             'termMonths' => data_get($loan, "{$prefix}_term_months"),
             'type' => $prefix,
             'paymentFrequency' => (optional($loan->application->target)->isAssister() ?: false)

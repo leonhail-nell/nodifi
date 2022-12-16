@@ -86,4 +86,24 @@ class LoanTest extends TenantedTestCase
             EnumAssertions::assertSameEnum(Frequency::monthly(), $fields->paymentFrequency);
         });
     }
+
+    /** @test */
+    public function it_sets_default_value_for_payment_terms()
+    {
+        /** @var \App\Models\Application\Application */
+        $application = FactoryHelpers::factory('applications')->states([
+            'target-lender',
+            'consumer-individual',
+        ])->create();
+
+        $application->loan()->update([
+            'requested_payment_terms' => null,
+        ]);
+
+        $this->assertNull($application->loan->requested_payment_terms);
+
+        tap($application->loan->lender_submission_fields, function (LenderSubmissionFields $fields) {
+            EnumAssertions::assertSameEnum(PaymentTerm::inArrears(), $fields->paymentTerms);
+        });
+    }
 }

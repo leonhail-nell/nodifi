@@ -5,6 +5,7 @@ namespace App\Nodifi\Mapping\Salesforce\Lists;
 use App\Http\Helpers\LeadRelatedDataHelpers as Helpers;
 use App\Models\Application\Application;
 use App\Models\Application\Lender;
+use App\Nodifi\Enum\Values\PaymentTerm;
 use App\Nodifi\Mapping\Salesforce\ApplicationData;
 
 class OpportunityList
@@ -71,7 +72,7 @@ class OpportunityList
                 'Requested_Payment_Frequency__c' => $attributes['requested-payment-frequency'],
                 'Hub_Term_months__c' => $attributes['quoted-term-months'],
                 'Hub_Monthly_Payments__c' => $attributes['quoted-monthly-payments'],
-                'Hub_Payment_Terms__c' => $attributes['quoted-payment-terms'],
+                'Hub_Payment_Terms__c' => (string) data_get($attributes, 'quoted-payment-terms', PaymentTerm::inArrears()),
                 'Hub_NAF__c' => $attributes['quoted-naf'],
                 'Hub_Balloon__c' => $attributes['quoted-balloon'],
                 'Hub_Base_Rate__c' => $attributes['quoted-base-rate'],
