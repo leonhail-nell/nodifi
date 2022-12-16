@@ -49,8 +49,8 @@ class QuotePdfServiceTest extends TenantedTestCase
         $quoteSetting = FactoryHelpers::factory('quote-settings')
             ->state('commercial-asset')
             ->create([
-                'abn_registered_term' => Date::now(),
-                'gst_registered_term' => Date::now(),
+                'abn_registered_term' => '2019-01-01',
+                'gst_registered_term' => '2019-01-01',
             ]);
 
         $quoteSetting->quote()->save(FactoryHelpers::factory('quotes')->make());
@@ -66,8 +66,8 @@ class QuotePdfServiceTest extends TenantedTestCase
             ], $this->authenticateAs($this->resolveActor('admin')))
             ->assertStatus(200);
 
-        $this->assertSame('06 Sep 2022', $response->original['Key Information']['ABN Reg. Date']);
-        $this->assertSame('06 Sep 2022', $response->original['Key Information']['GST Reg. Date']);
+        $this->assertSame('01 Jan 2019', $response->original['Key Information']['ABN Reg. Date']);
+        $this->assertSame('01 Jan 2019', $response->original['Key Information']['GST Reg. Date']);
     }
 
     /** @test */

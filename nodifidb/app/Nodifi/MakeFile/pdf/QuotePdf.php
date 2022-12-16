@@ -47,13 +47,13 @@ class QuotePdf
             foreach ($fields['Quote PDF'][$lb] as $key => $field) {
                 switch ($field['type']) {
                     case 'date':
-                        $val = ! blank($qs->$key) ? self::formatDate(Carbon::parse($qs->key)) : $qs->key;
+                        $val = ! blank(data_get($qs, $key)) ? self::formatDate(Carbon::parse(data_get($qs, $key))) : data_get($qs, $key);
                         break;
                     case 'money':
-                        $val = self::formatMoney($qs->$key);
+                        $val = self::formatMoney(data_get($qs, $key));
                         break;
                     default:
-                        $val = $qs->$key;
+                        $val = data_get($qs, $key);
                         break;
                 }
 
