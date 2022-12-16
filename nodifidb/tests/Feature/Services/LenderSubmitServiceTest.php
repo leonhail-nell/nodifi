@@ -92,7 +92,7 @@ class LenderSubmitServiceTest extends TenantedTestCase
                 'data' => [
                     'application' => $application->guid,
                 ],
-            ], $this->authenticateAs($this->resolveActor('admin'), 'secret'))
+            ], $this->authenticateAs($this->resolveActor('admin')))
             ->assertOk()
             ->json('message');
 
@@ -137,7 +137,7 @@ class LenderSubmitServiceTest extends TenantedTestCase
                 'data' => [
                     'application' => $application->guid,
                 ],
-            ], $this->authenticateAs($this->resolveActor('admin'), 'secret'))
+            ], $this->authenticateAs($this->resolveActor('admin')))
             ->assertOk()
             ->json('message');
 
@@ -187,7 +187,7 @@ class LenderSubmitServiceTest extends TenantedTestCase
                 'data' => [
                     'application' => $application->guid,
                 ],
-            ], $this->authenticateAs($this->resolveActor('admin'), 'secret'))
+            ], $this->authenticateAs($this->resolveActor('admin')))
             ->assertOk();
 
         $this->assertEquals(1, $application->lenderSubmissions()->active()->count());
@@ -262,7 +262,7 @@ class LenderSubmitServiceTest extends TenantedTestCase
                 'data' => [
                     'application' => $application->id,
                 ],
-            ], $this->authenticateAs($this->resolveActor('admin'), 'secret'))
+            ], $this->authenticateAs($this->resolveActor('admin')))
             ->assertJsonValidationErrors([
                 'application',
             ])
@@ -287,7 +287,7 @@ class LenderSubmitServiceTest extends TenantedTestCase
         $this
             ->postJson(route('run-service', 'lender-submit'), [
                 'data' => [],
-            ], $this->authenticateAs($this->resolveActor('admin'), 'secret'))
+            ], $this->authenticateAs($this->resolveActor('admin')))
             ->assertJsonValidationErrors([
                 'application',
             ])
@@ -321,7 +321,7 @@ class LenderSubmitServiceTest extends TenantedTestCase
                 'data' => [
                     'application' => $application->guid,
                 ],
-            ], $this->authenticateAs($this->resolveActor('admin'), 'secret'))
+            ], $this->authenticateAs($this->resolveActor('admin')))
             ->assertOk();
 
         $this->assertNotEmpty($application->getActiveLenderSubmissionFromLenderSlug('api-personal-now-finance'));
@@ -361,7 +361,7 @@ class LenderSubmitServiceTest extends TenantedTestCase
                 'data' => [
                     'application' => $application->guid,
                 ],
-            ], $this->authenticateAs($this->resolveActor('admin'), 'secret'))
+            ], $this->authenticateAs($this->resolveActor('admin')))
             ->assertOk();
 
         EnumAssertions::assertSameEnum(ApplicationStage::submittingToTarget(), $application->fresh()->stage);
@@ -404,7 +404,7 @@ class LenderSubmitServiceTest extends TenantedTestCase
                 'data' => [
                     'application' => $application->guid,
                 ],
-            ], $this->authenticateAs($this->resolveActor('admin'), 'secret'))
+            ], $this->authenticateAs($this->resolveActor('admin')))
             ->assertOk();
 
         Event::assertDispatched(
@@ -441,7 +441,7 @@ class LenderSubmitServiceTest extends TenantedTestCase
                 'data' => [
                     'application' => $application->guid,
                 ],
-            ], $this->authenticateAs($this->resolveActor('admin'), 'secret'))
+            ], $this->authenticateAs($this->resolveActor('admin')))
             ->assertOk();
 
         $this->assertNotEmpty($application->getActiveLenderSubmissionFromLenderSlug('api-personal-now-finance'));
@@ -483,7 +483,7 @@ class LenderSubmitServiceTest extends TenantedTestCase
                 'data' => [
                     'application' => $application->guid,
                 ],
-            ], $this->authenticateAs($this->resolveActor('user'), 'secret'))
+            ], $this->authenticateAs($this->resolveActor('user')))
             ->assertForbidden();
 
         $this->assertTrue($application->lenderSubmissions()->doesntExist());
@@ -552,7 +552,7 @@ class LenderSubmitServiceTest extends TenantedTestCase
                 'data' => [
                     'application' => $application->guid,
                 ],
-            ], $this->authenticateAs($this->resolveActor('admin'), 'secret'));
+            ], $this->authenticateAs($this->resolveActor('admin')));
 
         tap($application->fresh(), function (Application $application) {
             EnumAssertions::assertSameEnum(ApplicationTarget::lender(), $application->target);
@@ -590,7 +590,7 @@ class LenderSubmitServiceTest extends TenantedTestCase
                 'data' => [
                     'application' => $application->guid,
                 ],
-            ], $this->authenticateAs($this->resolveActor('admin'), 'secret'))
+            ], $this->authenticateAs($this->resolveActor('admin')))
             ->assertOk();
 
         $this->assertEquals(1, $application->lenderSubmissions()->active()->count());
@@ -638,7 +638,7 @@ class LenderSubmitServiceTest extends TenantedTestCase
                 'data' => [
                     'application' => $application->guid,
                 ],
-            ], $this->authenticateAs($this->resolveActor('admin'), 'secret'))
+            ], $this->authenticateAs($this->resolveActor('admin')))
             ->assertOk()
             ->json('message');
 
@@ -683,7 +683,7 @@ class LenderSubmitServiceTest extends TenantedTestCase
                 'data' => [
                     'application' => $application->guid,
                 ],
-            ], $this->authenticateAs($this->resolveActor('admin'), 'secret'))
+            ], $this->authenticateAs($this->resolveActor('admin')))
             ->assertOk()
             ->tap(function (TestResponse $response) use ($application) {
                 $this->assertEqualsCanonicalizing([
@@ -735,7 +735,7 @@ class LenderSubmitServiceTest extends TenantedTestCase
                 'data' => [
                     'application' => $application->guid,
                 ],
-            ], $this->authenticateAs($this->resolveActor('admin'), 'secret'))
+            ], $this->authenticateAs($this->resolveActor('admin')))
             ->assertOk()
             ->json('message');
 
@@ -778,7 +778,7 @@ class LenderSubmitServiceTest extends TenantedTestCase
                 'data' => [
                     'application' => $application->guid,
                 ],
-            ], $this->authenticateAs($this->resolveActor('admin'), 'secret'))
+            ], $this->authenticateAs($this->resolveActor('admin')))
             ->assertOk()
             ->json('message');
 
@@ -826,7 +826,7 @@ class LenderSubmitServiceTest extends TenantedTestCase
                 'data' => [
                     'application' => $application->guid,
                 ],
-            ], $this->authenticateAs($this->resolveActor('admin'), 'secret'))
+            ], $this->authenticateAs($this->resolveActor('admin')))
             ->assertOk()
             ->json('message');
 
@@ -873,7 +873,7 @@ class LenderSubmitServiceTest extends TenantedTestCase
                 'data' => [
                     'application' => $application->guid,
                 ],
-            ], $this->authenticateAs($this->resolveActor('admin'), 'secret'))
+            ], $this->authenticateAs($this->resolveActor('admin')))
             ->assertOk()
             ->json('message');
 
@@ -941,7 +941,7 @@ class LenderSubmitServiceTest extends TenantedTestCase
                     'application' => $application->guid,
                     'lender' => $lender,
                 ],
-            ], $this->authenticateAs($this->resolveActor('admin'), 'secret'))
+            ], $this->authenticateAs($this->resolveActor('admin')))
             ->assertOk()
             ->json('message');
 
@@ -991,7 +991,7 @@ class LenderSubmitServiceTest extends TenantedTestCase
                     'application' => $application->guid,
                     'lender' => 'api-personal-society-one',
                 ],
-            ], $this->authenticateAs($this->resolveActor('admin'), 'secret'))
+            ], $this->authenticateAs($this->resolveActor('admin')))
             ->assertOk()
             ->json();
 
