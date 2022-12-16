@@ -34,7 +34,7 @@ trait ParsesDates
             return null;
         }
 
-        if (Arr::has($parameters, 'Hour', 'Minute', 'Second')) {
+        if (Arr::has($parameters, ['Hour', 'Minute', 'Second'])) {
             return Date::parse(vsprintf('%s-%s-%s %s:%s:%s', [
                 Arr::get($parameters, 'Year'),
                 Arr::get($parameters, 'Month'),
