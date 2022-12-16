@@ -56,7 +56,7 @@ class AccessSeeker
         return array_merge($debtsDetails, $applicantDetails, [
             'loan_purpose' => $this->enums['loan_purpose'][$this->loan->personal_loan_reason],
             'loan_amount' => $this->loan->lender_loan_amount ?: 0,
-            'term_in_months' => data_get($this->loan, "{$this->application->targetField()}_term_months"),
+            'term_in_months' => $this->loan->lender_submission_fields->termMonths,
             'billing_frequency' => $this->enums['billing_frequency'][$this->loan->lender_payment_frequency],
             'joint_application' => $isJointApplication,
 
@@ -64,7 +64,7 @@ class AccessSeeker
 
             'secured_application' => '0',
 
-            'origination_fee' => $this->loan->$this->prefix.'_broker_fee' ?? 0,
+            'origination_fee' => $this->loan->lender_submission_fields->brokerFee->toInteger(),
         ]);
     }
 
