@@ -65,16 +65,12 @@ abstract class BaseApi
 
     private string $traceId;
 
-    public function __construct(
-        Application $application,
-        string $lenderSlug,
-        Encrypter $encrypter,
-        Request $request
-    ) {
+    public function __construct(Application $application, string $lenderSlug, ?Encrypter $encrypter = null)
+    {
         $this->application = $application;
         $this->lenderSlug = $lenderSlug;
-        $this->encrypter = $encrypter;
-        $this->traceId = $request->header('X-Request-ID', (string) Str::uuid());
+        $this->encrypter = $encrypter ?: App::make(Encrypter::class);
+        $this->traceId = request()->header('X-Request-ID', (string) Str::uuid());
 
         $this->lender = Lender::fromQuoteAlgorithmSlug($lenderSlug);
 
