@@ -37,7 +37,7 @@ class SubmitApplicationTest extends TenantedTestCase
      */
     public function it_submits_an_application(string $applicationGuid)
     {
-        Date::setTestNow(Date::now()->startOfDay());
+        Date::setTestNow('2022-12-16 00:00:00');
 
         $application = Application::firstWhere('guid', $applicationGuid);
 
@@ -60,7 +60,7 @@ class SubmitApplicationTest extends TenantedTestCase
             EnumAssertions::assertSameEnum(ApplicationStatus::submitted(), $application->status);
             EnumAssertions::assertSameEnum(ApplicationStage::submittedToLender(), $application->stage);
             EnumAssertions::assertSameEnum(LenderSubmissionStatus::lenderSubmissionSuccessful(), $application->lenderSubmissions->last()->status);
-            $this->assertEquals(Date::now(), $application->submitted_to_lender_date);
+            $this->assertEquals('2022-12-16 00:00:00', $application->submitted_to_lender_date);
         });
     }
 
