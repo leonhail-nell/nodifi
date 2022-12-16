@@ -73,7 +73,6 @@ trait AuthenticatesApiUsers
                 'username' => $user->username,
                 'password' => $password,
                 'grant_type' => 'password',
-
             ])
             ->json('access_token', '');
 
