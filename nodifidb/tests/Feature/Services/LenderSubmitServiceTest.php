@@ -16,6 +16,7 @@ use App\Nodifi\Lenders\NowFinance\SubmitApplication;
 use App\Nodifi\Lenders\Pepper\SubmitApplication as PepperSubmitApp;
 use App\Nodifi\Lenders\Plenti\SubmitApplication as PlentiSubmitApp;
 use App\Nodifi\Lenders\SocietyOne\SubmitApplication as SocietyOneSubmitApp;
+use App\User;
 use GuzzleHttp\Client;
 use GuzzleHttp\Psr7\Response;
 use Illuminate\Foundation\Testing\TestResponse;
@@ -512,7 +513,9 @@ class LenderSubmitServiceTest extends TenantedTestCase
                 'data' => [
                     'application' => $application->guid,
                 ],
-            ], $this->authenticateAsGuest())
+            ], array_merge($this->authenticateAsGuest(), [
+                'X-Request-ID' => 'lender-test',
+            ]))
             ->assertForbidden();
 
         $this->assertTrue($application->lenderSubmissions()->doesntExist());
@@ -544,7 +547,7 @@ class LenderSubmitServiceTest extends TenantedTestCase
             factory(Connector::class)->states('active', 'now-finance')->make()
         );
 
-        $response = $this
+        $this
             ->postJson(route('run-service', 'lender-submit'), [
                 'data' => [
                     'application' => $application->guid,
@@ -1008,5 +1011,12 @@ class LenderSubmitServiceTest extends TenantedTestCase
             EnumAssertions::assertSameEnum(LenderSubmissionStatus::lenderSubmissionFailed(), $application->lenderSubmissions->last()->status);
             $this->assertNull($application->submitted_to_lender_date);
         });
+    }
+
+    public function authenticateAs(User $user, string $password = 'secret'): array
+    {
+        return array_merge(parent::authenticateAs($user, $password), [
+            'X-Request-ID' => 'lender-test',
+        ]);
     }
 }

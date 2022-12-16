@@ -2,11 +2,11 @@
 
 namespace App\Nodifi\Lenders;
 
-use App\Http\Controllers\EmailController;
 use App\Http\Helpers\LenderHelpers;
 use App\Models\Application\Application;
 use App\Models\Application\Lender;
 use App\Models\Application\LenderSubmission;
+use App\Nodifi\Encryption\Encrypter;
 use App\Nodifi\Enum\Values\ApplicationStage;
 use App\Nodifi\Enum\Values\ApplicationStatus;
 use App\Nodifi\Enum\Values\LenderSubmissionStatus;
@@ -14,11 +14,14 @@ use App\Nodifi\Facades\NodifiData;
 use Exception;
 use GuzzleHttp\Client;
 use Illuminate\Contracts\Support\Arrayable;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\Config;
 use Illuminate\Support\Facades\Date;
 use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Facades\Validator;
+use Illuminate\Support\Str;
 use RuntimeException;
 
 abstract class BaseApi
@@ -58,10 +61,16 @@ abstract class BaseApi
 
     protected ?string $url;
 
-    public function __construct(Application $application, string $lenderSlug)
+    protected Encrypter $encrypter;
+
+    private string $traceId;
+
+    public function __construct(Application $application, string $lenderSlug, ?Encrypter $encrypter = null)
     {
         $this->application = $application;
         $this->lenderSlug = $lenderSlug;
+        $this->encrypter = $encrypter ?: App::make(Encrypter::class);
+        $this->traceId = request()->header('X-Request-ID', (string) Str::uuid());
 
         $this->lender = Lender::fromQuoteAlgorithmSlug($lenderSlug);
 
@@ -107,7 +116,7 @@ abstract class BaseApi
             'external_data' => $externalData,
         ]);
 
-        if ($this->application->target->isLender()) {
+        if (optional($this->application->target)->isLender() ?: false) {
             $this->application->update([
                 'status' => ApplicationStatus::draft(),
                 'stage' => ApplicationStage::submissionToTargetFailed(),
@@ -119,10 +128,10 @@ abstract class BaseApi
         }
 
         Log::error('Failed to submit application to lender', [
+            'trace' => $this->traceId,
             'application' => $this->application->guid,
             'lender' => $this->lenderSlug,
-            'reason' => $reason,
-            'stacktrace' => optional($exception)->getTrace(),
+            'error' => $reason,
         ]);
     }
 
@@ -133,7 +142,7 @@ abstract class BaseApi
             'logo-class' => $this->lender->logo,
             'supporting-docs' => [
                 'Please check with lender.',
-        ],
+            ],
             'quotable' => 'No',
             'actual-payment' => [],
             'variables' => [],
@@ -164,23 +173,15 @@ abstract class BaseApi
         $client = App::make(Client::class);
         $url = $this->url.'/'.$endpoint;
 
-        if (! app()->isLocal() && in_array($endpoint, $this->notifyEndpoints)) {
-            $nodifiURL = LenderHelpers::getApplicationURL($this->application);
-
-            $emailData = [
-                'to' => array_merge(config('mail.to.web_dev_support.address'), config('mail.to.product_owner.address')),
-                'subject' => ucfirst(config('app.env')).' - '.$this->lender->name.' JSON Request',
-                'body' => ['url' => $nodifiURL, 'body' => $request['body']],
-                'template' => 'emails/templates/bits/any',
-            ];
-
-            $email = new EmailController((object) $emailData);
-            $email->sendMail();
-        }
-
         try {
             $response = $client->request('POST', $url, $request);
             $response = $response->getBody()->getContents();
+
+            Log::info('Application submitted to lender', [
+                'trace' => $this->traceId,
+                'application' => $this->application->guid,
+                'lender' => $this->lenderSlug,
+            ]);
         } catch (Exception $exception) {
             $this->lenderSubmission->update([
                 'external_data' => [
@@ -188,15 +189,20 @@ abstract class BaseApi
                 ],
             ]);
 
-            if (! app()->isLocal() && in_array($endpoint, $this->notifyEndpoints)) {
+            Storage::put(
+                "traces/{$this->traceId}",
+                $this->encrypter->encryptString(json_encode($request['body']))
+            );
+
+            if (! app()->isLocal()) {
                 $this->sendNotification($endpoint, $exception->getMessage(), $request);
             }
 
-            Log::error('Unable to submit to lender', [
-                'application' => $this->application->id,
-                'lender' => $this->lender->name,
-                'message' => $exception->getMessage(),
-                'payload' => $request['body'],
+            Log::error('Unable to submit lender POST request', [
+                'trace' => $this->traceId,
+                'application' => $this->application->guid,
+                'lender' => $this->lenderSlug,
+                'error' => $exception->getMessage(),
             ]);
 
             return [
@@ -210,14 +216,19 @@ abstract class BaseApi
 
     protected function get($request, $endpoint)
     {
-        $client = new Client();
+        $client = App::make(Client::class);
         $url = $this->url.'/'.$endpoint;
 
         try {
             $response = $client->request('GET', $url, $request);
             $response = $response->getBody()->getContents();
         } catch (Exception $exception) {
-            Log::error('Application ID: '.$this->application->id.' | '.$this->lender->name.' unable to run GET method: '.$exception->getMessage());
+            Log::error('Unable to submit lender GET request', [
+                'trace' => $this->traceId,
+                'application' => $this->application->guid,
+                'lender' => $this->lenderSlug,
+                'error' => $exception->getMessage(),
+            ]);
 
             return [
                 'code' => 500,
@@ -245,7 +256,7 @@ abstract class BaseApi
         return Validator::make($validatablePayload, $rules);
     }
 
-    protected function saveResponse(array $response, string $responseId)
+    protected function saveResponse(array $response, string $responseId): void
     {
         if (! empty($response)) {
             $this->lenderSubmission->update([
@@ -255,28 +266,29 @@ abstract class BaseApi
             ]);
 
             $this->updateApplication();
-        } else {
-            Log::error('Unable to save external reference and external data', [
-                'lender' => $this->lenderSlug,
-                'application' => $this->application->id,
-              ]);
+
+            return;
         }
+
+        Log::error('Unable to save external reference and external data. Lender response was empty.', [
+            'trace' => $this->traceId,
+            'application' => $this->application->guid,
+            'lender' => $this->lenderSlug,
+        ]);
     }
 
-    private function sendNotification(string $endpoint, string $message, array $request = []): void
+    private function sendNotification(string $endpoint, string $message): void
     {
         if (blank($message) || $message == 'null') {
             return;
         }
 
-        $data = [
+        LenderHelpers::sendErrorEmailNotif([
             'application' => $this->application,
             'api-endpoint' => $endpoint,
             'error-message' => $message,
-            'request-payload' => data_get($request, 'body'),
-        ];
-
-        LenderHelpers::sendErrorEmailNotif($data, $this->lender->name);
+            'trace' => $this->traceId,
+        ], $this->lenderSlug);
     }
 
     protected function commit(Application $application, string $termGroupSlug, array $termSlugs): array

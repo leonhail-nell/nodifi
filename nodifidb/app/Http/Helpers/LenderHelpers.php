@@ -39,7 +39,9 @@ class LenderHelpers
 
     public static function getApplicationURL(Application $application)
     {
-        $flowStatus = $application->flowStatuses()->latest()->first();
+        if (is_null($flowStatus = $application->flowStatuses->sortByDesc('created_at')->first())) {
+            return;
+        }
 
         // https://medezi.nodificloud.com/medezi/flows/lender-submission-plenti-2/2/2510543e-baf6-0ffb-62aa-ed347f01f325
 
@@ -53,19 +55,26 @@ class LenderHelpers
         return collect(config('nodifi-api-service-init-data.flow_group'))->search(fn ($slugs) => in_array($flowSlug, $slugs)) ?: null;
     }
 
-    public static function sendErrorEmailNotif($data, $lenderName)
+    public static function sendErrorEmailNotif(array $data, string $lender)
     {
         $nodifiURL = self::getApplicationURL($data['application']);
 
         $emailData = [
-                'to' => array_merge(
-                    config('mail.to.web_dev_support.address'),
-                    config('mail.to.product_owner.address'),
-                    config('mail.to.sales_support.address')
-                ),
-                'subject' => ucfirst(config('app.env')).' - '.$lenderName.' Lender Submission Error',
-                'body' => ['url' => $nodifiURL, 'application-id' => $data['application']->id, 'api-endpoint' => $data['api-endpoint'], 'error-message' => $data['error-message'], 'request-payload' => $data['request-payload']],
-                'template' => 'emails/templates/bits/error-lender-api',
+            'to' => array_merge(
+                config('mail.to.web_dev_support.address'),
+                config('mail.to.product_owner.address'),
+                config('mail.to.sales_support.address')
+            ),
+            'subject' => ucfirst(config('app.env')).' - Lender Submission Error',
+            'body' => [
+                'url' => $nodifiURL,
+                'application-id' => data_get($data, 'application.guid'),
+                'api-endpoint' => $data['api-endpoint'],
+                'error-message' => $data['error-message'],
+                'trace-id' => $data['trace'],
+                'lender' => $lender,
+            ],
+            'template' => 'emails/templates/bits/error-lender-api',
         ];
 
         $email = new EmailController((object) $emailData);
