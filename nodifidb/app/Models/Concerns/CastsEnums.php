@@ -16,7 +16,7 @@ trait CastsEnums
      */
     protected function setEnum(string $enumClass, $value)
     {
-        if (is_null($value)) {
+        if (blank($value)) {
             return;
         }
 
