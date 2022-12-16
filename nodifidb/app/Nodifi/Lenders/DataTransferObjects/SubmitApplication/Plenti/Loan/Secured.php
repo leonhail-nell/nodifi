@@ -49,6 +49,8 @@ class Secured extends Loan
 
     public static function fromModel(LoanModel $loan, ?Purchase $purchase): self
     {
+        $purchase ??= Purchase::make();
+
         return new static([
             'addon' => 0,
             'deposit' => bcadd((string) $purchase->cash_deposit, (string) $purchase->trade_in_amount),
