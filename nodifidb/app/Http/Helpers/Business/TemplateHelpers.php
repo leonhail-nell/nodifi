@@ -79,7 +79,7 @@ class TemplateHelpers
         return $resource;
     }
 
-    public static function relateParts($app, $partKind, $parentPart, $childPart, $attributes = [])
+    public static function relateParts($app, $partKind, $parentPart, $childPart, $attributes = [], $partType = null)
     {
         $part = $app->parts()->where('kind_id', $partKind)->where($attributes);
 
@@ -97,6 +97,10 @@ class TemplateHelpers
             $part->application()->associate($app);
             $part->parent()->associate($parentPart);
             $part->child()->associate($childPart);
+
+            if (! blank($partType)) {
+                $part->where(['priority' => null, 'child_partable_id' => $childPart->id, 'child_partable_type' => $partType])->orWhere('priority', 0)->delete();
+            }
 
             $part->save();
         } else {
