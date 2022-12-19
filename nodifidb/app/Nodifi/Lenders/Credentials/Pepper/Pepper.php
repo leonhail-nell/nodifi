@@ -31,7 +31,7 @@ abstract class Pepper extends Credentials
             'client-id' => Arr::get($credentials, 'client-id'),
             'client-secret' => Arr::get($credentials, 'client-secret'),
             'loan-writer' => Arr::get($credentials, 'loan-writer'),
-            'merchant' => Arr::get($credentials, 'merchant'),
+            'merchant' => (int) Arr::get($credentials, 'merchant'),
         ]);
     }
 

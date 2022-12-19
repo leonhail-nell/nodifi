@@ -10,6 +10,7 @@ use App\Nodifi\Lenders\Credentials\Credentials;
 use App\Nodifi\Lenders\Credentials\Pepper\Pepper as PepperCredentials;
 use App\Nodifi\Lenders\Traits\Pepper;
 use Exception;
+use Illuminate\Support\Arr;
 
 class SubmitApplication extends BaseApi implements SubmitsApplications
 {
@@ -117,7 +118,7 @@ class SubmitApplication extends BaseApi implements SubmitsApplications
         }
 
         $this->payload = array_merge(
-            data_get($termsAndCondition, 'brokerDeclaration'),
+            Arr::except($termsAndCondition, 'privacyFlag'),
             $appInfo,
             $applicantsInfo,
         );
