@@ -14,7 +14,7 @@ class GroupsTableSeeder extends GroupSeeder
                 'active_theme_id' => 1,
                 'name' => 'Nodifi',
                 'slug' => 'nodifi',
-                'themes' => [1, 2, 3],
+                'themes' => [1, 2, 3, 8],
                 'organisation_id' => Organisation::slug('nodifi'),
             ],
             [

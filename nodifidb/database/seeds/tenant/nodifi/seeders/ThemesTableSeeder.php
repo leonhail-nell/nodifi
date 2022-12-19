@@ -59,6 +59,12 @@ class ThemesTableSeeder extends ThemeSeeder
                 'slug' => 'test-org-b-test-theme-b',
                 'organisation_id' => Organisation::slug('nodifi-test-org-2'),
             ],
+            [
+                'id' => 8,
+                'name' => 'Positive Salary Packaging Theme A',
+                'slug' => 'psp-a',
+                'organisation_id' => Organisation::slug('nodifi'),
+            ],
         ];
     }
 }
