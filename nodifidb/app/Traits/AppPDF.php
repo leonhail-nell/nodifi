@@ -7,6 +7,7 @@ use App\Http\Helpers\LeadRelatedDataHelpers as Helpers;
 use App\Models\Application\Business;
 use App\Models\Application\Person;
 use DateTime;
+use Illuminate\Support\Str;
 use Schema;
 
 // use Faker\Provider\Person;
@@ -116,7 +117,7 @@ trait AppPDF
                     $columns = Schema::getColumnListing('expenses');
 
                     foreach ($columns as $key => $col) {
-                        if (str_contains($col, 'living')) {
+                        if (Str::startsWith($col, 'living')) {
                             $living[] = $col;
                         }
                     }
