@@ -78,7 +78,7 @@ class LenderQuoteAlgorithmBaseData
         [
             'slug' => 'nod-asset-pepper-consumer',
             'lender_slug' => 'pepper',
-            'lender_submission_connector_type_id' => null,
+            'lender_submission_connector_type_id' => 5,
         ],
         [
             'slug' => 'nod-asset-liberty',
