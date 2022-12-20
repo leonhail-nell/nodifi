@@ -5,6 +5,7 @@ namespace App\Traits;
 use App\Http\Controllers\SalesforceDataController;
 use App\Http\Helpers\BidPDFHelpers as Helpers;
 use App\Http\Helpers\SalesforceApi\SalesforceException;
+use App\Models\Application\Purchase;
 use Exception;
 use Illuminate\Support\Facades\App;
 
@@ -633,22 +634,34 @@ trait BidPDF
         $origination_fee = $bidLender->origination_fee;
         $total_amount_fee = ($bidLender->required_loan_amount + $total_bank_fees + $origination_fee);
 
-        if (! empty($purchases)) {
-            $return_data['Purchase & Payout Amount'] = '$ '.number_format(($purchases->purchase_price + $purchases->payout_amount), 2);
-            $return_data['Deposit & Trade in Amount'] = '$ '.number_format(($purchases->cash_deposit + $purchases->trade_in_amount), 2);
-        } else {
-            $return_data['Purchase & Payout Amount'] = '$ 0';
-            $return_data['Deposit & Trade in Amount'] = '$ 0';
-        }
         $return_data['Required Loan Amount'] = '$ '.$required_loan_amount;
         $return_data['Total Bank Fees'] = '$ '.number_format($total_bank_fees, 2);
         $return_data['Origination Fee'] = '$ '.number_format($origination_fee, 2);
         $return_data['Total Amount Financed'] = '$ '.number_format($total_amount_fee, 2);
         $return_data['Preferred Supplier Type'] = $loan->sale_type;
-        $return_data['Have found the asset?'] = ($bid->client_found_asset == 1) ? 'Yes' : 'No';
         $return_data['Vehicle Preference Type'] = $bid->asset_preference_type;
 
-        return $return_data;
+        return array_merge(
+            self::mapPurchases($purchases),
+            $return_data
+        );
+    }
+
+    private static function mapPurchases(Purchase $purchase): array
+    {
+        if (empty($purchase)) {
+            return [
+                'Purchase & Payout Amount' => '$ 0',
+                'Deposit & Trade in Amount' => '$ 0',
+                'Have found the asset?' => 'No',
+            ];
+        }
+
+        return [
+            'Purchase & Payout Amount' => '$ '.number_format(($purchase->purchase_price + $purchase->payout_amount), 2),
+            'Deposit & Trade in Amount' => '$ '.number_format(($purchase->cash_deposit + $purchase->trade_in_amount), 2),
+            'Have found the asset?' => $purchase->vendor_known,
+        ];
     }
 
     private static function getOwnership($application)
