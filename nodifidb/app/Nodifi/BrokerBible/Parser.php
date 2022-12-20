@@ -141,7 +141,6 @@ abstract class Parser
         return collect($record)
             ->except('lender', 'prime', 'mid-prime', 'sub-prime')
             ->groupBy(fn ($value, $key) => Str::before($key, '-summary'))
-            ->reject(fn ($value, $key) => blank($key))
             ->map(function ($facet, $type) {
                 if ($type == 'asset-types') {
                     data_set($facet, '0', $this->parseAssetTypes($facet));

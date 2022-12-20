@@ -33,10 +33,6 @@ $factory->state(Business::class, 'primary-company-business', fn () => [
     'business_legal_name' => 'Vianca`s Corporation',
 ]);
 
-$factory->state(Business::class, 'commercial-company', fn () => [
-    'kind_id' => BusinessEnum::company()->value,
-]);
-
 $factory
     ->state(Business::class, 'null', [])
     ->afterMakingState(Business::class, 'null', function (Business $business) {

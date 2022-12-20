@@ -2,7 +2,6 @@
 
 namespace App\Models\Flex;
 
-use Illuminate\Database\Eloquent\Relations\HasOne;
 use Log;
 
 class Flow extends FlexModel
@@ -67,11 +66,6 @@ class Flow extends FlexModel
         ];
     }
 
-    public function parentFlow(): HasOne
-    {
-        return $this->hasOne(Flow::class, 'parent_flow_id');
-    }
-
     public function steps()
     {
         return $this->hasMany("$this->modelPath\Step");
@@ -119,57 +113,41 @@ class Flow extends FlexModel
         Log::debug('Flow::configuration - start...', ['flow_id' => $id]);
 
         $config = [];
-        $flows = Flow::query()
-            ->with([
-                'tags',
-                'parentFlow',
-                'redirect',
-                'steps' => fn ($query) => $query->with([
-                    'layout' => fn ($query) => $query->with([
-                        'spaces' => fn ($query) => $query->with([
-                            'blocks' => fn ($query) => $query->with([
-                                'component',
-                                'subscriptions',
-                                'listeners',
-                                'settings',
-                            ])->orderBy('order'),
-                        ]),
-                    ]),
-                    'listeners',
-                    'states' => fn ($query) => $query->with([
-                        'stateType',
-                        'methods',
-                    ]),
-                ])->orderBy('index'),
-            ])
-            ->when(! blank($id), fn ($query) => $query->where('id', $id))
-            ->get();
+        $flows = ($id) ? [Flow::find($id)] : Flow::all();
 
-        foreach ($flows->filter() as $flow) {
-            foreach ($flow->tags as $tag) {
+        foreach ($flows as $flow) {
+            $tags = $flow->tags()->get();
+
+            foreach ($tags as $tag) {
                 $config['flow']['tags'][] = $tag->name;
             }
 
             // parent flow
-            if (! empty($flow->parentFlow)) {
+            $parentFlow = Flow::find($flow->parent_flow_id);
+            if (! empty($parentFlow)) {
                 $config['flow']['parent-flow'] = [
-                    'id' => $flow->parentFlow->id ?? null,
-                    'slug' => $flow->parentFlow->slug ?? null,
+                    'id' => $parentFlow->id,
+                    'slug' => $parentFlow->slug,
                 ];
             }
 
+            $redirect = $flow->redirect()->first();
+
             $config['flow']['redirect'] = [
-                'on-complete-flow' => $flow->redirect->on_complete_flow ?? null,
-                'on-request-completed-flow' => $flow->redirect->on_request_completed_flow ?? null,
+                'on-complete-flow' => $redirect->on_complete_flow ?? null,
+                'on-request-completed-flow' => $redirect->on_request_completed_flow ?? null,
             ];
 
             // if the on_event_flow has value it means this is the new implementation
             // so we jus overwrite the values of redirects
-            if (! empty($flow->redirect->on_event_flow)) {
-                $config['flow']['redirect'] = $flow->redirect->on_event_flow;
+            if (! empty($redirect->on_event_flow)) {
+                $config['flow']['redirect'] = $redirect->on_event_flow;
             }
 
-            foreach ($flow->steps as $step) {
+            $steps = $flow->steps()->orderBy('index')->get();
+
+            foreach ($steps as $step) {
+                $layout = $step->layout()->first();
                 $step_config = [
                     'id' => $step->id,
                     'name' => $step->name,
@@ -177,50 +155,65 @@ class Flow extends FlexModel
                     'icon' => $step->icon,
                     'can-bypass' => $step->can_bypass,
                     'layout' => [
-                        'name' => $step->layout->name ?? null,
+                        'name' => $layout->name,
                         'spaces' => [],
                     ],
                 ];
 
                 // steps.listeners
-                if ($step->listeners->isNotEmpty()) {
+                if (count($step->listeners()->get()) > 0) {
+                    $stepListeners = $step->listeners()->get();
                     $step_config['listeners'] = [];
-                    foreach ($step->listeners as $stepListener) {
-                        $listenerConfig = self::constructListenerConfig($step, $stepListener->id);
+                    foreach ($stepListeners as $stepListener) {
+                        $listenerConfig = SELF::constructListenerConfig($step, $stepListener->id);
                         $step_config['listeners'][] = $listenerConfig;
                     }
                 }
 
-                foreach ($step->states as $state) {
-                    $step_config['states'][$state->stateType->name] = self::constructStateMethods($state->methods);
+                $states = $step->states()->get();
+
+                foreach ($states as $state) {
+                    $stateTypes = $state->stateType()->get();
+                    $methods = $state->methods()->get();
+                    foreach ($stateTypes as $stateType) {
+                        $step_config['states'][$stateType->name] = SELF::constructStateMethods($methods);
+                    }
                 }
 
-                foreach ($step->layout->spaces ?? [] as $space) {
+                $spaces = $layout->spaces()->get();
+
+                foreach ($spaces as $space) {
                     $space_config = [
                         'name' => $space->name,
                         'blocks' => [],
                     ];
 
-                    foreach ($space->blocks->where('step_id', $step->id) as $block) {
+                    $blocks = $space->blocks()->where('step_id', $step->id)->orderBy('order')->get();
+
+                    foreach ($blocks as $block) {
                         $block_config = [
                             'id' => $block->id,
                             'component' => [
-                                'name' => $block->component->name ?? null,
+                                'name' => $block->component()->first()->name,
                             ],
                             'subscriptions' => [],
                             'settings' => [],
                         ];
 
-                        foreach ($block->subscriptions as $subscription) {
+                        $subscriptions = $block->subscriptions()->get();
+                        foreach ($subscriptions as $subscription) {
                             $block_config['subscriptions'][] = $subscription->name;
                         }
 
-                        foreach ($block->listeners as $blockListener) {
-                            $listenerConfig = self::constructListenerConfig($block, $blockListener->id);
+                        $blockListeners = $block->listeners()->get();
+                        foreach ($blockListeners as $blockListener) {
+                            $listenerConfig = SELF::constructListenerConfig($block, $blockListener->id);
                             $block_config['listeners'][] = $listenerConfig;
                         }
 
-                        foreach ($block->settings as $setting) {
+                        $settings = $block->settings()->get();
+
+                        foreach ($settings as $setting) {
                             // default value
                             $settingValue = $setting->value;
 
@@ -241,7 +234,7 @@ class Flow extends FlexModel
                                     }
 
                                     if (! empty($value['listeners']) && intval($value['listeners']) > 0) {
-                                        $listenerConfig = self::constructListenerConfig($setting, $value['listeners']);
+                                        $listenerConfig = SELF::constructListenerConfig($setting, $value['listeners']);
                                         $value['listeners'] = $listenerConfig;
                                     }
                                     $settingConfig[] = $value;
