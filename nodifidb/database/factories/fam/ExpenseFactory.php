@@ -11,7 +11,7 @@ use Tests\Concerns\FactoryHelpers;
 $factory->define(Expense::class, function (Faker $faker) {
     return [
         'financial_institution' => $faker->randomElement(config('values.financial_institutions')),
-        'other_institution' => "Must be filled if Financial Institution is 'Other'",
+        'other_institution' => $faker->unique()->sentence(),
     ];
 });
 

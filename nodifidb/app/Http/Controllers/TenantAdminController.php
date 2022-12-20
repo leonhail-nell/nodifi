@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Jobs\GenerateFlowConfig;
 use App\Models\Flex\Flow;
 use App\Nodifi\Facades\NodifiData;
 use Illuminate\Http\Request;
@@ -207,16 +208,11 @@ class TenantAdminController extends Controller
 
         $tenant = tenancy()->find($uuid);
 
-        $flowIds = $tenant->run(function ($tenant) {
-            return Flow::all()->pluck('id')->toArray();
+        $tenant->run(function () {
+            return Flow::pluck('id');
+        })->each(function (int $flow) use ($tenant) {
+            GenerateFlowConfig::dispatch($tenant->id, $flow);
         });
-
-        foreach ($flowIds as $flowId) {
-            Artisan::call('flow:config', [
-                '--tenants' => $uuid, // note: this custom command takes just 1 tenant id (string) not an array like the tenant commands from the package
-                '--id' => $flowId,
-            ]);
-        }
     }
 
     private function refreshAndSeed($id)

@@ -849,19 +849,119 @@ $factory
     });
 
 $factory
+    ->state(Application::class, 'consumer-individual-nbs', fn () => [])
+    ->afterCreatingState(Application::class, 'consumer-individual-nbs', function (Application $application, Faker $faker) {
+        /** @var \App\Models\Application\Loan $loan */
+        $loan = $application->loan()->save(
+            FactoryHelpers::factory('loans')->state('consumer-individual')->make()
+        );
+
+        /** @var \App\Models\Application\Person $primaryPerson */
+        $primaryPerson = $application->people()->save(
+            FactoryHelpers::factory('people')->state('primary-person')->make()
+        );
+
+        /** @var \App\Models\Application\Part $partPriorityOne */
+        $partPriorityOne = $application->parts()->save(
+            FactoryHelpers::factory('parts')->state('individual-priority-1')->make()
+        );
+
+        $partPriorityOne->parent()->associate($loan);
+        $partPriorityOne->child()->associate($primaryPerson);
+        $partPriorityOne->save();
+
+        /** @var \App\Models\Application\Person $secondaryPerson */
+        $secondaryPerson = $application->people()->save(
+            FactoryHelpers::factory('people')->state('secondary-person')->make()
+        );
+
+        /** @var \App\Models\Application\Part $partPriorityTwo */
+        $partPriorityTwo = $application->parts()->save(
+            FactoryHelpers::factory('parts')->state('individual-priority-2')->make()
+        );
+
+        $partPriorityTwo->parent()->associate($loan);
+        $partPriorityTwo->child()->associate($secondaryPerson);
+        $partPriorityTwo->save();
+
+        Service::$routeName = 'calculate';
+
+        (new CalculateService([
+            'data' => [
+                'application-id' => $application->id,
+            ],
+        ], false))->run();
+    });
+
+$factory
+    ->state(Application::class, 'commercial-partnership', fn () => [])
+    ->afterCreatingState(Application::class, 'commercial-partnership', function (Application $application, Faker $faker) {
+        /** @var \App\Models\Application\Loan $loan */
+        $loan = $application->loan()->save(
+            FactoryHelpers::factory('loans')->state('commercial-partnership')->make()
+        );
+
+        /** @var \App\Models\Application\Business $business1 */
+        $business1 = $application->businesses()->save(
+            FactoryHelpers::factory('businesses')->state('primary-company-business')->make()
+        );
+
+        $part1 = $application->parts()->save(
+            FactoryHelpers::factory('parts')->state('individual-priority-1')->make()
+        );
+
+        $part1->parent()->associate($loan);
+        $part1->child()->associate($business1);
+        $part1->save();
+
+        /** @var \App\Models\Application\Business $business1 */
+        $business2 = $application->businesses()->save(
+            FactoryHelpers::factory('businesses')->state('commercial-company')->make()
+        );
+
+        $part2 = $application->parts()->save(
+            FactoryHelpers::factory('parts')->state('individual-priority-2')->make()
+        );
+
+        $part2->parent()->associate($loan);
+        $part2->child()->associate($business2);
+        $part2->save();
+
+        /** @var \App\Models\Application\Person $person1 */
+        $person1 = $application->people()->save(
+            FactoryHelpers::factory('people')->make()
+        );
+
+        $part3 = $application->parts()->save(
+            FactoryHelpers::factory('parts')->state('director')->make()
+        );
+
+        $part3->parent()->associate($business1);
+        $part3->child()->associate($person1);
+        $part3->save();
+
+        Service::$routeName = 'calculate';
+
+        (new CalculateService([
+            'data' => [
+                'application-id' => $application->id,
+            ],
+        ], false))->run();
+    });
+
+$factory
     ->state(Application::class, 'with-financial-objects-without-related-kinds', fn () => [])
     ->afterCreatingState(Application::class, 'with-financial-objects-without-related-kinds', function (Application $application, Faker $faker) {
         /** @var \App\Models\Application\Loan $loan */
         $loan = $application->loan()->save(
             FactoryHelpers::factory('loans')->state('consumer-individual')->make([
                 'kind_id' => null,
-            ])
-        );
+            ]));
 
         /** @var \App\Models\Application\Person $person */
         $person = $application->people()->save(
-            FactoryHelpers::factory('people')->state('primary-person')->make()
-        );
+                FactoryHelpers::factory('people')->state('primary-person')->make()
+            );
 
         $part = $application->parts()->save(
             FactoryHelpers::factory('parts')->state('individual-priority-1')->make()
@@ -947,6 +1047,228 @@ $factory
 
         $application->box()->save(
             FactoryHelpers::factory('boxes')->make()
+        );
+
+        Service::$routeName = 'calculate';
+
+        (new CalculateService([
+            'data' => [
+                'application-id' => $application->id,
+            ],
+        ], false))->run();
+    });
+
+$factory
+    ->state(Application::class, 'commercial-payg-chattel-mortgage', fn () => [])
+    ->afterCreatingState(Application::class, 'commercial-payg-chattel-mortgage', function (Application $application, Faker $faker) {
+        /** @var \App\Models\Application\Loan $loan */
+        $loan = $application->loan()->save(
+            FactoryHelpers::factory('loans')->state('commercial-entity')->make()
+        );
+
+        /** @var \App\Models\Application\Person $person */
+        $person = $application->people()->save(
+            FactoryHelpers::factory('people')->state('consumer-individual')->make()
+        );
+
+        $part = $application->parts()->save(
+            FactoryHelpers::factory('parts')->state('consumer-individual')->make()
+        );
+
+        $part->parent()->associate($loan);
+        $part->child()->associate($person);
+        $part->save();
+
+        Service::$routeName = 'calculate';
+
+        (new CalculateService([
+            'data' => [
+                'application-id' => $application->id,
+            ],
+        ], false))->run();
+    });
+
+$factory
+    ->state(Application::class, 'commercial-trust-individual-trustee', fn () => [])
+    ->afterCreatingState(Application::class, 'commercial-trust-individual-trustee', function (Application $application, Faker $faker) {
+        /** @var \App\Models\Application\Loan $loan */
+        $loan = $application->loan()->save(
+            FactoryHelpers::factory('loans')->state('commercial-trust')->make()
+        );
+
+        /** @var \App\Models\Application\Business $business1 */
+        $business1 = $application->businesses()->save(
+            FactoryHelpers::factory('businesses')->state('commercial-company')->make()
+        );
+
+        $part1 = $application->parts()->save(
+            FactoryHelpers::factory('parts')->state('individual-priority-1')->make()
+        );
+
+        $part1->parent()->associate($loan);
+        $part1->child()->associate($business1);
+        $part1->save();
+
+        /** @var \App\Models\Application\Person $person1 */
+        $person1 = $application->people()->save(
+            FactoryHelpers::factory('people')->make()
+        );
+
+        $part2 = $application->parts()->save(
+            FactoryHelpers::factory('parts')->state('director')->make()
+        );
+
+        $part2->parent()->associate($business1);
+        $part2->child()->associate($person1);
+        $part2->save();
+
+        /** @var \App\Models\Application\Person $person2 */
+        $person2 = $application->people()->save(
+            FactoryHelpers::factory('people')->make()
+        );
+
+        $part3 = $application->parts()->save(
+            FactoryHelpers::factory('parts')->state('director')->make()
+        );
+
+        $part3->parent()->associate($business1);
+        $part3->child()->associate($person2);
+        $part3->save();
+
+        /** @var \App\Models\Application\Person $person3 */
+        $person3 = $application->people()->save(
+            FactoryHelpers::factory('people')->make()
+        );
+
+        $part4 = $application->parts()->save(
+            FactoryHelpers::factory('parts')->state('director')->make()
+        );
+
+        $part4->parent()->associate($business1);
+        $part4->child()->associate($person3);
+        $part4->save();
+
+        /** @var \App\Models\Application\Income $income */
+        $income = $application->incomes()->save(
+            FactoryHelpers::factory('incomes')->state('current-payg-employment')->make()
+        );
+
+        $income->businesses()->attach($business1);
+        $income->save();
+
+        $application->purchases()->save(
+            FactoryHelpers::factory('purchases')->make()
+        );
+
+        Service::$routeName = 'calculate';
+
+        (new CalculateService([
+            'data' => [
+                'application-id' => $application->id,
+            ],
+        ], false))->run();
+    });
+
+$factory
+    ->state(Application::class, 'commercial-sole-trader', fn () => [])
+    ->afterCreatingState(Application::class, 'commercial-sole-trader', function (Application $application, Faker $faker) {
+        /** @var \App\Models\Application\Loan $loan */
+        $loan = $application->loan()->save(
+            FactoryHelpers::factory('loans')->state('commercial-sole-trader')->make()
+        );
+
+        /** @var \App\Models\Application\Person $person */
+        $person = $application->people()->save(
+            FactoryHelpers::factory('people')->state('consumer-individual')->make()
+        );
+
+        $part = $application->parts()->save(
+            FactoryHelpers::factory('parts')->state('consumer-individual')->make()
+        );
+
+        $part->parent()->associate($loan);
+        $part->child()->associate($person);
+        $part->save();
+
+        Service::$routeName = 'calculate';
+
+        (new CalculateService([
+            'data' => [
+                'application-id' => $application->id,
+            ],
+        ], false))->run();
+    });
+
+$factory
+    ->state(Application::class, 'commercial-trust-company-trustee', fn () => [])
+    ->afterCreatingState(Application::class, 'commercial-trust-company-trustee', function (Application $application, Faker $faker) {
+        /** @var \App\Models\Application\Loan $loan */
+        $loan = $application->loan()->save(
+            FactoryHelpers::factory('loans')->state('commercial-trust')->make()
+        );
+
+        /** @var \App\Models\Application\Business $business1 */
+        $business1 = $application->businesses()->save(
+            FactoryHelpers::factory('businesses')->state('commercial-company')->make()
+        );
+
+        $part1 = $application->parts()->save(
+            FactoryHelpers::factory('parts')->state('individual-priority-1')->make()
+        );
+
+        $part1->parent()->associate($loan);
+        $part1->child()->associate($business1);
+        $part1->save();
+
+        /** @var \App\Models\Application\Person $person1 */
+        $person1 = $application->people()->save(
+            FactoryHelpers::factory('people')->make()
+        );
+
+        $part2 = $application->parts()->save(
+            FactoryHelpers::factory('parts')->state('director')->make()
+        );
+
+        $part2->parent()->associate($business1);
+        $part2->child()->associate($person1);
+        $part2->save();
+
+        /** @var \App\Models\Application\Person $person2 */
+        $person2 = $application->people()->save(
+            FactoryHelpers::factory('people')->make()
+        );
+
+        $part3 = $application->parts()->save(
+            FactoryHelpers::factory('parts')->state('director')->make()
+        );
+
+        $part3->parent()->associate($business1);
+        $part3->child()->associate($person2);
+        $part3->save();
+
+        /** @var \App\Models\Application\Person $person3 */
+        $person3 = $application->people()->save(
+            FactoryHelpers::factory('people')->make()
+        );
+
+        $part4 = $application->parts()->save(
+            FactoryHelpers::factory('parts')->state('director')->make()
+        );
+
+        $part4->parent()->associate($business1);
+        $part4->child()->associate($person3);
+        $part4->save();
+
+        /** @var \App\Models\Application\Income $income */
+        $income = $application->incomes()->save(
+            FactoryHelpers::factory('incomes')->state('current-payg-employment')->make()
+        );
+
+        $income->businesses()->attach($business1);
+        $income->save();
+
+        $application->purchases()->save(
+            FactoryHelpers::factory('purchases')->make()
         );
 
         Service::$routeName = 'calculate';
