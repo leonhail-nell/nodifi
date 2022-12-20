@@ -40,7 +40,7 @@ class Flow extends FlexModel
         'slug' => 'string',
         'description' => 'string',
         'controller' => 'string',
-        'config' => 'object',
+        'config' => 'array',
         'parent_flow_id' => 'integer',
         'created_at' => 'datetime',
         'updated_at' => 'datetime',
@@ -114,7 +114,7 @@ class Flow extends FlexModel
         return $this->belongsToMany("$this->modelPath\Tag", $customTable);
     }
 
-    public static function configuration($id = null)
+    public static function configuration($id = null): array
     {
         Log::debug('Flow::configuration - start...', ['flow_id' => $id]);
 
@@ -268,7 +268,7 @@ class Flow extends FlexModel
             }
         }
 
-        return json_encode($config);
+        return $config;
     }
 
     private static function constructStateMethods($methods)

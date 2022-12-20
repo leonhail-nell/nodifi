@@ -75,7 +75,7 @@ class EvaluateStepStatesService extends Service
 
     public static function getStepWithStates(Flow $flow): Collection
     {
-        $flowConfig = json_decode($flow->config, true);
+        $flowConfig = $flow->config;
         $flowSteps = $flowConfig['flow']['steps'];
 
         $steps = array_filter($flowSteps, function ($step) {

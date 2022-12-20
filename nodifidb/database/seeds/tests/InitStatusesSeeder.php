@@ -63,7 +63,7 @@ class InitStatusesSeeder extends Seeder
 
         // $stepsWithStates = EvaluateStepStatesService::getStepWithStates($flow);
 
-        $flowConfig = json_decode($flow->config, true);
+        $flowConfig = $flow->config;
         $flowSteps = $flowConfig['flow']['steps'];
 
         foreach ($flowSteps as $step) {

@@ -6,6 +6,7 @@ use App\Jobs\CreateBox;
 use App\Models\Application\Commitment;
 use App\Models\Application\Loan;
 use App\Models\Application\Term;
+use App\Models\Flex\Flow;
 use App\Models\Flex\Step;
 use Illuminate\Support\Facades\Bus;
 use Illuminate\Support\Facades\Config;
@@ -484,7 +485,7 @@ class InitDataServiceTest extends TenantedTestCase
                  $step->save();
              });
         $flow->update([
-             'config' => $flow->configuration($flow->id),
+             'config' => Flow::configuration($flow->id),
          ]);
 
         return $flow;
