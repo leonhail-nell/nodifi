@@ -9,9 +9,6 @@ class LenderFacet extends JsonResource
     public function toArray($request)
     {
         return [
-            'applicant-type' => $this->applicant_type,
-            'loan-type' => $this->loan_type,
-            'name' => $this->name,
             'label' => $this->label(),
             'summary' => $this->summary,
         ];

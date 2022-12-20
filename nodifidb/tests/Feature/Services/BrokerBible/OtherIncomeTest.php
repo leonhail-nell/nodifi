@@ -76,8 +76,8 @@ class OtherIncomeTest extends TenantedTestCase
         $this->assertMatchesJsonSnapshot($response->json());
 
         $this->assertSame(
-            ['Other Income'],
-            collect($response->json('data.0.facets.consumer'))->pluck('loan-type')->unique()->toArray()
+            ['other-income'],
+            collect($response->json('data.0.facets.consumer.*.data'))->map(fn ($values) => array_keys($values))->flatten()->unique()->toArray()
         );
     }
 

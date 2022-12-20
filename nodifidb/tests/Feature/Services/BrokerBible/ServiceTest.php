@@ -135,6 +135,7 @@ class ServiceTest extends TenantedTestCase
             ->create()
             ->facets()->create([
                 'applicant_type' => 'Consumer',
+                'loan_type' => 'secured',
                 'type' => 'asset-types',
                 'label' => implode("\n", [
                     'Watercraft',
@@ -154,12 +155,16 @@ class ServiceTest extends TenantedTestCase
                         'facets' => [
                             'consumer' => [
                                 'asset-types' => [
-                                    'label' => implode("\n", [
-                                        'Cars',
-                                        'Other',
-                                        'Other Vehicles',
-                                        'Watercraft',
-                                    ]),
+                                    'data' => [
+                                        'secured' => [
+                                            'label' => implode("\n", [
+                                                'Cars',
+                                                'Other',
+                                                'Other Vehicles',
+                                                'Watercraft',
+                                            ]),
+                                        ],
+                                    ],
                                 ],
                             ],
                         ],
@@ -177,6 +182,7 @@ class ServiceTest extends TenantedTestCase
             ->create()
             ->facets()->create([
                 'applicant_type' => 'Consumer',
+                'loan_type' => 'secured',
                 'type' => 'asset-types',
                 'label' => implode("\n", [
                     'Cars',
@@ -198,12 +204,16 @@ class ServiceTest extends TenantedTestCase
                         'facets' => [
                             'consumer' => [
                                 'asset-types' => [
-                                    'label' => implode("\n", [
-                                        'Cars',
-                                        'Other',
-                                        'Other Vehicles',
-                                        'Watercraft',
-                                    ]),
+                                    'data' => [
+                                        'secured' => [
+                                            'label' => implode("\n", [
+                                                'Cars',
+                                                'Other',
+                                                'Other Vehicles',
+                                                'Watercraft',
+                                            ]),
+                                        ],
+                                    ],
                                 ],
                             ],
                         ],
@@ -372,10 +382,10 @@ class ServiceTest extends TenantedTestCase
         ]);
 
         $lender->facets()->createMany([
-            ['loan_type' => 'Secured', 'applicant_type' => 'Commercial', 'type' => 'asset-types'],
-            ['loan_type' => 'Secured', 'applicant_type' => 'Commercial', 'type' => 'age-of-vehicle'],
-            ['loan_type' => 'Secured', 'applicant_type' => 'Consumer', 'type' => 'asset-types'],
-            ['loan_type' => 'Secured', 'applicant_type' => 'Consumer', 'type' => 'age-of-vehicle'],
+            ['loan_type' => 'Secured', 'applicant_type' => 'Commercial', 'type' => 'asset-types', 'name' => 'Asset Types'],
+            ['loan_type' => 'Secured', 'applicant_type' => 'Commercial', 'type' => 'age-of-vehicle', 'name' => 'Age of Vehicle'],
+            ['loan_type' => 'Secured', 'applicant_type' => 'Consumer', 'type' => 'asset-types', 'name' => 'Asset Types'],
+            ['loan_type' => 'Secured', 'applicant_type' => 'Consumer', 'type' => 'age-of-vehicle', 'name' => 'Age of Vehicle'],
         ]);
 
         Passport::actingAs($this->resolveActor('admin'));
@@ -389,29 +399,45 @@ class ServiceTest extends TenantedTestCase
                             'commercial' => [
                                 'age-of-vehicle' => [
                                     'applicant-type' => 'Commercial',
-                                    'loan-type' => 'Secured',
-                                    'label' => null,
-                                    'summary' => null,
+                                    'name' => 'Age of Vehicle',
+                                    'data' => [
+                                        'secured' => [
+                                            'label' => null,
+                                            'summary' => null,
+                                        ],
+                                    ],
                                 ],
                                 'asset-types' => [
                                     'applicant-type' => 'Commercial',
-                                    'loan-type' => 'Secured',
-                                    'label' => null,
-                                    'summary' => null,
+                                    'name' => 'Asset Types',
+                                    'data' => [
+                                        'secured' => [
+                                            'label' => '',
+                                            'summary' => null,
+                                        ],
+                                    ],
                                 ],
                             ],
                             'consumer' => [
                                 'age-of-vehicle' => [
                                     'applicant-type' => 'Consumer',
-                                    'loan-type' => 'Secured',
-                                    'label' => null,
-                                    'summary' => null,
+                                    'name' => 'Age of Vehicle',
+                                    'data' => [
+                                        'secured' => [
+                                            'label' => null,
+                                            'summary' => null,
+                                        ],
+                                    ],
                                 ],
                                 'asset-types' => [
                                     'applicant-type' => 'Consumer',
-                                    'loan-type' => 'Secured',
-                                    'label' => null,
-                                    'summary' => null,
+                                    'name' => 'Asset Types',
+                                    'data' => [
+                                        'secured' => [
+                                            'label' => '',
+                                            'summary' => null,
+                                        ],
+                                    ],
                                 ],
                             ],
                         ],

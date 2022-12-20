@@ -9,11 +9,11 @@ class Facets extends JsonResource
     public function toArray($request)
     {
         return [
-            'commercial' => LenderFacet::collection(
-                $this->resource->filter->isCommercial()->keyBy->type
+            'commercial' => LenderApplicant::collection(
+                $this->resource->filter->isCommercial()->groupBy->type
             ),
-            'consumer' => LenderFacet::collection(
-                $this->resource->filter->isConsumer()->keyBy->type
+            'consumer' => LenderApplicant::collection(
+                $this->resource->filter->isConsumer()->groupBy->type
             ),
         ];
     }

@@ -17,24 +17,33 @@
                 "consumer": {
                     "age-pension": {
                         "applicant-type": "Consumer",
-                        "loan-type": "Other Income",
                         "name": null,
-                        "label": "Yes",
-                        "summary": "80% of income received will be used"
+                        "data": {
+                            "other-income": {
+                                "label": "Yes",
+                                "summary": "80% of income received will be used"
+                            }
+                        }
                     },
                     "family-tax-a": {
                         "applicant-type": "Consumer",
-                        "loan-type": "Other Income",
                         "name": null,
-                        "label": "Yes",
-                        "summary": "Up to a total 80% of Family Tax Benefit Part A may be considered"
+                        "data": {
+                            "other-income": {
+                                "label": "Yes",
+                                "summary": "Up to a total 80% of Family Tax Benefit Part A may be considered"
+                            }
+                        }
                     },
                     "general-lender-income-notes": {
                         "applicant-type": "Consumer",
-                        "loan-type": "Other Income",
                         "name": null,
-                        "label": "",
-                        "summary": "There is something to be said about this"
+                        "data": {
+                            "other-income": {
+                                "label": "",
+                                "summary": "There is something to be said about this"
+                            }
+                        }
                     }
                 }
             }

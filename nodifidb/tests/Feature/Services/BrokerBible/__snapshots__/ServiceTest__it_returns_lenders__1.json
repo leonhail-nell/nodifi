@@ -17,24 +17,33 @@
                 "consumer": {
                     "age-of-vehicle": {
                         "applicant-type": "Consumer",
-                        "loan-type": null,
                         "name": "Age of vehicle",
-                        "label": "20 Years",
-                        "summary": "20 years is an old car"
+                        "data": {
+                            "": {
+                                "label": "20 Years",
+                                "summary": "20 years is an old car"
+                            }
+                        }
                     },
                     "asset-types": {
                         "applicant-type": "Consumer",
-                        "loan-type": null,
                         "name": "Asset types",
-                        "label": "Cars",
-                        "summary": null
+                        "data": {
+                            "": {
+                                "label": "Cars",
+                                "summary": null
+                            }
+                        }
                     },
                     "payment-frequency": {
                         "applicant-type": "Consumer",
-                        "loan-type": null,
                         "name": "Payment frequency",
-                        "label": "Monthly",
-                        "summary": "Or fortnightly, you choose"
+                        "data": {
+                            "": {
+                                "label": "Monthly",
+                                "summary": "Or fortnightly, you choose"
+                            }
+                        }
                     }
                 }
             }
