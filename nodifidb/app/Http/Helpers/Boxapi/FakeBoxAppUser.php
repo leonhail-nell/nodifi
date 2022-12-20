@@ -17,4 +17,16 @@ class FakeBoxAppUser
             'id' => mt_rand(0, PHP_INT_MAX),
         ], JSON_FORCE_OBJECT);
     }
+
+    public function getFolderItems(): array
+    {
+        return [
+            'entries' => [],
+        ];
+    }
+
+    public function uploadMultipleFile(): void
+    {
+        // Do nothing.
+    }
 }

@@ -28,6 +28,8 @@ class LenderSubmissionFields extends DataTransferObject
 
     public Money $requiredLoanAmount;
 
+    public Money $totalAmountFinanced;
+
     public int $termMonths;
 
     public LenderSubmissionType $type;
@@ -42,22 +44,22 @@ class LenderSubmissionFields extends DataTransferObject
             'paymentFrequency' => Frequency::from(Arr::get($parameters, 'paymentFrequency')),
             'paymentTerms' => PaymentTerm::from(Arr::get($parameters, 'paymentTerms')),
             'requiredLoanAmount' => Money::make(Arr::get($parameters, 'requiredLoanAmount')),
+            'totalAmountFinanced' => Money::make(Arr::get($parameters, 'totalAmountFinanced')),
             'type' => LenderSubmissionType::from(Arr::get($parameters, 'type')),
         ]));
     }
 
     public static function fromModel(Loan $loan): self
     {
-        $prefix = $loan->application->targetField();
-
         return new static([
-            'balloon' => data_get($loan, "{$prefix}_balloon"),
-            'brokerCommissionIncGst' => data_get($loan, "{$prefix}_broker_commission_inc_gst"),
-            'brokerFee' => data_get($loan, "{$prefix}_broker_fee"),
-            'monthlyPayments' => data_get($loan, "{$prefix}_monthly_payments"),
-            'paymentTerms' => data_get($loan, "{$prefix}_payment_terms", PaymentTerm::inArrears()),
-            'termMonths' => data_get($loan, "{$prefix}_term_months"),
-            'type' => $prefix,
+            'balloon' => data_get($loan, "{$loan->target_prefix}_balloon"),
+            'brokerCommissionIncGst' => data_get($loan, "{$loan->target_prefix}_broker_commission_inc_gst"),
+            'brokerFee' => data_get($loan, "{$loan->target_prefix}_broker_fee"),
+            'monthlyPayments' => data_get($loan, "{$loan->target_prefix}_monthly_payments"),
+            'paymentTerms' => data_get($loan, "{$loan->target_prefix}_payment_terms", PaymentTerm::inArrears()),
+            'termMonths' => data_get($loan, "{$loan->target_prefix}_term_months"),
+            'totalAmountFinanced' => Money::make($loan->actual_total_amount_financed ?: $loan->requested_required_loan_amount),
+            'type' => $loan->target_prefix,
             'paymentFrequency' => (optional($loan->application->target)->isAssister() ?: false)
                 ? $loan->actual_payment_frequency
                 : $loan->requested_payment_frequency,
@@ -77,6 +79,7 @@ class LenderSubmissionFields extends DataTransferObject
             'paymentFrequency' => (string) $this->paymentFrequency,
             'paymentTerms' => (string) $this->paymentTerms,
             'requiredLoanAmount' => $this->requiredLoanAmount->toDecimal(),
+            'totalAmountFinanced' => $this->totalAmountFinanced->toDecimal(),
             'type' => (string) $this->type,
         ]);
     }

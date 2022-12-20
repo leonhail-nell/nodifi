@@ -48,6 +48,7 @@ class LenderApiController extends Controller
         $lenderRes = App::make($lenderClass, [
             'application' => $this->application,
             'lenderSlug' => $this->lenderSlug,
+            'authenticatedUser' => auth()->user(),
         ])->run();
 
         if ($lenderRes) {
@@ -60,7 +61,7 @@ class LenderApiController extends Controller
         $lenderSubmission = $this->application->getActiveLenderSubmissionFromLenderSlug($this->lenderSlug);
 
         if ($this->application->target->isAssister()) {
-            LenderSubmitApplicationJob::dispatchNow($this->application, $this->lenderSlug, $lenderClass);
+            LenderSubmitApplicationJob::dispatchNow($this->application, $this->lenderSlug, $lenderClass, auth()->user());
 
             return;
         }
@@ -69,7 +70,7 @@ class LenderApiController extends Controller
             'status' => LenderSubmissionStatus::lenderSubmissionDispatched(),
         ]);
 
-        LenderSubmitApplicationJob::dispatch($this->application, $this->lenderSlug, $lenderClass);
+        LenderSubmitApplicationJob::dispatch($this->application, $this->lenderSlug, $lenderClass, auth()->user());
     }
 
     private function identifyLender(): ?string

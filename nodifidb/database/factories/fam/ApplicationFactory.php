@@ -374,6 +374,16 @@ $factory
     });
 
 $factory
+    ->state(Application::class, 'with-loan-selected-lender-morris-asset', fn () => [])
+    ->afterCreatingState(Application::class, 'with-loan-selected-lender-morris-asset', function (Application $application) {
+        $application->loan()->save(
+            FactoryHelpers::factory('loans')->make([
+                'selected_lender_quote_algorithm_slug' => 'nod-asset-morris',
+            ])
+        );
+    });
+
+$factory
     ->state(Application::class, 'with-loan-selected-lender-plenti-asset', fn () => [])
     ->afterCreatingState(Application::class, 'with-loan-selected-lender-plenti-asset', function (Application $application) {
         $application->loan()->save(

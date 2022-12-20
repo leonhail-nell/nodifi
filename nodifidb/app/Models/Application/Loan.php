@@ -77,6 +77,10 @@ class Loan extends Model
         'actual_partner_split',
         'actual_total_amount_financed',
         'actual_lender_quote_algorithm_slug',
+        'lender_morris_business_description',
+        'lender_morris_source_of_business',
+        'lender_morris_loan_purpose',
+        'lender_morris_credit_history',
         'lender_pepper_risk_tier',
     ];
 
@@ -153,6 +157,10 @@ class Loan extends Model
         'actual_partner_split' => 'double',
         'actual_total_amount_financed' => 'double',
         'actual_lender_quote_algorithm_slug' => 'string',
+        'lender_morris_business_description' => 'string',
+        'lender_morris_source_of_business' => 'string',
+        'lender_morris_loan_purpose' => 'string',
+        'lender_morris_credit_history' => 'string',
         'lender_pepper_risk_tier' => 'string',
         'created_at' => 'datetime',
         'updated_at' => 'datetime',
@@ -252,6 +260,11 @@ class Loan extends Model
     public static function foreignKeyName()
     {
         return Loan::FOREIGN_KEY_NAME;
+    }
+
+    public function getTargetPrefixAttribute(): string
+    {
+        return $this->application->targetField();
     }
 
     public function getLenderLoanAmountAttribute()

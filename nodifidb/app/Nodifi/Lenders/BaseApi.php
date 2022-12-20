@@ -11,6 +11,7 @@ use App\Nodifi\Enum\Values\ApplicationStage;
 use App\Nodifi\Enum\Values\ApplicationStatus;
 use App\Nodifi\Enum\Values\LenderSubmissionStatus;
 use App\Nodifi\Facades\NodifiData;
+use App\User;
 use Exception;
 use GuzzleHttp\Client;
 use Illuminate\Contracts\Support\Arrayable;
@@ -42,6 +43,8 @@ abstract class BaseApi
 
     protected string $loanType;
 
+    protected ?User $authenticatedUser;
+
     /**
      * List of endpoints you want to send a notification.
      */
@@ -65,7 +68,7 @@ abstract class BaseApi
 
     private string $traceId;
 
-    public function __construct(Application $application, string $lenderSlug, ?Encrypter $encrypter = null)
+    public function __construct(Application $application, string $lenderSlug, ?Encrypter $encrypter = null, ?User $authenticatedUser = null)
     {
         $this->application = $application;
         $this->lenderSlug = $lenderSlug;
@@ -76,7 +79,7 @@ abstract class BaseApi
 
         $this->lenderSubmission = $this->application->getActiveLenderSubmissionFromLenderSlug($this->lenderSlug);
         //* Load all the enums
-        $this->enums = LenderHelpers::getEnumValues(str_replace(' ', '', $this->lender->name));
+        $this->loadRelatedEnums();
 
         $this->setApiUrl();
 
@@ -90,6 +93,8 @@ abstract class BaseApi
 
         //* Set prefix for target field
         $this->prefix = $this->application->targetField();
+
+        $this->authenticatedUser = $authenticatedUser;
     }
 
     protected function data()
@@ -306,5 +311,10 @@ abstract class BaseApi
             'status' => ApplicationStatus::submitted(),
             'stage' => ApplicationStage::submittedToLender(),
         ]))->toArray());
+    }
+
+    protected function loadRelatedEnums(): void
+    {
+        $this->enums = LenderHelpers::getEnumValues(str_replace(' ', '', $this->lender->name));
     }
 }

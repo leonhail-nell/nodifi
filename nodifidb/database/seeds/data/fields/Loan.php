@@ -298,4 +298,24 @@ return [
         'active' => 1,
         'name' => 'lender_pepper_risk_tier',
     ],
+    [
+        'id' => '60',
+        'active' => 1,
+        'name' => 'lender_morris_business_description',
+    ],
+    [
+        'id' => '61',
+        'active' => 1,
+        'name' => 'lender_morris_source_of_business',
+    ],
+    [
+        'id' => '62',
+        'active' => 1,
+        'name' => 'lender_morris_loan_purpose',
+    ],
+    [
+        'id' => '63',
+        'active' => 1,
+        'name' => 'lender_morris_credit_history',
+    ],
 ];

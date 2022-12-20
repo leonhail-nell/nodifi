@@ -1716,4 +1716,148 @@ return [
             'rule' => 'in:'.implode(',', RiskTier::toValues()),
         ],
     ],
+    [
+        'id' => '140',
+        'resource' => $resource,
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '2-60', // lender_morris_business_description
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'string',
+        ],
+    ],
+    [
+        'id' => '141',
+        'resource' => "$resource",
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '2-60', // lender_morris_business_description
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'max:255',
+        ],
+    ],
+    [
+        'id' => '142',
+        'resource' => $resource,
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '2-60', // lender_morris_business_description
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'nullable',
+        ],
+    ],
+    [
+        'id' => '143',
+        'resource' => $resource,
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '2-61', // lender_morris_source_of_business
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'string',
+        ],
+    ],
+    [
+        'id' => '144',
+        'resource' => "$resource",
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '2-61', // lender_morris_source_of_business
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'max:255',
+        ],
+    ],
+    [
+        'id' => '145',
+        'resource' => $resource,
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '2-61', // lender_morris_source_of_business
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'nullable',
+        ],
+    ],
+    [
+        'id' => '146',
+        'resource' => $resource,
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '2-62', // lender_morris_loan_purpose
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'string',
+        ],
+    ],
+    [
+        'id' => '147',
+        'resource' => "$resource",
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '2-62', // lender_morris_loan_purpose
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'max:255',
+        ],
+    ],
+    [
+        'id' => '148',
+        'resource' => $resource,
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '2-62', // lender_morris_loan_purpose
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'nullable',
+        ],
+    ],
+    [
+        'id' => '149',
+        'resource' => $resource,
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '2-63', // lender_morris_credit_history
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'string',
+        ],
+    ],
+    [
+        'id' => '150',
+        'resource' => "$resource",
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '2-63', // lender_morris_credit_history
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'max:255',
+        ],
+    ],
+    [
+        'id' => '151',
+        'resource' => $resource,
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '2-63', // lender_morris_credit_history
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'nullable',
+        ],
+    ],
 ];

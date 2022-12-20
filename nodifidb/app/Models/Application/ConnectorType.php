@@ -18,6 +18,8 @@ class ConnectorType extends Model
 
     public const SOCIETY_ONE_PERSONAL = 'connector-submission-personal-society-one';
 
+    public const MORRIS_ASSET = 'connector-submission-asset-morris';
+
     protected $fillable = [
         'name',
         'description',

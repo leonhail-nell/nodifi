@@ -117,6 +117,7 @@ class ApplicationPdf
             'status' => 200,
             'data' => [
                 'file-url' => static::fileUrl($filePath),
+                'file-path' => $filePath,
             ],
         ];
     }

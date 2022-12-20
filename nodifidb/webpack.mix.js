@@ -17,3 +17,4 @@ mix.js('resources/js/app.js', 'public/js')
 mix.sass('resources/sass/pdf/bid.scss', 'public/assets/css');
 mix.sass('resources/sass/pdf/app-pdf.scss', 'public/assets/css');
 mix.sass('resources/sass/pdf/customer-quote-pdf.scss', 'public/assets/css');
+mix.sass('resources/sass/pdf/morris-submission-pdf.scss', 'public/assets/css');

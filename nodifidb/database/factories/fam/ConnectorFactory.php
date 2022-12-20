@@ -4,6 +4,7 @@
 
 use App\Models\Application\Connector;
 use App\Models\Application\ConnectorType;
+use App\Nodifi\Lenders\Credentials\Morris\Asset as MorrisAsset;
 use App\Nodifi\Lenders\Credentials\NowFinance\Personal as NowFinancePersonal;
 use App\Nodifi\Lenders\Credentials\Plenti\Asset;
 use App\Nodifi\Lenders\Credentials\Plenti\Personal;
@@ -69,3 +70,12 @@ $factory
             'description' => 'The First Connector lets you connect to The First Lender',
         ]));
     });
+
+$factory->state(Connector::class, 'morris', fn () => [
+    'connector_type_id' => ConnectorType::where('slug', ConnectorType::MORRIS_ASSET)->value('id'),
+    'settings' => MorrisAsset::make([
+        'broker-name' => 'morris factory broker name',
+        'broker-email' => 'morris factory broker email',
+        'broker-phone' => 'morris factory broker phone',
+    ]),
+]);

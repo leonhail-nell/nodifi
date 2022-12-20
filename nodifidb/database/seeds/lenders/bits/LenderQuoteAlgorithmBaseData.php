@@ -118,7 +118,7 @@ class LenderQuoteAlgorithmBaseData
         [
             'slug' => 'nod-asset-morris',
             'lender_slug' => 'morris',
-            'lender_submission_connector_type_id' => null,
+            'lender_submission_connector_type_id' => 6,
         ],
         [
             'slug' => 'nod-personal-wisr',

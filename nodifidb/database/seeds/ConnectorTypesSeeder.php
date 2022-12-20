@@ -62,6 +62,14 @@ class ConnectorTypesSeeder extends Seeder
                 'lender_submission_flow_slug' => 'lender-submission-pepper',
                 'active' => true,
             ],
+            [
+                'id' => 6,
+                'name' => 'Morris Submission - Asset',
+                'description' => 'Submit a Morris asset finance application',
+                'slug' => 'connector-submission-asset-morris',
+                'lender_submission_flow_slug' => 'lender-submission-morris',
+                'active' => true,
+            ],
         ]);
     }
 }

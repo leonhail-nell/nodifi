@@ -3,6 +3,7 @@
 namespace App\Jobs;
 
 use App\Models\Application\Application;
+use App\User;
 use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Bus\Dispatchable;
@@ -20,16 +21,19 @@ class LenderSubmitApplication implements ShouldQueue
 
     public string $lenderClass;
 
+    public ?User $authenticatedUser;
+
     /**
      * Create a new job instance.
      *
      * @return void
      */
-    public function __construct(Application $application, string $lenderSlug, string $lenderClass)
+    public function __construct(Application $application, string $lenderSlug, string $lenderClass, ?User $authenticatedUser)
     {
         $this->application = $application;
         $this->lenderSlug = $lenderSlug;
         $this->lenderClass = $lenderClass;
+        $this->authenticatedUser = $authenticatedUser;
     }
 
     /**
@@ -42,6 +46,7 @@ class LenderSubmitApplication implements ShouldQueue
         App::make($this->lenderClass, [
             'application' => $this->application,
             'lenderSlug' => $this->lenderSlug,
+            'authenticatedUser' => $this->authenticatedUser,
         ])->run();
     }
 }

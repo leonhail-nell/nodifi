@@ -5,6 +5,7 @@ namespace App\Models\Application;
 use App\Http\Helpers\JsonApi\Resources;
 use App\Models\Concerns\CastsEnums;
 use App\Models\Flex\Step;
+use App\Nodifi\Enum\ApplicantType;
 use App\Nodifi\Enum\Values\ApplicationStage;
 use App\Nodifi\Enum\Values\ApplicationStatus;
 use App\Nodifi\Enum\Values\ApplicationTarget;
@@ -682,10 +683,17 @@ class Application extends Model
         }
     }
 
-    public function primaryApplicantType()
+    public function primaryApplicantType(): ?string
     {
-        return ! is_null($this->primaryApplicant()) ? ($this->primaryApplicant() instanceof \App\Models\Application\Person ? 'people' : 'businesses') :
-                (! is_null($this->primaryBusiness()) ? 'businesses' : null);
+        if (is_null($this->primaryApplicant()) && is_null($this->primaryBusiness())) {
+            return null;
+        }
+
+        if ($this->primaryApplicant()) {
+            return ApplicantType::person()->value;
+        }
+
+        return ApplicantType::business()->value;
     }
 
     public function getNonBorrower(): ?Person
@@ -695,7 +703,7 @@ class Application extends Model
 
     public function applicationName()
     {
-        if ($this->primaryApplicantType() == 'people') {
+        if ($this->primaryApplicantType() === ApplicantType::person()->value) {
             $name = $this->primaryApplicant()->name();
 
             // non-primary applicants and non-borrowing-spouses are only appended if primary applicant is found
@@ -968,7 +976,7 @@ class Application extends Model
 
     public function getPrimaryPerson()
     {
-        if ($this->primaryApplicantType() != 'businesses') {
+        if ($this->primaryApplicantType() != ApplicantType::business()->value) {
             $resource = $this->primaryApplicant();
         } else {
 

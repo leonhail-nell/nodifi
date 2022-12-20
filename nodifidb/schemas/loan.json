@@ -3,7 +3,7 @@
     "title": "Loan",
     "type": "object",
     "additionalProperties": false,
-    "required": ["type", "id", "attributes"],
+    "description": "The application resource definition.",
     "properties": {
         "type": {
             "type": "string",
@@ -70,7 +70,7 @@
                 "lead-loan-amount": {
                     "type": ["number", "null"],
                     "format": "double",
-                    "example": 20500.50
+                    "example": 20500.5
                 },
                 "client-ideal-repayment": {
                     "type": ["number", "null"],
@@ -98,14 +98,14 @@
                 "quoted-term-months": {
                     "type": ["integer", "null"],
                     "enum": [
+                        null,
                         12,
                         24,
                         36,
                         48,
                         60,
                         72,
-                        84,
-                        null
+                        84
                     ]
                 },
                 "quoted-monthly-payments": {
@@ -163,7 +163,7 @@
                 },
                 "submission-comments": {
                     "type": ["string", "null"],
-                    "example": "Temporibus vero sed qui iste aut eveniet deleniti et. Molestiae quod unde sequi sint corrupti. Nobis molestiae voluptatem quisquam est enim officia in. Consequatur quis et consectetur ipsa quisquam ratione explicabo maxime. Suscipit molestiae praesentium culpa voluptatem. Quia assumenda perferendis nisi adipisci."
+                    "example": "Temporibus vero sed qui iste aut eveniet deleniti et."
                 },
                 "sale-type": {
                     "type": ["string", "null"],
@@ -283,14 +283,14 @@
                 "requested-term-months": {
                     "type": ["integer", "null"],
                     "enum": [
+                        null,
                         12,
                         24,
                         36,
                         48,
                         60,
                         72,
-                        84,
-                        null
+                        84
                     ]
                 },
                 "requested-payment-terms": {
@@ -324,14 +324,14 @@
                 "actual-term-months": {
                     "type": ["integer", "null"],
                     "enum": [
+                        null,
                         12,
                         24,
                         36,
                         48,
                         60,
                         72,
-                        84,
-                        null
+                        84
                     ]
                 },
                 "actual-monthly-payments": {
@@ -461,13 +461,32 @@
                         "C",
                         null
                     ]
+                },
+                "lender-morris-business-description": {
+                    "type": ["string", "null"],
+                    "minLength": 0,
+                    "maxLength": 255
+                },
+                "lender-morris-source-of-business": {
+                    "type": ["string", "null"],
+                    "minLength": 0,
+                    "maxLength": 255
+                },
+                "lender-morris-loan-purpose": {
+                    "type": ["string", "null"],
+                    "minLength": 0,
+                    "maxLength": 255
+                },
+                "lender-morris-credit-history": {
+                    "type": ["string", "null"],
+                    "minLength": 0,
+                    "maxLength": 255
                 }
-            },
-            "required": []
+            }
         },
         "relationships": {
             "type": "object"
         }
     },
-    "description": "The application resource definition."
+    "required": ["type", "id", "attributes"]
 }

@@ -58,10 +58,15 @@ class BoxController extends Controller
 
     public function upload(Request $request)
     {
-        $boxAPI = new BoxAppUser();
+        $boxAPI = App::make(BoxAppUser::class);
         $upload_files = $request->upload_files;
         $box_id = $request->folder_id;
 
         $boxAPI->uploadMultipleFile($upload_files, $box_id);
+    }
+
+    public function getFilesInFolder($folderId): array
+    {
+        return App::make(BoxAppUser::class)->getFolderItems($folderId);
     }
 }

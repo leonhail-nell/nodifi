@@ -582,6 +582,18 @@ return [
                         'label' => 'Init Page',
                         'url' => 'service-init-page',
                     ],
+                    [
+                        'label' => 'Upload File',
+                        'url' => 'service-upload',
+                    ],
+                    [
+                        'label' => 'Retrieve Files',
+                        'url' => 'service-retrieve',
+                    ],
+                    [
+                        'label' => 'Delete File',
+                        'url' => 'service-delete-file',
+                    ],
                 ],
             ],
 

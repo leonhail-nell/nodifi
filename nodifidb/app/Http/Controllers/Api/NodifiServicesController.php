@@ -36,6 +36,9 @@ class NodifiServicesController extends Controller
         'LenderFlowService',
         'OtherSubmitService',
         'InitPageService',
+        'UploadFileService',
+        'RetrieveFileService',
+        'DeleteFileService',
     ];
 
     public function run(Request $request, $serviceName)
@@ -49,7 +52,7 @@ class NodifiServicesController extends Controller
                 throw new Exception("$serviceClass does not exist.");
             }
 
-            $data = $request->input();
+            $data = $request->all();
             $service = new $serviceClass($data, false);
 
             try {

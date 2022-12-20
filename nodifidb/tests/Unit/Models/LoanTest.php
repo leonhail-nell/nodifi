@@ -54,6 +54,7 @@ class LoanTest extends TenantedTestCase
             $this->assertEquals(Money::make(990), $fields->brokerFee);
             $this->assertEquals(Money::make(29000), $fields->monthlyPayments);
             $this->assertEquals(Money::make(35000), $fields->requiredLoanAmount);
+            $this->assertEquals(Money::make(39000), $fields->totalAmountFinanced);
 
             $this->assertSame(60, $fields->termMonths);
 
@@ -78,6 +79,7 @@ class LoanTest extends TenantedTestCase
             $this->assertEquals(Money::make(452.20), $fields->brokerFee);
             $this->assertEquals(Money::make(191800.41), $fields->monthlyPayments);
             $this->assertEquals(Money::make(32000), $fields->requiredLoanAmount);
+            $this->assertEquals(Money::make(39000), $fields->totalAmountFinanced);
 
             $this->assertSame(36, $fields->termMonths);
 
@@ -105,5 +107,27 @@ class LoanTest extends TenantedTestCase
         tap($application->loan->lender_submission_fields, function (LenderSubmissionFields $fields) {
             EnumAssertions::assertSameEnum(PaymentTerm::inArrears(), $fields->paymentTerms);
         });
+    }
+
+    /**
+     * @test
+     * @dataProvider totalAmountFinancedProvider
+     */
+    public function it_handles_fallback_of_total_amount_financed(?int $actualTotalAmountFinanced, int $expected)
+    {
+        /** @var \App\Models\Application\Loan */
+        $loan = FactoryHelpers::factory('loans')->states('with-application')->create([
+            'actual_total_amount_financed' => $actualTotalAmountFinanced,
+            'requested_required_loan_amount' => 1000,
+        ]);
+
+        $this->assertEquals(Money::make($expected), $loan->lender_submission_fields->totalAmountFinanced);
+    }
+
+    public function totalAmountFinancedProvider(): iterable
+    {
+        yield 'null' => [null, 1000];
+        yield 'zero' => [0, 1000];
+        yield 'set value' => [1500, 1500];
     }
 }

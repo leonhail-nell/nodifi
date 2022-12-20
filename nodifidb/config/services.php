@@ -122,4 +122,11 @@ return [
         'client_secret' => env('GOOGLE_CLIENT_SECRET'),
         'refresh_token' => env('GOOGLE_REFRESH_TOKEN'),
     ],
+
+    'morris' => [
+        'broker-name' => env('MORRIS_BROKER_NAME'),
+        'broker-email' => env('MORRIS_BROKER_EMAIL'),
+        'broker-phone' => env('MORRIS_BROKER_PHONE'),
+        'morris-submission-email' => explode(',', env('MORRIS_SUBMISSION_EMAIL')) ?? [],
+    ],
 ];
