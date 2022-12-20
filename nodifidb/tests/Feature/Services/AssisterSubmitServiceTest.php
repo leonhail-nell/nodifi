@@ -9,12 +9,14 @@ use App\Jobs\Salesforce\Nectar\FlowCompleted as NectarFlowCompleted;
 use App\Models\Application\Application;
 use App\Models\Application\Assister;
 use App\Models\Application\AssisterSubmission;
+use App\Models\Mail\SendMail;
 use App\Nodifi\Enum\Values\ApplicationStage;
 use App\Nodifi\Enum\Values\ApplicationStatus;
 use App\Nodifi\Enum\Values\ApplicationTarget;
 use App\Nodifi\Services\MappingService;
 use Illuminate\Support\Facades\Bus;
 use Illuminate\Support\Facades\Event;
+use Illuminate\Support\Facades\Mail;
 use Spatie\Enum\Phpunit\EnumAssertions;
 use Tests\Concerns\FactoryHelpers;
 use Tests\Fakes\Nodifi\Salesforce\FakeMappingService;
@@ -1035,5 +1037,32 @@ class AssisterSubmitServiceTest extends TenantedTestCase
             EnumAssertions::assertSameEnum(ApplicationStatus::review(), $application->status);
             EnumAssertions::assertSameEnum(ApplicationStage::applicationReview(), $application->stage);
         });
+    }
+
+    /** @test */
+    public function it_will_catch_error_and_send_email_before_sending_data_to_salesforce()
+    {
+        $this->app->bind(MappingService::class, fn ($app, $data) => new FakeMappingService(false));
+        $this->app->bind(SalesforceDataController::class, fn () => new FakeSalesforceController(true));
+
+        Mail::fake();
+        Event::fake(TriggeredService::class);
+
+        $application = FactoryHelpers::factory('applications')->states([
+            'with-flowStatuses-invite-flow-tag',
+            'with-tick-n-flick',
+        ])->create();
+
+        $this
+            ->postJson(route('run-service', 'assister-submit'), [
+                'data' => [
+                    'application' => $application->guid,
+                    'flow' => $application->flowStatuses->first()->flow->slug,
+                ],
+            ], $this->authenticateAs($this->resolveActor('admin')))
+            ->assertOk();
+
+        Event::assertDispatched(TriggeredService::class);
+        Mail::assertSent(SendMail::class);
     }
 }

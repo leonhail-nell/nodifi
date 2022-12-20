@@ -4,6 +4,7 @@ namespace App\Jobs\Salesforce;
 
 use App\Events\Application\Submitted as AppSubmitted;
 use App\Http\Controllers\EmailController;
+use App\Http\Helpers\DataHelpers;
 use App\Nodifi\SalesforcePush;
 use App\Nodifi\Services\MappingService;
 use App\Traits\EmailData;
@@ -28,15 +29,15 @@ class FlowCompleted extends SalesforcePush implements ShouldQueue
      */
     public function handle()
     {
-        event(new AppSubmitted($this->application, $this->auth, ['ip' => $this->ip, 'flow' => $this->flow, 'client' => $this->client]));
-
-        App::make(MappingService::class, [
-            'data' => [$this->application,  (Str::contains($this->flow->slug, 'flow-')) ? ['1-1', '1-3', '1-4'] : ['1-1', '1-2']],
-        ])->runProcess();
-
-        [$leadDataJSON, $fileNoteBody, $finalJSONList] = $this->mappingResult($this->application->mappingResults()->get());
-
         try {
+            event(new AppSubmitted($this->application, $this->auth, ['ip' => $this->ip, 'flow' => $this->flow, 'client' => $this->client]));
+
+            App::make(MappingService::class, [
+                'data' => [$this->application,  (Str::contains($this->flow->slug, 'flow-')) ? ['1-1', '1-3', '1-4'] : ['1-1', '1-2']],
+            ])->runProcess();
+
+            [$leadDataJSON, $fileNoteBody, $finalJSONList] = $this->mappingResult($this->application->mappingResults()->get());
+
             $leadData = ['Lead_Data__c' => $leadDataJSON, 'Lead_Related_Data__c' => $finalJSONList];
 
             $leadDataJSON = json_decode($leadDataJSON, true);
@@ -59,6 +60,8 @@ class FlowCompleted extends SalesforcePush implements ShouldQueue
                 $this->createFrontendSubmission();
             }
         } catch (Throwable $e) {
+            $this->failed(DataHelpers::makePrettyException($e));
+
             Log::error('Salesforce data push failed', [
                 'error' => $e->getMessage(),
                 'application' => $this->application->id,

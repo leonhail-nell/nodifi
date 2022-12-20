@@ -2,6 +2,7 @@
 
 namespace App\Jobs\Salesforce;
 
+use App\Http\Helpers\DataHelpers;
 use App\Http\Helpers\LeadRelatedDataHelpers as Helpers;
 use App\Models\Application\Lead;
 use App\Nodifi\Enum\Values\Form;
@@ -37,17 +38,17 @@ class LeadCompleted extends SalesforcePush implements ShouldQueue
     public function handle()
     {
         if (blank($this->lead)) {
-            return $this->failed();
+            return;
         }
 
-        $leadDataJSON = $this->leadData();
-        $RelatedDataJSON = $this->leadRelatedData();
-        $leadData = [
-            'Lead_Data__c' => $leadDataJSON,
-            'Lead_Related_Data__c' => $RelatedDataJSON,
-        ];
-
         try {
+            $leadDataJSON = $this->leadData();
+            $RelatedDataJSON = $this->leadRelatedData();
+            $leadData = [
+                'Lead_Data__c' => $leadDataJSON,
+                'Lead_Related_Data__c' => $RelatedDataJSON,
+            ];
+
             $leadDataJSON = json_decode($leadDataJSON, true);
 
             $leadSalesforce = $this->salesforce->fetchLead($leadDataJSON);
@@ -63,10 +64,13 @@ class LeadCompleted extends SalesforcePush implements ShouldQueue
 
             if ($this->lead->form(Form::tickNFlick())->exists()) {
                 App::make(LeadExpandService::class, [
-                    'data' => $this->application, false,
+                    'data' => $this->application,
+                    'isQueryService' => false,
                 ])->expandTo($this->lead);
             }
         } catch (Throwable $e) {
+            $this->failed(DataHelpers::makePrettyException($e));
+
             Log::error('Salesforce data push failed', [
                 'error' => $e->getMessage(),
                 'application' => $this->application->id,

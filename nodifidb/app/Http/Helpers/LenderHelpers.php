@@ -5,10 +5,13 @@ namespace App\Http\Helpers;
 use App\Http\Controllers\EmailController;
 use App\Models\Application\Application;
 use App\Models\Application\Lender;
+use App\Traits\EmailData;
 use Illuminate\Support\Collection;
 
 class LenderHelpers
 {
+    use EmailData;
+
     const CONFIG_PATH_WINDOWS = 'resources\files\lookup\lenders';
 
     const CONFIG_PATH_LINUX = 'resources/files/lookup/lenders';

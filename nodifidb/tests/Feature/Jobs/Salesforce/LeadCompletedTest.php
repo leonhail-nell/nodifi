@@ -55,7 +55,14 @@ class LeadCompletedTest extends TenantedTestCase
             ->doCreate([
                 'type' => 'leads',
                 'attributes' => [
+                    'application-type' => 'Consumer - Individual',
                     'form' => $formType,
+                    'loan-type' => 'Asset Finance',
+                    'finance-for-business-purposes' => 'No',
+                    'person-1-first-name' => 'Joy Test',
+                    'person-1-last-name' => 'PGATEST',
+                    'person-1-email' => 'joytapar@test.com.au',
+                    'person-1-mobile' => '0484371494',
                 ],
                 'relationships' => [
                     'application' => [
@@ -69,7 +76,6 @@ class LeadCompletedTest extends TenantedTestCase
             ->assertStatus(Response::HTTP_CREATED);
 
         $this->assertEquals(1, $application->eventlogs()->where('event_id', EventModel::where('name', 'leads.created')->value('id'))->count());
-
         $this->assertEquals(1, $application->assisterSubmissions()->active()->count());
 
         tap($application->assisterSubmissions()->active()->first(), function (AssisterSubmission $assisterSubmission) {

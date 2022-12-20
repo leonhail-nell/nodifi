@@ -2,6 +2,7 @@
 
 namespace Tests\Fakes\Nodifi\Salesforce;
 
+use App\Http\Controllers\EmailController;
 use App\Models\Application\Application;
 use App\Nodifi\SalesforcePush;
 
@@ -133,6 +134,21 @@ class FakeSalesforceController extends SalesforcePush
                 'LogoURL__c' => null,
             ],
         ];
+    }
+
+    public static function sendEmailSFError($error, $action)
+    {
+        $env = ucfirst(config('app.env'));
+
+        $emailData = [
+            'to' => 'send-fake-email@test.com',
+            'subject' => $env.' - '.getCurrentTenant().' - '.$action.' Salesforce Data Error',
+            'body' => self::getErrorPushtoSF((object) $error),
+            'template' => 'emails/templates/bits/error-sf-push',
+        ];
+
+        $email = new EmailController((object) $emailData);
+        $email->sendMail();
     }
 
     public function __call($name, $arguments)

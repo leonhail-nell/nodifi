@@ -3,7 +3,6 @@
 namespace App\Http\Helpers;
 
 use Carbon\Carbon;
-use Exception;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Str;
 
@@ -361,7 +360,7 @@ class DataHelpers
         return (int) Arr::last($groupOfNumbers, fn ($number) => $number <= $actualNumber) ?? Arr::last($groupOfNumbers);
     }
 
-    public static function makePrettyException(Exception $e)
+    public static function makePrettyException($e)
     {
         return $e->getCode().' "'.$e->getMessage().'" on line '.data_get($e->getTrace(), '0.line').' of file '.data_get($e->getTrace(), '0.file');
     }

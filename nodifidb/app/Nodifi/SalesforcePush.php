@@ -13,6 +13,7 @@ use App\Nodifi\Enum\Values\ApplicationStatus;
 use App\Nodifi\Enum\Values\ApplicationTarget;
 use App\Nodifi\Enum\Values\Assister as AssisterSlug;
 use App\Nodifi\Mapping\Salesforce\FrontendSubmission;
+use App\Traits\EmailData;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\Date;
@@ -20,6 +21,8 @@ use Illuminate\Support\Facades\Log;
 
 abstract class SalesforcePush
 {
+    use EmailData;
+
     public ?Application $application;
 
     public ?Flow $flow;
@@ -93,7 +96,9 @@ abstract class SalesforcePush
         $sf_object_id = $this->salesforce->insertSalesforceObj('Lead', array_merge($leadDataJSON, $leadData), $this->application);
 
         if (is_array($sf_object_id)) {
-            return $this->failed();
+            $this->failed('Create Lead Salesforce Data Error');
+
+            return;
         }
 
         Log::info('Created Lead Record in Salesforce. ', [
@@ -111,7 +116,9 @@ abstract class SalesforcePush
         $sf_object_id = $this->salesforce->insertSalesforceObj('Case', $caseDataJSON, $this->application);
 
         if (is_array($sf_object_id)) {
-            return $this->failed();
+            $this->failed('Create Salesforce Data Error');
+
+            return;
         }
 
         Log::info('Created Case Record in Salesforce. ', [
@@ -129,7 +136,9 @@ abstract class SalesforcePush
         $sf_object_id = $this->salesforce->updateSalesforceObj('Case', $caseDataJSON, $this->application);
 
         if (is_array($sf_object_id)) {
-            return $this->failed('Case');
+            $this->failed('Update Salesforce Data Error');
+
+            return;
         }
 
         Log::info('Updated Case Record in Salesforce. ', [
@@ -151,13 +160,17 @@ abstract class SalesforcePush
                 'opportunity_id' => $opportunityID,
             ]);
 
+            $this->failed('Update Lead Record Error');
+
             return;
         }
 
         $leadDataJSON = Arr::except($leadDataJSON, ['Stage_c', 'Status']);
 
         if (is_null(data_get($leadData, 'Id'))) {
-            return $this->failed();
+            $this->failed('Update Lead Salesforce Data Error');
+
+            return;
         }
 
         $this->salesforce->updateSalesforceObj('Lead', array_merge($leadDataJSON, $leadData), $this->application);
@@ -174,6 +187,8 @@ abstract class SalesforcePush
     {
         $this->assisterSub->fresh();
         if (is_null($this->assisterSub->external_reference)) {
+            $this->failed('Create FE Submission Record Error');
+
             return;
         }
 
@@ -186,6 +201,8 @@ abstract class SalesforcePush
         ])->mapData();
 
         if (blank($feSubmissionData)) {
+            $this->failed('Create FE Submission Record Error');
+
             return;
         }
 
@@ -244,7 +261,7 @@ abstract class SalesforcePush
         ])->save();
     }
 
-    public function failed(string $salesforceObj = 'Lead'): void
+    public function failed(string $reason = null, string $salesforceObj = 'Lead'): void
     {
         if (in_array($salesforceObj, ['Lead', 'Opportunity'])) {
             $this->application->update([
@@ -253,8 +270,16 @@ abstract class SalesforcePush
             ]);
         }
 
-        $this->application->assisterSubmissions()->active()->first()->update([
+        $this->assisterSub->update([
             'active' => 0,
         ]);
+
+        if (! app()->isLocal()) {
+            $this->salesforce->sendEmailSFError([
+                'record' => $this->application->id,
+                'message' => $reason,
+                'objectAPI' => $salesforceObj,
+            ], 'Push');
+        }
     }
 }

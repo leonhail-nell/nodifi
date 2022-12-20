@@ -37,9 +37,10 @@ class ScenarioCompleted extends SalesforcePush implements ShouldQueue
         if (blank($this->lead)) {
             return;
         }
-        $caseDataJSON = $this->leadData();
 
         try {
+            $caseDataJSON = $this->leadData();
+
             $caseDataJSON = json_decode($caseDataJSON, true);
             $caseSalesforce = $this->salesforce->fetchCase($caseDataJSON);
 
@@ -52,6 +53,8 @@ class ScenarioCompleted extends SalesforcePush implements ShouldQueue
                 $this->updateCaseToSalesforce($caseDataJSON);
             }
         } catch (Throwable $e) {
+            $this->failed(DataHelpers::makePrettyException($e), 'Case');
+
             Log::error('Salesforce data push failed', [
                 'error' => $e->getMessage(),
                 'application' => $this->application->id,
