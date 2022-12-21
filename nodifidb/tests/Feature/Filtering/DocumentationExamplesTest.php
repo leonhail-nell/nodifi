@@ -505,7 +505,10 @@ class DocumentationExamplesTest extends TenantedTestCase
         FactoryHelpers::factory('assets')->create(['asset_value' => 8001]);
 
         // Won't be found because institution is not Adelaide Bank
-        FactoryHelpers::factory('assets')->create(['financial_institution' => 'Westpac']);
+        FactoryHelpers::factory('assets')->create([
+            'financial_institution' => 'Westpac',
+            'asset_value' => 5000,
+        ]);
 
         // Won't be found because asset value is null
         FactoryHelpers::factory('assets')->create([
@@ -547,7 +550,10 @@ class DocumentationExamplesTest extends TenantedTestCase
         FactoryHelpers::factory('assets')->state('with-application')->create(['asset_value' => 8001]);
 
         // Won't be found because institution is not Adelaide Bank
-        FactoryHelpers::factory('assets')->state('with-application')->create(['financial_institution' => 'Westpac']);
+        FactoryHelpers::factory('assets')->state('with-application')->create([
+            'financial_institution' => 'Westpac',
+            'asset_value' => 5000,
+        ]);
 
         // Won't be found because asset value is null
         FactoryHelpers::factory('assets')->state('with-application')->create([

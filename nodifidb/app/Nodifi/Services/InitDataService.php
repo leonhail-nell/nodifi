@@ -19,17 +19,11 @@ use Illuminate\Support\Arr;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Str;
 
-//use Illuminate\Support\Arr;
-
 class InitDataService extends Service
 {
     protected $name = 'init-data';
 
     protected $allowedActions = ['update'];
-
-    protected $logTime = 0;
-
-    protected $displayExecutionTime = true;
 
     protected Application $application;
 
@@ -47,8 +41,6 @@ class InitDataService extends Service
         // lets loop on init data to be procecessed
         $response = [];
         foreach ($data as $input) {
-            $this->displayExecutionTime = ! empty($input['debug']) ? true : false;  // change true to false if deployed to prod
-
             if (strtolower($input['type']) == 'init-flow') {
                 $response['data'][] = $this->initProcessInitFlow($input);
             }
@@ -69,9 +61,7 @@ class InitDataService extends Service
         $logTime = [];
 
         // get application based on guid in the request payload
-        $this->getExecutionTime();
         $this->getApp($payload['input']['guid']);
-        $logTime['getApp'] = $this->getExecutionTime(true);
 
         // validate app, returns an error array if app is invalid
         if ($appInvalid = $this->validateApp()) {
@@ -81,19 +71,15 @@ class InitDataService extends Service
         // lets get the owner and user setting
         $owner = null;
         $user_setting = null;
-        $this->getExecutionTime();
         if (! empty($this->application->owner_user_id)) {
             // get the included owner and user setting
             $owner = $this->attributesToFields($this->application->owner, ['password'], 'users');
             $owner['relationships'] = $this->getUserInfo();
             $user_setting = $this->attributesToFields($this->application->owner->userSetting, [], 'user-setting');
         }
-        $logTime['user_setting'] = $this->getExecutionTime(true);
 
         // get box info
-        $this->getExecutionTime();
         $box = $this->getBox();
-        $logTime['get_box'] = $this->getExecutionTime(true);
 
         // get url flow based on flow-slug in the request payload through the ini-dat config
         $flowSlug = $this->getUrlFlowSlug($payload['input']['slug']);
@@ -102,15 +88,12 @@ class InitDataService extends Service
         $flow['attributes']['config'] = $flowData->config;
 
         // run calculate service on app w/ app id
-        $this->getExecutionTime();
         $this->runCalculate();
         $calculation = $this->attributesToFields($this->application->calculation, ['application_id', 'created_at', 'updated_at'], 'calculations');
-        $logTime['calculate'] = $this->getExecutionTime(true);
 
         $entityType = $payload['input']['entity-type'] ?? null;
         $entityId = $payload['input']['entity-id'] ?? null;
 
-        $this->getExecutionTime();
         // check if the flow status and step statuses both exists for this combination of flow and app
         if (! $this->statusesExist($flowData, $entityType, $entityId)) {
             // run init statuses service on a particular app if the statuses don't exist
@@ -138,19 +121,14 @@ class InitDataService extends Service
             $flow_statuses[] = $this->attributesToFields($fs, ['application_id', 'entity_type', 'created_at', 'updated_at'], 'flow-statuses');
         }
 
-        $logTime['flow_status'] = $this->getExecutionTime(true);
-
-        $this->getExecutionTime();
         // get the included loan
         $loan_resource = $this->application->loan;
         $loan = [];
         if ($loan_resource) {
             $loan = $this->attributesToFields($loan_resource, ['application_id', 'created_at', 'updated_at'], 'loans');
             $loan['relationships'] = $this->getModelRelationship($loan_resource, 'loans');
-            $logTime['loan'] = $this->getExecutionTime(true);
         }
 
-        $this->getExecutionTime();
         // process step status
         $step_statuses = [];
         if (count($flowStatusData) < 1) {
@@ -161,10 +139,8 @@ class InitDataService extends Service
                 $step_statuses[] = $this->attributesToFields($ss, ['application_id', 'created_at', 'updated_at'], 'step-statuses');
             }
         }
-        $logTime['step_status'] = $this->getExecutionTime(true);
         $term_group = $this->getTermGroupSlug();
 
-        $this->getExecutionTime();
         // get the commitments per lender (per term group)
         $commitments = null;
         $lenderCommitment = $this->application->commitments()->whereHas('terms', function ($query) use ($term_group) {
@@ -180,13 +156,10 @@ class InitDataService extends Service
                 $commitments['relationships'] = $this->getModelRelationship($lenderCommitment, 'commitments');
             }
         }
-        $logTime['commitments'] = $this->getExecutionTime(true);
 
-        $this->getExecutionTime();
         $attr = $this->attributesToFields($this->application, [], 'applications');
         $id = strval($attr['id']);
         $attributes = $attr['attributes'];
-        $logTime['app_relationships'] = $this->getExecutionTime(true);
 
         $relationships = $this->getApplicationRelationships();
         $relationships['box'] = $box; // We remove the box in the application relationship because we rely on the box result.
@@ -212,10 +185,6 @@ class InitDataService extends Service
         data_set($response, 'output.flow.data', $flow);
         data_set($response, 'output.term-group', $term_group);
         data_set($response, 'output.commitment', $commitments);
-
-        if ($this->displayExecutionTime) {
-            data_set($response, 'execution', $logTime);
-        }
 
         return $response;
     }
@@ -414,7 +383,7 @@ class InitDataService extends Service
         $config = config('nodifi-api-service-init-data');
         $default = $this->getDefaultFlow($slug, $config);
 
-        abort_unless(data_get($config, "flow_group.{$slug}"), 422);
+        abort_unless(data_get($config, "flow_group.{$slug}"), 422, "{$slug} flow is not found in the init data config.");
 
         if ($this->isAsset()) {
             return data_get($config, "flow_group.{$slug}.asset", $default);
@@ -672,18 +641,5 @@ class InitDataService extends Service
         }
 
         return $result;
-    }
-
-    private function getExecutionTime($returnResult = false)
-    {
-        if (! $returnResult) {
-            $this->logTime = microtime(true);
-
-            return;
-        }
-
-        $time_end = microtime(true);
-
-        return round(($time_end - $this->logTime), 4);
     }
 }
