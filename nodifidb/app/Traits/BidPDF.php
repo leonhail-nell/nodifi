@@ -647,7 +647,7 @@ trait BidPDF
         );
     }
 
-    private static function mapPurchases(Purchase $purchase): array
+    private static function mapPurchases(?Purchase $purchase): array
     {
         if (empty($purchase)) {
             return [
