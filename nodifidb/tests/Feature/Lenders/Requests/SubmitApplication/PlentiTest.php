@@ -3,6 +3,7 @@
 namespace Tests\Feature\Lenders\Requests\SubmitApplication;
 
 use App\Models\Application\Application;
+use App\Models\Application\Person;
 use App\Nodifi\Enum\Values\ResidentialSituation;
 use App\Nodifi\Lenders\Requests\Plenti\SubmitApplicationRequest;
 use Carbon\Carbon;
@@ -36,7 +37,7 @@ class PlentiTest extends TenantedTestCase
     /** @test */
     public function it_builds_request_from_application_personal()
     {
-        $application = Application::firstWhere('guid', '8a96dbf7-0b21-41c3-a51f-233d6c6f4802');
+        $application = Application::firstWhere('guid', SubmittableApplicationsTestSeeder::APPLICATION_UNSECURED_PLENTI);
 
         $this->requestFromApplication($application);
     }
@@ -44,12 +45,10 @@ class PlentiTest extends TenantedTestCase
     /** @test */
     public function it_builds_request_from_application_asset()
     {
-        $application = Application::firstWhere('guid', '8a96dbf7-0b21-41c3-a51f-233d6c6f4802');
-        $application->loan->selected_lender_quote_algorithm_slug = 'nod-asset-plenti';
-        $application->loan->save();
-        $person = $application->getPrimaryPerson();
-        $person->number_of_dependants = 12;
-        $person->save();
+        $application = Application::firstWhere('guid', SubmittableApplicationsTestSeeder::APPLICATION_SECURED_PLENTI);
+        $application->getPrimaryPerson()->update([
+            'number_of_dependants' => 12,
+        ]);
 
         $this->requestFromApplication($application);
     }
@@ -57,12 +56,14 @@ class PlentiTest extends TenantedTestCase
     /** @test */
     public function it_builds_request_from_application_personal_no_employment()
     {
-        $application = Application::firstWhere('guid', '8a96dbf7-0b21-41c3-a51f-233d6c6f4802');
-        $person = $application->getPrimaryPerson();
-        $person->incomes()->sync([]);
-        $person = $application->getPrimaryPerson();
-        $person->number_of_dependants = 2;
-        $person->save();
+        $application = Application::firstWhere('guid', SubmittableApplicationsTestSeeder::APPLICATION_UNSECURED_PLENTI);
+
+        tap($application->getPrimaryPerson(), function (Person $person) {
+            $person->incomes()->sync([]);
+            $person->update([
+                'number_of_dependants' => 2,
+            ]);
+        });
 
         $this->requestFromApplication($application);
     }
@@ -70,9 +71,8 @@ class PlentiTest extends TenantedTestCase
     /** @test */
     public function it_builds_request_from_application_personal_no_business()
     {
-        $application = Application::firstWhere('guid', '8a96dbf7-0b21-41c3-a51f-233d6c6f4802');
+        $application = Application::firstWhere('guid', SubmittableApplicationsTestSeeder::APPLICATION_UNSECURED_PLENTI);
         $application->businesses()->delete();
-        $application->save();
 
         $this->requestFromApplication($application);
     }
@@ -80,9 +80,8 @@ class PlentiTest extends TenantedTestCase
     /** @test */
     public function it_builds_request_from_application_personal_no_primary_business()
     {
-        $application = Application::firstWhere('guid', '8a96dbf7-0b21-41c3-a51f-233d6c6f4802');
+        $application = Application::firstWhere('guid', SubmittableApplicationsTestSeeder::APPLICATION_UNSECURED_PLENTI);
         $application->primaryBusiness()->delete();
-        $application->save();
 
         $this->requestFromApplication($application);
     }
@@ -90,9 +89,13 @@ class PlentiTest extends TenantedTestCase
     /** @test */
     public function it_builds_request_from_application_personal_no_previous_address()
     {
-        $application = Application::firstWhere('guid', '8a96dbf7-0b21-41c3-a51f-233d6c6f4802');
-        $application->getPrimaryPerson()->occupancies->sortBy('start_date')->firstWhere('occupancy_situation', '<>', 'Current')->delete();
-        $application->save();
+        $application = Application::firstWhere('guid', SubmittableApplicationsTestSeeder::APPLICATION_UNSECURED_PLENTI);
+        $application
+            ->getPrimaryPerson()
+            ->occupancies
+            ->sortBy('start_date')
+            ->firstWhere('occupancy_situation', '<>', 'Current')
+            ->delete();
 
         $this->requestFromApplication($application);
     }
@@ -100,9 +103,8 @@ class PlentiTest extends TenantedTestCase
     /** @test */
     public function it_builds_request_from_application_personal_no_expenses()
     {
-        $application = Application::firstWhere('guid', '8a96dbf7-0b21-41c3-a51f-233d6c6f4802');
+        $application = Application::firstWhere('guid', SubmittableApplicationsTestSeeder::APPLICATION_UNSECURED_PLENTI);
         $application->expenses()->delete();
-        $application->save();
 
         $this->requestFromApplication($application);
     }
@@ -110,10 +112,10 @@ class PlentiTest extends TenantedTestCase
     /** @test */
     public function it_builds_request_from_application_personal_forsee_repayment()
     {
-        $application = Application::firstWhere('guid', '8a96dbf7-0b21-41c3-a51f-233d6c6f4802');
-        $person = $application->getPrimaryPerson();
-        $person->lender_plenti_forsee_repayment = 1;
-        $person->save();
+        $application = Application::firstWhere('guid', SubmittableApplicationsTestSeeder::APPLICATION_UNSECURED_PLENTI);
+        $application->getPrimaryPerson()->update([
+            'lender_plenti_forsee_repayment' => 1,
+        ]);
 
         $this->requestFromApplication($application);
     }
@@ -121,10 +123,10 @@ class PlentiTest extends TenantedTestCase
     /** @test */
     public function it_builds_request_from_application_personal_no_properties()
     {
-        $application = Application::firstWhere('guid', '8a96dbf7-0b21-41c3-a51f-233d6c6f4802');
-        $occupancy = $application->getPrimaryPerson()->occupancies->firstWhere('occupancy_situation', 'Current');
-        $occupancy->residential_situation = ResidentialSituation::renterAgent()->value;
-        $occupancy->save();
+        $application = Application::firstWhere('guid', SubmittableApplicationsTestSeeder::APPLICATION_UNSECURED_PLENTI);
+        $application->getPrimaryPerson()->occupancies->first->isCurrent()->update([
+            'residential_situation' => (string) ResidentialSituation::renterAgent(),
+        ]);
 
         $this->requestFromApplication($application);
     }

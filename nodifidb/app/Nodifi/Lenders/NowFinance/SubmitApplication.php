@@ -101,7 +101,7 @@ class SubmitApplication extends BaseApi implements SubmitsApplications
                 data_get($finalResponse, 'data.pcr_id')
             );
         } catch (Exception $exception) {
-            $this->failed(DataHelpers::makePrettyException($exception), $exception);
+            $this->failed(DataHelpers::makePrettyException($exception));
         }
     }
 
@@ -150,7 +150,7 @@ class SubmitApplication extends BaseApi implements SubmitsApplications
                 'Accept' => 'application/json',
                 'Authorization' => "Bearer {$credentials->tokenKey}",
             ],
-            'body' => json_encode($this->payload),
+            'json' => $this->payload,
         ];
     }
 }

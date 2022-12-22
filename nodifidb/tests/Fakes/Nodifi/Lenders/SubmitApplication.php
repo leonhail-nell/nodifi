@@ -44,7 +44,7 @@ class SubmitApplication extends BaseApi
     protected function setRequest()
     {
         $this->request = [
-            'body' => Credentials::forApplication($this->application)->toArray(),
+            'json' => Credentials::forApplication($this->application)->toArray(),
         ];
     }
 

@@ -66,7 +66,7 @@ abstract class BaseApi
 
     protected Encrypter $encrypter;
 
-    private string $traceId;
+    protected string $traceId;
 
     public function __construct(Application $application, string $lenderSlug, ?Encrypter $encrypter = null, ?User $authenticatedUser = null)
     {
@@ -108,7 +108,7 @@ abstract class BaseApi
 
     abstract protected function setPayload();
 
-    protected function failed(string $reason, Exception $exception = null): void
+    protected function failed(string $reason, array $context = []): void
     {
         $externalData = $this->lenderSubmission->external_data;
 
@@ -128,9 +128,7 @@ abstract class BaseApi
             ]);
         }
 
-        if (! app()->isLocal()) {
-            $this->sendNotification($this->endpoint, $reason);
-        }
+        $this->sendNotification($this->endpoint, $reason);
 
         if (isset($this->payload)) {
             Storage::put(
@@ -139,12 +137,12 @@ abstract class BaseApi
             );
         }
 
-        Log::error('Failed to submit application to lender', [
+        Log::error('Failed to submit application to lender', array_merge([
             'trace' => $this->traceId,
             'application' => $this->application->guid,
             'lender' => $this->lenderSlug,
-            'error' => $reason,
-        ]);
+            'reason' => $reason,
+        ], $context));
     }
 
     protected function setDefaultQuoteResponse()
@@ -183,13 +181,13 @@ abstract class BaseApi
     protected function post($request, $endpoint)
     {
         $client = App::make(Client::class);
-        $url = $this->url.'/'.$endpoint;
+        $url = "{$this->url}/{$endpoint}";
 
         try {
             $response = $client->request('POST', $url, $request);
             $response = $response->getBody()->getContents();
 
-            Log::info('Application submitted to lender', [
+            Log::info('Lender POST request succeeded.', [
                 'trace' => $this->traceId,
                 'application' => $this->application->guid,
                 'lender' => $this->lenderSlug,
@@ -203,14 +201,14 @@ abstract class BaseApi
 
             Storage::put(
                 "traces/{$this->traceId}",
-                $this->encrypter->encryptString(json_encode($request['body']))
+                $this->encrypter->encryptString(
+                    json_encode($request['json'] ?? $request['form_params'] ?? null)
+                )
             );
 
-            if (! app()->isLocal()) {
-                $this->sendNotification($endpoint, $exception->getMessage(), $request);
-            }
+            $this->sendNotification($endpoint, $exception->getMessage());
 
-            Log::error('Unable to submit lender POST request', [
+            Log::error('Lender POST request failed.', [
                 'trace' => $this->traceId,
                 'application' => $this->application->guid,
                 'lender' => $this->lenderSlug,
@@ -219,7 +217,7 @@ abstract class BaseApi
 
             return [
                 'code' => 500,
-                'message' => "{$this->lender->name} unable to run. {$exception->getMessage()}",
+                'message' => "{$this->lenderSlug} request failed. {$exception->getMessage()}",
             ];
         }
 
@@ -235,10 +233,7 @@ abstract class BaseApi
             $response = $client->request('GET', $url, $request);
             $response = $response->getBody()->getContents();
         } catch (Exception $exception) {
-            Log::error('Unable to submit lender GET request', [
-                'trace' => $this->traceId,
-                'application' => $this->application->guid,
-                'lender' => $this->lenderSlug,
+            $this->failed('Lender GET request has failed.', [
                 'error' => $exception->getMessage(),
             ]);
 
@@ -291,6 +286,10 @@ abstract class BaseApi
 
     private function sendNotification(string $endpoint, string $message): void
     {
+        if (App::isLocal()) {
+            return;
+        }
+
         if (blank($message) || $message == 'null') {
             return;
         }

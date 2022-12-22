@@ -33,6 +33,7 @@ use Tests\TenantedTestCase;
 /**
  * @group Services
  * @group ApplicationSubmitService
+ * @group Lenders
  * @group LenderSubmit
  * @group LenderConnectors
  */
@@ -71,7 +72,7 @@ class LenderSubmitServiceTest extends TenantedTestCase
 
         $this->mock(Client::class, function (MockInterface $mock) {
             $mock->shouldReceive('request')->once()->with('POST', 'https://localhost/test-endpoint', [
-                'body' => [
+                'json' => [
                     'token_key' => 'lender submit token key',
                 ],
             ])->andReturn(new Response(200, [], 'OK'));

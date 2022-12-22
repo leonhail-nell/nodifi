@@ -34,6 +34,8 @@ class LenderSubmissionFields extends DataTransferObject
 
     public LenderSubmissionType $type;
 
+    public bool $secured;
+
     public function __construct(array $parameters = [])
     {
         parent::__construct(array_merge($parameters, [
@@ -66,6 +68,7 @@ class LenderSubmissionFields extends DataTransferObject
             'requiredLoanAmount' => (optional($loan->application->target)->isAssister() ?: false)
                 ? $loan->actual_required_loan_amount
                 : $loan->requested_required_loan_amount,
+            'secured' => $loan->isSecured(),
         ]);
     }
 
@@ -81,6 +84,7 @@ class LenderSubmissionFields extends DataTransferObject
             'requiredLoanAmount' => $this->requiredLoanAmount->toDecimal(),
             'totalAmountFinanced' => $this->totalAmountFinanced->toDecimal(),
             'type' => (string) $this->type,
+            'secured' => (string) $this->secured,
         ]);
     }
 }

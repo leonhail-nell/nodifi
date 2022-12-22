@@ -66,7 +66,7 @@ class LenderSubmitService extends ApplicationSubmitService
             ];
 
             Log::info('Application submitted to lender', [
-                'application' => $this->application->id,
+                'application' => $this->application->guid,
                 'lender' => $this->application->selectionLenderQuoteAlgorithm()->slug,
             ]);
         } else {

@@ -36,9 +36,7 @@ class SocietyOneTest extends TenantedTestCase
     /** @test */
     public function it_builds_request_from_application_unsecured()
     {
-        $application = Application::firstWhere('guid', '49cadf1d-cf58-41cf-8b12-b2ff2d734bc2');
-        $application->loan->loan_type = 'Unsecured';
-        $application->loan->save();
+        $application = Application::firstWhere('guid', SubmittableApplicationsTestSeeder::APPLICATION_UNSECURED_SOCIETY_ONE);
 
         $this->applicationRequestFromApplication($application);
         $this->applicationQuoteRequestFromApplication($application);
@@ -47,12 +45,10 @@ class SocietyOneTest extends TenantedTestCase
     /** @test */
     public function it_builds_request_from_application_secured()
     {
-        $application = Application::firstWhere('guid', '49cadf1d-cf58-41cf-8b12-b2ff2d734bc2');
-        $application->loan->loan_type = 'Asset Finance';
-        $application->loan->save();
-        $person = $application->getPrimaryPerson();
-        $person->number_of_dependants = 12;
-        $person->save();
+        $application = Application::firstWhere('guid', SubmittableApplicationsTestSeeder::APPLICATION_SECURED_SOCIETY_ONE);
+        $application->getPrimaryPerson()->update([
+            'number_of_dependants' => 12,
+        ]);
 
         $this->applicationRequestFromApplication($application);
         $this->applicationQuoteRequestFromApplication($application);
@@ -61,9 +57,8 @@ class SocietyOneTest extends TenantedTestCase
     /** @test */
     public function it_builds_request_from_application_personal_no_business()
     {
-        $application = Application::firstWhere('guid', '49cadf1d-cf58-41cf-8b12-b2ff2d734bc2');
+        $application = Application::firstWhere('guid', SubmittableApplicationsTestSeeder::APPLICATION_UNSECURED_SOCIETY_ONE);
         $application->businesses()->delete();
-        $application->save();
 
         $this->applicationRequestFromApplication($application);
         $this->applicationQuoteRequestFromApplication($application);
@@ -72,9 +67,8 @@ class SocietyOneTest extends TenantedTestCase
     /** @test */
     public function it_builds_request_from_application_personal_no_primary_business()
     {
-        $application = Application::firstWhere('guid', '49cadf1d-cf58-41cf-8b12-b2ff2d734bc2');
+        $application = Application::firstWhere('guid', SubmittableApplicationsTestSeeder::APPLICATION_UNSECURED_SOCIETY_ONE);
         $application->primaryBusiness()->delete();
-        $application->save();
 
         $this->applicationRequestFromApplication($application);
         $this->applicationQuoteRequestFromApplication($application);
@@ -83,9 +77,8 @@ class SocietyOneTest extends TenantedTestCase
     /** @test */
     public function it_builds_request_from_application_personal_no_liabilities()
     {
-        $application = Application::firstWhere('guid', '8a96dbf7-0b21-41c3-a51f-233d6c6f4802');
+        $application = Application::firstWhere('guid', SubmittableApplicationsTestSeeder::APPLICATION_UNSECURED_SOCIETY_ONE);
         $application->liabilities()->delete();
-        $application->save();
 
         $this->applicationRequestFromApplication($application);
         $this->applicationQuoteRequestFromApplication($application);

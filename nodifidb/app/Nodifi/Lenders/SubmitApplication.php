@@ -4,8 +4,6 @@ namespace App\Nodifi\Lenders;
 
 use App\Models\Application\Lender;
 use App\Nodifi\Enum\Values\ApplicationStage;
-use Exception;
-use Illuminate\Support\Facades\Log;
 use Illuminate\Validation\ValidationException;
 use Sammyjo20\Saloon\Http\SaloonRequest;
 use Sammyjo20\Saloon\Http\SaloonResponse;
@@ -23,8 +21,7 @@ abstract class SubmitApplication extends BaseApi
         try {
             $request = $this->makeRequest();
         } catch (ValidationException $e) {
-            Log::error("{$this->lender()->name} unable to build application submission request", [
-                'application' => $this->application->id,
+            $this->failed('Unable to build application submission request.', [
                 'error' => $e->validator->errors()->messages(),
             ]);
 
@@ -58,14 +55,11 @@ abstract class SubmitApplication extends BaseApi
         $response = $request->send();
 
         if ($response->failed()) {
-            Log::error('Application submission request failed.', [
-                'lender' => $this->lender()->slug,
-                'application' => $this->application->id,
-                'error' => $response->json(),
+            $this->failed('Lender submission request failed', [
+                'response' => $response->json() ?: $response->body(),
+                'headers' => $response->headers(),
                 'status' => $response->status(),
             ]);
-
-            $this->failed("{$this->lender()->name} application submission failed.");
 
             return null;
         }
@@ -81,9 +75,10 @@ abstract class SubmitApplication extends BaseApi
     {
     }
 
-    protected function failed(string $reason, Exception $exception = null): void
+    protected function failed(string $reason, array $context = []): void
     {
         $this->endpoint = '';
-        parent::failed($reason, $exception);
+
+        parent::failed($reason, $context);
     }
 }

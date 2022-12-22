@@ -3,9 +3,9 @@
 namespace App\Models\Application;
 
 use App\Nodifi\DataTransferObjects\LenderSubmissionFields;
+use App\Nodifi\Enum\Values\LoanType;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
-use Illuminate\Support\Str;
 
 class Loan extends Model
 {
@@ -292,7 +292,7 @@ class Loan extends Model
 
     public function isUnsecured(): bool
     {
-        return Str::contains($this->selected_lender_quote_algorithm_slug ?: '', 'personal');
+        return optional(LoanType::tryFrom($this->loan_type))->isUnsecured() ?: false;
     }
 
     public function isSecured(): bool

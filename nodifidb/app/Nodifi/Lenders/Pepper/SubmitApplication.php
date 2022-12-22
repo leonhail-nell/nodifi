@@ -47,7 +47,7 @@ class SubmitApplication extends BaseApi implements SubmitsApplications
 
             $this->saveResponse($response, data_get($response, 'application.applicationNo'));
         } catch (Exception $exception) {
-            $this->failed(DataHelpers::makePrettyException($exception), $exception);
+            $this->failed(DataHelpers::makePrettyException($exception));
         }
     }
 
@@ -61,7 +61,7 @@ class SubmitApplication extends BaseApi implements SubmitsApplications
                 ])),
                 'Content-Type' => 'application/json',
             ],
-            'body' => json_encode($this->payload),
+            'json' => $this->payload,
         ];
     }
 

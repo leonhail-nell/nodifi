@@ -16,6 +16,7 @@ use App\Models\Application\Purchase;
 use App\Nodifi\Enum\Kinds\Business as KindsBusiness;
 use App\Nodifi\Enum\Kinds\Income as KindsIncome;
 use App\Nodifi\Enum\Values\IncomeSituation;
+use App\Nodifi\Enum\Values\LoanType;
 use App\Nodifi\Service;
 use App\Nodifi\Services\CalculateService;
 use App\User;
@@ -24,6 +25,16 @@ use Illuminate\Database\Seeder;
 
 class SubmittableApplicationsTestSeeder extends Seeder
 {
+    public const APPLICATION_UNSECURED_PLENTI = '8a96dbf7-0b21-41c3-a51f-233d6c6f4802';
+
+    public const APPLICATION_SECURED_PLENTI = '62553a2f-a5e7-4fa2-81e5-1c9372e6bbf4';
+
+    public const APPLICATION_UNSECURED_SOCIETY_ONE = '49cadf1d-cf58-41cf-8b12-b2ff2d734bc2';
+
+    public const APPLICATION_SECURED_SOCIETY_ONE = '0eab950b-0393-4385-9f6a-f978c3a50368';
+
+    public const APPLICATION_UNSECURED_NOW_FINANCE = '4c31dfd9-4347-479a-9faa-d367fc731765';
+
     public function run()
     {
         $this->call(TermSeeder::class);
@@ -46,14 +57,21 @@ class SubmittableApplicationsTestSeeder extends Seeder
             'owner_user_id' => $user->id,
         ]);
 
-        $this->seedApplication($user, '8a96dbf7-0b21-41c3-a51f-233d6c6f4802', 'api-personal-plenti');
-        $this->seedApplication($user, '62553a2f-a5e7-4fa2-81e5-1c9372e6bbf4', 'nod-asset-plenti');
-        $this->seedApplication($user, '49cadf1d-cf58-41cf-8b12-b2ff2d734bc2', 'api-personal-society-one');
-        $this->seedApplication($user, '4c31dfd9-4347-479a-9faa-d367fc731765', 'api-personal-now-finance');
+        $this->seedApplication($user, static::APPLICATION_UNSECURED_PLENTI, 'api-personal-plenti');
+        $this->seedApplication($user, static::APPLICATION_SECURED_PLENTI, 'nod-asset-plenti', LoanType::assetFinance());
+        $this->seedApplication($user, static::APPLICATION_UNSECURED_SOCIETY_ONE, 'api-personal-society-one');
+        $this->seedApplication($user, static::APPLICATION_SECURED_SOCIETY_ONE, 'api-personal-society-one', LoanType::assetFinance());
+        $this->seedApplication($user, static::APPLICATION_UNSECURED_NOW_FINANCE, 'api-personal-now-finance');
     }
 
-    private function seedApplication(User $user, string $guid, string $lenderSlug): void
-    {
+    private function seedApplication(
+        User $user,
+        string $guid,
+        string $lenderSlug,
+        ?LoanType $loanType = null
+    ): void {
+        $loanType ??= LoanType::unsecured();
+
         // Application
         /** @var \App\Models\Application\Application */
         $application = factory(Application::class)->states([
@@ -68,6 +86,7 @@ class SubmittableApplicationsTestSeeder extends Seeder
         $loan = $application->loan()->save(
             factory(Loan::class)->state('consumer-individual')->create([
                 'selected_lender_quote_algorithm_slug' => $lenderSlug,
+                'loan_type' => (string) $loanType,
                 'bank_account_number' => '263692563',
                 'requested_broker_fee' => 1100.50,
                 'bank_bsb_number' => '085436',

@@ -44,7 +44,7 @@ class SubmitApplication extends BaseApi implements SubmitsApplications
 
             $this->saveResponse($this->payload, basename($this->path()));
         } catch (Exception $exception) {
-            $this->failed(DataHelpers::makePrettyException($exception), $exception);
+            $this->failed(DataHelpers::makePrettyException($exception));
         }
     }
 

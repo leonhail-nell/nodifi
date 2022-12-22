@@ -17,11 +17,14 @@ use Tests\TenantedTestCase;
  */
 class LoanTest extends TenantedTestCase
 {
-    /** @test */
-    public function it_identifies_secured_loans()
+    /**
+     * @test
+     * @dataProvider loanTypeProvider
+     */
+    public function it_identifies_secured_loans(string $loanType)
     {
         $loan = Loan::make([
-            'selected_lender_quote_algorithm_slug' => 'nod-asset-plenti',
+            'loan_type' => $loanType,
         ]);
 
         $this->assertTrue($loan->isSecured());
@@ -32,7 +35,7 @@ class LoanTest extends TenantedTestCase
     public function it_identifies_unsecured_loans()
     {
         $loan = Loan::make([
-            'selected_lender_quote_algorithm_slug' => 'api-personal-plenti',
+            'loan_type' => 'Unsecured',
         ]);
 
         $this->assertTrue($loan->isUnsecured());
@@ -129,5 +132,12 @@ class LoanTest extends TenantedTestCase
         yield 'null' => [null, 1000];
         yield 'zero' => [0, 1000];
         yield 'set value' => [1500, 1500];
+    }
+
+    public function loanTypeProvider(): iterable
+    {
+        yield 'Asset Finance' => ['Asset Finance'];
+        yield 'Property Finance' => ['Property Finance'];
+        yield 'Novated Lease' => ['Novated Lease'];
     }
 }

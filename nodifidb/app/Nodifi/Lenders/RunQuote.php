@@ -4,7 +4,6 @@ namespace App\Nodifi\Lenders;
 
 use App\Models\Application\Lender;
 use App\Nodifi\Lenders\Requests\LenderQuoteRequest;
-use Illuminate\Support\Facades\Log;
 use Illuminate\Validation\ValidationException;
 
 abstract class RunQuote extends BaseApi
@@ -18,9 +17,8 @@ abstract class RunQuote extends BaseApi
         try {
             $request = $this->makeRequest();
         } catch (ValidationException $e) {
-            Log::debug("{$this->lender()->name} unable to send", [
-                'application' => $this->application->id,
-                'error' => $e->validator->errors()->first(),
+            $this->failed('Unable to prepare quote request to send.', [
+                'error' => $e->validator->errors()->messages(),
             ]);
 
             return false;
@@ -29,9 +27,9 @@ abstract class RunQuote extends BaseApi
         $response = $request->send();
 
         if ($response->failed()) {
-            Log::debug("{$this->lender()->name} quote failed.", [
-                'application' => $this->application->id,
-                'error' => $response->json(),
+            $this->failed('Quote request failed.', [
+                'response' => $response->json() ?: $response->body(),
+                'headers' => $response->headers(),
                 'status' => $response->status(),
             ]);
 
@@ -39,10 +37,9 @@ abstract class RunQuote extends BaseApi
         }
 
         if (! ($response->dto()->actualPayment ?? null)) {
-            Log::debug("{$this->lender()->name} is not quotable.", [
-                'application_id' => $this->application->id,
-                'payload' => $request->getData(),
-            ]);
+            $this->payload = $request->getData();
+
+            $this->failed('Application is not quotable.');
 
             return false;
         }
