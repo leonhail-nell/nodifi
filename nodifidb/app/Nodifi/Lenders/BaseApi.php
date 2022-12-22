@@ -132,6 +132,13 @@ abstract class BaseApi
             $this->sendNotification($this->endpoint, $reason);
         }
 
+        if (isset($this->payload)) {
+            Storage::put(
+                "traces/{$this->traceId}",
+                $this->encrypter->encryptString(json_encode($this->payload))
+            );
+        }
+
         Log::error('Failed to submit application to lender', [
             'trace' => $this->traceId,
             'application' => $this->application->guid,

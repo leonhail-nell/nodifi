@@ -6,6 +6,7 @@ use App\Models\Application\Application;
 use App\Nodifi\Enum\Values\ResidentialSituation;
 use App\Nodifi\Lenders\Requests\Plenti\SubmitApplicationRequest;
 use Carbon\Carbon;
+use Illuminate\Support\Facades\Storage;
 use Spatie\Snapshots\MatchesSnapshots;
 use SubmittableApplicationsTestSeeder;
 use Tests\Concerns\HasPayloads;
@@ -28,6 +29,8 @@ class PlentiTest extends TenantedTestCase
         Carbon::setTestNow('2022-11-01');
 
         $this->seed(SubmittableApplicationsTestSeeder::class);
+
+        Storage::fake();
     }
 
     /** @test */

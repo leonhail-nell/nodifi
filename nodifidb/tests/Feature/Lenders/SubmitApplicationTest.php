@@ -8,6 +8,7 @@ use App\Nodifi\Enum\Values\ApplicationStatus;
 use App\Nodifi\Enum\Values\ApplicationTarget;
 use App\Nodifi\Enum\Values\LenderSubmissionStatus;
 use Illuminate\Support\Facades\Date;
+use Illuminate\Support\Facades\Storage;
 use Sammyjo20\Saloon\Http\MockResponse;
 use Sammyjo20\SaloonLaravel\Facades\Saloon;
 use Spatie\Enum\Phpunit\EnumAssertions;
@@ -29,6 +30,8 @@ class SubmitApplicationTest extends TenantedTestCase
         parent::setUp();
 
         $this->seed(SubmittableApplicationsTestSeeder::class);
+
+        Storage::fake();
     }
 
     /**
@@ -114,7 +117,9 @@ class SubmitApplicationTest extends TenantedTestCase
                 'data' => [
                     'application' => $application->guid,
                 ],
-            ], $this->authenticateAs($this->resolveActor('admin')))
+            ], array_merge($this->authenticateAs($this->resolveActor('admin')), [
+                'X-Request-ID' => 'test-trace-id',
+            ]))
             ->assertOk()
             ->json('message');
 
@@ -127,6 +132,8 @@ class SubmitApplicationTest extends TenantedTestCase
             EnumAssertions::assertSameEnum(LenderSubmissionStatus::lenderSubmissionFailed(), $application->lenderSubmissions->last()->status);
             $this->assertNull($application->submitted_to_lender_date);
         });
+
+        Storage::assertMissing('traces/test-trace-id');
     }
 
     public function lenderProvider(): iterable

@@ -6,6 +6,7 @@ use App\Nodifi\Lenders\DataTransferObjects\RunQuote\ActualPayment;
 use App\Nodifi\Lenders\DataTransferObjects\RunQuote\NowFinance;
 use App\Nodifi\Lenders\DataTransferObjects\RunQuote\Variables;
 use App\Nodifi\Lenders\DataTransferObjects\RunQuoteResponse;
+use Illuminate\Support\Facades\Storage;
 use Tests\Concerns\HasPayloads;
 use Tests\TestCase;
 
@@ -17,6 +18,13 @@ use Tests\TestCase;
 class NowFinanceTest extends TestCase
 {
     use HasPayloads;
+
+    protected function setUp(): void
+    {
+        parent::setUp();
+
+        Storage::fake();
+    }
 
     /** @test */
     public function it_transforms_run_quote_request_from_now_finance()
