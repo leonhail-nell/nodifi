@@ -155,13 +155,16 @@ class InitDataServiceTest extends TenantedTestCase
      * @test
      * @dataProvider termGroupProvider
      */
-    public function it_will_return_the_correct_term_group(string $selectedLenderQuoteAlgorithmSlug, string $termGroupSlug)
+    public function it_will_return_the_correct_term_group(string $selectedLenderQuoteAlgorithmSlug, string $termGroupSlug, string $loanType)
     {
         $application = FactoryHelpers::factory('applications')->state('consumer-individual')->create();
 
         /** @var \App\Models\Application\Loan $loan */
         $loan = Loan::firstWhere('application_id', $application->id);
-        $loan->update(['selected_lender_quote_algorithm_slug' => $selectedLenderQuoteAlgorithmSlug]);
+        $loan->update([
+            'selected_lender_quote_algorithm_slug' => $selectedLenderQuoteAlgorithmSlug,
+            'loan_type' => $loanType,
+        ]);
         $this->prepFlowConfig($application, config('nodifi-api-service-init-data.flow_group.b2b-consumer-personal.default'));
 
         $response = $this
@@ -455,9 +458,10 @@ class InitDataServiceTest extends TenantedTestCase
 
     public function termGroupProvider(): iterable
     {
-        yield 'Now Finance' => ['api-personal-now-finance', 'now-pl-submission-individual'];
-        yield 'Society One' => ['api-personal-society-one', 'society-pl-submission'];
-        yield 'Plenti' => ['api-personal-plenti', 'plenti-personal-submission'];
+        yield 'Now Finance' => ['api-personal-now-finance', 'now-pl-submission-individual', 'Unsecured'];
+        yield 'Society One' => ['api-personal-society-one', 'society-pl-submission', 'Unsecured'];
+        yield 'Plenti Unsecured' => ['api-personal-plenti', 'plenti-personal-submission', 'Unsecured'];
+        yield 'Plenti Secured' => ['nod-asset-plenti', 'plenti-asset-submission', 'Asset Finance'];
     }
 
     public function termAndTermGroupProvider(): iterable

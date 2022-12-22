@@ -9,6 +9,7 @@ use App\Models\Application\Liability;
 use App\Nodifi\Enum\Kinds\Expense;
 use App\Nodifi\Enum\Values\Lookups\Plenti\DebtType;
 use App\Nodifi\Lenders\DataTransferObjects\SubmitApplication\PlentiSubmitApplicationRequest;
+use App\Nodifi\Money\Money;
 
 class Application extends PlentiSubmitApplicationRequest
 {
@@ -77,7 +78,7 @@ class Application extends PlentiSubmitApplicationRequest
             ->values()
             ->toArray();
 
-        if (data_get($application, 'loan.quoted_balloon') && $application->loan->isSecured()) {
+        if ($application->loan->lender_submission_fields->balloon->greaterThan(Money::make(0)) && $application->loan->isSecured()) {
             $parameters['balloonPayment'] = BalloonPayment::fromModel($application->loan);
         }
 

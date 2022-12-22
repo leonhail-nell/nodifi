@@ -517,7 +517,11 @@ class InitDataService extends Service
         $config = config('nodifi-api-service-init-data');
 
         if ($this->isIndividual()) {
-            return data_get($config, "term_group.{$lender}.individual") ?: data_get($config, "term_group.{$lender}.default");
+            if ($this->application->loan->isUnsecured()) {
+                return data_get($config, "term_group.{$lender}.individual") ?: data_get($config, "term_group.{$lender}.default");
+            }
+
+            return data_get($config, "term_group.{$lender}.default");
         }
 
         if (ApplicationType::tryFrom($this->application->calculation->application_type)->isConsumerJoint()) {

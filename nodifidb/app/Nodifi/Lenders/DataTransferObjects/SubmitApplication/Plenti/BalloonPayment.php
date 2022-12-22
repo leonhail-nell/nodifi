@@ -37,7 +37,7 @@ class BalloonPayment extends PlentiSubmitApplicationRequest
     public static function fromModel(Loan $loan): self
     {
         return new static([
-            'balloonPaymentAmount' => bcmul((string) $loan->quoted_balloon, '1', 0),
+            'balloonPaymentAmount' => $loan->lender_submission_fields->balloon,
             'balloonPaymentPercentage' => static::balloonPaymentPercentage($loan),
             'customerReason' => BalloonPaymentCustomerReason::fromLoan($loan),
             'customerReasonExplanation' => $loan->lender_plenti_customer_reason_explanation,
@@ -51,22 +51,22 @@ class BalloonPayment extends PlentiSubmitApplicationRequest
             'balloonPaymentAmount' => (string) $this->balloonPaymentAmount->toInteger(),
             'customerReason' => (string) $this->customerReason,
             'customerReasonExplanation' => (string) $this->customerReasonExplanation,
-            'customerPaidMethodWhenLoanDue' => $this->customerPaidMethodWhenLoanDue->value ?? '',
+            'customerPaidMethodWhenLoanDue' => (string) $this->customerPaidMethodWhenLoanDue,
         ]);
     }
 
     private static function balloonPaymentPercentage(Loan $loan): int
     {
-        $balloon = $loan->quoted_balloon ?: 0;
-        $loanAmount = $loan->requested_required_loan_amount ?: 0;
-        $loanTerm = min($loan->quoted_term_months ?: 0, 60);
+        $loanTerm = min($loan->lender_submission_fields->termMonths, 60);
+        $percentage = $loan->lender_submission_fields->balloon->divide(
+            $loan->lender_submission_fields->requiredLoanAmount->toInteger()
+        )->multiply(100)->toDecimal();
 
-        if ($balloon === 0) {
+        if ($loan->lender_submission_fields->balloon->equals(Money::make(0))) {
             return 35;
         }
 
-        $percentage = bcmul(bcdiv((string) $balloon, (string) $loanAmount, 3), '100', 2);
-        if ($loanTerm === 36 && ($percentage <= 50)) {
+        if ($loanTerm === 36 && $percentage <= 50) {
             return 50;
         }
 
