@@ -63,11 +63,7 @@ class Unsecured extends Debt
             'interestRate' => [
                 'required',
                 'numeric',
-                function ($attribute, $value, $fail) {
-                    if ($value <= 0) {
-                        $fail('Interest rate must be > 0.');
-                    }
-                },
+                'min:0',
             ],
         ]);
     }

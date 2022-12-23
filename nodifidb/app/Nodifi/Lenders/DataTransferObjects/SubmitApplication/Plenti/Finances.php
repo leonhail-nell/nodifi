@@ -49,13 +49,9 @@ class Finances extends PlentiSubmitApplicationRequest
     {
         return [
             'numberOfDependants' => [
-                function ($attribute, $value, $fail) {
-                    if ($value < 0) {
-                        $fail('numberOfDependants must be >= 0.');
-                    } elseif ($value > 10) {
-                        $fail('numberOfDependants must be <= 10.');
-                    }
-                },
+                'numeric',
+                'min:0',
+                'max:10',
             ],
         ];
     }

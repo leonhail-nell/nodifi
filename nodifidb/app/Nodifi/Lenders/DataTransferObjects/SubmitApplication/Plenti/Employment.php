@@ -67,22 +67,14 @@ class Employment extends PlentiSubmitApplicationRequest
     {
         return [
             'years' => [
-                function ($attribute, $value, $fail) {
-                    if ($value < 0) {
-                        $fail('years must be >= 0.');
-                    } elseif ($value > 25) {
-                        $fail('years must be <= 25.');
-                    }
-                },
+                'numeric',
+                'min:0',
+                'max:25',
             ],
             'months' => [
-                function ($attribute, $value, $fail) {
-                    if ($value < 0) {
-                        $fail('months must be >= 0.');
-                    } elseif ($value > 11) {
-                        $fail('months must be <= 11.');
-                    }
-                },
+                'numeric',
+                'min:0',
+                'max:11',
             ],
         ];
     }
