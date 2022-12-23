@@ -8,8 +8,8 @@ use Tests\Concerns\FactoryHelpers;
 
 $factory->define(Box::class, function (Faker $faker) {
     return [
-        'folder' => $faker->randomDigit(), // no folder relationship yet
-        'b2c_folder' => $faker->randomDigit(),
+        'folder' => $faker->randomNumber(), // no folder relationship yet
+        'b2c_folder' => $faker->randomNumber(),
     ];
 });
 
