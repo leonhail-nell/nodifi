@@ -110,7 +110,7 @@ abstract class BaseApi
 
     protected function failed(string $reason, array $context = []): void
     {
-        $externalData = $this->lenderSubmission->external_data;
+        $externalData = $this->lenderSubmission->external_data ?? [];
 
         if ($this->lenderSlug == 'api-personal-society-one') {
             $externalData['message'] = 'Applicant does not meet lending criteria, please find an alternate lender';
