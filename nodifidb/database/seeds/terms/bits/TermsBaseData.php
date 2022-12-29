@@ -189,6 +189,42 @@ class TermsBaseData
             'description' => 'Single and Joint Application',
             'content' => 'pepper/pepper-privacy-001.jsonc',
         ],
+         // Wisr
+         [
+            'slug' => 'wisr-meets-eligibility-001',
+            'description' => '',
+            'content' => 'wisr/wisr-meets-eligibility-001.jsonc',
+        ],
+        [
+            'slug' => 'wisr-privacy-consent-001',
+            'description' => '',
+            'content' => 'wisr/wisr-privacy-consent-001.jsonc',
+        ],
+        [
+            'slug' => 'wisr-access-seeker-001',
+            'description' => '',
+            'content' => 'wisr/wisr-access-seeker-001.jsonc',
+        ],
+        [
+            'slug' => 'wisr-legal-authority-001',
+            'description' => '',
+            'content' => 'wisr/wisr-legal-authority-001.jsonc',
+        ],
+        [
+            'slug' => 'wisr-identity-check-001',
+            'description' => '',
+            'content' => 'wisr/wisr-identity-check-001.jsonc',
+        ],
+        [
+            'slug' => 'wisr-electronic-communication-001',
+            'description' => '',
+            'content' => 'wisr/wisr-electronic-communication-001.jsonc',
+        ],
+        [
+            'slug' => 'wisr-hard-credit-enquiry-001',
+            'description' => '',
+            'content' => 'wisr/wisr-hard-credit-enquiry-001.jsonc',
+        ],
     ];
 
     public static function terms()

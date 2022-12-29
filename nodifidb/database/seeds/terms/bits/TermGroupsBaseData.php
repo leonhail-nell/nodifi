@@ -107,6 +107,19 @@ class TermGroupsBaseData
                 'pepper-broker-declaration-001',
             ],
         ],
+        [
+            'slug' => 'wisr-personal-submission',
+            'description' => 'Used for all Wisr Personal Submissions',
+            'terms' => [
+                'wisr-meets-eligibility-001',
+                'wisr-privacy-consent-001',
+                'wisr-hard-credit-enquiry-001',
+                'wisr-electronic-communication-001',
+                'wisr-identity-check-001',
+                'wisr-legal-authority-001',
+                'wisr-access-seeker-001',
+            ],
+        ],
     ];
 
     public static function termGroups()

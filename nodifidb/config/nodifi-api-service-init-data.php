@@ -269,6 +269,9 @@ return [
         'pepper' => [
             'default' => 'pepper-asset-submission',
         ],
+        'wisr' => [
+            'default' => 'wisr-personal-submission',
+        ],
     ],
 
 ];
