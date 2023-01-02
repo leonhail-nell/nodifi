@@ -246,7 +246,8 @@ class InitDataService extends Service
             'data' => [],
         ];
 
-        if (empty($boxInfo = $this->application->box)) {
+        if (blank(data_get($boxInfo = $this->application->box, 'folder'))) {
+
             // get the domain before dispatching the box job as this will return an error if not done beforehand
             $host = request()->getHost();
             $tenant = tenancy()->findByDomain($host);
