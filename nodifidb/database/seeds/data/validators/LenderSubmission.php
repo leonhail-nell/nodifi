@@ -159,4 +159,40 @@ return [
             'rule' => 'in:'.implode(',', LenderSubmissionStatus::toValues()),
         ],
     ],
+    [
+        'id' => '13',
+        'resource' => $resource,
+        'active' => 1,
+        'strict' => 1,
+        'level' => 'field',
+        'field_id' => '60-6', // lender_quote_algorithm_slug
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'nullable',
+        ],
+    ],
+    [
+        'id' => '14',
+        'resource' => $resource,
+        'active' => 1,
+        'strict' => 1,
+        'level' => 'field',
+        'field_id' => '60-6', // lender_quote_algorithm_slug
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'string',
+        ],
+    ],
+    [
+        'id' => '15',
+        'resource' => $resource,
+        'active' => 1,
+        'strict' => 1,
+        'level' => 'field',
+        'field_id' => '60-6', // lender_quote_algorithm_slug
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'exists:lender_quote_algorithms,slug',
+        ],
+    ],
 ];

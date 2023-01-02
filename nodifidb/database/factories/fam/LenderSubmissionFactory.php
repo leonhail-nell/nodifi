@@ -17,6 +17,7 @@ $factory->define(LenderSubmission::class, function (Faker $faker) {
         'status' => null,
         'external_reference' => null,
         'external_data' => null,
+        'lender_quote_algorithm_slug' => null,
     ];
 });
 

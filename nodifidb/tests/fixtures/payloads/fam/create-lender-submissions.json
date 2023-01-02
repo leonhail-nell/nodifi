@@ -5,7 +5,8 @@
         "other-lender-name": "Lender",
         "active": 1,
         "external-reference": "6rf7d9b9-ebbe-4b37-9f38-d2b049f4338d",
-		"external-data" : null
+		"external-data" : null,
+        "lender-quote-algorithm-slug": "sample-lender-name"
     },
     @else
     "attributes": @json($attributes),

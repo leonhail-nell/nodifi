@@ -9,5 +9,6 @@ return [
     ['id' => '3', 'active' => 1, 'name' => 'external_reference'],
     ['id' => '4', 'active' => 1, 'name' => 'external_data'],
     ['id' => '5', 'active' => 1, 'name' => 'status'],
+    ['id' => '6', 'active' => 1, 'name' => 'lender_quote_algorithm_slug'],
 
 ];

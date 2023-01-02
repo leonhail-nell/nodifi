@@ -30,6 +30,7 @@ class LenderSubmission extends Model
         'active',
         'status',
         'external_data',
+        'lender_quote_algorithm_slug',
     ];
 
     /**
@@ -46,6 +47,7 @@ class LenderSubmission extends Model
        'status' => 'string',
        'external_reference' => 'string',
        'external_data' => 'array',
+       'lender_quote_algorithm_slug' => 'string',
        'created_at' => 'datetime',
        'updated_at' => 'datetime',
    ];
@@ -93,6 +95,11 @@ class LenderSubmission extends Model
     public function lender()
     {
         return $this->belongsTo('\App\Models\Application\Lender');
+    }
+
+    public function lenderQuoteAlgorithm()
+    {
+        return $this->belongsTo(LenderQuoteAlgorithm::class, 'lender_quote_algorithm_slug', 'slug');
     }
 
     // ---------------------------------------------
