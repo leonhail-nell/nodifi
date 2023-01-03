@@ -9,6 +9,7 @@ use App\Nodifi\Lenders\DataTransferObjects\SubmitApplication\SocietyOneSubmitApp
 use App\Nodifi\Money\Money;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Support\Arr;
+use Illuminate\Support\Str;
 
 class Expenses extends SocietyOneSubmitApplicationRequest
 {
@@ -71,7 +72,7 @@ class Expenses extends SocietyOneSubmitApplicationRequest
         return Money::make(
             $expenses
                 ->sum(fn ($expense) => collect($expense->toArray())
-                    ->filter(fn ($value, $attribute) => strpos($attribute, 'living_') !== false && is_numeric($value))
+                    ->filter(fn ($value, $attribute) => Str::startsWith($attribute, 'living_') !== false && is_numeric($value))
                     ->sum()
                 )
         );

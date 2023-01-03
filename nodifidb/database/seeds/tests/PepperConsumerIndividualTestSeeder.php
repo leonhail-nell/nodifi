@@ -1,12 +1,15 @@
 <?php
 
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\Date;
 use Tests\Concerns\FactoryHelpers;
 
 class PepperConsumerIndividualTestSeeder extends Seeder
 {
     public function run(): void
     {
+        Date::setTestNow('2022-12-01');
+
         /** @var \App\Models\Application\Application $application */
         $application = FactoryHelpers::factory('applications')->state('consumer-individual')->create();
 
