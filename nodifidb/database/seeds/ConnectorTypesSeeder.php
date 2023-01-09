@@ -70,6 +70,22 @@ class ConnectorTypesSeeder extends Seeder
                 'lender_submission_flow_slug' => 'lender-submission-morris',
                 'active' => true,
             ],
+            [
+                'id' => 7,
+                'name' => 'Wisr Auto Submission - Asset',
+                'description' => 'Submit a Wisr asset finance application',
+                'slug' => 'connector-submission-asset-wisr-auto',
+                'lender_submission_flow_slug' => 'lender-submission-wisr-auto',
+                'active' => true,
+            ],
+            [
+                'id' => 8,
+                'name' => 'Wisr Submission - Personal',
+                'description' => 'Submit a Wisr personal finance application',
+                'slug' => 'connector-submission-personal-wisr',
+                'lender_submission_flow_slug' => 'lender-submission-wisr',
+                'active' => true,
+            ],
         ]);
     }
 }

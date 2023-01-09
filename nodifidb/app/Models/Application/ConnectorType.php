@@ -20,6 +20,10 @@ class ConnectorType extends Model
 
     public const MORRIS_ASSET = 'connector-submission-asset-morris';
 
+    public const WISR_ASSET = 'connector-submission-asset-wisr-auto';
+
+    public const WISR_PERSONAL = 'connector-submission-personal-wisr';
+
     protected $fillable = [
         'name',
         'description',

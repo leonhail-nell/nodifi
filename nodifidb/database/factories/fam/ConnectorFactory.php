@@ -9,6 +9,8 @@ use App\Nodifi\Lenders\Credentials\NowFinance\Personal as NowFinancePersonal;
 use App\Nodifi\Lenders\Credentials\Plenti\Asset;
 use App\Nodifi\Lenders\Credentials\Plenti\Personal;
 use App\Nodifi\Lenders\Credentials\SocietyOne\Personal as SocietyOnePersonal;
+use App\Nodifi\Lenders\Credentials\Wisr\Asset as WisrAsset;
+use App\Nodifi\Lenders\Credentials\Wisr\Personal as WisrPersonal;
 use Faker\Generator as Faker;
 use Illuminate\Support\Facades\Config;
 
@@ -77,5 +79,23 @@ $factory->state(Connector::class, 'morris', fn () => [
         'broker-name' => 'morris factory broker name',
         'broker-email' => 'morris factory broker email',
         'broker-phone' => 'morris factory broker phone',
+    ]),
+]);
+
+$factory->state(Connector::class, 'wisr-auto', fn () => [
+    'connector_type_id' => ConnectorType::where('slug', ConnectorType::WISR_ASSET)->value('id'),
+    'settings' => WisrAsset::make([
+        'subscription-key' => Config::get('services.wisr.subscription-key'),
+        'partner-company-id' => Config::get('services.wisr.partner-company-id'),
+        'partner-id' => Config::get('services.wisr.partner-id'),
+    ]),
+]);
+
+$factory->state(Connector::class, 'wisr-personal', fn () => [
+    'connector_type_id' => ConnectorType::where('slug', ConnectorType::WISR_PERSONAL)->value('id'),
+    'settings' => WisrPersonal::make([
+        'subscription-key' => Config::get('services.wisr.subscription-key'),
+        'partner-company-id' => Config::get('services.wisr.partner-company-id'),
+        'partner-id' => Config::get('services.wisr.partner-id'),
     ]),
 ]);

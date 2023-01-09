@@ -43,6 +43,8 @@ abstract class Credentials implements Arrayable, Jsonable, Stringable
         SocietyOne\Personal::LENDER_QUOTE_ALGORITHM => SocietyOne\Personal::class,
         Morris\Asset::LENDER_QUOTE_ALGORITHM => Morris\Asset::class,
         Pepper\Asset::LENDER_QUOTE_ALGORITHM => Pepper\Asset::class,
+        Wisr\Asset::LENDER_QUOTE_ALGORITHM => Wisr\Asset::class,
+        Wisr\Personal::LENDER_QUOTE_ALGORITHM => Wisr\Personal::class,
     ];
 
     abstract public static function default(): self;
@@ -108,6 +110,8 @@ abstract class Credentials implements Arrayable, Jsonable, Stringable
             ConnectorType::SOCIETY_ONE_PERSONAL => SocietyOne\Personal::class,
             ConnectorType::PEPPER_ASSET => Pepper\Asset::class,
             ConnectorType::MORRIS_ASSET => Morris\Asset::class,
+            ConnectorType::WISR_ASSET => Wisr\Asset::class,
+            ConnectorType::WISR_PERSONAL => Wisr\Personal::class,
         ][$connectorType->slug] ?? null;
 
         throw_if(

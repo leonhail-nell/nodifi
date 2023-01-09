@@ -129,4 +129,11 @@ return [
         'broker-phone' => env('MORRIS_BROKER_PHONE'),
         'morris-submission-email' => explode(',', env('MORRIS_SUBMISSION_EMAIL')) ?? [],
     ],
+
+    'wisr' => [
+        'url' => env('WISR_URL'),
+        'subscription-key' => env('WISR_SUBSCRIPTION_KEY'),
+        'partner-company-id' => env('WISR_PARTNER_COMPANY_ID'),
+        'partner-id' => env('WISR_PARTNER_ID'),
+    ],
 ];

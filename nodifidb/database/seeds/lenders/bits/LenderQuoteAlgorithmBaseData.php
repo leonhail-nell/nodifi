@@ -108,7 +108,7 @@ class LenderQuoteAlgorithmBaseData
         [
             'slug' => 'nod-asset-wisr-auto',
             'lender_slug' => 'wisr',
-            'lender_submission_connector_type_id' => null,
+            'lender_submission_connector_type_id' => 7,
         ],
         [
             'slug' => 'nod-asset-resimac',
@@ -123,7 +123,7 @@ class LenderQuoteAlgorithmBaseData
         [
             'slug' => 'nod-personal-wisr',
             'lender_slug' => 'wisr',
-            'lender_submission_connector_type_id' => null,
+            'lender_submission_connector_type_id' => 8,
         ],
         [
             'slug' => 'api-personal-society-one',
