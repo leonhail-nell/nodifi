@@ -21,9 +21,10 @@ class LoanServiceabilityRequest extends FormRequest
     {
         return [
             'new_commitment_monthly_payment' => [
-                'required',
+                'sometimes',
+                'nullable',
                 'numeric',
-                'gt:0',
+                'gte:0',
             ],
 
             'accommodation_expense' => [

@@ -1,4 +1,6 @@
 lender: 'First Mac'
 logo: lender-logo-firstmac
 serviceable: true
-surplus: $780.00
+surplus:
+    raw: '780.00'
+    formatted: $780.00

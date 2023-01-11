@@ -76,7 +76,10 @@ abstract class Calculator implements Arrayable, Jsonable
             'serviceable' => $this->nonBorrowingSpouseWarning()
                 ? __('serviceability.calculator.nbs_income_required')
                 : $this->serviceable(),
-            'surplus' => $this->surplus()->toDollars(),
+            'surplus' => [
+                'raw' => $this->surplus()->toDecimal(),
+                'formatted' => $this->surplus()->toDollars(),
+            ],
         ];
     }
 

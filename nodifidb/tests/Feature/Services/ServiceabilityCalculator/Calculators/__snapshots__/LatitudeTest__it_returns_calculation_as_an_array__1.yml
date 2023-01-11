@@ -1,4 +1,6 @@
 lender: Latitude
 logo: lender-logo-latitude
 serviceable: true
-surplus: $715.04
+surplus:
+    raw: '715.04'
+    formatted: $715.04

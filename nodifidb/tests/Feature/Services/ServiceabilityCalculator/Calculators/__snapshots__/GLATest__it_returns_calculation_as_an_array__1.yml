@@ -1,4 +1,6 @@
 lender: Gla
 logo: lender-logo-gla
 serviceable: true
-surplus: '$1,600.00'
+surplus:
+    raw: '1600.00'
+    formatted: '$1,600.00'

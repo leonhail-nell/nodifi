@@ -1,4 +1,6 @@
 lender: Pepper
 logo: lender-logo-pepper
 serviceable: true
-surplus: $628.64
+surplus:
+    raw: '628.64'
+    formatted: $628.64

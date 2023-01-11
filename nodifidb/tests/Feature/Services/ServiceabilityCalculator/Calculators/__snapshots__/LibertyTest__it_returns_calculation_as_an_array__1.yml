@@ -1,4 +1,6 @@
 lender: Liberty
 logo: lender-logo-liberty
 serviceable: true
-surplus: '$1,600.00'
+surplus:
+    raw: '1600.00'
+    formatted: '$1,600.00'

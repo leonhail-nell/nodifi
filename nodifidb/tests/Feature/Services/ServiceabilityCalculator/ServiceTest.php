@@ -43,6 +43,7 @@ class ServiceTest extends TenantedTestCase
     {
         $this
             ->postJson(route('run-serviceability-calculator'), $this->serviceabilityInput([
+                'new_commitment_monthly_payment' => 'string',
                 'accommodation_expense' => 'string',
                 'credit_card_limit' => 'string',
                 'owner_occupied_mortgage_balance' => 'string',
@@ -53,6 +54,7 @@ class ServiceTest extends TenantedTestCase
             ]), $this->authenticateAsActor())
             ->assertStatus(Response::HTTP_BAD_REQUEST)
             ->assertJsonPath('fields', [
+                'new_commitment_monthly_payment',
                 'accommodation_expense',
                 'credit_card_limit',
                 'owner_occupied_mortgage_balance',
@@ -68,6 +70,7 @@ class ServiceTest extends TenantedTestCase
     {
         $this
             ->postJson(route('run-serviceability-calculator'), $this->serviceabilityInput([
+                'new_commitment_monthly_payment' => -1,
                 'accommodation_expense' => -1,
                 'credit_card_limit' => -1,
                 'owner_occupied_mortgage_balance' => -1,
@@ -77,6 +80,7 @@ class ServiceTest extends TenantedTestCase
             ]), $this->authenticateAsActor())
             ->assertStatus(Response::HTTP_BAD_REQUEST)
             ->assertJsonPath('fields', [
+                'new_commitment_monthly_payment',
                 'accommodation_expense',
                 'credit_card_limit',
                 'owner_occupied_mortgage_balance',
@@ -91,6 +95,7 @@ class ServiceTest extends TenantedTestCase
     {
         $this
             ->postJson(route('run-serviceability-calculator'), $this->serviceabilityInput([
+                'new_commitment_monthly_payment' => 0,
                 'accommodation_expense' => 0,
                 'credit_card_limit' => 0,
                 'owner_occupied_mortgage_balance' => 0,

@@ -1,4 +1,6 @@
 lender: Wisr
 logo: lender-logo-wisr
 serviceable: true
-surplus: $802.82
+surplus:
+    raw: '802.82'
+    formatted: $802.82
