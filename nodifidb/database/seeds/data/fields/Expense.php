@@ -157,4 +157,69 @@ return [
         'active' => 1,
         'name' => 'lender_pepper_living_description',
     ],
+    [
+        'id' => '32',
+        'active' => 1,
+        'name' => 'lender_wisr_living_car_home_insurance',
+    ],
+    [
+        'id' => '33',
+        'active' => 1,
+        'name' => 'lender_wisr_living_car_motorbike_registration',
+    ],
+    [
+        'id' => '34',
+        'active' => 1,
+        'name' => 'lender_wisr_living_clothing',
+    ],
+    [
+        'id' => '35',
+        'active' => 1,
+        'name' => 'lender_wisr_living_council_rates',
+    ],
+    [
+        'id' => '36',
+        'active' => 1,
+        'name' => 'lender_wisr_living_entertainment',
+    ],
+    [
+        'id' => '37',
+        'active' => 1,
+        'name' => 'lender_wisr_living_basic',
+    ],
+    [
+        'id' => '38',
+        'active' => 1,
+        'name' => 'lender_wisr_living_household',
+    ],
+    [
+        'id' => '39',
+        'active' => 1,
+        'name' => 'lender_wisr_living_health_insurance',
+    ],
+    [
+        'id' => '40',
+        'active' => 1,
+        'name' => 'lender_wisr_living_petrol_maintenance',
+    ],
+    [
+        'id' => '41',
+        'active' => 1,
+        'name' => 'lender_wisr_living_phone_internet',
+    ],
+    [
+        'id' => '42',
+        'active' => 1,
+        'name' => 'lender_wisr_living_second_car_motorbike',
+    ],
+    [
+        'id' => '43',
+        'active' => 1,
+        'name' => 'lender_wisr_living_transportation_other',
+    ],
+    [
+        'id' => '44',
+        'active' => 1,
+        'name' => 'lender_wisr_living_utilities',
+    ],
 ];

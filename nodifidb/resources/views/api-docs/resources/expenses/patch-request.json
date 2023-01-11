@@ -33,7 +33,20 @@
             "lender-pepper-living-vehicle-insurance": 0,
             "lender-pepper-living-life-insurance": 90,
             "lender-pepper-living-medical": 0,
-            "lender-pepper-living-description": "Other description"
+            "lender-pepper-living-description": "Other description",
+            "lender-wisr-living-car-home-insurance": 150.51,
+            "lender-wisr-living-car-motorbike-registration": 150.52,
+            "lender-wisr-living-clothing": 150.53,
+            "lender-wisr-living-council-rates": 150.54,
+            "lender-wisr-living-entertainment": 150.55,
+            "lender-wisr-living-basic": 150.56,
+            "lender-wisr-living-household": 150.57,
+            "lender-wisr-living-health-insurance": 150.58,
+            "lender-wisr-living-petrol-maintenance": 150.59,
+            "lender-wisr-living-phone-internet": 150.60,
+            "lender-wisr-living-second-car-motorbike": 150.61,
+            "lender-wisr-living-transportation-other": 150.62,
+            "lender-wisr-living-utilities": 150.63
         },
         "relationships": {
             "application": {

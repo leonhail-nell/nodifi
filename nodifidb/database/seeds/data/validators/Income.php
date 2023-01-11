@@ -2186,7 +2186,7 @@ return [
             'rule' => 'nullable',
         ],
     ],
-       [
+    [
         'id' => '154',
         'resource' => "$resource",
         'active' => 1,
@@ -2265,6 +2265,54 @@ return [
         'strict' => '1',
         'level' => 'field',
         'field_id' => '12-45', // lender_pepper_occupation
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'nullable',
+        ],
+    ],
+    [
+        'id' => '161',
+        'resource' => "$resource",
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '12-46', // lender_wisr_occupation
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'string',
+        ],
+    ],
+    [
+        'id' => '162',
+        'resource' => "$resource",
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '12-46', // lender_wisr_occupation
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'nullable',
+        ],
+    ],
+    [
+        'id' => '163',
+        'resource' => "$resource",
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '12-47', // lender_wisr_industry
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'string',
+        ],
+    ],
+    [
+        'id' => '164',
+        'resource' => "$resource",
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '12-47', // lender_wisr_industry
         'validator' => 'Laravel',
         'data' => [
             'rule' => 'nullable',

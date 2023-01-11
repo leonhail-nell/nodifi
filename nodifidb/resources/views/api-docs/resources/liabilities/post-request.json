@@ -13,7 +13,8 @@
             "loan-account-number": "45025204",
             "mortgage-structure": "Total Term",
             "other-institution": "Lilly Torphy",
-            "to-be-paid-out": "Yes"
+            "to-be-paid-out": "Yes",
+            "lender-wisr-close-account": false
         },
         "relationships": {
             "application": {

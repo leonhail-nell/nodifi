@@ -287,4 +287,39 @@ return [
         'active' => 1,
         'name' => 'other_last_name',
     ],
+    [
+        'id' => '58',
+        'active' => 1,
+        'name' => 'lender_wisr_bank_statement_preference',
+    ],
+    [
+        'id' => '59',
+        'active' => 1,
+        'name' => 'lender_wisr_illion_document',
+    ],
+    [
+        'id' => '60',
+        'active' => 1,
+        'name' => 'lender_wisr_has_significant_plan',
+    ],
+    [
+        'id' => '61',
+        'active' => 1,
+        'name' => 'lender_wisr_expense_increase_short_term',
+    ],
+    [
+        'id' => '62',
+        'active' => 1,
+        'name' => 'lender_wisr_expense_increase_long_term',
+    ],
+    [
+        'id' => '63',
+        'active' => 1,
+        'name' => 'lender_wisr_income_decrease_short_term',
+    ],
+    [
+        'id' => '64',
+        'active' => 1,
+        'name' => 'lender_wisr_income_decrease_long_term',
+    ],
 ];

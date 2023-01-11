@@ -79,6 +79,13 @@ class Person extends Model
         'other_middle_name',
         'other_last_name',
         'lender_society_one_visa_status',
+        'lender_wisr_bank_statement_preference',
+        'lender_wisr_illion_document',
+        'lender_wisr_has_significant_plan',
+        'lender_wisr_expense_increase_short_term',
+        'lender_wisr_expense_increase_long_term',
+        'lender_wisr_income_decrease_short_term',
+        'lender_wisr_income_decrease_long_term',
     ];
 
     /**
@@ -153,6 +160,13 @@ class Person extends Model
         'other_first_name' => 'string',
         'other_middle_name' => 'string',
         'other_last_name' => 'string',
+        'lender_wisr_bank_statement_preference' => 'string',
+        'lender_wisr_illion_document' => 'string',
+        'lender_wisr_has_significant_plan' => 'boolean',
+        'lender_wisr_expense_increase_short_term' => 'boolean',
+        'lender_wisr_expense_increase_long_term' => 'boolean',
+        'lender_wisr_income_decrease_short_term' => 'boolean',
+        'lender_wisr_income_decrease_long_term' => 'boolean',
         'created_at' => 'datetime',
         'updated_at' => 'datetime',
     ];

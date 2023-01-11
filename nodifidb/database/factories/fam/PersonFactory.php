@@ -55,6 +55,8 @@ $factory->define(Person::class, function (Faker $faker) {
         'other_last_name' => $faker->lastName(),
         'lender_plenti_residency' => $faker->randomElement(config('values.lenders.plenti.residency')),
         'lender_society_one_visa_status' => $faker->randomElement(config('values.lenders.society_one.visa_status')),
+        'lender_wisr_bank_statement_preference' => $faker->word(),
+        'lender_wisr_illion_document' => $faker->word(),
     ];
 });
 
@@ -83,6 +85,8 @@ $factory->state(Person::class, 'consumer-individual', fn () => [
     'comprehensive_credit_score' => '999',
     'lender_plenti_forsee_repayment' => 0,
     'lender_society_one_visa_status' => 'Australian Citizen',
+    'lender_wisr_bank_statement_preference' => 'credit-sense',
+    'lender_wisr_illion_document' => '2DB9QBC3G',
 ]);
 
 $factory->state(Person::class, 'primary-person', fn () => [

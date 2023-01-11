@@ -47,7 +47,9 @@
             "lender-now-finance-partner-employed": 0,
             "lender-society-one-occupation": "Professional (IT)",
             "lender-pepper-industry": "Nursery Production (Under Cover)",
-            "lender-pepper-occupation": "Chief Executive or Managing Director"
+            "lender-pepper-occupation": "Chief Executive or Managing Director",
+            "lender-wisr-occupation": "Director",
+            "lender-wisr-industry": "Technology"
         },
         "relationships": {
             "application": {

@@ -1165,4 +1165,16 @@ return [
             'rule' => 'date_format:Y-m-d',
         ],
     ],
+    [
+        'id' => '77',
+        'resource' => "$resource",
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '13-13', // lender_wisr_close_account
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'boolean',
+        ],
+    ],
 ];

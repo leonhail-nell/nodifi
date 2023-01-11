@@ -1602,4 +1602,316 @@ return [
             'rule' => 'string',
         ],
     ],
+    [
+        'id' => '115',
+        'resource' => $resource,
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '11-32', // lender_wisr_living_car_home_insurance
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'nullable',
+        ],
+    ],
+    [
+        'id' => '116',
+        'resource' => $resource,
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '11-32', // lender_wisr_living_car_home_insurance
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'numeric',
+        ],
+    ],
+    [
+        'id' => '117',
+        'resource' => $resource,
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '11-33', // lender_wisr_living_car_motorbike_registration
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'nullable',
+        ],
+    ],
+    [
+        'id' => '118',
+        'resource' => $resource,
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '11-33', // lender_wisr_living_car_motorbike_registration
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'numeric',
+        ],
+    ],
+    [
+        'id' => '119',
+        'resource' => $resource,
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '11-34', // lender_wisr_living_clothing
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'nullable',
+        ],
+    ],
+    [
+        'id' => '120',
+        'resource' => $resource,
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '11-34', // lender_wisr_living_clothing
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'numeric',
+        ],
+    ],
+    [
+        'id' => '121',
+        'resource' => $resource,
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '11-35', // lender_wisr_living_council_rates
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'nullable',
+        ],
+    ],
+    [
+        'id' => '122',
+        'resource' => $resource,
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '11-35', // lender_wisr_living_council_rates
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'numeric',
+        ],
+    ],
+    [
+        'id' => '123',
+        'resource' => $resource,
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '11-36', // lender_wisr_living_entertainment
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'nullable',
+        ],
+    ],
+    [
+        'id' => '124',
+        'resource' => $resource,
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '11-36', // lender_wisr_living_entertainment
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'numeric',
+        ],
+    ],
+    [
+        'id' => '125',
+        'resource' => $resource,
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '11-37', // lender_wisr_living_basic
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'nullable',
+        ],
+    ],
+    [
+        'id' => '126',
+        'resource' => $resource,
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '11-37', // lender_wisr_living_basic
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'numeric',
+        ],
+    ],
+    [
+        'id' => '127',
+        'resource' => $resource,
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '11-38', // lender_wisr_living_household
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'nullable',
+        ],
+    ],
+    [
+        'id' => '128',
+        'resource' => $resource,
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '11-38', // lender_wisr_living_household
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'numeric',
+        ],
+    ],
+    [
+        'id' => '129',
+        'resource' => $resource,
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '11-39', // lender_wisr_living_health_insurance
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'nullable',
+        ],
+    ],
+    [
+        'id' => '130',
+        'resource' => $resource,
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '11-39', // lender_wisr_living_health_insurance
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'numeric',
+        ],
+    ],
+    [
+        'id' => '131',
+        'resource' => $resource,
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '11-40', // lender_wisr_living_petrol_maintenance
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'nullable',
+        ],
+    ],
+    [
+        'id' => '132',
+        'resource' => $resource,
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '11-40', // lender_wisr_living_petrol_maintenance
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'numeric',
+        ],
+    ],
+    [
+        'id' => '133',
+        'resource' => $resource,
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '11-41', // lender_wisr_living_phone_internet
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'nullable',
+        ],
+    ],
+    [
+        'id' => '134',
+        'resource' => $resource,
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '11-41', // lender_wisr_living_phone_internet
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'numeric',
+        ],
+    ],
+    [
+        'id' => '135',
+        'resource' => $resource,
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '11-42', // lender_wisr_living_second_car_motorbike
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'nullable',
+        ],
+    ],
+    [
+        'id' => '136',
+        'resource' => $resource,
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '11-42', // lender_wisr_living_second_car_motorbike
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'numeric',
+        ],
+    ],
+    [
+        'id' => '137',
+        'resource' => $resource,
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '11-43', // lender_wisr_living_transportation_other
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'nullable',
+        ],
+    ],
+    [
+        'id' => '138',
+        'resource' => $resource,
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '11-43', // lender_wisr_living_transportation_other
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'numeric',
+        ],
+    ],
+    [
+        'id' => '139',
+        'resource' => $resource,
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '11-44', // lender_wisr_living_utilities
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'nullable',
+        ],
+    ],
+    [
+        'id' => '140',
+        'resource' => $resource,
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '11-44', // lender_wisr_living_utilities
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'numeric',
+        ],
+    ],
 ];

@@ -700,6 +700,55 @@
           ],
           "example": "Addams"
         },
+        "lender-wisr-bank-statement-preference": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "example": "credit-sense"
+        },
+        "lender-wisr-illion-document": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "example": "2DB9QBC3G"
+        },
+        "lender-wisr-has-significant-plan": {
+          "type": [
+            "boolean",
+            "null"
+          ],
+          "example": false
+        },
+        "lender-wisr-expense-increase-short-term": {
+          "type": [
+            "boolean",
+            "null"
+          ],
+          "example": false
+        },
+        "lender-wisr-expense-increase-long-term": {
+          "type": [
+            "boolean",
+            "null"
+          ],
+          "example": false
+        },
+        "lender-wisr-income-decrease-short-term": {
+          "type": [
+            "boolean",
+            "null"
+          ],
+          "example": false
+        },
+        "lender-wisr-income-decrease-long-term": {
+          "type": [
+            "boolean",
+            "null"
+          ],
+          "example": false
+        },
         "created-at": {
           "type": "string",
           "example": "2022-11-21 23:56:34",

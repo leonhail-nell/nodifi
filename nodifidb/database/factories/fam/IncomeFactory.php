@@ -48,6 +48,8 @@ $factory->define(Income::class, function (Faker $faker) {
         'estimated_term_in_months' => mt_rand(1, 12),
         'estimated_gap_before_in_weeks' => mt_rand(10, 40),
         'work_allowance_net_monthly' => $faker->randomFloat(),
+        'lender_wisr_occupation' => $faker->word(),
+        'lender_wisr_industry' => $faker->name(),
     ];
 });
 
@@ -69,6 +71,8 @@ $factory->state(Income::class, 'consumer-individual', fn () => [
     'abn' => '98227389',
     'lender_pepper_industry' => 'ACCOMMODATION AND FOOD SERVICES',
     'lender_pepper_occupation' => 'Local Government Legislator',
+    'lender_wisr_occupation' => 'Director',
+    'lender_wisr_industry' => 'Technology',
 ]);
 
 $factory->state(Income::class, 'current-payg-employment', fn () => [
@@ -84,6 +88,8 @@ $factory->state(Income::class, 'current-payg-employment', fn () => [
     'gross_annual_income' => 678910,
     'lender_pepper_industry' => 'ACCOMMODATION AND FOOD SERVICES',
     'lender_pepper_occupation' => 'Local Government Legislator',
+    'lender_wisr_occupation' => 'Director',
+    'lender_wisr_industry' => 'Technology',
 ]);
 
 $factory->state(Income::class, 'secondary-payg-employment', fn () => [

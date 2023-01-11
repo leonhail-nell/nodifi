@@ -29,6 +29,7 @@ class Liability extends Model
         'mortgage_structure',
         'other_institution',
         'to_be_paid_out',
+        'lender_wisr_close_account',
     ];
 
     /**
@@ -58,6 +59,7 @@ class Liability extends Model
         'mortgage_structure' => 'string',
         'other_institution' => 'string',
         'to_be_paid_out' => 'string',
+        'lender_wisr_close_account' => 'boolean',
         'created_at' => 'datetime',
         'updated_at' => 'datetime',
     ];

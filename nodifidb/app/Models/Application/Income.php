@@ -68,6 +68,8 @@ class Income extends Model
         'lender_society_one_occupation',
         'lender_pepper_industry',
         'lender_pepper_occupation',
+        'lender_wisr_occupation',
+        'lender_wisr_industry',
     ];
 
     /**
@@ -131,6 +133,8 @@ class Income extends Model
         'lender_pepper_industry' => 'string',
         'lender_pepper_occupation' => 'string',
         'lender_society_one_occupation' => 'string',
+        'lender_wisr_occupation' => 'string',
+        'lender_wisr_industry' => 'string',
         'created_at' => 'datetime',
         'updated_at' => 'datetime',
     ];

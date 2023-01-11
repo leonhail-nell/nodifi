@@ -2793,4 +2793,112 @@ return [
             'rule' => 'max:40',
         ],
     ],
+    [
+        'id' => '221',
+        'resource' => "$resource",
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '4-58', // lender_wisr_bank_statement_preference"
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'string',
+        ],
+    ],
+    [
+        'id' => '222',
+        'resource' => "$resource",
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '4-58', // lender_wisr_bank_statement_preference"
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'nullable',
+        ],
+    ],
+    [
+        'id' => '223',
+        'resource' => "$resource",
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '4-59', // lender_wisr_illion_document"
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'string',
+        ],
+    ],
+    [
+        'id' => '224',
+        'resource' => "$resource",
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '4-59', // lender_wisr_illion_document"
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'nullable',
+        ],
+    ],
+    [
+        'id' => '225',
+        'resource' => "$resource",
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '4-60', // lender_wisr_has_significant_plan
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'boolean',
+        ],
+    ],
+    [
+        'id' => '226',
+        'resource' => "$resource",
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '4-61', // lender_wisr_expense_increase_short_term
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'boolean',
+        ],
+    ],
+    [
+        'id' => '227',
+        'resource' => "$resource",
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '4-62', // lender_wisr_expense_increase_long_term
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'boolean',
+        ],
+    ],
+    [
+        'id' => '228',
+        'resource' => "$resource",
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '4-63', // lender_wisr_income_decrease_short_term
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'boolean',
+        ],
+    ],
+    [
+        'id' => '229',
+        'resource' => "$resource",
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '4-64', // lender_wisr_income_decrease_short_term
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'boolean',
+        ],
+    ],
 ];

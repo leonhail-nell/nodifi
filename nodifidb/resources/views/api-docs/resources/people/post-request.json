@@ -56,7 +56,14 @@
             "lender-pepper-relationship": "Spouse",
             "other-first-name": "Johnny",
             "other-middle-name": "Wayne",
-            "other-last-name": "Smith"
+            "other-last-name": "Smith",
+            "lender-wisr-bank-statement-preference": "credit-sense",
+            "lender-wisr-illion-document": "2DB9QBC3G",
+            "lender-wisr-has-significant-plan": true,
+            "lender-wisr-expense-increase-short-term": true,
+            "lender-wisr-expense-increase-long-term": false,
+            "lender-wisr-income-decrease-short-term": false,
+            "lender-wisr-income-decrease-long-term": false
         },
         "relationships": {
             "application": {

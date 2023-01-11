@@ -34,6 +34,19 @@ $factory->state(Expense::class, 'living-expenses', fn () => [
     'living_education' => 100,
     'living_other_living_expenses' => 100,
     'lender_pepper_living_description' => 'Test description',
+    'lender_wisr_living_car_home_insurance' => 0,
+    'lender_wisr_living_car_motorbike_registration' => 0,
+    'lender_wisr_living_clothing' => 0,
+    'lender_wisr_living_council_rates' => 0,
+    'lender_wisr_living_entertainment' => 0,
+    'lender_wisr_living_basic' => 0,
+    'lender_wisr_living_household' => 0,
+    'lender_wisr_living_health_insurance' => 0,
+    'lender_wisr_living_petrol_maintenance' => 0,
+    'lender_wisr_living_phone_internet' => 0,
+    'lender_wisr_living_second_car_motorbike' => 0,
+    'lender_wisr_living_transportation_other' => 0,
+    'lender_wisr_living_utilities' => 0,
 ]);
 
 $factory->state(Expense::class, 'mortgage-investment', fn () => [

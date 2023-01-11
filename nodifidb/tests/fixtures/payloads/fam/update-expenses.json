@@ -30,7 +30,20 @@
         "lender-pepper-living-vehicle-insurance": null,
         "lender-pepper-living-life-insurance": null,
         "lender-pepper-living-medical": null,
-        "lender-pepper-living-description": "Other description"
+        "lender-pepper-living-description": "Other description",
+        "lender-wisr-living-car-home-insurance": null,
+        "lender-wisr-living-car-motorbike-registration": null,
+        "lender-wisr-living-clothing": null,
+        "lender-wisr-living-council-rates": null,
+        "lender-wisr-living-entertainment": null,
+        "lender-wisr-living-basic": null,
+        "lender-wisr-living-household": null,
+        "lender-wisr-living-health-insurance": null,
+        "lender-wisr-living-petrol-maintenance": null,
+        "lender-wisr-living-phone-internet": null,
+        "lender-wisr-living-second-car-motorbike": null,
+        "lender-wisr-living-transportation-other": null,
+        "lender-wisr-living-utilities": null
     }
     @else
     "attributes": @json($attributes)
