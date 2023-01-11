@@ -3,7 +3,7 @@
 namespace Tests\Feature;
 
 use App\Http\Controllers\EmailController;
-use App\Models\Mail\SendMail;
+use App\Mail\SendMail;
 use App\Traits\EmailData;
 use Illuminate\Support\Str;
 use Mail;
@@ -33,10 +33,8 @@ class SendEmailTest extends TenantedTestCase
         (new EmailController($data))->sendMail();
 
         Mail::assertSent(SendMail::class, function (SendMail $mail) {
-            return $mail->data->active_theme === 'WIP'
-                && $mail->data->subject === 'This is the subject'
+            return $mail->data->subject === 'This is the subject'
                 && $mail->data->body === 'This is the body'
-                && $mail->data->active_theme === 'WIP'
                 && $mail->hasTo('chris.sims@nodifi.com.au')
                 && $mail->hasCc('dave.longbottom@nodifi.com.au')
                 && $mail->hasBcc('michael.dyrynda@nodifi.com.au');
@@ -55,12 +53,10 @@ class SendEmailTest extends TenantedTestCase
         (new EmailController($data))->sendMail();
 
         Mail::assertSent(SendMail::class, function (SendMail $mail) {
-            return $mail->data->active_theme === 'WIP'
-                && $mail->data->subject === 'This is the subject'
+            return $mail->data->subject === 'This is the subject'
                 && $mail->data->body === 'This is the body'
                 && $mail->hasTo('chris.sims@nodifi.com.au')
-                && empty($mail->cc)
-                && $mail->data->active_theme === 'WIP';
+                && empty($mail->cc);
         });
     }
 
@@ -76,12 +72,10 @@ class SendEmailTest extends TenantedTestCase
         (new EmailController($data))->sendMail();
 
         Mail::assertSent(SendMail::class, function (SendMail $mail) {
-            return $mail->data->active_theme === 'WIP'
-                && $mail->data->subject === 'This is the subject'
+            return $mail->data->subject === 'This is the subject'
                 && $mail->data->body === 'This is the body'
                 && $mail->hasTo('chris.sims@nodifi.com.au')
-                && empty($mail->bcc)
-                && $mail->data->active_theme === 'WIP';
+                && empty($mail->bcc);
         });
     }
 

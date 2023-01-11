@@ -3,8 +3,8 @@
 namespace Tests\Feature\LenderIntegrations\Morris;
 
 use App\Http\Controllers\BoxController;
+use App\Mail\SendMail;
 use App\Models\Application\Connector;
-use App\Models\Mail\SendMail;
 use Closure;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Config;

@@ -2,7 +2,7 @@
 
 namespace Tests\Feature;
 
-use App\Models\Mail\SendMail;
+use App\Mail\SendMail;
 use Illuminate\Mail\Mailable;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;

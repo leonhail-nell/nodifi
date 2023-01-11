@@ -4,10 +4,10 @@ namespace Tests\Feature\Services;
 
 use App\Events\Services\TriggeredService;
 use App\Jobs\LenderSubmitApplication;
+use App\Mail\SendMail;
 use App\Models\Application\Application;
 use App\Models\Application\Connector;
 use App\Models\Application\LenderSubmission;
-use App\Models\Mail\SendMail;
 use App\Nodifi\Enum\Values\ApplicationStage;
 use App\Nodifi\Enum\Values\ApplicationStatus;
 use App\Nodifi\Enum\Values\ApplicationTarget;

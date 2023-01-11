@@ -241,6 +241,7 @@ class InitPageServiceTest extends TenantedTestCase
                     'type' => 'themes',
                     'id' => (string) $theme->getKey(),
                     'attributes' => [
+                        'mail-config' => null,
                         'organisation-id' => $theme->organisation_id,
                         'name' => $theme->name,
                         'slug' => $theme->slug,
