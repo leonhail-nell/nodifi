@@ -59,6 +59,12 @@ class ThemesTableSeeder extends ThemeSeeder
                 'mail_config' => 'mail.loanmarket',
                 'organisation_id' => Organisation::slug('loanmarket'),
             ],
+            [
+                'id' => 7,
+                'name' => 'LMGAF',
+                'slug' => 'loan-market-group-asset-finance-a',
+                'organisation_id' => Organisation::slug('loanmarket'),
+            ],
         ];
     }
 }
