@@ -325,7 +325,12 @@ class LenderSubmitServiceTest extends TenantedTestCase
             ], $this->authenticateAs($this->resolveActor('admin')))
             ->assertOk();
 
-        $this->assertNotEmpty($application->getActiveLenderSubmissionFromLenderSlug('api-personal-now-finance'));
+        tap(
+            $application->getActiveLenderSubmissionFromLenderSlug('api-personal-now-finance'),
+            function (LenderSubmission $lenderSubmission) {
+                $this->assertSame('now-finance', $lenderSubmission->lender_quote_algorithm_slug);
+            }
+        );
 
         Event::assertDispatched(
             TriggeredService::class, fn (TriggeredService $e) => $e->eventName === 'run.lenderSubmit'

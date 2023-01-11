@@ -98,6 +98,7 @@ class LenderSubmitService extends ApplicationSubmitService
         return $this->application->lenderSubmissions()->save(
             Resources::getModel('lender-submissions')->make()->forceFill([
                 'lender_id' => $this->application->selectionLenderQuoteAlgorithm()->lender->id,
+                'lender_quote_algorithm_slug' => $this->application->selectionLenderQuoteAlgorithm()->lender->slug,
                 'active' => 1,
             ])
         );
