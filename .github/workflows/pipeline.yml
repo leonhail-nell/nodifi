@@ -42,9 +42,9 @@ jobs:
     # Docs: https://docs.github.com/en/actions/using-containerized-services
     services:
       mariadb:
-        image: mariadb:10.3
+        image: mariadb:10.6
         env:
-          MARIADB_DATABASE: test_dat_central
+          MYSQL_DATABASE: test_dat_central
           MYSQL_ALLOW_EMPTY_PASSWORD: true
         options: --health-cmd="mysqladmin ping" --health-interval=10s --health-timeout=5s --health-retries=3
         ports: ['3306:3306']
