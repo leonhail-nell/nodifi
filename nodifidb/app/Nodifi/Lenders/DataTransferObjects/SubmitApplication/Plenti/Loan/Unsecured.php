@@ -10,12 +10,15 @@ use App\Nodifi\Enum\Values\Lookups\Plenti\Purpose;
 use App\Nodifi\Lenders\DataTransferObjects\SubmitApplication\Plenti\Loan;
 use App\Nodifi\Money\Money;
 use Illuminate\Support\Arr;
+use Illuminate\Support\Collection;
 
 class Unsecured extends Loan
 {
     public Money $amount;
 
     public Purpose $purpose;
+
+    public ?string $purposeReason;
 
     public int $term;
 
@@ -33,16 +36,19 @@ class Unsecured extends Loan
             'amount' => $loan->lender_submission_fields->requiredLoanAmount->toInteger(),
             'purpose' => Purpose::fromNodifi($loan->personal_loan_reason),
             'term' => min($loan->lender_submission_fields->termMonths ?: 0, 60),
+            'purposeReason' => $loan->personal_loan_reason,
         ]);
     }
 
     public function toArray(): array
     {
-        return array_merge(parent::toArray(), [
+        return collect([
             'amount' => $this->amount->toInteger(),
             'purpose' => (string) $this->purpose,
             'term' => (string) $this->term,
-        ]);
+        ])->when($this->purpose->isOther(), fn (Collection $parameters) => $parameters->merge([
+            'purposeReason' => $this->purposeReason,
+        ]))->toArray();
     }
 
     protected static function rules(): array

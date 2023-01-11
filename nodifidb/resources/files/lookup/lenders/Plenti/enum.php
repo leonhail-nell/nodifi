@@ -99,7 +99,7 @@ return [
         'Debt Consolidation' => 'DebtConsolidation',
         'Education' => 'Other',
         'Funeral Expenses' => 'FuneralExpenses',
-        'Furniture and Appliances' => 'Other',
+        'Furniture and Appliances' => 'HomeImprovement',
         'Home Improvements' => 'HomeImprovement',
         'Medical Expenses' => 'MedicalDental',
         'Motor or Leisure Vehicle' => 'Car',
