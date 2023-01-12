@@ -328,7 +328,7 @@ class LenderSubmitServiceTest extends TenantedTestCase
         tap(
             $application->getActiveLenderSubmissionFromLenderSlug('api-personal-now-finance'),
             function (LenderSubmission $lenderSubmission) {
-                $this->assertSame('now-finance', $lenderSubmission->lender_quote_algorithm_slug);
+                $this->assertSame('api-personal-now-finance', $lenderSubmission->lender_quote_algorithm_slug);
             }
         );
 
