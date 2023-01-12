@@ -14,6 +14,7 @@ class PepperConsumerIndividualTestSeeder extends Seeder
         $application = FactoryHelpers::factory('applications')->state('consumer-individual')->create();
 
         $application->incomes()->current()->update([
+            'employment_contact_phone' => '0498765432',
             'end_date' => null,
             'estimated_term_in_months' => null,
         ]);

@@ -37,6 +37,66 @@ class PepperTest extends TenantedTestCase
         $this->assertMatchesSnapshot(Arr::except(data_get($actual, $key), ['0.employmentId']));
     }
 
+    /**
+     * @test
+     * @dataProvider applicantEmploymentContactProvider
+     */
+    public function it_correctly_identifies_the_employer_contact_number_type(string $key, string $number)
+    {
+        $this->seed(PepperConsumerIndividualTestSeeder::class);
+
+        $application = Application::latest()->first();
+
+        $application->incomes()->current()->update([
+            'employment_contact_phone' => $number,
+        ]);
+
+        $actual = (new ApplicantDetails($application))->getApplicants($application->people);
+
+        tap($actual['primaryIndividualApplicant']['employments'][0]['employer'], function (array $employment) use ($key, $number) {
+            $this->assertArrayHasKey($key, $employment);
+            $this->assertSame($number, $employment[$key]);
+        });
+    }
+
+    /** @test */
+    public function it_correctly_handles_missing_employer_contact_number()
+    {
+        $this->seed(PepperConsumerIndividualTestSeeder::class);
+
+        $application = Application::latest()->first();
+
+        $application->incomes()->current()->update([
+            'employment_contact_phone' => null,
+        ]);
+
+        $actual = (new ApplicantDetails($application))->getApplicants($application->people);
+
+        tap($actual['primaryIndividualApplicant']['employments'][0]['employer'], function (array $employment) {
+            $this->assertArrayNotHasKey('mobile', $employment);
+            $this->assertArrayNotHasKey('phone', $employment);
+        });
+    }
+
+    /** @test */
+    public function it_removes_non_numeric_characters_from_employer_contact_number()
+    {
+        $this->seed(PepperConsumerIndividualTestSeeder::class);
+
+        $application = Application::latest()->first();
+
+        $application->incomes()->current()->update([
+            'employment_contact_phone' => '0400 000 000',
+        ]);
+
+        $actual = (new ApplicantDetails($application))->getApplicants($application->people);
+
+        tap($actual['primaryIndividualApplicant']['employments'][0]['employer'], function (array $employment) {
+            $this->assertArrayHasKey('mobile', $employment);
+            $this->assertSame('0400000000', $employment['mobile']);
+        });
+    }
+
     /** @test */
     public function it_can_get_the_primary_individual_applicant_details_correctly()
     {
@@ -147,5 +207,11 @@ class PepperTest extends TenantedTestCase
         yield 'Employments Details' => ['primaryIndividualApplicant.employments'];
         yield 'Applicant NCCP Details' => ['primaryIndividualApplicant.applicantNCCP'];
         yield 'Primary Individual Applicant Other Name' => ['primaryIndividualApplicant.otherName'];
+    }
+
+    public function applicantEmploymentContactProvider(): iterable
+    {
+        yield 'Mobile' => ['mobile', '0400000000'];
+        yield 'Landline' => ['phone', '0881234567'];
     }
 }
