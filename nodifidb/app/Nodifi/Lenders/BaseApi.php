@@ -116,19 +116,21 @@ abstract class BaseApi
             $externalData['message'] = 'Applicant does not meet lending criteria, please find an alternate lender';
         }
 
-        $this->lenderSubmission->update([
-            'status' => LenderSubmissionStatus::lenderSubmissionFailed(),
-            'external_data' => $externalData,
-        ]);
-
-        if (optional($this->application->target)->isLender() ?: false) {
-            $this->application->update([
-                'status' => ApplicationStatus::draft(),
-                'stage' => ApplicationStage::submissionToTargetFailed(),
+        if (! empty($this->lenderSubmission)) {
+            $this->lenderSubmission->update([
+                'status' => LenderSubmissionStatus::lenderSubmissionFailed(),
+                'external_data' => $externalData,
             ]);
-        }
 
-        $this->sendNotification($this->endpoint, $reason);
+            if (optional($this->application->target)->isLender() ?: false) {
+                $this->application->update([
+                    'status' => ApplicationStatus::draft(),
+                    'stage' => ApplicationStage::submissionToTargetFailed(),
+                ]);
+            }
+
+            $this->sendNotification($this->endpoint, $reason);
+        }
 
         if (isset($this->payload)) {
             Storage::put(
