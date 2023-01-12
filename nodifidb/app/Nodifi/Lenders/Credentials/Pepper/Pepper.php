@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Nodifi\Lenders\Credentials\Pepper;
 
 use App\Nodifi\Lenders\Credentials\Credentials;
+use App\Rules\IntegerType;
 use Illuminate\Support\Arr;
 
 /**
@@ -41,7 +42,7 @@ abstract class Pepper extends Credentials
             'client-id' => ['required'],
             'client-secret' => ['required'],
             'loan-writer' => ['required', 'email'],
-            'merchant' => ['required', 'integer'],
+            'merchant' => ['required', 'integer', new IntegerType],
         ];
     }
 

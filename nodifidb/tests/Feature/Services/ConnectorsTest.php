@@ -11,6 +11,7 @@ use Tests\Concerns\AuthenticatesApiUsers;
 use Tests\TenantedTestCase;
 
 /**
+ * @group Lenders
  * @group LenderConnectors
  */
 class ConnectorsTest extends TenantedTestCase
@@ -155,6 +156,26 @@ class ConnectorsTest extends TenantedTestCase
                 'users' => [static::ACTOR_ID],
             ])
             ->assertUnauthorized();
+    }
+
+    /** @test */
+    public function it_correctly_handles_integers_when_validating_merchant_credentials()
+    {
+        $this
+            ->postJson(route('connectors.store'), [
+                'connector-type' => 'connector-submission-asset-pepper',
+                'settings' => [
+                    'client-id' => 'abc',
+                    'client-secret' => 'def',
+                    'loan-writer' => 'pepper@nodifi.test',
+                    'merchant' => '1234',
+                ],
+                'users' => [static::ACTOR_ID],
+            ], $this->authenticateAsActor())
+            ->assertStatus(Response::HTTP_BAD_REQUEST)
+            ->assertJsonPath('fields', [
+                'merchant',
+            ]);
     }
 
     /**
