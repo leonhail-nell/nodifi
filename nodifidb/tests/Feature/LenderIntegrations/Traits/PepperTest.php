@@ -4,6 +4,7 @@ namespace Tests\Feature\LenderIntegrations\Traits;
 
 use App\Models\Application\Application;
 use App\Nodifi\Enum\Kinds\Expense;
+use App\Nodifi\Enum\Kinds\Income;
 use App\Nodifi\Enum\Values\ApplicationType;
 use App\Nodifi\Enum\Values\IncomeSituation;
 use Illuminate\Support\Arr;
@@ -53,9 +54,9 @@ class PepperTest extends TenantedTestCase
 
         $actual = (new ApplicantDetails($application))->getApplicants($application->people);
 
-        tap($actual['primaryIndividualApplicant']['employments'][0]['employer'], function (array $employment) use ($key, $number) {
-            $this->assertArrayHasKey($key, $employment);
-            $this->assertSame($number, $employment[$key]);
+        tap($actual['primaryIndividualApplicant']['employments'][0]['employer'], function (object $employment) use ($key, $number) {
+            $this->assertObjectHasAttribute($key, $employment);
+            $this->assertSame($number, $employment->{$key});
         });
     }
 
@@ -72,9 +73,9 @@ class PepperTest extends TenantedTestCase
 
         $actual = (new ApplicantDetails($application))->getApplicants($application->people);
 
-        tap($actual['primaryIndividualApplicant']['employments'][0]['employer'], function (array $employment) {
-            $this->assertArrayNotHasKey('mobile', $employment);
-            $this->assertArrayNotHasKey('phone', $employment);
+        tap($actual['primaryIndividualApplicant']['employments'][0]['employer'], function (object $employment) {
+            $this->assertObjectNotHasAttribute('mobile', $employment);
+            $this->assertObjectNotHasAttribute('phone', $employment);
         });
     }
 
@@ -91,9 +92,9 @@ class PepperTest extends TenantedTestCase
 
         $actual = (new ApplicantDetails($application))->getApplicants($application->people);
 
-        tap($actual['primaryIndividualApplicant']['employments'][0]['employer'], function (array $employment) {
-            $this->assertArrayHasKey('mobile', $employment);
-            $this->assertSame('0400000000', $employment['mobile']);
+        tap($actual['primaryIndividualApplicant']['employments'][0]['employer'], function (object $employment) {
+            $this->assertObjectHasAttribute('mobile', $employment);
+            $this->assertSame('0400000000', $employment->mobile);
         });
     }
 
@@ -198,6 +199,28 @@ class PepperTest extends TenantedTestCase
         $actual = (new ApplicantDetails($application))->getFinancialDetails($application->loan);
 
         $this->assertMatchesSnapshot($actual);
+    }
+
+    /** @test */
+    public function it_correctly_formats_unemployed_contact_details()
+    {
+        $application = factory(Application::class)->state('consumer-individual')->create();
+        $application->incomes()->first()->update([
+            'kind_id' => (string) Income::noIncome(),
+            'employment_contact_person' => null,
+            'employer_name' => null,
+            'business_name' => null,
+            'lender_pepper_industry' => null,
+            'abn' => null,
+            'employer_contact_phone' => null,
+        ]);
+
+        $actual = (new ApplicantDetails($application))->getApplicants($application->people);
+
+        tap($actual['primaryIndividualApplicant']['employments'][0], function (array $employment) {
+            $this->assertIsObject($employment['employer']);
+            $this->assertSame('{}', json_encode($employment['employer']));
+        });
     }
 
     public function applicantDetailsProvider(): iterable

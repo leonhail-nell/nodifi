@@ -242,7 +242,7 @@ trait Pepper
         })->toArray();
     }
 
-    private function getEmployer(Income $income): array
+    private function getEmployer(Income $income): object
     {
         $phoneKey = Str::startsWith($income->employment_contact_phone, '04') ? 'mobile' : 'phone';
 
@@ -258,7 +258,7 @@ trait Pepper
             data_fill($employer, 'address', $this->getAddress($address));
         }
 
-        return DataHelpers::removeEmptyItemsFromArray($employer);
+        return (object) DataHelpers::removeEmptyItemsFromArray($employer);
     }
 
     public function getIncome(Collection $incomes): array
