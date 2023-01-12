@@ -37,7 +37,7 @@ class SubmitApplication extends BaseApi implements SubmitsApplications
 
             $response = $this->post($this->request, $this->endpoint);
 
-            $response = json_decode($response, true);
+            $response = is_array($response) ? $response : json_decode($response, true);
 
             if (blank(data_get($response, 'application.applicationNo'))) {
                 $this->failed(json_encode(data_get($response, 'message')));
