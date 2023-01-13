@@ -68,14 +68,30 @@ abstract class Calculator implements Arrayable, Jsonable
         return $this->uncommittedMonthlyIncomeWithNonBorrowingSpouse();
     }
 
+    /**
+     * @return string|bool
+     */
+    public function serviceabilityOutcome()
+    {
+        if ($this->uncommittedMonthlyIncomeBeforeNewCommitment()->greaterThan(
+            $this->input->newCommitmentMonthlyPayment
+        )) {
+            return true;
+        }
+
+        if ($this->nonBorrowingSpouseWarning()) {
+            return __('serviceability.calculator.nbs_income_required');
+        }
+
+        return $this->serviceable();
+    }
+
     public function toArray(): array
     {
         return [
             'lender' => $this->lender()->label,
             'logo' => $this->lender()->logo(),
-            'serviceable' => $this->nonBorrowingSpouseWarning()
-                ? __('serviceability.calculator.nbs_income_required')
-                : $this->serviceable(),
+            'serviceable' => $this->serviceabilityOutcome(),
             'surplus' => [
                 'raw' => $this->surplus()->toDecimal(),
                 'formatted' => $this->surplus()->toDollars(),
