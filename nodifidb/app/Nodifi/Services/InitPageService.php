@@ -104,6 +104,7 @@ class InitPageService extends Service
                     'password',
                     'created_at',
                     'updated_at',
+                    'remember_token',
                 ],
             ],
             [

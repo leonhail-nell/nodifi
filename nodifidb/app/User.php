@@ -23,6 +23,7 @@ class User extends Authenticatable
 
     public static $excludeFromSchemaAttributes = [
         'password',
+        'remember_token',
     ];
 
     // base `route`
