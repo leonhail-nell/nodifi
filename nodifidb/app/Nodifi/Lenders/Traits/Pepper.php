@@ -395,7 +395,7 @@ trait Pepper
     public function getFinancialDetails(Loan $loan): array
     {
         return DataHelpers::removeEmptyItemsFromArray([
-            'loanTermInMonths' => (string) $loan->quoted_term_months,
+            'loanTermInMonths' => (string) $loan->lender_submission_fields->termMonths,
             'paymentFrequency' => Frequency::monthly()->value,
             'interestRate' => floatval($loan->customer_discount_rate),
             'originationFee' => $loan->requested_broker_fee,
