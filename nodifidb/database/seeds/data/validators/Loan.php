@@ -1860,4 +1860,40 @@ return [
             'rule' => 'nullable',
         ],
     ],
+    [
+        'id' => '152',
+        'resource' => $resource,
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '2-64', // actual_lender
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'string',
+        ],
+    ],
+    [
+        'id' => '153',
+        'resource' => $resource,
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '2-64', // actual_lender
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'nullable',
+        ],
+    ],
+    [
+        'id' => '154',
+        'resource' => $resource,
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '2-64', // actual_lender
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'exists:lenders,slug',
+        ],
+    ],
 ];

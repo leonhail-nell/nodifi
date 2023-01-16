@@ -481,6 +481,38 @@
                     "type": ["string", "null"],
                     "minLength": 0,
                     "maxLength": 255
+                },
+                "actual-lender": {
+                    "type": ["string", "null"],
+                    "minLength": 0,
+                    "maxLength": 255,
+                    "description": "Must be a valid lenders.slug value.",
+                    "enum": [
+                        "afs",
+                        "ammf",
+                        "angle",
+                        "anz",
+                        "capital",
+                        "finance-one",
+                        "first-mac",
+                        "flexi",
+                        "grow",
+                        "latitude",
+                        "liberty",
+                        "macquarie",
+                        "metro",
+                        "morris",
+                        "nab",
+                        "now-finance",
+                        "other",
+                        "pepper",
+                        "plenti",
+                        "resimac",
+                        "selfco",
+                        "society-one",
+                        "westpac",
+                        "wisr"
+                    ]
                 }
             }
         },

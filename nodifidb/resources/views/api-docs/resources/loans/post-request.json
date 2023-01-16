@@ -56,7 +56,8 @@
             "actual-partner-split": 39000,
             "actual-total-amount-financed": 39000,
             "actual-lender-quote-algorithm-slug": "api-asset-plenti",
-            "lender-pepper-risk-tier": "A"
+            "lender-pepper-risk-tier": "A",
+            "actual-lender": "angle"
         },
         "relationships": {
             "application": {

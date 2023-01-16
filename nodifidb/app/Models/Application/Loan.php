@@ -82,6 +82,7 @@ class Loan extends Model
         'lender_morris_loan_purpose',
         'lender_morris_credit_history',
         'lender_pepper_risk_tier',
+        'actual_lender',
     ];
 
     /**
@@ -162,6 +163,7 @@ class Loan extends Model
         'lender_morris_loan_purpose' => 'string',
         'lender_morris_credit_history' => 'string',
         'lender_pepper_risk_tier' => 'string',
+        'actual_lender' => 'string',
         'created_at' => 'datetime',
         'updated_at' => 'datetime',
     ];

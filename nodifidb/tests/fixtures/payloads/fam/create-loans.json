@@ -27,7 +27,8 @@
         "bank-account-number": "123456",
         "personal-loan-reason": "Debt Consolidation",
         "finance-for-business-purposes": "No",
-        "lender-pepper-risk-tier": "A"
+        "lender-pepper-risk-tier": "A",
+        "actual-lender": "angle"
     },
     @else
     "attributes": @json($attributes),

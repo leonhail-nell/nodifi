@@ -318,4 +318,9 @@ return [
         'active' => 1,
         'name' => 'lender_morris_credit_history',
     ],
+    [
+        'id' => '64',
+        'active' => 1,
+        'name' => 'actual_lender',
+    ],
 ];

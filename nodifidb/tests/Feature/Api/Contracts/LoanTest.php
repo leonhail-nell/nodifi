@@ -2,7 +2,9 @@
 
 namespace Tests\Feature\Api\Contracts;
 
+use App\Models\Application\Loan;
 use CloudCreativity\LaravelJsonApi\Testing\MakesJsonApiRequests;
+use Database\Seeds\Lenders\Bits\LendersBaseData;
 use Laravel\Passport\Passport;
 use Tests\Concerns\FactoryHelpers;
 use Tests\TenantedTestCase;
@@ -297,6 +299,25 @@ class LoanTest extends TenantedTestCase
             ->assertJsonSchema('schemas/loan.show.json');
     }
 
+    /**
+     * @test
+     *
+     * @dataProvider actualLenderProvider
+     */
+    public function it_sets_valid_actual_lender_enum_values(?string $lender)
+    {
+        $loan = factory(Loan::class)->state('with-application')->create([
+            'actual_lender' => $lender,
+        ]);
+
+        $this
+            ->withResourceType('loans')
+            ->doRead($loan->getKey())
+            ->assertOk()
+            ->assertFetchedOne($loan)
+            ->assertJsonSchema('schemas/loan.show.json');
+    }
+
     public function loanLoanTypesProvider(): iterable
     {
         yield 'Asset Finance' => ['Asset Finance'];
@@ -431,5 +452,12 @@ class LoanTest extends TenantedTestCase
         yield 'nod-asset-flexi-commercial' => ['nod-asset-flexi-commercial'];
         yield 'nod-asset-selfco-leasing' => ['nod-asset-selfco-leasing'];
         yield 'Null' => [null];
+    }
+
+    public function actualLenderProvider(): iterable
+    {
+        foreach (LendersBaseData::DATA as $lender) {
+            yield $lender['name'] => [$lender['slug']];
+        }
     }
 }

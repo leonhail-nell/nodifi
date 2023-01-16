@@ -56,6 +56,7 @@ $factory->define(Loan::class, function (Faker $faker) {
         'actual_partner_split' => $faker->randomFloat(),
         'actual_total_amount_financed' => $faker->randomFloat(),
         'lender_pepper_risk_tier' => $faker->randomElement(config('values.pepper_consumer.applicant_nccp.risk_tier')),
+        'actual_lender' => 'angle',
     ];
 });
 
@@ -98,6 +99,7 @@ $factory->state(Loan::class, 'consumer-individual', fn () => [
     'actual_total_amount_financed' => 39000,
     'requested_balloon' => 5000,
     'lender_pepper_risk_tier' => 'A',
+    'actual_lender' => 'angle',
 ]);
 
 $factory->state(Loan::class, 'consumer-joint', fn () => [
@@ -138,6 +140,7 @@ $factory->state(Loan::class, 'consumer-joint', fn () => [
     'requested_broker_fee' => 990,
     'customer_discount_rate' => 13,
     'lender_pepper_risk_tier' => 'A',
+    'actual_lender' => 'angle',
 ]);
 
 $factory->state(Loan::class, 'commercial-entity', fn () => [
@@ -175,6 +178,7 @@ $factory->state(Loan::class, 'commercial-entity', fn () => [
     'actual_total_amount_financed' => 39000,
     'actual_lender_quote_algorithm_slug' => 'nod-asset-angle',
     'lender_pepper_risk_tier' => 'A',
+    'actual_lender' => 'angle',
 ]);
 
 $factory->state(Loan::class, 'commercial-sole-trader', fn () => [
@@ -212,6 +216,7 @@ $factory->state(Loan::class, 'commercial-sole-trader', fn () => [
     'actual_total_amount_financed' => 39000,
     'actual_lender_quote_algorithm_slug' => 'nod-asset-angle',
     'lender_pepper_risk_tier' => 'A',
+    'actual_lender' => 'angle',
 ]);
 
 $factory->state(Loan::class, 'commercial-partnership', fn () => [
@@ -243,6 +248,7 @@ $factory->state(Loan::class, 'commercial-partnership', fn () => [
     'actual_partner_split' => 39000,
     'actual_total_amount_financed' => 39000,
     'actual_lender_quote_algorithm_slug' => 'nod-asset-angle',
+    'actual_lender' => 'angle',
 ]);
 
 $factory->state(Loan::class, 'commercial-trust', fn () => [
@@ -274,6 +280,7 @@ $factory->state(Loan::class, 'commercial-trust', fn () => [
     'actual_partner_split' => 39000,
     'actual_total_amount_financed' => 39000,
     'actual_lender_quote_algorithm_slug' => 'nod-asset-angle',
+    'actual_lender' => 'angle',
 ]);
 
 $factory->state(Loan::class, 'with-application', fn () => [
