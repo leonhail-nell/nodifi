@@ -140,7 +140,6 @@ abstract class BaseApi
         }
 
         Log::error('Failed to submit application to lender', array_merge([
-            'trace' => $this->traceId,
             'application' => $this->application->guid,
             'lender' => $this->lenderSlug,
             'reason' => $reason,
@@ -190,7 +189,6 @@ abstract class BaseApi
             $response = $response->getBody()->getContents();
 
             Log::info('Lender POST request succeeded.', [
-                'trace' => $this->traceId,
                 'application' => $this->application->guid,
                 'lender' => $this->lenderSlug,
             ]);
@@ -211,7 +209,6 @@ abstract class BaseApi
             $this->sendNotification($endpoint, $exception->getMessage());
 
             Log::error('Lender POST request failed.', [
-                'trace' => $this->traceId,
                 'application' => $this->application->guid,
                 'lender' => $this->lenderSlug,
                 'error' => $exception->getMessage(),
@@ -280,7 +277,6 @@ abstract class BaseApi
         }
 
         Log::error('Unable to save external reference and external data. Lender response was empty.', [
-            'trace' => $this->traceId,
             'application' => $this->application->guid,
             'lender' => $this->lenderSlug,
         ]);

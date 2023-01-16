@@ -1,5 +1,9 @@
 <?php
 
+use App\Logging\DataDogContextFormatter;
+use App\Logging\HeaderContextFormatter;
+use App\Logging\RequestTraceContextFormatter;
+use App\Logging\TenantContextFormatter;
 use Monolog\Handler\StreamHandler;
 use Monolog\Handler\SyslogUdpHandler;
 
@@ -37,6 +41,12 @@ return [
         'stack' => [
             'driver' => 'stack',
             'channels' => ['daily'],
+            'tap' => [
+                DataDogContextFormatter::class,
+                HeaderContextFormatter::class,
+                TenantContextFormatter::class,
+                RequestTraceContextFormatter::class,
+            ],
             'ignore_exceptions' => false,
         ],
 

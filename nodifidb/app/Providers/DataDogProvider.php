@@ -5,7 +5,6 @@ namespace App\Providers;
 use Illuminate\Support\ServiceProvider;
 use Monolog\Formatter\JsonFormatter;
 use Monolog\Handler\FormattableHandlerInterface;
-use function DDTrace\current_context;
 
 class DataDogProvider extends ServiceProvider
 {
@@ -19,20 +18,6 @@ class DataDogProvider extends ServiceProvider
                     $handler->setFormatter($this->getJsonFormatter());
                 }
             }
-
-            logger()->getLogger()->pushProcessor(function ($record) {
-                $record['headers'] = request()->headers->all();
-
-                if (extension_loaded('ddtrace')) {
-                    $context = current_context();
-                    $record['dd'] = [
-                        'trace_id' => $context['trace_id'],
-                        'span_id' => $context['span_id'],
-                    ];
-                }
-
-                return $record;
-            });
         }
     }
 
