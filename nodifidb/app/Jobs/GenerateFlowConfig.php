@@ -25,6 +25,9 @@ class GenerateFlowConfig implements ShouldQueue
 
     public function handle()
     {
+        /**
+         * @psalm-suppress InternalMethod
+         */
         tenancy()->find($this->tenant)->run(function () {
             Flow::where('id', $this->flow)->update([
                 'config' => Flow::configuration($this->flow),

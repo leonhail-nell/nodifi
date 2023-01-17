@@ -226,7 +226,7 @@ abstract class Service
     }
 
     /**
-     * @param Array<Service>
+     * @param  \App\Nodifi\Service[]  $services
      */
     public static function runMany(array $services)
     {

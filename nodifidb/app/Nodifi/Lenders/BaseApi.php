@@ -58,7 +58,7 @@ abstract class BaseApi
         'applications/consumer',
     ];
 
-    protected array $payload;
+    protected array $payload = [];
 
     protected array $quoteResponse;
 
@@ -132,7 +132,7 @@ abstract class BaseApi
             $this->sendNotification($this->endpoint, $reason);
         }
 
-        if (isset($this->payload)) {
+        if (! empty($this->payload)) {
             Storage::put(
                 "traces/{$this->traceId}",
                 $this->encrypter->encryptString(json_encode($this->payload))

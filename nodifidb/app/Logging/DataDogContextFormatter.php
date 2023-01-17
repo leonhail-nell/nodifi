@@ -27,6 +27,9 @@ class DataDogContextFormatter
         }
 
         $logger->pushProcessor(function ($record) {
+            /**
+             * @psalm-suppress UndefinedFunction
+             */
             $record['dd'] = Arr::only(current_context(), [
                 'trace_id',
                 'span_id',

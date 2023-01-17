@@ -53,18 +53,6 @@
       <code>tenancy()-&gt;all()</code>
     </MissingTemplateParam>
   </file>
-  <file src="app/Console/Commands/GenerateConfig.php">
-    <InternalMethod occurrences="2">
-      <code>find</code>
-      <code>run</code>
-    </InternalMethod>
-    <InvalidReturnType occurrences="1">
-      <code>mixed</code>
-    </InvalidReturnType>
-    <UndefinedPropertyAssignment occurrences="1">
-      <code>$flow-&gt;config</code>
-    </UndefinedPropertyAssignment>
-  </file>
   <file src="app/Console/Commands/MakeLenderClass.php">
     <InvalidArrayOffset occurrences="4">
       <code>$this-&gt;prefixArray[$classNameRun]</code>
@@ -258,14 +246,6 @@
     <UndefinedMagicPropertyFetch occurrences="1">
       <code>$app-&gt;guid</code>
     </UndefinedMagicPropertyFetch>
-  </file>
-  <file src="app/Http/Controllers/EmailController.php">
-    <InvalidOperand occurrences="1">
-      <code>[$this-&gt;data]</code>
-    </InvalidOperand>
-    <TooManyArguments occurrences="1">
-      <code>ThemeHelper::getTheme($data)</code>
-    </TooManyArguments>
   </file>
   <file src="app/Http/Controllers/EventLogController.php">
     <NoInterfaceProperties occurrences="1">
@@ -754,9 +734,6 @@
     </ImplicitToStringCast>
   </file>
   <file src="app/Jobs/Salesforce/LeadCompleted.php">
-    <InvalidReturnStatement occurrences="1">
-      <code>$this-&gt;failed()</code>
-    </InvalidReturnStatement>
     <TooManyArguments occurrences="2">
       <code>createLeadToSalesforce</code>
       <code>updateLeadToSalesforce</code>
@@ -929,6 +906,11 @@
       <code>isUnsecured</code>
     </UndefinedMagicMethod>
   </file>
+  <file src="app/Models/Application/Loan.php">
+    <UndefinedMagicMethod occurrences="1">
+      <code>isUnsecured</code>
+    </UndefinedMagicMethod>
+  </file>
   <file src="app/Models/Application/Person.php">
     <UndefinedDocblockClass occurrences="1">
       <code>\App\Nodifi\Enum\Values\MedicareCardColour|string|null</code>
@@ -943,18 +925,6 @@
     <TooManyArguments occurrences="1">
       <code>getVersion</code>
     </TooManyArguments>
-  </file>
-  <file src="app/Models/Flex/Flow.php">
-    <UndefinedMagicPropertyFetch occurrences="3">
-      <code>$flow-&gt;parent_flow_id</code>
-      <code>$parentFlow-&gt;id</code>
-      <code>$parentFlow-&gt;slug</code>
-    </UndefinedMagicPropertyFetch>
-  </file>
-  <file src="app/Models/Mail/SendMail.php">
-    <InternalProperty occurrences="1">
-      <code>tenant()-&gt;domains</code>
-    </InternalProperty>
   </file>
   <file src="app/Nodifi/ApplicationInfoService.php">
     <InvalidScalarArgument occurrences="17">
@@ -1077,9 +1047,6 @@
     <InvalidCast occurrences="1">
       <code>Str::uuid()</code>
     </InvalidCast>
-    <TooManyArguments occurrences="1">
-      <code>sendNotification</code>
-    </TooManyArguments>
     <TypeDoesNotContainType occurrences="1">
       <code>optional($this-&gt;application-&gt;target)-&gt;isLender() ?: false</code>
     </TypeDoesNotContainType>
@@ -1159,6 +1126,11 @@
       <code>\Illuminate\Support\Collection&lt;\App\Models\Application\Expense&gt;</code>
       <code>\Illuminate\Support\Collection&lt;\App\Models\Application\Expense&gt;</code>
     </MissingTemplateParam>
+  </file>
+  <file src="app/Nodifi/Lenders/Morris/SubmitApplication.php">
+    <InaccessibleProperty occurrences="1">
+      <code>$asset-&gt;model</code>
+    </InaccessibleProperty>
   </file>
   <file src="app/Nodifi/Lenders/NowFinance/SubmitApplication.php">
     <UndefinedThisPropertyAssignment occurrences="3">
@@ -1767,9 +1739,6 @@
     </TooManyArguments>
   </file>
   <file src="app/Nodifi/Service.php">
-    <InvalidDocblock occurrences="1">
-      <code>public static function runMany(array $services)</code>
-    </InvalidDocblock>
     <InvalidReturnStatement occurrences="1">
       <code>static::$request-&gt;header('X-Request-ID')</code>
     </InvalidReturnStatement>
@@ -1923,9 +1892,6 @@
     <InternalProperty occurrences="1">
       <code>$tenant-&gt;domains</code>
     </InternalProperty>
-    <InvalidDocblock occurrences="1">
-      <code>private function formatIncludedArr($inc_data_arr)</code>
-    </InvalidDocblock>
     <InvalidNullableReturnType occurrences="1">
       <code>array</code>
     </InvalidNullableReturnType>
@@ -1948,8 +1914,7 @@
     <TypeDoesNotContainType occurrences="1">
       <code>! isset($this-&gt;application)</code>
     </TypeDoesNotContainType>
-    <UndefinedDocblockClass occurrences="2">
-      <code>inc_data_arr[]</code>
+    <UndefinedDocblockClass occurrences="1">
       <code>response[]</code>
     </UndefinedDocblockClass>
   </file>
@@ -2133,11 +2098,6 @@
     <UndefinedThisPropertyFetch occurrences="1">
       <code>$this-&gt;items</code>
     </UndefinedThisPropertyFetch>
-  </file>
-  <file src="app/Providers/DataDogProvider.php">
-    <UndefinedFunction occurrences="1">
-      <code>current_context()</code>
-    </UndefinedFunction>
   </file>
   <file src="app/Providers/RouteServiceProvider.php">
     <UndefinedInterfaceMethod occurrences="1">

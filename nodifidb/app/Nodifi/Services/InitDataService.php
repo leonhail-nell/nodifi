@@ -53,13 +53,10 @@ class InitDataService extends Service
     /**
      * This will process the step initializeation.
      *
-     * @param array $payload
-     * @return response[]
+     * @param  array  $payload
      */
-    private function initProcessInitFlow($payload)
+    private function initProcessInitFlow($payload): array
     {
-        $logTime = [];
-
         // get application based on guid in the request payload
         $this->getApp($payload['input']['guid']);
 
@@ -106,7 +103,7 @@ class InitDataService extends Service
         (new EvaluateService(null, false))->processInitialStates($flowData, $this->application);
 
         // process flow status
-        $this->application->load('flowStatuses', 'stepStatuses');
+        $this->application->load(['flowStatuses', 'stepStatuses']);
         if (! empty($entityType) && ! empty($entityId)) {
             $flowStatusData = $this->application->flowStatuses->filter(function (FlowStatus $status) use ($entityType, $entityId) {
                 return $status->entity_type === $entityType
@@ -204,10 +201,9 @@ class InitDataService extends Service
     /**
      * This will format the included data array in the response.
      *
-     * @param inc_data_arr[]
-     * @return inc_data_arr[]
+     * @param  array  $inc_data_arr
      */
-    private function formatIncludedArr($inc_data_arr)
+    private function formatIncludedArr($inc_data_arr): array
     {
         $updated_inc_arr = [];
 
@@ -382,15 +378,15 @@ class InitDataService extends Service
     private function getUrlFlowSlug(string $slug): string
     {
         $config = config('nodifi-api-service-init-data');
-        $default = $this->getDefaultFlow($slug, $config);
+        $flowSlug = $this->getDefaultFlow($slug, $config);
 
-        abort_unless(data_get($config, "flow_group.{$slug}"), 422, "{$slug} flow is not found in the init data config.");
-
-        if ($this->isAsset()) {
-            return data_get($config, "flow_group.{$slug}.asset", $default);
+        if (! empty($flowSlug) && $this->isAsset()) {
+            $flowSlug = data_get($config, "flow_group.{$slug}.asset", $flowSlug);
         }
 
-        return $default;
+        abort_if(empty($flowSlug), 422, "{$slug} flow is not found in the init data config.");
+
+        return $flowSlug;
     }
 
     private function getDefaultFlow(string $slug, array $config): ?string

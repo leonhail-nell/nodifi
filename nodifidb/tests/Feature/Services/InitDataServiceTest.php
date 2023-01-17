@@ -442,6 +442,53 @@ class InitDataServiceTest extends TenantedTestCase
         $this->assertEquals($box->id, $response->json('data.0.output.application.data.relationships.box.data.id'));
     }
 
+    /** @test */
+    public function it_will_return_422_when_flow_slug_is_in_config_but_the_flow_is_not_seeded()
+    {
+        $application = FactoryHelpers::factory('applications')->state('consumer-individual')->create();
+        $flow = config('nodifi-api-service-init-data.flow_group.b2b-consumer-personal.default');
+
+        $this
+            ->postJson(route('run-service', 'init-data'), [
+                'data' => [
+                    [
+                        'type' => 'init-flow',
+                        'input' => [
+                            'guid' => $application->guid,
+                            'slug' => $flow,
+                            'entity-type' => 'people',
+                            'entity-id' => 1,
+                        ],
+                    ],
+            ],
+            ], $this->authenticateAs($this->resolveActor('admin')))
+            ->assertStatus(422)
+            ->assertSee('flow is not found in the init data config.');
+    }
+
+    /** @test */
+    public function it_will_return_422_when_flow_slug_is_not_found_in_config()
+    {
+        $application = FactoryHelpers::factory('applications')->state('consumer-individual')->create();
+
+        $this
+             ->postJson(route('run-service', 'init-data'), [
+                 'data' => [
+                     [
+                         'type' => 'init-flow',
+                         'input' => [
+                             'guid' => $application->guid,
+                             'slug' => 'consumer-asset-flow',
+                             'entity-type' => 'people',
+                             'entity-id' => 1,
+                         ],
+                     ],
+             ],
+             ], $this->authenticateAs($this->resolveActor('admin')))
+             ->assertStatus(422)
+             ->assertSee('flow is not found in the init data config.');
+    }
+
     public function defaultFlowProvider(): iterable
     {
         yield 'Now Finance' => ['lender-submission-now-finance', 'lender-submission-now-finance-3'];

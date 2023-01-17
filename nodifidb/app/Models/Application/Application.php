@@ -690,10 +690,10 @@ class Application extends Model
         }
 
         if ($this->primaryApplicant()) {
-            return ApplicantType::person()->value;
+            return (string) ApplicantType::person()->value;
         }
 
-        return ApplicantType::business()->value;
+        return (string) ApplicantType::business()->value;
     }
 
     public function getNonBorrower(): ?Person
