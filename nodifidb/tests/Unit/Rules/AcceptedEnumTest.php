@@ -1,6 +1,6 @@
 <?php
 
-namespace Tests\Unit\Validators\Rules;
+namespace Tests\Unit\Rules;
 
 use App\Nodifi\Enum\Values\Country;
 use App\Nodifi\Enum\Values\Gender;
