@@ -80,7 +80,7 @@ abstract class Calculator implements Arrayable, Jsonable
         }
 
         if ($this->nonBorrowingSpouseWarning()) {
-            return __('serviceability.calculator.nbs_income_required');
+            return (string) __('serviceability.calculator.nbs_income_required');
         }
 
         return $this->serviceable();

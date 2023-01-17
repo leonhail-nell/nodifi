@@ -11,7 +11,7 @@ class EmailController extends Controller
 {
     public $data;
 
-    protected array $mailConfig;
+    protected array $mailConfig = [];
 
     protected ?array $themeConfig;
 
@@ -65,12 +65,8 @@ class EmailController extends Controller
 
     private function restoreMailConfig(): void
     {
-        if (! isset($this->mailConfig)) {
-            return;
-        }
-
         $this->configureMail($this->mailConfig);
 
-        unset($this->mailConfig);
+        $this->mailConfig = [];
     }
 }
