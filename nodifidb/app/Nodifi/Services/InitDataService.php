@@ -382,15 +382,15 @@ class InitDataService extends Service
     private function getUrlFlowSlug(string $slug): string
     {
         $config = config('nodifi-api-service-init-data');
-        $default = $this->getDefaultFlow($slug, $config);
+        $flowSlug = $this->getDefaultFlow($slug, $config);
 
-        abort_unless(data_get($config, "flow_group.{$slug}"), 422, "{$slug} flow is not found in the init data config.");
-
-        if ($this->isAsset()) {
-            return data_get($config, "flow_group.{$slug}.asset", $default);
+        if (! empty($flowSlug) && $this->isAsset()) {
+            $flowSlug = data_get($config, "flow_group.{$slug}.asset", $flowSlug);
         }
 
-        return $default;
+        abort_if(empty($flowSlug), 422, "{$slug} flow is not found in the init data config.");
+
+        return $flowSlug;
     }
 
     private function getDefaultFlow(string $slug, array $config): ?string
