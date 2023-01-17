@@ -154,4 +154,123 @@ class PurchaseResourceTest extends TenantedTestCase
             ->doDelete($purchase->getKey())
             ->assertStatus(204);
     }
+
+    /**
+     * @test
+     * @dataProvider purchaseKnownDataProvider
+     */
+    public function it_will_check_the_valid_purchase_known_enum_values(?string $purchaseKnown, int $status)
+    {
+        /** @var \App\Models\Application\Application $application */
+        $application = FactoryHelpers::factory('applications')->create();
+        $this
+            ->withResourceType('purchases')
+            ->doCreate([
+                'type' => 'purchases',
+                'attributes' => [
+                    'purchase-known' => $purchaseKnown,
+                ],
+                'relationships' => [
+                    'application' => [
+                        'data' => [
+                            'type' => 'applications',
+                            'id' => (string) $application->getKey(),
+                        ],
+                    ],
+                ],
+            ])
+            ->assertStatus($status);
+    }
+
+    /**
+     * @test
+     * @dataProvider conditionDataProvider
+     */
+    public function it_will_check_the_valid_condition_enum_values(?string $condition, int $status)
+    {
+        /** @var \App\Models\Application\Application $application */
+        $application = FactoryHelpers::factory('applications')->create();
+        $this
+            ->withResourceType('purchases')
+            ->doCreate([
+                'type' => 'purchases',
+                'attributes' => [
+                    'condition' => $condition,
+                ],
+                'relationships' => [
+                    'application' => [
+                        'data' => [
+                            'type' => 'applications',
+                            'id' => (string) $application->getKey(),
+                        ],
+                    ],
+                ],
+            ])
+            ->assertStatus($status);
+    }
+
+    /**
+     * @test
+     * @dataProvider registrationStateDataProvider
+     */
+    public function it_will_check_the_valid_registration_state_enum_values(?string $registrationState, int $status)
+    {
+        /** @var \App\Models\Application\Application $application */
+        $application = FactoryHelpers::factory('applications')->create();
+        $this
+            ->withResourceType('purchases')
+            ->doCreate([
+                'type' => 'purchases',
+                'attributes' => [
+                    'registration-state' => $registrationState,
+                ],
+                'relationships' => [
+                    'application' => [
+                        'data' => [
+                            'type' => 'applications',
+                            'id' => (string) $application->getKey(),
+                        ],
+                    ],
+                ],
+            ])
+            ->assertStatus($status);
+    }
+
+    public function purchaseKnownDataProvider(): iterable
+    {
+        return [
+            'Yes' => ['Yes', 201],
+            'No' => ['No', 201],
+            'Invalid' => ['Invalid', 422],
+            'Null' => [null, 201],
+        ];
+    }
+
+    public function conditionDataProvider(): iterable
+    {
+        return [
+            'New' => ['New', 201],
+            'Demo' => ['Demo', 201],
+            'Used' => ['Used', 201],
+            'Invalid' => ['Invalid', 422],
+            'Null' => [null, 201],
+        ];
+    }
+
+    public function registrationStateDataProvider(): iterable
+    {
+        return [
+            'Australian Capital Territory' => ['Australian Capital Territory', 201],
+            'New South Wales' => ['New South Wales', 201],
+            'Northern Territory' => ['Northern Territory', 201],
+            'Queensland' => ['Queensland', 201],
+            'South Australia' => ['South Australia', 201],
+            'Tasmania' => ['Tasmania', 201],
+            'Victoria' => ['Victoria', 201],
+            'Western Australia' => ['Western Australia', 201],
+            'Outside Australia' => ['Outside Australia', 201],
+            'Invalid' => ['Invalid', 422],
+            'Null' => [null, 201],
+        ];
+    }
 }
