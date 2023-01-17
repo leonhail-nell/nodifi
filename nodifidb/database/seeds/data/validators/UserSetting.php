@@ -287,4 +287,42 @@ return [
         ],
 
     ],
+    [
+        'id' => '24',
+        'resource' => $resource,
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '42-20', // can_select_integrations
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'integer',
+        ],
+
+    ],
+    [
+        'id' => '25',
+        'resource' => $resource,
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '42-20', // can_select_integrations
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'in:1,0',
+        ],
+
+    ],
+    [
+        'id' => '26',
+        'resource' => $resource,
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '42-20', // can_select_integrations
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'nullable',
+        ],
+    ],
 ];
