@@ -282,4 +282,30 @@ abstract class SalesforcePush
             ], 'Push');
         }
     }
+
+    public function createFileNoteToSalesforce($sfLeadId, $fileNoteBody)
+    {
+        $fileNoteData = [
+                'Lead__c' => $sfLeadId,
+                'Body__c' => "$fileNoteBody",
+                'IsPublic__c' => true,
+                'PathNotes__c' => true,
+            ];
+
+        $sf_file_note_id = $this->salesforce->insertSalesforceObj('File_Note__c', $fileNoteData, $this->application);
+
+        if (! blank($sf_file_note_id)) {
+            $this->assisterSub->fresh();
+            $this->assisterSub->update([
+                'external_data' => [
+                    'sf-file-note' => $sf_file_note_id,
+                ],
+            ]);
+
+            Log::info('Created File Note in Salesforce. ', [
+                'application_id' => $this->application->id,
+                'sf_file_note_id' => $sf_file_note_id,
+            ]);
+        }
+    }
 }

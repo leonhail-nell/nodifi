@@ -50,11 +50,29 @@ class LeadCompleted extends SalesforcePush implements ShouldQueue
             ];
 
             $leadDataJSON = json_decode($leadDataJSON, true);
+            $metaData = json_decode($this->application->meta_data, true);
+            $form = data_get($metaData, 'source.form');
 
             $leadSalesforce = $this->salesforce->fetchLead($leadDataJSON);
 
             if (blank($leadSalesforce)) {
-                $this->createLeadToSalesforce($leadDataJSON, $leadData, $this->application);
+                $sfLeadId = $this->createLeadToSalesforce($leadDataJSON, $leadData, $this->application);
+
+                if (! blank($sfLeadId) && $form == Form::agilityReferral()->value) {
+                    $fileNoteBody = [
+                        'Your Name' => data_get($metaData, 'form-data.your-name'),
+                        'Your Email' => data_get($metaData, 'form-data.your-email'),
+                        'Your Number' => data_get($metaData, 'form-data.your-number'),
+                        'Aggregator' => data_get($metaData, 'form-data.aggregator'),
+                     ];
+                    array_walk($fileNoteBody, function (&$value, $key) {
+                        $value = "{$key}: {$value}";
+                    });
+
+                    $fileNoteBody = implode('<br />', $fileNoteBody);
+                    $this->createFileNoteToSalesforce($sfLeadId, $fileNoteBody);
+                }
+
                 $this->createFrontendSubmission();
             } else {
                 data_set($leadData, 'Id', $leadSalesforce);
