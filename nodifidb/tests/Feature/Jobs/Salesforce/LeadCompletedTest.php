@@ -78,14 +78,24 @@ class LeadCompletedTest extends TenantedTestCase
         $this->assertEquals(1, $application->eventlogs()->where('event_id', EventModel::where('name', 'leads.created')->value('id'))->count());
         $this->assertEquals(1, $application->assisterSubmissions()->active()->count());
 
-        tap($application->assisterSubmissions()->active()->first(), function (AssisterSubmission $assisterSubmission) {
+        tap($application->assisterSubmissions()->active()->first(), function (AssisterSubmission $assisterSubmission) use ($formType){
             $this->assertSame('fake-sf-Lead-id', $assisterSubmission->external_reference);
 
-            $this->assertEqualsCanonicalizing([
-                'sf-lead' => 'fake-sf-Lead-id',
-                'sf-application-number' => 'fake-enquiry-number',
-                'sf-frontend-submission' => 'fake-sf-Frontend_Submission__c-id',
-            ], $assisterSubmission->external_data);
+            if ($formType == 'Agility Referral') {
+                $this->assertEqualsCanonicalizing([
+                    'sf-lead' => 'fake-sf-Lead-id',
+                    'sf-file-note' => 'fake-sf-File_Note__c-id',
+                    'sf-application-number' => 'fake-enquiry-number',
+                    'sf-frontend-submission' => 'fake-sf-Frontend_Submission__c-id',
+                ], $assisterSubmission->external_data);
+            } else {
+                $this->assertEqualsCanonicalizing([
+                    'sf-lead' => 'fake-sf-Lead-id',
+                    'sf-application-number' => 'fake-enquiry-number',
+                    'sf-frontend-submission' => 'fake-sf-Frontend_Submission__c-id',
+                ], $assisterSubmission->external_data);
+                $this->assertArrayNotHasKey('sf-file-note', $assisterSubmission->external_data);
+            }
         });
 
         tap($application->fresh(), function (Application $application) {
@@ -99,6 +109,7 @@ class LeadCompletedTest extends TenantedTestCase
     {
         yield 'Start Quote' => ['Start Quote'];
         yield 'Tick N Flick' => ['Tick n Flick'];
+        yield 'Agility Referral' => ['Agility Referral'];
     }
 
     /**
