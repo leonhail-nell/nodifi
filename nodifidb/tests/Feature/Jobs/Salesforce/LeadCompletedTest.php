@@ -81,21 +81,18 @@ class LeadCompletedTest extends TenantedTestCase
         tap($application->assisterSubmissions()->active()->first(), function (AssisterSubmission $assisterSubmission) use ($formType) {
             $this->assertSame('fake-sf-Lead-id', $assisterSubmission->external_reference);
 
-            if ($formType == 'Agility Referral') {
-                $this->assertEqualsCanonicalizing([
-                    'sf-lead' => 'fake-sf-Lead-id',
-                    'sf-file-note' => 'fake-sf-File_Note__c-id',
-                    'sf-application-number' => 'fake-enquiry-number',
-                    'sf-frontend-submission' => 'fake-sf-Frontend_Submission__c-id',
-                ], $assisterSubmission->external_data);
-            } else {
-                $this->assertEqualsCanonicalizing([
-                    'sf-lead' => 'fake-sf-Lead-id',
-                    'sf-application-number' => 'fake-enquiry-number',
-                    'sf-frontend-submission' => 'fake-sf-Frontend_Submission__c-id',
-                ], $assisterSubmission->external_data);
-                $this->assertArrayNotHasKey('sf-file-note', $assisterSubmission->external_data);
+            $external_data = [
+                'sf-lead' => 'fake-sf-Lead-id',
+                'sf-file-note' => 'fake-sf-File_Note__c-id',
+                'sf-application-number' => 'fake-enquiry-number',
+                'sf-frontend-submission' => 'fake-sf-Frontend_Submission__c-id',
+            ];
+
+            if ($formType != Form::agilityReferral()->value) {
+                unset($external_data['sf-file-note']);
             }
+
+            $this->assertEqualsCanonicalizing($external_data, $assisterSubmission->external_data);
         });
 
         tap($application->fresh(), function (Application $application) {
