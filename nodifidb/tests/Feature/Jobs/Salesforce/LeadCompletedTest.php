@@ -78,7 +78,7 @@ class LeadCompletedTest extends TenantedTestCase
         $this->assertEquals(1, $application->eventlogs()->where('event_id', EventModel::where('name', 'leads.created')->value('id'))->count());
         $this->assertEquals(1, $application->assisterSubmissions()->active()->count());
 
-        tap($application->assisterSubmissions()->active()->first(), function (AssisterSubmission $assisterSubmission) use ($formType){
+        tap($application->assisterSubmissions()->active()->first(), function (AssisterSubmission $assisterSubmission) use ($formType) {
             $this->assertSame('fake-sf-Lead-id', $assisterSubmission->external_reference);
 
             if ($formType == 'Agility Referral') {
