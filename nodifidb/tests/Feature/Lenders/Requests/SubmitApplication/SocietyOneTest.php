@@ -102,4 +102,19 @@ class SocietyOneTest extends TenantedTestCase
 
         $this->assertMatchesSnapshot($request->defaultData());
     }
+
+    /** @test */
+    public function it_builds_request_from_application_personal_no_previous_address()
+    {
+        $application = Application::firstWhere('guid', SubmittableApplicationsTestSeeder::APPLICATION_UNSECURED_SOCIETY_ONE);
+
+        $application
+            ->getPrimaryPerson()
+            ->occupancies()
+            ->where('occupancy_situation', '<>', 'Current')
+            ->delete();
+
+        $this->applicationRequestFromApplication($application);
+        $this->applicationQuoteRequestFromApplication($application);
+    }
 }
