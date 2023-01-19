@@ -57,19 +57,7 @@ class LeadCompleted extends SalesforcePush implements ShouldQueue
                 $sfLeadId = $this->createLeadToSalesforce($leadDataJSON, $leadData, $this->application);
 
                 if ($this->lead->form(Form::agilityReferral())->exists()) {
-                    $metaData = json_decode($this->application->meta_data, true);
-                    $fileNoteBody = [
-                        'Your Name' => data_get($metaData, 'form-data.your-name'),
-                        'Your Email' => data_get($metaData, 'form-data.your-email'),
-                        'Your Number' => data_get($metaData, 'form-data.your-number'),
-                        'Aggregator' => data_get($metaData, 'form-data.aggregator'),
-                     ];
-                    array_walk($fileNoteBody, function (&$value, $key) {
-                        $value = "{$key}: {$value}";
-                    });
-
-                    $fileNoteBody = implode('<br />', $fileNoteBody);
-                    $this->createFileNoteToSalesforce($sfLeadId, $fileNoteBody);
+                    $this->createFileNote($sfLeadId, $this->getAgilityReferralFilenoteBody());
                 }
 
                 $this->createFrontendSubmission();
@@ -163,5 +151,21 @@ class LeadCompleted extends SalesforcePush implements ShouldQueue
     private function getLeadSource($lead)
     {
         return in_array($lead, [Form::priceMyCar()->value, Form::leadify()->value, Form::carBuyers()->value]) ? $lead : null;
+    }
+
+    private function getAgilityReferralFilenoteBody()
+    {
+        $metaData = json_decode($this->application->meta_data, true);
+        $fileNoteBody = [
+            'Your Name' => data_get($metaData, 'form-data.your-name'),
+            'Your Email' => data_get($metaData, 'form-data.your-email'),
+            'Your Number' => data_get($metaData, 'form-data.your-number'),
+            'Aggregator' => data_get($metaData, 'form-data.aggregator'),
+         ];
+        array_walk($fileNoteBody, function (&$value, $key) {
+            $value = "{$key}: {$value}";
+        });
+
+        return implode('<br />', $fileNoteBody);
     }
 }

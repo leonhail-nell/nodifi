@@ -283,7 +283,7 @@ abstract class SalesforcePush
         }
     }
 
-    public function createFileNoteToSalesforce($sfLeadId, $fileNoteBody)
+    public function createFileNote($sfLeadId, $fileNoteBody)
     {
         $fileNoteData = [
                 'Lead__c' => $sfLeadId,
