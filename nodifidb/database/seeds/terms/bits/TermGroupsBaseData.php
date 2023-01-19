@@ -118,6 +118,7 @@ class TermGroupsBaseData
                 'wisr-identity-check-001',
                 'wisr-legal-authority-001',
                 'wisr-access-seeker-001',
+                'wisr-acknowledge-wisr-criteria-001',
             ],
         ],
     ];

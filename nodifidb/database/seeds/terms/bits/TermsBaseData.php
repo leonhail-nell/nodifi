@@ -193,37 +193,42 @@ class TermsBaseData
          [
             'slug' => 'wisr-meets-eligibility-001',
             'description' => '',
-            'content' => 'wisr/wisr-meets-eligibility-001.jsonc',
+            'content' => 'wisr/wisr-meets-eligibility-002.jsonc',
         ],
         [
             'slug' => 'wisr-privacy-consent-001',
             'description' => '',
-            'content' => 'wisr/wisr-privacy-consent-001.jsonc',
+            'content' => 'wisr/wisr-privacy-consent-002.jsonc',
         ],
         [
             'slug' => 'wisr-access-seeker-001',
             'description' => '',
-            'content' => 'wisr/wisr-access-seeker-001.jsonc',
+            'content' => 'wisr/wisr-access-seeker-002.jsonc',
         ],
         [
             'slug' => 'wisr-legal-authority-001',
             'description' => '',
-            'content' => 'wisr/wisr-legal-authority-001.jsonc',
+            'content' => 'wisr/wisr-legal-authority-002.jsonc',
         ],
         [
             'slug' => 'wisr-identity-check-001',
             'description' => '',
-            'content' => 'wisr/wisr-identity-check-001.jsonc',
+            'content' => 'wisr/wisr-identity-check-002.jsonc',
         ],
         [
             'slug' => 'wisr-electronic-communication-001',
             'description' => '',
-            'content' => 'wisr/wisr-electronic-communication-001.jsonc',
+            'content' => 'wisr/wisr-electronic-communication-002.jsonc',
         ],
         [
             'slug' => 'wisr-hard-credit-enquiry-001',
             'description' => '',
-            'content' => 'wisr/wisr-hard-credit-enquiry-001.jsonc',
+            'content' => 'wisr/wisr-hard-credit-enquiry-002.jsonc',
+        ],
+        [
+            'slug' => 'wisr-acknowledge-wisr-criteria-001',
+            'description' => '',
+            'content' => 'wisr/wisr-acknowledge-wisr-criteria-001.jsonc',
         ],
     ];
 
