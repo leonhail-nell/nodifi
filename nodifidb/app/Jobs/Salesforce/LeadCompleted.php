@@ -153,7 +153,7 @@ class LeadCompleted extends SalesforcePush implements ShouldQueue
         return in_array($lead, [Form::priceMyCar()->value, Form::leadify()->value, Form::carBuyers()->value]) ? $lead : null;
     }
 
-    private function getFilenoteBodyInMetaData()
+    public function getFilenoteBodyInMetaData()
     {
         $body = null;
 

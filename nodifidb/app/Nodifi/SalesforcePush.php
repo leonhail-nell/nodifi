@@ -285,6 +285,10 @@ abstract class SalesforcePush
 
     public function createFileNote($sfLeadId, $fileNoteBody)
     {
+        if (blank($fileNoteBody)) {
+            return;
+        }
+
         $sf_file_note_id = $this->salesforce->insertSalesforceObj('File_Note__c', [
             'Lead__c' => $sfLeadId,
             'Body__c' => "$fileNoteBody",
@@ -293,7 +297,7 @@ abstract class SalesforcePush
         ], $this->application);
 
         if (! blank($sf_file_note_id)) {
-            $this->assisterSub->fresh()->update([
+            $this->assisterSub->refresh()->update([
                 'external_data' => [
                     'sf-file-note' => $sf_file_note_id,
                 ],
