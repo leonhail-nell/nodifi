@@ -297,11 +297,17 @@ abstract class SalesforcePush
         ], $this->application);
 
         if (! blank($sf_file_note_id)) {
-            $this->assisterSub->refresh()->update([
-                'external_data' => [
-                    'sf-file-note' => $sf_file_note_id,
-                ],
-            ]);
+            $externalData = ['external_data' => [
+                'sf-file-note' => $sf_file_note_id,
+            ]];
+
+            if (App::runningUnitTests()) {
+                $externalData['external_data']['filenote'] = $fileNoteBody;
+            }
+
+            $this->assisterSub->refresh()->update(
+                $externalData
+            );
 
             Log::info('Created File Note in Salesforce. ', [
                 'application_id' => $this->application->id,

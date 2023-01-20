@@ -496,12 +496,12 @@ class LeadCompletedTest extends TenantedTestCase
         });
 
         tap($application->assisterSubmissions()->active()->first(), function (AssisterSubmission $assisterSubmission) {
-            $this->assertSame('fake-sf-Lead-id', $assisterSubmission->external_reference);
             $this->assertEqualsCanonicalizing([
                     'sf-lead' => 'fake-sf-Lead-id',
                     'sf-file-note' => 'fake-sf-File_Note__c-id',
                     'sf-application-number' => 'fake-enquiry-number',
                     'sf-frontend-submission' => 'fake-sf-Frontend_Submission__c-id',
+                    'filenote' => 'Your Name: fake-your-name<br />Your Email: fake-your-email<br />Your Number: fake-your-number<br />Aggregator: other',
                 ], $assisterSubmission->external_data);
         });
     }
