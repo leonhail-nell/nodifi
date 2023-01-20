@@ -654,7 +654,6 @@ return [
         'Dealercell',
         'Car Buyers',
         'Leadify',
-        'Agility Referral',
     ],
     'loan_products' => [
         'Consumer Asset',
