@@ -90,7 +90,6 @@ class SalesforceEventSubscriber implements ShouldQueue
         case 'Price My Car':
         case 'Leadify':
         case 'Start Quote':
-        case 'Agility Referral':
         case 'Car Buyers':
             LeadCompleted::dispatch($event);
             break;
