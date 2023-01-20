@@ -56,8 +56,8 @@ class LeadCompleted extends SalesforcePush implements ShouldQueue
             if (blank($leadSalesforce)) {
                 $sfLeadId = $this->createLeadToSalesforce($leadDataJSON, $leadData, $this->application);
 
-                if ($this->lead->form(Form::agilityReferral())->exists()) {
-                    $this->createFileNote($sfLeadId, $this->getAgilityReferralFilenoteBody());
+                if ($this->isLeadOnly()) {
+                    $this->createFileNote($sfLeadId, $this->getFilenoteBodyInMetaData());
                 }
 
                 $this->createFrontendSubmission();
@@ -67,7 +67,7 @@ class LeadCompleted extends SalesforcePush implements ShouldQueue
                 $this->updateLeadToSalesforce($leadDataJSON, $leadData, $this->application);
             }
 
-            if ($this->lead->form(Form::tickNFlick())->exists()) {
+            if ($this->lead->form->isTickNFlick() && ! $this->isLeadOnly()) {
                 App::make(LeadExpandService::class, [
                     'data' => $this->application,
                     'isQueryService' => false,
@@ -153,19 +153,28 @@ class LeadCompleted extends SalesforcePush implements ShouldQueue
         return in_array($lead, [Form::priceMyCar()->value, Form::leadify()->value, Form::carBuyers()->value]) ? $lead : null;
     }
 
-    private function getAgilityReferralFilenoteBody()
+    private function getFilenoteBodyInMetaData()
     {
-        $metaData = json_decode($this->application->meta_data, true);
-        $fileNoteBody = [
-            'Your Name' => data_get($metaData, 'form-data.your-name'),
-            'Your Email' => data_get($metaData, 'form-data.your-email'),
-            'Your Number' => data_get($metaData, 'form-data.your-number'),
-            'Aggregator' => data_get($metaData, 'form-data.aggregator'),
-         ];
-        array_walk($fileNoteBody, function (&$value, $key) {
-            $value = "{$key}: {$value}";
-        });
+        $body = null;
 
-        return implode('<br />', $fileNoteBody);
+        $metaData = json_decode($this->application->meta_data, true);
+
+        if (data_get(json_decode($metaData, true), 'filenote-body.agility-referral')) {
+            $body = implode('<br />', [
+                'Your Name: '.data_get(json_decode($metaData, true), 'filenote-body.agility-referral.your-name'),
+                'Your Email: '.data_get(json_decode($metaData, true), 'filenote-body.agility-referral.your-email'),
+                'Your Number: '.data_get(json_decode($metaData, true), 'filenote-body.agility-referral.your-number'),
+                'Aggregator: '.data_get(json_decode($metaData, true), 'filenote-body.agility-referral.aggregator'),
+             ]);
+        }
+
+        return $body;
+    }
+
+    private function isLeadOnly()
+    {
+        $meta_data = json_decode($this->application->meta_data, true);
+
+        return data_get(json_decode($meta_data, true), 'form-data.leadonly') == 'Yes';
     }
 }
