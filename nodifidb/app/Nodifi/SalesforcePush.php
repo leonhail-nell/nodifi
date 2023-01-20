@@ -285,10 +285,6 @@ abstract class SalesforcePush
 
     public function createFileNote($sfLeadId, $fileNoteBody)
     {
-        if (blank($fileNoteBody)) {
-            return;
-        }
-
         $fileNoteData = [
                 'Lead__c' => $sfLeadId,
                 'Body__c' => "$fileNoteBody",

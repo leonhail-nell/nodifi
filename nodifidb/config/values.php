@@ -653,7 +653,8 @@ return [
         'Price My Car',
         'Dealercell',
         'Car Buyers',
-        'Leadify'
+        'Leadify',
+        'Agility Referral',
     ],
     'loan_products' => [
         'Consumer Asset',
@@ -921,7 +922,7 @@ return [
                 'PR',
                 'Other',
             ],
-            'response' => [krisam
+            'response' => [
                 'Pension',
                 'Superannuation',
                 'Income from other investments',
