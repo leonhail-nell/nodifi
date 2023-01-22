@@ -157,14 +157,12 @@ class LeadCompleted extends SalesforcePush implements ShouldQueue
     {
         $body = null;
 
-        $metaData = json_decode($this->application->meta_data, true);
-
-        if (data_get(json_decode($metaData, true), 'filenote-body.agility-referral')) {
+        if (data_get(json_decode(json_decode($this->application->meta_data, true), true), 'filenote-body.agility-referral')) {
             $body = implode('<br />', [
-                'Your Name: '.data_get(json_decode($metaData, true), 'filenote-body.agility-referral.your-name'),
-                'Your Email: '.data_get(json_decode($metaData, true), 'filenote-body.agility-referral.your-email'),
-                'Your Number: '.data_get(json_decode($metaData, true), 'filenote-body.agility-referral.your-number'),
-                'Aggregator: '.data_get(json_decode($metaData, true), 'filenote-body.agility-referral.aggregator'),
+                'Your Name: '.data_get(json_decode(json_decode($this->application->meta_data, true), true), 'filenote-body.agility-referral.your-name'),
+                'Your Email: '.data_get(json_decode(json_decode($this->application->meta_data, true), true), 'filenote-body.agility-referral.your-email'),
+                'Your Number: '.data_get(json_decode(json_decode($this->application->meta_data, true), true), 'filenote-body.agility-referral.your-number'),
+                'Aggregator: '.data_get(json_decode(json_decode($this->application->meta_data, true), true), 'filenote-body.agility-referral.aggregator'),
              ]);
         }
 

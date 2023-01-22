@@ -21,6 +21,10 @@ class FakeSalesforceController extends SalesforcePush
             return ['error' => "Failed to submit the {$sf_object} application."];
         }
 
+        if ($sf_object == 'File_Note__c' && ! blank(data_get(json_decode(json_decode($application->meta_data, true), true), 'filenote-body'))) {
+            return $lead_data['Body__c'];
+        }
+
         return "fake-sf-{$sf_object}-id";
     }
 

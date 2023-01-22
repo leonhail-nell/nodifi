@@ -491,6 +491,8 @@ class LeadCompletedTest extends TenantedTestCase
             ])
             ->assertStatus(Response::HTTP_CREATED);
 
+        // $spy->shouldHaveBeenCalled('__construct')->once();
+
         tap($application->leads()->first(), function (Lead $lead) {
             $this->assertNull($lead->expanded);
         });
@@ -498,7 +500,7 @@ class LeadCompletedTest extends TenantedTestCase
         tap($application->assisterSubmissions()->active()->first(), function (AssisterSubmission $assisterSubmission) {
             $this->assertEqualsCanonicalizing([
                     'sf-lead' => 'fake-sf-Lead-id',
-                    'sf-file-note' => 'fake-sf-File_Note__c-id',
+                    'sf-file-note' => 'Your Name: fake-your-name<br />Your Email: fake-your-email<br />Your Number: fake-your-number<br />Aggregator: other',
                     'sf-application-number' => 'fake-enquiry-number',
                     'sf-frontend-submission' => 'fake-sf-Frontend_Submission__c-id',
                 ], $assisterSubmission->external_data);
