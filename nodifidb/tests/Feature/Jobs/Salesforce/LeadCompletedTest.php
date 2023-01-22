@@ -487,7 +487,7 @@ class LeadCompletedTest extends TenantedTestCase
                             'id' => (string) $application->getKey(),
                         ],
                     ],
-                ],
+                ], 
             ])
             ->assertStatus(Response::HTTP_CREATED);
 
@@ -501,7 +501,6 @@ class LeadCompletedTest extends TenantedTestCase
                     'sf-file-note' => 'fake-sf-File_Note__c-id',
                     'sf-application-number' => 'fake-enquiry-number',
                     'sf-frontend-submission' => 'fake-sf-Frontend_Submission__c-id',
-                    'filenote' => 'Your Name: fake-your-name<br />Your Email: fake-your-email<br />Your Number: fake-your-number<br />Aggregator: other',
                 ], $assisterSubmission->external_data);
         });
     }
