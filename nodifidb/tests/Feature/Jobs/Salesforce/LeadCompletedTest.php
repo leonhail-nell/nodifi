@@ -455,9 +455,9 @@ class LeadCompletedTest extends TenantedTestCase
             ],
             'filenote-body' => [
                 'agility-referral' => [
-                'your-name' => 'fake-your-name',
-                'your-email' => 'fake-your-email',
-                'your-number' => 'fake-your-number',
+                'your-name' => 'John Doe',
+                'your-email' => 'johndoe@test.com.au',
+                'your-number' => '0484371494',
                 'aggregator' => 'other',
                 'state' => 'VIC',
                 ],
@@ -500,7 +500,7 @@ class LeadCompletedTest extends TenantedTestCase
         tap($application->assisterSubmissions()->active()->first(), function (AssisterSubmission $assisterSubmission) {
             $this->assertEqualsCanonicalizing([
                     'sf-lead' => 'fake-sf-Lead-id',
-                    'sf-file-note' => 'Your Name: fake-your-name<br />Your Email: fake-your-email<br />Your Number: fake-your-number<br />Aggregator: other',
+                    'sf-file-note' => 'Your Name: John Doe<br />Your Email: johndoe@test.com.au<br />Your Number: 0484371494<br />Aggregator: other',
                     'sf-application-number' => 'fake-enquiry-number',
                     'sf-frontend-submission' => 'fake-sf-Frontend_Submission__c-id',
                 ], $assisterSubmission->external_data);
