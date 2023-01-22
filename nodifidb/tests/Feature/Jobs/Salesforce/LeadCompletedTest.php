@@ -487,7 +487,7 @@ class LeadCompletedTest extends TenantedTestCase
                             'id' => (string) $application->getKey(),
                         ],
                     ],
-                ], 
+                ],
             ])
             ->assertStatus(Response::HTTP_CREATED);
 
