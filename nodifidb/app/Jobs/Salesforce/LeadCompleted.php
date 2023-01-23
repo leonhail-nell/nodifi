@@ -67,7 +67,9 @@ class LeadCompleted extends SalesforcePush implements ShouldQueue
                 $this->updateLeadToSalesforce($leadDataJSON, $leadData, $this->application);
             }
 
-            if (optional(Form::tryFrom($this->lead->form))->isTickNFlick() && ! $this->isLeadOnly()) {
+            $form = Form::tryFrom($this->lead->form);
+
+            if ($form && $form::isTickNFlick() && ! $this->isLeadOnly()) {
                 App::make(LeadExpandService::class, [
                     'data' => $this->application,
                     'isQueryService' => false,
