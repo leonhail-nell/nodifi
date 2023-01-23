@@ -1010,7 +1010,7 @@ class Application extends Model
 
     public function getSalesforceReferralTypeAttribute(): string
     {
-        if ($this->leads()->form(Form::tickNFlick())->exists()) {
+        if ($this->leads()->whereIn('form', [Form::agilityReferral()->value, Form::tickNFlick()->value])->exists()) {
             return 'Tick n Flick';
         }
 
