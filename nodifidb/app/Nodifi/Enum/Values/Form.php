@@ -2,7 +2,7 @@
 
 namespace App\Nodifi\Enum\Values;
 
-/**
+/*
  * @method static self tickNFlick()
  * @method static self scenario()
  * @method static self priceMyCar()
