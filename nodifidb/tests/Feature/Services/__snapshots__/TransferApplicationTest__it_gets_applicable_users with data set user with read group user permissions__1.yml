@@ -1,0 +1,5 @@
+- testing.transfer.registered
+- testing.transfer_and_testing.registered
+- testing.transfer.group_app_manager
+- testing.transfer_and_testing.group_app_manager
+- testing.transfer.admin
