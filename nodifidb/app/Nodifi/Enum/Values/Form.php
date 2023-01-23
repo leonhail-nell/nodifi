@@ -9,6 +9,7 @@ namespace App\Nodifi\Enum\Values;
  * @method static self dealercell()
  * @method static self carBuyers()
  * @method static self leadify()
+ * @method static self agilityReferral()
  *
  *
  * @method static bool isTickNFlick(int|string $value = null)
@@ -17,6 +18,7 @@ namespace App\Nodifi\Enum\Values;
  * @method static bool isDealercell(int|string $value = null)
  * @method static bool isCarBuyers(int|string $value = null)
  * @method static bool isLeadify(int|string $value = null)
+ * @method static bool isAgilityReferral(int|string $value = null)
  */
 class Form extends Value
 {

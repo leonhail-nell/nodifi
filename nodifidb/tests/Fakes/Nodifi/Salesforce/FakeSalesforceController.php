@@ -5,6 +5,7 @@ namespace Tests\Fakes\Nodifi\Salesforce;
 use App\Http\Controllers\EmailController;
 use App\Models\Application\Application;
 use App\Nodifi\SalesforcePush;
+use Illuminate\Support\Str;
 
 class FakeSalesforceController extends SalesforcePush
 {
@@ -21,7 +22,7 @@ class FakeSalesforceController extends SalesforcePush
             return ['error' => "Failed to submit the {$sf_object} application."];
         }
 
-        if ($sf_object == 'File_Note__c' && ! blank(data_get(json_decode(json_decode($application->meta_data, true), true), 'filenote-body'))) {
+        if ($sf_object == 'File_Note__c' && Str::contains($lead_data['Body__c'], ['Your Name:'])) {
             return $lead_data['Body__c'];
         }
 

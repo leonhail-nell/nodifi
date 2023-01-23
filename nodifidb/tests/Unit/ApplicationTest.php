@@ -375,6 +375,7 @@ class ApplicationTest extends TenantedTestCase
             'Empty state' => [null, null, 'Co-Pilot'],
             'Empty hybrid' => [null, 1, 'Hybrid'],
             'Empty Co-Pilot' => [null, 0, 'Co-Pilot'],
+            'Agility Referral' => ['Agility Referral', null, 'Tick n Flick'],
         ];
     }
 

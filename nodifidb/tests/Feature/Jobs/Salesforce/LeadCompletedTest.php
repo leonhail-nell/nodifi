@@ -452,16 +452,12 @@ class LeadCompletedTest extends TenantedTestCase
         $agilityForm = [
             'form-data' => [
                 'leadonly' => 'Yes',
-            ],
-            'filenote-body' => [
-                'agility-referral' => [
                 'your-name' => 'John Doe',
                 'your-email' => 'johndoe@test.com.au',
                 'your-number' => '0484371494',
                 'aggregator' => 'other',
                 'state' => 'VIC',
-                ],
-                ],
+            ],
             ];
 
         $application = FactoryHelpers::factory('applications')->create(['meta_data' => $agilityForm]);
@@ -472,7 +468,7 @@ class LeadCompletedTest extends TenantedTestCase
                 'type' => 'leads',
                 'attributes' => [
                     'application-type' => 'Consumer - Individual',
-                    'form' => Form::tickNFlick()->value,
+                    'form' => Form::agilityReferral()->value,
                     'loan-type' => 'Asset Finance',
                     'finance-for-business-purposes' => 'No',
                     'person-1-first-name' => 'Joy Test',
@@ -491,8 +487,6 @@ class LeadCompletedTest extends TenantedTestCase
             ])
             ->assertStatus(Response::HTTP_CREATED);
 
-        // $spy->shouldHaveBeenCalled('__construct')->once();
-
         tap($application->leads()->first(), function (Lead $lead) {
             $this->assertNull($lead->expanded);
         });
@@ -500,7 +494,7 @@ class LeadCompletedTest extends TenantedTestCase
         tap($application->assisterSubmissions()->active()->first(), function (AssisterSubmission $assisterSubmission) {
             $this->assertEqualsCanonicalizing([
                     'sf-lead' => 'fake-sf-Lead-id',
-                    'sf-file-note' => 'Your Name: John Doe<br />Your Email: johndoe@test.com.au<br />Your Number: 0484371494<br />Aggregator: other',
+                    'sf-file-note' => 'Your Name: John Doe<br />Your Email: johndoe@test.com.au<br />Your Number: 0484371494<br />State: VIC<br />Aggregator: other',
                     'sf-application-number' => 'fake-enquiry-number',
                     'sf-frontend-submission' => 'fake-sf-Frontend_Submission__c-id',
                 ], $assisterSubmission->external_data);
