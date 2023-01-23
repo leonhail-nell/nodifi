@@ -501,6 +501,36 @@ class LeadCompletedTest extends TenantedTestCase
         });
     }
 
+    /** @test */
+    public function it_should_not_expand_non_tick_n_flick_lead()
+    {
+        $this->app->bind(SalesforceDataController::class, fn () => new FakeSalesforceController(true));
+
+        $application = FactoryHelpers::factory('applications')->create();
+
+        $this
+            ->withResourceType('leads')
+            ->doCreate([
+                'type' => 'leads',
+                'attributes' => [
+                    'form' => Form::scenario(),
+                ],
+                'relationships' => [
+                    'application' => [
+                        'data' => [
+                            'type' => 'applications',
+                            'id' => (string) $application->getKey(),
+                        ],
+                    ],
+                ],
+            ])
+            ->assertStatus(Response::HTTP_CREATED);
+
+        tap($application->leads()->first(), function (Lead $lead) {
+            $this->assertNull($lead->expanded);
+        });
+    }
+
     public function leadTypeAndExpandedValueProvider(): iterable
     {
         yield 'Start Quote' => ['Start Quote', 0];
