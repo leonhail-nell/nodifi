@@ -40,6 +40,12 @@ $factory
     });
 
 $factory
+    ->state(User::class, 'group-app-manager', [])
+    ->afterCreatingState(User::class, 'group-app-manager', function (User $user) {
+        $user->roles()->attach(['4-1', '5-1']);
+    });
+
+$factory
     ->state(User::class, 'admin', [])
     ->afterCreatingState(User::class, 'admin', function (User $user) {
         $user->roles()->attach(['1-1', '5-1']);

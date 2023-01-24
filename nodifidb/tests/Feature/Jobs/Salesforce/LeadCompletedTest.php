@@ -11,6 +11,7 @@ use App\Mail\SendMail;
 use App\Models\Application\Application;
 use App\Models\Application\AssisterSubmission;
 use App\Models\Application\Event as EventModel;
+use App\Models\Application\Lead;
 use App\Nodifi\Enum\Values\ApplicationStage;
 use App\Nodifi\Enum\Values\ApplicationStatus;
 use App\Nodifi\Enum\Values\ApplicationTarget;
@@ -82,10 +83,10 @@ class LeadCompletedTest extends TenantedTestCase
             $this->assertSame('fake-sf-Lead-id', $assisterSubmission->external_reference);
 
             $this->assertEqualsCanonicalizing([
-                'sf-lead' => 'fake-sf-Lead-id',
-                'sf-application-number' => 'fake-enquiry-number',
-                'sf-frontend-submission' => 'fake-sf-Frontend_Submission__c-id',
-            ], $assisterSubmission->external_data);
+                    'sf-lead' => 'fake-sf-Lead-id',
+                    'sf-application-number' => 'fake-enquiry-number',
+                    'sf-frontend-submission' => 'fake-sf-Frontend_Submission__c-id',
+                ], $assisterSubmission->external_data);
         });
 
         tap($application->fresh(), function (Application $application) {
@@ -439,6 +440,95 @@ class LeadCompletedTest extends TenantedTestCase
             ])->assertStatus(201);
 
         $this->assertEquals($expandedValue, $application->leads()->first()->expanded);
+    }
+
+    /**
+     * @test
+     */
+    public function it_will_push_to_salesforce_if_lead_only()
+    {
+        $this->app->bind(SalesforceDataController::class, fn () => new FakeSalesforceController(true));
+
+        $agilityForm = [
+            'form-data' => [
+                'leadonly' => 'Yes',
+                'your-name' => 'John Doe',
+                'your-email' => 'johndoe@test.com.au',
+                'your-number' => '0484371494',
+                'aggregator' => 'other',
+                'state' => 'VIC',
+            ],
+            ];
+
+        $application = FactoryHelpers::factory('applications')->create(['meta_data' => $agilityForm]);
+
+        $this
+            ->withResourceType('leads')
+            ->doCreate([
+                'type' => 'leads',
+                'attributes' => [
+                    'application-type' => 'Consumer - Individual',
+                    'form' => Form::agilityReferral()->value,
+                    'loan-type' => 'Asset Finance',
+                    'finance-for-business-purposes' => 'No',
+                    'person-1-first-name' => 'Joy Test',
+                    'person-1-last-name' => 'PGATEST',
+                    'person-1-email' => 'joytapar@test.com.au',
+                    'person-1-mobile' => '0484371494',
+                ],
+                'relationships' => [
+                    'application' => [
+                        'data' => [
+                            'type' => 'applications',
+                            'id' => (string) $application->getKey(),
+                        ],
+                    ],
+                ],
+            ])
+            ->assertStatus(Response::HTTP_CREATED);
+
+        tap($application->leads()->first(), function (Lead $lead) {
+            $this->assertNull($lead->expanded);
+        });
+
+        tap($application->assisterSubmissions()->active()->first(), function (AssisterSubmission $assisterSubmission) {
+            $this->assertEqualsCanonicalizing([
+                    'sf-lead' => 'fake-sf-Lead-id',
+                    'sf-file-note' => 'Your Name: John Doe<br />Your Email: johndoe@test.com.au<br />Your Number: 0484371494<br />State: VIC<br />Aggregator: other',
+                    'sf-application-number' => 'fake-enquiry-number',
+                    'sf-frontend-submission' => 'fake-sf-Frontend_Submission__c-id',
+                ], $assisterSubmission->external_data);
+        });
+    }
+
+    /** @test */
+    public function it_should_not_expand_non_tick_n_flick_lead()
+    {
+        $this->app->bind(SalesforceDataController::class, fn () => new FakeSalesforceController(true));
+
+        $application = FactoryHelpers::factory('applications')->create();
+
+        $this
+            ->withResourceType('leads')
+            ->doCreate([
+                'type' => 'leads',
+                'attributes' => [
+                    'form' => Form::scenario(),
+                ],
+                'relationships' => [
+                    'application' => [
+                        'data' => [
+                            'type' => 'applications',
+                            'id' => (string) $application->getKey(),
+                        ],
+                    ],
+                ],
+            ])
+            ->assertStatus(Response::HTTP_CREATED);
+
+        tap($application->leads()->first(), function (Lead $lead) {
+            $this->assertNull($lead->expanded);
+        });
     }
 
     public function leadTypeAndExpandedValueProvider(): iterable

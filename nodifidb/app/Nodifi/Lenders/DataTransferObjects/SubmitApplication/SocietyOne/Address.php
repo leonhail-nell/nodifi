@@ -42,7 +42,7 @@ class Address extends SocietyOneSubmitApplicationRequest
 
     public static function fromModel(Occupancy $occupancy): ?self
     {
-        if (! $occupancy->address) {
+        if (! $occupancy->exists || ! $occupancy->address) {
             return null;
         }
 

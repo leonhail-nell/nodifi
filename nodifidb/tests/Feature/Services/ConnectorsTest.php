@@ -172,10 +172,15 @@ class ConnectorsTest extends TenantedTestCase
                 ],
                 'users' => [static::ACTOR_ID],
             ], $this->authenticateAsActor())
-            ->assertStatus(Response::HTTP_BAD_REQUEST)
-            ->assertJsonPath('fields', [
-                'merchant',
-            ]);
+            ->assertCreated()
+            ->assertJsonStructure([
+                'data' => [
+                    'id',
+                    'type',
+                    'owner-user-id',
+                ],
+            ])
+            ->assertJsonPath('data.type', 'connector-submission-asset-pepper');
     }
 
     /**

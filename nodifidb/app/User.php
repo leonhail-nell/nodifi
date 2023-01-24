@@ -212,7 +212,7 @@ class User extends Authenticatable
                          implode('.', is_array($resources) ? $resources : [$resources]).'-'.
                          implode('.', is_array($levels) ? $levels : [$levels]);
 
-        $hasPermission = cache()->store('array')->remember("auth-permissions-$permissionKey", 60 * 60 * 24, function () use ($filter) {
+        $hasPermission = cache()->store('array')->remember("auth-permissions-{$this->id}-$permissionKey", 60 * 60 * 24, function () use ($filter) {
             return $this->roles()->where('active', 1)->whereHas('permissions', $filter)->exists();
         });
 
@@ -221,6 +221,22 @@ class User extends Authenticatable
         });
 
         return $hasPermission || $hasBasePermission;
+    }
+
+    public function checkPermission(string $action, string $resource, string $level): bool
+    {
+        return $this
+            ->roles
+            ->where('active', 1)
+            ->filter(fn ($role) => $role
+                ->permissions
+                ->filter(fn ($permission) => $permission->action === $action
+                    && $permission->resource === $resource
+                    && $permission->level === $level
+                )
+                ->isNotEmpty()
+            )
+            ->isNotEmpty();
     }
 
     public function canRead($level, $resource)

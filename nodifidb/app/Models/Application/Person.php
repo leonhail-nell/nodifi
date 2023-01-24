@@ -397,13 +397,13 @@ class Person extends Model
         return strlen($name) ? $name : null;
     }
 
-    public function getCurrentOccupancyAttribute(): ?Occupancy
+    public function getCurrentOccupancyAttribute(): Occupancy
     {
-        return $this->occupancies->first->isCurrent();
+        return $this->occupancies->first->isCurrent() ?: Occupancy::make();
     }
 
-    public function getPreviousOccupancyAttribute(): ?Occupancy
+    public function getPreviousOccupancyAttribute(): Occupancy
     {
-        return $this->occupancies->sortByDesc('start_date')->first->isPrevious();
+        return $this->occupancies->sortByDesc('start_date')->first->isPrevious() ?: Occupancy::make();
     }
 }
