@@ -63,6 +63,13 @@ Route::middleware(['tenancy', "throttle:$requestsPerMinute,1"])->group(function 
                     ->name('run-serviceability-calculator')
                     ->middleware('feature:serviceability_calculator');
 
+                Route::get('transfer-application/applicable-users', 'Api\TransferApplicationController@applicableUsers')
+                    ->name('transfer-application-applicable-users');
+                Route::get('transfer-application/applicable-groups', 'Api\TransferApplicationController@applicableGroups')
+                    ->name('transfer-application-applicable-groups');
+                Route::post('transfer-application', 'Api\TransferApplicationController@transfer')
+                    ->name('transfer-application');
+
                 Route::post('{serviceName}', 'Api\NodifiServicesController@run')->name('run-service');
             });
         });

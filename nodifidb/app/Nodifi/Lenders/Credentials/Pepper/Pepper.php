@@ -24,16 +24,24 @@ abstract class Pepper extends Credentials
 
     protected int $merchant;
 
-    public static function default(): self
+    public function __construct(array $credentials = [])
     {
-        $credentials = config('services.pepper');
-
-        return static::make([
+        parent::__construct([
             'client-id' => Arr::get($credentials, 'client-id'),
             'client-secret' => Arr::get($credentials, 'client-secret'),
             'loan-writer' => Arr::get($credentials, 'loan-writer'),
             'merchant' => (int) Arr::get($credentials, 'merchant'),
         ]);
+    }
+
+    public static function default(): self
+    {
+        return static::make(Arr::only(config('services.pepper'), [
+            'client-id',
+            'client-secret',
+            'loan-writer',
+            'merchant',
+        ]));
     }
 
     public static function rules(): array

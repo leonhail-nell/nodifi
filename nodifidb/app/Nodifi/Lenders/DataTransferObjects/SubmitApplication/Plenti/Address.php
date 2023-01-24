@@ -34,9 +34,9 @@ class Address extends FlexibleDataTransferObject
         ]));
     }
 
-    public static function fromModel(?Occupancy $occupancy): ?self
+    public static function fromModel(Occupancy $occupancy): ?self
     {
-        if (is_null($occupancy)) {
+        if (! $occupancy->exists || ! $occupancy->address) {
             return null;
         }
 

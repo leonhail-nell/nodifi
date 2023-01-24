@@ -1,0 +1,10 @@
+- testing.admin
+- testing.tenant_app_manager
+- testing.app_viewer
+- testing.user_manager
+- testing.group_app_manager
+- testing.group_app_support
+- testing.group_user_manager
+- testing.user
+- testing.transfer_and_testing.registered
+- testing.transfer_and_testing.group_app_manager

@@ -44,6 +44,7 @@ class LeadCompleted extends SalesforcePush implements ShouldQueue
         try {
             $leadDataJSON = $this->leadData();
             $RelatedDataJSON = $this->leadRelatedData();
+
             $leadData = [
                 'Lead_Data__c' => $leadDataJSON,
                 'Lead_Related_Data__c' => $RelatedDataJSON,
@@ -54,7 +55,12 @@ class LeadCompleted extends SalesforcePush implements ShouldQueue
             $leadSalesforce = $this->salesforce->fetchLead($leadDataJSON);
 
             if (blank($leadSalesforce)) {
-                $this->createLeadToSalesforce($leadDataJSON, $leadData, $this->application);
+                $sfLeadId = $this->createLeadToSalesforce($leadDataJSON, $leadData, $this->application);
+
+                if ($this->lead->form == Form::agilityReferral()->value) {
+                    $this->createFileNote($sfLeadId, $this->getAgilityReferralFilenoteData());
+                }
+
                 $this->createFrontendSubmission();
             } else {
                 data_set($leadData, 'Id', $leadSalesforce);
@@ -62,7 +68,7 @@ class LeadCompleted extends SalesforcePush implements ShouldQueue
                 $this->updateLeadToSalesforce($leadDataJSON, $leadData, $this->application);
             }
 
-            if ($this->lead->form(Form::tickNFlick())->exists()) {
+            if (optional(Form::tryFrom($this->lead->form))->equals(Form::tickNFlick())) {
                 App::make(LeadExpandService::class, [
                     'data' => $this->application,
                     'isQueryService' => false,
@@ -102,22 +108,26 @@ class LeadCompleted extends SalesforcePush implements ShouldQueue
             'Status' => 'New',
             'Channel__c' => $this->channel,
             'Partition__c' => $this->partition,
-            'NODIFI_Submission_Type__c' => ($this->partition == 'Nodifi' && is_null($this->getLeadSource($this->lead->form))) ? Helpers::setSubmissionType($this->application) : null,
+            'NODIFI_Submission_Type__c' => $this->getSubmissionType(),
             'Lead_Loan_Amount__c' => $this->lead->purchase_1_purchase_price ?? 0,
             'Purchase_Price__c' => $this->lead->purchase_1_purchase_price ?? null,
             'Is_FullApp__c' => false,
             'LeadSource' => $this->getLeadSource($this->lead->form),
             'Is_Hybrid_TnF__c' => $this->application->hybrid_tnf ? true : false,
-            'Referral_Type__c' => $this->application->salesforce_referral_type,
+             'Referral_Type__c' => $this->application->salesforce_referral_type,
             'Primary_Location__c' => Helpers::getLocation(['postcode' => $this->lead->person_1_address_1_postcode, 'suburb' => $this->lead->person_1_address_1_suburb]),
+            'Referral_Partner__c' => data_get(json_decode(json_decode($this->application->meta_data, true), true), 'form-data.partnerid') ?? null,
+            'Introducer__c' => data_get(json_decode(json_decode($this->application->meta_data, true), true), 'form-data.relid') ?? null,
         ];
 
-        // * Set Introducer / Introducer Support -------------------------
+        if (blank($finalJSONList['Introducer__c'])) {
+            // * Set Introducer / Introducer Support -------------------------
 
-        $introducer = Helpers::setIntroducerAndSupport($this->application, 'Lead', Lead::EVENTS['created']);
+            $introducer = Helpers::setIntroducerAndSupport($this->application, 'Lead', Lead::EVENTS['created']);
 
-        if (! blank($introducer)) {
-            $finalJSONList = array_merge($finalJSONList, $introducer);
+            if (! blank($introducer)) {
+                $finalJSONList = array_merge($finalJSONList, $introducer);
+            }
         }
 
         return json_encode($finalJSONList);
@@ -145,6 +155,30 @@ class LeadCompleted extends SalesforcePush implements ShouldQueue
 
     private function getLeadSource($lead)
     {
+        if ($lead == Form::agilityReferral()->value) {
+            return 'Nodifi - Unbounce';
+        }
+
         return in_array($lead, [Form::priceMyCar()->value, Form::leadify()->value, Form::carBuyers()->value]) ? $lead : null;
+    }
+
+    private function getSubmissionType()
+    {
+        if ($this->lead->form == Form::agilityReferral()->value) {
+            return 'Lead';
+        }
+
+        return  ($this->partition == 'Nodifi' && is_null($this->getLeadSource($this->lead->form))) ? Helpers::setSubmissionType($this->application) : null;
+    }
+
+    public function getAgilityReferralFilenoteData()
+    {
+        return implode('<br />', [
+                'Your Name: '.data_get(json_decode(json_decode($this->application->meta_data, true), true), 'form-data.your-name'),
+                'Your Email: '.data_get(json_decode(json_decode($this->application->meta_data, true), true), 'form-data.your-email'),
+                'Your Number: '.data_get(json_decode(json_decode($this->application->meta_data, true), true), 'form-data.your-number'),
+                'State: '.data_get(json_decode(json_decode($this->application->meta_data, true), true), 'form-data.state'),
+                'Aggregator: '.data_get(json_decode(json_decode($this->application->meta_data, true), true), 'form-data.aggregator'),
+             ]);
     }
 }

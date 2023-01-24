@@ -64,6 +64,6 @@ class AdditionalIncome extends FlexibleDataTransferObject
             return IncomeType::selfEmployedCompany();
         }
 
-        return IncomeType::notGainfullyEmployed();
+        return IncomeType::other();
     }
 }
