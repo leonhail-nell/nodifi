@@ -107,7 +107,7 @@ return [
             'medezi' => 'lender-submission-plenti-2',
         ],
         'lender-submission-pepper' => [
-            'default' => 'lender-submission-pepper-2',
+            'default' => 'lender-submission-pepper-3',
         ],
 
         'lender-submission-morris' => [
