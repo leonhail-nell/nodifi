@@ -65,7 +65,7 @@ class OccupancyResourceTest extends TenantedTestCase
                 'attributes' => [
                     'residential-situation' => 'Renter - Private',
                     'residential-category' => 'Renting',
-                ]
+                ],
             ])
             ->assertOk()
             ->assertJson([
