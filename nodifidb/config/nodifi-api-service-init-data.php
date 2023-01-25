@@ -270,7 +270,10 @@ return [
             'default' => 'pepper-asset-submission',
         ],
         'wisr' => [
-            'default' => 'wisr-personal-submission',
+            'default' => 'wisr-asset-submission',
+            'individual' => 'plenti-personal-submission',
+            'joint' => 'plenti-personal-submission',
+
         ],
     ],
 
