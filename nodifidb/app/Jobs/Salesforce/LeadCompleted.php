@@ -116,14 +116,18 @@ class LeadCompleted extends SalesforcePush implements ShouldQueue
             'Is_Hybrid_TnF__c' => $this->application->hybrid_tnf ? true : false,
              'Referral_Type__c' => $this->application->salesforce_referral_type,
             'Primary_Location__c' => Helpers::getLocation(['postcode' => $this->lead->person_1_address_1_postcode, 'suburb' => $this->lead->person_1_address_1_suburb]),
+            'Referral_Partner__c' => data_get(json_decode(json_decode($this->application->meta_data, true), true), 'form-data.partnerid') ?? null,
+            'Introducer__c' => data_get(json_decode(json_decode($this->application->meta_data, true), true), 'form-data.relid') ?? null,
         ];
 
-        // * Set Introducer / Introducer Support -------------------------
+        if (blank($finalJSONList['Introducer__c'])) {
+            // * Set Introducer / Introducer Support -------------------------
 
-        $introducer = Helpers::setIntroducerAndSupport($this->application, 'Lead', Lead::EVENTS['created']);
+            $introducer = Helpers::setIntroducerAndSupport($this->application, 'Lead', Lead::EVENTS['created']);
 
-        if (! blank($introducer)) {
-            $finalJSONList = array_merge($finalJSONList, $introducer);
+            if (! blank($introducer)) {
+                $finalJSONList = array_merge($finalJSONList, $introducer);
+            }
         }
 
         return json_encode($finalJSONList);

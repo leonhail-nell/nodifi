@@ -725,6 +725,11 @@ class BaseData
             'config' => 'common/lender-submission-pepper-2.json',
         ],
         [
+            'slug' => 'lender-submission-pepper-3',
+            'description' => 'Lender submission flows for pepper lender. Added listener to Button2',
+            'config' => 'common/lender-submission-pepper-3.json',
+        ],
+        [
             'slug' => 'lender-submission-morris-1',
             'description' => 'Lender submission flows for morris lender',
             'config' => 'common/lender-submission-morris-1.json',
