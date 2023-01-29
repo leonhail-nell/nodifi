@@ -1,5 +1,116 @@
 {
     "$id": "reference",
     "type": "object",
-    "properties": {}
+    "additionalProperties": false,
+    "title": "Reference",
+    "description": "The reference resource definition.",
+    "properties": {
+        "type": {
+            "type": "string",
+            "default": "references",
+            "readOnly": true
+        },
+        "id": {
+            "type": "string",
+            "format": "int64",
+            "example": "1"
+        },
+        "attributes": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+                "name": {
+                    "type": [
+                        "string",
+                        "null"
+                    ],
+                    "example": "John Smith",
+                    "maxLength": 128
+                },
+                "business-name": {
+                    "type": [
+                        "string",
+                        "null"
+                    ],
+                    "maxLength": 128,
+                    "example": "John's Landlording"
+                },
+                "email": {
+                    "type": [
+                        "string",
+                        "null"
+                    ],
+                    "maxLength": 255,
+                    "example": "john@landlordforlife.net"
+                },
+                "is-business": {
+                    "type": [
+                        "string",
+                        "null"
+                    ],
+                    "maxLength": 20,
+                    "example": "Yes",
+                    "enum": [
+                        "Yes",
+                        "No",
+                        null
+                    ]
+                },
+                "phone": {
+                    "type": [
+                        "string",
+                        "null"
+                    ],
+                    "maxLength": 255,
+                    "example": "0811112222"
+                },
+                "date": {
+                    "type": [
+                        "string",
+                        "null"
+                    ],
+                    "pattern": "\\d{4}-\\d{2}-\\d{2}",
+                    "example": "2020-10-19"
+                },
+                "relationship": {
+                    "type": [
+                        "string",
+                        "null"
+                    ],
+                    "maxLength": 255,
+                    "example": "Landlord - Private",
+                    "enum": [
+                        "Friend",
+                        "Family Member",
+                        "Accountant",
+                        "Landlord - RE Agent",
+                        "Landlord - Private",
+                        "Trade",
+                        "Work Colleague",
+                        null
+                    ]
+                },
+                "created-at": {
+                    "type": "string",
+                    "pattern": "\\d{4}-\\d{2}-\\d{2} \\d{2}:\\d{2}:\\d{2}",
+                    "example": "2022-10-04 01:37:03",
+                    "readOnly": true
+                },
+                "updated-at": {
+                    "type": "string",
+                    "pattern": "\\d{4}-\\d{2}-\\d{2} \\d{2}:\\d{2}:\\d{2}",
+                    "example": "2022-10-04 01:37:03",
+                    "readOnly": true
+                }
+            }
+        },
+        "relationships": {
+            "type": "object"
+        }
+    },
+    "required": [
+        "type",
+        "id",
+        "attributes"
+    ]
 }

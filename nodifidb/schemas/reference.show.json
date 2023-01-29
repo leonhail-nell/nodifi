@@ -1,0 +1,15 @@
+{
+    "$id": "references.show",
+    "type": "object",
+    "title": "Individual reference resource",
+    "additionalProperties": false,
+    "properties": {
+        "data": {
+            "$ref": "./reference.json"
+        }
+    },
+    "required": [
+        "data"
+    ],
+    "description": "Describes the format of an reference resource."
+}

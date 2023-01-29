@@ -1,0 +1,37 @@
+{
+    "type": "object",
+    "x-examples": {
+        "example-1": {
+            "message": "User successfully registered.",
+            "data": {
+                "user-id": 11,
+                "user-username": "hoity.otoity.9"
+            }
+        }
+    },
+    "additionalProperties": false,
+    "description": "Register User service definition.",
+    "properties": {
+        "message": {
+            "type": "string",
+            "example": "User successfully registered."
+        },
+        "data": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+                "user-id": {
+                    "type": "integer"
+                },
+                "user-username": {
+                    "type": "string"
+                }
+            }
+        }
+    },
+    "required": [
+        "message",
+        "data"
+    ],
+    "title": "Register User"
+}

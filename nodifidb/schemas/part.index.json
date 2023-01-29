@@ -1,0 +1,26 @@
+{
+	"$id": "parts.index",
+	"type": "object",
+	"title": "Part list",
+	"additionalProperties": false,
+	"properties": {
+		"data": {
+			"type": "array",
+			"items": {
+				"$ref": "./part.json"
+			}
+		},
+		"meta": {
+			"$ref": "./meta/pagination.json"
+		},
+		"links": {
+			"$ref": "./meta/links.json"
+		}
+	},
+	"required": [
+		"data",
+		"meta",
+		"links"
+	],
+	"description": "Return a paginated list of part resources."
+}

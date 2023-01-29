@@ -1,0 +1,15 @@
+{
+    "$id": "user-settings.show",
+    "type": "object",
+    "title": "Individual user-setting resource",
+    "description": "Describes the format of an user-setting resource.",
+    "additionalProperties": false,
+    "properties": {
+        "data": {
+            "$ref": "./user-setting.json"
+        }
+    },
+    "required": [
+        "data"
+    ]
+}

@@ -1,0 +1,15 @@
+{
+    "$id": "lender-quote-algorithms.show",
+    "type": "object",
+    "title": "Individual lender quote algorithm resource",
+    "additionalProperties": false,
+    "properties": {
+        "data": {
+            "$ref": "./lender-quote-algorithm.json"
+        }
+    },
+    "required": [
+        "data"
+    ],
+    "description": "Describes the format of a lender quote algorithm resource."
+}

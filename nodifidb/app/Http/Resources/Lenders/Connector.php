@@ -10,7 +10,7 @@ class Connector extends JsonResource
     {
         return [
             'id' => (string) $this->id,
-            'type' => $this->type->slug,
+            'type' => optional($this->type)->slug,
             'owner-user-id' => (string) $this->owner_user_id,
         ];
     }

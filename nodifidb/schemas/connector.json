@@ -1,0 +1,38 @@
+{
+    "$id": "connector",
+    "type": "object",
+    "x-examples": {
+        "example-1": {
+            "id": "string",
+            "type": "connector-submission-asset-plenti",
+            "owner-user-id": "string"
+        }
+    },
+    "additionalProperties": false,
+    "title": "Lender API Connector",
+    "properties": {
+        "id": {
+            "type": "string"
+        },
+        "type": {
+            "type": "string",
+            "enum": [
+                "connector-submission-personal-now-finance",
+                "connector-submission-asset-plenti",
+                "connector-submission-personal-plenti",
+                "connector-submission-personal-society-one",
+                "connector-submission-asset-pepper",
+                "connector-submission-asset-morris"
+            ]
+        },
+        "owner-user-id": {
+            "type": "string"
+        }
+    },
+    "required": [
+        "id",
+        "type",
+        "owner-user-id"
+    ],
+    "description": "The lender API connector resource definition."
+}

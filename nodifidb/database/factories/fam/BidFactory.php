@@ -9,6 +9,7 @@ use Tests\Concerns\FactoryHelpers;
 
 $factory->define(Bid::class, function (Faker $faker) {
     return [
+        'guid' => $faker->uuid(),
         'application_id' => factory(Application::class),
         'recommendation_cost' => 'The overall upfront cost of $750 for an application and $9 monthly account keeping fee falls in line with most other consumer loan lenders. However, they do not charge the applicant.',
         'recommendation_priorities' => 'The customer stated that they would like to have a competitive interest rate & not be charged any fees for making additional repayments or paying their consumer car loan out early than the loan term.',

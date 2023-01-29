@@ -1,0 +1,15 @@
+{
+	"$id": "bids.show",
+	"type": "object",
+	"title": "Individual bid resource",
+	"description": "Describes the format of a bid resource.",
+	"additionalProperties": false,
+	"properties": {
+		"data": {
+			"$ref": "./bid.json"
+		}
+	},
+	"required": [
+		"data"
+	]
+}

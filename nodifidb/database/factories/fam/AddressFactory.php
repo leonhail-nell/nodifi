@@ -3,6 +3,7 @@
 /** @var \Illuminate\Database\Eloquent\Factory $factory */
 
 use App\Models\Application\Address;
+use App\Nodifi\Enum\Values\Country;
 use Faker\Generator as Faker;
 use Tests\Concerns\FactoryHelpers;
 
@@ -12,9 +13,9 @@ $factory->define(Address::class, function (Faker $faker) {
         'street_name' => $faker->streetName(),
         'street_type' => $faker->streetSuffix(),
         'suburb' => $faker->randomElement(['Norwood', 'Edwardstown', 'Netley']),
-        'state' => 'South Australia',
+        'state' => $faker->randomElement(config('values.states')),
         'postcode' => '5000',
-        'country' => 'Australia',
+        'country' => (string) Country::australia(),
     ];
 });
 

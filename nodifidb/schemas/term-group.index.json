@@ -1,5 +1,5 @@
 {
-    "$id": "term-group.index",
+    "$id": "term-groups.index",
     "title": "Term Groups list",
     "description": "Return a paginated list of term groups resources.",
     "type": "object",

@@ -1,0 +1,15 @@
+{
+    "$id": "users.show",
+    "type": "object",
+    "title": "Individual user resource",
+    "additionalProperties": false,
+    "properties": {
+        "data": {
+            "$ref": "./user.json"
+        }
+    },
+    "required": [
+        "data"
+    ],
+    "description": "Describes the format of an user resource."
+}

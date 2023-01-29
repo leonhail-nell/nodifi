@@ -1,0 +1,12 @@
+{
+	"$id": "occupancies.show",
+	"title": "Individual occupancy resource",
+	"type": "object",
+	"properties": {
+		"data": {
+			"$ref": "./occupancy.json"
+		}
+	},
+	"required": ["data"],
+	"description": "Describes the format of an occupancy resource."
+}

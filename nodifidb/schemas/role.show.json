@@ -1,0 +1,18 @@
+{
+    "$id": "roles.show",
+    "type": "object",
+    "title": "Individual role resource",
+    "x-stoplight": {
+        "id": "cj2w0w3qjpqld"
+    },
+    "additionalProperties": false,
+    "properties": {
+        "data": {
+            "$ref": "./role.json"
+        }
+    },
+    "required": [
+        "data"
+    ],
+    "description": "Describes the format of an role resource."
+}

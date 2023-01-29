@@ -1,0 +1,26 @@
+{
+    "type": "object",
+    "title": "Upload File Service",
+    "x-stoplight": {
+        "id": "qixlkvy2udgk7"
+    },
+    "additionalProperties": false,
+    "properties": {
+        "message": {
+            "type": "string",
+            "example": "Successfully uploaded the files",
+            "readOnly": true
+        },
+        "files": {
+            "type": "array",
+            "items": {
+                "type": "string",
+                "readOnly": true
+            }
+        }
+    },
+    "required": [
+        "message",
+        "files"
+    ]
+}

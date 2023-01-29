@@ -1,0 +1,15 @@
+{
+    "$id": "lender-submissions.show",
+    "type": "object",
+    "title": "Individual lender submission resource",
+    "description": "Describes the format of a lender submission resource.",
+    "additionalProperties": false,
+    "properties": {
+        "data": {
+            "$ref": "./lender-submission.json"
+        }
+    },
+    "required": [
+        "data"
+    ]
+}

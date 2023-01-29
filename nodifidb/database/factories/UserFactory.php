@@ -20,7 +20,7 @@ $factory->define(User::class, function (Faker $faker) {
 });
 
 $factory->afterCreating(User::class, function (User $user) {
-    if (! $user->userSetting) {
+    if (! $user->userSetting()->exists()) {
         $user->userSetting()->create();
     }
 

@@ -1,0 +1,15 @@
+{
+	"$id": "term-groups.show",
+	"type": "object",
+	"title": "Individual term-group resource",
+	"additionalProperties": false,
+	"description": "Describes the format of a term-group resource",
+	"properties": {
+		"data": {
+			"$ref": "./term-group.json"
+		}
+	},
+	"required": [
+		"data"
+	]
+}

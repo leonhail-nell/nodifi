@@ -1,0 +1,16 @@
+{
+    "type": "object",
+    "title": "Delete File Service",
+    "additionalProperties": false,
+    "properties": {
+        "message": {
+            "type": "string",
+            "example": "File sample_file.txt has been successfully deleted.",
+            "readOnly": true
+        }
+    },
+    "required": [
+        "message"
+    ],
+    "description": "Delete File service definition."
+}

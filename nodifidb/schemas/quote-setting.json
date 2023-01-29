@@ -1,0 +1,522 @@
+{
+    "type": "object",
+    "title": "Quote Setting",
+    "additionalProperties": false,
+    "description": "The quote setting resource definition.",
+    "properties": {
+        "type": {
+            "type": "string",
+            "example": "quote-settings",
+            "readOnly": true
+        },
+        "id": {
+            "type": "string",
+            "format": "int64",
+            "example": "1",
+            "readOnly": true
+        },
+        "attributes": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+                "guid": {
+                    "type": "string",
+                    "format": "uuid",
+                    "example": "6066477c-3699-4caa-a1aa-61eaf3aa672a",
+                    "readOnly": true
+                },
+                "active": {
+                    "type": [
+                        "integer",
+                        "null"
+                    ],
+                    "example": 1
+                },
+                "name": {
+                    "type": [
+                        "string",
+                        "null"
+                    ],
+                    "example": "Consumer"
+                },
+                "loan-product": {
+                    "type": [
+                        "string",
+                        "null"
+                    ],
+                    "example": "Consumer Asset",
+                    "enum": [
+                        "Consumer Asset",
+                        "Consumer Unsecured",
+                        "Commercial Asset",
+                        null
+                    ]
+                },
+                "amount-required": {
+                    "type": [
+                        "integer",
+                        "null"
+                    ],
+                    "example": 50000
+                },
+                "term-requested": {
+                    "type": [
+                        "string",
+                        "null"
+                    ],
+                    "example": "60",
+                    "enum": [
+                        "12",
+                        "24",
+                        "36",
+                        "48",
+                        "60",
+                        "72",
+                        "84",
+                        null
+                    ]
+                },
+                "balloon-requested": {
+                    "type": [
+                        "number",
+                        "null"
+                    ],
+                    "format": "double",
+                    "example": 0.29
+                },
+                "asset-type": {
+                    "type": [
+                        "string",
+                        "null"
+                    ],
+                    "example": "Motor Vehicle",
+                    "enum": [
+                        "Motor Vehicle",
+                        "Leisure Goods",
+                        "Heavy Vehicles",
+                        "Agricultural Machinery",
+                        "Yellow Goods",
+                        "Other Equipment",
+                        null
+                    ]
+                },
+                "sub-asset-type": {
+                    "type": [
+                        "string",
+                        "null"
+                    ],
+                    "example": "Motor Vehicle"
+                },
+                "vendor-type": {
+                    "type": [
+                        "string",
+                        "null"
+                    ],
+                    "example": "Private Sale",
+                    "enum": [
+                        "Dealer",
+                        "Private Sale",
+                        "Refinance",
+                        "Sale & Buyback",
+                        "Pre-Approval",
+                        "Purchase",
+                        "Top up",
+                        "Variation",
+                        null
+                    ]
+                },
+                "vehicle-condition": {
+                    "type": [
+                        "string",
+                        "null"
+                    ],
+                    "example": "New",
+                    "enum": [
+                        "New",
+                        "Demo",
+                        "Used",
+                        null
+                    ]
+                },
+                "vehicle-year": {
+                    "type": [
+                        "string",
+                        "null"
+                    ],
+                    "example": "2020"
+                },
+                "nvic": {
+                    "type": [
+                        "string",
+                        "null"
+                    ],
+                    "example": "0619001229"
+                },
+                "trade-low": {
+                    "type": [
+                        "number",
+                        "null"
+                    ],
+                    "example": 22000
+                },
+                "trade-value": {
+                    "type": [
+                        "number",
+                        "null"
+                    ],
+                    "example": 30000
+                },
+                "retail-value": {
+                    "type": [
+                        "number",
+                        "null"
+                    ],
+                    "example": 29000
+                },
+                "applicant-type": {
+                    "type": [
+                        "string",
+                        "null"
+                    ],
+                    "example": "people"
+                },
+                "residential-status": {
+                    "type": [
+                        "string",
+                        "null"
+                    ],
+                    "example": "Own Outright",
+                    "enum": [
+                        "Boarder",
+                        "Employer Provided",
+                        "Living With Parents",
+                        "Mortgage - Owner Occupied",
+                        "Own Outright",
+                        "Renter - Agent",
+                        "Renter - Private",
+                        null
+                    ]
+                },
+                "property-owner": {
+                    "type": [
+                        "string",
+                        "null"
+                    ],
+                    "example": "Yes",
+                    "enum": [
+                        "Yes",
+                        "No",
+                        null
+                    ]
+                },
+                "employment-type": {
+                    "type": [
+                        "string",
+                        "null"
+                    ],
+                    "enum": [
+                        "Full-Time",
+                        "Part-Time",
+                        "Casual",
+                        "Contract",
+                        "Self-Employed - Sole-Trader",
+                        "Self-Employed - Company",
+                        "Self-Employed - Other",
+                        "Not Gainfully Employed",
+                        "Other Income",
+                        null
+                    ],
+                    "example": "Full-Time"
+                },
+                "credit-history": {
+                    "type": [
+                        "string",
+                        "null"
+                    ],
+                    "enum": [
+                        "No Infringements",
+                        "Paid Infringements",
+                        "Unpaid Infringements",
+                        "Unsure",
+                        null
+                    ],
+                    "example": "No Infringements"
+                },
+                "requested-broker-fee": {
+                    "type": [
+                        "string",
+                        "null"
+                    ],
+                    "example": "10000"
+                },
+                "requested-writing-rate": {
+                    "type": [
+                        "string",
+                        "null"
+                    ],
+                    "format": "double",
+                    "example": "30.1"
+                },
+                "term-current-employment": {
+                    "type": [
+                        "string",
+                        "null"
+                    ],
+                    "example": "2nd Term"
+                },
+                "previous-bankrupt": {
+                    "type": [
+                        "string",
+                        "null"
+                    ],
+                    "example": "No",
+                    "enum": [
+                        "Yes",
+                        "No",
+                        null
+                    ]
+                },
+                "vehicle-purchase-price": {
+                    "type": [
+                        "number",
+                        "null"
+                    ],
+                    "example": 150000
+                },
+                "deposit": {
+                    "type": [
+                        "number",
+                        "null"
+                    ],
+                    "example": 100000
+                },
+                "term-current-residential": {
+                    "type": [
+                        "string",
+                        "null"
+                    ],
+                    "example": "9"
+                },
+                "payout-amount": {
+                    "type": [
+                        "number",
+                        "null"
+                    ],
+                    "example": 30000
+                },
+                "business-in-operation-term": {
+                    "type": [
+                        "string",
+                        "null"
+                    ],
+                    "example": "2nd Term"
+                },
+                "abn-registered-term": {
+                    "type": [
+                        "string",
+                        "null"
+                    ],
+                    "example": "1"
+                },
+                "gst-registered-term": {
+                    "type": [
+                        "string",
+                        "null"
+                    ],
+                    "example": "9"
+                },
+                "term-previous-residential": {
+                    "type": [
+                        "string",
+                        "null"
+                    ],
+                    "example": "2"
+                },
+                "term-previous-employment": {
+                    "type": [
+                        "string",
+                        "null"
+                    ],
+                    "example": "9"
+                },
+                "gap-between-jobs": {
+                    "type": [
+                        "string",
+                        "null"
+                    ],
+                    "example": "1"
+                },
+                "vehicle-make": {
+                    "type": [
+                        "string",
+                        "null"
+                    ],
+                    "example": "Honda"
+                },
+                "vehicle-model": {
+                    "type": [
+                        "string",
+                        "null"
+                    ],
+                    "example": "2019"
+                },
+                "vehicle-variant": {
+                    "type": [
+                        "string",
+                        "null"
+                    ],
+                    "example": "Sedan"
+                },
+                "vehicle-series": {
+                    "type": [
+                        "string",
+                        "null"
+                    ],
+                    "example": "Breakthrough"
+                },
+                "vehicle-transmission": {
+                    "type": [
+                        "string",
+                        "null"
+                    ],
+                    "example": "A/T"
+                },
+                "vehicle-fuel-type": {
+                    "type": [
+                        "string",
+                        "null"
+                    ],
+                    "example": "Gasoline"
+                },
+                "vehicle-body-type": {
+                    "type": [
+                        "string",
+                        "null"
+                    ],
+                    "example": "Sedan"
+                },
+                "vehicle-glasses-description": {
+                    "type": [
+                        "string",
+                        "null"
+                    ],
+                    "example": "There is none"
+                },
+                "vehicle-doors": {
+                    "type": [
+                        "string",
+                        "null"
+                    ],
+                    "example": "normal"
+                },
+                "vehicle-gross-mass": {
+                    "type": [
+                        "string",
+                        "null"
+                    ],
+                    "example": "1929kg"
+                },
+                "vehicle-rrp": {
+                    "type": [
+                        "string",
+                        "null"
+                    ],
+                    "example": "oaso"
+                },
+                "business-income-verification-method": {
+                    "type": [
+                        "string",
+                        "null"
+                    ],
+                    "example": "Full Documentation",
+                    "enum": [
+                        "Full Documentation",
+                        "No Documentation",
+                        "Self Declaration",
+                        null
+                    ]
+                },
+                "status": {
+                    "type": [
+                        "string",
+                        "null"
+                    ],
+                    "example": "Completed"
+                },
+                "date-of-birth": {
+                    "type": [
+                        "string",
+                        "null"
+                    ],
+                    "example": "1991-12-29",
+                    "pattern": "\\d{4}-\\d{2}-\\d{2}"
+                },
+                "description": {
+                    "type": [
+                        "string",
+                        "null"
+                    ],
+                    "example": "Some Description"
+                },
+                "credit-score-range": {
+                    "type": [
+                        "string",
+                        "null"
+                    ],
+                    "example": "4"
+                },
+                "payment-terms": {
+                    "type": [
+                        "string",
+                        "null"
+                    ],
+                    "enum": [
+                        "In Arrears",
+                        "In Advance",
+                        null
+                    ],
+                    "example": "In Arrears"
+                },
+                "customer-discount-rate": {
+                    "type": [
+                        "string",
+                        "null"
+                    ],
+                    "example": "29"
+                },
+                "asset-broker": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "template": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "created-at": {
+                    "type": "string",
+                    "pattern": "\\d{4}-\\d{2}-\\d{2} \\d{2}:\\d{2}:\\d{2}",
+                    "example": "2022-11-30 01:15:43",
+                    "readOnly": true
+                },
+                "updated-at": {
+                    "type": "string",
+                    "pattern": "\\d{4}-\\d{2}-\\d{2} \\d{2}:\\d{2}:\\d{2}",
+                    "example": "2022-11-30 01:15:43",
+                    "readOnly": true
+                }
+            }
+        },
+        "relationships": {
+            "type": "object"
+        }
+    },
+    "required": [
+        "type",
+        "id",
+        "attributes"
+    ]
+}

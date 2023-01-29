@@ -1,0 +1,15 @@
+{
+	"$id": "businesses.show",
+	"type": "object",
+	"title": "Individual business resource",
+	"description": "Describes the format of a business resource.",
+	"additionalProperties": false,
+	"properties": {
+		"data": {
+			"$ref": "./business.json"
+		}
+	},
+	"required": [
+		"data"
+	]
+}

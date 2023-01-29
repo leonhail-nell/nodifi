@@ -1,0 +1,18 @@
+{
+    "$id": "calculation.show",
+    "type": "object",
+    "title": "Individual calculation resource",
+    "x-stoplight": {
+        "id": "h63omb3pnsdcl"
+    },
+    "additionalProperties": false,
+    "properties": {
+        "data": {
+            "$ref": "./calculation.json"
+        }
+    },
+    "required": [
+        "data"
+    ],
+    "description": "Describes the format of an calculation resource."
+}

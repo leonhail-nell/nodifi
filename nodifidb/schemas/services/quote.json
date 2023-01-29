@@ -1,0 +1,501 @@
+{
+    "type": "object",
+    "x-examples": {
+        "example-1": {
+            "data": {
+                "id": 1,
+                "type": "quotes",
+                "attributes": {
+                    "output": {
+                        "lenders": [],
+                        "output": {
+                            "first-mac": {
+                                "name": "FirstMac",
+                                "logo-class": "lender-logo-firstmac",
+                                "supporting-docs": [
+                                    "Pleasecheckwithlender."
+                                ],
+                                "quotable": "Yes",
+                                "actual-payment": {
+                                    "base-rate": 5.17,
+                                    "customer-rate": 7.17,
+                                    "term-in-months": "60",
+                                    "monthly-payment": 714.64,
+                                    "commission-inc-gst": 2042.5,
+                                    "bank-fees": 400,
+                                    "broker-fee": 990,
+                                    "naf": 35945,
+                                    "balloon": 0,
+                                    "account-fee": 0,
+                                    "comparison-rate": 7.17
+                                },
+                                "base-rate-payment": {
+                                    "base-rate": 5.17,
+                                    "customer-rate": 5.17,
+                                    "term-in-months": "60",
+                                    "monthly-payment": 681.13,
+                                    "commission-inc-gst": 0,
+                                    "bank-fees": 400,
+                                    "broker-fee": 990,
+                                    "naf": 35945,
+                                    "balloon": 0,
+                                    "account-fee": 0,
+                                    "comparison-rate": 5.17
+                                },
+                                "max-rate-payment": {
+                                    "base-rate": 5.17,
+                                    "customer-rate": 7.17,
+                                    "term-in-months": "60",
+                                    "monthly-payment": 714.64,
+                                    "commission-inc-gst": 2042.5,
+                                    "bank-fees": 400,
+                                    "broker-fee": 990,
+                                    "naf": 35945,
+                                    "balloon": 0,
+                                    "account-fee": 0,
+                                    "comparison-rate": 7.17
+                                },
+                                "variables": {
+                                    "ppsr": 0,
+                                    "monthly-account-fee": 0,
+                                    "setup-risk-fee": 400
+                                },
+                                "model": {
+                                    "inputs": {
+                                        "quote-type": "",
+                                        "loan-product": "ConsumerAsset",
+                                        "amount-required": "34555",
+                                        "term-requested": "60",
+                                        "balloon-requested": "0",
+                                        "payment-terms": "InArrears",
+                                        "residential-status": "Mortgage",
+                                        "employment-type": "FullTime",
+                                        "credit-history": "NoInfringements",
+                                        "business-income-verification-method": "FullDocumentation",
+                                        "credit-score-range": "0",
+                                        "asset-type": "MotorVehicle",
+                                        "sub-asset-type": "",
+                                        "vendor-type": "Dealer",
+                                        "vehicle-condition": "New",
+                                        "vehicle-year": "2021",
+                                        "nvic": "",
+                                        "trade-low": "",
+                                        "trade-value": "0",
+                                        "retail-value": "",
+                                        "dealer-retail": "",
+                                        "vehicle-make": "",
+                                        "vehicle-model": "",
+                                        "vehicle-variant": "",
+                                        "vehicle-series": "",
+                                        "vehicle-transmission": "",
+                                        "vehicle-fuel-type": "",
+                                        "vehicle-body-type": "",
+                                        "vehicle-glasses-description": "",
+                                        "vehicle-doors": "",
+                                        "vehicle-gross-mass": "",
+                                        "vehicle-rrp": "",
+                                        "guid": "",
+                                        "quote-id": "",
+                                        "page": "",
+                                        "requested-broker-fee": "2500",
+                                        "requested-writing-rate": "30",
+                                        "customer-discount-rate": "0",
+                                        "term-current-employment": "66",
+                                        "previous-bankrupt": "No",
+                                        "abn-registered-term": "0",
+                                        "gst-registered-term": "0",
+                                        "gap-between-jobs": "0",
+                                        "deposit": "0",
+                                        "vehicle-purchase-price": "34555",
+                                        "payout-amount": "0",
+                                        "trade-in-amount": "0",
+                                        "term-previous-employment": "0",
+                                        "term-current-residential": "77",
+                                        "term-previous-residential": "0",
+                                        "client-age": "31",
+                                        "date-of-birth": "1990-12-12",
+                                        "use-defaults": "No",
+                                        "token": "an-encrypted-token"
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    },
+    "additionalProperties": false,
+    "description": "",
+    "properties": {
+        "data": {
+            "type": "object",
+            "required": [
+                "id",
+                "type",
+                "attributes"
+            ],
+            "properties": {
+                "id": {
+                    "type": "integer"
+                },
+                "type": {
+                    "type": "string"
+                },
+                "attributes": {
+                    "type": "object",
+                    "required": [
+                        "output"
+                    ],
+                    "properties": {
+                        "output": {
+                            "type": "object",
+                            "required": [
+                                "lenders",
+                                "output"
+                            ],
+                            "properties": {
+                                "lenders": {
+                                    "type": "array",
+                                    "items": {
+                                        "type": "object"
+                                    }
+                                },
+                                "output": {
+                                    "type": "object",
+                                    "properties": {
+                                        "first-mac": {
+                                            "type": "object",
+                                            "properties": {
+                                                "name": {
+                                                    "type": "string"
+                                                },
+                                                "logo-class": {
+                                                    "type": "string"
+                                                },
+                                                "supporting-docs": {
+                                                    "type": "array",
+                                                    "items": {
+                                                        "type": "string"
+                                                    }
+                                                },
+                                                "quotable": {
+                                                    "type": "string"
+                                                },
+                                                "actual-payment": {
+                                                    "type": "object",
+                                                    "properties": {
+                                                        "base-rate": {
+                                                            "type": "number"
+                                                        },
+                                                        "customer-rate": {
+                                                            "type": "number"
+                                                        },
+                                                        "term-in-months": {
+                                                            "type": "string"
+                                                        },
+                                                        "monthly-payment": {
+                                                            "type": "number"
+                                                        },
+                                                        "commission-inc-gst": {
+                                                            "type": "number"
+                                                        },
+                                                        "bank-fees": {
+                                                            "type": "integer"
+                                                        },
+                                                        "broker-fee": {
+                                                            "type": "integer"
+                                                        },
+                                                        "naf": {
+                                                            "type": "integer"
+                                                        },
+                                                        "balloon": {
+                                                            "type": "integer"
+                                                        },
+                                                        "account-fee": {
+                                                            "type": "integer"
+                                                        },
+                                                        "comparison-rate": {
+                                                            "type": "number"
+                                                        }
+                                                    }
+                                                },
+                                                "base-rate-payment": {
+                                                    "type": "object",
+                                                    "properties": {
+                                                        "base-rate": {
+                                                            "type": "number"
+                                                        },
+                                                        "customer-rate": {
+                                                            "type": "number"
+                                                        },
+                                                        "term-in-months": {
+                                                            "type": "string"
+                                                        },
+                                                        "monthly-payment": {
+                                                            "type": "number"
+                                                        },
+                                                        "commission-inc-gst": {
+                                                            "type": "integer"
+                                                        },
+                                                        "bank-fees": {
+                                                            "type": "integer"
+                                                        },
+                                                        "broker-fee": {
+                                                            "type": "integer"
+                                                        },
+                                                        "naf": {
+                                                            "type": "integer"
+                                                        },
+                                                        "balloon": {
+                                                            "type": "integer"
+                                                        },
+                                                        "account-fee": {
+                                                            "type": "integer"
+                                                        },
+                                                        "comparison-rate": {
+                                                            "type": "number"
+                                                        }
+                                                    }
+                                                },
+                                                "max-rate-payment": {
+                                                    "type": "object",
+                                                    "properties": {
+                                                        "base-rate": {
+                                                            "type": "number"
+                                                        },
+                                                        "customer-rate": {
+                                                            "type": "number"
+                                                        },
+                                                        "term-in-months": {
+                                                            "type": "string"
+                                                        },
+                                                        "monthly-payment": {
+                                                            "type": "number"
+                                                        },
+                                                        "commission-inc-gst": {
+                                                            "type": "number"
+                                                        },
+                                                        "bank-fees": {
+                                                            "type": "integer"
+                                                        },
+                                                        "broker-fee": {
+                                                            "type": "integer"
+                                                        },
+                                                        "naf": {
+                                                            "type": "integer"
+                                                        },
+                                                        "balloon": {
+                                                            "type": "integer"
+                                                        },
+                                                        "account-fee": {
+                                                            "type": "integer"
+                                                        },
+                                                        "comparison-rate": {
+                                                            "type": "number"
+                                                        }
+                                                    }
+                                                },
+                                                "variables": {
+                                                    "type": "object",
+                                                    "properties": {
+                                                        "ppsr": {
+                                                            "type": "integer"
+                                                        },
+                                                        "monthly-account-fee": {
+                                                            "type": "integer"
+                                                        },
+                                                        "setup-risk-fee": {
+                                                            "type": "integer"
+                                                        }
+                                                    }
+                                                },
+                                                "model": {
+                                                    "type": "object",
+                                                    "properties": {
+                                                        "inputs": {
+                                                            "type": "object",
+                                                            "properties": {
+                                                                "quote-type": {
+                                                                    "type": "string"
+                                                                },
+                                                                "loan-product": {
+                                                                    "type": "string"
+                                                                },
+                                                                "amount-required": {
+                                                                    "type": "string"
+                                                                },
+                                                                "term-requested": {
+                                                                    "type": "string"
+                                                                },
+                                                                "balloon-requested": {
+                                                                    "type": "string"
+                                                                },
+                                                                "payment-terms": {
+                                                                    "type": "string"
+                                                                },
+                                                                "residential-status": {
+                                                                    "type": "string"
+                                                                },
+                                                                "employment-type": {
+                                                                    "type": "string"
+                                                                },
+                                                                "credit-history": {
+                                                                    "type": "string"
+                                                                },
+                                                                "business-income-verification-method": {
+                                                                    "type": "string"
+                                                                },
+                                                                "credit-score-range": {
+                                                                    "type": "string"
+                                                                },
+                                                                "asset-type": {
+                                                                    "type": "string"
+                                                                },
+                                                                "sub-asset-type": {
+                                                                    "type": "string"
+                                                                },
+                                                                "vendor-type": {
+                                                                    "type": "string"
+                                                                },
+                                                                "vehicle-condition": {
+                                                                    "type": "string"
+                                                                },
+                                                                "vehicle-year": {
+                                                                    "type": "string"
+                                                                },
+                                                                "nvic": {
+                                                                    "type": "string"
+                                                                },
+                                                                "trade-low": {
+                                                                    "type": "string"
+                                                                },
+                                                                "trade-value": {
+                                                                    "type": "string"
+                                                                },
+                                                                "retail-value": {
+                                                                    "type": "string"
+                                                                },
+                                                                "dealer-retail": {
+                                                                    "type": "string"
+                                                                },
+                                                                "vehicle-make": {
+                                                                    "type": "string"
+                                                                },
+                                                                "vehicle-model": {
+                                                                    "type": "string"
+                                                                },
+                                                                "vehicle-variant": {
+                                                                    "type": "string"
+                                                                },
+                                                                "vehicle-series": {
+                                                                    "type": "string"
+                                                                },
+                                                                "vehicle-transmission": {
+                                                                    "type": "string"
+                                                                },
+                                                                "vehicle-fuel-type": {
+                                                                    "type": "string"
+                                                                },
+                                                                "vehicle-body-type": {
+                                                                    "type": "string"
+                                                                },
+                                                                "vehicle-glasses-description": {
+                                                                    "type": "string"
+                                                                },
+                                                                "vehicle-doors": {
+                                                                    "type": "string"
+                                                                },
+                                                                "vehicle-gross-mass": {
+                                                                    "type": "string"
+                                                                },
+                                                                "vehicle-rrp": {
+                                                                    "type": "string"
+                                                                },
+                                                                "guid": {
+                                                                    "type": "string"
+                                                                },
+                                                                "quote-id": {
+                                                                    "type": "string"
+                                                                },
+                                                                "page": {
+                                                                    "type": "string"
+                                                                },
+                                                                "requested-broker-fee": {
+                                                                    "type": "string"
+                                                                },
+                                                                "requested-writing-rate": {
+                                                                    "type": "string"
+                                                                },
+                                                                "customer-discount-rate": {
+                                                                    "type": "string"
+                                                                },
+                                                                "term-current-employment": {
+                                                                    "type": "string"
+                                                                },
+                                                                "previous-bankrupt": {
+                                                                    "type": "string"
+                                                                },
+                                                                "abn-registered-term": {
+                                                                    "type": "string"
+                                                                },
+                                                                "gst-registered-term": {
+                                                                    "type": "string"
+                                                                },
+                                                                "gap-between-jobs": {
+                                                                    "type": "string"
+                                                                },
+                                                                "deposit": {
+                                                                    "type": "string"
+                                                                },
+                                                                "vehicle-purchase-price": {
+                                                                    "type": "string"
+                                                                },
+                                                                "payout-amount": {
+                                                                    "type": "string"
+                                                                },
+                                                                "trade-in-amount": {
+                                                                    "type": "string"
+                                                                },
+                                                                "term-previous-employment": {
+                                                                    "type": "string"
+                                                                },
+                                                                "term-current-residential": {
+                                                                    "type": "string"
+                                                                },
+                                                                "term-previous-residential": {
+                                                                    "type": "string"
+                                                                },
+                                                                "client-age": {
+                                                                    "type": "string"
+                                                                },
+                                                                "date-of-birth": {
+                                                                    "type": "string",
+                                                                    "pattern": "\\d{4}-\\d{2}-\\d{2}",
+                                                                    "example": "2020-01-01"
+                                                                },
+                                                                "use-defaults": {
+                                                                    "type": "string"
+                                                                },
+                                                                "token": {
+                                                                    "type": "string"
+                                                                }
+                                                            }
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    },
+    "required": [
+        "data"
+    ]
+}

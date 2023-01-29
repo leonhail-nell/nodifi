@@ -1,0 +1,14 @@
+{
+    "$id": "event-logs.show",
+    "title": "Individual event log resource",
+    "type": "object",
+    "description": "Describes the format of an event log resource.",
+    "properties": {
+        "data": {
+            "$ref": "./event-log.json"
+        }
+    },
+    "required": [
+        "data"
+    ]
+}

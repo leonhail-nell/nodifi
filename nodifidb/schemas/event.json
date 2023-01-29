@@ -1,0 +1,50 @@
+{
+    "$id": "event",
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+        "type": {
+            "type": "string",
+            "default": "events",
+            "readOnly": true
+        },
+        "id": {
+            "type": "string",
+            "example": "1",
+            "format": "int64"
+        },
+        "attributes": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+                "name": {
+                    "type": "string",
+                    "maxLength": 255,
+                    "example": "users.loggedIn"
+                },
+                "created-at": {
+                    "type": "string",
+                    "pattern": "\\d{4}-\\d{2}-\\d{2} \\d{2}:\\d{2}:\\d{2}",
+                    "example": "2022-12-22 11:33:02",
+                    "readOnly": true
+                },
+                "updated-at": {
+                    "type": "string",
+                    "pattern": "\\d{4}-\\d{2}-\\d{2} \\d{2}:\\d{2}:\\d{2}",
+                    "example": "2022-12-22 11:33:02",
+                    "readOnly": true
+                }
+            }
+        },
+        "relationships": {
+            "type": "object"
+        }
+    },
+    "required": [
+        "type",
+        "id",
+        "attributes"
+    ],
+    "title": "Event",
+    "description": "The event resource definition."
+}

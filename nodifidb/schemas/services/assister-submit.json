@@ -1,0 +1,14 @@
+{
+    "type": "object",
+    "properties": {
+        "message": {
+            "type": "string",
+            "example": "Successful Service call."
+        }
+    },
+    "required": [
+        "message"
+    ],
+    "title": "Assister Submit",
+    "description": "Assister submit service definition."
+}

@@ -1,0 +1,15 @@
+{
+    "type": "object",
+    "x-examples": {
+        "example-1": {
+            "message": "Successful Service call."
+        }
+    },
+    "additionalProperties": false,
+    "properties": {
+        "message": {
+            "type": "string"
+        }
+    },
+    "readOnly": true
+}

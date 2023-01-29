@@ -1,5 +1,69 @@
 {
-    "$id": "group",
-    "type": "object",
-    "properties": {}
+	"type": "object",
+	"$id": "group",
+	"title": "Group",
+	"description": "The group resource definition.",
+	"additionalProperties": false,
+	"properties": {
+		"type": {
+			"type": "string",
+			"default": "groups",
+			"readOnly": true
+		},
+		"id": {
+			"type": "string",
+			"format": "int64",
+			"example": "1"
+		},
+		"attributes": {
+			"type": "object",
+			"additionalProperties": false,
+			"properties": {
+				"name": {
+					"type": "string",
+					"example": "My Group"
+				},
+				"slug": {
+					"type": "string",
+					"example": "my-group"
+				},
+				"group-type": {
+					"type": [
+						"string",
+						"null"
+					],
+					"enum": [
+						"Organisation",
+						"Business Group",
+						"Site",
+						null
+					]
+				},
+				"can-own-applications": {
+					"type": "integer",
+					"example": 1
+				},
+				"created-at": {
+					"type": "string",
+					"pattern": "\\d{4}-\\d{2}-\\d{2} \\d{2}:\\d{2}:\\d{2}",
+					"example": "2022-12-08 01:21:21",
+					"readOnly": true
+				},
+				"updated-at": {
+					"type": "string",
+					"pattern": "\\d{4}-\\d{2}-\\d{2} \\d{2}:\\d{2}:\\d{2}",
+					"example": "2022-12-08 01:21:21",
+					"readOnly": true
+				}
+			}
+		},
+		"relationships": {
+			"type": "object"
+		}
+	},
+	"required": [
+		"type",
+		"id",
+		"attributes"
+	]
 }

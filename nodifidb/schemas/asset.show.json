@@ -1,0 +1,15 @@
+{
+	"$id": "assets.show",
+	"type": "object",
+	"title": "Individual asset resource",
+	"description": "Describes the format of an asset resource.",
+	"additionalProperties": false,
+	"properties": {
+		"data": {
+			"$ref": "./asset.json"
+		}
+	},
+	"required": [
+		"data"
+	]
+}

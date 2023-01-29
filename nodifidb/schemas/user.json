@@ -1,5 +1,82 @@
 {
     "$id": "user",
     "type": "object",
-    "properties": {}
+    "additionalProperties": false,
+    "properties": {
+        "type": {
+            "type": "string",
+            "default": "users",
+            "readOnly": true
+        },
+        "id": {
+            "type": "string",
+            "format": "int64",
+            "example": "1"
+        },
+        "attributes": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+                "active": {
+                    "type": [
+                        "integer",
+                        "null"
+                    ],
+                    "example": 1,
+                    "enum": [
+                        0,
+                        1,
+                        null
+                    ]
+                },
+                "username": {
+                    "type": "string",
+                    "maxLength": 255,
+                    "example": "nodifi.user11"
+                },
+                "email": {
+                    "type": "string",
+                    "maxLength": 255,
+                    "example": "nodifi.user11@nodifi.com.au"
+                },
+                "email-verified-at": {
+                    "type": [
+                        "string",
+                        "null"
+                    ],
+                    "pattern": "\\d{4}-\\d{2}-\\d{2} \\d{2}:\\d{2}:\\d{2}",
+                    "example": "2022-09-29 03:12:24"
+                },
+                "remember-token": {
+                    "type": [
+                        "string",
+                        "null"
+                    ],
+                    "example": "yes"
+                },
+                "created-at": {
+                    "type": "string",
+                    "pattern": "\\d{4}-\\d{2}-\\d{2} \\d{2}:\\d{2}:\\d{2}",
+                    "example": "2022-09-29 03:12:24",
+                    "readOnly": true
+                },
+                "updated-at": {
+                    "type": "string",
+                    "pattern": "\\d{4}-\\d{2}-\\d{2} \\d{2}:\\d{2}:\\d{2}",
+                    "example": "2022-09-29 03:12:24",
+                    "readOnly": true
+                }
+            }
+        },
+        "relationships": {
+            "type": "object"
+        }
+    },
+    "required": [
+        "type",
+        "id",
+        "attributes"
+    ],
+    "description": "The user resource definition.",
+    "title": "User"
 }

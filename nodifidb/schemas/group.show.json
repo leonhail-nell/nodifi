@@ -1,0 +1,15 @@
+{
+	"$id": "groups.show",
+	"type": "object",
+	"title": "Individual group resource",
+	"description": "Describes the format of an group resource.",
+	"additionalProperties": false,
+	"properties": {
+		"data": {
+			"$ref": "./group.json"
+		}
+	},
+	"required": [
+		"data"
+	]
+}

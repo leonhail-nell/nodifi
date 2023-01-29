@@ -1,0 +1,50 @@
+{
+    "type": "object",
+    "x-examples": {
+        "example-1": {
+            "message": "Application successfully created",
+            "application": {
+                "id": 2,
+                "guid": "the-uuid-is-unique"
+            },
+            "links": {
+                "self": "http://nodifi.nodificloud.test/testing-group/applications/b2b-landing?app=the-uuid-is-unique"
+            }
+        }
+    },
+    "additionalProperties": false,
+    "description": "Lixi Transaction service definition.",
+    "properties": {
+        "message": {
+            "type": "string",
+            "example": "Application successfully created"
+        },
+        "application": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+                "id": {
+                    "type": "integer"
+                },
+                "guid": {
+                    "type": "string"
+                }
+            }
+        },
+        "links": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+                "self": {
+                    "type": "string"
+                }
+            }
+        }
+    },
+    "required": [
+        "message",
+        "application",
+        "links"
+    ],
+    "title": "Lixi Transaction"
+}

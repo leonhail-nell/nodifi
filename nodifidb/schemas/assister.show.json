@@ -1,0 +1,15 @@
+{
+	"$id": "assisters.show",
+	"type": "object",
+	"title": "Individual assister resource",
+	"description": "Describes the format of an assister resource.",
+	"additionalProperties": false,
+	"properties": {
+		"data": {
+			"$ref": "./assister.json"
+		}
+	},
+	"required": [
+		"data"
+	]
+}

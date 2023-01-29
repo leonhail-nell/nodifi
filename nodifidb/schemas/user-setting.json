@@ -1,0 +1,236 @@
+{
+  "$id": "user.settings",
+  "type": "object",
+  "x-examples": {
+    "example-1": {
+      "type": "user-settings",
+      "id": "88",
+      "attributes": {
+        "bid": 0,
+        "b2b": 1,
+        "assister": 0,
+        "locked-rate": null,
+        "locked-discount": null,
+        "can-submit-app-own": null,
+        "can-submit-app-others": null,
+        "can-select-app-owner-own": null,
+        "can-select-app-owner-others": null,
+        "attach-to-users-on-applications-created": null,
+        "attach-to-users-on-applications-updated": null,
+        "can-select-application": null,
+        "can-select-quote": null,
+        "can-select-tnf": null,
+        "can-select-scenario": null,
+        "can-select-app-consumer-asset": null,
+        "can-select-app-consumer-personal": null,
+        "can-select-app-commercial-asset": null,
+        "can-select-app-commercial-funding": null
+      },
+      "relationships": {
+        "owner": {
+          "data": null
+        }
+      }
+    }
+  },
+  "description": "The user setting resource definition.",
+  "additionalProperties": false,
+  "title": "User Setting",
+  "examples": [],
+  "properties": {
+    "type": {
+      "type": "string",
+      "example": "user-settings",
+      "readOnly": true
+    },
+    "id": {
+      "type": "string"
+    },
+    "attributes": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "bid": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "enum": [
+            null,
+            1,
+            0
+          ]
+        },
+        "b2b": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "enum": [
+            null,
+            1,
+            0
+          ]
+        },
+        "assister": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "enum": [
+            null,
+            1,
+            0
+          ]
+        },
+        "locked-rate": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "enum": [
+            null,
+            1,
+            0
+          ]
+        },
+        "locked-discount": {
+          "type": [
+            "null",
+            "number"
+          ]
+        },
+        "can-submit-app-own": {
+          "type": "integer",
+          "enum": [
+            1,
+            0
+          ]
+        },
+        "can-submit-app-others": {
+          "type": "integer",
+          "enum": [
+            1,
+            0
+          ]
+        },
+        "can-select-app-owner-own": {
+          "type": "integer",
+          "enum": [
+            1,
+            0
+          ]
+        },
+        "can-select-app-owner-others": {
+          "type": "integer",
+          "enum": [
+            1,
+            0
+          ]
+        },
+        "attach-to-users-on-applications-created": {
+          "type": "integer",
+          "enum": [
+            1,
+            0
+          ]
+        },
+        "attach-to-users-on-applications-updated": {
+          "type": "integer",
+          "enum": [
+            1,
+            0
+          ]
+        },
+        "can-select-application": {
+          "type": "integer",
+          "enum": [
+            1,
+            0
+          ]
+        },
+        "can-select-quote": {
+          "type": "integer",
+          "enum": [
+            1,
+            0
+          ]
+        },
+        "can-select-tnf": {
+          "type": "integer",
+          "enum": [
+            1,
+            0
+          ]
+        },
+        "can-select-scenario": {
+          "type": "integer",
+          "enum": [
+            1,
+            0
+          ]
+        },
+        "can-select-app-consumer-asset": {
+          "type": "integer",
+          "enum": [
+            1,
+            0
+          ]
+        },
+        "can-select-app-consumer-personal": {
+          "type": "integer",
+          "enum": [
+            1,
+            0
+          ]
+        },
+        "can-select-app-commercial-asset": {
+          "type": "integer",
+          "enum": [
+            1,
+            0
+          ]
+        },
+        "can-select-app-commercial-funding": {
+          "type": "integer",
+          "enum": [
+            1,
+            0
+          ]
+        },
+        "can-select-app-inspector": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "enum": [
+            null,
+            1,
+            0
+          ]
+        },
+        "can-select-integrations": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "asset-broker": {
+          "type": "integer",
+          "enum": [
+            1,
+            0
+          ]
+        }
+      }
+    },
+    "relationships": {
+      "type": "object"
+    }
+  },
+  "required": [
+    "type",
+    "id",
+    "attributes"
+  ]
+}

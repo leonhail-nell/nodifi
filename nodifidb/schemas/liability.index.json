@@ -1,0 +1,29 @@
+{
+    "$id": "liability.index",
+    "type": "object",
+    "title": "Liability List",
+    "x-stoplight": {
+        "id": "tolsa4ml7p6gr"
+    },
+    "additionalProperties": false,
+    "properties": {
+        "data": {
+            "type": "array",
+            "items": {
+                "$ref": "./liability.json"
+            }
+        },
+        "meta": {
+            "$ref": "./meta/pagination.json"
+        },
+        "links": {
+            "$ref": "./meta/links.json"
+        }
+    },
+    "required": [
+        "data",
+        "meta",
+        "links"
+    ],
+    "description": "Return a paginated list of liability resources."
+}

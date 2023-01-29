@@ -1,0 +1,21 @@
+{
+    "type": "object",
+    "x-examples": {
+        "example-1": {
+            "message": "Successful Service call."
+        }
+    },
+    "additionalProperties": false,
+    "properties": {
+        "message": {
+            "type": "string",
+            "example": "Successful Service call.",
+            "readOnly": true
+        }
+    },
+    "required": [
+        "message"
+    ],
+    "title": "Convert Application",
+    "description": "Convert Application service definition."
+}

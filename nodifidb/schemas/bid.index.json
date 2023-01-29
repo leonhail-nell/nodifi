@@ -1,0 +1,26 @@
+{
+	"$id": "bids.index",
+	"type": "object",
+	"title": "Bid list",
+	"additionalProperties": false,
+	"properties": {
+		"data": {
+			"type": "array",
+			"items": {
+				"$ref": "./bid.json"
+			}
+		},
+		"meta": {
+			"$ref": "./meta/pagination.json"
+		},
+		"links": {
+			"$ref": "./meta/links.json"
+		}
+	},
+	"required": [
+		"data",
+		"meta",
+		"links"
+	],
+	"description": "Return a paginated list of bid resources."
+}

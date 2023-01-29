@@ -1,0 +1,135 @@
+{
+    "type": "object",
+    "title": "Init Status",
+    "description": "Init status service definition.",
+    "properties": {
+        "data": {
+            "type": "object",
+            "properties": {
+                "application": {
+                    "$ref": "../application.json"
+                }
+            }
+        },
+        "included": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "properties": {
+                    "type": {
+                        "type": "string",
+                        "example": "flow-statuses"
+                    },
+                    "id": {
+                        "type": "string",
+                        "example": "13"
+                    },
+                    "attributes": {
+                        "type": "object",
+                        "properties": {
+                            "current-step": {
+                                "type": "integer",
+                                "example": 1
+                            },
+                            "highest-step": {
+                                "type": "null"
+                            },
+                            "completed": {
+                                "type": "integer",
+                                "example": 0
+                            },
+                            "data": {
+                                "type": "null"
+                            },
+                            "created-at": {
+                                "type": "string",
+                                "example": "2023-01-09 05:29:43",
+                                "pattern": "\\d{4}-\\d{2}-\\d{2} \\d{2}:\\d{2}:\\d{2}",
+                                "readOnly": true
+                            },
+                            "updated-at": {
+                                "type": "string",
+                                "example": "2023-01-09 05:29:43",
+                                "pattern": "\\d{4}-\\d{2}-\\d{2} \\d{2}:\\d{2}:\\d{2}",
+                                "readOnly": true
+                            }
+                        }
+                    },
+                    "relationships": {
+                        "type": "object",
+                        "properties": {
+                            "application": {
+                                "type": "object",
+                                "properties": {
+                                    "data": {
+                                        "type": "object",
+                                        "properties": {
+                                            "type": {
+                                                "type": "string",
+                                                "example": "applications"
+                                            },
+                                            "id": {
+                                                "type": "string",
+                                                "example": "1"
+                                            }
+                                        }
+                                    }
+                                }
+                            },
+                            "flow": {
+                                "type": "object",
+                                "properties": {
+                                    "data": {
+                                        "type": "object",
+                                        "properties": {
+                                            "type": {
+                                                "type": "string",
+                                                "example": "flows"
+                                            },
+                                            "id": {
+                                                "type": "string",
+                                                "example": "35"
+                                            }
+                                        }
+                                    }
+                                }
+                            },
+                            "step-statuses": {
+                                "type": "object",
+                                "properties": {
+                                    "data": {
+                                        "type": "array",
+                                        "items": {
+                                            "type": "object",
+                                            "properties": {
+                                                "type": {
+                                                    "type": "string",
+                                                    "example": "step-statuses"
+                                                },
+                                                "id": {
+                                                    "type": "string",
+                                                    "example": "70"
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
+                            },
+                            "entity": {
+                                "type": "object",
+                                "properties": {
+                                    "data": {
+                                        "type": "null"
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    },
+    "required": [
+        "data"
+    ]
+}

@@ -1,0 +1,53 @@
+{
+    "$id": "role",
+    "type": "object",
+    "x-examples": {
+        "example-1": {
+            "type": "roles",
+            "id": "1-1",
+            "attributes": {
+                "name": "admin",
+                "active": 1
+            },
+            "relationships": {}
+        }
+    },
+    "additionalProperties": false,
+    "description": "The role resource definition.",
+    "title": "Role",
+    "properties": {
+        "type": {
+            "type": "string",
+            "example": "roles",
+            "readOnly": true
+        },
+        "id": {
+            "type": "string",
+            "example": "1"
+        },
+        "attributes": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+                "name": {
+                    "type": "string"
+                },
+                "active": {
+                    "type": "integer",
+                    "enum": [
+                        1,
+                        0
+                    ]
+                }
+            }
+        },
+        "relationships": {
+            "type": "object"
+        }
+    },
+    "required": [
+        "type",
+        "id",
+        "attributes"
+    ]
+}

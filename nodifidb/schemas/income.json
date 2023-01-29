@@ -1,5 +1,553 @@
 {
-    "$id": "income",
-    "type": "object",
-    "properties": {}
+  "$id": "income",
+  "type": "object",
+  "x-examples": {
+    "example-1": {
+      "type": "incomes",
+      "id": "11",
+      "attributes": {
+        "abn": "1234 5678 90",
+        "additional-notes": "Test Income 2",
+        "benefit-amount": 123.45,
+        "bonus-monthly-net": 123.67,
+        "business-name": "Income Business Name",
+        "commission-monthly-net": 0.1,
+        "contact-person-direct-mobile": "61412345678",
+        "employment-contact-phone": null,
+        "depreciation": 456.56,
+        "employer-name": "Employer Name",
+        "employment-contact-person": "John Smith",
+        "employment-job-status": "Full-Time",
+        "employment-on-probation": "No",
+        "end-date": null,
+        "gross-annual-income": 72000,
+        "income-additional-comments": "Plus Super",
+        "income-period": "Fortnightly",
+        "income-situation": "Previous",
+        "situation-casual-under-20-hours": null,
+        "income-verification-method": null,
+        "investment-income": 266.88,
+        "job-title": "API Tester",
+        "nature-of-business": "Nature",
+        "net-income": 50000,
+        "net-monthly-amount": 7000,
+        "net-standard-pay": 5000,
+        "no-income-reason": "Student",
+        "other-benefit-description": "Other benefit.",
+        "overtime-pay-monthly-net": 1000,
+        "profit-before-tax-annual": 25000,
+        "reporting-period": "Previous FY",
+        "revenue": 80000,
+        "same-industry": "Yes",
+        "self-employed-date-registered-abn": "2020-01-29",
+        "self-employed-date-registered-gst": "2020-01-20",
+        "self-employed-gst-registered": "Yes",
+        "start-date": null,
+        "estimated-term-in-months": null,
+        "estimated-gap-before-in-weeks": null,
+        "work-allowance-net-monthly": 123.45,
+        "lender-plenti-industry": null,
+        "lender-plenti-occupation": null,
+        "lender-now-finance-partner-employed": null,
+        "lender-society-one-occupation": null,
+        "created-at": "2022-11-27 21:18:33",
+        "updated-at": "2022-11-27 21:18:33"
+      }
+    }
+  },
+  "additionalProperties": false,
+  "title": "Income",
+  "description": "The income resource definition.",
+  "properties": {
+    "type": {
+      "type": "string",
+      "example": "incomes",
+      "readOnly": true
+    },
+    "id": {
+      "type": "string",
+      "example": "1"
+    },
+    "attributes": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "abn": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 30
+        },
+        "additional-notes": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "benefit-amount": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "format": "double"
+        },
+        "bonus-monthly-net": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "format": "double"
+        },
+        "business-name": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 128
+        },
+        "commission-monthly-net": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "format": "double"
+        },
+        "contact-person-direct-mobile": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 255
+        },
+        "employment-contact-phone": {
+          "type": "null"
+        },
+        "depreciation": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "format": "double"
+        },
+        "employer-name": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 128
+        },
+        "employment-contact-person": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 128
+        },
+        "employment-job-status": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 255,
+          "enum": [
+            "Full-Time",
+            "Part-Time",
+            "Casual",
+            "Contract",
+            "Self-Employed - Sole-Trader",
+            "Self-Employed - Company",
+            "Self-Employed - Other",
+            "Not Gainfully Employed",
+            "Other Income",
+            null
+          ]
+        },
+        "employment-on-probation": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 20,
+          "enum": [
+            "Yes",
+            "No",
+            null
+          ]
+        },
+        "end-date": {
+          "type": [
+            "null",
+            "string"
+          ],
+          "pattern": "\\d{4}-\\d{2}-\\d{2}",
+          "format": "date"
+        },
+        "gross-annual-income": {
+          "type": [
+            "null",
+            "number"
+          ],
+          "format": "double"
+        },
+        "income-additional-comments": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 255
+        },
+        "income-period": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 255,
+          "enum": [
+            "Weekly",
+            "Fortnightly",
+            "Monthly",
+            "Annual",
+            null
+          ]
+        },
+        "income-situation": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "enum": [
+            "Current",
+            "Secondary",
+            "Previous",
+            null
+          ]
+        },
+        "situation-casual-under-20-hours": {
+          "type": [
+            "null",
+            "string"
+          ],
+          "enum": [
+            "Yes",
+            "No",
+            null
+          ]
+        },
+        "income-verification-method": {
+          "type": [
+            "null",
+            "string"
+          ],
+          "enum": [
+            "Full Documentation",
+            "No Documentation",
+            "Self Declaration",
+            null
+          ]
+        },
+        "investment-income": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "format": "double"
+        },
+        "job-title": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 120
+        },
+        "nature-of-business": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 128
+        },
+        "net-income": {
+          "type": [
+            "null",
+            "number"
+          ],
+          "format": "double"
+        },
+        "net-monthly-amount": {
+          "type": [
+            "null",
+            "number"
+          ],
+          "format": "double"
+        },
+        "net-standard-pay": {
+          "type": [
+            "null",
+            "number"
+          ],
+          "format": "double"
+        },
+        "no-income-reason": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 255,
+          "enum": [
+            "Student",
+            "Travel",
+            "Illness",
+            "Prison",
+            "Unpaid Maternity Leave",
+            "Other Reason",
+            null
+          ]
+        },
+        "other-benefit-description": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 255
+        },
+        "overtime-pay-monthly-net": {
+          "type": [
+            "null",
+            "number"
+          ],
+          "format": "double"
+        },
+        "profit-before-tax-annual": {
+          "type": [
+            "null",
+            "number"
+          ],
+          "format": "double"
+        },
+        "reporting-period": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 255,
+          "enum": [
+            "Previous FY",
+            "Current FY YTD",
+            "Projected",
+            null
+          ]
+        },
+        "revenue": {
+          "type": [
+            "null",
+            "number"
+          ],
+          "format": "double"
+        },
+        "same-industry": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 20,
+          "enum": [
+            "Yes",
+            "No",
+            null
+          ]
+        },
+        "self-employed-date-registered-abn": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "\\d{4}-\\d{2}-\\d{2}",
+          "format": "date"
+        },
+        "self-employed-date-registered-gst": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "\\d{4}-\\d{2}-\\d{2}",
+          "format": "date"
+        },
+        "self-employed-gst-registered": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 255
+        },
+        "start-date": {
+          "type": [
+            "null",
+            "string"
+          ],
+          "pattern": "\\d{4}-\\d{2}-\\d{2}",
+          "format": "date"
+        },
+        "estimated-term-in-months": {
+          "type": [
+            "null",
+            "integer"
+          ]
+        },
+        "estimated-gap-before-in-weeks": {
+          "type": [
+            "null",
+            "integer"
+          ]
+        },
+        "work-allowance-net-monthly": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "format": "double"
+        },
+        "lender-plenti-industry": {
+          "type": [
+            "null",
+            "string"
+          ],
+          "enum": [
+            "Agribusiness",
+            "AssetWealthManagement",
+            "BankingAndCapitalMarkets",
+            "ConstructionTransportation",
+            "Defence",
+            "Education",
+            "EnergyOilGas",
+            "EntertainmentMedia",
+            "FinancialServices",
+            "Government",
+            "Healthcare",
+            "Infrastructure",
+            "Insurance",
+            "Mining",
+            "PowerUtilities",
+            "RealEstate",
+            "RetailConsumer",
+            "Superannuation",
+            "Technology",
+            "Other",
+            null
+          ]
+        },
+        "lender-plenti-occupation": {
+          "type": [
+            "null",
+            "string"
+          ],
+          "enum": [
+            "AccountantFinancialAnalyst",
+            "Administrator",
+            "CabinCrew",
+            "CeoChairman",
+            "Chef",
+            "Clergy",
+            "ContractorConsultant",
+            "DefenceWorker",
+            "Diplomat",
+            "Driver",
+            "Engineer",
+            "FactoryWorker",
+            "GovernmentOfficial",
+            "HousePerson",
+            "Journalist",
+            "Labourer",
+            "LegalProfessional",
+            "Manager",
+            "ManagingDirector",
+            "MusicianActor",
+            "Nurse",
+            "OfficeWorker",
+            "Pensioner",
+            "Pilot",
+            "PoliceLawEnforcement",
+            "Professional",
+            "Sales",
+            "Scientist",
+            "SelfEmployed",
+            "SelfFundedRetiree",
+            "ServiceWorker",
+            "SystemsAnalystProgrammer",
+            "TeacherEducator",
+            "TeamLeaderSupervisor",
+            "Other",
+            null
+          ]
+        },
+        "lender-now-finance-partner-employed": {
+          "type": [
+            "null",
+            "string"
+          ]
+        },
+        "lender-society-one-occupation": {
+          "type": [
+            "null",
+            "string"
+          ],
+          "enum": [
+            "Director",
+            "Manager",
+            "Office Staff",
+            "Professional",
+            "Sales/Retail",
+            "Student",
+            "Trade",
+            "Other",
+            null
+          ]
+        },
+        "lender-pepper-industry": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "lender-pepper-occupation": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "lender-wisr-occupation": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "lender-wisr-industry": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "created-at": {
+          "type": "string",
+          "pattern": "\\d{4}-\\d{2}-\\d{2} \\d{2}:\\d{2}:\\d{2}",
+          "example": "2025-05-05 23:22:22",
+          "readOnly": true
+        },
+        "updated-at": {
+          "type": "string",
+          "pattern": "\\d{4}-\\d{2}-\\d{2} \\d{2}:\\d{2}:\\d{2}",
+          "example": "2023-05-05 23:22:11",
+          "readOnly": true
+        }
+      }
+    },
+    "relationships": {
+      "type": "object"
+    }
+  },
+  "required": [
+    "type",
+    "id",
+    "attributes"
+  ]
 }

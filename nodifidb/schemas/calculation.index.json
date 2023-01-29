@@ -1,0 +1,29 @@
+{
+    "$id": "calculation.index",
+    "type": "object",
+    "title": "Calculation list",
+    "x-stoplight": {
+        "id": "qjhgrnmp0e93y"
+    },
+    "description": "Return a paginated list of calculation resources.",
+    "additionalProperties": false,
+    "properties": {
+        "data": {
+            "type": "array",
+            "items": {
+                "$ref": "./calculation.json"
+            }
+        },
+        "meta": {
+            "$ref": "./meta/pagination.json"
+        },
+        "links": {
+            "$ref": "./meta/links.json"
+        }
+    },
+    "required": [
+        "data",
+        "meta",
+        "links"
+    ]
+}

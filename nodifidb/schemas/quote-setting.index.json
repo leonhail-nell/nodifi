@@ -1,0 +1,26 @@
+{
+    "$id": "quote-settings.index",
+    "type": "object",
+    "title": "Quote Setting list",
+    "additionalProperties": false,
+    "properties": {
+        "data": {
+            "type": "array",
+            "items": {
+                "$ref": "./quote-setting.json"
+            }
+        },
+        "meta": {
+            "$ref": "./meta/pagination.json"
+        },
+        "links": {
+            "$ref": "./meta/links.json"
+        }
+    },
+    "required": [
+        "data",
+        "meta",
+        "links"
+    ],
+    "description": "Return a paginated list of quote setting resources."
+}

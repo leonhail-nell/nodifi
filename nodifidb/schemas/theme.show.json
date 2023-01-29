@@ -1,0 +1,15 @@
+{
+    "$id": "themes.show",
+    "type": "object",
+    "title": "Individual theme resource",
+    "additionalProperties": false,
+    "properties": {
+        "data": {
+            "$ref": "./theme.json"
+        }
+    },
+    "required": [
+        "data"
+    ],
+    "description": "Describes the format of an theme resource."
+}

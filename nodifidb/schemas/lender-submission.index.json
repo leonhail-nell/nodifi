@@ -1,0 +1,26 @@
+{
+    "$id": "lender-submissions.index",
+    "type": "object",
+    "title": "Lender Submission list",
+    "additionalProperties": false,
+    "properties": {
+        "data": {
+            "type": "array",
+            "items": {
+                "$ref": "./lender-submission.json"
+            }
+        },
+        "meta": {
+            "$ref": "./meta/pagination.json"
+        },
+        "links": {
+            "$ref": "./meta/links.json"
+        }
+    },
+    "required": [
+        "data",
+        "meta",
+        "links"
+    ],
+    "description": "Return a paginated list of lender submission resources."
+}

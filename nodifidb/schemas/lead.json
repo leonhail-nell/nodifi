@@ -1,5 +1,325 @@
 {
-    "$id": "lead",
-    "type": "object",
-    "properties": {}
+  "$id": "lead",
+  "type": "object",
+  "title": "Lead",
+  "description": "The lead resource definition.",
+  "additionalProperties": false,
+  "properties": {
+    "type": {
+      "type": "string",
+      "example": "leads",
+      "readOnly": true
+    },
+    "id": {
+      "type": "string",
+      "example": "1",
+      "format": "int64",
+      "readOnly": true
+    },
+    "attributes": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "application-type": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "enum": [
+            "Consumer - Individual",
+            "Consumer - Individual - Non Borrowing Spouse",
+            "Consumer - Joint",
+            "Commercial - Company",
+            "Commercial - Partnership",
+            "Commercial - PAYG Chattel Mortgage",
+            "Commercial - Sole Trader",
+            "Commercial - Trust - Individual Trustee",
+            "Commercial - Trust - Company Trustee",
+            null
+          ],
+          "example": "Consumer - Individual"
+        },
+        "loan-type": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "enum": [
+            "Asset Finance",
+            "Property Finance",
+            "Unsecured",
+            "Novated Lease",
+            null
+          ],
+          "example": "Asset Finance"
+        },
+        "form": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "enum": [
+            "Start Quote",
+            "Tick n Flick",
+            "Scenario",
+            "Price My Car",
+            "Dealercell",
+            "Car Buyers",
+            "Leadify",
+            null
+          ],
+          "example": "Start Quote"
+        },
+        "form-version": {
+          "example": "1",
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "expanded": {
+          "example": "0",
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "finance-for-business-purposes": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "example": "No"
+        },
+        "financials-available": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "example": "This is a sample value. You can place long texts."
+        },
+        "person-1-first-name": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "example": "Juan"
+        },
+        "person-1-middle-name": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "example": "Miguel"
+        },
+        "person-1-last-name": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "example": "Luna"
+        },
+        "person-1-email": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "example": "juanmiguellunasample@example.com"
+        },
+        "person-1-mobile": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "example": "034242342"
+        },
+        "person-1-other-phone": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "example": "0646464"
+        },
+        "person-1-address-1-street-number": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "example": "29"
+        },
+        "person-1-address-1-street-name": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "example": "Marco Polo"
+        },
+        "person-1-address-1-street-type": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "example": "Avenue"
+        },
+        "person-1-address-1-suburb": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "example": "My Suburb"
+        },
+        "person-1-address-1-state": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "example": "Your State"
+        },
+        "person-1-address-1-postcode": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "example": "1929"
+        },
+        "person-1-address-1-country": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "example": "Australia"
+        },
+        "person-1-part": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "example": "19-29"
+        },
+        "business-1-abn-number": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "example": "39405035345"
+        },
+        "business-1-gst-registered": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "example": "Yes",
+          "enum": [
+            "Yes",
+            "No",
+            null
+          ]
+        },
+        "purchase-1-purchase-price": {
+          "example": "122906.19",
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "purchase-1-nvic": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "example": "13579"
+        },
+        "purchase-1-year-of-manufacture": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "example": "2021"
+        },
+        "purchase-1-make": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "example": "Some Make"
+        },
+        "purchase-1-model": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "example": "A Model"
+        },
+        "purchase-1-variant": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "example": "The Variant"
+        },
+        "purchase-1-kind": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "example": "9-2"
+        },
+        "notes": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "example": "9-2"
+        },
+        "name": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "example": "Sample Notes."
+        },
+        "description": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "example": "This is a sample description"
+        },
+        "strengths": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "example": "Sample Scenario Strengths"
+        },
+        "concerns": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "example": "Sample Scenario Concerns"
+        },
+        "created-at": {
+          "type": "string",
+          "pattern": "\\d{4}-\\d{2}-\\d{2} \\d{2}:\\d{2}:\\d{2}",
+          "example": "2022-12-01 03:56:24",
+          "readOnly": true
+        },
+        "updated-at": {
+          "type": "string",
+          "pattern": "\\d{4}-\\d{2}-\\d{2} \\d{2}:\\d{2}:\\d{2}",
+          "example": "2022-12-01 03:56:24",
+          "readOnly": true
+        }
+      }
+    },
+    "relationships": {
+      "type": "object"
+    }
+  },
+  "required": [
+    "type",
+    "id",
+    "attributes"
+  ]
 }

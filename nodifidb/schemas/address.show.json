@@ -1,0 +1,15 @@
+{
+    "$id": "addresses.show",
+    "type": "object",
+    "title": "Individual address resource",
+    "additionalProperties": false,
+    "properties": {
+        "data": {
+            "$ref": "./address.json"
+        }
+    },
+    "required": [
+        "data"
+    ],
+    "description": "Describes the format of an address resource."
+}

@@ -1,5 +1,134 @@
 {
     "$id": "file-note",
     "type": "object",
-    "properties": {}
+    "additionalProperties": false,
+    "properties": {
+        "type": {
+            "type": "string",
+            "default": "file-notes",
+            "readOnly": true
+        },
+        "id": {
+            "type": "string",
+            "format": "int64",
+            "example": "1"
+        },
+        "attributes": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+                "sf-comment-body": {
+                    "type": [
+                        "string",
+                        "null"
+                    ],
+                    "example": "Your Message Here"
+                },
+                "sf-file-note": {
+                    "type": [
+                        "string",
+                        "null"
+                    ],
+                    "example": "291sj3-2j23",
+                    "maxLength": 255
+                },
+                "sf-lead": {
+                    "type": [
+                        "string",
+                        "null"
+                    ],
+                    "maxLength": 255,
+                    "example": "19nf8d-4e3f"
+                },
+                "sf-opportunity": {
+                    "type": [
+                        "string",
+                        "null"
+                    ],
+                    "maxLength": 255,
+                    "example": "Something"
+                },
+                "sf-is-published": {
+                    "type": [
+                        "integer",
+                        "null"
+                    ],
+                    "example": 1,
+                    "enum": [
+                        1,
+                        0,
+                        null
+                    ]
+                },
+                "sf-created-date": {
+                    "type": [
+                        "string",
+                        "null"
+                    ],
+                    "pattern": "\\d{4}-\\d{2}-\\d{2} \\d{2}:\\d{2}:\\d{2}",
+                    "example": "2022-12-03 03:28:47"
+                },
+                "sf-last-modified-date": {
+                    "type": [
+                        "string",
+                        "null"
+                    ],
+                    "pattern": "\\d{4}-\\d{2}-\\d{2} \\d{2}:\\d{2}:\\d{2}",
+                    "example": "2022-12-03 03:28:47"
+                },
+                "sf-created-by": {
+                    "type": [
+                        "string",
+                        "null"
+                    ],
+                    "maxLength": 255,
+                    "example": "1"
+                },
+                "sf-creator-name": {
+                    "type": [
+                        "string",
+                        "null"
+                    ],
+                    "maxLength": 255,
+                    "example": "user"
+                },
+                "sf-last-modified-by": {
+                    "type": [
+                        "string",
+                        "null"
+                    ],
+                    "maxLength": 255,
+                    "example": "2"
+                },
+                "sf-last-modified-by-name": {
+                    "type": [
+                        "string",
+                        "null"
+                    ],
+                    "example": "user2",
+                    "maxLength": 255
+                },
+                "created-at": {
+                    "type": "string",
+                    "pattern": "\\d{4}-\\d{2}-\\d{2} \\d{2}:\\d{2}:\\d{2}",
+                    "example": "2022-12-03 03:28:47"
+                },
+                "updated-at": {
+                    "type": "string",
+                    "pattern": "\\d{4}-\\d{2}-\\d{2} \\d{2}:\\d{2}:\\d{2}",
+                    "example": "2022-12-03 03:28:47"
+                }
+            }
+        },
+        "relationships": {
+            "type": "object"
+        }
+    },
+    "required": [
+        "type",
+        "id",
+        "attributes"
+    ],
+    "title": "File Note",
+    "description": "The file note resource definition."
 }

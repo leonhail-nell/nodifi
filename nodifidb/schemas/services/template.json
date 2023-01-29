@@ -1,0 +1,331 @@
+{
+    "type": "object",
+    "title": "Template",
+    "description": "Template service definition.",
+    "properties": {
+        "data": {
+            "type": "object",
+            "properties": {
+                "application": {
+                    "$ref": "../application.json"
+                }
+            }
+        },
+        "included": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "properties": {
+                    "type": {
+                        "type": "string",
+                        "example": "loans"
+                    },
+                    "id": {
+                        "type": "string",
+                        "example": "12"
+                    },
+                    "attributes": {
+                        "type": "object",
+                        "properties": {
+                            "loan-type": {
+                                "type": "null"
+                            },
+                            "finance-for-business-purposes": {
+                                "type": "string",
+                                "example": "No"
+                            },
+                            "lead-purpose": {
+                                "type": "null"
+                            },
+                            "lead-loan-amount": {
+                                "type": "null"
+                            },
+                            "client-ideal-repayment": {
+                                "type": "null"
+                            },
+                            "requested-payment-frequency": {
+                                "type": "null"
+                            },
+                            "budgeted-payment-amount": {
+                                "type": "null"
+                            },
+                            "quoted-lender-selected": {
+                                "type": "null"
+                            },
+                            "quoted-term-months": {
+                                "type": "null"
+                            },
+                            "quoted-monthly-payments": {
+                                "type": "null"
+                            },
+                            "quoted-payment-terms": {
+                                "type": "null"
+                            },
+                            "quoted-naf": {
+                                "type": "null"
+                            },
+                            "quoted-balloon": {
+                                "type": "null"
+                            },
+                            "quoted-base-rate": {
+                                "type": "null"
+                            },
+                            "quoted-customer-rate": {
+                                "type": "null"
+                            },
+                            "quoted-broker-commission-inc-gst": {
+                                "type": "null"
+                            },
+                            "quoted-bank-fees": {
+                                "type": "null"
+                            },
+                            "quoted-broker-fee": {
+                                "type": "null"
+                            },
+                            "quoted-account-fee": {
+                                "type": "null"
+                            },
+                            "submission-comments": {
+                                "type": "null"
+                            },
+                            "sale-type": {
+                                "type": "null"
+                            },
+                            "sum-purchase-price": {
+                                "type": "null"
+                            },
+                            "bank-bsb-number": {
+                                "type": "null"
+                            },
+                            "bank-account-name": {
+                                "type": "null"
+                            },
+                            "bank-account-number": {
+                                "type": "null"
+                            },
+                            "personal-loan-reason": {
+                                "type": "null"
+                            },
+                            "requested-broker-fee": {
+                                "type": "null"
+                            },
+                            "requested-writing-rate": {
+                                "type": "null"
+                            },
+                            "customer-discount-rate": {
+                                "type": "null"
+                            },
+                            "quoted-results": {
+                                "type": "null"
+                            },
+                            "submit-to-lender": {
+                                "type": "null"
+                            },
+                            "lender-plenti-customer-reason": {
+                                "type": "null"
+                            },
+                            "lender-plenti-customer-reason-explanation": {
+                                "type": "null"
+                            },
+                            "lender-plenti-customer-paid-method-when-loan-due": {
+                                "type": "null"
+                            },
+                            "selected-lender-quote-algorithm-slug": {
+                                "type": "null"
+                            },
+                            "requested-required-loan-amount": {
+                                "type": "null"
+                            },
+                            "requested-term-months": {
+                                "type": "null"
+                            },
+                            "requested-payment-terms": {
+                                "type": "null"
+                            },
+                            "requested-balloon": {
+                                "type": "null"
+                            },
+                            "actual-required-loan-amount": {
+                                "type": "null"
+                            },
+                            "actual-payment-frequency": {
+                                "type": "null"
+                            },
+                            "actual-term-months": {
+                                "type": "null"
+                            },
+                            "actual-monthly-payments": {
+                                "type": "null"
+                            },
+                            "actual-payment-terms": {
+                                "type": "null"
+                            },
+                            "actual-naf": {
+                                "type": "null"
+                            },
+                            "actual-balloon": {
+                                "type": "null"
+                            },
+                            "actual-base-rate": {
+                                "type": "null"
+                            },
+                            "actual-customer-rate": {
+                                "type": "null"
+                            },
+                            "actual-broker-commission-inc-gst": {
+                                "type": "null"
+                            },
+                            "actual-bank-fees": {
+                                "type": "null"
+                            },
+                            "actual-broker-fee": {
+                                "type": "null"
+                            },
+                            "actual-account-fee": {
+                                "type": "null"
+                            },
+                            "actual-writing-rate": {
+                                "type": "null"
+                            },
+                            "actual-lender-reference": {
+                                "type": "null"
+                            },
+                            "other-lender-name": {
+                                "type": "null"
+                            },
+                            "actual-partner-split": {
+                                "type": "null"
+                            },
+                            "actual-total-amount-financed": {
+                                "type": "null"
+                            },
+                            "actual-lender-quote-algorithm-slug": {
+                                "type": "null"
+                            },
+                            "lender-morris-business-description": {
+                                "type": "null"
+                            },
+                            "lender-morris-source-of-business": {
+                                "type": "null"
+                            },
+                            "lender-morris-loan-purpose": {
+                                "type": "null"
+                            },
+                            "lender-morris-credit-history": {
+                                "type": "null"
+                            },
+                            "lender-pepper-risk-tier": {
+                                "type": "null"
+                            },
+                            "created-at": {
+                                "type": "string",
+                                "example": "2023-01-05 22:53:37",
+                                "pattern": "\\d{4}-\\d{2}-\\d{2} \\d{2}:\\d{2}:\\d{2}",
+                                "readOnly": true
+                            },
+                            "updated-at": {
+                                "type": "string",
+                                "example": "2023-01-05 22:53:37",
+                                "pattern": "\\d{4}-\\d{2}-\\d{2} \\d{2}:\\d{2}:\\d{2}",
+                                "readOnly": true
+                            }
+                        }
+                    },
+                    "relationships": {
+                        "type": "object",
+                        "properties": {
+                            "application": {
+                                "type": "object",
+                                "properties": {
+                                    "data": {
+                                        "type": "object",
+                                        "properties": {
+                                            "type": {
+                                                "type": "string",
+                                                "example": "applications"
+                                            },
+                                            "id": {
+                                                "type": "string",
+                                                "example": "1"
+                                            }
+                                        }
+                                    }
+                                }
+                            },
+                            "kind": {
+                                "type": "object",
+                                "properties": {
+                                    "data": {
+                                        "type": "object",
+                                        "properties": {
+                                            "type": {
+                                                "type": "string",
+                                                "example": "kinds"
+                                            },
+                                            "id": {
+                                                "type": "string",
+                                                "example": "2-5"
+                                            }
+                                        }
+                                    }
+                                }
+                            },
+                            "child-parts": {
+                                "type": "object",
+                                "properties": {
+                                    "data": {
+                                        "type": "array",
+                                        "items": {
+                                            "type": "object",
+                                            "properties": {
+                                                "type": {
+                                                    "type": "string",
+                                                    "example": "parts"
+                                                },
+                                                "id": {
+                                                    "type": "string",
+                                                    "example": "15"
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
+                            },
+                            "validations": {
+                                "type": "object",
+                                "properties": {
+                                    "meta": {
+                                        "type": "object",
+                                        "properties": {
+                                            "data-excluded": {
+                                                "type": "integer",
+                                                "example": 1
+                                            }
+                                        }
+                                    },
+                                    "links": {
+                                        "type": "object",
+                                        "properties": {
+                                            "self": {
+                                                "type": "string",
+                                                "example": "http://nodifi.nodifidb.test/api/v1/loans/12/relationships/validations"
+                                            },
+                                            "related": {
+                                                "type": "string",
+                                                "example": "http://nodifi.nodifidb.test/api/v1/loans/12/validations"
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    },
+    "required": [
+        "data",
+        "included"
+    ]
+}

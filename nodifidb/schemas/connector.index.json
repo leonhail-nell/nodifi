@@ -1,0 +1,21 @@
+{
+    "$id": "connectors.index",
+    "x-stoplight": {
+        "id": "7wtfem0ybe6ns"
+    },
+    "type": "object",
+    "title": "Lender API Connector list",
+    "additionalProperties": false,
+    "description": "Return a list of lender API connector resources.",
+    "properties": {
+        "data": {
+            "type": "array",
+            "items": {
+                "$ref": "./connector.json"
+            }
+        }
+    },
+    "required": [
+        "data"
+    ]
+}

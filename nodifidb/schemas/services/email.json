@@ -1,0 +1,19 @@
+{
+    "type": "object",
+    "x-examples": {
+        "example-1": {
+            "data": {}
+        }
+    },
+    "description": "Email service definition.",
+    "title": "Email",
+    "additionalProperties": false,
+    "properties": {
+        "data": {
+            "$ref": "../user.json"
+        }
+    },
+    "required": [
+        "data"
+    ]
+}

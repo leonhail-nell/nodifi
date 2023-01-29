@@ -1,0 +1,43 @@
+{
+    "type": "object",
+    "title": "Glass Guide",
+    "description": "Glass guide service definition.",
+    "properties": {
+        "data": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+                "type",
+                "attributes"
+            ],
+            "properties": {
+                "type": {
+                    "type": "string",
+                    "example": "glasses-guides"
+                },
+                "attributes": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                        "output": {
+                            "type": "object",
+                            "properties": {
+                                "adjustment-amount": {
+                                    "type": "string",
+                                    "example": "500"
+                                },
+                                "adjusted-actual-km": {
+                                    "type": "string",
+                                    "example": "9000"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    },
+    "required": [
+        "data"
+    ]
+}

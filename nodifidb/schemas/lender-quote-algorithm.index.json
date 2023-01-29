@@ -1,0 +1,26 @@
+{
+    "$id": "lender-quote-algorithms.index",
+    "type": "object",
+    "title": "Lender Quote Algorithm list",
+    "additionalProperties": false,
+    "properties": {
+        "data": {
+            "type": "array",
+            "items": {
+                "$ref": "./lender-quote-algorithm.json"
+            }
+        },
+        "meta": {
+            "$ref": "./meta/pagination.json"
+        },
+        "links": {
+            "$ref": "./meta/links.json"
+        }
+    },
+    "required": [
+        "data",
+        "meta",
+        "links"
+    ],
+    "description": "Return a paginated list of lender quote algorithm resources."
+}

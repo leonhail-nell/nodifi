@@ -1,38 +1,60 @@
 {
-    "$id": "term-group",
-    "title": "Term Groups",
-    "type": "object",
-    "additionalProperties": false,
-    "required": ["type", "id", "attributes"],
-    "properties": {
-        "type": {
-            "type": "string",
-            "default": "term-groups",
-            "readOnly": true
-        },
-        "id": {
-            "type": "string",
-            "format": "int64",
-            "example": "1"
-        },
-        "attributes": {
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-                "slug": {
-                    "type": ["string", "null"]
-                },
-                "description": {
-                    "type": ["string", "null"]
-                },
-                "source": {
-                    "type": ["string", "null"]
-                }
-            }
-        },
-        "relationships": {
-            "type": "object"
-        }
-    },
-    "description": "The term groups resource definition."
+	"$id": "term-group",
+	"title": "Term Groups",
+	"type": "object",
+	"additionalProperties": false,
+	"description": "The term groups resource definition.",
+	"properties": {
+		"type": {
+			"type": "string",
+			"default": "term-groups",
+			"readOnly": true
+		},
+		"id": {
+			"type": "string",
+			"format": "int64",
+			"example": "1"
+		},
+		"attributes": {
+			"type": "object",
+			"additionalProperties": false,
+			"properties": {
+				"slug": {
+					"type": "string",
+					"example": "plenti-asset-submission"
+				},
+				"description": {
+					"type": "string",
+					"example": "Used for all Plenti Asset submissions"
+				},
+				"source": {
+					"type": "string",
+					"enum": [
+						"seed",
+						"api"
+					]
+				},
+				"created_at": {
+					"type": "string",
+					"example": "2022-11-20 12:06:00",
+					"pattern": "\\d{4}-\\d{2}-\\d{2} \\d{2}:\\d{2}:\\d{2}",
+					"readOnly": true
+				},
+				"updated_at": {
+					"type": "string",
+					"example": "2022-11-20 12:06:00",
+					"pattern": "\\d{4}-\\d{2}-\\d{2} \\d{2}:\\d{2}:\\d{2}",
+					"readOnly": true
+				}
+			}
+		},
+		"relationships": {
+			"type": "object"
+		}
+	},
+	"required": [
+		"type",
+		"id",
+		"attributes"
+	]
 }

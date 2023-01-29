@@ -1,0 +1,15 @@
+{
+	"$id": "bid-lenders.show",
+	"type": "object",
+	"title": "Individual bid lender resource",
+	"description": "Describes the format of an bid lender resource.",
+	"additionalProperties": false,
+	"properties": {
+		"data": {
+			"$ref": "./bid-lender.json"
+		}
+	},
+	"required": [
+		"data"
+	]
+}

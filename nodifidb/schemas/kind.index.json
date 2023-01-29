@@ -1,0 +1,26 @@
+{
+	"$id": "kinds.index",
+	"type": "object",
+	"title": "Kind list",
+	"description": "Return a paginated list of kind resources.",
+	"additionalProperties": false,
+	"properties": {
+		"data": {
+			"type": "array",
+			"items": {
+				"$ref": "./kind.json"
+			}
+		},
+		"meta": {
+			"$ref": "./meta/pagination.json"
+		},
+		"links": {
+			"$ref": "./meta/links.json"
+		}
+	},
+	"required": [
+		"data",
+		"meta",
+		"links"
+	]
+}

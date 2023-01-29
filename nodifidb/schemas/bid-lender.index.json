@@ -1,0 +1,26 @@
+{
+	"$id": "bid-lenders.index",
+	"type": "object",
+	"title": "Bid Lender list",
+	"description": "Return a paginated list of bid lender resources.",
+	"additionalProperties": false,
+	"properties": {
+		"data": {
+			"type": "array",
+			"items": {
+				"$ref": "./bid-lender.json"
+			}
+		},
+		"meta": {
+			"$ref": "./meta/pagination.json"
+		},
+		"links": {
+			"$ref": "./meta/links.json"
+		}
+	},
+	"required": [
+		"data",
+		"meta",
+		"links"
+	]
+}

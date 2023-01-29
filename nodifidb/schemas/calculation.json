@@ -1,5 +1,108 @@
 {
     "$id": "calculation",
     "type": "object",
-    "properties": {}
+    "x-examples": {
+        "example-1": {
+            "type": "calculations",
+            "id": "1",
+            "attributes": {
+                "application-type": "Consumer - Individual",
+                "loan-amount": 0,
+                "primary-applicant-id": 1,
+                "primary-applicant-type": "people",
+                "app-loan-type": "Consumer Asset",
+                "application-name": null,
+                "created-at": "2022-09-20 00:30:09",
+                "updated-at": "2022-09-20 00:30:09"
+            },
+            "relationships": {}
+        }
+    },
+    "additionalProperties": false,
+    "description": "The calculation resource definition.",
+    "title": "Calculation",
+    "properties": {
+        "type": {
+            "type": "string",
+            "example": "calculations",
+            "readOnly": true
+        },
+        "id": {
+            "type": "string"
+        },
+        "attributes": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+                "application-type": {
+                    "type": [
+                        "string",
+                        "null"
+                    ],
+                    "enum": [
+                        "Consumer - Individual",
+                        "Consumer - Individual - Non Borrowing Spouse",
+                        "Consumer - Joint",
+                        "Commercial - Company",
+                        "Commercial - Partnership",
+                        "Commercial - PAYG Chattel Mortgage",
+                        "Commercial - Sole Trader",
+                        "Commercial - Trust - Individual Trustee",
+                        "Commercial - Trust - Company Trustee",
+                        null
+                    ]
+                },
+                "loan-amount": {
+                    "type": "number",
+                    "format": "double"
+                },
+                "primary-applicant-id": {
+                    "type": "integer"
+                },
+                "primary-applicant-type": {
+                    "type": "string",
+                    "example": "people"
+                },
+                "app-loan-type": {
+                    "type": [
+                        "string",
+                        "null"
+                    ],
+                    "enum": [
+                        "Commercial Asset",
+                        "Consumer Asset",
+                        "Business Funding",
+                        "Personal Loan",
+                        null
+                    ]
+                },
+                "application-name": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "created-at": {
+                    "type": "string",
+                    "pattern": "\\d{4}-\\d{2}-\\d{2} \\d{2}:\\d{2}:\\d{2}",
+                    "example": "2022-08-08 12:06:00",
+                    "readOnly": true
+                },
+                "updated-at": {
+                    "type": "string",
+                    "pattern": "\\d{4}-\\d{2}-\\d{2} \\d{2}:\\d{2}:\\d{2}",
+                    "example": "2022-08-08 12:06:00",
+                    "readOnly": true
+                }
+            }
+        },
+        "relationships": {
+            "type": "object"
+        }
+    },
+    "required": [
+        "type",
+        "id",
+        "attributes"
+    ]
 }

@@ -1,0 +1,33 @@
+{
+    "type": "object",
+    "properties": {
+        "message": {
+            "type": "string",
+            "example": "Successfully invited user to application."
+        },
+        "data": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+                "user": {
+                    "type": "integer",
+                    "example": 13
+                },
+                "email": {
+                    "type": "string",
+                    "example": "michael.dyrynda@nodifi.test"
+                },
+                "application": {
+                    "type": "integer",
+                    "example": 5
+                }
+            }
+        }
+    },
+    "required": [
+        "message",
+        "data"
+    ],
+    "title": "Invite to application",
+    "description": "invite to application service definition."
+}

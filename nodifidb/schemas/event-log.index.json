@@ -1,0 +1,25 @@
+{
+    "$id": "event-logs.index",
+    "title": "Event Log List",
+    "type": "object",
+    "description": "Return a paginated list of event log resources.",
+    "properties": {
+        "data": {
+            "type": "array",
+            "items": {
+                "$ref": "./event-log.json"
+            }
+        },
+        "meta": {
+            "$ref": "./meta/pagination.json"
+        },
+        "links": {
+            "$ref": "./meta/links.json"
+        }
+    },
+    "required": [
+        "data",
+        "meta",
+        "links"
+    ]
+}

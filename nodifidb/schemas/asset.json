@@ -1,5 +1,209 @@
 {
-    "$id": "assets",
+    "$id": "asset",
     "type": "object",
-    "properties": {}
+    "additionalProperties": false,
+    "title": "Asset",
+    "description": "The asset resource definition.",
+    "properties": {
+        "type": {
+            "type": "string",
+            "example": "assets",
+            "readOnly": true
+        },
+        "id": {
+            "type": "string",
+            "format": "int64",
+            "example": "1"
+        },
+        "attributes": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+                "asset-description": {
+                    "type": [
+                        "string",
+                        "null"
+                    ],
+                    "maxLength": 255,
+                    "example": "This is a description."
+                },
+                "asset-value": {
+                    "type": [
+                        "number",
+                        "null"
+                    ],
+                    "example": 50000
+                },
+                "bank-account-name": {
+                    "type": [
+                        "string",
+                        "null"
+                    ],
+                    "maxLength": 255,
+                    "example": "Mr Man Guy"
+                },
+                "bank-account-number": {
+                    "type": [
+                        "string",
+                        "null"
+                    ],
+                    "maxLength": 18,
+                    "example": "1234 5678"
+                },
+                "bsb-number": {
+                    "type": [
+                        "string",
+                        "null"
+                    ],
+                    "maxLength": 18,
+                    "example": "123-456"
+                },
+                "being-refinanced": {
+                    "type": [
+                        "string",
+                        "null"
+                    ],
+                    "maxLength": 20,
+                    "example": "Yes",
+                    "enum": [
+                        "Yes",
+                        "No",
+                        null
+                    ]
+                },
+                "being-sold-traded": {
+                    "type": [
+                        "string",
+                        "null"
+                    ],
+                    "maxLength": 20,
+                    "example": "No",
+                    "enum": [
+                        "Yes",
+                        "No",
+                        null
+                    ]
+                },
+                "covered-by-insurance": {
+                    "type": [
+                        "string",
+                        "null"
+                    ],
+                    "maxLength": 20,
+                    "example": "Yes",
+                    "enum": [
+                        "Yes",
+                        "No",
+                        null
+                    ]
+                },
+                "description-other": {
+                    "type": [
+                        "string",
+                        "null"
+                    ],
+                    "maxLength": 255,
+                    "example": "This is another description."
+                },
+                "financial-institution": {
+                    "type": [
+                        "string",
+                        "null"
+                    ],
+                    "maxLength": 255,
+                    "example": "ANZ",
+                    "enum": [
+                        "AdelaideBank",
+                        "Afterpay",
+                        "AMP",
+                        "AMS",
+                        "ANZ",
+                        "AXA",
+                        "Bank Of Melbourne",
+                        "Bank Of Queensland",
+                        "Bank Of South Australia",
+                        "BankWest",
+                        "Bluestone",
+                        "Cash Converters",
+                        "CBA",
+                        "Challenge Bank",
+                        "Citibank",
+                        "Finance 1",
+                        "Heritage",
+                        "Homeloans Ltd",
+                        "Homeside",
+                        "HSBC",
+                        "ING",
+                        "Latitude",
+                        "Liberty",
+                        "Macquarie",
+                        "Money 3",
+                        "NAB",
+                        "Non-bank Lender",
+                        "Other",
+                        "Pepper",
+                        "Private Source",
+                        "RAMS",
+                        "Resimac",
+                        "St. George",
+                        "Suncorp Metway",
+                        "The Rock",
+                        "Westpac",
+                        null
+                    ]
+                },
+                "make": {
+                    "type": [
+                        "string",
+                        "null"
+                    ],
+                    "maxLength": 255,
+                    "example": "A Make."
+                },
+                "model": {
+                    "type": [
+                        "string",
+                        "null"
+                    ],
+                    "maxLength": 100,
+                    "example": "A Model"
+                },
+                "other-institution": {
+                    "type": [
+                        "string",
+                        "null"
+                    ],
+                    "maxLength": 255,
+                    "example": "CBA"
+                },
+                "year-of-manufacture": {
+                    "example": "2010",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "created-at": {
+                    "type": "string",
+                    "pattern": "\\d{4}-\\d{2}-\\d{2} \\d{2}:\\d{2}:\\d{2}",
+                    "example": "2022-11-04 03:17:08",
+                    "readOnly": true
+                },
+                "updated-at": {
+                    "type": "string",
+                    "pattern": "\\d{4}-\\d{2}-\\d{2} \\d{2}:\\d{2}:\\d{2}",
+                    "example": "2022-11-04 03:17:08",
+                    "readOnly": true
+                }
+            }
+        },
+        "relationships": {
+            "type": "object"
+        }
+    },
+    "required": [
+        "type",
+        "id",
+        "attributes"
+    ]
 }

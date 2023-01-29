@@ -1,0 +1,545 @@
+{
+  "type": "object",
+  "x-examples": {
+    "example-1": {
+      "message": "Successful Service call.",
+      "data": {
+        "type": "init-page",
+        "output": {
+          "user": {
+            "type": "users",
+            "id": "8",
+            "attributes": {
+              "created-by-user-id": null,
+              "active": 1,
+              "username": "admin",
+              "email": "admin@user.com",
+              "email-verified-at": "2022-09-20 00:21:06"
+            }
+          },
+          "user-roles": {
+            "type": "roles",
+            "data": [
+              {
+                "type": "roles",
+                "id": "1-1",
+                "attributes": {
+                  "name": "admin",
+                  "active": 1
+                }
+              },
+              {
+                "type": "roles",
+                "id": "5-1",
+                "attributes": {
+                  "name": "registered",
+                  "active": 1
+                }
+              }
+            ]
+          },
+          "user-settings": {
+            "type": "user-settings",
+            "id": "8",
+            "attributes": {
+              "bid": 0,
+              "b2b": 1,
+              "assister": 1,
+              "locked-rate": null,
+              "locked-discount": null,
+              "can-submit-app-own": 1,
+              "can-submit-app-others": 1,
+              "can-select-app-owner-own": 1,
+              "can-select-app-owner-others": 1,
+              "attach-to-users-on-applications-created": 0,
+              "attach-to-users-on-applications-updated": 0,
+              "can-select-app-commercial-funding": 0,
+              "can-select-app-commercial-asset": 0,
+              "can-select-app-consumer-personal": 0,
+              "can-select-app-consumer-asset": 0,
+              "can-select-scenario": 0,
+              "can-select-tnf": 0,
+              "can-select-quote": 0,
+              "can-select-application": 0,
+              "can-select-app-inspector": 0,
+              "asset-broker": 0
+            }
+          },
+          "user-groups": {
+            "type": "groups",
+            "data": []
+          },
+          "groups": {
+            "type": "groups",
+            "data": [
+              {
+                "type": "groups",
+                "id": "1",
+                "attributes": {
+                  "name": "Nodifi",
+                  "slug": "nodifi",
+                  "group-type": null,
+                  "can-own-applications": 1,
+                  "parent-id": null,
+                  "organisation-id": 1,
+                  "active-theme-id": 1,
+                  "active-email-theme-id": null
+                }
+              },
+              {
+                "type": "groups",
+                "id": "2",
+                "attributes": {
+                  "name": "Nodifi Test Group A",
+                  "slug": "nodifi-test-group-a",
+                  "group-type": null,
+                  "can-own-applications": 0,
+                  "parent-id": null,
+                  "organisation-id": 2,
+                  "active-theme-id": 2,
+                  "active-email-theme-id": null
+                }
+              },
+              {
+                "type": "groups",
+                "id": "3",
+                "attributes": {
+                  "name": "Nodifi Test Group B",
+                  "slug": "nodifi-test-group-b",
+                  "group-type": null,
+                  "can-own-applications": 0,
+                  "parent-id": null,
+                  "organisation-id": 3,
+                  "active-theme-id": 3,
+                  "active-email-theme-id": null
+                }
+              },
+              {
+                "type": "groups",
+                "id": "4",
+                "attributes": {
+                  "name": "Motorscout",
+                  "slug": "motorscout",
+                  "group-type": "Site",
+                  "can-own-applications": 1,
+                  "parent-id": null,
+                  "organisation-id": null,
+                  "active-theme-id": 1,
+                  "active-email-theme-id": null
+                }
+              },
+              {
+                "type": "groups",
+                "id": "5",
+                "attributes": {
+                  "name": "CyberCX",
+                  "slug": "cybercx",
+                  "group-type": "Site",
+                  "can-own-applications": 1,
+                  "parent-id": null,
+                  "organisation-id": null,
+                  "active-theme-id": 1,
+                  "active-email-theme-id": 3
+                }
+              },
+              {
+                "type": "groups",
+                "id": "6",
+                "attributes": {
+                  "name": "Genesis Chain Financial Group Test",
+                  "slug": "gcfg-test",
+                  "group-type": "Site",
+                  "can-own-applications": 1,
+                  "parent-id": null,
+                  "organisation-id": null,
+                  "active-theme-id": 1,
+                  "active-email-theme-id": null
+                }
+              },
+              {
+                "type": "groups",
+                "id": "7",
+                "attributes": {
+                  "name": "DealerCell",
+                  "slug": "dealercell",
+                  "group-type": "Site",
+                  "can-own-applications": 1,
+                  "parent-id": null,
+                  "organisation-id": null,
+                  "active-theme-id": 1,
+                  "active-email-theme-id": null
+                }
+              },
+              {
+                "type": "groups",
+                "id": "8",
+                "attributes": {
+                  "name": "Nucleus",
+                  "slug": "nucleus",
+                  "group-type": "Site",
+                  "can-own-applications": 1,
+                  "parent-id": null,
+                  "organisation-id": null,
+                  "active-theme-id": 1,
+                  "active-email-theme-id": null
+                }
+              }
+            ]
+          },
+          "active-theme": {
+            "type": "themes",
+            "id": "1",
+            "attributes": {
+              "organisation-id": 1,
+              "name": "Nodifi Default",
+              "slug": "nodifi-default"
+            }
+          }
+        }
+      }
+    }
+  },
+  "additionalProperties": false,
+  "description": "Init Page service definition.",
+  "properties": {
+    "message": {
+      "type": "string",
+      "readOnly": true
+    },
+    "data": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "output"
+      ],
+      "properties": {
+        "type": {
+          "type": "string",
+          "readOnly": true
+        },
+        "output": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "user",
+            "user-roles",
+            "user-settings",
+            "user-groups",
+            "groups",
+            "active-theme"
+          ],
+          "properties": {
+            "user": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "type": {
+                  "type": "string",
+                  "example": "users",
+                  "readOnly": true
+                },
+                "id": {
+                  "type": "string"
+                },
+                "attributes": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "created-by-user-id": {
+                      "type": "null"
+                    },
+                    "active": {
+                      "type": "integer",
+                      "enum": [
+                        1,
+                        0
+                      ]
+                    },
+                    "username": {
+                      "type": "string"
+                    },
+                    "email": {
+                      "type": "string"
+                    },
+                    "email-verified-at": {
+                      "type": [
+                        "string",
+                        "null"
+                      ],
+                      "pattern": "\\d{4}-\\d{2}-\\d{2} \\d{2}:\\d{2}:\\d{2}",
+                      "example": "2023-05-05 23:59:59",
+                      "readOnly": true
+                    }
+                  }
+                }
+              }
+            },
+            "user-roles": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "type": {
+                  "type": "string",
+                  "example": "roles",
+                  "readOnly": true
+                },
+                "data": {
+                  "type": "array",
+                  "items": {
+                    "type": [
+                      "object",
+                      "null"
+                    ],
+                    "additionalProperties": false,
+                    "properties": {
+                      "type": {
+                        "type": "string",
+                        "readOnly": true
+                      },
+                      "id": {
+                        "type": "string",
+                        "readOnly": true
+                      },
+                      "attributes": {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "properties": {
+                          "name": {
+                            "type": "string"
+                          },
+                          "active": {
+                            "type": "integer"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "user-settings": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "type": {
+                  "type": "string",
+                  "example": "user-settings",
+                  "readOnly": true
+                },
+                "id": {
+                  "type": "string",
+                  "readOnly": true
+                },
+                "attributes": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "bid": {
+                      "type": "integer"
+                    },
+                    "b2b": {
+                      "type": "integer"
+                    },
+                    "assister": {
+                      "type": "integer"
+                    },
+                    "locked-rate": {
+                      "type": "null"
+                    },
+                    "locked-discount": {
+                      "type": "null"
+                    },
+                    "can-submit-app-own": {
+                      "type": "integer"
+                    },
+                    "can-submit-app-others": {
+                      "type": "integer"
+                    },
+                    "can-select-app-owner-own": {
+                      "type": "integer"
+                    },
+                    "can-select-app-owner-others": {
+                      "type": "integer"
+                    },
+                    "attach-to-users-on-applications-created": {
+                      "type": "integer"
+                    },
+                    "attach-to-users-on-applications-updated": {
+                      "type": "integer"
+                    },
+                    "can-select-app-commercial-funding": {
+                      "type": "integer"
+                    },
+                    "can-select-app-commercial-asset": {
+                      "type": "integer"
+                    },
+                    "can-select-app-consumer-personal": {
+                      "type": "integer"
+                    },
+                    "can-select-app-consumer-asset": {
+                      "type": "integer"
+                    },
+                    "can-select-scenario": {
+                      "type": "integer"
+                    },
+                    "can-select-tnf": {
+                      "type": "integer"
+                    },
+                    "can-select-quote": {
+                      "type": "integer"
+                    },
+                    "can-select-application": {
+                      "type": "integer"
+                    },
+                    "can-select-app-inspector": {
+                      "type": "integer"
+                    },
+                    "asset-broker": {
+                      "type": "integer"
+                    },
+                    "can-select-integrations": {
+                      "type": [
+                        "integer",
+                        "null"
+                      ],
+                      "enum": [
+                        null,
+                        1,
+                        0
+                      ]
+                    }
+                  }
+                }
+              }
+            },
+            "user-groups": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "type": {
+                  "type": "string",
+                  "example": "groups",
+                  "readOnly": true
+                },
+                "data": {
+                  "type": "array",
+                  "items": {
+                    "type": [
+                      "object",
+                      "null"
+                    ]
+                  }
+                }
+              }
+            },
+            "groups": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "type": {
+                  "type": "string",
+                  "example": "groups",
+                  "readOnly": true
+                },
+                "data": {
+                  "type": "array",
+                  "items": {
+                    "type": [
+                      "object",
+                      "null"
+                    ],
+                    "additionalProperties": false,
+                    "properties": {
+                      "type": {
+                        "type": "string"
+                      },
+                      "id": {
+                        "type": "string"
+                      },
+                      "attributes": {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "properties": {
+                          "name": {
+                            "type": "string"
+                          },
+                          "slug": {
+                            "type": "string"
+                          },
+                          "group-type": {
+                            "type": [
+                              "null",
+                              "string"
+                            ]
+                          },
+                          "can-own-applications": {
+                            "type": "integer"
+                          },
+                          "parent-id": {
+                            "type": "null"
+                          },
+                          "organisation-id": {
+                            "type": [
+                              "integer",
+                              "null"
+                            ]
+                          },
+                          "active-theme-id": {
+                            "type": "integer"
+                          },
+                          "active-email-theme-id": {
+                            "type": [
+                              "integer",
+                              "null"
+                            ]
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "active-theme": {
+              "type": [
+                "object",
+                "null"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "type": {
+                  "type": "string",
+                  "example": "themes",
+                  "readOnly": true
+                },
+                "id": {
+                  "type": "string"
+                },
+                "attributes": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "organisation-id": {
+                      "type": "integer"
+                    },
+                    "name": {
+                      "type": "string"
+                    },
+                    "slug": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "required": [
+    "message",
+    "data"
+  ]
+}

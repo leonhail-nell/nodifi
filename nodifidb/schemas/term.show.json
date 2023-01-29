@@ -1,0 +1,18 @@
+{
+  "$id": "terms.show",
+  "type": "object",
+  "title": "Individual term resource",
+  "x-stoplight": {
+    "id": "h25yul378ykh8"
+  },
+  "additionalProperties": false,
+  "properties": {
+    "data": {
+      "$ref": "./term.json"
+    }
+  },
+  "required": [
+    "data"
+  ],
+  "description": "Describes the format of a term resource"
+}

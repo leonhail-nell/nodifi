@@ -1,0 +1,303 @@
+{
+    "type": "object",
+    "x-examples": {
+        "example-1": {
+            "data": {
+                "type": "applications",
+                "id": "10",
+                "attributes": {
+                    "guid": "8e6b0733-ead7-3cd4-a4b7-4b01df45b0e1",
+                    "clone": 0,
+                    "meta-data": null,
+                    "tnf": null,
+                    "hybrid-tnf": null,
+                    "target": null,
+                    "source-external-reference": null,
+                    "edited": 0,
+                    "locked": 0,
+                    "status": "Draft",
+                    "stage": "Active",
+                    "credit-officer-name": null,
+                    "settlement-officer-name": null,
+                    "settlement-date": null,
+                    "approval-date": null,
+                    "closed-date": null,
+                    "approval-condition": null,
+                    "settlement-docs-req": null,
+                    "submitted-to-assister-date": null,
+                    "submitted-to-lender-date": null,
+                    "created-at": "2023-01-04 08:28:23",
+                    "updated-at": "2023-01-04 08:28:23",
+                    "archived-at": null
+                },
+                "relationships": {
+                    "addresses": {
+                        "data": [
+                            {
+                                "type": "addresses",
+                                "id": "3"
+                            },
+                            {
+                                "type": "addresses",
+                                "id": "4"
+                            }
+                        ]
+                    },
+                    "assets": {
+                        "data": []
+                    },
+                    "bid": {
+                        "data": {
+                            "type": "bids",
+                            "id": "4"
+                        }
+                    },
+                    "bid-lenders": {
+                        "data": [
+                            {
+                                "type": "bid-lenders",
+                                "id": "3"
+                            },
+                            {
+                                "type": "bid-lenders",
+                                "id": "4"
+                            }
+                        ]
+                    },
+                    "box": {
+                        "data": {
+                            "type": "boxes",
+                            "id": "2"
+                        }
+                    },
+                    "businesses": {
+                        "data": []
+                    },
+                    "calculation": {
+                        "data": {
+                            "type": "calculations",
+                            "id": "2"
+                        }
+                    },
+                    "expenses": {
+                        "data": [
+                            {
+                                "type": "expenses",
+                                "id": "2"
+                            }
+                        ]
+                    },
+                    "group": {
+                        "data": {
+                            "type": "groups",
+                            "id": "11"
+                        }
+                    },
+                    "incomes": {
+                        "data": [
+                            {
+                                "type": "incomes",
+                                "id": "2"
+                            }
+                        ]
+                    },
+                    "leads": {
+                        "data": []
+                    },
+                    "liabilities": {
+                        "data": []
+                    },
+                    "loan": {
+                        "data": {
+                            "type": "loans",
+                            "id": "2"
+                        }
+                    },
+                    "occupancies": {
+                        "data": [
+                            {
+                                "type": "occupancies",
+                                "id": "3"
+                            },
+                            {
+                                "type": "occupancies",
+                                "id": "4"
+                            }
+                        ]
+                    },
+                    "people": {
+                        "data": [
+                            {
+                                "type": "people",
+                                "id": "2"
+                            }
+                        ]
+                    },
+                    "purchases": {
+                        "data": [
+                            {
+                                "type": "purchases",
+                                "id": "2"
+                            }
+                        ]
+                    },
+                    "references": {
+                        "data": []
+                    },
+                    "sub": {
+                        "data": null
+                    },
+                    "owner": {
+                        "data": {
+                            "type": "users",
+                            "id": "10"
+                        }
+                    },
+                    "users": {
+                        "meta": {
+                            "data-excluded": 1
+                        },
+                        "links": {
+                            "self": "http://nodifi.testing.localhost/api/v1/applications/10/relationships/users",
+                            "related": "http://nodifi.testing.localhost/api/v1/applications/10/users"
+                        }
+                    },
+                    "flow-statuses": {
+                        "data": []
+                    },
+                    "step-statuses": {
+                        "data": []
+                    },
+                    "parts": {
+                        "data": [
+                            {
+                                "type": "parts",
+                                "id": "2"
+                            }
+                        ]
+                    },
+                    "validations": {
+                        "meta": {
+                            "data-excluded": 1
+                        },
+                        "links": {
+                            "self": "http://nodifi.testing.localhost/api/v1/applications/10/relationships/validations",
+                            "related": "http://nodifi.testing.localhost/api/v1/applications/10/validations"
+                        }
+                    },
+                    "quote": {
+                        "data": null
+                    },
+                    "mapping-results": {
+                        "meta": {
+                            "data-excluded": 1
+                        },
+                        "links": {
+                            "self": "http://nodifi.testing.localhost/api/v1/applications/10/relationships/mapping-results",
+                            "related": "http://nodifi.testing.localhost/api/v1/applications/10/mapping-results"
+                        }
+                    },
+                    "file-notes": {
+                        "data": []
+                    },
+                    "commitments": {
+                        "data": []
+                    },
+                    "event-logs": {
+                        "meta": {
+                            "data-excluded": 1
+                        },
+                        "links": {
+                            "self": "http://nodifi.testing.localhost/api/v1/applications/10/relationships/event-logs",
+                            "related": "http://nodifi.testing.localhost/api/v1/applications/10/event-logs"
+                        }
+                    },
+                    "assister-submissions": {
+                        "data": []
+                    },
+                    "lender-submissions": {
+                        "data": []
+                    }
+                }
+            },
+            "included": [
+                {
+                    "type": "bids",
+                    "id": "4",
+                    "attributes": {
+                        "guid": "8b527f8f-981a-3faf-8b77-dbf35a43ac46",
+                        "recommendation-cost": "The overall upfront cost of $750 for an application and $9 monthly account keeping fee falls in line with most other consumer loan lenders. However, they do not charge the applicant.",
+                        "recommendation-priorities": "The customer stated that they would like to have a competitive interest rate & not be charged any fees for making additional repayments or paying their consumer car loan out early than the loan term.",
+                        "recommendation-needs-objectives": "Plenti will allow Ben to refinance his current lease from St George which not all lenders will do.",
+                        "recommendation-circumstances": "The customer's personal circumstances have been considered, including their desire to refinance their current home loan which by reducing these repayments will help with the servicing when they lodge an application for their home loan.",
+                        "recommendation-other": "In addition to the above considerations, I have considered who will give the best chance of approval.",
+                        "alternative-summary": "Liberty was not selected as the primary lender due to my experience and conversation with Plenti and their willingness to refinance consumer loans which most consumer lenders do not do.",
+                        "client-lender-preference": "Plenti",
+                        "why-this-lender": "This is for a refinance and not all lenders refinance a vehicle for consumer finance.",
+                        "client-budgeted-monthly-repayment": 523114,
+                        "client-additional-payments": "They would like to",
+                        "client-settlement": "As soon as possible",
+                        "customer-priorities-ratings": "[Low Early Payout Fees,Lowest Repayments,Fast Settlement,Loan Flexibility,Maximum Pre-Approval Limit]",
+                        "other-priorities": "Not at this time.",
+                        "referral-partner-name": "Not Applicable",
+                        "referral-fee-estimate": "0.00",
+                        "client-found-asset": 0,
+                        "asset-preference-type": "Mitsubishi Trito",
+                        "file-url": "http://nodifi.testing.localhost/tenancy/assets/files/bids/8e6b0733-ead7-3cd4-a4b7-4b01df45b0e1/Statement of Credit Assistance-Jane Smith-Jan-04-2023.pdf",
+                        "tmd-client-fit": "No",
+                        "tmd-client-recommendation-reason": "Other",
+                        "tmd-client-recommendation-reason-other": "Safe and Reliable",
+                        "created-at": "2023-01-04 08:28:23",
+                        "updated-at": "2023-01-04 08:28:24"
+                    },
+                    "relationships": {
+                        "application": {
+                            "data": {
+                                "type": "applications",
+                                "id": "10"
+                            }
+                        },
+                        "bid-lenders": {
+                            "data": [
+                                {
+                                    "type": "bid-lenders",
+                                    "id": "3"
+                                },
+                                {
+                                    "type": "bid-lenders",
+                                    "id": "4"
+                                }
+                            ]
+                        },
+                        "validations": {
+                            "meta": {
+                                "data-excluded": 1
+                            },
+                            "links": {
+                                "self": "http://nodifi.testing.localhost/api/v1/bids/4/relationships/validations",
+                                "related": "http://nodifi.testing.localhost/api/v1/bids/4/validations"
+                            }
+                        }
+                    }
+                }
+            ]
+        }
+    },
+    "additionalProperties": false,
+    "description": "Generate Bid PDF service definition.",
+    "title": "Generate Bid PDF",
+    "examples": [],
+    "properties": {
+        "data": {
+            "$ref": "../application.json"
+        },
+        "included": {
+            "type": "array",
+            "items": {}
+        }
+    },
+    "required": [
+        "data",
+        "included"
+    ]
+}

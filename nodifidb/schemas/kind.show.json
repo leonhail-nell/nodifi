@@ -1,0 +1,15 @@
+{
+	"$id": "kinds.show",
+	"type": "object",
+	"title": "Individual kind resource",
+	"description": "Describes the format of a kind resource.",
+	"additionalProperties": false,
+	"properties": {
+		"data": {
+			"$ref": "./kind.json"
+		}
+	},
+	"required": [
+		"data"
+	]
+}

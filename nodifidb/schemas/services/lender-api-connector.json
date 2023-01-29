@@ -1,0 +1,23 @@
+{
+    "type": "object",
+    "x-examples": {
+        "example-1": {
+            "data": {
+                "id": "20",
+                "type": "connector-submission-asset-plenti",
+                "owner-user-id": "8"
+            }
+        }
+    },
+    "additionalProperties": false,
+    "properties": {
+        "data": {
+            "$ref": "../connector.json"
+        }
+    },
+    "required": [
+        "data"
+    ],
+    "title": "Lender API Connector",
+    "description": "Lender API Connector service definition."
+}

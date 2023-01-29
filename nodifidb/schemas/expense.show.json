@@ -1,0 +1,15 @@
+{
+    "$id": "expenses.show",
+    "type": "object",
+    "title": "Individual expense resource",
+    "additionalProperties": false,
+    "properties": {
+        "data": {
+            "$ref": "./expense.json"
+        }
+    },
+    "required": [
+        "data"
+    ],
+    "description": "Describes the format of an expense resource."
+}

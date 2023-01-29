@@ -1,0 +1,29 @@
+{
+    "$id": "income.index",
+    "type": "object",
+    "title": "Income list",
+    "x-stoplight": {
+        "id": "ka8qgacbi3qyh"
+    },
+    "additionalProperties": false,
+    "properties": {
+        "data": {
+            "type": "array",
+            "items": {
+                "$ref": "./income.json"
+            }
+        },
+        "meta": {
+            "$ref": "./meta/pagination.json"
+        },
+        "links": {
+            "$ref": "./meta/links.json"
+        }
+    },
+    "required": [
+        "data",
+        "meta",
+        "links"
+    ],
+    "description": "Return a paginated list of income resources."
+}

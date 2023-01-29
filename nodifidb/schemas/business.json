@@ -1,5 +1,161 @@
 {
     "$id": "business",
     "type": "object",
-    "properties": {}
+    "additionalProperties": false,
+    "title": "Business",
+    "description": "The business resource definition.",
+    "properties": {
+        "type": {
+            "type": "string",
+            "example": "businesses",
+            "readOnly": true
+        },
+        "id": {
+            "type": "string",
+            "format": "int64",
+            "example": "1"
+        },
+        "attributes": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+                "business-legal-name": {
+                    "type": [
+                        "string",
+                        "null"
+                    ],
+                    "maxLength": 255,
+                    "example": "Business Name"
+                },
+                "abn-number": {
+                    "type": [
+                        "string",
+                        "null"
+                    ],
+                    "maxLength": 30,
+                    "example": "845313211"
+                },
+                "acn-number": {
+                    "type": [
+                        "string",
+                        "null"
+                    ],
+                    "maxLength": 30,
+                    "example": "26545612"
+                },
+                "business-phone-number": {
+                    "type": [
+                        "string",
+                        "null"
+                    ],
+                    "maxLength": 255,
+                    "example": "0811112222"
+                },
+                "registered-business-name": {
+                    "type": [
+                        "string",
+                        "null"
+                    ],
+                    "maxLength": 255,
+                    "example": "Yes"
+                },
+                "nature-of-business": {
+                    "type": [
+                        "string",
+                        "null"
+                    ],
+                    "maxLength": 80,
+                    "example": "Nature Business 3"
+                },
+                "date-registered-abn": {
+                    "type": [
+                        "string",
+                        "null"
+                    ],
+                    "pattern": "\\d{4}-\\d{2}-\\d{2}",
+                    "example": "2008-07-23"
+                },
+                "date-registered-gst": {
+                    "type": [
+                        "string",
+                        "null"
+                    ],
+                    "pattern": "\\d{4}-\\d{2}-\\d{2}",
+                    "example": "2009-09-26"
+                },
+                "gst-registered": {
+                    "type": [
+                        "string",
+                        "null"
+                    ],
+                    "maxLength": 20,
+                    "example": "Yes",
+                    "enum": [
+                        "Yes",
+                        "No",
+                        null
+                    ]
+                },
+                "deposit-available": {
+                    "type": [
+                        "string",
+                        "null"
+                    ],
+                    "maxLength": 20,
+                    "example": "Yes",
+                    "enum": [
+                        "Yes",
+                        "No",
+                        null
+                    ]
+                },
+                "last-tax-return-available": {
+                    "type": [
+                        "string",
+                        "null"
+                    ],
+                    "maxLength": 20,
+                    "example": "Yes",
+                    "enum": [
+                        "Yes",
+                        "No",
+                        null
+                    ]
+                },
+                "cash-flow-forecast-available": {
+                    "type": [
+                        "string",
+                        "null"
+                    ],
+                    "maxLength": 20,
+                    "example": "Yes",
+                    "enum": [
+                        "Yes",
+                        "No",
+                        null
+                    ]
+                },
+                "created-at": {
+                    "type": "string",
+                    "pattern": "\\d{4}-\\d{2}-\\d{2} \\d{2}:\\d{2}:\\d{2}",
+                    "example": "2022-10-18 06:13:24",
+                    "readOnly": true
+                },
+                "updated-at": {
+                    "type": "string",
+                    "pattern": "\\d{4}-\\d{2}-\\d{2} \\d{2}:\\d{2}:\\d{2}",
+                    "example": "2022-10-18 06:13:24",
+                    "readOnly": true
+                }
+            }
+        },
+        "relationships": {
+            "type": "object"
+        }
+    },
+    "required": [
+        "type",
+        "id",
+        "attributes"
+    ]
 }

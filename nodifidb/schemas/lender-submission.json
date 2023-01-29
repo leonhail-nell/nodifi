@@ -1,5 +1,101 @@
 {
     "$id": "lender-submission",
     "type": "object",
-    "properties": {}
+    "additionalProperties": false,
+    "title": "Lender Submission",
+    "description": "The lender submission resource definition.",
+    "properties": {
+        "type": {
+            "type": "string",
+            "default": "lender-submissions",
+            "readOnly": true
+        },
+        "id": {
+            "type": "string",
+            "example": "1",
+            "format": "int64"
+        },
+        "attributes": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+                "other-lender-name": {
+                    "type": [
+                        "string",
+                        "null"
+                    ],
+                    "example": "Lender"
+                },
+                "active": {
+                    "type": [
+                        "integer",
+                        "null"
+                    ],
+                    "enum": [
+                        null,
+                        1,
+                        0
+                    ],
+                    "example": 1
+                },
+                "status": {
+                    "type": [
+                        "string",
+                        "null"
+                    ],
+                    "enum": [
+                        "Lender Submission Dispatched",
+                        "Lender Submission Successful",
+                        "Lender Submission Failed",
+                        null
+                    ],
+                    "example": "Lender Submission Successful"
+                },
+                "external-reference": {
+                    "type": [
+                        "string",
+                        "null"
+                    ],
+                    "example": "6cd7d9b9-ebbe-4b37-9f38-d2b049f4338d"
+                },
+                "external-data": {
+                    "type": [
+                        "object",
+                        "null"
+                    ],
+                    "properties": {
+                        "": {
+                            "type": "string"
+                        }
+                    }
+                },
+                "lender-quote-algorithm-slug": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "created-at": {
+                    "type": "string",
+                    "pattern": "\\d{4}-\\d{2}-\\d{2} \\d{2}:\\d{2}:\\d{2}",
+                    "example": "2022-12-09 03:12:23",
+                    "readOnly": true
+                },
+                "updated-at": {
+                    "type": "string",
+                    "pattern": "\\d{4}-\\d{2}-\\d{2} \\d{2}:\\d{2}:\\d{2}",
+                    "example": "2022-12-09 03:12:23",
+                    "readOnly": true
+                }
+            }
+        },
+        "relationships": {
+            "type": "object"
+        }
+    },
+    "required": [
+        "type",
+        "id",
+        "attributes"
+    ]
 }

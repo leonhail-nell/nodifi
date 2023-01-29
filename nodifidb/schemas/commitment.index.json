@@ -1,0 +1,26 @@
+{
+	"$id": "commitments.index",
+	"type": "object",
+	"title": "Commitment list",
+	"description": "Return a paginated list of commitment resources.",
+	"additionalProperties": false,
+	"properties": {
+		"data": {
+			"type": "array",
+			"items": {
+				"$ref": "./commitment.json"
+			}
+		},
+		"meta": {
+			"$ref": "./meta/pagination.json"
+		},
+		"links": {
+			"$ref": "./meta/links.json"
+		}
+	},
+	"required": [
+		"data",
+		"meta",
+		"links"
+	]
+}

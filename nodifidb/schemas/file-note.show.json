@@ -1,0 +1,15 @@
+{
+    "$id": "file-notes.show",
+    "type": "object",
+    "title": "Individual file note resource",
+    "additionalProperties": false,
+    "properties": {
+        "data": {
+            "$ref": "./file-note.json"
+        }
+    },
+    "required": [
+        "data"
+    ],
+    "description": "Describes the format of a file note resource."
+}

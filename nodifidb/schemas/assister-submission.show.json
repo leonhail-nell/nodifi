@@ -1,0 +1,15 @@
+{
+	"$id": "assister-submissions.show",
+	"type": "object",
+	"title": "Individual assister submission resource",
+	"additionalProperties": false,
+	"properties": {
+		"data": {
+			"$ref": "./assister-submission.json"
+		}
+	},
+	"required": [
+		"data"
+	],
+	"description": "Describes the format of an assister submission resource."
+}

@@ -1,0 +1,236 @@
+{
+  "$id": "bid-lender",
+  "type": "object",
+  "additionalProperties": false,
+  "description": "The bid lender resource definition.",
+  "title": "Bid Lender",
+  "properties": {
+    "type": {
+      "type": "string",
+      "example": "bid-lenders",
+      "readOnly": true
+    },
+    "id": {
+      "type": "string",
+      "format": "int64",
+      "example": "1"
+    },
+    "attributes": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "lender-type": {
+          "type": "string",
+          "example": "Primary"
+        },
+        "lender-name": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "example": "Plenti"
+        },
+        "lender-logo-class": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "example": "lender-logo-plenti"
+        },
+        "loan-term": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "example": "60"
+        },
+        "balloon-amount": {
+          "type": [
+            "null",
+            "string"
+          ],
+          "example": "0"
+        },
+        "rate-range-from": {
+          "type": [
+            "null",
+            "string"
+          ],
+          "example": "5.45"
+        },
+        "rate-range-to": {
+          "type": [
+            "null",
+            "string"
+          ],
+          "example": "7.45"
+        },
+        "payment-range-from": {
+          "type": [
+            "null",
+            "string"
+          ],
+          "example": "604.16"
+        },
+        "payment-range-to": {
+          "type": [
+            "null",
+            "string"
+          ],
+          "example": "633.32"
+        },
+        "required-loan-amount": {
+          "type": [
+            "null",
+            "string"
+          ],
+          "example": "30000"
+        },
+        "loan-fees-amount": {
+          "type": [
+            "null",
+            "string"
+          ],
+          "example": "1149"
+        },
+        "total-loan-amount": {
+          "type": [
+            "null",
+            "string"
+          ],
+          "example": "31149"
+        },
+        "total-cost-range-from": {
+          "type": [
+            "null",
+            "string"
+          ],
+          "example": "36249.81"
+        },
+        "total-cost-range-to": {
+          "type": [
+            "null",
+            "string"
+          ],
+          "example": "37999.33"
+        },
+        "brokerage-commission-from": {
+          "type": [
+            "null",
+            "string"
+          ],
+          "example": "0"
+        },
+        "brokerage-commission-to": {
+          "type": [
+            "null",
+            "string"
+          ],
+          "example": "1478.34"
+        },
+        "origination-fee": {
+          "type": [
+            "null",
+            "string"
+          ],
+          "example": "650"
+        },
+        "establishment-fee": {
+          "type": [
+            "null",
+            "string"
+          ],
+          "example": "499"
+        },
+        "risk-fee": {
+          "type": [
+            "null",
+            "string"
+          ],
+          "example": "499"
+        },
+        "ppsr-fee": {
+          "type": [
+            "null",
+            "string"
+          ],
+          "example": "0"
+        },
+        "monthly-account-fee": {
+          "type": [
+            "null",
+            "string"
+          ],
+          "example": "9.9"
+        },
+        "payment-terms": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "example": "In Arrears",
+          "enum": [
+            "In Arrears",
+            "In Advance",
+            null
+          ]
+        },
+        "base-rate": {
+          "type": [
+            "null",
+            "string"
+          ],
+          "example": "9.5"
+        },
+        "customer-rate": {
+          "type": [
+            "null",
+            "string"
+          ],
+          "example": "9.5"
+        },
+        "brokerage-commission": {
+          "type": [
+            "null",
+            "string"
+          ],
+          "example": "7890"
+        },
+        "total-commission": {
+          "type": [
+            "null",
+            "string"
+          ],
+          "example": "3479"
+        },
+        "monthly-payment": {
+          "type": [
+            "null",
+            "string"
+          ],
+          "example": "6579"
+        },
+        "created-at": {
+          "type": "string",
+          "pattern": "\\d{4}-\\d{2}-\\d{2} \\d{2}:\\d{2}:\\d{2}",
+          "example": "2022-12-17 08:33:02",
+          "readOnly": true
+        },
+        "updated-at": {
+          "type": "string",
+          "pattern": "\\d{4}-\\d{2}-\\d{2} \\d{2}:\\d{2}:\\d{2}",
+          "example": "2022-12-17 08:33:02",
+          "readOnly": true
+        }
+      }
+    },
+    "relationships": {
+      "type": "object"
+    }
+  },
+  "required": [
+    "type",
+    "id",
+    "attributes"
+  ]
+}

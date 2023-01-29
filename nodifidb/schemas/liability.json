@@ -1,5 +1,205 @@
 {
-    "$id": "liability",
-    "type": "object",
-    "properties": {}
+  "$id": "liability",
+  "type": "object",
+  "x-examples": {
+    "example-1": {
+      "type": "liabilities",
+      "id": "1",
+      "attributes": {
+        "amount-financed": 1728760.92,
+        "amount-owing": 53464.13,
+        "credit-limit": 194089.78,
+        "description-other": "Eos amet consequatur et vero libero qui.",
+        "end-date": "2014-04-10",
+        "financial-institution": "AMP",
+        "interest-rate": 247539773.34,
+        "liability-description": "Laborum votibus necessitatibus.",
+        "loan-account-number": "45025204",
+        "mortgage-structure": "Total Term",
+        "other-institution": "Lilly Torphy",
+        "to-be-paid-out": "Yes",
+        "created-at": "2022-11-24 03:20:29",
+        "updated-at": "2022-11-24 03:20:29"
+      },
+      "relationships": {}
+    }
+  },
+  "additionalProperties": false,
+  "description": "The liability resource definition.",
+  "title": "Liability",
+  "properties": {
+    "type": {
+      "type": "string",
+      "example": "liabilities",
+      "readOnly": true
+    },
+    "id": {
+      "type": "string",
+      "example": "1"
+    },
+    "attributes": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "amount-financed": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "format": "double"
+        },
+        "amount-owing": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "format": "double"
+        },
+        "credit-limit": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "format": "double"
+        },
+        "description-other": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 255
+        },
+        "end-date": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date",
+          "example": "2022-12-12",
+          "pattern": "\\d{4}-\\d{2}-\\d{2}"
+        },
+        "financial-institution": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "enum": [
+            "AdelaideBank",
+            "Afterpay",
+            "AMP",
+            "AMS",
+            "ANZ",
+            "AXA",
+            "Bank Of Melbourne",
+            "Bank Of Queensland",
+            "Bank Of South Australia",
+            "BankWest",
+            "Bluestone",
+            "Cash Converters",
+            "CBA",
+            "Challenge Bank",
+            "Citibank",
+            "Finance 1",
+            "Heritage",
+            "Homeloans Ltd",
+            "Homeside",
+            "HSBC",
+            "ING",
+            "Latitude",
+            "Liberty",
+            "Macquarie",
+            "Money 3",
+            "NAB",
+            "Non-bank Lender",
+            "Other",
+            "Pepper",
+            "Private Source",
+            "RAMS",
+            "Resimac",
+            "St. George",
+            "Suncorp Metway",
+            "The Rock",
+            "Westpac",
+            null
+          ],
+          "maxLength": 255
+        },
+        "interest-rate": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "format": "double"
+        },
+        "liability-description": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 255
+        },
+        "loan-account-number": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 30
+        },
+        "mortgage-structure": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "enum": [
+            "Variable",
+            "Fixed",
+            "Fixed/Variable",
+            "Total Term",
+            null
+          ],
+          "maxLength": 255
+        },
+        "other-institution": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 255
+        },
+        "to-be-paid-out": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 20
+        },
+        "lender-wisr-close-account": {
+          "type": [
+            "null",
+            "boolean"
+          ]
+        },
+        "created-at": {
+          "type": "string",
+          "pattern": "\\d{4}-\\d{2}-\\d{2} \\d{2}:\\d{2}:\\d{2}",
+          "example": "2022-12-12 01:22:22",
+          "readOnly": true
+        },
+        "updated-at": {
+          "type": "string",
+          "pattern": "\\d{4}-\\d{2}-\\d{2} \\d{2}:\\d{2}:\\d{2}",
+          "example": "2022-12-12 01:22:22",
+          "readOnly": true
+        }
+      }
+    },
+    "relationships": {
+      "type": "object"
+    }
+  },
+  "required": [
+    "type",
+    "id",
+    "attributes"
+  ]
 }

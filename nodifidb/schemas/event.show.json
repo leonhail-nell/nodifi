@@ -1,0 +1,15 @@
+{
+    "$id": "events.show",
+    "type": "object",
+    "title": "Individual event resource",
+    "additionalProperties": false,
+    "properties": {
+        "data": {
+            "$ref": "./event.json"
+        }
+    },
+    "required": [
+        "data"
+    ],
+    "description": "Describes the format of an event resource."
+}

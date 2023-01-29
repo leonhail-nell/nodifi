@@ -1,5 +1,419 @@
 {
-    "$id": "expense",
-    "type": "object",
-    "properties": {}
+  "$id": "expense",
+  "type": "object",
+  "additionalProperties": false,
+  "title": "Expense",
+  "description": "The expense resource definition.",
+  "properties": {
+    "type": {
+      "type": "string",
+      "default": "expenses",
+      "readOnly": true
+    },
+    "id": {
+      "type": "string",
+      "format": "int64",
+      "example": "1"
+    },
+    "attributes": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "expense-group": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 255,
+          "example": "Property Investment",
+          "enum": [
+            "Property Investment",
+            "Car & Asset Finance",
+            "Other Loans",
+            "Other Expense",
+            null
+          ]
+        },
+        "payment-amount": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "format": "double",
+          "example": 6850642.32
+        },
+        "payment-frequency": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 255,
+          "example": "Fortnightly",
+          "enum": [
+            "Daily",
+            "Weekly",
+            "Fortnightly",
+            "Monthly",
+            "Quarterly",
+            "Half-Yearly",
+            "Annual",
+            null
+          ]
+        },
+        "financial-institution": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 255,
+          "enum": [
+            "AdelaideBank",
+            "Afterpay",
+            "AMP",
+            "AMS",
+            "ANZ",
+            "AXA",
+            "Bank Of Melbourne",
+            "Bank Of Queensland",
+            "Bank Of South Australia",
+            "BankWest",
+            "Bluestone",
+            "Cash Converters",
+            "CBA",
+            "Challenge Bank",
+            "Citibank",
+            "Finance 1",
+            "Heritage",
+            "Homeloans Ltd",
+            "Homeside",
+            "HSBC",
+            "ING",
+            "Latitude",
+            "Liberty",
+            "Macquarie",
+            "Money 3",
+            "NAB",
+            "Non-bank Lender",
+            "Other",
+            "Pepper",
+            "Private Source",
+            "RAMS",
+            "Resimac",
+            "St. George",
+            "Suncorp Metway",
+            "The Rock",
+            "Westpac",
+            null
+          ],
+          "example": "Liberty"
+        },
+        "other-institution": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 255,
+          "example": "Must be filled if Financial Institution is 'Other'"
+        },
+        "to-be-paid-out": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 20,
+          "example": "No",
+          "enum": [
+            "Yes",
+            "No",
+            null
+          ]
+        },
+        "living-food-and-clothing": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "example": 121.6,
+          "format": "double"
+        },
+        "living-transport": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "example": 2342.28,
+          "format": "double"
+        },
+        "living-utilities-and-rates": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "example": 5,
+          "format": "double"
+        },
+        "living-lifestyle": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "example": 131667009.97,
+          "format": "double"
+        },
+        "living-tv-and-communications": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "example": 222055011.13,
+          "format": "double"
+        },
+        "living-child-care-fees": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "example": 3.33,
+          "format": "double"
+        },
+        "living-family-maintenance": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "example": 595.35,
+          "format": "double"
+        },
+        "living-insurance": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "example": 5886268.08,
+          "format": "double"
+        },
+        "living-education": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "example": 94.63,
+          "format": "double"
+        },
+        "living-other-living-expenses": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "example": 3686396.28,
+          "format": "double"
+        },
+        "lender-now-finance-accommodations-payed-by-partner": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "example": 25.5,
+          "format": "double"
+        },
+        "lender-now-finance-living-expenses-payed-by-partner": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "example": 25.5,
+          "format": "double"
+        },
+        "lender-pepper-living-basic": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "format": "double"
+        },
+        "lender-pepper-living-clothing": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "format": "double"
+        },
+        "lender-pepper-living-household": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "format": "double"
+        },
+        "lender-pepper-living-travel": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "format": "double"
+        },
+        "lender-pepper-living-additional-vehicle": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "format": "double"
+        },
+        "lender-pepper-living-utilities": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "format": "double"
+        },
+        "lender-pepper-living-owner-occupied": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "format": "double"
+        },
+        "lender-pepper-living-investment": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "format": "double"
+        },
+        "lender-pepper-living-home-insurance": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "format": "double"
+        },
+        "lender-pepper-living-vehicle-insurance": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "format": "double"
+        },
+        "lender-pepper-living-life-insurance": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "format": "double"
+        },
+        "lender-pepper-living-medical": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "format": "double"
+        },
+        "lender-pepper-living-description": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "double"
+        },
+        "lender-wisr-living-car-home-insurance": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "lender-wisr-living-car-motorbike-registration": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "lender-wisr-living-clothing": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "lender-wisr-living-council-rates": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "lender-wisr-living-basic": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "lender-wisr-living-entertainment": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "lender-wisr-living-household": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "lender-wisr-living-health-insurance": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "lender-wisr-living-petrol-maintenance": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "lender-wisr-living-phone-internet": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "lender-wisr-living-second-car-motorbike": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "lender-wisr-living-transportation-other": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "lender-wisr-living-utilities": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "updated-at": {
+          "type": "string",
+          "pattern": "\\d{4}-\\d{2}-\\d{2} \\d{2}:\\d{2}:\\d{2}",
+          "example": "2022-12-04 01:36:24",
+          "readOnly": true
+        },
+        "created-at": {
+          "type": "string",
+          "pattern": "\\d{4}-\\d{2}-\\d{2} \\d{2}:\\d{2}:\\d{2}",
+          "example": "2022-12-04 01:36:24",
+          "readOnly": true
+        }
+      }
+    },
+    "relationships": {
+      "type": "object"
+    }
+  },
+  "required": [
+    "type",
+    "id",
+    "attributes"
+  ]
 }

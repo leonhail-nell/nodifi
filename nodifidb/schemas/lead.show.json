@@ -1,0 +1,15 @@
+{
+	"$id": "leads.show",
+	"type": "object",
+	"title": "Individual lead resource",
+	"description": "Describes the format of an lead resource.",
+	"additionalProperties": false,
+	"properties": {
+		"data": {
+			"$ref": "./lead.json"
+		}
+	},
+	"required": [
+		"data"
+	]
+}

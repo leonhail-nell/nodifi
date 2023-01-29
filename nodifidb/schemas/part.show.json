@@ -1,0 +1,15 @@
+{
+	"$id": "parts.show",
+	"type": "object",
+	"title": "Individual part resource",
+	"additionalProperties": false,
+	"properties": {
+		"data": {
+			"$ref": "./part.json"
+		}
+	},
+	"required": [
+		"data"
+	],
+	"description": "Describes the format of a part resource."
+}

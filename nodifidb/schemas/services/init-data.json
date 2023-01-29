@@ -1,0 +1,1746 @@
+{
+    "type": "object",
+    "x-examples": {
+        "example-1": {
+            "data": [
+                {
+                    "type": "init-flow",
+                    "output": {
+                        "application": {
+                            "data": {
+                                "type": "applications",
+                                "id": "3863",
+                                "attributes": {
+                                    "guid": "b5336590-b808-446d-9f25-9b94c8744bde",
+                                    "group-id": "1",
+                                    "owner-user-id": "7",
+                                    "clone": 0,
+                                    "source-application-id": null,
+                                    "meta-data": null,
+                                    "tnf": null,
+                                    "hybrid-tnf": null,
+                                    "source-external-reference": null,
+                                    "target": null,
+                                    "edited": 0,
+                                    "locked": 0,
+                                    "status": "Draft",
+                                    "stage": "Active",
+                                    "credit-officer-name": null,
+                                    "settlement-officer-name": null,
+                                    "settlement-date": null,
+                                    "approval-date": null,
+                                    "closed-date": null,
+                                    "submitted-to-assister-date": null,
+                                    "submitted-to-lender-date": null,
+                                    "approval-condition": null,
+                                    "settlement-docs-req": null,
+                                    "created-at": "2022-12-15 13:14:22",
+                                    "updated-at": "2022-12-15 13:14:22",
+                                    "archived-at": null
+                                },
+                                "relationships": {
+                                    "owner": {
+                                        "data": {
+                                            "type": "users",
+                                            "id": "7"
+                                        }
+                                    },
+                                    "loan": {
+                                        "data": {
+                                            "type": "loans",
+                                            "id": "3365"
+                                        }
+                                    },
+                                    "purchases": {
+                                        "data": []
+                                    },
+                                    "addresses": {
+                                        "data": [
+                                            {
+                                                "type": "addresses",
+                                                "id": "2417"
+                                            },
+                                            {
+                                                "type": "addresses",
+                                                "id": "2418"
+                                            },
+                                            {
+                                                "type": "addresses",
+                                                "id": "2419"
+                                            },
+                                            {
+                                                "type": "addresses",
+                                                "id": "2420"
+                                            }
+                                        ]
+                                    },
+                                    "occupancies": {
+                                        "data": [
+                                            {
+                                                "type": "occupancies",
+                                                "id": "1044"
+                                            }
+                                        ]
+                                    },
+                                    "people": {
+                                        "data": [
+                                            {
+                                                "type": "people",
+                                                "id": "2959"
+                                            }
+                                        ]
+                                    },
+                                    "businesses": {
+                                        "data": []
+                                    },
+                                    "references": {
+                                        "data": [
+                                            {
+                                                "type": "references",
+                                                "id": "790"
+                                            },
+                                            {
+                                                "type": "references",
+                                                "id": "791"
+                                            },
+                                            {
+                                                "type": "references",
+                                                "id": "792"
+                                            }
+                                        ]
+                                    },
+                                    "assets": {
+                                        "data": []
+                                    },
+                                    "liabilities": {
+                                        "data": [
+                                            {
+                                                "type": "liabilities",
+                                                "id": "542"
+                                            }
+                                        ]
+                                    },
+                                    "incomes": {
+                                        "data": [
+                                            {
+                                                "type": "incomes",
+                                                "id": "1252"
+                                            }
+                                        ]
+                                    },
+                                    "expenses": {
+                                        "data": [
+                                            {
+                                                "type": "expenses",
+                                                "id": "1245"
+                                            },
+                                            {
+                                                "type": "expenses",
+                                                "id": "1246"
+                                            },
+                                            {
+                                                "type": "expenses",
+                                                "id": "1247"
+                                            }
+                                        ]
+                                    },
+                                    "group": {
+                                        "data": {
+                                            "type": "groups",
+                                            "id": "1"
+                                        }
+                                    },
+                                    "parts": {
+                                        "data": [
+                                            {
+                                                "type": "parts",
+                                                "id": "5060"
+                                            },
+                                            {
+                                                "type": "parts",
+                                                "id": "5061"
+                                            },
+                                            {
+                                                "type": "parts",
+                                                "id": "5062"
+                                            },
+                                            {
+                                                "type": "parts",
+                                                "id": "5063"
+                                            }
+                                        ]
+                                    },
+                                    "bid": {
+                                        "data": null
+                                    },
+                                    "bid-lenders": {
+                                        "data": []
+                                    },
+                                    "leads": {
+                                        "data": []
+                                    },
+                                    "calculation": {
+                                        "data": {
+                                            "type": "calculation",
+                                            "id": "13816"
+                                        }
+                                    },
+                                    "quote": {
+                                        "data": []
+                                    },
+                                    "assister-submissions": {
+                                        "data": []
+                                    },
+                                    "box": {
+                                        "folder-status": "new",
+                                        "data": {
+                                            "id": "3530",
+                                            "attributes": {
+                                                "application-id": 3863,
+                                                "folder": 190259708334,
+                                                "token": "some-encrypted-token",
+                                                "iframe-url": "https://example.nodifi.test",
+                                                "b2c-folder": 190257312997,
+                                                "b2c-token": "some-encrypted-token",
+                                                "b2c-iframe-url": "https://example.nodifi.test",
+                                                "created-at": "2023-01-16 01:22:13",
+                                                "updated-at": "2023-01-16 01:22:13"
+                                            }
+                                        },
+                                        "type": "boxes"
+                                    }
+                                }
+                            },
+                            "included": [
+                                {
+                                    "type": "users",
+                                    "id": "7",
+                                    "attributes": {
+                                        "created-by-user-id": 1,
+                                        "active": 1,
+                                        "username": "admin",
+                                        "email": "admin@user.com",
+                                        "email-verified-at": "2021-08-24 01:38:40",
+                                        "remember-token": "nI9GakYB2rSG2iE9GvggZCnoQHJkMu3OEXCV0Oi8hlyLwGnaepwJkr6UgkE4",
+                                        "created-at": "2021-08-24 01:38:40",
+                                        "updated-at": "2021-08-24 01:38:40"
+                                    },
+                                    "relationships": {
+                                        "user-setting": {
+                                            "data": {
+                                                "type": "user-settings",
+                                                "id": 7
+                                            }
+                                        },
+                                        "roles": [
+                                            {
+                                                "type": "roles",
+                                                "id": "5-1"
+                                            },
+                                            {
+                                                "type": "roles",
+                                                "id": "1-1"
+                                            }
+                                        ],
+                                        "groups": []
+                                    }
+                                },
+                                {
+                                    "type": "user-setting",
+                                    "id": "7",
+                                    "attributes": {
+                                        "settingable-id": 7,
+                                        "settingable-type": "users",
+                                        "bid": 0,
+                                        "b2b": 1,
+                                        "assister": 1,
+                                        "locked-rate": 3,
+                                        "locked-discount": 0,
+                                        "can-submit-app-own": 1,
+                                        "can-submit-app-others": 1,
+                                        "can-select-app-owner-own": 1,
+                                        "can-select-app-owner-others": 1,
+                                        "attach-to-users-on-applications-created": 0,
+                                        "attach-to-users-on-applications-updated": 0,
+                                        "can-select-app-commercial-funding": 1,
+                                        "can-select-app-commercial-asset": 1,
+                                        "can-select-app-consumer-personal": 1,
+                                        "can-select-app-consumer-asset": 1,
+                                        "can-select-scenario": 1,
+                                        "can-select-tnf": 1,
+                                        "can-select-quote": 1,
+                                        "can-select-application": 1,
+                                        "can-select-app-inspector": 1,
+                                        "asset-broker": 0,
+                                        "created-at": "2021-08-24 01:38:40",
+                                        "updated-at": "2022-09-19 17:10:08"
+                                    }
+                                },
+                                {
+                                    "type": "loans",
+                                    "id": "3365",
+                                    "attributes": {
+                                        "kind-id": "2-5",
+                                        "loan-type": "Unsecured",
+                                        "lead-purpose": null,
+                                        "lead-loan-amount": 42000,
+                                        "client-ideal-repayment": null,
+                                        "requested-payment-frequency": "Monthly",
+                                        "budgeted-payment-amount": 29000,
+                                        "quoted-lender-selected": null,
+                                        "quoted-term-months": 36,
+                                        "quoted-monthly-payments": null,
+                                        "quoted-payment-terms": "In Arrears",
+                                        "quoted-naf": null,
+                                        "quoted-balloon": 1,
+                                        "quoted-base-rate": null,
+                                        "quoted-customer-rate": null,
+                                        "quoted-broker-commission-inc-gst": null,
+                                        "quoted-bank-fees": null,
+                                        "quoted-broker-fee": null,
+                                        "quoted-account-fee": null,
+                                        "submission-comments": "Dev Test Consumer App",
+                                        "sale-type": "Dealer",
+                                        "sum-purchase-price": null,
+                                        "bank-bsb-number": "898301",
+                                        "bank-account-name": "SecurityBank",
+                                        "bank-account-number": "9278401",
+                                        "personal-loan-reason": null,
+                                        "requested-broker-fee": null,
+                                        "requested-writing-rate": null,
+                                        "customer-discount-rate": null,
+                                        "quoted-results": null,
+                                        "finance-for-business-purposes": "No",
+                                        "submit-to-lender": null,
+                                        "lender-plenti-customer-reason": null,
+                                        "lender-plenti-customer-reason-explanation": null,
+                                        "lender-plenti-customer-paid-method-when-loan-due": null,
+                                        "selected-lender-quote-algorithm-slug": null,
+                                        "requested-required-loan-amount": null,
+                                        "requested-term-months": null,
+                                        "requested-payment-terms": null,
+                                        "requested-balloon": null,
+                                        "actual-required-loan-amount": null,
+                                        "actual-payment-frequency": null,
+                                        "actual-term-months": null,
+                                        "actual-monthly-payments": null,
+                                        "actual-payment-terms": null,
+                                        "actual-naf": null,
+                                        "actual-balloon": null,
+                                        "actual-base-rate": null,
+                                        "actual-customer-rate": null,
+                                        "actual-broker-commission-inc-gst": null,
+                                        "actual-bank-fees": null,
+                                        "actual-broker-fee": null,
+                                        "actual-account-fee": null,
+                                        "actual-writing-rate": null,
+                                        "actual-lender-reference": null,
+                                        "other-lender-name": null,
+                                        "actual-partner-split": null,
+                                        "actual-total-amount-financed": null,
+                                        "actual-lender-quote-algorithm-slug": null,
+                                        "lender-morris-business-description": null,
+                                        "lender-morris-source-of-business": null,
+                                        "lender-morris-loan-purpose": null,
+                                        "lender-morris-credit-history": null,
+                                        "lender-pepper-risk-tier": null
+                                    },
+                                    "relationships": [
+                                        {
+                                            "application": {
+                                                "data": {
+                                                    "type": "applications",
+                                                    "id": 3863
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "kind": {
+                                                "data": {
+                                                    "type": "kinds",
+                                                    "id": "2-5"
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "childParts": {
+                                                "data": [
+                                                    {
+                                                        "type": "parts",
+                                                        "id": 5060
+                                                    }
+                                                ]
+                                            }
+                                        }
+                                    ]
+                                },
+                                {
+                                    "type": "calculations",
+                                    "id": "13816",
+                                    "attributes": {
+                                        "application-type": "Consumer - Individual",
+                                        "loan-amount": 0,
+                                        "primary-applicant-id": 2959,
+                                        "primary-applicant-type": "people",
+                                        "app-loan-type": "Personal Loan",
+                                        "application-name": "Max PGATEST"
+                                    }
+                                },
+                                {
+                                    "type": "flow-statuses",
+                                    "id": "5228",
+                                    "attributes": {
+                                        "current-step": 1,
+                                        "highest-step": null,
+                                        "completed": 0,
+                                        "data": null
+                                    },
+                                    "relationships": {
+                                        "flow": {
+                                            "data": {
+                                                "type": "flow",
+                                                "id": "341"
+                                            }
+                                        },
+                                        "entity": {
+                                            "data": {
+                                                "type": null,
+                                                "id": null
+                                            }
+                                        }
+                                    }
+                                },
+                                {
+                                    "type": "step-statuses",
+                                    "id": "34702",
+                                    "attributes": {
+                                        "value": "pristine",
+                                        "included": 1,
+                                        "enabled": 1,
+                                        "laravel-through-key": 3863
+                                    },
+                                    "relationships": {
+                                        "flow-status": {
+                                            "data": {
+                                                "type": "flow-statuses",
+                                                "id": "5228"
+                                            }
+                                        },
+                                        "step": {
+                                            "data": {
+                                                "type": "steps",
+                                                "id": "1890"
+                                            }
+                                        }
+                                    }
+                                },
+                                {
+                                    "type": "step-statuses",
+                                    "id": "34703",
+                                    "attributes": {
+                                        "value": "pristine",
+                                        "included": 1,
+                                        "enabled": 1,
+                                        "laravel-through-key": 3863
+                                    },
+                                    "relationships": {
+                                        "flow-status": {
+                                            "data": {
+                                                "type": "flow-statuses",
+                                                "id": "5228"
+                                            }
+                                        },
+                                        "step": {
+                                            "data": {
+                                                "type": "steps",
+                                                "id": "1891"
+                                            }
+                                        }
+                                    }
+                                },
+                                {
+                                    "type": "step-statuses",
+                                    "id": "34704",
+                                    "attributes": {
+                                        "value": "pristine",
+                                        "included": 1,
+                                        "enabled": 1,
+                                        "laravel-through-key": 3863
+                                    },
+                                    "relationships": {
+                                        "flow-status": {
+                                            "data": {
+                                                "type": "flow-statuses",
+                                                "id": "5228"
+                                            }
+                                        },
+                                        "step": {
+                                            "data": {
+                                                "type": "steps",
+                                                "id": "1892"
+                                            }
+                                        }
+                                    }
+                                },
+                                {
+                                    "type": "step-statuses",
+                                    "id": "34705",
+                                    "attributes": {
+                                        "value": "pristine",
+                                        "included": 1,
+                                        "enabled": 1,
+                                        "laravel-through-key": 3863
+                                    },
+                                    "relationships": {
+                                        "flow-status": {
+                                            "data": {
+                                                "type": "flow-statuses",
+                                                "id": "5228"
+                                            }
+                                        },
+                                        "step": {
+                                            "data": {
+                                                "type": "steps",
+                                                "id": "1893"
+                                            }
+                                        }
+                                    }
+                                },
+                                {
+                                    "type": "step-statuses",
+                                    "id": "34706",
+                                    "attributes": {
+                                        "value": "pristine",
+                                        "included": 1,
+                                        "enabled": 0,
+                                        "laravel-through-key": 3863
+                                    },
+                                    "relationships": {
+                                        "flow-status": {
+                                            "data": {
+                                                "type": "flow-statuses",
+                                                "id": "5228"
+                                            }
+                                        },
+                                        "step": {
+                                            "data": {
+                                                "type": "steps",
+                                                "id": "1894"
+                                            }
+                                        }
+                                    }
+                                },
+                                {
+                                    "type": "step-statuses",
+                                    "id": "34707",
+                                    "attributes": {
+                                        "value": "pristine",
+                                        "included": 1,
+                                        "enabled": 0,
+                                        "laravel-through-key": 3863
+                                    },
+                                    "relationships": {
+                                        "flow-status": {
+                                            "data": {
+                                                "type": "flow-statuses",
+                                                "id": "5228"
+                                            }
+                                        },
+                                        "step": {
+                                            "data": {
+                                                "type": "steps",
+                                                "id": "1895"
+                                            }
+                                        }
+                                    }
+                                }
+                            ]
+                        },
+                        "flow": {
+                            "data": {
+                                "type": "flows",
+                                "id": "341",
+                                "attributes": {
+                                    "slug": "b2b-consumer-personal-8",
+                                    "description": "B2B full application for consumer personal loans with app owner info in sidebar. Updates for Lender Submission from BID Flows relating to Hybrid/Co-pilot",
+                                    "parent-flow-id": null,
+                                    "controller": null,
+                                    "created-at": "2022-11-11 16:48:23",
+                                    "updated-at": "2023-01-10 11:52:27",
+                                    "config": {
+                                        "flow": {
+                                            "redirect": {
+                                                "on-complete-flow": "completed-flows/b2b/on-complete/{flow}/{application}",
+                                                "on-request-completed-flow": "completed-flows/b2b/completed/{flow}/{application}"
+                                            },
+                                            "steps": [
+                                                {
+                                                    "id": 1890,
+                                                    "name": "Applicants",
+                                                    "css-class": null,
+                                                    "icon": "mdi-account-group",
+                                                    "can-bypass": 1,
+                                                    "layout": {
+                                                        "name": "LeftSideBar1",
+                                                        "spaces": [
+                                                            {
+                                                                "name": "Header",
+                                                                "blocks": [
+                                                                    {
+                                                                        "id": 12840,
+                                                                        "component": {
+                                                                            "name": "Header1"
+                                                                        },
+                                                                        "subscriptions": [],
+                                                                        "settings": [
+                                                                            {
+                                                                                "name": "showLeftSideBarToggleButton",
+                                                                                "value": "1",
+                                                                                "context": "component"
+                                                                            },
+                                                                            {
+                                                                                "name": "onClickLogo",
+                                                                                "value": "b2bClickHeaderLogo",
+                                                                                "context": "component"
+                                                                            }
+                                                                        ]
+                                                                    }
+                                                                ]
+                                                            },
+                                                            {
+                                                                "name": "Footer",
+                                                                "blocks": [
+                                                                    {
+                                                                        "id": 12841,
+                                                                        "component": {
+                                                                            "name": "Footer1"
+                                                                        },
+                                                                        "subscriptions": [],
+                                                                        "settings": []
+                                                                    }
+                                                                ]
+                                                            },
+                                                            {
+                                                                "name": "Page",
+                                                                "blocks": [
+                                                                    {
+                                                                        "id": 12842,
+                                                                        "component": {
+                                                                            "name": "StepHeader1"
+                                                                        },
+                                                                        "subscriptions": [],
+                                                                        "settings": []
+                                                                    },
+                                                                    {
+                                                                        "id": 12843,
+                                                                        "component": {
+                                                                            "name": "ApplicantEditor1"
+                                                                        },
+                                                                        "subscriptions": [
+                                                                            "Stepable"
+                                                                        ],
+                                                                        "settings": []
+                                                                    },
+                                                                    {
+                                                                        "id": 12844,
+                                                                        "component": {
+                                                                            "name": "StepIncrementer1"
+                                                                        },
+                                                                        "subscriptions": [
+                                                                            "Navable"
+                                                                        ],
+                                                                        "settings": []
+                                                                    }
+                                                                ]
+                                                            },
+                                                            {
+                                                                "name": "LeftSideBar",
+                                                                "blocks": [
+                                                                    {
+                                                                        "id": 12845,
+                                                                        "component": {
+                                                                            "name": "AppBadge1"
+                                                                        },
+                                                                        "subscriptions": [],
+                                                                        "settings": [
+                                                                            {
+                                                                                "name": "showConvertAppButton",
+                                                                                "value": "1",
+                                                                                "context": "component"
+                                                                            }
+                                                                        ]
+                                                                    },
+                                                                    {
+                                                                        "id": 12846,
+                                                                        "component": {
+                                                                            "name": "AppOwnerInfo1"
+                                                                        },
+                                                                        "subscriptions": [],
+                                                                        "settings": []
+                                                                    },
+                                                                    {
+                                                                        "id": 12847,
+                                                                        "component": {
+                                                                            "name": "StepSelector1"
+                                                                        },
+                                                                        "subscriptions": [
+                                                                            "Navable"
+                                                                        ],
+                                                                        "settings": []
+                                                                    },
+                                                                    {
+                                                                        "id": 12848,
+                                                                        "component": {
+                                                                            "name": "Button1"
+                                                                        },
+                                                                        "subscriptions": [],
+                                                                        "settings": [
+                                                                            {
+                                                                                "name": "label",
+                                                                                "value": "Save and Exit",
+                                                                                "context": "component"
+                                                                            },
+                                                                            {
+                                                                                "name": "onClick",
+                                                                                "value": "b2bSaveAndExit",
+                                                                                "context": "component"
+                                                                            }
+                                                                        ]
+                                                                    }
+                                                                ]
+                                                            }
+                                                        ]
+                                                    }
+                                                },
+                                                {
+                                                    "id": 1891,
+                                                    "name": "Address History",
+                                                    "css-class": null,
+                                                    "icon": "mdi-map-marker",
+                                                    "can-bypass": 1,
+                                                    "layout": {
+                                                        "name": "LeftSideBar1",
+                                                        "spaces": [
+                                                            {
+                                                                "name": "Header",
+                                                                "blocks": [
+                                                                    {
+                                                                        "id": 12849,
+                                                                        "component": {
+                                                                            "name": "Header1"
+                                                                        },
+                                                                        "subscriptions": [],
+                                                                        "settings": [
+                                                                            {
+                                                                                "name": "showLeftSideBarToggleButton",
+                                                                                "value": "1",
+                                                                                "context": "component"
+                                                                            },
+                                                                            {
+                                                                                "name": "onClickLogo",
+                                                                                "value": "b2bClickHeaderLogo",
+                                                                                "context": "component"
+                                                                            }
+                                                                        ]
+                                                                    }
+                                                                ]
+                                                            },
+                                                            {
+                                                                "name": "Footer",
+                                                                "blocks": [
+                                                                    {
+                                                                        "id": 12850,
+                                                                        "component": {
+                                                                            "name": "Footer1"
+                                                                        },
+                                                                        "subscriptions": [],
+                                                                        "settings": []
+                                                                    }
+                                                                ]
+                                                            },
+                                                            {
+                                                                "name": "Page",
+                                                                "blocks": [
+                                                                    {
+                                                                        "id": 12851,
+                                                                        "component": {
+                                                                            "name": "StepHeader1"
+                                                                        },
+                                                                        "subscriptions": [],
+                                                                        "settings": []
+                                                                    },
+                                                                    {
+                                                                        "id": 12852,
+                                                                        "component": {
+                                                                            "name": "ResidentialHistoryEditor2"
+                                                                        },
+                                                                        "subscriptions": [
+                                                                            "Stepable"
+                                                                        ],
+                                                                        "settings": []
+                                                                    },
+                                                                    {
+                                                                        "id": 12853,
+                                                                        "component": {
+                                                                            "name": "StepIncrementer1"
+                                                                        },
+                                                                        "subscriptions": [
+                                                                            "Navable"
+                                                                        ],
+                                                                        "settings": []
+                                                                    }
+                                                                ]
+                                                            },
+                                                            {
+                                                                "name": "LeftSideBar",
+                                                                "blocks": [
+                                                                    {
+                                                                        "id": 12854,
+                                                                        "component": {
+                                                                            "name": "AppBadge1"
+                                                                        },
+                                                                        "subscriptions": [],
+                                                                        "settings": [
+                                                                            {
+                                                                                "name": "showConvertAppButton",
+                                                                                "value": "1",
+                                                                                "context": "component"
+                                                                            }
+                                                                        ]
+                                                                    },
+                                                                    {
+                                                                        "id": 12855,
+                                                                        "component": {
+                                                                            "name": "AppOwnerInfo1"
+                                                                        },
+                                                                        "subscriptions": [],
+                                                                        "settings": []
+                                                                    },
+                                                                    {
+                                                                        "id": 12856,
+                                                                        "component": {
+                                                                            "name": "StepSelector1"
+                                                                        },
+                                                                        "subscriptions": [
+                                                                            "Navable"
+                                                                        ],
+                                                                        "settings": []
+                                                                    },
+                                                                    {
+                                                                        "id": 12857,
+                                                                        "component": {
+                                                                            "name": "Button1"
+                                                                        },
+                                                                        "subscriptions": [],
+                                                                        "settings": [
+                                                                            {
+                                                                                "name": "label",
+                                                                                "value": "Save and Exit",
+                                                                                "context": "component"
+                                                                            },
+                                                                            {
+                                                                                "name": "onClick",
+                                                                                "value": "b2bSaveAndExit",
+                                                                                "context": "component"
+                                                                            }
+                                                                        ]
+                                                                    }
+                                                                ]
+                                                            }
+                                                        ]
+                                                    }
+                                                },
+                                                {
+                                                    "id": 1892,
+                                                    "name": "Financial Objects",
+                                                    "css-class": null,
+                                                    "icon": "mdi-widgets",
+                                                    "can-bypass": 1,
+                                                    "layout": {
+                                                        "name": "LeftSideBar1",
+                                                        "spaces": [
+                                                            {
+                                                                "name": "Header",
+                                                                "blocks": [
+                                                                    {
+                                                                        "id": 12858,
+                                                                        "component": {
+                                                                            "name": "Header1"
+                                                                        },
+                                                                        "subscriptions": [],
+                                                                        "settings": [
+                                                                            {
+                                                                                "name": "showLeftSideBarToggleButton",
+                                                                                "value": "1",
+                                                                                "context": "component"
+                                                                            },
+                                                                            {
+                                                                                "name": "onClickLogo",
+                                                                                "value": "b2bClickHeaderLogo",
+                                                                                "context": "component"
+                                                                            }
+                                                                        ]
+                                                                    }
+                                                                ]
+                                                            },
+                                                            {
+                                                                "name": "Footer",
+                                                                "blocks": [
+                                                                    {
+                                                                        "id": 12859,
+                                                                        "component": {
+                                                                            "name": "Footer1"
+                                                                        },
+                                                                        "subscriptions": [],
+                                                                        "settings": []
+                                                                    }
+                                                                ]
+                                                            },
+                                                            {
+                                                                "name": "Page",
+                                                                "blocks": [
+                                                                    {
+                                                                        "id": 12860,
+                                                                        "component": {
+                                                                            "name": "StepHeader1"
+                                                                        },
+                                                                        "subscriptions": [],
+                                                                        "settings": []
+                                                                    },
+                                                                    {
+                                                                        "id": 12861,
+                                                                        "component": {
+                                                                            "name": "FinancialObjectsEditor1"
+                                                                        },
+                                                                        "subscriptions": [
+                                                                            "Stepable"
+                                                                        ],
+                                                                        "settings": []
+                                                                    },
+                                                                    {
+                                                                        "id": 12862,
+                                                                        "component": {
+                                                                            "name": "StepIncrementer1"
+                                                                        },
+                                                                        "subscriptions": [
+                                                                            "Navable"
+                                                                        ],
+                                                                        "settings": []
+                                                                    }
+                                                                ]
+                                                            },
+                                                            {
+                                                                "name": "LeftSideBar",
+                                                                "blocks": [
+                                                                    {
+                                                                        "id": 12863,
+                                                                        "component": {
+                                                                            "name": "AppBadge1"
+                                                                        },
+                                                                        "subscriptions": [],
+                                                                        "settings": [
+                                                                            {
+                                                                                "name": "showConvertAppButton",
+                                                                                "value": "1",
+                                                                                "context": "component"
+                                                                            }
+                                                                        ]
+                                                                    },
+                                                                    {
+                                                                        "id": 12864,
+                                                                        "component": {
+                                                                            "name": "AppOwnerInfo1"
+                                                                        },
+                                                                        "subscriptions": [],
+                                                                        "settings": []
+                                                                    },
+                                                                    {
+                                                                        "id": 12865,
+                                                                        "component": {
+                                                                            "name": "StepSelector1"
+                                                                        },
+                                                                        "subscriptions": [
+                                                                            "Navable"
+                                                                        ],
+                                                                        "settings": []
+                                                                    },
+                                                                    {
+                                                                        "id": 12866,
+                                                                        "component": {
+                                                                            "name": "Button1"
+                                                                        },
+                                                                        "subscriptions": [],
+                                                                        "settings": [
+                                                                            {
+                                                                                "name": "label",
+                                                                                "value": "Save and Exit",
+                                                                                "context": "component"
+                                                                            },
+                                                                            {
+                                                                                "name": "onClick",
+                                                                                "value": "b2bSaveAndExit",
+                                                                                "context": "component"
+                                                                            }
+                                                                        ]
+                                                                    }
+                                                                ]
+                                                            }
+                                                        ]
+                                                    }
+                                                },
+                                                {
+                                                    "id": 1893,
+                                                    "name": "References",
+                                                    "css-class": null,
+                                                    "icon": "mdi-account-check",
+                                                    "can-bypass": 1,
+                                                    "layout": {
+                                                        "name": "LeftSideBar1",
+                                                        "spaces": [
+                                                            {
+                                                                "name": "Header",
+                                                                "blocks": [
+                                                                    {
+                                                                        "id": 12867,
+                                                                        "component": {
+                                                                            "name": "Header1"
+                                                                        },
+                                                                        "subscriptions": [],
+                                                                        "settings": [
+                                                                            {
+                                                                                "name": "showLeftSideBarToggleButton",
+                                                                                "value": "1",
+                                                                                "context": "component"
+                                                                            },
+                                                                            {
+                                                                                "name": "onClickLogo",
+                                                                                "value": "b2bClickHeaderLogo",
+                                                                                "context": "component"
+                                                                            }
+                                                                        ]
+                                                                    }
+                                                                ]
+                                                            },
+                                                            {
+                                                                "name": "Footer",
+                                                                "blocks": [
+                                                                    {
+                                                                        "id": 12868,
+                                                                        "component": {
+                                                                            "name": "Footer1"
+                                                                        },
+                                                                        "subscriptions": [],
+                                                                        "settings": []
+                                                                    }
+                                                                ]
+                                                            },
+                                                            {
+                                                                "name": "Page",
+                                                                "blocks": [
+                                                                    {
+                                                                        "id": 12869,
+                                                                        "component": {
+                                                                            "name": "StepHeader1"
+                                                                        },
+                                                                        "subscriptions": [],
+                                                                        "settings": []
+                                                                    },
+                                                                    {
+                                                                        "id": 12870,
+                                                                        "component": {
+                                                                            "name": "ReferenceEditor1"
+                                                                        },
+                                                                        "subscriptions": [
+                                                                            "Stepable"
+                                                                        ],
+                                                                        "settings": []
+                                                                    },
+                                                                    {
+                                                                        "id": 12871,
+                                                                        "component": {
+                                                                            "name": "StepIncrementer1"
+                                                                        },
+                                                                        "subscriptions": [
+                                                                            "Navable"
+                                                                        ],
+                                                                        "settings": []
+                                                                    }
+                                                                ]
+                                                            },
+                                                            {
+                                                                "name": "LeftSideBar",
+                                                                "blocks": [
+                                                                    {
+                                                                        "id": 12872,
+                                                                        "component": {
+                                                                            "name": "AppBadge1"
+                                                                        },
+                                                                        "subscriptions": [],
+                                                                        "settings": [
+                                                                            {
+                                                                                "name": "showConvertAppButton",
+                                                                                "value": "1",
+                                                                                "context": "component"
+                                                                            }
+                                                                        ]
+                                                                    },
+                                                                    {
+                                                                        "id": 12873,
+                                                                        "component": {
+                                                                            "name": "AppOwnerInfo1"
+                                                                        },
+                                                                        "subscriptions": [],
+                                                                        "settings": []
+                                                                    },
+                                                                    {
+                                                                        "id": 12874,
+                                                                        "component": {
+                                                                            "name": "StepSelector1"
+                                                                        },
+                                                                        "subscriptions": [
+                                                                            "Navable"
+                                                                        ],
+                                                                        "settings": []
+                                                                    },
+                                                                    {
+                                                                        "id": 12875,
+                                                                        "component": {
+                                                                            "name": "Button1"
+                                                                        },
+                                                                        "subscriptions": [],
+                                                                        "settings": [
+                                                                            {
+                                                                                "name": "label",
+                                                                                "value": "Save and Exit",
+                                                                                "context": "component"
+                                                                            },
+                                                                            {
+                                                                                "name": "onClick",
+                                                                                "value": "b2bSaveAndExit",
+                                                                                "context": "component"
+                                                                            }
+                                                                        ]
+                                                                    }
+                                                                ]
+                                                            }
+                                                        ]
+                                                    }
+                                                },
+                                                {
+                                                    "id": 1894,
+                                                    "name": "Indicative Quote",
+                                                    "css-class": null,
+                                                    "icon": "mdi-comment-quote-outline",
+                                                    "can-bypass": 1,
+                                                    "layout": {
+                                                        "name": "LeftSideBar1",
+                                                        "spaces": [
+                                                            {
+                                                                "name": "Header",
+                                                                "blocks": [
+                                                                    {
+                                                                        "id": 12876,
+                                                                        "component": {
+                                                                            "name": "Header1"
+                                                                        },
+                                                                        "subscriptions": [],
+                                                                        "settings": [
+                                                                            {
+                                                                                "name": "showLeftSideBarToggleButton",
+                                                                                "value": "1",
+                                                                                "context": "component"
+                                                                            },
+                                                                            {
+                                                                                "name": "onClickLogo",
+                                                                                "value": "b2bClickHeaderLogo",
+                                                                                "context": "component"
+                                                                            }
+                                                                        ]
+                                                                    }
+                                                                ]
+                                                            },
+                                                            {
+                                                                "name": "Footer",
+                                                                "blocks": [
+                                                                    {
+                                                                        "id": 12877,
+                                                                        "component": {
+                                                                            "name": "Footer1"
+                                                                        },
+                                                                        "subscriptions": [],
+                                                                        "settings": []
+                                                                    }
+                                                                ]
+                                                            },
+                                                            {
+                                                                "name": "Page",
+                                                                "blocks": [
+                                                                    {
+                                                                        "id": 12878,
+                                                                        "component": {
+                                                                            "name": "QuoteTool2"
+                                                                        },
+                                                                        "subscriptions": [
+                                                                            "Stepable"
+                                                                        ],
+                                                                        "settings": []
+                                                                    }
+                                                                ]
+                                                            },
+                                                            {
+                                                                "name": "LeftSideBar",
+                                                                "blocks": [
+                                                                    {
+                                                                        "id": 12879,
+                                                                        "component": {
+                                                                            "name": "AppBadge1"
+                                                                        },
+                                                                        "subscriptions": [],
+                                                                        "settings": [
+                                                                            {
+                                                                                "name": "showConvertAppButton",
+                                                                                "value": "1",
+                                                                                "context": "component"
+                                                                            }
+                                                                        ]
+                                                                    },
+                                                                    {
+                                                                        "id": 12880,
+                                                                        "component": {
+                                                                            "name": "AppOwnerInfo1"
+                                                                        },
+                                                                        "subscriptions": [],
+                                                                        "settings": []
+                                                                    },
+                                                                    {
+                                                                        "id": 12881,
+                                                                        "component": {
+                                                                            "name": "StepSelector1"
+                                                                        },
+                                                                        "subscriptions": [
+                                                                            "Navable"
+                                                                        ],
+                                                                        "settings": []
+                                                                    },
+                                                                    {
+                                                                        "id": 12882,
+                                                                        "component": {
+                                                                            "name": "Button1"
+                                                                        },
+                                                                        "subscriptions": [],
+                                                                        "settings": [
+                                                                            {
+                                                                                "name": "label",
+                                                                                "value": "Save and Exit",
+                                                                                "context": "component"
+                                                                            },
+                                                                            {
+                                                                                "name": "onClick",
+                                                                                "value": "b2bSaveAndExit",
+                                                                                "context": "component"
+                                                                            }
+                                                                        ]
+                                                                    }
+                                                                ]
+                                                            }
+                                                        ]
+                                                    },
+                                                    "states": {
+                                                        "enabled": {
+                                                            "methods": [
+                                                                {
+                                                                    "side": "server",
+                                                                    "name": "allPreviousStepsAreValid",
+                                                                    "arguments": null
+                                                                }
+                                                            ]
+                                                        },
+                                                        "included": {
+                                                            "methods": [
+                                                                {
+                                                                    "side": "server",
+                                                                    "name": "includeIndicativeQuoteForB2BConsumer",
+                                                                    "arguments": null
+                                                                }
+                                                            ]
+                                                        }
+                                                    }
+                                                },
+                                                {
+                                                    "id": 1895,
+                                                    "name": "Submit",
+                                                    "css-class": null,
+                                                    "icon": "mdi-check-decagram",
+                                                    "can-bypass": 1,
+                                                    "layout": {
+                                                        "name": "LeftSideBar1",
+                                                        "spaces": [
+                                                            {
+                                                                "name": "Header",
+                                                                "blocks": [
+                                                                    {
+                                                                        "id": 12883,
+                                                                        "component": {
+                                                                            "name": "Header1"
+                                                                        },
+                                                                        "subscriptions": [],
+                                                                        "settings": [
+                                                                            {
+                                                                                "name": "showLeftSideBarToggleButton",
+                                                                                "value": "1",
+                                                                                "context": "component"
+                                                                            },
+                                                                            {
+                                                                                "name": "onClickLogo",
+                                                                                "value": "b2bClickHeaderLogo",
+                                                                                "context": "component"
+                                                                            }
+                                                                        ]
+                                                                    }
+                                                                ]
+                                                            },
+                                                            {
+                                                                "name": "Footer",
+                                                                "blocks": [
+                                                                    {
+                                                                        "id": 12884,
+                                                                        "component": {
+                                                                            "name": "Footer1"
+                                                                        },
+                                                                        "subscriptions": [],
+                                                                        "settings": []
+                                                                    }
+                                                                ]
+                                                            },
+                                                            {
+                                                                "name": "Page",
+                                                                "blocks": [
+                                                                    {
+                                                                        "id": 12885,
+                                                                        "component": {
+                                                                            "name": "StepHeader1"
+                                                                        },
+                                                                        "subscriptions": [],
+                                                                        "settings": []
+                                                                    },
+                                                                    {
+                                                                        "id": 12886,
+                                                                        "component": {
+                                                                            "name": "AppSubmitter1"
+                                                                        },
+                                                                        "subscriptions": [
+                                                                            "Stepable"
+                                                                        ],
+                                                                        "settings": []
+                                                                    },
+                                                                    {
+                                                                        "id": 12887,
+                                                                        "component": {
+                                                                            "name": "StepIncrementer1"
+                                                                        },
+                                                                        "subscriptions": [
+                                                                            "Navable"
+                                                                        ],
+                                                                        "settings": []
+                                                                    }
+                                                                ]
+                                                            },
+                                                            {
+                                                                "name": "LeftSideBar",
+                                                                "blocks": [
+                                                                    {
+                                                                        "id": 12888,
+                                                                        "component": {
+                                                                            "name": "AppBadge1"
+                                                                        },
+                                                                        "subscriptions": [],
+                                                                        "settings": [
+                                                                            {
+                                                                                "name": "showConvertAppButton",
+                                                                                "value": "1",
+                                                                                "context": "component"
+                                                                            }
+                                                                        ]
+                                                                    },
+                                                                    {
+                                                                        "id": 12889,
+                                                                        "component": {
+                                                                            "name": "AppOwnerInfo1"
+                                                                        },
+                                                                        "subscriptions": [],
+                                                                        "settings": []
+                                                                    },
+                                                                    {
+                                                                        "id": 12890,
+                                                                        "component": {
+                                                                            "name": "StepSelector1"
+                                                                        },
+                                                                        "subscriptions": [
+                                                                            "Navable"
+                                                                        ],
+                                                                        "settings": []
+                                                                    },
+                                                                    {
+                                                                        "id": 12891,
+                                                                        "component": {
+                                                                            "name": "Button1"
+                                                                        },
+                                                                        "subscriptions": [],
+                                                                        "settings": [
+                                                                            {
+                                                                                "name": "label",
+                                                                                "value": "Save and Exit",
+                                                                                "context": "component"
+                                                                            },
+                                                                            {
+                                                                                "name": "onClick",
+                                                                                "value": "b2bSaveAndExit",
+                                                                                "context": "component"
+                                                                            }
+                                                                        ]
+                                                                    }
+                                                                ]
+                                                            }
+                                                        ]
+                                                    },
+                                                    "states": {
+                                                        "enabled": {
+                                                            "methods": [
+                                                                {
+                                                                    "side": "server",
+                                                                    "name": "b2bEnableSubmit",
+                                                                    "arguments": null
+                                                                }
+                                                            ]
+                                                        }
+                                                    }
+                                                }
+                                            ]
+                                        }
+                                    }
+                                }
+                            }
+                        },
+                        "term-group": null,
+                        "commitment": null
+                    }
+                }
+            ]
+        }
+    },
+    "additionalProperties": false,
+    "title": "Init Data",
+    "description": "Init data service definition.",
+    "properties": {
+        "data": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                    "type": {
+                        "type": "string"
+                    },
+                    "output": {
+                        "type": "object",
+                        "properties": {
+                            "application": {
+                                "type": "object",
+                                "additionalProperties": false,
+                                "properties": {
+                                    "data": {
+                                        "type": "object",
+                                        "additionalProperties": false,
+                                        "properties": {
+                                            "type": {
+                                                "type": "string",
+                                                "default": "applications",
+                                                "readOnly": true
+                                            },
+                                            "id": {
+                                                "type": "string",
+                                                "format": "int64",
+                                                "example": "1"
+                                            },
+                                            "attributes": {
+                                                "type": "object",
+                                                "additionalProperties": false,
+                                                "properties": {
+                                                    "guid": {
+                                                        "type": "string",
+                                                        "format": "uuid",
+                                                        "readOnly": true
+                                                    },
+                                                    "clone": {
+                                                        "type": "integer",
+                                                        "enum": [
+                                                            0,
+                                                            1
+                                                        ],
+                                                        "readOnly": true
+                                                    },
+                                                    "meta-data": {
+                                                        "type": [
+                                                            "string",
+                                                            "null"
+                                                        ]
+                                                    },
+                                                    "tnf": {
+                                                        "type": [
+                                                            "integer",
+                                                            "null"
+                                                        ],
+                                                        "enum": [
+                                                            null,
+                                                            0,
+                                                            1
+                                                        ]
+                                                    },
+                                                    "hybrid-tnf": {
+                                                        "type": [
+                                                            "integer",
+                                                            "null"
+                                                        ],
+                                                        "enum": [
+                                                            null,
+                                                            0,
+                                                            1
+                                                        ]
+                                                    },
+                                                    "source-external-reference": {
+                                                        "type": [
+                                                            "string",
+                                                            "null"
+                                                        ]
+                                                    },
+                                                    "edited": {
+                                                        "type": "integer",
+                                                        "enum": [
+                                                            0,
+                                                            1
+                                                        ],
+                                                        "readOnly": true
+                                                    },
+                                                    "locked": {
+                                                        "type": "integer",
+                                                        "enum": [
+                                                            0,
+                                                            1
+                                                        ],
+                                                        "readOnly": true
+                                                    },
+                                                    "target": {
+                                                        "type": [
+                                                            "string",
+                                                            "null"
+                                                        ],
+                                                        "enum": [
+                                                            "Lender",
+                                                            "Assister",
+                                                            "Other",
+                                                            null
+                                                        ],
+                                                        "readOnly": true
+                                                    },
+                                                    "status": {
+                                                        "type": [
+                                                            "string",
+                                                            "null"
+                                                        ],
+                                                        "enum": [
+                                                            "Draft",
+                                                            "Review",
+                                                            "Submitted",
+                                                            "Approved",
+                                                            "Committed",
+                                                            "Closed - Lost",
+                                                            "Closed - Won",
+                                                            null
+                                                        ]
+                                                    },
+                                                    "stage": {
+                                                        "type": [
+                                                            "string",
+                                                            "null"
+                                                        ],
+                                                        "enum": [
+                                                            "Active",
+                                                            "Submitting to Target",
+                                                            "Submission to Target Failed",
+                                                            "Open",
+                                                            "Owner Assigned",
+                                                            "Application Review",
+                                                            "Application Forms Sent",
+                                                            "Waiting on Docs",
+                                                            "App Docs Received - Not Checked",
+                                                            "Ready for Submission",
+                                                            "Submitted to Lender",
+                                                            "Deferred by Lender",
+                                                            "Referred by Lender",
+                                                            "Approved with Conditions",
+                                                            "Tax Invoice Requested",
+                                                            "Insurance Offering Sent",
+                                                            "Final Modifications - RFS",
+                                                            "Final Modifications - WOAA",
+                                                            "Final Modifications - Approved",
+                                                            "Loan Docs Requested",
+                                                            "Documents Sent to Client",
+                                                            "Part Docs Received",
+                                                            "Docs Received - Not Checked",
+                                                            "Sent for Settlement",
+                                                            "Suspended Settlement",
+                                                            "Won",
+                                                            "Lost",
+                                                            "Referred Out",
+                                                            "Committed Rework Required",
+                                                            null
+                                                        ]
+                                                    },
+                                                    "credit-officer-name": {
+                                                        "type": [
+                                                            "string",
+                                                            "null"
+                                                        ]
+                                                    },
+                                                    "settlement-officer-name": {
+                                                        "type": [
+                                                            "string",
+                                                            "null"
+                                                        ]
+                                                    },
+                                                    "settlement-date": {
+                                                        "type": [
+                                                            "string",
+                                                            "null"
+                                                        ],
+                                                        "example": "2022-08-08",
+                                                        "pattern": "\\d{4}-\\d{2}-\\d{2}",
+                                                        "readOnly": true
+                                                    },
+                                                    "approval-date": {
+                                                        "type": [
+                                                            "string",
+                                                            "null"
+                                                        ],
+                                                        "example": "2022-08-08",
+                                                        "pattern": "\\d{4}-\\d{2}-\\d{2}",
+                                                        "readOnly": true
+                                                    },
+                                                    "closed-date": {
+                                                        "type": [
+                                                            "string",
+                                                            "null"
+                                                        ],
+                                                        "example": "2022-08-08",
+                                                        "pattern": "\\d{4}-\\d{2}-\\d{2}",
+                                                        "readOnly": true
+                                                    },
+                                                    "approval-condition": {
+                                                        "type": [
+                                                            "string",
+                                                            "null"
+                                                        ]
+                                                    },
+                                                    "settlement-docs-req": {
+                                                        "type": [
+                                                            "string",
+                                                            "null"
+                                                        ]
+                                                    },
+                                                    "submitted-to-assister-date": {
+                                                        "type": [
+                                                            "string",
+                                                            "null"
+                                                        ],
+                                                        "example": "2022-08-08",
+                                                        "pattern": "\\d{4}-\\d{2}-\\d{2}",
+                                                        "readOnly": true
+                                                    },
+                                                    "submitted-to-lender-date": {
+                                                        "type": [
+                                                            "string",
+                                                            "null"
+                                                        ],
+                                                        "example": "2022-08-08",
+                                                        "pattern": "\\d{4}-\\d{2}-\\d{2}",
+                                                        "readOnly": true
+                                                    },
+                                                    "created-at": {
+                                                        "type": "string",
+                                                        "pattern": "\\d{4}-\\d{2}-\\d{2} \\d{2}:\\d{2}:\\d{2}",
+                                                        "example": "2022-08-08 12:06:00",
+                                                        "readOnly": true
+                                                    },
+                                                    "updated-at": {
+                                                        "type": "string",
+                                                        "pattern": "\\d{4}-\\d{2}-\\d{2} \\d{2}:\\d{2}:\\d{2}",
+                                                        "example": "2022-08-08 12:06:00",
+                                                        "readOnly": true
+                                                    },
+                                                    "archived-at": {
+                                                        "type": [
+                                                            "string",
+                                                            "null"
+                                                        ],
+                                                        "pattern": "\\d{4}-\\d{2}-\\d{2} \\d{2}:\\d{2}:\\d{2}",
+                                                        "readOnly": true
+                                                    },
+                                                    "group-id": {
+                                                        "type": "string"
+                                                    },
+                                                    "owner-user-id": {
+                                                        "type": [
+                                                            "string",
+                                                            "null"
+                                                        ]
+                                                    },
+                                                    "source-application-id": {
+                                                        "type": [
+                                                            "string",
+                                                            "null"
+                                                        ]
+                                                    }
+                                                }
+                                            },
+                                            "relationships": {
+                                                "type": "object"
+                                            }
+                                        }
+                                    },
+                                    "included": {
+                                        "type": "array",
+                                        "items": {
+                                            "type": "object"
+                                        }
+                                    }
+                                }
+                            },
+                            "term-group": {
+                                "type": [
+                                    "null",
+                                    "string"
+                                ]
+                            },
+                            "commitment": {
+                                "type": [
+                                    "null",
+                                    "array"
+                                ],
+                                "items": {
+                                    "$ref": "../commitment.json"
+                                }
+                            }
+                        }
+                    }
+                },
+                "required": [
+                    "type",
+                    "output"
+                ]
+            }
+        }
+    },
+    "required": [
+        "data"
+    ]
+}

@@ -1,0 +1,26 @@
+{
+    "$id": "user-settings.index",
+    "type": "object",
+    "title": "User Setting list",
+    "description": "Return a paginated list of user-setting resources.",
+    "additionalProperties": false,
+    "properties": {
+        "data": {
+            "type": "array",
+            "items": {
+                "$ref": "./user-setting.json"
+            }
+        },
+        "meta": {
+            "$ref": "./meta/pagination.json"
+        },
+        "links": {
+            "$ref": "./meta/links.json"
+        }
+    },
+    "required": [
+        "data",
+        "meta",
+        "links"
+    ]
+}

@@ -1,0 +1,36 @@
+{
+    "type": "object",
+    "x-examples": {
+        "example-1": {
+            "message": "Application cloned successfully.",
+            "data": {
+                "source-application-id": 1,
+                "clone-application-id": 2
+            }
+        }
+    },
+    "additionalProperties": false,
+    "description": "",
+    "properties": {
+        "message": {
+            "type": "string",
+            "example": "Application cloned successfully."
+        },
+        "data": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+                "source-application-id": {
+                    "type": "integer"
+                },
+                "clone-application-id": {
+                    "type": "integer"
+                }
+            }
+        }
+    },
+    "required": [
+        "message",
+        "data"
+    ]
+}

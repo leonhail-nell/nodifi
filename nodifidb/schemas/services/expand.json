@@ -1,0 +1,15 @@
+{
+    "type": "object",
+    "properties": {
+        "data": {
+            "type": "object",
+            "properties": {
+                "lead": {
+                    "$ref": "../lead.json"
+                }
+            }
+        }
+    },
+    "title": "Expand",
+    "description": "Expand service definition."
+}

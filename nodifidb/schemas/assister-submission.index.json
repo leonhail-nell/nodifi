@@ -1,0 +1,22 @@
+{
+	"$id": "assister-submissions.index",
+	"type": "object",
+	"title": "Assister Submission list",
+	"description": "Return a paginated list of assister submission resources.",
+	"additionalProperties": false,
+	"properties": {
+		"data": {
+			"type": "array",
+			"items": {
+			"$ref": "./assister-submission.json"
+			}
+		},
+		"meta": {
+			"$ref": "./meta/pagination.json"
+		},
+		"links": {
+			"$ref": "./meta/links.json"
+		}
+	},
+	"required": ["data","meta","links"]
+}

@@ -1,0 +1,140 @@
+{
+    "type": "object",
+    "title": "ABN Lookup",
+    "description": "ABN Lookup Snapshot service definition.",
+    "properties": {
+        "data": {
+            "type": "object",
+            "properties": {
+                "type": {
+                    "type": "string",
+                    "example": "abn-lookups"
+                },
+                "attributes": {
+                    "type": "object",
+                    "properties": {
+                        "output": {
+                            "type": "object",
+                            "properties": {
+                                "company": {
+                                    "type": "object",
+                                    "properties": {
+                                        "abn": {
+                                            "type": "string",
+                                            "example": "19619419028"
+                                        },
+                                        "abn-reg": {
+                                            "type": "string",
+                                            "example": "Active from 18 Dec 2018"
+                                        },
+                                        "status": {
+                                            "type": "string",
+                                            "example": "Active"
+                                        },
+                                        "name": {
+                                            "type": "array",
+                                            "items": {
+                                                "type": "object",
+                                                "properties": {
+                                                    "value": {
+                                                        "type": "string",
+                                                        "example": "NODIFI"
+                                                    },
+                                                    "from": {
+                                                        "type": "string",
+                                                        "example": "28 Jan 2020"
+                                                    },
+                                                    "to": {
+                                                        "type": "string",
+                                                        "example": "(current)"
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        "type": {
+                                            "type": "string",
+                                            "example": "Entity Name"
+                                        },
+                                        "info-name": {
+                                            "type": "array",
+                                            "items": {
+                                                "type": "object",
+                                                "properties": {
+                                                    "value": {
+                                                        "type": "string",
+                                                        "example": "NODIFI"
+                                                    },
+                                                    "from": {
+                                                        "type": "string",
+                                                        "example": "28 Jan 2020"
+                                                    },
+                                                    "to": {
+                                                        "type": "string",
+                                                        "example": "(current)"
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        "info-type": {
+                                            "type": "string",
+                                            "example": "Australian Private Company"
+                                        },
+                                        "gst-reg": {
+                                            "type": "array",
+                                            "items": {
+                                                "type": "object",
+                                                "properties": {
+                                                    "value": {
+                                                        "type": "string",
+                                                        "example": "Registered"
+                                                    },
+                                                    "from": {
+                                                        "type": "string",
+                                                        "example": "01 Apr 2019"
+                                                    },
+                                                    "to": {
+                                                        "type": "string",
+                                                        "example": "(current)"
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        "location": {
+                                            "type": "string",
+                                            "example": "SA 5039"
+                                        },
+                                        "business-names": {
+                                            "type": "object",
+                                            "properties": {
+                                                "value": {
+                                                    "type": "string",
+                                                    "example": "Nodifi"
+                                                },
+                                                "from": {
+                                                    "type": "string",
+                                                    "example": "18 Dec 2018"
+                                                },
+                                                "to": {
+                                                    "type": "string",
+                                                    "example": "(current)"
+                                                }
+                                            }
+                                        },
+                                        "acn": {
+                                            "type": "string",
+                                            "example": "619419028"
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "required": [
+                "type",
+                "attributes"
+            ]
+        }
+    }
+}

@@ -1,5 +1,53 @@
 {
-    "$id": "commitment",
-    "type": "object",
-    "properties": {}
+	"$id": "commitment",
+	"type": "object",
+	"title": "Commitment",
+	"description": "The commitment resource definition.",
+	"additionalProperties": false,
+	"properties": {
+		"type": {
+			"type": "string",
+			"example": "commitments",
+			"readOnly": true
+		},
+		"id": {
+			"type": "string",
+			"format": "int64",
+			"example": "1"
+		},
+		"attributes": {
+			"type": "object",
+			"additionalProperties": false,
+			"properties": {
+				"committer_user_id": {
+					"type": "string",
+					"example": "1"
+				},
+				"application_id": {
+					"type": "string",
+					"example": "1"
+				},
+				"created-at": {
+					"type": "string",
+					"pattern": "\\d{4}-\\d{2}-\\d{2} \\d{2}:\\d{2}:\\d{2}",
+					"example": "2022-11-29 05:36:08",
+					"readOnly": true
+				},
+				"updated-at": {
+					"type": "string",
+					"pattern": "\\d{4}-\\d{2}-\\d{2} \\d{2}:\\d{2}:\\d{2}",
+					"example": "2022-11-29 05:36:08",
+					"readOnly": true
+				}
+			}
+		},
+		"relationships": {
+			"type": "object"
+		}
+	},
+	"required": [
+		"type",
+		"id",
+		"attributes"
+	]
 }

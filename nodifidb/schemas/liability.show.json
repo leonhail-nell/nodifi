@@ -1,0 +1,18 @@
+{
+    "$id": "liability.show",
+    "type": "object",
+    "title": "Individual liability resource",
+    "x-stoplight": {
+        "id": "e9yfkvylsilzt"
+    },
+    "additionalProperties": false,
+    "properties": {
+        "data": {
+            "$ref": "./liability.json"
+        }
+    },
+    "required": [
+        "data"
+    ],
+    "description": "Describes the format of an liability resource."
+}

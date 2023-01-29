@@ -1,0 +1,37 @@
+{
+    "type": "object",
+    "properties": {
+        "message": {
+            "type": "string",
+            "example": "Lender Submission Successful"
+        },
+        "data": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+                "lender-submission-id": {
+                    "type": "integer",
+                    "example": 137
+                },
+                "application-id": {
+                    "type": "integer",
+                    "example": 14
+                },
+                "lender-id": {
+                    "type": "integer",
+                    "example": 20
+                },
+                "external-reference": {
+                    "type": "string",
+                    "example": "Qi1tF3QVwEZmkyCXVoPMvTaaYDRQyvNeTVryaw4kiCXnpsDWiFJzXGzyLcYY"
+                }
+            }
+        }
+    },
+    "required": [
+        "message",
+        "data"
+    ],
+    "title": "Lender Submit",
+    "description": "Lender submit service definition."
+}

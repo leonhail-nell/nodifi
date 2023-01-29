@@ -1,0 +1,15 @@
+{
+    "$id": "lenders.show",
+    "type": "object",
+    "title": "Individual lender resource",
+    "additionalProperties": false,
+    "properties": {
+        "data": {
+            "$ref": "./lender.json"
+        }
+    },
+    "required": [
+        "data"
+    ],
+    "description": "Describes the format of a lender resource."
+}

@@ -1,0 +1,15 @@
+{
+	"$id": "commitments.show",
+	"type": "object",
+	"title": "Individual commitment resource",
+	"additionalProperties": false,
+	"properties": {
+		"data": {
+			"$ref": "./commitment.json"
+		}
+	},
+	"required": [
+		"data"
+	],
+	"description": "Describes the format of an commitment resource."
+}

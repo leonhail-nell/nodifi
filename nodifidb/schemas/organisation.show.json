@@ -1,0 +1,15 @@
+{
+    "$id": "organisations.show",
+    "type": "object",
+    "title": "Individual organisation resource",
+    "additionalProperties": false,
+    "properties": {
+        "data": {
+            "$ref": "./organisation.json"
+        }
+    },
+    "required": [
+        "data"
+    ],
+    "description": "Describes the format of an organisation resource."
+}

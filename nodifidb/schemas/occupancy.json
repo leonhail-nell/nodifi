@@ -1,5 +1,113 @@
 {
-    "$id": "occupancy",
-    "type": "object",
-    "properties": {}
+  "$id": "occupancy",
+  "type": "object",
+  "additionalProperties": false,
+  "title": "Occupancy",
+  "description": "The occupancy resource definition.",
+  "properties": {
+    "type": {
+      "type": "string",
+      "example": "occupancies",
+      "readOnly": true
+    },
+    "id": {
+      "type": "string",
+      "format": "int64",
+      "example": "1"
+    },
+    "attributes": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "start-date": {
+          "type": "string",
+          "example": "2012-02-01",
+          "pattern": "\\d{4}-\\d{2}-\\d{2}"
+        },
+        "end-date": {
+          "type": "string",
+          "pattern": "\\d{4}-\\d{2}-\\d{2}",
+          "example": "2016-01-01"
+        },
+        "residential-situation": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "enum": [
+            "Boarder",
+            "Employer Provided",
+            "Living With Parents",
+            "Mortgage - Owner Occupied",
+            "Own Outright",
+            "Renter - Agent",
+            "Renter - Private",
+            null
+          ],
+          "example": "Renter - Agent"
+        },
+        "residential-category": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "enum": [
+            "Renting",
+            "Owner Occupied",
+            "Other",
+            null
+          ],
+          "example": "Owner Occupied"
+        },
+        "occupancy-situation": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 255,
+          "enum": [
+            "Current",
+            "Previous",
+            null
+          ],
+          "example": "Previous"
+        },
+        "estimated-term-in-months": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "example": 10
+        },
+        "lender-pepper-is-mailing-residential": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "example": 10,
+          "default": 0
+        },
+        "created-at": {
+          "type": "string",
+          "pattern": "\\d{4}-\\d{2}-\\d{2} \\d{2}:\\d{2}:\\d{2}",
+          "example": "2022-10-04 01:05:17",
+          "readOnly": true
+        },
+        "updated-at": {
+          "type": "string",
+          "pattern": "\\d{4}-\\d{2}-\\d{2} \\d{2}:\\d{2}:\\d{2}",
+          "example": "2022-10-04 01:05:17",
+          "readOnly": true
+        }
+      }
+    },
+    "relationships": {
+      "type": "object"
+    }
+  },
+  "required": [
+    "type",
+    "id",
+    "attributes"
+  ]
 }

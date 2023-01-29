@@ -1,0 +1,18 @@
+{
+    "$id": "income.show",
+    "type": "object",
+    "title": "Individual income resource",
+    "x-stoplight": {
+        "id": "b0lebhjjwb8x7"
+    },
+    "additionalProperties": false,
+    "properties": {
+        "data": {
+            "$ref": "./income.json"
+        }
+    },
+    "required": [
+        "data"
+    ],
+    "description": "Describes the format of an income resource."
+}

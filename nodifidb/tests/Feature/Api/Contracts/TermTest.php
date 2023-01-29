@@ -1,0 +1,47 @@
+<?php
+
+namespace Tests\Feature\Api\Contracts;
+
+use CloudCreativity\LaravelJsonApi\Testing\MakesJsonApiRequests;
+use Laravel\Passport\Passport;
+use TermSeeder;
+use Tests\Concerns\FactoryHelpers;
+use Tests\TenantedTestCase;
+
+class TermTest extends TenantedTestCase
+{
+    use MakesJsonApiRequests;
+
+    protected function setUp(): void
+    {
+        parent::setUp();
+
+        Passport::actingAs($this->resolveActor('admin'));
+    }
+
+    /** @test */
+    public function it_returns_the_paginated_list_of_terms()
+    {
+        $this->seed(TermSeeder::class);
+
+        $this
+            ->withResourceType('terms')
+            ->doSearch()
+            ->assertOk()
+            ->assertJsonSchema('schemas/term.index.json');
+    }
+
+    /** @test */
+    public function it_checks_the_schema_format_of_a_single_term()
+    {
+        /* @var \App\Models\Application\Term $term */
+        $term = FactoryHelpers::factory('terms')->create();
+
+        $this
+            ->withResourceType('terms')
+            ->doRead($term->getKey())
+            ->assertOk()
+            ->assertFetchedOne($term)
+            ->assertJsonSchema('schemas/term.show.json');
+    }
+}
