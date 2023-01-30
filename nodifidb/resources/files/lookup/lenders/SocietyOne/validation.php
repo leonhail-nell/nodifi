@@ -2,39 +2,39 @@
 
 return[
     'amount' => [
-        'rules'     => 'required|gte:5000|lte:50000',
+        'rules' => 'required|gte:5000|lte:50000',
     ],
     'purpose' => [
-        'rules'     => 'required',
+        'rules' => 'required',
     ],
     'term' => [
-        'rules'     => 'required',
+        'rules' => 'required',
     ],
     'repaymentFrequency' => [
-        'rules'     => 'required',
+        'rules' => 'required',
     ],
     'creditScore' => [
-        'rules'     => 'required',
+        'rules' => 'required',
     ],
     'relationshipStatus' => [
-        'rules'     => 'required',
+        'rules' => 'required',
     ],
     'residenceType' => [
-        'rules'     => 'required',
+        'rules' => 'required',
     ],
     'timeAtAddressMonths' => [
-        'rules'     => 'required',
+        'rules' => 'required',
     ],
     'timeAtAddressYears' => [
-        'rules'     => 'required',
+        'rules' => 'required',
     ],
     'currentEmploymentTimeYears' => [
-        'rules'     => 'required',
+        'rules' => 'required',
     ],
     'currentEmploymentTimeMonths' => [
-        'rules'     => 'required',
+        'rules' => 'required',
     ],
     'term' => [
-        'rules'     => 'required|in:2,3,5,7',
+        'rules' => 'required|in:2,3,5,7',
     ],
 ];

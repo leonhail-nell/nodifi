@@ -43,16 +43,16 @@ class LeadToRelatedData extends ApplicationData
                 'accountList' => [
                     [
 
-                    'attributes' => [
-                        'type' => 'Account',
-                    ],
-                    'Account_External_Id__c' => 'levin-'.self::$levin.'-Account-0',
-                    'RecordTypeId' => Helpers::getRecordTypeId('Account', 'nm: Individual'),
-                    'Partition__c' => self::$partition,
-                    'FirstName' => $attributes['person-1-first-name'],
-                    'MiddleName' => $attributes['person-1-middle-name'],
-                    'LastName' => $attributes['person-1-last-name'],
-                    'PersonEmail' => $attributes['person-1-email'],
+                        'attributes' => [
+                            'type' => 'Account',
+                        ],
+                        'Account_External_Id__c' => 'levin-'.self::$levin.'-Account-0',
+                        'RecordTypeId' => Helpers::getRecordTypeId('Account', 'nm: Individual'),
+                        'Partition__c' => self::$partition,
+                        'FirstName' => $attributes['person-1-first-name'],
+                        'MiddleName' => $attributes['person-1-middle-name'],
+                        'LastName' => $attributes['person-1-last-name'],
+                        'PersonEmail' => $attributes['person-1-email'],
                     ],
                 ],
             ],
@@ -60,19 +60,19 @@ class LeadToRelatedData extends ApplicationData
                 'roleList' => [
                     [
 
-                    'attributes' => [
-                        'type' => 'Role__c',
-                    ],
-                    'Role_External_Id__c' => 'levin-'.self::$levin.'-Role__c-0',
-                    'Application__c' => 'levin-'.self::$levin.'-Application__c-0',
-                    'RecordTypeId' => Helpers::getPeopleRoleRecordType('Applicant'),
-                    'Account__c' => 'levin-'.self::$levin.'-Account-0',
-                    'Role_Type__c' => 'Primary Applicant',
-                    'Mobile_Phone__c' => $attributes['person-1-mobile'],
-                    'Other_Phone__c' => $attributes['person-1-other-phone'],
-                    'Email__c' => $attributes['person-1-email'],
-                    'Partition__c' => self::$partition,
-                    'Primary_Contact_for_Application__c' => true,
+                        'attributes' => [
+                            'type' => 'Role__c',
+                        ],
+                        'Role_External_Id__c' => 'levin-'.self::$levin.'-Role__c-0',
+                        'Application__c' => 'levin-'.self::$levin.'-Application__c-0',
+                        'RecordTypeId' => Helpers::getPeopleRoleRecordType('Applicant'),
+                        'Account__c' => 'levin-'.self::$levin.'-Account-0',
+                        'Role_Type__c' => 'Primary Applicant',
+                        'Mobile_Phone__c' => $attributes['person-1-mobile'],
+                        'Other_Phone__c' => $attributes['person-1-other-phone'],
+                        'Email__c' => $attributes['person-1-email'],
+                        'Partition__c' => self::$partition,
+                        'Primary_Contact_for_Application__c' => true,
                     ],
                 ],
             ],

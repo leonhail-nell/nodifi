@@ -23,9 +23,7 @@ abstract class ApplicationTest extends TenantedTestCase
     use FlushesJsonApiRequests;
     use HasPayloads {
         payload as basePayload;
-
     }
-
     use MakesJsonApiRequests;
 
     /** @var Collection<int, Applicant> */

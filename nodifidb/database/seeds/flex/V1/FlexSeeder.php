@@ -14,7 +14,6 @@ class FlexSeeder extends Seeder
 {
     public function run()
     {
-
         // IMPORTANT
         // truncate all tables before seeding to avoid possiblity of duplicates and id shifts.
         // As long as they're truncated (auto increment reset to 0), the auto increment will ensure the re-seeded records match the existing records as long as

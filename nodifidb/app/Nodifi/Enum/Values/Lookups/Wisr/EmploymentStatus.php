@@ -14,7 +14,6 @@ use Spatie\Enum\Enum;
  * @method static self partTime()
  * @method static self selfEmployed()
  * @method static self unemployed()
- *
  * @method static bool isCasual(int|string $value = null)
  * @method static bool isContract(int|string $value = null)
  * @method static bool isFullTime(int|string $value = null)

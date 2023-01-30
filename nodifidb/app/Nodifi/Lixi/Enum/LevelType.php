@@ -20,7 +20,6 @@ use App\Nodifi\Lixi\Enum;
  * @method static self rooftop()
  * @method static self subbasement()
  * @method static self upperGroundFloor()
- *
  * @method static bool isBasement(int|string $value = null)
  * @method static bool isFloor(int|string $value = null)
  * @method static bool isGround(int|string $value = null)

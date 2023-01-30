@@ -8,6 +8,7 @@ class TenantApiDocsTest extends TenantedTestCase
 {
     /**
      * @test
+     *
      * @dataProvider environmentProvider
      */
     public function should_forbid_access_to_api_root_docs_when_env_is_not_local(string $env, int $statusCode)
@@ -20,6 +21,7 @@ class TenantApiDocsTest extends TenantedTestCase
 
     /**
      * @test
+     *
      * @dataProvider environmentProvider
      */
     public function should_forbid_access_to_api_docs_when_env_is_not_local(string $env, int $rootStatusCode, int $nonRootStatusCode)

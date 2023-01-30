@@ -11,7 +11,6 @@ use App\Nodifi\Enum\Values\Lookups\Lookup;
  * @method static self motorVehicleLoan()
  * @method static self other()
  * @method static self overdraft()
- *
  * @method static bool isCard(int|string $value = null)
  * @method static bool isLoan(int|string $value = null)
  * @method static bool isMortgage(int|string $value = null)

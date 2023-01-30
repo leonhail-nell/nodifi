@@ -51,6 +51,7 @@ class CalculationTest extends TenantedTestCase
 
     /**
      * @test
+     *
      * @dataProvider applicationTypeProvider
      */
     public function it_sets_valid_application_type_enum_values(?string $applicationType)
@@ -72,6 +73,7 @@ class CalculationTest extends TenantedTestCase
 
     /**
      * @test
+     *
      * @dataProvider appLoanTypeProvider
      */
     public function it_sets_valid_app_loan_type_enum_values(?string $appLoanType)

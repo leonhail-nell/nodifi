@@ -13,7 +13,6 @@ use Spatie\Enum\Enum;
  * @method static self unskilled()
  * @method static self homeDuties()
  * @method static self other()
- *
  * @method static bool isAdministration(int|string $value = null)
  * @method static bool isOfficeWorker(int|string $value = null)
  * @method static bool isProfessional(int|string $value = null)

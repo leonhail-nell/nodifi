@@ -7,7 +7,6 @@ use App\Nodifi\Lixi\Enum;
 /**
  * @method static self regulated()
  * @method static self unregulated()
- *
  * @method static bool isRegulated(int|string $value = null)
  * @method static bool isUnregulated(int|string $value = null)
  */

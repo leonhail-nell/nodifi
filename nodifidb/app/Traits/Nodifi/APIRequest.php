@@ -12,14 +12,14 @@ trait APIRequest
         $url = $this->api_url.'/api/v1/'.$this->apiRouteNOD;
 
         $response = $client->request(
-                    'GET',
-                    $url,
-                    [
-                        'headers' => [
-                            'Authorization' => "Bearer {$token}",
-                        ],
-                    ]
-                )->getBody()->getContents();
+            'GET',
+            $url,
+            [
+                'headers' => [
+                    'Authorization' => "Bearer {$token}",
+                ],
+            ]
+        )->getBody()->getContents();
 
         $response = json_decode($response, true);
 

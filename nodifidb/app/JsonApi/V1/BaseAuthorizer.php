@@ -120,11 +120,12 @@ class BaseAuthorizer extends AbstractAuthorizer
     /**
      * Authorize a resource index request.
      *
-     * @param string $type
+     * @param  string  $type
      *      the domain record type.
-     * @param Request $request
+     * @param  Request  $request
      *      the inbound request.
      * @return void
+     *
      * @throws AuthenticationException|AuthorizationException
      *      if the request is not authorized.
      */
@@ -138,11 +139,12 @@ class BaseAuthorizer extends AbstractAuthorizer
     /**
      * Authorize a resource create request.
      *
-     * @param string $type
+     * @param  string  $type
      *      the domain record type.
-     * @param Request $request
+     * @param  Request  $request
      *      the inbound request.
      * @return void
+     *
      * @throws AuthenticationException|AuthorizationException
      *      if the request is not authorized.
      */
@@ -156,11 +158,12 @@ class BaseAuthorizer extends AbstractAuthorizer
     /**
      * Authorize a resource read request.
      *
-     * @param object $record
+     * @param  object  $record
      *      the domain record.
-     * @param Request $request
+     * @param  Request  $request
      *      the inbound request.
      * @return void
+     *
      * @throws AuthenticationException|AuthorizationException
      *      if the request is not authorized.
      */
@@ -174,11 +177,12 @@ class BaseAuthorizer extends AbstractAuthorizer
     /**
      * Authorize a resource update request.
      *
-     * @param object $record
+     * @param  object  $record
      *      the domain record.
-     * @param Request $request
+     * @param  Request  $request
      *      the inbound request.
      * @return void
+     *
      * @throws AuthenticationException|AuthorizationException
      *      if the request is not authorized.
      */
@@ -192,11 +196,12 @@ class BaseAuthorizer extends AbstractAuthorizer
     /**
      * Authorize a resource read request.
      *
-     * @param object $record
+     * @param  object  $record
      *      the domain record.
-     * @param Request $request
+     * @param  Request  $request
      *      the inbound request.
      * @return void
+     *
      * @throws AuthenticationException|AuthorizationException
      *      if the request is not authorized.
      */
@@ -208,9 +213,9 @@ class BaseAuthorizer extends AbstractAuthorizer
     }
 
     /**
-     * @param object $record
-     * @param string $field
-     * @param \Illuminate\Http\Request $request
+     * @param  object  $record
+     * @param  string  $field
+     * @param  \Illuminate\Http\Request  $request
      */
     public function readRelationship($record, $field, $request)
     {
@@ -244,9 +249,9 @@ class BaseAuthorizer extends AbstractAuthorizer
     }
 
     /**
-     * @param object $record
-     * @param string $field
-     * @param \Illuminate\Http\Request $request
+     * @param  object  $record
+     * @param  string  $field
+     * @param  \Illuminate\Http\Request  $request
      */
     public function modifyRelationship($record, $field, $request)
     {

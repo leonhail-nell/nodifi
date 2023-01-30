@@ -11,6 +11,7 @@ class ConvertAppServiceTest extends TenantedTestCase
 {
     /**
      * @test
+     *
      * @dataProvider consumerIndividualProvider
      */
     public function it_can_convert_consumer_individual(
@@ -66,6 +67,7 @@ class ConvertAppServiceTest extends TenantedTestCase
 
     /**
      * @test
+     *
      * @dataProvider commercialEntityPartnershipProvider
      */
     public function it_can_convert_application_commercial_entity_and_commercial_partnership(
@@ -124,6 +126,7 @@ class ConvertAppServiceTest extends TenantedTestCase
 
     /**
      * @test
+     *
      * @dataProvider commercialIndividualTrusteeProvider
      */
     public function it_can_convert_commercial_individual_trustee(
@@ -187,6 +190,7 @@ class ConvertAppServiceTest extends TenantedTestCase
 
     /**
      * @test
+     *
      * @dataProvider commercialCompanyTrusteeProvider
      */
     public function it_can_convert_commercial_company_trustee(
@@ -244,6 +248,7 @@ class ConvertAppServiceTest extends TenantedTestCase
 
     /**
      * @test
+     *
      * @dataProvider consumerIndividualNbsProvider
      */
     public function it_can_convert_commercial_consumer_individual_nbs(
@@ -314,6 +319,7 @@ class ConvertAppServiceTest extends TenantedTestCase
 
     /**
      * @test
+     *
      * @dataProvider consumerJointAppProvider
      */
     public function it_can_convert_commercial_consumer_joint(
@@ -384,6 +390,7 @@ class ConvertAppServiceTest extends TenantedTestCase
 
     /**
      * @test
+     *
      * @dataProvider commercialIndividualTrusteeProvider
      */
     public function it_will_throw_error_if_individual_trustee_id_is_invalid(
@@ -425,6 +432,7 @@ class ConvertAppServiceTest extends TenantedTestCase
 
     /**
      * @test
+     *
      * @dataProvider commercialCompanyTrusteeProvider
      */
     public function it_will_throw_error_if_company_trustee_id_is_invalid(

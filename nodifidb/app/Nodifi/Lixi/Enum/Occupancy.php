@@ -8,7 +8,6 @@ use App\Nodifi\Lixi\Enum;
  * @method static self nonOwner()
  * @method static self ownerPrimary()
  * @method static self ownerSecondary()
- *
  * @method static bool isNonOwner(int|string $value = null)
  * @method static bool isOwnerPrimary(int|string $value = null)
  * @method static bool isOwnerSecondary(int|string $value = null)

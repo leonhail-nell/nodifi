@@ -10,7 +10,6 @@ use App\Nodifi\Lixi\Enum;
  * @method static self other()
  * @method static self privateSale()
  * @method static self recognisedSupplier()
- *
  * @method static bool isLicensedDealer(int|string $value = null)
  * @method static bool isManufacturer(int|string $value = null)
  * @method static bool isOther(int|string $value = null)

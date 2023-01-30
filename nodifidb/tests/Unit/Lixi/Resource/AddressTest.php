@@ -18,6 +18,7 @@ class AddressTest extends MappingTest
 {
     /**
      * @test
+     *
      * @dataProvider addressDetailsProvider
      *
      * @param  class-string  $detailsClass
@@ -38,6 +39,7 @@ class AddressTest extends MappingTest
 
     /**
      * @test
+     *
      * @dataProvider validAddressProvider
      * */
     public function it_identifies_valid_address(string $address, bool $valid)
@@ -49,6 +51,7 @@ class AddressTest extends MappingTest
 
     /**
      * @test
+     *
      * @dataProvider addressDetailsProvider
      */
     public function it_supports_no_address_details(AddressType $type)

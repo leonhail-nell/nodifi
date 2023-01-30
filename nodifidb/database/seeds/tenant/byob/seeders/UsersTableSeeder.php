@@ -10,7 +10,6 @@ class UsersTableSeeder extends UserSeeder
     protected function data(): array
     {
         if (config('app.env') === 'production') {
-
             /*
              * note:
              * * Please ALWAYS ADD 'registered' role (5-1) to a new user.
@@ -44,7 +43,6 @@ class UsersTableSeeder extends UserSeeder
                 ],
             ];
         } else {
-
             /**
              * Groups.
              *
@@ -446,8 +444,8 @@ class UsersTableSeeder extends UserSeeder
                     'username' => 'nodifi.user8',
                     'email' => 'nodifi.user8@nodifi.com.au',
                     'password' => 'SwCm0ViInmE?',
-                        'roles' => ['5-1'],
-                        'user_settings' => [
+                    'roles' => ['5-1'],
+                    'user_settings' => [
                         'bid' => 0,
                         'b2b' => 1,
                     ],
@@ -545,8 +543,8 @@ class UsersTableSeeder extends UserSeeder
                     'username' => 'nodifi.user16',
                     'email' => 'nodifi.user16@nodifi.com.au',
                     'password' => 'q#w42S#6GX=z',
-                        'roles' => ['5-1'],
-                        'user_settings' => [
+                    'roles' => ['5-1'],
+                    'user_settings' => [
                         'bid' => 0,
                         'b2b' => 1,
                     ],
@@ -569,8 +567,8 @@ class UsersTableSeeder extends UserSeeder
                     'username' => 'nodifi.user18',
                     'email' => 'nodifi.user18@nodifi.com.au',
                     'password' => '1]a13ON*1^8]',
-                        'roles' => ['5-1'],
-                        'user_settings' => [
+                    'roles' => ['5-1'],
+                    'user_settings' => [
                         'bid' => 0,
                         'b2b' => 1,
                     ],
@@ -593,8 +591,8 @@ class UsersTableSeeder extends UserSeeder
                     'username' => 'nodifi.user20',
                     'email' => 'nodifi.user20@nodifi.com.au',
                     'password' => 'Dx:&k]T]5GGh',
-                        'roles' => ['5-1'],
-                        'user_settings' => [
+                    'roles' => ['5-1'],
+                    'user_settings' => [
                         'bid' => 0,
                         'b2b' => 1,
                     ],

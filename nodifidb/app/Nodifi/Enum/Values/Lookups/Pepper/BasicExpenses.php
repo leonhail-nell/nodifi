@@ -13,7 +13,6 @@ use App\Nodifi\Enum\Values\Lookups\Lookup;
  * @method static self travel()
  * @method static self utilities()
  * @method static self vehicleInsurance()
- *
  * @method static bool isBasic(int|string $value = null)
  * @method static bool isClothing(int|string $value = null)
  * @method static bool isEntertainment(int|string $value = null)

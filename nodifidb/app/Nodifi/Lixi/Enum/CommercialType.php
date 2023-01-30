@@ -17,7 +17,6 @@ use App\Nodifi\Lixi\Enum;
  * @method static self retirementVillage()
  * @method static self vacantLand()
  * @method static self warehouse()
- *
  * @method static bool isBlockOfUnitsOrFlats(int|string $value = null)
  * @method static bool isFactory(int|string $value = null)
  * @method static bool isMultipleDwellingDevelopment(int|string $value = null)

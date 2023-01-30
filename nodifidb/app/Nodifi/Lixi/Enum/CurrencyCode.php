@@ -174,7 +174,6 @@ use App\Nodifi\Lixi\Enum;
  * @method static self ZAR()
  * @method static self ZMW()
  * @method static self ZWL()
- *
  * @method static bool isAED(int|string $value = null)
  * @method static bool isAFN(int|string $value = null)
  * @method static bool isALL(int|string $value = null)

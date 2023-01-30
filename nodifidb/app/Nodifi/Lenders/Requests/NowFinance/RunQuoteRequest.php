@@ -47,11 +47,21 @@ class RunQuoteRequest extends LenderQuoteRequest
     protected function originationFee(): float
     {
         switch ($amount = $this->application->loan->requested_required_loan_amount) {
-            case $amount >= 5000 && $amount <= 7999: $criteriaBasedFee = 550; break;
-            case $amount >= 8000 && $amount <= 9999: $criteriaBasedFee = 880; break;
-            case $amount >= 10000 && $amount <= 19999: $criteriaBasedFee = 990; break;
-            case $amount >= 20000 && $amount <= 50000: $criteriaBasedFee = 1650; break;
-            default: $criteriaBasedFee = 1990; break;
+            case $amount >= 5000 && $amount <= 7999:
+                $criteriaBasedFee = 550;
+                break;
+            case $amount >= 8000 && $amount <= 9999:
+                $criteriaBasedFee = 880;
+                break;
+            case $amount >= 10000 && $amount <= 19999:
+                $criteriaBasedFee = 990;
+                break;
+            case $amount >= 20000 && $amount <= 50000:
+                $criteriaBasedFee = 1650;
+                break;
+            default:
+                $criteriaBasedFee = 1990;
+                break;
         }
 
         return min($this->application->loan->requested_broker_fee ?: 0, $criteriaBasedFee);

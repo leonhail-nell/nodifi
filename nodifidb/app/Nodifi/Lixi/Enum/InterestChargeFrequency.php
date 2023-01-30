@@ -13,7 +13,6 @@ use App\Nodifi\Lixi\Enum;
  * @method static self quarterly()
  * @method static self weekly()
  * @method static self yearly()
- *
  * @method static bool isDaily(int|string $value = null)
  * @method static bool isEveryTwoMonths(int|string $value = null)
  * @method static bool isFortnightly(int|string $value = null)

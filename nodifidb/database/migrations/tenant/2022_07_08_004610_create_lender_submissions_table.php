@@ -22,7 +22,7 @@ class CreateLenderSubmissionsTable extends Migration
             $table->string('external_reference', 255)->nullable();
             $table->json('external_data')->nullable();
             $table->timestamps();
-            
+
             $table->foreign('application_id')->references('id')->on('applications')->onDelete('cascade');
             $table->foreign('lender_id')->references('id')->on('lenders');
         });

@@ -7,7 +7,6 @@ use Spatie\Enum\Enum;
 /**
  * @method static self partnered()
  * @method static self single()
- *
  * @method static bool isPartnered(int_string $value = null)
  * @method static bool isSingle(int|string $value = null)
  */

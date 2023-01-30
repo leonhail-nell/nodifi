@@ -13,7 +13,6 @@ use App\Nodifi\Lixi\Enum;
  * @method static self scissorLift()
  * @method static self storage()
  * @method static self telescopicHandler()
- *
  * @method static bool isCrane(int|string $value = null)
  * @method static bool isForklift(int|string $value = null)
  * @method static bool isJackLifting(int|string $value = null)

@@ -21,7 +21,8 @@ class Salesforce
 
     /**
      * Salesforce constructor.
-     * @param Client $sfh
+     *
+     * @param  Client  $sfh
      */
     public function __construct(Client $sfh)
     {

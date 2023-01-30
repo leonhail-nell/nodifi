@@ -7,7 +7,6 @@ use Spatie\Enum\Enum;
 /**
  * @method static self allPresentAndFutureAcquiredPropertiesWithExceptions()
  * @method static self allPresentAndFutureAcquiredPropertiesWithoutExceptions()
- *
  * @method static bool isAllPresentAndFutureAcquiredPropertiesWithExceptions(int|string $value = null)
  * @method static bool isAllPresentAndFutureAcquiredPropertiesWithoutExceptions(int|string $value = null)
  */

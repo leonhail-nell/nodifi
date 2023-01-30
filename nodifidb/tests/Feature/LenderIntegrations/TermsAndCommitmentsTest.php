@@ -46,8 +46,8 @@ class TermsAndCommitmentsTest extends TenantedTestCase
 
             $this->withResourceType('commitments')
              ->doCreate($this->payload('lender-integrations/create-commitments', [
-                    'applicationId' => $application->getKey(),
-                    'terms' => Term::forGroup($slug)->pluck('id'),
+                 'applicationId' => $application->getKey(),
+                 'terms' => Term::forGroup($slug)->pluck('id'),
              ]))
              ->assertStatus(201);
 
@@ -65,6 +65,7 @@ class TermsAndCommitmentsTest extends TenantedTestCase
 
     /**
      * @test
+     *
      * @dataProvider termsPerLender
      */
     public function it_correctly_gets_the_terms_and_conditions(
@@ -89,8 +90,8 @@ class TermsAndCommitmentsTest extends TenantedTestCase
 
             $this->withResourceType('commitments')
              ->doCreate($this->payload('lender-integrations/create-commitments', [
-                    'applicationId' => $application->getKey(),
-                    'terms' => $terms,
+                 'applicationId' => $application->getKey(),
+                 'terms' => $terms,
              ]))
              ->assertStatus(201);
         }

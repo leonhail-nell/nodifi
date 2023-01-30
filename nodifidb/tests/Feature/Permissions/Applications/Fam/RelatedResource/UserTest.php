@@ -15,6 +15,7 @@ final class UserTest extends IncludeRelatedResourceTest
 
     /**
      * @test
+     *
      * @dataProvider famResourceProvider
      */
     public function it_includes_the_requested_related_resource(

@@ -11,7 +11,6 @@ use App\Nodifi\Lixi\Enum;
  * @method static self intellectualProperty()
  * @method static self other()
  * @method static self stockAndInventory()
- *
  * @method static bool isArtWorks(int|string $value = null)
  * @method static bool isGoodWillOfBusiness(int|string $value = null)
  * @method static bool isHomeContents(int|string $value = null)

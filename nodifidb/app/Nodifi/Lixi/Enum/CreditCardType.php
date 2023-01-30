@@ -11,7 +11,6 @@ use App\Nodifi\Lixi\Enum;
  * @method static self masterCard()
  * @method static self otherCreditCard()
  * @method static self visa()
- *
  * @method static bool isAmericanExpress(int|string $value = null)
  * @method static bool isBankCard(int|string $value = null)
  * @method static bool isDinersClub(int|string $value = null)

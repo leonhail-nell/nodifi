@@ -25,6 +25,7 @@ class MyAppsTest extends TenantedTestCase
 
     /**
      * @test
+     *
      * @dataProvider filterProvider
      */
     public function it_returns_my_applications(array $states, string $filter, array $otherApps)

@@ -50,6 +50,7 @@ class RoleTest extends TenantedTestCase
 
     /**
      * @test
+     *
      * @dataProvider activeDataProvider
      */
     public function it_sets_valid_active_enum_values(int $active)

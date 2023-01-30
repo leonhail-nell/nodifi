@@ -2,10 +2,10 @@
 
 namespace App\Logging;
 
+use function DDTrace\current_context;
 use Illuminate\Contracts\Foundation\Application;
 use Illuminate\Log\Logger;
 use Illuminate\Support\Arr;
-use function DDTrace\current_context;
 
 class DataDogContextFormatter
 {

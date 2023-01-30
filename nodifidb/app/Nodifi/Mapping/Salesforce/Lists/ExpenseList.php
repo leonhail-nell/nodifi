@@ -69,7 +69,7 @@ class ExpenseList
                         'h_FO_Share_Role_IDs__c' => Helpers::getRoleBelongsToFO($accounts, $role_list),
                         'h_Auto_Create_FO_Share__c' => true,
 
-                ];
+                    ];
 
                     $count++;
                 }

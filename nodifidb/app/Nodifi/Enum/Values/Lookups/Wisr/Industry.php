@@ -29,7 +29,6 @@ use Spatie\Enum\Enum;
  * @method static self childcare()
  * @method static self sport()
  * @method static self services()
- *
  * @method static bool isEducation(int|string $value = null)
  * @method static bool isAgricultureFishingForestry(int|string $value = null)
  * @method static bool isFinanceInsurance(int|string $value = null)

@@ -7,7 +7,6 @@ use App\Nodifi\Lixi\Enum;
 /**
  * @method static self exempt()
  * @method static self nonExempt()
- *
  * @method static bool isExempt(int|string $value = null)
  * @method static bool isNonExempt(int|string $value = null)
  */

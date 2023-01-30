@@ -229,7 +229,6 @@ class Flow extends FlexModel
                             $settingConfig = [];
                             if (is_array($values) && count($values) > 0) {
                                 foreach ($values as $key => $value) {
-
                                     // if $key is integer meaning its an array of json objects but if not its  a direct json object
                                     // if its an direct object lets just skip this loop and use the values as is
                                     // in old config values is either string or a json object

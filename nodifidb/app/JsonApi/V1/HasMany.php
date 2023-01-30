@@ -28,9 +28,9 @@ use Neomerx\JsonApi\Contracts\Encoder\Parameters\EncodingParametersInterface;
 class HasMany extends JsonApiHasMany
 {
     /**
-     * @param Model $record
-     * @param array $relationship
-     * @param EncodingParametersInterface $parameters
+     * @param  Model  $record
+     * @param  array  $relationship
+     * @param  EncodingParametersInterface  $parameters
      * @return void
      */
     public function update($record, array $relationship, EncodingParametersInterface $parameters)
@@ -46,17 +46,17 @@ class HasMany extends JsonApiHasMany
                 case 'replace':
                     // note: ticket requirement's "replace" behavior matches the "detach" behavior of Laravel
                     $relation->sync($related);
-                break;
+                    break;
 
-                // adds the resource relationships from the request payload to the current ones
+                    // adds the resource relationships from the request payload to the current ones
                 case 'attach':
                     $relation->syncWithoutDetaching($related);
-                break;
+                    break;
 
-                // removes resource relationships found in the request payload from the current ones
+                    // removes resource relationships found in the request payload from the current ones
                 case 'detach':
                     $this->detachBelongsToMany($relation, $related);
-                break;
+                    break;
 
                 default: break;
             }
@@ -92,8 +92,8 @@ class HasMany extends JsonApiHasMany
     // HELPERS
 
     /**
-     * @param Relations\HasMany|Relations\MorphMany $relation
-     * @param Collection $existing
+     * @param  Relations\HasMany|Relations\MorphMany  $relation
+     * @param  Collection  $existing
      * @param $updated
      */
     // NOTE: Overwrote the parent's sync function
@@ -123,8 +123,8 @@ class HasMany extends JsonApiHasMany
     }
 
     /**
-     * @param Relations\HasMany|Relations\MorphMany $relation
-     * @param Collection $remove
+     * @param  Relations\HasMany|Relations\MorphMany  $relation
+     * @param  Collection  $remove
      */
     // NOTE: Overwrote the parent's detach function
     protected function detach($relation, Collection $remove)

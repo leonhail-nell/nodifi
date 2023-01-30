@@ -8,7 +8,6 @@ use App\Nodifi\Lixi\Enum;
  * @method static self letterFromAppropriateBody()
  * @method static self letterFromGovernment()
  * @method static self taxReturn()
- *
  * @method static bool isLetterFromAppropriateBody(int|string $value = null)
  * @method static bool isLetterFromGovernment(int|string $value = null)
  * @method static bool isTaxReturn(int|string $value = null)

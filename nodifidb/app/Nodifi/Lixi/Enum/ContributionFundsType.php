@@ -20,7 +20,6 @@ use App\Nodifi\Lixi\Enum;
  * @method static self superannuation()
  * @method static self termDeposit()
  * @method static self unsecuredBorrowing()
- *
  * @method static bool isCash(int|string $value = null)
  * @method static bool isDepositPaid(int|string $value = null)
  * @method static bool isExistingEquity(int|string $value = null)

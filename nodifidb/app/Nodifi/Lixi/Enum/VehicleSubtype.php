@@ -27,7 +27,6 @@ use App\Nodifi\Lixi\Enum;
  * @method static self utility()
  * @method static self vacuumTruck()
  * @method static self waterTruck()
- *
  * @method static bool isBeaverTailTruck(int|string $value = null)
  * @method static bool isCabChassisTruck(int|string $value = null)
  * @method static bool isCableTrailer(int|string $value = null)

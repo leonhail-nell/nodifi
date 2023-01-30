@@ -391,6 +391,7 @@ class TermResourceTest extends TenantedTestCase
 
     /**
      * @test
+     *
      * @dataProvider termGroupProvider
      */
     public function seeded_term_group_should_have_seed_value_for_source_field(string $slug)

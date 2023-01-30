@@ -28,6 +28,7 @@ class PartKindValidatorTest extends TenantedTestCase
 
     /**
      * @test
+     *
      * @dataProvider partKindValidatorProvider
      */
     public function it_validates_that_a_loan_application_has_the_right_number_of_parts(

@@ -8,7 +8,6 @@ use App\Nodifi\Lixi\Enum;
  * @method static self other()
  * @method static self proportionInAssetsPurchased()
  * @method static self repayDebtsOrOtherObligations()
- *
  * @method static bool isOther(int|string $value = null)
  * @method static bool isProportionInAssetsPurchased(int|string $value = null)
  * @method static bool isRepayDebtsOrOtherObligations(int|string $value = null)

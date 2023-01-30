@@ -11,7 +11,6 @@ use App\Nodifi\Enum\Values\Lookups\Lookup;
  * @method static self separated()
  * @method static self single()
  * @method static self widowed()
- *
  * @method static bool isDeFacto(int|string $value = null)
  * @method static bool isDivorced(int|string $value = null)
  * @method static bool isMarried(int|string $value = null)

@@ -1,12 +1,13 @@
 <?php
 
-use Illuminate\Support\Facades\Schema;
-use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
 
 class CreateFlexTables extends Migration
 {
     private $prefix = 'flx1_'; // {sub_model_code}{sub_model_version}_{standard_laravel_convention}
+
     /**
      * Run the migrations.
      *
@@ -66,7 +67,7 @@ class CreateFlexTables extends Migration
             $table->integer('current_step')->nullable();
             $table->timestamps();
 
-            $table->foreign('application_id')->references('id')->on("applications")->onDelete('cascade');
+            $table->foreign('application_id')->references('id')->on('applications')->onDelete('cascade');
             $table->foreign('flow_id')->references('id')->on("{$this->prefix}flows")->onDelete('cascade');
         });
 
@@ -142,6 +143,7 @@ class CreateFlexTables extends Migration
     /**
      * Reverse the migrations.
      *"
+     *
      * @return void
      */
     public function down()

@@ -164,7 +164,6 @@ trait BoxContent
     /* Download file */
     public function downloadFile($file_id)
     {
-
         //set the headers
         $headers = $this->auth_header_php;
 
@@ -221,14 +220,14 @@ trait BoxContent
 
         for ($i = 0; $i < $count; $i++) {
             $json = json_encode([
-                    'name' => basename($files[$i]),
-                    'parent' => ['id' => $parent_id],
-                    ]);
+                'name' => basename($files[$i]),
+                'parent' => ['id' => $parent_id],
+            ]);
 
             $params = [
-                    'attributes' => $json,
-                    'file' => curl_file_create($files[$i]),
-                    ];
+                'attributes' => $json,
+                'file' => curl_file_create($files[$i]),
+            ];
 
             $curl_arr[$i] = curl_init($url);
             curl_setopt($curl_arr[$i], CURLOPT_HTTPHEADER, [$this->auth_header_php]);

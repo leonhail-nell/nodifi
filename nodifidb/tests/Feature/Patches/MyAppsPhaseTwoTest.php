@@ -16,8 +16,7 @@ class MyAppsPhaseTwoTest extends TenantedTestCase
     /** @test */
     public function checks_when_status_is_NULL_or_stage_is_NULL_and_sflead_is_NOT_NULL()
     {
-
-         // setup status="Review" and stage = "Application Review"
+        // setup status="Review" and stage = "Application Review"
         $application = FactoryHelpers::factory('applications')->create();
         DB::table('subs')->insert([
             'application_id' => $application->getKey(),
@@ -76,16 +75,16 @@ class MyAppsPhaseTwoTest extends TenantedTestCase
         // setup status="Draft" and stage = "Active"
         $application = FactoryHelpers::factory('applications')->create();
         DB::table('subs')->insert([
-             'application_id' => $application->getKey(),
-             'sf_lead' => null,
-             'status' => null,
-             'stage' => null,
-         ]);
+            'application_id' => $application->getKey(),
+            'sf_lead' => null,
+            'status' => null,
+            'stage' => null,
+        ]);
         DB::table('leads')->insert([
-             'application_id' => $application->getKey(),
-             'expanded' => 1,
-             'form' => 'Scenario',
-         ]);
+            'application_id' => $application->getKey(),
+            'expanded' => 1,
+            'form' => 'Scenario',
+        ]);
 
         $this->seed(MyAppsPhaseTwoPatch::class);
 
@@ -115,11 +114,11 @@ class MyAppsPhaseTwoTest extends TenantedTestCase
     {
         $application = FactoryHelpers::factory('applications')->create();
         DB::table('subs')->insert([
-             'application_id' => $application->getKey(),
-             'sf_lead' => '5009p00000160snAAA',
-             'status' => 'Closed',
-             'stage' => 'Lost',
-         ]);
+            'application_id' => $application->getKey(),
+            'sf_lead' => '5009p00000160snAAA',
+            'status' => 'Closed',
+            'stage' => 'Lost',
+        ]);
 
         $this->seed(MyAppsPhaseTwoPatch::class);
 
@@ -132,11 +131,11 @@ class MyAppsPhaseTwoTest extends TenantedTestCase
     {
         $application = FactoryHelpers::factory('applications')->create();
         DB::table('subs')->insert([
-              'application_id' => $application->getKey(),
-              'sf_lead' => '5009p00000160snAAA',
-              'status' => 'Closed',
-              'stage' => 'Won',
-          ]);
+            'application_id' => $application->getKey(),
+            'sf_lead' => '5009p00000160snAAA',
+            'status' => 'Closed',
+            'stage' => 'Won',
+        ]);
 
         $this->seed(MyAppsPhaseTwoPatch::class);
 
@@ -149,19 +148,19 @@ class MyAppsPhaseTwoTest extends TenantedTestCase
     {
         $application = FactoryHelpers::factory('applications')->create();
         DB::table('subs')->insert([
-              'application_id' => $application->getKey(),
-              'sf_lead' => '5009p00000160snAAA',
-              'status' => 'New',
-              'stage' => 'Won',
-          ]);
+            'application_id' => $application->getKey(),
+            'sf_lead' => '5009p00000160snAAA',
+            'status' => 'New',
+            'stage' => 'Won',
+        ]);
 
         $application2 = FactoryHelpers::factory('applications')->create();
         DB::table('subs')->insert([
-              'application_id' => $application2->getKey(),
-              'sf_lead' => '5009p00000160snAAA',
-              'status' => null,
-              'stage' => 'Open',
-          ]);
+            'application_id' => $application2->getKey(),
+            'sf_lead' => '5009p00000160snAAA',
+            'status' => null,
+            'stage' => 'Open',
+        ]);
 
         $this->seed(MyAppsPhaseTwoPatch::class);
 
@@ -256,11 +255,11 @@ class MyAppsPhaseTwoTest extends TenantedTestCase
     {
         $application = FactoryHelpers::factory('applications')->create([]);
         $subs = FactoryHelpers::factory('subs')->create([
-             'application_id' => $application->id,
-             'application_type' => 'Consumer - Individual - Non Borrowing Spouse',
-             'primary_applicant_name' => 'Marcus Smith',
-             'loan_product' => 'Commercial Asset',
-         ]);
+            'application_id' => $application->id,
+            'application_type' => 'Consumer - Individual - Non Borrowing Spouse',
+            'primary_applicant_name' => 'Marcus Smith',
+            'loan_product' => 'Commercial Asset',
+        ]);
 
         DB::table('calculations')->insert([
             'id' => 1,
@@ -288,14 +287,14 @@ class MyAppsPhaseTwoTest extends TenantedTestCase
             'sf-lead' => '00Q9p000001QesVEAS',
             'sf-case' => '5009p00000160snAAA',
             'sf-application-number' => '00563739',
-         ];
+        ];
         FactoryHelpers::factory('subs')->create([
             'application_id' => $application->id,
             'sf_lead' => $sf['sf-lead'],
             'sf_scenario' => $sf['sf-case'],
             'application_number' => $sf['sf-application-number'],
             'sf_opportunity' => null,
-         ]);
+        ]);
 
         $this->seed(MyAppsPhaseTwoPatch::class);
         $assister = AssisterSubmission::first();
@@ -311,22 +310,22 @@ class MyAppsPhaseTwoTest extends TenantedTestCase
     {
         $application = FactoryHelpers::factory('applications')->create();
         $subs = FactoryHelpers::factory('subs')->create([
-              'application_id' => $application->id,
-              'required_loan_amount' => 1200,
-              'payment_frequency' => 'Daily',
-              'regular_monthly_payment' => 831.51,
-              'payment_terms' => 'In Arrears',
-              'balloon' => 0,
-              'base_rate' => 23,
-              'loan_rate' => 25,
-              'brokerage_inc_gst' => 123.45,
-              'sale_type' => 'Dealer',
-              'total_bank_fees' => 234.45,
-              'unsecured_loan_reason' => 'Vehicle Repairs',
-              'loan_term' => '60 months',
-              'total_amount_financed' => 145,
-              'total_bank_fees' => 1500.0,
-          ]);
+            'application_id' => $application->id,
+            'required_loan_amount' => 1200,
+            'payment_frequency' => 'Daily',
+            'regular_monthly_payment' => 831.51,
+            'payment_terms' => 'In Arrears',
+            'balloon' => 0,
+            'base_rate' => 23,
+            'loan_rate' => 25,
+            'brokerage_inc_gst' => 123.45,
+            'sale_type' => 'Dealer',
+            'total_bank_fees' => 234.45,
+            'unsecured_loan_reason' => 'Vehicle Repairs',
+            'loan_term' => '60 months',
+            'total_amount_financed' => 145,
+            'total_bank_fees' => 1500.0,
+        ]);
         DB::table('loans')->insert(['id' => 1, 'application_id' => $application->id]);
 
         $this->seed(MyAppsPhaseTwoPatch::class);
@@ -354,18 +353,18 @@ class MyAppsPhaseTwoTest extends TenantedTestCase
 
         ]);
         $loan = FactoryHelpers::factory('loans')->create([
-              'application_id' => $application->id,
-              'sale_type' => 'Dealer',
-              'quoted_bank_fees' => 123.45,
-              'personal_loan_reason' => 'Education',
-              'actual_term_months' => 24,
+            'application_id' => $application->id,
+            'sale_type' => 'Dealer',
+            'quoted_bank_fees' => 123.45,
+            'personal_loan_reason' => 'Education',
+            'actual_term_months' => 24,
         ]);
         $subs = FactoryHelpers::factory('subs')->create([
-              'application_id' => $application->id,
-              'sale_type' => null,
-              'quoted_bank_fees' => null,
-              'unsecured_loan_reason' => null,
-              'loan_term' => null,
+            'application_id' => $application->id,
+            'sale_type' => null,
+            'quoted_bank_fees' => null,
+            'unsecured_loan_reason' => null,
+            'loan_term' => null,
         ]);
 
         $this->seed(MyAppsPhaseTwoPatch::class);

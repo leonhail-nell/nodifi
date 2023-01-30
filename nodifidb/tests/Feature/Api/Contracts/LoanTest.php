@@ -35,6 +35,7 @@ class LoanTest extends TenantedTestCase
 
     /**
      * @test
+     *
      * @dataProvider loanLoanTypesProvider
      */
     public function it_sets_valid_loan_type_enum_values(?string $loanType)
@@ -54,6 +55,7 @@ class LoanTest extends TenantedTestCase
 
     /**
      * @test
+     *
      * @dataProvider loanFinanceForBusinessPurposesProvider
      */
     public function it_sets_valid_finance_for_business_purposes_enum_values(?string $ffbp)
@@ -73,6 +75,7 @@ class LoanTest extends TenantedTestCase
 
     /**
      * @test
+     *
      * @dataProvider loanLeadPurposeProvider
      */
     public function it_sets_valid_lead_purpose_enum_values(?string $leadPurpose)
@@ -92,6 +95,7 @@ class LoanTest extends TenantedTestCase
 
     /**
      * @test
+     *
      * @dataProvider loanPaymentFrequencyProvider
      */
     public function it_sets_valid_requested_payment_frequency_enum_values(?string $paymentFrequency)
@@ -111,6 +115,7 @@ class LoanTest extends TenantedTestCase
 
     /**
      * @test
+     *
      * @dataProvider loanPaymentFrequencyProvider
      */
     public function it_sets_valid_actual_payment_frequency_enum_values(?string $paymentFrequency)
@@ -130,6 +135,7 @@ class LoanTest extends TenantedTestCase
 
     /**
      * @test
+     *
      * @dataProvider loanTermMonthsProvider
      */
     public function it_sets_valid_quoted_term_months_enum_values(?string $termMonths)
@@ -149,6 +155,7 @@ class LoanTest extends TenantedTestCase
 
     /**
      * @test
+     *
      * @dataProvider loanTermMonthsProvider
      */
     public function it_sets_valid_actual_term_months_enum_values(?string $termMonths)
@@ -168,6 +175,7 @@ class LoanTest extends TenantedTestCase
 
     /**
      * @test
+     *
      * @dataProvider loanTermMonthsProvider
      */
     public function it_sets_valid_requested_term_months_enum_values(?string $termMonths)
@@ -187,6 +195,7 @@ class LoanTest extends TenantedTestCase
 
     /**
      * @test
+     *
      * @dataProvider loanPaymentTermsProvider
      */
     public function it_sets_valid_quoted_payment_terms_enum_values(?string $paymentTerms)
@@ -206,6 +215,7 @@ class LoanTest extends TenantedTestCase
 
     /**
      * @test
+     *
      * @dataProvider loanPaymentTermsProvider
      */
     public function it_sets_valid_requested_payment_terms_enum_values(?string $paymentTerms)
@@ -225,6 +235,7 @@ class LoanTest extends TenantedTestCase
 
     /**
      * @test
+     *
      * @dataProvider loanPaymentTermsProvider
      */
     public function it_sets_valid_actual_payment_terms_enum_values(?string $paymentTerms)
@@ -244,6 +255,7 @@ class LoanTest extends TenantedTestCase
 
     /**
      * @test
+     *
      * @dataProvider loanSaleTypeProvider
      */
     public function it_sets_valid_sale_type_enum_values(?string $loanSaleTypeProvider)
@@ -263,6 +275,7 @@ class LoanTest extends TenantedTestCase
 
     /**
      * @test
+     *
      * @dataProvider loanPersonalLoanReasonProvider
      */
     public function it_sets_valid_personal_loan_reason_enum_values(?string $personalLoanReason)
@@ -282,6 +295,7 @@ class LoanTest extends TenantedTestCase
 
     /**
      * @test
+     *
      * @dataProvider loanSelectedLenderQuoteAlgorithmSlugProvider
      */
     public function it_sets_valid_selected_lender_quote_algorithm_slug_enum_values(?string $loanSelectedLenderQuoteAlgorithmSlugProvider)

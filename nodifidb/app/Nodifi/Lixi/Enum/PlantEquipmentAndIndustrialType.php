@@ -26,7 +26,6 @@ use App\Nodifi\Lixi\Enum;
  * @method static self solarDCInverters()
  * @method static self solarRooftopPV()
  * @method static self woodWorkingPlant()
- *
  * @method static bool isArboristAndLandscapingEquipment(int|string $value = null)
  * @method static bool isButchersPlant(int|string $value = null)
  * @method static bool isCleaning(int|string $value = null)

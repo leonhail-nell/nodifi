@@ -10,7 +10,6 @@ use App\Nodifi\Lixi\Enum;
  * @method static self laboratoryEquipment()
  * @method static self other()
  * @method static self therapySystems()
- *
  * @method static bool isDiagnosticEquipment(int|string $value = null)
  * @method static bool isImagingEquipment(int|string $value = null)
  * @method static bool isLaboratoryEquipment(int|string $value = null)

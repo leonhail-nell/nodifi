@@ -12,7 +12,6 @@ use App\Nodifi\Lixi\Enum;
  * @method static self kerbSide()
  * @method static self none()
  * @method static self progressInspection()
- *
  * @method static bool isAVM(int|string $value = null)
  * @method static bool isCosting(int|string $value = null)
  * @method static bool isDesktop(int|string $value = null)

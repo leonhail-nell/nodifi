@@ -103,11 +103,20 @@ class Address extends LixiDataTransferObject
     public function details(): ?AddressDetails
     {
         switch (true) {
-            case optional($this->type)->isDXBox(): return $this->DXBox; break;
-            case optional($this->type)->isNonStandard(): return $this->nonStandard; break;
-            case optional($this->type)->isPOBoxOrBag(): return $this->POBox; break;
-            case optional($this->type)->isStandard(): return $this->standard; break;
-            default: return null;
+            case optional($this->type)->isDXBox():
+                return $this->DXBox;
+                break;
+            case optional($this->type)->isNonStandard():
+                return $this->nonStandard;
+                break;
+            case optional($this->type)->isPOBoxOrBag():
+                return $this->POBox;
+                break;
+            case optional($this->type)->isStandard():
+                return $this->standard;
+                break;
+            default:
+                return null;
         }
     }
 }

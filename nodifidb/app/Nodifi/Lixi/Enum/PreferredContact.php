@@ -10,7 +10,6 @@ use Spatie\Enum\Enum;
  * @method static self instantMessage()
  * @method static self mobile()
  * @method static self workPhone()
- *
  * @method static self isEmail(int|string $value = null)
  * @method static self isHomePhone(int|string $value = null)
  * @method static self isInstantMessage(int|string $value = null)

@@ -10,6 +10,7 @@ final class AssisterSubmissionTest extends SubmissionResourcesTest
 
     /**
      * @test
+     *
      * @dataProvider externalDataProvider
      */
     public function it_requires_an_external_data_in_array_format_when_creating(

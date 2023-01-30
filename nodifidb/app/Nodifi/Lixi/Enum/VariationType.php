@@ -35,7 +35,6 @@ use App\Nodifi\Lixi\Enum;
  * @method static self substituteSecurity()
  * @method static self switchProduct()
  * @method static self updatePartyDetails()
- *
  * @method static bool isAddBorrower(int|string $value = null)
  * @method static bool isAddGuarantee(int|string $value = null)
  * @method static bool isAddGuaranteeSecurity(int|string $value = null)

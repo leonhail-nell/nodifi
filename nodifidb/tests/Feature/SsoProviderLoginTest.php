@@ -37,6 +37,7 @@ class SsoProviderLoginTest extends TenantedTestCase
 
     /**
      * @test
+     *
      * @dataProvider validProvidersProvider
      */
     public function it_works_for_valid_sso_providers_for_redirect(string $provider)
@@ -131,9 +132,9 @@ class SsoProviderLoginTest extends TenantedTestCase
             ->assertRedirectContains(getNodifiCloudUrl('/login/okta/redirect', ['access_token' => '']));
 
         $this->assertTrue(EventLog::where([
-                'user_id' => $user->getKey(),
-                'event_id' => $event->id,
-            ])->exists());
+            'user_id' => $user->getKey(),
+            'event_id' => $event->id,
+        ])->exists());
     }
 
     public function validProvidersProvider(): array

@@ -10,7 +10,6 @@ use App\Nodifi\Lixi\Enum;
  * @method static self last()
  * @method static self second()
  * @method static self third()
- *
  * @method static bool isFirst(int|string $value = null)
  * @method static bool isFourth(int|string $value = null)
  * @method static bool isLast(int|string $value = null)

@@ -30,7 +30,6 @@ use App\Nodifi\Lixi\Enum;
  * @method static self storeCard()
  * @method static self termLoan()
  * @method static self tradeFinanceLoan()
- *
  * @method static bool isAmortisingHomeLoan(int|string $value = null)
  * @method static bool isBridgingFinance(int|string $value = null)
  * @method static bool isCarLoan(int|string $value = null)
@@ -56,7 +55,6 @@ use App\Nodifi\Lixi\Enum;
  * @method static bool isTradeFinanceLoan(int|string $value = null)
  *
  * These are custom values mapped to the MyCRM-Lixi integration via the @Description attribute
- *
  * @method static self ATOCentrelinkDebt()
  * @method static self chargeCard()
  * @method static self courtRuledChildMaintenance()
@@ -64,7 +62,6 @@ use App\Nodifi\Lixi\Enum;
  * @method static self buyNowPayLater()
  * @method static self studentLoan()
  * @method static self maintenance()
- *
  * @method static self isATOCentrelinkDebt(int|string $value = null)
  * @method static self isChargeCard(int|string $value = null)
  * @method static self isCourtRuledChildMaintenance(int|string $value = null)

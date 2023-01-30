@@ -240,19 +240,19 @@ class BaseData
     public static function getConstants()
     {
         return [
-            'components' => SELF::COMPONENTS,
-            'layouts' => SELF::LAYOUTS,
-            'spaces' => SELF::SPACES,
-            'subscriptions' => SELF::SUBSCRIPTIONS,
-            'state-types' => SELF::STATE_TYPES,
-            'method-types' => SELF::METHOD_TYPES,
-            'tags' => SELF::TAGS,
+            'components' => self::COMPONENTS,
+            'layouts' => self::LAYOUTS,
+            'spaces' => self::SPACES,
+            'subscriptions' => self::SUBSCRIPTIONS,
+            'state-types' => self::STATE_TYPES,
+            'method-types' => self::METHOD_TYPES,
+            'tags' => self::TAGS,
         ];
     }
 
     public static function setLayoutSpace()
     {
-        $mapping = SELF::LAYOUT_SPACE_MAPPING;
+        $mapping = self::LAYOUT_SPACE_MAPPING;
 
         foreach ($mapping as $map) {
             $layout = Layout::where('name', $map['layout_name'])->first();

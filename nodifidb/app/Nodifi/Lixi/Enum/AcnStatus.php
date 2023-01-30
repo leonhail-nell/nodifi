@@ -7,7 +7,6 @@ use App\Nodifi\Lixi\Enum;
 /**
  * @method static self active()
  * @method static self cancelled()
- *
  * @method static bool isActive(int|string $value = null)
  * @method static bool isCancelled(int|string $value = null)
  */

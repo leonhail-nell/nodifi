@@ -36,9 +36,7 @@ class Liability extends LixiDataTransferObject implements IdentifiesOwnership
 {
     use HasOwners {
         ownership as baseOwnership;
-
     }
-
     use ParsesDates;
     use Sequenced;
     use UniquelyIdentified;

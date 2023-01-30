@@ -14,7 +14,6 @@ class EventsTableSeeder extends Seeder
      */
     public function run()
     {
-
         // truncate the events table
         DB::statement('SET FOREIGN_KEY_CHECKS=0;');
         DB::table(Resources::getTable('events'))->truncate();
@@ -29,7 +28,6 @@ class EventsTableSeeder extends Seeder
 
     private function data()
     {
-
         // IMPORTANT : ALWAYS PUT NEW RECORDS ON THE END OF THE ARRAY.
         //
         // Existing ids must not shift

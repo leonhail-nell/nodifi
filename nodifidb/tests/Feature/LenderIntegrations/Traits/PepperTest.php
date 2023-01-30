@@ -25,6 +25,7 @@ class PepperTest extends TenantedTestCase
 
     /**
      * @test
+     *
      * @dataProvider applicantDetailsProvider
      */
     public function it_can_get_the_applicants_details_correctly(string $key)
@@ -40,6 +41,7 @@ class PepperTest extends TenantedTestCase
 
     /**
      * @test
+     *
      * @dataProvider applicantEmploymentContactProvider
      */
     public function it_correctly_identifies_the_employer_contact_number_type(string $key, string $number)

@@ -46,6 +46,7 @@ class ServiceabilityCalculatorTest extends TestCase
 
     /**
      * @test
+     *
      * @dataProvider applicableHemsProvider
      */
     public function it_correctly_identifies_the_applicable_hems(
@@ -65,6 +66,7 @@ class ServiceabilityCalculatorTest extends TestCase
 
     /**
      * @test
+     *
      * @dataProvider applicableNbsHemsProvider
      */
     public function it_correctly_identifies_the_applicable_nbs_split(
@@ -85,6 +87,7 @@ class ServiceabilityCalculatorTest extends TestCase
 
     /**
      * @test
+     *
      * @dataProvider applicableCalculationProvider
      */
     public function it_correctly_identifies_the_applicable_calculation(
@@ -136,6 +139,7 @@ class ServiceabilityCalculatorTest extends TestCase
 
     /**
      * @test
+     *
      * @dataProvider surplusProvider
      */
     public function it_correctly_identifies_the_surplus_amount(
@@ -155,6 +159,7 @@ class ServiceabilityCalculatorTest extends TestCase
 
     /**
      * @test
+     *
      * @dataProvider applicableAccommodationProvider
      */
     public function it_correctly_identifies_the_applicable_accommodation_expense(
@@ -175,7 +180,8 @@ class ServiceabilityCalculatorTest extends TestCase
     /** @test */
     public function it_correctly_identifies_mortgage_percentage_as_accommodation_expense()
     {
-        $calculator = new class($this->serviceabilityInput(['accommodation_expense' => 1000])) extends Calculator {
+        $calculator = new class($this->serviceabilityInput(['accommodation_expense' => 1000])) extends Calculator
+        {
             public function mortgageMultiplier(): string
             {
                 return '0.0725';
@@ -188,11 +194,13 @@ class ServiceabilityCalculatorTest extends TestCase
 
     /**
      * @test
+     *
      * @dataProvider dependantAdditionProvider
      */
     public function it_correctly_identifies_applicable_dependant_addition(int $dependants, float $dependantAddition)
     {
-        $calculator = new class($this->serviceabilityInput(['dependant_count' => $dependants])) extends Calculator {
+        $calculator = new class($this->serviceabilityInput(['dependant_count' => $dependants])) extends Calculator
+        {
             public function dependantAddition(): Money
             {
                 return Money::make(130);
@@ -204,6 +212,7 @@ class ServiceabilityCalculatorTest extends TestCase
 
     /**
      * @test
+     *
      * @dataProvider nonBorrowingSpouseWarningProvider
      */
     public function it_determines_non_borrowing_spouse_warning(
@@ -221,6 +230,7 @@ class ServiceabilityCalculatorTest extends TestCase
 
     /**
      * @test
+     *
      * @dataProvider primaryServiceabilityProvider
      */
     public function it_determines_primary_income_serviceability(
@@ -237,6 +247,7 @@ class ServiceabilityCalculatorTest extends TestCase
 
     /**
      * @test
+     *
      * @dataProvider jointServiceabilityProvider
      */
     public function it_determines_joint_income_serviceability(
@@ -256,6 +267,7 @@ class ServiceabilityCalculatorTest extends TestCase
 
     /**
      * @test
+     *
      * @dataProvider nbsServiceabilityProvider
      */
     public function it_determines_nbs_income_serviceability(
@@ -275,6 +287,7 @@ class ServiceabilityCalculatorTest extends TestCase
 
     /**
      * @test
+     *
      * @dataProvider lenderIdentifierProvider
      *
      * @param  class-string<\App\Nodifi\Enum\Serviceability\Calculator\Calculator>  $calculator

@@ -35,6 +35,7 @@ abstract class HemsLookupTest extends TestCase
 
     /**
      * @test
+     *
      * @dataProvider hemsLookupProvider
      *
      * @param  class-string<\App\Nodifi\Serviceability\Calculator\Calculator>  $calculator

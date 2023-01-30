@@ -8,7 +8,6 @@ use App\Nodifi\Lixi\Enum;
  * @method static self fullyProvided()
  * @method static self none()
  * @method static self notProvided()
- *
  * @method static bool isFullyProvided(int|string $value = null)
  * @method static bool isNone(int|string $value = null)
  * @method static bool isNotProvided(int|string $value = null)

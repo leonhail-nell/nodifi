@@ -4,6 +4,7 @@ namespace App\Http\Middleware;
 
 use Carbon\Carbon;
 use Closure;
+use Lcobucci\JWT\Parser;
 
 /**
  * note:
@@ -12,6 +13,10 @@ use Closure;
  */
 class AuthToken
 {
+    public function __construct(protected Parser $parser)
+    {
+    }
+
     /**
      * @param  \Illuminate\Http\Request  $request
      * @param  \Closure  $next
@@ -46,9 +51,10 @@ class AuthToken
 
     private function getTokenId($bearerToken)
     {
-        $token = (new \Lcobucci\JWT\Parser())->parse($bearerToken);
+        /** @var \Lcobucci\JWT\UnencryptedToken */
+        $token = $this->parser->parse($bearerToken);
 
-        return $token->getClaim('jti');
+        return $token->claims()->get('jti');
     }
 
     private function getPassportToken($bearerToken)

@@ -8,7 +8,6 @@ use App\Nodifi\Lixi\Enum;
  * @method static self business()
  * @method static self investment()
  * @method static self ownerOccupied()
- *
  * @method static bool isBusiness(int|string $value = null)
  * @method static bool isInvestment(int|string $value = null)
  * @method static bool isOwnerOccupied(int|string $value = null)

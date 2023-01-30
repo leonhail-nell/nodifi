@@ -13,7 +13,7 @@ class Flex13778PartnerLead extends Migration
      */
     public function up()
     {
-        Schema::table('leads', function(Blueprint $table) {
+        Schema::table('leads', function (Blueprint $table) {
             $table->string('person_1_address_1_street_number', 40)->after('person_1_other_phone')->nullable();
             $table->string('person_1_address_1_street_name')->after('person_1_address_1_street_number')->nullable();
             $table->string('person_1_address_1_street_type', 50)->after('person_1_address_1_street_name')->nullable();
@@ -38,8 +38,7 @@ class Flex13778PartnerLead extends Migration
      */
     public function down()
     {
-        Schema::table('leads', function(Blueprint $table)
-        {
+        Schema::table('leads', function (Blueprint $table) {
             $table->dropColumn([
                 'person_1_address_1_street_number',
                 'person_1_address_1_street_name',

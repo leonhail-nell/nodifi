@@ -34,6 +34,7 @@ class ReferenceTest extends TenantedTestCase
 
     /**
      * @test
+     *
      * @dataProvider relationshipDataProvider
      */
     public function it_sets_valid_relationship_enum_values(?string $relationship)
@@ -53,6 +54,7 @@ class ReferenceTest extends TenantedTestCase
 
     /**
      * @test
+     *
      * @dataProvider isBusinessDataProvider
      */
     public function it_sets_valid_is_business_enum_values(?string $isBusiness)

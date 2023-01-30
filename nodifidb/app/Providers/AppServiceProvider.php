@@ -17,7 +17,6 @@ use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\Config;
 use Illuminate\Support\ServiceProvider;
 use Laravel\Passport\Passport;
-use Laravel\Telescope\TelescopeServiceProvider;
 use Queue;
 use Stancl\Tenancy\Middleware\PreventAccessFromTenantDomains;
 
@@ -51,10 +50,6 @@ class AppServiceProvider extends ServiceProvider
 
         $this->app->singleton('nodifi.data', fn () => new NodifiData());
         $this->app->singleton('sms.sender', fn () => new SendSMS());
-
-        if ($this->app->isLocal()) {
-            $this->app->register(TelescopeServiceProvider::class);
-        }
     }
 
     /**

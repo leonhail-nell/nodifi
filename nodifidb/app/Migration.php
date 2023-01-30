@@ -26,8 +26,8 @@ class Migration extends Model
      * @var array
      */
     protected $casts = [
-    'id' => 'integer',
-    'migration' => 'string',
-    'batch' => 'integer',
-  ];
+        'id' => 'integer',
+        'migration' => 'string',
+        'batch' => 'integer',
+    ];
 }

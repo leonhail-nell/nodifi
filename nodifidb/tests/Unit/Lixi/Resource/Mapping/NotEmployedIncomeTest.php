@@ -14,6 +14,7 @@ class NotEmployedIncomeTest extends TestCase
 {
     /**
      * @test
+     *
      * @dataProvider notEmployedIncomeProvider
      */
     public function it_correctly_maps_not_employed_income(string $kind, string $fieldPrefix)

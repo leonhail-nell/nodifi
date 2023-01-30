@@ -11,7 +11,6 @@ use Spatie\Enum\Enum as BaseEnum;
  * @method static self gpoBox()
  * @method static self lockedBag()
  * @method static self privateBag()
- *
  * @method static bool isStandard(int|string $value = null)
  * @method static bool isNonStandard(int|string $value = null)
  * @method static bool isPoBox(int|string $value = null)

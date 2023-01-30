@@ -33,8 +33,8 @@ class AddMissingFieldsInSf1CasesTable extends Migration
     {
         Schema::table('sf1_cases', function (Blueprint $table) {
             $table->dropColumn([
-                'new_used','vehicle_purchase_price','cash_deposit','trade_in_amount',
-                'payout_amount','quoted_bank_fees','balloon'
+                'new_used', 'vehicle_purchase_price', 'cash_deposit', 'trade_in_amount',
+                'payout_amount', 'quoted_bank_fees', 'balloon',
             ]);
         });
     }

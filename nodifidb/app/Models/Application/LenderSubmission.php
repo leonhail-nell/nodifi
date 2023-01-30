@@ -39,18 +39,18 @@ class LenderSubmission extends Model
      * @var array
      */
     protected $casts = [
-       'id' => 'integer',
-       'application_id' => 'integer',
-       'lender_id' => 'integer',
-       'other_lender_name' => 'string',
-       'active' => 'integer',
-       'status' => 'string',
-       'external_reference' => 'string',
-       'external_data' => 'array',
-       'lender_quote_algorithm_slug' => 'string',
-       'created_at' => 'datetime',
-       'updated_at' => 'datetime',
-   ];
+        'id' => 'integer',
+        'application_id' => 'integer',
+        'lender_id' => 'integer',
+        'other_lender_name' => 'string',
+        'active' => 'integer',
+        'status' => 'string',
+        'external_reference' => 'string',
+        'external_data' => 'array',
+        'lender_quote_algorithm_slug' => 'string',
+        'created_at' => 'datetime',
+        'updated_at' => 'datetime',
+    ];
 
     /*
     * ****************************************
@@ -111,7 +111,7 @@ class LenderSubmission extends Model
 
     public static function foreignKeyName()
     {
-        return SELF::FOREIGN_KEY_NAME;
+        return self::FOREIGN_KEY_NAME;
     }
 
     public function setExternalDataAttribute($value)

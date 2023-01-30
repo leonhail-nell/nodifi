@@ -40,7 +40,6 @@ use App\Nodifi\Lixi\Enum;
  * @method static self unitStudentAccommodation()
  * @method static self vacantLand()
  * @method static self villa()
- *
  * @method static bool isAgedCareUnit(int|string $value = null)
  * @method static bool isApartmentUnitFlat(int|string $value = null)
  * @method static bool isBedsitterBachelor(int|string $value = null)

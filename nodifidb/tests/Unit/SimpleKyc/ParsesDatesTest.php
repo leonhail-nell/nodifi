@@ -10,7 +10,9 @@ class ParsesDatesTest extends TestCase
 {
     /**
      * @test
+     *
      * @group SimpleKyc-Unit
+     *
      * @dataProvider parsesDateStringsProvider
      */
     public function it_can_parse_date_strings(?string $given, ?string $expected)
@@ -29,7 +31,9 @@ class ParsesDatesTest extends TestCase
 
     /**
      * @test
+     *
      * @group SimpleKyc-Unit
+     *
      * @dataProvider parsesDateArraysProvider
      */
     public function it_can_parse_date_arrays(array $parameters, ?string $expected)

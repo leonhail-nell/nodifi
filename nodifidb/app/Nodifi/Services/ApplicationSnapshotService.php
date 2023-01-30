@@ -163,16 +163,16 @@ class ApplicationSnapshotService extends ApplicationInfoService
                     'first-name' => data_get($resource, 'first_name'),
                     'last-name' => data_get($resource, 'last_name'),
                 ];
-            break;
+                break;
             case 'parts':
                 return ['priority' => data_get($resource, 'priority')];
-            break;
+                break;
             case 'businesses':
                 return ['business-legal-name' => data_get($resource, 'business_legal_name')];
-            break;
+                break;
             default:
                 return [];
-            break;
+                break;
         }
     }
 }

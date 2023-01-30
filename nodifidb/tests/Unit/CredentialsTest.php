@@ -23,6 +23,7 @@ class CredentialsTest extends TenantedTestCase
 {
     /**
      * @test
+     *
      * @dataProvider connectorTypesProvider
      */
     public function it_can_resolve_provider_credentials(
@@ -56,7 +57,8 @@ class CredentialsTest extends TenantedTestCase
     /** @test */
     public function it_allows_direct_property_access_to_real_mapped_properties()
     {
-        $class = new class extends Credentials {
+        $class = new class extends Credentials
+        {
             protected string $accessibleKebab;
 
             protected string $accessibleSnake;
@@ -87,7 +89,8 @@ class CredentialsTest extends TenantedTestCase
     /** @test */
     public function it_requires_mapping_of_credential_keys_to_real_properties()
     {
-        $class = new class extends Credentials {
+        $class = new class extends Credentials
+        {
             public static function rules(): array
             {
                 return [];
@@ -109,7 +112,8 @@ class CredentialsTest extends TenantedTestCase
     /** @test */
     public function it_disallows_setting_of_arbitrary_properties()
     {
-        $class = new class extends Credentials {
+        $class = new class extends Credentials
+        {
             public static function rules(): array
             {
                 return [];
@@ -142,6 +146,7 @@ class CredentialsTest extends TenantedTestCase
 
     /**
      * @test
+     *
      * @dataProvider connectorTypesProvider
      */
     public function it_requires_valid_lender_credentials(
@@ -163,6 +168,7 @@ class CredentialsTest extends TenantedTestCase
 
     /**
      * @test
+     *
      * @dataProvider defaultCredentialsProvider
      */
     public function it_resolves_default_lender_credentials(
@@ -190,6 +196,7 @@ class CredentialsTest extends TenantedTestCase
 
     /**
      * @test
+     *
      * @dataProvider defaultCredentialsProvider
      */
     public function it_resolves_default_lender_credentials_for_a_lender_quote_algorithm(

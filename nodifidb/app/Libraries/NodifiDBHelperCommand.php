@@ -220,7 +220,6 @@ class NodifiDBHelperCommand
     public function executeImport($args = [])
     {
         if (strtolower($this->driver) == 'mysql') {
-
             // just to make sure to empty tables though sql dump has drop tables already
             DB::statement('SET foreign_key_checks=0');
             $dbTables = DB::select('SELECT TABLE_NAME as "table_name" FROM information_schema.tables WHERE table_schema = "'.$args['database'].'"');

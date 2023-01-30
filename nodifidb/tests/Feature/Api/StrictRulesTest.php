@@ -21,6 +21,7 @@ class StrictRulesTest extends TenantedTestCase
 
     /**
      * @test
+     *
      * @dataProvider assetDescriptionProvider
      */
     public function it_requires_an_asset_description_be_provided_when_creating(?string $description, int $status)
@@ -38,6 +39,7 @@ class StrictRulesTest extends TenantedTestCase
 
     /**
      * @test
+     *
      * @dataProvider assetDescriptionProvider
      */
     public function it_requires_an_asset_description_be_provided_when_updating(?string $description, int $status)
@@ -59,6 +61,7 @@ class StrictRulesTest extends TenantedTestCase
 
     /**
      * @test
+     *
      * @dataProvider bankAccountNameProvider
      */
     public function it_requires_valid_bank_account_name_when_creating_an_asset(?string $name, int $status)
@@ -128,6 +131,7 @@ class StrictRulesTest extends TenantedTestCase
 
     /**
      * @test
+     *
      * @dataProvider applicationCreateStatusProvider
      */
     public function it_requires_valid_status_when_creating_an_application(?string $statusName, int $status)
@@ -156,6 +160,7 @@ class StrictRulesTest extends TenantedTestCase
 
     /**
      * @test
+     *
      * @dataProvider applicationUpdateStatusProvider
      */
     public function it_requires_valid_status_when_updating_an_application(?string $statusName, int $status)
@@ -177,6 +182,7 @@ class StrictRulesTest extends TenantedTestCase
 
     /**
      * @test
+     *
      * @dataProvider applicationCreateStageProvider
      */
     public function it_requires_valid_stage_when_creating_an_application(?string $stage, int $status)
@@ -205,6 +211,7 @@ class StrictRulesTest extends TenantedTestCase
 
     /**
      * @test
+     *
      * @dataProvider applicationUpdateStageProvider
      */
     public function it_requires_valid_stage_when_updating_an_application(?string $stage, int $status)
@@ -226,6 +233,7 @@ class StrictRulesTest extends TenantedTestCase
 
     /**
      * @test
+     *
      * @dataProvider applicationTargetProvider
      */
     public function it_requires_valid_target_when_updating_an_application(?string $target, int $status)
@@ -247,6 +255,7 @@ class StrictRulesTest extends TenantedTestCase
 
     /**
      * @test
+     *
      * @dataProvider primaryCountryOfCitizenshipProvider
      */
     public function it_validates_primary_country_of_citizenship_should_exists_in_country_enum(?string $name, int $statusCode)

@@ -9,6 +9,7 @@ class ContactTest extends TestCase
 {
     /**
      * @test
+     *
      * @dataProvider preferredContactProvider
      */
     public function it_resolves_the_preferred_contact_number(string $preferredContact, string $number)
@@ -25,6 +26,7 @@ class ContactTest extends TestCase
 
     /**
      * @test
+     *
      * @dataProvider preferredContactProvider
      */
     public function it_falls_back_to_when_preferred_contact_is_email(string $alternativeContact, string $number)

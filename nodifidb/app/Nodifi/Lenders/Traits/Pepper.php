@@ -156,7 +156,7 @@ trait Pepper
             'firstName' => $person->other_first_name,
             'middleName' => $person->other_middle_name,
             'lastName' => $person->other_last_name,
-          ]);
+        ]);
     }
 
     private function isNonBorrowingSpouse(): bool
@@ -174,7 +174,7 @@ trait Pepper
             'partnerMobileNumber' => $person->mobile_phone,
             'partnerIncome' => $this->getTotalMonthlyIncome($person->incomes()->get()),
             'partnerIncomeFrequency' => Frequency::monthly()->value,
-          ]);
+        ]);
     }
 
     private function getAddresses(Person $person): array
@@ -424,15 +424,15 @@ trait Pepper
                 'engineNumber' => data_get($purchase, 'engine_number'),
                 'balloonAmount' => $this->application->loan->requested_balloon ?: 0,
                 'tradeIn' => [
-                  'value' => $purchase->trade_in_amount ?: 0,
-                  'payoutAmount' => $purchase->payout_amount ?: 0,
+                    'value' => $purchase->trade_in_amount ?: 0,
+                    'payoutAmount' => $purchase->payout_amount ?: 0,
                 ],
             ]);
 
             if (in_array($purchase->kind_id, [
                 PurchaseKind::motorbikeRoadRegistered(),
                 PurchaseKind::trailBikeUnregistered(),
-              ])) {
+            ])) {
                 $details['bikeType'] = optional(BikeType::fromNodifi($purchase->kind->name))->value;
             }
 

@@ -17,7 +17,6 @@ use App\Nodifi\Lixi\Enum;
  * @method static self taxationFinancialOrAccountingReasons()
  * @method static self temporaryReductionInIncome()
  * @method static self variableIncome()
- *
  * @method static bool isCreateFundsForInvestmentPurposes(int|string $value = null)
  * @method static bool isLargeNonrecurringExpenses(int|string $value = null)
  * @method static bool isMaximiseCashFlow(int|string $value = null)

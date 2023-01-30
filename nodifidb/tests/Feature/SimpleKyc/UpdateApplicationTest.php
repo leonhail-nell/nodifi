@@ -11,6 +11,7 @@ class UpdateApplicationTest extends SimpleKycTest
 {
     /**
      * @test
+     *
      * @group SimpleKyc-Integration
      */
     public function it_updates_an_application()

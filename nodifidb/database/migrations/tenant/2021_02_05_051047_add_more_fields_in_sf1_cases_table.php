@@ -50,11 +50,11 @@ class AddMoreFieldsInSf1CasesTable extends Migration
     {
         Schema::table('sf1_cases', function (Blueprint $table) {
             $table->dropColumn([
-                'settlor_name','sale_type','asset_type','asset_sub_type','lender','loan_reference',
-                'loan_product','loan_term','origination_fee','regular_monthly_payment','requested_payment_frequency',
-                'total_amount_financed','base_rate','loan_rate','brokerage_inc-gst','approval_date','total_income',
-                'total_expenses','total_surplus','total_assets','total_liabilities','total_net_position','approval_conditions',
-                'settlement_docs_req'
+                'settlor_name', 'sale_type', 'asset_type', 'asset_sub_type', 'lender', 'loan_reference',
+                'loan_product', 'loan_term', 'origination_fee', 'regular_monthly_payment', 'requested_payment_frequency',
+                'total_amount_financed', 'base_rate', 'loan_rate', 'brokerage_inc-gst', 'approval_date', 'total_income',
+                'total_expenses', 'total_surplus', 'total_assets', 'total_liabilities', 'total_net_position', 'approval_conditions',
+                'settlement_docs_req',
             ]);
         });
     }

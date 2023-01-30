@@ -9,7 +9,6 @@ use App\Nodifi\Lixi\Enum;
  * @method static self newBuilding()
  * @method static self offThePlan()
  * @method static self vacantLand()
- *
  * @method static bool isEstablished(int|string $value = null)
  * @method static bool isNewBuilding(int|string $value = null)
  * @method static bool isOffThePlan(int|string $value = null)

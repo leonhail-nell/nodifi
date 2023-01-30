@@ -10,7 +10,6 @@ use App\Nodifi\Lixi\Enum;
  * @method static self existing()
  * @method static self new()
  * @method static self withdrawn()
- *
  * @method static bool isApproved(int|string $value = null)
  * @method static bool isDeclined(int|string $value = null)
  * @method static bool isExisting(int|string $value = null)

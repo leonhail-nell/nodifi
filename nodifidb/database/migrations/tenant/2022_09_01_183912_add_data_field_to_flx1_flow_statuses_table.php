@@ -17,5 +17,4 @@ class AddDataFieldToFlx1FlowStatusesTable extends Migration
             $table->json('data')->after('completed')->nullable();
         });
     }
-
 }

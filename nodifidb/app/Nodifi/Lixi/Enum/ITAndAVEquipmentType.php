@@ -22,7 +22,6 @@ use App\Nodifi\Lixi\Enum;
  * @method static self surveillanceEquipment()
  * @method static self television()
  * @method static self video()
- *
  * @method static bool isAudioVisual(int|string $value = null)
  * @method static bool isClientComputing(int|string $value = null)
  * @method static bool isGaming(int|string $value = null)

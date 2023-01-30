@@ -9,7 +9,6 @@ use App\Nodifi\Lixi\Enum;
  * @method static self nonStandard()
  * @method static self POBoxOrBag()
  * @method static self standard()
- *
  * @method static bool isDXBox(int|string $value = null)
  * @method static bool isNonStandard(int|string $value = null)
  * @method static bool isPOBoxOrBag(int|string $value = null)

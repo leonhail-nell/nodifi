@@ -49,7 +49,7 @@ class JitterbitJob implements ShouldQueue
     /**
      * As of Laravel 5.3 and onwards, the Exception param is needed so that the JobFailed event will trigger.
      *
-     * @param \Exception $e
+     * @param  \Exception  $e
      * @return void
      */
     public function failed(\Exception $e = null)

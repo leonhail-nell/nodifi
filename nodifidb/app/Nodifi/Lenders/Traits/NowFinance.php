@@ -15,24 +15,24 @@ trait NowFinance
         switch ($amount) {
             case $amount >= 5000 && $amount <= 7999:
                 return 550;
-            break;
+                break;
 
             case $amount >= 8000 && $amount <= 9999:
                 return 880;
-            break;
+                break;
 
             case $amount >= 10000 && $amount <= 19999:
                 return 990;
-            break;
+                break;
 
             case $amount >= 20000 && $amount <= 50000:
                 return 1650;
-            break;
+                break;
 
-            // 50001+
+                // 50001+
             default:
                 return 1990;
-            break;
+                break;
         }
     }
 
@@ -299,7 +299,6 @@ trait NowFinance
 
                 $addresses = array_merge($addresses, $currAddresses);
             } else {
-
                 // NOTE: gets the recently previous address
                 $address = $occupancy->address->makeHidden($excludedFields);
                 $fullAddress = implode(' ', $address->toArray());

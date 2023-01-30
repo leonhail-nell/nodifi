@@ -273,7 +273,6 @@ return [
             'default' => 'wisr-asset-submission',
             'individual' => 'plenti-personal-submission',
             'joint' => 'plenti-personal-submission',
-
         ],
     ],
 

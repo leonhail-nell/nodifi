@@ -21,6 +21,7 @@ abstract class IncludeRelatedResourceTest extends TenantedTestCase
 
     /**
      * @test
+     *
      * @dataProvider famResourceProvider
      */
     public function it_includes_the_requested_related_resource(
@@ -39,7 +40,7 @@ abstract class IncludeRelatedResourceTest extends TenantedTestCase
             ->withResourceType('applications')
             ->doRead($application->getKey(), [
                 'include' => $relationshipName,
-        ]);
+            ]);
 
         $response->assertFetchedOne($application);
 

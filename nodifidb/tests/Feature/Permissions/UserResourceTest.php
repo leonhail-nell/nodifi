@@ -15,6 +15,7 @@ class UserResourceTest extends TenantedTestCase
 
     /**
      * @test
+     *
      * @dataProvider userTypeProvider
      */
     public function it_shows_only_permitted_user_resources(string $actor, array $visible)

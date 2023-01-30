@@ -18,7 +18,6 @@ use App\Nodifi\Enum\Values\Lookups\Lookup;
  * @method static self superannuation()
  * @method static self termDeposit()
  * @method static self toolsTradeEquipment()
- *
  * @method static bool isBoatWatercraft(int|string $value = null)
  * @method static bool isCaravan(int|string $value = null)
  * @method static bool isHomeContents(int|string $value = null)

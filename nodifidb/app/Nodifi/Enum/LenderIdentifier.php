@@ -23,7 +23,6 @@ use Spatie\Enum\Enum;
  * @method static self plenti()
  * @method static self societyOne()
  * @method static self wisr();
- *
  * @method static bool isAcl(int|string $value = null)
  * @method static bool isAfs(int|string $value = null)
  * @method static bool isAmmf(int|string $value = null)
@@ -100,11 +99,21 @@ class LenderIdentifier extends Enum
     public function logo(): string
     {
         switch (true) {
-            case $this->isAcl(): $suffix = 'afs'; break;
-            case $this->isAmmf(): $suffix = 'yamaha'; break;
-            case $this->isMacquarie(): $suffix = 'mcquarie'; break;
-            case $this->isSocietyOne(): $suffix = 'society-one'; break;
-            default: $suffix = strtolower($this->value); break;
+            case $this->isAcl():
+                $suffix = 'afs';
+                break;
+            case $this->isAmmf():
+                $suffix = 'yamaha';
+                break;
+            case $this->isMacquarie():
+                $suffix = 'mcquarie';
+                break;
+            case $this->isSocietyOne():
+                $suffix = 'society-one';
+                break;
+            default:
+                $suffix = strtolower($this->value);
+                break;
         }
 
         return "lender-logo-{$suffix}";

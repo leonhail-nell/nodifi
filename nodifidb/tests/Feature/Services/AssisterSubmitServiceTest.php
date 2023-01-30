@@ -757,6 +757,7 @@ class AssisterSubmitServiceTest extends TenantedTestCase
 
     /**
      * @test
+     *
      * @dataProvider invalidSetTargetOnlyProvider
      */
     public function it_will_return_422_status_if_the_payload_has_set_target_only_but_the_value_is_not_equals_to_1($setTargetOnly)
@@ -957,6 +958,7 @@ class AssisterSubmitServiceTest extends TenantedTestCase
 
     /**
      * @test
+     *
      * @dataProvider assisterProvider
      */
     public function it_dispatches_the_correct_job_of_assister(

@@ -157,7 +157,6 @@ class LoginController extends Controller
         $user = User::where('username', $request['username'])->first();
 
         if (! $user) {
-
             // no user - deny
 
             $preAuthorised = false;
@@ -165,13 +164,11 @@ class LoginController extends Controller
             $userSetting = $user->userSetting()->first();
 
             if (! $userSetting) {
-
                 // no user setting - deny
 
                 $preAuthorised = false;
             } else {
                 if ($userSetting['b2b'] != 1) {
-
                     // user is not b2b - deny
 
                     $preAuthorised = false;

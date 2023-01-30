@@ -19,7 +19,6 @@ use App\Nodifi\Lixi\Enum;
  * @method static self revertedToCapture()
  * @method static self unconditionallyApproved()
  * @method static self withdrawn()
- *
  * @method static bool isApplicationReceived(int|string $value = null)
  * @method static bool isApplicationRegistered(int|string $value = null)
  * @method static bool isApplicationSent(int|string $value = null)

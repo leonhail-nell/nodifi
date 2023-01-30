@@ -78,7 +78,7 @@ class SubmitApplicationTest extends TenantedTestCase
             )
             ->assertOk();
 
-        Mail::assertSent(SendMail::class, function (SendMail $mail) use ($application) {
+        Mail::assertSent(SendMail::class, function (SendMail $mail) {
             $mail->build();
 
             $attachments = collect($mail->attachments);
@@ -303,6 +303,7 @@ class SubmitApplicationTest extends TenantedTestCase
 
     /**
      * @test
+     *
      * @dataProvider applicationDataProvider
      */
     public function should_be_able_to_submit_morris_lender_with_application_target(Closure $prepareApplication, bool $requiresConnector)
@@ -315,7 +316,7 @@ class SubmitApplicationTest extends TenantedTestCase
         /** @var \App\Models\Application\Application */
         $application = $prepareApplication();
 
-        $this->partialMock(BoxController::class, function (MockInterface $mock) use ($application) {
+        $this->partialMock(BoxController::class, function (MockInterface $mock) {
             $mock->shouldReceive('getFilesInFolder')
                 ->andReturn([
                     'entries' => [
@@ -341,7 +342,7 @@ class SubmitApplicationTest extends TenantedTestCase
             )
             ->assertOk();
 
-        Mail::assertSent(SendMail::class, function (SendMail $mail) use ($requiresConnector, $application) {
+        Mail::assertSent(SendMail::class, function (SendMail $mail) use ($requiresConnector) {
             $mail->build();
 
             $attachments = collect($mail->attachments);

@@ -8,7 +8,7 @@ use Illuminate\Support\Collection;
 
 class ValidatorsHelpers
 {
-    public static function getAllowedIncludePaths(String $resource)
+    public static function getAllowedIncludePaths(string $resource)
     {
         $related = Resources::getRelated($resource);
 
@@ -20,7 +20,7 @@ class ValidatorsHelpers
         return $allowedIncludePaths;
     }
 
-    public static function getAllowedFilteringParameters(String $resource, $blacklist = [])
+    public static function getAllowedFilteringParameters(string $resource, $blacklist = [])
     {
         $fields = self::getFieldsWithoutFk($resource, $blacklist);
         $relationships = array_keys(Resources::getRelatedAliases($resource));
@@ -30,7 +30,7 @@ class ValidatorsHelpers
         return $allowedFiltering;
     }
 
-    public static function getAllowedSortParameters(String $resource, $blacklist = [])
+    public static function getAllowedSortParameters(string $resource, $blacklist = [])
     {
         return self::getFieldsWithoutFk($resource, $blacklist);
     }

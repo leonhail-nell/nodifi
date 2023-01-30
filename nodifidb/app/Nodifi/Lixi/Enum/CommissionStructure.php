@@ -9,7 +9,6 @@ use App\Nodifi\Lixi\Enum;
  * @method static self trailOnly()
  * @method static self upFrontOnly()
  * @method static self upFrontPlusTrail()
- *
  * @method static bool isOther(int|string $value = null)
  * @method static bool isTrailOnly(int|string $value = null)
  * @method static bool isUpFrontOnly(int|string $value = null)

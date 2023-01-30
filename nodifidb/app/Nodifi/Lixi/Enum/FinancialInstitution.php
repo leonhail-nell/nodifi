@@ -397,7 +397,6 @@ use App\Nodifi\Lixi\Enum;
  * @method static self yourManager()
  * @method static self zipCo()
  * @method static self zurich()
- *
  * @method static bool is360MMS(int|string $value = null)
  * @method static bool is86400(int|string $value = null)
  * @method static bool isAAMI(int|string $value = null)

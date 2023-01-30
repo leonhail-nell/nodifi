@@ -13,7 +13,6 @@ use App\Nodifi\Lixi\Enum;
  * @method static self overdraft()
  * @method static self prequalification()
  * @method static self unsecured()
- *
  * @method static bool isDepositAccount(int|string $value = null)
  * @method static bool isFacilityDrawdown(int|string $value = null)
  * @method static bool isLease(int|string $value = null)

@@ -12,7 +12,6 @@ use App\Nodifi\Lixi\Enum;
  * @method static self mulitpleIndividuals()
  * @method static self multipleCompanies()
  * @method static self multipleIndividuals()
- *
  * @method static bool isCompany(int|string $value = null)
  * @method static bool isIndividual(int|string $value = null)
  * @method static bool isIndividualAndCompany(int|string $value = null)

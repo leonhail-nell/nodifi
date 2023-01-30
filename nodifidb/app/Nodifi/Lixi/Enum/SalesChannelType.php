@@ -12,7 +12,6 @@ use App\Nodifi\Lixi\Enum;
  * @method static self mortgageManager()
  * @method static self mortgageOriginator()
  * @method static self onlineChannel()
- *
  * @method static bool isBranchNetwork(int|string $value = null)
  * @method static bool isCallCentre(int|string $value = null)
  * @method static bool isFinanceBroker(int|string $value = null)

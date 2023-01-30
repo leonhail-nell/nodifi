@@ -13,6 +13,7 @@ class ServiceabilityInputTest extends TestCase
 {
     /**
      * @test
+     *
      * @dataProvider totalMonthlyIncomeProvider
      */
     public function it_calculates_total_net_monthly_income(array $incomes, Money $total)
@@ -43,6 +44,7 @@ class ServiceabilityInputTest extends TestCase
 
     /**
      * @test
+     *
      * @dataProvider hemsProportionateIncomeProvider
      */
     public function it_calculates_hems_proportionate_income_split(array $inputs, float $split)
@@ -54,6 +56,7 @@ class ServiceabilityInputTest extends TestCase
 
     /**
      * @test
+     *
      * @dataProvider usedIncomeProvider
      */
     public function it_calculates_used_income(array $inputs, Money $usedIncome)
@@ -65,6 +68,7 @@ class ServiceabilityInputTest extends TestCase
 
     /**
      * @test
+     *
      * @dataProvider hasNonBorrowingSpouseProvider
      */
     public function it_determines_if_applicant_has_non_borrowing_spouse(array $inputs, bool $hasNonBorrowingSpouse)
@@ -76,6 +80,7 @@ class ServiceabilityInputTest extends TestCase
 
     /**
      * @test
+     *
      * @dataProvider hemsReferenceProvider
      */
     public function it_determines_hems_reference(array $inputs, string $hemsReference)
@@ -87,6 +92,7 @@ class ServiceabilityInputTest extends TestCase
 
     /**
      * @test
+     *
      * @dataProvider nonBorrowingSpouseIncomeProvider
      */
     public function it_determines_if_non_borrowing_spouse_income_is_entered(

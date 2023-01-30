@@ -8,7 +8,6 @@ use App\Nodifi\Lixi\Enum;
  * @method static self dataError()
  * @method static self information()
  * @method static self systemError()
- *
  * @method static bool isDataError(int|string $value = null)
  * @method static bool isInformation(int|string $value = null)
  * @method static bool isSystemError(int|string $value = null)

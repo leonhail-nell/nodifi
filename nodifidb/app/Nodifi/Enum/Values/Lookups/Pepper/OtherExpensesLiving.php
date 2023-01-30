@@ -13,7 +13,6 @@ use App\Nodifi\Enum\Values\Lookups\Lookup;
  * @method static self medical()
  * @method static self other()
  * @method static self ownerOccupiedExpenses()
- *
  * @method static bool isAdditionalVehicleExpenses(int|string $value = null)
  * @method static bool isAlimonyPayment(int|string $value = null)
  * @method static bool isHousehold(int|string $value = null)

@@ -17,7 +17,6 @@ use App\Nodifi\Lixi\Enum;
  * @method static self termDeposit()
  * @method static self transactionAccount()
  * @method static self trustBeneficialInterest()
- *
  * @method static bool isCash(int|string $value = null)
  * @method static bool isInvestment(int|string $value = null)
  * @method static bool isManagedFunds(int|string $value = null)

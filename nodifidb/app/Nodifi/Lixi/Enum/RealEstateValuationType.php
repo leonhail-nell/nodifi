@@ -14,7 +14,6 @@ use App\Nodifi\Lixi\Enum;
  * @method static self none()
  * @method static self progressInspection()
  * @method static self ratesNotice()
- *
  * @method static bool isAVM(int|string $value = null)
  * @method static bool isContractOfSale(int|string $value = null)
  * @method static bool isCosting(int|string $value = null)

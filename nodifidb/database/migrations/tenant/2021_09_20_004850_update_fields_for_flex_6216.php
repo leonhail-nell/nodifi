@@ -14,7 +14,7 @@ class UpdateFieldsForFlex6216 extends Migration
     public function up()
     {
         // FLEX1-6266
-        Schema::table('applications', function(Blueprint $table) {
+        Schema::table('applications', function (Blueprint $table) {
             $table->renameColumn('created_by_user_id', 'owner_user_id');
         });
     }
@@ -27,7 +27,7 @@ class UpdateFieldsForFlex6216 extends Migration
     public function down()
     {
         // FLEX1-6266
-        Schema::table('applications', function(Blueprint $table) {
+        Schema::table('applications', function (Blueprint $table) {
             $table->renameColumn('owner_user_id', 'created_by_user_id');
         });
     }

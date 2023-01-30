@@ -30,6 +30,7 @@ class AssisterTest extends TenantedTestCase
 
     /**
      * @test
+     *
      * @dataProvider assisterSlugProvider
      */
     public function it_sets_valid_assister_slug_enum_values(?string $assisterSlug)

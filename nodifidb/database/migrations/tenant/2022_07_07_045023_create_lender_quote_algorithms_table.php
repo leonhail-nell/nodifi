@@ -18,9 +18,8 @@ class CreateLenderQuoteAlgorithmsTable extends Migration
             $table->unsignedBigInteger('lender_id');
             $table->string('slug', 255)->unique();
             $table->timestamps();
-            
+
             $table->foreign('lender_id')->references('id')->on('lenders');
         });
     }
-
 }

@@ -49,6 +49,7 @@ class TermGroupTest extends TenantedTestCase
 
     /**
      * @test
+     *
      * @dataProvider termGroupSourceProvider
      */
     public function it_sets_valid_source_enum_values(?string $source)

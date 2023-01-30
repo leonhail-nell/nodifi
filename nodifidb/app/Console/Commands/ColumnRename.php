@@ -67,7 +67,7 @@ class ColumnRename extends Command
 
         if (count($this->origColumns) != count($this->newColumns)) {
             Console::alert('Old and New Columns Count does not match.');
-            die();
+            exit();
         }
 
         // 1) Creates and runs  migration file to update the column(s) and the fields table

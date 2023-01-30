@@ -41,7 +41,7 @@ class ValidationRulesTableSeeder extends Seeder
 
     private function populate(array &$container): void
     {
-        $path = CommonHelpers::isWindows() ? SELF::DATA_PATH_WINDOWS : SELF::DATA_PATH_LINUX;
+        $path = CommonHelpers::isWindows() ? self::DATA_PATH_WINDOWS : self::DATA_PATH_LINUX;
 
         $fullPath = base_path().'/'.$path; // absolute path is important so we can run this from processes initated from the browser
 
@@ -72,7 +72,7 @@ class ValidationRulesTableSeeder extends Seeder
 
         if (empty($field)) {
             Console::alert("Field ID: $id does not exist for Resource: {$record['resource']}. Please check its validators data file.");
-            die();
+            exit();
         }
     }
 }

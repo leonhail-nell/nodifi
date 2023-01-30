@@ -9,7 +9,6 @@ trait CastsEnums
      *
      * @param  class-string<T>  $enumClass
      * @param  \Spatie\Enum\Enum|string|null  $value
-     *
      * @return T|null
      *
      * @throws \BadMethodCallException
@@ -32,7 +31,6 @@ trait CastsEnums
      *
      * @param  class-string<T>  $enumClass
      * @param  \Spatie\Enum\Enum|string|null  $value
-     *
      * @return T|null
      *
      * @throws \BadMethodCallException

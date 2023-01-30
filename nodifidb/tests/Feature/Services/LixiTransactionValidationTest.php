@@ -36,6 +36,7 @@ class LixiTransactionValidationTest extends TenantedTestCase
 
     /**
      * @test
+     *
      * @dataProvider invalidPackageProvider
      */
     public function it_requires_a_valid_lixi_package(array $package)

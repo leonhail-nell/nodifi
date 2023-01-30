@@ -8,7 +8,6 @@ use App\Nodifi\Lixi\Enum;
  * @method static self lightIndustrial()
  * @method static self nonSpecialisedIndustrial()
  * @method static self other()
- *
  * @method static bool isLightIndustrial(int|string $value = null)
  * @method static bool isNonSpecialisedIndustrial(int|string $value = null)
  * @method static bool isOther(int|string $value = null)

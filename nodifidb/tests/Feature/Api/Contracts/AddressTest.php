@@ -34,6 +34,7 @@ class AddressTest extends TenantedTestCase
 
     /**
      * @test
+     *
      * @dataProvider stateProvider
      */
     public function it_sets_valid_state_enum_values(?string $state)
@@ -53,6 +54,7 @@ class AddressTest extends TenantedTestCase
 
     /**
      * @test
+     *
      * @dataProvider validCountriesDataProvider
      */
     public function it_sets_valid_country_enum_values(?string $country)

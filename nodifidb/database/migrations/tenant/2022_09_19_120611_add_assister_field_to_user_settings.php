@@ -17,5 +17,4 @@ class AddAssisterFieldToUserSettings extends Migration
             $table->tinyInteger('assister')->after('b2b')->default(0)->nullable();
         });
     }
-
 }

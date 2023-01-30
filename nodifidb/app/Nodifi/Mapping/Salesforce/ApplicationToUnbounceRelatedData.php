@@ -83,7 +83,6 @@ class ApplicationToUnbounceRelatedData extends ApplicationData
                 default:
                     $listData = $lists->getList();
                     break;
-
             }
 
             if (! empty($listData) && $className != 'accountRoleList' && $className != 'assetList') {

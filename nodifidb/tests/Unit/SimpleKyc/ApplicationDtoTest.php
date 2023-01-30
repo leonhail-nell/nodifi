@@ -9,6 +9,7 @@ class ApplicationDtoTest extends TestCase
 {
     /**
      * @test
+     *
      * @group SimpleKyc-Unit
      */
     public function it_generates_a_reference_id_when_not_explicitly_passed_one()
@@ -24,6 +25,7 @@ class ApplicationDtoTest extends TestCase
 
     /**
      * @test
+     *
      * @group SimpleKyc-Unit
      */
     public function it_overrides_the_reference_id_when_explicitly_passed()
@@ -35,6 +37,7 @@ class ApplicationDtoTest extends TestCase
 
     /**
      * @test
+     *
      * @group SimpleKyc-Unit
      */
     public function it_returns_a_new_application_instance_when_setting_the_id()
@@ -54,6 +57,7 @@ class ApplicationDtoTest extends TestCase
 
     /**
      * @test
+     *
      * @group SimpleKyc-Unit
      */
     public function it_can_instantiate_an_application_from_an_id()
@@ -66,6 +70,7 @@ class ApplicationDtoTest extends TestCase
 
     /**
      * @test
+     *
      * @group SimpleKyc-Unit
      */
     public function it_can_instantiate_an_application_from_a_business()
@@ -78,6 +83,7 @@ class ApplicationDtoTest extends TestCase
 
     /**
      * @test
+     *
      * @group SimpleKyc-Unit
      */
     public function it_can_instantiate_an_application_from_a_company()

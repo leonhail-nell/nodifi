@@ -59,7 +59,7 @@ class FieldsTableSeeder extends Seeder
 
     private function populate(array &$container): void
     {
-        $path = CommonHelpers::isWindows() ? SELF::DATA_PATH_WINDOWS : SELF::DATA_PATH_LINUX;
+        $path = CommonHelpers::isWindows() ? self::DATA_PATH_WINDOWS : self::DATA_PATH_LINUX;
 
         $fullPath = base_path().'/'.$path; // absolute path is important so we can run this from processes initated from the browser
 

@@ -58,9 +58,9 @@ class MyAppsPhaseTwoPatch extends Seeder
 
         foreach ($subs as $sub) {
             $sub->application()->first()->forceFill([
-                    'target' => ApplicationTarget::assister(),
-                    'locked' => 1,
-                ])->save();
+                'target' => ApplicationTarget::assister(),
+                'locked' => 1,
+            ])->save();
         }
 
         return $this;
@@ -81,14 +81,14 @@ class MyAppsPhaseTwoPatch extends Seeder
     private function mapAssisterSubmissions(): self
     {
         $subsQuery = DB::table('subs as s')->select(
-                's.application_id',
-                DB::raw('1 as assister_id'), // for now id is 1 since all assister for now is nodifi and id of nodifi is 1
-                DB::raw('1 as active'), // set default active
-                DB::raw('(CASE WHEN sf_lead IS NOT NULL THEN sf_lead ELSE sf_scenario END) as "external_reference"'),
-                DB::raw($this->setExternalData().' as "external_data"'),
-                DB::raw('NOW() as created_at'),
-                DB::raw('NOW() as updated_at')
-            )
+            's.application_id',
+            DB::raw('1 as assister_id'), // for now id is 1 since all assister for now is nodifi and id of nodifi is 1
+            DB::raw('1 as active'), // set default active
+            DB::raw('(CASE WHEN sf_lead IS NOT NULL THEN sf_lead ELSE sf_scenario END) as "external_reference"'),
+            DB::raw($this->setExternalData().' as "external_data"'),
+            DB::raw('NOW() as created_at'),
+            DB::raw('NOW() as updated_at')
+        )
             ->whereNotIn('application_id', function ($sql) {
                 $sql->select('application_id')->from('assister_submissions');
             })
@@ -97,7 +97,7 @@ class MyAppsPhaseTwoPatch extends Seeder
             });
 
         DB::table('assister_submissions')->insertUsing(
-                ['application_id', 'assister_id', 'active', 'external_reference', 'external_data', 'created_at', 'updated_at'], $subsQuery);
+            ['application_id', 'assister_id', 'active', 'external_reference', 'external_data', 'created_at', 'updated_at'], $subsQuery);
 
         return $this;
     }
@@ -153,29 +153,29 @@ class MyAppsPhaseTwoPatch extends Seeder
     private function setStatusStageQuery($field): string
     {
         $closedLost = [
-        'status' => 'Closed - Lost',
-        'stage' => 'Lost',
-      ];
+            'status' => 'Closed - Lost',
+            'stage' => 'Lost',
+        ];
 
         $closedWon = [
-        'status' => 'Closed - Won',
-        'stage' => 'Won',
-      ];
+            'status' => 'Closed - Won',
+            'stage' => 'Won',
+        ];
 
         $newOpen = [
-        'status' => 'Review',
-        'stage' => 'Application Review',
-      ];
+            'status' => 'Review',
+            'stage' => 'Application Review',
+        ];
 
         $default = [
-        'status' => 's.status',
-        'stage' => 's.stage',
-      ];
+            'status' => 's.status',
+            'stage' => 's.stage',
+        ];
 
         $draft = [
-        'status' => 'Draft',
-        'stage' => 'Active',
-      ];
+            'status' => 'Draft',
+            'stage' => 'Active',
+        ];
 
         return  '(CASE 
                 WHEN s.status = "Closed" AND s.stage = "Lost" THEN "'.$closedLost[$field].'"

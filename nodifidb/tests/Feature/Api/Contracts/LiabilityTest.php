@@ -46,6 +46,7 @@ class LiabilityTest extends TenantedTestCase
 
     /**
      * @test
+     *
      * @dataProvider financialInstitutionDataProvider
      */
     public function it_sets_valid_financial_institution_enum_values(?string $financialInstitution)
@@ -65,6 +66,7 @@ class LiabilityTest extends TenantedTestCase
 
     /**
      * @test
+     *
      * @dataProvider mortgageStructureDataProvider
      */
     public function it_sets_valid_mortgage_structure_enum_values(?string $mortgageStructure)

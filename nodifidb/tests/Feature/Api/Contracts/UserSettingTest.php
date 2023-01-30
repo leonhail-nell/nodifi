@@ -46,6 +46,7 @@ class UserSettingTest extends TenantedTestCase
 
     /**
      * @test
+     *
      * @dataProvider userSettingFieldDataProvider
      */
     public function it_set_valid_field_enum_values(array $fieldAndValue)

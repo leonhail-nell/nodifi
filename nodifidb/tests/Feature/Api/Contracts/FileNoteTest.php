@@ -48,6 +48,7 @@ class FileNoteTest extends TenantedTestCase
 
     /**
      * @test
+     *
      * @dataProvider sfIsPublisedDataProvider
      */
     public function it_sets_valid_sf_is_published_enum_Values(?int $sfIsPublished)

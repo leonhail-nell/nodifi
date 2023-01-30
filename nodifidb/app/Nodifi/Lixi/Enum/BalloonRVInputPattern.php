@@ -7,7 +7,6 @@ use App\Nodifi\Lixi\Enum;
 /**
  * @method static self amount()
  * @method static self percent()
- *
  * @method static bool isAmount(int|string $value = null)
  * @method static bool isPercent(int|string $value = null)
  */

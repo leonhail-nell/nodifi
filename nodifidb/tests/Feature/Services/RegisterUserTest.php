@@ -215,6 +215,7 @@ class RegisterUserTest extends TenantedTestCase
 
     /**
      * @test
+     *
      * @dataProvider invalidPasswordProvider
      */
     public function it_validates_password_complexity_to_register_a_user(string $password, string $error)

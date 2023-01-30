@@ -10,7 +10,6 @@ trait B2bEnableSubmitMethod
 
     protected function b2bEnableSubmit()
     {
-
         /** @var \App\Models\Application\Application */
         $application = $this->app;
 

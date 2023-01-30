@@ -11,7 +11,6 @@ use App\Nodifi\Lixi\Enum;
  * @method static self secondAfterDSH()
  * @method static self thirdMortgage()
  * @method static self unregisteredMortgage()
- *
  * @method static bool isFirstMortgage(int|string $value = null)
  * @method static bool isRegisteredSecurity(int|string $value = null)
  * @method static bool isSecondMortgage(int|string $value = null)

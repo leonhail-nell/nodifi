@@ -10,7 +10,6 @@ use App\Nodifi\Lixi\Enum;
  * @method static self referredToAssessor()
  * @method static self settlement()
  * @method static self unconditionalApproval()
- *
  * @method static bool isConditionalApproval(int|string $value = null)
  * @method static bool isPreApproval(int|string $value = null)
  * @method static bool isReferredToAssessor(int|string $value = null)

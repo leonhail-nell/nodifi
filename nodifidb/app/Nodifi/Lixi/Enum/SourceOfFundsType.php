@@ -32,7 +32,6 @@ use App\Nodifi\Lixi\Enum;
  * @method static self significantOther()
  * @method static self topExecutive()
  * @method static self trustFund()
- *
  * @method static bool isBusinessOwnership(int|string $value = null)
  * @method static bool isBusinessSourcedIncome(int|string $value = null)
  * @method static bool isCompanySaleOrEarnings(int|string $value = null)

@@ -20,7 +20,6 @@ use App\Nodifi\Lixi\Enum;
  * @method static self superNonConcessionalContribution()
  * @method static self superannuation()
  * @method static self workersCompensation()
- *
  * @method static bool isAnnuities(int|string $value = null)
  * @method static bool isChildMaintenance(int|string $value = null)
  * @method static bool isDividends(int|string $value = null)

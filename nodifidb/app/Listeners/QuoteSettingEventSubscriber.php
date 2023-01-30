@@ -42,8 +42,7 @@ class QuoteSettingEventSubscriber
      */
     private function defaultQuotationTemplate($userId)
     {
-
-         // lets pull the default values in config
+        // lets pull the default values in config
         $configTemplates = config('quotesetting.templates');
 
         $user = Resources::getClass('users')::find($userId);
@@ -55,6 +54,7 @@ class QuoteSettingEventSubscriber
             foreach ($configTemplates as $template) {
                 if (! $this->hasTemplatePermission($fieldPermission, $permissionValue, $template['permissions'])) {
                     Console::info('Attribute ['.$fieldPermission.'] dont have permission to create ['.$template['template_id'].'] quote template');
+
                     continue;
                 }
 

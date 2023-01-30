@@ -10,7 +10,6 @@ use App\Nodifi\Lixi\Enum;
  * @method static self houseLandPackage()
  * @method static self minorNonStructuralRepairs()
  * @method static self renovation()
- *
  * @method static bool isFullConstruction(int|string $value = null)
  * @method static bool isHomeExtension(int|string $value = null)
  * @method static bool isHouseLandPackage(int|string $value = null)

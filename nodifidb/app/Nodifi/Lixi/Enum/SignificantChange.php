@@ -20,7 +20,6 @@ use App\Nodifi\Lixi\Enum;
  * @method static self temporaryDecreaseInExpense()
  * @method static self temporaryDecreaseInIncome()
  * @method static self temporaryIncreaseInExpense()
- *
  * @method static bool isAnticipatedLargeExpenditure(int|string $value = null)
  * @method static bool isEndOfContractOrLossOfEmployment(int|string $value = null)
  * @method static bool isExtendedUnpaidLeave(int|string $value = null)

@@ -27,6 +27,7 @@ class LenderQuoteTest extends TenantedTestCase
 
     /**
      * @test
+     *
      * @dataProvider lenderProvider
      */
     public function it_runs_a_quote(string $lender, string $response, array $assertions)

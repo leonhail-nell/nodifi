@@ -148,6 +148,7 @@ if (! function_exists('array_of')) {
      * Take an array, or array of arrays, and convert to an array of $type instances.
      *
      * @template TValue
+     *
      * @param  class-string<TValue>  $type
      * @return TValue[]|null
      */

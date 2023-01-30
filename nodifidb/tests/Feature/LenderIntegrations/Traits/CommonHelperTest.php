@@ -15,6 +15,7 @@ class CommonHelperTest extends TenantedTestCase
 
     /**
      * @test
+     *
      * @dataProvider countryProvider
      */
     public function it_can_get_country_code_alpha3_correctly(?string $expected, ?string $country)
@@ -30,6 +31,7 @@ class CommonHelperTest extends TenantedTestCase
 
     /**
      * @test
+     *
      * @dataProvider titleProvider
      */
     public function it_can_get_person_title_correctly(string $expected, ?string $gender, ?string $maritalStatus)

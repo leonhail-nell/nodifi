@@ -11,7 +11,9 @@ class EffectivityMetaTest extends TestCase
 {
     /**
      * @test
+     *
      * @group SimpleKyc-Unit
+     *
      * @dataProvider effectivityMetaProvider
      */
     public function it_correctly_parses_meta_for_value_from_and_current_to(

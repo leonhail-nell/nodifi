@@ -169,6 +169,7 @@ class ResetPasswordTest extends TenantedTestCase
 
     /**
      * @test
+     *
      * @dataProvider resetTokenProvider
      */
     public function it_requires_a_non_empty_password_reset_token(?string $token)

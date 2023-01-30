@@ -16,7 +16,6 @@ namespace App\Nodifi\Enum\Kinds;
  * @method static self referenceLandlord()
  * @method static self referencePersonal()
  * @method static self trustee()
- *
  * @method static bool isPart(int|string $value = null)
  * @method static bool isApplicant(int|string $value = null)
  * @method static bool isBeneficialOwner(int|string $value = null)

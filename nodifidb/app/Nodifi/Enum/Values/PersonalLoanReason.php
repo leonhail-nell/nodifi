@@ -16,7 +16,6 @@ namespace App\Nodifi\Enum\Values;
  * @method static self travel()
  * @method static self repairs()
  * @method static self wedding()
- *
  * @method static bool isDebtConsolidation(int|string $value = null)
  * @method static bool isEducation(int|string $value = null)
  * @method static bool isFuneralExpenses(int|string $value = null)

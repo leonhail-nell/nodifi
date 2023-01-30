@@ -9,7 +9,6 @@ use App\Nodifi\Lixi\Enum;
  * @method static self months()
  * @method static self weeks()
  * @method static self years()
- *
  * @method static bool isDays(int|string $value = null)
  * @method static bool isMonths(int|string $value = null)
  * @method static bool isWeeks(int|string $value = null)

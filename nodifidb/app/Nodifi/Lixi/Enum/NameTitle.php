@@ -18,7 +18,6 @@ use App\Nodifi\Lixi\Enum;
  * @method static self RHon()
  * @method static self rev()
  * @method static self sir()
- *
  * @method static bool isDr(int|string $value = null)
  * @method static bool isHon(int|string $value = null)
  * @method static bool isLady(int|string $value = null)

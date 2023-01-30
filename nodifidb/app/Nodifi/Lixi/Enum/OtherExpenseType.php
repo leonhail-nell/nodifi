@@ -23,7 +23,6 @@ use App\Nodifi\Lixi\Enum;
  * @method static self privateHealthMedical()
  * @method static self rent()
  * @method static self subscriptions()
- *
  * @method static bool isAdditionalCar(s)Maintenance(int|string $value = null)
  * @method static bool isAdditionalCar(s)Petrol(int|string $value = null)
  * @method static bool isAdditionalCar(s)Registration(int|string $value = null)

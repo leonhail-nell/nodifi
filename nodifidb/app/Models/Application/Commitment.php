@@ -97,6 +97,6 @@ class Commitment extends Model
 
     public static function foreignKeyName()
     {
-        return SELF::FOREIGN_KEY_NAME;
+        return self::FOREIGN_KEY_NAME;
     }
 }

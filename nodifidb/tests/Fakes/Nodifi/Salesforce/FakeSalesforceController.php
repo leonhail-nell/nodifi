@@ -159,7 +159,8 @@ class FakeSalesforceController extends SalesforcePush
     public function __call($name, $arguments)
     {
         return [
-            new class {
+            new class
+            {
                 public function __get($name)
                 {
                     return '';

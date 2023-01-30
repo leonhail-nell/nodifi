@@ -11,7 +11,7 @@ trait ApplicationTargetMethod
      * Accept any case for passed value for `target` key.
      * Log the application if passed argument `target` is empty.
      *
-     * @param array $args
+     * @param  array  $args
      */
     protected function applicationTarget($args): bool
     {

@@ -257,7 +257,6 @@ use Throwable;
  * @method static self ZA()
  * @method static self ZM()
  * @method static self ZW()
- *
  * @method static bool isAD(int|string $value = null)
  * @method static bool isAE(int|string $value = null)
  * @method static bool isAF(int|string $value = null)

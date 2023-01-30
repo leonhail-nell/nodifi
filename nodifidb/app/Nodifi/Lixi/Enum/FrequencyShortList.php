@@ -9,7 +9,6 @@ use Spatie\Enum\Enum;
  * @method static self monthly()
  * @method static self weekly()
  * @method static self yearly()
- *
  * @method static bool isFortnightly(int|string $value = null)
  * @method static bool isMonthly(int|string $value = null)
  * @method static bool isWeekly(int|string $value = null)

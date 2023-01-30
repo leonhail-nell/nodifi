@@ -29,7 +29,7 @@ class Expenses extends SocietyOneSubmitApplicationRequest
     }
 
     /**
-     * @param \Illuminate\Support\Collection<\App\Models\Application\Expense> $expenses
+     * @param  \Illuminate\Support\Collection<array-key, \App\Models\Application\Expense>  $expenses
      */
     public static function fromModel(Collection $expenses)
     {
@@ -50,7 +50,7 @@ class Expenses extends SocietyOneSubmitApplicationRequest
     }
 
     /**
-     * @param \Illuminate\Support\Collection<\App\Models\Application\Expense> $expenses
+     * @param  \Illuminate\Support\Collection<array-key, \App\Models\Application\Expense>  $expenses
      */
     private static function sumRental(Collection $expenses): Money
     {
@@ -65,7 +65,7 @@ class Expenses extends SocietyOneSubmitApplicationRequest
     }
 
     /**
-     * @param \Illuminate\Support\Collection<\App\Models\Application\Expense> $expenses
+     * @param  \Illuminate\Support\Collection<array-key, \App\Models\Application\Expense>  $expenses
      */
     private static function sumLivingExpenses(Collection $expenses): Money
     {

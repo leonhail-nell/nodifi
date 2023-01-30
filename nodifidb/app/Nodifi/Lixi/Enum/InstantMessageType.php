@@ -6,7 +6,6 @@ use Spatie\Enum\Enum;
 
 /**
  * @method static self weChat()
- *
  * @method static bool isWeChat(int|string $value = null)
  */
 class InstantMessageType extends Enum

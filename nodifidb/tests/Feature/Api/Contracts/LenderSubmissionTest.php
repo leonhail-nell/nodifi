@@ -34,6 +34,7 @@ class LenderSubmissionTest extends TenantedTestCase
 
     /**
      * @test
+     *
      * @dataProvider statusDataProvider
      */
     public function it_sets_valid_status_enum_values_for_lender_submission(?string $status)
@@ -53,6 +54,7 @@ class LenderSubmissionTest extends TenantedTestCase
 
     /**
      * @test
+     *
      * @dataProvider activeDataProvider
      */
     public function it_sets_valid_active_enum_values_for_lender_submission(?string $active)

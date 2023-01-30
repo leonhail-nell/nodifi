@@ -11,7 +11,6 @@ use Spatie\Enum\Enum;
  * @method static self tradeIn()
  * @method static self cash(),
  * @method static self refinance()
- *
  * @method static bool isTradeIn(int|string $value = null)
  * @method static bool isCash(int|string $value = null),
  * @method static bool isRefinance(int|string $value = null)

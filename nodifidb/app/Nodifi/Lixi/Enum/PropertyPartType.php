@@ -9,7 +9,6 @@ use App\Nodifi\Lixi\Enum;
  * @method static self garage()
  * @method static self grannyFlat()
  * @method static self roomWithinMainResidence()
- *
  * @method static bool isCarSpace(int|string $value = null)
  * @method static bool isGarage(int|string $value = null)
  * @method static bool isGrannyFlat(int|string $value = null)

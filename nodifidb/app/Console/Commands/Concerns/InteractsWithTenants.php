@@ -15,7 +15,7 @@ trait InteractsWithTenants
 
         $choice = $this->choice(
             $question,
-            $tenants->pluck('data.name', 'data.id')->toArray()
+            $tenants->pluck(['data.name', 'data.id'])->toArray()
         );
 
         return $tenants->firstWhere('data.id', $choice);

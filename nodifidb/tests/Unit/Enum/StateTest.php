@@ -10,6 +10,7 @@ class StateTest extends TestCase
 {
     /**
      * @test
+     *
      * @dataProvider stateAbbreviationProvider
      */
     public function it_loads_state_from_abbreviation(string $abbreviation, string $state)

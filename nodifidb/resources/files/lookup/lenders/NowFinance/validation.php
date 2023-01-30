@@ -1,15 +1,16 @@
-<?php 
+<?php
+
 return[
-    "score" => [
-        "rules"     => "required",
+    'score' => [
+        'rules' => 'required',
     ],
-    "loan_amount" => [
-        "rules"     => "required|gte:8000|lte:40000",
+    'loan_amount' => [
+        'rules' => 'required|gte:8000|lte:40000',
     ],
-    "term_in_months" => [
-        "rules"     => "required",
+    'term_in_months' => [
+        'rules' => 'required',
     ],
-    "billing_frequency" => [
-        "rules"     => "required",
-    ]
+    'billing_frequency' => [
+        'rules' => 'required',
+    ],
 ];

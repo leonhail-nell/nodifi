@@ -13,6 +13,7 @@ class FLX8952ExpandLeadsTest extends TenantedTestCase
 {
     /**
      * @test
+     *
      * @dataProvider loanTypeProvider
      */
     public function it_expands_lead_record_correctly(string $loanType, string $financialBusinessPurpose, string $expected)

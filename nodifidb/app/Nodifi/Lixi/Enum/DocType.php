@@ -9,7 +9,6 @@ use Spatie\Enum\Enum;
  * @method static self fullDoc()
  * @method static self loDoc()
  * @method static self noDoc()
- *
  * @method static self isAltDoc(int|string $value = null)
  * @method static self isFullDoc(int|string $value = null)
  * @method static self isLoDoc(int|string $value = null)

@@ -19,8 +19,8 @@ return [
         'data' => [
             'kinds' => [
                 'required' => ['10-14', '10-16', '10-19', '10-20', '10-21', '10-22', '10-26', '10-28', '10-29',
-                               '10-33', '10-35', '10-36', '10-37', '10-39', '10-40', '10-41', '10-42', '10-43',
-                               '10-44', '10-45', '10-46', '10-47', '10-48', '10-49', ],
+                    '10-33', '10-35', '10-36', '10-37', '10-39', '10-40', '10-41', '10-42', '10-43',
+                    '10-44', '10-45', '10-46', '10-47', '10-48', '10-49', ],
                 'optional' => [],
 
             ],
@@ -294,7 +294,7 @@ return [
         'field_id' => '10-1', // asset_description"
         'validator' => 'Laravel',
         'data' => [
-          'rule' => 'required',
+            'rule' => 'required',
         ],
     ],
     [
@@ -306,7 +306,7 @@ return [
         'field_id' => '10-1', // asset_description"
         'validator' => 'Laravel',
         'data' => [
-          'rule' => 'string',
+            'rule' => 'string',
         ],
     ],
     [
@@ -318,7 +318,7 @@ return [
         'field_id' => '10-1', // asset_description"
         'validator' => 'Laravel',
         'data' => [
-          'rule' => 'max:255',
+            'rule' => 'max:255',
         ],
     ],
     [
@@ -330,7 +330,7 @@ return [
         'field_id' => '10-2', // asset_value"
         'validator' => 'Laravel',
         'data' => [
-          'rule' => 'required',
+            'rule' => 'required',
         ],
     ],
     [
@@ -342,7 +342,7 @@ return [
         'field_id' => '10-2', // asset_value"
         'validator' => 'Laravel',
         'data' => [
-          'rule' => 'numeric',
+            'rule' => 'numeric',
         ],
     ],
     [
@@ -354,7 +354,7 @@ return [
         'field_id' => '10-3', // bank_account_name"
         'validator' => 'Laravel',
         'data' => [
-          'rule' => 'string',
+            'rule' => 'string',
         ],
     ],
     [
@@ -366,7 +366,7 @@ return [
         'field_id' => '10-3', // bank_account_name"
         'validator' => 'Laravel',
         'data' => [
-          'rule' => 'max:255',
+            'rule' => 'max:255',
         ],
     ],
     [
@@ -378,7 +378,7 @@ return [
         'field_id' => '10-4', // bank_account_number"
         'validator' => 'Laravel',
         'data' => [
-          'rule' => 'string',
+            'rule' => 'string',
         ],
     ],
     [
@@ -390,7 +390,7 @@ return [
         'field_id' => '10-4', // bank_account_number"
         'validator' => 'Laravel',
         'data' => [
-          'rule' => 'max:18',
+            'rule' => 'max:18',
         ],
     ],
     [
@@ -402,7 +402,7 @@ return [
         'field_id' => '10-5', // bsb_number"
         'validator' => 'Laravel',
         'data' => [
-          'rule' => 'string',
+            'rule' => 'string',
         ],
     ],
     [
@@ -414,7 +414,7 @@ return [
         'field_id' => '10-5', // bsb_number"
         'validator' => 'Laravel',
         'data' => [
-          'rule' => 'max:18',
+            'rule' => 'max:18',
         ],
     ],
     [
@@ -426,7 +426,7 @@ return [
         'field_id' => '10-6', // being_refinanced"
         'validator' => 'Laravel',
         'data' => [
-          'rule' => 'string',
+            'rule' => 'string',
         ],
     ],
     [
@@ -438,7 +438,7 @@ return [
         'field_id' => '10-6', // being_refinanced"
         'validator' => 'Laravel',
         'data' => [
-          'rule' => 'max:20',
+            'rule' => 'max:20',
         ],
     ],
     [
@@ -450,7 +450,7 @@ return [
         'field_id' => '10-7', // being_sold_traded"
         'validator' => 'Laravel',
         'data' => [
-          'rule' => 'string',
+            'rule' => 'string',
         ],
     ],
     [
@@ -462,7 +462,7 @@ return [
         'field_id' => '10-7', // being_sold_traded"
         'validator' => 'Laravel',
         'data' => [
-          'rule' => 'max:20',
+            'rule' => 'max:20',
         ],
     ],
     [
@@ -474,7 +474,7 @@ return [
         'field_id' => '10-8', // covered_by_insurance"
         'validator' => 'Laravel',
         'data' => [
-          'rule' => 'string',
+            'rule' => 'string',
         ],
     ],
     [
@@ -486,7 +486,7 @@ return [
         'field_id' => '10-8', // covered_by_insurance"
         'validator' => 'Laravel',
         'data' => [
-          'rule' => 'max:20',
+            'rule' => 'max:20',
         ],
     ],
     [
@@ -498,7 +498,7 @@ return [
         'field_id' => '10-9', // description_other"
         'validator' => 'Laravel',
         'data' => [
-          'rule' => 'string',
+            'rule' => 'string',
         ],
     ],
     [
@@ -510,7 +510,7 @@ return [
         'field_id' => '10-9', // description_other"
         'validator' => 'Laravel',
         'data' => [
-          'rule' => 'max:255',
+            'rule' => 'max:255',
         ],
     ],
     [
@@ -522,7 +522,7 @@ return [
         'field_id' => '10-10', // financial_institution"
         'validator' => 'Laravel',
         'data' => [
-          'rule' => 'string',
+            'rule' => 'string',
         ],
     ],
     [
@@ -534,7 +534,7 @@ return [
         'field_id' => '10-10', // financial_institution"
         'validator' => 'Laravel',
         'data' => [
-          'rule' => 'max:255',
+            'rule' => 'max:255',
         ],
     ],
     [
@@ -546,7 +546,7 @@ return [
         'field_id' => '10-11', // make"
         'validator' => 'Laravel',
         'data' => [
-          'rule' => 'string',
+            'rule' => 'string',
         ],
     ],
     [
@@ -558,7 +558,7 @@ return [
         'field_id' => '10-11', // make"
         'validator' => 'Laravel',
         'data' => [
-          'rule' => 'max:255',
+            'rule' => 'max:255',
         ],
     ],
     [
@@ -570,7 +570,7 @@ return [
         'field_id' => '10-12', // model"
         'validator' => 'Laravel',
         'data' => [
-          'rule' => 'string',
+            'rule' => 'string',
         ],
     ],
     [
@@ -582,7 +582,7 @@ return [
         'field_id' => '10-12', // model"
         'validator' => 'Laravel',
         'data' => [
-          'rule' => 'max:100',
+            'rule' => 'max:100',
         ],
     ],
     [
@@ -594,7 +594,7 @@ return [
         'field_id' => '10-13', // other_institution"
         'validator' => 'Laravel',
         'data' => [
-          'rule' => 'string',
+            'rule' => 'string',
         ],
     ],
     [
@@ -606,7 +606,7 @@ return [
         'field_id' => '10-13', // other_institution"
         'validator' => 'Laravel',
         'data' => [
-          'rule' => 'max:255',
+            'rule' => 'max:255',
         ],
     ],
     [
@@ -618,7 +618,7 @@ return [
         'field_id' => '10-14', // year_of_manufacture"
         'validator' => 'Laravel',
         'data' => [
-          'rule' => 'integer',
+            'rule' => 'integer',
         ],
     ],
     [
@@ -630,7 +630,7 @@ return [
         'field_id' => '10-14', // year_of_manufacture"
         'validator' => 'Laravel',
         'data' => [
-          'rule' => 'digits:4',
+            'rule' => 'digits:4',
         ],
     ],
     [
@@ -651,7 +651,7 @@ return [
         'field_id' => '10-1', // asset_description
         'validator' => 'Laravel',
         'data' => [
-          'rule' => 'nullable',
+            'rule' => 'nullable',
         ],
     ],
     [
@@ -663,7 +663,7 @@ return [
         'field_id' => '10-2', // asset_value
         'validator' => 'Laravel',
         'data' => [
-          'rule' => 'nullable',
+            'rule' => 'nullable',
         ],
     ],
     [
@@ -675,7 +675,7 @@ return [
         'field_id' => '10-3', // bank_account_name
         'validator' => 'Laravel',
         'data' => [
-          'rule' => 'nullable',
+            'rule' => 'nullable',
         ],
     ],
     [
@@ -687,7 +687,7 @@ return [
         'field_id' => '10-4', // bank_account_number
         'validator' => 'Laravel',
         'data' => [
-          'rule' => 'nullable',
+            'rule' => 'nullable',
         ],
     ],
     [
@@ -699,7 +699,7 @@ return [
         'field_id' => '10-5', // bsb_number
         'validator' => 'Laravel',
         'data' => [
-          'rule' => 'nullable',
+            'rule' => 'nullable',
         ],
     ],
     [
@@ -711,7 +711,7 @@ return [
         'field_id' => '10-6', // being_refinanced
         'validator' => 'Laravel',
         'data' => [
-          'rule' => 'nullable',
+            'rule' => 'nullable',
         ],
     ],
     [
@@ -723,7 +723,7 @@ return [
         'field_id' => '10-7', // being_sold_traded
         'validator' => 'Laravel',
         'data' => [
-          'rule' => 'nullable',
+            'rule' => 'nullable',
         ],
     ],
     [
@@ -735,7 +735,7 @@ return [
         'field_id' => '10-8', // covered_by_insurance
         'validator' => 'Laravel',
         'data' => [
-          'rule' => 'nullable',
+            'rule' => 'nullable',
         ],
     ],
     [
@@ -747,7 +747,7 @@ return [
         'field_id' => '10-9', // description_other
         'validator' => 'Laravel',
         'data' => [
-          'rule' => 'nullable',
+            'rule' => 'nullable',
         ],
     ],
     [
@@ -759,7 +759,7 @@ return [
         'field_id' => '10-10', // financial_institution
         'validator' => 'Laravel',
         'data' => [
-          'rule' => 'nullable',
+            'rule' => 'nullable',
         ],
     ],
     [
@@ -771,7 +771,7 @@ return [
         'field_id' => '10-11', // make
         'validator' => 'Laravel',
         'data' => [
-          'rule' => 'nullable',
+            'rule' => 'nullable',
         ],
     ],
     [
@@ -783,7 +783,7 @@ return [
         'field_id' => '10-12', // model
         'validator' => 'Laravel',
         'data' => [
-          'rule' => 'nullable',
+            'rule' => 'nullable',
         ],
     ],
     [
@@ -795,7 +795,7 @@ return [
         'field_id' => '10-13', // other_institution
         'validator' => 'Laravel',
         'data' => [
-          'rule' => 'nullable',
+            'rule' => 'nullable',
         ],
     ],
     [
@@ -807,7 +807,7 @@ return [
         'field_id' => '10-14', // year_of_manufacture
         'validator' => 'Laravel',
         'data' => [
-          'rule' => 'nullable',
+            'rule' => 'nullable',
         ],
     ],
     [

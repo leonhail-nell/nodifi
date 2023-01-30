@@ -14,7 +14,6 @@ use Spatie\Enum\Enum;
  * @method static self livingWithParents()
  * @method static self owner()
  * @method static self renter()
- *
  * @method static bool isBoarder(int|string $value = null)
  * @method static bool isBuyer(int|string $value = null)
  * @method static bool isEmployer(int|string $value = null)

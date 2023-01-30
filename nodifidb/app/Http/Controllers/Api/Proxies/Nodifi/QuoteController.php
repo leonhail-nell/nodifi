@@ -65,13 +65,12 @@ class QuoteController extends NodifiApiController
                     } else {
                         $resource = $application->primaryBusiness()->{$relationship}()->get();
                     }
-                break;
+                    break;
 
                 case 'occupancies':
                     if ($primaryType != 'businesses') {
                         $resource = $application->primaryApplicant()->{$relationship}()->get();
                     } else {
-
                         // get related people (Director, Partner or Trustee) with occupancy
                         $childPartPeople = ProxyHelpers::getBusinessPartablePeople($application);
 
@@ -90,13 +89,12 @@ class QuoteController extends NodifiApiController
                             $resource = null;
                         }
                     }
-                break;
+                    break;
 
                 case 'people':
                     if ($primaryType != 'businesses') {
                         $resource = $application->primaryApplicant();
                     } else {
-
                         // get related people (Director, Partner or Trustee) with occupancy
                         $childPartPeople = ProxyHelpers::getBusinessPartablePeople($application);
 
@@ -110,19 +108,19 @@ class QuoteController extends NodifiApiController
                             $resource = null;
                         }
                     }
-                break;
+                    break;
 
                 case 'assets':
                     $resource = $application->assets;
-                break;
+                    break;
 
                 case 'user_settings':
                     $resource = $application;
-                break;
+                    break;
 
                 default:
                     $resource = $application->{$relationship}()->first();
-                break;
+                    break;
             }
 
             if (! empty($resource)) {
@@ -182,7 +180,6 @@ class QuoteController extends NodifiApiController
         $map_columns = $quoteSetting->toArray();
 
         foreach ($map_columns as $key => $data) {
-
             // * Fix the value of loan product
             if ($key == 'loan_product') {
                 $data = str_replace('Secured', 'Asset', $data);

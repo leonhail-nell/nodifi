@@ -10,7 +10,6 @@ use App\Nodifi\Lixi\Enum;
  * @method static self propertyAgent()
  * @method static self tenant()
  * @method static self vendor()
- *
  * @method static bool isApplicant(int|string $value = null)
  * @method static bool isBuilder(int|string $value = null)
  * @method static bool isPropertyAgent(int|string $value = null)

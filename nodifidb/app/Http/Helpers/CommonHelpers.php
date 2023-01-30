@@ -17,7 +17,7 @@ class CommonHelpers
 
         if ($min > $limit) {
             Console::alert("Min - $min cannot be greater than limit - $limit (CommonHelpers::randomize())");
-            die();
+            exit();
         }
 
         $count = mt_rand($min, $limit);
@@ -164,7 +164,7 @@ class CommonHelpers
     {
         if (! $staticIdSeeder && config('app.env') === 'production') {
             Console::alert('Cannot truncate in production!!');
-            die();
+            exit();
         }
 
         // Truncate validation tables.
@@ -180,6 +180,6 @@ class CommonHelpers
 
     public static function buildFilePath($path)
     {
-        return join(DIRECTORY_SEPARATOR, $path);
+        return implode(DIRECTORY_SEPARATOR, $path);
     }
 }

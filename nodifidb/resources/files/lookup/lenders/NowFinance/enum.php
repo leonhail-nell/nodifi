@@ -115,7 +115,7 @@ return [
 
     'terms' => [
         'personal' => [
-            'individual' =>[
+            'individual' => [
                 'access_seeker_authorisation' => 'now-access-001',
                 'accuracy_acknowledgement' => 'now-accuracy-001',
                 'privacy_consent_provided' => 'now-privacy-001',

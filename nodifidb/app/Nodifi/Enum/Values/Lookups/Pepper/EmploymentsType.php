@@ -11,7 +11,6 @@ use App\Nodifi\Enum\Values\Lookups\Lookup;
  * @method static self partTime()
  * @method static self selfEmployed()
  * @method static self unemployed()
- *
  * @method static bool isCasuallyEmployed(int|string $value = null)
  * @method static bool isContractor(int|string $value = null)
  * @method static bool isFullTime(int|string $value = null)

@@ -305,7 +305,7 @@ class SalesForceCanvasTest extends TenantedTestCase
                 'occupancies' => function ($query) {
                     $query->current()->with('address');
                 },
-        ])->firstWhere('guid', $guid);
+            ])->firstWhere('guid', $guid);
 
         $this->assertNotEmpty($application->occupancies);
 
@@ -379,6 +379,7 @@ class SalesForceCanvasTest extends TenantedTestCase
 
     /**
      * @test
+     *
      * @group Slow
      */
     public function it_resolves_the_correct_redirect_target_for_the_experience_salesforce_organisation()
@@ -417,7 +418,9 @@ class SalesForceCanvasTest extends TenantedTestCase
 
     /**
      * @test
+     *
      * @group Slow
+     *
      * @dataProvider mainSalesforceOrganisationProvider
      */
     public function it_resolves_the_correct_redirect_target_for_the_main_salesforce_organisation(

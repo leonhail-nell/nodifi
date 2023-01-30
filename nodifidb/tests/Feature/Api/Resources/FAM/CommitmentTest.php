@@ -925,6 +925,7 @@ class CommitmentTest extends TenantedTestCase
 
     /**
      * @test
+     *
      * @dataProvider termAndTermGroupProvider
      */
     public function it_should_be_able_to_get_the_correct_committed_terms_of_the_user_in_the_application_using_term_group(

@@ -24,6 +24,7 @@ class ExpenseTest extends TenantedTestCase
 
     /**
      * @test
+     *
      * @dataProvider rentalExpensesProvider
      */
     public function it_identifies_rental_expenses(string $kind, bool $result)

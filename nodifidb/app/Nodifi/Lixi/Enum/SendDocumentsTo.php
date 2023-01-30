@@ -12,7 +12,6 @@ use App\Nodifi\Lixi\Enum;
  * @method static self loanWriter()
  * @method static self other()
  * @method static self solicitor()
- *
  * @method static bool isAccountant(int|string $value = null)
  * @method static bool isAll(int|string $value = null)
  * @method static bool isApplicant(int|string $value = null)

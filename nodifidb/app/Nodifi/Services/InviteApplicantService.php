@@ -80,19 +80,19 @@ class InviteApplicantService extends Service
                 new NodifiCloudDomain,
             ],
             'email-template' => [
-              'nullable',
-              'required_without:sms-template',
-              'rule' => 'in:'.$this->getTemplates('email'),
+                'nullable',
+                'required_without:sms-template',
+                'rule' => 'in:'.$this->getTemplates('email'),
             ],
             'sms-template' => [
-              'nullable',
-              'required_without:email-template',
-              'rule' => 'in:'.$this->getTemplates('sms'),
+                'nullable',
+                'required_without:email-template',
+                'rule' => 'in:'.$this->getTemplates('sms'),
             ],
             'mobile-phone' => [
-              'nullable',
-              'required_with:sms-template',
-               new MobilePhone,
+                'nullable',
+                'required_with:sms-template',
+                new MobilePhone,
             ],
         ], [
             'email-template.required_without' => 'You must specify either the email-template or sms-template fields',

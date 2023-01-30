@@ -16,6 +16,7 @@ class CalculatesAgeTest extends TestCase
 
     /**
      * @test
+     *
      * @dataProvider itReturnsDateDiffProvider
      */
     public function it_returns_date_diff(Carbon $start, Carbon $end, int $expectedYears, int $expectedMonths)

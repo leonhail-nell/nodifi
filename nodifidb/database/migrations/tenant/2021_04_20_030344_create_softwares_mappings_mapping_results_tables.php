@@ -18,25 +18,25 @@ class CreateSoftwaresMappingsMappingResultsTables extends Migration
             $table->string('name')->nullable();
             $table->string('description')->nullable();
         });
-        
+
         Schema::create('mappings', function (Blueprint $table) {
             $table->string('id', 30)->primary();
             $table->unsignedInteger('software_id');
             $table->text('method')->nullable();
             $table->string('description')->nullable();
             $table->timestamps();
-            
+
             // foreign keys
             $table->foreign('software_id')->references('id')->on('softwares')->onDelete('cascade');
         });
-        
+
         Schema::create('mapping_results', function (Blueprint $table) {
             $table->increments('id');
             $table->unsignedInteger('application_id');
-            $table->string('mapping_id',30)->nullable();
+            $table->string('mapping_id', 30)->nullable();
             $table->text('output')->nullable();
             $table->timestamps();
-            
+
             // foreign keys
             $table->foreign('application_id')->references('id')->on('applications')->onDelete('cascade');
         });
@@ -49,14 +49,14 @@ class CreateSoftwaresMappingsMappingResultsTables extends Migration
      */
     public function down()
     {
-        Schema::table('mappings', function(Blueprint $table) {
+        Schema::table('mappings', function (Blueprint $table) {
             $table->dropForeign(['software_id']);
         });
-        
-        Schema::table('mapping_results', function(Blueprint $table) {
+
+        Schema::table('mapping_results', function (Blueprint $table) {
             $table->dropForeign(['application_id']);
         });
-        
+
         Schema::dropIfExists('softwares');
         Schema::dropIfExists('mappings');
         Schema::dropIfExists('mapping_results');

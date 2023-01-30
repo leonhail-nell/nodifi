@@ -8,7 +8,6 @@ use App\Nodifi\Lixi\Enum;
  * @method static self noSubstantialBenefit()
  * @method static self noSubstantialBenefitAndProceed()
  * @method static self substantialBenefit()
- *
  * @method static bool isNoSubstantialBenefit(int|string $value = null)
  * @method static bool isNoSubstantialBenefitAndProceed(int|string $value = null)
  * @method static bool isSubstantialBenefit(int|string $value = null)

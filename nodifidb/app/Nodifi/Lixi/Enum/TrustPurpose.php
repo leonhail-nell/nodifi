@@ -10,7 +10,6 @@ use App\Nodifi\Lixi\Enum;
  * @method static self SMSF()
  * @method static self securityTrust()
  * @method static self tradingTrust()
- *
  * @method static bool isFamilyTrust(int|string $value = null)
  * @method static bool isProtective(int|string $value = null)
  * @method static bool isSMSF(int|string $value = null)

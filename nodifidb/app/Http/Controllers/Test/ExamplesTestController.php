@@ -19,7 +19,6 @@ class ExamplesTestController extends Controller
      */
     public function index()
     {
-
         /***********************************************************
          * Get an application and all people/businesses
          * This examples gets all people/businesses attached, plus their attached addresses and financial info

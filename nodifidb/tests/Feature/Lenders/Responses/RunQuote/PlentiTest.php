@@ -20,6 +20,7 @@ class PlentiTest extends TestCase
 
     /**
      * @test
+     *
      * @dataProvider transformsRunQuoteRequestFromPlentiProvider
      */
     public function it_transforms_run_quote_request_from_plenti($fixture, $term, $expected)

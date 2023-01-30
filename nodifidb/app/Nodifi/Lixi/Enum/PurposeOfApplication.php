@@ -43,7 +43,6 @@ use App\Nodifi\Lixi\Enum;
  * @method static self travelRequirements()
  * @method static self vehicleExpenses()
  * @method static self weddingExpenses()
- *
  * @method static bool isBridgingInterest(int|string $value = null)
  * @method static bool isBusiness(int|string $value = null)
  * @method static bool isCommercialDevelopment(int|string $value = null)

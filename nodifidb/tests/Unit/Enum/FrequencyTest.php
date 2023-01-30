@@ -9,6 +9,7 @@ class FrequencyTest extends TestCase
 {
     /**
      * @test
+     *
      * @dataProvider frequencyProvider
      */
     public function it_annualises_frequency_values(string $frequency, int $multiplier)
@@ -18,6 +19,7 @@ class FrequencyTest extends TestCase
 
     /**
      * @test
+     *
      * @dataProvider monthlyFrequencyProvider
      */
     public function it_gets_monthly_frequency_values(string $frequency, float $multiplier)

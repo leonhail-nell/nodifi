@@ -1,12 +1,11 @@
 <?php
 
-use Illuminate\Support\Facades\Schema;
-use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
 
 class CreateFamTables extends Migration
 {
-
     /**
      * Run the migrations.
      *
@@ -14,7 +13,6 @@ class CreateFamTables extends Migration
      */
     public function up()
     {
-
         Schema::create('password_resets', function (Blueprint $table) {
             $table->string('email', 255)->nullable();
             $table->string('token', 255)->nullable();
@@ -37,7 +35,7 @@ class CreateFamTables extends Migration
             $table->timestamps();
         });
 
-        Schema::create('role_user', function( Blueprint $table) {
+        Schema::create('role_user', function (Blueprint $table) {
             $table->string('role_id');
             $table->integer('user_id')->unsigned();
             // foreign keys

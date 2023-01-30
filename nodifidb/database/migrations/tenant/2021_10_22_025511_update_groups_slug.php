@@ -13,7 +13,7 @@ class UpdateGroupsSlug extends Migration
      */
     public function up()
     {
-        Schema::table('groups', function(Blueprint $table){
+        Schema::table('groups', function (Blueprint $table) {
             $table->string('slug')->nullable()->change();
         });
     }
@@ -25,7 +25,7 @@ class UpdateGroupsSlug extends Migration
      */
     public function down()
     {
-        Schema::table('groups', function(Blueprint $table){
+        Schema::table('groups', function (Blueprint $table) {
             $table->string('slug')->nullable(false)->change();
         });
     }

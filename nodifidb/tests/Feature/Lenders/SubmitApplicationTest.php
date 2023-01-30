@@ -36,6 +36,7 @@ class SubmitApplicationTest extends TenantedTestCase
 
     /**
      * @test
+     *
      * @dataProvider lenderProvider
      */
     public function it_submits_an_application(string $applicationGuid)
@@ -69,6 +70,7 @@ class SubmitApplicationTest extends TenantedTestCase
 
     /**
      * @test
+     *
      * @dataProvider invalidLenderProvider
      */
     public function it_fails_with_invalid_request(string $applicationGuid, string $validationError)
@@ -102,6 +104,7 @@ class SubmitApplicationTest extends TenantedTestCase
 
     /**
      * @test
+     *
      * @dataProvider lenderProvider
      */
     public function it_fails_when_sent_with_invalid_request(string $applicationGuid)

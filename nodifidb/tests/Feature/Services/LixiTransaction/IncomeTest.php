@@ -17,6 +17,7 @@ class IncomeTest extends TenantedTestCase
 {
     /**
      * @test
+     *
      * @dataProvider applicationIncomeProvider
      */
     public function it_handles_applicant_income(string $package, string $kind, string $resource, int $count)

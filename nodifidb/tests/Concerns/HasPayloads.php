@@ -27,7 +27,7 @@ trait HasPayloads
             Assert::markTestIncomplete("Please check that the `{$fixture}` payload exists at `{$path}`.");
         }
 
-        return json_decode(view([
+        return json_decode((string) view([
             'template' => file_get_contents($path),
         ], $replacements));
     }

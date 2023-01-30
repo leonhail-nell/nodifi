@@ -50,7 +50,6 @@ use App\Nodifi\Lixi\Enum;
  * @method static self valuationFee()
  * @method static self withdrawalOfCaveatFee()
  * @method static self withdrawalOfWritFee()
- *
  * @method static bool isAcceptanceFee(int|string $value = null)
  * @method static bool isAdditionalSecurityFee(int|string $value = null)
  * @method static bool isAnnualFee(int|string $value = null)

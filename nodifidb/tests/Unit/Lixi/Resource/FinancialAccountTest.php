@@ -14,6 +14,7 @@ class FinancialAccountTest extends TestCase
 {
     /**
      * @test
+     *
      * @dataProvider accountNumberProvider
      */
     public function it_maps_the_financial_institution_name(

@@ -7,7 +7,6 @@ use App\Nodifi\Lixi\Enum;
 /**
  * @method static self private()
  * @method static self public()
- *
  * @method static bool isPrivate(int|string $value = null)
  * @method static bool isPublic(int|string $value = null)
  */

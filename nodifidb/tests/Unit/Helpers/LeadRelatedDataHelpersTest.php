@@ -10,6 +10,7 @@ class LeadRelatedDataHelpersTest extends TenantedTestCase
 {
     /**
      * @test
+     *
      * @dataProvider leadChannelDataProvider
      */
     public function it_correctly_identifies_the_lead_channel(string $tenant, string $channel)
@@ -36,6 +37,7 @@ class LeadRelatedDataHelpersTest extends TenantedTestCase
 
     /**
      * @test
+     *
      * @dataProvider loanTypeProvider
      */
     public function it_should_return_correct_record_type_id_for_loan_type(?string $loan_type, string $record_type_id)
@@ -54,6 +56,7 @@ class LeadRelatedDataHelpersTest extends TenantedTestCase
 
     /**
      * @test
+     *
      * @dataProvider submissionTypeProvider
      */
     public function it_should_return_correct_submission_type(string $expected, ?string $form, array $applicationData)

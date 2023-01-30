@@ -34,6 +34,7 @@ class ExpenseTest extends TenantedTestCase
 
     /**
      * @test
+     *
      * @dataProvider expenseGroupDataProvider
      */
     public function it_sets_valid_expense_group_enum_values(?string $expenseGroup)
@@ -53,6 +54,7 @@ class ExpenseTest extends TenantedTestCase
 
     /**
      * @test
+     *
      * @dataProvider paymentFrequencyDataProvider
      */
     public function it_sets_valid_payment_frequency_enum_values(?string $paymentFrequency)
@@ -72,6 +74,7 @@ class ExpenseTest extends TenantedTestCase
 
     /**
      * @test
+     *
      * @dataProvider financialInstitutionDataProvider
      */
     public function it_sets_valid_financial_institution_enum_values(?string $financialInstitution)
@@ -91,6 +94,7 @@ class ExpenseTest extends TenantedTestCase
 
     /**
      * @test
+     *
      * @dataProvider toBePaidOutDataProvider
      */
     public function it_sets_valid_to_be_paid_out_enum_values(?string $toBePaidOut)

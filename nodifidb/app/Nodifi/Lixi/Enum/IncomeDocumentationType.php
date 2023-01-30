@@ -7,7 +7,6 @@ use App\Nodifi\Lixi\Enum;
 /**
  * @method static self ATOIncomeStatement()
  * @method static self companyFinancials()
- *
  * @method static bool isATOIncomeStatement(int|string $value = null)
  * @method static bool isCompanyFinancials(int|string $value = null)
  */

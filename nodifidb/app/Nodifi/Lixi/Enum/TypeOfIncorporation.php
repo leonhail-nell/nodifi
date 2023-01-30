@@ -9,7 +9,6 @@ use App\Nodifi\Lixi\Enum;
  * @method static self ltd()
  * @method static self NL()
  * @method static self ptyLtd()
- *
  * @method static bool isInc(int|string $value = null)
  * @method static bool isLtd(int|string $value = null)
  * @method static bool isNL(int|string $value = null)

@@ -9,6 +9,7 @@ class ProxyHelpersTest extends TestCase
 {
     /**
      * @test
+     *
      * @dataProvider britishAmericanProvider
      */
     public function it_corrects_british_credit_authority_type(string $british, string $american)

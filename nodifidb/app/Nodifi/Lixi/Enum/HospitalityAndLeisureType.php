@@ -14,7 +14,6 @@ use App\Nodifi\Lixi\Enum;
  * @method static self refrigeration()
  * @method static self salon()
  * @method static self spa()
- *
  * @method static bool isAirConditioning(int|string $value = null)
  * @method static bool isCooking(int|string $value = null)
  * @method static bool isGaming(int|string $value = null)

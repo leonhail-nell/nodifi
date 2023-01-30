@@ -8,7 +8,6 @@ use App\Nodifi\Lixi\Enum;
  * @method static self 8HectaresOrLess()
  * @method static self over40Hectares()
  * @method static self over8LessThan40Hectares()
- *
  * @method static bool is8HectaresOrLess(int|string $value = null)
  * @method static bool isOver40Hectares(int|string $value = null)
  * @method static bool isOver8LessThan40Hectares(int|string $value = null)

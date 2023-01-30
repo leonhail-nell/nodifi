@@ -14,7 +14,7 @@ class ConvertFlx1SettingValueToString extends Migration
     public function up()
     {
         Schema::table('flx1_settings', function (Blueprint $table) {
-		    $table->string('value')->change();
+            $table->string('value')->change();
         });
     }
 
@@ -26,7 +26,7 @@ class ConvertFlx1SettingValueToString extends Migration
     public function down()
     {
         Schema::table('flx1_settings', function (Blueprint $table) {
-		    $table->integer('value')->change(); 
+            $table->integer('value')->change();
         });
     }
 }

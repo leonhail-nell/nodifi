@@ -11,7 +11,6 @@ use App\Nodifi\Lixi\Enum;
  * @method static self schematron()
  * @method static self XSD()
  * @method static self XSLT()
- *
  * @method static bool isDTD(int|string $value = null)
  * @method static bool isParser(int|string $value = null)
  * @method static bool isProprietary(int|string $value = null)

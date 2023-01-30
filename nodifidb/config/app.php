@@ -1,5 +1,6 @@
 <?php
 
+use App\Providers\BoxApiServiceProvider;
 use App\Providers\CollectionServiceProvider;
 use App\Providers\GoogleDriveServiceProvider;
 use App\Providers\MoneyProvider;
@@ -218,6 +219,7 @@ return [
         TenantEncryptionProvider::class,
         GoogleDriveServiceProvider::class,
         MoneyProvider::class,
+        BoxApiServiceProvider::class,
 
     ],
 

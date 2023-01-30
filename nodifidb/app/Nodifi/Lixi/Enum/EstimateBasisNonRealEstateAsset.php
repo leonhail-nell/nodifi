@@ -9,7 +9,6 @@ use App\Nodifi\Lixi\Enum;
  * @method static self certifiedValuation()
  * @method static self contractOfSale()
  * @method static self priceGuide()
- *
  * @method static bool isApplicantEstimate(int|string $value = null)
  * @method static bool isCertifiedValuation(int|string $value = null)
  * @method static bool isContractOfSale(int|string $value = null)

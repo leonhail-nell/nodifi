@@ -9,7 +9,6 @@ use Spatie\Enum\Enum;
  * @method static self discharged()
  * @method static self settled()
  * @method static self withdrawn()
- *
  * @method static self isCancelled(int|string $value = null)
  * @method static self isDischarged(int|string $value = null)
  * @method static self isSettled(int|string $value = null)

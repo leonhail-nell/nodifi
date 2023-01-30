@@ -19,7 +19,6 @@ use App\Nodifi\Lixi\Enum;
  * @method static self veteranPension()
  * @method static self widowBPension()
  * @method static self wifePension()
- *
  * @method static bool isAgePension(int|string $value = null)
  * @method static bool isCarerPayment(int|string $value = null)
  * @method static bool isChildExemption(int|string $value = null)

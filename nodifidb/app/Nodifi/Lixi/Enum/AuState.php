@@ -13,7 +13,6 @@ use App\Nodifi\Lixi\Enum;
  * @method static self TAS()
  * @method static self VIC()
  * @method static self WA()
- *
  * @method static bool isACT(int|string $value = null)
  * @method static bool isNSW(int|string $value = null)
  * @method static bool isNT(int|string $value = null)

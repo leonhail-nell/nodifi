@@ -25,6 +25,7 @@ class LenderFlowServiceTest extends TenantedTestCase
 {
     /**
      * @test
+     *
      * @dataProvider lenderFlowProvider
      */
     public function it_resolves_the_application_lender_flow_when_credentials_exist(

@@ -10,7 +10,6 @@ use App\Nodifi\Lixi\Enum;
  * @method static self ownRightOnly()
  * @method static self partnership()
  * @method static self trustAssetsOnly()
- *
  * @method static bool isAssetHeldInOwnRightAndOnBehalfOfTrust(int|string $value = null)
  * @method static bool isLimitedToParticularPropertyOrAsset(int|string $value = null)
  * @method static bool isOwnRightOnly(int|string $value = null)

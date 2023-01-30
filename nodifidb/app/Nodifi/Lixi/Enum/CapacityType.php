@@ -11,7 +11,6 @@ use App\Nodifi\Lixi\Enum;
  * @method static self guarantor()
  * @method static self system()
  * @method static self trustee()
- *
  * @method static bool isBanker(int|string $value = null)
  * @method static bool isBorrower(int|string $value = null)
  * @method static bool isDirector(int|string $value = null)

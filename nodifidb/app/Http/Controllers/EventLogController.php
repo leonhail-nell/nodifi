@@ -26,7 +26,6 @@ class EventLogController extends Controller
         $this->eventName = $eventName;
 
         switch ($eventName) {
-
             case Group::EVENTS['created']:
             case Group::EVENTS['updated']:
             case Group::EVENTS['deleted']:
@@ -124,7 +123,6 @@ class EventLogController extends Controller
             $eventLogs->group()->associate($group);
         } else {
             if (! empty($application)) {
-
                 //applications always have a group, add it to the log.
                 $group = $application->group()->first();
                 $eventLogs->group()->associate($group);

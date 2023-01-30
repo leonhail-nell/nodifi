@@ -14,6 +14,7 @@ class ApiErrorTest extends TestCase
 
     /**
      * @test
+     *
      * @group SimpleKyc-Unit
      */
     public function it_can_parse_a_simple_client_error()
@@ -28,6 +29,7 @@ class ApiErrorTest extends TestCase
 
     /**
      * @test
+     *
      * @group SimpleKyc-Unit
      */
     public function it_can_parse_a_simple_client_error_with_an_error_stack()
@@ -42,6 +44,7 @@ class ApiErrorTest extends TestCase
 
     /**
      * @test
+     *
      * @group SimpleKyc-Unit
      */
     public function it_can_parse_a_detailed_client_error()
@@ -59,7 +62,9 @@ class ApiErrorTest extends TestCase
 
     /**
      * @test
+     *
      * @group SimpleKyc-Unit
+     *
      * @dataProvider errorCodeProvider
      */
     public function it_can_resolve_an_error_from_a_client_exception(string $code)
@@ -73,7 +78,9 @@ class ApiErrorTest extends TestCase
 
     /**
      * @test
+     *
      * @group SimpleKyc-Unit
+     *
      * @dataProvider errorCodeProvider
      */
     public function it_returns_the_known_error_messages(string $code)
@@ -86,7 +93,9 @@ class ApiErrorTest extends TestCase
 
     /**
      * @test
+     *
      * @group SimpleKyc-Unit
+     *
      * @dataProvider authorisationErrorProvider
      */
     public function it_handles_authorisation_errors(string $fixture)
@@ -99,6 +108,7 @@ class ApiErrorTest extends TestCase
 
     /**
      * @test
+     *
      * @group SimpleKyc-Unit
      */
     public function it_accounts_for_unhandled_error_codes()
@@ -112,6 +122,7 @@ class ApiErrorTest extends TestCase
 
     /**
      * @test
+     *
      * @group SimpleKyc-Unit
      */
     public function it_accounts_for_unhandled_error_codes_with_no_details()
@@ -125,6 +136,7 @@ class ApiErrorTest extends TestCase
 
     /**
      * @test
+     *
      * @group SimpleKyc-Unit
      */
     public function it_handles_exception_codes()
@@ -142,6 +154,7 @@ class ApiErrorTest extends TestCase
 
     /**
      * @test
+     *
      * @group SimpleKyc-Unit
      */
     public function it_handles_converting_error_identifiers()
@@ -153,6 +166,7 @@ class ApiErrorTest extends TestCase
 
     /**
      * @test
+     *
      * @group SimpleKyc-Unit
      */
     public function it_handles_not_found_errors()
@@ -164,6 +178,7 @@ class ApiErrorTest extends TestCase
 
     /**
      * @test
+     *
      * @group SimpleKyc-Unit
      */
     public function it_handles_server_errors()
@@ -178,6 +193,7 @@ class ApiErrorTest extends TestCase
 
     /**
      * @test
+     *
      * @group SimpleKyc-Unit
      */
     public function it_handles_detailed_server_errors()
@@ -192,6 +208,7 @@ class ApiErrorTest extends TestCase
 
     /**
      * @test
+     *
      * @group SimpleKyc-Unit
      */
     public function it_handles_errors_with_no_info()

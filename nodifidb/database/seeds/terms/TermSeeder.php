@@ -73,10 +73,10 @@ class TermSeeder extends Seeder
     {
         foreach ($termGroupData as $group) {
             TermGroup::updateOrCreate([
-            'slug' => $group['slug'],
-            'source' => 'seed',
-            'description' => $group['description'],
-        ]);
+                'slug' => $group['slug'],
+                'source' => 'seed',
+                'description' => $group['description'],
+            ]);
         }
     }
 
@@ -94,7 +94,7 @@ class TermSeeder extends Seeder
      */
     protected function parseContentFilesToArrays($termData = [])
     {
-        $path = CommonHelpers::buildFilePath(SELF::DATA_PATH);
+        $path = CommonHelpers::buildFilePath(self::DATA_PATH);
         $folderPath = base_path().DIRECTORY_SEPARATOR.$path; // absolute path is important so we can run this from processes initated from the browser
         $result = [];
 
@@ -103,6 +103,7 @@ class TermSeeder extends Seeder
             // check if file exits
             if (! file_exists($filePath)) {
                 Log::debug('TermSeeder: '.$filePath.' does not exist. Skipping');
+
                 continue;
             }
 

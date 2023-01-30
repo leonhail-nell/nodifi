@@ -7,6 +7,7 @@ use Illuminate\Support\Facades\Schema;
 class AddSubmissionFlowStatusesTable extends Migration
 {
     private $prefix = 'flx1_';
+
     /**
      * Run the migrations.
      *
@@ -26,6 +27,5 @@ class AddSubmissionFlowStatusesTable extends Migration
      */
     public function down()
     {
-
     }
 }

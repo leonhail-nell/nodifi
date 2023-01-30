@@ -13,6 +13,7 @@ class LivingExpenseTest extends MappingTest
 {
     /**
      * @test
+     *
      * @dataProvider livingExpenseProvider
      */
     public function it_calculates_monthly_expense(
@@ -37,6 +38,7 @@ class LivingExpenseTest extends MappingTest
 
     /**
      * @test
+     *
      * @dataProvider myCrmLivingExpenseProvider
      */
     public function it_correctly_maps_mycrm_lixi_living_expenses(string $description)

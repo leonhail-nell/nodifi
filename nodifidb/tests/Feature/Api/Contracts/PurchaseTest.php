@@ -47,6 +47,7 @@ class PurchaseTest extends TenantedTestCase
 
     /**
      * @test
+     *
      * @dataProvider purchaseKnownDataProvider
      */
     public function it_sets_valid_purchase_known_enum_values(?string $purchaseKnown)
@@ -66,6 +67,7 @@ class PurchaseTest extends TenantedTestCase
 
     /**
      * @test
+     *
      * @dataProvider conditionDataProvider
      */
     public function it_sets_valid_condition_enum_values(?string $condition)
@@ -85,6 +87,7 @@ class PurchaseTest extends TenantedTestCase
 
     /**
      * @test
+     *
      * @dataProvider registrationStateDataProvider
      */
     public function it_sets_valid_registration_state_enum_values(?string $registrationState)

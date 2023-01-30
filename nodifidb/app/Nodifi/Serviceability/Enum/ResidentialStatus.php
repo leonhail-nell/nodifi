@@ -12,7 +12,6 @@ use Spatie\Enum\Enum;
  * @method static self ownOutright()
  * @method static self renterAgent()
  * @method static self renterPrivate()
- *
  * @method static bool isBoarder(int|string $value = null)
  * @method static bool isEmployerProvided(int|string $value = null)
  * @method static bool isLivingWithParents(int|string $value = null)

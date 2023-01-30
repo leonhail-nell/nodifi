@@ -21,5 +21,4 @@ class CreateLendersTable extends Migration
             $table->timestamps();
         });
     }
-
 }

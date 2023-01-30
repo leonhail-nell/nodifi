@@ -91,6 +91,7 @@ class OccupancyResourceTest extends TenantedTestCase
 
     /**
      * @test
+     *
      * @dataProvider residentialSituationDataProvider
      */
     public function it_will_check_the_valid_residential_situation_enum_values(?string $residentialSituation, int $status)
@@ -118,6 +119,7 @@ class OccupancyResourceTest extends TenantedTestCase
 
     /**
      * @test
+     *
      * @dataProvider residentialCategoryDataProvider
      */
     public function it_will_check_the_valid_residential_category_enum_values(?string $residentialCategory, int $status)
@@ -145,6 +147,7 @@ class OccupancyResourceTest extends TenantedTestCase
 
     /**
      * @test
+     *
      * @dataProvider occupancySituationDataProvider
      */
     public function it_will_check_the_valid_occupancy_situation_enum_values(?string $occupancySituation, int $status)

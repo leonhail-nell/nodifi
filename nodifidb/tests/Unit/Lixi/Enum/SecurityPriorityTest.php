@@ -9,6 +9,7 @@ class SecurityPriorityTest extends TestCase
 {
     /**
      * @test
+     *
      * @dataProvider securityPriorityProvider
      */
     public function it_identifies_a_mortgate(SecurityPriority $priority, bool $isMortgage)

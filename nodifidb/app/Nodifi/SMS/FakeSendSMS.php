@@ -42,7 +42,7 @@ class FakeSendSMS
 
         PHPUnit::assertTrue(
             $this->sent($sendable)->isNotEmpty(),
-             'The expected SMS was not sent'
+            'The expected SMS was not sent'
         );
     }
 

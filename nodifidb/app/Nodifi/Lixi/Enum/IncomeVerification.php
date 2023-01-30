@@ -7,7 +7,6 @@ use App\Nodifi\Lixi\Enum;
 /**
  * @method static self fullyVerified()
  * @method static self selfCertified()
- *
  * @method static bool isFullyVerified(int|string $value = null)
  * @method static bool isSelfCertified(int|string $value = null)
  */

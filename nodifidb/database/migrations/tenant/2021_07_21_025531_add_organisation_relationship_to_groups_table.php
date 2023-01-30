@@ -14,7 +14,6 @@ class AddOrganisationRelationshipToGroupsTable extends Migration
     public function up()
     {
         Schema::table('groups', function (Blueprint $table) {
-
             $table->integer('organisation_id')->after('slug')->nullable();
 
             $table->foreign('organisation_id')->references('id')->on('organisations')->onDelete('cascade');
@@ -29,7 +28,6 @@ class AddOrganisationRelationshipToGroupsTable extends Migration
     public function down()
     {
         Schema::table('groups', function (Blueprint $table) {
-
             $table->dropForeign(['organisation_id']);
 
             $table->dropColumn(['organisation_id']);

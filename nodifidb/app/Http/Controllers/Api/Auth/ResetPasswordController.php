@@ -88,24 +88,23 @@ class ResetPasswordController extends Controller
     public function getPasswordResponse($response)
     {
         switch ($response) {
-
             case Password::PASSWORD_RESET:
                 $jsonData = ['status' => 'success', 'message' => 'Password reset successfully.'];
                 $code = 200;
-            break;
+                break;
 
             case Password::INVALID_USER:
                 $jsonData = ['status' => 'error', 'message' => 'Password NOT reset successfully. User does not exist in the platform.'];
                 $code = 400;
-            break;
+                break;
 
             case Password::INVALID_TOKEN:
                 $jsonData = ['status' => 'error', 'message' => 'Password NOT reset successfully. Invalid Token.'];
                 $code = 400;
-            break;
+                break;
 
             default:
-            break;
+                break;
         }
 
         return [$jsonData, $code];

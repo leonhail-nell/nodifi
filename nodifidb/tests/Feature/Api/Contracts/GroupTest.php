@@ -33,6 +33,7 @@ class GroupTest extends TenantedTestCase
 
     /**
      * @test
+     *
      * @dataProvider groupTypeProvider
      */
     public function it_sets_valid_group_type_enum_values(?string $groupType)

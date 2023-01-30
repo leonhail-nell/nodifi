@@ -24,7 +24,6 @@ class BoxHelpers
         $responseArr = json_decode($response);
 
         if ($responseArr->type == 'error' && $responseArr->code == 'item_name_in_use') {
-
             // * get the folder Id
 
             $folderId = $responseArr->context_info->conflicts[0]->id;

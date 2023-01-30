@@ -25,6 +25,7 @@ class OtherIncomeParserTest extends TestCase
 
     /**
      * @test
+     *
      * @dataProvider consumerSecuredLenderProvider
      */
     public function it_creates_lenders_from_the_consumer_other_income_sheet(

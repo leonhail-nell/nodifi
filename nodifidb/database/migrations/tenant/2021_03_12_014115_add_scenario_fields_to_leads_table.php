@@ -31,7 +31,7 @@ class AddScenarioFieldsToLeadsTable extends Migration
     public function down()
     {
         Schema::table('leads', function (Blueprint $table) {
-            $table->dropColumn(['business_1_abn_number','business_1_gst_registered','name','description','strengths','concerns']);
+            $table->dropColumn(['business_1_abn_number', 'business_1_gst_registered', 'name', 'description', 'strengths', 'concerns']);
         });
     }
 }

@@ -15,6 +15,7 @@ class SimpleKycClientTest extends SimpleKycTest
 {
     /**
      * @test
+     *
      * @group SimpleKyc-Integration
      */
     public function it_handles_an_invalid_bearer_token()
@@ -39,6 +40,7 @@ class SimpleKycClientTest extends SimpleKycTest
 
     /**
      * @test
+     *
      * @group SimpleKyc-Integration
      */
     public function it_accounts_for_expiring_bearer_token()

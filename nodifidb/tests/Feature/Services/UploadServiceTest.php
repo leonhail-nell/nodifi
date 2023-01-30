@@ -127,6 +127,7 @@ class UploadServiceTest extends TenantedTestCase
 
     /**
      * @test
+     *
      * @dataProvider validFileCustomMimeTypeDataProvider
      */
     public function should_allow_valid_mimetype_when_running_upload_service(Closure $createFile)
@@ -151,6 +152,7 @@ class UploadServiceTest extends TenantedTestCase
 
     /**
      * @test
+     *
      * @dataProvider invalidFileCustomMimeTypeDataProvider
      */
     public function should_not_allow_invalid_mimetype_when_running_upload_service(Closure $createFile)

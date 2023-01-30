@@ -90,9 +90,9 @@ $factory->state(Person::class, 'consumer-individual', fn () => [
 ]);
 
 $factory->state(Person::class, 'primary-person', fn () => [
-        'kind_id' => PersonEnum::individual()->value,
-        'first_name' => 'Jane',
-        'last_name' => 'Smith',
+    'kind_id' => PersonEnum::individual()->value,
+    'first_name' => 'Jane',
+    'last_name' => 'Smith',
 ]);
 
 $factory->state(Person::class, 'secondary-person', fn () => [

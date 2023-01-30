@@ -960,8 +960,8 @@ $factory
 
         /** @var \App\Models\Application\Person $person */
         $person = $application->people()->save(
-                FactoryHelpers::factory('people')->state('primary-person')->make()
-            );
+            FactoryHelpers::factory('people')->state('primary-person')->make()
+        );
 
         $part = $application->parts()->save(
             FactoryHelpers::factory('parts')->state('individual-priority-1')->make()

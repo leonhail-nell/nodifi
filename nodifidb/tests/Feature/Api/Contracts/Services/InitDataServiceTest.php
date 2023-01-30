@@ -60,8 +60,8 @@ class InitDataServiceTest extends TenantedTestCase
                  $step->save();
              });
         $flow->update([
-             'config' => Flow::configuration($flow->id),
-         ]);
+            'config' => Flow::configuration($flow->id),
+        ]);
 
         return $flow;
     }

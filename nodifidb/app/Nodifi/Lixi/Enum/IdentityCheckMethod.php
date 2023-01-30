@@ -7,7 +7,6 @@ use App\Nodifi\Lixi\Enum;
 /**
  * @method static self inPerson()
  * @method static self videoConference()
- *
  * @method static bool isInPerson(int|string $value = null)
  * @method static bool isVideoConference(int|string $value = null)
  */

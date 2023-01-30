@@ -7,7 +7,6 @@ use App\Nodifi\Lixi\Enum;
 /**
  * @method static self aboveGround()
  * @method static self inground()
- *
  * @method static bool isAboveGround(int|string $value = null)
  * @method static bool isInground(int|string $value = null)
  */

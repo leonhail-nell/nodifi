@@ -8,7 +8,6 @@ use App\Nodifi\Lixi\Enum;
  * @method static self commonwealthSeniorsHealthCard()
  * @method static self healthCareCard()
  * @method static self pensionerConcessionCard()
- *
  * @method static bool isCommonwealthSeniorsHealthCard(int|string $value = null)
  * @method static bool isHealthCareCard(int|string $value = null)
  * @method static bool isPensionerConcessionCard(int|string $value = null)

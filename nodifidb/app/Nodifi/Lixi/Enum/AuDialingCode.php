@@ -15,7 +15,6 @@ use App\Nodifi\Lixi\Enum;
  * @method static self 1300()
  * @method static self 180()
  * @method static self 1800()
- *
  * @method static bool is02(int|string $value = null)
  * @method static bool is03(int|string $value = null)
  * @method static bool is04(int|string $value = null)

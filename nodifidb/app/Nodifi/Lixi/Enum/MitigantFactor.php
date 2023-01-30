@@ -14,7 +14,6 @@ use App\Nodifi\Lixi\Enum;
  * @method static self savingsOrSuperannuation()
  * @method static self securingAdditionalIncome()
  * @method static self usingSavings()
- *
  * @method static bool isApplicationReflectsChanges(int|string $value = null)
  * @method static bool isCoApplicantsIncome(int|string $value = null)
  * @method static bool isDownsizeOfPrincipalResidence(int|string $value = null)

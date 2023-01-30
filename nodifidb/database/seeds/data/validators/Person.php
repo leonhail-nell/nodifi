@@ -391,7 +391,7 @@ return [
         'data' => ['kinds' => [
             'required' => ['4-2'],
             'optional' => [],
-            ],
+        ],
         ],
     ],
     [
@@ -405,7 +405,7 @@ return [
         'data' => ['kinds' => [
             'required' => ['4-2'],
             'optional' => [],
-            ],
+        ],
         ],
     ],
     [
@@ -419,7 +419,7 @@ return [
         'data' => ['kinds' => [
             'required' => ['4-2'],
             'optional' => [],
-            ],
+        ],
         ],
     ],
     [
@@ -433,7 +433,7 @@ return [
         'data' => ['kinds' => [
             'required' => ['4-2'],
             'optional' => [],
-            ],
+        ],
         ],
     ],
     [
@@ -447,7 +447,7 @@ return [
         'data' => ['kinds' => [
             'required' => ['4-2'],
             'optional' => [],
-            ],
+        ],
         ],
     ],
     [
@@ -461,7 +461,7 @@ return [
         'data' => ['kinds' => [
             'required' => ['4-2'],
             'optional' => [],
-            ],
+        ],
         ],
     ],
     [
@@ -475,7 +475,7 @@ return [
         'data' => ['kinds' => [
             'required' => ['4-2'],
             'optional' => [],
-            ],
+        ],
         ],
     ],
     [
@@ -489,7 +489,7 @@ return [
         'data' => ['kinds' => [
             'required' => ['4-2'],
             'optional' => [],
-            ],
+        ],
         ],
     ],
     [
@@ -503,7 +503,7 @@ return [
         'data' => ['kinds' => [
             'required' => ['4-2'],
             'optional' => [],
-            ],
+        ],
         ],
     ],
     [
@@ -517,7 +517,7 @@ return [
         'data' => ['kinds' => [
             'required' => ['4-2'],
             'optional' => [],
-            ],
+        ],
         ],
     ],
     [
@@ -1536,7 +1536,7 @@ return [
         'data' => ['kinds' => [
             'required' => [],
             'optional' => ['4-2'],
-            ],
+        ],
         ],
     ],
     [
@@ -1550,7 +1550,7 @@ return [
         'data' => ['kinds' => [
             'required' => [],
             'optional' => ['4-2'],
-            ],
+        ],
         ],
     ],
     [

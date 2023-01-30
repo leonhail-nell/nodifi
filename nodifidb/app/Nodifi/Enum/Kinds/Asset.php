@@ -52,7 +52,6 @@ namespace App\Nodifi\Enum\Kinds;
  * @method static self motorHome()
  * @method static self lightTrailer()
  * @method static self horseFloat()
- *
  * @method static self isAsset(int|string $value = null)
  * @method static self isCashInBank(int|string $value = null)
  * @method static self isBusinessAccount(int|string $value = null)

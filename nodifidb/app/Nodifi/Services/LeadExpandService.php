@@ -102,7 +102,7 @@ class LeadExpandService extends Service
     /**
      * Expands the lead to a corresponding full app type.
      *
-     * @param int $lead_id
+     * @param  int  $lead_id
      * @return void
      */
     public function expandTo($lead)
@@ -175,19 +175,18 @@ class LeadExpandService extends Service
             ]);
 
             switch ($appType) {
-
                 case 'CommercialCompany':
                     TemplateHelpers::relateParts($application, $lead->person_1_part, $business, $person);
-                break;
+                    break;
                 case 'CommercialPartnership':
                     TemplateHelpers::relateParts($application, self::PARTNER_PARTS_RESOURCE_KIND, $business, $person);
-                break;
+                    break;
                 case 'CommercialTrustIndividualTrustee':
                     TemplateHelpers::relateParts($application, self::TRUSTEE_PARTS_RESOURCE_KIND, $business, $person);
-                break;
+                    break;
                 case 'CommercialTrustCompanyTrustee':
                     TemplateHelpers::relateParts($application, $lead->person_1_part, $businessCompany, $person);
-                break;
+                    break;
             }
         }
 
@@ -234,7 +233,7 @@ class LeadExpandService extends Service
     /**
      * Checks if the required lead fields (based on application type) are met to expand to a full app.
      *
-     * @param string $appType
+     * @param  string  $appType
      * @return void
      */
     private function isLeadFieldsSufficient($appType, $lead)
@@ -283,7 +282,7 @@ class LeadExpandService extends Service
     /**
      * Retrieves the application record through the lead record.
      *
-     * @param Lead $lead
+     * @param  Lead  $lead
      * @return application
      */
     private function getApplicationThroughLead($lead)

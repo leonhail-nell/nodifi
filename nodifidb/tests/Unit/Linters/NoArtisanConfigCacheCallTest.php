@@ -48,6 +48,7 @@ class NoArtisanConfigCacheCallTest extends TestCase
 
     /**
      * @test
+     *
      * @dataProvider artisanCommandsProvider
      */
     public function only_catch_direct_usage_of_artisan_call_config_clear_function(string $command, bool $shouldPrompt)

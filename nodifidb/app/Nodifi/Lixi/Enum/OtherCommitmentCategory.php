@@ -12,7 +12,6 @@ use App\Nodifi\Lixi\Enum\Contracts\ExpenseIdentifier;
  * @method static self childAndSpousalMaintenance()
  * @method static self other()
  * @method static self rent()
- *
  * @method static bool isBoard(int|string $value = null)
  * @method static bool isChildMaintenance(int|string $value = null)
  * @method static bool isChildAndSpousalMaintenance(int|string $value = null)

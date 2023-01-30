@@ -53,10 +53,10 @@ trait CommonHelper
                 $address['Current Occupancy'] = $occupancy;
             } else {
                 $previousAddress[] = [
-                                        'address' => $occupancy->address,
-                                        'date' => $occupancy->start_date->format('Y-m-d'),
-                                        'occupancy' => $occupancy,
-                                    ];
+                    'address' => $occupancy->address,
+                    'date' => $occupancy->start_date->format('Y-m-d'),
+                    'occupancy' => $occupancy,
+                ];
             }
         }
 

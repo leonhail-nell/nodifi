@@ -51,7 +51,6 @@ class ValidationTestController extends Controller
 
     protected function testAssetKind5($app)
     {
-
         // create asset
 
         $resource = new Asset();
@@ -79,7 +78,6 @@ class ValidationTestController extends Controller
 
     protected function testAssetKind14($app)
     {
-
         // create asset
 
         $resource = new Asset();
@@ -108,7 +106,6 @@ class ValidationTestController extends Controller
 
     protected function testBusinessKind51($app)
     {
-
         // create asset
 
         $resource = new Business();
@@ -139,7 +136,6 @@ class ValidationTestController extends Controller
 
     protected function test1($app)
     {
-
         // create asset
 
         $asset = new Asset();

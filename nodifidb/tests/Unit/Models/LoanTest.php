@@ -19,6 +19,7 @@ class LoanTest extends TenantedTestCase
 {
     /**
      * @test
+     *
      * @dataProvider loanTypeProvider
      */
     public function it_identifies_secured_loans(string $loanType)
@@ -114,6 +115,7 @@ class LoanTest extends TenantedTestCase
 
     /**
      * @test
+     *
      * @dataProvider totalAmountFinancedProvider
      */
     public function it_handles_fallback_of_total_amount_financed(?int $actualTotalAmountFinanced, int $expected)

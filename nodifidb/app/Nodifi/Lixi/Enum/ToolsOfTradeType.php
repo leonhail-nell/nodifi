@@ -11,7 +11,6 @@ use App\Nodifi\Lixi\Enum;
  * @method static self surveyingEquipment()
  * @method static self toolsLaserBeam()
  * @method static self toolsGeneral()
- *
  * @method static bool isCamera(int|string $value = null)
  * @method static bool isOther(int|string $value = null)
  * @method static bool isPowerTools(int|string $value = null)

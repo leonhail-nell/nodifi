@@ -88,7 +88,6 @@ use App\Nodifi\Lixi\Enum;
  * @method static self worldMarineAndGeneral()
  * @method static self you.insured()
  * @method static self zurichAustralia()
- *
  * @method static bool isAAMI(int|string $value = null)
  * @method static bool isAIAAustralia(int|string $value = null)
  * @method static bool isAMPLimited(int|string $value = null)

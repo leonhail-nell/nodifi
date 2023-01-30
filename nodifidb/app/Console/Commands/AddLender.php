@@ -75,7 +75,6 @@ class AddLender extends Command
      */
     public function handle()
     {
-
         /*
          *
          * ATTENTION!

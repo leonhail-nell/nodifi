@@ -1464,7 +1464,6 @@ use App\Nodifi\Lixi\Enum;
  * @method static self 999915()
  * @method static self 999917()
  * @method static self 999979()
- *
  * @method static bool is099888(int|string $value = null)
  * @method static bool is099910(int|string $value = null)
  * @method static bool is099920(int|string $value = null)

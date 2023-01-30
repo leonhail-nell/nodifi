@@ -112,6 +112,7 @@ class SelfEmployedTest extends TestCase
 
     /**
      * @test
+     *
      * @dataProvider previousIncomeProvider
      *
      * @param  class-string  $class
@@ -209,7 +210,7 @@ class SelfEmployedTest extends TestCase
                 'end_date' => '2019-06-30',
                 'start_date' => '2018-07-01',
             ],
-            ], $employment->income()->values()->all());
+        ], $employment->income()->values()->all());
     }
 
     /** @test */

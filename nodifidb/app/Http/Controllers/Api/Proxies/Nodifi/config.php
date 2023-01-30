@@ -283,34 +283,34 @@ $glassesGuides = [
 
 $dropdown = [
 
-        'employment_type' => [
-            'Full-Time' => 'Full Time',
-            'Part-Time' => 'Part Time',
-            'Self-Employed - Sole-Trader' => 'Self Employed - Sole Trader',
-            'Self-Employed - Company' => 'Self Employed - Company',
-            'Self-Employed - Other' => 'Self Employed - Company',
-        ],
-        'sale_type' => [
-            'Sale & Buyback' => 'Sale & Buy Back',
-            'Refinance' => 'Refinance',
-            'Private Sale' => 'Private Sale',
-        ],
-        'sub_asset_type' => [
-            'Trailer (Truck)' => 'Trailer (truck)',
-            'Industrial Plant (Lathes etc)' => 'Industrial Plant - Lathes, Presses, etc',
-            'Material Handling (Fork Lifts etc)' => 'Material Handling - Fork Lifts, Scissor Lifts, etc',
-            'Office Equipment (Copiers etc)' => 'Office Equipment - Copiers, Printers, etc',
-            'Other (Not Listed)' => 'Other - Not Listed',
-            'Boat (Moared)' => 'Boat - Moared',
-            'Boat (Trailered)' => 'Boat - Trailered',
-            'Camper Trailer' => 'Camper Trailer',
-            'Motorbike (Road Registered)' => 'Motorbike - Road Registered',
-        ],
-        'residential_status' => [
-            'Living With Parents' => 'Living with Parents',
-            'Mortgage - Owner Occupied' => 'Mortgage',
-            'Renter - Agent' => 'Renter Agent',
-        ],
+    'employment_type' => [
+        'Full-Time' => 'Full Time',
+        'Part-Time' => 'Part Time',
+        'Self-Employed - Sole-Trader' => 'Self Employed - Sole Trader',
+        'Self-Employed - Company' => 'Self Employed - Company',
+        'Self-Employed - Other' => 'Self Employed - Company',
+    ],
+    'sale_type' => [
+        'Sale & Buyback' => 'Sale & Buy Back',
+        'Refinance' => 'Refinance',
+        'Private Sale' => 'Private Sale',
+    ],
+    'sub_asset_type' => [
+        'Trailer (Truck)' => 'Trailer (truck)',
+        'Industrial Plant (Lathes etc)' => 'Industrial Plant - Lathes, Presses, etc',
+        'Material Handling (Fork Lifts etc)' => 'Material Handling - Fork Lifts, Scissor Lifts, etc',
+        'Office Equipment (Copiers etc)' => 'Office Equipment - Copiers, Printers, etc',
+        'Other (Not Listed)' => 'Other - Not Listed',
+        'Boat (Moared)' => 'Boat - Moared',
+        'Boat (Trailered)' => 'Boat - Trailered',
+        'Camper Trailer' => 'Camper Trailer',
+        'Motorbike (Road Registered)' => 'Motorbike - Road Registered',
+    ],
+    'residential_status' => [
+        'Living With Parents' => 'Living with Parents',
+        'Mortgage - Owner Occupied' => 'Mortgage',
+        'Renter - Agent' => 'Renter Agent',
+    ],
 ];
 
 return [

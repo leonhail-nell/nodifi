@@ -146,13 +146,13 @@ class Resources
         // Check if Table Has the field
         if (! in_array($field, self::getTableColumns($name))) {
             Console::alert("Field [$field] not found in table [$table]");
-            die();
+            exit();
         }
 
         return $field;
     }
 
-    public static function getTableColumns(String $name, $blacklist = null)
+    public static function getTableColumns(string $name, $blacklist = null)
     {
         $columns = Schema::getColumnListing(self::getTable($name));
 

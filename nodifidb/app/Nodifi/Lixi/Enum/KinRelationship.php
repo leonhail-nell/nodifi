@@ -12,7 +12,6 @@ use App\Nodifi\Lixi\Enum;
  * @method static self parent()
  * @method static self sibling()
  * @method static self spouse()
- *
  * @method static bool isChild(int|string $value = null)
  * @method static bool isFriend(int|string $value = null)
  * @method static bool isGrandparent(int|string $value = null)

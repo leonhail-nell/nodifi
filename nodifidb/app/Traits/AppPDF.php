@@ -65,19 +65,19 @@ trait AppPDF
                     switch ($key) {
                         case 'income_situation':
                             $val = $income->$key.' Income';
-                        break;
+                            break;
                         case 'sub_kind_name':
                         case 'income_type':
                             $val = Helpers::getKindName('Income', $income->kind->id);
-                        break;
+                            break;
                         case 'employer_address':
                         case 'business_address':
                         case 'rental_property_address':
                             $val = self::getAddress($income->address);
-                        break;
+                            break;
                         case 'income_amount':
                             $val = $income->net_monthly_amount;
-                        break;
+                            break;
                     }
 
                     if ($field['type'] == 'date') {
@@ -266,13 +266,13 @@ trait AppPDF
     {
         switch ($frequency) {
             case 'Weekly': return intval($amount * 52 / 12);
-            break;
+                break;
             case 'Fortnightly': return intval($amount * 26 / 12);
-            break;
+                break;
             case 'Annual': return intval($amount / 12);
-            break;
+                break;
             default: return $amount;
-            break;
+                break;
         }
     }
 
@@ -431,18 +431,18 @@ trait AppPDF
 
                     if ($parentName == $mostParentName) {
                         $childArr[$childName]['Row'] = [
-                                'Id' => $part->child->id,
-                                'Part' => $partKind.' - '.$childName,
-                                'Resource' => $childKind,
-                            ];
+                            'Id' => $part->child->id,
+                            'Part' => $partKind.' - '.$childName,
+                            'Resource' => $childKind,
+                        ];
                         krsort($childArr[$childName]);
                     } else {
                         $childArr[$parentName]['Children'][$partKind.' - '.$childName][] = [
-                                'Row' => [
-                                    'Id' => $part->child->id,
-                                    'Part' => $partKind.' - '.$childName,
-                                    'Resource' => $childKind, ],
-                                ];
+                            'Row' => [
+                                'Id' => $part->child->id,
+                                'Part' => $partKind.' - '.$childName,
+                                'Resource' => $childKind, ],
+                        ];
                     }
                 }
             }
@@ -568,10 +568,10 @@ trait AppPDF
                     switch ($key) {
                         case 'reference_type':
                             $val = Helpers::getKindName('Reference', $reference->kind->id);
-                        break;
+                            break;
                         case 'reference_address':
                             $val = self::getAddress($reference->address);
-                        break;
+                            break;
                     }
 
                     if ($field['type'] == 'date') {
@@ -676,10 +676,10 @@ trait AppPDF
                             $baseClass = class_basename($className);
                             $role_kind = Helpers::getKindName($baseClass, $kind_id);
                             $val = $role_kind;
-                        break;
+                            break;
                         case 'business_address':
                             $val = self::getAddress($role->address);
-                        break;
+                            break;
                     }
 
                     if ($field['type'] == 'date') {

@@ -67,8 +67,7 @@ abstract class ValidationEngine
      * Validates an application in the Nodifi database by running all
      * validation rules for all resources attached to the given application.
      *
-     * @param App\Models\Application\Application $application
-     *
+     * @param  App\Models\Application\Application  $application
      * @return array The validations that were run, and their result.
      */
     public static function validateApplication(Application $application)
@@ -93,10 +92,9 @@ abstract class ValidationEngine
      * validates a single resource for an application. A resource id can be
      * supplied to validate a single record of a resource in an application.
      *
-     * @param App\Models\Application\Application $application
-     * @param string $resource
-     * @param int $resourceId
-     *
+     * @param  App\Models\Application\Application  $application
+     * @param  string  $resource
+     * @param  int  $resourceId
      * @return array The validations that were run, and their result.
      */
     public static function validateResource(Application $application, string $resource, int $resourceId = 0)
@@ -129,6 +127,7 @@ abstract class ValidationEngine
 
             if (! $eloquentClass) {
                 Log::debug('The eloquent class for resource "'.$validationRule->resource.'" does not exist. Skipping this validation rule.');
+
                 continue;
             }
 
@@ -212,7 +211,6 @@ abstract class ValidationEngine
                     return $validator->message();
                 }
             } catch (\Throwable $ex) {
-
                 // If the validator throws an error, it means that something is broken
                 // or out of place. In this case, we fail the validation to raise its
                 // awareness, and provide an error message.

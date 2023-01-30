@@ -174,7 +174,7 @@ class AppCloneServiceTest extends TenantedTestCase
             'with-assisterSubmissions',
             'consumer-individual',
             'with-lenderSubmissions',
-            ])->create();
+        ])->create();
 
         $clonedAppId = $this
             ->postJson(route('run-service', 'clone'), [
@@ -209,7 +209,7 @@ class AppCloneServiceTest extends TenantedTestCase
             'with-assisterSubmissions',
             'consumer-individual',
             'with-lenderSubmissions',
-            ])->create();
+        ])->create();
 
         $clonedAppId = $this
             ->postJson(route('run-service', 'clone'), [
@@ -241,7 +241,7 @@ class AppCloneServiceTest extends TenantedTestCase
             'grouped',
             'owned',
             'consumer-individual',
-            ])->create();
+        ])->create();
 
         $clonedAppId = $this
             ->postJson(route('run-service', 'clone'), [

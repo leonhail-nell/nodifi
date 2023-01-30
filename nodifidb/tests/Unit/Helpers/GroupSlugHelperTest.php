@@ -290,7 +290,7 @@ class GroupSlugHelperTest extends TenantedTestCase
 
         (new EmailController($data))->sendMail();
 
-        Mail::assertSent(SendMail::class, function (SendMail $mail) use ($theme) {
+        Mail::assertSent(SendMail::class, function (SendMail $mail) {
             $mail->build();
 
             $this->assertSame($this->mailConfig, $mail->emailConfig);

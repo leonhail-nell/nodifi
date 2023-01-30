@@ -52,6 +52,7 @@ final class IntroducerOneTest extends BaseTest
      * This exists only to be able to run create tests for this actor exclusively.
      *
      * @test
+     *
      * @dataProvider userProvider
      */
     public function it_can_initiate_an_application_flow_for_a_single_applicant_consumer_asset(string $username, int $owningGroup, bool $validGroupOwner)

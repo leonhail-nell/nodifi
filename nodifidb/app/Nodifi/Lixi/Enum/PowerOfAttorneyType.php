@@ -9,7 +9,6 @@ use App\Nodifi\Lixi\Enum;
  * @method static self enduring()
  * @method static self general()
  * @method static self other()
- *
  * @method static bool isCompany(int|string $value = null)
  * @method static bool isEnduring(int|string $value = null)
  * @method static bool isGeneral(int|string $value = null)

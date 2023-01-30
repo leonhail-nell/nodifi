@@ -16,7 +16,6 @@ use Spatie\Enum\Enum;
  * @method static self tas()
  * @method static self vic()
  * @method static self wa()
- *
  * @method static bool isAct(int|string $value = null)
  * @method static bool isNsw(int|string $value = null)
  * @method static bool isNt(int|string $value = null)

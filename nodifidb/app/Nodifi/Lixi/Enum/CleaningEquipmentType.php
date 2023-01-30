@@ -10,7 +10,6 @@ use App\Nodifi\Lixi\Enum;
  * @method static self vacuumEquipment()
  * @method static self washersAndDryers()
  * @method static self wasteBins()
- *
  * @method static bool isDryCleaning(int|string $value = null)
  * @method static bool isOther(int|string $value = null)
  * @method static bool isVacuumEquipment(int|string $value = null)

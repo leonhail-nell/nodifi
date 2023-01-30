@@ -9,7 +9,6 @@ use App\Nodifi\Lixi\Enum;
  * @method static self male()
  * @method static self nonbinary()
  * @method static self undisclosed()
- *
  * @method static bool isFemale(int|string $value = null)
  * @method static bool isMale(int|string $value = null)
  * @method static bool isNonbinary(int|string $value = null)

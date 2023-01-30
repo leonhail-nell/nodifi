@@ -26,7 +26,9 @@ class GetApplicationTest extends TestCase
      * We run through a sample set of `getApplication` responses to ensure they all map to DTOs correctly.
      *
      * @test
+     *
      * @group SimpleKyc-Unit
+     *
      * @dataProvider getApplicationResponseProvider
      */
     public function it_transforms_a_get_application_response(string $id, string $fixture)

@@ -56,7 +56,7 @@ class BoxStandardUser
     /**
      * Overrides configuration settings.
      *
-     * @param array $config
+     * @param  array  $config
      */
     protected function configure(array $config = [])
     {

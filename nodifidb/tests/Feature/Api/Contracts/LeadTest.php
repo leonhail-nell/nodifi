@@ -34,6 +34,7 @@ class LeadTest extends TenantedTestCase
 
     /**
      * @test
+     *
      * @dataProvider applicationTypeDataProvider
      */
     public function it_sets_valid_application_type_enum_values(?string $applicationType)
@@ -53,6 +54,7 @@ class LeadTest extends TenantedTestCase
 
     /**
      * @test
+     *
      * @dataProvider loanTypeDataProvider
      */
     public function it_sets_valid_loan_type_enum_values_for_leads(?string $loanType)
@@ -72,6 +74,7 @@ class LeadTest extends TenantedTestCase
 
     /**
      * @test
+     *
      * @dataProvider formDataProvider
      */
     public function it_sets_valid_form_enum_values(?string $form)
@@ -91,6 +94,7 @@ class LeadTest extends TenantedTestCase
 
     /**
      * @test
+     *
      * @dataProvider booleanProvider
      */
     public function it_sets_valid_for_business_1_gst_registered_enum_values(?string $boolean)

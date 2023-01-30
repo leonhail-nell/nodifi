@@ -23,6 +23,7 @@ class CreateApplicationTest extends TestCase
 
     /**
      * @test
+     *
      * @group SimpleKyc-Unit
      */
     public function it_transforms_create_application_responses()

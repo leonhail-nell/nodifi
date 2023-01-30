@@ -11,7 +11,6 @@ namespace App\Nodifi\Enum\Values;
  * @method static self purchase()
  * @method static self topup()
  * @method static self variation()
- *
  * @method static bool isDealer(int|string $value = null)
  * @method static bool isPrivateSale(int|string $value = null)
  * @method static bool isRefinance(int|string $value = null)

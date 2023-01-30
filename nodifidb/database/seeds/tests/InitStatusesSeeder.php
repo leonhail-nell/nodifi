@@ -82,7 +82,6 @@ class InitStatusesSeeder extends Seeder
 
     private function createFamRecords($app)
     {
-
         // * loan
         $app->loan()->create([
             'finance_for_business_purposes' => 'No',

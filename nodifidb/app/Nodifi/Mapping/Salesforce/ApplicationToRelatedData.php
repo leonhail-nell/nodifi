@@ -67,20 +67,20 @@ class ApplicationToRelatedData extends ApplicationData
                     break;
 
                 case 'foLinkList':
-                        $listData = $lists->getList($foLinks);
+                    $listData = $lists->getList($foLinks);
 
-                        if (! empty($listData)) {
-                            array_push($finalJSONList, ["$className" => $listData]);
-                        }
+                    if (! empty($listData)) {
+                        array_push($finalJSONList, ["$className" => $listData]);
+                    }
                     break;
 
                 case 'opportunityList':
-                        $assets = ($foLinks['assets']) ?? null;
-                        $listData = $lists->getList($assets);
+                    $assets = ($foLinks['assets']) ?? null;
+                    $listData = $lists->getList($assets);
 
-                        if (! empty($listData)) {
-                            array_push($finalJSONList, $listData);
-                        }
+                    if (! empty($listData)) {
+                        array_push($finalJSONList, $listData);
+                    }
                     break;
 
                 case 'expenseList':

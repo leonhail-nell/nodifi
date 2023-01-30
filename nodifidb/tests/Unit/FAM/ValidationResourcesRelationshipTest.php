@@ -18,6 +18,7 @@ class ValidationResourcesRelationshipTest extends TenantedTestCase
 
     /**
      * @test
+     *
      * @dataProvider validatableFamResourceProvider
      */
     public function it_validates_resource_relationships(string $resource)

@@ -21,7 +21,6 @@ use App\Nodifi\Lixi\Enum;
  * @method static self stratumTitle()
  * @method static self surveyStrataTitle()
  * @method static self unitTitle()
- *
  * @method static bool isCommunityTitle(int|string $value = null)
  * @method static bool isCompanyTitle(int|string $value = null)
  * @method static bool isCrownLand(int|string $value = null)

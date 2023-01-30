@@ -8,7 +8,6 @@ use App\Nodifi\Lixi\Enum;
  * @method static self countryOfTaxAssociationDoesNotIssueATIN()
  * @method static self countryOfTaxAssociationDoesNotRequireTINToBeDisclosed()
  * @method static self entityIsOtherwiseUnableToObtainATINOrEquivalentNumber()
- *
  * @method static bool isCountryOfTaxAssociationDoesNotIssueATIN(int|string $value = null)
  * @method static bool isCountryOfTaxAssociationDoesNotRequireTINToBeDisclosed(int|string $value = null)
  * @method static bool isEntityIsOtherwiseUnableToObtainATINOrEquivalentNumber(int|string $value = null)

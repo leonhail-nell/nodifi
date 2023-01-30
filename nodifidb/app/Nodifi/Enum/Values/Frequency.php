@@ -13,7 +13,6 @@ use App\Nodifi\Contracts\MonthlyFrequency;
  * @method static self quarterly()
  * @method static self halfYearly()
  * @method static self annual()
- *
  * @method static bool isDaily(int|string $value = null)
  * @method static bool isWeekly(int|string $value = null)
  * @method static bool isFortnightly(int|string $value = null)

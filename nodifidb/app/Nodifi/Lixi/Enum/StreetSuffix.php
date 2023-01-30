@@ -24,7 +24,6 @@ use App\Nodifi\Lixi\Enum;
  * @method static self southWest()
  * @method static self upper()
  * @method static self west()
- *
  * @method static bool isCentral(int|string $value = null)
  * @method static bool isDeviation(int|string $value = null)
  * @method static bool isEast(int|string $value = null)

@@ -35,7 +35,6 @@ class MappingsTableSeeder extends Seeder
 
     private function data()
     {
-
         // Prefix the Mappings with the id of the Software the belong to
 
         return [

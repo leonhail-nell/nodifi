@@ -11,6 +11,7 @@ class LenderIdentifierTest extends TestCase
 {
     /**
      * @test
+     *
      * @dataProvider lenderIdentifierProvider
      */
     public function it_identifies_lenders(string $name, string $logo, ?int $hemsLender)

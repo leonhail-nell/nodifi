@@ -32,6 +32,7 @@ class LixiPackageTest extends TestCase
 
     /**
      * @test
+     *
      * @dataProvider lixiPackageProvider
      */
     public function it_can_load_a_lixi_package_into_data_transfer_objects(string $package)

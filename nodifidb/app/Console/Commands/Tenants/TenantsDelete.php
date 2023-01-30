@@ -48,7 +48,7 @@ class TenantsDelete extends Command
             $tenant = \Tenancy::find($tenantOpt);
         } catch (\Exception $e) {
             Console::alert('Error: '.$e->getMessage());
-            die();
+            exit();
         }
 
         if ($forceOpt) {
@@ -79,7 +79,6 @@ class TenantsDelete extends Command
 
     private function dropDatabase($db)
     {
-
         // Fetch the defined database name
 
         $db_type = \Config::get('database.default');
@@ -92,7 +91,6 @@ class TenantsDelete extends Command
         $password = $connection['password'];
 
         try {
-
             // Create connection
 
             $conn = new \mysqli($host, $username, $password);
@@ -101,7 +99,7 @@ class TenantsDelete extends Command
 
             if ($conn->connect_error) {
                 Console::alert('Database connection failed: '.$conn->connect_error);
-                die();
+                exit();
             }
 
             // Drop database

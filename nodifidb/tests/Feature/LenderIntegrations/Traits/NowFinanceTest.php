@@ -14,6 +14,7 @@ class NowFinanceTest extends TenantedTestCase
 
     /**
      * @test
+     *
      * @dataProvider monthlyFrequencyValueProvider
      */
     public function it_can_get_income_per_tax_correctly(string $frequency, float $netMonthlyIncome, float $expected)

@@ -68,10 +68,10 @@ class BidPDFHelpers
                     'Secondary' => [],
                     'Previous' => [],
                 ];
-            break;
+                break;
 
             default:
-            break;
+                break;
         }
 
         return $array;

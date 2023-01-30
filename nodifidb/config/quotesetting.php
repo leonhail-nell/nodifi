@@ -11,7 +11,7 @@ return [
     */
 
     'templates' => [
-            [
+        [
             'template_id' => 'consumer_owner',
             'permissions' => [
                 'can_select_app_consumer_asset',

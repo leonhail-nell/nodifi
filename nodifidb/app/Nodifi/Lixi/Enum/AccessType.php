@@ -8,7 +8,6 @@ use Spatie\Enum\Enum;
  * @method static self fullAccess()
  * @method static self informationOnlyAccess()
  * @method static self noAccess()
- *
  * @method static bool isFullAccess(int|string $value = null)
  * @method static bool isInformationOnlyAccess(int|string $value = null)
  * @method static bool isNoAccess(int|string $value = null)

@@ -7,6 +7,7 @@ use Illuminate\Support\Facades\Schema;
 class CreateFlexTagsTable extends Migration
 {
     private $prefix = 'flx1_';
+
     /**
      * Run the migrations.
      *
@@ -36,7 +37,7 @@ class CreateFlexTagsTable extends Migration
      */
     public function down()
     {
-        Schema::table("{$this->prefix}flow_{$this->prefix}tag", function(Blueprint $table) {
+        Schema::table("{$this->prefix}flow_{$this->prefix}tag", function (Blueprint $table) {
             $table->dropColumn(['flow_id', 'tag_id']);
         });
 

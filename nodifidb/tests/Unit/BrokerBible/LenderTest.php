@@ -21,6 +21,7 @@ class LenderTest extends TestCase
 
     /**
      * @test
+     *
      * @dataProvider loanCategoryProvider
      */
     public function it_identifies_lender_category(string $category, string $assertion)

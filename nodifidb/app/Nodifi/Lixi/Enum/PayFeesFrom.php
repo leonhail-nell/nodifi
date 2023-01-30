@@ -15,7 +15,6 @@ use App\Nodifi\Lixi\Enum;
  * @method static self directDeposit()
  * @method static self fromSettlementProceeds()
  * @method static self includedInLoanAmount()
- *
  * @method static bool isAccount(int|string $value = null)
  * @method static bool isAddToLoanAmount(int|string $value = null)
  * @method static bool isCash(int|string $value = null)

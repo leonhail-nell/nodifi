@@ -23,7 +23,6 @@ class SchemaHelpers
 
     private static function getCustomFieldFormat($value, $type)
     {
-
         /*
          *
          * date formats

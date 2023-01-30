@@ -9,7 +9,6 @@ use App\Nodifi\Lixi\Enum;
  * @method static self other()
  * @method static self photocopierPrinter()
  * @method static self telephoneSystems()
- *
  * @method static bool isFixturesAndFittings(int|string $value = null)
  * @method static bool isOther(int|string $value = null)
  * @method static bool isPhotocopierPrinter(int|string $value = null)

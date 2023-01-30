@@ -48,6 +48,7 @@ class AssisterSubmissionTest extends TenantedTestCase
 
     /**
      * @test
+     *
      * @dataProvider activeProvider
      */
     public function it_sets_valid_active_enum_values(?string $active)

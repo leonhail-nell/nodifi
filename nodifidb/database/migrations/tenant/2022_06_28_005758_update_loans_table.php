@@ -35,5 +35,4 @@ class UpdateLoansTable extends Migration
             $table->string('selected_lender_quote_algorithm_slug', 255)->after('lender_plenti_customer_paid_method_when_loan_due')->nullable();
         });
     }
-
 }

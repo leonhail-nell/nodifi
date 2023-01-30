@@ -150,7 +150,6 @@ use App\Nodifi\Lixi\Enum;
  * @method static self visa()
  * @method static self waterUtilityBill()
  * @method static self zoningCertificate()
- *
  * @method static bool isABNRegistrationCertificate(int|string $value = null)
  * @method static bool isATONoticeOfAssessment(int|string $value = null)
  * @method static bool isATOPortalStatement(int|string $value = null)

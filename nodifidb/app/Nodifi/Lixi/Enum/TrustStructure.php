@@ -12,7 +12,6 @@ use App\Nodifi\Lixi\Enum;
  * @method static self simple()
  * @method static self superannuationFund()
  * @method static self unit()
- *
  * @method static bool isCashManagement(int|string $value = null)
  * @method static bool isDiscretionary(int|string $value = null)
  * @method static bool isFixed(int|string $value = null)

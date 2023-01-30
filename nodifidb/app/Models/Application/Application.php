@@ -442,19 +442,19 @@ class Application extends Model
     {
         if (! $filter) { // include all by default
             $filter = [
-                        'loans',
-                        'boxes',
-                        'purchase',
-                        'businesses',
-                        'people',
-                        'references',
-                        'addresses',
-                        'occupancies',
-                        'assets',
-                        'liabilities',
-                        'expenses',
-                        'incomes',
-                        ];
+                'loans',
+                'boxes',
+                'purchase',
+                'businesses',
+                'people',
+                'references',
+                'addresses',
+                'occupancies',
+                'assets',
+                'liabilities',
+                'expenses',
+                'incomes',
+            ];
         }
 
         $members = collect();
@@ -578,10 +578,10 @@ class Application extends Model
     private function formatMember($type, $attributes)
     {
         return [
-                'id' => $attributes->id,
-                'type' => $type,
-                'attributes' => $attributes,
-                ];
+            'id' => $attributes->id,
+            'type' => $type,
+            'attributes' => $attributes,
+        ];
     }
 
     // gets the primary application (person) through a person's priority in part
@@ -658,24 +658,24 @@ class Application extends Model
             switch ($this->loan()->first()->kind->id) {
                 // is commercial loan
                 case '2-2': return 'Commercial - Company';
-                            break;
+                    break;
                 case '2-3': return 'Commercial - Partnership';
-                            break;
-                // is trust loan
+                    break;
+                    // is trust loan
                 case '2-4':  $trustee = $this->primaryBusiness()->childParts()->first()->child()->first();
-                            if ($trustee->kind->id == '4-2') {
-                                // trustee is individual
-                                return 'Commercial - Trust - Individual Trustee';
-                            } elseif ($trustee->kind->id == '5-2') {
-                                // trustee is business
-                                return 'Commercial - Trust - Company Trustee';
-                            }
-                            break;
-                // is individual loan
+                    if ($trustee->kind->id == '4-2') {
+                        // trustee is individual
+                        return 'Commercial - Trust - Individual Trustee';
+                    } elseif ($trustee->kind->id == '5-2') {
+                        // trustee is business
+                        return 'Commercial - Trust - Company Trustee';
+                    }
+                    break;
+                    // is individual loan
                 case '2-5': return 'Commercial - PAYG Chattel Mortgage';
-                            break;
+                    break;
                 case '2-6': return 'Commercial - Sole Trader';
-                            break;
+                    break;
             }
         } else {
             // ! is commercial but no loan or kind in loan present
@@ -979,7 +979,6 @@ class Application extends Model
         if ($this->primaryApplicantType() != ApplicantType::business()->value) {
             $resource = $this->primaryApplicant();
         } else {
-
             // if Commercial, get related people record (Director)
             $childPartPeople = $this->parts()->where('child_partable_type', 'people')
                 ->whereIn('kind_id', ['3-4', '3-7'])

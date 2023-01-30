@@ -157,7 +157,6 @@ class LeadRelatedDataHelpers
         $recordType = null;
 
         switch ($name) {
-
             case 'Motor Vehicle':
             case 'Agricultural Machinery':
             case 'Yellow Goods':
@@ -213,7 +212,6 @@ class LeadRelatedDataHelpers
 
     public static function getRoleBelongsToFO($accounts, $resource)
     {
-
         //get the role ids
         $ids = [];
         $roles = [];
@@ -310,7 +308,7 @@ class LeadRelatedDataHelpers
                     $record_type = 'Guarantor - Commercial - Company';
                     break;
                 default:
-                    case 'Trust':
+                case 'Trust':
                     $record_type = 'Guarantor - Commercial - Trust';
                     break;
             }
@@ -367,7 +365,6 @@ class LeadRelatedDataHelpers
     public static function getPeopleRoleRecordType($role)
     {
         switch ($role) {
-
             case 'Guarantor':
                 $record_type = 'Guarantor - Commercial - Individual';
                 break;
@@ -465,7 +462,6 @@ class LeadRelatedDataHelpers
     public static function getRelationshipRecordType($role)
     {
         switch ($role) {
-
             case 'Non-Borrowing Spouse':
             case 'Spouse':
                 $record_type = 'Spouse';
@@ -690,9 +686,9 @@ class LeadRelatedDataHelpers
                 // print_r($sf_address_id) ; echo "<br>";
                 // dd($sf_address_id[0]->Id);
                 $address_list[] = ['id' => $value['id'],
-                                    'sf_address_id' => ($sf_address_id != null) ? $sf_address_id : null,
-                                    'location' => self::getLocation($value['attributes']),
-                                    // 'occupancies'   =>  $this->flatOccupancies($relationships['occupancies']['data'])
+                    'sf_address_id' => ($sf_address_id != null) ? $sf_address_id : null,
+                    'location' => self::getLocation($value['attributes']),
+                    // 'occupancies'   =>  $this->flatOccupancies($relationships['occupancies']['data'])
                 ];
             }
         } else {
@@ -794,7 +790,6 @@ class LeadRelatedDataHelpers
 
     public static function getIntroducerOLD($username, $isSupport = false, $sf_object = 'Leads')
     {
-
         // $username = "NODI.055576";
         $salesforce = new SalesforceDataController();
         $broker = $salesforce->fetchBrokerContactById($username);

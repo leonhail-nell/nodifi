@@ -13,6 +13,7 @@ class AcceptedEnumTest extends TenantedTestCase
 {
     /**
      * @test
+     *
      * @dataProvider validatorRuleProviders
      */
     public function it_has_valid_field_within_country_list(string $rule)
@@ -38,6 +39,7 @@ class AcceptedEnumTest extends TenantedTestCase
 
     /**
      * @test
+     *
      * @dataProvider validatorRuleProviders
      */
     public function it_has_invalid_field_within_country_list(string $rule)
@@ -74,6 +76,7 @@ class AcceptedEnumTest extends TenantedTestCase
 
     /**
      * @test
+     *
      * @dataProvider blankRuleProvider
      */
     public function it_handles_nothing_passed_as_rule(?string $rule)
@@ -99,6 +102,7 @@ class AcceptedEnumTest extends TenantedTestCase
 
     /**
      * @test
+     *
      * @dataProvider otherEnumValuesProvider
      */
     public function it_works_with_other_enum_config_values(string $rule, string $value, bool $expected)

@@ -28,6 +28,7 @@ class ApplicationReportsTest extends SimpleKycTest
 
     /**
      * @test
+     *
      * @group SimpleKyc-Integration
      */
     public function it_can_fetch_all_reports_for_an_application()
@@ -49,6 +50,7 @@ class ApplicationReportsTest extends SimpleKycTest
 
     /**
      * @test
+     *
      * @group SimpleKyc-Integration
      */
     public function it_handles_fetching_a_report_for_an_application_that_does_not_exist()
@@ -65,6 +67,7 @@ class ApplicationReportsTest extends SimpleKycTest
 
     /**
      * @test
+     *
      * @group SimpleKyc-Integration
      */
     public function it_can_fetch_an_individual_application_report()

@@ -258,7 +258,7 @@ class RolesTableSeeder extends Seeder
                     $this->permissions::search('read', $level, 'quote-settings'),
                     $this->permissions::search('read', $level, array_merge(Resources::FAM_FIXED)),
                 ]);
-            break;
+                break;
 
             case 'app-manager':
                 $permissions = $this->ids([
@@ -268,17 +268,17 @@ class RolesTableSeeder extends Seeder
                     $this->permissions::search(['create', 'read'], $level, array_merge(Resources::FAM_FIXED)),
                     $this->permissions::search('read', $level, ['events', 'event-logs']),
                 ]);
-            break;
+                break;
 
             case 'users':
                 $permissions = $this->ids([
                     $this->permissions::search('update', $level, 'users'),
                 ]);
-            break;
+                break;
 
             default:
                 $permissions = [];
-            break;
+                break;
         }
 
         return array_merge($defaultPermissions, $permissions);

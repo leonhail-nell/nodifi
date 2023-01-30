@@ -84,7 +84,6 @@ use App\Nodifi\Lixi\Enum;
  * @method static self valuationReceived()
  * @method static self variationInitialised()
  * @method static self withdrawn()
- *
  * @method static bool isAdditionalInformationFollowUp(int|string $value = null)
  * @method static bool isAdditionalInformationHasBeenRequested(int|string $value = null)
  * @method static bool isApplicationReceived(int|string $value = null)

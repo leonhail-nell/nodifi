@@ -18,7 +18,6 @@ class RelationshipModificationTest extends TenantedTestCase
     use MakesJsonApiRequests;
     use YieldsResources {
         famRelatedResourceProvider as baseFamRelatedResourceProvider;
-
     }
 
     public function actor(): User
@@ -56,6 +55,7 @@ class RelationshipModificationTest extends TenantedTestCase
 
     /**
      * @test
+     *
      * @dataProvider famResourceProvider
      */
     public function it_requires_one_and_only_one_related_resource(string $resource)
@@ -75,6 +75,7 @@ class RelationshipModificationTest extends TenantedTestCase
 
     /**
      * @test
+     *
      * @dataProvider famResourceProvider
      */
     public function it_disallows_more_than_one_when_one_and_only_one_are_required(string $resource)
@@ -107,6 +108,7 @@ class RelationshipModificationTest extends TenantedTestCase
 
     /**
      * @test
+     *
      * @dataProvider famRelatedResourceProvider
      */
     public function it_cannot_delete_a_related_resource(
@@ -133,6 +135,7 @@ class RelationshipModificationTest extends TenantedTestCase
 
     /**
      * @test
+     *
      * @dataProvider famRelatedResourceProvider
      */
     public function it_cannot_create_a_related_application_resource(
@@ -160,6 +163,7 @@ class RelationshipModificationTest extends TenantedTestCase
 
     /**
      * @test
+     *
      * @dataProvider replaceFamRelatedResourceProvider
      */
     public function it_cannot_replace_a_related_application_resource(

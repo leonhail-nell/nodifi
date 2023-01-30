@@ -12,7 +12,7 @@ class JsonApiController extends JAC
     // * USE Fam Adapter (see adapters of BidLenders, Bids, Calculations)
     const FAM_RESOURCES = [
         'loans', 'people', 'businesses', 'references', 'purchases', 'addresses', 'occupancies',
-            'incomes', 'expenses', 'assets', 'liabilities', 'boxes', 'parts',
+        'incomes', 'expenses', 'assets', 'liabilities', 'boxes', 'parts',
     ];
 
     // runs this before the record is created

@@ -10,7 +10,6 @@ use App\Nodifi\Lixi\Enum;
  * @method static self halfTheMonthlyAmountPaidInFortnightlyPayments()
  * @method static self minimumPayments()
  * @method static self outstandingBalanceBasedPayments()
- *
  * @method static bool isEvenPrincipalPayments(int|string $value = null)
  * @method static bool isEvenTotalPayments(int|string $value = null)
  * @method static bool isHalfTheMonthlyAmountPaidInFortnightlyPayments(int|string $value = null)

@@ -105,7 +105,6 @@ use App\Nodifi\Lixi\Enum;
  * @method static self 97()
  * @method static self 98()
  * @method static self 99()
- *
  * @method static bool is00(int|string $value = null)
  * @method static bool is01(int|string $value = null)
  * @method static bool is02(int|string $value = null)

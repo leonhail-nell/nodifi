@@ -89,7 +89,6 @@ class RelationshipList
 
         if (empty($relationship_list)) {
             if (count($this->people) > 1) { // Joint Account has no child-parts
-
                 foreach ($this->people as $key => $person) {
                     if ($this->calculations['attributes']['primary-applicant-id'] == $person['id']) {
                         //Master Account

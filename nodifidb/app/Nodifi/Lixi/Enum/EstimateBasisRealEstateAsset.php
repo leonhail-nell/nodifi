@@ -12,7 +12,6 @@ use App\Nodifi\Lixi\Enum;
  * @method static self electronicValuation()
  * @method static self RPData()
  * @method static self ratesNotice()
- *
  * @method static bool isApplicantEstimate(int|string $value = null)
  * @method static bool isBankAssessment(int|string $value = null)
  * @method static bool isCertifiedValuation(int|string $value = null)

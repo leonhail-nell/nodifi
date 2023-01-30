@@ -7,7 +7,6 @@ use App\Nodifi\Lixi\Enum;
 /**
  * @method static self completedConstructionValue()
  * @method static self currentMarketValue()
- *
  * @method static bool isCompletedConstructionValue(int|string $value = null)
  * @method static bool isCurrentMarketValue(int|string $value = null)
  */

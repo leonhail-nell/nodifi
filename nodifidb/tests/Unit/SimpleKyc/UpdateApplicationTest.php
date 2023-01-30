@@ -12,6 +12,7 @@ class UpdateApplicationTest extends TestCase
 {
     /**
      * @test
+     *
      * @group SimpleKyc-Integration
      */
     public function it_updates_an_application()

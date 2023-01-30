@@ -11,7 +11,6 @@ use App\Nodifi\Lixi\Enum;
  * @method static self broker()
  * @method static self loanOfficer()
  * @method static self settlementAgent()
- *
  * @method static bool isApplicant(int|string $value = null)
  * @method static bool isBorrowersSolicitor(int|string $value = null)
  * @method static bool isBranch(int|string $value = null)

@@ -78,7 +78,6 @@ use App\Nodifi\Lixi\Enum;
  * @method static self vehicleInsurance()
  * @method static self vehiclePurchase()
  * @method static self workersCompensationIncome()
- *
  * @method static bool isAlimonyOrMaintenancePayments(int|string $value = null)
  * @method static bool isAmbulanceInsurance(int|string $value = null)
  * @method static bool isAnimalPurchases(int|string $value = null)

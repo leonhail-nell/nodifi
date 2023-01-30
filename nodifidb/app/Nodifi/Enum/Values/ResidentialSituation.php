@@ -10,7 +10,6 @@ namespace App\Nodifi\Enum\Values;
  * @method static self renterPrivate()
  * @method static self livingWithParents()
  * @method static self boarder()
- *
  * @method static bool isMortgage(int|string $value = null)
  * @method static bool isOwnOutright(int|string $value = null)
  * @method static bool isEmployerProvided(int|string $value = null)

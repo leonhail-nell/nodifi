@@ -48,7 +48,7 @@ class SalesforceException extends Exception
     /**
      * Prepare Salesforce exception.
      *
-     * @param SalesforceException $e
+     * @param  SalesforceException  $e
      * @return HttpException
      */
     public function prepareSalesforceException(SalesforceException $e)
@@ -57,7 +57,7 @@ class SalesforceException extends Exception
     }
 
     /**
-     * @param SalesforceException $exception
+     * @param  SalesforceException  $exception
      */
     public function throwException(SalesforceException $exception)
     {

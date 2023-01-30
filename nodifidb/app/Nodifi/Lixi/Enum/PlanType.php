@@ -42,7 +42,6 @@ use App\Nodifi\Lixi\Enum;
  * @method static self surveyStrataPlan()
  * @method static self townPlan()
  * @method static self upperBuildingUnitPlan()
- *
  * @method static bool isBuildingUnitPlan(int|string $value = null)
  * @method static bool isBuildingUnitPlanOfAmalgamation(int|string $value = null)
  * @method static bool isBuildingUnitPlanOfResubdivision(int|string $value = null)

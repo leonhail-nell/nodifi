@@ -19,10 +19,10 @@ class AddLenderFieldsAndRemoveAuxNowFinance extends Migration
         Schema::table('incomes', function (Blueprint $table) {
             $table->string('lender_now_finance_partner_employed')->after('lender_plenti_occupation')->nullable();
         });
-        
+
         Schema::table('expenses', function (Blueprint $table) {
-            $table->double('lender_now_finance_accommodations_payed_by_partner',2)->after('living_other_living_expenses')->nullable();
-            $table->double('lender_now_finance_living_expenses_payed_by_partner',2)->after('lender_now_finance_accommodations_payed_by_partner')->nullable();
+            $table->double('lender_now_finance_accommodations_payed_by_partner', 2)->after('living_other_living_expenses')->nullable();
+            $table->double('lender_now_finance_living_expenses_payed_by_partner', 2)->after('lender_now_finance_accommodations_payed_by_partner')->nullable();
         });
     }
 
@@ -36,9 +36,9 @@ class AddLenderFieldsAndRemoveAuxNowFinance extends Migration
         Schema::table('incomes', function (Blueprint $table) {
             $table->dropColumn(['lender_now_finance_partner_employed']);
         });
-        
+
         Schema::table('expenses', function (Blueprint $table) {
-            $table->dropColumn(['lender_now_finance_accommodations_payed_by_partner','lender_now_finance_living_expenses_payed_by_partner']);
+            $table->dropColumn(['lender_now_finance_accommodations_payed_by_partner', 'lender_now_finance_living_expenses_payed_by_partner']);
         });
 
         Schema::create('aux_now_finance_expenses', function (Blueprint $table) {
@@ -49,7 +49,7 @@ class AddLenderFieldsAndRemoveAuxNowFinance extends Migration
             $table->float('living_expenses_payed_by_partner')->nullable();
             $table->timestamps();
         });
-        
+
         Schema::create('aux_now_finance_incomes', function (Blueprint $table) {
             $table->increments('id');
             $table->unsignedInteger('application_id');

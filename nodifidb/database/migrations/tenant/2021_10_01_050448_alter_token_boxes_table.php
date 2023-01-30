@@ -26,7 +26,6 @@ class AlterTokenBoxesTable extends Migration
     public function down()
     {
         Schema::table('boxes', function (Blueprint $table) {
-
             $table->dropColumn(['token']);
         });
     }

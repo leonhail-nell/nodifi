@@ -19,6 +19,7 @@ abstract class GroupAppTest extends FamResourceTest
 
     /**
      * @test
+     *
      * @dataProvider famResourceProvider
      */
     public function cannot_read_resources_in_a_group_they_are_not_in(string $resource, string $relationship)
@@ -36,6 +37,7 @@ abstract class GroupAppTest extends FamResourceTest
 
     /**
      * @test
+     *
      * @dataProvider famResourceProvider
      */
     public function cannot_create_resources_in_a_group_they_are_not_in(string $resource, string $relationship)
@@ -68,6 +70,7 @@ abstract class GroupAppTest extends FamResourceTest
 
     /**
      * @test
+     *
      * @dataProvider famResourceProvider
      */
     public function cannot_update_resources_in_a_group_they_are_not_in(string $resource, string $relationship)
@@ -104,6 +107,7 @@ abstract class GroupAppTest extends FamResourceTest
 
     /**
      * @test
+     *
      * @dataProvider famResourceProvider
      */
     public function cannot_delete_resources_in_a_group_they_are_not_in(string $resource, string $relationship)

@@ -14,7 +14,6 @@ use InvalidArgumentException;
  * @method static self victoria()
  * @method static self westernAustralia()
  * @method static self outsideAustralia()
- *
  * @method static self isAustralianCapitalTerritory(int|string $value = null)
  * @method static self isNewSouthWales(int|string $value = null)
  * @method static self isNorthernTerritory(int|string $value = null)

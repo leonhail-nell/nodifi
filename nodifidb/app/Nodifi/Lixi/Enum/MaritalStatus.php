@@ -12,7 +12,6 @@ use App\Nodifi\Lixi\Enum;
  * @method static self single()
  * @method static self unknown()
  * @method static self widowed()
- *
  * @method static bool isDeFacto(int|string $value = null)
  * @method static bool isDivorced(int|string $value = null)
  * @method static bool isMarried(int|string $value = null)

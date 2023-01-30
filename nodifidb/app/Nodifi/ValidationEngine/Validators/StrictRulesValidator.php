@@ -76,6 +76,7 @@ class StrictRulesValidator extends Validator
                         'oauth_clients.id' => getMiddlewareData('AuthToken', 'auth.client'),
                     ]
                 );
+
                 continue;
             }
 

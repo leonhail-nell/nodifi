@@ -200,7 +200,7 @@ class MakeRenameColMigration extends GeneratorCommand
         // 1 - check if columns to be renamed has the same count as the new columns
         if (count($ogColsArr) != count($newColsArr)) {
             Console::alert('Old and New Columns Count does not match.');
-            die();
+            exit();
         }
 
         // 2 - check if the columns to be renamed exists in the table
@@ -213,7 +213,7 @@ class MakeRenameColMigration extends GeneratorCommand
             Console::alert("The following columns don't exist in $resource Table.");
             Console::info("Check input. Check table's structure.");
             Console::info(json_encode($nonExistingCols, JSON_PRETTY_PRINT));
-            die();
+            exit();
         }
 
         // 3 - check if the columns to be renamed exists in Fields table
@@ -230,7 +230,7 @@ class MakeRenameColMigration extends GeneratorCommand
             Console::alert("The following columns don't exist in Fields Table.");
             Console::info('Check input. Check fields table. You might need to rerun FieldsTableSeeder in tenant');
             Console::info(json_encode($nonExistingCols, JSON_PRETTY_PRINT));
-            die();
+            exit();
         }
     }
 }

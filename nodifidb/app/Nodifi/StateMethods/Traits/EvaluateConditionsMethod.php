@@ -70,18 +70,17 @@ trait EvaluateConditionsMethod
     private function getRecordByKeyword($name)
     {
         switch ($name) {
-
             case 'purchase':
 
                 $record = $this->app->purchases()->first();
 
-            break;
+                break;
 
             case 'primary-applicant':
 
                 $record = $this->app->primaryApplicant();
 
-            break;
+                break;
 
             case 'primary-applicant-current-occupancy':
 
@@ -93,7 +92,7 @@ trait EvaluateConditionsMethod
 
                 $record = $occupancy ?? null;
 
-            break;
+                break;
 
             case 'primary-applicant-current-income':
 
@@ -105,11 +104,11 @@ trait EvaluateConditionsMethod
 
                 $record = $income ?? null;
 
-            break;
+                break;
 
             default:
                 abort(500, "EvaluateConditions error: Record-keyword not found $name");
-            break;
+                break;
         }
 
         return $record;
@@ -129,7 +128,6 @@ trait EvaluateConditionsMethod
         if ($relationship = $data['relationship'] ?? false) {
             $result = $record->$relationship()->where($attribute, $operator, $conditionValue)->exists();
         } else {
-
             /**
              * ! note:.
              *

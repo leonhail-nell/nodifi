@@ -21,6 +21,7 @@ class PersonTest extends TenantedTestCase
 
     /**
      * @test
+     *
      * @dataProvider invalidCreditScoreDataProvider
      */
     public function it_cannot_create_a_people_resource_with_invalid_credit_score($comprehensiveCreditScore)
@@ -40,6 +41,7 @@ class PersonTest extends TenantedTestCase
 
     /**
      * @test
+     *
      * @dataProvider invalidCreditScoreDataProvider
      */
     public function it_cannot_update_a_people_resource_with_invalid_credit_score($comprehensiveCreditScore)
@@ -65,6 +67,7 @@ class PersonTest extends TenantedTestCase
 
     /**
      * @test
+     *
      * @dataProvider validCreditScoreDataProvider
      */
     public function it_can_create_a_people_resource_with_valid_credit_score(?int $comprehensiveCreditScore)
@@ -105,6 +108,7 @@ class PersonTest extends TenantedTestCase
 
     /**
      * @test
+     *
      * @dataProvider validCreditScoreDataProvider
      */
     public function it_can_update_a_people_resource_with_valid_credit_score(?int $comprehensiveCreditScore)
@@ -134,6 +138,7 @@ class PersonTest extends TenantedTestCase
 
     /**
      * @test
+     *
      * @dataProvider medicareColourOfCardProvider
      */
     public function it_will_check_the_valid_medicare_colour_of_card_enum_values(?string $colour)
@@ -158,6 +163,7 @@ class PersonTest extends TenantedTestCase
 
     /**
      * @test
+     *
      * @dataProvider validCountriesDataProvider
      */
     public function it_will_check_the_valid_country_enum_values(?string $country, int $status)
@@ -205,7 +211,7 @@ class PersonTest extends TenantedTestCase
                         'data' => [
                             'type' => 'applications',
                             'id' => (string) $application->getKey(),
-                    ],
+                        ],
                     ],
                 ],
             ])

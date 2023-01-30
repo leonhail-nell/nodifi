@@ -13,7 +13,6 @@ use App\Nodifi\Lixi\Enum;
  * @method static self roughTerrainCrane()
  * @method static self telescopicCrane()
  * @method static self towerCrane()
- *
  * @method static bool isDieselForklift(int|string $value = null)
  * @method static bool isElectricForklift(int|string $value = null)
  * @method static bool isLoaderCrane(int|string $value = null)

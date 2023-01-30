@@ -13,7 +13,7 @@ class MakeQuoteSettingsTemplateNullable extends Migration
      */
     public function up()
     {
-        Schema::table('quote_settings', function(Blueprint $table){
+        Schema::table('quote_settings', function (Blueprint $table) {
             $table->boolean('template')->nullable()->default(null)->change();
         });
     }

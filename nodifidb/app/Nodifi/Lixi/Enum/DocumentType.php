@@ -48,7 +48,6 @@ use App\Nodifi\Lixi\Enum;
  * @method static self verificationOfIdentityDocument()
  * @method static self visa()
  * @method static self waterUtilityBill()
- *
  * @method static bool isAustralianBirthCertificate(int|string $value = null)
  * @method static bool isAustralianCitizenshipCertificate(int|string $value = null)
  * @method static bool isAustralianDefenceForceIdentityCard(int|string $value = null)

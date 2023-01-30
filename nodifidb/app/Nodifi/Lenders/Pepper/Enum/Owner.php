@@ -7,7 +7,6 @@ use Spatie\Enum\Enum as BaseEnum;
 /**
  * @method static self primary()
  * @method static self coBorrower()
- *
  * @method static bool isPrimary(int|string $value = null)
  * @method static bool isCoBorrower(int|string $value = null)
  */

@@ -10,7 +10,6 @@ class UsersTableSeeder extends UserSeeder
     protected function data(): array
     {
         if (config('app.env') === 'production') {
-
             /*
              * note:
              * * Please ALWAYS ADD 'registered' role (5-1) to a new user.
@@ -118,7 +117,6 @@ class UsersTableSeeder extends UserSeeder
 
             ];
         } else {
-
             // NOT PROD (dev, local, etc)
 
             /**

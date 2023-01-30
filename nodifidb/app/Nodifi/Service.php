@@ -48,6 +48,7 @@ abstract class Service
 
     /**
      * @var mixed
+     *
      * @required in __construct
      *
      * * Data needed for the service
@@ -56,12 +57,14 @@ abstract class Service
 
     /**
      * @var string
+     *
      * @required if your service is Query-based. This is what your Query Service will look for in the query params.
      */
     protected $name = null;
 
     /**
      * @var array
+     *
      * @default QUERY Services can only be run on create & update methods, overwrite if otherwise.
      *
      * @values = create, read, update, delete, index
@@ -72,7 +75,9 @@ abstract class Service
 
     /**
      * @var bool
+     *
      * @required
+     *
      * @default true. Is set to false in NodifiServicesController which controls all route services
      */
     private $isQueryService;
@@ -134,7 +139,6 @@ abstract class Service
     // * Gets the query param's value. Not found will return -> null
     protected function paramValue()
     {
-
         /*
          * * e.g.
          *
@@ -184,7 +188,6 @@ abstract class Service
 
     private function cantRunQueryService()
     {
-
         // * DOES NOT run service if it is a Query Service and doesn't have the Service's Query Param i.e. $this->paramName
         $inQueryParams = array_key_exists($this->name(), $this->queryParams());
 

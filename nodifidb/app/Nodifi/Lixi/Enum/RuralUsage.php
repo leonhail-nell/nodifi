@@ -9,7 +9,6 @@ use App\Nodifi\Lixi\Enum;
  * @method static self other()
  * @method static self ruralLife()
  * @method static self ruralResidential()
- *
  * @method static bool isIncomeProducing(int|string $value = null)
  * @method static bool isOther(int|string $value = null)
  * @method static bool isRuralLife(int|string $value = null)

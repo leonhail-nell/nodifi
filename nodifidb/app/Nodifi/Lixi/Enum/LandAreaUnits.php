@@ -8,7 +8,6 @@ use App\Nodifi\Lixi\Enum;
  * @method static self acres()
  * @method static self hectares()
  * @method static self squareMetres()
- *
  * @method static bool isAcres(int|string $value = null)
  * @method static bool isHectares(int|string $value = null)
  * @method static bool isSquareMetres(int|string $value = null)

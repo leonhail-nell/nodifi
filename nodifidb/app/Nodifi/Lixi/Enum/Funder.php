@@ -28,7 +28,6 @@ use App\Nodifi\Lixi\Enum;
  * @method static self thinkTank()
  * @method static self wellNigh()
  * @method static self wilsonAndCopley()
- *
  * @method static bool isAdelaideBank(int|string $value = null)
  * @method static bool isAdvantedge(int|string $value = null)
  * @method static bool isArchFinance(int|string $value = null)

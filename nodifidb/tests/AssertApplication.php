@@ -33,10 +33,11 @@ class AssertApplication
     /**
      * Test whether the application has the corresponding related entities in the given HasMany relationship.
      *
-     * @throws \PHPUnit\Framework\ExpectationFailedException
      *
      * @param  int[]  $related
      * @param  string  $relation
+     *
+     * @throws \PHPUnit\Framework\ExpectationFailedException
      */
     public function hasRelated(array $related, string $relation)
     {

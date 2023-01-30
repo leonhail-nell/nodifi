@@ -31,7 +31,7 @@ class CreateFlx1RedirectsTable extends Migration
      */
     public function down()
     {
-        Schema::table("flx1_redirects", function (Blueprint $table) {
+        Schema::table('flx1_redirects', function (Blueprint $table) {
             $table->dropForeign(['flow_id']);
         });
 

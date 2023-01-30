@@ -7,7 +7,6 @@ use App\Nodifi\Lixi\Enum;
 /**
  * @method static self amortisationTerm()
  * @method static self totalTerm()
- *
  * @method static bool isAmortisationTerm(int|string $value = null)
  * @method static bool isTotalTerm(int|string $value = null)
  */

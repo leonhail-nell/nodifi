@@ -28,7 +28,6 @@ namespace App\Nodifi\Enum\Kinds;
  * @method static self HECSHELP()
  * @method static self otherLiability()
  * @method static self outstandingTaxation()
- *
  * @method static bool isLiability(int|string $value = null)
  * @method static bool isCardsCredit(int|string $value = null)
  * @method static bool isCreditCard(int|string $value = null)

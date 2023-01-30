@@ -16,12 +16,10 @@ class AddDescriptionToTermGroup extends Migration
         Schema::table('terms', function (Blueprint $table) {
             $table->string('description')->after('id')->nullable();
             $table->string('slug')->after('id')->nullable();
-            
         });
 
         Schema::table('term_groups', function (Blueprint $table) {
             $table->string('description')->after('slug')->nullable();
-            
         });
     }
 

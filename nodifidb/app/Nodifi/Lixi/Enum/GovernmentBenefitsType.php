@@ -18,7 +18,6 @@ use App\Nodifi\Lixi\Enum;
  * @method static self parentingPayment()
  * @method static self widowsAllowance()
  * @method static self youthAllowance()
- *
  * @method static bool isAbstudy(int|string $value = null)
  * @method static bool isAgePension(int|string $value = null)
  * @method static bool isAustudy(int|string $value = null)

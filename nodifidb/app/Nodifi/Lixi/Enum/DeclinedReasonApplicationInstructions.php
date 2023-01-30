@@ -10,7 +10,6 @@ use App\Nodifi\Lixi\Enum;
  * @method static self employmentSecurity()
  * @method static self levelOfDebt()
  * @method static self security()
- *
  * @method static bool isAffordability(int|string $value = null)
  * @method static bool isCreditHistory(int|string $value = null)
  * @method static bool isEmploymentSecurity(int|string $value = null)

@@ -12,8 +12,7 @@ abstract class ApplicabilityRequest extends FormRequest
 {
     use AuthorizesUsers;
 
-    /** @var \Illuminate\Support\Collection<array-key, \App\Models\Application\Group>|null */
-    private $groups = null;
+    private ?Collection $groups = null;
 
     public function applicableUsers(): Collection
     {

@@ -37,7 +37,6 @@ namespace App\Nodifi\Enum\Kinds;
  * @method static self HECSHelp()
  * @method static self otherExpense()
  * @method static self outstandingTaxation()
- *
  * @method static bool isExpense(int|string $value = null)
  * @method static bool isAccommodationExpense(int|string $value = null)
  * @method static bool isBoarder(int|string $value = null)

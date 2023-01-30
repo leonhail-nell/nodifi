@@ -12,6 +12,7 @@ class SubmissionResourcesTest extends TenantedTestCase
 
     /**
      * @test
+     *
      * @dataProvider famSubmissionResourceProvider
      */
     public function it_can_update_a_single_property_in_external_data(?string $submissionResource)
@@ -37,6 +38,7 @@ class SubmissionResourcesTest extends TenantedTestCase
 
     /**
      * @test
+     *
      * @dataProvider famSubmissionResourceProvider
      */
     public function it_can_update_a_single_property_in_nested_object_in_external_data(?string $submissionResource)
@@ -70,6 +72,7 @@ class SubmissionResourcesTest extends TenantedTestCase
 
     /**
      * @test
+     *
      * @dataProvider famSubmissionResourceProvider
      */
     public function it_can_return_a_json_object_from_external_data(?string $submissionResource)
@@ -86,6 +89,7 @@ class SubmissionResourcesTest extends TenantedTestCase
 
     /**
      * @test
+     *
      * @dataProvider famSubmissionResourceProvider
      */
     public function it_can_empty_an_external_data(?string $submissionResource)
@@ -106,6 +110,7 @@ class SubmissionResourcesTest extends TenantedTestCase
 
     /**
      * @test
+     *
      * @dataProvider famSubmissionResourceProvider
      */
     public function it_can_set_a_single_property_null_in_external_data(?string $submissionResource)

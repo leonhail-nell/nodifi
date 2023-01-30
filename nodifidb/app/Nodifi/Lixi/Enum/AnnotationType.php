@@ -9,7 +9,6 @@ use App\Nodifi\Lixi\Enum;
  * @method static self endUserMessage()
  * @method static self message()
  * @method static self technical()
- *
  * @method static bool isCode(int|string $value = null)
  * @method static bool isEndUserMessage(int|string $value = null)
  * @method static bool isMessage(int|string $value = null)

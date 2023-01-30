@@ -14,11 +14,9 @@ class AlterIframeUrlBoxesTable extends Migration
     public function up()
     {
         Schema::table('boxes', function (Blueprint $table) {
-
             $table->text('iframe_url')->change();
             $table->text('b2c_iframe_url')->change();
             $table->text('b2c_token')->change();
-            
         });
     }
 
@@ -30,9 +28,7 @@ class AlterIframeUrlBoxesTable extends Migration
     public function down()
     {
         Schema::table('boxes', function (Blueprint $table) {
-
             $table->dropColumn(['iframe_url', 'b2c_iframe_url', 'b2c_token']);
-
         });
     }
 }

@@ -14,7 +14,7 @@ class ChangeLeadPurchase1PurchasePrice extends Migration
     public function up()
     {
         Schema::table('leads', function (Blueprint $table) {
-		    $table->decimal('purchase_1_purchase_price', 10, 2)->change();
+            $table->decimal('purchase_1_purchase_price', 10, 2)->change();
         });
     }
 
@@ -26,7 +26,7 @@ class ChangeLeadPurchase1PurchasePrice extends Migration
     public function down()
     {
         Schema::table('leads', function (Blueprint $table) {
-		    $table->decimal('purchase_1_purchase_price', 7, 2)->change();
+            $table->decimal('purchase_1_purchase_price', 7, 2)->change();
         });
     }
 }

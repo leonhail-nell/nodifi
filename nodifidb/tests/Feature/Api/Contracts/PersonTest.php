@@ -34,6 +34,7 @@ class PersonTest extends TenantedTestCase
 
     /**
      * @test
+     *
      * @dataProvider medicareColourOfCardProvider
      */
     public function it_sets_valid_medicare_colour_of_card_enum_values(?string $colour)
@@ -53,6 +54,7 @@ class PersonTest extends TenantedTestCase
 
     /**
      * @test
+     *
      * @dataProvider validCountriesDataProvider
      */
     public function it_sets_valid_passport_country_of_issue_enum_values(?string $country)
@@ -72,6 +74,7 @@ class PersonTest extends TenantedTestCase
 
     /**
      * @test
+     *
      * @dataProvider lenderPepperResidencyDataProvider
      */
     public function it_sets_valid_lender_pepper_residency_enum_values(?string $lenderPepperResidency)
@@ -91,6 +94,7 @@ class PersonTest extends TenantedTestCase
 
     /**
      * @test
+     *
      * @dataProvider lenderPepperPurposeDataProvider
      */
     public function it_sets_valid_lender_pepper_purpose_enum_values(?string $lenderPepperPurpose)
@@ -110,6 +114,7 @@ class PersonTest extends TenantedTestCase
 
     /**
      * @test
+     *
      * @dataProvider lenderPepperTermSuitDataProvider
      */
     public function it_sets_valid_lender_pepper_term_suit_enum_values(?string $lenderPepperTermSuit)
@@ -129,6 +134,7 @@ class PersonTest extends TenantedTestCase
 
     /**
      * @test
+     *
      * @dataProvider lenderPepperChangeExpectedDataProvider
      */
     public function it_sets_valid_lender_pepper_change_expected_enum_values(?string $lenderPepperChangeExpected)
@@ -148,6 +154,7 @@ class PersonTest extends TenantedTestCase
 
     /**
      * @test
+     *
      * @dataProvider lenderPepperBalloonPaymentDataProvider
      */
     public function it_sets_valid_lender_pepper_balloon_payment_enum_values(?string $lenderPepperBalloonPayment)
@@ -167,6 +174,7 @@ class PersonTest extends TenantedTestCase
 
     /**
      * @test
+     *
      * @dataProvider lenderPepperReducedPaymentDataProvider
      */
     public function it_sets_valid_lender_pepper_reduced_payment_enum_values(?string $lenderPepperReducedPayment)
@@ -186,6 +194,7 @@ class PersonTest extends TenantedTestCase
 
     /**
      * @test
+     *
      * @dataProvider lenderPepperResponseDataProvider
      */
     public function it_sets_valid_lender_pepper_response_payment_enum_values(?string $lenderPepperResponse)
@@ -205,6 +214,7 @@ class PersonTest extends TenantedTestCase
 
     /**
      * @test
+     *
      * @dataProvider lenderPepperRelationshipDataProvider
      */
     public function it_sets_valid_lender_pepper_relationship_payment_enum_values(?string $lenderPepperRelationship)

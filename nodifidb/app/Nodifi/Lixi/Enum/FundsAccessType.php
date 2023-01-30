@@ -9,7 +9,6 @@ use App\Nodifi\Lixi\Enum;
  * @method static self none()
  * @method static self offset()
  * @method static self redraw()
- *
  * @method static bool isLineOfCredit(int|string $value = null)
  * @method static bool isNone(int|string $value = null)
  * @method static bool isOffset(int|string $value = null)

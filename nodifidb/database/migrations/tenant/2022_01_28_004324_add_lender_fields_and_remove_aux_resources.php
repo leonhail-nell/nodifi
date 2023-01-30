@@ -31,7 +31,6 @@ class AddLenderFieldsAndRemoveAuxResources extends Migration
         Schema::table('people', function (Blueprint $table) {
             $table->string('lender_plenti_residency')->after('visa')->nullable();
         });
-        
     }
 
     /**
@@ -52,7 +51,7 @@ class AddLenderFieldsAndRemoveAuxResources extends Migration
         Schema::table('people', function (Blueprint $table) {
             $table->dropColumn(['lender_plenti_residency']);
         });
-        
+
         Schema::create('aux_plenti_people', function (Blueprint $table) {
             $table->increments('id');
             $table->unsignedInteger('application_id')->nullable();
@@ -79,6 +78,5 @@ class AddLenderFieldsAndRemoveAuxResources extends Migration
             $table->text('customer_paid_method_when_loan_due')->nullable();
             $table->timestamps();
         });
-
     }
 }

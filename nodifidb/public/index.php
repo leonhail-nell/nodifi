@@ -1,5 +1,5 @@
 <?php
-	
+
 /*
 |--------------------------------------------------------------------------
 | Nodifi
@@ -11,17 +11,21 @@
 
 // STDIN : Added to avoid bug during artisan commands (migrate/seed). read more here: https://stackoverflow.com/questions/49746440/laravel-artisan-use-of-undefined-constant-stdin-assumed-stdin-infinite-loop
 
-if(! defined('STDIN')) define('STDIN', fopen("php://stdin","r"));
-    if(!defined('STDOUT')) define('STDOUT', fopen('php://stdout', 'wb'));
-        if(!defined('STDERR')) define('STDERR', fopen('php://stderr', 'wb'));
+if (! defined('STDIN')) {
+    define('STDIN', fopen('php://stdin', 'r'));
+}
+if (! defined('STDOUT')) {
+    define('STDOUT', fopen('php://stdout', 'wb'));
+}
+if (! defined('STDERR')) {
+    define('STDERR', fopen('php://stderr', 'wb'));
+}
 
 /**
  * Laravel - A PHP Framework For Web Artisans
  *
- * @package  Laravel
  * @author   Taylor Otwell <taylor@laravel.com>
  */
-
 define('LARAVEL_START', microtime(true));
 
 /*

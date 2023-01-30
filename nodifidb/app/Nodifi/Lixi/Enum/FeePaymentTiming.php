@@ -9,7 +9,6 @@ use App\Nodifi\Lixi\Enum;
  * @method static self onCreditDrawdown()
  * @method static self onEventOccurrence()
  * @method static self regularRecurring()
- *
  * @method static bool isBeforeCreditDrawdown(int|string $value = null)
  * @method static bool isOnCreditDrawdown(int|string $value = null)
  * @method static bool isOnEventOccurrence(int|string $value = null)

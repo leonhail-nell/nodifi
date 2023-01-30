@@ -12,7 +12,6 @@ use App\Nodifi\Lixi\Enum;
  * @method static self helicopter()
  * @method static self other()
  * @method static self ultraLight()
- *
  * @method static bool isEngine(int|string $value = null)
  * @method static bool isFixedWingCylinder(int|string $value = null)
  * @method static bool isFixedWingJet(int|string $value = null)

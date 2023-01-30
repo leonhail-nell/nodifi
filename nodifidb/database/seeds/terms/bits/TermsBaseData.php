@@ -189,8 +189,8 @@ class TermsBaseData
             'description' => 'Single and Joint Application',
             'content' => 'pepper/pepper-privacy-001.jsonc',
         ],
-         // Wisr
-         [
+        // Wisr
+        [
             'slug' => 'wisr-meets-eligibility-001',
             'description' => '',
             'content' => 'wisr/wisr-meets-eligibility-001.jsonc',
@@ -224,6 +224,11 @@ class TermsBaseData
             'slug' => 'wisr-hard-credit-enquiry-001',
             'description' => '',
             'content' => 'wisr/wisr-hard-credit-enquiry-001.jsonc',
+        ],
+        [
+            'slug' => 'wisr-acknowledge-wisr-criteria-001',
+            'description' => '',
+            'content' => 'wisr/wisr-acknowledge-wisr-criteria-001.jsonc',
         ],
         [
             'slug' => 'wisr-acknowledge-wisr-criteria-001',

@@ -28,6 +28,7 @@ final class FamResourceTest extends TenantedTestCase
 
     /**
      * @test
+     *
      * @dataProvider famResourceProvider
      */
     public function it_locates_a_specific_resource(string $resource)
@@ -42,6 +43,7 @@ final class FamResourceTest extends TenantedTestCase
 
     /**
      * @test
+     *
      * @dataProvider famResourceProvider
      */
     public function it_does_not_locate_a_specific_resource(string $resource)
@@ -57,6 +59,7 @@ final class FamResourceTest extends TenantedTestCase
 
     /**
      * @test
+     *
      * @dataProvider famResourceProvider
      */
     public function it_locates_a_resource_greater_than_a_given_id(string $resource)
@@ -81,6 +84,7 @@ final class FamResourceTest extends TenantedTestCase
 
     /**
      * @test
+     *
      * @dataProvider famResourceProvider
      */
     public function it_locates_a_resource_less_than_a_given_id(string $resource)
@@ -105,6 +109,7 @@ final class FamResourceTest extends TenantedTestCase
 
     /**
      * @test
+     *
      * @dataProvider famResourceProvider
      */
     public function it_locates_a_resource_greater_than_or_equal_to_a_given_id(string $resource)
@@ -128,6 +133,7 @@ final class FamResourceTest extends TenantedTestCase
 
     /**
      * @test
+     *
      * @dataProvider famResourceProvider
      */
     public function it_locates_a_resource_less_than_or_equal_to_a_given_id(string $resource)
@@ -151,6 +157,7 @@ final class FamResourceTest extends TenantedTestCase
 
     /**
      * @test
+     *
      * @dataProvider famResourceProvider
      */
     public function it_locates_a_resource_like_a_given_id(string $resource)
@@ -165,6 +172,7 @@ final class FamResourceTest extends TenantedTestCase
 
     /**
      * @test
+     *
      * @dataProvider famResourceProvider
      */
     public function it_locates_a_resource_not_like_a_given_id(string $resource)

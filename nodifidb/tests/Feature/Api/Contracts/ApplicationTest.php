@@ -37,6 +37,7 @@ class ApplicationTest extends TenantedTestCase
 
     /**
      * @test
+     *
      * @dataProvider applicationTargetProvider
      */
     public function it_sets_valid_target_enum_values(?string $target)
@@ -72,6 +73,7 @@ class ApplicationTest extends TenantedTestCase
 
     /**
      * @test
+     *
      * @dataProvider applicationStatusProvider
      */
     public function it_sets_valid_status_enum_values(?string $status)
@@ -110,6 +112,7 @@ class ApplicationTest extends TenantedTestCase
 
     /**
      * @test
+     *
      * @dataProvider applicationStageProvider
      */
     public function it_sets_valid_stage_enum_values(?string $stage)

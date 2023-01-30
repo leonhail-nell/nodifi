@@ -26,7 +26,6 @@ use App\Nodifi\Lixi\Enum;
  * @method static self reverseMortgage()
  * @method static self termLoan()
  * @method static self tradeFinanceLoan()
- *
  * @method static bool isAmortisingHomeLoan(int|string $value = null)
  * @method static bool isBridgingFinance(int|string $value = null)
  * @method static bool isChattelMortgage(int|string $value = null)

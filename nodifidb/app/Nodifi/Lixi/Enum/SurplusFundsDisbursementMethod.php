@@ -11,7 +11,6 @@ use App\Nodifi\Lixi\Enum;
  * @method static self existingOtherAccount()
  * @method static self newAccount()
  * @method static self redraw()
- *
  * @method static bool isBankCheque(int|string $value = null)
  * @method static bool isBpay(int|string $value = null)
  * @method static bool isExistingDirectDebitAccount(int|string $value = null)

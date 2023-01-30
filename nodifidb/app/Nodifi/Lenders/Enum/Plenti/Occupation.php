@@ -43,7 +43,6 @@ use Spatie\Enum\Enum;
  * @method static self teacherEducator()
  * @method static self teamLeaderSupervisor()
  * @method static self other()
- *
  * @method static bool isAccountantFinancialAnalyst(int|string $value = null)
  * @method static bool isAdministrator(int|string $value = null)
  * @method static bool isCabinCrew(int|string $value = null)

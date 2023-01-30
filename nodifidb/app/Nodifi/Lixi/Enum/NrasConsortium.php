@@ -19,7 +19,6 @@ use App\Nodifi\Lixi\Enum;
  * @method static self questusFundsManagementPtyLtd()
  * @method static self urbanAffordableHousingCorporation()
  * @method static self yaranResidentialInvestmentsPtyLtd()
- *
  * @method static bool is4WallsLtd(int|string $value = null)
  * @method static bool isAcceleratedWealthSystems(Quantum)(int|string $value = null)
  * @method static bool isAffordableHousingConsultingPtyLtd(int|string $value = null)

@@ -9,7 +9,6 @@ use App\Nodifi\Lixi\Enum;
  * @method static self fixed()
  * @method static self split()
  * @method static self standardVariable()
- *
  * @method static bool isBasicVariable(int|string $value = null)
  * @method static bool isFixed(int|string $value = null)
  * @method static bool isSplit(int|string $value = null)

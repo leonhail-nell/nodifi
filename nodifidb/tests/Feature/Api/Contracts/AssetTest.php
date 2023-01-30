@@ -34,6 +34,7 @@ class AssetTest extends TenantedTestCase
 
     /**
      * @test
+     *
      * @dataProvider financialInstitutionProvider
      */
     public function it_sets_valid_financial_institution_enum_values(?string $financialInstitution)
@@ -53,6 +54,7 @@ class AssetTest extends TenantedTestCase
 
     /**
      * @test
+     *
      * @dataProvider booleanDataProvider
      */
     public function it_sets_valid_for_being_refinanced_enum_values(?string $boolean)
@@ -72,6 +74,7 @@ class AssetTest extends TenantedTestCase
 
     /**
      * @test
+     *
      * @dataProvider booleanDataProvider
      */
     public function it_sets_valid_for_being_sold_traded_enum_values(?string $boolean)
@@ -91,6 +94,7 @@ class AssetTest extends TenantedTestCase
 
     /**
      * @test
+     *
      * @dataProvider booleanDataProvider
      */
     public function it_sets_valid_for_covered_by_insurance_enum_values(?string $boolean)

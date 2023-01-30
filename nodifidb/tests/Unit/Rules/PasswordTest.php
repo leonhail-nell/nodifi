@@ -10,6 +10,7 @@ class PasswordTest extends TestsTestCase
 {
     /**
      * @test
+     *
      * @dataProvider passwordProvider
      */
     public function it_ensures_password_validity(?string $password, bool $passes)

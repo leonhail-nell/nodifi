@@ -18,7 +18,7 @@ class CalculateService extends Service
         // * removed. only allows applications resource
         // $allowedResources = CalculationEngine::getCalculableResources();
 
-        if ($hasErrors = $this->validateData()) {
+        if ($this->validateData()) {
             return;
         }
 
@@ -28,9 +28,7 @@ class CalculateService extends Service
         // extraneous database queries, allow passing of the Application instance.
         $application = $data['application-id'] instanceof Application
             ? $data['application-id']
-            : Resources::getClass('applications')::find($data['application-id']);
-
-        // if (!in_array($application, $allowedResources)) return;
+            : Resources::applications()->find($data['application-id']);
 
         try {
             CalculationEngine::calculateValuesInApplication($application);
@@ -71,8 +69,8 @@ class CalculateService extends Service
                 'message' => 'Request body must contain data.application-id attribute.',
             ];
         } else {
-            $id = $data['data']['application-id'];
-            $application = Resources::getClass('applications')::find($id);
+            $id = $data['data']['application-id']->id ?? $data['data']['application-id'];
+            $application = Resources::applications()->find($id);
 
             if (is_null($application)) {
                 $this->responseStatus = 400;

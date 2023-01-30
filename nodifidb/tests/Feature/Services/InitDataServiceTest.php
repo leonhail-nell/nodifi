@@ -27,6 +27,7 @@ class InitDataServiceTest extends TenantedTestCase
 
     /**
      * @test
+     *
      * @dataProvider defaultFlowProvider
      */
     public function it_will_return_the_default_flow_slug(string $lenderSlug, string $flowConfigSlug)
@@ -52,6 +53,7 @@ class InitDataServiceTest extends TenantedTestCase
 
     /**
      * @test
+     *
      * @dataProvider defaultFlowProvider
      */
     public function it_will_return_the_correct_flow_slug_if_the_loan_type_is_asset(string $lenderSlug, string $flowConfigSlug)
@@ -98,6 +100,7 @@ class InitDataServiceTest extends TenantedTestCase
 
     /**
      * @test
+     *
      * @dataProvider medeziFlowProvider
      */
     public function it_will_return_the_correct_flow_slug_if_the_tenant_is_medezi(
@@ -153,6 +156,7 @@ class InitDataServiceTest extends TenantedTestCase
 
     /**
      * @test
+     *
      * @dataProvider termGroupProvider
      */
     public function it_will_return_the_correct_term_group(string $selectedLenderQuoteAlgorithmSlug, string $termGroupSlug, string $loanType)
@@ -303,6 +307,7 @@ class InitDataServiceTest extends TenantedTestCase
 
     /**
      * @test
+     *
      * @dataProvider termAndTermGroupProvider
      */
     public function it_will_check_the_commitment_records_should_not_be_null_if_it_has_a_term_group(
@@ -403,7 +408,7 @@ class InitDataServiceTest extends TenantedTestCase
                             'entity-id' => 1,
                         ],
                     ],
-            ],
+                ],
             ], $this->authenticateAs($this->resolveActor('admin')))
             ->assertOk();
 
@@ -435,7 +440,7 @@ class InitDataServiceTest extends TenantedTestCase
                             'entity-id' => 1,
                         ],
                     ],
-            ],
+                ],
             ], $this->authenticateAs($this->resolveActor('admin')))
             ->assertOk();
 
@@ -460,7 +465,7 @@ class InitDataServiceTest extends TenantedTestCase
                             'entity-id' => 1,
                         ],
                     ],
-            ],
+                ],
             ], $this->authenticateAs($this->resolveActor('admin')))
             ->assertStatus(422)
             ->assertSee('flow is not found in the init data config.');
@@ -483,7 +488,7 @@ class InitDataServiceTest extends TenantedTestCase
                              'entity-id' => 1,
                          ],
                      ],
-             ],
+                 ],
              ], $this->authenticateAs($this->resolveActor('admin')))
              ->assertStatus(422)
              ->assertSee('flow is not found in the init data config.');
@@ -536,8 +541,8 @@ class InitDataServiceTest extends TenantedTestCase
                  $step->save();
              });
         $flow->update([
-             'config' => Flow::configuration($flow->id),
-         ]);
+            'config' => Flow::configuration($flow->id),
+        ]);
 
         return $flow;
     }

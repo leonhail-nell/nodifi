@@ -10,7 +10,6 @@ use App\Nodifi\Enum\Values\Lenders\Value;
  * @method static self incomeFromOtherInvestments()
  * @method static self coApplicantsIncome()
  * @method static self other()
- *
  * @method static bool isPension(int|string $value = null)
  * @method static bool isSuperannuation(int|string $value = null)
  * @method static bool isIncomeFromOtherInvestments(int|string $value = null)

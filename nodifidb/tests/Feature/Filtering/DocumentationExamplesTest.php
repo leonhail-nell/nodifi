@@ -13,6 +13,7 @@ use Tests\TenantedTestCase;
 /**
  * @group Filtering
  * @group Documentation
+ *
  * @see http://<tenant>.<central_domain>/api/docs/v1/filtering
  */
 class DocumentationExamplesTest extends TenantedTestCase
@@ -152,7 +153,7 @@ class DocumentationExamplesTest extends TenantedTestCase
         ]);
 
         $applications = $assets->pluck('application_id')->all();
-        $filter = 'application='.join(',application=', $applications);
+        $filter = 'application='.implode(',application=', $applications);
 
         $this
             ->withResourceType('assets')
@@ -160,7 +161,7 @@ class DocumentationExamplesTest extends TenantedTestCase
             ->assertFetchedMany($assets);
 
         $applications = array_map(fn ($id) => $id -= 2, $applications);
-        $filter = 'application='.join(',application=', $applications);
+        $filter = 'application='.implode(',application=', $applications);
 
         $this
             ->withResourceType('assets')

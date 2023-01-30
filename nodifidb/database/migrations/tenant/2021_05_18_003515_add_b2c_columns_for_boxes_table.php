@@ -28,7 +28,7 @@ class AddB2cColumnsForBoxesTable extends Migration
     public function down()
     {
         Schema::table('boxes', function (Blueprint $table) {
-            $table->dropColumn(['b2c_folder','b2c_token','b2c_iframe_url']);
+            $table->dropColumn(['b2c_folder', 'b2c_token', 'b2c_iframe_url']);
         });
     }
 }

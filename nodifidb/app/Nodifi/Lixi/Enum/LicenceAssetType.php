@@ -10,7 +10,6 @@ use App\Nodifi\Lixi\Enum;
  * @method static self otherLicence()
  * @method static self rockLobsterLicence()
  * @method static self taxiLicence()
- *
  * @method static bool isAbaloneFishingLicence(int|string $value = null)
  * @method static bool isAquacultureLicence(int|string $value = null)
  * @method static bool isOtherLicence(int|string $value = null)

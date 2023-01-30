@@ -85,6 +85,7 @@ class TransferApplicationTest extends TenantedTestCase
 
     /**
      * @test
+     *
      * @dataProvider itGetsApplicableUsersProvider
      */
     public function it_gets_applicable_users(string $username)
@@ -105,6 +106,7 @@ class TransferApplicationTest extends TenantedTestCase
 
     /**
      * @test
+     *
      * @dataProvider itGetsApplicableGroupsProvider
      */
     public function it_gets_applicable_groups(string $username, string $forUser)
@@ -127,6 +129,7 @@ class TransferApplicationTest extends TenantedTestCase
 
     /**
      * @test
+     *
      * @dataProvider itCanTransferAnApplicationProvider
      */
     public function it_can_transfer_an_application(
@@ -170,6 +173,7 @@ class TransferApplicationTest extends TenantedTestCase
 
     /**
      * @test
+     *
      * @dataProvider itAuthorizesTransferApplicationProvider
      */
     public function it_authorizes_transfer_application(
@@ -207,6 +211,7 @@ class TransferApplicationTest extends TenantedTestCase
 
     /**
      * @test
+     *
      * @dataProvider itValidatesTransferApplicationProvider
      */
     public function it_validates_transfer_application(
@@ -235,6 +240,7 @@ class TransferApplicationTest extends TenantedTestCase
 
     /**
      * @test
+     *
      * @dataProvider itValidatesApplicableGroups
      */
     public function it_validates_applicable_groups($ownerId, array $invalidFields)
@@ -252,6 +258,7 @@ class TransferApplicationTest extends TenantedTestCase
 
     /**
      * @test
+     *
      * @dataProvider itAuthenticatesProvider
      */
     public function it_authenticates(string $routeMethod, string $routeName)

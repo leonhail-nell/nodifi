@@ -36,6 +36,5 @@ class AddTnfApplicationsTable extends Migration
         Schema::table('applications', function (Blueprint $table) {
             $table->dropColumn(['tnf']);
         });
-
     }
 }

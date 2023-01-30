@@ -10,6 +10,7 @@ class MobilePhoneTest extends TestsTestCase
 {
     /**
      * @test
+     *
      * @dataProvider mobilePhoneProvider
      */
     public function it_requires_a_valid_mobile_phone(?string $mobile, bool $passes)

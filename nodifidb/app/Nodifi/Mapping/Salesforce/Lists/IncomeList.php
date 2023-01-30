@@ -51,9 +51,8 @@ class IncomeList
                 $application = Application::find($relationships['application']['data']['id']);
 
                 if (! empty($relationships['businesses']['data']) || ! empty($relationships['people']['data'])) {
-
-                        // * Get the most recent flow of the application. Application can have more flows. This is a temporary solution.
-
+                    // Get the most recent flow of the application.
+                    // Application can have more flows. This is a temporary solution.
                     $flowStatus = $application->getMostRecentFlowStatus();
                     $flow = $flowStatus->flow;
 

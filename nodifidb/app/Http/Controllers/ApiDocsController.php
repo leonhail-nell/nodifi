@@ -173,10 +173,9 @@ class ApiDocsController extends Controller
             ];
         }
 
-        $path = CommonHelpers::isWindows() ? SELF::DATA_PATH_WINDOWS : SELF::DATA_PATH_LINUX;
+        $path = CommonHelpers::isWindows() ? self::DATA_PATH_WINDOWS : self::DATA_PATH_LINUX;
 
         foreach ($examples as &$example) {
-
             // get request json
             if ($example['request']) {
                 $fullPath = base_path($path).'/'.$example['request'];
@@ -253,9 +252,9 @@ class ApiDocsController extends Controller
                 if (isset($menuItem['url'])) {
                     if ($page == $menuItem['url']) {
                         return [
-                                'block-index' => $blockIndex,
-                                'item-index' => $itemIndex,
-                                ];
+                            'block-index' => $blockIndex,
+                            'item-index' => $itemIndex,
+                        ];
                     }
                 } else {
                     $subItemIndex = 0;
@@ -263,10 +262,10 @@ class ApiDocsController extends Controller
                     foreach ($menuItem['items'] as $subItem) {
                         if ($page == $subItem['url']) {
                             return [
-                                    'block-index' => $blockIndex,
-                                    'item-index' => $itemIndex,
-                                    'sub-item-index' => $subItemIndex,
-                                    ];
+                                'block-index' => $blockIndex,
+                                'item-index' => $itemIndex,
+                                'sub-item-index' => $subItemIndex,
+                            ];
                         }
                         $subItemIndex++;
                     }
@@ -295,19 +294,16 @@ class ApiDocsController extends Controller
         $subItemIndex = $menuItem['sub-item-index'] ?? 0;
 
         if ($menuItem['item-index'] == count($menu[$blockIndex]['items']) - 1) {
-
             // is last item in block
 
             if ($menuItem['block-index'] == count($menu) - 1) {
-
                 // is last item in last block
 
                 return [
-                        'url' => null,
-                        'btn-class' => 'disabled',
-                        ];
+                    'url' => null,
+                    'btn-class' => 'disabled',
+                ];
             } else {
-
                 // get first item in next block
 
                 if (isset($menu[$blockIndex + 1]['items'][0]['url'])) {
@@ -330,7 +326,6 @@ class ApiDocsController extends Controller
                 }
             }
         } else {
-
             // get next item in block
 
             if (isset($menu[$blockIndex]['items'][$itemIndex]['items'][$subItemIndex + 1])) {
@@ -365,19 +360,16 @@ class ApiDocsController extends Controller
         $subItemIndex = $menuItem['sub-item-index'] ?? 0;
 
         if ($menuItem['item-index'] == 0) {
-
             // is first item in block
 
             if ($menuItem['block-index'] == 0) {
-
                 // is first item in first block
 
                 return [
-                        'url' => null,
-                        'btn-class' => 'disabled',
-                        ];
+                    'url' => null,
+                    'btn-class' => 'disabled',
+                ];
             } else {
-
                 // get last item in previous block
 
                 if (isset($menu[$blockIndex]['items'][$itemIndex]['items']) && $subItemIndex != 0) {
@@ -400,7 +392,6 @@ class ApiDocsController extends Controller
                 }
             }
         } else {
-
             // get previous item in block
             if (isset($menu[$blockIndex]['items'][$itemIndex]['items']) && $subItemIndex != 0) {
                 return [

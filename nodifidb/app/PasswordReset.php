@@ -33,8 +33,8 @@ class PasswordReset extends Model
      * @var array
      */
     protected $casts = [
-    'email' => 'string',
-    'token' => 'string',
-    'created_at' => 'datetime',
-  ];
+        'email' => 'string',
+        'token' => 'string',
+        'created_at' => 'datetime',
+    ];
 }

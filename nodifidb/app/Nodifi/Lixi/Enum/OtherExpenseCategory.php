@@ -8,7 +8,6 @@ use App\Nodifi\Lixi\Enum;
  * @method static self basicLivingExpenses()
  * @method static self discretionaryLivingExpenses()
  * @method static self other()
- *
  * @method static bool isBasicLivingExpenses(int|string $value = null)
  * @method static bool isDiscretionaryLivingExpenses(int|string $value = null)
  * @method static bool isOther(int|string $value = null)

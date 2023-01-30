@@ -8,7 +8,6 @@ use App\Nodifi\Lixi\Enum;
  * @method static self firstSecurityInterest()
  * @method static self secondSecurityInterest()
  * @method static self thirdSecurityInterest()
- *
  * @method static bool isFirstSecurityInterest(int|string $value = null)
  * @method static bool isSecondSecurityInterest(int|string $value = null)
  * @method static bool isThirdSecurityInterest(int|string $value = null)

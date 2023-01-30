@@ -108,6 +108,7 @@ class ServiceTest extends TenantedTestCase
 
     /**
      * @test
+     *
      * @dataProvider numberOfApplicantsProvider
      */
     public function it_requires_a_valid_number_of_applicants(?int $applicants, int $status)
@@ -154,6 +155,7 @@ class ServiceTest extends TenantedTestCase
 
     /**
      * @test
+     *
      * @dataProvider dependantCountProvider
      */
     public function it_requires_a_valid_number_of_dependants(?int $dependants, int $status)
@@ -173,6 +175,7 @@ class ServiceTest extends TenantedTestCase
 
     /**
      * @test
+     *
      * @dataProvider relationshipStatusProvider
      */
     public function it_requires_a_valid_relationship_status(?string $relationshipStatus, int $status)
@@ -192,6 +195,7 @@ class ServiceTest extends TenantedTestCase
 
     /**
      * @test
+     *
      * @dataProvider residentialStatusProvider
      */
     public function it_requires_a_valid_residential_status(?string $residentialStatus, int $status)
@@ -211,6 +215,7 @@ class ServiceTest extends TenantedTestCase
 
     /**
      * @test
+     *
      * @dataProvider stateProvider
      */
     public function it_requires_a_valid_state(?string $state, int $status)

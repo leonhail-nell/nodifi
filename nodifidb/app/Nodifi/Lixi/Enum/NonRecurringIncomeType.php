@@ -9,7 +9,6 @@ use App\Nodifi\Lixi\Enum;
  * @method static self oneOffGovernmentSupplement()
  * @method static self other()
  * @method static self saleOfBusinessAsset()
- *
  * @method static bool isATOCashBoosts(int|string $value = null)
  * @method static bool isOneOffGovernmentSupplement(int|string $value = null)
  * @method static bool isOther(int|string $value = null)

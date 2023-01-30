@@ -22,7 +22,6 @@ use App\Nodifi\Lixi\Enum;
  * @method static self tractorTracked()
  * @method static self tractorWheeled()
  * @method static self tractorFrontAttachments()
- *
  * @method static bool isAllTerrainVehicle(int|string $value = null)
  * @method static bool isCropsHay(int|string $value = null)
  * @method static bool isFencing(int|string $value = null)

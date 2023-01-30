@@ -17,7 +17,6 @@ use App\Nodifi\Lixi\Enum;
  * @method static self lifeInsurance()
  * @method static self other()
  * @method static self trauma()
- *
  * @method static bool isBodyCorporate(int|string $value = null)
  * @method static bool isBuildingInsurance(int|string $value = null)
  * @method static bool isBuildingReplacement(int|string $value = null)

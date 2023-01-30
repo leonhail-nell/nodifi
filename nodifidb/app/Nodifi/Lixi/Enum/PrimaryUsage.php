@@ -9,7 +9,6 @@ use App\Nodifi\Lixi\Enum;
  * @method static self industrial()
  * @method static self residential()
  * @method static self rural()
- *
  * @method static bool isCommercial(int|string $value = null)
  * @method static bool isIndustrial(int|string $value = null)
  * @method static bool isResidential(int|string $value = null)

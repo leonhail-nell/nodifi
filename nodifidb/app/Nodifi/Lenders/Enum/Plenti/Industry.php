@@ -28,7 +28,6 @@ use Spatie\Enum\Enum;
  * @method static self superannuation()
  * @method static self technology()
  * @method static self other()
- *
  * @method static bool isAgribusiness(int|string $value = null)
  * @method static bool isAssetWealthManagement(int|string $value = null)
  * @method static bool isBankingAndCapitalMarkets(int|string $value = null)

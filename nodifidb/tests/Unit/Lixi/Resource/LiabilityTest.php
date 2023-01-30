@@ -69,6 +69,7 @@ class LiabilityTest extends MappingTest
 
     /**
      * @test
+     *
      * @dataProvider liabilityTypeProvider
      */
     public function it_correctly_identifies_the_liability_amount(LiabilityType $type, string $field)

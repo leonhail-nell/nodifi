@@ -32,7 +32,6 @@ use Spatie\Enum\Enum;
  * @method static self smallBusiness()
  * @method static self tax()
  * @method static self trailer()
- *
  * @method static bool isCar(int|string $value = null)
  * @method static bool isCaravan(int|string $value = null)
  * @method static bool isConsolidation(int|string $value = null)

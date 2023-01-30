@@ -12,7 +12,6 @@ use App\Nodifi\Lixi\Enum;
  * @method static self listedShares()
  * @method static self options()
  * @method static self unlistedShares()
- *
  * @method static bool isBearerSecurities(int|string $value = null)
  * @method static bool isDebentures(int|string $value = null)
  * @method static bool isInscribedStockCth(int|string $value = null)

@@ -11,7 +11,6 @@ use App\Nodifi\Lixi\Enum;
  * @method static self tennantCommonInEqualShares()
  * @method static self tennantCommonInSharesOf()
  * @method static self timeShare()
- *
  * @method static bool isCompanyShare(int|string $value = null)
  * @method static bool isJointTenants(int|string $value = null)
  * @method static bool isSole(int|string $value = null)

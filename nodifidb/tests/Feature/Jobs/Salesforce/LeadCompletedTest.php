@@ -43,6 +43,7 @@ class LeadCompletedTest extends TenantedTestCase
 
     /**
      * @test
+     *
      * @dataProvider leadFormTypeProvider
      */
     public function it_will_push_to_salesforce_if_lead_is_created(string $formType)
@@ -83,10 +84,10 @@ class LeadCompletedTest extends TenantedTestCase
             $this->assertSame('fake-sf-Lead-id', $assisterSubmission->external_reference);
 
             $this->assertEqualsCanonicalizing([
-                    'sf-lead' => 'fake-sf-Lead-id',
-                    'sf-application-number' => 'fake-enquiry-number',
-                    'sf-frontend-submission' => 'fake-sf-Frontend_Submission__c-id',
-                ], $assisterSubmission->external_data);
+                'sf-lead' => 'fake-sf-Lead-id',
+                'sf-application-number' => 'fake-enquiry-number',
+                'sf-frontend-submission' => 'fake-sf-Frontend_Submission__c-id',
+            ], $assisterSubmission->external_data);
         });
 
         tap($application->fresh(), function (Application $application) {
@@ -152,6 +153,7 @@ class LeadCompletedTest extends TenantedTestCase
 
     /**
      * @test
+     *
      * @dataProvider leadFormTypeProvider
      */
     public function it_will_dispatch_the_correct_job_if_lead_is_created(string $formType)
@@ -304,6 +306,7 @@ class LeadCompletedTest extends TenantedTestCase
 
     /**
      * @test
+     *
      * @dataProvider leadFormSourceProvider
      */
     public function it_will_send_sms_from_specific_lead_form(string $leadForm)
@@ -355,6 +358,7 @@ class LeadCompletedTest extends TenantedTestCase
 
     /**
      * @test
+     *
      * @dataProvider assisterProvider
      */
     public function it_dispatches_the_job_based_on_default_assister(
@@ -406,6 +410,7 @@ class LeadCompletedTest extends TenantedTestCase
 
     /**
      * @test
+     *
      * @dataProvider leadTypeAndExpandedValueProvider
      */
     public function it_will_expand_the_tick_n_flick_lead_after_submitting_to_salesforce(
@@ -458,7 +463,7 @@ class LeadCompletedTest extends TenantedTestCase
                 'aggregator' => 'other',
                 'state' => 'VIC',
             ],
-            ];
+        ];
 
         $application = FactoryHelpers::factory('applications')->create(['meta_data' => $agilityForm]);
 
@@ -493,11 +498,11 @@ class LeadCompletedTest extends TenantedTestCase
 
         tap($application->assisterSubmissions()->active()->first(), function (AssisterSubmission $assisterSubmission) {
             $this->assertEqualsCanonicalizing([
-                    'sf-lead' => 'fake-sf-Lead-id',
-                    'sf-file-note' => 'Your Name: John Doe<br />Your Email: johndoe@test.com.au<br />Your Number: 0484371494<br />State: VIC<br />Aggregator: other',
-                    'sf-application-number' => 'fake-enquiry-number',
-                    'sf-frontend-submission' => 'fake-sf-Frontend_Submission__c-id',
-                ], $assisterSubmission->external_data);
+                'sf-lead' => 'fake-sf-Lead-id',
+                'sf-file-note' => 'Your Name: John Doe<br />Your Email: johndoe@test.com.au<br />Your Number: 0484371494<br />State: VIC<br />Aggregator: other',
+                'sf-application-number' => 'fake-enquiry-number',
+                'sf-frontend-submission' => 'fake-sf-Frontend_Submission__c-id',
+            ], $assisterSubmission->external_data);
         });
     }
 

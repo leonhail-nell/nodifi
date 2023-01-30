@@ -30,9 +30,9 @@ trait AuthorizesUsers
     }
 
     /**
-     * @param \Illuminate\Support\Collection<array-key, \App\Models\Application\Group>|\App\Models\Application\Group|null $groups
+     * @param  \Illuminate\Support\Collection<array-key, \App\Models\Application\Group>|\App\Models\Application\Group|null  $groups
      *     The groups the entities being checked belong to.
-     * @param \Illuminate\Support\Collection<array-key, \App\User>|\App\User|null $users
+     * @param  \Illuminate\Support\Collection<array-key, \App\User>|\App\User|null  $users
      *     The users the entities being checked belong to.
      */
     protected function check($groups, $users = null, ?User $authorizingUser = null): bool

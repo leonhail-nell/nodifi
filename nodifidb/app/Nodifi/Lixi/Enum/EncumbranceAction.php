@@ -8,7 +8,6 @@ use Spatie\Enum\Enum;
  * @method static self continue()
  * @method static self discharge()
  * @method static self register()
- *
  * @method static self isContinue(int|string $value = null)
  * @method static self isDischarge(int|string $value = null)
  * @method static self isRegister(int|string $value = null)

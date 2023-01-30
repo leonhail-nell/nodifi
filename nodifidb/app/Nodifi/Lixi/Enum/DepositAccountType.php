@@ -8,7 +8,6 @@ use App\Nodifi\Lixi\Enum;
  * @method static self standard()
  * @method static self termDeposit()
  * @method static self transactional()
- *
  * @method static bool isStandard(int|string $value = null)
  * @method static bool isTermDeposit(int|string $value = null)
  * @method static bool isTransactional(int|string $value = null)

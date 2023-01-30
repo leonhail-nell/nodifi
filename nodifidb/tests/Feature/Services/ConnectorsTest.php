@@ -31,6 +31,7 @@ class ConnectorsTest extends TenantedTestCase
 
     /**
      * @test
+     *
      * @dataProvider createConnectorDataProvider
      */
     public function it_creates_a_connector($connectorTypeSlug, $settings, $expectedSettings)
@@ -61,6 +62,7 @@ class ConnectorsTest extends TenantedTestCase
 
     /**
      * @test
+     *
      * @dataProvider createInvalidConnectorDataProvider
      */
     public function it_fails_to_create_connector_with_invalid_settings($request, $errorKeys)
@@ -109,6 +111,7 @@ class ConnectorsTest extends TenantedTestCase
 
     /**
      * @test
+     *
      * @dataProvider unauthorisedUserProvider
      */
     public function it_fails_to_create_connector_with_unauthorised_user($username, $ownerUsername)
@@ -127,6 +130,7 @@ class ConnectorsTest extends TenantedTestCase
 
     /**
      * @test
+     *
      * @dataProvider authorisedUserProvider
      */
     public function it_creates_connector_with_authorised_user($username, $ownerUsername)
@@ -185,6 +189,7 @@ class ConnectorsTest extends TenantedTestCase
 
     /**
      * @test
+     *
      * @dataProvider updateConnectorDataProvider
      */
     public function it_updates_a_connector($connectorTypeSlug, $settings, $updatedSettings, $expectedSettings)
@@ -212,6 +217,7 @@ class ConnectorsTest extends TenantedTestCase
 
     /**
      * @test
+     *
      * @dataProvider updateInvalidConnectorDataProvider
      */
     public function it_fails_to_update_connector_with_invalid_settings(
@@ -252,6 +258,7 @@ class ConnectorsTest extends TenantedTestCase
 
     /**
      * @test
+     *
      * @dataProvider unauthorisedUserProvider
      */
     public function it_fails_to_update_connector_with_unauthorised_user($username, $ownerUsername)
@@ -281,6 +288,7 @@ class ConnectorsTest extends TenantedTestCase
 
     /**
      * @test
+     *
      * @dataProvider authorisedUserProvider
      */
     public function it_updates_connector_with_authorised_user($username, $ownerUsername)
@@ -354,6 +362,7 @@ class ConnectorsTest extends TenantedTestCase
 
     /**
      * @test
+     *
      * @dataProvider displayConnectorsInvalidRequestProvider
      */
     public function it_fails_to_display_connectors_for_invalid_requests($request, $errorKeys)
@@ -371,6 +380,7 @@ class ConnectorsTest extends TenantedTestCase
 
     /**
      * @test
+     *
      * @dataProvider unauthorisedUserProvider
      */
     public function it_fails_to_display_connectors_for_unauthorised_users($username, $ownerUsername)
@@ -385,6 +395,7 @@ class ConnectorsTest extends TenantedTestCase
 
     /**
      * @test
+     *
      * @dataProvider authorisedUserProvider
      */
     public function it_displays_connectors_for_authorised_users($username, $ownerUsername)

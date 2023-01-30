@@ -15,24 +15,41 @@
         {
             "type": "vcs",
             "url": "https://github.com/michaeldyrynda/saloon-laravel.git"
+        },
+        {
+            "type": "vcs",
+            "url": "https://github.com/positivegroup/laravel-json-api.git"
+        },
+        {
+            "type": "vcs",
+            "url": "https://github.com/positivegroup/json-api-testing.git"
+        },
+        {
+            "type": "vcs",
+            "url": "https://github.com/positivegroup/utils-object.git"
+        },
+        {
+            "type": "vcs",
+            "url": "https://github.com/positivegroup/tenancy.git"
         }
     ],
     "require": {
-        "php": "^7.4",
+        "php": "^8.0",
         "ext-zip": "^1.15",
         "barryvdh/laravel-snappy": "^0.4.8",
         "binarytorch/larecipe": "^2.4",
-        "cloudcreativity/laravel-json-api": "^1.5",
+        "cloudcreativity/laravel-json-api": "dev-1.x-php80#3bb4955",
         "doctrine/dbal": "^2.10",
         "fideloper/proxy": "^4.0",
         "fruitcake/laravel-cors": "^2.0",
         "google/apiclient": "^2.12",
         "kitetail/zttp": "^0.6.0",
+        "laminas/laminas-diactoros": "2.12.0",
         "laravel/envoy": "^2.8",
         "laravel/framework": "6.*",
-        "laravel/passport": "^8.0",
+        "laravel/passport": "^9.4",
         "laravel/tinker": "^1.0",
-        "lcobucci/jwt": "3.3.3",
+        "lcobucci/jwt": "^4.0",
         "league/flysystem-aws-s3-v3": "~1.0",
         "league/iso3166": "^4.1",
         "moneyphp/money": "^3.3",
@@ -40,16 +57,15 @@
         "socialiteproviders/okta": "^4.1",
         "spatie/data-transfer-object": "^2.8",
         "spatie/enum": "^3.11",
-        "stancl/tenancy": "^2.3",
+        "stancl/tenancy": "dev-2.x-php80",
         "symfony/process": "^4.4"
     },
     "require-dev": {
         "barryvdh/laravel-ide-helper": "^2.8",
-        "beyondcode/laravel-dump-server": "^1.0",
-        "cloudcreativity/json-api-testing": "^1.2|^2.0",
+        "cloudcreativity/json-api-testing": "dev-v2.1.0-php80#f26dec7",
         "fakerphp/faker": "^1.19",
         "filp/whoops": "^2.0",
-        "laravel/telescope": "^3.0",
+        "laravel/pint": "^1.2",
         "matt-allan/laravel-code-style": "^0.4.0",
         "mockery/mockery": "^1.0",
         "nunomaduro/collision": "^3.0",
@@ -64,10 +80,7 @@
     "config": {
         "optimize-autoloader": true,
         "preferred-install": "dist",
-        "sort-packages": true,
-        "platform": {
-            "php": "7.4.27"
-        }
+        "sort-packages": true
     },
     "extra": {
         "laravel": {
@@ -104,8 +117,8 @@
         "post-create-project-cmd": [
             "@php artisan key:generate --ansi"
         ],
-        "check-style": "php-cs-fixer fix --dry-run --diff",
-        "fix-style": "php-cs-fixer fix",
+        "check-style": "./vendor/bin/pint --test",
+        "fix-style": "./vendor/bin/pint",
         "test-fast": [
             "Composer\\Config::disableProcessTimeout",
             "php -d memory_limit=-1 vendor/bin/phpunit -c phpunit.example.xml --exclude-group FAM,Slow"

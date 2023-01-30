@@ -35,7 +35,6 @@ use App\Nodifi\Lixi\Enum;
  * @method static self unknown()
  * @method static self unsupported()
  * @method static self watercraft()
- *
  * @method static bool isAccount(int|string $value = null)
  * @method static bool isAgriculture(int|string $value = null)
  * @method static bool isAircraft(int|string $value = null)

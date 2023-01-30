@@ -129,6 +129,7 @@ class OtherSubmitServiceTest extends TenantedTestCase
 
     /**
      * @test
+     *
      * @dataProvider requiredFieldsProvider
      */
     public function it_should_validate_required_fields(string $field)

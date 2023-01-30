@@ -8,7 +8,6 @@ use App\Nodifi\Lixi\Enum;
  * @method static self financialAdvice()
  * @method static self financialAndLegalAdvice()
  * @method static self legalAdvice()
- *
  * @method static bool isFinancialAdvice(int|string $value = null)
  * @method static bool isFinancialAndLegalAdvice(int|string $value = null)
  * @method static bool isLegalAdvice(int|string $value = null)

@@ -12,7 +12,6 @@ namespace App\Nodifi\Enum\Values;
  * @method static self selfEmployedOther()
  * @method static self notGainFullyEmployed()
  * @method static self otherIncome()
- *
  * @method static bool isFullTime(int|string $value = null)
  * @method static bool isPartTime(int|string $value = null)
  * @method static bool isCasual(int|string $value = null)

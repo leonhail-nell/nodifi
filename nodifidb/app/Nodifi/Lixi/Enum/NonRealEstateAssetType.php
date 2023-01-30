@@ -24,7 +24,6 @@ use App\Nodifi\Lixi\Enum;
  * @method static self toolsOfTrade()
  * @method static self waterRights()
  * @method static self watercraft()
- *
  * @method static bool isAgricultural(int|string $value = null)
  * @method static bool isAircraft(int|string $value = null)
  * @method static bool isBusiness(int|string $value = null)

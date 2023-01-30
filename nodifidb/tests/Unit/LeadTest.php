@@ -12,6 +12,7 @@ class LeadTest extends TenantedTestCase
 {
     /**
      * @test
+     *
      * @dataProvider leadLoanTypeProvider
      */
     public function it_correctly_identifies_the_loan_type(
@@ -63,6 +64,7 @@ class LeadTest extends TenantedTestCase
 
     /**
      * @test
+     *
      * @dataProvider leadOppLoanTypeProvider
      */
     public function it_correctly_identifies_the_opp_loan_type(

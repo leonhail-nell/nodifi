@@ -10,7 +10,6 @@ use App\Nodifi\Lixi\Enum;
  * @method static self referredToAssessor()
  * @method static self satisfied()
  * @method static self waived()
- *
  * @method static bool isNotSatisfied(int|string $value = null)
  * @method static bool isOpen(int|string $value = null)
  * @method static bool isReferredToAssessor(int|string $value = null)

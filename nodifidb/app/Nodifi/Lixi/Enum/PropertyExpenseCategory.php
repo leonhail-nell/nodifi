@@ -7,7 +7,6 @@ use App\Nodifi\Lixi\Enum;
 /**
  * @method static self bodyCorporateFeesStrataFeesAndLandTax()
  * @method static self runningCosts()
- *
  * @method static bool isBodyCorporateFeesStrataFeesAndLandTax(int|string $value = null)
  * @method static bool isRunningCosts(int|string $value = null)
  */

@@ -8,7 +8,6 @@ use App\Nodifi\Lixi\Enum;
  * @method static self blue()
  * @method static self green()
  * @method static self yellow()
- *
  * @method static bool isBlue(int|string $value = null)
  * @method static bool isGreen(int|string $value = null)
  * @method static bool isYellow(int|string $value = null)

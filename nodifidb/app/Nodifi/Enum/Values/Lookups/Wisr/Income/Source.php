@@ -13,7 +13,6 @@ use Spatie\Enum\Enum;
  * @method static self rentalIncome()
  * @method static self selfEmployedBusinessIncome()
  * @method static self governmentBenefits()
- *
  * @method static bool isInvestmentsInterest(int|string $value = null)
  * @method static bool isInvestmentsDividends(int|string $value = null)
  * @method static bool isRentalIncome(int|string $value = null)

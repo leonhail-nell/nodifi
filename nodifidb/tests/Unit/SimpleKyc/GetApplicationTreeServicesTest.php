@@ -24,6 +24,7 @@ class GetApplicationTreeServicesTest extends TestCase
 
     /**
      * @test
+     *
      * @group SimpleKyc-Unit
      */
     public function it_transforms_a_get_application_tree_services_response()

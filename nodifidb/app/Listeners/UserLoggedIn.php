@@ -12,6 +12,7 @@ class UserLoggedIn
     /**
      * Handle the event.
      * Reference : https://laravel.com/docs/6.x/passport#events.
+     *
      * @param  object  $event
      * @return void
      */

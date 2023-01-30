@@ -10,7 +10,6 @@ class FLX8893CalculationLoanTypePatch extends Seeder
 {
     public function run()
     {
-
         //  set the calculations.app_loan_type = 'Personal Loan'
         DB::table('calculations as c')
             ->leftjoin('loans as l', 'c.application_id', '=', 'l.application_id')

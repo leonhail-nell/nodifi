@@ -25,6 +25,7 @@ class GetApplicationsTest extends TestCase
 
     /**
      * @test
+     *
      * @group SimpleKyc-Unit
      */
     public function it_transforms_get_applications_responses()
@@ -51,6 +52,7 @@ class GetApplicationsTest extends TestCase
 
     /**
      * @test
+     *
      * @group SimpleKyc-Unit
      */
     public function it_handles_no_applications_found()

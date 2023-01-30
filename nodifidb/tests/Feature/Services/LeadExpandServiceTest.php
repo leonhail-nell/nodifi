@@ -63,6 +63,7 @@ class LeadExpandServiceTest extends TenantedTestCase
 
     /**
      * @test
+     *
      * @dataProvider leadRequiredFieldsProvider
      */
     public function it_should_validate_lead_required_fields(string $databaseField, string $payloadField, string $applicationType = null)
@@ -91,6 +92,7 @@ class LeadExpandServiceTest extends TenantedTestCase
 
     /**
      * @test
+     *
      * @dataProvider commercialApplicationTypesProvider
      * @dataProvider nonCommercialApplicationTypesProvider
      */
@@ -225,6 +227,7 @@ class LeadExpandServiceTest extends TenantedTestCase
 
     /**
      * @test
+     *
      * @dataProvider commercialApplicationTypesProvider
      */
     public function should_have_updated_business_abn_number_and_gst_registered_from_lead_when_loan_type(string $applicationType)
@@ -510,6 +513,7 @@ class LeadExpandServiceTest extends TenantedTestCase
 
     /**
      * @test
+     *
      * @dataProvider resourceTypeProvider
      */
     public function should_not_allow_non_lead_type($resourceType)

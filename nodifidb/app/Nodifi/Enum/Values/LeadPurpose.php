@@ -27,7 +27,6 @@ namespace App\Nodifi\Enum\Values;
  * @method static self socialSecurityCentrelink()
  * @method static self other()
  * @method static self manualClone()
- *
  * @method static bool isCarLoan(int|string $value = null)
  * @method static bool isBikeLoan(int|string $value = null)
  * @method static bool isAgriculturalMachineryLoan(int|string $value = null)

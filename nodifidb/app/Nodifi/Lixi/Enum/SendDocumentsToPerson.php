@@ -12,7 +12,6 @@ use App\Nodifi\Lixi\Enum;
  * @method static self myself()
  * @method static self other()
  * @method static self solicitor()
- *
  * @method static bool isAccountant(int|string $value = null)
  * @method static bool isBankInternalTeam(int|string $value = null)
  * @method static bool isBranch(int|string $value = null)

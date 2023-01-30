@@ -17,6 +17,7 @@ class NormalisePaymentFrequencyTest extends TestCase
 
     /**
      * @test
+     *
      * @dataProvider monthlyFrequencyProvider
      */
     public function it_normalises_to_monthly(string $frequency, float $amount, float $monthlyAmount)
@@ -29,6 +30,7 @@ class NormalisePaymentFrequencyTest extends TestCase
 
     /**
      * @test
+     *
      * @dataProvider annualFrequencyProvider
      */
     public function it_normalises_to_annual(string $frequency, float $amount, float $annualAmount)

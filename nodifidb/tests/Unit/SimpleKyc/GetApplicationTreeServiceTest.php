@@ -26,6 +26,7 @@ class GetApplicationTreeServiceTest extends TestCase
 
     /**
      * @test
+     *
      * @group SimpleKyc-Unit
      */
     public function it_can_transform_a_get_application_tree_service_response_with_no_data()
@@ -44,6 +45,7 @@ class GetApplicationTreeServiceTest extends TestCase
 
     /**
      * @test
+     *
      * @group SimpleKyc-Unit
      */
     public function it_can_transform_a_get_application_tree_service_response()

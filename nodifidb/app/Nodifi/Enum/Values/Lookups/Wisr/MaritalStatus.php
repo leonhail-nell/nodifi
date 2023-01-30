@@ -15,7 +15,6 @@ use Spatie\Enum\Enum;
  * @method static self divorced()
  * @method static self widowed()
  * @method static self other()
- *
  * @method static bool isSingle(int|string $value = null)
  * @method static bool isMarried(int|string $value = null)
  * @method static bool isDeFacto(int|string $value = null)

@@ -11,7 +11,6 @@ use App\Nodifi\Lixi\Enum;
  * @method static self prepaidInterest()
  * @method static self principalInterestFees()
  * @method static self principalAndInterest()
- *
  * @method static bool isInterestCapitalised(int|string $value = null)
  * @method static bool isInterestOnly(int|string $value = null)
  * @method static bool isInterestPartiallyCapitalised(int|string $value = null)

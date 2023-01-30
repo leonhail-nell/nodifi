@@ -47,7 +47,7 @@ abstract class SalesforcePush
 
     public $client;
 
-    public function __construct(?Application $application, ?Lead $lead = null, AssisterSlug $assister, ?Flow $flow = null, $auth = null, $ip = null, $client = null)
+    public function __construct(?Application $application, ?Lead $lead, AssisterSlug $assister, ?Flow $flow = null, $auth = null, $ip = null, $client = null)
     {
         $this->application = $application;
         $this->flow = $flow;
@@ -224,13 +224,13 @@ abstract class SalesforcePush
     private function getSFApplicationNumber(string $sfObjectId, string $salesforceObj = 'Lead'): string
     {
         switch ($salesforceObj) {
-        case 'Opportunity':
-            return $this->salesforce->fetchOppNumber($sfObjectId);
-        case 'Case':
-            return $this->salesforce->fetchCaseApplicationNumber($sfObjectId);
-        default:
-            return $this->salesforce->fetchLeadEnquiryNumber($sfObjectId);
-       }
+            case 'Opportunity':
+                return $this->salesforce->fetchOppNumber($sfObjectId);
+            case 'Case':
+                return $this->salesforce->fetchCaseApplicationNumber($sfObjectId);
+            default:
+                return $this->salesforce->fetchLeadEnquiryNumber($sfObjectId);
+        }
     }
 
     public function success(string $sfObjectId, string $salesforceObj = 'Lead')

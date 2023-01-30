@@ -10,7 +10,6 @@ namespace App\Nodifi\Enum\Values;
  * @method static self committed()
  * @method static self closedLost()
  * @method static self closedWon()
- *
  * @method static bool isDraft(int|string $value = null)
  * @method static bool isReview(int|string $value = null)
  * @method static bool isSubmitted(int|string $value = null)

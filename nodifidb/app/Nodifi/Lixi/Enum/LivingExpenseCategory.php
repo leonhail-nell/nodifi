@@ -30,7 +30,6 @@ use App\Nodifi\Lixi\Enum;
  * @method static self sicknessAndPersonalAccidentInsuranceLifeInsurance()
  * @method static self telephoneInternetPayTVAndMediaStreamingSubscriptions()
  * @method static self transport()
- *
  * @method static bool isBodyCorporateFeesStrataFeesAndLandTaxOnOwnerOccupiedPrincipalPlaceOfResidence(int|string $value = null)
  * @method static bool isChildcare(int|string $value = null)
  * @method static bool isClothingAndPersonalCare(int|string $value = null)
@@ -56,7 +55,6 @@ use App\Nodifi\Lixi\Enum;
  * @method static bool isTransport(int|string $value = null)
  *
  * These are custom values mapped to the MyCRM-Lixi integration via the @Description attribute
- *
  * @method static self childCare()
  * @method static self higherEducationVocationalTrainingexcludingHECSHELP()
  * @method static self privateSchoolCosts()
@@ -99,7 +97,6 @@ use App\Nodifi\Lixi\Enum;
  * @method static self councilRates()
  * @method static self electricityGas()
  * @method static self waterSewer()
- *
  * @method static bool isChildCare(int|string $value = null)
  * @method static bool isHigherEducationVocationalTrainingexcludingHECSHELP(int|string $value = null)
  * @method static bool isPrivateSchoolCosts(int|string $value = null)

@@ -9,7 +9,6 @@ use App\Nodifi\Lixi\Enum;
  * @method static self other()
  * @method static self otherFinancialInstitutionDiscount()
  * @method static self retentionPricing()
- *
  * @method static bool isDiscountExtension(int|string $value = null)
  * @method static bool isOther(int|string $value = null)
  * @method static bool isOtherFinancialInstitutionDiscount(int|string $value = null)

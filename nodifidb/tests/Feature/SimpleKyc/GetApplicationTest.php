@@ -26,6 +26,7 @@ class GetApplicationTest extends SimpleKycTest
 
     /**
      * @test
+     *
      * @group SimpleKyc-Integration
      */
     public function it_can_fetch_an_existing_application()
@@ -40,6 +41,7 @@ class GetApplicationTest extends SimpleKycTest
 
     /**
      * @test
+     *
      * @group SimpleKyc-Integration
      */
     public function it_handles_a_missing_application()
@@ -54,6 +56,7 @@ class GetApplicationTest extends SimpleKycTest
 
     /**
      * @test
+     *
      * @group SimpleKyc-Integration
      */
     public function it_can_fetch_all_applications_created_between_two_dates()
@@ -79,6 +82,7 @@ class GetApplicationTest extends SimpleKycTest
 
     /**
      * @test
+     *
      * @group SimpleKyc-Integration
      */
     public function it_can_ommit_the_created_to_argument()
@@ -102,6 +106,7 @@ class GetApplicationTest extends SimpleKycTest
 
     /**
      * @test
+     *
      * @group SimpleKyc-Integration
      */
     public function it_can_get_application_data()
@@ -116,6 +121,7 @@ class GetApplicationTest extends SimpleKycTest
 
     /**
      * @test
+     *
      * @group SimpleKyc-Integration
      */
     public function it_handles_a_missing_application_when_fetching_application_data()

@@ -36,7 +36,7 @@ class BaseAdapter extends AbstractAdapter
     /**
      * Adapter constructor.
      *
-     * @param StandardStrategy $paging
+     * @param  StandardStrategy  $paging
      */
 
     //  https://laravel-json-api.readthedocs.io/en/latest/fetching/inclusion/#eager-loading
@@ -51,8 +51,8 @@ class BaseAdapter extends AbstractAdapter
     }
 
     /**
-     * @param Builder $query
-     * @param Collection $filters
+     * @param  Builder  $query
+     * @param  Collection  $filters
      * @return void
      */
     protected function filter($query, Collection $filters)
@@ -70,7 +70,7 @@ class BaseAdapter extends AbstractAdapter
     }
 
     /**
-     * @param string|null $modelKey
+     * @param  string|null  $modelKey
      * @return HasMany
      */
     protected function hasMany($modelKey = null)

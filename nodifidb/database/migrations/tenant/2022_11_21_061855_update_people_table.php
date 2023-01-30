@@ -8,7 +8,7 @@ class UpdatePeopleTable extends Migration
 {
     public function up()
     {
-        Schema::table('people', function(Blueprint $table) {
+        Schema::table('people', function (Blueprint $table) {
             $table->date('passport_issue_date')->nullable()->after('passport_expiry');
             $table->string('passport_country_of_issue')->nullable()->after('passport_issue_date');
             $table->date('medicare_expiry')->nullable()->after('medicare_number');

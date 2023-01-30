@@ -155,7 +155,7 @@ class SObject
     }
 
     /**
-     * @param string $contents
+     * @param  string  $contents
      * @return array
      */
     public function xml2array($contents, $get_attributes = 1)
@@ -221,7 +221,7 @@ class SObject
 
                         //Check for nil and ignore other attributes.
                         if (isset($attributes) && isset($attributes['xsi:nil']) && ! strcasecmp($attributes['xsi:nil'],
-                                'true')
+                            'true')
                         ) {
                             $result = null;
                         }

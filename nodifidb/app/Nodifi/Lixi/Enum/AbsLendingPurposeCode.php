@@ -50,7 +50,6 @@ use App\Nodifi\Lixi\Enum;
  * @method static self ABS343()
  * @method static self ABS348()
  * @method static self ABS349()
- *
  * @method static bool isABS121(int|string $value = null)
  * @method static bool isABS123(int|string $value = null)
  * @method static bool isABS125(int|string $value = null)

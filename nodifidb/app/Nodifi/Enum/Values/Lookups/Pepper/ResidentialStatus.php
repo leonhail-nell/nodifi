@@ -11,7 +11,6 @@ use App\Nodifi\Enum\Values\Lookups\Lookup;
  * @method static self other()
  * @method static self owner()
  * @method static self renter()
- *
  * @method static bool isBoarder(int|string $value = null)
  * @method static bool isBuyer(int|string $value = null)
  * @method static bool isLivingwithParents(int|string $value = null)

@@ -275,6 +275,7 @@ class ApplicationTest extends TenantedTestCase
 
     /**
      * @test
+     *
      * @dataProvider applicationLoanTypeProvider
      */
     public function it_will_return_the_correct_value_of_app_loan_type(
@@ -346,6 +347,7 @@ class ApplicationTest extends TenantedTestCase
 
     /**
      * @test
+     *
      * @dataProvider referralTypeProvider
      */
     public function it_correctly_identifies_the_referral_type(
@@ -381,6 +383,7 @@ class ApplicationTest extends TenantedTestCase
 
     /**
      * @test
+     *
      * @dataProvider actualLenderProvider
      */
     public function it_correctly_identifies_if_it_should_submit_to_actual_lender(
@@ -403,6 +406,7 @@ class ApplicationTest extends TenantedTestCase
 
     /**
      * @test
+     *
      * @dataProvider selectionLenderProvider
      */
     public function it_correctly_gets_selection_lender_quote_algo_relationship(

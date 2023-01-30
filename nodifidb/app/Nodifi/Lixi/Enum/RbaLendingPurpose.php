@@ -12,7 +12,6 @@ use App\Nodifi\Lixi\Enum;
  * @method static self purchaseNewDwelling()
  * @method static self purchaseOther()
  * @method static self refinance()
- *
  * @method static bool isConstruction(int|string $value = null)
  * @method static bool isFurtherAdvance(int|string $value = null)
  * @method static bool isOther(int|string $value = null)

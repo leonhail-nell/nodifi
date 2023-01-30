@@ -25,6 +25,7 @@ class ApplicationStatusTest extends SimpleKycTest
 
     /**
      * @test
+     *
      * @group SimpleKyc-Integration
      */
     public function it_can_retrieve_an_application_status()
@@ -48,6 +49,7 @@ class ApplicationStatusTest extends SimpleKycTest
 
     /**
      * @test
+     *
      * @group SimpleKyc-Integration
      */
     public function it_handles_a_missing_application()

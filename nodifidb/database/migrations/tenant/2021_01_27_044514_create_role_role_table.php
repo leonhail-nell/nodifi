@@ -13,8 +13,7 @@ class CreateRoleRoleTable extends Migration
      */
     public function up()
     {
-        Schema::create('role_role', function (Blueprint $table)
-        {
+        Schema::create('role_role', function (Blueprint $table) {
             $table->string('assigner_role_id');
             $table->string('assignee_role_id');
 

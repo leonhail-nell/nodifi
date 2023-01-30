@@ -206,6 +206,7 @@ class NonRealEstateAssetTest extends TestCase
 
     /**
      * @test
+     *
      * @dataProvider assetTypeProvider
      */
     public function it_can_identify_the_correct_asset_element(string $type)

@@ -14,6 +14,7 @@ class RelationshipsTest extends TenantedTestCase
 {
     /**
      * @test
+     *
      * @dataProvider relationshipProvider
      */
     public function it_correctly_relates_resources_and_kinds(string $relationship, string $kindId)

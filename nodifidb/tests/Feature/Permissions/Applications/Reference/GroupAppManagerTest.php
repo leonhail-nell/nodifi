@@ -20,6 +20,7 @@ class GroupAppManagerTest extends ReferenceResourceTest
      * This exists only to be able to run create tests for this actor exclusively.
      *
      * @test
+     *
      * @dataProvider famReferenceResourceProvider
      */
     public function cannot_create_a_reference_resource(string $resource)
@@ -31,6 +32,7 @@ class GroupAppManagerTest extends ReferenceResourceTest
      * This exists only to be able to run read tests for this actor exclusively.
      *
      * @test
+     *
      * @dataProvider famReferenceResourceProvider
      */
     public function can_read_a_reference_resource(string $resource)
@@ -42,6 +44,7 @@ class GroupAppManagerTest extends ReferenceResourceTest
      * This exists only to be able to run update tests for this actor exclusively.
      *
      * @test
+     *
      * @dataProvider famReferenceResourceProvider
      */
     public function cannot_update_a_reference_resource(string $resource)
@@ -53,6 +56,7 @@ class GroupAppManagerTest extends ReferenceResourceTest
      * This exists only to be able to run delete tests for this actor exclusively.
      *
      * @test
+     *
      * @dataProvider famReferenceResourceProvider
      */
     public function cannot_delete_a_reference_resource(string $resource)

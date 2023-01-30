@@ -24,7 +24,9 @@ class GetApplicationDataTest extends TestCase
 
     /**
      * @test
+     *
      * @group SimpleKyc-Unit
+     *
      * @dataProvider getApplicationDataResponseProvider
      */
     public function it_transforms_a_get_application_data_response(string $id, string $fixture)

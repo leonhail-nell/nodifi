@@ -25,6 +25,7 @@ class ConsumerParserTest extends TestCase
 
     /**
      * @test
+     *
      * @dataProvider consumerSecuredLenderProvider
      */
     public function it_creates_lenders_from_the_consumer_secured_sheet(
@@ -60,6 +61,7 @@ class ConsumerParserTest extends TestCase
 
     /**
      * @test
+     *
      * @dataProvider consumerUnsecuredLenderProvider
      */
     public function it_creates_lenders_from_the_consumer_unsecured_sheet(

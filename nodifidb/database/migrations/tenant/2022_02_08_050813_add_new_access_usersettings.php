@@ -22,7 +22,6 @@ class AddNewAccessUsersettings extends Migration
             $table->boolean('can_select_app_consumer_personal')->default(0)->after('attach_to_users_on_applications_updated');
             $table->boolean('can_select_app_commercial_asset')->default(0)->after('attach_to_users_on_applications_updated');
             $table->boolean('can_select_app_commercial_funding')->default(0)->after('attach_to_users_on_applications_updated');
-
         });
     }
 
@@ -35,15 +34,15 @@ class AddNewAccessUsersettings extends Migration
     {
         Schema::table('user_settings', function (Blueprint $table) {
             $table->dropColumn([
-                'can_select_application', 
-                'can_select_quote', 
+                'can_select_application',
+                'can_select_quote',
                 'can_select_tnf',
                 'can_select_scenario',
                 'can_select_app_consumer_asset',
                 'can_select_app_consumer_personal',
                 'can_select_app_consumer_personal',
                 'can_select_app_commercial_asset',
-                'can_select_app_commercial_funding'
+                'can_select_app_commercial_funding',
             ]);
         });
     }

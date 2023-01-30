@@ -19,6 +19,7 @@ class ApplicationLenderCredentialsTest extends TenantedTestCase
 {
     /**
      * @test
+     *
      * @dataProvider assisterSubmissionProvider
      */
     public function it_can_resolve_default_credentials_for_an_assister_application(
@@ -47,6 +48,7 @@ class ApplicationLenderCredentialsTest extends TenantedTestCase
 
     /**
      * @test
+     *
      * @dataProvider lenderSubmissionProvider
      */
     public function it_can_resolve_the_connector_credentials_for_a_lender_application(
@@ -89,6 +91,7 @@ class ApplicationLenderCredentialsTest extends TenantedTestCase
 
     /**
      * @test
+     *
      * @dataProvider lenderSubmissionProvider
      */
     public function it_errors_when_there_are_no_active_connectors_for_the_selected_lender(

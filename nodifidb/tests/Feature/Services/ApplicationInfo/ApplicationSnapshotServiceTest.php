@@ -151,7 +151,7 @@ final class ApplicationSnapshotServiceTest extends ApplicationInfoServiceTest
             'actual-broker-fee' => '990.00',
             'actual-lender-quote-algorithm-slug' => 'nod-asset-angle',
             'actual-total-commission' => '2644.00',
-          ], data_get($response, 'actual-selection'));
+        ], data_get($response, 'actual-selection'));
     }
 
     /** @test */
@@ -198,6 +198,7 @@ final class ApplicationSnapshotServiceTest extends ApplicationInfoServiceTest
 
     /**
      * @test
+     *
      * @dataProvider commercialIndividualAppTypeProvider
      */
     public function role_tree_is_not_available_and_finance_position_is_available(?string $kind)
@@ -205,9 +206,9 @@ final class ApplicationSnapshotServiceTest extends ApplicationInfoServiceTest
         /** @var \App\Models\Application\Application $application */
         $application = FactoryHelpers::factory('applications')
            ->states(
-                'grouped',
-                'commercial-individual',
-                'app-summary')
+               'grouped',
+               'commercial-individual',
+               'app-summary')
             ->create();
 
         $application->loan()->update([

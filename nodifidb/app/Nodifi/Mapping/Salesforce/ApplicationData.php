@@ -54,7 +54,6 @@ abstract class ApplicationData extends AuthenticateController
 
         foreach ($json['included'] as $key => $value) {
             switch ($value['type']) {
-
                 case 'businesses':
                 case 'people':
                     $resources['accounts'][] = $value;
@@ -70,7 +69,6 @@ abstract class ApplicationData extends AuthenticateController
                 default:
                     $resources[$value['type']][] = $value;
                     break;
-
             }
         }
 

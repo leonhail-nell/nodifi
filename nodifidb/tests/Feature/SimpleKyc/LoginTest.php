@@ -11,6 +11,7 @@ class LoginTest extends SimpleKycTest
 {
     /**
      * @test
+     *
      * @group SimpleKyc-Integration
      */
     public function it_can_login_to_the_simplekyc_api()
@@ -20,6 +21,7 @@ class LoginTest extends SimpleKycTest
 
     /**
      * @test
+     *
      * @group SimpleKyc-Integration
      */
     public function it_does_not_login_multiple_times()
@@ -31,6 +33,7 @@ class LoginTest extends SimpleKycTest
 
     /**
      * @test
+     *
      * @group SimpleKyc-Integration
      */
     public function it_handles_invalid_login_credentials()
@@ -45,6 +48,7 @@ class LoginTest extends SimpleKycTest
 
     /**
      * @test
+     *
      * @group SimpleKyc-Integration
      */
     public function it_handles_missing_missing_subscription_key()

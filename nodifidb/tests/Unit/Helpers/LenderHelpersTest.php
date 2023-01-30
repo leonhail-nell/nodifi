@@ -9,6 +9,7 @@ class LenderHelpersTest extends TestCase
 {
     /**
      * @test
+     *
      * @dataProvider flowSlugProvider
      */
     public function it_can_get_base_flow_slug_correctly($flowSlug, $expected)

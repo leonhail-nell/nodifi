@@ -10,7 +10,6 @@ use App\Nodifi\Lixi\Enum;
  * @method static self smartPhone()
  * @method static self tablet()
  * @method static self wearableDevice()
- *
  * @method static bool isLaptop(int|string $value = null)
  * @method static bool isOther(int|string $value = null)
  * @method static bool isSmartPhone(int|string $value = null)

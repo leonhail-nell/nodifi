@@ -13,7 +13,7 @@ class AddTempateQuoteSettingsTable extends Migration
      */
     public function up()
     {
-        Schema::table('quote_settings', function(Blueprint $table){
+        Schema::table('quote_settings', function (Blueprint $table) {
             $table->boolean('template')->after('customer_discount_rate')->default(0);
         });
     }

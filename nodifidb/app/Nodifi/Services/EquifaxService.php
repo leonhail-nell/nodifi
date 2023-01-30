@@ -67,7 +67,6 @@ class EquifaxService extends Service
 
     public function getCreditScore()
     {
-
         // * Prepare data -------------------------------------------------------------------------------------------------------------------
 
         $data = $this->data();
@@ -121,19 +120,19 @@ class EquifaxService extends Service
 
             */
 
-/*
-            $data = $data['data'];
+            /*
+                        $data = $data['data'];
 
-            if ( !array_key_exists('person-id', $data) ) {
-                abort(400, "Must contain data.person-id attribute.");
-            }
+                        if ( !array_key_exists('person-id', $data) ) {
+                            abort(400, "Must contain data.person-id attribute.");
+                        }
 
-            $this->person = Resources::getClass('people')::find($data['person-id']);
+                        $this->person = Resources::getClass('people')::find($data['person-id']);
 
-            if (is_null($this->person)) {
-                abort(404, "Person [{$data['person-id']}] not found.");
-            }
-*/
+                        if (is_null($this->person)) {
+                            abort(404, "Person [{$data['person-id']}] not found.");
+                        }
+            */
         }
 
         //load street type lookup
@@ -204,7 +203,6 @@ class EquifaxService extends Service
         $comprehensiveScore = $response['vsscore-data']['vsscore']['vsscore-masterscale'] ?? $response;
 
         if (is_numeric($comprehensiveScore)) {
-
             /*
              * * -------------------------------------------------------
              * TODO: Add CreditReport. Save result to CreditReports.
@@ -246,7 +244,6 @@ class EquifaxService extends Service
 
     private function callApi()
     {
-
         // * Prepare payload -------------------------------------------------------------------------------------------------------------------
 
         $payloadXml = $this->prepareXmlPayload();
@@ -297,22 +294,22 @@ class EquifaxService extends Service
 
             'soapenv:Header' => [
 
+                '@attributes' => [
+                    'xmlns:wsa' => 'http://www.w3.org/2005/08/addressing',
+                ],
+
+                'wsse:Security' => [
                     '@attributes' => [
-                        'xmlns:wsa' => 'http://www.w3.org/2005/08/addressing',
+                        'xmlns:wsse' => 'http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-secext-1.0.xsd',
+                    ],
+                    'wsse:UsernameToken' => [
+                        'wsse:Username' => config('equifax.username'),
+                        'wsse:Password' => config('equifax.password'),
                     ],
 
-                    'wsse:Security' => [
-                            '@attributes' => [
-                            'xmlns:wsse' => 'http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-secext-1.0.xsd',
-                        ],
-                            'wsse:UsernameToken' => [
-                                'wsse:Username' => config('equifax.username'),
-                                'wsse:Password' => config('equifax.password'),
-                            ],
-
-                    ],
-                    'wsa:To' => 'https://vedaxml.corp.dmz/sys2/soap11/score-seeker-v1-0',
-                    'wsa:Action' => 'http://vedaxml.com/score-seeker/EnquiryRequest',
+                ],
+                'wsa:To' => 'https://vedaxml.corp.dmz/sys2/soap11/score-seeker-v1-0',
+                'wsa:Action' => 'http://vedaxml.com/score-seeker/EnquiryRequest',
             ],
 
             'soapenv:Body' => [

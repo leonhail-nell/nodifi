@@ -46,6 +46,7 @@ class IncomeTest extends TenantedTestCase
 
     /**
      * @test
+     *
      * @dataProvider employmentJobStatusDataProvider
      */
     public function it_sets_valid_employment_job_status_enum_values(?string $employmentJobStatus)
@@ -65,6 +66,7 @@ class IncomeTest extends TenantedTestCase
 
     /**
      * @test
+     *
      * @dataProvider employmentOnProbationDataProvider
      */
     public function it_sets_valid_employment_on_probation_enum_values(?string $employmentOnProbation)
@@ -84,6 +86,7 @@ class IncomeTest extends TenantedTestCase
 
     /**
      * @test
+     *
      * @dataProvider incomePeriodDataProvider
      */
     public function it_sets_valid_income_period_enum_values(?string $incomePeriod)
@@ -103,6 +106,7 @@ class IncomeTest extends TenantedTestCase
 
     /**
      * @test
+     *
      * @dataProvider incomeSituationProvider
      */
     public function it_sets_valid_income_situation_enum_values(?string $incomeSituation)
@@ -122,6 +126,7 @@ class IncomeTest extends TenantedTestCase
 
     /**
      * @test
+     *
      * @dataProvider noIncomeReasonDataProvider
      */
     public function it_sets_valid_no_income_reason_enum_values(?string $noIncomeReason)
@@ -141,6 +146,7 @@ class IncomeTest extends TenantedTestCase
 
     /**
      * @test
+     *
      * @dataProvider reportingPeriodDataProvider
      */
     public function it_sets_valid_reporting_period_enum_values(?string $reportingPeriod)
@@ -160,6 +166,7 @@ class IncomeTest extends TenantedTestCase
 
     /**
      * @test
+     *
      * @dataProvider sameIndustryDataProvider
      */
     public function it_sets_valid_same_industry_enum_values(?string $sameIndustry)

@@ -54,7 +54,6 @@ class SMSService extends Service
         //* data might coming from application or lead
 
         if (isset($data['lead-id'])) {
-
             //* Get Lead records
             $this->recordId = $data['lead-id'];
             $lead = Lead::find($data['lead-id']);

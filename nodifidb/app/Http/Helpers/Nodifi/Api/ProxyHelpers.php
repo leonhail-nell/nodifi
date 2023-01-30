@@ -60,7 +60,7 @@ class ProxyHelpers
                     $inputs['use_defaults'] = 'No';
 
                     return $inputs;
-                break;
+                    break;
 
                 case 'glasses-guides':
 
@@ -73,7 +73,7 @@ class ProxyHelpers
                     ];
 
                     return $inputs;
-                break;
+                    break;
 
                 case 'abn-lookups':
 
@@ -108,7 +108,7 @@ class ProxyHelpers
                     }
 
                     return $inputs;
-                break;
+                    break;
 
                 case 'salesforce-account-provision':
 
@@ -125,15 +125,14 @@ class ProxyHelpers
                     Arr::set($inputs, 'business.partnerName', Str::limit(Arr::get($inputs, 'business.partnerName'), 80, ''));
 
                     return $inputs;
-                break;
+                    break;
 
                 default:
                     return;
-                break;
+                    break;
             }
         } else {
             switch ($apiRoute) {
-
                 case 'glasses-guides':
                 case 'abn-lookups':
                     return [
@@ -144,7 +143,7 @@ class ProxyHelpers
                             ],
                         ],
                     ];
-                break;
+                    break;
 
                 default:
                     //quotes
@@ -160,7 +159,7 @@ class ProxyHelpers
                             ],
                         ],
                     ];
-                break;
+                    break;
             }
         }
     }
@@ -192,11 +191,11 @@ class ProxyHelpers
             switch ($callFunction) {
                 case 'getClientAge':
                     $value = self::{$callFunction}($resource->$field);
-                break;
+                    break;
 
                 case 'getKindName':
                     $value = self::{$callFunction}($resource, $field);
-                break;
+                    break;
 
                 case 'getCurrentIncome':
                 case 'getCurrentOccupancy':
@@ -212,15 +211,15 @@ class ProxyHelpers
                         $value = self::{$callFunction}($resource)->$field;
                     }
 
-                break;
+                    break;
 
                 case 'getAbnRegisteredTerm':
                 case 'getGstRegisteredTerm':
                     $income = self::getCurrentIncome($resource);
                     $business = $income->businesses()->first();
                     $value = self::{$callFunction}($income, $business);
-                break;
-                // # updated logic to set previous residential(occupancy)/employment to 0 when current >= 36 months
+                    break;
+                    // # updated logic to set previous residential(occupancy)/employment to 0 when current >= 36 months
                 case 'getTimeInPreviousEmploymentMonths':
                 case 'getHowLongWasTheGapWeeks':
                     if (self::getTimeInEmploymentMonths($resource) >= 36) {
@@ -228,7 +227,7 @@ class ProxyHelpers
                     } else {
                         $value = self::{$callFunction}($resource);
                     }
-                break;
+                    break;
 
                 case 'getTermPreviousResidential':
                     if (self::getTermCurrentResidential($resource) >= 36) {
@@ -236,11 +235,11 @@ class ProxyHelpers
                     } else {
                         $value = self::{$callFunction}($resource);
                     }
-                break;
+                    break;
 
                 default:
                     $value = self::{$callFunction}($resource);
-                break;
+                    break;
             }
         } else {
             $value = $resource->{$field};
@@ -248,23 +247,23 @@ class ProxyHelpers
             switch ($field) {
                 case 'date_of_birth':
                     $value = $value ? $value->format('Y-m-d') : $value;
-                break;
+                    break;
 
                 case 'requested_broker_fee':
                     $value = is_numeric($value) ? $value : 2500;
-                break;
+                    break;
 
                 case 'requested_writing_rate':
                     $value = is_numeric($value) ? $value : 30;
-                break;
+                    break;
 
                 case 'customer_discount_rate':
                     $value = is_numeric($value) ? $value : 0;
-                break;
+                    break;
 
                 default:
                     $value = $value;
-                break;
+                    break;
             }
         }
 
@@ -293,7 +292,6 @@ class ProxyHelpers
             default:
                 $employment_type = 'Self-Employed - Company';
                 break;
-
         }
 
         return $employment_type;

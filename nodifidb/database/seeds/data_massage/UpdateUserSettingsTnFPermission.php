@@ -29,6 +29,6 @@ class UpdateUserSettingsTnFPermission extends Seeder
             'can_select_app_consumer_personal' => 1,
             'can_select_app_commercial_asset' => 1,
             'can_select_app_commercial_funding' => 1,
-         ]);
+        ]);
     }
 }

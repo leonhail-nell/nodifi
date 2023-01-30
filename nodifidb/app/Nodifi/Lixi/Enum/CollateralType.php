@@ -7,7 +7,6 @@ use App\Nodifi\Lixi\Enum;
 /**
  * @method static self commercial()
  * @method static self consumer()
- *
  * @method static bool isCommercial(int|string $value = null)
  * @method static bool isConsumer(int|string $value = null)
  */

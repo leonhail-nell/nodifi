@@ -14,6 +14,7 @@ class ConvertApplicationFkToNullable extends Migration
         'flx1_flow_statuses', 'parts', 'subs', 'bids', 'leads',
         'calculations', 'mapping_results', 'file_notes',
     ];
+
     /**
      * Run the migrations.
      *
@@ -23,7 +24,7 @@ class ConvertApplicationFkToNullable extends Migration
     {
         DB::statement('SET FOREIGN_KEY_CHECKS=0;');
 
-        foreach(self::FAM_TABLES as $table) {
+        foreach (self::FAM_TABLES as $table) {
             $this->changeToNullable($table);
         }
 
@@ -39,14 +40,15 @@ class ConvertApplicationFkToNullable extends Migration
     {
         DB::statement('SET FOREIGN_KEY_CHECKS=0;');
 
-        foreach(self::FAM_TABLES as $table) {
+        foreach (self::FAM_TABLES as $table) {
             $this->changeToNullable($table, false);
         }
 
         DB::statement('SET FOREIGN_KEY_CHECKS=1;');
     }
 
-    private function changeToNullable($tableName, $isNullable = true) {
+    private function changeToNullable($tableName, $isNullable = true)
+    {
         Schema::table($tableName, function (Blueprint $table) use ($isNullable) {
             $table->unsignedInteger('application_id')->nullable($isNullable)->change();
         });

@@ -13,9 +13,9 @@ class RenameSubsSfFields extends Migration
      */
     public function up()
     {
-        Schema::table('subs', function(Blueprint $table) {
-            $table->renameColumn('sf_lead_id'       , 'sf_lead');
-            $table->renameColumn('sf_scenario_id'   , 'sf_scenario');
+        Schema::table('subs', function (Blueprint $table) {
+            $table->renameColumn('sf_lead_id', 'sf_lead');
+            $table->renameColumn('sf_scenario_id', 'sf_scenario');
             $table->renameColumn('sf_opportunity_id', 'sf_opportunity');
         });
     }
@@ -27,9 +27,9 @@ class RenameSubsSfFields extends Migration
      */
     public function down()
     {
-        Schema::table('subs', function(Blueprint $table) {
-            $table->renameColumn('sf_lead'       , 'sf_lead_id');
-            $table->renameColumn('sf_scenario'   , 'sf_scenario_id');
+        Schema::table('subs', function (Blueprint $table) {
+            $table->renameColumn('sf_lead', 'sf_lead_id');
+            $table->renameColumn('sf_scenario', 'sf_scenario_id');
             $table->renameColumn('sf_opportunity', 'sf_opportunity_id');
         });
     }

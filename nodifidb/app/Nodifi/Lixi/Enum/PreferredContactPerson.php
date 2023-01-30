@@ -9,7 +9,6 @@ use App\Nodifi\Lixi\Enum;
  * @method static self homePhone()
  * @method static self mobile()
  * @method static self workPhone()
- *
  * @method static bool isEmail(int|string $value = null)
  * @method static bool isHomePhone(int|string $value = null)
  * @method static bool isMobile(int|string $value = null)

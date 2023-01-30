@@ -12,7 +12,6 @@ use Spatie\Enum\Enum;
  * @method static self one()
  * @method static self two()
  * @method static self threeOrMore()
- *
  * @method static bool isZero(int|string $value = null)
  * @method static bool isOne(int|string $value = null)
  * @method static bool isTwo(int|string $value = null)

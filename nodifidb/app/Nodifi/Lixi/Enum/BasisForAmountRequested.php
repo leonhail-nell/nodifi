@@ -7,7 +7,6 @@ use App\Nodifi\Lixi\Enum;
 /**
  * @method static self creditLimit()
  * @method static self outstandingBalance()
- *
  * @method static bool isCreditLimit(int|string $value = null)
  * @method static bool isOutstandingBalance(int|string $value = null)
  */

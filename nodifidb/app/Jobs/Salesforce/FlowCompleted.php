@@ -76,11 +76,11 @@ class FlowCompleted extends SalesforcePush implements ShouldQueue
         }
 
         $fileNoteData = [
-                'Lead__c' => $sfLeadId,
-                'Body__c' => "$fileNoteBody",
-                'IsPublic__c' => true,
-                'PathNotes__c' => true,
-            ];
+            'Lead__c' => $sfLeadId,
+            'Body__c' => "$fileNoteBody",
+            'IsPublic__c' => true,
+            'PathNotes__c' => true,
+        ];
 
         $sf_file_note_id = $this->salesforce->insertSalesforceObj('File_Note__c', $fileNoteData, $this->application);
 

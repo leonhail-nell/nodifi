@@ -30,7 +30,6 @@ class PriceMyCarEventSubscriber implements ShouldQueue
         Log::debug('LISTEN PriceMyCarEventSubscriber. Lead: ', [$lead]);
 
         if (! is_null($lead)) {
-
             //* coming from leads, get the data from lead
             $name = $lead->person_1_first_name;
             $mobile = $lead->person_1_mobile;

@@ -10,7 +10,6 @@ use App\Nodifi\Lixi\Enum;
  * @method static self purchasing()
  * @method static self sold()
  * @method static self transfer()
- *
  * @method static bool isOwns(int|string $value = null)
  * @method static bool isOwnsExistingMortgage(int|string $value = null)
  * @method static bool isPurchasing(int|string $value = null)

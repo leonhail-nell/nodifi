@@ -9,7 +9,6 @@ use App\Nodifi\Lixi\Enum;
  * @method static self refinance()
  * @method static self rollover()
  * @method static self saleAndHire()
- *
  * @method static bool isLeaseback(int|string $value = null)
  * @method static bool isRefinance(int|string $value = null)
  * @method static bool isRollover(int|string $value = null)

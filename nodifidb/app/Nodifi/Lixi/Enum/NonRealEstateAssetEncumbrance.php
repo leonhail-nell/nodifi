@@ -12,7 +12,6 @@ use App\Nodifi\Lixi\Enum;
  * @method static self other()
  * @method static self warrant()
  * @method static self writ()
- *
  * @method static bool isCharge(int|string $value = null)
  * @method static bool isLease(int|string $value = null)
  * @method static bool isNoneDisclosed(int|string $value = null)

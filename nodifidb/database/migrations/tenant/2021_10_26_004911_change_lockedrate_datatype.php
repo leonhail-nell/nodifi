@@ -13,7 +13,7 @@ class ChangeLockedrateDatatype extends Migration
      */
     public function up()
     {
-        Schema::table('user_settings', function(Blueprint $table) {
+        Schema::table('user_settings', function (Blueprint $table) {
             $table->float('locked_rate')->change();
         });
     }
@@ -25,7 +25,7 @@ class ChangeLockedrateDatatype extends Migration
      */
     public function down()
     {
-        Schema::table('user_settings', function(Blueprint $table) {
+        Schema::table('user_settings', function (Blueprint $table) {
             $table->unsignedTinyInteger('locked_rate')->change();
         });
     }

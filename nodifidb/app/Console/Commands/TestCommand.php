@@ -80,7 +80,7 @@ class TestCommand extends Command
 
         if ($nameArg == 'list') {
             $this->logList($this->commands);
-            die();
+            exit();
         }
 
         // if arg is null run all tests else filter them
@@ -271,11 +271,11 @@ class TestCommand extends Command
 
                     if ($min > $max) {
                         Console::alert("Range [$key] error: Min $min is greater than Max $max");
-                        die();
+                        exit();
                     } elseif ($min < 1 || $max > count($this->commands)) {
                         Console::alert("Range [$key] error: Min $min or Max $max IDs does not exist in test list.");
                         Artisan::call('test list');
-                        die();
+                        exit();
                     } else {
                         while ($min <= $max) {
                             $output[] = strval($min);

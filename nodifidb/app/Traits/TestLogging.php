@@ -24,7 +24,7 @@ trait TestLogging
 
     public function description($data = '')
     {
-        SELF::$scenarioCount = 1; // reset to 1
+        self::$scenarioCount = 1; // reset to 1
         Console::h1("DESCRIPTION: $data", $this->show);
 
         return $this->getOrSet('description', $data);
@@ -35,7 +35,7 @@ trait TestLogging
         $this->require('description');
 
         $this->require('scenario');
-        Console::h2('SCENARIO '.SELF::$scenarioCount++.": $this->scenario", $this->show);
+        Console::h2('SCENARIO '.self::$scenarioCount++.": $this->scenario", $this->show);
 
         $this->require('result');
         Console::assertion('Result', boolval($this->result), $this->show);
@@ -83,7 +83,7 @@ trait TestLogging
         // must be boolean
         if (! is_null($data) && ! is_bool($data)) {
             Console::alert("Result value MUST be boolean (true or false). Value passed => $data. Please check code.");
-            die();
+            exit();
         }
 
         return $this->getOrSet('result', $data);

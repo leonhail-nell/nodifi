@@ -32,16 +32,16 @@ trait BidPDF
 
             if ($person->isNonBorrower()) {
                 $borrower['non-borrower'][] = [
-                            'firstname' => $person->first_name,
-                            'lastname' => $person->last_name,
-                            'address' => self::getAddress($primary_address),
-                            ];
+                    'firstname' => $person->first_name,
+                    'lastname' => $person->last_name,
+                    'address' => self::getAddress($primary_address),
+                ];
             } else {
                 $borrower['borrower'][] = [
-                            'firstname' => $person->first_name,
-                            'lastname' => $person->last_name,
-                            'address' => self::getAddress($primary_address),
-                            ];
+                    'firstname' => $person->first_name,
+                    'lastname' => $person->last_name,
+                    'address' => self::getAddress($primary_address),
+                ];
             }
         }
 
@@ -332,7 +332,6 @@ trait BidPDF
                 $borrower[$name]['employment_history'] = Helpers::getDataArrayFormat('situation');
 
                 foreach ($incomes as $income) {
-
                     // $address = $income->address()->first();
 
                     $from = null;
@@ -341,25 +340,24 @@ trait BidPDF
                         case 'Current':
                         case 'Secondary':
                             $from = Helpers::getDateFormat($income->start_date).' - '.$income->income_situation;
-                        break;
+                            break;
 
                         default:
                             $from = Helpers::getDateFormat($income->start_date).' - '.Helpers::getDateFormat($income->end_date);
-                        break;
-
+                            break;
                     }
 
                     $borrower[$name]['employment_history'][$income->income_situation][] =
                     [
-                    'record_type' => Helpers::getKindNames($income),
-                    'job_title' => $income->job_title,
-                    'employer_name' => $income->employer_name,
-                    'from' => $from,
-                    'employment_situation' => $income->income_situation,
-                    'employer_job_status' => $income->employment_job_status,
-                    // 'address' => [
-                    //         (!empty($address)) ? self::getAddress($address) : null // NOTE: PAYG Income has no address
-                    //     ]
+                        'record_type' => Helpers::getKindNames($income),
+                        'job_title' => $income->job_title,
+                        'employer_name' => $income->employer_name,
+                        'from' => $from,
+                        'employment_situation' => $income->income_situation,
+                        'employer_job_status' => $income->employment_job_status,
+                        // 'address' => [
+                        //         (!empty($address)) ? self::getAddress($address) : null // NOTE: PAYG Income has no address
+                        //     ]
                     ];
                 }
             }

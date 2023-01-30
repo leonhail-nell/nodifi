@@ -10,8 +10,6 @@ namespace App\Nodifi\Enum\Values;
  * @method static self carBuyers()
  * @method static self leadify()
  * @method static self agilityReferral()
- *
- *
  * @method static bool isTickNFlick(int|string $value = null)
  * @method static bool isScenario(int|string $value = null)
  * @method static bool isPriceMyCar(int|string $value = null)

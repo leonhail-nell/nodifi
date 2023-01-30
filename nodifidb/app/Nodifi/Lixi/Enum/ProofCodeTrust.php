@@ -8,7 +8,6 @@ use App\Nodifi\Lixi\Enum;
  * @method static self financialStatement()
  * @method static self taxAssessment()
  * @method static self taxReturn()
- *
  * @method static bool isFinancialStatement(int|string $value = null)
  * @method static bool isTaxAssessment(int|string $value = null)
  * @method static bool isTaxReturn(int|string $value = null)

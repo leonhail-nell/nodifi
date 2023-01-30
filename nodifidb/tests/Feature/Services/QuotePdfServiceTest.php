@@ -33,7 +33,7 @@ class QuotePdfServiceTest extends TenantedTestCase
                     'selected-lenders' => ['First Mac'],
                     'quote-setting-id' => $quoteSetting->id,
                     'test-mode' => 1,
-            ],
+                ],
             ], $this->authenticateAs($this->resolveActor('admin')))
             ->assertStatus(200);
 
@@ -62,7 +62,7 @@ class QuotePdfServiceTest extends TenantedTestCase
                     'selected-lenders' => ['First Mac'],
                     'quote-setting-id' => $quoteSetting->id,
                     'test-mode' => 1,
-            ],
+                ],
             ], $this->authenticateAs($this->resolveActor('admin')))
             ->assertStatus(200);
 
@@ -90,7 +90,7 @@ class QuotePdfServiceTest extends TenantedTestCase
                     'selected-lenders' => ['First Mac'],
                     'quote-setting-id' => $quoteSetting->id,
                     'test-mode' => 1,
-            ],
+                ],
             ], $this->authenticateAs($this->resolveActor('admin')))
             ->assertStatus(200);
 
@@ -117,7 +117,7 @@ class QuotePdfServiceTest extends TenantedTestCase
                     'selected-lenders' => ['First Mac'],
                     'quote-setting-id' => $quoteSetting->id,
                     'test-mode' => 1,
-            ],
+                ],
             ], $this->authenticateAs($this->resolveActor('admin')))
             ->assertStatus(200);
 

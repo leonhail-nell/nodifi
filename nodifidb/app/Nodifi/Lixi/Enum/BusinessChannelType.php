@@ -11,7 +11,6 @@ use App\Nodifi\Lixi\Enum;
  * @method static self mortgageManager()
  * @method static self mutualBank()
  * @method static self nonBankLender()
- *
  * @method static bool isBank(int|string $value = null)
  * @method static bool isBuildingSociety(int|string $value = null)
  * @method static bool isCreditUnion(int|string $value = null)

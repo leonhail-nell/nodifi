@@ -8,7 +8,6 @@ use Spatie\Enum\Enum;
  * @method static self email()
  * @method static self none()
  * @method static self post()
- *
  * @method static bool isEmail(int|string $value = null)
  * @method static bool isNone(int|string $value = null)
  * @method static bool isPost(int|string $value = null)

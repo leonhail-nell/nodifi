@@ -21,7 +21,7 @@ class DataHelpers
             switch ($case) {
                 case 'camel':
                     $key = Str::camel($key);
-                break;
+                    break;
                 default: //Kebab Case
                     if (is_string($key)) {
                         $key = (strpos($key, ' ') !== false || strpos($key, '_') !== false) ? strtolower($key) : $key;
@@ -32,7 +32,7 @@ class DataHelpers
 
                         $key = $newKey;
                     }
-                break;
+                    break;
             }
 
             $keys[$key] = $value;
@@ -63,7 +63,6 @@ class DataHelpers
 
         foreach ($input as $key => $value) {
             switch ($case) {
-
                 case 'kebab':
                     $output[$key] = self::toKebabCase($value);
                     break;
@@ -85,7 +84,6 @@ class DataHelpers
 
         foreach ($input as $key => $value) {
             switch ($case) {
-
                 case 'kebab':
                     $output[self::toKebabCase($key)] = $value;
                     break;
@@ -352,7 +350,7 @@ class DataHelpers
 
     public static function setZeroIfNull($value)
     {
-        return ($value) ?? 0;
+        return $value ?? 0;
     }
 
     public static function getTheNearestNumber(array $groupOfNumbers, $actualNumber): int

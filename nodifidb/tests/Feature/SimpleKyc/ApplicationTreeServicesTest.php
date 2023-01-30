@@ -26,6 +26,7 @@ class ApplicationTreeServicesTest extends SimpleKycTest
 
     /**
      * @test
+     *
      * @group SimpleKyc-Integration
      */
     public function it_can_fetch_the_tree_services_for_an_application()
@@ -43,6 +44,7 @@ class ApplicationTreeServicesTest extends SimpleKycTest
 
     /**
      * @test
+     *
      * @group SimpleKyc-Integration
      */
     public function it_handles_a_missing_application()
@@ -59,6 +61,7 @@ class ApplicationTreeServicesTest extends SimpleKycTest
 
     /**
      * @test
+     *
      * @group SimpleKyc-Integration
      */
     public function it_can_fetch_a_specific_tree_service_for_an_application()
@@ -84,6 +87,7 @@ class ApplicationTreeServicesTest extends SimpleKycTest
 
     /**
      * @test
+     *
      * @group SimpleKyc-Integration
      */
     public function it_can_fetch_a_specific_tree_service_for_an_application_with_no_data()

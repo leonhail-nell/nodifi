@@ -207,7 +207,7 @@ class AdapterHelpers
         switch ($operator) {
             case 'like':
                 $value = "%$value%";
-            break;
+                break;
 
             default: break;
         }

@@ -8,7 +8,6 @@ use App\Nodifi\Lixi\Enum;
  * @method static self collectFromNearestBranch()
  * @method static self email()
  * @method static self post()
- *
  * @method static bool isCollectFromNearestBranch(int|string $value = null)
  * @method static bool isEmail(int|string $value = null)
  * @method static bool isPost(int|string $value = null)

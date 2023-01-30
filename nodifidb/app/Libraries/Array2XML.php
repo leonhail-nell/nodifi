@@ -40,11 +40,11 @@ class Array2XML
     /**
      * Convert an Array to XML.
      *
-     * @param string $node_name - name of the root node to be converted
-     * @param array  $arr       - array to be converted
-     * @param array  $docType   - optional docType
-     *
+     * @param  string  $node_name  name of the root node to be converted
+     * @param  array  $arr  array to be converted
+     * @param  array  $docType  optional docType
      * @return DomDocument
+     *
      * @throws Exception
      */
     public static function createXML($node_name, $arr = [], $docType = [])
@@ -72,10 +72,10 @@ class Array2XML
     /**
      * Initialize the root XML node [optional].
      *
-     * @param string $version
-     * @param string $encoding
-     * @param bool   $standalone
-     * @param bool   $format_output
+     * @param  string  $version
+     * @param  string  $encoding
+     * @param  bool  $standalone
+     * @param  bool  $format_output
      */
     public static function init($version = '1.0', $encoding = 'utf-8', $standalone = false, $format_output = true)
     {
@@ -88,8 +88,7 @@ class Array2XML
     /**
      * Get string representation of boolean value.
      *
-     * @param mixed $v
-     *
+     * @param  mixed  $v
      * @return string
      */
     private static function bool2str($v)
@@ -104,9 +103,8 @@ class Array2XML
     /**
      * Convert an Array to XML.
      *
-     * @param string $node_name - name of the root node to be converted
-     * @param array  $arr       - array to be converted
-     *
+     * @param  string  $node_name  name of the root node to be converted
+     * @param  array  $arr  array to be converted
      * @return DOMNode
      *
      * @throws Exception
@@ -164,7 +162,6 @@ class Array2XML
 
         //create subnodes using recursion
         if (is_array($arr)) {
-
             // recurse to get the node for that key
             foreach ($arr as $key => $value) {
                 if (! self::isValidTagName($key)) {
@@ -175,7 +172,6 @@ class Array2XML
                     }
                 }
                 if (is_array($value) && is_numeric(key($value))) {
-
                     // print_r($value); echo "<br>";
                     // MORE THAN ONE NODE OF ITS KIND;
                     // if the new array is numeric index, means it is array of nodes of the same kind
@@ -218,8 +214,7 @@ class Array2XML
      * Check if the tag name or attribute name contains illegal characters
      * Ref: http://www.w3.org/TR/xml/#sec-common-syn.
      *
-     * @param string $tag
-     *
+     * @param  string  $tag
      * @return bool
      */
     private static function isValidTagName($tag)

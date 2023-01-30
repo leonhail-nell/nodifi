@@ -13,7 +13,7 @@ class RemoveFkGroupsEventlogs extends Migration
      */
     public function up()
     {
-        Schema::table('event_logs', function(Blueprint $table) {
+        Schema::table('event_logs', function (Blueprint $table) {
             $table->dropForeign('event_logs_group_id_foreign');
         });
     }
@@ -25,7 +25,7 @@ class RemoveFkGroupsEventlogs extends Migration
      */
     public function down()
     {
-        Schema::table('event_logs', function(Blueprint $table) {
+        Schema::table('event_logs', function (Blueprint $table) {
             // this will not work if there are group_id record not existing in groups table
             $table->foreign('group_id')->references('id')->on('groups');
         });

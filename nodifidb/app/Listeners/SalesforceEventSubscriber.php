@@ -85,22 +85,23 @@ class SalesforceEventSubscriber implements ShouldQueue
         }
 
         switch ($event->lead->form) {
-        case 'Tick n Flick':
-        case 'Agility Referral':
-        case 'Quick Quote':
-        case 'Price My Car':
-        case 'Leadify':
-        case 'Start Quote':
-        case 'Car Buyers':
-            LeadCompleted::dispatch($event);
-            break;
+            case 'Tick n Flick':
+            case 'Agility Referral':
+            case 'Quick Quote':
+            case 'Price My Car':
+            case 'Leadify':
+            case 'Start Quote':
+            case 'Agility Referral':
+            case 'Car Buyers':
+                LeadCompleted::dispatch($event);
+                break;
 
-        case 'Scenario':
-            ScenarioCompleted::dispatch($event);
-            break;
+            case 'Scenario':
+                ScenarioCompleted::dispatch($event);
+                break;
 
-        default:
-            break;
+            default:
+                break;
         }
     }
 

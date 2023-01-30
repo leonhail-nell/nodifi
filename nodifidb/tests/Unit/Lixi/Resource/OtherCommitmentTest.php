@@ -13,6 +13,7 @@ class OtherCommitmentTest extends TestCase
 {
     /**
      * @test
+     *
      * @dataProvider repaymentFrequencyProvider
      */
     public function it_calculates_monthly_payment_frequency(
@@ -30,6 +31,7 @@ class OtherCommitmentTest extends TestCase
 
     /**
      * @test
+     *
      * @dataProvider accommodationExpenseProvider
      */
     public function it_identifies_accommodation_expenses(string $category, bool $isAccommodation)

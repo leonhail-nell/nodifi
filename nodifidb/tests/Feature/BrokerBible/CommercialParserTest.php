@@ -25,6 +25,7 @@ class CommercialParserTest extends TestCase
 
     /**
      * @test
+     *
      * @dataProvider commercialSecuredLenderProvider
      */
     public function it_creates_lenders_from_the_commercial_secured_sheet(
@@ -60,6 +61,7 @@ class CommercialParserTest extends TestCase
 
     /**
      * @test
+     *
      * @dataProvider commercialUnsecuredLenderProvider
      */
     public function it_creates_lenders_from_the_commercial_unsecured_sheet(

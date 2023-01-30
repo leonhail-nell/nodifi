@@ -9,6 +9,7 @@ class DataHelpersTest extends TestCase
 {
     /**
      * @test
+     *
      * @dataProvider emptyItemsArrayProvider
      */
     public function it_removes_empty_items_from_an_array($input, $expected)

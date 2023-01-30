@@ -209,7 +209,6 @@ class InitDataService extends Service
 
         foreach ($inc_data_arr as $key => $inc_val_arr) {
             if (isset($inc_val_arr[0])) { // is an array within an array
-
                 if (! is_array($inc_val_arr)) {
                     $inc_data_arr[] = $inc_val_arr;
                 } else {
@@ -243,7 +242,6 @@ class InitDataService extends Service
         ];
 
         if (blank(data_get($boxInfo = $this->application->box, 'folder'))) {
-
             // get the domain before dispatching the box job as this will return an error if not done beforehand
             $host = request()->getHost();
             $tenant = tenancy()->findByDomain($host);
@@ -323,6 +321,7 @@ class InitDataService extends Service
                     'data' => null,
                     'meta' => ['data-filtered-by-auth' => 1],
                 ];
+
                 continue;
             }
 
@@ -343,6 +342,7 @@ class InitDataService extends Service
 
                 if (in_array($type, $forceToObject)) {
                     $data['data'] = $dataTmp;
+
                     continue;
                 }
 
@@ -386,7 +386,7 @@ class InitDataService extends Service
 
         abort_if(empty($flowSlug), 422, "{$slug} flow is not found in the init data config.");
 
-        return $flowSlug;
+        return (string) $flowSlug;
     }
 
     private function getDefaultFlow(string $slug, array $config): ?string
@@ -402,9 +402,9 @@ class InitDataService extends Service
     }
 
     /**
-     * @param string $flowSlug
-     * @param string $entityType
-     * @param string|int $entityId
+     * @param  string  $flowSlug
+     * @param  string  $entityType
+     * @param  string|int  $entityId
      * @return void
      */
     private function runInitStatuses($flowSlug, $entityType = null, $entityId = null)
@@ -417,8 +417,8 @@ class InitDataService extends Service
     /**
      * This will just prepare the data to needed format.
      *
-     * @param object $resourceData
-     * @param array $exceptFields
+     * @param  object  $resourceData
+     * @param  array  $exceptFields
      * @return array
      */
     private function attributesToFields($resourceData, $exceptFields = [], $resourceType = '')
@@ -429,16 +429,16 @@ class InitDataService extends Service
 
         $id = $resourceData->id ?? null;
         $fieldValueToString = [
-                    'id',
-                    'source_application_id',
-                    'group_id',
-                    'owner_user_id',
-                    'source_application_id',
-                    'entity_id',
-                    'flow_id',
-                    'flow_status_id',
-                    'step_id',
-                ];
+            'id',
+            'source_application_id',
+            'group_id',
+            'owner_user_id',
+            'source_application_id',
+            'entity_id',
+            'flow_id',
+            'flow_status_id',
+            'step_id',
+        ];
 
         $attributes = [];
 
@@ -454,8 +454,8 @@ class InitDataService extends Service
         //lets modify the result if flow status
         if ($resourceType == 'flow-statuses') {
             $relationships['flow']['data'] = [
-                    'type' => 'flow',
-                    'id' => $attributes['flow-id'],
+                'type' => 'flow',
+                'id' => $attributes['flow-id'],
             ];
 
             $relationships['entity']['data'] = [
@@ -470,8 +470,8 @@ class InitDataService extends Service
         //lets modify the result if step-status
         if ($resourceType == 'step-statuses') {
             $relationships['flow-status']['data'] = [
-                    'type' => 'flow-statuses',
-                    'id' => $attributes['flow-status-id'],
+                'type' => 'flow-statuses',
+                'id' => $attributes['flow-status-id'],
             ];
 
             $relationships['step']['data'] = [
@@ -530,11 +530,10 @@ class InitDataService extends Service
 
     private function isIndividual(): bool
     {
-        return in_array($this->application->calculation->application_type,
-                    [
-                        ApplicationType::consumerIndividual()->value,
-                        ApplicationType::consumerIndividualNonBorrowingSpouse()->value,
-                    ]);
+        return in_array($this->application->calculation->application_type, [
+            ApplicationType::consumerIndividual(),
+            ApplicationType::consumerIndividualNonBorrowingSpouse(),
+        ]);
     }
 
     private function statusesExist(Flow $flow, ?string $entityType = null, ?int $entityId = null): bool
@@ -558,9 +557,9 @@ class InitDataService extends Service
     }
 
     /**
-     * @throws \Symfony\Component\HttpKernel\Exception\HttpException
-     *
      * @return array
+     *
+     * @throws \Symfony\Component\HttpKernel\Exception\HttpException
      */
     private function validateApp()
     {

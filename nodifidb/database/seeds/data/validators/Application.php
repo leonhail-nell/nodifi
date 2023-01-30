@@ -161,7 +161,7 @@ return [
         'field_id' => '1-14', // stage
         'validator' => 'Rule',
         'data' => [
-             'rule' => [AcceptedEnum::class, ApplicationStage::class],
+            'rule' => [AcceptedEnum::class, ApplicationStage::class],
         ],
     ],
     [

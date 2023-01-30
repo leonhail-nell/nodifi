@@ -18,7 +18,6 @@ use App\Nodifi\Lixi\Enum;
  * @method static self trailer()
  * @method static self truck()
  * @method static self watercraft()
- *
  * @method static bool isBicycle(int|string $value = null)
  * @method static bool isBodies(int|string $value = null)
  * @method static bool isBusCoachOrSpecialPurpose(int|string $value = null)

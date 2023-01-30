@@ -34,6 +34,7 @@ class QuoteSettingTest extends TenantedTestCase
 
     /**
      * @test
+     *
      * @dataProvider loanProductProvider
      */
     public function it_sets_valid_loan_product_enum_values(?string $loanProduct)
@@ -53,6 +54,7 @@ class QuoteSettingTest extends TenantedTestCase
 
     /**
      * @test
+     *
      * @dataProvider termRequestedProvider
      */
     public function it_sets_valid_term_requested_enum_values(?string $termRequested)
@@ -72,6 +74,7 @@ class QuoteSettingTest extends TenantedTestCase
 
     /**
      * @test
+     *
      * @dataProvider paymentTermsProvider
      */
     public function it_sets_valid_payment_terms_enum_values(?string $paymentTerms)
@@ -91,6 +94,7 @@ class QuoteSettingTest extends TenantedTestCase
 
     /**
      * @test
+     *
      * @dataProvider residentialStatusProvider
      */
     public function it_sets_valid_residential_status_enum_values(?string $residentialStatus)
@@ -110,6 +114,7 @@ class QuoteSettingTest extends TenantedTestCase
 
     /**
      * @test
+     *
      * @dataProvider employmentTypeProvider
      */
     public function it_sets_valid_employment_type_enum_values(?string $employmentType)
@@ -129,6 +134,7 @@ class QuoteSettingTest extends TenantedTestCase
 
     /**
      * @test
+     *
      * @dataProvider creditHistoryProvider
      */
     public function it_sets_valid_credit_history_enum_values(?string $creditHistory)
@@ -148,6 +154,7 @@ class QuoteSettingTest extends TenantedTestCase
 
     /**
      * @test
+     *
      * @dataProvider businessIncomeVerificationMethodProvider
      */
     public function it_sets_valid_business_income_verification_method_enum_values(?string $businessIncomeVerificationMethod)
@@ -167,6 +174,7 @@ class QuoteSettingTest extends TenantedTestCase
 
     /**
      * @test
+     *
      * @dataProvider assetTypeProvider
      */
     public function it_sets_valid_asset_type_enum_values(?string $assetType)
@@ -186,6 +194,7 @@ class QuoteSettingTest extends TenantedTestCase
 
     /**
      * @test
+     *
      * @dataProvider vendorTypeProvider
      */
     public function it_sets_valid_vendor_type_enum_values(?string $vendorType)
@@ -205,6 +214,7 @@ class QuoteSettingTest extends TenantedTestCase
 
     /**
      * @test
+     *
      * @dataProvider vehicleConditionProvider
      */
     public function it_sets_valid_vehicle_condition_enum_values(?string $vehicleCondition)
@@ -224,6 +234,7 @@ class QuoteSettingTest extends TenantedTestCase
 
     /**
      * @test
+     *
      * @dataProvider booleanDataProvider
      */
     public function it_sets_valid_previous_bankrupt_enum_values(?string $boolean)

@@ -255,7 +255,6 @@ use App\Nodifi\Lixi\Enum;
  * @method static self woods()
  * @method static self wynd()
  * @method static self yard()
- *
  * @method static bool isAccess(int|string $value = null)
  * @method static bool isAlley(int|string $value = null)
  * @method static bool isAlleyway(int|string $value = null)

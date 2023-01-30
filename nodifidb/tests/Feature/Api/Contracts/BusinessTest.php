@@ -48,6 +48,7 @@ class BusinessTest extends TenantedTestCase
 
     /**
      * @test
+     *
      * @dataProvider booleanDataProvider
      */
     public function it_sets_valid_for_gst_registered_enum_values(?string $boolean)
@@ -67,6 +68,7 @@ class BusinessTest extends TenantedTestCase
 
     /**
      * @test
+     *
      * @dataProvider booleanDataProvider
      */
     public function it_sets_valid_for_deposit_available_enum_values(?string $boolean)
@@ -86,6 +88,7 @@ class BusinessTest extends TenantedTestCase
 
     /**
      * @test
+     *
      * @dataProvider booleanDataProvider
      */
     public function it_sets_valid_for_last_tax_return_available_enum_values(?string $boolean)
@@ -105,6 +108,7 @@ class BusinessTest extends TenantedTestCase
 
     /**
      * @test
+     *
      * @dataProvider booleanDataProvider
      */
     public function it_sets_valid_for_cash_flow_forecast_available_enum_values(?string $boolean)

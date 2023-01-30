@@ -17,7 +17,7 @@ return [
         'Widowed' => 'Widowed',
         'Other' => 'Single',
     ],
-    
+
     'residential_status' => [
         'Boarder' => 'Boarder',
         'Employer Provided' => 'Other',

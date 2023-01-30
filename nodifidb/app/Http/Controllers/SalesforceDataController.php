@@ -304,17 +304,17 @@ class SalesforceDataController extends Controller
     public static function getBrokerContactFieldList()
     {
         return [
-                'sf_object_id' => 'Id',
-                'firstname' => 'Contact_First_Name__c',
-                'lastname' => 'Contact_Last_Name__c',
-                'Email' => 'Contact_Email1__c',
-                'Role' => 'Relationship_Type__c',
-                'connective_broker_id' => 'Partner_Contact_Reference_Number1__c',
-                'phone' => 'Contact_Other_Phone1__c',
-                'mobile' => 'Contact_Mobile1__c',
-                'sf_partner_id' => 'Partner__c',
-                'parent_partner_id' => 'Partner__r.Partner_Parent__c',
-            ];
+            'sf_object_id' => 'Id',
+            'firstname' => 'Contact_First_Name__c',
+            'lastname' => 'Contact_Last_Name__c',
+            'Email' => 'Contact_Email1__c',
+            'Role' => 'Relationship_Type__c',
+            'connective_broker_id' => 'Partner_Contact_Reference_Number1__c',
+            'phone' => 'Contact_Other_Phone1__c',
+            'mobile' => 'Contact_Mobile1__c',
+            'sf_partner_id' => 'Partner__c',
+            'parent_partner_id' => 'Partner__r.Partner_Parent__c',
+        ];
     }
 
     public static function fetchBrokerContactById($username)
@@ -338,22 +338,22 @@ class SalesforceDataController extends Controller
     public static function getReferralCompanyContactFieldList()
     {
         return [
-                'salesforce_id' => 'Id',
-                'email' => 'Contact_Email1__c',
-                'division' => 'Partner_Name__c',
-                'first_name' => 'Contact_First_Name__c',
-                'last_name' => 'Contact_Last_Name__c',
-                'mobile' => 'Contact_Mobile1__c',
-                'sf_nodifi_tenancy' => 'Nodifi_Tenancy__c',
-                'sf_nodifi_role' => 'Nodifi_User_Role__c',
-                'sf_partner_id' => 'Partner__c',
-                'sf_account_id' => 'Associated_Account__c',
-                'active' => 'Active__c',
-                'mercury_id' => 'Partner_Contact_Reference_Number1__c',
-                'credit_rep_or_employee' => 'Credit_Rep_or_Employee__c',
-                'acr_number' => 'ACR_Number__c',
-                'sf_relationship_type' => 'Relationship_Type__c',
-                ];
+            'salesforce_id' => 'Id',
+            'email' => 'Contact_Email1__c',
+            'division' => 'Partner_Name__c',
+            'first_name' => 'Contact_First_Name__c',
+            'last_name' => 'Contact_Last_Name__c',
+            'mobile' => 'Contact_Mobile1__c',
+            'sf_nodifi_tenancy' => 'Nodifi_Tenancy__c',
+            'sf_nodifi_role' => 'Nodifi_User_Role__c',
+            'sf_partner_id' => 'Partner__c',
+            'sf_account_id' => 'Associated_Account__c',
+            'active' => 'Active__c',
+            'mercury_id' => 'Partner_Contact_Reference_Number1__c',
+            'credit_rep_or_employee' => 'Credit_Rep_or_Employee__c',
+            'acr_number' => 'ACR_Number__c',
+            'sf_relationship_type' => 'Relationship_Type__c',
+        ];
     }
 
     public static function fetchReferralCompanyContactById($sf_object_id)
@@ -498,7 +498,6 @@ class SalesforceDataController extends Controller
 
         $max_fetch = 10;  //set max_fetch to avoid excessive API calls; It's a maximum of 10*2000 = 20000 records
         while ($repeat && $n < $max_fetch) {
-
             //following Workaround for Offset 2000 limit on SOQL Query: https://help.salesforce.com/articleView?id=000232691&type=1
             $query_input_data['conditions']['additional'] = "CreatedDate > $start_created_date ORDER BY CreatedDate LIMIT 2000";
             $fetched_info = self::tryFetchData($query_input_data);

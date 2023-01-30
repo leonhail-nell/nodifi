@@ -15,7 +15,6 @@ use Spatie\Enum\Enum;
  * @method static self workingVisa()
  * @method static self permanentResident()
  * @method static self other()
- *
  * @method static bool isAustralianCitizen(int|string $value = null)
  * @method static bool isNewZealandCitizen(int|string $value = null),
  * @method static bool isStudentVisa(int|string $value = null)

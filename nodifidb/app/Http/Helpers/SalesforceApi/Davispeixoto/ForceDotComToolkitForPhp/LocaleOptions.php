@@ -35,7 +35,7 @@ class LocaleOptions
     /**
      * Class constructor.
      *
-     * @param string $language
+     * @param  string  $language
      * @return void
      */
     public function __construct($language)

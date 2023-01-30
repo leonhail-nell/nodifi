@@ -15,6 +15,7 @@ class AccommodationExpenseTest extends TestCase
 {
     /**
      * @test
+     *
      * @dataProvider accommodationExpenseProvider
      */
     public function it_identifies_an_accommodation_expense(ExpenseIdentifier $type, bool $expectation)

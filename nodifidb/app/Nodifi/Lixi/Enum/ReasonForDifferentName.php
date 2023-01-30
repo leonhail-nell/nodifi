@@ -22,7 +22,6 @@ use App\Nodifi\Lixi\Enum;
  * @method static self resumptionOfMaidenName()
  * @method static self saleOrTransfer()
  * @method static self saleOrTransferEvidence()
- *
  * @method static bool isAbbreviation(int|string $value = null)
  * @method static bool isAmalgamation(int|string $value = null)
  * @method static bool isAmalgamationEvidence(int|string $value = null)

@@ -35,31 +35,52 @@ class SimpleKycTestController extends Controller
         $appId = $request->app; // add 'app=...' in url query when targeting a specific app (e.g. to get app data)
 
         switch ($request->test) {
+            case 1:
+                $testResult = $this->testNewApplication($client, '1111-2222-3333-4444'); // pass
+                break;
 
-            case 1: $testResult = $this->testNewApplication($client, '1111-2222-3333-4444'); break; // pass
+                // ABN
+            case 2:
+                $testResult = $this->testValidAbn($client); // pass
+                break;
+            case 3:
+                $testResult = $this->testInvalidAbn($client); // unresolved
+                break;
+            case 4:
+                $testResult = $this->testInvalidAbnTryCatch($client); // pass
+                break;
 
-            // ABN
-
-            case 2: $testResult = $this->testValidAbn($client); break; // pass
-            case 3: $testResult = $this->testInvalidAbn($client); break; // unresolved
-            case 4: $testResult = $this->testInvalidAbnTryCatch($client); break; // pass
-
-            // ACN
-
-            case 5: $testResult = $this->testValidAcn($client); break; // pass
-            case 6: $testResult = $this->testInvalidAcn($client); break; // unresolved
-            case 7: $testResult = $this->testInvalidAcnTryCatch($client); break; // pass
+                // ACN
+            case 5:
+                $testResult = $this->testValidAcn($client); // pass
+                break;
+            case 6:
+                $testResult = $this->testInvalidAcn($client); // unresolved
+                break;
+            case 7:
+                $testResult = $this->testInvalidAcnTryCatch($client); // pass
+                break;
 
             //
+            case 8:
+                $testResult = $this->testGetApplications($client); // unresolved
+                break;
+            case 9:
+                $testResult = $this->testGetApplicationsTryCatch($client); // pass
+                break;
+            case 10:
+                $testResult = $this->testGetApplicationStatusTryCatch($client, $appId); // pass (with t/c) ... though this returns 'null' until all status' are complete
+                break;
+            case 11:
+                $testResult = $this->testGetApplicationTryCatch($client, $appId); // pass (with t/c)
+                break;
+            case 12:
+                $testResult = $this->testGetApplicationDataTryCatch($client, $appId); // pass (with t/c)
+                break;
 
-            case 8: $testResult = $this->testGetApplications($client); break; // unresolved
-            case 9: $testResult = $this->testGetApplicationsTryCatch($client); break; // pass
-            case 10: $testResult = $this->testGetApplicationStatusTryCatch($client, $appId); break; // pass (with t/c) ... though this returns 'null' until all status' are complete
-            case 11: $testResult = $this->testGetApplicationTryCatch($client, $appId); break;  // pass (with t/c)
-            case 12: $testResult = $this->testGetApplicationDataTryCatch($client, $appId); break;  // pass (with t/c)
-
-            case 13: $testResult = $this->testGetApplicationTreeServicesTryCatch($client, $appId); break;  // pass (with t/c)
-
+            case 13:
+                $testResult = $this->testGetApplicationTreeServicesTryCatch($client, $appId); // pass (with t/c)
+                break;
         }
 
         if ($request->output === 'dd') {

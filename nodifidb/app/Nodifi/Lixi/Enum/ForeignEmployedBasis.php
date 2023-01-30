@@ -12,7 +12,6 @@ use App\Nodifi\Lixi\Enum;
  * @method static self partTime()
  * @method static self seasonal()
  * @method static self temporary()
- *
  * @method static bool isCasual(int|string $value = null)
  * @method static bool isCommissionOnly(int|string $value = null)
  * @method static bool isContract(int|string $value = null)

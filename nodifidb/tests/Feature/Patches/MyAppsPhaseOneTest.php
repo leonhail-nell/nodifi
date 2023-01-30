@@ -122,6 +122,7 @@ class MyAppsPhaseOneTest extends TenantedTestCase
 
     /**
      * @test
+     *
      * @dataProvider selectedLenderSlugProvider
      */
     public function it_sets_selected_lender_quote_algorithm_slug(

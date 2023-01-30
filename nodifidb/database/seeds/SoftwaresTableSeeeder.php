@@ -29,7 +29,6 @@ class SoftwaresTableSeeeder extends Seeder
 
     private function data()
     {
-
         // IMPORTANT : DO NOT CHANGE EXISTING IDS! They are referenced by other seeders (e.g. Mappings)
 
         return [

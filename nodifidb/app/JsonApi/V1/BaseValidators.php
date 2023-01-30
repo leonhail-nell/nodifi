@@ -50,7 +50,7 @@ class BaseValidators extends AbstractValidators
     /**
      * Get resource validation rules.
      *
-     * @param mixed|null $record
+     * @param  mixed|null  $record
      *      the record being updated, or null if creating a resource.
      * @return mixed
      */

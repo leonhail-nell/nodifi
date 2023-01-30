@@ -362,6 +362,7 @@ class ServiceTest extends TenantedTestCase
 
     /**
      * @test
+     *
      * @dataProvider featureFlagProvider
      */
     public function it_respects_feature_flags(bool $enabled, int $status)

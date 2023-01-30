@@ -30,6 +30,5 @@ class AlterEventLogsTable extends Migration
      */
     public function down()
     {
-    
     }
 }

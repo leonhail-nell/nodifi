@@ -11,7 +11,6 @@ use App\Nodifi\Lixi\Enum;
  * @method static self anyOneSignatory()
  * @method static self anyTwoDirectors()
  * @method static self anyTwoSignatories()
- *
  * @method static bool isAllSignatories(int|string $value = null)
  * @method static bool isAnyDirectorJointlyWithSecretary(int|string $value = null)
  * @method static bool isAnyOneDirector(int|string $value = null)

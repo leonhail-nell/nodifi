@@ -53,6 +53,7 @@ abstract class BaseTest extends TenantedTestCase
 
     /**
      * @test
+     *
      * @dataProvider userProvider
      */
     public function it_can_initiate_an_application_flow_for_a_single_applicant_consumer_asset(string $username, int $owningGroup, bool $validGroupOwner)

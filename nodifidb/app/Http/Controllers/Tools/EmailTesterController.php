@@ -25,7 +25,7 @@ class EmailTesterController extends Controller
 
         if (! $to) {
             echo "Error. '?to={send-to-email-address}' query required.";
-            die();
+            exit();
         }
 
         if (! $request->query('template')) {
@@ -37,19 +37,17 @@ class EmailTesterController extends Controller
             $bladeFile = $request->query('template');
 
             switch ($bladeFile) {
-
-                 case 'users.applicant.invite-to-edit':
+                case 'users.applicant.invite-to-edit':
                     $bodyData = $this->bodyInviteToEdit();
                     break;
 
-                 case 'users.applicant.welcome':
+                case 'users.applicant.welcome':
                     $bodyData = $this->bodyWelcome();
                     break;
 
-                 case 'users.applicant.completed-flow':
+                case 'users.applicant.completed-flow':
                     $bodyData = $this->bodyCompletedFlow();
                     break;
-
             }
 
             $emailData = [
@@ -76,8 +74,8 @@ class EmailTesterController extends Controller
             'tenant' => $this->tenant,
             'url' => config('app.url'), // just using base url
             'applicant-details' => [
-                  'username' => 'test-user',
-                  'email' => 'hello@something.com',
+                'username' => 'test-user',
+                'email' => 'hello@something.com',
             ],
             'guid' => '12345678-1234-1234-1234-1234567890ab',
             'token' => 'TOKEN-TOKEN-TOKEN-TOKEN-TOKEN-TOKEN',
@@ -90,8 +88,8 @@ class EmailTesterController extends Controller
             'tenant' => $this->tenant,
             'title' => 'Some Title',
             'user-details' => [
-                  'username' => 'test-user',
-                  'email' => 'hello@something.com',
+                'username' => 'test-user',
+                'email' => 'hello@something.com',
             ],
         ];
     }
@@ -102,9 +100,9 @@ class EmailTesterController extends Controller
             'tenant' => $this->tenant,
             'title' => 'Some Title',
             'applicant-details' => [
-                  'name' => 'test-user',
-                  'email' => 'hello@something.com',
-                  'phone' => '0800008888',
+                'name' => 'test-user',
+                'email' => 'hello@something.com',
+                'phone' => '0800008888',
             ],
         ];
     }

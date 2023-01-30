@@ -64,7 +64,7 @@ class MakeFileService extends Service
                         if (! is_numeric($request['application-id'])) {
                             abort(400, 'Application id must be a number');
                         }
-                    break;
+                        break;
                     case 'quote-pdf':
                         if (! array_key_exists('quote-setting-id', $request)) {
                             abort(400, 'Must contain data.quote-setting-id attribute.');
@@ -77,7 +77,7 @@ class MakeFileService extends Service
                         if (! array_key_exists('selected-lenders', $request)) {
                             abort(400, 'Must contain data.selected-lenders attribute.');
                         }
-                    break;
+                        break;
                 }
             }
         }

@@ -21,7 +21,6 @@ use App\Nodifi\Lixi\Enum;
  * @method static self scraper()
  * @method static self sweepingCleaning()
  * @method static self trenching()
- *
  * @method static bool isConcreteEquipment(int|string $value = null)
  * @method static bool isConveyor(int|string $value = null)
  * @method static bool isCrushingScreening(int|string $value = null)

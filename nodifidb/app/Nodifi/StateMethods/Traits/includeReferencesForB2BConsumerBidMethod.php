@@ -6,7 +6,6 @@ trait includeReferencesForB2BConsumerBidMethod
 {
     protected function includeReferencesForB2BConsumerBid()
     {
-
         /** @var \App\Models\Application\Application */
         $application = $this->app;
 

@@ -7,7 +7,6 @@ use App\Nodifi\Lixi\Enum;
 /**
  * @method static self credit()
  * @method static self debit()
- *
  * @method static bool isCredit(int|string $value = null)
  * @method static bool isDebit(int|string $value = null)
  */

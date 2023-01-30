@@ -5,7 +5,6 @@ namespace App\JsonApi\V1\FlowStatuses;
 use App\Events\FlowStatus\Completed;
 use App\Events\FlowStatus\Created;
 use App\JsonApi\V1\FamAdapter;
-use Illuminate\Http\Request;
 
 class Adapter extends FamAdapter
 {

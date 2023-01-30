@@ -119,6 +119,7 @@ class UserSettingResourceTest extends TenantedTestCase
 
     /**
      * @test
+     *
      * @dataProvider actorWithRolesProvider
      */
     public function it_does_not_allow_user_to_update_user_setting_with_specific_role(Closure $getUser)
@@ -140,6 +141,7 @@ class UserSettingResourceTest extends TenantedTestCase
 
     /**
      * @test
+     *
      * @dataProvider actorWithRolesProvider
      */
     public function it_does_not_allow_user_to_create_user_setting_with_specific_role(Closure $getUser)
@@ -157,6 +159,7 @@ class UserSettingResourceTest extends TenantedTestCase
 
     /**
      * @test
+     *
      * @dataProvider actorWithRolesProvider
      */
     public function it_does_not_allow_user_to_delete_user_setting_with_specific_role(Closure $getUser)
@@ -174,6 +177,7 @@ class UserSettingResourceTest extends TenantedTestCase
 
     /**
      * @test
+     *
      * @dataProvider actorWithRolesProvider
      */
     public function it_does_allow_user_to_read_user_setting_with_specific_role(Closure $getUser)

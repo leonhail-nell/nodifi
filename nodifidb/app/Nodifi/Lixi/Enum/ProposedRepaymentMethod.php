@@ -15,7 +15,6 @@ use App\Nodifi\Lixi\Enum;
  * @method static self lenderBranch()
  * @method static self other()
  * @method static self staffPay()
- *
  * @method static bool isAustraliaPost(int|string $value = null)
  * @method static bool isBpay(int|string $value = null)
  * @method static bool isCreditCard(int|string $value = null)

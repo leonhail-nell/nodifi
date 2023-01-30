@@ -1388,7 +1388,7 @@ return [
             ],
         ],
     ],
-     [
+    [
         'id' => '98',
         'resource' => $resource,
         'active' => 1,

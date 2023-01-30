@@ -37,7 +37,7 @@ abstract class SocietyOneSubmitApplicationRequest extends SubmitApplicationReque
             Part::director(),
             Part::beneficialOwner(),
             Part::partner(),
-          ])) {
+        ])) {
             return EmploymentType::selfEmployed();
         }
 

@@ -12,7 +12,6 @@ use App\Nodifi\Lixi\Enum;
  * @method static self skidSteerLoader()
  * @method static self trackedLoader()
  * @method static self wheeledLoader()
- *
  * @method static bool isCrusher(int|string $value = null)
  * @method static bool isDirectionalDrill(int|string $value = null)
  * @method static bool isDrillAndBlastRig(int|string $value = null)

@@ -38,7 +38,7 @@ class PackageVersionHeader
     /**
      * Class constructor.
      *
-     * @param array $packageVersions
+     * @param  array  $packageVersions
      * @return void
      */
     public function __construct($packageVersions)

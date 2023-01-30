@@ -21,6 +21,7 @@ abstract class ApplicationInfoService extends Service
 
     protected function runService()
     {
+        /** @var \App\Models\Application\Application|null */
         $this->application = Application::with('loan')->where('guid', $this->data('data.application'))->firstOrFail();
         $this->loan = $this->application->loan;
 
@@ -54,7 +55,7 @@ abstract class ApplicationInfoService extends Service
     {
         return collect($resource->toArray())
             ->kebabKeys()
-            ->map(fn ($value) => is_double($value) ? bcmul(1, $value, 2) : $value)
+            ->map(fn ($value) => is_float($value) ? bcmul('1', (string) $value, 2) : $value)
             ->when(! empty($fieldsToFetch), fn (Collection $fields) => $fields->only($fieldsToFetch))
             ->toArray();
     }

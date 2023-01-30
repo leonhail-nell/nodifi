@@ -88,7 +88,7 @@ class CreateQuoteSettingsQuotesTables extends Migration
      */
     public function down()
     {
-        Schema::table('quote_settings', function(Blueprint $table) {
+        Schema::table('quote_settings', function (Blueprint $table) {
             $table->dropForeign(['user_id']);
         });
 

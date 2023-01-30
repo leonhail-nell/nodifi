@@ -16,7 +16,6 @@ use App\Nodifi\Lixi\Enum;
  * @method static self other()
  * @method static self schemeOfArrangement()
  * @method static self writ()
- *
  * @method static bool isApplicationForHardshipWithExistingLender(int|string $value = null)
  * @method static bool isArrears(int|string $value = null)
  * @method static bool isBankruptcy(int|string $value = null)

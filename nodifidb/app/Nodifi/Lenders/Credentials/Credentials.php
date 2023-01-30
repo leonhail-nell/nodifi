@@ -26,6 +26,7 @@ abstract class Credentials implements Arrayable, Jsonable, Stringable
      * The credentials passed through the class constructor are stored for internal use.
      *
      * @internal
+     *
      * @var  array<string, mixed>
      */
     private array $credentials;
@@ -97,9 +98,9 @@ abstract class Credentials implements Arrayable, Jsonable, Stringable
     }
 
     /**
-     * @throws \App\Nodifi\Lenders\Credentials\Exceptions\CredentialsException
-     *
      * @return class-string
+     *
+     * @throws \App\Nodifi\Lenders\Credentials\Exceptions\CredentialsException
      */
     public static function forConnectorType(ConnectorType $connectorType): string
     {

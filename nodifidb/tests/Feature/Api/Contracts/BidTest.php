@@ -34,6 +34,7 @@ class BidTest extends TenantedTestCase
 
     /**
      * @test
+     *
      * @dataProvider tmdClientRecommendationReasonProvider
      */
     public function it_sets_valid_tmd_client_recommendation_reason_enum_values(?string $tmdClientRecommendationReason)
@@ -53,6 +54,7 @@ class BidTest extends TenantedTestCase
 
     /**
      * @test
+     *
      * @dataProvider tmdClientFitProvider
      */
     public function it_sets_valid_tmd_client_fit_enum_values(?string $tmdClientFit)

@@ -10,6 +10,7 @@ class CreateUsernameTest extends TenantedTestCase
 {
     /**
      * @test
+     *
      * @dataProvider usernameProvider
      */
     public function it_generates_usernames_as_expected(string $firstName, string $lastName, string $expected)

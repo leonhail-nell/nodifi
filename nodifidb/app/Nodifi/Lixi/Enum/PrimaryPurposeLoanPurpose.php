@@ -10,7 +10,6 @@ use App\Nodifi\Lixi\Enum;
  * @method static self investmentResidential()
  * @method static self ownerOccupied()
  * @method static self personal()
- *
  * @method static bool isBusiness(int|string $value = null)
  * @method static bool isInvestmentNonResidential(int|string $value = null)
  * @method static bool isInvestmentResidential(int|string $value = null)

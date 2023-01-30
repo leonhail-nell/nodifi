@@ -682,7 +682,7 @@ return [
         'Yellow Goods',
         'Other Equipment',
     ],
-/*
+    /*
     'sub_asset_types' => [
         'Boat (Moared)',
         'Boat (Trailered)',

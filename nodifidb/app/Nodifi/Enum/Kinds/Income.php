@@ -33,7 +33,6 @@ namespace App\Nodifi\Enum\Kinds;
  * @method static self PAYGEmployment()
  * @method static self selfEmployed()
  * @method static self businessIncome()
- *
  * @method static self isIncome(int|string $value = null)
  * @method static self isCentrelink(int|string $value = null)
  * @method static self isAgePension(int|string $value = null)

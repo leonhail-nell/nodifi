@@ -11,7 +11,6 @@ use Spatie\Enum\Enum;
  * @method static self lowerMonthlyPayment()
  * @method static self plannedUpgradeOfVehicle(),
  * @method static self other()
- *
  * @method static bool isLowerMonthlyPayment(int|string $value = null)
  * @method static bool isPlannedUpgradeOfVehicle(int|string $value = null),
  * @method static bool isOther(int|string $value = null)

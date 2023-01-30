@@ -34,6 +34,7 @@ class OccupancyTest extends TenantedTestCase
 
     /**
      * @test
+     *
      * @dataProvider residentialSituationProvider
      */
     public function it_sets_valid_residential_situation_enum_values(?string $residentialSituation)
@@ -53,6 +54,7 @@ class OccupancyTest extends TenantedTestCase
 
     /**
      * @test
+     *
      * @dataProvider residentialCategoryProvider
      */
     public function it_sets_valid_residential_category_enum_values(?string $residentialCategory)
@@ -72,6 +74,7 @@ class OccupancyTest extends TenantedTestCase
 
     /**
      * @test
+     *
      * @dataProvider occupancySituationProvider
      */
     public function it_sets_valid_occupancy_situation_enum_values(?string $occupancySituation)
@@ -91,6 +94,7 @@ class OccupancyTest extends TenantedTestCase
 
     /**
      * @test
+     *
      * @dataProvider invalidDataProvider
      */
     public function it_identifies_the_invalid_residential_situation_enum_values(?string $residentialSituation, int $status)
@@ -123,6 +127,7 @@ class OccupancyTest extends TenantedTestCase
 
     /**
      * @test
+     *
      * @dataProvider invalidDataProvider
      */
     public function it_identifies_the_invalid_residential_category_enum_values(?string $residentialCategory, int $status)
@@ -155,6 +160,7 @@ class OccupancyTest extends TenantedTestCase
 
     /**
      * @test
+     *
      * @dataProvider invalidDataProvider
      */
     public function it_identifies_the_invalid_occupancy_situation_enum_values(?string $occupancySituation, int $status)

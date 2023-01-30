@@ -192,7 +192,7 @@ class SimpleKycClient implements Client
     /**
      * @throws \App\Nodifi\SimpleKyc\Exceptions\SimpleKycClientException
      */
-    protected function send(string $method = 'POST', string $url, $fields): self
+    protected function send(string $method = 'POST', ?string $url = null, array $fields = []): self
     {
         $method = strtolower($method);
 
@@ -238,7 +238,7 @@ class SimpleKycClient implements Client
             return [];
         }
 
-        return $this->response()->json();
+        return $this->response()->json() ?: [];
     }
 
     public function status(): int

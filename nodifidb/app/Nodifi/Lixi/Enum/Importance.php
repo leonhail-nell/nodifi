@@ -8,7 +8,6 @@ use App\Nodifi\Lixi\Enum;
  * @method static self dontWant()
  * @method static self important()
  * @method static self notImportant()
- *
  * @method static bool isDontWant(int|string $value = null)
  * @method static bool isImportant(int|string $value = null)
  * @method static bool isNotImportant(int|string $value = null)

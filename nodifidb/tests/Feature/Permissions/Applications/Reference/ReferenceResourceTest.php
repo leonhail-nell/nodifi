@@ -30,6 +30,7 @@ abstract class ReferenceResourceTest extends TenantedTestCase
 
     /**
      * @test
+     *
      * @dataProvider famReferenceResourceProvider
      */
     public function cannot_create_a_reference_resource(string $resource)
@@ -42,6 +43,7 @@ abstract class ReferenceResourceTest extends TenantedTestCase
 
     /**
      * @test
+     *
      * @dataProvider famReferenceResourceProvider
      */
     public function can_read_a_reference_resource(string $resource)
@@ -60,6 +62,7 @@ abstract class ReferenceResourceTest extends TenantedTestCase
 
     /**
      * @test
+     *
      * @dataProvider famReferenceResourceProvider
      */
     public function cannot_update_a_reference_resource(string $resource)
@@ -78,6 +81,7 @@ abstract class ReferenceResourceTest extends TenantedTestCase
 
     /**
      * @test
+     *
      * @dataProvider famReferenceResourceProvider
      */
     public function cannot_delete_a_reference_resource(string $resource)

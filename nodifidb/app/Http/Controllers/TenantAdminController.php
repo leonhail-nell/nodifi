@@ -189,7 +189,6 @@ class TenantAdminController extends Controller
 
     protected function goSetupFlex($uuid)
     {
-
         // setup flex (seed and generate config)
 
         Artisan::call('tenants:seed', [

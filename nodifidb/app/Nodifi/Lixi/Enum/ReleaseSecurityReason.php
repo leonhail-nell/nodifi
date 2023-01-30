@@ -10,7 +10,6 @@ use App\Nodifi\Lixi\Enum;
  * @method static self noLongerRequired()
  * @method static self refinancingWithAnotherLender()
  * @method static self saleOfProperty()
- *
  * @method static bool isDebtReduction(int|string $value = null)
  * @method static bool isDissolvingPartnership(int|string $value = null)
  * @method static bool isNoLongerRequired(int|string $value = null)

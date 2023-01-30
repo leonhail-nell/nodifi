@@ -2,36 +2,36 @@
 
 namespace App\Http\Helpers\SalesforceApi\Davispeixoto\ForceDotComToolkitForPhp;
 
-    /*
-     * Copyright (c) 2007, salesforce.com, inc.
-     * All rights reserved.
-     *
-     * Redistribution and use in source and binary forms, with or without modification, are permitted provided
-     * that the following conditions are met:
-     *
-     *    Redistributions of source code must retain the above copyright notice, this list of conditions and the
-     *    following disclaimer.
-     *
-     *    Redistributions in binary form must reproduce the above copyright notice, this list of conditions and
-     *    the following disclaimer in the documentation and/or other materials provided with the distribution.
-     *
-     *    Neither the name of salesforce.com, inc. nor the names of its contributors may be used to endorse or
-     *    promote products derived from this software without specific prior written permission.
-     *
-     * THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND ANY EXPRESS OR IMPLIED
-     * WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A
-     * PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT OWNER OR CONTRIBUTORS BE LIABLE FOR
-     * ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED
-     * TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION)
-     * HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING
-     * NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE
-     * POSSIBILITY OF SUCH DAMAGE.
-     */
+/*
+ * Copyright (c) 2007, salesforce.com, inc.
+ * All rights reserved.
+ *
+ * Redistribution and use in source and binary forms, with or without modification, are permitted provided
+ * that the following conditions are met:
+ *
+ *    Redistributions of source code must retain the above copyright notice, this list of conditions and the
+ *    following disclaimer.
+ *
+ *    Redistributions in binary form must reproduce the above copyright notice, this list of conditions and
+ *    the following disclaimer in the documentation and/or other materials provided with the distribution.
+ *
+ *    Neither the name of salesforce.com, inc. nor the names of its contributors may be used to endorse or
+ *    promote products derived from this software without specific prior written permission.
+ *
+ * THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND ANY EXPRESS OR IMPLIED
+ * WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A
+ * PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT OWNER OR CONTRIBUTORS BE LIABLE FOR
+ * ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED
+ * TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION)
+ * HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING
+ * NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE
+ * POSSIBILITY OF SUCH DAMAGE.
+ */
 
-    /*
-     * This file contains one class.
-     * @package SalesforceSoapClient
-     */
+/*
+ * This file contains one class.
+ * @package SalesforceSoapClient
+ */
 use Exception;
 use SoapClient;
 use SoapHeader;
@@ -116,10 +116,10 @@ class SforceBaseClient
     /**
      * Connect method to www.salesforce.com.
      *
-     * @param string $wsdl Salesforce.com Partner WSDL
-     * @param object $proxy (optional) proxy settings with properties host, port,
+     * @param  string  $wsdl Salesforce.com Partner WSDL
+     * @param  object  $proxy (optional) proxy settings with properties host, port,
      *                       login and password
-     * @param array $soap_options (optional) Additional options to send to the
+     * @param  array  $soap_options (optional) Additional options to send to the
      *                       SoapClient constructor. @see
      *                       http://php.net/manual/en/soapclient.soapclient.php
      */
@@ -167,9 +167,8 @@ class SforceBaseClient
     /**
      * Login to Salesforce.com and starts a client session.
      *
-     * @param string $username Username
-     * @param string $password Password
-     *
+     * @param  string  $username Username
+     * @param  string  $password Password
      * @return LoginResult
      */
     public function login($username, $password)
@@ -233,7 +232,7 @@ class SforceBaseClient
     /**
      * Set the endpoint.
      *
-     * @param string $location Location
+     * @param  string  $location Location
      */
     public function setEndpoint($location)
     {
@@ -456,8 +455,8 @@ class SforceBaseClient
     {
         if ($header != null) {
             $this->allowFieldTruncationHeader = new SoapHeader($this->namespace, 'AllowFieldTruncationHeader', [
-                    'allowFieldTruncation' => $header->allowFieldTruncation,
-                ]
+                'allowFieldTruncation' => $header->allowFieldTruncation,
+            ]
             );
         } else {
             $this->allowFieldTruncationHeader = null;
@@ -641,8 +640,7 @@ class SforceBaseClient
     /**
      * Converts a Lead into an Account, Contact, or (optionally) an Opportunity.
      *
-     * @param array $leadConverts Array of LeadConvert
-     *
+     * @param  array  $leadConverts Array of LeadConvert
      * @return LeadConvertResult
      */
     public function convertLead($leadConverts)
@@ -674,7 +672,7 @@ class SforceBaseClient
     /**
      * Deletes one or more new individual objects to your organization's data.
      *
-     * @param array $ids Array of fields
+     * @param  array  $ids Array of fields
      * @return DeleteResult
      */
     public function delete($ids)
@@ -689,7 +687,7 @@ class SforceBaseClient
     /**
      * Deletes one or more new individual objects to your organization's data.
      *
-     * @param array $ids Array of fields
+     * @param  array  $ids Array of fields
      * @return DeleteResult
      */
     public function undelete($ids)
@@ -704,7 +702,7 @@ class SforceBaseClient
     /**
      * Deletes one or more new individual objects to your organization's data.
      *
-     * @param array $ids Array of fields
+     * @param  array  $ids Array of fields
      * @return DeleteResult
      */
     public function emptyRecycleBin($ids)
@@ -719,7 +717,7 @@ class SforceBaseClient
     /**
      * Process Submit Request for Approval.
      *
-     * @param array $processRequestArray
+     * @param  array  $processRequestArray
      * @return ProcessResult
      */
     public function processSubmitRequest($processRequestArray)
@@ -743,7 +741,7 @@ class SforceBaseClient
     /**
      * Process Work Item Request for Approval.
      *
-     * @param array $processRequestArray
+     * @param  array  $processRequestArray
      * @return ProcessResult
      */
     public function processWorkitemRequest($processRequestArray)
@@ -802,7 +800,7 @@ class SforceBaseClient
      * Describes metadata (field list and object properties) for the specified
      * object.
      *
-     * @param string $type Object type
+     * @param  string  $type Object type
      * @return DescribsSObjectResult
      */
     public function describeSObject($type)
@@ -818,7 +816,7 @@ class SforceBaseClient
      * An array-based version of describeSObject; describes metadata (field list
      * and object properties) for the specified object or array of objects.
      *
-     * @param array $arrayOfTypes Array of object types.
+     * @param  array  $arrayOfTypes Array of object types.
      * @return DescribsSObjectResult
      */
     public function describeSObjects($arrayOfTypes)
@@ -846,7 +844,7 @@ class SforceBaseClient
      * To enable data categories groups you must enable Answers or Knowledge Articles module in
      * admin panel, after adding category group and assign it to Answers or Knowledge Articles.
      *
-     * @param string $sObjectType sObject Type
+     * @param  string  $sObjectType sObject Type
      * @return DescribeDataCategoryGroupResult
      */
     public function describeDataCategoryGroups($sObjectType)
@@ -861,8 +859,8 @@ class SforceBaseClient
     /**
      * Retrieves available category groups along with their data category structure for objects specified in the request.
      *
-     * @param DataCategoryGroupSobjectTypePair $pairs
-     * @param bool $topCategoriesOnly Object Type
+     * @param  DataCategoryGroupSobjectTypePair  $pairs
+     * @param  bool  $topCategoriesOnly Object Type
      * @return DescribeLayoutResult
      */
     public function describeDataCategoryGroupStructures(array $pairs, $topCategoriesOnly)
@@ -880,9 +878,9 @@ class SforceBaseClient
      * Retrieves the list of individual objects that have been deleted within the
      * given timespan for the specified object.
      *
-     * @param string $type Ojbect type
-     * @param string $startDate Start date
-     * @param string $endDate End Date
+     * @param  string  $type Ojbect type
+     * @param  string  $startDate Start date
+     * @param  string  $endDate End Date
      * @return GetDeletedResult
      */
     public function getDeleted($type, $startDate, $endDate)
@@ -900,9 +898,9 @@ class SforceBaseClient
      * Retrieves the list of individual objects that have been updated (added or
      * changed) within the given timespan for the specified object.
      *
-     * @param string $type Ojbect type
-     * @param string $startDate Start date
-     * @param string $endDate End Date
+     * @param  string  $type Ojbect type
+     * @param  string  $startDate Start date
+     * @param  string  $endDate End Date
      * @return GetUpdatedResult
      */
     public function getUpdated($type, $startDate, $endDate)
@@ -920,8 +918,8 @@ class SforceBaseClient
      * Executes a query against the specified object and returns data that matches
      * the specified criteria.
      *
-     * @param string $query Query String
-     * @param QueryOptions $queryOptions Batch size limit.  OPTIONAL
+     * @param  string  $query Query String
+     * @param  QueryOptions  $queryOptions Batch size limit.  OPTIONAL
      * @return QueryResult
      */
     public function query($query)
@@ -939,8 +937,8 @@ class SforceBaseClient
     /**
      * Retrieves the next batch of objects from a query.
      *
-     * @param string $queryLocator Represents the server-side cursor that tracks the current processing location in the query result set.
-     * @param QueryOptions $queryOptions Batch size limit.  OPTIONAL
+     * @param  string  $queryLocator Represents the server-side cursor that tracks the current processing location in the query result set.
+     * @param  QueryOptions  $queryOptions Batch size limit.  OPTIONAL
      * @return QueryResult
      */
     public function queryMore($queryLocator)
@@ -958,8 +956,8 @@ class SforceBaseClient
     /**
      * Retrieves data from specified objects, whether or not they have been deleted.
      *
-     * @param string $query Query String
-     * @param QueryOptions $queryOptions Batch size limit.  OPTIONAL
+     * @param  string  $query Query String
+     * @param  QueryOptions  $queryOptions Batch size limit.  OPTIONAL
      * @return QueryResult
      */
     public function queryAll($query, $queryOptions = null)
@@ -977,9 +975,9 @@ class SforceBaseClient
     /**
      * Retrieves one or more objects based on the specified object IDs.
      *
-     * @param string $fieldList One or more fields separated by commas.
-     * @param string $sObjectType Object from which to retrieve data.
-     * @param array $ids Array of one or more IDs of the objects to retrieve.
+     * @param  string  $fieldList One or more fields separated by commas.
+     * @param  string  $sObjectType Object from which to retrieve data.
+     * @param  array  $ids Array of one or more IDs of the objects to retrieve.
      * @return sObject[]
      */
     public function retrieve($fieldList, $sObjectType, $ids)
@@ -996,7 +994,7 @@ class SforceBaseClient
     /**
      * Executes a text search in your organization's data.
      *
-     * @param string $searchString Search string that specifies the text expression to search for.
+     * @param  string  $searchString Search string that specifies the text expression to search for.
      * @return SearchResult
      */
     public function search($searchString)
@@ -1030,8 +1028,8 @@ class SforceBaseClient
     /**
      * Sets the specified user's password to the specified value.
      *
-     * @param string $userId ID of the User.
-     * @param string $password New password
+     * @param  string  $userId ID of the User.
+     * @param  string  $password New password
      */
     public function setPassword($userId, $password)
     {
@@ -1046,7 +1044,7 @@ class SforceBaseClient
     /**
      * Changes a user's password to a system-generated value.
      *
-     * @param string $userId Id of the User
+     * @param  string  $userId Id of the User
      * @return password
      */
     public function resetPassword($userId)

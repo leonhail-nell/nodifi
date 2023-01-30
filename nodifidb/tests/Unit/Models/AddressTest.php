@@ -12,6 +12,7 @@ class AddressTest extends TestCase
 {
     /**
      * @test
+     *
      * @dataProvider itReturnsStreetProvider
      */
     public function it_returns_street(Address $address, string $expected)

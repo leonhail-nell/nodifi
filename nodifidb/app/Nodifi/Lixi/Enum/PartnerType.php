@@ -7,7 +7,6 @@ use App\Nodifi\Lixi\Enum;
 /**
  * @method static self generalPartner()
  * @method static self limitedPartner()
- *
  * @method static bool isGeneralPartner(int|string $value = null)
  * @method static bool isLimitedPartner(int|string $value = null)
  */

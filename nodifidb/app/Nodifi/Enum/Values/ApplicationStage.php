@@ -57,7 +57,6 @@ namespace App\Nodifi\Enum\Values;
  * @method static self payrollSetUp()
  * @method static self closedLost()
  * @method static self closedWon()
- *
  * @method static bool isActive(int|string $value = null)
  * @method static bool isSubmittingToTarget(int|string $value = null)
  * @method static bool isSubmissionToTargetFailed(int|string $value = null)

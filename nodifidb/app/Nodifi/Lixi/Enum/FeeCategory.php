@@ -10,7 +10,6 @@ use App\Nodifi\Lixi\Enum;
  * @method static self mortgageInsurer()
  * @method static self other()
  * @method static self valuer()
- *
  * @method static bool isBank(int|string $value = null)
  * @method static bool isGovernment(int|string $value = null)
  * @method static bool isMortgageInsurer(int|string $value = null)

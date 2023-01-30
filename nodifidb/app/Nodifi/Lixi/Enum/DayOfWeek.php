@@ -12,7 +12,6 @@ use App\Nodifi\Lixi\Enum;
  * @method static self thursday()
  * @method static self tuesday()
  * @method static self wednesday()
- *
  * @method static bool isFriday(int|string $value = null)
  * @method static bool isMonday(int|string $value = null)
  * @method static bool isSaturday(int|string $value = null)

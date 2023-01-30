@@ -28,6 +28,7 @@ class PepperLookupTest extends LookupTest
 {
     /**
      * @test
+     *
      * @dataProvider lenderLookupProvider
      */
     public function it_maps_ownership_status(string $key, string $enum)

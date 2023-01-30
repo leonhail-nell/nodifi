@@ -23,10 +23,10 @@ class ModelActions
 
     protected $relationships;
 
-    public function init($ruleBag = [], Model $actor)
+    public function init($ruleBag, Model $actor)
     {
         $this->actor = $actor;
-        $this->ruleBag = $ruleBag;
+        $this->ruleBag = $ruleBag ?: [];
 
         $this->attributes = isset(request()->all()['data']['attributes']) ? request()->all()['data']['attributes'] : [];
         $this->relationships = isset(request()->all()['data']['relationships']) ? request()->all()['data']['relationships'] : [];

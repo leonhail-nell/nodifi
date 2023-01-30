@@ -10,7 +10,6 @@ class FamAuthFilter extends AuthFilter
 
     protected function getRecords()
     { // what type should this return
-
         $application = Resources::getClass('applications');
         $applications = $application::allAccessible($this->user);
 

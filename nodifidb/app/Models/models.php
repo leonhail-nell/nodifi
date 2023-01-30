@@ -99,7 +99,7 @@ foreach ($resources as $modelPath => $models) {
         } catch (\Throwable $th) {
             Console::alert('Error: '.$th->getMessage());
             Console::warning("Please check if foreignKeyName() method exists on $class");
-            die();
+            exit();
         }
 
         // Config Structure in models.tenants

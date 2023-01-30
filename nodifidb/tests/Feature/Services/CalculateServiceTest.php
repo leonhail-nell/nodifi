@@ -137,6 +137,7 @@ class CalculateServiceTest extends TenantedTestCase
 
     /**
      * @test
+     *
      * @dataProvider calculateApplicationTypeProvider
      */
     public function should_able_to_create_calculation_with_related_application_type(
@@ -160,6 +161,7 @@ class CalculateServiceTest extends TenantedTestCase
 
     /**
      * @test
+     *
      * @dataProvider calculateApplicationLoanTypeProvider
      */
     public function should_able_to_create_calculation_with_related_commercial_application_loan_type(
@@ -184,6 +186,7 @@ class CalculateServiceTest extends TenantedTestCase
 
     /**
      * @test
+     *
      * @dataProvider calculateApplicationLoanTypeProvider
      */
     public function should_able_to_create_calculation_with_related_non_commercial_application_loan_type(

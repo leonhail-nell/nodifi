@@ -23,7 +23,6 @@ use App\Nodifi\Lixi\Enum;
  * @method static self roadsideMailBox()
  * @method static self roadsideMailService()
  * @method static self ruralMailBag()
- *
  * @method static bool isCareOfPostOffice(int|string $value = null)
  * @method static bool isCommunityMailAgent(int|string $value = null)
  * @method static bool isCommunityMailBag(int|string $value = null)

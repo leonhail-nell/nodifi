@@ -57,7 +57,7 @@ class PermissionsTableSeeder extends Seeder
 
     private function populate(array &$container): void
     {
-        $paths = CommonHelpers::isWindows() ? SELF::DATA_PATH_WINDOWS : SELF::DATA_PATH_LINUX;
+        $paths = CommonHelpers::isWindows() ? self::DATA_PATH_WINDOWS : self::DATA_PATH_LINUX;
 
         foreach ($paths as $path) {
             $fullPath = base_path().'/'.$path; // absolute path is important so we can run this from processes initated from the browser

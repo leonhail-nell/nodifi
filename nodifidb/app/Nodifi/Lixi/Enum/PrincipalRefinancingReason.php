@@ -10,7 +10,6 @@ use App\Nodifi\Lixi\Enum;
  * @method static self dissatisfactionWithServiceAtCurrentLender()
  * @method static self moreCompetitivePricing()
  * @method static self specificProductOrFeature()
- *
  * @method static bool isConsolidatingOrRestructuringFinances(int|string $value = null)
  * @method static bool isConvenienceFlexibility(int|string $value = null)
  * @method static bool isDissatisfactionWithServiceAtCurrentLender(int|string $value = null)

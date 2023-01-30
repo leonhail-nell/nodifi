@@ -51,6 +51,6 @@ class Term extends Model
 
     public static function foreignKeyName()
     {
-        return Self::FOREIGN_KEY_NAME;
+        return self::FOREIGN_KEY_NAME;
     }
 }

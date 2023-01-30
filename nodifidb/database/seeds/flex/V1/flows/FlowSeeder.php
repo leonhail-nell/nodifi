@@ -89,7 +89,6 @@ class FlowSeeder extends Seeder
         Log::debug("FlowSeeder: Creating records for flow with slug '{$data['slug']}'.");
 
         if (Flow::where('slug', $data['slug'])->first()) {
-
             // IMPORTANT: ON PRODUCTION, NEVER EDIT/REMOVE EXISTING FLOWS (or their related records). It can result in id referencing misalignment.
 
             Log::debug("FlowSeeder: Flow with slug '{$data['slug']}' already exists. Proceeding to next flow.");
@@ -98,12 +97,11 @@ class FlowSeeder extends Seeder
         }
 
         try {
-
             // flows
             $flow = new Flow([
-                            'slug' => $data['slug'],
-                            'description' => $data['description'],
-                            ]);
+                'slug' => $data['slug'],
+                'description' => $data['description'],
+            ]);
             $flow->save();
 
             Log::debug("FlowSeeder: Flow with slug '{$data['slug']}' created (flows.id = '{$flow->id}').");
@@ -135,12 +133,12 @@ class FlowSeeder extends Seeder
                 $stepData['css-class'] = (isset($stepData['css-class'])) ? $stepData['css-class'] : null;
 
                 $step = new Step([
-                                    'name' => $stepData['name'],
-                                    'icon' => $stepData['icon'],
-                                    'can_bypass' => $stepData['can-bypass'],
-                                    'css_class' => $stepData['css-class'],
-                                    'index' => $stepIndex++,
-                                    ]);
+                    'name' => $stepData['name'],
+                    'icon' => $stepData['icon'],
+                    'can_bypass' => $stepData['can-bypass'],
+                    'css_class' => $stepData['css-class'],
+                    'index' => $stepIndex++,
+                ]);
                 $step->flow()->associate($flow);
                 $step->save();
 
@@ -241,9 +239,9 @@ class FlowSeeder extends Seeder
 
                                 $setting['value'] = $setting['value'] ?? '';
                                 $mSetting = new Setting([
-                                                'name' => $setting['name'],
-                                                'context' => $setting['context'] ?? null,
-                                                ]);
+                                    'name' => $setting['name'],
+                                    'context' => $setting['context'] ?? null,
+                                ]);
 
                                 $mSetting->block()->associate($block);
                                 $mSetting->save();
@@ -285,6 +283,7 @@ class FlowSeeder extends Seeder
             // one property tha has event listener it should be array of data
             if (empty($value['listeners']) || ! is_array($value['listeners'])) {
                 $valueConfig[] = $value;
+
                 continue;
             }
 
@@ -404,7 +403,7 @@ class FlowSeeder extends Seeder
 
     protected function parseConfigJsonFilesToArrays()
     {
-        $path = CommonHelpers::isWindows() ? SELF::DATA_PATH_WINDOWS : SELF::DATA_PATH_LINUX;
+        $path = CommonHelpers::isWindows() ? self::DATA_PATH_WINDOWS : self::DATA_PATH_LINUX;
 
         $fullPath = base_path().'/'.$path; // absolute path is important so we can run this from processes initated from the browser
 

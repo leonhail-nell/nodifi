@@ -48,6 +48,7 @@ class BidLenderTest extends TenantedTestCase
 
     /**
      * @test
+     *
      * @dataProvider paymentTermsDataProvider
      */
     public function it_sets_valid_payment_terms_enum_values(?string $paymentTerms)

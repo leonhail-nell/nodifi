@@ -205,7 +205,6 @@ class ComplexFilter extends Filter
 
     private function parseFilters($strFilter)
     {
-
         // sample strFilter: [condition1;condition2],condition3,condition4;[condition5;condition6]
 
         // * first, parse out nested
@@ -284,9 +283,15 @@ class ComplexFilter extends Filter
     private function getLogicalOperator($data)
     {
         switch ($data) {
-            case ';': $operator = 'and'; break;
-            case ',': $operator = 'or'; break;
-            default:  $operator = false;
+            case ';':
+                $operator = 'and';
+                break;
+            case ',':
+                $operator = 'or';
+                break;
+            default:
+                $operator = false;
+                break;
         }
 
         return $operator;

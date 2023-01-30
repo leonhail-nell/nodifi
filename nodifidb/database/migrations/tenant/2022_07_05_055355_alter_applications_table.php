@@ -14,7 +14,6 @@ class AlterApplicationsTable extends Migration
     public function up()
     {
         Schema::table('applications', function (Blueprint $table) {
-            
             $table->longText('settlement_docs_req')->after('hybrid_tnf')->nullable();
             $table->text('approval_condition')->after('hybrid_tnf')->nullable();
             $table->date('closed_date')->after('hybrid_tnf')->nullable();
@@ -27,8 +26,6 @@ class AlterApplicationsTable extends Migration
             $table->tinyInteger('locked')->after('hybrid_tnf')->default(0);
             $table->tinyInteger('edited')->after('hybrid_tnf')->default(0);
             $table->string('target', 255)->after('hybrid_tnf')->nullable();
-            
         });
     }
-
 }

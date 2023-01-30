@@ -13,6 +13,7 @@ class RepaymentTest extends TestCase
 {
     /**
      * @test
+     *
      * @dataProvider repaymentFrequencyProvider
      */
     public function it_calculates_monthly_repayment_frequency(

@@ -25,6 +25,7 @@ class LowDocParserTest extends TestCase
 
     /**
      * @test
+     *
      * @dataProvider commercialLowDocProvider
      */
     public function it_creates_lenders_from_the_consumer_other_income_sheet(

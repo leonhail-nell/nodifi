@@ -10,7 +10,6 @@ use App\Nodifi\Lixi\Enum;
  * @method static self letterFromEmployer()
  * @method static self payslip()
  * @method static self taxReturn()
- *
  * @method static bool isEmploymentContract(int|string $value = null)
  * @method static bool isGroupCertificate(int|string $value = null)
  * @method static bool isLetterFromEmployer(int|string $value = null)

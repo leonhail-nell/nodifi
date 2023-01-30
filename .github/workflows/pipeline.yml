@@ -12,7 +12,7 @@ jobs:
   php-cs-fixer:
     strategy:
       matrix:
-        php-versions: ['7.4']
+        php-versions: ['8.0']
     runs-on: ubuntu-20.04
     steps:
       - name: Checkout
@@ -22,21 +22,14 @@ jobs:
         uses: shivammathur/setup-php@v2
         with:
           php-version: ${{ matrix.php-versions }}
-          tools: php-cs-fixer
-      - name: Install dependencies
-        run: |
-          cd nodifidb
-          cp .env.example .env
-          composer install --no-progress --prefer-dist --optimize-autoloader
-      - name: php-cs-fixer
-        run: |
-          cd nodifidb
-          cp .php_cs .php-cs-fixer.php
-          composer check-style
+      - name: Install Pint
+        run: composer global require laravel/pint
+      - name: Run Pint
+        run: pint --test -q
   psalm:
     strategy:
       matrix:
-        php-versions: ['7.4']
+        php-versions: ['8.0']
     runs-on: ubuntu-20.04
     steps:
       - name: Checkout
@@ -46,7 +39,6 @@ jobs:
         uses: shivammathur/setup-php@v2
         with:
           php-version: ${{ matrix.php-versions }}
-          tools: php-cs-fixer
       - name: Install dependencies
         run: |
           cd nodifidb
@@ -59,7 +51,7 @@ jobs:
   phpunit:
     strategy:
       matrix:
-        php-versions: ['7.4']
+        php-versions: ['8.0']
         test-group: ['tests/Unit', 'tests/Feature --exclude-group FAM,Slow,Lixi,Serviceability,Lenders', 'tests/Feature --group FAM,Slow', 'tests/Feature --group=Lixi,Serviceability,Lenders']
     runs-on: ubuntu-20.04
     # Docs: https://docs.github.com/en/actions/using-containerized-services
@@ -118,6 +110,10 @@ jobs:
           SOCIETYONE_BROKER_ID: ${{secrets.SOCIETYONE_BROKER_ID_UAT}}
           SOCIETYONE_API_KEY: ${{secrets.SOCIETYONE_API_KEY_UAT}}
           WKHTML_TO_PDF: /usr/bin/wkhtmltopdf
+          SIMPLEKYC_API_BASE_URL: https://sandbox-aus-api.simplekyc.com
+          SIMPLEKYC_OCP_APIM_SUBSCRIPTION_KEY: ${{secrets.SIMPLEKYC_OCP_APIM_SUBSCRIPTION_KEY}}
+          SIMPLEKYC_API_USERNAME: "${{secrets.SIMPLEKYC_API_USERNAME}}"
+          SIMPLEKYC_API_PASSWORD: ${{secrets.SIMPLEKYC_API_PASSWORD}}
         run: |
           cd nodifidb
           sudo apt-get update
@@ -126,7 +122,7 @@ jobs:
   deploy:
     strategy:
       matrix:
-        php-versions: ['7.4']
+        php-versions: ['8.0']
         environment: [stg]
     environment: ${{matrix.environment}}
     runs-on: ubuntu-20.04

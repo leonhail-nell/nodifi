@@ -130,6 +130,7 @@ class PaygIncomeTest extends TestsTestCase
 
     /**
      * @test
+     *
      * @dataProvider nullIncomeInputProvider
      */
     public function it_handles_null_income_inputs(string $method, string $field)

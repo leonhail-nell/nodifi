@@ -29,7 +29,7 @@ class StrictRulesSeeder extends Seeder
 
     private function populate(array &$container): void
     {
-        $path = CommonHelpers::isWindows() ? SELF::DATA_PATH_WINDOWS : SELF::DATA_PATH_LINUX;
+        $path = CommonHelpers::isWindows() ? self::DATA_PATH_WINDOWS : self::DATA_PATH_LINUX;
 
         $fullPath = base_path().'/'.$path; // absolute path is important so we can run this from processes initated from the browser
 
@@ -90,7 +90,7 @@ class StrictRulesSeeder extends Seeder
 
         if (is_null($record)) {
             Console::alert("Table [$resource] - Field [$field] does not exist in Fields Table");
-            die();
+            exit();
         }
 
         return $record->id;

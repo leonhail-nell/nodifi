@@ -75,7 +75,6 @@ class CentralUserSeeder extends Seeder
     private function integrityCheckUsers($users)
     {
         foreach ($users as $user) {
-
             // check all fields exists
 
             if (! $user['email']) {

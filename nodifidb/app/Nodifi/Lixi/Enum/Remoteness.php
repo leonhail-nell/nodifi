@@ -10,7 +10,6 @@ use App\Nodifi\Lixi\Enum;
  * @method static self outerRegional()
  * @method static self remote()
  * @method static self veryRemote()
- *
  * @method static bool isInnerRegional(int|string $value = null)
  * @method static bool isMajorCities(int|string $value = null)
  * @method static bool isOuterRegional(int|string $value = null)

@@ -14,7 +14,7 @@ class ConvertUsersActiveFieldDataType extends Migration
     public function up()
     {
         Schema::table('users', function (Blueprint $table) {
-		    $table->integer('active')->change(); // can't convert to tinyInteger (laravel hits a bug), so integer will do.
+            $table->integer('active')->change(); // can't convert to tinyInteger (laravel hits a bug), so integer will do.
         });
     }
 
@@ -26,7 +26,7 @@ class ConvertUsersActiveFieldDataType extends Migration
     public function down()
     {
         Schema::table('users', function (Blueprint $table) {
-		    $table->string('active')->change();
+            $table->string('active')->change();
         });
     }
 }

@@ -26,6 +26,7 @@ class NullFieldsTest extends TenantedTestCase
 
     /**
      * @test
+     *
      * @dataProvider famResourceProvider
      */
     public function can_create_a_resource_with_all_fields_set_to_null(string $resource)
@@ -55,6 +56,7 @@ class NullFieldsTest extends TenantedTestCase
 
     /**
      * @test
+     *
      * @dataProvider famResourceProvider
      */
     public function can_update_a_resource_with_all_fields_set_to_null(string $resourceType)

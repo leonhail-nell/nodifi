@@ -25,6 +25,7 @@ class GetAllApplicationReportsTest extends TestCase
 
     /**
      * @test
+     *
      * @group SimpleKyc-Unit
      */
     public function it_transforms_get_application_reports_responses()

@@ -15,7 +15,6 @@ use App\Nodifi\Lixi\Enum\Contracts\ExpenseIdentifier;
  * @method static self renting()
  * @method static self suppliedByEmployer()
  * @method static self withParents()
- *
  * @method static bool isBoarding(int|string $value = null)
  * @method static bool isCaravan(int|string $value = null)
  * @method static bool isOther(int|string $value = null)

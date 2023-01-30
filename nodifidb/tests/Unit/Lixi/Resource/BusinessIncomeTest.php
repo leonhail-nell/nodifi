@@ -16,6 +16,7 @@ class BusinessIncomeTest extends TestCase
 {
     /**
      * @test
+     *
      * @dataProvider businessIncomeProvider
      */
     public function it_identifies_business_income(

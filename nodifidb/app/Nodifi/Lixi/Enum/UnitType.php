@@ -57,7 +57,6 @@ use App\Nodifi\Lixi\Enum;
  * @method static self ward()
  * @method static self warehouse()
  * @method static self workshop()
- *
  * @method static bool isAntenna(int|string $value = null)
  * @method static bool isApartment(int|string $value = null)
  * @method static bool isAutomatedTellerMachine(int|string $value = null)
