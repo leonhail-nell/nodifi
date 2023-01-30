@@ -6,9 +6,11 @@ Host nodifi
 # AWS environment
 #
 Host *.nodifi-anchorbuild.com
+  RequestTTY Yes
   User deploy
 
 Host bastion.access.nodifi-anchorbuild.com
+  RequestTTY Yes
   ControlMaster auto
   ControlPersist 10m
 
