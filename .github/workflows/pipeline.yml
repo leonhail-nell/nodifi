@@ -153,5 +153,5 @@ jobs:
           cd nodifidb
           ./vendor/bin/envoy run deploy --env=${{matrix.environment}} -vvv
           ./vendor/bin/envoy run migrate-tenant --tenant=all --env=${{matrix.environment}}
-          ./vendor/bin/envoy run seed-tenant --tenant=all --env=${{matrix.environment}}
+          ./vendor/bin/envoy run seed-tenant --tenant=all --class=DatabaseSeeder --env=${{matrix.environment}}
 
