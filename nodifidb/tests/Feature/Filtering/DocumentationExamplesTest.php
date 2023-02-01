@@ -4,9 +4,12 @@ namespace Tests\Feature\Filtering;
 
 use App\Models\Application\Application;
 use App\Models\Application\Asset;
+use App\Models\Application\Loan;
+use App\Models\Application\Occupancy;
+use App\Models\Application\Person;
+use App\User;
 use CloudCreativity\LaravelJsonApi\Testing\MakesJsonApiRequests;
 use Laravel\Passport\Passport;
-use Tests\Concerns\FactoryHelpers;
 use Tests\Concerns\FiltersJsonApiRequests;
 use Tests\TenantedTestCase;
 
@@ -35,7 +38,7 @@ class DocumentationExamplesTest extends TenantedTestCase
      */
     public function can_filter_applications_by_guid()
     {
-        $application = FactoryHelpers::factory('applications')->create();
+        $application = factory(Application::class)->create();
 
         $this
             ->withResourceType('applications')
@@ -50,7 +53,7 @@ class DocumentationExamplesTest extends TenantedTestCase
      */
     public function can_filter_for_people_named_john_smith()
     {
-        $person = FactoryHelpers::factory('people')->create([
+        $person = factory(Person::class)->create([
             'first_name' => 'John',
             'last_name' => 'Smith',
         ]);
@@ -73,7 +76,7 @@ class DocumentationExamplesTest extends TenantedTestCase
      */
     public function can_filter_for_loans_with_given_loan_amount()
     {
-        $loan = FactoryHelpers::factory('loans')->create([
+        $loan = factory(Loan::class)->create([
             'requested_required_loan_amount' => 55000,
         ]);
 
@@ -95,8 +98,8 @@ class DocumentationExamplesTest extends TenantedTestCase
      */
     public function can_filter_for_applications_related_to_user()
     {
-        $application = tap(FactoryHelpers::factory('applications')->create(), function (Application $application) {
-            $application->users()->save(FactoryHelpers::factory('users')->make());
+        $application = tap(factory(Application::class)->create(), function (Application $application) {
+            $application->users()->save(factory(User::class)->make());
         });
 
         $search = $application->users->first()->getKey();
@@ -123,7 +126,7 @@ class DocumentationExamplesTest extends TenantedTestCase
     public function can_filter_for_an_application_by_owner()
     {
         /** @var \App\Models\Application\Application $application */
-        $application = FactoryHelpers::factory('applications')->state('owned')->create();
+        $application = factory(Application::class)->state('owned')->create();
 
         $search = $application->owner->getKey();
 
@@ -148,8 +151,8 @@ class DocumentationExamplesTest extends TenantedTestCase
      */
     public function can_filter_for_assets_belonging_to_an_application()
     {
-        $assets = FactoryHelpers::factory('assets')->times(2)->create([
-            'application_id' => FactoryHelpers::factory('applications'),
+        $assets = factory(Asset::class)->times(2)->create([
+            'application_id' => factory(Application::class),
         ]);
 
         $applications = $assets->pluck('application_id')->all();
@@ -177,8 +180,8 @@ class DocumentationExamplesTest extends TenantedTestCase
     public function can_filter_applications_by_username()
     {
         /** @var \App\Models\Application\Application $application */
-        $application = FactoryHelpers::factory('applications')->create();
-        $application->users()->save(FactoryHelpers::factory('users')->create([
+        $application = factory(Application::class)->create();
+        $application->users()->save(factory(User::class)->create([
             'username' => 'bob.dole.1234',
         ]));
 
@@ -200,7 +203,7 @@ class DocumentationExamplesTest extends TenantedTestCase
      */
     public function can_filter_assets_that_do_not_have_a_value()
     {
-        $asset = FactoryHelpers::factory('assets')->create([
+        $asset = factory(Asset::class)->create([
             'asset_value' => null,
         ]);
 
@@ -222,7 +225,7 @@ class DocumentationExamplesTest extends TenantedTestCase
      */
     public function can_filter_assets_that_have_a_value()
     {
-        $asset = FactoryHelpers::factory('assets')->create([
+        $asset = factory(Asset::class)->create([
             'asset_value' => 55000,
         ]);
 
@@ -244,7 +247,7 @@ class DocumentationExamplesTest extends TenantedTestCase
      */
     public function can_filter_assets_that_have_one_or_more_values()
     {
-        $assets = FactoryHelpers::factory('assets')->createMany([
+        $assets = factory(Asset::class)->createMany([
             ['asset_value' => 5000],
             ['asset_value' => 6500],
             ['asset_value' => 8000],
@@ -268,7 +271,7 @@ class DocumentationExamplesTest extends TenantedTestCase
      */
     public function can_filter_assets_greater_than_a_value()
     {
-        $assets = FactoryHelpers::factory('assets')->createMany([
+        $assets = factory(Asset::class)->createMany([
             ['asset_value' => 5001],
             ['asset_value' => 5002],
             ['asset_value' => 5003],
@@ -292,7 +295,7 @@ class DocumentationExamplesTest extends TenantedTestCase
      */
     public function can_filter_assets_less_than_or_equal_to_a_value()
     {
-        $assets = FactoryHelpers::factory('assets')->createMany([
+        $assets = factory(Asset::class)->createMany([
             ['asset_value' => 6000],
             ['asset_value' => 7000],
             ['asset_value' => 8000],
@@ -321,12 +324,12 @@ class DocumentationExamplesTest extends TenantedTestCase
      */
     public function can_filter_assets_greater_than_and_less_than_or_equal_to_a_value()
     {
-        $missing = FactoryHelpers::factory('assets')->createMany([
+        $missing = factory(Asset::class)->createMany([
             ['asset_value' => 5000],
             ['asset_value' => 8001],
         ]);
 
-        $found = FactoryHelpers::factory('assets')->createMany([
+        $found = factory(Asset::class)->createMany([
             ['asset_value' => 5001],
             ['asset_value' => 6000],
             ['asset_value' => 8000],
@@ -350,9 +353,9 @@ class DocumentationExamplesTest extends TenantedTestCase
      */
     public function can_filter_occupancies_for_start_date_later_than_value()
     {
-        $missing = FactoryHelpers::factory('occupancies')->create(['start_date' => '2020-01-01']);
+        $missing = factory(Occupancy::class)->create(['start_date' => '2020-01-01']);
 
-        $occupancies = FactoryHelpers::factory('occupancies')->createMany([
+        $occupancies = factory(Occupancy::class)->createMany([
             ['start_date' => '2020-01-02'],
             ['start_date' => '2020-01-03'],
             ['start_date' => '2020-01-04'],
@@ -378,21 +381,21 @@ class DocumentationExamplesTest extends TenantedTestCase
     public function can_filter_occupancies_with_complex_boolean_logic()
     {
         // Will be missing because end_date will not be null
-        FactoryHelpers::factory('occupancies')->states('owner-occupied', 'previous')->create([
+        factory(Occupancy::class)->states('owner-occupied', 'previous')->create([
             'start_date' => '2020-03-01',
         ]);
 
         // Will be missing because residential category will be Renting
-        FactoryHelpers::factory('occupancies')->states('renting-agent', 'current')->create([
+        factory(Occupancy::class)->states('renting-agent', 'current')->create([
             'start_date' => '2020-03-01',
         ]);
 
         // Will be missing because start_date is less than filter
-        FactoryHelpers::factory('occupancies')->states('owner-occupied', 'current')->create([
+        factory(Occupancy::class)->states('owner-occupied', 'current')->create([
             'start_date' => '2020-02-29',
         ]);
 
-        $occupancies = FactoryHelpers::factory('occupancies')->states('owner-occupied', 'current')->createMany([
+        $occupancies = factory(Occupancy::class)->states('owner-occupied', 'current')->createMany([
             ['start_date' => '2020-03-01'],
             ['start_date' => '2020-04-01'],
             ['start_date' => '2020-05-01'],
@@ -411,11 +414,11 @@ class DocumentationExamplesTest extends TenantedTestCase
      */
     public function can_filter_for_partial_user_email()
     {
-        $positive = FactoryHelpers::factory('users')->create([
+        $positive = factory(User::class)->create([
             'email' => 'michael.dyrynda@positivegroup.com.au',
         ]);
 
-        $gmail = FactoryHelpers::factory('users')->create([
+        $gmail = factory(User::class)->create([
             'email' => 'michael.dyrynda@gmail.com',
         ]);
 
@@ -443,16 +446,16 @@ class DocumentationExamplesTest extends TenantedTestCase
     public function can_filter_people_by_credit_status_and_first_name()
     {
         // Won't be found because credit status is not like Infringements
-        FactoryHelpers::factory('people')->state('unsure-credit')->create([
+        factory(Person::class)->state('unsure-credit')->create([
             'first_name' => 'John',
         ]);
 
         // Won't be found because first name is not like John
-        FactoryHelpers::factory('people')->state('paid-infringements')->create([
+        factory(Person::class)->state('paid-infringements')->create([
             'first_name' => 'Michael',
         ]);
 
-        $infringements = FactoryHelpers::factory('people')->state('paid-infringements')->create([
+        $infringements = factory(Person::class)->state('paid-infringements')->create([
             'first_name' => 'John',
         ]);
 
@@ -470,20 +473,20 @@ class DocumentationExamplesTest extends TenantedTestCase
     public function can_filter_applications_by_asset_id()
     {
         // Won't be found because we're not looking for this asset, and the application will have assets
-        tap(FactoryHelpers::factory('applications')->create(), function (Application $application) {
-            $application->assets()->save(FactoryHelpers::factory('assets')->make());
+        tap(factory(Application::class)->create(), function (Application $application) {
+            $application->assets()->save(factory(Asset::class)->make());
         });
 
         /** @var \App\Models\Application\Application $firstApplication */
-        $firstApplication = FactoryHelpers::factory('applications')->create();
-        $firstAssetId = $firstApplication->assets()->save(FactoryHelpers::factory('assets')->make())->getKey();
+        $firstApplication = factory(Application::class)->create();
+        $firstAssetId = $firstApplication->assets()->save(factory(Asset::class)->make())->getKey();
 
         /** @var \App\Models\Application\Application $secondApplication */
-        $secondApplication = FactoryHelpers::factory('applications')->create();
-        $secondAssetId = $secondApplication->assets()->save(FactoryHelpers::factory('assets')->make())->getKey();
+        $secondApplication = factory(Application::class)->create();
+        $secondAssetId = $secondApplication->assets()->save(factory(Asset::class)->make())->getKey();
 
         /** @var \App\Models\Application\Application $first */
-        $thirdApplication = FactoryHelpers::factory('applications')->create();
+        $thirdApplication = factory(Application::class)->create();
 
         $this
             ->withResourceType('applications')
@@ -500,30 +503,30 @@ class DocumentationExamplesTest extends TenantedTestCase
     public function can_filter_by_complex_asset_filter()
     {
         // Won't be found because asset value is too low
-        FactoryHelpers::factory('assets')->create(['asset_value' => 5000]);
+        factory(Asset::class)->create(['asset_value' => 5000]);
 
         // Won't be found because asset value is too high
-        FactoryHelpers::factory('assets')->create(['asset_value' => 8001]);
+        factory(Asset::class)->create(['asset_value' => 8001]);
 
         // Won't be found because institution is not Adelaide Bank
-        FactoryHelpers::factory('assets')->create([
+        factory(Asset::class)->create([
             'financial_institution' => 'Westpac',
             'asset_value' => 5000,
         ]);
 
         // Won't be found because asset value is null
-        FactoryHelpers::factory('assets')->create([
+        factory(Asset::class)->create([
             'financial_institution' => 'AdelaideBank',
             'asset_value' => null,
         ]);
 
         // Won't be found because financial institution is not AdelaideBank
-        FactoryHelpers::factory('assets')->create([
+        factory(Asset::class)->create([
             'financial_institution' => 'Westpac',
             'asset_value' => 5000,
         ]);
 
-        $assets = FactoryHelpers::factory('assets')->createMany([
+        $assets = factory(Asset::class)->createMany([
             ['asset_value' => 5001],
             ['asset_value' => 8000],
             ['asset_value' => 5001, 'financial_institution' => 'AdelaideBank'],
@@ -545,32 +548,32 @@ class DocumentationExamplesTest extends TenantedTestCase
     public function can_filter_applications_by_complex_asset_filter()
     {
         // Won't be found because asset value is too low
-        FactoryHelpers::factory('assets')->state('with-application')->create(['asset_value' => 5000]);
+        factory(Asset::class)->state('with-application')->create(['asset_value' => 5000]);
 
         // Won't be found because asset value is too high
-        FactoryHelpers::factory('assets')->state('with-application')->create(['asset_value' => 8001]);
+        factory(Asset::class)->state('with-application')->create(['asset_value' => 8001]);
 
         // Won't be found because institution is not Adelaide Bank
-        FactoryHelpers::factory('assets')->state('with-application')->create([
+        factory(Asset::class)->state('with-application')->create([
             'financial_institution' => 'Westpac',
             'asset_value' => 5000,
         ]);
 
         // Won't be found because asset value is null
-        FactoryHelpers::factory('assets')->state('with-application')->create([
+        factory(Asset::class)->state('with-application')->create([
             'financial_institution' => 'AdelaideBank',
             'asset_value' => null,
         ]);
 
         // Won't be found because financial institution is not AdelaideBank
-        FactoryHelpers::factory('assets')->state('with-application')->create([
+        factory(Asset::class)->state('with-application')->create([
             'financial_institution' => 'Westpac',
             'asset_value' => 5000,
         ]);
 
         $applications = collect();
 
-        FactoryHelpers::factory('assets')->state('with-application')->createMany([
+        factory(Asset::class)->state('with-application')->createMany([
             ['asset_value' => 5001],
             ['asset_value' => 8000],
             ['asset_value' => 5001, 'financial_institution' => 'AdelaideBank'],

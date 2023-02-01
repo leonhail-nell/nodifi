@@ -1,3 +1,8 @@
 {
-    "preset": "laravel"
+    "preset": "laravel",
+    "rules": {
+        "ordered_imports": {
+            "imports_order": ["const", "class", "function"]
+        }
+    }
 }

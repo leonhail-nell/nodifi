@@ -2,9 +2,9 @@
 
 namespace Tests\Feature\Api\Contracts;
 
+use App\Models\Application\Purchase;
 use CloudCreativity\LaravelJsonApi\Testing\MakesJsonApiRequests;
 use Laravel\Passport\Passport;
-use Tests\Concerns\FactoryHelpers;
 use Tests\TenantedTestCase;
 
 class PurchaseTest extends TenantedTestCase
@@ -21,7 +21,7 @@ class PurchaseTest extends TenantedTestCase
     /** @test */
     public function it_can_list_purchase_resource()
     {
-        $purchase = FactoryHelpers::factory('purchases')->state('with-application')->create();
+        $purchase = factory(Purchase::class)->state('with-application')->create();
         $purchase->kind()->associate('13-18')->save();
 
         $this
@@ -34,7 +34,7 @@ class PurchaseTest extends TenantedTestCase
     /** @test */
     public function it_can_show_purchase_resource()
     {
-        $purchase = FactoryHelpers::factory('purchases')->state('with-application')->create();
+        $purchase = factory(Purchase::class)->state('with-application')->create();
         $purchase->kind()->associate('13-18')->save();
 
         $this
@@ -53,7 +53,7 @@ class PurchaseTest extends TenantedTestCase
     public function it_sets_valid_purchase_known_enum_values(?string $purchaseKnown)
     {
         /** @var \App\Models\Application\Purchase */
-        $purchase = FactoryHelpers::factory('purchases')->state('with-application')->create([
+        $purchase = factory(Purchase::class)->state('with-application')->create([
             'purchase_known' => $purchaseKnown,
         ]);
 
@@ -73,7 +73,7 @@ class PurchaseTest extends TenantedTestCase
     public function it_sets_valid_condition_enum_values(?string $condition)
     {
         /** @var \App\Models\Application\Purchase */
-        $purchase = FactoryHelpers::factory('purchases')->state('with-application')->create([
+        $purchase = factory(Purchase::class)->state('with-application')->create([
             'condition' => $condition,
         ]);
 
@@ -93,7 +93,7 @@ class PurchaseTest extends TenantedTestCase
     public function it_sets_valid_registration_state_enum_values(?string $registrationState)
     {
         /** @var \App\Models\Application\Purchase */
-        $purchase = FactoryHelpers::factory('purchases')->state('with-application')->create([
+        $purchase = factory(Purchase::class)->state('with-application')->create([
             'registration_state' => $registrationState,
         ]);
 

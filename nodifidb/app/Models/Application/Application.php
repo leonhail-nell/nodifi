@@ -4,14 +4,16 @@ namespace App\Models\Application;
 
 use App\Http\Helpers\JsonApi\Resources;
 use App\Models\Concerns\CastsEnums;
+use App\Models\Flex\FlowStatus;
 use App\Models\Flex\Step;
+use App\Models\Flex\StepStatus;
+use App\Models\Model;
 use App\Nodifi\Enum\ApplicantType;
 use App\Nodifi\Enum\Values\ApplicationStage;
 use App\Nodifi\Enum\Values\ApplicationStatus;
 use App\Nodifi\Enum\Values\ApplicationTarget;
 use App\Nodifi\Enum\Values\Form;
 use App\User;
-use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Str;
@@ -233,12 +235,12 @@ class Application extends Model
      */
     public function owner()
     {
-        return $this->belongsTo('\App\User', 'owner_user_id', 'id');
+        return $this->belongsTo(User::class, 'owner_user_id', 'id');
     }
 
     public function users()
     {
-        return $this->belongsToMany('\App\User', 'application_user');
+        return $this->belongsToMany(User::class, 'application_user');
     }
 
     /**
@@ -246,7 +248,7 @@ class Application extends Model
      */
     public function loan()
     {
-        return $this->hasOne('\App\Models\Application\Loan');
+        return $this->hasOne(Loan::class);
     }
 
     /**
@@ -254,7 +256,7 @@ class Application extends Model
      */
     public function box()
     {
-        return $this->hasOne('\App\Models\Application\Box');
+        return $this->hasOne(Box::class);
     }
 
     /**
@@ -262,7 +264,7 @@ class Application extends Model
      */
     public function purchases()
     {
-        return $this->hasMany('\App\Models\Application\Purchase');
+        return $this->hasMany(Purchase::class);
     }
 
     /**
@@ -270,7 +272,7 @@ class Application extends Model
      */
     public function addresses()
     {
-        return $this->hasMany('\App\Models\Application\Address');
+        return $this->hasMany(Address::class);
     }
 
     /**
@@ -278,7 +280,7 @@ class Application extends Model
      */
     public function occupancies()
     {
-        return $this->hasMany('\App\Models\Application\Occupancy');
+        return $this->hasMany(Occupancy::class);
     }
 
     /**
@@ -286,7 +288,7 @@ class Application extends Model
      */
     public function people()
     {
-        return $this->hasMany('\App\Models\Application\Person');
+        return $this->hasMany(Person::class);
     }
 
     /**
@@ -294,7 +296,7 @@ class Application extends Model
      */
     public function businesses()
     {
-        return $this->hasMany('\App\Models\Application\Business');
+        return $this->hasMany(Business::class);
     }
 
     /**
@@ -302,7 +304,7 @@ class Application extends Model
      */
     public function references()
     {
-        return $this->hasMany('\App\Models\Application\Reference');
+        return $this->hasMany(Reference::class);
     }
 
     /**
@@ -310,7 +312,7 @@ class Application extends Model
      */
     public function assets()
     {
-        return $this->hasMany('\App\Models\Application\Asset');
+        return $this->hasMany(Asset::class);
     }
 
     /**
@@ -318,7 +320,7 @@ class Application extends Model
      */
     public function liabilities()
     {
-        return $this->hasMany('\App\Models\Application\Liability');
+        return $this->hasMany(Liability::class);
     }
 
     /**
@@ -326,7 +328,7 @@ class Application extends Model
      */
     public function incomes()
     {
-        return $this->hasMany('\App\Models\Application\Income');
+        return $this->hasMany(Income::class);
     }
 
     /**
@@ -334,7 +336,7 @@ class Application extends Model
      */
     public function expenses()
     {
-        return $this->hasMany('\App\Models\Application\Expense');
+        return $this->hasMany(Expense::class);
     }
 
     /**
@@ -342,7 +344,7 @@ class Application extends Model
      */
     public function validations()
     {
-        return $this->hasMany('\App\Models\Application\Validation');
+        return $this->hasMany(Validation::class);
     }
 
     /*
@@ -351,52 +353,52 @@ class Application extends Model
 
     public function group()
     {
-        return $this->belongsTo('\App\Models\Application\Group');
+        return $this->belongsTo(Group::class);
     }
 
     public function flowStatuses()
     {
-        return $this->hasMany('App\Models\Flex\FlowStatus');
+        return $this->hasMany(FlowStatus::class);
     }
 
     public function stepStatuses()
     {
-        return $this->hasManyThrough('App\Models\Flex\StepStatus', 'App\Models\Flex\FlowStatus');
+        return $this->hasManyThrough(StepStatus::class, FlowStatus::class);
     }
 
     public function parts()
     {
-        return $this->hasMany('App\Models\Application\Part');
+        return $this->hasMany(Part::class);
     }
 
     public function eventLogs()
     {
-        return $this->hasMany('\App\Models\Application\EventLog');
+        return $this->hasMany(EventLog::class);
     }
 
     public function sub()
     {
-        return $this->hasOne('\App\Models\Application\Sub');
+        return $this->hasOne(Sub::class);
     }
 
     public function bid()
     {
-        return $this->hasOne('\App\Models\Application\Bid');
+        return $this->hasOne(Bid::class);
     }
 
     public function bidLenders()
     {
-        return $this->hasManyThrough('\App\Models\Application\BidLender', 'App\Models\Application\Bid');
+        return $this->hasManyThrough(BidLender::class, Bid::class);
     }
 
     public function leads()
     {
-        return $this->hasMany('App\Models\Application\Lead');
+        return $this->hasMany(Lead::class);
     }
 
     public function calculation()
     {
-        return $this->hasOne('\App\Models\Application\Calculation');
+        return $this->hasOne(Calculation::class);
     }
 
     public function quote()
@@ -406,27 +408,27 @@ class Application extends Model
 
     public function mappingResults()
     {
-        return $this->hasMany('\App\Models\Application\MappingResult');
+        return $this->hasMany(MappingResult::class);
     }
 
     public function fileNotes()
     {
-        return $this->hasMany('\App\Models\Application\FileNote');
+        return $this->hasMany(FileNote::class);
     }
 
     public function commitments()
     {
-        return $this->hasMany('\App\Models\Application\Commitment');
+        return $this->hasMany(Commitment::class);
     }
 
     public function assisterSubmissions()
     {
-        return $this->hasMany('\App\Models\Application\AssisterSubmission');
+        return $this->hasMany(AssisterSubmission::class);
     }
 
     public function lenderSubmissions()
     {
-        return $this->hasMany('\App\Models\Application\LenderSubmission');
+        return $this->hasMany(LenderSubmission::class);
     }
 
     /**

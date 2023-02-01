@@ -2,8 +2,8 @@
 
 namespace App\Models\Central;
 
+use App\Models\Model;
 use App\Nodifi\Money\Money;
-use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class HemServiceability extends Model

@@ -59,12 +59,12 @@ class StepStatus extends FlexModel
 
     public function flowStatus()
     {
-        return $this->belongsTo("$this->modelPath\FlowStatus");
+        return $this->belongsTo(FlowStatus::class);
     }
 
     public function step()
     {
-        return $this->belongsTo("$this->modelPath\Step");
+        return $this->belongsTo(Step::class);
     }
 
     // ! NOTE: Custom relationship function doesn't work with Laravel JSON API Package.

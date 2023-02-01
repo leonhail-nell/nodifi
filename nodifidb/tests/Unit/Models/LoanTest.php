@@ -2,6 +2,7 @@
 
 namespace Tests\Unit\Models;
 
+use App\Models\Application\Application;
 use App\Models\Application\Loan;
 use App\Nodifi\DataTransferObjects\LenderSubmissionFields;
 use App\Nodifi\Enum\LenderSubmissionType;
@@ -9,7 +10,6 @@ use App\Nodifi\Enum\Values\Frequency;
 use App\Nodifi\Enum\Values\PaymentTerm;
 use App\Nodifi\Money\Money;
 use Spatie\Enum\Phpunit\EnumAssertions;
-use Tests\Concerns\FactoryHelpers;
 use Tests\TenantedTestCase;
 
 /**
@@ -47,7 +47,7 @@ class LoanTest extends TenantedTestCase
     public function it_correctly_identifies_quote_fields_for_assister_submission()
     {
         /** @var \App\Models\Application\Application */
-        $application = FactoryHelpers::factory('applications')->states([
+        $application = factory(Application::class)->states([
             'target-assister',
             'consumer-individual',
         ])->create();
@@ -72,7 +72,7 @@ class LoanTest extends TenantedTestCase
     public function it_correctly_identifies_quote_fields_for_direct_submission()
     {
         /** @var \App\Models\Application\Application */
-        $application = FactoryHelpers::factory('applications')->states([
+        $application = factory(Application::class)->states([
             'target-lender',
             'consumer-individual',
         ])->create();
@@ -97,7 +97,7 @@ class LoanTest extends TenantedTestCase
     public function it_sets_default_value_for_payment_terms()
     {
         /** @var \App\Models\Application\Application */
-        $application = FactoryHelpers::factory('applications')->states([
+        $application = factory(Application::class)->states([
             'target-lender',
             'consumer-individual',
         ])->create();
@@ -121,7 +121,7 @@ class LoanTest extends TenantedTestCase
     public function it_handles_fallback_of_total_amount_financed(?int $actualTotalAmountFinanced, int $expected)
     {
         /** @var \App\Models\Application\Loan */
-        $loan = FactoryHelpers::factory('loans')->states('with-application')->create([
+        $loan = factory(Loan::class)->states('with-application')->create([
             'actual_total_amount_financed' => $actualTotalAmountFinanced,
             'requested_required_loan_amount' => 1000,
         ]);

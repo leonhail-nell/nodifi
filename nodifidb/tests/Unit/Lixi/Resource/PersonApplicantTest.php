@@ -4,8 +4,8 @@ namespace Tests\Unit\Lixi\Resource;
 
 use App\Nodifi\Lixi\Resources\Package\Content\Application\PersonApplicant;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\PersonApplicant\PreviousName;
-use Illuminate\Foundation\Testing\Assert;
 use Illuminate\Support\Collection;
+use Illuminate\Testing\Assert;
 use Tests\Concerns\HasPayloads;
 use Tests\TestCase;
 

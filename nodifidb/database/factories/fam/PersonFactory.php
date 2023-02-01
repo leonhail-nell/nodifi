@@ -2,6 +2,7 @@
 
 /** @var \Illuminate\Database\Eloquent\Factory $factory */
 
+use App\Models\Application\Application;
 use App\Models\Application\Person;
 use App\Nodifi\Enum\Kinds\Person as PersonEnum;
 use App\Nodifi\Enum\Values\Country;
@@ -11,7 +12,6 @@ use App\Nodifi\Enum\Values\State;
 use App\Nodifi\Lixi\Enum\Gender;
 use App\Nodifi\Lixi\Enum\MaritalStatus;
 use Faker\Generator as Faker;
-use Tests\Concerns\FactoryHelpers;
 
 $factory->define(Person::class, function (Faker $faker) {
     return [
@@ -114,7 +114,7 @@ $factory->state(Person::class, 'paid-infringements', function (Faker $faker) {
 });
 
 $factory->state(Person::class, 'with-application', fn () => [
-    'application_id' => FactoryHelpers::factory('applications'),
+    'application_id' => factory(Application::class),
 ]);
 
 $factory

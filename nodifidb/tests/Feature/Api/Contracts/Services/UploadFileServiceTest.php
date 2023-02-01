@@ -2,9 +2,9 @@
 
 namespace Tests\Feature\Api\Contracts\Services;
 
+use App\Models\Application\Application;
 use Illuminate\Http\UploadedFile;
 use Laravel\Passport\Passport;
-use Tests\Concerns\FactoryHelpers;
 use Tests\TenantedTestCase;
 
 class UploadFileServiceTest extends TenantedTestCase
@@ -20,7 +20,7 @@ class UploadFileServiceTest extends TenantedTestCase
     public function it_can_upload_files_to_application()
     {
         /** @var \App\Models\Application\Application */
-        $application = FactoryHelpers::factory('applications')->create();
+        $application = factory(Application::class)->create();
 
         $this
             ->postJson(route('run-service', 'upload'), [

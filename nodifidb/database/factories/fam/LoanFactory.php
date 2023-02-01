@@ -2,6 +2,7 @@
 
 /** @var \Illuminate\Database\Eloquent\Factory $factory */
 
+use App\Models\Application\Application;
 use App\Models\Application\Loan;
 use App\Nodifi\Enum\Kinds\Loan as LoanEnum;
 use App\Nodifi\Enum\Values\Frequency;
@@ -11,54 +12,51 @@ use App\Nodifi\Enum\Values\PaymentTerm;
 use App\Nodifi\Enum\Values\PersonalLoanReason;
 use App\Nodifi\Enum\Values\SaleType;
 use Faker\Generator as Faker;
-use Tests\Concerns\FactoryHelpers;
 
-$factory->define(Loan::class, function (Faker $faker) {
-    return [
-        'lead_purpose' => LeadPurpose::carLoan()->value,
-        'loan_type' => LoanType::assetFinance()->value,
-        'requested_required_loan_amount' => $faker->randomFloat(2, 30000, 35000),
-        'client_ideal_repayment' => $faker->randomFloat(),
-        'requested_payment_frequency' => Frequency::weekly()->value,
-        'quoted_lender_selected' => $faker->word(),
-        'quoted_term_months' => $faker->randomElement(config('values.preferred_loan_terms')),
-        'requested_term_months' => $faker->randomElement(config('values.preferred_loan_terms')),
-        'quoted_monthly_payments' => $faker->randomFloat(),
-        'quoted_payment_terms' => $faker->randomElement(config('values.payment_terms')),
-        'requested_payment_terms' => $faker->randomElement(config('values.payment_terms')),
-        'quoted_naf' => $faker->randomFloat(),
-        'quoted_balloon' => $faker->randomFloat(),
-        'requested_balloon' => $faker->randomFloat(),
-        'quoted_base_rate' => $faker->randomFloat(),
-        'quoted_customer_rate' => $faker->randomFloat(),
-        'quoted_broker_commission_inc_gst' => $faker->randomFloat(),
-        'quoted_bank_fees' => $faker->randomFloat(),
-        'quoted_broker_fee' => $faker->randomFloat(),
-        'quoted_account_fee' => $faker->randomFloat(),
-        'submission_comments' => $faker->sentence(),
-        'sale_type' => $faker->randomElement(config('values.sale_types')),
-        'sum_purchase_price' => $faker->randomFloat(),
-        'bank_bsb_number' => $faker->word(),
-        'bank_account_name' => $faker->word(),
-        'bank_account_number' => $faker->word(),
-        'personal_loan_reason' => $faker->randomElement(config('values.person_loan_reasons')),
-        'requested_broker_fee' => $faker->randomFloat(),
-        'requested_writing_rate' => $faker->randomFloat(2, 0, 99),
-        'customer_discount_rate' => $faker->randomFloat(2, 0, 99),
-        'quoted_results' => $faker->text(),
-        'budgeted_payment_amount' => $faker->randomFloat(),
-        'finance_for_business_purposes' => $faker->randomElement(config('values.boolean')),
-        'actual_payment_frequency' => $faker->randomElement(config('values.limited_frequencies')),
-        'actual_payment_terms' => $faker->randomElement(config('values.payment_terms')),
-        'selected_lender_quote_algorithm_slug' => 'nod-asset-angle',
-        'actual_lender_reference' => $faker->word(),
-        'other_lender_name' => $faker->word(),
-        'actual_partner_split' => $faker->randomFloat(),
-        'actual_total_amount_financed' => $faker->randomFloat(),
-        'lender_pepper_risk_tier' => $faker->randomElement(config('values.pepper_consumer.applicant_nccp.risk_tier')),
-        'actual_lender' => 'angle',
-    ];
-});
+$factory->define(Loan::class, fn (Faker $faker) => [
+    'lead_purpose' => LeadPurpose::carLoan()->value,
+    'loan_type' => LoanType::assetFinance()->value,
+    'requested_required_loan_amount' => $faker->randomFloat(2, 30000, 35000),
+    'client_ideal_repayment' => $faker->randomFloat(),
+    'requested_payment_frequency' => Frequency::weekly()->value,
+    'quoted_lender_selected' => $faker->word(),
+    'quoted_term_months' => $faker->randomElement(config('values.preferred_loan_terms')),
+    'requested_term_months' => $faker->randomElement(config('values.preferred_loan_terms')),
+    'quoted_monthly_payments' => $faker->randomFloat(),
+    'quoted_payment_terms' => $faker->randomElement(config('values.payment_terms')),
+    'requested_payment_terms' => $faker->randomElement(config('values.payment_terms')),
+    'quoted_naf' => $faker->randomFloat(),
+    'quoted_balloon' => $faker->randomFloat(),
+    'requested_balloon' => $faker->randomFloat(),
+    'quoted_base_rate' => $faker->randomFloat(),
+    'quoted_customer_rate' => $faker->randomFloat(),
+    'quoted_broker_commission_inc_gst' => $faker->randomFloat(),
+    'quoted_bank_fees' => $faker->randomFloat(),
+    'quoted_broker_fee' => $faker->randomFloat(),
+    'quoted_account_fee' => $faker->randomFloat(),
+    'submission_comments' => $faker->sentence(),
+    'sale_type' => $faker->randomElement(config('values.sale_types')),
+    'sum_purchase_price' => $faker->randomFloat(),
+    'bank_bsb_number' => $faker->word(),
+    'bank_account_name' => $faker->word(),
+    'bank_account_number' => $faker->word(),
+    'personal_loan_reason' => $faker->randomElement(config('values.person_loan_reasons')),
+    'requested_broker_fee' => $faker->randomFloat(),
+    'requested_writing_rate' => $faker->randomFloat(2, 0, 99),
+    'customer_discount_rate' => $faker->randomFloat(2, 0, 99),
+    'quoted_results' => $faker->text(),
+    'budgeted_payment_amount' => $faker->randomFloat(),
+    'finance_for_business_purposes' => $faker->randomElement(config('values.boolean')),
+    'actual_payment_frequency' => $faker->randomElement(config('values.limited_frequencies')),
+    'actual_payment_terms' => $faker->randomElement(config('values.payment_terms')),
+    'selected_lender_quote_algorithm_slug' => 'nod-asset-angle',
+    'actual_lender_reference' => $faker->word(),
+    'other_lender_name' => $faker->word(),
+    'actual_partner_split' => $faker->randomFloat(),
+    'actual_total_amount_financed' => $faker->randomFloat(),
+    'lender_pepper_risk_tier' => $faker->randomElement(config('values.pepper_consumer.applicant_nccp.risk_tier')),
+    'actual_lender' => 'angle',
+]);
 
 $factory->state(Loan::class, 'consumer-individual', fn () => [
     'kind_id' => LoanEnum::individual()->value,
@@ -284,11 +282,11 @@ $factory->state(Loan::class, 'commercial-trust', fn () => [
 ]);
 
 $factory->state(Loan::class, 'with-application', fn () => [
-    'application_id' => FactoryHelpers::factory('applications'),
+    'application_id' => factory(Application::class),
 ]);
 
 $factory
-    ->state(Loan::class, 'null', [])
+    ->state(Loan::class, 'null', fn () => [])
     ->afterMakingState(Loan::class, 'null', function (Loan $loan) {
         foreach (array_keys($loan->getAttributes()) as $attribute) {
             $loan->setAttribute($attribute, null);

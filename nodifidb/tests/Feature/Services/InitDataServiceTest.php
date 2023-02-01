@@ -3,16 +3,17 @@
 namespace Tests\Feature\Services;
 
 use App\Jobs\CreateBox;
+use App\Models\Application\Application;
 use App\Models\Application\Commitment;
 use App\Models\Application\Loan;
 use App\Models\Application\Term;
 use App\Models\Flex\Flow;
+use App\Models\Flex\Layout;
 use App\Models\Flex\Step;
 use Illuminate\Support\Facades\Bus;
 use Illuminate\Support\Facades\Config;
 use TermSeeder;
 use Tests\Concerns\AuthenticatesApiUsers;
-use Tests\Concerns\FactoryHelpers;
 use Tests\Concerns\MocksGuzzle;
 use Tests\TenantedTestCase;
 
@@ -32,7 +33,7 @@ class InitDataServiceTest extends TenantedTestCase
      */
     public function it_will_return_the_default_flow_slug(string $lenderSlug, string $flowConfigSlug)
     {
-        $application = FactoryHelpers::factory('applications')->state('consumer-individual')->create();
+        $application = factory(Application::class)->state('consumer-individual')->create();
         $this->prepFlowConfig($application, $flowConfigSlug);
 
         $response = $this
@@ -58,7 +59,7 @@ class InitDataServiceTest extends TenantedTestCase
      */
     public function it_will_return_the_correct_flow_slug_if_the_loan_type_is_asset(string $lenderSlug, string $flowConfigSlug)
     {
-        $application = FactoryHelpers::factory('applications')->state('consumer-individual')->create();
+        $application = factory(Application::class)->state('consumer-individual')->create();
         $this->prepFlowConfig($application, $flowConfigSlug);
 
         $response = $this
@@ -80,7 +81,7 @@ class InitDataServiceTest extends TenantedTestCase
     /** @test */
     public function it_identifies_invalid_flow_slug()
     {
-        $application = FactoryHelpers::factory('applications')->state('consumer-individual')->create();
+        $application = factory(Application::class)->state('consumer-individual')->create();
         $this->prepFlowConfig($application);
 
         $this
@@ -111,7 +112,7 @@ class InitDataServiceTest extends TenantedTestCase
 
         tenant()->clearDomains()->addDomains('medezi.localhost');
 
-        $application = FactoryHelpers::factory('applications')->state('consumer-individual')->create();
+        $application = factory(Application::class)->state('consumer-individual')->create();
         $this->prepFlowConfig($application, $flowConfigSlug);
 
         $response = $this
@@ -135,7 +136,7 @@ class InitDataServiceTest extends TenantedTestCase
     /** @test */
     public function it_will_return_the_correct_config()
     {
-        $application = FactoryHelpers::factory('applications')->state('consumer-individual')->create();
+        $application = factory(Application::class)->state('consumer-individual')->create();
         $flow = $this->prepFlowConfig($application, config('nodifi-api-service-init-data.flow_group.b2b-consumer-personal.default'));
 
         $response = $this
@@ -161,7 +162,7 @@ class InitDataServiceTest extends TenantedTestCase
      */
     public function it_will_return_the_correct_term_group(string $selectedLenderQuoteAlgorithmSlug, string $termGroupSlug, string $loanType)
     {
-        $application = FactoryHelpers::factory('applications')->state('consumer-individual')->create();
+        $application = factory(Application::class)->state('consumer-individual')->create();
 
         /** @var \App\Models\Application\Loan $loan */
         $loan = Loan::firstWhere('application_id', $application->id);
@@ -208,7 +209,7 @@ class InitDataServiceTest extends TenantedTestCase
     /** @test */
     public function it_should_create_flow_step_and_status_with_entity_type_in_the_payload()
     {
-        $application = FactoryHelpers::factory('applications')->state('consumer-individual')->create();
+        $application = factory(Application::class)->state('consumer-individual')->create();
         $this->prepFlowConfig($application, config('nodifi-api-service-init-data.flow_group.b2b-consumer-personal.default'));
 
         $response = $this
@@ -234,7 +235,7 @@ class InitDataServiceTest extends TenantedTestCase
     /** @test */
     public function it_should_create_flow_step_and_status_without_entity_type_in_the_payload()
     {
-        $application = FactoryHelpers::factory('applications')->state('consumer-individual')->create();
+        $application = factory(Application::class)->state('consumer-individual')->create();
         $this->prepFlowConfig($application, config('nodifi-api-service-init-data.flow_group.b2b-consumer-personal.default'));
 
         $response = $this
@@ -258,7 +259,7 @@ class InitDataServiceTest extends TenantedTestCase
     /** @test */
     public function it_should_return_the_same_loan_data_with_the_application_loan_data()
     {
-        $application = FactoryHelpers::factory('applications')->state('consumer-individual')->create();
+        $application = factory(Application::class)->state('consumer-individual')->create();
         $this->prepFlowConfig($application, config('nodifi-api-service-init-data.flow_group.b2b-consumer-personal.default'));
 
         $response = $this
@@ -283,7 +284,7 @@ class InitDataServiceTest extends TenantedTestCase
     /** @test */
     public function it_should_return_empty_loan_data_if_there_is_no_loan_data_in_application()
     {
-        $application = FactoryHelpers::factory('applications')->state('consumer-individual')->create();
+        $application = factory(Application::class)->state('consumer-individual')->create();
         $application->loan()->delete();
 
         $this->prepFlowConfig($application, config('nodifi-api-service-init-data.flow_group.b2b-consumer-personal.default'));
@@ -316,7 +317,7 @@ class InitDataServiceTest extends TenantedTestCase
     ) {
         $this->seed(TermSeeder::class);
 
-        $application = FactoryHelpers::factory('applications')->state('consumer-individual')->create([
+        $application = factory(Application::class)->state('consumer-individual')->create([
             'owner_user_id' => $this->resolveActor('admin')->id,
         ]);
 
@@ -359,7 +360,7 @@ class InitDataServiceTest extends TenantedTestCase
     /** @test */
     public function it_should_return_a_null_term_group_and_commitment_if_there_is_no_term_group_in_application()
     {
-        $application = FactoryHelpers::factory('applications')->state('consumer-individual')->create();
+        $application = factory(Application::class)->state('consumer-individual')->create();
         $this->prepFlowConfig($application, config('nodifi-api-service-init-data.flow_group.b2b-consumer-personal.default'));
 
         $response = $this
@@ -389,7 +390,7 @@ class InitDataServiceTest extends TenantedTestCase
     {
         Bus::fake();
 
-        $application = FactoryHelpers::factory('applications')->state('consumer-individual')->create();
+        $application = factory(Application::class)->state('consumer-individual')->create();
         $application->box()->delete();
 
         $this->prepFlowConfig($application, config('nodifi-api-service-init-data.flow_group.b2b-consumer-personal.default'));
@@ -423,7 +424,7 @@ class InitDataServiceTest extends TenantedTestCase
     /** @test */
     public function it_will_check_if_the_init_data_response_is_same_with_the_application_box_data()
     {
-        $application = FactoryHelpers::factory('applications')->state('consumer-individual')->create();
+        $application = factory(Application::class)->state('consumer-individual')->create();
         $box = $application->box;
 
         $this->prepFlowConfig($application, config('nodifi-api-service-init-data.flow_group.b2b-consumer-personal.default'));
@@ -450,7 +451,7 @@ class InitDataServiceTest extends TenantedTestCase
     /** @test */
     public function it_will_return_422_when_flow_slug_is_in_config_but_the_flow_is_not_seeded()
     {
-        $application = FactoryHelpers::factory('applications')->state('consumer-individual')->create();
+        $application = factory(Application::class)->state('consumer-individual')->create();
         $flow = config('nodifi-api-service-init-data.flow_group.b2b-consumer-personal.default');
 
         $this
@@ -474,7 +475,7 @@ class InitDataServiceTest extends TenantedTestCase
     /** @test */
     public function it_will_return_422_when_flow_slug_is_not_found_in_config()
     {
-        $application = FactoryHelpers::factory('applications')->state('consumer-individual')->create();
+        $application = factory(Application::class)->state('consumer-individual')->create();
 
         $this
              ->postJson(route('run-service', 'init-data'), [
@@ -525,11 +526,11 @@ class InitDataServiceTest extends TenantedTestCase
 
     private function prepFlowConfig($application, $flowConfigSlug = 'test-flow-slug')
     {
-        $flow = FactoryHelpers::factory('flows')->create(['slug' => $flowConfigSlug]);
+        $flow = factory(Flow::class)->create(['slug' => $flowConfigSlug]);
         $status = $application->flowStatuses()->create();
         $status->flow()->associate($flow)->save();
 
-        $layout = FactoryHelpers::factory('layouts')->create();
+        $layout = factory(Layout::class)->create();
         collect(['First', 'Second', 'Third', 'Fourth', 'Fifth'])
              ->map(fn ($name, $key): Step => Step::make([
                  'name' => $name,

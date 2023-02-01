@@ -55,33 +55,34 @@ class Block extends FlexModel
 
     public function settings()
     {
-        return $this->hasMany("$this->modelPath\Setting");
+        return $this->hasMany(Setting::class);
     }
 
     public function step()
     {
-        return $this->belongsTo("$this->modelPath\Step");
+        return $this->belongsTo(Step::class);
     }
 
     public function component()
     {
-        return $this->belongsTo("$this->modelPath\Component");
+        return $this->belongsTo(Component::class);
     }
 
     public function space()
     {
-        return $this->belongsTo("$this->modelPath\Space");
+        return $this->belongsTo(Space::class);
     }
 
     public function subscriptions()
     {
-        $customTable = "{$this->prefix()}block_{$this->prefix()}subscription";
-
-        return $this->belongsToMany("$this->modelPath\Subscription", $customTable);
+        return $this->belongsToMany(Subscription::class, vsprintf('%s_%s', [
+            $this->prefix('block'),
+            $this->prefix('subscription'),
+        ]));
     }
 
     public function listeners()
     {
-        return $this->morphMany("$this->modelPath\Listener", 'listenerable');
+        return $this->morphMany(Listener::class, 'listenerable');
     }
 }

@@ -1,26 +1,22 @@
 {
-	"$id": "assets.index",
-	"type": "object",
-	"title": "Asset list",
-	"description": "Return a paginated list of asset resources.",
-	"additionalProperties": false,
-	"properties": {
-		"data": {
-			"type": "array",
-			"items": {
-				"$ref": "./asset.json"
-			}
-		},
-		"meta": {
-			"$ref": "./meta/pagination.json"
-		},
-		"links": {
-			"$ref": "./meta/links.json"
-		}
-	},
-	"required": [
-		"data",
-		"meta",
-		"links"
-	]
+    "$id": "assets.index",
+    "type": "object",
+    "title": "Asset list",
+    "description": "Return a paginated list of asset resources.",
+    "additionalProperties": false,
+    "properties": {
+        "data": {
+            "type": "array",
+            "items": {
+                "$ref": "./asset.json"
+            }
+        },
+        "meta": {
+            "$ref": "./meta/pagination.json"
+        },
+        "links": {
+            "$ref": "./meta/links.json"
+        }
+    },
+    "required": ["data", "meta", "links"]
 }

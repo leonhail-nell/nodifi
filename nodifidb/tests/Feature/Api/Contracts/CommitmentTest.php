@@ -2,9 +2,9 @@
 
 namespace Tests\Feature\Api\Contracts;
 
+use App\Models\Application\Commitment;
 use CloudCreativity\LaravelJsonApi\Testing\MakesJsonApiRequests;
 use Laravel\Passport\Passport;
-use Tests\Concerns\FactoryHelpers;
 use Tests\TenantedTestCase;
 
 class CommitmentTest extends TenantedTestCase
@@ -24,7 +24,7 @@ class CommitmentTest extends TenantedTestCase
     public function it_returns_the_paginated_list_of_commitments()
     {
         /** @var \App\Models\Application\Commitment $commitment */
-        $commitment = FactoryHelpers::factory('commitments', 2)->create([
+        $commitment = factory(Commitment::class, 2)->create([
             'committer_user_id' => (string) $this->actor->id,
         ]);
 
@@ -39,8 +39,8 @@ class CommitmentTest extends TenantedTestCase
     /** @test */
     public function it_checks_the_schema_format_of_a_single_commitment()
     {
-        /* @var \App\Models\Application\Commitment $commitment */
-        $commitment = FactoryHelpers::factory('commitments')->create([
+        /** @var \App\Models\Application\Commitment $commitment */
+        $commitment = factory(Commitment::class)->create([
             'committer_user_id' => (string) $this->actor->id,
         ]);
 

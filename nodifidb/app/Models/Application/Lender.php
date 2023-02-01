@@ -2,7 +2,7 @@
 
 namespace App\Models\Application;
 
-use Illuminate\Database\Eloquent\Model;
+use App\Models\Model;
 
 class Lender extends Model
 {
@@ -62,12 +62,12 @@ class Lender extends Model
 
     public function lenderQuoteAlgorithms()
     {
-        return $this->hasMany('\App\Models\Application\LenderQuoteAlgorithm');
+        return $this->hasMany(LenderQuoteAlgorithm::class);
     }
 
     public function lenderSubmissions()
     {
-        return $this->hasMany('\App\Models\Application\LenderSubmission');
+        return $this->hasMany(LenderSubmission::class);
     }
 
     public function scopeSlug($query, $slug)

@@ -52,22 +52,22 @@ class Listener extends FlexModel
 
     public function event()
     {
-        return $this->belongsTo('\App\Models\Application\Event');
+        return $this->belongsTo(\App\Models\Application\Event::class);
     }
 
     public function step()
     {
-        return $this->belongsTo("$this->modelPath\Step");
+        return $this->belongsTo(Step::class);
     }
 
     public function setting()
     {
-        return $this->belongsTo("$this->modelPath\Setting");
+        return $this->belongsTo(Setting::class);
     }
 
     public function block()
     {
-        return $this->belongsTo("$this->modelPath\Block");
+        return $this->belongsTo(Block::class);
     }
 
     public function listenerables()
@@ -77,6 +77,6 @@ class Listener extends FlexModel
 
     public function method()
     {
-        return $this->morphMany("$this->modelPath\Method", 'methodable');
+        return $this->morphMany(Method::class, 'methodable');
     }
 }

@@ -3,9 +3,9 @@
 namespace App\Models\Application;
 
 use App\Models\Concerns\CastsEnums;
+use App\Models\Model;
 use App\Nodifi\Enum\Values\ApplicationType;
 use App\Nodifi\Enum\Values\AppLoanType;
-use Illuminate\Database\Eloquent\Model;
 
 class Calculation extends Model
 {
@@ -51,7 +51,7 @@ class Calculation extends Model
 
     public function application()
     {
-        return $this->belongsTo('\App\Models\Application\Application');
+        return $this->belongsTo(Application::class);
     }
 
     public static function foreignKeyName()

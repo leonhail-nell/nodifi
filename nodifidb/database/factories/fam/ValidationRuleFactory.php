@@ -5,21 +5,19 @@
 use App\Models\Application\ValidationRule;
 use Faker\Generator as Faker;
 
-$factory->define(ValidationRule::class, function (Faker $faker) {
-    return [
-        'id' => $faker->unique()->word().'-'.strval(mt_rand(1, 29) + mt_rand(1, 29)),
-        'active' => 1,
-        'resource' => $faker->randomElement(['applications', 'loans', 'addresses']),
-        'strict' => $faker->randomElement([0, 1]),
-        'level' => $faker->randomElement(['record', 'field']),
-        'name' => $faker->name(),
-        'value' => $faker->sentence(),
-        'validator' => $faker->sentence(),
-        'data' => json_encode([
-            'name' => 'rule',
-        ]),
-    ];
-});
+$factory->define(ValidationRule::class, fn (Faker $faker) => [
+    'id' => sprintf('%s-%s', Str::random(), random_int(1000, 9999)),
+    'active' => 1,
+    'resource' => $faker->randomElement(['applications', 'loans', 'addresses']),
+    'strict' => $faker->randomElement([0, 1]),
+    'level' => $faker->randomElement(['record', 'field']),
+    'name' => $faker->name(),
+    'value' => $faker->sentence(),
+    'validator' => $faker->sentence(),
+    'data' => json_encode([
+        'name' => 'rule',
+    ]),
+]);
 
 $factory->state(ValidationRule::class, 'loans', fn () => [
     'resource' => 'loans',

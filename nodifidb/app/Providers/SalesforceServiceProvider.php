@@ -3,7 +3,6 @@
 namespace App\Providers;
 
 use App\Nodifi\Salesforce\Salesforce;
-use Illuminate\Support\Facades\App;
 use Illuminate\Support\ServiceProvider;
 
 class SalesforceServiceProvider extends ServiceProvider
@@ -18,11 +17,7 @@ class SalesforceServiceProvider extends ServiceProvider
      */
     public function register(): void
     {
-        $this->app->singleton('salesforce', function ($app) {
-            $sf = App::make(Salesforce::class);
-
-            return $sf;
-        });
+        $this->app->singleton('salesforce', fn () => new Salesforce);
     }
 
     /**
@@ -30,6 +25,6 @@ class SalesforceServiceProvider extends ServiceProvider
      */
     public function provides(): array
     {
-        return ['salesforce', 'App\Nodifi\Salesforce\Salesforce'];
+        return ['salesforce', Salesforce::class];
     }
 }

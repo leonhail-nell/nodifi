@@ -2,8 +2,10 @@
 
 namespace Tests\Unit\FAM;
 
-use App\Http\Helpers\JsonApi\Resources;
-use Tests\Concerns\FactoryHelpers;
+use App\Models\Application\Field;
+use App\Models\Application\Validation;
+use App\Models\Application\ValidationRule;
+use App\Models\Flex\Flow;
 use Tests\TenantedTestCase;
 
 /**
@@ -25,8 +27,8 @@ class ValidationTest extends TenantedTestCase
         [$parent, , $relationshipToChild] = $parentData;
         [$child, $childRelationshipType, $relationshipToParent] = $childData;
 
-        $parents = FactoryHelpers::factory($parent)->times(2)->create();
-        $children = FactoryHelpers::factory($child)->times(2)->create();
+        $parents = factory($parent)->times(2)->create();
+        $children = factory($child)->times(2)->create();
 
         // relationship
         $parentsChild = $parents->first()->$relationshipToChild()->save($children->first());
@@ -38,7 +40,7 @@ class ValidationTest extends TenantedTestCase
             $children->last()->$relationshipToParent()->associate($parents->last())->save();
         }
 
-        $childData = Resources::getModel($child)::with($relationshipToParent)->find($children->last()->id);
+        $childData = $child::make()->with($relationshipToParent)->find($children->last()->id);
         $childsParent = $childRelationshipType === 'belongsTo'
             ? $childData->{$relationshipToParent}
             : $childData->{$relationshipToParent}->first();
@@ -50,23 +52,23 @@ class ValidationTest extends TenantedTestCase
     public function validationRelationshipProvider(): iterable
     {
         yield 'Validation rule' => [
-            ['fields', 'hasMany', 'validationRules'],
-            ['validation-rules', 'belongsTo', 'field'],
+            [Field::class, 'hasMany', 'validationRules'],
+            [ValidationRule::class, 'belongsTo', 'field'],
         ];
 
         yield 'Validation' => [
-            ['fields', 'hasMany', 'validations'],
-            ['validations', 'belongsTo', 'field'],
+            [Field::class, 'hasMany', 'validations'],
+            [Validation::class, 'belongsTo', 'field'],
         ];
 
         yield 'Flow' => [
-            ['fields', 'belongsToMany', 'flows'],
-            ['flows', 'belongsToMany', 'fields'],
+            [Field::class, 'belongsToMany', 'flows'],
+            [Flow::class, 'belongsToMany', 'fields'],
         ];
 
         yield 'Validation rule flow' => [
-            ['validation-rules', 'belongsToMany', 'flows'],
-            ['flows', 'belongsToMany', 'validationRules'],
+            [ValidationRule::class, 'belongsToMany', 'flows'],
+            [Flow::class, 'belongsToMany', 'validationRules'],
         ];
     }
 }

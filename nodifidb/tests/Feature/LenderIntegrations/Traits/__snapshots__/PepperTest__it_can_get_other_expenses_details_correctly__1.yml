@@ -1,40 +1,40 @@
 -
     type: Household
-    amount: !!float 0
+    amount: 0.0
     frequency: Monthly
     description: 'Test description'
 -
     type: AdditionalVehicleExpenses
-    amount: !!float 0
+    amount: 0.0
     frequency: Monthly
     description: 'Test description'
 -
     type: OwnerOccupiedExpenses
-    amount: !!float 0
+    amount: 0.0
     frequency: Monthly
     description: 'Test description'
 -
     type: Investments
-    amount: !!float 0
+    amount: 0.0
     frequency: Monthly
     description: 'Test description'
 -
     type: AlimonyPayment
-    amount: !!float 100
+    amount: 100.0
     frequency: Monthly
     description: 'Test description'
 -
     type: LifeInsurance
-    amount: !!float 0
+    amount: 0.0
     frequency: Monthly
     description: 'Test description'
 -
     type: Medical
-    amount: !!float 0
+    amount: 0.0
     frequency: Monthly
     description: 'Test description'
 -
     type: Other
-    amount: !!float 100
+    amount: 100.0
     frequency: Monthly
     description: 'Test description'

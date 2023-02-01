@@ -51,11 +51,11 @@ class Setting extends FlexModel
 
     public function block()
     {
-        return $this->belongsTo("$this->modelPath\Block");
+        return $this->belongsTo(Block::class);
     }
 
     public function listeners()
     {
-        return $this->morphMany("$this->modelPath\Listener", 'listenerable');
+        return $this->morphMany(Listener::class, 'listenerable');
     }
 }

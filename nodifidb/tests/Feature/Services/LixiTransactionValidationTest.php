@@ -2,11 +2,11 @@
 
 namespace Tests\Feature\Services;
 
+use App\Models\Application\Group;
 use App\User;
 use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\Storage;
 use Laravel\Passport\Passport;
-use Tests\Concerns\FactoryHelpers;
 use Tests\TenantedTestCase;
 
 /**
@@ -178,7 +178,7 @@ class LixiTransactionValidationTest extends TenantedTestCase
 
         Passport::actingAs($this->resolveActor('admin'));
 
-        FactoryHelpers::factory('users')->states('inactive')->create([
+        factory(User::class)->states('inactive')->create([
             'email' => 'not.active@nodifi.test',
         ]);
 
@@ -238,7 +238,7 @@ class LixiTransactionValidationTest extends TenantedTestCase
     /** @test */
     public function it_requires_a_valid_group_that_can_own_applications_is_present()
     {
-        /* @var \App\User $actor */
+        /** @var \App\User $actor */
         Passport::actingAs($actor = $this->resolveActor('admin'));
 
         $this
@@ -259,7 +259,7 @@ class LixiTransactionValidationTest extends TenantedTestCase
     /** @test */
     public function it_requires_that_the_group_id_is_an_integer()
     {
-        /* @var \App\User $actor */
+        /** @var \App\User $actor */
         Passport::actingAs($actor = $this->resolveActor('admin'));
 
         $this
@@ -280,7 +280,7 @@ class LixiTransactionValidationTest extends TenantedTestCase
     public function it_requires_a_group_that_can_own_applications()
     {
         /** @var \App\Models\Application\Group $group */
-        $group = FactoryHelpers::factory('groups')->state('cannot-own-applications')->create();
+        $group = factory(Group::class)->state('cannot-own-applications')->create();
 
         /** @var \App\User $actor */
         $actor = tap($this->resolveActor('admin'), fn (User $user) => $user->groups()->attach($group));
@@ -305,9 +305,9 @@ class LixiTransactionValidationTest extends TenantedTestCase
     public function it_disallows_a_group_the_request_user_cannot_access()
     {
         /** @var \App\Models\Application\Group $group */
-        $group = FactoryHelpers::factory('groups')->state('can-own-applications')->create();
+        $group = factory(Group::class)->state('can-own-applications')->create();
 
-        /* @var \App\User $actor */
+        /** @var \App\User $actor */
         Passport::actingAs($actor = $this->resolveActor('group_app_manager'));
 
         $this
@@ -327,12 +327,12 @@ class LixiTransactionValidationTest extends TenantedTestCase
     public function it_allows_a_group_the_request_user_can_access()
     {
         /** @var \App\Models\Application\Group $group */
-        $group = FactoryHelpers::factory('groups')->state('can-own-applications')->create();
+        $group = factory(Group::class)->state('can-own-applications')->create();
 
         /** @var \App\User $actor */
         $actor = tap($this->resolveActor('tenant_app_manager'), fn (User $actor) => $actor->groups()->attach($group));
 
-        FactoryHelpers::factory('users')->state('active')->create([
+        factory(User::class)->state('active')->create([
             'email' => 'chris.sims@nodifi.test',
         ])->groups()->attach($actor->groups->first());
 

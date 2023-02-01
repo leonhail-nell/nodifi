@@ -2,7 +2,7 @@
 
 namespace App\Models\Application;
 
-use Illuminate\Database\Eloquent\Model;
+use App\Models\Model;
 
 class Sub extends Model
 {
@@ -158,7 +158,7 @@ class Sub extends Model
 
     public function application()
     {
-        return $this->belongsTo('\App\Models\Application\Application');
+        return $this->belongsTo(Application::class);
     }
 
     /**
@@ -166,7 +166,7 @@ class Sub extends Model
      */
     public function validations()
     {
-        return $this->morphMany('\App\Models\Application\Validation', 'validatable');
+        return $this->morphMany(Validation::class, 'validatable');
     }
 
     public static function foreignKeyName()

@@ -2,9 +2,9 @@
 
 namespace Tests\Feature\Api\Contracts;
 
+use App\Models\Application\Bid;
 use CloudCreativity\LaravelJsonApi\Testing\MakesJsonApiRequests;
 use Laravel\Passport\Passport;
-use Tests\Concerns\FactoryHelpers;
 use Tests\TenantedTestCase;
 
 class BidTest extends TenantedTestCase
@@ -22,7 +22,7 @@ class BidTest extends TenantedTestCase
     public function it_returns_the_paginated_list_of_bids()
     {
         /** @var \App\Models\Application\Bid $bid */
-        $bid = FactoryHelpers::factory('bids', 2)->create();
+        $bid = factory(Bid::class, 2)->create();
 
         $this
             ->withResourceType('bids')
@@ -39,8 +39,8 @@ class BidTest extends TenantedTestCase
      */
     public function it_sets_valid_tmd_client_recommendation_reason_enum_values(?string $tmdClientRecommendationReason)
     {
-        /* @var \App\Models\Application\Bid $bid */
-        $bid = FactoryHelpers::factory('bids')->state('with-application')->create([
+        /** @var \App\Models\Application\Bid $bid */
+        $bid = factory(Bid::class)->state('with-application')->create([
             'tmd_client_recommendation_reason' => $tmdClientRecommendationReason,
         ]);
 
@@ -59,8 +59,8 @@ class BidTest extends TenantedTestCase
      */
     public function it_sets_valid_tmd_client_fit_enum_values(?string $tmdClientFit)
     {
-        /* @var \App\Models\Application\Bid $bid */
-        $bid = FactoryHelpers::factory('bids')->state('with-application')->create([
+        /** @var \App\Models\Application\Bid $bid */
+        $bid = factory(Bid::class)->state('with-application')->create([
             'tmd_client_fit' => $tmdClientFit,
         ]);
 

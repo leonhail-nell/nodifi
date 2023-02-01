@@ -2,12 +2,13 @@
 
 namespace Tests\Feature\Services;
 
+use App\Models\Application\Application;
 use App\Models\Application\Group;
+use App\User;
 use Illuminate\Support\Facades\Cache;
 use Spatie\Snapshots\MatchesSnapshots;
 use Symfony\Component\HttpFoundation\Response;
 use Tests\Concerns\AuthenticatesApiUsers;
-use Tests\Concerns\FactoryHelpers;
 use Tests\TenantedTestCase;
 
 class TransferApplicationTest extends TenantedTestCase
@@ -19,14 +20,14 @@ class TransferApplicationTest extends TenantedTestCase
     {
         parent::setUp();
 
-        $group = FactoryHelpers::factory('groups')
+        $group = factory(Group::class)
             ->states('can-own-applications')
             ->create([
                 'name' => 'Transfer Group',
                 'slug' => 'transfer-group',
             ]);
 
-        FactoryHelpers::factory('users')
+        factory(User::class)
             ->states('registered', 'inactive')
             ->create([
                 'username' => 'testing.transfer.registered-inactive',
@@ -34,7 +35,7 @@ class TransferApplicationTest extends TenantedTestCase
             ->groups()
             ->attach($group);
 
-        FactoryHelpers::factory('users')
+        factory(User::class)
             ->states('registered', 'active')
             ->create([
                 'username' => 'testing.transfer.registered',
@@ -42,7 +43,7 @@ class TransferApplicationTest extends TenantedTestCase
             ->groups()
             ->attach($group);
 
-        FactoryHelpers::factory('users')
+        factory(User::class)
             ->states('registered', 'active')
             ->create([
                 'username' => 'testing.transfer_and_testing.registered',
@@ -53,7 +54,7 @@ class TransferApplicationTest extends TenantedTestCase
                 Group::firstWhere('slug', 'testing-group')->id,
             ]);
 
-        FactoryHelpers::factory('users')
+        factory(User::class)
             ->states('group-app-manager', 'active')
             ->create([
                 'username' => 'testing.transfer.group_app_manager',
@@ -61,7 +62,7 @@ class TransferApplicationTest extends TenantedTestCase
             ->groups()
             ->attach($group);
 
-        FactoryHelpers::factory('users')
+        factory(User::class)
             ->states('group-app-manager', 'active')
             ->create([
                 'username' => 'testing.transfer_and_testing.group_app_manager',
@@ -72,7 +73,7 @@ class TransferApplicationTest extends TenantedTestCase
                 $group->id,
             ]);
 
-        FactoryHelpers::factory('users')
+        factory(User::class)
             ->states('admin', 'active')
             ->create([
                 'username' => 'testing.transfer.admin',
@@ -144,14 +145,14 @@ class TransferApplicationTest extends TenantedTestCase
         $toUser = $this->resolveActor($toUsername);
         $toGroup = Group::where('slug', $toGroupSlug)->first();
 
-        $application = FactoryHelpers::factory('applications')
+        $application = factory(Application::class)
             ->states('consumer-individual')
             ->create([
                 'owner_user_id' => $fromUser->id,
                 'group_id' => $fromGroup->id,
             ]);
 
-        $response = $this
+        $this
             ->postJson(route('transfer-application'), [
                 'application-guid' => $application->guid,
                 'owner-id' => $toUser->id,
@@ -188,7 +189,7 @@ class TransferApplicationTest extends TenantedTestCase
         $toUser = $this->resolveActor($toUsername);
         $toGroup = Group::firstWhere('slug', $toGroupSlug);
 
-        $application = FactoryHelpers::factory('applications')
+        $application = factory(Application::class)
             ->states('consumer-individual')
             ->create([
                 'owner_user_id' => $fromUser->id,
@@ -220,7 +221,7 @@ class TransferApplicationTest extends TenantedTestCase
         $groupId,
         array $invalidFields
     ) {
-        FactoryHelpers::factory('applications')
+        factory(Application::class)
             ->states('consumer-individual')
             ->create([
                 'guid' => $applicationGuid,

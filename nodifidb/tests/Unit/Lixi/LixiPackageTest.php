@@ -19,7 +19,7 @@ use App\Nodifi\Lixi\Resources\Package\Content\Application\RealEstateAsset\Encumb
 use App\Nodifi\Lixi\Resources\Package\Content\Application\SalesChannel\Aggregator;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\SalesChannel\LoanWriter;
 use App\Nodifi\Lixi\Resources\Types\Address;
-use Illuminate\Foundation\Testing\Assert;
+use Illuminate\Testing\Assert;
 use Tests\Concerns\HasPayloads;
 use Tests\TestCase;
 

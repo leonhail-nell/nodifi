@@ -4,11 +4,11 @@ namespace Tests\Feature\Console;
 
 use App\Models\Application\Connector;
 use App\Models\Application\ConnectorType;
+use App\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Str;
 use Stancl\Tenancy\Tenant;
-use Tests\Concerns\FactoryHelpers;
 use Tests\TestCase;
 
 /**
@@ -58,7 +58,7 @@ class AddConnectorTest extends TestCase
         ]);
 
         /** @var \App\User $user */
-        $user = $this->tenant->run(fn () => FactoryHelpers::factory('users')->state('active')->create());
+        $user = $this->tenant->run(fn () => factory(User::class)->state('active')->create());
 
         $this
             ->artisan('tenants:add-connector')
@@ -95,7 +95,7 @@ class AddConnectorTest extends TestCase
         ]);
 
         /** @var \App\User $user */
-        $user = $this->tenant->run(fn () => FactoryHelpers::factory('users')->state('active')->create());
+        $user = $this->tenant->run(fn () => factory(User::class)->state('active')->create());
 
         $this
             ->artisan('tenants:add-connector')

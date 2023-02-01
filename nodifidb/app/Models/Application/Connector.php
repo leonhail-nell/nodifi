@@ -2,10 +2,10 @@
 
 namespace App\Models\Application;
 
+use App\Models\Model;
 use App\Nodifi\Lenders\Credentials\Credentials;
 use App\User;
 use Illuminate\Database\Eloquent\Builder;
-use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class Connector extends Model

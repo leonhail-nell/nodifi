@@ -28,9 +28,9 @@ class LenderTest extends TestCase
     {
         $lender = factory(Lender::class)->state($category)->create();
 
-        $this->assertJson($lender->getOriginal('categories'));
+        $this->assertJson($lender->getRawOriginal('categories'));
 
-        $this->assertContains([$category => true], $lender->categories);
+        $this->assertTrue($lender->categories[$category]);
         $this->assertTrue($lender->{$assertion}());
     }
 
@@ -195,7 +195,7 @@ class LenderTest extends TestCase
             'applicant_types' => ['Consumer'],
         ]);
 
-        $this->assertJson($lender->getOriginal('applicant_types'));
+        $this->assertJson($lender->getRawOriginal('applicant_types'));
         $this->assertContains('Consumer', $lender->applicant_types);
         $this->assertIsArray($lender->applicant_types);
     }
@@ -207,7 +207,7 @@ class LenderTest extends TestCase
             'loan_types' => ['Secured'],
         ]);
 
-        $this->assertJson($lender->getOriginal('loan_types'));
+        $this->assertJson($lender->getRawOriginal('loan_types'));
         $this->assertContains('Secured', $lender->loan_types);
         $this->assertIsArray($lender->loan_types);
     }

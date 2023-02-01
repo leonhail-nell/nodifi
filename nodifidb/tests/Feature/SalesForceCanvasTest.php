@@ -4,16 +4,17 @@ namespace Tests\Feature;
 
 use App\Http\Helpers\JsonApi\Resources;
 use App\Models\Application\Application;
+use App\Models\Application\Group;
 use App\Models\Application\Occupancy;
 use App\Nodifi\Encryption\Encrypter;
-use Illuminate\Foundation\Testing\TestResponse;
+use App\User;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\Crypt;
 use Illuminate\Support\Str;
+use Illuminate\Testing\TestResponse;
 use Stancl\Tenancy\Tenant;
 use Tests\Concerns\AuthenticatesApiUsers;
-use Tests\Concerns\FactoryHelpers;
 use Tests\TenantedTestCase;
 
 /**
@@ -95,8 +96,8 @@ class SalesForceCanvasTest extends TenantedTestCase
 
         $payload = $this->payload('salesforce-canvas-context', [
             'tenant' => 'some tenant',
-            'username' => ($user = FactoryHelpers::factory('users')->states('active', 'grouped')->create())->username,
-            'guid' => ($application = FactoryHelpers::factory('applications')->create())->guid,
+            'username' => ($user = factory(User::class)->states('active', 'grouped')->create())->username,
+            'guid' => ($application = factory(Application::class)->create())->guid,
             'active' => 'true',
         ]);
 
@@ -122,8 +123,8 @@ class SalesForceCanvasTest extends TenantedTestCase
     {
         $payload = $this->payload('salesforce-canvas-context', [
             'tenant' => 'some tenant',
-            'username' => FactoryHelpers::factory('users')->state('inactive')->create()->username,
-            'guid' => FactoryHelpers::factory('applications')->create()->guid,
+            'username' => factory(User::class)->state('inactive')->create()->username,
+            'guid' => factory(Application::class)->create()->guid,
             'active' => 'true',
         ]);
 
@@ -140,8 +141,8 @@ class SalesForceCanvasTest extends TenantedTestCase
     {
         $payload = $this->payload('salesforce-canvas-context', [
             'tenant' => 'some tenant',
-            'username' => FactoryHelpers::factory('users')->state('inactive')->create()->username,
-            'guid' => FactoryHelpers::factory('applications')->create()->guid,
+            'username' => factory(User::class)->state('inactive')->create()->username,
+            'guid' => factory(Application::class)->create()->guid,
             'active' => 'false',
         ]);
 
@@ -158,7 +159,7 @@ class SalesForceCanvasTest extends TenantedTestCase
     {
         $payload = $this->payload('salesforce-canvas-context', [
             'tenant' => 'some tenant',
-            'username' => FactoryHelpers::factory('users')->state('inactive')->create()->username,
+            'username' => factory(User::class)->state('inactive')->create()->username,
             'guid' => 'this is not a guid',
             'active' => 'true',
         ]);
@@ -177,13 +178,13 @@ class SalesForceCanvasTest extends TenantedTestCase
         $this->createClient(null, true);
 
         /** @var \App\User $user */
-        $owner = FactoryHelpers::factory('users')->states('active', 'registered')->create();
+        $owner = factory(User::class)->states('active', 'registered')->create();
 
         /** @var \App\User $abuser */
-        $abuser = FactoryHelpers::factory('users')->states('active', 'registered')->create();
+        $abuser = factory(User::class)->states('active', 'registered')->create();
 
         /** @var \App\Models\Application\Application $application */
-        $application = FactoryHelpers::factory('applications')->create();
+        $application = factory(Application::class)->create();
         $application->owner()->associate($owner)->save();
 
         $payload = $this->payload('salesforce-canvas-context', [
@@ -208,13 +209,13 @@ class SalesForceCanvasTest extends TenantedTestCase
 
         $payload = $this->payload('salesforce-canvas-context', [
             'tenant' => 'some tenant',
-            'username' => ($user = FactoryHelpers::factory('users')->state('active')->create())->username,
+            'username' => ($user = factory(User::class)->state('active')->create())->username,
             'guid' => ($guid = (string) Str::uuid()),
             'opportunityId' => Str::random(20),
             'active' => 'true',
         ]);
 
-        $user->groups()->save(FactoryHelpers::factory('groups')->state('can-own-applications')->make());
+        $user->groups()->save(factory(Group::class)->state('can-own-applications')->make());
 
         $this
             ->withSalesforceSecret('super-secret')
@@ -244,7 +245,7 @@ class SalesForceCanvasTest extends TenantedTestCase
 
         $payload = $this->payload('salesforce-canvas-context', [
             'tenant' => 'some tenant',
-            'username' => FactoryHelpers::factory('users')->state('active')->create()->username,
+            'username' => factory(User::class)->state('active')->create()->username,
             'active' => 'true',
             'guid' => ($guid = (string) Str::uuid()),
             'opportunityId' => Str::random(20),
@@ -281,7 +282,7 @@ class SalesForceCanvasTest extends TenantedTestCase
 
         $payload = $this->payload('salesforce-canvas-context', [
             'tenant' => 'some tenant',
-            'username' => FactoryHelpers::factory('users')->state('active')->create()->username,
+            'username' => factory(User::class)->state('active')->create()->username,
             'active' => 'true',
             'guid' => ($guid = (string) Str::uuid()),
             'opportunityId' => Str::random(20),
@@ -327,7 +328,7 @@ class SalesForceCanvasTest extends TenantedTestCase
 
         $payload = $this->payload('salesforce-canvas-context', [
             'tenant' => 'some tenant',
-            'username' => ($user = FactoryHelpers::factory('users')->state('active')->create())->username,
+            'username' => ($user = factory(User::class)->state('active')->create())->username,
             'guid' => ($guid = (string) Str::uuid()),
             'opportunityId' => 'thisistheoppid',
             'active' => 'true',
@@ -353,11 +354,11 @@ class SalesForceCanvasTest extends TenantedTestCase
         $this->createClient(null, true);
 
         /** @var \App\Models\Application\Application $application */
-        $application = FactoryHelpers::factory('applications')->state('with-set-opportunity-id-active-assisterSubmissions')->create();
+        $application = factory(Application::class)->state('with-set-opportunity-id-active-assisterSubmissions')->create();
 
         $payload = $this->payload('salesforce-canvas-context', [
             'tenant' => 'some tenant',
-            'username' => ($user = FactoryHelpers::factory('users')->state('active')->create())->username,
+            'username' => ($user = factory(User::class)->state('active')->create())->username,
             'guid' => $application->guid,
             'opportunityId' => 'thisistheoppid',
             'active' => 'true',
@@ -402,8 +403,8 @@ class SalesForceCanvasTest extends TenantedTestCase
             $payload = $this->payload('salesforce-canvas-context', [
                 'organisation' => $organisation,
                 'tenant' => $tenant->name,
-                'username' => FactoryHelpers::factory('users')->states('active', 'grouped')->create()->username,
-                'guid' => FactoryHelpers::factory('applications')->create()->guid,
+                'username' => factory(User::class)->states('active', 'grouped')->create()->username,
+                'guid' => factory(Application::class)->create()->guid,
                 'active' => 'true',
             ]);
 
@@ -445,8 +446,8 @@ class SalesForceCanvasTest extends TenantedTestCase
             $payload = $this->payload('salesforce-canvas-context', [
                 'organisation' => $organisation,
                 'tenant' => $tenant->name,
-                'username' => FactoryHelpers::factory('users')->states('active', 'grouped')->create()->username,
-                'guid' => FactoryHelpers::factory('applications')->create()->guid,
+                'username' => factory(User::class)->states('active', 'grouped')->create()->username,
+                'guid' => factory(Application::class)->create()->guid,
                 'active' => 'true',
             ]);
 

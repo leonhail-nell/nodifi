@@ -10,7 +10,7 @@ trait IdentifiesAddress
             return null;
         }
 
-        /* @var \App\Nodifi\Lixi\Resources\Types\Address\AddressDetails|null $address */
+        /** @var \App\Nodifi\Lixi\Resources\Types\Address\AddressDetails|null $address */
         if (! $address = $this->getPackage()->resource($addressId)) {
             return null;
         }

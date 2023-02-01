@@ -8,7 +8,6 @@ use App\Models\Application\TermGroup;
 use CloudCreativity\LaravelJsonApi\Testing\MakesJsonApiRequests;
 use Laravel\Passport\Passport;
 use TermSeeder;
-use Tests\Concerns\FactoryHelpers;
 use Tests\TenantedTestCase;
 
 class TermResourceTest extends TenantedTestCase
@@ -65,7 +64,7 @@ class TermResourceTest extends TenantedTestCase
     public function it_should_be_able_to_read_specific_terms_using_id()
     {
         /** @var \App\Models\Application\Term $term */
-        $term = FactoryHelpers::factory('terms')->create();
+        $term = factory(Term::class)->create();
 
         $this
             ->withResourceType('terms')
@@ -83,7 +82,7 @@ class TermResourceTest extends TenantedTestCase
     public function it_should_be_able_to_read_specific_terms_using_group_term_slug()
     {
         /** @var \App\Models\Application\Term $term */
-        $term = FactoryHelpers::factory('terms')->create();
+        $term = factory(Term::class)->create();
 
         $this
             ->withResourceType('terms')
@@ -99,7 +98,7 @@ class TermResourceTest extends TenantedTestCase
     public function it_should_not_be_able_to_update_terms()
     {
         /** @var \App\Models\Application\Term $term */
-        $term = FactoryHelpers::factory('terms')->create();
+        $term = factory(Term::class)->create();
 
         $this
             ->withResourceType('terms')
@@ -117,7 +116,7 @@ class TermResourceTest extends TenantedTestCase
     public function it_should_not_be_able_to_delete_terms()
     {
         /** @var \App\Models\Application\Term $term */
-        $term = FactoryHelpers::factory('terms')->create();
+        $term = factory(Term::class)->create();
 
         $this
             ->withResourceType('terms')
@@ -181,7 +180,7 @@ class TermResourceTest extends TenantedTestCase
     public function it_should_not_be_able_to_update_term_group_with_existing_slug()
     {
         /** @var \App\Models\Application\TermGroup $termGroup */
-        $termGroup = FactoryHelpers::factory('term-groups')->state('without-source')->create();
+        $termGroup = factory(TermGroup::class)->state('without-source')->create();
 
         $this
             ->withResourceType('term-groups')
@@ -200,7 +199,7 @@ class TermResourceTest extends TenantedTestCase
     public function it_should_not_be_able_to_update_term_group_source_equals_to_seed()
     {
         /** @var \App\Models\Application\TermGroup $termGroup */
-        $termGroup = FactoryHelpers::factory('term-groups')->create([
+        $termGroup = factory(TermGroup::class)->create([
             'source' => 'seed',
         ]);
 
@@ -221,7 +220,7 @@ class TermResourceTest extends TenantedTestCase
     public function it_should_not_be_able_to_delete_term_group_source_equals_to_seed()
     {
         /** @var \App\Models\Application\TermGroup $termGroup */
-        $termGroup = FactoryHelpers::factory('term-groups')->create([
+        $termGroup = factory(TermGroup::class)->create([
             'source' => 'seed',
         ]);
 
@@ -320,10 +319,10 @@ class TermResourceTest extends TenantedTestCase
     public function it_should_be_able_remove_terms_to_the_term_group()
     {
         /** @var \App\Models\Application\TermGroup $termGroup */
-        $termGroup = FactoryHelpers::factory('term-groups')->state('without-source')->create();
+        $termGroup = factory(TermGroup::class)->state('without-source')->create();
 
         /** @var \App\Models\Application\Term $term */
-        $term = FactoryHelpers::factory('terms')->create();
+        $term = factory(Term::class)->create();
 
         $termGroup->terms()->sync([$term->getKey()]);
 
@@ -357,10 +356,10 @@ class TermResourceTest extends TenantedTestCase
     public function it_should_be_able_to_add_new_terms_to_the_term_group()
     {
         /** @var \App\Models\Application\TermGroup $termGroup */
-        $termGroup = FactoryHelpers::factory('term-groups')->state('without-source')->create();
+        $termGroup = factory(TermGroup::class)->state('without-source')->create();
 
         /** @var \App\Models\Application\Term $term */
-        $term = FactoryHelpers::factory('terms')->create();
+        $term = factory(Term::class)->create();
 
         $termGroup->terms()->sync([$term->getKey()]);
 

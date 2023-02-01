@@ -2,9 +2,10 @@
 
 namespace Tests\Feature\Api\Contracts;
 
+use App\Models\Application\Application;
+use App\Models\Application\Occupancy;
 use CloudCreativity\LaravelJsonApi\Testing\MakesJsonApiRequests;
 use Laravel\Passport\Passport;
-use Tests\Concerns\FactoryHelpers;
 use Tests\TenantedTestCase;
 
 class OccupancyTest extends TenantedTestCase
@@ -22,7 +23,7 @@ class OccupancyTest extends TenantedTestCase
     public function it_returns_the_paginated_list_of_occupancies()
     {
         /** @var \App\Models\Application\Occupancy $occupancy */
-        $occupancy = FactoryHelpers::factory('occupancies', 2)->state('owner-occupied')->create();
+        $occupancy = factory(Occupancy::class, 2)->state('owner-occupied')->create();
 
         $this
             ->withResourceType('occupancies')
@@ -39,8 +40,8 @@ class OccupancyTest extends TenantedTestCase
      */
     public function it_sets_valid_residential_situation_enum_values(?string $residentialSituation)
     {
-        /* @var \App\Models\Application\Occupancy $occupancy */
-        $occupancy = FactoryHelpers::factory('occupancies')->state('owner-occupied')->create([
+        /** @var \App\Models\Application\Occupancy $occupancy */
+        $occupancy = factory(Occupancy::class)->state('owner-occupied')->create([
             'residential_situation' => $residentialSituation,
         ]);
 
@@ -59,8 +60,8 @@ class OccupancyTest extends TenantedTestCase
      */
     public function it_sets_valid_residential_category_enum_values(?string $residentialCategory)
     {
-        /* @var \App\Models\Application\Occupancy $occupancy */
-        $occupancy = FactoryHelpers::factory('occupancies')->create([
+        /** @var \App\Models\Application\Occupancy $occupancy */
+        $occupancy = factory(Occupancy::class)->create([
             'residential_category' => $residentialCategory,
         ]);
 
@@ -79,8 +80,8 @@ class OccupancyTest extends TenantedTestCase
      */
     public function it_sets_valid_occupancy_situation_enum_values(?string $occupancySituation)
     {
-        /* @var \App\Models\Application\Occupancy $occupancy */
-        $occupancy = FactoryHelpers::factory('occupancies')->state('owner-occupied')->create([
+        /** @var \App\Models\Application\Occupancy $occupancy */
+        $occupancy = factory(Occupancy::class)->state('owner-occupied')->create([
             'occupancy_situation' => $occupancySituation,
         ]);
 
@@ -100,7 +101,7 @@ class OccupancyTest extends TenantedTestCase
     public function it_identifies_the_invalid_residential_situation_enum_values(?string $residentialSituation, int $status)
     {
         /** @var \App\Models\Application\Application $application */
-        $application = FactoryHelpers::factory('applications')->create();
+        $application = factory(Application::class)->create();
         $this
             ->withResourceType('occupancies')
             ->doCreate([
@@ -133,7 +134,7 @@ class OccupancyTest extends TenantedTestCase
     public function it_identifies_the_invalid_residential_category_enum_values(?string $residentialCategory, int $status)
     {
         /** @var \App\Models\Application\Application $application */
-        $application = FactoryHelpers::factory('applications')->create();
+        $application = factory(Application::class)->create();
         $this
             ->withResourceType('occupancies')
             ->doCreate([
@@ -166,7 +167,8 @@ class OccupancyTest extends TenantedTestCase
     public function it_identifies_the_invalid_occupancy_situation_enum_values(?string $occupancySituation, int $status)
     {
         /** @var \App\Models\Application\Application $application */
-        $application = FactoryHelpers::factory('applications')->create();
+        $application = factory(Application::class)->create();
+
         $this
             ->withResourceType('occupancies')
             ->doCreate([

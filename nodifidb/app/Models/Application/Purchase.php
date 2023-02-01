@@ -2,7 +2,7 @@
 
 namespace App\Models\Application;
 
-use Illuminate\Database\Eloquent\Model;
+use App\Models\Model;
 
 class Purchase extends Model
 {
@@ -130,7 +130,7 @@ class Purchase extends Model
 
     public function application()
     {
-        return $this->belongsTo('\App\Models\Application\Application');
+        return $this->belongsTo(Application::class);
     }
 
     /**
@@ -138,7 +138,7 @@ class Purchase extends Model
      */
     public function kind()
     {
-        return $this->belongsTo('\App\Models\Application\Kind');
+        return $this->belongsTo(Kind::class);
     }
 
     /**
@@ -146,7 +146,7 @@ class Purchase extends Model
      */
     public function validations()
     {
-        return $this->morphMany('\App\Models\Application\Validation', 'validatable');
+        return $this->morphMany(Validation::class, 'validatable');
     }
 
     public static function foreignKeyName()

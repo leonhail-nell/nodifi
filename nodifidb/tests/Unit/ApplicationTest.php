@@ -5,12 +5,13 @@ namespace Tests\Unit;
 use App\Http\Helpers\JsonApi\Resources;
 use App\Models\Application\Application;
 use App\Models\Application\Business;
+use App\Models\Application\Lead;
 use App\Models\Application\LenderQuoteAlgorithm;
+use App\Models\Application\Loan;
 use App\Models\Application\Person;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Str;
 use Ramsey\Uuid\Uuid;
-use Tests\Concerns\FactoryHelpers;
 use Tests\TenantedTestCase;
 
 class ApplicationTest extends TenantedTestCase
@@ -35,7 +36,7 @@ class ApplicationTest extends TenantedTestCase
     /** @test */
     public function it_generates_a_guid_when_creating_a_new_application_record()
     {
-        $application = FactoryHelpers::factory('applications')->create();
+        $application = factory(Application::class)->create();
 
         $this->assertNotNull($application->guid);
         $this->assertTrue(Uuid::isValid($application->guid));
@@ -44,7 +45,7 @@ class ApplicationTest extends TenantedTestCase
     /** @test */
     public function it_uses_an_existing_guid_if_it_has_been_specified()
     {
-        $application = FactoryHelpers::factory('applications')->create([
+        $application = factory(Application::class)->create([
             'guid' => $guid = (string) Str::uuid(),
         ]);
 
@@ -72,7 +73,7 @@ class ApplicationTest extends TenantedTestCase
     /** @test */
     public function it_can_accept_null_primary_applicant_first_name()
     {
-        $application = FactoryHelpers::factory('applications')->create();
+        $application = factory(Application::class)->create();
 
         tap($application->people()->create(['last_name' => 'Doe']), function (Person $person) {
             /** @var \App\Models\Application\Part $part */
@@ -86,7 +87,7 @@ class ApplicationTest extends TenantedTestCase
     /** @test */
     public function it_can_accept_null_primary_applicant_last_name()
     {
-        $application = FactoryHelpers::factory('applications')->create();
+        $application = factory(Application::class)->create();
 
         tap($application->people()->create(['first_name' => 'John']), function (Person $person) {
             /** @var \App\Models\Application\Part $part */
@@ -100,7 +101,7 @@ class ApplicationTest extends TenantedTestCase
     /** @test */
     public function it_can_accept_blank_primary_applicant_last_name_and_first_name()
     {
-        $application = FactoryHelpers::factory('applications')->create();
+        $application = factory(Application::class)->create();
 
         tap($application->people()->create(['first_name' => ' ', 'last_name' => ' ']), function (Person $person) {
             /** @var \App\Models\Application\Part $part */
@@ -113,7 +114,7 @@ class ApplicationTest extends TenantedTestCase
     /** @test */
     public function it_can_accept_null_primary_applicant_last_name_and_first_name()
     {
-        $application = FactoryHelpers::factory('applications')->create();
+        $application = factory(Application::class)->create();
 
         tap($application->people()->create(['first_name' => null, 'last_name' => null]), function (Person $person) {
             /** @var \App\Models\Application\Part $part */
@@ -127,7 +128,7 @@ class ApplicationTest extends TenantedTestCase
     /** @test */
     public function it_can_accept_primary_applicant_last_name_and_first_name()
     {
-        $application = FactoryHelpers::factory('applications')->create();
+        $application = factory(Application::class)->create();
 
         tap($application->people()->create(['first_name' => 'John', 'last_name' => 'Smith']), function (Person $person) {
             /** @var \App\Models\Application\Part $part */
@@ -141,7 +142,7 @@ class ApplicationTest extends TenantedTestCase
     /** @test */
     public function it_can_accept_primary_applicant_and_non_primary_applicant()
     {
-        $application = FactoryHelpers::factory('applications')->create();
+        $application = factory(Application::class)->create();
 
         tap($application->people()->create(['first_name' => 'John', 'last_name' => 'Smith']), function (Person $person) {
             /** @var \App\Models\Application\Part $part */
@@ -161,7 +162,7 @@ class ApplicationTest extends TenantedTestCase
     /** @test */
     public function it_can_accept_null_primary_applicant_name_even_with_non_primary_applicant()
     {
-        $application = FactoryHelpers::factory('applications')->create();
+        $application = factory(Application::class)->create();
 
         tap($application->people()->create(['first_name' => null, 'last_name' => null]), function (Person $person) {
             /** @var \App\Models\Application\Part $part */
@@ -181,7 +182,7 @@ class ApplicationTest extends TenantedTestCase
     /** @test */
     public function it_can_accept_primary_applicant_and_non_borrowing_spouse()
     {
-        $application = FactoryHelpers::factory('applications')->create();
+        $application = factory(Application::class)->create();
 
         tap($application->people()->create(['first_name' => 'John', 'last_name' => 'Smith']), function (Person $person) {
             /** @var \App\Models\Application\Part $part */
@@ -201,7 +202,7 @@ class ApplicationTest extends TenantedTestCase
     /** @test */
     public function it_can_accept_null_primary_applicant_name_even_with_non_borrowing_spouse()
     {
-        $application = FactoryHelpers::factory('applications')->create();
+        $application = factory(Application::class)->create();
 
         tap($application->people()->create(['first_name' => null, 'last_name' => null]), function (Person $person) {
             /** @var \App\Models\Application\Part $part */
@@ -221,7 +222,7 @@ class ApplicationTest extends TenantedTestCase
     /** @test */
     public function it_can_accept_primary_applicant_business_name()
     {
-        $application = FactoryHelpers::factory('applications')->create();
+        $application = factory(Application::class)->create();
 
         tap($application->businesses()->create(['business_legal_name' => 'ABC Company']), function (Business $business) {
             /** @var \App\Models\Application\Part $part */
@@ -235,7 +236,7 @@ class ApplicationTest extends TenantedTestCase
     /** @test */
     public function it_can_accept_null_primary_applicant_business_name()
     {
-        $application = FactoryHelpers::factory('applications')->create();
+        $application = factory(Application::class)->create();
 
         tap($application->businesses()->create(['business_legal_name' => null]), function (Business $business) {
             /** @var \App\Models\Application\Part $part */
@@ -249,7 +250,7 @@ class ApplicationTest extends TenantedTestCase
     /** @test */
     public function it_can_accept_blank_primary_applicant_business_name()
     {
-        $application = FactoryHelpers::factory('applications')->create();
+        $application = factory(Application::class)->create();
 
         tap($application->businesses()->create(['business_legal_name' => ' ']), function (Business $business) {
             /** @var \App\Models\Application\Part $part */
@@ -264,7 +265,7 @@ class ApplicationTest extends TenantedTestCase
     public function it_handles_missing_primary_applicant_when_fetching_name()
     {
         /** @var \App\Models\Application\Application */
-        $application = FactoryHelpers::factory('applications')->create();
+        $application = factory(Application::class)->create();
 
         $this->assertNull($application->applicationName());
     }
@@ -284,7 +285,7 @@ class ApplicationTest extends TenantedTestCase
         string $expected
     ) {
         /** @var \App\Models\Application\Application $application */
-        $application = FactoryHelpers::factory('applications')->create();
+        $application = factory(Application::class)->create();
         $application->loan()->create([
             'loan_type' => $loanType,
             'finance_for_business_purposes' => $businessPurposes,
@@ -296,7 +297,7 @@ class ApplicationTest extends TenantedTestCase
     /** @test */
     public function it_will_return_null_if_loan_type_is_null()
     {
-        $application = FactoryHelpers::factory('applications')->create();
+        $application = factory(Application::class)->create();
         $application->loan()->create(['loan_type' => null]);
 
         $this->assertNull($application->appLoanType());
@@ -305,7 +306,7 @@ class ApplicationTest extends TenantedTestCase
     /** @test */
     public function it_will_return_the_correct_primary_applicant_if_the_loan_kind_is_sole_trader()
     {
-        $application = FactoryHelpers::factory('applications')->create();
+        $application = factory(Application::class)->create();
         $application->loan()->create(['loan_type' => 'Asset Finance', 'kind_id' => '2-6']);
 
         tap($application->people()->create(['first_name' => 'John', 'last_name' => 'Smith']), function (Person $person) {
@@ -355,12 +356,12 @@ class ApplicationTest extends TenantedTestCase
         $hybrid_tnf,
         string $expected
     ) {
-        $application = FactoryHelpers::factory('applications')->create([
+        $application = factory(Application::class)->create([
             'hybrid_tnf' => $hybrid_tnf,
         ]);
 
         $application->leads()->save(
-            FactoryHelpers::factory('leads')->make([
+            factory(Lead::class)->make([
                 'form' => $form,
             ])
         );
@@ -391,12 +392,12 @@ class ApplicationTest extends TenantedTestCase
         ?string $target,
         bool $expected
     ) {
-        $application = FactoryHelpers::factory('applications')->create([
+        $application = factory(Application::class)->create([
             'target' => $target,
         ]);
 
         $application->loan()->save(
-            FactoryHelpers::factory('loans')->make([
+            factory(Loan::class)->make([
                 'actual_lender_quote_algorithm_slug' => $lenderSlug,
             ])
         );
@@ -414,12 +415,12 @@ class ApplicationTest extends TenantedTestCase
         ?string $target,
         string $expected
     ) {
-        $application = FactoryHelpers::factory('applications')->create([
+        $application = factory(Application::class)->create([
             'target' => $target,
         ]);
 
         $application->loan()->save(
-            FactoryHelpers::factory('loans')->make([
+            factory(Loan::class)->make([
                 'selected_lender_quote_algorithm_slug' => 'nod-asset-pepper',
                 'actual_lender_quote_algorithm_slug' => $lenderSlug,
             ])

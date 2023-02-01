@@ -4,9 +4,13 @@ namespace App\Http\Helpers\JsonApi;
 
 use App\Http\Helpers\CommonHelpers;
 use App\Http\Helpers\Console;
+use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\App;
+use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\Date;
 use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\Str;
+use RuntimeException;
 
 class Resources
 {
@@ -51,20 +55,13 @@ class Resources
         return $configPath;
     }
 
-    public static function getClass($name, $shorthand = false)
+    public static function getClass($resource, $shorthand = false)
     {
-        $class = config(self::getConfig($name).'.class');
-
-        if (! isset($class) && ! App::runningUnitTests()) {
-            dd("Model Class for [$name] not found in config. Please check model.php file.");
+        if (blank($class = config("models.tenants.{$resource}.class"))) {
+            throw new RuntimeException("Model `{$resource}` not found in model configuration.");
         }
 
-        if ($shorthand) {
-            $class = explode('\\', $class);
-            $class = $class[count($class) - 1];
-        }
-
-        return $class;
+        return $shorthand ? class_basename($class) : $class;
     }
 
     public static function getForeignKey($name)
@@ -83,11 +80,9 @@ class Resources
         return config(self::getConfig($name).'.reference_prefix');
     }
 
-    public static function getModel($name)
+    public static function getModel($name): Model
     {
-        $model = self::getClass($name);
-
-        return new $model;
+        return with(self::getClass($name), fn ($model) => new $model);
     }
 
     public static function getRelated($name)
@@ -154,7 +149,11 @@ class Resources
 
     public static function getTableColumns(string $name, $blacklist = null)
     {
-        $columns = Schema::getColumnListing(self::getTable($name));
+        $columns = Cache::remember(
+            sprintf('%s:columns', $table = self::getTable($name)),
+            Date::now()->addMinutes(5),
+            fn () => Schema::getColumnListing($table)
+        );
 
         if (isset($blacklist)) {
             if (is_callable($blacklist)) {

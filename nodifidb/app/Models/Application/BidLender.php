@@ -2,7 +2,7 @@
 
 namespace App\Models\Application;
 
-use Illuminate\Database\Eloquent\Model;
+use App\Models\Model;
 
 class BidLender extends Model
 {
@@ -105,7 +105,7 @@ class BidLender extends Model
 
     public function bid()
     {
-        return $this->belongsTo('\App\Models\Application\Bid');
+        return $this->belongsTo(Bid::class);
     }
 
     /**
@@ -113,7 +113,7 @@ class BidLender extends Model
      */
     public function validations()
     {
-        return $this->morphMany('\App\Models\Application\Validation', 'validatable');
+        return $this->morphMany(Validation::class, 'validatable');
     }
 
     public static function foreignKeyName()

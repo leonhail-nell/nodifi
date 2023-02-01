@@ -2,10 +2,10 @@
 
 namespace Tests\Feature\Filtering;
 
+use App\Models\Application\Application;
 use App\User;
 use CloudCreativity\LaravelJsonApi\Testing\MakesJsonApiRequests;
 use Laravel\Passport\Passport;
-use Tests\Concerns\FactoryHelpers;
 use Tests\Concerns\FiltersJsonApiRequests;
 use Tests\TenantedTestCase;
 
@@ -30,7 +30,7 @@ class MyAppsTest extends TenantedTestCase
      */
     public function it_returns_my_applications(array $states, string $filter, array $otherApps)
     {
-        $application = FactoryHelpers::factory('applications')->states($states)->create([
+        $application = factory(Application::class)->states($states)->create([
             'owner_user_id' => $this->actor->id,
         ]);
 
@@ -40,7 +40,7 @@ class MyAppsTest extends TenantedTestCase
         collect($this->filterProvider())
             ->filter(fn ($value, $key) => in_array($key, $otherApps))
             ->each(function ($dataset) {
-                FactoryHelpers::factory('applications')->states($dataset[0])->create([
+                factory(Application::class)->states($dataset[0])->create([
                     'owner_user_id' => $this->actor->id,
                 ]);
             });

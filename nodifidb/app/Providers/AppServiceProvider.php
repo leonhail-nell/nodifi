@@ -3,7 +3,6 @@
 namespace App\Providers;
 
 use App\Http\Controllers\EmailController;
-use App\Http\Helpers\CommonHelpers;
 use App\Nodifi\NodifiData;
 use App\Nodifi\SimpleKyc\Contracts\Client;
 use App\Nodifi\SimpleKyc\SimpleKycClient;
@@ -13,8 +12,6 @@ use Exception;
 use Illuminate\Database\Eloquent\Relations\Relation;
 use Illuminate\Foundation\Application;
 use Illuminate\Queue\Events\JobFailed;
-use Illuminate\Support\Facades\App;
-use Illuminate\Support\Facades\Config;
 use Illuminate\Support\ServiceProvider;
 use Laravel\Passport\Passport;
 use Queue;
@@ -22,10 +19,6 @@ use Stancl\Tenancy\Middleware\PreventAccessFromTenantDomains;
 
 class AppServiceProvider extends ServiceProvider
 {
-    public const MODEL_PATH_WINDOWS = 'App\Models\Models.php';
-
-    public const MODEL_PATH_LINUX = 'app/Models/models.php';
-
     /**
      * Register any application services.
      *
@@ -59,22 +52,9 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot()
     {
-        // Set models config - to avoid a dependency loop, config vars used in
-        // the AppServiceProvider must be set in the AppServiceProvider
-        // (otherwise the app can break when running "php artisan config:.."
-        // commands after an update to the config has been made. Setting the
-        // config here means the AppServiceProvider will always use the updated
-        // config (and not use artisans cached version on boot)
-        $this->setModelsConfig();
-
-        $models = config('models.tenants');
-
-        $morphMap = [];
-        foreach ($models as $model) {
-            $morphMap[$model['name']] = $model['class'];
-        }
-
-        Relation::morphMap($morphMap);
+        Relation::morphMap(collect(config('models.tenants'))->mapWithKeys(fn (array $model) => [
+            $model['name'] => $model['class'],
+        ])->toArray());
 
         LaravelJsonApi::defaultApi('v1');
 
@@ -128,14 +108,6 @@ class AppServiceProvider extends ServiceProvider
      * After the AppServiceProvider boots you can access these values like any other Laravel config e.g. config('models');
      *
      */
-
-    private function setModelsConfig()
-    {
-        $path = CommonHelpers::isWindows() ? self::MODEL_PATH_WINDOWS : self::MODEL_PATH_LINUX;
-        $modelData = require base_path($path);
-
-        Config::set($modelData);
-    }
 
     private function getDataForQueueFailing($event)
     {

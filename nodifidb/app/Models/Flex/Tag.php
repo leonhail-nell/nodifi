@@ -47,8 +47,9 @@ class Tag extends FlexModel
 
     public function flows()
     {
-        $customTable = "{$this->prefix()}flow_{$this->prefix()}tag";
-
-        return $this->belongsToMany("$this->modelPath\Flow", $customTable);
+        return $this->belongsToMany(Flow::class, vsprintf('%s_%s', [
+            $this->prefix('flow'),
+            $this->prefix('tag'),
+        ]));
     }
 }

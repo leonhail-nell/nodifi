@@ -35,8 +35,12 @@ final class GroupAppManagerTest extends GroupAppTest
      *
      * @dataProvider famResourceProvider
      */
-    public function can_read_a_resource(string $resource, string $relationship)
-    {
+    public function can_read_a_resource(
+        string $resource,
+        string $method,
+        string $relationship,
+        string $model
+    ) {
         parent::can_read_a_resource(...func_get_args());
     }
 
@@ -47,8 +51,12 @@ final class GroupAppManagerTest extends GroupAppTest
      *
      * @dataProvider famResourceProvider
      */
-    public function can_update_a_resource(string $resource, string $relationship)
-    {
+    public function can_update_a_resource(
+        string $resource,
+        string $method,
+        string $relationship,
+        string $model
+    ) {
         parent::can_update_a_resource(...func_get_args());
     }
 
@@ -59,8 +67,12 @@ final class GroupAppManagerTest extends GroupAppTest
      *
      * @dataProvider famResourceProvider
      */
-    public function can_delete_a_resource(string $resource, string $relationship)
-    {
+    public function can_delete_a_resource(
+        string $resource,
+        string $method,
+        string $relationship,
+        string $model
+    ) {
         parent::can_delete_a_resource(...func_get_args());
     }
 
@@ -71,8 +83,12 @@ final class GroupAppManagerTest extends GroupAppTest
      *
      * @dataProvider famResourceProvider
      */
-    public function cannot_read_resources_in_a_group_they_are_not_in(string $resource, string $relationship)
-    {
+    public function cannot_read_resources_in_a_group_they_are_not_in(
+        string $resource,
+        string $method,
+        string $relationship,
+        string $model
+    ) {
         parent::cannot_read_resources_in_a_group_they_are_not_in(...func_get_args());
     }
 
@@ -83,8 +99,12 @@ final class GroupAppManagerTest extends GroupAppTest
      *
      * @dataProvider famResourceProvider
      */
-    public function cannot_create_resources_in_a_group_they_are_not_in(string $resource, string $relationship)
-    {
+    public function cannot_create_resources_in_a_group_they_are_not_in(
+        string $resource,
+        string $method,
+        string $relationship,
+        string $model
+    ) {
         parent::cannot_create_resources_in_a_group_they_are_not_in(...func_get_args());
     }
 
@@ -95,8 +115,12 @@ final class GroupAppManagerTest extends GroupAppTest
      *
      * @dataProvider famResourceProvider
      */
-    public function cannot_update_resources_in_a_group_they_are_not_in(string $resource, string $relationship)
-    {
+    public function cannot_update_resources_in_a_group_they_are_not_in(
+        string $resource,
+        string $method,
+        string $relationship,
+        string $model
+    ) {
         parent::cannot_update_resources_in_a_group_they_are_not_in(...func_get_args());
     }
 
@@ -107,8 +131,12 @@ final class GroupAppManagerTest extends GroupAppTest
      *
      * @dataProvider famResourceProvider
      */
-    public function cannot_delete_resources_in_a_group_they_are_not_in(string $resource, string $relationship)
-    {
+    public function cannot_delete_resources_in_a_group_they_are_not_in(
+        string $resource,
+        string $method,
+        string $relationship,
+        string $model
+    ) {
         parent::cannot_delete_resources_in_a_group_they_are_not_in(...func_get_args());
     }
 }

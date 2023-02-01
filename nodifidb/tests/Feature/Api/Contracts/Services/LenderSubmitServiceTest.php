@@ -3,10 +3,10 @@
 namespace Tests\Feature\Api\Contracts\Services;
 
 use App\Events\Services\TriggeredService;
+use App\Models\Application\Application;
 use App\Nodifi\Lenders\NowFinance\SubmitApplication;
 use Illuminate\Support\Facades\Date;
 use Illuminate\Support\Facades\Event;
-use Tests\Concerns\FactoryHelpers;
 use Tests\Fakes\Nodifi\Lenders\SubmitApplication as FakeSubmitApplication;
 use Tests\TenantedTestCase;
 
@@ -24,7 +24,7 @@ class LenderSubmitServiceTest extends TenantedTestCase
         });
 
         /** @var \App\Models\Application\Application $application */
-        $application = FactoryHelpers::factory('applications')->states([
+        $application = factory(Application::class)->states([
             'target-assister',
             'with-loan-selected-lender-now-finance',
         ])->create();

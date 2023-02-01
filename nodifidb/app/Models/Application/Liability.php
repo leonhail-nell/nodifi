@@ -2,7 +2,7 @@
 
 namespace App\Models\Application;
 
-use Illuminate\Database\Eloquent\Model;
+use App\Models\Model;
 
 class Liability extends Model
 {
@@ -93,7 +93,7 @@ class Liability extends Model
      */
     public function application()
     {
-        return $this->belongsTo('\App\Models\Application\Application');
+        return $this->belongsTo(Application::class);
     }
 
     /**
@@ -101,7 +101,7 @@ class Liability extends Model
      */
     public function businesses()
     {
-        return $this->morphedByMany('\App\Models\Application\Business', 'liabilityable');
+        return $this->morphedByMany(Business::class, 'liabilityable');
     }
 
     /**
@@ -109,7 +109,7 @@ class Liability extends Model
      */
     public function people()
     {
-        return $this->morphedByMany('\App\Models\Application\Person', 'liabilityable');
+        return $this->morphedByMany(Person::class, 'liabilityable');
     }
 
     /**
@@ -117,7 +117,7 @@ class Liability extends Model
      */
     public function assets()
     {
-        return $this->morphToMany('\App\Models\Application\Asset', 'assetable');
+        return $this->morphToMany(Asset::class, 'assetable');
     }
 
     /**
@@ -125,7 +125,7 @@ class Liability extends Model
      */
     public function expenses()
     {
-        return $this->morphToMany('\App\Models\Application\Expense', 'expenseable');
+        return $this->morphToMany(Expense::class, 'expenseable');
     }
 
     /**
@@ -133,7 +133,7 @@ class Liability extends Model
      */
     public function kind()
     {
-        return $this->belongsTo('\App\Models\Application\Kind');
+        return $this->belongsTo(Kind::class);
     }
 
     /**
@@ -141,7 +141,7 @@ class Liability extends Model
      */
     public function validations()
     {
-        return $this->morphMany('\App\Models\Application\Validation', 'validatable');
+        return $this->morphMany(Validation::class, 'validatable');
     }
 
     public static function foreignKeyName()

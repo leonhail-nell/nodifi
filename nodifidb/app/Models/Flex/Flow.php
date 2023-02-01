@@ -2,8 +2,10 @@
 
 namespace App\Models\Flex;
 
+use App\Models\Application\EventLog;
+use App\Models\Application\Field;
+use App\Models\Application\ValidationRule;
 use Illuminate\Database\Eloquent\Relations\HasOne;
-use Log;
 
 class Flow extends FlexModel
 {
@@ -74,50 +76,49 @@ class Flow extends FlexModel
 
     public function steps()
     {
-        return $this->hasMany("$this->modelPath\Step");
+        return $this->hasMany(Step::class);
     }
 
     public function statuses()
     {
-        return $this->hasMany("$this->modelPath\FlowStatus");
+        return $this->hasMany(FlowStatus::class);
     }
 
     public function stepStatuses()
     {
-        return $this->hasManyThrough("$this->modelPath\StepStatus", "$this->modelPath\Step");
+        return $this->hasManyThrough(StepStatus::class, Step::class);
     }
 
     public function validationRules()
     {
-        return $this->belongsToMany('\App\Models\Application\ValidationRule', 'flx1_flow_validation_rule');
+        return $this->belongsToMany(ValidationRule::class, 'flx1_flow_validation_rule');
     }
 
     public function fields()
     {
-        return $this->belongsToMany('\App\Models\Application\Field', 'field_flx1_flow');
+        return $this->belongsToMany(Field::class, 'field_flx1_flow');
     }
 
     public function eventLogs()
     {
-        return $this->hasMany('\App\Models\Application\EventLog');
+        return $this->hasMany(EventLog::class);
     }
 
     public function redirect()
     {
-        return $this->hasOne("$this->modelPath\Redirect");
+        return $this->hasOne(Redirect::class);
     }
 
     public function tags()
     {
-        $customTable = "{$this->prefix()}flow_{$this->prefix()}tag";
-
-        return $this->belongsToMany("$this->modelPath\Tag", $customTable);
+        return $this->belongsToMany(Tag::class, vsprintf('%s_%s', [
+            $this->prefix('flow'),
+            $this->prefix('tag'),
+        ]));
     }
 
     public static function configuration($id = null): array
     {
-        Log::debug('Flow::configuration - start...', ['flow_id' => $id]);
-
         $config = [];
         $flows = Flow::query()
             ->with([

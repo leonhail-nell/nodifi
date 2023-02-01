@@ -1,0 +1,11 @@
+<?php
+
+namespace App\Models;
+
+use App\Models\Concerns\SerialisesDates;
+use Illuminate\Database\Eloquent\Model as BaseModel;
+
+class Model extends BaseModel
+{
+    use SerialisesDates;
+}

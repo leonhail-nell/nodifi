@@ -2,7 +2,7 @@
 
 namespace App\Models\Central;
 
-use Illuminate\Database\Eloquent\Model;
+use App\Models\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class HemLenderScaleCriteria extends Model

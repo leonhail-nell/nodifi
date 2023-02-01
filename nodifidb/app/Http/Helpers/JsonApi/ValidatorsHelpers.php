@@ -5,6 +5,8 @@ namespace App\Http\Helpers\JsonApi;
 use App\Http\Helpers\CommonHelpers;
 use App\Models\Application\ValidationRule;
 use Illuminate\Support\Collection;
+use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\Date;
 
 class ValidatorsHelpers
 {
@@ -47,22 +49,26 @@ class ValidatorsHelpers
 
     public static function getStrictRules($resourceType): array
     {
-        return ValidationRule::strictRules($resourceType)
-            ->whereIn('validator', ['Laravel', 'Rule'])
-            ->get()
-            ->groupBy->validation_field_name
-            ->mapWithKeys(fn (Collection $rules, string $field) => [
-                $field => $rules->map(function (ValidationRule $validationRule) {
-                    if ($validationRule->isLaravel()) {
-                        return explode('|', $validationRule->data['rule']);
-                    } elseif ($validationRule->isRule()) {
-                        $config = data_get($validationRule->data, 'rule');
-                        $ruleClass = array_shift($config);
+        return Cache::remember(
+            "validation:strict:{$resourceType}",
+            Date::now()->addMinutes(5),
+            fn () => ValidationRule::strictRules($resourceType)
+                ->whereIn('validator', ['Laravel', 'Rule'])
+                ->get()
+                ->groupBy->validation_field_name
+                ->mapWithKeys(fn (Collection $rules, string $field) => [
+                    $field => $rules->map(function (ValidationRule $validationRule) {
+                        if ($validationRule->isLaravel()) {
+                            return explode('|', $validationRule->data['rule']);
+                        } elseif ($validationRule->isRule()) {
+                            $config = data_get($validationRule->data, 'rule');
+                            $ruleClass = array_shift($config);
 
-                        return new $ruleClass(...$config);
-                    }
-                })->filter()->values()->flatten()->toArray(),
-            ])
-            ->toArray();
+                            return new $ruleClass(...$config);
+                        }
+                    })->filter()->values()->flatten()->toArray(),
+                ])
+                ->toArray()
+        );
     }
 }

@@ -2,6 +2,7 @@
 
 namespace App\Providers;
 
+use App\Http\Helpers\JsonApi\Resources;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Collection;
 use Illuminate\Support\ServiceProvider;
@@ -13,7 +14,7 @@ class CollectionServiceProvider extends ServiceProvider
     public function boot()
     {
         Collection::macro('bcsum', function ($callback = null, int $scale = 2) {
-            /* @var \Illuminate\Support\Collection $this */
+            /** @var \Illuminate\Support\Collection $this */
             if (is_null($callback)) {
                 $callback = fn ($value) => $value;
             } else {
@@ -26,7 +27,7 @@ class CollectionServiceProvider extends ServiceProvider
         });
 
         Collection::macro('whereKeyExists', function ($key) {
-            /* @var \Illuminate\Support\Collection $this */
+            /** @var \Illuminate\Support\Collection $this */
             return $this->reject(fn ($value) => blank(data_get($value, $key)));
         });
 
@@ -62,6 +63,14 @@ class CollectionServiceProvider extends ServiceProvider
 
         Collection::macro('kebabKeys', function () {
             return $this->mapWithKeys(fn ($value, $key) => [Str::kebab(Str::camel($key)) => $value]);
+        });
+
+        Collection::macro('asResource', function (string $resource): Collection {
+            return $this
+                ->reject(function ($value, $key) use ($resource) {
+                    return Str::endsWith($key, '_id') || in_array($key, Resources::getRelated($resource));
+                })
+                ->mapWithKeys(fn ($value, $key) => [str_replace('_', '-', $key) => $value]);
         });
 
         /*

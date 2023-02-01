@@ -2,10 +2,12 @@
 
 namespace Tests\Unit\Lixi\Resource\Actions;
 
+use App\Models\Application\Address;
+use App\Models\Application\Application;
+use App\Models\Application\Person;
 use App\Nodifi\Lixi\Actions\AssociatePersonApplicantIncome;
 use App\Nodifi\Lixi\LixiPackage;
 use App\Nodifi\Lixi\LixiTraveler;
-use Tests\Concerns\FactoryHelpers;
 use Tests\TenantedTestCase;
 
 /**
@@ -18,12 +20,12 @@ class AssociatePersonApplicantIncomeTest extends TenantedTestCase
     public function it_associates_the_payg_employer_details()
     {
         $traveler = LixiTraveler::make()->setApplication(
-            $application = FactoryHelpers::factory('applications')->create()
+            $application = factory(Application::class)->create()
         )->setLixiPackage(LixiPackage::make($this->fixture('lixi/package/mycrm-2521440')));
 
         $traveler->setFamResource(
             'Address_6460336',
-            ($address = $application->addresses()->save(FactoryHelpers::factory('addresses')->make()))->getKey()
+            ($address = $application->addresses()->save(factory(Address::class)->make()))->getKey()
         );
 
         AssociatePersonApplicantIncome::make($traveler)->execute();
@@ -42,12 +44,12 @@ class AssociatePersonApplicantIncomeTest extends TenantedTestCase
     public function it_associates_the_self_employed_address()
     {
         $traveler = LixiTraveler::make()->setApplication(
-            $application = FactoryHelpers::factory('applications')->create()
+            $application = factory(Application::class)->create()
         )->setLixiPackage(LixiPackage::make($this->fixture('lixi/package/mycrm-2521440')));
 
         $traveler->setFamResource(
             'Address_6460337',
-            $application->addresses()->save(FactoryHelpers::factory('addresses')->make())->getKey()
+            $application->addresses()->save(factory(Address::class)->make())->getKey()
         );
 
         AssociatePersonApplicantIncome::make($traveler)->execute();
@@ -68,12 +70,12 @@ class AssociatePersonApplicantIncomeTest extends TenantedTestCase
     public function it_does_not_associate_income_with_no_kind()
     {
         $traveler = LixiTraveler::make()->setApplication(
-            $application = FactoryHelpers::factory('applications')->create()
+            $application = factory(Application::class)->create()
         )->setLixiPackage(LixiPackage::make($this->fixture('lixi/package/mycrm-2521457-no-income-kind')));
 
         $traveler->setFamResource(
             'Family_5163105',
-            ($person = $application->people()->save(FactoryHelpers::factory('people')->make()))->getKey()
+            ($person = $application->people()->save(factory(Person::class)->make()))->getKey()
         );
 
         AssociatePersonApplicantIncome::make($traveler)->execute();

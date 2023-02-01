@@ -2,7 +2,7 @@
 
 namespace Tests\Feature\Api\Contracts\Services;
 
-use Tests\Concerns\FactoryHelpers;
+use App\Models\Application\Application;
 use Tests\TenantedTestCase;
 
 class OtherSubmitServiceTest extends TenantedTestCase
@@ -11,7 +11,7 @@ class OtherSubmitServiceTest extends TenantedTestCase
     public function it_can_run_the_other_submit_service_with_reference_using_schema_assertion()
     {
         /** @var \App\Models\Application\Application $application */
-        $application = FactoryHelpers::factory('applications')->create();
+        $application = factory(Application::class)->create();
 
         $this
             ->postJson(route('run-service', 'other-submit'), [
@@ -29,7 +29,7 @@ class OtherSubmitServiceTest extends TenantedTestCase
     public function it_can_run_the_other_submit_service_without_reference_using_schema_assertion()
     {
         /** @var \App\Models\Application\Application $application */
-        $application = FactoryHelpers::factory('applications')->create();
+        $application = factory(Application::class)->create();
 
         $this
             ->postJson(route('run-service', 'other-submit'), [

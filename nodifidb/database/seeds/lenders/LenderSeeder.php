@@ -5,21 +5,16 @@ use Database\Seeds\Lenders\Bits\LenderQuoteAlgorithmBaseData;
 use Database\Seeds\Lenders\Bits\LendersBaseData;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Log;
 
 class LenderSeeder extends Seeder
 {
     public function run()
     {
-        Log::debug('LenderSeeder: Start seed.');
-
         $configLenders = LendersBaseData::data();
         $this->seedLenders($configLenders);
 
         $configLenderQuoteAlgo = LenderQuoteAlgorithmBaseData::data();
         $this->seedLenderQuoteAlgorithms($configLenderQuoteAlgo);
-
-        Log::debug('LenderSeeder: Seed complete.');
     }
 
     /**

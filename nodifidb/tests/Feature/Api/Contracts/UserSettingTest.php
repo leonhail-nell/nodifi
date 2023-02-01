@@ -2,9 +2,9 @@
 
 namespace Tests\Feature\Api\Contracts;
 
+use App\Models\Application\UserSetting;
 use CloudCreativity\LaravelJsonApi\Testing\MakesJsonApiRequests;
 use Laravel\Passport\Passport;
-use Tests\Concerns\FactoryHelpers;
 use Tests\TenantedTestCase;
 
 class UserSettingTest extends TenantedTestCase
@@ -21,7 +21,7 @@ class UserSettingTest extends TenantedTestCase
     /** @test */
     public function it_can_list_user_setting_resource()
     {
-        FactoryHelpers::factory('user-settings')->times(20)->create();
+        factory(UserSetting::class)->times(20)->create();
 
         $this
             ->withResourceType('user-settings')
@@ -34,7 +34,7 @@ class UserSettingTest extends TenantedTestCase
     public function it_can_show_user_setting_resource()
     {
         /** @var \App\Models\Application\UserSetting */
-        $userSetting = FactoryHelpers::factory('user-settings')->create();
+        $userSetting = factory(UserSetting::class)->create();
 
         $this
             ->withResourceType('user-settings')
@@ -52,7 +52,7 @@ class UserSettingTest extends TenantedTestCase
     public function it_set_valid_field_enum_values(array $fieldAndValue)
     {
         /** @var \App\Models\Application\UserSetting */
-        $userSetting = FactoryHelpers::factory('user-settings')->create($fieldAndValue);
+        $userSetting = factory(UserSetting::class)->create($fieldAndValue);
 
         $this
             ->withResourceType('user-settings')

@@ -2,9 +2,9 @@
 
 namespace Tests\Feature\Api\Contracts;
 
+use App\Models\Application\LenderSubmission;
 use CloudCreativity\LaravelJsonApi\Testing\MakesJsonApiRequests;
 use Laravel\Passport\Passport;
-use Tests\Concerns\FactoryHelpers;
 use Tests\TenantedTestCase;
 
 class LenderSubmissionTest extends TenantedTestCase
@@ -22,7 +22,7 @@ class LenderSubmissionTest extends TenantedTestCase
     public function it_returns_the_paginated_list_of_lender_submissions()
     {
         /** @var \App\Models\Application\LenderSubmission $lenderSubmission */
-        $lenderSubmission = FactoryHelpers::factory('lender-submissions', 2)->create();
+        $lenderSubmission = factory(LenderSubmission::class, 2)->create();
 
         $this
             ->withResourceType('lender-submissions')
@@ -39,8 +39,8 @@ class LenderSubmissionTest extends TenantedTestCase
      */
     public function it_sets_valid_status_enum_values_for_lender_submission(?string $status)
     {
-        /* @var \App\Models\Application\LenderSubmission $lead */
-        $lead = FactoryHelpers::factory('lender-submissions')->create([
+        /** @var \App\Models\Application\LenderSubmission $lead */
+        $lead = factory(LenderSubmission::class)->create([
             'status' => $status,
         ]);
 
@@ -59,8 +59,8 @@ class LenderSubmissionTest extends TenantedTestCase
      */
     public function it_sets_valid_active_enum_values_for_lender_submission(?string $active)
     {
-        /* @var \App\Models\Application\LenderSubmission $lead */
-        $lead = FactoryHelpers::factory('lender-submissions')->create([
+        /** @var \App\Models\Application\LenderSubmission $lead */
+        $lead = factory(LenderSubmission::class)->create([
             'active' => $active,
         ]);
 

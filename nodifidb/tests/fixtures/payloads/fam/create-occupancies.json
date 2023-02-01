@@ -6,7 +6,6 @@
         "end-date": "2020-01-31",
         "residential-situation": "Renter - Agent",
         "occupancy-situation": "Previous",
-        "situation": "In Arrears",
         "lender-pepper-is-mailing-residential": 1
     },
     @else

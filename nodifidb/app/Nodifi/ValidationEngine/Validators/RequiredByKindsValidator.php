@@ -4,7 +4,6 @@ namespace App\Nodifi\ValidationEngine\Validators;
 
 use App\Models\Application\Kind;
 use App\Nodifi\ValidationEngine\ValidatorInterface;
-use Illuminate\Support\Facades\Log;
 
 /**
  * This validator allows you to make a field required if the resource
@@ -46,9 +45,8 @@ class RequiredByKindsValidator extends Validator implements ValidatorInterface
             }
         }
 
-        Log::debug($validation_rule->field()->first()->name);
         $this->message = 'Validation passed.';
-        $field = $validation_rule->field()->first()->name;
+        $field = $validation_rule->field->name;
         // If the resource has the kind, check to see if the field is set.
         if ($resourceKind) {
             if (in_array($resourceKind->id, $kindsRequired)) {

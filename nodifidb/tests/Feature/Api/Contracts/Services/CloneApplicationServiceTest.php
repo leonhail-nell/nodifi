@@ -2,9 +2,9 @@
 
 namespace Tests\Feature\Api\Contracts\Services;
 
+use App\Models\Application\Application;
 use Illuminate\Support\Facades\Storage;
 use Laravel\Passport\Passport;
-use Tests\Concerns\FactoryHelpers;
 use Tests\TenantedTestCase;
 
 class CloneApplicationServiceTest extends TenantedTestCase
@@ -21,7 +21,7 @@ class CloneApplicationServiceTest extends TenantedTestCase
     public function it_can_clone_an_application()
     {
         /** @var \App\Models\Application\Application */
-        $application = FactoryHelpers::factory('applications')->state('consumer-individual')->create();
+        $application = factory(Application::class)->state('consumer-individual')->create();
 
         $this
             ->postJson(

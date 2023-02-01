@@ -2,11 +2,12 @@
 
 namespace Tests\Unit\Lixi\Resource\Actions;
 
+use App\Models\Application\Address;
+use App\Models\Application\Application;
 use App\Nodifi\Lixi\Actions\AssociateRealEstateIncome;
 use App\Nodifi\Lixi\LixiPackage;
 use App\Nodifi\Lixi\LixiTraveler;
 use Illuminate\Support\Facades\Date;
-use Tests\Concerns\FactoryHelpers;
 use Tests\TenantedTestCase;
 
 /**
@@ -21,12 +22,12 @@ class AssociateRealEstateIncomeTest extends TenantedTestCase
         Date::setTestNow('2022-06-28');
 
         $traveler = LixiTraveler::make()->setApplication(
-            $application = FactoryHelpers::factory('applications')->create()
+            $application = factory(Application::class)->create()
         )->setLixiPackage(LixiPackage::make($this->fixture('lixi/package/mycrm-2521440')));
 
         $traveler->setFamResource(
             'Address_6460339',
-            ($address = $application->addresses()->save(FactoryHelpers::factory('addresses')->make()))->getKey()
+            ($address = $application->addresses()->save(factory(Address::class)->make()))->getKey()
         );
 
         AssociateRealEstateIncome::make($traveler)->execute();

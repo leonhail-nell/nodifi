@@ -35,8 +35,12 @@ final class AdminTest extends FamResourceTest
      *
      * @dataProvider famResourceProvider
      */
-    public function can_read_a_resource(string $resource, string $relationship)
-    {
+    public function can_read_a_resource(
+        string $resource,
+        string $method,
+        string $relationship,
+        string $model
+    ) {
         parent::can_read_a_resource(...func_get_args());
     }
 
@@ -47,8 +51,12 @@ final class AdminTest extends FamResourceTest
      *
      * @dataProvider famResourceProvider
      */
-    public function can_update_a_resource(string $resource, string $relationship)
-    {
+    public function can_update_a_resource(
+        string $resource,
+        string $method,
+        string $relationship,
+        string $model
+    ) {
         parent::can_update_a_resource(...func_get_args());
     }
 
@@ -59,8 +67,12 @@ final class AdminTest extends FamResourceTest
      *
      * @dataProvider famResourceProvider
      */
-    public function can_delete_a_resource(string $resource, string $relationship)
-    {
+    public function can_delete_a_resource(
+        string $resource,
+        string $method,
+        string $relationship,
+        string $model
+    ) {
         parent::can_delete_a_resource(...func_get_args());
     }
 }

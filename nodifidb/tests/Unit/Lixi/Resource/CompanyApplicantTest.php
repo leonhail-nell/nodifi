@@ -3,7 +3,7 @@
 namespace Tests\Unit\Lixi\Resource;
 
 use App\Nodifi\Lixi\Resources\Package\Content\Application\CompanyApplicant;
-use Illuminate\Foundation\Testing\Assert;
+use Illuminate\Testing\Assert;
 use Tests\TestCase;
 
 /**

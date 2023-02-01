@@ -2,7 +2,8 @@
 
 namespace App\Models\Application;
 
-use Illuminate\Database\Eloquent\Model;
+use App\Models\Model;
+use App\User;
 
 class Group extends Model
 {
@@ -82,12 +83,12 @@ class Group extends Model
 
     public function users()
     {
-        return $this->belongsToMany('\App\User', 'group_user');
+        return $this->belongsToMany(User::class, 'group_user');
     }
 
     public function applications()
     {
-        return $this->hasMany('\App\Models\Application\Application');
+        return $this->hasMany(Application::class);
     }
 
     // public function creator()
@@ -97,17 +98,17 @@ class Group extends Model
 
     public function themes()
     {
-        return $this->belongsToMany('\App\Models\Application\Theme', 'group_theme');
+        return $this->belongsToMany(Theme::class, 'group_theme');
     }
 
     public function activeTheme()
     {
-        return $this->belongsTo('\App\Models\Application\Theme');
+        return $this->belongsTo(Theme::class);
     }
 
     public function organisation()
     {
-        return $this->belongsTo('\App\Models\Application\Organisation');
+        return $this->belongsTo(Organisation::class);
     }
 
     public function parent()
@@ -122,12 +123,12 @@ class Group extends Model
 
     public function eventLogs()
     {
-        return $this->hasMany('\App\Models\Application\EventLog');
+        return $this->hasMany(EventLog::class);
     }
 
     public function activeEmailTheme()
     {
-        return $this->belongsTo('\App\Models\Application\Theme');
+        return $this->belongsTo(Theme::class);
     }
 
     public static function foreignKeyName()

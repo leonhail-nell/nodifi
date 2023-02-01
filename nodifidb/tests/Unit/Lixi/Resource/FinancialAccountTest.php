@@ -3,7 +3,7 @@
 namespace Tests\Unit\Lixi\Resource;
 
 use App\Nodifi\Lixi\Resources\Types\FinancialAccount;
-use Illuminate\Foundation\Testing\Assert;
+use Illuminate\Testing\Assert;
 use PHPUnit\Framework\TestCase;
 
 /**

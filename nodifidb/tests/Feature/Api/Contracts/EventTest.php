@@ -2,9 +2,9 @@
 
 namespace Tests\Feature\Api\Contracts;
 
+use App\Models\Application\Event;
 use CloudCreativity\LaravelJsonApi\Testing\MakesJsonApiRequests;
 use Laravel\Passport\Passport;
-use Tests\Concerns\FactoryHelpers;
 use Tests\TenantedTestCase;
 
 class EventTest extends TenantedTestCase
@@ -31,8 +31,8 @@ class EventTest extends TenantedTestCase
     /** @test */
     public function it_checks_the_schema_format_of_a_single_event()
     {
-        /* @var \App\Models\Application\Event $event */
-        $event = FactoryHelpers::factory('events')->create();
+        /** @var \App\Models\Application\Event $event */
+        $event = factory(Event::class)->create();
 
         $this
             ->withResourceType('events')

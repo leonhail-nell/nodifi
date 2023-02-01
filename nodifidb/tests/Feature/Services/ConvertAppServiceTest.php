@@ -2,9 +2,13 @@
 
 namespace Tests\Feature\Services;
 
-use App\Http\Helpers\JsonApi\Resources;
 use App\Models\Application\Application;
-use Tests\Concerns\FactoryHelpers;
+use App\Models\Application\Business;
+use App\Models\Application\Kind;
+use App\Models\Application\Part;
+use App\Models\Application\Person;
+use App\Nodifi\Enum\Kinds\Business as BusinessKind;
+use App\Nodifi\Enum\Kinds\Person as PersonKind;
 use Tests\TenantedTestCase;
 
 class ConvertAppServiceTest extends TenantedTestCase
@@ -19,15 +23,15 @@ class ConvertAppServiceTest extends TenantedTestCase
         string $convertTo,
         string $loanType
     ) {
-        $application = FactoryHelpers::factory('applications')->state($applicationType)->create();
+        $application = factory(Application::class)->state($applicationType)->create();
 
         /** @var \App\Models\Application\Person $person1 */
         $person1 = $application->people()->save(
-            FactoryHelpers::factory('people')->make()
+            factory(Person::class)->make()
         );
 
         $part2 = $application->parts()->save(
-            FactoryHelpers::factory('parts')->state('director')->make()
+            factory(Part::class)->state('director')->make()
         );
 
         $part2->parent()->associate($application->loan);
@@ -75,18 +79,19 @@ class ConvertAppServiceTest extends TenantedTestCase
         string $convertTo,
         string $loanType
     ) {
-        $application = FactoryHelpers::factory('applications')->state($applicationType)->create();
+        $application = factory(Application::class)->state($applicationType)->create();
 
-        $kind = Resources::getModel('kinds')->find('5-2');
         /** @var \App\Models\Application\Business $company */
         $company = $application->businesses()->save(
-            FactoryHelpers::factory('businesses')->make()
+            factory(Business::class)->make()
         );
 
-        $company->kind()->associate($kind)->save();
+        $company->kind()->associate(Kind::make()->forceFill([
+            'id' => (string) BusinessKind::company(),
+        ]))->save();
 
         $part1 = $application->parts()->save(
-            FactoryHelpers::factory('parts')->state('individual-priority-1')->make()
+            factory(Part::class)->state('individual-priority-1')->make()
         );
 
         $part1->parent()->associate($application->loan);
@@ -134,18 +139,19 @@ class ConvertAppServiceTest extends TenantedTestCase
         string $convertTo,
         string $loanType
     ) {
-        $application = FactoryHelpers::factory('applications')->state($applicationType)->create();
+        $application = factory(Application::class)->state($applicationType)->create();
 
-        $kind = Resources::getModel('kinds')->find('5-2');
         /** @var \App\Models\Application\Business $company */
         $company = $application->businesses()->save(
-            FactoryHelpers::factory('businesses')->make()
+            factory(Business::class)->make()
         );
 
-        $company->kind()->associate($kind)->save();
+        $company->kind()->associate(Kind::make()->forceFill([
+            'id' => (string) BusinessKind::company(),
+        ]))->save();
 
         $part1 = $application->parts()->save(
-            FactoryHelpers::factory('parts')->state('individual-priority-1')->make()
+            factory(Part::class)->state('individual-priority-1')->make()
         );
 
         $part1->parent()->associate($application->loan);
@@ -153,8 +159,9 @@ class ConvertAppServiceTest extends TenantedTestCase
         $part1->save();
 
         $trustee = $application->people()->first();
-        $kind = Resources::getModel('kinds')->find('4-2');
-        $trustee->kind()->associate($kind)->save();
+        $trustee->kind()->associate(Kind::make()->forceFill([
+            'id' => (string) PersonKind::individual(),
+        ]))->save();
 
         $business = $application->businesses()->first();
 
@@ -198,18 +205,19 @@ class ConvertAppServiceTest extends TenantedTestCase
         string $convertTo,
         string $loanType
     ) {
-        $application = FactoryHelpers::factory('applications')->state($applicationType)->create();
+        $application = factory(Application::class)->state($applicationType)->create();
 
-        $kind = Resources::getModel('kinds')->find('5-2');
         /** @var \App\Models\Application\Business $company */
         $company = $application->businesses()->save(
-            FactoryHelpers::factory('businesses')->make()
+            factory(Business::class)->make()
         );
 
-        $company->kind()->associate($kind)->save();
+        $company->kind()->associate(Kind::make()->forceFill([
+            'id' => (string) BusinessKind::company(),
+        ]))->save();
 
         $part1 = $application->parts()->save(
-            FactoryHelpers::factory('parts')->state('individual-priority-1')->make()
+            factory(Part::class)->state('individual-priority-1')->make()
         );
 
         $part1->parent()->associate($application->loan);
@@ -256,15 +264,15 @@ class ConvertAppServiceTest extends TenantedTestCase
         string $convertTo,
         string $loanType
     ) {
-        $application = FactoryHelpers::factory('applications')->state($applicationType)->create();
+        $application = factory(Application::class)->state($applicationType)->create();
 
         /** @var \App\Models\Application\Person $person1 */
         $person1 = $application->people()->save(
-            FactoryHelpers::factory('people')->make()
+            factory(Person::class)->make()
         );
 
         $part2 = $application->parts()->save(
-            FactoryHelpers::factory('parts')->state('director')->make()
+            factory(Part::class)->state('director')->make()
         );
 
         $part2->parent()->associate($application->loan);
@@ -273,11 +281,11 @@ class ConvertAppServiceTest extends TenantedTestCase
 
         /** @var \App\Models\Application\Person $person2 */
         $person2 = $application->people()->save(
-            FactoryHelpers::factory('people')->make()
+            factory(Person::class)->make()
         );
 
         $part3 = $application->parts()->save(
-            FactoryHelpers::factory('parts')->state('director')->make()
+            factory(Part::class)->state('director')->make()
         );
 
         $part3->parent()->associate($application->loan);
@@ -327,15 +335,15 @@ class ConvertAppServiceTest extends TenantedTestCase
         string $convertTo,
         string $loanType
     ) {
-        $application = FactoryHelpers::factory('applications')->state($applicationType)->create();
+        $application = factory(Application::class)->state($applicationType)->create();
 
         /** @var \App\Models\Application\Person $person1 */
         $person1 = $application->people()->save(
-            FactoryHelpers::factory('people')->make()
+            factory(Person::class)->make()
         );
 
         $part2 = $application->parts()->save(
-            FactoryHelpers::factory('parts')->state('director')->make()
+            factory(Part::class)->state('director')->make()
         );
 
         $part2->parent()->associate($application->loan);
@@ -344,11 +352,11 @@ class ConvertAppServiceTest extends TenantedTestCase
 
         /** @var \App\Models\Application\Person $person2 */
         $person2 = $application->people()->save(
-            FactoryHelpers::factory('people')->make()
+            factory(Person::class)->make()
         );
 
         $part3 = $application->parts()->save(
-            FactoryHelpers::factory('parts')->state('director')->make()
+            factory(Part::class)->state('director')->make()
         );
 
         $part3->parent()->associate($application->loan);
@@ -398,15 +406,16 @@ class ConvertAppServiceTest extends TenantedTestCase
         string $convertTo,
         string $loanType
     ) {
-        $application = FactoryHelpers::factory('applications')->state($applicationType)->create();
+        $application = factory(Application::class)->state($applicationType)->create();
 
-        $kind = Resources::getModel('kinds')->find('5-2');
         /** @var \App\Models\Application\Business $company */
         $company = $application->businesses()->save(
-            FactoryHelpers::factory('businesses')->make()
+            factory(Business::class)->make()
         );
 
-        $company->kind()->associate($kind)->save();
+        $company->kind()->associate(Kind::make()->forceFill([
+            'id' => (string) BusinessKind::company(),
+        ]))->save();
 
         $data = [
             'application-type' => $convertTo,
@@ -440,19 +449,21 @@ class ConvertAppServiceTest extends TenantedTestCase
         string $convertTo,
         string $loanType
     ) {
-        $application = FactoryHelpers::factory('applications')->state($applicationType)->create();
+        $application = factory(Application::class)->state($applicationType)->create();
 
-        $kind = Resources::getModel('kinds')->find('5-2');
         /** @var \App\Models\Application\Business $company */
         $company = $application->businesses()->save(
-            FactoryHelpers::factory('businesses')->make()
+            factory(Business::class)->make()
         );
 
-        $company->kind()->associate($kind)->save();
+        $company->kind()->associate(Kind::make()->forceFill([
+            'id' => (string) BusinessKind::company(),
+        ]))->save();
 
         $trustee = $application->people()->first();
-        $kind = Resources::getModel('kinds')->find('4-2');
-        $trustee->kind()->associate($kind)->save();
+        $trustee->kind()->associate(Kind::make()->forceFill([
+            'id' => (string) PersonKind::individual(),
+        ]))->save();
 
         $data = [
             'application-type' => $convertTo,

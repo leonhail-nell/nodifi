@@ -2,10 +2,11 @@
 
 namespace Tests\Feature\Services;
 
+use App\Models\Application\Application;
+use App\User;
 use Illuminate\Support\Facades\Date;
 use Illuminate\Support\Facades\Password;
 use Laravel\Passport\Passport;
-use Tests\Concerns\FactoryHelpers;
 use Tests\TenantedTestCase;
 
 /**
@@ -20,11 +21,11 @@ class ResetPasswordTest extends TenantedTestCase
         $repository = Password::broker()->getRepository();
 
         /** @var \App\Models\Application\Application $application */
-        $application = FactoryHelpers::factory('applications')->states('guest', 'consumer-individual')->create();
+        $application = factory(Application::class)->states('guest', 'consumer-individual')->create();
 
         /** @var \App\User $user */
         $user = $application->users()->save(
-            FactoryHelpers::factory('users')->state('active')->create()
+            factory(User::class)->state('active')->create()
         );
 
         // Create the token and ensure the reset token exists for the user
@@ -54,7 +55,7 @@ class ResetPasswordTest extends TenantedTestCase
     public function an_applicant_must_provide_their_password()
     {
         /** @var \App\User $user */
-        $user = FactoryHelpers::factory('users')->state('active')->create();
+        $user = factory(User::class)->state('active')->create();
 
         $this
             ->postJson('api/v1/password/reset', [
@@ -80,11 +81,11 @@ class ResetPasswordTest extends TenantedTestCase
         $repository = Password::broker()->getRepository();
 
         /** @var \App\Models\Application\Application $application */
-        $application = FactoryHelpers::factory('applications')->states('guest', 'consumer-individual')->create();
+        $application = factory(Application::class)->states('guest', 'consumer-individual')->create();
 
         /** @var \App\User $user */
         $user = $application->users()->save(
-            FactoryHelpers::factory('users')->state('active')->create()
+            factory(User::class)->state('active')->create()
         );
 
         // Create the token and ensure the reset token exists for the user
@@ -114,11 +115,11 @@ class ResetPasswordTest extends TenantedTestCase
     public function it_requires_a_valid_password_reset_token()
     {
         /** @var \App\Models\Application\Application $application */
-        $application = FactoryHelpers::factory('applications')->states('guest', 'consumer-individual')->create();
+        $application = factory(Application::class)->states('guest', 'consumer-individual')->create();
 
         /** @var \App\User $user */
         $user = $application->users()->save(
-            FactoryHelpers::factory('users')->state('active')->create()
+            factory(User::class)->state('active')->create()
         );
 
         Password::broker()->getRepository()->create($user);
@@ -143,11 +144,11 @@ class ResetPasswordTest extends TenantedTestCase
     public function it_requires_a_password_reset_token()
     {
         /** @var \App\Models\Application\Application $application */
-        $application = FactoryHelpers::factory('applications')->states('guest', 'consumer-individual')->create();
+        $application = factory(Application::class)->states('guest', 'consumer-individual')->create();
 
         /** @var \App\User $user */
         $user = $application->users()->save(
-            FactoryHelpers::factory('users')->state('active')->create()
+            factory(User::class)->state('active')->create()
         );
 
         Password::broker()->getRepository()->create($user);
@@ -175,11 +176,11 @@ class ResetPasswordTest extends TenantedTestCase
     public function it_requires_a_non_empty_password_reset_token(?string $token)
     {
         /** @var \App\Models\Application\Application $application */
-        $application = FactoryHelpers::factory('applications')->states('guest', 'consumer-individual')->create();
+        $application = factory(Application::class)->states('guest', 'consumer-individual')->create();
 
         /** @var \App\User $user */
         $user = $application->users()->save(
-            FactoryHelpers::factory('users')->state('active')->create()
+            factory(User::class)->state('active')->create()
         );
 
         Password::broker()->getRepository()->create($user);
@@ -219,11 +220,11 @@ class ResetPasswordTest extends TenantedTestCase
         Date::setTestNow(Date::now()->startOfSecond());
 
         /** @var \App\Models\Application\Application $application */
-        $application = FactoryHelpers::factory('applications')->states('guest', 'consumer-individual')->create();
+        $application = factory(Application::class)->states('guest', 'consumer-individual')->create();
 
         /** @var \App\User $user */
         $user = $application->users()->save(
-            FactoryHelpers::factory('users')->state('active')->create()
+            factory(User::class)->state('active')->create()
         );
 
         $token = Password::broker()->getRepository()->create($user);
@@ -260,7 +261,7 @@ class ResetPasswordTest extends TenantedTestCase
     public function it_requires_an_active_user_to_reset_password()
     {
         /** @var \App\User $user */
-        $user = FactoryHelpers::factory('users')->state('inactive')->create();
+        $user = factory(User::class)->state('inactive')->create();
 
         $this
             ->postJson('api/v1/password/reset', [

@@ -2,7 +2,6 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Storage;
 use PDF;
 
@@ -29,14 +28,10 @@ class GeneratePDFController extends Controller
 
         Storage::put($filePath, $pdf->output());
 
-        Log::info('PDF has been successfully generated', ['file_path' => $filePath]);
-
         if ($isSave) {
             // Only store a reference to the path, as a signed/temporary URL must be generated using this url as a path.
             $resource->file_url = $filePath;
             $resource->save();
-
-            Log::info('PDF has been successfully saved. File Url => '.$resource->file_url);
         }
     }
 }

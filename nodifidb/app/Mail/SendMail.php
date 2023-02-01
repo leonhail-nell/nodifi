@@ -10,26 +10,12 @@ class SendMail extends Mailable
 {
     use Queueable, SerializesModels;
 
-    public $data;
-
-    public array $emailConfig;
-
-    /**
-     * Create a new message instance.
-     *
-     * @return void
-     */
-    public function __construct($data, ?array $emailConfig = [])
-    {
-        $this->data = $data;
-        $this->emailConfig = $emailConfig ?? [];
+    public function __construct(
+        public $data,
+        public ?array $emailConfig = [],
+    ) {
     }
 
-    /**
-     * Build the message.
-     *
-     * @return $this
-     */
     public function build()
     {
         collect($this->data->attachment ?? [])

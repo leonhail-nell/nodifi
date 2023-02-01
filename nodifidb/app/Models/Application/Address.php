@@ -2,7 +2,7 @@
 
 namespace App\Models\Application;
 
-use Illuminate\Database\Eloquent\Model;
+use App\Models\Model;
 
 class Address extends Model
 {
@@ -80,42 +80,42 @@ class Address extends Model
 
     public function application()
     {
-        return $this->belongsTo('\App\Models\Application\Application');
+        return $this->belongsTo(Application::class);
     }
 
     public function location()
     {
-        return $this->belongsTo('\App\Models\Application\Location');
+        return $this->belongsTo(Location::class);
     }
 
     public function businesses()
     {
-        return $this->morphedByMany('App\Models\Application\Business', 'addressable'); // dave note: businesses dont need the pivot data
+        return $this->morphedByMany(Business::class, 'addressable'); // dave note: businesses dont need the pivot data
     }
 
     public function references()
     {
-        return $this->hasMany('\App\Models\Application\Reference');
+        return $this->hasMany(Reference::class);
     }
 
     public function assets()
     {
-        return $this->hasMany('\App\Models\Application\Asset');
+        return $this->hasMany(Asset::class);
     }
 
     public function expenses()
     {
-        return $this->hasMany('\App\Models\Application\Expense');
+        return $this->hasMany(Expense::class);
     }
 
     public function incomes()
     {
-        return $this->hasMany('\App\Models\Application\Income');
+        return $this->hasMany(Income::class);
     }
 
     public function occupancies()
     {
-        return $this->hasMany('\App\Models\Application\Occupancy');
+        return $this->hasMany(Occupancy::class);
     }
 
     /**
@@ -123,7 +123,7 @@ class Address extends Model
      */
     public function validations()
     {
-        return $this->morphMany('\App\Models\Application\Validation', 'validatable');
+        return $this->morphMany(Validation::class, 'validatable');
     }
 
     public static function foreignKeyName()

@@ -25,7 +25,9 @@ jobs:
       - name: Install Pint
         run: composer global require laravel/pint
       - name: Run Pint
-        run: pint --test -q
+        run: |
+          cd nodifidb
+          pint --test -q
   psalm:
     strategy:
       matrix:

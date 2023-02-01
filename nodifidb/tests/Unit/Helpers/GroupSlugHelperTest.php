@@ -4,11 +4,12 @@ namespace Tests\Unit\Helpers;
 
 use App\Http\Controllers\EmailController;
 use App\Mail\SendMail;
+use App\Models\Application\Application;
+use App\Models\Application\Group;
 use App\Models\Application\Theme;
 use Illuminate\Foundation\Testing\WithFaker;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Mail;
-use Tests\Concerns\FactoryHelpers;
 use Tests\TenantedTestCase;
 
 class GroupSlugHelperTest extends TenantedTestCase
@@ -39,10 +40,10 @@ class GroupSlugHelperTest extends TenantedTestCase
     public function should_return_a_valid_active_theme_slug_from_application()
     {
         /** @var \App\Models\Application\Theme */
-        $emailTheme = FactoryHelpers::factory('themes')->create();
+        $emailTheme = factory(Theme::class)->create();
 
         /** @var \App\Models\Application\Application */
-        $application = FactoryHelpers::factory('applications')->states('grouped')->create();
+        $application = factory(Application::class)->states('grouped')->create();
 
         $application->group->activeEmailTheme()->associate($emailTheme);
 
@@ -55,7 +56,7 @@ class GroupSlugHelperTest extends TenantedTestCase
     public function should_return_null_when_no_active_theme_slug_is_found_from_application()
     {
         /** @var \App\Models\Application\Application */
-        $application = FactoryHelpers::factory('applications')->states('grouped')->create();
+        $application = factory(Application::class)->states('grouped')->create();
 
         $this->assertNull(getGroupSlug([
             'application' => $application,
@@ -66,7 +67,7 @@ class GroupSlugHelperTest extends TenantedTestCase
     public function should_return_authenticated_users_group_active_email_theme_slug_when_application_is_not_present()
     {
         /** @var \App\Models\Application\Group */
-        $group = FactoryHelpers::factory('groups')->states('with-email-theme')->create();
+        $group = factory(Group::class)->states('with-email-theme')->create();
 
         /** @var \App\User */
         $user = $this->resolveActor('admin');
@@ -92,7 +93,7 @@ class GroupSlugHelperTest extends TenantedTestCase
     /** @test */
     public function should_return_null_when_no_active_email_theme_found_from_authenticated_user()
     {
-        $group = FactoryHelpers::factory('groups')->create();
+        $group = factory(Group::class)->create();
 
         /** @var \App\User */
         $user = $this->resolveActor('admin');
@@ -114,17 +115,17 @@ class GroupSlugHelperTest extends TenantedTestCase
     public function should_prioritise_application_group_slug_when_authenticated_user_and_application_are_present()
     {
         /** @var \App\Models\Application\Theme */
-        $appEmailTheme = FactoryHelpers::factory('themes')->create([
+        $appEmailTheme = factory(Theme::class)->create([
             'id' => $this->faker->numerify('#####'),
         ]);
 
         /** @var \App\Models\Application\Application */
-        $application = FactoryHelpers::factory('applications')->states('grouped')->create();
+        $application = factory(Application::class)->states('grouped')->create();
 
         $application->group->activeEmailTheme()->associate($appEmailTheme);
 
         /** @var \App\Models\Application\Group */
-        $group = FactoryHelpers::factory('groups')->states('with-email-theme')->create();
+        $group = factory(Group::class)->states('with-email-theme')->create();
 
         /** @var \App\User */
         $user = $this->resolveActor('admin');
@@ -142,10 +143,10 @@ class GroupSlugHelperTest extends TenantedTestCase
     public function should_return_authenticated_users_first_group_active_email_theme_slug_when_application_is_not_present()
     {
         /** @var \App\Models\Application\Group */
-        $group = FactoryHelpers::factory('groups')->states('with-email-theme')->create();
+        $group = factory(Group::class)->states('with-email-theme')->create();
 
         /** @var \App\Models\Application\Group */
-        $group2 = FactoryHelpers::factory('groups')->states('with-email-theme')->create();
+        $group2 = factory(Group::class)->states('with-email-theme')->create();
 
         /** @var \App\User */
         $user = $this->resolveActor('admin');
@@ -161,12 +162,12 @@ class GroupSlugHelperTest extends TenantedTestCase
     public function should_have_mail_config_based_on_group_slug()
     {
         /** @var \App\Models\Application\Theme */
-        $emailTheme = FactoryHelpers::factory('themes')->create([
+        $emailTheme = factory(Theme::class)->create([
             'mail_config' => 'mail.testing',
         ]);
 
         /** @var \App\Models\Application\Application */
-        $application = FactoryHelpers::factory('applications')->states('grouped')->create();
+        $application = factory(Application::class)->states('grouped')->create();
 
         $application->group->activeEmailTheme()->associate($emailTheme);
 
@@ -180,12 +181,12 @@ class GroupSlugHelperTest extends TenantedTestCase
     public function should_have_empty_mail_config_based_on_group_slug_when_mail_config_string_is_not_yet_configured()
     {
         /** @var \App\Models\Application\Theme */
-        $emailTheme = FactoryHelpers::factory('themes')->create([
+        $emailTheme = factory(Theme::class)->create([
             'mail_config' => 'mail.ImAnInvalidConfigString',
         ]);
 
         /** @var \App\Models\Application\Application */
-        $application = FactoryHelpers::factory('applications')->states('grouped')->create();
+        $application = factory(Application::class)->states('grouped')->create();
 
         $application->group->activeEmailTheme()->associate($emailTheme);
 
@@ -199,18 +200,18 @@ class GroupSlugHelperTest extends TenantedTestCase
     public function should_have_mail_config_from_prioritised_application_group_slug_when_authenticated_user_and_application_are_present()
     {
         /** @var \App\Models\Application\Theme */
-        $appEmailTheme = FactoryHelpers::factory('themes')->create([
+        $appEmailTheme = factory(Theme::class)->create([
             'id' => $this->faker->numerify('#####'),
             'mail_config' => 'mail.testing',
         ]);
 
         /** @var \App\Models\Application\Application */
-        $application = FactoryHelpers::factory('applications')->states('grouped')->create();
+        $application = factory(Application::class)->states('grouped')->create();
 
         $application->group->activeEmailTheme()->associate($appEmailTheme);
 
         /** @var \App\Models\Application\Group */
-        $group = FactoryHelpers::factory('groups')->states('with-email-theme')->create();
+        $group = factory(Group::class)->states('with-email-theme')->create();
 
         /** @var \App\User */
         $user = $this->resolveActor('admin');
@@ -229,17 +230,17 @@ class GroupSlugHelperTest extends TenantedTestCase
     public function should_have_mail_config_from_authenticated_users_first_group_active_email_theme_slug_when_application_is_not_present()
     {
         /** @var \App\Models\Application\Theme */
-        $theme = FactoryHelpers::factory('themes')->create([
+        $theme = factory(Theme::class)->create([
             'id' => $this->faker->numerify('#####'),
             'mail_config' => 'mail.testing',
         ]);
 
         /** @var \App\Models\Application\Group */
-        $group = FactoryHelpers::factory('groups')->create();
+        $group = factory(Group::class)->create();
         $group->activeEmailTheme()->associate($theme)->save();
 
         /** @var \App\Models\Application\Group */
-        $group2 = FactoryHelpers::factory('groups')->states('with-email-theme')->create();
+        $group2 = factory(Group::class)->states('with-email-theme')->create();
 
         /** @var \App\User */
         $user = $this->resolveActor('admin');
@@ -260,17 +261,17 @@ class GroupSlugHelperTest extends TenantedTestCase
         Mail::fake();
 
         /** @var \App\Models\Application\Theme */
-        $theme = FactoryHelpers::factory('themes')->create([
+        $theme = factory(Theme::class)->create([
             'id' => $this->faker->numerify('#####'),
             'mail_config' => 'mail.testing',
         ]);
 
         /** @var \App\Models\Application\Group */
-        $group = FactoryHelpers::factory('groups')->create();
+        $group = factory(Group::class)->create();
         $group->activeEmailTheme()->associate($theme)->save();
 
         /** @var \App\Models\Application\Group */
-        $group2 = FactoryHelpers::factory('groups')->states('with-email-theme')->create();
+        $group2 = factory(Group::class)->states('with-email-theme')->create();
 
         /** @var \App\User */
         $user = $this->resolveActor('admin');
@@ -305,18 +306,18 @@ class GroupSlugHelperTest extends TenantedTestCase
         Mail::fake();
 
         /** @var \App\Models\Application\Theme */
-        $appEmailTheme = FactoryHelpers::factory('themes')->create([
+        $appEmailTheme = factory(Theme::class)->create([
             'id' => $this->faker->numerify('#####'),
             'mail_config' => 'mail.testing',
         ]);
 
         /** @var \App\Models\Application\Application */
-        $application = FactoryHelpers::factory('applications')->states('grouped')->create();
+        $application = factory(Application::class)->states('grouped')->create();
 
         $application->group->activeEmailTheme()->associate($appEmailTheme);
 
         /** @var \App\Models\Application\Group */
-        $group = FactoryHelpers::factory('groups')->states('with-email-theme')->create();
+        $group = factory(Group::class)->states('with-email-theme')->create();
 
         /** @var \App\User */
         $user = $this->resolveActor('admin');
@@ -357,12 +358,12 @@ class GroupSlugHelperTest extends TenantedTestCase
         ]);
 
         /** @var \App\Models\Application\Theme */
-        $appEmailTheme = FactoryHelpers::factory('themes')->create([
+        $appEmailTheme = factory(Theme::class)->create([
             'id' => $this->faker->numerify('#####'),
         ]);
 
         /** @var \App\Models\Application\Application */
-        $application = FactoryHelpers::factory('applications')->states('grouped')->create();
+        $application = factory(Application::class)->states('grouped')->create();
 
         $application->group->activeEmailTheme()->associate($appEmailTheme);
 
@@ -401,16 +402,16 @@ class GroupSlugHelperTest extends TenantedTestCase
         ]);
 
         /** @var \App\Models\Application\Theme */
-        $theme = FactoryHelpers::factory('themes')->create([
+        $theme = factory(Theme::class)->create([
             'id' => $this->faker->numerify('#####'),
         ]);
 
         /** @var \App\Models\Application\Group */
-        $group = FactoryHelpers::factory('groups')->create();
+        $group = factory(Group::class)->create();
         $group->activeEmailTheme()->associate($theme)->save();
 
         /** @var \App\Models\Application\Group */
-        $group2 = FactoryHelpers::factory('groups')->states('with-email-theme')->create();
+        $group2 = factory(Group::class)->states('with-email-theme')->create();
 
         /** @var \App\User */
         $user = $this->resolveActor('admin');

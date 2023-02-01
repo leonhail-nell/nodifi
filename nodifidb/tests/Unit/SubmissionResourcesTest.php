@@ -2,7 +2,6 @@
 
 namespace Tests\Unit;
 
-use Tests\Concerns\FactoryHelpers;
 use Tests\Concerns\YieldsResources;
 use Tests\TenantedTestCase;
 
@@ -15,9 +14,9 @@ class SubmissionResourcesTest extends TenantedTestCase
      *
      * @dataProvider famSubmissionResourceProvider
      */
-    public function it_can_update_a_single_property_in_external_data(?string $submissionResource)
+    public function it_can_update_a_single_property_in_external_data(?string $submissionResource, string $model)
     {
-        $submission = FactoryHelpers::factory($submissionResource)->create([
+        $submission = factory($model)->create([
             'external_data' => [
                 'test' => '123',
                 'hello' => 'world',
@@ -41,9 +40,11 @@ class SubmissionResourcesTest extends TenantedTestCase
      *
      * @dataProvider famSubmissionResourceProvider
      */
-    public function it_can_update_a_single_property_in_nested_object_in_external_data(?string $submissionResource)
-    {
-        $submission = FactoryHelpers::factory($submissionResource)->create([
+    public function it_can_update_a_single_property_in_nested_object_in_external_data(
+        ?string $submissionResource,
+        string $model
+    ) {
+        $submission = factory($model)->create([
             'external_data' => [
                 'apple' => [
                     'taste' => 'sour',
@@ -75,16 +76,16 @@ class SubmissionResourcesTest extends TenantedTestCase
      *
      * @dataProvider famSubmissionResourceProvider
      */
-    public function it_can_return_a_json_object_from_external_data(?string $submissionResource)
+    public function it_can_return_a_json_object_from_external_data(?string $submissionResource, string $model)
     {
-        $submission = FactoryHelpers::factory($submissionResource)->create([
+        $submission = factory($model)->create([
             'external_data' => [
                 'test' => '123',
                 'hello' => 'world',
             ],
         ]);
 
-        $this->assertJson($submission->getOriginal('external_data'));
+        $this->assertJson($submission->getRawOriginal('external_data'));
     }
 
     /**
@@ -92,9 +93,9 @@ class SubmissionResourcesTest extends TenantedTestCase
      *
      * @dataProvider famSubmissionResourceProvider
      */
-    public function it_can_empty_an_external_data(?string $submissionResource)
+    public function it_can_empty_an_external_data(?string $submissionResource, string $model)
     {
-        $submission = FactoryHelpers::factory($submissionResource)->create([
+        $submission = factory($model)->create([
             'external_data' => [
                 'test' => '123',
                 'hello' => 'world',
@@ -113,9 +114,9 @@ class SubmissionResourcesTest extends TenantedTestCase
      *
      * @dataProvider famSubmissionResourceProvider
      */
-    public function it_can_set_a_single_property_null_in_external_data(?string $submissionResource)
+    public function it_can_set_a_single_property_null_in_external_data(?string $submissionResource, string $model)
     {
-        $submission = FactoryHelpers::factory($submissionResource)->create([
+        $submission = factory($model)->create([
             'external_data' => [
                 'apple' => [
                     'taste' => 'sour',

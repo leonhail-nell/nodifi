@@ -1,26 +1,22 @@
 {
-	"$id": "assisters.index",
-	"type": "object",
-	"title": "Assister list",
-	"description": "Return a paginated list of assister resources.",
-	"additionalProperties": false,
-	"properties": {
-		"data": {
-			"type": "array",
-			"items": {
-				"$ref": "./assister.json"
-			}
-		},
-		"meta": {
-			"$ref": "./meta/pagination.json"
-		},
-		"links": {
-			"$ref": "./meta/links.json"
-		}
-	},
-	"required": [
-		"data",
-		"meta",
-		"links"
-	]
+    "$id": "assisters.index",
+    "type": "object",
+    "title": "Assister list",
+    "description": "Return a paginated list of assister resources.",
+    "additionalProperties": false,
+    "properties": {
+        "data": {
+            "type": "array",
+            "items": {
+                "$ref": "./assister.json"
+            }
+        },
+        "meta": {
+            "$ref": "./meta/pagination.json"
+        },
+        "links": {
+            "$ref": "./meta/links.json"
+        }
+    },
+    "required": ["data", "meta", "links"]
 }

@@ -2,11 +2,14 @@
 
 namespace Tests\Feature\Api\Resources\FAM;
 
+use App\Models\Application\Application;
 use App\Models\Application\Lender;
-use Tests\Concerns\FactoryHelpers;
+use App\Models\Application\LenderSubmission;
 
 final class LenderSubmissionTest extends SubmissionResourcesTest
 {
+    public string $submissionModel = LenderSubmission::class;
+
     public string $submissionResource = 'lender-submissions';
 
     /**
@@ -20,7 +23,7 @@ final class LenderSubmissionTest extends SubmissionResourcesTest
         ?array $returnedExternalData
     ) {
         /** @var \App\Models\Application\Application $application */
-        $application = FactoryHelpers::factory('applications')->create();
+        $application = factory(Application::class)->create();
 
         /** @var \App\Models\Application\Lender $lender */
         $lender = Lender::fromQuoteAlgorithmSlug('api-personal-now-finance');
@@ -81,7 +84,7 @@ final class LenderSubmissionTest extends SubmissionResourcesTest
     public function it_requires_valid_status_when_creating(?string $statusName, int $status)
     {
         /** @var \App\Models\Application\Application $application */
-        $application = FactoryHelpers::factory('applications')->create();
+        $application = factory(Application::class)->create();
 
         /** @var \App\Models\Application\Lender $lender */
         $lender = Lender::fromQuoteAlgorithmSlug('api-personal-now-finance');

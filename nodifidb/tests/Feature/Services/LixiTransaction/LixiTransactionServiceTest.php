@@ -18,7 +18,6 @@ use Illuminate\Support\Str;
 use Laravel\Passport\Passport;
 use Spatie\Enum\Phpunit\EnumAssertions;
 use Tests\Concerns\AuthenticatesApiUsers;
-use Tests\Concerns\FactoryHelpers;
 use Tests\TenantedTestCase;
 
 /**
@@ -36,17 +35,17 @@ class LixiTransactionServiceTest extends TenantedTestCase
 
         Str::createUuidsUsing(fn () => 'the-uuid-is-unique');
 
-        /* @var \App\User $actor */
+        /** @var \App\User $actor */
         Passport::actingAs($actor = $this->resolveActor('admin'));
         $actor->userSetting->update(['attach_to_users_on_applications_created' => 1]);
         $actor->load('groups');
 
         /** @var \App\User $user */
-        $user = FactoryHelpers::factory('users')->state('active')->create();
+        $user = factory(User::class)->state('active')->create();
         $user->groups()->attach($actor->groups->first()->getKey());
 
         /** @var \App\User $owner */
-        $owner = FactoryHelpers::factory('users')->state('active')->create([
+        $owner = factory(User::class)->state('active')->create([
             'email' => 'chris.sims@nodifi.test',
         ]);
         $owner->groups()->attach($actor->groups->first()->getKey());
@@ -88,16 +87,16 @@ class LixiTransactionServiceTest extends TenantedTestCase
     {
         Event::fake(TriggeredService::class);
 
-        /* @var \App\User $actor */
+        /** @var \App\User $actor */
         Passport::actingAs($actor = $this->resolveActor('admin'));
         $actor->userSetting->update(['attach_to_users_on_applications_created' => 0]);
         $actor->load('groups');
 
         /** @var \App\User $user */
-        $user = FactoryHelpers::factory('users')->state('active')->create();
+        $user = factory(User::class)->state('active')->create();
         $user->groups()->attach($actor->groups->first()->getKey());
 
-        FactoryHelpers::factory('users')->state('active')->create([
+        factory(User::class)->state('active')->create([
             'email' => 'chris.sims@nodifi.test',
         ])->groups()->attach($actor->groups->first());
 
@@ -135,7 +134,7 @@ class LixiTransactionServiceTest extends TenantedTestCase
             $actor->load('groups');
         });
 
-        $owner = tap(FactoryHelpers::factory('users')->state('active')->create([
+        $owner = tap(factory(User::class)->state('active')->create([
             'email' => 'chris.sims@nodifi.test',
         ]), fn (User $user) => $user->groups()->attach($actor->groups->first()));
 
@@ -185,7 +184,7 @@ class LixiTransactionServiceTest extends TenantedTestCase
             $actor->load('groups');
         });
 
-        FactoryHelpers::factory('users')->state('active')->create([
+        factory(User::class)->state('active')->create([
             'email' => 'chris.sims@nodifi.test',
         ])->groups()->attach($actor->groups->first());
 
@@ -219,7 +218,7 @@ class LixiTransactionServiceTest extends TenantedTestCase
             $actor->load('groups');
         });
 
-        FactoryHelpers::factory('users')->state('active')->create([
+        factory(User::class)->state('active')->create([
             'email' => 'chris.sims@nodifi.test',
         ])->groups()->attach($actor->groups->first());
 
@@ -271,7 +270,7 @@ class LixiTransactionServiceTest extends TenantedTestCase
             $actor->load('groups');
         });
 
-        $owner = tap(FactoryHelpers::factory('users')->state('active')->create([
+        $owner = tap(factory(User::class)->state('active')->create([
             'email' => 'chris.sims@nodifi.test',
         ]), fn (User $user) => $user->groups()->attach($actor->groups->firstWhere('name', 'My Group')));
 

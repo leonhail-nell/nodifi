@@ -14,7 +14,7 @@ class DataDogProvider extends ServiceProvider
         if ($this->app->environment('production', 'staging')) {
             foreach (logger()->getLogger()->getHandlers() as $handler) {
                 if ($handler instanceof FormattableHandlerInterface) {
-                    /* @var \Monolog\Handler\FormattableHandlerInterface $handler */
+                    /** @var \Monolog\Handler\FormattableHandlerInterface $handler */
                     $handler->setFormatter($this->getJsonFormatter());
                 }
             }

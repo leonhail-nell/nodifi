@@ -8,11 +8,11 @@ use App\Nodifi\Enum\Kinds\Income;
 use App\Nodifi\Enum\Values\ApplicationType;
 use App\Nodifi\Enum\Values\IncomeSituation;
 use Illuminate\Support\Arr;
+use Illuminate\Support\Facades\Date;
 use PepperConsumerIndividualNBSTestSeeder;
 use PepperConsumerIndividualTestSeeder;
 use Spatie\Enum\Phpunit\EnumAssertions;
 use Spatie\Snapshots\MatchesSnapshots;
-use Tests\Concerns\FactoryHelpers;
 use Tests\Fakes\Nodifi\Lenders\Pepper\DummyClass\ApplicantDetails;
 use Tests\TenantedTestCase;
 
@@ -30,6 +30,8 @@ class PepperTest extends TenantedTestCase
      */
     public function it_can_get_the_applicants_details_correctly(string $key)
     {
+        Date::setTestNow('2022-12-13');
+
         $this->seed(PepperConsumerIndividualTestSeeder::class);
 
         $application = Application::latest()->first();
@@ -136,7 +138,7 @@ class PepperTest extends TenantedTestCase
     /** @test */
     public function it_can_get_income_details_correctly()
     {
-        $application = FactoryHelpers::factory('applications')->state('consumer-joint')->create();
+        $application = factory(Application::class)->state('consumer-joint')->create();
         $actual = (new ApplicantDetails($application))->getIncome(
             $application->incomes()->where('income_situation', '!=', IncomeSituation::previous()->value)->get()
         );
@@ -147,7 +149,7 @@ class PepperTest extends TenantedTestCase
     /** @test */
     public function it_can_get_basic_expenses_details_correctly()
     {
-        $application = FactoryHelpers::factory('applications')->state('consumer-joint')->create();
+        $application = factory(Application::class)->state('consumer-joint')->create();
         $actual = (new ApplicantDetails($application))->getBasicExpenses(
             $application->expenses->where('kind_id', Expense::livingExpenses()->value)->first()
         );
@@ -158,7 +160,7 @@ class PepperTest extends TenantedTestCase
     /** @test */
     public function it_can_get_other_expenses_details_correctly()
     {
-        $application = FactoryHelpers::factory('applications')->state('consumer-joint')->create();
+        $application = factory(Application::class)->state('consumer-joint')->create();
         $actual = (new ApplicantDetails($application))->getOtherExpenses(
             $application->expenses->where('kind_id', Expense::livingExpenses()->value)->first(),
             $application->expenses->where('kind_id', '<>', Expense::livingExpenses()->value)
@@ -170,7 +172,7 @@ class PepperTest extends TenantedTestCase
     /** @test */
     public function it_can_get_applicant_asset_details_correctly()
     {
-        $application = FactoryHelpers::factory('applications')->state('consumer-joint')->create();
+        $application = factory(Application::class)->state('consumer-joint')->create();
         $actual = (new ApplicantDetails($application))->getApplicantAssets($application->assets);
 
         $this->assertMatchesSnapshot(Arr::except($actual, ['0.applicantAssetId', '1.applicantAssetId', '2.applicantAssetId']));
@@ -179,7 +181,7 @@ class PepperTest extends TenantedTestCase
     /** @test */
     public function it_can_get_liabilities_details_correctly()
     {
-        $application = FactoryHelpers::factory('applications')->state('consumer-joint')->create();
+        $application = factory(Application::class)->state('consumer-joint')->create();
         $actual = (new ApplicantDetails($application))->getLiabilities($application->liabilities);
 
         $this->assertMatchesSnapshot(Arr::except($actual, ['0.liabilityId', '1.liabilityId']));
@@ -188,7 +190,7 @@ class PepperTest extends TenantedTestCase
     /** @test */
     public function it_can_get_assets_details_correctly()
     {
-        $application = FactoryHelpers::factory('applications')->state('consumer-joint')->create();
+        $application = factory(Application::class)->state('consumer-joint')->create();
         $actual = (new ApplicantDetails($application))->getAssets($application->purchases);
 
         $this->assertMatchesSnapshot($actual);
@@ -197,7 +199,7 @@ class PepperTest extends TenantedTestCase
     /** @test */
     public function it_can_get_financial_details_correctly()
     {
-        $application = FactoryHelpers::factory('applications')->state('consumer-joint')->create();
+        $application = factory(Application::class)->state('consumer-joint')->create();
         $actual = (new ApplicantDetails($application))->getFinancialDetails($application->loan);
 
         $this->assertMatchesSnapshot($actual);

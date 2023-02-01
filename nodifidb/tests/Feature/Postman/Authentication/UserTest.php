@@ -2,10 +2,10 @@
 
 namespace Tests\Feature\Postman\Authentication;
 
+use App\User;
 use CloudCreativity\LaravelJsonApi\Testing\MakesJsonApiRequests;
 use Illuminate\Support\Facades\Hash;
 use Tests\Concerns\AuthenticatesApiUsers;
-use Tests\Concerns\FactoryHelpers;
 use Tests\TenantedTestCase;
 
 class UserTest extends TenantedTestCase
@@ -17,7 +17,7 @@ class UserTest extends TenantedTestCase
     public function it_can_authenticate_as_a_regular_user()
     {
         $client = $this->createClient(
-            $user = FactoryHelpers::factory('users')->states('active', 'registered')->create([
+            $user = factory(User::class)->states('active', 'registered')->create([
                 'password' => Hash::make('secret'),
             ])
         );

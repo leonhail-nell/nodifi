@@ -2,10 +2,11 @@
 
 namespace Tests\Feature\Api\Resources\FAM;
 
+use App\Models\Application\Application;
+use App\Models\Application\Liability;
 use Carbon\Carbon;
 use CloudCreativity\LaravelJsonApi\Testing\MakesJsonApiRequests;
 use Laravel\Passport\Passport;
-use Tests\Concerns\FactoryHelpers;
 use Tests\TenantedTestCase;
 
 class LiabilityResourceTest extends TenantedTestCase
@@ -23,7 +24,7 @@ class LiabilityResourceTest extends TenantedTestCase
     public function it_can_create_a_liability_resource()
     {
         /** @var \App\Models\Application\Application */
-        $application = FactoryHelpers::factory('applications')->create();
+        $application = factory(Application::class)->create();
 
         $this
             ->withResourceType('liabilities')
@@ -63,10 +64,10 @@ class LiabilityResourceTest extends TenantedTestCase
         Carbon::setTestNow('2022-11-24 00:00:00');
 
         /** @var \App\Models\Application\Liability */
-        $liability = FactoryHelpers::factory('liabilities')->create();
+        $liability = factory(Liability::class)->create();
 
         /** @var \App\Models\Application\Application */
-        $application = FactoryHelpers::factory('applications')->create();
+        $application = factory(Application::class)->create();
 
         $this
             ->withResourceType('liabilities')
@@ -104,7 +105,7 @@ class LiabilityResourceTest extends TenantedTestCase
     public function it_can_delete_any_liability()
     {
         /** @var \App\Models\Application\Liability */
-        $liability = FactoryHelpers::factory('liabilities')->create();
+        $liability = factory(Liability::class)->create();
 
         $this
             ->withResourceType('liabilities')

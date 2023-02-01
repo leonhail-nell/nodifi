@@ -4,11 +4,11 @@ namespace Tests\Feature\Permissions\Applications;
 
 use App\Http\Helpers\JsonApi\Resources;
 use App\Models\Application\Application;
+use App\Models\Application\Person;
 use App\User;
 use CloudCreativity\LaravelJsonApi\Testing\MakesJsonApiRequests;
 use Laravel\Passport\Passport;
 use Tests\Concerns\AuthenticatesApiUsers;
-use Tests\Concerns\FactoryHelpers;
 use Tests\TenantedTestCase;
 
 /**
@@ -48,7 +48,7 @@ class AdminTest extends TenantedTestCase
     public function can_read_an_application()
     {
         /** @var \App\Models\Application\Application $application */
-        $application = FactoryHelpers::factory('applications')->state('guest')->create();
+        $application = factory(Application::class)->state('guest')->create();
 
         $this
             ->withResourceType('applications')
@@ -60,7 +60,7 @@ class AdminTest extends TenantedTestCase
     public function can_read_a_guest_application()
     {
         /** @var \App\Models\Application $application */
-        $application = FactoryHelpers::factory('applications')->state('guest')->create();
+        $application = factory(Application::class)->state('guest')->create();
 
         $this
             ->withResourceType('applications')
@@ -72,10 +72,10 @@ class AdminTest extends TenantedTestCase
     public function can_update_an_application()
     {
         /** @var \App\Models\Application\Person $person */
-        $person = FactoryHelpers::factory('people')->create();
+        $person = factory(Person::class)->create();
 
         /** @var \App\Models\Application\Application $application */
-        $application = FactoryHelpers::factory('applications')->create([
+        $application = factory(Application::class)->create([
             'target' => null,
         ]);
 
@@ -97,10 +97,10 @@ class AdminTest extends TenantedTestCase
     public function can_update_a_guest_application()
     {
         /** @var \App\Models\Application\Person $person */
-        $person = FactoryHelpers::factory('people')->create();
+        $person = factory(Person::class)->create();
 
         /** @var \App\Models\Application\Application $application */
-        $application = FactoryHelpers::factory('applications')->state('guest')->create([
+        $application = factory(Application::class)->state('guest')->create([
             'target' => null,
         ]);
 
@@ -122,7 +122,7 @@ class AdminTest extends TenantedTestCase
     public function can_delete_an_application()
     {
         /** @var \App\Models\Application\Application $application */
-        $application = FactoryHelpers::factory('applications')->create();
+        $application = factory(Application::class)->create();
 
         $this
             ->withResourceType('applications')
@@ -138,7 +138,7 @@ class AdminTest extends TenantedTestCase
     public function can_delete_a_guest_application()
     {
         /** @var \App\Models\Application\Application $application */
-        $application = FactoryHelpers::factory('applications')->state('guest')->create();
+        $application = factory(Application::class)->state('guest')->create();
 
         $this
             ->withResourceType('applications')

@@ -2,11 +2,11 @@
 
 namespace Tests\Feature\Quotes;
 
+use App\Models\Application\Application;
 use GuzzleHttp\Psr7\Response;
-use Illuminate\Foundation\Testing\TestResponse;
+use Illuminate\Testing\TestResponse;
 use Sammyjo20\Saloon\Http\MockResponse;
 use Sammyjo20\SaloonLaravel\Facades\Saloon;
-use Tests\Concerns\FactoryHelpers;
 use Tests\Concerns\MocksGuzzle;
 use Tests\TenantedTestCase;
 
@@ -37,7 +37,7 @@ class LenderQuoteTest extends TenantedTestCase
         ]);
 
         /** @var \App\Models\Application\Application $application */
-        $application = FactoryHelpers::factory('applications')->states([
+        $application = factory(Application::class)->states([
             'consumer-individual',
             'owned',
         ])->create();

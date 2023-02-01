@@ -1,18 +1,18 @@
 <?php
 
 use App\Models\Application\Application;
+use App\Models\Application\Group;
 use App\Models\Flex\Flow;
 use App\Models\Flex\FlowStatus;
 use App\Models\Flex\StepStatus;
 use Illuminate\Database\Seeder;
-use Tests\Concerns\FactoryHelpers;
 
 class FlowStepStatusSeeder extends Seeder
 {
     public function run()
     {
         $application = new Application;
-        $application->group()->associate(FactoryHelpers::makeResource('groups'))->save();
+        $application->group()->associate(factory(Group::class)->create())->save();
 
         $flow = Flow::firstWhere('slug', 'phpunit-test-1');
 

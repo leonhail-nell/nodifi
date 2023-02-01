@@ -2,9 +2,9 @@
 
 namespace Tests\Feature\Api\Contracts;
 
+use App\Models\Application\Group;
 use CloudCreativity\LaravelJsonApi\Testing\MakesJsonApiRequests;
 use Laravel\Passport\Passport;
-use Tests\Concerns\FactoryHelpers;
 use Tests\TenantedTestCase;
 
 class GroupTest extends TenantedTestCase
@@ -22,7 +22,7 @@ class GroupTest extends TenantedTestCase
     public function it_returns_the_paginated_list_of_groups()
     {
         /** @var \App\Models\Application\Group $group */
-        $group = FactoryHelpers::factory('groups', 2)->create();
+        $group = factory(Group::class, 2)->create();
 
         $this
             ->withResourceType('groups')
@@ -38,8 +38,8 @@ class GroupTest extends TenantedTestCase
      */
     public function it_sets_valid_group_type_enum_values(?string $groupType)
     {
-        /* @var \App\Models\Application\Group $group */
-        $group = FactoryHelpers::factory('groups')->create([
+        /** @var \App\Models\Application\Group $group */
+        $group = factory(Group::class)->create([
             'group_type' => $groupType,
         ]);
 

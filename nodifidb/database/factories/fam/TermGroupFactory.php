@@ -5,17 +5,13 @@
 use App\Models\Application\TermGroup;
 use Faker\Generator as Faker;
 
-$factory->define(TermGroup::class, function (Faker $faker) {
-    return [
-        'slug' => $faker->slug(),
-        'description' => $faker->sentence(),
-    ];
-});
+$factory->define(TermGroup::class, fn (Faker $faker) => [
+    'slug' => $faker->slug(),
+    'description' => $faker->sentence(),
+]);
 
-$factory->state(TermGroup::class, 'without-source', function (Faker $faker) {
-    return [
-        'slug' => $faker->slug(),
-        'description' => $faker->sentence(),
-        'source' => null,
-    ];
-});
+$factory->state(TermGroup::class, 'without-source', fn (Faker $faker) => [
+    'slug' => $faker->slug(),
+    'description' => $faker->sentence(),
+    'source' => null,
+]);

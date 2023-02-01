@@ -3,7 +3,7 @@
 namespace App\Models\Application;
 
 use App\Http\Helpers\JsonApi\Resources;
-use Illuminate\Database\Eloquent\Model;
+use App\Models\Model;
 
 class Kind extends Model
 {
@@ -77,52 +77,52 @@ class Kind extends Model
 
     public function loans()
     {
-        return $this->hasMany('\App\Models\Application\Loan');
+        return $this->hasMany(Loan::class);
     }
 
     public function people()
     {
-        return $this->hasMany('\App\Models\Application\Person');
+        return $this->hasMany(Person::class);
     }
 
     public function businesses()
     {
-        return $this->hasMany('\App\Models\Application\Business');
+        return $this->hasMany(Business::class);
     }
 
     public function purchases()
     {
-        return $this->hasMany('\App\Models\Application\Purchase');
+        return $this->hasMany(Purchase::class);
     }
 
     public function assets()
     {
-        return $this->hasMany('\App\Models\Application\Asset');
+        return $this->hasMany(Asset::class);
     }
 
     public function liabilities()
     {
-        return $this->hasMany('\App\Models\Application\Liability');
+        return $this->hasMany(Liability::class);
     }
 
     public function incomes()
     {
-        return $this->hasMany('\App\Models\Application\Income');
+        return $this->hasMany(Income::class);
     }
 
     public function expenses()
     {
-        return $this->hasMany('\App\Models\Application\Expense');
+        return $this->hasMany(Expense::class);
     }
 
     public function references()
     {
-        return $this->hasMany('\App\Models\Application\Reference');
+        return $this->hasMany(Reference::class);
     }
 
     public function parts()
     {
-        return $this->hasMany('\App\Models\Application\Part');
+        return $this->hasMany(Part::class);
     }
 
     public function parent()

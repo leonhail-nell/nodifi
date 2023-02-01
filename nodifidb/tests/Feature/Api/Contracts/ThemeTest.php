@@ -2,9 +2,9 @@
 
 namespace Tests\Feature\Api\Contracts;
 
+use App\Models\Application\Theme;
 use CloudCreativity\LaravelJsonApi\Testing\MakesJsonApiRequests;
 use Laravel\Passport\Passport;
-use Tests\Concerns\FactoryHelpers;
 use Tests\TenantedTestCase;
 
 class ThemeTest extends TenantedTestCase
@@ -31,8 +31,8 @@ class ThemeTest extends TenantedTestCase
     /** @test */
     public function it_checks_the_schema_format_of_a_single_theme()
     {
-        /* @var \App\Models\Application\Theme $theme */
-        $theme = FactoryHelpers::factory('themes')->create();
+        /** @var \App\Models\Application\Theme $theme */
+        $theme = factory(Theme::class)->create();
 
         $this
             ->withResourceType('themes')

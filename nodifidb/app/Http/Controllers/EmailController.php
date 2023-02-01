@@ -52,15 +52,18 @@ class EmailController extends Controller
             return;
         }
 
-        $this->mailConfig = config('mail');
+        $this->mailConfig = config('mail.mailers.smtp');
 
-        config([
-            'mail.host' => $config['host'],
-            'mail.port' => $config['port'],
-            'mail.encryption' => $config['encryption'],
-            'mail.username' => $config['username'],
-            'mail.password' => $config['password'],
-        ]);
+        config(['mail.mailers.smtp' => [
+            'transport' => $config['transport'] ?? null,
+            'host' => $config['host'] ?? null,
+            'port' => $config['port'] ?? null,
+            'encryption' => $config['encryption'] ?? null,
+            'username' => $config['username'] ?? null,
+            'password' => $config['password'] ?? null,
+            'timeout' => $config['timeout'] ?? null,
+            'auth_mode' => $config['auth_mode'] ?? null,
+        ]]);
     }
 
     private function restoreMailConfig(): void

@@ -7,7 +7,6 @@ use App\Models\Application\Connector;
 use App\Models\Application\ConnectorType;
 use App\Nodifi\Lenders\Credentials\NowFinance\Personal;
 use App\User;
-use Tests\Concerns\FactoryHelpers;
 use Tests\TenantedTestCase;
 
 class UserTest extends TenantedTestCase
@@ -25,11 +24,11 @@ class UserTest extends TenantedTestCase
     /** @test */
     public function it_identifies_b2b_users()
     {
-        tap(FactoryHelpers::factory('users')->state('b2b')->create(), function (User $user) {
+        tap(factory(User::class)->state('b2b')->create(), function (User $user) {
             $this->assertTrue($user->isB2b());
         });
 
-        tap(FactoryHelpers::factory('users')->create(), function (User $user) {
+        tap(factory(User::class)->create(), function (User $user) {
             $this->assertFalse($user->isB2b());
         });
     }
@@ -37,7 +36,7 @@ class UserTest extends TenantedTestCase
     /** @test */
     public function it_identifies_b2c_users()
     {
-        tap(FactoryHelpers::factory('users')->state('b2c')->create(), function (User $user) {
+        tap(factory(User::class)->state('b2c')->create(), function (User $user) {
             $this->assertTrue($user->isB2c());
         });
     }
@@ -45,7 +44,7 @@ class UserTest extends TenantedTestCase
     /** @test */
     public function it_identifies_active_users()
     {
-        FactoryHelpers::factory('users')->state('active')->create([
+        factory(User::class)->state('active')->create([
             'email' => 'michael.dyrynda@nodifi.test',
         ]);
 
@@ -56,7 +55,7 @@ class UserTest extends TenantedTestCase
     /** @test */
     public function it_identifies_inactive_users()
     {
-        FactoryHelpers::factory('users')->state('inactive')->create([
+        factory(User::class)->state('inactive')->create([
             'email' => 'michael.dyrynda@nodifi.test',
         ]);
 
@@ -68,7 +67,7 @@ class UserTest extends TenantedTestCase
     public function a_user_has_many_connectors()
     {
         /** @var \App\User $user */
-        $user = FactoryHelpers::factory('users')->create();
+        $user = factory(User::class)->create();
         $user->ownedConnectors()->save(
             factory(Connector::class)->make()->forceFill([
                 'connector_type_id' => ConnectorType::where('slug', ConnectorType::NOW_FINANCE_PERSONAL)->value('id'),

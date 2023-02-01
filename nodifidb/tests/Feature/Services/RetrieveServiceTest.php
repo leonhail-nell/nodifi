@@ -2,11 +2,11 @@
 
 namespace Tests\Feature\Services;
 
+use App\Models\Application\Application;
 use Illuminate\Http\Response;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Storage;
 use Tests\Concerns\AuthenticatesApiUsers;
-use Tests\Concerns\FactoryHelpers;
 use Tests\TenantedTestCase;
 
 /**
@@ -43,7 +43,7 @@ class RetrieveServiceTest extends TenantedTestCase
     public function should_be_able_to_retrieve_files_from_application_guid()
     {
         /** @var \App\Models\Application\Application */
-        $application = FactoryHelpers::factory('applications')->create();
+        $application = factory(Application::class)->create();
 
         Storage::putFileAs("files/{$application->guid}", UploadedFile::fake()->create('morris_sample.txt'), 'morris_sample.txt');
         Storage::putFileAs("files/{$application->guid}", UploadedFile::fake()->create('morris_sample.json'), 'morris_sample.json');
@@ -80,7 +80,7 @@ class RetrieveServiceTest extends TenantedTestCase
     public function should_not_be_able_to_include_files_inside_a_folder_when_retriving_files_from_application_guid()
     {
         /** @var \App\Models\Application\Application */
-        $application = FactoryHelpers::factory('applications')->create();
+        $application = factory(Application::class)->create();
 
         Storage::putFileAs("files/{$application->guid}", UploadedFile::fake()->create('morris_sample.txt'), 'morris_sample.txt');
         Storage::putFileAs("files/{$application->guid}/PDF", UploadedFile::fake()->create('morris_sample_generated_pdf.pdf'), 'morris_sample_generated_pdf.pdf');

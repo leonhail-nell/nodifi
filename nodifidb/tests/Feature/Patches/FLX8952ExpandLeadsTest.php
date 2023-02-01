@@ -2,11 +2,11 @@
 
 namespace Tests\Feature\Patches;
 
+use App\Models\Application\Application;
 use App\Models\Application\Lead;
 use FLX8952ExpandLeads;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Date;
-use Tests\Concerns\FactoryHelpers;
 use Tests\TenantedTestCase;
 
 class FLX8952ExpandLeadsTest extends TenantedTestCase
@@ -18,11 +18,11 @@ class FLX8952ExpandLeadsTest extends TenantedTestCase
      */
     public function it_expands_lead_record_correctly(string $loanType, string $financialBusinessPurpose, string $expected)
     {
-        $application = FactoryHelpers::factory('applications')->create();
+        $application = factory(Application::class)->create();
 
         /** @var \App\Models\Application\Lead $lead */
         $lead = $application->leads()->save(
-            FactoryHelpers::factory('leads')->state('tick-n-flick')->make([
+            factory(Lead::class)->state('tick-n-flick')->make([
                 'application_type' => null,
                 'loan_type' => $loanType,
                 'finance_for_business_purposes' => $financialBusinessPurpose,
@@ -43,7 +43,7 @@ class FLX8952ExpandLeadsTest extends TenantedTestCase
     {
         Date::setTestNow('2022-08-29');
 
-        $application = FactoryHelpers::factory('applications')->create();
+        $application = factory(Application::class)->create();
 
         $application->forceFill([
             'created_at' => Carbon::now()->subDays(90)->format('Y-m-d'),
@@ -51,7 +51,7 @@ class FLX8952ExpandLeadsTest extends TenantedTestCase
 
         /** @var \App\Models\Application\Lead $lead */
         $lead = $application->leads()->save(
-            FactoryHelpers::factory('leads')->state('tick-n-flick')->make([
+            factory(Lead::class)->state('tick-n-flick')->make([
                 'expanded' => null,
             ])
         );

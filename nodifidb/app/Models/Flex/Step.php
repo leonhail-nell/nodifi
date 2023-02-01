@@ -57,31 +57,31 @@ class Step extends FlexModel
 
     public function blocks()
     {
-        return $this->hasMany("$this->modelPath\Block");
+        return $this->hasMany(Block::class);
     }
 
     public function flow()
     {
-        return $this->belongsTo("$this->modelPath\Flow");
+        return $this->belongsTo(Flow::class);
     }
 
     public function layout()
     {
-        return $this->belongsTo("$this->modelPath\Layout");
+        return $this->belongsTo(Layout::class);
     }
 
     public function statuses()
     {
-        return $this->hasMany("$this->modelPath\StepStatus");
+        return $this->hasMany(StepStatus::class);
     }
 
     public function states()
     {
-        return $this->hasMany("$this->modelPath\State");
+        return $this->hasMany(State::class);
     }
 
     public function listeners()
     {
-        return $this->morphMany("$this->modelPath\Listener", 'listenerable');
+        return $this->morphMany(Listener::class, 'listenerable');
     }
 }

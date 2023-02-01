@@ -2,7 +2,7 @@
 
 namespace App\Models\Application;
 
-use Illuminate\Database\Eloquent\Model;
+use App\Models\Model;
 
 class Asset extends Model
 {
@@ -104,7 +104,7 @@ class Asset extends Model
      */
     public function application()
     {
-        return $this->belongsTo('\App\Models\Application\Application');
+        return $this->belongsTo(Application::class);
     }
 
     /**
@@ -112,7 +112,7 @@ class Asset extends Model
      */
     public function businesses()
     {
-        return $this->morphedByMany('\App\Models\Application\Business', 'assetable');
+        return $this->morphedByMany(Business::class, 'assetable');
     }
 
     /**
@@ -120,7 +120,7 @@ class Asset extends Model
      */
     public function people()
     {
-        return $this->morphedByMany('\App\Models\Application\Person', 'assetable');
+        return $this->morphedByMany(Person::class, 'assetable');
     }
 
     /**
@@ -128,7 +128,7 @@ class Asset extends Model
      */
     public function address()
     {
-        return $this->belongsTo('\App\Models\Application\Address');
+        return $this->belongsTo(Address::class);
     }
 
     /**
@@ -136,7 +136,7 @@ class Asset extends Model
      */
     public function incomes()
     {
-        return $this->morphedByMany('\App\Models\Application\Income', 'assetable');
+        return $this->morphedByMany(Income::class, 'assetable');
     }
 
     /**
@@ -144,7 +144,7 @@ class Asset extends Model
      */
     public function liabilities()
     {
-        return $this->morphedByMany('\App\Models\Application\Liability', 'assetable');
+        return $this->morphedByMany(Liability::class, 'assetable');
     }
 
     /**
@@ -152,7 +152,7 @@ class Asset extends Model
      */
     public function expenses()
     {
-        return $this->morphedByMany('\App\Models\Application\Expense', 'assetable');
+        return $this->morphedByMany(Expense::class, 'assetable');
     }
 
     /**
@@ -160,7 +160,7 @@ class Asset extends Model
      */
     public function kind()
     {
-        return $this->belongsTo('\App\Models\Application\Kind');
+        return $this->belongsTo(Kind::class);
     }
 
     /**
@@ -168,6 +168,6 @@ class Asset extends Model
      */
     public function validations()
     {
-        return $this->morphMany('\App\Models\Application\Validation', 'validatable');
+        return $this->morphMany(Validation::class, 'validatable');
     }
 }

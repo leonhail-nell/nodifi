@@ -3,11 +3,11 @@
 namespace Tests\Feature;
 
 use App\Mail\SendMail;
+use App\User;
 use Illuminate\Mail\Mailable;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Mail;
-use Tests\Concerns\FactoryHelpers;
 use Tests\TenantedTestCase;
 
 class ForgotPasswordTest extends TenantedTestCase
@@ -19,8 +19,8 @@ class ForgotPasswordTest extends TenantedTestCase
 
         config(['app.nodifi_cloud_domain' => 'nodificloud.test']);
 
-        /* @var \App\User $user */
-        $user = FactoryHelpers::factory('users')->state('active')->create();
+        /** @var \App\User $user */
+        $user = factory(User::class)->state('active')->create();
 
         DB::table('password_resets')->insert(['email' => $user->email]);
 
@@ -57,8 +57,8 @@ class ForgotPasswordTest extends TenantedTestCase
 
         config(['app.nodifi_cloud_domain' => 'nodificloud.test']);
 
-        /* @var \App\User $user */
-        $user = FactoryHelpers::factory('users')->state('active')->create();
+        /** @var \App\User $user */
+        $user = factory(User::class)->state('active')->create();
 
         $this
             ->postJson('/api/v1/password/forgot-password', [
@@ -88,8 +88,8 @@ class ForgotPasswordTest extends TenantedTestCase
 
         config(['app.nodifi_cloud_domain' => 'nodificloud.test']);
 
-        /* @var \App\User $user */
-        $user = FactoryHelpers::factory('users')->state('active')->create();
+        /** @var \App\User $user */
+        $user = factory(User::class)->state('active')->create();
 
         $this
             ->postJson('/api/v1/password/forgot-password', [
@@ -121,8 +121,8 @@ class ForgotPasswordTest extends TenantedTestCase
 
         config(['app.nodifi_cloud_domain' => 'nodificloud.test']);
 
-        /* @var \App\User $user */
-        $user = FactoryHelpers::factory('users')->state('active')->create();
+        /** @var \App\User $user */
+        $user = factory(User::class)->state('active')->create();
 
         $this
             ->postJson('/api/v1/password/forgot-password', [
@@ -194,7 +194,7 @@ class ForgotPasswordTest extends TenantedTestCase
     /** @test */
     public function it_requires_an_active_email_address_for_the_current_tenant()
     {
-        FactoryHelpers::factory('users')->state('inactive')->create([
+        factory(User::class)->state('inactive')->create([
             'email' => 'michael.dyrynda@nodifi.com.au',
         ]);
 
@@ -217,7 +217,7 @@ class ForgotPasswordTest extends TenantedTestCase
         Mail::fake();
 
         /** @var \App\User $user */
-        $user = FactoryHelpers::factory('users')->state('active')->create();
+        $user = factory(User::class)->state('active')->create();
 
         config(['app.nodifi_cloud_domain' => 'nodificloud.test']);
 

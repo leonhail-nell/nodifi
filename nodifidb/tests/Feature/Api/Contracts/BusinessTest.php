@@ -2,9 +2,9 @@
 
 namespace Tests\Feature\Api\Contracts;
 
+use App\Models\Application\Business;
 use CloudCreativity\LaravelJsonApi\Testing\MakesJsonApiRequests;
 use Laravel\Passport\Passport;
-use Tests\Concerns\FactoryHelpers;
 use Tests\TenantedTestCase;
 
 class BusinessTest extends TenantedTestCase
@@ -22,7 +22,7 @@ class BusinessTest extends TenantedTestCase
     public function it_returns_the_paginated_list_of_businesses()
     {
         /** @var \App\Models\Application\Business $business */
-        $business = FactoryHelpers::factory('businesses', 2)->create();
+        $business = factory(Business::class, 2)->create();
 
         $this
             ->withResourceType('businesses')
@@ -35,8 +35,8 @@ class BusinessTest extends TenantedTestCase
     /** @test */
     public function it_checks_the_schema_format_of_a_single_business()
     {
-        /* @var \App\Models\Application\Business $business */
-        $business = FactoryHelpers::factory('businesses')->create();
+        /** @var \App\Models\Application\Business $business */
+        $business = factory(Business::class)->create();
 
         $this
             ->withResourceType('businesses')
@@ -53,8 +53,8 @@ class BusinessTest extends TenantedTestCase
      */
     public function it_sets_valid_for_gst_registered_enum_values(?string $boolean)
     {
-        /* @var \App\Models\Application\Business $business */
-        $business = FactoryHelpers::factory('businesses')->create([
+        /** @var \App\Models\Application\Business $business */
+        $business = factory(Business::class)->create([
             'gst_registered' => $boolean,
         ]);
 
@@ -73,8 +73,8 @@ class BusinessTest extends TenantedTestCase
      */
     public function it_sets_valid_for_deposit_available_enum_values(?string $boolean)
     {
-        /* @var \App\Models\Application\Business $business */
-        $business = FactoryHelpers::factory('businesses')->create([
+        /** @var \App\Models\Application\Business $business */
+        $business = factory(Business::class)->create([
             'deposit_available' => $boolean,
         ]);
 
@@ -93,8 +93,8 @@ class BusinessTest extends TenantedTestCase
      */
     public function it_sets_valid_for_last_tax_return_available_enum_values(?string $boolean)
     {
-        /* @var \App\Models\Application\Business $business */
-        $business = FactoryHelpers::factory('businesses')->create([
+        /** @var \App\Models\Application\Business $business */
+        $business = factory(Business::class)->create([
             'last_tax_return_available' => $boolean,
         ]);
 
@@ -113,8 +113,8 @@ class BusinessTest extends TenantedTestCase
      */
     public function it_sets_valid_for_cash_flow_forecast_available_enum_values(?string $boolean)
     {
-        /* @var \App\Models\Application\Business $business */
-        $business = FactoryHelpers::factory('businesses')->create([
+        /** @var \App\Models\Application\Business $business */
+        $business = factory(Business::class)->create([
             'cash_flow_forecast_available' => $boolean,
         ]);
 

@@ -2,7 +2,8 @@
 
 namespace App\Models\Application;
 
-use Illuminate\Database\Eloquent\Model;
+use App\Models\Flex\Listener;
+use App\Models\Model;
 
 class Event extends Model
 {
@@ -44,12 +45,12 @@ class Event extends Model
 
     public function eventLogs()
     {
-        return $this->hasMany('\App\Models\Application\EventLog');
+        return $this->hasMany(EventLog::class);
     }
 
     public function listeners()
     {
-        return $this->hasMany('\App\Models\Flex\Listener');
+        return $this->hasMany(Listener::class);
     }
 
     public function getCasts()

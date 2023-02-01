@@ -2,8 +2,8 @@
 
 namespace Tests\Feature\Services\ApplicationInfo;
 
+use App\Models\Application\Application;
 use App\Nodifi\Enum\Kinds\Expense;
-use Tests\Concerns\FactoryHelpers;
 
 /**
  * @group ApplicationInfo
@@ -71,7 +71,7 @@ final class ApplicationSummaryServiceTest extends ApplicationInfoServiceTest
     public function it_handles_invalid_monthly_frequency()
     {
         /** @var \App\Models\Application\Application $application */
-        $application = FactoryHelpers::factory('applications')
+        $application = factory(Application::class)
             ->states('grouped', 'consumer-joint', 'app-summary', 'target-assister')
             ->create();
 
@@ -114,7 +114,7 @@ final class ApplicationSummaryServiceTest extends ApplicationInfoServiceTest
     public function it_returns_key_information_and_loan_details_with_matched_data()
     {
         /** @var \App\Models\Application\Application $application */
-        $application = FactoryHelpers::factory('applications')
+        $application = factory(Application::class)
             ->states('grouped', 'consumer-joint', 'app-summary', 'target-assister')
             ->create();
 
@@ -168,7 +168,7 @@ final class ApplicationSummaryServiceTest extends ApplicationInfoServiceTest
     public function submitted_date_will_be_lender_submitted_date_when_target_is_lender()
     {
         /** @var \App\Models\Application\Application $application */
-        $application = FactoryHelpers::factory('applications')
+        $application = factory(Application::class)
             ->states('grouped', 'consumer-joint', 'app-summary', 'target-lender')
             ->create();
 

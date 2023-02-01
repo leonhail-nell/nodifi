@@ -5,6 +5,7 @@ namespace Tests\Concerns;
 use App\Http\Helpers\JsonApi\Resources;
 use Illuminate\Database\Eloquent\FactoryBuilder;
 use Illuminate\Support\Collection;
+use Illuminate\Support\Str;
 
 class FactoryHelpers
 {
@@ -47,9 +48,9 @@ class FactoryHelpers
         return Resources::getRandomRecords($resource, $filter, $count);
     }
 
-    public static function factory($name): FactoryBuilder
+    public static function factory($name, ?int $count = null): FactoryBuilder
     {
-        return factory(Resources::getClass($name));
+        return factory(Resources::getClass($name), $count);
     }
 
     /**
@@ -57,9 +58,9 @@ class FactoryHelpers
      */
     public static function apiFactory(string $resource, array $data = [], array $states = []): Collection
     {
-        return collect(static::factory($resource)->states($states)->make($data))
-            ->reject(fn ($value, $key) => str_contains($key, '_id') || in_array($key, Resources::getRelated($resource)))
-            ->mapWithKeys(fn ($value, $key) => [str_replace('_', '-', $key) => $value]);
+        $class = sprintf('App\\Models\\Application\\%s', Str::studly(Str::singular($resource)));
+
+        return collect(factory($class)->states($states)->make($data)->toArray())->asResource($resource);
     }
 
     public static function normalise(Collection $attributes, bool $database = true): Collection

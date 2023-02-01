@@ -2,9 +2,9 @@
 
 namespace Tests\Feature\Api\Contracts\Services;
 
+use App\User;
 use Laravel\Passport\Passport;
 use Tests\Concerns\AuthenticatesApiUsers;
-use Tests\Concerns\FactoryHelpers;
 use Tests\TenantedTestCase;
 
 class LixiTransactionServiceTest extends TenantedTestCase
@@ -19,11 +19,11 @@ class LixiTransactionServiceTest extends TenantedTestCase
         $actor->userSetting->update(['attach_to_users_on_applications_created' => 1]);
 
         /** @var \App\User $user */
-        $user = FactoryHelpers::factory('users')->state('active')->create();
+        $user = factory(User::class)->state('active')->create();
         $user->groups()->attach($actor->groups->first()->getKey());
 
         /** @var \App\User $owner */
-        $owner = FactoryHelpers::factory('users')->state('active')->create([
+        $owner = factory(User::class)->state('active')->create([
             'email' => 'chris.sims@nodifi.test',
         ]);
         $owner->groups()->attach($actor->groups->first()->getKey());

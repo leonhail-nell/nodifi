@@ -2,6 +2,9 @@
 
 namespace Tests\Feature\Api;
 
+use App\Models\Application\Application;
+use App\Models\Application\Group;
+use App\Models\Application\ValidationRule;
 use App\User;
 use CloudCreativity\LaravelJsonApi\Testing\MakesJsonApiRequests;
 use Illuminate\Http\Response;
@@ -34,7 +37,7 @@ class RelationshipModificationTest extends TenantedTestCase
 
     protected function createValidationRule(string $resource): void
     {
-        FactoryHelpers::factory('validation-rules')->create([
+        factory(ValidationRule::class)->create([
             'id' => 'test-29',
             'active' => 1,
             'resource' => 'applications',
@@ -65,7 +68,7 @@ class RelationshipModificationTest extends TenantedTestCase
         $this
             ->withResourceType('applications')
             ->doCreate($this->payload('create-application', [
-                'group' => FactoryHelpers::factory('groups')->state('can-own-applications')->create()->getKey(),
+                'group' => factory(Group::class)->state('can-own-applications')->create()->getKey(),
             ]))
             ->assertStatus(422)
             ->assertJsonFragment([
@@ -78,14 +81,18 @@ class RelationshipModificationTest extends TenantedTestCase
      *
      * @dataProvider famResourceProvider
      */
-    public function it_disallows_more_than_one_when_one_and_only_one_are_required(string $resource)
-    {
+    public function it_disallows_more_than_one_when_one_and_only_one_are_required(
+        string $resource,
+        string $method,
+        string $relationship,
+        string $model
+    ) {
         $this->createValidationRule($resource);
 
         /** @var \App\Models\Application\Application $application */
-        $application = FactoryHelpers::factory('applications')->state('owned')->create();
+        $application = factory(Application::class)->state('owned')->create();
 
-        $related = FactoryHelpers::factory($resource)->times(2)->create();
+        $related = factory($model)->times(2)->create();
 
         $this
             ->withResourceType('applications')
@@ -115,10 +122,11 @@ class RelationshipModificationTest extends TenantedTestCase
         int $status,
         string $resource,
         string $relationshipMethod,
-        string $relationshipName
+        string $relationshipName,
+        string $model
     ) {
-        $application = FactoryHelpers::factory('applications')->create();
-        $related = $this->attachRelationship($resource, $relationshipMethod, $application);
+        $application = factory(Application::class)->create();
+        $related = $this->attachRelationship($resource, $relationshipMethod, $application, $model);
 
         $this
             ->withResourceType('applications')
@@ -147,7 +155,7 @@ class RelationshipModificationTest extends TenantedTestCase
         $this->createValidationRule($resource);
 
         /** @var \App\Models\Application\Application $application */
-        $application = FactoryHelpers::factory('applications')->create();
+        $application = factory(Application::class)->create();
 
         $this
             ->withResourceType('applications')
@@ -175,7 +183,7 @@ class RelationshipModificationTest extends TenantedTestCase
         $this->createValidationRule($resource);
 
         /** @var \App\Models\Application\Application $application */
-        $application = FactoryHelpers::factory('applications')->create();
+        $application = factory(Application::class)->create();
 
         $this
             ->withResourceType('applications')

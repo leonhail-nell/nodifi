@@ -1,26 +1,22 @@
 {
-	"$id": "groups.index",
-	"type": "object",
-	"title": "Group list",
-	"description": "Return a paginated list of group resources.",
-	"additionalProperties": false,
-	"properties": {
-		"data": {
-			"type": "array",
-			"items": {
-				"$ref": "./group.json"
-			}
-		},
-		"meta": {
-			"$ref": "./meta/pagination.json"
-		},
-		"links": {
-			"$ref": "./meta/links.json"
-		}
-	},
-	"required": [
-		"data",
-		"meta",
-		"links"
-	]
+    "$id": "groups.index",
+    "type": "object",
+    "title": "Group list",
+    "description": "Return a paginated list of group resources.",
+    "additionalProperties": false,
+    "properties": {
+        "data": {
+            "type": "array",
+            "items": {
+                "$ref": "./group.json"
+            }
+        },
+        "meta": {
+            "$ref": "./meta/pagination.json"
+        },
+        "links": {
+            "$ref": "./meta/links.json"
+        }
+    },
+    "required": ["data", "meta", "links"]
 }

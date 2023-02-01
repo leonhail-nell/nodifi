@@ -1,26 +1,22 @@
 {
-	"$id": "leads.index",
-	"type": "object",
-	"title": "Leads list",
-	"description": "Return a paginated list of lead resources.",
-	"additionalProperties": false,
-	"properties": {
-		"data": {
-			"type": "array",
-			"items": {
-				"$ref": "./lead.json"
-			}
-		},
-		"meta": {
-			"$ref": "./meta/pagination.json"
-		},
-		"links": {
-			"$ref": "./meta/links.json"
-		}
-	},
-	"required": [
-		"data",
-		"meta",
-		"links"
-	]
+    "$id": "leads.index",
+    "type": "object",
+    "title": "Leads list",
+    "description": "Return a paginated list of lead resources.",
+    "additionalProperties": false,
+    "properties": {
+        "data": {
+            "type": "array",
+            "items": {
+                "$ref": "./lead.json"
+            }
+        },
+        "meta": {
+            "$ref": "./meta/pagination.json"
+        },
+        "links": {
+            "$ref": "./meta/links.json"
+        }
+    },
+    "required": ["data", "meta", "links"]
 }

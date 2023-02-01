@@ -3,9 +3,10 @@
 namespace Tests\Feature\Api\Resources\FAM;
 
 use App\Http\Helpers\JsonApi\Resources;
+use App\Models\Application\Application;
+use App\Models\Application\Person;
 use CloudCreativity\LaravelJsonApi\Testing\MakesJsonApiRequests;
 use Laravel\Passport\Passport;
-use Tests\Concerns\FactoryHelpers;
 use Tests\TenantedTestCase;
 
 class PersonTest extends TenantedTestCase
@@ -47,7 +48,7 @@ class PersonTest extends TenantedTestCase
     public function it_cannot_update_a_people_resource_with_invalid_credit_score($comprehensiveCreditScore)
     {
         /** @var \App\Models\Application\Person $person */
-        $person = FactoryHelpers::factory('people')->create([
+        $person = factory(Person::class)->create([
             'comprehensive_credit_score' => 800,
         ]);
 
@@ -73,7 +74,7 @@ class PersonTest extends TenantedTestCase
     public function it_can_create_a_people_resource_with_valid_credit_score(?int $comprehensiveCreditScore)
     {
         /** @var \App\Models\Application\Application $application */
-        $application = FactoryHelpers::factory('applications')->create();
+        $application = factory(Application::class)->create();
 
         $this
             ->withResourceType('people')
@@ -114,10 +115,10 @@ class PersonTest extends TenantedTestCase
     public function it_can_update_a_people_resource_with_valid_credit_score(?int $comprehensiveCreditScore)
     {
         /** @var \App\Models\Application\Application $application */
-        $application = FactoryHelpers::factory('applications')->create();
+        $application = factory(Application::class)->create();
 
         /** @var \App\Models\Application\Person $person */
-        $person = FactoryHelpers::factory('people')->create([
+        $person = factory(Person::class)->create([
             'application_id' => (string) $application->getKey(),
             'comprehensive_credit_score' => 500,
         ]);
@@ -143,8 +144,8 @@ class PersonTest extends TenantedTestCase
      */
     public function it_will_check_the_valid_medicare_colour_of_card_enum_values(?string $colour)
     {
-        /* @var \App\Models\Application\Person $people */
-        $people = FactoryHelpers::factory('people')->create([
+        /** @var \App\Models\Application\Person $people */
+        $people = factory(Person::class)->create([
             'medicare_colour_of_card' => $colour,
         ]);
 
@@ -169,7 +170,7 @@ class PersonTest extends TenantedTestCase
     public function it_will_check_the_valid_country_enum_values(?string $country, int $status)
     {
         /** @var \App\Models\Application\Application $application */
-        $application = FactoryHelpers::factory('applications')->create();
+        $application = factory(Application::class)->create();
         $this
             ->withResourceType('people')
             ->doCreate([
@@ -196,7 +197,7 @@ class PersonTest extends TenantedTestCase
     public function it_can_create_a_people_resource_with_first_name_and_last_name_only()
     {
         /** @var \App\Models\Application\Application $application */
-        $application = FactoryHelpers::factory('applications')->create();
+        $application = factory(Application::class)->create();
 
         $this
             ->withResourceType('people')

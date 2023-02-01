@@ -3,6 +3,9 @@
 namespace Tests\Feature\Permissions\Applications\Fam;
 
 use App\Http\Helpers\JsonApi\Resources;
+use App\Models\Application\Application;
+use App\Models\Application\Assister;
+use App\Models\Application\Lender;
 use App\User;
 use Tests\Concerns\FactoryHelpers;
 
@@ -37,8 +40,12 @@ final class TenantAppManagerTest extends FamResourceTest
      *
      * @dataProvider famResourceProvider
      */
-    public function can_read_a_resource(string $resource, string $relationship)
-    {
+    public function can_read_a_resource(
+        string $resource,
+        string $method,
+        string $relationship,
+        string $model
+    ) {
         parent::can_read_a_resource(...func_get_args());
     }
 
@@ -49,8 +56,12 @@ final class TenantAppManagerTest extends FamResourceTest
      *
      * @dataProvider famResourceProvider
      */
-    public function can_update_a_resource(string $resource, string $relationship)
-    {
+    public function can_update_a_resource(
+        string $resource,
+        string $method,
+        string $relationship,
+        string $model
+    ) {
         parent::can_update_a_resource(...func_get_args());
     }
 
@@ -61,8 +72,12 @@ final class TenantAppManagerTest extends FamResourceTest
      *
      * @dataProvider famResourceProvider
      */
-    public function can_delete_a_resource(string $resource, string $relationship)
-    {
+    public function can_delete_a_resource(
+        string $resource,
+        string $method,
+        string $relationship,
+        string $model
+    ) {
         parent::can_delete_a_resource(...func_get_args());
     }
 
@@ -71,12 +86,16 @@ final class TenantAppManagerTest extends FamResourceTest
      *
      * @dataProvider famResourceProvider
      */
-    public function can_read_resources_in_a_group_they_are_not_in(string $resource, string $relationship)
-    {
+    public function can_read_resources_in_a_group_they_are_not_in(
+        string $resource,
+        string $method,
+        string $relationship,
+        string $model
+    ) {
         /** @var \App\Models\Application\Application $application */
-        $application = FactoryHelpers::factory('applications')->state('owned')->create();
+        $application = factory(Application::class)->state('owned')->create();
 
-        $related = $this->attachRelationship($resource, $relationship, $application);
+        $related = $this->attachRelationship($resource, $method, $application, $model);
 
         $this
             ->withResourceType($resource)
@@ -89,10 +108,14 @@ final class TenantAppManagerTest extends FamResourceTest
      *
      * @dataProvider famResourceProvider
      */
-    public function can_create_resources_in_a_group_they_are_not_in(string $resource, string $relationship)
-    {
+    public function can_create_resources_in_a_group_they_are_not_in(
+        string $resource,
+        string $method,
+        string $relationship,
+        string $model
+    ) {
         /** @var \App\Models\Application\Application $application */
-        $application = FactoryHelpers::factory('applications')->state('owned')->create();
+        $application = factory(Application::class)->state('owned')->create();
 
         if ($resource === 'bid-lenders') {
             $this->canCreateBidLender($application);
@@ -102,8 +125,8 @@ final class TenantAppManagerTest extends FamResourceTest
 
         $payload = $this->payload("fam/create-{$resource}", [
             'applicationId' => $application->getKey(),
-            'assisterId' => FactoryHelpers::factory('assisters')->create()->getKey(),
-            'lenderId' => FactoryHelpers::factory('lenders')->create()->getKey(),
+            'assisterId' => factory(Assister::class)->create()->getKey(),
+            'lenderId' => factory(Lender::class)->create()->getKey(),
             'attributes' => ($attributes = FactoryHelpers::apiFactory($resource))->toArray(),
         ]);
 
@@ -113,7 +136,7 @@ final class TenantAppManagerTest extends FamResourceTest
             ->assertStatus(201);
 
         if ($resource === 'boxes') {
-            $this->assertSame(1, $application->{$relationship}()->count());
+            $this->assertSame(1, $application->{$method}()->count());
         } else {
             $this->assertDatabaseHas(
                 Resources::getModel($resource)->getTable(),
@@ -127,12 +150,16 @@ final class TenantAppManagerTest extends FamResourceTest
      *
      * @dataProvider famResourceProvider
      */
-    public function can_update_resources_in_a_group_they_are_not_in(string $resource, string $relationship)
-    {
+    public function can_update_resources_in_a_group_they_are_not_in(
+        string $resource,
+        string $method,
+        string $relationship,
+        string $model
+    ) {
         /** @var \App\Models\Application\Application $application */
-        $application = FactoryHelpers::factory('applications')->state('owned')->create();
+        $application = factory(Application::class)->state('owned')->create();
 
-        $related = $this->attachRelationship($resource, $relationship, $application);
+        $related = $this->attachRelationship($resource, $method, $application, $model);
 
         if ($resource === 'bid-lenders') {
             $this->cannotUpdateBidLender($application);
@@ -149,7 +176,7 @@ final class TenantAppManagerTest extends FamResourceTest
             ->assertOk();
 
         $this->assertTrue(
-            $this->application->whereHas($relationship, function ($query) use ($related, $attributes) {
+            $this->application->whereHas($method, function ($query) use ($related, $attributes) {
                 $query->where(array_merge([
                     'id' => $related->getKey(),
                 ], FactoryHelpers::normalise($attributes)->toArray()));
@@ -162,12 +189,16 @@ final class TenantAppManagerTest extends FamResourceTest
      *
      * @dataProvider famResourceProvider
      */
-    public function can_delete_resources_in_a_group_they_are_not_in(string $resource, string $relationship)
-    {
+    public function can_delete_resources_in_a_group_they_are_not_in(
+        string $resource,
+        string $method,
+        string $relationship,
+        string $model
+    ) {
         /** @var \App\Models\Application\Application $application */
-        $application = FactoryHelpers::factory('applications')->state('owned')->create();
+        $application = factory(Application::class)->state('owned')->create();
 
-        $related = $this->attachRelationship($resource, $relationship, $application);
+        $related = $this->attachRelationship($resource, $method, $application, $model);
 
         $this
             ->withResourceType($resource)
@@ -175,7 +206,7 @@ final class TenantAppManagerTest extends FamResourceTest
             ->assertStatus(204);
 
         $this->assertTrue(
-            $application->has($relationship)->doesntExist()
+            $application->has($method)->doesntExist()
         );
     }
 }

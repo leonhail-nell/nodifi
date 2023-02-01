@@ -3,9 +3,9 @@
 namespace App\Models\Application;
 
 use App\Models\Concerns\CalculatesAge;
+use App\Models\Model;
 use App\Nodifi\Enum\Kinds\Income as KindsIncome;
 use App\Nodifi\Enum\Values\IncomeSituation;
-use Illuminate\Database\Eloquent\Model;
 
 class Income extends Model
 {
@@ -168,7 +168,7 @@ class Income extends Model
      */
     public function application()
     {
-        return $this->belongsTo('\App\Models\Application\Application');
+        return $this->belongsTo(Application::class);
     }
 
     /**
@@ -176,7 +176,7 @@ class Income extends Model
      */
     public function businesses()
     {
-        return $this->morphedByMany('\App\Models\Application\Business', 'incomeable');
+        return $this->morphedByMany(Business::class, 'incomeable');
     }
 
     /**
@@ -184,7 +184,7 @@ class Income extends Model
      */
     public function people()
     {
-        return $this->morphedByMany('\App\Models\Application\Person', 'incomeable');
+        return $this->morphedByMany(Person::class, 'incomeable');
     }
 
     /**
@@ -192,7 +192,7 @@ class Income extends Model
      */
     public function address()
     {
-        return $this->belongsTo('\App\Models\Application\Address');
+        return $this->belongsTo(Address::class);
     }
 
     /**
@@ -200,7 +200,7 @@ class Income extends Model
      */
     public function assets()
     {
-        return $this->morphToMany('\App\Models\Application\Asset', 'assetable');
+        return $this->morphToMany(Asset::class, 'assetable');
     }
 
     /**
@@ -208,7 +208,7 @@ class Income extends Model
      */
     public function validations()
     {
-        return $this->morphMany('\App\Models\Application\Validation', 'validatable');
+        return $this->morphMany(Validation::class, 'validatable');
     }
 
     /**
@@ -216,7 +216,7 @@ class Income extends Model
      */
     public function kind()
     {
-        return $this->belongsTo('\App\Models\Application\Kind');
+        return $this->belongsTo(Kind::class);
     }
 
     public static function foreignKeyName()

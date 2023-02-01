@@ -3,16 +3,17 @@
 namespace App\Nodifi\ValidationEngine;
 
 use App\Http\Helpers\JsonApi\RequestResource as JsonApiRequestResource;
+use App\Http\Helpers\JsonApi\Resources;
 use App\Models\Application\Application;
-use App\Models\Application\Field;
 use App\Models\Application\Validation;
 use App\Models\Application\ValidationRule;
 use App\Nodifi\ValidationEngine\Validators\NotImplementedValidator;
 use App\Nodifi\ValidationEngine\Validators\StrictRulesValidator;
 use App\Nodifi\ValidationEngine\Validators\Validator;
 use CloudCreativity\LaravelJsonApi\Document\Error;
-use Illuminate\Support\Facades\Config;
+use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Log;
+use Throwable;
 
 /**
  * An abstract class containing static functions that allow
@@ -66,14 +67,9 @@ abstract class ValidationEngine
     /**
      * Validates an application in the Nodifi database by running all
      * validation rules for all resources attached to the given application.
-     *
-     * @param  App\Models\Application\Application  $application
-     * @return array The validations that were run, and their result.
      */
-    public static function validateApplication(Application $application)
+    public static function validateApplication($application): Collection
     {
-        Log::debug('in ValidationEngine::validateApplication('.$application->id.')');
-
         // Foreach member of an application.
         foreach (self::$validatableResources as $resource) {
             $resourceId = ($resource == 'applications') ? $application->id : 0;
@@ -91,16 +87,9 @@ abstract class ValidationEngine
     /**
      * validates a single resource for an application. A resource id can be
      * supplied to validate a single record of a resource in an application.
-     *
-     * @param  App\Models\Application\Application  $application
-     * @param  string  $resource
-     * @param  int  $resourceId
-     * @return array The validations that were run, and their result.
      */
-    public static function validateResource(Application $application, string $resource, int $resourceId = 0)
+    public static function validateResource(Application $application, string $resource, int $resourceId = 0): array
     {
-        Log::debug('in ValidationEngine::validateResource('.$application->id.', '.$resource.', '.$resourceId.')');
-
         // Delete existing validations for this resource/record.
         self::deleteValidations($application, $resource, $resourceId);
 
@@ -108,11 +97,15 @@ abstract class ValidationEngine
         $validations = [];
 
         // Get the validation rules for the resources.
-        $validationRules = ValidationRule::where('resource', $resource)
-                                            ->where('strict', '0')
-                                            ->where('active', 1)
-                                            ->whereNotNull('validator')
-                                            ->get();
+        /** @var \Illuminate\Support\Collection<int, \App\Models\Application\ValidationRule> */
+        $validationRules = ValidationRule::query()
+            ->where([
+                'resource' => $resource,
+                'strict' => 0,
+                'active' => 1,
+            ])
+            ->whereNotNull('validator')
+            ->get();
 
         // For each validation rule.
         foreach ($validationRules as $validationRule) {
@@ -120,13 +113,13 @@ abstract class ValidationEngine
             $validator = self::createValidatorFromRule($validationRule);
 
             // Get the eloquent model of the resources we want to validate.
-            $eloquentClass = self::getEloquentClass($validationRule->resource);
-
-            // Get validation rule field
-            $field = $validationRule->field()->first();
+            $eloquentClass = Resources::getClass($validationRule->resource);
 
             if (! $eloquentClass) {
-                Log::debug('The eloquent class for resource "'.$validationRule->resource.'" does not exist. Skipping this validation rule.');
+                Log::warning('Eloquent class for resource does not exist. Skipping validation rule.', [
+                    'rule' => $validationRule->name,
+                    'resource' => $validationRule->resource,
+                ]);
 
                 continue;
             }
@@ -154,7 +147,7 @@ abstract class ValidationEngine
                     $passed = $validator->validate($record, $validationRule);
                     $message = $validator->message();
                     $status = self::STATUS_200;
-                } catch (\Throwable $ex) {
+                } catch (Throwable $ex) {
                     // If the validator throws an error, it means that something is broken
                     // or out of place. In this case, we fail the validation to raise its
                     // awareness, and provide an error message.
@@ -174,11 +167,8 @@ abstract class ValidationEngine
                 $validation->message = $message;
                 $validation->status = $status;
                 $validation->application()->associate($application);
-                if (! empty($field)) {
-                    $validation->field()->associate($field);
-                }
+                $validation->field()->associate($validationRule->field_id);
                 $validation->validationRule()->associate($validationRule);
-                $validation->field()->associate(Field::find($validationRule->field_id));
                 $validation->validatable()->associate($record);
                 $validation->save();
                 $validations[] = $validation;
@@ -193,11 +183,12 @@ abstract class ValidationEngine
         $resource = new JsonApiRequestResource($request);
 
         // Get the validation rules for the resources.
-        $rules = ValidationRule::where('resource', $resource->type())
-                                ->where('strict', '1')
-                                ->where('active', 1)
-                                ->where('validator', '!=', 'Laravel')
-                                ->get();
+        $rules = ValidationRule::where([
+            'resource' => $resource->type(),
+            'strict' => 1,
+            'active' => 1,
+            ['validator', '!=', 'Laravel'],
+        ])->get();
 
         // For each validation rule.
         foreach ($rules as $rule) {
@@ -210,7 +201,7 @@ abstract class ValidationEngine
                 if (! $validator->passed()) {
                     return $validator->message();
                 }
-            } catch (\Throwable $ex) {
+            } catch (Throwable $ex) {
                 // If the validator throws an error, it means that something is broken
                 // or out of place. In this case, we fail the validation to raise its
                 // awareness, and provide an error message.
@@ -237,59 +228,53 @@ abstract class ValidationEngine
      */
     private static function createValidatorFromRule(ValidationRule $validationRule): Validator
     {
+        /**
+         * Rule validators use Laravel's built-in validation Rule objects.
+         *
+         * @link https://laravel.com/docs/6.x/validation#using-rule-objects
+         */
+        if ($validationRule->validator === 'Rule') {
+            return new NotImplementedValidator;
+        }
+
         $class = '\App\Nodifi\ValidationEngine\Validators\\'.$validationRule->validator.'Validator';
-        // Log::debug('Attempting to create class: ' . $class);
 
         if (class_exists($class)) {
-            // Log::debug('Creating class: ' . $class);
             return new $class();
-        } else {
-            Log::debug('Class not found: '.$class);
-
-            return new NotImplementedValidator();
         }
+
+        Log::debug('Validation class not found', ['class' => $class]);
+
+        return new NotImplementedValidator();
     }
 
     /**
      * Deletes all validations related to an application, resource, or record.
      */
-    private static function deleteValidations(Application $application, string $resource = '', int $resourceId = 0)
-    {
-        if ($resource && $resourceId) {
-            $model = self::getEloquentClass($resource);
-            $obj = new $model();
-            Validation::where('application_id', $application->id)
-                ->where('validatable_type', $obj->type)
-                ->where('validatable_id', $resourceId)
-                ->delete();
-        } elseif ($resource) {
-            $model = self::getEloquentClass($resource);
-            $obj = new $model();
-            Validation::where('application_id', $application->id)
-                ->where('validatable_type', $obj->type)
-                ->delete();
-        } else {
+    private static function deleteValidations(
+        Application $application,
+        string $resource = '',
+        int $resourceId = 0
+    ): void {
+        if (! $resource && ! $resourceId) {
             Validation::where('application_id', $application->id)->delete();
         }
-    }
 
-    /**
-     * Attempts to find the eloquent model for the given resource using
-     * the json api config.
-     */
-    private static function getEloquentClass(string $resource): string
-    {
-        Log::debug('Eloquent class for resource '.$resource.': '.Config::get('json-api-v1.resources.'.$resource));
-        $eloquentClass = Config::get('json-api-v1.resources.'.$resource);
+        return;
 
-        if (class_exists($eloquentClass)) {
-            Log::debug('Eloquent class exists.');
+        $obj = Resources::getModel($resource);
 
-            return $eloquentClass;
-        } else {
-            Log::debug('Eloquent class does not exist.');
-
-            return '';
+        if ($resource && $resourceId) {
+            Validation::where([
+                'application_id' => $application->id,
+                'validatable_type' => $obj->type,
+                'validatable_id' => $resourceId,
+            ])->delete();
+        } elseif ($resource) {
+            Validation::where([
+                'application_id' => $application->id,
+                'validatable_type' => $obj->type,
+            ])->delete();
         }
     }
 

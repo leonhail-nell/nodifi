@@ -2,12 +2,15 @@
 
 namespace App\Models\Application;
 
+use App\Models\Concerns\CastsEnums;
+use App\Models\Model;
 use App\Nodifi\Enum\Values\Form;
 use App\Nodifi\Enum\Values\LoanType;
-use Illuminate\Database\Eloquent\Model;
 
 class Lead extends Model
 {
+    use CastsEnums;
+
     const EVENTS = [
         'created' => 'leads.created',
         'expand' => 'run.expand',
@@ -139,7 +142,7 @@ class Lead extends Model
      */
     public function application()
     {
-        return $this->belongsTo('\App\Models\Application\Application');
+        return $this->belongsTo(Application::class);
     }
 
     public static function createdEvent()
@@ -184,5 +187,10 @@ class Lead extends Model
         }
 
         return 'Consumer - Asset';
+    }
+
+    public function getFormAttribute(): ?Form
+    {
+        return $this->getEnum(Form::class, $this->attributes['form']);
     }
 }

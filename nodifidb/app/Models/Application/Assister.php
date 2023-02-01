@@ -3,8 +3,8 @@
 namespace App\Models\Application;
 
 use App\Models\Concerns\CastsEnums;
+use App\Models\Model;
 use App\Nodifi\Enum\Values\Assister as AssisterSlug;
-use Illuminate\Database\Eloquent\Model;
 
 class Assister extends Model
 {
@@ -37,7 +37,7 @@ class Assister extends Model
 
     public function assisterSubmissions()
     {
-        return $this->hasMany('\App\Models\Application\AssisterSubmission');
+        return $this->hasMany(AssisterSubmission::class);
     }
 
     public static function foreignKeyName()

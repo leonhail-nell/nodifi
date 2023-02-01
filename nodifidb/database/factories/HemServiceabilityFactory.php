@@ -5,8 +5,6 @@
 use App\Models\Central\HemServiceability;
 use Faker\Generator as Faker;
 
-$factory->define(HemServiceability::class, function (Faker $faker) {
-    return [
-        //
-    ];
-});
+$factory->define(HemServiceability::class, fn (Faker $faker) => [
+    //
+]);

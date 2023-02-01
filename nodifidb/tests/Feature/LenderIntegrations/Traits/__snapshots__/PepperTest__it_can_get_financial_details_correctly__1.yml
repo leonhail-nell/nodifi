@@ -1,4 +1,4 @@
 loanTermInMonths: '36'
 paymentFrequency: Monthly
-interestRate: !!float 13
-originationFee: !!float 990
+interestRate: 13.0
+originationFee: 990.0

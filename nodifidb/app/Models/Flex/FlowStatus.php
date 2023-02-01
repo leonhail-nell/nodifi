@@ -2,6 +2,7 @@
 
 namespace App\Models\Flex;
 
+use App\Models\Application\EventLog;
 use App\Traits\PatchesJsonAttribute;
 
 class FlowStatus extends FlexModel
@@ -66,22 +67,22 @@ class FlowStatus extends FlexModel
 
     public function application()
     {
-        return $this->belongsTo("App\Models\Application\Application");
+        return $this->belongsTo(\App\Models\Application\Application::class);
     }
 
     public function flow()
     {
-        return $this->belongsTo("$this->modelPath\Flow");
+        return $this->belongsTo(Flow::class);
     }
 
     public function eventLogs()
     {
-        return $this->hasMany('\App\Models\Application\EventLog');
+        return $this->hasMany(EventLog::class);
     }
 
     public function stepStatuses()
     {
-        return $this->hasMany("$this->modelPath\StepStatus");
+        return $this->hasMany(StepStatus::class);
     }
 
     public function entity()

@@ -15,8 +15,6 @@ class TermSeeder extends Seeder
 
     public function run()
     {
-        Log::debug('TermSeeder: Start seed.');
-
         $configTerms = TermsBaseData::terms();
         $completeTermsConfig = $this->parseContentFilesToArrays($configTerms);
         $this->seedTerms($completeTermsConfig);
@@ -25,8 +23,6 @@ class TermSeeder extends Seeder
         $this->seedTermGroup($configTermGroups);
 
         $this->attachTermToTermGroup($configTermGroups);
-
-        Log::debug('TermSeeder: Seed complete.');
     }
 
     /**

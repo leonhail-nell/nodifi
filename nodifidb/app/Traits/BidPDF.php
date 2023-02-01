@@ -4,8 +4,8 @@ namespace App\Traits;
 
 use App\Http\Controllers\SalesforceDataController;
 use App\Http\Helpers\BidPDFHelpers as Helpers;
-use App\Http\Helpers\SalesforceApi\SalesforceException;
 use App\Models\Application\Purchase;
+use App\Nodifi\Salesforce\SalesforceException;
 use Exception;
 use Illuminate\Support\Facades\App;
 
@@ -380,7 +380,7 @@ trait BidPDF
 
             return $brokerId;
         } catch (Exception $e) {
-            throw new SalesforceException('Bid generation failed. Salesforce relationship not found for user.', 404);
+            throw SalesforceException::relationshipNotFound();
         }
     }
 

@@ -7,7 +7,6 @@ use App\Http\Helpers\LeadRelatedDataHelpers as Helpers;
 use App\Models\Application\Application;
 use App\Nodifi\MakeFile\pdf\Concerns\GeneratesPdfUrl;
 use App\Traits\AppPDF;
-use Illuminate\Support\Facades\Log;
 
 class ApplicationPdf
 {
@@ -18,8 +17,6 @@ class ApplicationPdf
     {
         $id = $request['application-id'];
         $file = $request['file'];
-
-        Log::info('Start Processing PDF For Application '.$id);
 
         $application = Application::find($id);
 

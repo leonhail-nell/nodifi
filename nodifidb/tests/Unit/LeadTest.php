@@ -3,9 +3,9 @@
 namespace Tests\Unit;
 
 use App\Http\Helpers\JsonApi\Resources;
+use App\Models\Application\Lead;
 use App\Nodifi\Enum\Values\Form;
 use Spatie\Enum\Phpunit\EnumAssertions;
-use Tests\Concerns\FactoryHelpers;
 use Tests\TenantedTestCase;
 
 class LeadTest extends TenantedTestCase
@@ -20,7 +20,7 @@ class LeadTest extends TenantedTestCase
         ?string $forBusinessPurposes,
         string $expected
     ) {
-        $this->assertSame($expected, FactoryHelpers::factory('leads')->make([
+        $this->assertSame($expected, factory(Lead::class)->make([
             'loan_type' => $loanType,
             'finance_for_business_purposes' => $forBusinessPurposes,
         ])->salesforce_loan_type);
@@ -44,18 +44,18 @@ class LeadTest extends TenantedTestCase
     /** @test */
     public function it_identifies_lead_forms()
     {
-        FactoryHelpers::factory('leads')->state('tick-n-flick')->create();
+        factory(Lead::class)->state('tick-n-flick')->create();
 
-        EnumAssertions::assertSameEnumValue(
+        EnumAssertions::assertSameEnum(
             Form::tickNFlick(),
-            Resources::getModel('leads')->form(Form::tickNFlick())->first()->form
+            Lead::form(Form::tickNFlick())->first()->form
         );
     }
 
     /** @test */
     public function it_handles_empty_form_state()
     {
-        $lead = FactoryHelpers::factory('leads')->create([
+        $lead = factory(Lead::class)->create([
             'form' => null,
         ]);
 
@@ -72,7 +72,7 @@ class LeadTest extends TenantedTestCase
         ?string $forBusinessPurposes,
         string $expected
     ) {
-        $this->assertSame($expected, FactoryHelpers::factory('leads')->make([
+        $this->assertSame($expected, factory(Lead::class)->make([
             'loan_type' => $loanType,
             'finance_for_business_purposes' => $forBusinessPurposes,
         ])->salesforce_opp_loan_type);

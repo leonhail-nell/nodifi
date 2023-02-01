@@ -1,22 +1,18 @@
 <?php
 
 use App\Models\Flex\Flow;
+use App\Models\Flex\Tag;
 use Faker\Generator as Faker;
-use Tests\Concerns\FactoryHelpers;
 
-$factory->define(Flow::class, function (Faker $faker) {
-    return [
-        'slug' => $faker->slug(),
-        'description' => $faker->sentence(),
-        'controller' => $faker->word(),
-    ];
-});
+$factory->define(Flow::class, fn (Faker $faker) => [
+    'slug' => $faker->slug(),
+    'description' => $faker->sentence(),
+    'controller' => $faker->word(),
+]);
 
-$factory->state(Flow::class, 'flow-marketing', function (Faker $faker) {
-    return [
-        'slug' => 'flow-marketing',
-    ];
-});
+$factory->state(Flow::class, 'flow-marketing', fn () => [
+    'slug' => 'flow-marketing',
+]);
 
 $factory
     ->state(Flow::class, 'b2c-consumer-flow-with-tag', fn () => [
@@ -24,6 +20,6 @@ $factory
     ])
     ->afterCreatingState(Flow::class, 'b2c-consumer-flow-with-tag', function (Flow $flow) {
         $flow->tags()->save(
-            FactoryHelpers::factory('tags')->state('invite')->make()
+            factory(Tag::class)->state('invite')->make()
         );
     });

@@ -3,6 +3,7 @@
 namespace Tests\Feature\Api\Resources\FAM;
 
 use App\Http\Helpers\JsonApi\Resources;
+use App\Models\Application\Application;
 use App\Models\Application\Business;
 use App\Models\Application\Commitment;
 use App\Models\Application\Loan;
@@ -13,7 +14,6 @@ use App\User;
 use CloudCreativity\LaravelJsonApi\Testing\MakesJsonApiRequests;
 use Laravel\Passport\Passport;
 use TermSeeder;
-use Tests\Concerns\FactoryHelpers;
 use Tests\TenantedTestCase;
 
 class CommitmentTest extends TenantedTestCase
@@ -35,10 +35,10 @@ class CommitmentTest extends TenantedTestCase
     public function it_can_create_commitment_without_specific_committed_data()
     {
         /** @var \App\Models\Application\Application $application */
-        $application = FactoryHelpers::factory('applications')->create();
+        $application = factory(Application::class)->create();
 
         /** @var \App\Models\Application\Term $term */
-        $term = FactoryHelpers::factory('terms')->create();
+        $term = factory(Term::class)->create();
 
         $this
             ->withResourceType('commitments')
@@ -104,10 +104,10 @@ class CommitmentTest extends TenantedTestCase
     public function it_can_create_commitments_without_committed_people()
     {
         /** @var \App\Models\Application\Application $application */
-        $application = FactoryHelpers::factory('applications')->create();
+        $application = factory(Application::class)->create();
 
         /** @var \App\Models\Application\Term $term */
-        $term = FactoryHelpers::factory('terms')->create();
+        $term = factory(Term::class)->create();
 
         $this
             ->withResourceType('commitments')
@@ -158,10 +158,10 @@ class CommitmentTest extends TenantedTestCase
     public function it_can_create_commitments_without_committed_businesses()
     {
         /** @var \App\Models\Application\Application $application */
-        $application = FactoryHelpers::factory('applications')->create();
+        $application = factory(Application::class)->create();
 
         /** @var \App\Models\Application\Term $term */
-        $term = FactoryHelpers::factory('terms')->create();
+        $term = factory(Term::class)->create();
 
         $this
             ->withResourceType('commitments')
@@ -212,10 +212,10 @@ class CommitmentTest extends TenantedTestCase
     public function it_can_create_commitments_without_committed_users()
     {
         /** @var \App\Models\Application\Application $application */
-        $application = FactoryHelpers::factory('applications')->create();
+        $application = factory(Application::class)->create();
 
         /** @var \App\Models\Application\Term $term */
-        $term = FactoryHelpers::factory('terms')->create();
+        $term = factory(Term::class)->create();
 
         $this
             ->withResourceType('commitments')
@@ -266,10 +266,10 @@ class CommitmentTest extends TenantedTestCase
     public function it_should_be_able_to_create_commitment_for_one_application_with_one_people_entity()
     {
         /** @var \App\Models\Application\Application $application */
-        $application = FactoryHelpers::factory('applications')->create();
+        $application = factory(Application::class)->create();
 
         /** @var \App\Models\Application\Term $term */
-        $term = FactoryHelpers::factory('terms')->create();
+        $term = factory(Term::class)->create();
 
         $primary = tap($application->people()->create(['last_name' => 'Doe']), function (Person $person) {
             /** @var \App\Models\Application\Part $part */
@@ -343,10 +343,10 @@ class CommitmentTest extends TenantedTestCase
     public function it_should_be_able_to_create_commitment_for_one_application_with_more_than_one_people_entity()
     {
         /** @var \App\Models\Application\Application $application */
-        $application = FactoryHelpers::factory('applications')->create();
+        $application = factory(Application::class)->create();
 
         /** @var \App\Models\Application\Term $term */
-        $term = FactoryHelpers::factory('terms')->create();
+        $term = factory(Term::class)->create();
 
         /** @var \App\Models\Application\Kind $kind */
         $kind = Resources::getModel('kinds')->make()->forceFill(['id' => Part::applicant()]);
@@ -437,10 +437,10 @@ class CommitmentTest extends TenantedTestCase
     public function it_should_be_able_to_create_commitment_for_business_entity()
     {
         /** @var \App\Models\Application\Application $application */
-        $application = FactoryHelpers::factory('applications')->create();
+        $application = factory(Application::class)->create();
 
         /** @var \App\Models\Application\Term $term */
-        $term = FactoryHelpers::factory('terms')->create();
+        $term = factory(Term::class)->create();
 
         /** @var \App\Models\Application\Person $primary */
         $primary = tap($application->businesses()->create(['business_legal_name' => 'ABC Company']), function (Business $business) {
@@ -515,13 +515,13 @@ class CommitmentTest extends TenantedTestCase
     public function it_should_be_able_to_create_commitment_for_multilpe_entity_types()
     {
         /** @var \App\Models\Application\Application $application */
-        $application = FactoryHelpers::factory('applications')->create();
+        $application = factory(Application::class)->create();
 
         /** @var \App\Models\Application\Term $term1 */
-        $term1 = FactoryHelpers::factory('terms')->create();
+        $term1 = factory(Term::class)->create();
 
         /** @var \App\Models\Application\Term $term2 */
-        $term2 = FactoryHelpers::factory('terms')->create();
+        $term2 = factory(Term::class)->create();
 
         /** @var \App\Models\Application\Kind $kind */
         $kind = Resources::getModel('kinds')->make()->forceFill(['id' => Part::applicant()]);
@@ -694,7 +694,7 @@ class CommitmentTest extends TenantedTestCase
     public function it_will_not_create_commitment_with_invalid_application()
     {
         /** @var \App\Models\Application\Term $term */
-        $term = FactoryHelpers::factory('terms')->create();
+        $term = factory(Term::class)->create();
 
         $this
             ->withResourceType('commitments')
@@ -728,7 +728,7 @@ class CommitmentTest extends TenantedTestCase
     public function it_will_not_create_commitment_with_invalid_terms()
     {
         /** @var \App\Models\Application\Application $application */
-        $application = FactoryHelpers::factory('applications')->create();
+        $application = factory(Application::class)->create();
 
         $this
             ->withResourceType('commitments')
@@ -762,10 +762,10 @@ class CommitmentTest extends TenantedTestCase
     public function it_will_not_create_commitment_with_invalid_people_entity()
     {
         /** @var \App\Models\Application\Application $application */
-        $application = FactoryHelpers::factory('applications')->create();
+        $application = factory(Application::class)->create();
 
         /** @var \App\Models\Application\Term $term */
-        $term = FactoryHelpers::factory('terms')->create();
+        $term = factory(Term::class)->create();
 
         $this
             ->withResourceType('commitments')
@@ -807,10 +807,10 @@ class CommitmentTest extends TenantedTestCase
     public function it_will_not_create_commitment_with_invalid_business_entity()
     {
         /** @var \App\Models\Application\Application $application */
-        $application = FactoryHelpers::factory('applications')->create();
+        $application = factory(Application::class)->create();
 
         /** @var \App\Models\Application\Term $term */
-        $term = FactoryHelpers::factory('terms')->create();
+        $term = factory(Term::class)->create();
 
         $this
             ->withResourceType('commitments')
@@ -852,10 +852,10 @@ class CommitmentTest extends TenantedTestCase
     public function it_will_not_create_commitment_with_invalid_users_entity()
     {
         /** @var \App\Models\Application\Application $application */
-        $application = FactoryHelpers::factory('applications')->create();
+        $application = factory(Application::class)->create();
 
         /** @var \App\Models\Application\Term $term */
-        $term = FactoryHelpers::factory('terms')->create();
+        $term = factory(Term::class)->create();
 
         $this
             ->withResourceType('commitments')
@@ -896,8 +896,8 @@ class CommitmentTest extends TenantedTestCase
     /** @test */
     public function it_should_not_be_able_to_update_any_commitment()
     {
-        /** @var \App\Models\Application\Commitment $application */
-        $commitment = FactoryHelpers::factory('commitments')->state('with-terms')->create();
+        /** @var \App\Models\Application\Commitment $commitment */
+        $commitment = factory(Commitment::class)->state('with-terms')->create();
 
         $this
             ->withResourceType('commitments')
@@ -914,8 +914,8 @@ class CommitmentTest extends TenantedTestCase
     /** @test */
     public function it_should_not_be_able_to_delete_any_commitment()
     {
-        /** @var \App\Models\Application\Commitment $application */
-        $commitment = FactoryHelpers::factory('commitments')->state('with-terms')->create();
+        /** @var \App\Models\Application\Commitment $commitment */
+        $commitment = factory(Commitment::class)->state('with-terms')->create();
 
         $this
             ->withResourceType('commitments')
@@ -935,7 +935,7 @@ class CommitmentTest extends TenantedTestCase
         $this->seed(TermSeeder::class);
 
         /** @var \App\Models\Application\Application $application */
-        $application = FactoryHelpers::factory('applications')->state('with-loan')->create([
+        $application = factory(Application::class)->state('with-loan')->create([
             'owner_user_id' => $this->actor->id,
         ]);
 

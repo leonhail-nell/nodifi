@@ -2,9 +2,9 @@
 
 namespace Tests\Feature\Api\Contracts;
 
+use App\Models\Application\LenderQuoteAlgorithm;
 use CloudCreativity\LaravelJsonApi\Testing\MakesJsonApiRequests;
 use Laravel\Passport\Passport;
-use Tests\Concerns\FactoryHelpers;
 use Tests\TenantedTestCase;
 
 class LenderQuoteAlgorithmTest extends TenantedTestCase
@@ -31,8 +31,8 @@ class LenderQuoteAlgorithmTest extends TenantedTestCase
     /** @test */
     public function it_checks_the_schema_format_of_a_single_lender_quote_algorithm()
     {
-        /* @var \App\Models\LenderQuoteAlgorithm\Term $lenderQuoteAlgorithm */
-        $lenderQuoteAlgorithm = FactoryHelpers::factory('lender-quote-algorithms')->create();
+        /** @var \App\Models\LenderQuoteAlgorithm\Term $lenderQuoteAlgorithm */
+        $lenderQuoteAlgorithm = factory(LenderQuoteAlgorithm::class)->create();
 
         $this
             ->withResourceType('lender-quote-algorithms')

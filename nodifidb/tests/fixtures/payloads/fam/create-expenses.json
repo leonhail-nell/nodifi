@@ -2,7 +2,6 @@
     "type": "expenses",
     @unless (isset($attributes))
     "attributes": {
-        "lead-expense-type": "Loan Payment",
         "expense-group": "Property Investment",
         "payment-amount": 1000,
         "payment-frequency": null,

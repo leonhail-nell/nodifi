@@ -2,7 +2,7 @@
 
 namespace App\Models\Central;
 
-use Illuminate\Database\Eloquent\Model;
+use App\Models\Model;
 
 class HemScaleCategory extends Model
 {

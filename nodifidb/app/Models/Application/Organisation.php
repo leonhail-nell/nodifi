@@ -2,7 +2,7 @@
 
 namespace App\Models\Application;
 
-use Illuminate\Database\Eloquent\Model;
+use App\Models\Model;
 
 class Organisation extends Model
 {
@@ -40,12 +40,12 @@ class Organisation extends Model
 
     public function themes()
     {
-        return $this->hasMany('\App\Models\Application\Theme');
+        return $this->hasMany(Theme::class);
     }
 
     public function groups()
     {
-        return $this->hasMany('\App\Models\Application\Group');
+        return $this->hasMany(Group::class);
     }
 
     public function applications()

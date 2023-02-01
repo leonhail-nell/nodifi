@@ -1,11 +1,10 @@
 <?php
 
-namespace App\Listeners\tenant\group;
+namespace App\Listeners\Tenant\Group;
 
 use App\Events\Lead\Created;
 use App\Nodifi\Facades\SmsSender;
 use Illuminate\Contracts\Queue\ShouldQueue;
-use Illuminate\Support\Facades\Log;
 
 class LeadifyEventSubscriber implements ShouldQueue
 {
@@ -22,9 +21,7 @@ class LeadifyEventSubscriber implements ShouldQueue
         $name = $lead->person_1_first_name;
         $mobile = $lead->person_1_mobile;
 
-        Log::info('LISTEN LeadifyEventSubscriber. Params: ', [$name, $mobile]);
-
-        if (! empty($name) && empty(! $mobile)) {
+        if (! empty($name) && ! empty($mobile)) {
             return SmsSender::send([
                 'sms_text' => __('sms.online_loans.leads_quote', ['name' => $name]),
                 'mobile_number' => $mobile,

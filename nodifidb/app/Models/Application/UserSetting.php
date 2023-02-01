@@ -3,7 +3,7 @@
 namespace App\Models\Application;
 
 use App\Http\Helpers\JsonApi\Resources;
-use Illuminate\Database\Eloquent\Model;
+use App\Models\Model;
 use Illuminate\Support\Collection;
 
 class UserSetting extends Model

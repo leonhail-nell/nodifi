@@ -2,9 +2,10 @@
 
 namespace Tests\Feature\Api\Resources\FAM;
 
+use App\Models\Application\Application;
+use App\Models\Application\Income;
 use CloudCreativity\LaravelJsonApi\Testing\MakesJsonApiRequests;
 use Laravel\Passport\Passport;
-use Tests\Concerns\FactoryHelpers;
 use Tests\TenantedTestCase;
 
 class IncomeResourceTest extends TenantedTestCase
@@ -22,7 +23,7 @@ class IncomeResourceTest extends TenantedTestCase
     public function it_can_create_an_income_resource()
     {
         /** @var \App\Models\Application\Application $application */
-        $application = FactoryHelpers::factory('applications')->create();
+        $application = factory(Application::class)->create();
 
         $this
             ->withResourceType('incomes')
@@ -79,7 +80,7 @@ class IncomeResourceTest extends TenantedTestCase
     /** @test */
     public function it_can_update_income_resource()
     {
-        $income = FactoryHelpers::factory('incomes')->state('with-application')->create();
+        $income = factory(Income::class)->state('with-application')->create();
 
         $this
             ->withResourceType('incomes')
@@ -129,7 +130,7 @@ class IncomeResourceTest extends TenantedTestCase
     /** @test */
     public function it_can_delete_any_income()
     {
-        $income = FactoryHelpers::factory('incomes')->state('with-application')->create();
+        $income = factory(Income::class)->state('with-application')->create();
 
         $this
             ->withResourceType('incomes')

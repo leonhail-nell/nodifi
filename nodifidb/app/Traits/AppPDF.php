@@ -107,38 +107,32 @@ trait AppPDF
             return;
         }
 
+        $livingExpenseColumns = collect(Schema::getColumnListing('expenses'))
+            ->filter(fn ($column) => Str::startsWith($column, 'living'))
+            ->sort()
+            ->values();
+
         foreach ($expenses as $key => $expense) {
             $owners = self::getOwners($expense);
 
             if (! empty($expense->kind)) {
-                $kind = Helpers::getKindName('Expense', $expense->kind->id);
+                $kind = Helpers::getKindName('Expense', $expense->kind_id);
 
                 if ($kind == 'Living Expenses') {
-                    $columns = Schema::getColumnListing('expenses');
-
-                    foreach ($columns as $key => $col) {
-                        if (Str::startsWith($col, 'living')) {
-                            $living[] = $col;
-                        }
-                    }
-
-                    foreach ($living as $key => $field) {
+                    foreach ($livingExpenseColumns as $field) {
                         $livingArr[] = [
                             'Type' => $field === 'living_tv_and_communications' ? str_replace('Tv', 'TV', self::formatLabel($field)) : self::formatLabel($field),
                             'Owners' => $owners,
-                            'Amount' => self::formatMoney($expense->$field),
-
+                            'Amount' => self::formatMoney($expense->{$field}),
                         ];
 
-                        $combined += $expense->$field;
+                        $combined += $expense->{$field};
                     }
                 } else {
                     $array[] = [
-
                         'Type' => $kind,
                         'Owners' => $owners,
                         'Amount' => self::formatMoney($expense->payment_amount),
-
                     ];
 
                     $combined += $expense->payment_amount;
@@ -148,12 +142,10 @@ trait AppPDF
             }
         }
 
-        // if (!empty($livingArr)) {
-        //     $array += $livingArr;
-        // }
-        $mergeArr = array_merge($array, $livingArr);
-
-        return [$mergeArr, self::formatMoney($combined)];
+        return [
+            array_merge($array, $livingArr),
+            self::formatMoney($combined),
+        ];
     }
 
     public static function assets($assets): array

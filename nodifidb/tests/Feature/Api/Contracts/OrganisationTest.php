@@ -2,9 +2,9 @@
 
 namespace Tests\Feature\Api\Contracts;
 
+use App\Models\Application\Organisation;
 use CloudCreativity\LaravelJsonApi\Testing\MakesJsonApiRequests;
 use Laravel\Passport\Passport;
-use Tests\Concerns\FactoryHelpers;
 use Tests\TenantedTestCase;
 
 class OrganisationTest extends TenantedTestCase
@@ -31,8 +31,8 @@ class OrganisationTest extends TenantedTestCase
     /** @test */
     public function it_checks_the_schema_format_of_a_single_organisation()
     {
-        /* @var \App\Models\Application\Organisation $organisation */
-        $organisation = FactoryHelpers::factory('organisations')->create([
+        /** @var \App\Models\Application\Organisation $organisation */
+        $organisation = factory(Organisation::class)->create([
             'slug' => 'my-organisation',
         ]);
 

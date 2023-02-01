@@ -2,14 +2,12 @@
 
 namespace Tests\Feature\Permissions\Applications\Reference;
 
-use App\Models\Application\Assister;
+use App\Http\Helpers\JsonApi\Resources;
 use App\User;
 use CloudCreativity\LaravelJsonApi\Testing\MakesJsonApiRequests;
 use Illuminate\Http\Response;
-use Illuminate\Support\Arr;
 use Laravel\Passport\Passport;
 use Tests\Concerns\AuthenticatesApiUsers;
-use Tests\Concerns\FactoryHelpers;
 use Tests\Concerns\YieldsResources;
 use Tests\TenantedTestCase;
 
@@ -48,11 +46,7 @@ abstract class ReferenceResourceTest extends TenantedTestCase
      */
     public function can_read_a_reference_resource(string $resource)
     {
-        if ($resource != 'assisters') {
-            $record = FactoryHelpers::factory($resource)->create();
-        } else {
-            $record = Assister::slug(Arr::random(config('values.assisters')));
-        }
+        $record = Resources::getModel($resource)->first();
 
         $this
             ->withResourceType($resource)
@@ -67,7 +61,7 @@ abstract class ReferenceResourceTest extends TenantedTestCase
      */
     public function cannot_update_a_reference_resource(string $resource)
     {
-        $record = FactoryHelpers::factory($resource)->create();
+        $record = Resources::getModel($resource)->first();
 
         $this
             ->withResourceType($resource)
@@ -86,7 +80,7 @@ abstract class ReferenceResourceTest extends TenantedTestCase
      */
     public function cannot_delete_a_reference_resource(string $resource)
     {
-        $record = FactoryHelpers::factory($resource)->create();
+        $record = Resources::getModel($resource)->first();
 
         $this
             ->withResourceType($resource)

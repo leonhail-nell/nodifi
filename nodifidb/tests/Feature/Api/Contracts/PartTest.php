@@ -2,9 +2,9 @@
 
 namespace Tests\Feature\Api\Contracts;
 
+use App\Models\Application\Part;
 use CloudCreativity\LaravelJsonApi\Testing\MakesJsonApiRequests;
 use Laravel\Passport\Passport;
-use Tests\Concerns\FactoryHelpers;
 use Tests\TenantedTestCase;
 
 class PartTest extends TenantedTestCase
@@ -22,7 +22,7 @@ class PartTest extends TenantedTestCase
     public function it_returns_the_paginated_list_of_parts()
     {
         /** @var \App\Models\Application\Part $part */
-        $part = FactoryHelpers::factory('parts', 2)->create();
+        $part = factory(Part::class, 2)->create();
 
         $this
             ->withResourceType('parts')
@@ -35,8 +35,8 @@ class PartTest extends TenantedTestCase
     /** @test */
     public function it_checks_the_schema_format_of_a_single_part()
     {
-        /* @var \App\Models\Application\Part $part */
-        $part = FactoryHelpers::factory('parts')->create();
+        /** @var \App\Models\Application\Part $part */
+        $part = factory(Part::class)->create();
 
         $this
             ->withResourceType('parts')

@@ -2,11 +2,12 @@
 
 namespace Tests\Unit\Lixi\Resource\Actions;
 
+use App\Models\Application\Application;
 use App\Models\Application\Expense;
+use App\Models\Application\Person;
 use App\Nodifi\Lixi\Actions\AssociateLivingExpenses;
 use App\Nodifi\Lixi\LixiPackage;
 use App\Nodifi\Lixi\LixiTraveler;
-use Tests\Concerns\FactoryHelpers;
 use Tests\TenantedTestCase;
 
 /**
@@ -19,7 +20,7 @@ class AssociateLivingExpensesTest extends TenantedTestCase
     public function it_associates_living_expenses_with_an_application()
     {
         $traveler = LixiTraveler::make()->setApplication(
-            FactoryHelpers::factory('applications')->create()
+            factory(Application::class)->create()
         )->setLixiPackage(LixiPackage::make($this->fixture('lixi/package/mycrm-2521440')));
 
         AssociateLivingExpenses::make($traveler)->execute();
@@ -35,12 +36,12 @@ class AssociateLivingExpensesTest extends TenantedTestCase
     public function it_associates_living_expenses_with_an_applicant()
     {
         $traveler = LixiTraveler::make()->setApplication(
-            $application = FactoryHelpers::factory('applications')->create()
+            $application = factory(Application::class)->create()
         )->setLixiPackage(LixiPackage::make($this->fixture('lixi/package/mycrm-2521440')));
 
         $traveler->setFamResource(
             'Family_5163095',
-            ($person = $application->people()->save(FactoryHelpers::factory('people')->make()))->getKey()
+            ($person = $application->people()->save(factory(Person::class)->make()))->getKey()
         );
 
         AssociateLivingExpenses::make($traveler)->execute();
@@ -61,17 +62,17 @@ class AssociateLivingExpensesTest extends TenantedTestCase
     public function it_associates_living_expenses_with_all_applicants()
     {
         $traveler = LixiTraveler::make()->setApplication(
-            $application = FactoryHelpers::factory('applications')->create()
+            $application = factory(Application::class)->create()
         )->setLixiPackage(LixiPackage::make($this->fixture('lixi/package/mycrm-b7cd9129-6f0a-47a8-b2a8-d53dcccdb8aa-multiple-applicant-expenses')));
 
         $traveler->setFamResource(
             'Family_7635048',
-            ($person1 = $application->people()->save(FactoryHelpers::factory('people')->make()))->getKey()
+            ($person1 = $application->people()->save(factory(Person::class)->make()))->getKey()
         );
 
         $traveler->setFamResource(
             'Family_7642234',
-            ($person2 = $application->people()->save(FactoryHelpers::factory('people')->make()))->getKey()
+            ($person2 = $application->people()->save(factory(Person::class)->make()))->getKey()
         );
 
         AssociateLivingExpenses::make($traveler)->execute();
@@ -91,7 +92,7 @@ class AssociateLivingExpensesTest extends TenantedTestCase
     public function it_handles_no_expense_details()
     {
         $traveler = LixiTraveler::make()->setApplication(
-            FactoryHelpers::factory('applications')->create()
+            factory(Application::class)->create()
         )->setLixiPackage(LixiPackage::make([
             'Package' => [
                 'Content' => [
@@ -116,7 +117,7 @@ class AssociateLivingExpensesTest extends TenantedTestCase
     public function it_handles_no_category_details()
     {
         $traveler = LixiTraveler::make()->setApplication(
-            FactoryHelpers::factory('applications')->create()
+            factory(Application::class)->create()
         )->setLixiPackage(LixiPackage::make([
             'Package' => [
                 'Content' => [
@@ -153,7 +154,7 @@ class AssociateLivingExpensesTest extends TenantedTestCase
     public function it_increments_existing_living_expense_records_of_the_same_kind()
     {
         $traveler = LixiTraveler::make()->setApplication(
-            $application = FactoryHelpers::factory('applications')->create()
+            $application = factory(Application::class)->create()
         )->setLixiPackage(LixiPackage::make([
             'Package' => [
                 'Content' => [

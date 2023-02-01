@@ -2,10 +2,10 @@
 
 namespace Tests\Feature\Api\Contracts;
 
+use App\Models\Application\TermGroup;
 use CloudCreativity\LaravelJsonApi\Testing\MakesJsonApiRequests;
 use Laravel\Passport\Passport;
 use TermSeeder;
-use Tests\Concerns\FactoryHelpers;
 use Tests\TenantedTestCase;
 
 class TermGroupTest extends TenantedTestCase
@@ -34,8 +34,8 @@ class TermGroupTest extends TenantedTestCase
     /** @test */
     public function it_checks_the_schema_format_of_a_single_term_group()
     {
-        /* @var \App\Models\Application\TermGroup $termGroup */
-        $termGroup = FactoryHelpers::factory('term-groups')->create([
+        /** @var \App\Models\Application\TermGroup $termGroup */
+        $termGroup = factory(TermGroup::class)->create([
             'source' => 'api',
         ]);
 
@@ -54,8 +54,8 @@ class TermGroupTest extends TenantedTestCase
      */
     public function it_sets_valid_source_enum_values(?string $source)
     {
-        /* @var \App\Models\Application\TermGroup $termGroup */
-        $termGroup = FactoryHelpers::factory('term-groups')->create([
+        /** @var \App\Models\Application\TermGroup $termGroup */
+        $termGroup = factory(TermGroup::class)->create([
             'source' => $source,
         ]);
 

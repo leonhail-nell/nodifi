@@ -116,6 +116,10 @@ abstract class TenantedTestCase extends TestCase
 
     public function prepareTenantDatabase(?Tenant $tenant = null): void
     {
+        if (! TenantDatabaseState::shouldMigrate()) {
+            return;
+        }
+
         $this->artisan('tenants:migrate', [
             '--tenants' => [$tenant->id ?? TenantDatabaseState::$tenant->id],
         ]);

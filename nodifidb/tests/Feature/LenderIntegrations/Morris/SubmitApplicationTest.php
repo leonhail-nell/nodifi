@@ -4,6 +4,7 @@ namespace Tests\Feature\LenderIntegrations\Morris;
 
 use App\Http\Controllers\BoxController;
 use App\Mail\SendMail;
+use App\Models\Application\Application;
 use App\Models\Application\Connector;
 use Closure;
 use Illuminate\Http\UploadedFile;
@@ -14,7 +15,6 @@ use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 use Mockery\MockInterface;
 use Tests\Concerns\AuthenticatesApiUsers;
-use Tests\Concerns\FactoryHelpers;
 use Tests\TenantedTestCase;
 
 /**
@@ -48,7 +48,7 @@ class SubmitApplicationTest extends TenantedTestCase
         $user = $this->resolveActor('user');
 
         /** @var \App\Models\Application\Application */
-        $application = FactoryHelpers::factory('applications')->states([
+        $application = factory(Application::class)->states([
             'target-assister',
             'with-flowStatuses',
             'consumer-individual',
@@ -108,7 +108,7 @@ class SubmitApplicationTest extends TenantedTestCase
         Date::setTestNow('2022-12-02 10:00:00');
 
         /** @var \App\Models\Application\Application */
-        $application = FactoryHelpers::factory('applications')->states([
+        $application = factory(Application::class)->states([
             'target-assister',
             'with-flowStatuses',
             'consumer-individual',
@@ -136,7 +136,7 @@ class SubmitApplicationTest extends TenantedTestCase
     public function should_be_able_to_have_external_data_after_successful_submission_morris_lender()
     {
         /** @var \App\Models\Application\Application */
-        $application = FactoryHelpers::factory('applications')->states([
+        $application = factory(Application::class)->states([
             'target-assister',
             'with-flowStatuses',
             'consumer-individual',
@@ -167,7 +167,7 @@ class SubmitApplicationTest extends TenantedTestCase
         Date::setTestNow('2022-12-02 10:00:00');
 
         /** @var \App\Models\Application\Application */
-        $application = FactoryHelpers::factory('applications')->states([
+        $application = factory(Application::class)->states([
             'target-assister',
             'with-flowStatuses',
             'consumer-individual',
@@ -249,7 +249,7 @@ class SubmitApplicationTest extends TenantedTestCase
         Date::setTestNow('2022-12-02 10:00:00');
 
         /** @var \App\Models\Application\Application */
-        $application = FactoryHelpers::factory('applications')->states([
+        $application = factory(Application::class)->states([
             'target-assister',
             'with-flowStatuses',
             'consumer-individual',
@@ -375,7 +375,7 @@ class SubmitApplicationTest extends TenantedTestCase
         Date::setTestNow('2022-12-02 10:00:00');
 
         /** @var \App\Models\Application\Application */
-        $application = FactoryHelpers::factory('applications')->states([
+        $application = factory(Application::class)->states([
             'target-assister',
             'with-flowStatuses',
             'consumer-individual',
@@ -433,7 +433,7 @@ class SubmitApplicationTest extends TenantedTestCase
                 $connector = factory(Connector::class)->states('active', 'morris')->create();
                 $connector->owner()->associate($user)->save();
 
-                $application = FactoryHelpers::factory('applications')->states([
+                $application = factory(Application::class)->states([
                     'target-lender',
                     'with-flowStatuses',
                     'consumer-individual',
@@ -451,7 +451,7 @@ class SubmitApplicationTest extends TenantedTestCase
         ];
         yield 'Assister' => [
             function () {
-                $application = FactoryHelpers::factory('applications')->states([
+                $application = factory(Application::class)->states([
                     'target-assister',
                     'with-flowStatuses',
                     'consumer-individual',
@@ -473,7 +473,7 @@ class SubmitApplicationTest extends TenantedTestCase
                 $connector = factory(Connector::class)->states('active', 'morris')->create();
                 $connector->owner()->associate($user)->save();
 
-                $application = FactoryHelpers::factory('applications')->states([
+                $application = factory(Application::class)->states([
                     'with-flowStatuses',
                     'consumer-individual',
                 ])->create([

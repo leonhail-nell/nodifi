@@ -2,9 +2,11 @@
 
 namespace Tests\Feature\Api\Contracts\Services;
 
+use App\Models\Application\Application;
+use App\Models\Application\Part;
+use App\Models\Application\Person;
 use App\Nodifi\Enum\Values\LoanType;
 use Laravel\Passport\Passport;
-use Tests\Concerns\FactoryHelpers;
 use Tests\TenantedTestCase;
 
 class ConvertApplicationServiceTest extends TenantedTestCase
@@ -19,15 +21,15 @@ class ConvertApplicationServiceTest extends TenantedTestCase
     /** @test */
     public function it_can_convert_an_application()
     {
-        $application = FactoryHelpers::factory('applications')->state('commercial-entity')->create();
+        $application = factory(Application::class)->state('commercial-entity')->create();
 
         /** @var \App\Models\Application\Person $person1 */
         $person1 = $application->people()->save(
-            FactoryHelpers::factory('people')->make()
+            factory(Person::class)->make()
         );
 
         $part2 = $application->parts()->save(
-            FactoryHelpers::factory('parts')->state('director')->make()
+            factory(Part::class)->state('director')->make()
         );
 
         $part2->parent()->associate($application->loan);

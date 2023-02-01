@@ -2,9 +2,9 @@
 
 namespace Tests\Feature\Api\Contracts;
 
+use App\Models\Application\Asset;
 use CloudCreativity\LaravelJsonApi\Testing\MakesJsonApiRequests;
 use Laravel\Passport\Passport;
-use Tests\Concerns\FactoryHelpers;
 use Tests\TenantedTestCase;
 
 class AssetTest extends TenantedTestCase
@@ -22,7 +22,7 @@ class AssetTest extends TenantedTestCase
     public function it_returns_the_paginated_list_of_assets()
     {
         /** @var \App\Models\Application\Asset $asset */
-        $asset = FactoryHelpers::factory('assets', 2)->create();
+        $asset = factory(Asset::class, 2)->create();
 
         $this
             ->withResourceType('assets')
@@ -39,8 +39,8 @@ class AssetTest extends TenantedTestCase
      */
     public function it_sets_valid_financial_institution_enum_values(?string $financialInstitution)
     {
-        /* @var \App\Models\Application\Asset $asset */
-        $asset = FactoryHelpers::factory('assets')->create([
+        /** @var \App\Models\Application\Asset $asset */
+        $asset = factory(Asset::class)->create([
             'financial_institution' => $financialInstitution,
         ]);
 
@@ -59,8 +59,8 @@ class AssetTest extends TenantedTestCase
      */
     public function it_sets_valid_for_being_refinanced_enum_values(?string $boolean)
     {
-        /* @var \App\Models\Application\Asset $asset */
-        $asset = FactoryHelpers::factory('assets')->create([
+        /** @var \App\Models\Application\Asset $asset */
+        $asset = factory(Asset::class)->create([
             'being_refinanced' => $boolean,
         ]);
 
@@ -79,8 +79,8 @@ class AssetTest extends TenantedTestCase
      */
     public function it_sets_valid_for_being_sold_traded_enum_values(?string $boolean)
     {
-        /* @var \App\Models\Application\Asset $asset */
-        $asset = FactoryHelpers::factory('assets')->create([
+        /** @var \App\Models\Application\Asset $asset */
+        $asset = factory(Asset::class)->create([
             'being_sold_traded' => $boolean,
         ]);
 
@@ -99,8 +99,8 @@ class AssetTest extends TenantedTestCase
      */
     public function it_sets_valid_for_covered_by_insurance_enum_values(?string $boolean)
     {
-        /* @var \App\Models\Application\Asset $asset */
-        $asset = FactoryHelpers::factory('assets')->create([
+        /** @var \App\Models\Application\Asset $asset */
+        $asset = factory(Asset::class)->create([
             'covered_by_insurance' => $boolean,
         ]);
 

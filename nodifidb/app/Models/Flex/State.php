@@ -49,16 +49,16 @@ class State extends FlexModel
 
     public function step()
     {
-        return $this->belongsTo("$this->modelPath\Step");
+        return $this->belongsTo(Step::class);
     }
 
     public function stateType()
     {
-        return $this->belongsTo("$this->modelPath\StateType");
+        return $this->belongsTo(StateType::class);
     }
 
     public function methods()
     {
-        return $this->morphMany("$this->modelPath\Method", 'methodable');
+        return $this->morphMany(Method::class, 'methodable');
     }
 }

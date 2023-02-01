@@ -4,13 +4,12 @@
 
 use App\Models\Application\Field;
 use Faker\Generator as Faker;
+use Illuminate\Support\Str;
 
-$factory->define(Field::class, function (Faker $faker) {
-    return [
-        'id' => $faker->unique()->word().'-'.strval(mt_rand(1, 29) + mt_rand(1, 29)),
-        'active' => 1,
-        'resource' => $faker->name(),
-        'name' => $faker->name(),
-        'label' => $faker->name(),
-    ];
-});
+$factory->define(Field::class, fn (Faker $faker) => [
+    'id' => sprintf('%s-%s', Str::random(), random_int(1000, 9999)),
+    'active' => 1,
+    'resource' => $faker->name(),
+    'name' => $faker->name(),
+    'label' => $faker->name(),
+]);

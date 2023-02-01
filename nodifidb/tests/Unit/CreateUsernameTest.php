@@ -28,7 +28,7 @@ class CreateUsernameTest extends TenantedTestCase
     {
         $next = Resources::getModel('users')->nextId();
 
-        $this->assertRegExp('/^[a-z0-9]{6}\.\d+$/i', $username = TenantUserHelpers::createUsername('', 'Last'));
+        $this->assertMatchesRegularExpression('/^[a-z0-9]{6}\.\d+$/i', $username = TenantUserHelpers::createUsername('', 'Last'));
         $this->assertStringEndsWith(".{$next}", $username);
     }
 
@@ -37,7 +37,7 @@ class CreateUsernameTest extends TenantedTestCase
     {
         $next = Resources::getModel('users')->nextId();
 
-        $this->assertRegExp('/^[a-z0-9]{6}\.\d+$/i', $username = TenantUserHelpers::createUsername(null, 'Last'));
+        $this->assertMatchesRegularExpression('/^[a-z0-9]{6}\.\d+$/i', $username = TenantUserHelpers::createUsername(null, 'Last'));
         $this->assertStringEndsWith(".{$next}", $username);
     }
 
@@ -46,7 +46,7 @@ class CreateUsernameTest extends TenantedTestCase
     {
         $next = Resources::getModel('users')->nextId();
 
-        $this->assertRegExp('/^[a-z0-9]{6}\.\d+$/i', $username = TenantUserHelpers::createUsername('First', ''));
+        $this->assertMatchesRegularExpression('/^[a-z0-9]{6}\.\d+$/i', $username = TenantUserHelpers::createUsername('First', ''));
         $this->assertStringEndsWith(".{$next}", $username);
     }
 
@@ -55,7 +55,7 @@ class CreateUsernameTest extends TenantedTestCase
     {
         $next = Resources::getModel('users')->nextId();
 
-        $this->assertRegExp('/^[a-z0-9]{6}\.\d+$/i', $username = TenantUserHelpers::createUsername('First', null));
+        $this->assertMatchesRegularExpression('/^[a-z0-9]{6}\.\d+$/i', $username = TenantUserHelpers::createUsername('First', null));
         $this->assertStringEndsWith(".{$next}", $username);
     }
 
@@ -64,7 +64,7 @@ class CreateUsernameTest extends TenantedTestCase
     {
         $next = Resources::getModel('users')->nextId();
 
-        $this->assertRegExp('/^[a-z0-9]{6}\.\d+$/i', $username = TenantUserHelpers::createUsername('', ''));
+        $this->assertMatchesRegularExpression('/^[a-z0-9]{6}\.\d+$/i', $username = TenantUserHelpers::createUsername('', ''));
         $this->assertStringEndsWith(".{$next}", $username);
     }
 
@@ -73,7 +73,7 @@ class CreateUsernameTest extends TenantedTestCase
     {
         $next = Resources::getModel('users')->nextId();
 
-        $this->assertRegExp('/^[a-z0-9]{6}\.\d+$/i', $username = TenantUserHelpers::createUsername(null, null));
+        $this->assertMatchesRegularExpression('/^[a-z0-9]{6}\.\d+$/i', $username = TenantUserHelpers::createUsername(null, null));
         $this->assertStringEndsWith(".{$next}", $username);
     }
 
@@ -82,7 +82,7 @@ class CreateUsernameTest extends TenantedTestCase
     {
         $next = Resources::getModel('users')->nextId();
 
-        $this->assertRegExp('/^[a-z0-9]{6}\.\d+$/i', $username = TenantUserHelpers::createUsername());
+        $this->assertMatchesRegularExpression('/^[a-z0-9]{6}\.\d+$/i', $username = TenantUserHelpers::createUsername());
         $this->assertStringEndsWith(".{$next}", $username);
     }
 

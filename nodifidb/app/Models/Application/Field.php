@@ -2,7 +2,8 @@
 
 namespace App\Models\Application;
 
-use Illuminate\Database\Eloquent\Model;
+use App\Models\Flex\Flow;
+use App\Models\Model;
 
 class Field extends Model
 {
@@ -45,17 +46,17 @@ class Field extends Model
 
     public function validations()
     {
-        return $this->hasMany('\App\Models\Application\Validation');
+        return $this->hasMany(Validation::class);
     }
 
     public function validationRules()
     {
-        return $this->hasMany('\App\Models\Application\ValidationRule');
+        return $this->hasMany(ValidationRule::class);
     }
 
     public function flows()
     {
-        return $this->belongsToMany('\App\Models\Flex\Flow', 'field_flx1_flow');
+        return $this->belongsToMany(Flow::class, 'field_flx1_flow');
     }
 
     public static function foreignKeyName()

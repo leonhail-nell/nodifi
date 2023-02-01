@@ -196,7 +196,7 @@ class SimpleKycClient implements Client
     {
         $method = strtolower($method);
 
-        /* @var \Zttp\ZttpResponse $this->response */
+        /** @var \Zttp\ZttpResponse $this->response */
         $this->response = $this->request->{$method}($this->url($url), $fields);
 
         if ($this->response->isServerError()) {

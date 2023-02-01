@@ -2,7 +2,7 @@
 
 namespace App\Models\Application;
 
-use Illuminate\Database\Eloquent\Model;
+use App\Models\Model;
 
 class Software extends Model
 {
@@ -54,6 +54,6 @@ class Software extends Model
 
     public function mappings()
     {
-        return $this->hasMany('\App\Models\Application\Mapping');
+        return $this->hasMany(Mapping::class);
     }
 }

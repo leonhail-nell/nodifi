@@ -2,10 +2,9 @@
 
 namespace Tests\Feature\Postman\Authentication;
 
+use App\User;
 use CloudCreativity\LaravelJsonApi\Testing\MakesJsonApiRequests;
-use Illuminate\Support\Facades\Hash;
 use Tests\Concerns\AuthenticatesApiUsers;
-use Tests\Concerns\FactoryHelpers;
 use Tests\TenantedTestCase;
 
 class AdminTest extends TenantedTestCase
@@ -17,8 +16,8 @@ class AdminTest extends TenantedTestCase
     public function it_can_authenticate_as_an_admin_user()
     {
         $client = $this->createClient(
-            $user = FactoryHelpers::factory('users')->states('active', 'admin')->create([
-                'password' => Hash::make('secret'),
+            $user = factory(User::class)->states('active', 'admin')->create([
+                'password' => '$2y$10$SPoygOC05qJFpYSkze1dHO56u2geiZQ1qLAXZ/XFHpzl7IwqPEi5m', // secret
             ])
         );
 

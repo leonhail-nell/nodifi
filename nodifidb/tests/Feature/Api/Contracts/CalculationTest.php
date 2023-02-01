@@ -2,9 +2,9 @@
 
 namespace Tests\Feature\Api\Contracts;
 
+use App\Models\Application\Application;
 use CloudCreativity\LaravelJsonApi\Testing\MakesJsonApiRequests;
 use Laravel\Passport\Passport;
-use Tests\Concerns\FactoryHelpers;
 use Tests\TenantedTestCase;
 
 class CalculationTest extends TenantedTestCase
@@ -21,8 +21,8 @@ class CalculationTest extends TenantedTestCase
     /** @test */
     public function it_can_list_calculation_resource()
     {
-        /** @var \App\Models\Application\Application */
-        FactoryHelpers::factory('applications', 20)
+        /** @var \Illumiante\Support\Collection<array-key, App\Models\Application\Application> */
+        factory(Application::class, 20)
             ->state('consumer-individual')
             ->create();
 
@@ -37,9 +37,9 @@ class CalculationTest extends TenantedTestCase
     public function it_can_show_calculation_resource()
     {
         /** @var \App\Models\Application\Application */
-        $application = FactoryHelpers::factory('applications')
-                            ->state('consumer-individual')
-                            ->create();
+        $application = factory(Application::class)
+            ->state('consumer-individual')
+            ->create();
 
         $this
             ->withResourceType('calculations')
@@ -57,9 +57,9 @@ class CalculationTest extends TenantedTestCase
     public function it_sets_valid_application_type_enum_values(?string $applicationType)
     {
         /** @var \App\Models\Application\Application */
-        $application = FactoryHelpers::factory('applications')
-                            ->state('consumer-individual')
-                            ->create();
+        $application = factory(Application::class)
+            ->state('consumer-individual')
+            ->create();
 
         $application->calculation()->update(['application_type' => $applicationType]);
 
@@ -79,9 +79,9 @@ class CalculationTest extends TenantedTestCase
     public function it_sets_valid_app_loan_type_enum_values(?string $appLoanType)
     {
         /** @var \App\Models\Application\Application */
-        $application = FactoryHelpers::factory('applications')
-                            ->state('consumer-individual')
-                            ->create();
+        $application = factory(Application::class)
+            ->state('consumer-individual')
+            ->create();
 
         $application->calculation()->update(['app_loan_type' => $appLoanType]);
 

@@ -4,15 +4,14 @@
 
 use App\Models\Application\ConnectorType;
 use Faker\Generator as Faker;
+use Illuminate\Support\Str;
 
-$factory->define(ConnectorType::class, function (Faker $faker) {
-    return [
-        'name' => $faker->word(),
-        'description' => $faker->sentence(),
-        'slug' => $faker->unique()->slug(),
-        'lender_submission_flow_slug' => $faker->unique()->slug(),
-    ];
-});
+$factory->define(ConnectorType::class, fn (Faker $faker) => [
+    'name' => $faker->word(),
+    'description' => $faker->sentence(),
+    'slug' => Str::slug($faker->sentence()),
+    'lender_submission_flow_slug' => Str::slug($faker->sentence()),
+]);
 
 $factory->state(ConnectorType::class, 'active', fn () => [
     'active' => true,

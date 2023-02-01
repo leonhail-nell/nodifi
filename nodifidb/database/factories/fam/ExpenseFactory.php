@@ -2,21 +2,19 @@
 
 /** @var \Illuminate\Database\Eloquent\Factory $factory */
 
+use App\Models\Application\Application;
 use App\Models\Application\Expense;
 use App\Nodifi\Enum\Kinds\Expense as ExpenseEnum;
 use App\Nodifi\Enum\Values\Frequency;
 use Faker\Generator as Faker;
-use Tests\Concerns\FactoryHelpers;
 
-$factory->define(Expense::class, function (Faker $faker) {
-    return [
-        'financial_institution' => $faker->randomElement(config('values.financial_institutions')),
-        'other_institution' => $faker->unique()->sentence(),
-    ];
-});
+$factory->define(Expense::class, fn (Faker $faker) => [
+    'financial_institution' => $faker->randomElement(config('values.financial_institutions')),
+    'other_institution' => $faker->sentence(nbWords: 8, variableNbWords: true),
+]);
 
 $factory->state(Expense::class, 'with-application', fn () => [
-    'application_id' => FactoryHelpers::factory('applications'),
+    'application_id' => factory(Application::class),
 ]);
 
 $factory->state(Expense::class, 'living-expenses', fn () => [
@@ -80,7 +78,7 @@ $factory->state(Expense::class, 'fuel-card-daily-frequency', fn () => [
 ]);
 
 $factory
-    ->state(Expense::class, 'null', [])
+    ->state(Expense::class, 'null', fn () => [])
     ->afterMakingState(Expense::class, 'null', function (Expense $expense) {
         foreach (array_keys($expense->getAttributes()) as $attribute) {
             $expense->setAttribute($attribute, null);

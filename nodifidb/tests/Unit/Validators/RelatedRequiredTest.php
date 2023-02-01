@@ -4,10 +4,10 @@ namespace Tests\Unit\Validators;
 
 use App\Http\Helpers\JsonApi\Resources;
 use App\Models\Application\Asset;
+use App\Models\Application\Business;
 use App\Models\Application\ValidationRule;
 use App\Nodifi\ValidationEngine\ValidatorInterface;
 use App\Nodifi\ValidationEngine\Validators\RelatedRequiredValidator;
-use Tests\Concerns\FactoryHelpers;
 use Tests\TenantedTestCase;
 
 class RelatedRequiredTest extends TenantedTestCase
@@ -24,7 +24,7 @@ class RelatedRequiredTest extends TenantedTestCase
 
         $this->validator = new RelatedRequiredValidator;
 
-        $this->rule = tap(FactoryHelpers::factory('validation-rules')->create([
+        $this->rule = tap(factory(ValidationRule::class)->create([
             'id' => 'test-29',
             'resource' => 'assets',
             'active' => '1',
@@ -46,9 +46,9 @@ class RelatedRequiredTest extends TenantedTestCase
     /** @test */
     public function it_has_valid_required_records_within_the_bound_range()
     {
-        $asset = tap(FactoryHelpers::factory('assets')->create(), function (Asset $asset) {
+        $asset = tap(factory(Asset::class)->create(), function (Asset $asset) {
             $asset->businesses()->saveMany(
-                FactoryHelpers::factory('businesses')->times(3)->make()
+                factory(Business::class)->times(3)->make()
             );
         });
 
@@ -58,9 +58,9 @@ class RelatedRequiredTest extends TenantedTestCase
     /** @test */
     public function it_has_less_required_records_than_the_minimum_required()
     {
-        $asset = tap(FactoryHelpers::factory('assets')->create(), function (Asset $asset) {
+        $asset = tap(factory(Asset::class)->create(), function (Asset $asset) {
             $asset->businesses()->save(
-                FactoryHelpers::factory('businesses')->make()
+                factory(Business::class)->make()
             );
         });
 
@@ -70,9 +70,9 @@ class RelatedRequiredTest extends TenantedTestCase
     /** @test */
     public function it_has_more_required_records_than_the_maximum_allowed()
     {
-        $asset = tap(FactoryHelpers::factory('assets')->create(), function (Asset $asset) {
+        $asset = tap(factory(Asset::class)->create(), function (Asset $asset) {
             $asset->businesses()->saveMany(
-                FactoryHelpers::factory('businesses')->times(5)->make()
+                factory(Business::class)->times(5)->make()
             );
         });
 

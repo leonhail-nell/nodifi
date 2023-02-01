@@ -5,8 +5,6 @@
 use App\Models\Central\HemLenderFamilySituation;
 use Faker\Generator as Faker;
 
-$factory->define(HemLenderFamilySituation::class, function (Faker $faker) {
-    return [
-        //
-    ];
-});
+$factory->define(HemLenderFamilySituation::class, fn (Faker $faker) => [
+    //
+]);

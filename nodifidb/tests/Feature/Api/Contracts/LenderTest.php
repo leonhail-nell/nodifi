@@ -2,9 +2,9 @@
 
 namespace Tests\Feature\Api\Contracts;
 
+use App\Models\Application\Lender;
 use CloudCreativity\LaravelJsonApi\Testing\MakesJsonApiRequests;
 use Laravel\Passport\Passport;
-use Tests\Concerns\FactoryHelpers;
 use Tests\TenantedTestCase;
 
 class LenderTest extends TenantedTestCase
@@ -31,8 +31,8 @@ class LenderTest extends TenantedTestCase
     /** @test */
     public function it_checks_the_schema_format_of_a_single_lender()
     {
-        /* @var \App\Models\Application\Lender $lender */
-        $lender = FactoryHelpers::factory('lenders')->create();
+        /** @var \App\Models\Application\Lender $lender */
+        $lender = factory(Lender::class)->create();
 
         $this
             ->withResourceType('lenders')

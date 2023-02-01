@@ -4,9 +4,9 @@ namespace Tests\Feature\Api\Contracts\Services;
 
 use App\Events\Services\TriggeredService;
 use App\Http\Controllers\SalesforceDataController;
+use App\Models\Application\Application;
 use App\Nodifi\Services\MappingService;
 use Illuminate\Support\Facades\Event;
-use Tests\Concerns\FactoryHelpers;
 use Tests\Fakes\Nodifi\Salesforce\FakeMappingService;
 use Tests\Fakes\Nodifi\Salesforce\FakeSalesforceController;
 use Tests\TenantedTestCase;
@@ -21,7 +21,7 @@ class AssisterSubmitServiceTest extends TenantedTestCase
 
         Event::fake(TriggeredService::class);
 
-        $application = FactoryHelpers::factory('applications')->states([
+        $application = factory(Application::class)->states([
             'with-flowStatuses',
             'consumer-individual',
         ])->create();

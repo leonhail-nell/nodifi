@@ -2,16 +2,15 @@
 
 namespace App\Exceptions;
 
-use App\Http\Helpers\SalesforceApi\SalesforceException;
+use App\Nodifi\Salesforce\SalesforceException;
 use CloudCreativity\LaravelJsonApi\Exceptions\HandlesErrors;
-// Json-Api
 use Exception;
 use Illuminate\Foundation\Exceptions\Handler as ExceptionHandler;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Support\Arr;
 use Illuminate\Validation\ValidationException;
-// Salesforce
 use Neomerx\JsonApi\Exceptions\JsonApiException;
+use Throwable;
 
 class Handler extends ExceptionHandler
 {
@@ -39,10 +38,10 @@ class Handler extends ExceptionHandler
     /**
      * Report or log an exception.
      *
-     * @param  \Exception  $exception
+     * @param  \Throwable  $exception
      * @return void
      */
-    public function report(Exception $exception)
+    public function report(Throwable $exception)
     {
         parent::report($exception);
     }
@@ -51,10 +50,10 @@ class Handler extends ExceptionHandler
      * Render an exception into an HTTP response.
      *
      * @param  \Illuminate\Http\Request  $request
-     * @param  \Exception  $exception
+     * @param  \Throwable  $exception
      * @return \Illuminate\Http\Response
      */
-    public function render($request, Exception $exception)
+    public function render($request, Throwable $exception)
     {
         if (config('app.env') === 'production') {
             if ($this->isJsonApi($request, $exception)) {
@@ -69,15 +68,13 @@ class Handler extends ExceptionHandler
         return parent::render($request, $exception);
     }
 
-    protected function prepareException(Exception $e)
+    protected function prepareException(Throwable $e): Throwable
     {
-        if ($e instanceof JsonApiException) {
-            return $this->prepareJsonApiException($e);
-        } elseif ($e instanceof SalesforceException) {
-            return $e->prepareSalesforceException($e);
-        }
-
-        return parent::prepareException($e);
+        return match (true) {
+            $e instanceof JsonApiException => $this->prepareJsonApiException($e),
+            $e instanceof SalesforceException => $e->prepareSalesforceException($e),
+            default => parent::prepareException($e)
+        };
     }
 
     private function renderJsonValidationException(ValidationException $exception): JsonResponse

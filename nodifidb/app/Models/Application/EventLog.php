@@ -2,7 +2,9 @@
 
 namespace App\Models\Application;
 
-use Illuminate\Database\Eloquent\Model;
+use App\Models\Flex\Flow;
+use App\Models\Model;
+use App\User;
 use Laravel\Passport\Passport;
 
 class EventLog extends Model
@@ -62,27 +64,27 @@ class EventLog extends Model
 
     public function user()
     {
-        return $this->belongsTo('\App\User', 'user_id');
+        return $this->belongsTo(User::class, 'user_id');
     }
 
     public function application()
     {
-        return $this->belongsTo('\App\Models\Application\Application', 'application_id');
+        return $this->belongsTo(Application::class, 'application_id');
     }
 
     public function flow()
     {
-        return $this->belongsTo('App\Models\Flex\Flow', 'flow_id');
+        return $this->belongsTo(Flow::class, 'flow_id');
     }
 
     public function event()
     {
-        return $this->belongsTo('\App\Models\Application\Event');
+        return $this->belongsTo(Event::class);
     }
 
     public function group()
     {
-        return $this->belongsTo('\App\Models\Application\Group', 'group_id');
+        return $this->belongsTo(Group::class, 'group_id');
     }
 
     public static function foreignKeyName()

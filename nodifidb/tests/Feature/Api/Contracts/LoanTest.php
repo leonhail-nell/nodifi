@@ -6,7 +6,6 @@ use App\Models\Application\Loan;
 use CloudCreativity\LaravelJsonApi\Testing\MakesJsonApiRequests;
 use Database\Seeds\Lenders\Bits\LendersBaseData;
 use Laravel\Passport\Passport;
-use Tests\Concerns\FactoryHelpers;
 use Tests\TenantedTestCase;
 
 class LoanTest extends TenantedTestCase
@@ -23,8 +22,8 @@ class LoanTest extends TenantedTestCase
     /** @test */
     public function it_returns_an_individual_loan()
     {
-        /* @var \App\Models\Application\Loan $loan */
-        $loan = FactoryHelpers::factory('loans')->state('with-application')->create();
+        /** @var \App\Models\Application\Loan $loan */
+        $loan = factory(Loan::class)->state('with-application')->create();
         $this
             ->withResourceType('loans')
             ->doRead($loan->getKey())
@@ -40,8 +39,8 @@ class LoanTest extends TenantedTestCase
      */
     public function it_sets_valid_loan_type_enum_values(?string $loanType)
     {
-        /* @var \App\Models\Application\Loan $loan */
-        $loan = FactoryHelpers::factory('loans')->state('with-application')->create([
+        /** @var \App\Models\Application\Loan $loan */
+        $loan = factory(Loan::class)->state('with-application')->create([
             'loan_type' => $loanType,
         ]);
 
@@ -60,8 +59,8 @@ class LoanTest extends TenantedTestCase
      */
     public function it_sets_valid_finance_for_business_purposes_enum_values(?string $ffbp)
     {
-        /* @var \App\Models\Application\Loan $loan */
-        $loan = FactoryHelpers::factory('loans')->state('with-application')->create([
+        /** @var \App\Models\Application\Loan $loan */
+        $loan = factory(Loan::class)->state('with-application')->create([
             'finance_for_business_purposes' => $ffbp,
         ]);
 
@@ -80,8 +79,8 @@ class LoanTest extends TenantedTestCase
      */
     public function it_sets_valid_lead_purpose_enum_values(?string $leadPurpose)
     {
-        /* @var \App\Models\Application\Loan $loan */
-        $loan = FactoryHelpers::factory('loans')->state('with-application')->create([
+        /** @var \App\Models\Application\Loan $loan */
+        $loan = factory(Loan::class)->state('with-application')->create([
             'lead_purpose' => $leadPurpose,
         ]);
 
@@ -100,8 +99,8 @@ class LoanTest extends TenantedTestCase
      */
     public function it_sets_valid_requested_payment_frequency_enum_values(?string $paymentFrequency)
     {
-        /* @var \App\Models\Application\Loan $loan */
-        $loan = FactoryHelpers::factory('loans')->state('with-application')->create([
+        /** @var \App\Models\Application\Loan $loan */
+        $loan = factory(Loan::class)->state('with-application')->create([
             'requested_payment_frequency' => $paymentFrequency,
         ]);
 
@@ -120,8 +119,8 @@ class LoanTest extends TenantedTestCase
      */
     public function it_sets_valid_actual_payment_frequency_enum_values(?string $paymentFrequency)
     {
-        /* @var \App\Models\Application\Loan $loan */
-        $loan = FactoryHelpers::factory('loans')->state('with-application')->create([
+        /** @var \App\Models\Application\Loan $loan */
+        $loan = factory(Loan::class)->state('with-application')->create([
             'actual_payment_frequency' => $paymentFrequency,
         ]);
 
@@ -140,8 +139,8 @@ class LoanTest extends TenantedTestCase
      */
     public function it_sets_valid_quoted_term_months_enum_values(?string $termMonths)
     {
-        /* @var \App\Models\Application\Loan $loan */
-        $loan = FactoryHelpers::factory('loans')->state('with-application')->create([
+        /** @var \App\Models\Application\Loan $loan */
+        $loan = factory(Loan::class)->state('with-application')->create([
             'quoted_term_months' => $termMonths,
         ]);
 
@@ -160,8 +159,8 @@ class LoanTest extends TenantedTestCase
      */
     public function it_sets_valid_actual_term_months_enum_values(?string $termMonths)
     {
-        /* @var \App\Models\Application\Loan $loan */
-        $loan = FactoryHelpers::factory('loans')->state('with-application')->create([
+        /** @var \App\Models\Application\Loan $loan */
+        $loan = factory(Loan::class)->state('with-application')->create([
             'actual_term_months' => $termMonths,
         ]);
 
@@ -180,8 +179,8 @@ class LoanTest extends TenantedTestCase
      */
     public function it_sets_valid_requested_term_months_enum_values(?string $termMonths)
     {
-        /* @var \App\Models\Application\Loan $loan */
-        $loan = FactoryHelpers::factory('loans')->state('with-application')->create([
+        /** @var \App\Models\Application\Loan $loan */
+        $loan = factory(Loan::class)->state('with-application')->create([
             'requested_term_months' => $termMonths,
         ]);
 
@@ -200,8 +199,8 @@ class LoanTest extends TenantedTestCase
      */
     public function it_sets_valid_quoted_payment_terms_enum_values(?string $paymentTerms)
     {
-        /* @var \App\Models\Application\Loan $loan */
-        $loan = FactoryHelpers::factory('loans')->state('with-application')->create([
+        /** @var \App\Models\Application\Loan $loan */
+        $loan = factory(Loan::class)->state('with-application')->create([
             'quoted_payment_terms' => $paymentTerms,
         ]);
 
@@ -220,8 +219,8 @@ class LoanTest extends TenantedTestCase
      */
     public function it_sets_valid_requested_payment_terms_enum_values(?string $paymentTerms)
     {
-        /* @var \App\Models\Application\Loan $loan */
-        $loan = FactoryHelpers::factory('loans')->state('with-application')->create([
+        /** @var \App\Models\Application\Loan $loan */
+        $loan = factory(Loan::class)->state('with-application')->create([
             'requested_payment_terms' => $paymentTerms,
         ]);
 
@@ -240,8 +239,8 @@ class LoanTest extends TenantedTestCase
      */
     public function it_sets_valid_actual_payment_terms_enum_values(?string $paymentTerms)
     {
-        /* @var \App\Models\Application\Loan $loan */
-        $loan = FactoryHelpers::factory('loans')->state('with-application')->create([
+        /** @var \App\Models\Application\Loan $loan */
+        $loan = factory(Loan::class)->state('with-application')->create([
             'actual_payment_terms' => $paymentTerms,
         ]);
 
@@ -260,8 +259,8 @@ class LoanTest extends TenantedTestCase
      */
     public function it_sets_valid_sale_type_enum_values(?string $loanSaleTypeProvider)
     {
-        /* @var \App\Models\Application\Loan $loan */
-        $loan = FactoryHelpers::factory('loans')->state('with-application')->create([
+        /** @var \App\Models\Application\Loan $loan */
+        $loan = factory(Loan::class)->state('with-application')->create([
             'sale_type' => $loanSaleTypeProvider,
         ]);
 
@@ -280,8 +279,8 @@ class LoanTest extends TenantedTestCase
      */
     public function it_sets_valid_personal_loan_reason_enum_values(?string $personalLoanReason)
     {
-        /* @var \App\Models\Application\Loan $loan */
-        $loan = FactoryHelpers::factory('loans')->state('with-application')->create([
+        /** @var \App\Models\Application\Loan $loan */
+        $loan = factory(Loan::class)->state('with-application')->create([
             'personal_loan_reason' => $personalLoanReason,
         ]);
 
@@ -300,8 +299,8 @@ class LoanTest extends TenantedTestCase
      */
     public function it_sets_valid_selected_lender_quote_algorithm_slug_enum_values(?string $loanSelectedLenderQuoteAlgorithmSlugProvider)
     {
-        /* @var \App\Models\Application\Loan $loan */
-        $loan = FactoryHelpers::factory('loans')->state('with-application')->create([
+        /** @var \App\Models\Application\Loan $loan */
+        $loan = factory(Loan::class)->state('with-application')->create([
             'selected_lender_quote_algorithm_slug' => $loanSelectedLenderQuoteAlgorithmSlugProvider,
         ]);
 

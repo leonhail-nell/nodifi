@@ -2,9 +2,10 @@
 
 namespace Tests\Feature\Api\Resources\FAM;
 
+use App\Models\Application\Application;
+use App\Models\Application\Purchase;
 use CloudCreativity\LaravelJsonApi\Testing\MakesJsonApiRequests;
 use Laravel\Passport\Passport;
-use Tests\Concerns\FactoryHelpers;
 use Tests\TenantedTestCase;
 
 class PurchaseResourceTest extends TenantedTestCase
@@ -22,7 +23,7 @@ class PurchaseResourceTest extends TenantedTestCase
     public function it_can_create_a_purchase_resource()
     {
         /** @var \App\Models\Application\Application $application */
-        $application = FactoryHelpers::factory('applications')->create();
+        $application = factory(Application::class)->create();
 
         $this
             ->withResourceType('purchases')
@@ -87,7 +88,7 @@ class PurchaseResourceTest extends TenantedTestCase
     /** @test */
     public function it_can_update_purchase_resource()
     {
-        $purchase = FactoryHelpers::factory('purchases')->state('with-application')->create();
+        $purchase = factory(Purchase::class)->state('with-application')->create();
 
         $this
             ->withResourceType('purchases')
@@ -147,7 +148,7 @@ class PurchaseResourceTest extends TenantedTestCase
     /** @test */
     public function it_can_delete_any_purchase()
     {
-        $purchase = FactoryHelpers::factory('purchases')->state('with-application')->create();
+        $purchase = factory(Purchase::class)->state('with-application')->create();
 
         $this
             ->withResourceType('purchases')
@@ -163,7 +164,7 @@ class PurchaseResourceTest extends TenantedTestCase
     public function it_will_check_the_valid_purchase_known_enum_values(?string $purchaseKnown, int $status)
     {
         /** @var \App\Models\Application\Application $application */
-        $application = FactoryHelpers::factory('applications')->create();
+        $application = factory(Application::class)->create();
         $this
             ->withResourceType('purchases')
             ->doCreate([
@@ -191,7 +192,8 @@ class PurchaseResourceTest extends TenantedTestCase
     public function it_will_check_the_valid_condition_enum_values(?string $condition, int $status)
     {
         /** @var \App\Models\Application\Application $application */
-        $application = FactoryHelpers::factory('applications')->create();
+        $application = factory(Application::class)->create();
+
         $this
             ->withResourceType('purchases')
             ->doCreate([
@@ -219,7 +221,7 @@ class PurchaseResourceTest extends TenantedTestCase
     public function it_will_check_the_valid_registration_state_enum_values(?string $registrationState, int $status)
     {
         /** @var \App\Models\Application\Application $application */
-        $application = FactoryHelpers::factory('applications')->create();
+        $application = factory(Application::class)->create();
         $this
             ->withResourceType('purchases')
             ->doCreate([

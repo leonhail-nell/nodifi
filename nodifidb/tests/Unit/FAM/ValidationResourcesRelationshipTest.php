@@ -5,7 +5,6 @@ namespace Tests\Unit\FAM;
 use App\Http\Helpers\JsonApi\Resources;
 use App\Models\Application\Validation;
 use App\Nodifi\ValidationEngine\ValidationEngine;
-use Tests\Concerns\FactoryHelpers;
 use Tests\Concerns\YieldsResources;
 use Tests\TenantedTestCase;
 
@@ -21,18 +20,18 @@ class ValidationResourcesRelationshipTest extends TenantedTestCase
      *
      * @dataProvider validatableFamResourceProvider
      */
-    public function it_validates_resource_relationships(string $resource)
+    public function it_validates_resource_relationships(string $resource, string $method, string $model)
     {
-        $record = FactoryHelpers::factory($resource)->create();
+        $record = factory($model)->create();
 
         for ($i = 0; $i < 3; $i++) {
             $this->createValidation($resource, $record);
         }
 
-        $validations = Validation::where('validatable_type', str_replace('-', '_', $resource));
+        $validations = Validation::where('validatable_type', str_replace('-', '_', $resource))->first();
 
         $this->assertNotEmpty($record->validations);
-        $this->assertNotNull($validations->first()->validatable);
+        $this->assertNotNull($validations->validatable);
     }
 
     private function createValidation($resource, $record)

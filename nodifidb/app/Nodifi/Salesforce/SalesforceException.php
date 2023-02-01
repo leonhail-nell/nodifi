@@ -12,6 +12,8 @@ class SalesforceException extends Exception
 
     const HTTP_CODE_FORBIDDEN = 403;
 
+    const HTTP_CODE_NOT_FOUND = 404;
+
     const HTTP_CODE_NOT_ACCEPTABLE = 406;
 
     const HTTP_CODE_CONFLICT = 409;
@@ -26,6 +28,11 @@ class SalesforceException extends Exception
     {
         $this->httpCode = $httpCode;
         $this->errorMessage = $errorMessage;
+    }
+
+    public static function relationshipNotFound(): self
+    {
+        return new static('Salesforce relationship not found for user.', static::HTTP_CODE_NOT_FOUND);
     }
 
     public function getHttpCode(): int

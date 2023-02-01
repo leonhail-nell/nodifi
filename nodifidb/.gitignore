@@ -3,6 +3,7 @@
 /public/hot
 /public/release
 /public/storage
+/public/vendor/xhprof
 /storage/*.key
 /storage/tenant*
 /vendor

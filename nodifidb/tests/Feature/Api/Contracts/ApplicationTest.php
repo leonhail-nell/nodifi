@@ -7,7 +7,6 @@ use App\Models\Application\Commitment;
 use BadMethodCallException;
 use CloudCreativity\LaravelJsonApi\Testing\MakesJsonApiRequests;
 use Laravel\Passport\Passport;
-use Tests\Concerns\FactoryHelpers;
 use Tests\TenantedTestCase;
 
 class ApplicationTest extends TenantedTestCase
@@ -24,8 +23,8 @@ class ApplicationTest extends TenantedTestCase
     /** @test */
     public function it_returns_an_individual_application()
     {
-        /* @var \App\Models\Application\Application $application */
-        $application = FactoryHelpers::factory('applications')->create();
+        /** @var \App\Models\Application\Application $application */
+        $application = factory(Application::class)->create();
 
         $this
             ->withResourceType('applications')
@@ -42,8 +41,8 @@ class ApplicationTest extends TenantedTestCase
      */
     public function it_sets_valid_target_enum_values(?string $target)
     {
-        /* @var \App\Models\Application\Application $application */
-        $application = FactoryHelpers::factory('applications')->create([
+        /** @var \App\Models\Application\Application $application */
+        $application = factory(Application::class)->create([
             'target' => $target,
         ]);
 
@@ -58,8 +57,8 @@ class ApplicationTest extends TenantedTestCase
     /** @test */
     public function it_identifies_invalid_target_enum_value()
     {
-        /* @var \App\Models\Application\Application $application */
-        $application = tap(FactoryHelpers::factory('applications')->make()->setRawAttributes([
+        /** @var \App\Models\Application\Application $application */
+        $application = tap(factory(Application::class)->make()->setRawAttributes([
             'target' => 'Invalid',
         ]), fn (Application $application) => $application->save());
 
@@ -78,8 +77,8 @@ class ApplicationTest extends TenantedTestCase
      */
     public function it_sets_valid_status_enum_values(?string $status)
     {
-        /* @var \App\Models\Application\Application $application */
-        $application = FactoryHelpers::factory('applications')->create([
+        /** @var \App\Models\Application\Application $application */
+        $application = factory(Application::class)->create([
             'status' => $status,
         ]);
 
@@ -94,9 +93,9 @@ class ApplicationTest extends TenantedTestCase
     /** @test */
     public function it_identifies_invalid_status_enum_value()
     {
-        /* @var \App\Models\Application\Application $application */
+        /** @var \App\Models\Application\Application $application */
         $application = tap(
-            FactoryHelpers::factory('applications')->create(),
+            factory(Application::class)->create(),
             fn (Application $application) => $application->setRawAttributes([
                 'status' => 'Invalid',
             ])->save()
@@ -117,8 +116,8 @@ class ApplicationTest extends TenantedTestCase
      */
     public function it_sets_valid_stage_enum_values(?string $stage)
     {
-        /* @var \App\Models\Application\Application $application */
-        $application = FactoryHelpers::factory('applications')->create([
+        /** @var \App\Models\Application\Application $application */
+        $application = factory(Application::class)->create([
             'stage' => $stage,
         ]);
 
@@ -133,9 +132,9 @@ class ApplicationTest extends TenantedTestCase
     /** @test */
     public function it_identifies_invalid_stage_enum_value()
     {
-        /* @var \App\Models\Application\Application $application */
+        /** @var \App\Models\Application\Application $application */
         $application = tap(
-            FactoryHelpers::factory('applications')->create(),
+            factory(Application::class)->create(),
             fn (Application $application) => $application->setRawAttributes([
                 'stage' => 'Invalid',
             ])->save()
@@ -152,8 +151,8 @@ class ApplicationTest extends TenantedTestCase
     /** @test */
     public function it_returns_the_paginated_list_of_applications()
     {
-        /* @var \Illuminate\Database\Collection<array-key, \App\Models\Application\Application> $applications */
-        $applications = FactoryHelpers::factory('applications', 2)->create();
+        /** @var \Illuminate\Database\Collection<array-key, \App\Models\Application\Application> $applications */
+        $applications = factory(Application::class)->create();
 
         $this
             ->withResourceType('applications')
@@ -166,8 +165,8 @@ class ApplicationTest extends TenantedTestCase
     /** @test */
     public function it_should_delete_an_application_without_commitment_relation()
     {
-        /* @var \Illuminate\Database\Collection<array-key, \App\Models\Application\Application> $applications */
-        $application = FactoryHelpers::factory('applications')->create();
+        /** @var \Illuminate\Database\Collection<array-key, \App\Models\Application\Application> $applications */
+        $application = factory(Application::class)->create();
         $this
             ->withResourceType('applications')
             ->doDelete($application->getKey())
@@ -177,11 +176,11 @@ class ApplicationTest extends TenantedTestCase
     /** @test */
     public function it_should_return_forbidden_access_when_deleting_an_application_with_commitment_relation()
     {
-        /* @var \Illuminate\Database\Collection<array-key, \App\Models\Application\Application> $applications */
-        $application = FactoryHelpers::factory('applications')->create([
+        /** @var \Illuminate\Database\Collection<array-key, \App\Models\Application\Application> $applications */
+        $application = factory(Application::class)->create([
             'owner_user_id' => $this->resolveActor('admin')->id,
         ]);
-        /* @var \App\Models\Application\Commitment $commitment */
+        /** @var \App\Models\Application\Commitment $commitment */
         $application->commitments()->save(
             factory(Commitment::class)->make([
                 'committer_user_id' => $application->owner_user_id,

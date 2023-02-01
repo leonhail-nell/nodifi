@@ -2,9 +2,9 @@
 
 namespace Tests\Feature\Api\Contracts;
 
+use App\Role;
 use CloudCreativity\LaravelJsonApi\Testing\MakesJsonApiRequests;
 use Laravel\Passport\Passport;
-use Tests\Concerns\FactoryHelpers;
 use Tests\TenantedTestCase;
 
 /**
@@ -25,7 +25,7 @@ class RoleTest extends TenantedTestCase
     /** @test */
     public function it_can_list_role_resource()
     {
-        FactoryHelpers::factory('roles')->times(20)->create();
+        factory(Role::class)->times(20)->create();
 
         $this
             ->withResourceType('roles')
@@ -38,7 +38,7 @@ class RoleTest extends TenantedTestCase
     public function it_can_show_role_resource()
     {
         /** @var \App\Models\Application\Role */
-        $role = FactoryHelpers::factory('roles')->create();
+        $role = factory(Role::class)->create();
 
         $this
             ->withResourceType('roles')
@@ -56,7 +56,7 @@ class RoleTest extends TenantedTestCase
     public function it_sets_valid_active_enum_values(int $active)
     {
         /** @var \App\Models\Application\Role */
-        $role = FactoryHelpers::factory('roles')->create([
+        $role = factory(Role::class)->create([
             'active' => $active,
         ]);
 

@@ -2,10 +2,10 @@
 
 namespace Tests\Feature\Api\Contracts\Services;
 
+use App\Models\Application\Application;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Storage;
 use Laravel\Passport\Passport;
-use Tests\Concerns\FactoryHelpers;
 use Tests\TenantedTestCase;
 
 class RetrieveFileServiceTest extends TenantedTestCase
@@ -22,7 +22,7 @@ class RetrieveFileServiceTest extends TenantedTestCase
     public function it_can_retrieve_files_from_application()
     {
         /** @var \App\Models\Application\Application */
-        $application = FactoryHelpers::factory('applications')->create();
+        $application = factory(Application::class)->create();
 
         Storage::putFileAs("files/{$application->guid}", UploadedFile::fake()->create('sample.txt'), 'sample.txt');
         Storage::putFileAs("files/{$application->guid}", UploadedFile::fake()->create('sample.json'), 'sample.json');

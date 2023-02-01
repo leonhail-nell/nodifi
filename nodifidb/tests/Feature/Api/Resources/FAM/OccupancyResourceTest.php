@@ -3,9 +3,10 @@
 namespace Tests\Feature\Api\Resources\FAM;
 
 use App\Http\Helpers\JsonApi\Resources;
+use App\Models\Application\Application;
+use App\Models\Application\Occupancy;
 use CloudCreativity\LaravelJsonApi\Testing\MakesJsonApiRequests;
 use Laravel\Passport\Passport;
-use Tests\Concerns\FactoryHelpers;
 use Tests\TenantedTestCase;
 
 class OccupancyResourceTest extends TenantedTestCase
@@ -23,7 +24,7 @@ class OccupancyResourceTest extends TenantedTestCase
     public function it_can_create_a_occupancy_resource()
     {
         /** @var \App\Models\Application\Application $application */
-        $application = FactoryHelpers::factory('applications')->create();
+        $application = factory(Application::class)->create();
 
         $this
             ->withResourceType('occupancies')
@@ -55,7 +56,7 @@ class OccupancyResourceTest extends TenantedTestCase
     /** @test */
     public function it_can_update_occupancy_resource()
     {
-        $occupancy = FactoryHelpers::factory('occupancies')->state('with-application')->create();
+        $occupancy = factory(Occupancy::class)->state('with-application')->create();
 
         $this
             ->withResourceType('occupancies')
@@ -81,7 +82,7 @@ class OccupancyResourceTest extends TenantedTestCase
     /** @test */
     public function it_can_delete_any_occupancy()
     {
-        $occupancy = FactoryHelpers::factory('occupancies')->state('with-application')->create();
+        $occupancy = factory(Occupancy::class)->state('with-application')->create();
 
         $this
             ->withResourceType('occupancies')
@@ -97,7 +98,7 @@ class OccupancyResourceTest extends TenantedTestCase
     public function it_will_check_the_valid_residential_situation_enum_values(?string $residentialSituation, int $status)
     {
         /** @var \App\Models\Application\Application $application */
-        $application = FactoryHelpers::factory('applications')->create();
+        $application = factory(Application::class)->create();
         $this
             ->withResourceType('occupancies')
             ->doCreate([
@@ -125,7 +126,7 @@ class OccupancyResourceTest extends TenantedTestCase
     public function it_will_check_the_valid_residential_category_enum_values(?string $residentialCategory, int $status)
     {
         /** @var \App\Models\Application\Application $application */
-        $application = FactoryHelpers::factory('applications')->create();
+        $application = factory(Application::class)->create();
         $this
             ->withResourceType('occupancies')
             ->doCreate([
@@ -153,7 +154,7 @@ class OccupancyResourceTest extends TenantedTestCase
     public function it_will_check_the_valid_occupancy_situation_enum_values(?string $occupancySituation, int $status)
     {
         /** @var \App\Models\Application\Application $application */
-        $application = FactoryHelpers::factory('applications')->create();
+        $application = factory(Application::class)->create();
         $this
             ->withResourceType('occupancies')
             ->doCreate([

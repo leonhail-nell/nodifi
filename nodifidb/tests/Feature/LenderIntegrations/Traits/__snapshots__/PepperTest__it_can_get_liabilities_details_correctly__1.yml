@@ -1,16 +1,16 @@
 -
     type: InvestmentProperties
-    outstandingAmount: !!float 99000
+    outstandingAmount: 99000.0
     financier: Resimac
     expenseAmount: 8666.66
     expenseFrequency: Monthly
-    limit: !!float 12345
+    limit: 12345.0
     description: 'This is a test description.'
 -
     type: Card
-    outstandingAmount: !!float 10000
+    outstandingAmount: 10000.0
     financier: Resimac
     expenseAmount: 4333.33
     expenseFrequency: Monthly
-    limit: !!float 12345
+    limit: 12345.0
     description: 'This is a test description.'

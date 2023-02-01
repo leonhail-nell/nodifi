@@ -2,7 +2,8 @@
 
 namespace App\Models\Application;
 
-use Illuminate\Database\Eloquent\Model;
+use App\Models\Flex\Flow;
+use App\Models\Model;
 
 class ValidationRule extends Model
 {
@@ -51,17 +52,17 @@ class ValidationRule extends Model
 
     public function validations()
     {
-        return $this->hasMany('\App\Models\Application\Validation');
+        return $this->hasMany(Validation::class);
     }
 
     public function field()
     {
-        return $this->belongsTo('\App\Models\Application\Field');
+        return $this->belongsTo(Field::class);
     }
 
     public function flows()
     {
-        return $this->belongsToMany('\App\Models\Flex\Flow', 'flx1_flow_validation_rule');
+        return $this->belongsToMany(Flow::class, 'flx1_flow_validation_rule');
     }
 
     public static function foreignKeyName()

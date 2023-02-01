@@ -2,9 +2,9 @@
 
 namespace Tests\Feature\Api\Contracts;
 
+use App\Models\Application\Income;
 use CloudCreativity\LaravelJsonApi\Testing\MakesJsonApiRequests;
 use Laravel\Passport\Passport;
-use Tests\Concerns\FactoryHelpers;
 use Tests\TenantedTestCase;
 
 class IncomeTest extends TenantedTestCase
@@ -21,7 +21,7 @@ class IncomeTest extends TenantedTestCase
     /** @test */
     public function it_can_list_income_resource()
     {
-        FactoryHelpers::factory('incomes')->times(20)->create();
+        factory(Income::class)->times(20)->create();
 
         $this
             ->withResourceType('incomes')
@@ -34,7 +34,7 @@ class IncomeTest extends TenantedTestCase
     public function it_can_show_income_resource()
     {
         /** @var \App\Models\Application\Income */
-        $income = FactoryHelpers::factory('incomes')->create();
+        $income = factory(Income::class)->create();
 
         $this
             ->withResourceType('incomes')
@@ -52,7 +52,7 @@ class IncomeTest extends TenantedTestCase
     public function it_sets_valid_employment_job_status_enum_values(?string $employmentJobStatus)
     {
         /** @var \App\Models\Application\Income */
-        $income = FactoryHelpers::factory('incomes')->state('with-application')->create([
+        $income = factory(Income::class)->state('with-application')->create([
             'employment_job_status' => $employmentJobStatus,
         ]);
 
@@ -72,7 +72,7 @@ class IncomeTest extends TenantedTestCase
     public function it_sets_valid_employment_on_probation_enum_values(?string $employmentOnProbation)
     {
         /** @var \App\Models\Application\Income */
-        $income = FactoryHelpers::factory('incomes')->state('with-application')->create([
+        $income = factory(Income::class)->state('with-application')->create([
             'employment_on_probation' => $employmentOnProbation,
         ]);
 
@@ -92,7 +92,7 @@ class IncomeTest extends TenantedTestCase
     public function it_sets_valid_income_period_enum_values(?string $incomePeriod)
     {
         /** @var \App\Models\Application\Income */
-        $income = FactoryHelpers::factory('incomes')->state('with-application')->create([
+        $income = factory(Income::class)->state('with-application')->create([
             'income_period' => $incomePeriod,
         ]);
 
@@ -112,7 +112,7 @@ class IncomeTest extends TenantedTestCase
     public function it_sets_valid_income_situation_enum_values(?string $incomeSituation)
     {
         /** @var \App\Models\Application\Income */
-        $income = FactoryHelpers::factory('incomes')->state('with-application')->create([
+        $income = factory(Income::class)->state('with-application')->create([
             'income_situation' => $incomeSituation,
         ]);
 
@@ -132,7 +132,7 @@ class IncomeTest extends TenantedTestCase
     public function it_sets_valid_no_income_reason_enum_values(?string $noIncomeReason)
     {
         /** @var \App\Models\Application\Income */
-        $income = FactoryHelpers::factory('incomes')->state('with-application')->create([
+        $income = factory(Income::class)->state('with-application')->create([
             'no_income_reason' => $noIncomeReason,
         ]);
 
@@ -152,7 +152,7 @@ class IncomeTest extends TenantedTestCase
     public function it_sets_valid_reporting_period_enum_values(?string $reportingPeriod)
     {
         /** @var \App\Models\Application\Income */
-        $income = FactoryHelpers::factory('incomes')->state('with-application')->create([
+        $income = factory(Income::class)->state('with-application')->create([
             'reporting_period' => $reportingPeriod,
         ]);
 
@@ -172,7 +172,7 @@ class IncomeTest extends TenantedTestCase
     public function it_sets_valid_same_industry_enum_values(?string $sameIndustry)
     {
         /** @var \App\Models\Application\Income */
-        $income = FactoryHelpers::factory('incomes')->state('with-application')->create([
+        $income = factory(Income::class)->state('with-application')->create([
             'same_industry' => $sameIndustry,
         ]);
 

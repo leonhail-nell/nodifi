@@ -22,32 +22,35 @@ class FLEX6790IntroducerPatch extends Seeder
      */
     public function run()
     {
-        $users = User::whereHas('userSetting', function ($q) { // where
-        $q->where('b2b', 1);
-        })->whereHas('roles', function ($q) { // and
-        $q->where('id', '5-1'); // has role 5-1
-        })->whereDoesntHave('roles', function ($q) { // and does not have any other role...
-        $q->where('id', ['1-1']);
-        })->whereDoesntHave('roles', function ($q) { // ...
-        $q->where('id', ['2-1']);
-        })->whereDoesntHave('roles', function ($q) { // ...
-        $q->where('id', ['2-2']);
-        })->whereDoesntHave('roles', function ($q) { // ...
-        $q->where('id', ['2-3']);
-        })->whereDoesntHave('roles', function ($q) { // ...
-        $q->where('id', ['4-1']);
-        })->whereDoesntHave('roles', function ($q) { // ...
-        $q->where('id', ['4-2']);
-        })->whereDoesntHave('roles', function ($q) { // ...
-        $q->where('id', ['4-3']);
-        })->whereDoesntHave('roles', function ($q) { // ...
-        $q->where('id', ['4-4']);
-        })->whereDoesntHave('roles', function ($q) { // ...
-        $q->where('id', ['5-2']);
-        })->whereDoesntHave('roles', function ($q) { // ...
-        $q->where('id', ['5-3']);
-        })->whereDoesntHave('roles', function ($q) { // ... last role it does not have
-        $q->where('id', ['6-1']);
+        $users = User::whereHas('userSetting', function ($q) {
+            $q->where('b2b', 1);
+        })->whereHas('roles', function ($q) {
+            // and has role 5-1
+            $q->where('id', '5-1');
+        })->whereDoesntHave('roles', function ($q) {
+            // and does not have any other role...
+            $q->where('id', ['1-1']);
+        })->whereDoesntHave('roles', function ($q) {
+            $q->where('id', ['2-1']);
+        })->whereDoesntHave('roles', function ($q) {
+            $q->where('id', ['2-2']);
+        })->whereDoesntHave('roles', function ($q) {
+            $q->where('id', ['2-3']);
+        })->whereDoesntHave('roles', function ($q) {
+            $q->where('id', ['4-1']);
+        })->whereDoesntHave('roles', function ($q) {
+            $q->where('id', ['4-2']);
+        })->whereDoesntHave('roles', function ($q) {
+            $q->where('id', ['4-3']);
+        })->whereDoesntHave('roles', function ($q) {
+            $q->where('id', ['4-4']);
+        })->whereDoesntHave('roles', function ($q) {
+            $q->where('id', ['5-2']);
+        })->whereDoesntHave('roles', function ($q) {
+            $q->where('id', ['5-3']);
+        })->whereDoesntHave('roles', function ($q) {
+            // ... last role it does not have
+            $q->where('id', ['6-1']);
         })->get();
 
         $count = 0;

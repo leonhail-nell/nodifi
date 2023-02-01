@@ -2,9 +2,9 @@
 
 namespace Tests\Feature\Api\Contracts;
 
+use App\Models\Application\Liability;
 use CloudCreativity\LaravelJsonApi\Testing\MakesJsonApiRequests;
 use Laravel\Passport\Passport;
-use Tests\Concerns\FactoryHelpers;
 use Tests\TenantedTestCase;
 
 class LiabilityTest extends TenantedTestCase
@@ -21,7 +21,7 @@ class LiabilityTest extends TenantedTestCase
     /** @test */
     public function it_can_list_liability_resource()
     {
-        FactoryHelpers::factory('liabilities')->times(20)->create();
+        factory(Liability::class)->times(20)->create();
 
         $this
             ->withResourceType('liabilities')
@@ -34,7 +34,7 @@ class LiabilityTest extends TenantedTestCase
     public function it_can_show_liability_resource()
     {
         /** @var \App\Models\Application\Liability */
-        $liability = FactoryHelpers::factory('liabilities')->create();
+        $liability = factory(Liability::class)->create();
 
         $this
             ->withResourceType('liabilities')
@@ -52,7 +52,7 @@ class LiabilityTest extends TenantedTestCase
     public function it_sets_valid_financial_institution_enum_values(?string $financialInstitution)
     {
         /** @var \App\Models\Application\Liability */
-        $liability = FactoryHelpers::factory('liabilities')->state('with-application')->create([
+        $liability = factory(Liability::class)->state('with-application')->create([
             'financial_institution' => $financialInstitution,
         ]);
 
@@ -72,7 +72,7 @@ class LiabilityTest extends TenantedTestCase
     public function it_sets_valid_mortgage_structure_enum_values(?string $mortgageStructure)
     {
         /** @var \App\Models\Application\Liability */
-        $liability = FactoryHelpers::factory('liabilities')->state('with-application')->create([
+        $liability = factory(Liability::class)->state('with-application')->create([
             'mortgage_structure' => $mortgageStructure,
         ]);
 

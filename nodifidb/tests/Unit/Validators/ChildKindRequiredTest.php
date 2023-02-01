@@ -3,9 +3,9 @@
 namespace Tests\Unit\Validators;
 
 use App\Http\Helpers\DataHelpers;
+use App\Models\Application\Asset;
 use App\Models\Application\Kind;
 use App\Nodifi\ValidationEngine\Validators\ChildKindRequiredValidator;
-use Tests\Concerns\FactoryHelpers;
 use Tests\TenantedTestCase;
 
 class ChildKindRequiredTest extends TenantedTestCase
@@ -20,7 +20,7 @@ class ChildKindRequiredTest extends TenantedTestCase
         $validator = new $this->validator;
 
         $kind = Kind::find('10-17');
-        $record = FactoryHelpers::factory('assets')->make();
+        $record = factory(Asset::class)->make();
         $record->kind()->associate($kind)->save();
 
         $kind_id = $record->kind_id;

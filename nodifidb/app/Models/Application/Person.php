@@ -3,10 +3,11 @@
 namespace App\Models\Application;
 
 use App\Models\Concerns\CastsEnums;
-use App\Nodifi\Enum\Kinds\Part;
+use App\Models\Flex\FlowStatus;
+use App\Models\Model;
+use App\Nodifi\Enum\Kinds\Part as PartKind;
 use App\Nodifi\Enum\Values\Country;
 use App\Nodifi\Lixi\Enum\MedicareCardColour;
-use Illuminate\Database\Eloquent\Model;
 
 class Person extends Model
 {
@@ -243,7 +244,7 @@ class Person extends Model
      */
     public function application()
     {
-        return $this->belongsTo('\App\Models\Application\Application');
+        return $this->belongsTo(Application::class);
     }
 
     /**
@@ -251,7 +252,7 @@ class Person extends Model
      */
     public function incomes()
     {
-        return $this->morphToMany('\App\Models\Application\Income', 'incomeable');
+        return $this->morphToMany(Income::class, 'incomeable');
 //            ->withPivot('start_date', 'end_date', 'situation'); TODO: Notifi Dave that `situation` field does not exist in `incomeables` table
     }
 
@@ -260,7 +261,7 @@ class Person extends Model
      */
     public function assets()
     {
-        return $this->morphToMany('\App\Models\Application\Asset', 'assetable');
+        return $this->morphToMany(Asset::class, 'assetable');
     }
 
     /**
@@ -268,7 +269,7 @@ class Person extends Model
      */
     public function liabilities()
     {
-        return $this->morphToMany('\App\Models\Application\Liability', 'liabilityable');
+        return $this->morphToMany(Liability::class, 'liabilityable');
     }
 
     /**
@@ -276,7 +277,7 @@ class Person extends Model
      */
     public function expenses()
     {
-        return $this->morphToMany('\App\Models\Application\Expense', 'expenseable');
+        return $this->morphToMany(Expense::class, 'expenseable');
     }
 
     /**
@@ -284,7 +285,7 @@ class Person extends Model
      */
     public function occupancies()
     {
-        return $this->hasMany('\App\Models\Application\Occupancy');
+        return $this->hasMany(Occupancy::class);
     }
 
     /**
@@ -292,7 +293,7 @@ class Person extends Model
      */
     public function validations()
     {
-        return $this->morphMany('\App\Models\Application\Validation', 'validatable');
+        return $this->morphMany(Validation::class, 'validatable');
     }
 
     /**
@@ -320,22 +321,22 @@ class Person extends Model
      */
     public function kind()
     {
-        return $this->belongsTo('\App\Models\Application\Kind');
+        return $this->belongsTo(Kind::class);
     }
 
     public function parentParts()
     {
-        return $this->morphMany('App\Models\Application\Part', 'child_partable');
+        return $this->morphMany(Part::class, 'child_partable');
     }
 
     public function commitments()
     {
-        return $this->morphToMany('\App\Models\Application\Commitment', 'commitmentable');
+        return $this->morphToMany(Commitment::class, 'commitmentable');
     }
 
     public function flowStatuses()
     {
-        return $this->morphMany('\App\Models\Flex\FlowStatus', 'entity');
+        return $this->morphMany(FlowStatus::class, 'entity');
     }
 
     public static function foreignKeyName()
@@ -378,7 +379,7 @@ class Person extends Model
 
     public function isBorrower(): bool
     {
-        return ($this->parentParts->first()->kind_id ?? null) !== Part::nonBorrowingSpouse()->value;
+        return ($this->parentParts->first()->kind_id ?? null) !== PartKind::nonBorrowingSpouse()->value;
     }
 
     public function scopePrimaryApplicant($query)

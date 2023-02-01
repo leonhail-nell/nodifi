@@ -6,10 +6,10 @@ use App\Events\Application\Invited;
 use App\Events\Services\TriggeredService;
 use App\Http\Helpers\JsonApi\Resources;
 use App\Mail\SendMail;
+use App\Models\Application\Application;
 use App\Nodifi\Facades\SmsSender;
 use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\Mail;
-use Tests\Concerns\FactoryHelpers;
 use Tests\TenantedTestCase;
 
 class InviteToApplicationServiceTest extends TenantedTestCase
@@ -23,7 +23,7 @@ class InviteToApplicationServiceTest extends TenantedTestCase
 
         config(['app.nodifi_cloud_domain' => 'nodificloud.test']);
 
-        $application = FactoryHelpers::factory('applications')->state('guest')->create();
+        $application = factory(Application::class)->state('guest')->create();
 
         $userCount = Resources::getModel('users')->count();
 

@@ -6,6 +6,7 @@ use App\Events\Services\TriggeredService;
 use App\Models\Application\Application;
 use App\Models\Application\Connector;
 use App\Models\Application\ConnectorType;
+use App\Models\Application\LenderQuoteAlgorithm;
 use App\Nodifi\Lenders\Credentials\Exceptions\CredentialsException;
 use App\Nodifi\Lenders\Credentials\NowFinance\Personal as NowFinancePersonal;
 use App\Nodifi\Lenders\Credentials\Plenti\Personal as PlentiPersonal;
@@ -14,7 +15,6 @@ use App\Nodifi\Service;
 use App\Nodifi\Services\CalculateService;
 use Illuminate\Support\Facades\Event;
 use Laravel\Passport\Passport;
-use Tests\Concerns\FactoryHelpers;
 use Tests\TenantedTestCase;
 
 /**
@@ -38,7 +38,7 @@ class LenderFlowServiceTest extends TenantedTestCase
         Event::fake(TriggeredService::class);
 
         /** @var \App\Models\Application\Application $application */
-        $application = FactoryHelpers::factory('applications')->states([
+        $application = factory(Application::class)->states([
             'owned',
             'target-lender',
             'consumer-individual',
@@ -78,7 +78,7 @@ class LenderFlowServiceTest extends TenantedTestCase
         Event::fake(TriggeredService::class);
 
         /** @var \App\Models\Application\Application $application */
-        $application = FactoryHelpers::factory('applications')->states([
+        $application = factory(Application::class)->states([
             'owned',
             'target-lender',
             'consumer-individual',
@@ -135,7 +135,7 @@ class LenderFlowServiceTest extends TenantedTestCase
         Event::fake(TriggeredService::class);
 
         /** @var \App\Models\Application\Application $application */
-        $application = FactoryHelpers::factory('applications')->states([
+        $application = factory(Application::class)->states([
             'owned',
             'target-lender',
             'consumer-individual',
@@ -166,7 +166,7 @@ class LenderFlowServiceTest extends TenantedTestCase
         Event::fake(TriggeredService::class);
 
         /** @var \App\Models\Application\Application $application */
-        $application = FactoryHelpers::factory('applications')->states([
+        $application = factory(Application::class)->states([
             'owned',
             'target-lender',
             'consumer-individual',
@@ -197,13 +197,13 @@ class LenderFlowServiceTest extends TenantedTestCase
         Event::fake(TriggeredService::class);
 
         /** @var \App\Models\Application\Application $application */
-        $application = FactoryHelpers::factory('applications')->states([
+        $application = factory(Application::class)->states([
             'owned',
             'target-lender',
             'consumer-individual',
         ])->create();
 
-        FactoryHelpers::factory('lender-quote-algorithms')->create([
+        factory(LenderQuoteAlgorithm::class)->create([
             'slug' => 'definitely-exists-without-connector-type',
         ]);
 
@@ -239,7 +239,7 @@ class LenderFlowServiceTest extends TenantedTestCase
         Event::fake(TriggeredService::class);
 
         /** @var \App\Models\Application\Application $application */
-        $application = FactoryHelpers::factory('applications')->states([
+        $application = factory(Application::class)->states([
             'owned',
             'target-lender',
         ])->create();

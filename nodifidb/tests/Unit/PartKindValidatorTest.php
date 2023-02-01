@@ -4,10 +4,12 @@ namespace Tests\Unit;
 
 use App\Http\Helpers\CommonHelpers;
 use App\Http\Helpers\JsonApi\Resources;
+use App\Models\Application\Application;
+use App\Models\Application\Loan;
 use App\Models\Application\Part;
+use App\Models\Application\ValidationRule;
 use App\Nodifi\ValidationEngine\ValidationEngine;
 use App\Traits\TestLogging;
-use Tests\Concerns\FactoryHelpers;
 use Tests\TenantedTestCase;
 
 class PartKindValidatorTest extends TenantedTestCase
@@ -18,11 +20,11 @@ class PartKindValidatorTest extends TenantedTestCase
     {
         return [
             // Personal part references
-            'A loan (individual) has 2 parts (reference personal)' => [['2-5'], 2, null, ['2-6'], null, null, '3-12', '2-5', 2, true],
-            'A loan (sole trader) has 1 part (reference personal)' => [['2-5'], 2, null, ['2-6'], null, null, '3-12', '2-6', 1, true],
-            'A loan (company) has 1 part (reference personal)' => [['2-5'], 2, null, ['2-6'], null, null, '3-12', '2-2', 1, false],
-            'A loan (partnership) has 1 part (reference personal)' => [['2-5'], 2, null, ['2-6'], null, null, '3-12', '2-3', 1, false],
-            'A loan (trust) has 1 part (reference personal)' => [['2-5'], 3, null, ['2-6'], null, null, '3-12', '2-4', 1, false],
+            'A loan (individual) has 2 parts (reference personal)' => [['2-5'], 2, null, ['2-6'], null, null, '3-12', '2-5', 2, true, 1],
+            'A loan (sole trader) has 1 part (reference personal)' => [['2-5'], 2, null, ['2-6'], null, null, '3-12', '2-6', 1, true, 1],
+            'A loan (company) has 1 part (reference personal)' => [['2-5'], 2, null, ['2-6'], null, null, '3-12', '2-2', 1, false, 0],
+            'A loan (partnership) has 1 part (reference personal)' => [['2-5'], 2, null, ['2-6'], null, null, '3-12', '2-3', 1, false, 0],
+            'A loan (trust) has 1 part (reference personal)' => [['2-5'], 3, null, ['2-6'], null, null, '3-12', '2-4', 1, false, 0],
         ];
     }
 
@@ -41,14 +43,16 @@ class PartKindValidatorTest extends TenantedTestCase
         $partKind,
         $validatableKind,
         $partsCount,
-        $expectation
+        $expectation,
+        $strict
     ) {
-        factory(Resources::getClass('validation-rules'))
+        factory(ValidationRule::class)
             ->states('loans', 'lenient')
             ->create([
                 'name' => 'PartKindValidatorTest',
                 'value' => null,
                 'validator' => 'PartKind',
+                'strict' => $strict,
                 'data' => [
                     'validatable' => [
                         'required' => [
@@ -76,7 +80,7 @@ class PartKindValidatorTest extends TenantedTestCase
         $application = factory(Resources::getClass('applications'))->create();
         $kind = Resources::getModel('kinds')->find($validatableKind);
 
-        $loan = FactoryHelpers::makeResource('loans');
+        $loan = factory(Loan::class)->make();
         $loan->application()->associate($application);
         $loan->kind()->associate($kind);
         $loan->save();
@@ -118,7 +122,7 @@ class PartKindValidatorTest extends TenantedTestCase
 
         $this->makeRule($validatable, $related);
 
-        $application = FactoryHelpers::makeResource('applications');
+        $application = factory(Application::class)->make();
         $kinds = Resources::getClass('kinds');
 
         // ====================================================================
@@ -182,7 +186,7 @@ class PartKindValidatorTest extends TenantedTestCase
         $this->description("Tests Loan-Part Kinds Relationship. Using Rule: \n".
                             json_encode($rule->data, JSON_PRETTY_PRINT));
 
-        $application = FactoryHelpers::makeResource('applications');
+        $application = factory(Application::class)->make();
         $kinds = Resources::getClass('kinds');
 
         // ======================================================================
@@ -235,13 +239,13 @@ class PartKindValidatorTest extends TenantedTestCase
     {
         [$passing, $failing] = $messages;
 
-        $loan = FactoryHelpers::makeResource('loans');
+        $loan = factory(Loan::class)->make();
         $loan->application()->associate($application);
         $loan->kind()->associate($kinds::find($validatableKind));
         $loan->save();
 
         for ($count = 1; $count <= $partsCount; $count++) {
-            $part = FactoryHelpers::makeResource('parts');
+            $part = factory(Part::class)->make();
             $part->kind()->associate($kinds::find($partKind));
             $part->parent()->associate($loan);
             $part->save();

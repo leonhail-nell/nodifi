@@ -2,12 +2,12 @@
 
 namespace Tests\Feature\Services;
 
+use App\Models\Application\Application;
 use Closure;
 use Illuminate\Http\Response;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Storage;
 use Tests\Concerns\AuthenticatesApiUsers;
-use Tests\Concerns\FactoryHelpers;
 use Tests\TenantedTestCase;
 
 /**
@@ -44,7 +44,7 @@ class UploadServiceTest extends TenantedTestCase
     public function should_be_able_to_upload_files_to_application_guid()
     {
         /** @var \App\Models\Application\Application */
-        $application = FactoryHelpers::factory('applications')->create();
+        $application = factory(Application::class)->create();
 
         $this
             ->postJson(
@@ -108,7 +108,7 @@ class UploadServiceTest extends TenantedTestCase
     public function should_validate_max_file_size_when_running_upload_service()
     {
         /** @var \App\Models\Application\Application */
-        $application = FactoryHelpers::factory('applications')->create();
+        $application = factory(Application::class)->create();
 
         $this
             ->postJson(
@@ -133,7 +133,7 @@ class UploadServiceTest extends TenantedTestCase
     public function should_allow_valid_mimetype_when_running_upload_service(Closure $createFile)
     {
         /** @var \App\Models\Application\Application */
-        $application = FactoryHelpers::factory('applications')->create();
+        $application = factory(Application::class)->create();
 
         $this
             ->postJson(
@@ -158,7 +158,7 @@ class UploadServiceTest extends TenantedTestCase
     public function should_not_allow_invalid_mimetype_when_running_upload_service(Closure $createFile)
     {
         /** @var \App\Models\Application\Application */
-        $application = FactoryHelpers::factory('applications')->create();
+        $application = factory(Application::class)->create();
 
         $this
             ->postJson(

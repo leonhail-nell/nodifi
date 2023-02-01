@@ -3,7 +3,7 @@
 namespace Tests\Unit\Lixi\Type;
 
 use App\Nodifi\Lixi\Resources\Types\Phone;
-use Illuminate\Foundation\Testing\Assert;
+use Illuminate\Testing\Assert;
 use PHPUnit\Framework\TestCase;
 
 /**

@@ -2,9 +2,9 @@
 
 namespace Tests\Feature\Api\Contracts;
 
+use App\Models\Application\FileNote;
 use CloudCreativity\LaravelJsonApi\Testing\MakesJsonApiRequests;
 use Laravel\Passport\Passport;
-use Tests\Concerns\FactoryHelpers;
 use Tests\TenantedTestCase;
 
 class FileNoteTest extends TenantedTestCase
@@ -22,7 +22,7 @@ class FileNoteTest extends TenantedTestCase
     public function it_returns_the_paginated_list_of_file_notes()
     {
         /** @var \App\Models\Application\FileNote $fileNote */
-        $fileNote = FactoryHelpers::factory('file-notes', 2)->create();
+        $fileNote = factory(FileNote::class, 2)->create();
 
         $this
             ->withResourceType('file-notes')
@@ -35,8 +35,8 @@ class FileNoteTest extends TenantedTestCase
     /** @test */
     public function it_checks_the_schema_format_of_a_single_file_note()
     {
-        /* @var \App\Models\Application\FileNote $fileNote */
-        $fileNote = FactoryHelpers::factory('file-notes')->create();
+        /** @var \App\Models\Application\FileNote $fileNote */
+        $fileNote = factory(FileNote::class)->create();
 
         $this
             ->withResourceType('file-notes')
@@ -53,8 +53,8 @@ class FileNoteTest extends TenantedTestCase
      */
     public function it_sets_valid_sf_is_published_enum_Values(?int $sfIsPublished)
     {
-        /* @var \App\Models\Application\FileNote $fileNote */
-        $fileNote = FactoryHelpers::factory('file-notes')->create([
+        /** @var \App\Models\Application\FileNote $fileNote */
+        $fileNote = factory(FileNote::class)->create([
             'sf_is_published' => $sfIsPublished,
         ]);
 

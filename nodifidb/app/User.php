@@ -4,11 +4,19 @@ namespace App;
 
 use App\Events\User\Saved;
 use App\Http\Helpers\JsonApi\Resources;
+use App\Models\Application\Application;
+use App\Models\Application\Commitment;
 use App\Models\Application\Connector;
+use App\Models\Application\EventLog;
+use App\Models\Application\Group;
+use App\Models\Application\QuoteSetting;
+use App\Models\Application\UserSetting;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Illuminate\Support\Collection;
+use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\Date;
 use Laravel\Passport\HasApiTokens;
 
 class User extends Authenticatable
@@ -86,7 +94,6 @@ class User extends Authenticatable
             'quoteSettings' => 'quote-settings',
             'committedCommitments' => 'committed-commitments',
             'committerCommitments' => 'committer-commitments',
-            //'preference'          => null,
             'eventLogs' => 'event-logs',
         ];
     }
@@ -113,7 +120,7 @@ class User extends Authenticatable
 
     public function ownedApplications()
     {
-        return $this->hasMany('\App\Models\Application\Application', 'owner_user_id', 'id');
+        return $this->hasMany(Application::class, 'owner_user_id', 'id');
     }
 
     public function ownedConnectors()
@@ -123,50 +130,43 @@ class User extends Authenticatable
 
     public function applications()
     {
-        return $this->belongsToMany('\App\Models\Application\Application', 'application_user');
+        return $this->belongsToMany(Application::class, 'application_user');
     }
 
     public function roles()
     {
-        return $this->belongsToMany('\App\Role');
+        return $this->belongsToMany(Role::class);
     }
 
     public function groups()
     {
-        return $this->belongsToMany('\App\Models\Application\Group', 'group_user');
+        return $this->belongsToMany(Group::class, 'group_user');
     }
 
     public function userSetting()
     {
-        return $this->morphOne('\App\Models\Application\UserSetting', 'settingable');
+        return $this->morphOne(UserSetting::class, 'settingable');
     }
 
     public function quoteSettings()
     {
-        return $this->hasMany('\App\Models\Application\QuoteSetting');
+        return $this->hasMany(QuoteSetting::class);
     }
 
     public function eventLogs()
     {
-        return $this->hasMany('\App\Models\Application\EventLog');
+        return $this->hasMany(EventLog::class);
     }
 
     public function committedCommitments()
     {
-        return $this->morphToMany('\App\Models\Application\Commitment', 'commitmentable');
+        return $this->morphToMany(Commitment::class, 'commitmentable');
     }
 
     public function committerCommitments()
     {
-        return $this->hasMany('\App\Models\Application\Commitment', 'committer_user_id', 'id');
+        return $this->hasMany(Commitment::class, 'committer_user_id', 'id');
     }
-
-    /*
-        public function preference()
-        {
-            return $this->hasOne('\App\UserPreference');
-        }
-    */
 
     public static function foreignKeyName()
     {
@@ -202,23 +202,24 @@ class User extends Authenticatable
 
     public function hasPermission($actions, $resources, $levels = null)
     {
-        $filter = function ($query) use ($actions, $resources, $levels) {
-            $ids = Permission::search($actions, $levels, $resources)->pluck('id')->toArray();
-
-            $query->whereIn('id', $ids);
-        };
+        $filter = fn (Builder $query) => $query
+            ->whereIn('id', Permission::search($actions, $levels, $resources)->select('id'));
 
         $permissionKey = implode('.', is_array($actions) ? $actions : [$actions]).'-'.
                          implode('.', is_array($resources) ? $resources : [$resources]).'-'.
                          implode('.', is_array($levels) ? $levels : [$levels]);
 
-        $hasPermission = cache()->store('array')->remember("auth-permissions-{$this->id}-$permissionKey", 60 * 60 * 24, function () use ($filter) {
-            return $this->roles()->where('active', 1)->whereHas('permissions', $filter)->exists();
-        });
+        $hasPermission = Cache::store('array')->remember(
+            "auth-permissions:{$this->id}:{$permissionKey}",
+            Date::now()->addDay(),
+            fn () => $this->roles()->where('active', 1)->whereHas('permissions', $filter)->exists()
+        );
 
-        $hasBasePermission = cache()->store('array')->remember("base-permissions-$permissionKey", 60 * 60 * 24, function () use ($actions, $resources, $levels) {
-            return Resources::getClass('roles')::basePermissions($actions, $resources, $levels)->exists();
-        });
+        $hasBasePermission = Cache::store('array')->remember(
+            "base-permissions:{$this->id}:{$permissionKey}",
+            Date::now()->addDay(),
+            fn () => Resources::getClass('roles')::basePermissions($actions, $resources, $levels)->exists()
+        );
 
         return $hasPermission || $hasBasePermission;
     }

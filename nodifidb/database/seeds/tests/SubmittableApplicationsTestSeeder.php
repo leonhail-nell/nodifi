@@ -109,7 +109,7 @@ class SubmittableApplicationsTestSeeder extends Seeder
 
         // Purchases
         $application->purchases()->save(
-            factory(Purchase::class)->state('consumer-individual')->make()
+            factory(Purchase::class)->state('motor-vehicle')->make()
         );
 
         // People

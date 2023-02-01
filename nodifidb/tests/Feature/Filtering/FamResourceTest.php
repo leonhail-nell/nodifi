@@ -4,7 +4,6 @@ namespace Tests\Feature\Filtering;
 
 use CloudCreativity\LaravelJsonApi\Testing\MakesJsonApiRequests;
 use Laravel\Passport\Passport;
-use Tests\Concerns\FactoryHelpers;
 use Tests\Concerns\FiltersJsonApiRequests;
 use Tests\Concerns\YieldsResources;
 use Tests\TenantedTestCase;
@@ -31,9 +30,13 @@ final class FamResourceTest extends TenantedTestCase
      *
      * @dataProvider famResourceProvider
      */
-    public function it_locates_a_specific_resource(string $resource)
-    {
-        $entity = FactoryHelpers::factory($resource)->create();
+    public function it_locates_a_specific_resource(
+        string $resource,
+        string $method,
+        string $relationship,
+        string $model
+    ) {
+        $entity = factory($model)->create();
 
         $this
             ->withResourceType($resource)
@@ -46,9 +49,13 @@ final class FamResourceTest extends TenantedTestCase
      *
      * @dataProvider famResourceProvider
      */
-    public function it_does_not_locate_a_specific_resource(string $resource)
-    {
-        $entity = FactoryHelpers::factory($resource)->create();
+    public function it_does_not_locate_a_specific_resource(
+        string $resource,
+        string $method,
+        string $relationship,
+        string $model
+    ) {
+        $entity = factory($model)->create();
 
         $this
             ->withResourceType($resource)
@@ -62,9 +69,13 @@ final class FamResourceTest extends TenantedTestCase
      *
      * @dataProvider famResourceProvider
      */
-    public function it_locates_a_resource_greater_than_a_given_id(string $resource)
-    {
-        $entity = FactoryHelpers::factory($resource)->create();
+    public function it_locates_a_resource_greater_than_a_given_id(
+        string $resource,
+        string $method,
+        string $relationship,
+        string $model
+    ) {
+        $entity = factory($model)->create();
 
         $search = $entity->getKey();
 
@@ -87,9 +98,13 @@ final class FamResourceTest extends TenantedTestCase
      *
      * @dataProvider famResourceProvider
      */
-    public function it_locates_a_resource_less_than_a_given_id(string $resource)
-    {
-        $entity = FactoryHelpers::factory($resource)->create();
+    public function it_locates_a_resource_less_than_a_given_id(
+        string $resource,
+        string $method,
+        string $relationship,
+        string $model
+    ) {
+        $entity = factory($model)->create();
 
         $search = $entity->getKey();
 
@@ -112,9 +127,13 @@ final class FamResourceTest extends TenantedTestCase
      *
      * @dataProvider famResourceProvider
      */
-    public function it_locates_a_resource_greater_than_or_equal_to_a_given_id(string $resource)
-    {
-        $entity = FactoryHelpers::factory($resource)->create();
+    public function it_locates_a_resource_greater_than_or_equal_to_a_given_id(
+        string $resource,
+        string $method,
+        string $relationship,
+        string $model
+    ) {
+        $entity = factory($model)->create();
 
         $search = $entity->getKey();
 
@@ -136,9 +155,13 @@ final class FamResourceTest extends TenantedTestCase
      *
      * @dataProvider famResourceProvider
      */
-    public function it_locates_a_resource_less_than_or_equal_to_a_given_id(string $resource)
-    {
-        $entity = FactoryHelpers::factory($resource)->create();
+    public function it_locates_a_resource_less_than_or_equal_to_a_given_id(
+        string $resource,
+        string $method,
+        string $relationship,
+        string $model
+    ) {
+        $entity = factory($model)->create();
 
         $search = $entity->getKey();
 
@@ -160,9 +183,13 @@ final class FamResourceTest extends TenantedTestCase
      *
      * @dataProvider famResourceProvider
      */
-    public function it_locates_a_resource_like_a_given_id(string $resource)
-    {
-        $entity = FactoryHelpers::factory($resource)->create(['id' => '123']);
+    public function it_locates_a_resource_like_a_given_id(
+        string $resource,
+        string $method,
+        string $relationship,
+        string $model
+    ) {
+        $entity = factory($model)->create(['id' => '123']);
 
         $this
             ->withResourceType($resource)
@@ -175,9 +202,13 @@ final class FamResourceTest extends TenantedTestCase
      *
      * @dataProvider famResourceProvider
      */
-    public function it_locates_a_resource_not_like_a_given_id(string $resource)
-    {
-        $entity = FactoryHelpers::factory($resource)->create(['id' => '123']);
+    public function it_locates_a_resource_not_like_a_given_id(
+        string $resource,
+        string $method,
+        string $relationship,
+        string $model
+    ) {
+        $entity = factory($model)->create(['id' => '123']);
 
         $this
             ->withResourceType($resource)

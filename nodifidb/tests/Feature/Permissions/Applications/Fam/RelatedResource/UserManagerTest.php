@@ -2,9 +2,9 @@
 
 namespace Tests\Feature\Permissions\Applications\Fam\RelatedResource;
 
+use App\Models\Application\Application;
 use App\User;
 use Laravel\Passport\Passport;
-use Tests\Concerns\FactoryHelpers;
 
 final class UserManagerTest extends IncludeRelatedResourceTest
 {
@@ -23,7 +23,7 @@ final class UserManagerTest extends IncludeRelatedResourceTest
         string $relationship,
         string $relationshipName
     ) {
-        $application = FactoryHelpers::factory('applications')
+        $application = factory(Application::class)
             ->state("with-{$relationship}")
             ->create()
             ->load($relationship);

@@ -2,9 +2,9 @@
 
 namespace Tests\Feature\Api\Contracts;
 
+use App\Models\Application\Reference;
 use CloudCreativity\LaravelJsonApi\Testing\MakesJsonApiRequests;
 use Laravel\Passport\Passport;
-use Tests\Concerns\FactoryHelpers;
 use Tests\TenantedTestCase;
 
 class ReferenceTest extends TenantedTestCase
@@ -22,7 +22,7 @@ class ReferenceTest extends TenantedTestCase
     public function it_returns_the_paginated_list_of_references()
     {
         /** @var \App\Models\Application\Reference $reference */
-        $reference = FactoryHelpers::factory('references', 2)->create();
+        $reference = factory(Reference::class, 2)->create();
 
         $this
             ->withResourceType('references')
@@ -39,8 +39,8 @@ class ReferenceTest extends TenantedTestCase
      */
     public function it_sets_valid_relationship_enum_values(?string $relationship)
     {
-        /* @var \App\Models\Application\Reference $reference */
-        $reference = FactoryHelpers::factory('references')->create([
+        /** @var \App\Models\Application\Reference $reference */
+        $reference = factory(Reference::class)->create([
             'relationship' => $relationship,
         ]);
 
@@ -59,8 +59,8 @@ class ReferenceTest extends TenantedTestCase
      */
     public function it_sets_valid_is_business_enum_values(?string $isBusiness)
     {
-        /* @var \App\Models\Application\Reference $reference */
-        $reference = FactoryHelpers::factory('references')->create([
+        /** @var \App\Models\Application\Reference $reference */
+        $reference = factory(Reference::class)->create([
             'is_business' => $isBusiness,
         ]);
 

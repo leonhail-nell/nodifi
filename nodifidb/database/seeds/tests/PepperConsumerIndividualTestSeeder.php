@@ -1,8 +1,8 @@
 <?php
 
+use App\Models\Application\Application;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\Date;
-use Tests\Concerns\FactoryHelpers;
 
 class PepperConsumerIndividualTestSeeder extends Seeder
 {
@@ -11,7 +11,7 @@ class PepperConsumerIndividualTestSeeder extends Seeder
         Date::setTestNow('2022-12-01');
 
         /** @var \App\Models\Application\Application $application */
-        $application = FactoryHelpers::factory('applications')->state('consumer-individual')->create();
+        $application = factory(Application::class)->state('consumer-individual')->create();
 
         $application->incomes()->current()->update([
             'employment_contact_phone' => '0498765432',

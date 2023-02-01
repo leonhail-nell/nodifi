@@ -2,7 +2,13 @@
 
 namespace Tests\Unit\Flex;
 
-use Tests\Concerns\FactoryHelpers;
+use App\Models\Flex\Block;
+use App\Models\Flex\Component;
+use App\Models\Flex\Flow;
+use App\Models\Flex\Layout;
+use App\Models\Flex\Space;
+use App\Models\Flex\Step;
+use App\Models\Flex\Subscription;
 use Tests\TenantedTestCase;
 
 /**
@@ -17,13 +23,13 @@ class RelationshipsTest extends TenantedTestCase
      */
     public function it_correctly_relates_resources(array $parent, array $child)
     {
-        [$parentResource, $parentRelationship, $parentField] = $parent;
-        [$childResource, $childRelationship, $childField] = $child;
+        [$parentRelationship, $parentField, $parentModel] = $parent;
+        [$childRelationship, $childField, $childModel] = $child;
 
-        $parent = FactoryHelpers::factory($parentResource)->create();
+        $parent = factory($parentModel)->create();
 
         $child = $parent->{$childRelationship}()->save(
-            FactoryHelpers::factory($childResource)->make()
+            factory($childModel)->make()
         );
 
         $this->assertTrue(
@@ -42,12 +48,12 @@ class RelationshipsTest extends TenantedTestCase
      */
     public function it_correctly_associates_resources(array $child, array $parent)
     {
-        [$parentResource, $parentRelationship, $parentField] = $parent;
-        [$childResource, $childRelationship, $childField] = $child;
+        [$parentRelationship, $parentField, $parentModel] = $parent;
+        [$childRelationship, $childField, $childModel] = $child;
 
-        $parent = FactoryHelpers::factory($parentResource)->create();
+        $parent = factory($parentModel)->create();
 
-        $child = FactoryHelpers::factory($childResource)->create();
+        $child = factory($childModel)->create();
 
         $parent->{$childRelationship}()->associate($child)->save();
 
@@ -64,28 +70,28 @@ class RelationshipsTest extends TenantedTestCase
     {
         return [
             'Flows and Steps' => [
-                ['flows', 'flow', 'slug'],
-                ['steps', 'steps', 'name'],
+                ['flow', 'slug', Flow::class],
+                ['steps', 'name', Step::class],
             ],
 
             'Layouts and Steps' => [
-                ['layouts', 'layout', 'name'],
-                ['steps', 'steps', 'name'],
+                ['layout', 'name', Layout::class],
+                ['steps', 'name', Step::class],
             ],
 
             'Steps and Blocks' => [
-                ['steps', 'step', 'name'],
-                ['blocks', 'blocks', 'id'],
+                ['step', 'name', Step::class],
+                ['blocks', 'id', Block::class],
             ],
 
             'Blocks and Spaces' => [
-                ['spaces', 'space', 'name'],
-                ['blocks', 'blocks', 'id'],
+                ['space', 'name', Space::class],
+                ['blocks', 'id', Block::class],
             ],
 
             'Blocks and Components' => [
-                ['components', 'component', 'name'],
-                ['blocks', 'blocks', 'id'],
+                ['component', 'name', Component::class],
+                ['blocks', 'id', Block::class],
             ],
         ];
     }
@@ -94,18 +100,18 @@ class RelationshipsTest extends TenantedTestCase
     {
         return array_merge($this->inverseRelationshipProvider(), [
             'Layouts and Spaces' => [
-                ['layouts', 'layouts', 'name'],
-                ['spaces', 'spaces', 'name'],
+                ['layouts', 'name', Layout::class],
+                ['spaces', 'name', Space::class],
             ],
 
             'Blocks and Subscriptions' => [
-                ['blocks', 'blocks', 'id'],
-                ['subscriptions', 'subscriptions', 'name'],
+                ['blocks', 'id', Block::class],
+                ['subscriptions', 'name', Subscription::class],
             ],
 
             'Subscriptions and Blocks' => [
-                ['subscriptions', 'subscriptions', 'name'],
-                ['blocks', 'blocks', 'id'],
+                ['subscriptions', 'name', Subscription::class],
+                ['blocks', 'id', Block::class],
             ],
         ]);
     }

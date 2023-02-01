@@ -2,10 +2,10 @@
 
 namespace Tests\Unit\Lixi\Resource\Actions;
 
+use App\Models\Application\Application;
 use App\Nodifi\Lixi\Actions\AssociateRealEstateAssets;
 use App\Nodifi\Lixi\LixiPackage;
 use App\Nodifi\Lixi\LixiTraveler;
-use Tests\Concerns\FactoryHelpers;
 use Tests\TenantedTestCase;
 
 /**
@@ -18,7 +18,7 @@ class AssociateRealEstateAssetsTest extends TenantedTestCase
     public function it_associates_real_estate_asset_with_an_application()
     {
         $traveler = LixiTraveler::make()->setApplication(
-            $application = FactoryHelpers::factory('applications')->create()
+            $application = factory(Application::class)->create()
         )->setLixiPackage(new LixiPackage($this->fixture('lixi/package/mycrm-3f2553ca-5ee8-4ea1-aa31-0d62b3d1bb05-mortgage-liability')));
 
         $traveler->setFamResource(
@@ -60,7 +60,7 @@ class AssociateRealEstateAssetsTest extends TenantedTestCase
     public function it_does_not_associate_a_real_estate_asset_with_no_kind()
     {
         $traveler = LixiTraveler::make()->setApplication(
-            $application = FactoryHelpers::factory('applications')->create()
+            $application = factory(Application::class)->create()
         )->setLixiPackage(new LixiPackage($this->fixture('lixi/package/mycrm-2521439-kindless-real-estate-asset')));
 
         $traveler->setFamResource(

@@ -3,9 +3,11 @@
 namespace Tests\Feature\Permissions;
 
 use App\Http\Helpers\JsonApi\Resources;
+use App\Models\Application\Application;
+use App\Models\Application\Group;
+use App\Models\Application\Person;
 use CloudCreativity\LaravelJsonApi\Testing\MakesJsonApiRequests;
 use Tests\Concerns\AuthenticatesApiUsers;
-use Tests\Concerns\FactoryHelpers;
 use Tests\TenantedTestCase;
 
 class GuestApplicationTest extends TenantedTestCase
@@ -31,7 +33,7 @@ class GuestApplicationTest extends TenantedTestCase
     /** @test */
     public function it_allows_a_guest_to_read_their_guest_application()
     {
-        $application = FactoryHelpers::factory('applications')->state('guest')->create();
+        $application = factory(Application::class)->state('guest')->create();
 
         $this
             ->withResourceType('applications')
@@ -46,8 +48,8 @@ class GuestApplicationTest extends TenantedTestCase
     /** @test */
     public function it_allows_a_guest_to_update_their_guest_application()
     {
-        $application = FactoryHelpers::factory('applications')->state('guest')->create();
-        $person = FactoryHelpers::factory('people')->create();
+        $application = factory(Application::class)->state('guest')->create();
+        $person = factory(Person::class)->create();
 
         $this
             ->withResourceType('applications')
@@ -69,7 +71,7 @@ class GuestApplicationTest extends TenantedTestCase
     /** @test */
     public function it_disallows_a_guest_to_delete_their_guest_application()
     {
-        $application = FactoryHelpers::factory('applications')->state('guest')->create();
+        $application = factory(Application::class)->state('guest')->create();
 
         $this
             ->withResourceType('applications')
@@ -88,8 +90,8 @@ class GuestApplicationTest extends TenantedTestCase
     /** @test */
     public function it_disallows_a_guest_to_read_another_guests_application()
     {
-        $mine = FactoryHelpers::factory('applications')->state('guest')->create();
-        $theirs = FactoryHelpers::factory('applications')->state('guest')->create();
+        $mine = factory(Application::class)->state('guest')->create();
+        $theirs = factory(Application::class)->state('guest')->create();
 
         $this
             ->withResourceType('applications')
@@ -104,8 +106,8 @@ class GuestApplicationTest extends TenantedTestCase
     /** @test */
     public function it_disallows_a_guest_to_update_another_guests_application()
     {
-        $mine = FactoryHelpers::factory('applications')->state('guest')->create();
-        $theirs = FactoryHelpers::factory('applications')->state('guest')->create();
+        $mine = factory(Application::class)->state('guest')->create();
+        $theirs = factory(Application::class)->state('guest')->create();
 
         $person = factory(Resources::getClass('people'))->create();
 
@@ -129,8 +131,8 @@ class GuestApplicationTest extends TenantedTestCase
     /** @test */
     public function it_disallows_a_guest_to_delete_another_guests_application()
     {
-        $mine = FactoryHelpers::factory('applications')->state('guest')->create();
-        $theirs = FactoryHelpers::factory('applications')->state('guest')->create();
+        $mine = factory(Application::class)->state('guest')->create();
+        $theirs = factory(Application::class)->state('guest')->create();
 
         $this
             ->withResourceType('applications')
@@ -168,7 +170,7 @@ class GuestApplicationTest extends TenantedTestCase
     {
         $actor = $this->resolveActor('group_app_manager');
 
-        $application = FactoryHelpers::factory('applications')->state('guest')->create([
+        $application = factory(Application::class)->state('guest')->create([
             'group_id' => $actor->groups()->value('id'),
         ]);
 
@@ -183,8 +185,8 @@ class GuestApplicationTest extends TenantedTestCase
     {
         $actor = $this->resolveActor('group_app_manager');
 
-        $person = FactoryHelpers::factory('people')->create();
-        $application = FactoryHelpers::factory('applications')->state('guest')->create([
+        $person = factory(Person::class)->create();
+        $application = factory(Application::class)->state('guest')->create([
             'group_id' => $actor->groups()->value('id'),
         ]);
 
@@ -206,7 +208,7 @@ class GuestApplicationTest extends TenantedTestCase
     {
         $actor = $this->resolveActor('group_app_manager');
 
-        $application = FactoryHelpers::factory('applications')->state('guest')->create([
+        $application = factory(Application::class)->state('guest')->create([
             'group_id' => $actor->groups()->value('id'),
         ]);
 
@@ -224,7 +226,7 @@ class GuestApplicationTest extends TenantedTestCase
     public function it_disallows_a_group_app_manager_to_create_a_guest_application_in_a_group_they_are_not_in()
     {
         $actor = $this->resolveActor('group_app_manager');
-        $group = FactoryHelpers::factory('groups')->state('can-own-applications')->create();
+        $group = factory(Group::class)->state('can-own-applications')->create();
 
         $this
             ->withResourceType('applications')
@@ -238,8 +240,8 @@ class GuestApplicationTest extends TenantedTestCase
     public function it_disallows_a_group_app_manager_to_read_a_guest_application_in_a_group_they_are_not_in()
     {
         $actor = $this->resolveActor('group_app_manager');
-        $application = FactoryHelpers::factory('applications')->create([
-            'group_id' => FactoryHelpers::factory('groups')->state('can-own-applications'),
+        $application = factory(Application::class)->create([
+            'group_id' => factory(Group::class)->state('can-own-applications'),
         ]);
 
         $this
@@ -252,8 +254,8 @@ class GuestApplicationTest extends TenantedTestCase
     public function it_allows_a_group_app_manager_to_read_a_guest_application_in_a_group_they_are_not_in_with_the_guid()
     {
         $actor = $this->resolveActor('group_app_manager');
-        $application = FactoryHelpers::factory('applications')->create([
-            'group_id' => FactoryHelpers::factory('groups')->state('can-own-applications'),
+        $application = factory(Application::class)->create([
+            'group_id' => factory(Group::class)->state('can-own-applications'),
         ]);
 
         $this
@@ -271,9 +273,9 @@ class GuestApplicationTest extends TenantedTestCase
     {
         $actor = $this->resolveActor('group_app_manager');
 
-        $person = FactoryHelpers::factory('people')->create();
-        $application = FactoryHelpers::factory('applications')->create([
-            'group_id' => FactoryHelpers::factory('groups'),
+        $person = factory(Person::class)->create();
+        $application = factory(Application::class)->create([
+            'group_id' => factory(Group::class),
         ]);
 
         $this
@@ -290,8 +292,8 @@ class GuestApplicationTest extends TenantedTestCase
     {
         $actor = $this->resolveActor('group_app_manager');
 
-        $application = FactoryHelpers::factory('applications')->create([
-            'group_id' => FactoryHelpers::factory('groups'),
+        $application = factory(Application::class)->create([
+            'group_id' => factory(Group::class),
         ]);
 
         $this
@@ -305,8 +307,8 @@ class GuestApplicationTest extends TenantedTestCase
     {
         $actor = $this->resolveActor('group_app_manager');
 
-        $application = FactoryHelpers::factory('applications')->create([
-            'group_id' => FactoryHelpers::factory('groups'),
+        $application = factory(Application::class)->create([
+            'group_id' => factory(Group::class),
         ]);
 
         $this

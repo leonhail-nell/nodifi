@@ -2,10 +2,12 @@
 
 namespace Tests\Unit\Lixi\Resource\Actions;
 
+use App\Models\Application\Application;
+use App\Models\Application\Business;
+use App\Models\Application\Person;
 use App\Nodifi\Lixi\Actions\AssociateLiabilities;
 use App\Nodifi\Lixi\LixiPackage;
 use App\Nodifi\Lixi\LixiTraveler;
-use Tests\Concerns\FactoryHelpers;
 use Tests\TenantedTestCase;
 
 /**
@@ -18,19 +20,19 @@ class AssociateLiabilitiesTest extends TenantedTestCase
     public function it_associates_liabilities_with_an_application()
     {
         $traveler = LixiTraveler::make()->setApplication(
-            FactoryHelpers::factory('applications')->create()
+            factory(Application::class)->create()
         )->setLixiPackage(LixiPackage::make($this->fixture('lixi/package/mycrm-2521439')));
 
         $traveler->setFamResource(
             'Family_5163091',
             /** @var \App\Models\Application\Person $person */
-            ($personOne = FactoryHelpers::factory('people')->create())->getKey()
+            ($personOne = factory(Person::class)->create())->getKey()
         );
 
         $traveler->setFamResource(
             'Family_5163092',
             /** @var \App\Models\Application\Person $person */
-            ($personTwo = FactoryHelpers::factory('people')->create())->getKey()
+            ($personTwo = factory(Person::class)->create())->getKey()
         );
 
         AssociateLiabilities::make($traveler)->execute();
@@ -125,13 +127,13 @@ class AssociateLiabilitiesTest extends TenantedTestCase
     public function it_does_not_associate_mortgage_liabilities()
     {
         $traveler = LixiTraveler::make()->setApplication(
-            FactoryHelpers::factory('applications')->create()
+            factory(Application::class)->create()
         )->setLixiPackage(LixiPackage::make($this->fixture('lixi/package/mycrm-3f2553ca-5ee8-4ea1-aa31-0d62b3d1bb05-mortgage-liability')));
 
         $traveler->setFamResource(
             'Family_5163101',
             /** @var \App\Models\Application\Person $person */
-            ($person = FactoryHelpers::factory('people')->create())->getKey()
+            ($person = factory(Person::class)->create())->getKey()
         );
 
         AssociateLiabilities::make($traveler)->execute();
@@ -144,13 +146,13 @@ class AssociateLiabilitiesTest extends TenantedTestCase
     public function it_associates_other_liability_types()
     {
         $traveler = LixiTraveler::make()->setApplication(
-            FactoryHelpers::factory('applications')->create()
+            factory(Application::class)->create()
         )->setLixiPackage(LixiPackage::make($this->fixture('lixi/package/mycrm-3f2553ca-5ee8-4ea1-aa31-0d62b3d1bb05-mortgage-liability')));
 
         $traveler->setFamResource(
             'Family_5163101',
             /** @var \App\Models\Application\Person $person */
-            ($person = FactoryHelpers::factory('people')->create())->getKey()
+            ($person = factory(Person::class)->create())->getKey()
         );
 
         AssociateLiabilities::make($traveler)->execute();
@@ -166,25 +168,25 @@ class AssociateLiabilitiesTest extends TenantedTestCase
     public function it_correctly_associates_company_liabilities()
     {
         $traveler = LixiTraveler::make()->setApplication(
-            FactoryHelpers::factory('applications')->create()
+            factory(Application::class)->create()
         )->setLixiPackage(LixiPackage::make($this->fixture('lixi/package/mycrm-company-asset-association')));
 
         $traveler->setFamResource(
             'Family_300624',
             /** @var \App\Models\Application\Business $business */
-            ($business = FactoryHelpers::factory('businesses')->create())->getKey()
+            ($business = factory(Business::class)->create())->getKey()
         );
 
         $traveler->setFamResource(
             'Family_7635048',
             /** @var \App\Models\Application\Person $person1 */
-            ($person1 = FactoryHelpers::factory('people')->create())->getKey()
+            ($person1 = factory(Person::class)->create())->getKey()
         );
 
         $traveler->setFamResource(
             'Family_7642234',
             /** @var \App\Models\Application\Person $person2 */
-            ($person2 = FactoryHelpers::factory('people')->create())->getKey()
+            ($person2 = factory(Person::class)->create())->getKey()
         );
 
         AssociateLiabilities::make($traveler)->execute();
@@ -223,17 +225,17 @@ class AssociateLiabilitiesTest extends TenantedTestCase
     {
         $traveler = LixiTraveler::make()->setApplication(
             /** @var \App\Models\Application\Application $application */
-            $application = FactoryHelpers::factory('applications')->create()
+            $application = factory(Application::class)->create()
         )->setLixiPackage(LixiPackage::make($this->fixture('lixi/package/mycrm-2521439-liability-no-kind')));
 
         $traveler->setFamResource(
             'Family_5163091',
-            FactoryHelpers::factory('people')->create()->getKey()
+            factory(Person::class)->create()->getKey()
         );
 
         $traveler->setFamResource(
             'Family_5163092',
-            FactoryHelpers::factory('people')->create()->getKey()
+            factory(Person::class)->create()->getKey()
         );
 
         AssociateLiabilities::make($traveler)->execute();

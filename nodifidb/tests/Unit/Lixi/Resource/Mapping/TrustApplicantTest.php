@@ -3,8 +3,8 @@
 namespace Tests\Unit\Lixi\Resource\Mapping;
 
 use App\Nodifi\Lixi\Resources\Package\Content\Application\TrustApplicant;
-use Illuminate\Foundation\Testing\Assert;
 use Illuminate\Support\Arr;
+use Illuminate\Testing\Assert;
 use Tests\Unit\Lixi\Resource\MappingTest;
 
 /**

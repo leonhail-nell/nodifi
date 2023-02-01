@@ -1,22 +1,22 @@
 {
-	"$id": "occupancies.index",
-	"type": "object",
-	"title": "Occupancy list",
-	"description": "Return a paginated list of occupancy resources.",
-	"additionalProperties": false,
-	"properties": {
-		"data": {
-			"type": "array",
-			"items": {
-				"$ref": "./occupancy.json"
-			}
-		},
-		"meta": {
-			"$ref": "./meta/pagination.json"
-		},
-		"links": {
-			"$ref": "./meta/links.json"
-		}
-	},
-	"required": ["data","meta","links"]
+    "$id": "occupancies.index",
+    "type": "object",
+    "title": "Occupancy list",
+    "description": "Return a paginated list of occupancy resources.",
+    "additionalProperties": false,
+    "properties": {
+        "data": {
+            "type": "array",
+            "items": {
+                "$ref": "./occupancy.json"
+            }
+        },
+        "meta": {
+            "$ref": "./meta/pagination.json"
+        },
+        "links": {
+            "$ref": "./meta/links.json"
+        }
+    },
+    "required": ["data", "meta", "links"]
 }

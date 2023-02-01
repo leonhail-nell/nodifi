@@ -3,7 +3,7 @@
 namespace App\Models\Application;
 
 use App\Models\Concerns\CalculatesAge;
-use Illuminate\Database\Eloquent\Model;
+use App\Models\Model;
 
 class Occupancy extends Model
 {
@@ -80,22 +80,22 @@ class Occupancy extends Model
 
     public function application()
     {
-        return $this->belongsTo('\App\Models\Application\Application');
+        return $this->belongsTo(Application::class);
     }
 
     public function address()
     {
-        return $this->belongsTo('\App\Models\Application\Address');
+        return $this->belongsTo(Address::class);
     }
 
     public function validations()
     {
-        return $this->morphMany('\App\Models\Application\Validation', 'validatable');
+        return $this->morphMany(Validation::class, 'validatable');
     }
 
     public function person()
     {
-        return $this->belongsTo('\App\Models\Application\Person');
+        return $this->belongsTo(Person::class);
     }
 
     public static function foreignKeyName()

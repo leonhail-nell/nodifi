@@ -2,7 +2,8 @@
 
 namespace App\Models\Application;
 
-use Illuminate\Database\Eloquent\Model;
+use App\Models\Model;
+use App\User;
 
 class Commitment extends Model
 {
@@ -60,32 +61,32 @@ class Commitment extends Model
 
     public function application()
     {
-        return $this->belongsTo('\App\Models\Application\Application');
+        return $this->belongsTo(Application::class);
     }
 
     public function terms()
     {
-        return $this->belongsToMany('\App\Models\Application\Term', 'commitment_term');
+        return $this->belongsToMany(Term::class, 'commitment_term');
     }
 
     public function committedPeople()
     {
-        return $this->morphedByMany('\App\Models\Application\Person', 'commitmentable');
+        return $this->morphedByMany(Person::class, 'commitmentable');
     }
 
     public function committedBusinesses()
     {
-        return $this->morphedByMany('\App\Models\Application\Business', 'commitmentable');
+        return $this->morphedByMany(Business::class, 'commitmentable');
     }
 
     public function committedUsers()
     {
-        return $this->morphedByMany('\App\User', 'commitmentable');
+        return $this->morphedByMany(User::class, 'commitmentable');
     }
 
     public function committer()
     {
-        return $this->belongsTo('\App\User', 'committer_user_id', 'id');
+        return $this->belongsTo(User::class, 'committer_user_id', 'id');
     }
 
     // ---------------------------------------------

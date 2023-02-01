@@ -55,6 +55,6 @@ class Method extends FlexModel
 
     public function methodType()
     {
-        return $this->belongsTo("$this->modelPath\MethodType");
+        return $this->belongsTo(MethodType::class);
     }
 }

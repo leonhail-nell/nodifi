@@ -50,6 +50,6 @@ class Redirect extends FlexModel
 
     public function flow()
     {
-        return $this->belongsTo("$this->modelPath\Flow");
+        return $this->belongsTo(Flow::class);
     }
 }

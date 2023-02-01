@@ -6,11 +6,12 @@ use App\Events\Application\Invited;
 use App\Events\Services\TriggeredService;
 use App\Http\Helpers\JsonApi\Resources;
 use App\Mail\SendMail;
+use App\Models\Application\Application;
 use App\Nodifi\Facades\SmsSender;
+use App\User;
 use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Str;
-use Tests\Concerns\FactoryHelpers;
 use Tests\TenantedTestCase;
 
 /**
@@ -27,7 +28,7 @@ class InviteApplicantServiceTest extends TenantedTestCase
 
         config(['app.nodifi_cloud_domain' => 'nodificloud.test']);
 
-        $application = FactoryHelpers::factory('applications')->state('guest')->create();
+        $application = factory(Application::class)->state('guest')->create();
 
         $userCount = Resources::getModel('users')->count();
 
@@ -71,7 +72,7 @@ class InviteApplicantServiceTest extends TenantedTestCase
         SmsSender::fake();
         Event::fake([TriggeredService::class, Invited::class]);
 
-        $application = FactoryHelpers::factory('applications')->create();
+        $application = factory(Application::class)->create();
 
         $userCount = Resources::getModel('users')->count();
 
@@ -113,7 +114,7 @@ class InviteApplicantServiceTest extends TenantedTestCase
         SmsSender::fake();
         Event::fake([TriggeredService::class, Invited::class]);
 
-        $application = FactoryHelpers::factory('applications')->create();
+        $application = factory(Application::class)->create();
 
         $userCount = Resources::getModel('users')->count();
 
@@ -155,7 +156,7 @@ class InviteApplicantServiceTest extends TenantedTestCase
         SmsSender::fake();
         Event::fake([TriggeredService::class, Invited::class]);
 
-        $application = FactoryHelpers::factory('applications')->state('guest')->create();
+        $application = factory(Application::class)->state('guest')->create();
 
         $userCount = Resources::getModel('users')->count();
 
@@ -196,9 +197,9 @@ class InviteApplicantServiceTest extends TenantedTestCase
         SmsSender::fake();
         Event::fake([TriggeredService::class, Invited::class]);
 
-        $application = FactoryHelpers::factory('applications')->state('guest')->create();
+        $application = factory(Application::class)->state('guest')->create();
 
-        FactoryHelpers::factory('users')->state('active')->create([
+        factory(User::class)->state('active')->create([
             'email' => 'michael.dyrynda@nodifi.test',
         ]);
 
@@ -241,9 +242,9 @@ class InviteApplicantServiceTest extends TenantedTestCase
         SmsSender::fake();
         Event::fake([TriggeredService::class, Invited::class]);
 
-        $application = FactoryHelpers::factory('applications')->state('guest')->create();
+        $application = factory(Application::class)->state('guest')->create();
 
-        FactoryHelpers::factory('users')->state('inactive')->create([
+        factory(User::class)->state('inactive')->create([
             'email' => 'michael.dyrynda@nodifi.test',
         ]);
 
@@ -316,7 +317,7 @@ class InviteApplicantServiceTest extends TenantedTestCase
         Event::fake([TriggeredService::class, Invited::class]);
 
         /** @var \App\Models\Application\Application $application */
-        $application = FactoryHelpers::factory('applications')->create();
+        $application = factory(Application::class)->create();
 
         $this
             ->postJson(route('run-service', 'invite'), [
@@ -344,7 +345,7 @@ class InviteApplicantServiceTest extends TenantedTestCase
         SmsSender::fake();
         Event::fake([TriggeredService::class, Invited::class]);
 
-        $application = FactoryHelpers::factory('applications')->state('owned')->create();
+        $application = factory(Application::class)->state('owned')->create();
 
         $this
             ->postJson(route('run-service', 'invite'), [
@@ -372,7 +373,7 @@ class InviteApplicantServiceTest extends TenantedTestCase
         SmsSender::fake();
         Event::fake([TriggeredService::class, Invited::class]);
 
-        $application = FactoryHelpers::factory('applications')->state('owned')->create();
+        $application = factory(Application::class)->state('owned')->create();
 
         $this
             ->postJson(route('run-service', 'invite'), [
@@ -403,7 +404,7 @@ class InviteApplicantServiceTest extends TenantedTestCase
         SmsSender::fake();
 
         /** @var \App\Models\Application\Application $application */
-        $application = FactoryHelpers::factory('applications')->state('guest')->create();
+        $application = factory(Application::class)->state('guest')->create();
 
         $this
             ->postJson(route('run-service', 'invite'), [
@@ -440,7 +441,7 @@ class InviteApplicantServiceTest extends TenantedTestCase
         config(['app.nodifi_cloud_domain' => 'nodificloud.test']);
 
         /** @var \App\Models\Application\Application $application */
-        $application = FactoryHelpers::factory('applications')->state('guest')->create();
+        $application = factory(Application::class)->state('guest')->create();
 
         $this
             ->postJson(route('run-service', 'invite'), [
@@ -474,7 +475,7 @@ class InviteApplicantServiceTest extends TenantedTestCase
         config(['app.nodifi_cloud_domain' => 'nodificloud.test']);
 
         /** @var \App\Models\Application\Application $application */
-        $application = FactoryHelpers::factory('applications')->state('guest')->create();
+        $application = factory(Application::class)->state('guest')->create();
 
         $this
             ->postJson(route('run-service', 'invite'), [
@@ -506,7 +507,7 @@ class InviteApplicantServiceTest extends TenantedTestCase
         SmsSender::fake();
         Event::fake([TriggeredService::class, Invited::class]);
 
-        $application = FactoryHelpers::factory('applications')->state('guest')->create();
+        $application = factory(Application::class)->state('guest')->create();
 
         $this
             ->postJson(route('run-service', 'invite'), [
@@ -534,7 +535,7 @@ class InviteApplicantServiceTest extends TenantedTestCase
         SmsSender::fake();
         Event::fake([TriggeredService::class, Invited::class]);
 
-        $application = FactoryHelpers::factory('applications')->state('guest')->create();
+        $application = factory(Application::class)->state('guest')->create();
 
         $this
             ->postJson(route('run-service', 'invite'), [
@@ -564,7 +565,7 @@ class InviteApplicantServiceTest extends TenantedTestCase
         SmsSender::fake();
         Event::fake([TriggeredService::class, Invited::class]);
 
-        $application = FactoryHelpers::factory('applications')->state('guest')->create();
+        $application = factory(Application::class)->state('guest')->create();
 
         $this
             ->postJson(route('run-service', 'invite'), [
@@ -595,7 +596,7 @@ class InviteApplicantServiceTest extends TenantedTestCase
         config(['app.nodifi_cloud_domain' => 'nodificloud.test']);
 
         /** @var \App\Models\Application\Application $application */
-        $application = FactoryHelpers::factory('applications')->state('guest')->create();
+        $application = factory(Application::class)->state('guest')->create();
 
         $this
             ->postJson(route('run-service', 'invite'), [
@@ -632,7 +633,7 @@ class InviteApplicantServiceTest extends TenantedTestCase
         config(['app.nodifi_cloud_domain' => 'nodificloud.test']);
 
         /** @var \App\Models\Application\Application $application */
-        $application = FactoryHelpers::factory('applications')->state('guest')->create();
+        $application = factory(Application::class)->state('guest')->create();
         $next = Resources::getModel('users')->nextId();
         $username = "dev.pgatest.{$next}";
 
@@ -698,7 +699,7 @@ class InviteApplicantServiceTest extends TenantedTestCase
 
         config(['app.nodifi_cloud_domain' => 'nodificloud.test']);
 
-        $application = FactoryHelpers::factory('applications')->state('guest')->create();
+        $application = factory(Application::class)->state('guest')->create();
 
         $this
             ->postJson(route('run-service', 'invite'), [
@@ -735,7 +736,7 @@ class InviteApplicantServiceTest extends TenantedTestCase
         Mail::fake();
         Event::fake([TriggeredService::class, Invited::class]);
 
-        $application = FactoryHelpers::factory('applications')->state('guest')->create();
+        $application = factory(Application::class)->state('guest')->create();
 
         $this
             ->postJson(route('run-service', 'invite'), [
@@ -769,7 +770,7 @@ class InviteApplicantServiceTest extends TenantedTestCase
         Mail::fake();
         Event::fake([TriggeredService::class, Invited::class]);
 
-        $application = FactoryHelpers::factory('applications')->state('guest')->create();
+        $application = factory(Application::class)->state('guest')->create();
 
         $this
             ->postJson(route('run-service', 'invite'), [
@@ -803,7 +804,7 @@ class InviteApplicantServiceTest extends TenantedTestCase
         config(['app.nodifi_cloud_domain' => 'nodificloud.test']);
 
         /** @var \App\Models\Application\Application $application */
-        $application = FactoryHelpers::factory('applications')->state('guest')->create();
+        $application = factory(Application::class)->state('guest')->create();
 
         $this
             ->postJson(route('run-service', 'invite'), [
@@ -833,7 +834,7 @@ class InviteApplicantServiceTest extends TenantedTestCase
         config(['app.nodifi_cloud_domain' => 'nodificloud.test']);
 
         /** @var \App\Models\Application\Application $application */
-        $application = FactoryHelpers::factory('applications')->state('guest')->create();
+        $application = factory(Application::class)->state('guest')->create();
 
         $this
             ->postJson(route('run-service', 'invite'), [

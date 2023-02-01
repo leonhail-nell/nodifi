@@ -101,11 +101,6 @@ abstract class SalesforcePush
             return;
         }
 
-        Log::info('Created Lead Record in Salesforce. ', [
-            'application_id' => $this->application->id,
-            'sf_lead_id' => $sf_object_id,
-        ]);
-
         $this->success($sf_object_id);
 
         return $sf_object_id;
@@ -121,11 +116,6 @@ abstract class SalesforcePush
             return;
         }
 
-        Log::info('Created Case Record in Salesforce. ', [
-            'application_id' => $this->application->id,
-            'sf_case_id' => $sf_object_id,
-        ]);
-
         $this->success($sf_object_id, 'Case');
 
         return $sf_object_id;
@@ -140,11 +130,6 @@ abstract class SalesforcePush
 
             return;
         }
-
-        Log::info('Updated Case Record in Salesforce. ', [
-            'application_id' => $this->application->id,
-            'sf_case_id' => $sf_object_id,
-        ]);
 
         $this->success($sf_object_id, 'Case');
 
@@ -176,11 +161,6 @@ abstract class SalesforcePush
         $this->salesforce->updateSalesforceObj('Lead', array_merge($leadDataJSON, $leadData), $this->application);
 
         $this->success(data_get($leadData, 'Id'));
-
-        Log::info('Updated Lead Record. ', [
-            'application_id' => $this->application->id,
-            'sf_lead_id' => data_get($leadData, 'Id'),
-        ]);
     }
 
     public function createFrontendSubmission()
@@ -213,11 +193,6 @@ abstract class SalesforcePush
             'external_data' => [
                 'sf-frontend-submission' => $sf_fe_submission_id,
             ],
-        ]);
-
-        Log::info('Created FE Submission Record. ', [
-            'application_id' => $this->application->id,
-            'sf_frontend_submission' => $sf_fe_submission_id,
         ]);
     }
 

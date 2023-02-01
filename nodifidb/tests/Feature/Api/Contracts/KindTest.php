@@ -2,9 +2,9 @@
 
 namespace Tests\Feature\Api\Contracts;
 
+use App\Models\Application\Kind;
 use CloudCreativity\LaravelJsonApi\Testing\MakesJsonApiRequests;
 use Laravel\Passport\Passport;
-use Tests\Concerns\FactoryHelpers;
 use Tests\TenantedTestCase;
 
 class KindTest extends TenantedTestCase
@@ -31,8 +31,8 @@ class KindTest extends TenantedTestCase
     /** @test */
     public function it_checks_the_schema_format_of_a_single_kind()
     {
-        /* @var \App\Models\Application\Kind $kind */
-        $kind = FactoryHelpers::factory('kinds')->create();
+        /** @var \App\Models\Application\Kind $kind */
+        $kind = factory(Kind::class)->create();
 
         $this
             ->withResourceType('kinds')

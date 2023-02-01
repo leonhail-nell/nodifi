@@ -2,6 +2,7 @@
 
 namespace Tests\Feature\Permissions\Applications\Fam;
 
+use App\Models\Application\Application;
 use App\User;
 use Tests\Concerns\FactoryHelpers;
 
@@ -36,8 +37,12 @@ final class RegisteredUserTest extends FamResourceTest
      *
      * @dataProvider famResourceProvider
      */
-    public function can_read_a_resource(string $resource, string $relationship)
-    {
+    public function can_read_a_resource(
+        string $resource,
+        string $method,
+        string $relationship,
+        string $model
+    ) {
         parent::can_read_a_resource(...func_get_args());
     }
 
@@ -48,8 +53,12 @@ final class RegisteredUserTest extends FamResourceTest
      *
      * @dataProvider famResourceProvider
      */
-    public function can_update_a_resource(string $resource, string $relationship)
-    {
+    public function can_update_a_resource(
+        string $resource,
+        string $method,
+        string $relationship,
+        string $model
+    ) {
         parent::can_update_a_resource(...func_get_args());
     }
 
@@ -60,8 +69,12 @@ final class RegisteredUserTest extends FamResourceTest
      *
      * @dataProvider famResourceProvider
      */
-    public function can_delete_a_resource(string $resource, string $relationship)
-    {
+    public function can_delete_a_resource(
+        string $resource,
+        string $method,
+        string $relationship,
+        string $model
+    ) {
         parent::can_delete_a_resource(...func_get_args());
     }
 
@@ -70,12 +83,16 @@ final class RegisteredUserTest extends FamResourceTest
      *
      * @dataProvider famResourceProvider
      */
-    public function cannot_read_another_users_resource(string $resource, string $relationship)
-    {
+    public function cannot_read_another_users_resource(
+        string $resource,
+        string $method,
+        string $relationship,
+        string $model
+    ) {
         /** @var \App\Models\Application\Application $application */
-        $application = FactoryHelpers::factory('applications')->state('owned')->create();
+        $application = factory(Application::class)->state('owned')->create();
 
-        $related = $this->attachRelationship($resource, $relationship, $application);
+        $related = $this->attachRelationship($resource, $method, $application, $model);
 
         $this
             ->withResourceType($resource)
@@ -88,12 +105,16 @@ final class RegisteredUserTest extends FamResourceTest
      *
      * @dataProvider famResourceProvider
      */
-    public function cannot_update_another_users_resources(string $resource, string $relationship)
-    {
+    public function cannot_update_another_users_resources(
+        string $resource,
+        string $method,
+        string $relationship,
+        string $model
+    ) {
         /** @var \App\Models\Application\Application $application */
-        $application = FactoryHelpers::factory('applications')->state('owned')->create();
+        $application = factory(Application::class)->state('owned')->create();
 
-        $related = $this->attachRelationship($resource, $relationship, $application);
+        $related = $this->attachRelationship($resource, $method, $application, $model);
 
         if ($resource === 'bid-lenders') {
             $this->cannotUpdateBidLender($application);
@@ -112,7 +133,7 @@ final class RegisteredUserTest extends FamResourceTest
             ->assertForbidden();
 
         $this->assertTrue(
-            $application->whereHas($relationship, function ($query) use ($related, $attributes) {
+            $application->whereHas($method, function ($query) use ($related, $attributes) {
                 $query->where(array_merge([
                     'id' => $related->getKey(),
                 ], FactoryHelpers::normalise($attributes)->toArray()));
@@ -125,12 +146,16 @@ final class RegisteredUserTest extends FamResourceTest
      *
      * @dataProvider famResourceProvider
      */
-    public function cannot_delete_another_users_resources(string $resource, string $relationship)
-    {
+    public function cannot_delete_another_users_resources(
+        string $resource,
+        string $method,
+        string $relationship,
+        string $model
+    ) {
         /** @var \App\Models\Application\Application $application */
-        $application = FactoryHelpers::factory('applications')->state('owned')->create();
+        $application = factory(Application::class)->state('owned')->create();
 
-        $related = $this->attachRelationship($resource, $relationship, $application);
+        $related = $this->attachRelationship($resource, $method, $application, $model);
 
         $this
             ->withResourceType($resource)
@@ -138,7 +163,7 @@ final class RegisteredUserTest extends FamResourceTest
             ->assertForbidden();
 
         $this->assertTrue(
-            $application->has($relationship)->exists()
+            $application->has($method)->exists()
         );
     }
 }

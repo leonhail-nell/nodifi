@@ -4,9 +4,9 @@ namespace Tests\Feature\Permissions\Applications;
 
 use App\Http\Helpers\JsonApi\Resources;
 use App\Models\Application\Application;
+use App\Models\Application\Person;
 use CloudCreativity\LaravelJsonApi\Testing\MakesJsonApiRequests;
 use Tests\Concerns\AuthenticatesApiUsers;
-use Tests\Concerns\FactoryHelpers;
 use Tests\TenantedTestCase;
 
 /**
@@ -34,7 +34,7 @@ class GuestTest extends TenantedTestCase
     /** @test */
     public function can_read_a_guest_application_with_guid()
     {
-        $application = FactoryHelpers::factory('applications')->state('guest')->create();
+        $application = factory(Application::class)->state('guest')->create();
 
         $this
             ->withResourceType('applications')
@@ -49,10 +49,10 @@ class GuestTest extends TenantedTestCase
     /** @test */
     public function can_update_a_guest_application_with_guid()
     {
-        $application = FactoryHelpers::factory('applications')->state('guest')->create([
+        $application = factory(Application::class)->state('guest')->create([
             'target' => null,
         ]);
-        $person = FactoryHelpers::factory('people')->create();
+        $person = factory(Person::class)->create();
 
         $this
             ->withResourceType('applications')
@@ -75,7 +75,7 @@ class GuestTest extends TenantedTestCase
     /** @test */
     public function cannot_delete_a_guest_application()
     {
-        $application = FactoryHelpers::factory('applications')->state('guest')->create();
+        $application = factory(Application::class)->state('guest')->create();
 
         $this
             ->withResourceType('applications')
@@ -94,8 +94,8 @@ class GuestTest extends TenantedTestCase
     /** @test */
     public function cannot_read_another_guests_application()
     {
-        $mine = FactoryHelpers::factory('applications')->state('guest')->create();
-        $as = FactoryHelpers::factory('applications')->state('guest')->create();
+        $mine = factory(Application::class)->state('guest')->create();
+        $as = factory(Application::class)->state('guest')->create();
 
         $this
             ->withResourceType('applications')
@@ -110,8 +110,8 @@ class GuestTest extends TenantedTestCase
     /** @test */
     public function cannot_update_another_guests_application()
     {
-        $mine = FactoryHelpers::factory('applications')->state('guest')->create();
-        $as = FactoryHelpers::factory('applications')->state('guest')->create();
+        $mine = factory(Application::class)->state('guest')->create();
+        $as = factory(Application::class)->state('guest')->create();
 
         $person = factory(Resources::getClass('people'))->create();
 
@@ -135,8 +135,8 @@ class GuestTest extends TenantedTestCase
     /** @test */
     public function cannot_delete_another_guests_application()
     {
-        $mine = FactoryHelpers::factory('applications')->state('guest')->create();
-        $as = FactoryHelpers::factory('applications')->state('guest')->create();
+        $mine = factory(Application::class)->state('guest')->create();
+        $as = factory(Application::class)->state('guest')->create();
 
         $this
             ->withResourceType('applications')

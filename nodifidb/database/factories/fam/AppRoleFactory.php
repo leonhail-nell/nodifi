@@ -5,8 +5,6 @@
 use App\Models\Application\Role;
 use Faker\Generator as Faker;
 
-$factory->define(Role::class, function (Faker $faker) {
-    return [
-        'name' => $faker->name(),
-    ];
-});
+$factory->define(Role::class, fn (Faker $faker) => [
+    'name' => $faker->name(),
+]);

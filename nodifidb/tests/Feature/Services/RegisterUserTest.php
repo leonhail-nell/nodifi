@@ -9,7 +9,6 @@ use App\User;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Event;
 use Tests\Concerns\AuthenticatesApiUsers;
-use Tests\Concerns\FactoryHelpers;
 use Tests\TenantedTestCase;
 
 /**
@@ -152,7 +151,7 @@ class RegisterUserTest extends TenantedTestCase
     {
         Event::fake(TriggeredService::class);
 
-        FactoryHelpers::factory('users')->state('active')->create([
+        factory(User::class)->state('active')->create([
             'email' => 'dave.longbottom@nodifi.com.au',
         ]);
 
@@ -175,7 +174,7 @@ class RegisterUserTest extends TenantedTestCase
     {
         Event::fake(TriggeredService::class);
 
-        FactoryHelpers::factory('users')->state('inactive')->create([
+        factory(User::class)->state('inactive')->create([
             'email' => 'dave.longbottom@nodifi.com.au',
         ]);
 

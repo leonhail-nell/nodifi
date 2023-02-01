@@ -2,9 +2,9 @@
 
 namespace Tests\Feature\Api\Contracts;
 
+use App\User;
 use CloudCreativity\LaravelJsonApi\Testing\MakesJsonApiRequests;
 use Laravel\Passport\Passport;
-use Tests\Concerns\FactoryHelpers;
 use Tests\TenantedTestCase;
 
 class UserTest extends TenantedTestCase
@@ -31,8 +31,8 @@ class UserTest extends TenantedTestCase
     /** @test */
     public function it_checks_the_schema_format_of_a_single_user()
     {
-        /* @var \App\User $user */
-        $user = FactoryHelpers::factory('users')->create();
+        /** @var \App\User $user */
+        $user = factory(User::class)->create();
 
         $this
             ->withResourceType('users')
@@ -49,8 +49,8 @@ class UserTest extends TenantedTestCase
      */
     public function it_sets_valid_active_enum_values(?int $active)
     {
-        /* @var \App\User $user */
-        $user = FactoryHelpers::factory('users')->create([
+        /** @var \App\User $user */
+        $user = factory(User::class)->create([
             'active' => $active,
         ]);
 

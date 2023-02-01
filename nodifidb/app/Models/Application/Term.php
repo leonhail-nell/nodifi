@@ -2,7 +2,7 @@
 
 namespace App\Models\Application;
 
-use Illuminate\Database\Eloquent\Model;
+use App\Models\Model;
 use Illuminate\Support\Collection;
 
 class Term extends Model
@@ -39,7 +39,7 @@ class Term extends Model
 
     public function termGroups()
     {
-        return $this->belongsToMany('\App\Models\Application\TermGroup', 'term_term_group');
+        return $this->belongsToMany(TermGroup::class, 'term_term_group');
     }
 
     public static function getRelated()

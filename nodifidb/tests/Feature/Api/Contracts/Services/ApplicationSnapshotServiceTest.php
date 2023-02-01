@@ -2,7 +2,7 @@
 
 namespace Tests\Feature\Api\Contracts\Services;
 
-use Tests\Concerns\FactoryHelpers;
+use App\Models\Application\Application;
 use Tests\TenantedTestCase;
 
 class ApplicationSnapshotServiceTest extends TenantedTestCase
@@ -11,7 +11,7 @@ class ApplicationSnapshotServiceTest extends TenantedTestCase
     public function it_can_get_the_snapshot_info_with_finance_position_for_a_consumer_loan_app()
     {
         /** @var \App\Models\Application\Application $application */
-        $application = FactoryHelpers::factory('applications')
+        $application = factory(Application::class)
             ->states('grouped', 'consumer-joint', 'app-summary')
             ->create();
 
@@ -29,7 +29,7 @@ class ApplicationSnapshotServiceTest extends TenantedTestCase
     public function it_can_get_the_snapshot_info_with_role_tree_for_a_commercial_loan_app()
     {
         /** @var \App\Models\Application\Application $application */
-        $application = FactoryHelpers::factory('applications')
+        $application = factory(Application::class)
             ->states('grouped', 'commercial-entity', 'app-summary')
             ->create();
 
@@ -49,7 +49,7 @@ class ApplicationSnapshotServiceTest extends TenantedTestCase
     public function it_can_get_the_snapshot_info_without_role_tree_and_with_finance_position_when(?string $kind)
     {
         /** @var \App\Models\Application\Application $application */
-        $application = FactoryHelpers::factory('applications')
+        $application = factory(Application::class)
             ->states(
                 'grouped',
                 'commercial-individual',

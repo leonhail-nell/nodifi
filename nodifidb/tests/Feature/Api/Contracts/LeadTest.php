@@ -2,9 +2,9 @@
 
 namespace Tests\Feature\Api\Contracts;
 
+use App\Models\Application\Lead;
 use CloudCreativity\LaravelJsonApi\Testing\MakesJsonApiRequests;
 use Laravel\Passport\Passport;
-use Tests\Concerns\FactoryHelpers;
 use Tests\TenantedTestCase;
 
 class LeadTest extends TenantedTestCase
@@ -22,7 +22,7 @@ class LeadTest extends TenantedTestCase
     public function it_returns_the_paginated_list_of_leads()
     {
         /** @var \App\Models\Application\Lead $lead */
-        $lead = FactoryHelpers::factory('leads', 2)->create();
+        $lead = factory(Lead::class, 2)->create();
 
         $this
             ->withResourceType('leads')
@@ -39,8 +39,8 @@ class LeadTest extends TenantedTestCase
      */
     public function it_sets_valid_application_type_enum_values(?string $applicationType)
     {
-        /* @var \App\Models\Application\Lead $lead */
-        $lead = FactoryHelpers::factory('leads')->create([
+        /** @var \App\Models\Application\Lead $lead */
+        $lead = factory(Lead::class)->create([
             'application_type' => $applicationType,
         ]);
 
@@ -59,8 +59,8 @@ class LeadTest extends TenantedTestCase
      */
     public function it_sets_valid_loan_type_enum_values_for_leads(?string $loanType)
     {
-        /* @var \App\Models\Application\Lead $lead */
-        $lead = FactoryHelpers::factory('leads')->create([
+        /** @var \App\Models\Application\Lead $lead */
+        $lead = factory(Lead::class)->create([
             'loan_type' => $loanType,
         ]);
 
@@ -79,8 +79,8 @@ class LeadTest extends TenantedTestCase
      */
     public function it_sets_valid_form_enum_values(?string $form)
     {
-        /* @var \App\Models\Application\Lead $lead */
-        $lead = FactoryHelpers::factory('leads')->create([
+        /** @var \App\Models\Application\Lead $lead */
+        $lead = factory(Lead::class)->create([
             'form' => $form,
         ]);
 
@@ -99,8 +99,8 @@ class LeadTest extends TenantedTestCase
      */
     public function it_sets_valid_for_business_1_gst_registered_enum_values(?string $boolean)
     {
-        /* @var \App\Models\Application\Lead $lead */
-        $lead = FactoryHelpers::factory('leads')->create([
+        /** @var \App\Models\Application\Lead $lead */
+        $lead = factory(Lead::class)->create([
             'business_1_gst_registered' => $boolean,
         ]);
 

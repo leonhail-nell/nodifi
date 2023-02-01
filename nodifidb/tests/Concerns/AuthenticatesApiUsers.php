@@ -2,7 +2,6 @@
 
 namespace Tests\Concerns;
 
-use App\Http\Helpers\JsonApi\Resources;
 use App\User;
 use Illuminate\Support\Facades\App;
 use Laravel\Passport\Client;
@@ -16,12 +15,12 @@ trait AuthenticatesApiUsers
             $actor = "testing.{$actor}";
         }
 
-        return Resources::getModel('users')->firstWhere('username', $actor);
+        return User::firstWhere('username', $actor);
     }
 
     public function b2cUser(array $attributes = []): ?User
     {
-        return FactoryHelpers::factory('users')->states('active', 'b2c')->create($attributes);
+        return factory(User::class)->states('active', 'b2c')->create($attributes);
     }
 
     /**

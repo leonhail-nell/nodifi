@@ -11,7 +11,6 @@ use App\Nodifi\Enum\Values\ApplicationStage;
 use App\Nodifi\Enum\Values\ApplicationStatus;
 use App\Nodifi\Enum\Values\ApplicationTarget;
 use Illuminate\Support\Facades\App;
-use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Validation\Rule;
 
@@ -64,11 +63,6 @@ class LenderSubmitService extends ApplicationSubmitService
                     'external-reference' => $lenderSubmission->external_reference,
                 ],
             ];
-
-            Log::info('Application submitted to lender', [
-                'application' => $this->application->guid,
-                'lender' => $this->application->selectionLenderQuoteAlgorithm()->slug,
-            ]);
         } else {
             $this->responseData = [
                 'message' => $lenderSubmission->status,

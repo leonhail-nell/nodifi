@@ -3,9 +3,9 @@
 namespace App\Models\Application;
 
 use App\Models\Concerns\CastsEnums;
+use App\Models\Model;
 use App\Nodifi\Enum\Values\LenderSubmissionStatus;
 use App\Traits\PatchesJsonAttribute;
-use Illuminate\Database\Eloquent\Model;
 
 class LenderSubmission extends Model
 {
@@ -89,12 +89,12 @@ class LenderSubmission extends Model
 
     public function application()
     {
-        return $this->belongsTo('\App\Models\Application\Application');
+        return $this->belongsTo(Application::class);
     }
 
     public function lender()
     {
-        return $this->belongsTo('\App\Models\Application\Lender');
+        return $this->belongsTo(Lender::class);
     }
 
     public function lenderQuoteAlgorithm()
@@ -124,7 +124,7 @@ class LenderSubmission extends Model
      */
     public function validations()
     {
-        return $this->morphMany('\App\Models\Application\Validation', 'validatable');
+        return $this->morphMany(Validation::class, 'validatable');
     }
 
     public function scopeActive($query)

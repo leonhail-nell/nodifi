@@ -4,10 +4,10 @@ namespace Tests\Feature\LenderIntegrations;
 
 use App\Http\Helpers\LenderHelpers;
 use App\Models\Application\Application;
+use App\Models\Application\Loan;
 use App\Models\Application\Term;
 use CloudCreativity\LaravelJsonApi\Testing\MakesJsonApiRequests;
 use Laravel\Passport\Passport;
-use Tests\Concerns\FactoryHelpers;
 use Tests\TenantedTestCase;
 
 class TermsAndCommitmentsTest extends TenantedTestCase
@@ -28,9 +28,9 @@ class TermsAndCommitmentsTest extends TenantedTestCase
      */
     public function application_can_have_multiple_lender_commitments()
     {
-        $application = FactoryHelpers::factory('applications')->create();
+        $application = factory(Application::class)->create();
         $application->loan()->save(
-            FactoryHelpers::factory('loans')->make()
+            factory(Loan::class)->make()
         );
 
         $groupSlugs = [
@@ -74,7 +74,7 @@ class TermsAndCommitmentsTest extends TenantedTestCase
         array $termSlugs,
         array $expectedResult
     ) {
-        $application = FactoryHelpers::factory('applications')->create();
+        $application = factory(Application::class)->create();
 
         $groupSlugs = ['plenti-asset-submission', 'society-pl-submission',
             'now-pl-submission-individual', 'now-pl-submission-joint',

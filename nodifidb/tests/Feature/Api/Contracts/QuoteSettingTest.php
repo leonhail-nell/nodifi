@@ -2,9 +2,9 @@
 
 namespace Tests\Feature\Api\Contracts;
 
+use App\Models\Application\QuoteSetting;
 use CloudCreativity\LaravelJsonApi\Testing\MakesJsonApiRequests;
 use Laravel\Passport\Passport;
-use Tests\Concerns\FactoryHelpers;
 use Tests\TenantedTestCase;
 
 class QuoteSettingTest extends TenantedTestCase
@@ -22,7 +22,7 @@ class QuoteSettingTest extends TenantedTestCase
     public function it_returns_the_paginated_list_of_quote_settings()
     {
         /** @var \App\Models\Application\QuoteSetting $quoteSetting */
-        $quoteSetting = FactoryHelpers::factory('quote-settings', 2)->create();
+        $quoteSetting = factory(QuoteSetting::class, 2)->create();
 
         $this
             ->withResourceType('quote-settings')
@@ -39,8 +39,8 @@ class QuoteSettingTest extends TenantedTestCase
      */
     public function it_sets_valid_loan_product_enum_values(?string $loanProduct)
     {
-        /* @var \App\Models\Application\QuoteSetting $quoteSetting */
-        $quoteSetting = FactoryHelpers::factory('quote-settings')->create([
+        /** @var \App\Models\Application\QuoteSetting $quoteSetting */
+        $quoteSetting = factory(QuoteSetting::class)->create([
             'loan_product' => $loanProduct,
         ]);
 
@@ -59,8 +59,8 @@ class QuoteSettingTest extends TenantedTestCase
      */
     public function it_sets_valid_term_requested_enum_values(?string $termRequested)
     {
-        /* @var \App\Models\Application\QuoteSetting $quoteSetting */
-        $quoteSetting = FactoryHelpers::factory('quote-settings')->create([
+        /** @var \App\Models\Application\QuoteSetting $quoteSetting */
+        $quoteSetting = factory(QuoteSetting::class)->create([
             'term_requested' => $termRequested,
         ]);
 
@@ -79,8 +79,8 @@ class QuoteSettingTest extends TenantedTestCase
      */
     public function it_sets_valid_payment_terms_enum_values(?string $paymentTerms)
     {
-        /* @var \App\Models\Application\QuoteSetting $quoteSetting */
-        $quoteSetting = FactoryHelpers::factory('quote-settings')->create([
+        /** @var \App\Models\Application\QuoteSetting $quoteSetting */
+        $quoteSetting = factory(QuoteSetting::class)->create([
             'payment_terms' => $paymentTerms,
         ]);
 
@@ -99,8 +99,8 @@ class QuoteSettingTest extends TenantedTestCase
      */
     public function it_sets_valid_residential_status_enum_values(?string $residentialStatus)
     {
-        /* @var \App\Models\Application\QuoteSetting $quoteSetting */
-        $quoteSetting = FactoryHelpers::factory('quote-settings')->create([
+        /** @var \App\Models\Application\QuoteSetting $quoteSetting */
+        $quoteSetting = factory(QuoteSetting::class)->create([
             'residential_status' => $residentialStatus,
         ]);
 
@@ -119,8 +119,8 @@ class QuoteSettingTest extends TenantedTestCase
      */
     public function it_sets_valid_employment_type_enum_values(?string $employmentType)
     {
-        /* @var \App\Models\Application\QuoteSetting $quoteSetting */
-        $quoteSetting = FactoryHelpers::factory('quote-settings')->create([
+        /** @var \App\Models\Application\QuoteSetting $quoteSetting */
+        $quoteSetting = factory(QuoteSetting::class)->create([
             'employment_type' => $employmentType,
         ]);
 
@@ -139,8 +139,8 @@ class QuoteSettingTest extends TenantedTestCase
      */
     public function it_sets_valid_credit_history_enum_values(?string $creditHistory)
     {
-        /* @var \App\Models\Application\QuoteSetting $quoteSetting */
-        $quoteSetting = FactoryHelpers::factory('quote-settings')->create([
+        /** @var \App\Models\Application\QuoteSetting $quoteSetting */
+        $quoteSetting = factory(QuoteSetting::class)->create([
             'credit_history' => $creditHistory,
         ]);
 
@@ -159,8 +159,8 @@ class QuoteSettingTest extends TenantedTestCase
      */
     public function it_sets_valid_business_income_verification_method_enum_values(?string $businessIncomeVerificationMethod)
     {
-        /* @var \App\Models\Application\QuoteSetting $quoteSetting */
-        $quoteSetting = FactoryHelpers::factory('quote-settings')->create([
+        /** @var \App\Models\Application\QuoteSetting $quoteSetting */
+        $quoteSetting = factory(QuoteSetting::class)->create([
             'business_income_verification_method' => $businessIncomeVerificationMethod,
         ]);
 
@@ -179,8 +179,8 @@ class QuoteSettingTest extends TenantedTestCase
      */
     public function it_sets_valid_asset_type_enum_values(?string $assetType)
     {
-        /* @var \App\Models\Application\QuoteSetting $quoteSetting */
-        $quoteSetting = FactoryHelpers::factory('quote-settings')->create([
+        /** @var \App\Models\Application\QuoteSetting $quoteSetting */
+        $quoteSetting = factory(QuoteSetting::class)->create([
             'asset_type' => $assetType,
         ]);
 
@@ -199,8 +199,8 @@ class QuoteSettingTest extends TenantedTestCase
      */
     public function it_sets_valid_vendor_type_enum_values(?string $vendorType)
     {
-        /* @var \App\Models\Application\QuoteSetting $quoteSetting */
-        $quoteSetting = FactoryHelpers::factory('quote-settings')->create([
+        /** @var \App\Models\Application\QuoteSetting $quoteSetting */
+        $quoteSetting = factory(QuoteSetting::class)->create([
             'vendor_type' => $vendorType,
         ]);
 
@@ -219,8 +219,8 @@ class QuoteSettingTest extends TenantedTestCase
      */
     public function it_sets_valid_vehicle_condition_enum_values(?string $vehicleCondition)
     {
-        /* @var \App\Models\Application\QuoteSetting $quoteSetting */
-        $quoteSetting = FactoryHelpers::factory('quote-settings')->create([
+        /** @var \App\Models\Application\QuoteSetting $quoteSetting */
+        $quoteSetting = factory(QuoteSetting::class)->create([
             'vehicle_condition' => $vehicleCondition,
         ]);
 
@@ -239,8 +239,8 @@ class QuoteSettingTest extends TenantedTestCase
      */
     public function it_sets_valid_previous_bankrupt_enum_values(?string $boolean)
     {
-        /* @var \App\Models\Application\QuoteSetting $quoteSetting */
-        $quoteSetting = FactoryHelpers::factory('quote-settings')->create([
+        /** @var \App\Models\Application\QuoteSetting $quoteSetting */
+        $quoteSetting = factory(QuoteSetting::class)->create([
             'previous_bankrupt' => $boolean,
         ]);
 

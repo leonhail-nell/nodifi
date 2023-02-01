@@ -3,7 +3,7 @@
 namespace Tests\Unit;
 
 use App\Models\Application\Lender;
-use Tests\Concerns\FactoryHelpers;
+use App\Models\Application\LenderQuoteAlgorithm;
 use Tests\TenantedTestCase;
 
 class LenderTest extends TenantedTestCase
@@ -12,11 +12,10 @@ class LenderTest extends TenantedTestCase
     public function it_identifies_a_lender_by_quote_algorithm_slug()
     {
         /** @var \App\Models\Application\Lender $lender */
-        $lender = FactoryHelpers::factory('lenders')->create();
+        $lender = factory(Lender::class)->create();
 
-        /** @var \App\Models\Application\LenderQuoteAlgorithm $algorithm */
-        $algorithm = $lender->lenderQuoteAlgorithms()->save(
-            FactoryHelpers::factory('lender-quote-algorithms')->make([
+        $lender->lenderQuoteAlgorithms()->save(
+            factory(LenderQuoteAlgorithm::class)->make([
                 'slug' => 'a-test-slug',
             ])
         );

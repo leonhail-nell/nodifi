@@ -24,7 +24,6 @@ use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\Mail;
 use Laravel\Passport\Passport;
 use Spatie\Enum\Phpunit\EnumAssertions;
-use Tests\Concerns\FactoryHelpers;
 use Tests\Fakes\Nodifi\Salesforce\FakeSalesforceController;
 use Tests\TenantedTestCase;
 
@@ -50,7 +49,7 @@ class LeadCompletedTest extends TenantedTestCase
     {
         $this->app->bind(SalesforceDataController::class, fn () => new FakeSalesforceController(true));
 
-        $application = FactoryHelpers::factory('applications')->create();
+        $application = factory(Application::class)->create();
 
         $this
             ->withResourceType('leads')
@@ -110,7 +109,7 @@ class LeadCompletedTest extends TenantedTestCase
     {
         $this->app->bind(SalesforceDataController::class, fn () => new FakeSalesforceController(true));
 
-        $application = FactoryHelpers::factory('applications')->create();
+        $application = factory(Application::class)->create();
 
         $this
             ->withResourceType('leads')
@@ -160,7 +159,7 @@ class LeadCompletedTest extends TenantedTestCase
     {
         Bus::fake(LeadCompleted::class);
 
-        $application = FactoryHelpers::factory('applications')->create();
+        $application = factory(Application::class)->create();
 
         $this
             ->withResourceType('leads')
@@ -196,7 +195,7 @@ class LeadCompletedTest extends TenantedTestCase
 
         Bus::fake(LeadCompleted::class);
 
-        $application = FactoryHelpers::factory('applications')->create();
+        $application = factory(Application::class)->create();
 
         $this
             ->withResourceType('leads')
@@ -236,7 +235,7 @@ class LeadCompletedTest extends TenantedTestCase
 
         Bus::fake(ScenarioCompleted::class);
 
-        $application = FactoryHelpers::factory('applications')->create();
+        $application = factory(Application::class)->create();
 
         $this
             ->withResourceType('leads')
@@ -272,7 +271,7 @@ class LeadCompletedTest extends TenantedTestCase
     {
         Event::fake(LeadCreated::class);
 
-        $application = FactoryHelpers::factory('applications')->create();
+        $application = factory(Application::class)->create();
 
         $this
             ->withResourceType('leads')
@@ -316,7 +315,7 @@ class LeadCompletedTest extends TenantedTestCase
         SmsSender::fake();
         Mail::fake();
 
-        $application = FactoryHelpers::factory('applications')->create();
+        $application = factory(Application::class)->create();
 
         $this
             ->withResourceType('leads')
@@ -371,7 +370,7 @@ class LeadCompletedTest extends TenantedTestCase
 
         Bus::fake($jobClass);
 
-        $application = FactoryHelpers::factory('applications')->create();
+        $application = factory(Application::class)->create();
 
         $this
             ->withResourceType('leads')
@@ -419,7 +418,7 @@ class LeadCompletedTest extends TenantedTestCase
     ) {
         $this->app->bind(SalesforceDataController::class, fn () => new FakeSalesforceController(true));
 
-        $application = FactoryHelpers::factory('applications')->create();
+        $application = factory(Application::class)->create();
         $this
             ->withResourceType('leads')
             ->doCreate([
@@ -465,7 +464,7 @@ class LeadCompletedTest extends TenantedTestCase
             ],
         ];
 
-        $application = FactoryHelpers::factory('applications')->create(['meta_data' => $agilityForm]);
+        $application = factory(Application::class)->create(['meta_data' => $agilityForm]);
 
         $this
             ->withResourceType('leads')
@@ -511,7 +510,7 @@ class LeadCompletedTest extends TenantedTestCase
     {
         $this->app->bind(SalesforceDataController::class, fn () => new FakeSalesforceController(true));
 
-        $application = FactoryHelpers::factory('applications')->create();
+        $application = factory(Application::class)->create();
 
         $this
             ->withResourceType('leads')
@@ -540,5 +539,6 @@ class LeadCompletedTest extends TenantedTestCase
     {
         yield 'Start Quote' => ['Start Quote', 0];
         yield 'Tick N Flick' => ['Tick n Flick', 1];
+        yield 'Agility' => ['Agility Referral', 0];
     }
 }

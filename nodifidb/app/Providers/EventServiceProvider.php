@@ -2,8 +2,24 @@
 
 namespace App\Providers;
 
+use App\Listeners\ApplicationEventSubscriber;
+use App\Listeners\BidSubscriber;
+use App\Listeners\CommitmentEventSubscriber;
+use App\Listeners\EventLogEventSubscriber;
+use App\Listeners\FlowEventSubscriber;
+use App\Listeners\GroupEventSubscriber;
+use App\Listeners\QuoteSettingEventSubscriber;
+use App\Listeners\SalesforceEventSubscriber;
+use App\Listeners\SalesforceEventSubscriberNonQueue;
+use App\Listeners\StepEventSubscriber;
+use App\Listeners\Tenant\Group\CarBuyersEventSubscriber;
+use App\Listeners\Tenant\Group\LeadifyEventSubscriber;
+use App\Listeners\Tenant\Group\PriceMyCarEventSubscriber;
+use App\Listeners\UserEventSubscriber;
+use App\Listeners\UserLoggedIn;
 use Illuminate\Foundation\Support\Providers\EventServiceProvider as ServiceProvider;
 use Illuminate\Support\Facades\Event;
+use Laravel\Passport\Events\AccessTokenCreated;
 use SocialiteProviders\Manager\SocialiteWasCalled;
 use SocialiteProviders\Okta\OktaExtendSocialite;
 
@@ -15,8 +31,8 @@ class EventServiceProvider extends ServiceProvider
      * @var array
      */
     protected $listen = [
-        'Laravel\Passport\Events\AccessTokenCreated' => [
-            'App\Listeners\UserLoggedIn',
+        AccessTokenCreated::class => [
+            UserLoggedIn::class,
         ],
         SocialiteWasCalled::class => [
             // add your listeners (aka providers) here
@@ -32,20 +48,20 @@ class EventServiceProvider extends ServiceProvider
      * * note: These are ordered by priority, top to bottom.
      */
     protected $subscribe = [
-        'App\Listeners\UserEventSubscriber',
-        'App\Listeners\SalesforceEventSubscriber',
-        'App\Listeners\SalesforceEventSubscriberNonQueue',
-        'App\Listeners\FlowEventSubscriber',
-        'App\Listeners\EventLogEventSubscriber',
-        'App\Listeners\ApplicationEventSubscriber',
-        'App\Listeners\tenant\group\PriceMyCarEventSubscriber',
-        'App\Listeners\StepEventSubscriber',
-        'App\Listeners\GroupEventSubscriber',
-        'App\Listeners\QuoteSettingEventSubscriber',
-        'App\Listeners\CommitmentEventSubscriber',
-        'App\Listeners\tenant\group\CarBuyersEventSubscriber',
-        'App\Listeners\tenant\group\LeadifyEventSubscriber',
-        'App\Listeners\BidSubscriber',
+        UserEventSubscriber::class,
+        SalesforceEventSubscriber::class,
+        SalesforceEventSubscriberNonQueue::class,
+        FlowEventSubscriber::class,
+        EventLogEventSubscriber::class,
+        ApplicationEventSubscriber::class,
+        PriceMyCarEventSubscriber::class,
+        StepEventSubscriber::class,
+        GroupEventSubscriber::class,
+        QuoteSettingEventSubscriber::class,
+        CommitmentEventSubscriber::class,
+        CarBuyersEventSubscriber::class,
+        LeadifyEventSubscriber::class,
+        BidSubscriber::class,
     ];
 
     /**
@@ -56,7 +72,5 @@ class EventServiceProvider extends ServiceProvider
     public function boot()
     {
         parent::boot();
-
-        //
     }
 }

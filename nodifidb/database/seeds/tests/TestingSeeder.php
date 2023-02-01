@@ -1,8 +1,14 @@
 <?php
 
+use App\Models\Application\Field;
 use App\Models\Application\Group;
+use App\Models\Application\Kind;
+use App\Models\Application\Lender;
+use App\Models\Application\LenderQuoteAlgorithm;
 use App\Models\Application\Organisation;
 use App\Models\Application\Theme;
+use App\Models\Application\ValidationRule;
+use App\Models\Application\Visa;
 use App\User;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\App;
@@ -24,7 +30,8 @@ class TestingSeeder extends Seeder
             ->clients()
             ->themes()
             ->groups()
-            ->users();
+            ->users()
+            ->referenceResources();
     }
 
     protected function organisation(): self
@@ -99,6 +106,19 @@ class TestingSeeder extends Seeder
             $user->roles()->sync($configuration['roles']);
             $user->groups()->sync([$this->group->id]);
         }
+
+        return $this;
+    }
+
+    protected function referenceResources(): self
+    {
+        factory(Field::class)->create();
+        factory(Kind::class)->create();
+        factory(Theme::class)->create();
+        factory(ValidationRule::class)->create();
+        factory(Visa::class)->create();
+        factory(Lender::class)->create();
+        factory(LenderQuoteAlgorithm::class)->create();
 
         return $this;
     }

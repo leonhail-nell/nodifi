@@ -4,9 +4,13 @@ namespace Tests\Feature\Permissions\Applications\Fam;
 
 use App\Http\Helpers\JsonApi\Resources;
 use App\Models\Application\Application;
+use App\Models\Application\Assister;
+use App\Models\Application\Bid;
+use App\Models\Application\Lender;
 use App\User;
 use CloudCreativity\LaravelJsonApi\Testing\MakesJsonApiRequests;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Http\Response;
 use Laravel\Passport\Passport;
 use Tests\Concerns\AttachesRelatedResources;
 use Tests\Concerns\AuthenticatesApiUsers;
@@ -41,7 +45,7 @@ abstract class FamResourceTest extends TenantedTestCase
 
             Passport::actingAs($actor);
 
-            $this->application = FactoryHelpers::factory('applications')->make([
+            $this->application = factory(Application::class)->make([
                 'owner_user_id' => $actor->getKey(),
             ]);
 
@@ -68,9 +72,6 @@ abstract class FamResourceTest extends TenantedTestCase
      **/
     public function can_create_a_resource(string $resource, string $relationship)
     {
-        $assister = FactoryHelpers::factory('assisters')->create();
-        $lender = FactoryHelpers::factory('lenders')->create();
-
         if ($resource === 'bid-lenders') {
             $this->canCreateBidLender();
 
@@ -79,13 +80,14 @@ abstract class FamResourceTest extends TenantedTestCase
 
         $this
             ->withResourceType($resource)
-            ->doCreate($this->payload("fam/create-{$resource}", [
-                'attributes' => ($attributes = FactoryHelpers::apiFactory($resource))->toArray(),
+            ->doCreate($payload = $this->payload("fam/create-{$resource}", [
                 'applicationId' => $this->application->getKey(),
-                'assisterId' => $assister->getKey(),
-                'lenderId' => $lender->getKey(),
+                'assisterId' => Assister::value('id'),
+                'lenderId' => Lender::value('id'),
             ]))
-            ->assertStatus(201);
+            ->assertStatus(Response::HTTP_CREATED);
+
+        $attributes = collect($payload->attributes)->asResource($resource);
 
         $this->assertSame(1, $this->application->{$relationship}()->count());
 
@@ -105,9 +107,13 @@ abstract class FamResourceTest extends TenantedTestCase
      *
      * @dataProvider famResourceProvider
      */
-    public function can_read_a_resource(string $resource, string $relationship)
-    {
-        $related = $this->attachRelationship($resource, $relationship);
+    public function can_read_a_resource(
+        string $resource,
+        string $method,
+        string $relationship,
+        string $model
+    ) {
+        $related = $this->attachRelationship($resource, $method, application: null, model: $model);
 
         $this
             ->withResourceType($resource)
@@ -120,14 +126,19 @@ abstract class FamResourceTest extends TenantedTestCase
      *
      * @dataProvider famResourceProvider
      */
-    public function can_update_a_resource(string $resource, string $relationship)
-    {
-        $related = $this->attachRelationship($resource, $relationship);
+    public function can_update_a_resource(
+        string $resource,
+        string $method,
+        string $relationship,
+        string $model
+    ) {
+        $related = $this->attachRelationship($resource, $method, application: null, model: $model);
 
         $payload = $this->payload("fam/update-{$resource}", [
             'id' => $related->getKey(),
-            'attributes' => ($attributes = FactoryHelpers::apiFactory($resource))->toArray(),
         ]);
+
+        $attributes = collect($payload->attributes)->asResource($resource);
 
         $this
             ->withResourceType($resource)
@@ -151,9 +162,13 @@ abstract class FamResourceTest extends TenantedTestCase
      *
      * @dataProvider famResourceProvider
      */
-    public function can_delete_a_resource(string $resource, string $relationship)
-    {
-        $related = $this->attachRelationship($resource, $relationship);
+    public function can_delete_a_resource(
+        string $resource,
+        string $method,
+        string $relationship,
+        string $model
+    ) {
+        $related = $this->attachRelationship($resource, $method, application: null, model: $model);
 
         $this
             ->withResourceType($resource)
@@ -161,7 +176,7 @@ abstract class FamResourceTest extends TenantedTestCase
             ->assertStatus(204);
 
         $this->assertTrue(
-            $this->application->has($relationship)->doesntExist()
+            $this->application->has($method)->doesntExist()
         );
     }
 
@@ -170,14 +185,15 @@ abstract class FamResourceTest extends TenantedTestCase
         $application ??= $this->application;
 
         $bid = $application->bid()->save(
-            FactoryHelpers::factory('bids')->make()
+            factory(Bid::class)->make()
         );
 
         $payload = $this->payload('fam/create-bid-lenders', [
             'applicationId' => $application->getKey(),
             'bidId' => $bid->getKey(),
-            'attributes' => ($attributes = FactoryHelpers::apiFactory('bid-lenders'))->toArray(),
         ]);
+
+        $attributes = collect($payload->attributes)->asResource('bid-lenders');
 
         $this
             ->withResourceType('bid-lenders')
@@ -197,7 +213,7 @@ abstract class FamResourceTest extends TenantedTestCase
         $application ??= $this->application;
 
         $bid = $application->bid()->save(
-            FactoryHelpers::factory('bids')->make()
+            factory(Bid::class)->make()
         );
 
         $payload = $this->payload('fam/create-bid-lenders', [
@@ -219,13 +235,14 @@ abstract class FamResourceTest extends TenantedTestCase
         $application ??= $this->application;
 
         $bid = $application->bid()->save(
-            FactoryHelpers::factory('bids')->make()
+            factory(Bid::class)->make()
         );
 
         $payload = $this->payload('fam/update-bid-lenders', [
             'id' => $bid->getKey(),
-            'attributes' => ($attributes = FactoryHelpers::apiFactory('bid-lenders'))->toArray(),
         ]);
+
+        $attributes = collect($payload->attributes)->asResource('bid-lenders');
 
         $this
             ->withResourceType('bid-lenders')

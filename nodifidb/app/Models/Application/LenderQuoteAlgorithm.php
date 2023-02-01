@@ -2,7 +2,7 @@
 
 namespace App\Models\Application;
 
-use Illuminate\Database\Eloquent\Model;
+use App\Models\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class LenderQuoteAlgorithm extends Model
@@ -69,7 +69,7 @@ class LenderQuoteAlgorithm extends Model
 
     public function lender()
     {
-        return $this->belongsTo('\App\Models\Application\Lender');
+        return $this->belongsTo(Lender::class);
     }
 
     public function scopeSlug($query, $slug)

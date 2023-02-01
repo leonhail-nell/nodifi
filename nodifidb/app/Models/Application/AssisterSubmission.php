@@ -2,8 +2,8 @@
 
 namespace App\Models\Application;
 
+use App\Models\Model;
 use App\Traits\PatchesJsonAttribute;
-use Illuminate\Database\Eloquent\Model;
 
 class AssisterSubmission extends Model
 {
@@ -53,12 +53,12 @@ class AssisterSubmission extends Model
 
     public function application()
     {
-        return $this->belongsTo('\App\Models\Application\Application');
+        return $this->belongsTo(Application::class);
     }
 
     public function assister()
     {
-        return $this->belongsTo('\App\Models\Application\Assister');
+        return $this->belongsTo(Assister::class);
     }
 
     public function getCasts()

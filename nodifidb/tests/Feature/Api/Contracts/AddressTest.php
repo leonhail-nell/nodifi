@@ -2,9 +2,9 @@
 
 namespace Tests\Feature\Api\Contracts;
 
+use App\Models\Application\Address;
 use CloudCreativity\LaravelJsonApi\Testing\MakesJsonApiRequests;
 use Laravel\Passport\Passport;
-use Tests\Concerns\FactoryHelpers;
 use Tests\TenantedTestCase;
 
 class AddressTest extends TenantedTestCase
@@ -22,7 +22,7 @@ class AddressTest extends TenantedTestCase
     public function it_returns_the_paginated_list_of_addresses()
     {
         /** @var \App\Models\Application\Address $address */
-        $address = FactoryHelpers::factory('addresses', 2)->create();
+        $address = factory(Address::class, 2)->create();
 
         $this
             ->withResourceType('addresses')
@@ -39,8 +39,8 @@ class AddressTest extends TenantedTestCase
      */
     public function it_sets_valid_state_enum_values(?string $state)
     {
-        /* @var \App\Models\Application\Address $address */
-        $address = FactoryHelpers::factory('addresses')->create([
+        /** @var \App\Models\Application\Address $address */
+        $address = factory(Address::class)->create([
             'state' => $state,
         ]);
 
@@ -59,8 +59,8 @@ class AddressTest extends TenantedTestCase
      */
     public function it_sets_valid_country_enum_values(?string $country)
     {
-        /* @var \App\Models\Application\Address $address */
-        $address = FactoryHelpers::factory('addresses')->create([
+        /** @var \App\Models\Application\Address $address */
+        $address = factory(Address::class)->create([
             'country' => $country,
         ]);
 

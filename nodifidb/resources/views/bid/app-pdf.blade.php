@@ -16,9 +16,9 @@
         
                 //Check if color has 6 or 3 characters and get values
                 if (strlen($color) == 6) {
-                        $hex = array( $color[0] . $color[1], $color[2] . $color[3], $color[4] . $color[5] );
+                        $hex = [ $color[0] . $color[1], $color[2] . $color[3], $color[4] . $color[5] ];
                 } elseif ( strlen( $color ) == 3 ) {
-                        $hex = array( $color[0] . $color[0], $color[1] . $color[1], $color[2] . $color[2] );
+                        $hex = [ $color[0] . $color[0], $color[1] . $color[1], $color[2] . $color[2] ];
                 } else {
                         return $default;
                 }
@@ -48,7 +48,7 @@
     $hideApp = false;
     $hideData = true;
 
-    $title = array();   
+    $title = [];   
 
     foreach( $pdfData['applicants']['borrower'] as $applicant) {
         array_push($title, $applicant['firstname']);
@@ -241,15 +241,15 @@
 
         <?php 
 
-            $body = array();
+            $body = [];
 
             foreach( $pdfData['selected_product'] as $key => $value) {
                     $body[$key] = $value;
             };
         
-            $summary = array(
+            $summary = [
                 "body" => $body
-            );
+            ];
 
             $lender_class = isset($pdfData['selected_product']['Lender Class']) ? $pdfData['selected_product']['Lender Class'] : false;
 
@@ -576,8 +576,8 @@
                                             $priorities = '';
 
                                             if ($pdfData['loan_preferences']['Rate your priorities']) {
-                                                $processString = str_replace(array('[',']') ,'' , $pdfData['loan_preferences']['Rate your priorities']);
-                                                $processString = str_replace(array(',') ,', ' , $processString);
+                                                $processString = str_replace(['[',']'] ,'' , $pdfData['loan_preferences']['Rate your priorities']);
+                                                $processString = str_replace([','] ,', ' , $processString);
                                                 $priorities = $processString;
                                             }
                                         
@@ -911,19 +911,19 @@
         <div class="mb-4"> <!-- Spacer --> </div>
 
         <?php 
-            $summary = array(
-                "body" => array(
+            $summary = [
+                "body" => [
                     "Required loan amount" => $pdfData['how_we_calculated']['Required Loan Amount'],
                     "Bank Fees" => $pdfData['how_we_calculated']['Total Bank Fees'],
                     "Origination Fee" => $pdfData['how_we_calculated']['Origination Fee'],
                     "Total amount financed" => $pdfData['how_we_calculated']['Total Amount Financed'],
-                ),
-                "body2" => array(
+                ],
+                "body2" => [
                     "Preferred supplier type" => $pdfData['how_we_calculated']['Preferred Supplier Type'],
                     "Have found the asset?" => $pdfData['how_we_calculated']['Have found the asset?'],
                    // "Vehicle type preference" => $pdfData['how_we_calculated']['Vehicle Preference Type'],
-                )
-            );
+                ]
+            ];
         ?>
 
         <table class="tbl-fancy">
@@ -1367,8 +1367,8 @@
 
         <?php
 
-            $title = array();   
-            $body = array();
+            $title = [];   
+            $body = [];
             $total = '0';
 
             foreach( $pdfData['incomes'] as $key => $incomes) {
@@ -1379,12 +1379,12 @@
 
                     foreach($incomes as $income) {
 
-                        $arr = array(
+                        $arr = [
                             $income['Type'],
                             $income['Who'],
                             $income['Frequency'],
                             $income['Amount']
-                        );
+                        ];
     
                         array_push($body, $arr);
                     };
@@ -1405,22 +1405,22 @@
                     $title = implode("", $title);
             }
 
-            $income = array(
-                "size" => array(
+            $income = [
+                "size" => [
                     "50%",
                     "20%",
                     "15%",
                     "15%"
-                ),
-                "header" => array(
+                ],
+                "header" => [
                     "Type",
                     "Who",
                     "Frequency",
                     "Amount",
-                ),
+                ],
                 "body" => $body
 
-            );
+            ];
 
         ?>
 
@@ -1475,37 +1475,37 @@
     <!-- Expenses -->
         <?php
 
-            $body = array();
+            $body = [];
             $total = '0';
             $count = 0;
-            $arrs = array();
+            $arrs = [];
         
             $total = $pdfData['expenses']['Monthly Total'];
             unset($pdfData['expenses']['Monthly Total']);
             
             foreach( $pdfData['expenses'] as $key => $expense) {
                 
-                $arr = array(
+                $arr = [
                     $expense['Type'],
                     $expense['Amount']
-                );
+                ];
     
                 array_push($body, $arr);
                 
             }
 
-            $expenses = array(
-                "size" => array(
+            $expenses = [
+                "size" => [
                     "85%",
                     "15%"
-                ),
-                "header" => array(
+                ],
+                "header" => [
                     "Type",
                     "Amount",
-                ),
+                ],
                 "body" => $body
 
-            );
+            ];
 
             ?>
             <table class="tbl-fancy">
@@ -1551,7 +1551,7 @@
         <!-- Assets -->
         <?php
 
-            $body = array();
+            $body = [];
             $total = '0';
 
             foreach( $pdfData['assets'] as $key => $assets) {
@@ -1560,11 +1560,11 @@
 
                     foreach($assets as $asset) {
 
-                        $arr = array(
+                        $arr = [
                             $asset['Type'],
                             $asset['Who'],
                             $asset['Value']
-                        );
+                        ];
 
                         array_push($body, $arr);
                     };
@@ -1575,20 +1575,20 @@
 
             };
 
-            $assets = array(
-                "size" => array(
+            $assets = [
+                "size" => [
                     "60%",
                     "25%",
                     "15%"
-                ),
-                "header" => array(
+                ],
+                "header" => [
                     "Type",
                     "Who",
                     "Value"
-                ),
+                ],
                 "body" => $body
 
-            );
+            ];
 
         ?>
         <table class="tbl-fancy">
@@ -1635,8 +1635,8 @@
     <!-- Liabilities -->
     <?php
 
-        $body = array();
-        $owners = array();
+        $body = [];
+        $owners = [];
         $total_amount_owing = '0';
         $total_credit_limit = '0';
         $total_monthly_payment = '0';
@@ -1647,7 +1647,7 @@
                 
                 if(is_array($liabilities)){
                     foreach($liabilities as $liability) {                            
-                        $arr = array(
+                        $arr = [
                             "Type" => $liability['Type'],
                             "Who" => $liability['Who'],
                             "Financial Institution" => $liability['Financial Institution'],
@@ -1655,7 +1655,7 @@
                             "Credit Limit" => $liability['Credit Limit'],
                             "Monthly Payment" => $liability['Monthly Payment'],
                             "TBPO" => $liability['TBPO']
-                        );
+                        ];
 
                         array_push($body, $arr);
                     };
@@ -1670,9 +1670,9 @@
         $total_credit_limit = $pdfData['liabilities']['Total Credit Limit'];
         $total_monthly_payment = $pdfData['liabilities']['Monthly Total Expense'];
 
-        $liabilities = array(
+        $liabilities = [
             "body" => array_chunk($body,10)
-        );
+        ];
         
         $lastKey = array_key_last($liabilities['body']);
         

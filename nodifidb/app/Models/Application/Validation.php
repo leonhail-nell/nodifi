@@ -2,7 +2,7 @@
 
 namespace App\Models\Application;
 
-use Illuminate\Database\Eloquent\Model;
+use App\Models\Model;
 
 class Validation extends Model
 {
@@ -56,17 +56,17 @@ class Validation extends Model
 
     public function application()
     {
-        return $this->belongsTo('\App\Models\Application\Application');
+        return $this->belongsTo(Application::class);
     }
 
     public function validationRule()
     {
-        return $this->belongsTo('\App\Models\Application\ValidationRule');
+        return $this->belongsTo(ValidationRule::class);
     }
 
     public function field()
     {
-        return $this->belongsTo('\App\Models\Application\Field');
+        return $this->belongsTo(Field::class);
     }
 
     public function validatable()

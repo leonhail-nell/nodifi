@@ -2,9 +2,9 @@
 
 namespace Tests\Feature\Api\Contracts;
 
+use App\Models\Application\BidLender;
 use CloudCreativity\LaravelJsonApi\Testing\MakesJsonApiRequests;
 use Laravel\Passport\Passport;
-use Tests\Concerns\FactoryHelpers;
 use Tests\TenantedTestCase;
 
 class BidLenderTest extends TenantedTestCase
@@ -22,7 +22,7 @@ class BidLenderTest extends TenantedTestCase
     public function it_returns_the_paginated_list_of_bid_lenders()
     {
         /** @var \App\Models\Application\BidLender $bidLender */
-        $bidLender = FactoryHelpers::factory('bid-lenders', 2)->create();
+        $bidLender = factory(BidLender::class, 2)->create();
 
         $this
             ->withResourceType('bid-lenders')
@@ -35,8 +35,8 @@ class BidLenderTest extends TenantedTestCase
     /** @test */
     public function it_checks_the_schema_format_of_a_bid_lender()
     {
-        /* @var \App\Models\Application\BidLender $bidLender */
-        $bidLender = FactoryHelpers::factory('bid-lenders')->create();
+        /** @var \App\Models\Application\BidLender $bidLender */
+        $bidLender = factory(BidLender::class)->create();
 
         $this
             ->withResourceType('bid-lenders')
@@ -53,8 +53,8 @@ class BidLenderTest extends TenantedTestCase
      */
     public function it_sets_valid_payment_terms_enum_values(?string $paymentTerms)
     {
-        /* @var \App\Models\Application\BidLender $bidLender */
-        $bidLender = FactoryHelpers::factory('bid-lenders')->create([
+        /** @var \App\Models\Application\BidLender $bidLender */
+        $bidLender = factory(BidLender::class)->create([
             'payment_terms' => $paymentTerms,
         ]);
 

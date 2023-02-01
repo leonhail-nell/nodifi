@@ -48,13 +48,11 @@ class Space extends FlexModel
 
     public function blocks()
     {
-        return $this->hasMany("$this->modelPath\Block");
+        return $this->hasMany(Block::class);
     }
 
     public function layouts()
     {
-        $customTable = $this->prefix().'layout_space';
-
-        return $this->belongsToMany("$this->modelPath\Layout", $customTable);
+        return $this->belongsToMany(Layout::class, $this->prefix('layout_space'));
     }
 }

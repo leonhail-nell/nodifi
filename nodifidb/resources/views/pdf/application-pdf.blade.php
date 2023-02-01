@@ -925,7 +925,7 @@
                                     @if(isset($pdfData['Assets and Liabilities']['Business']))
 
                                         <?php
-                                            $arr = array();
+                                            $arr = [];
                                             foreach ($pdfData['Assets and Liabilities']['Business'] as $value) {
                                                 foreach($value['Owners'] as $owners) {
                                                     array_push($arr, $owners);

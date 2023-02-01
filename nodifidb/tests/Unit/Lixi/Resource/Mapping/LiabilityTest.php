@@ -3,7 +3,7 @@
 namespace Tests\Unit\Lixi\Resource\Mapping;
 
 use App\Nodifi\Lixi\Resources\Package\Content\Application\Liability;
-use Illuminate\Foundation\Testing\Assert;
+use Illuminate\Testing\Assert;
 use Tests\Unit\Lixi\Resource\MappingTest;
 
 /**

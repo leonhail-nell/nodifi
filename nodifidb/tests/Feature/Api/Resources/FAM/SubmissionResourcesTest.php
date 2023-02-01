@@ -5,13 +5,14 @@ namespace Tests\Feature\Api\Resources\FAM;
 use App\Http\Helpers\JsonApi\Resources;
 use CloudCreativity\LaravelJsonApi\Testing\MakesJsonApiRequests;
 use Laravel\Passport\Passport;
-use Tests\Concerns\FactoryHelpers;
 use Tests\TenantedTestCase;
 use ValidationRulesTestSeeder;
 
 abstract class SubmissionResourcesTest extends TenantedTestCase
 {
     use MakesJsonApiRequests;
+
+    public string $submissionModel;
 
     public string $submissionResource;
 
@@ -41,7 +42,7 @@ abstract class SubmissionResourcesTest extends TenantedTestCase
     /** @test */
     public function it_can_update_a_single_property_in_nested_object_in_external_data()
     {
-        $submission = FactoryHelpers::factory($this->submissionResource)->create([
+        $submission = factory($this->submissionModel)->create([
             'external_data' => [
                 'apple' => [
                     'taste' => 'sour',
@@ -86,7 +87,7 @@ abstract class SubmissionResourcesTest extends TenantedTestCase
     /** @test */
     public function it_can_return_a_json_object_from_external_data()
     {
-        $submission = FactoryHelpers::factory($this->submissionResource)->create([
+        $submission = factory($this->submissionModel)->create([
             'external_data' => ['test' => '123'],
         ]);
         $this
@@ -107,8 +108,8 @@ abstract class SubmissionResourcesTest extends TenantedTestCase
     /** @test */
     public function it_identifies_active_submissions()
     {
-        $active = FactoryHelpers::factory($this->submissionResource)->state('active')->create();
-        $inactive = FactoryHelpers::factory($this->submissionResource)->state('inactive')->create();
+        $active = factory($this->submissionModel)->state('active')->create();
+        $inactive = factory($this->submissionModel)->state('inactive')->create();
 
         $this->assertSame(1, Resources::getModel($this->submissionResource)->active()->count());
 

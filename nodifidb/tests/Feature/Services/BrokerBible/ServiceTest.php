@@ -3,7 +3,7 @@
 namespace Tests\Feature\Services\BrokerBible;
 
 use App\Models\Central\Lender;
-use Illuminate\Foundation\Testing\TestResponse;
+use Illuminate\Testing\TestResponse;
 use Laravel\Passport\Passport;
 use PrimeLenderTestSeeder;
 use Spatie\Snapshots\MatchesSnapshots;

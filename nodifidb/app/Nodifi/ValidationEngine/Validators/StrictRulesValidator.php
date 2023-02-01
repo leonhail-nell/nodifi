@@ -8,7 +8,6 @@ use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Database\Eloquent\Relations\MorphOne;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Str;
-use Log;
 
 // * General Strict Validations
 
@@ -37,12 +36,12 @@ class StrictRulesValidator extends Validator
         if ($rule->data != null) {
             $validation = $rule->data['validation'];
 
-            if (method_exists($this, $validation)) {
-                $this->$validation($resource);
-                $this->message = $this->makeMessage($this->passed, $this->errorMessage);
-            } else {
+            if (! method_exists($this, $validation)) {
                 abort(404, "Error in {$resource->type()} Validation. Validation [$validation] does not exist.");
             }
+
+            $this->$validation($resource);
+            $this->message = $this->makeMessage($this->passed, $this->errorMessage);
         }
     }
 
@@ -66,17 +65,8 @@ class StrictRulesValidator extends Validator
         foreach ($relationships as $alias => $data) {
             $relationship = $this->resource->formatRelationshipAlias($alias);
 
-            // Log::debug("Check relationships", [$relationship, ($resource)->getRelated()]);
-
             if (! array_key_exists($relationship, ($resource)->getRelated())) {
-                Log::debug(
-                    'Warning: Invalid relationship found in request payload. Relationship will be ignored.',
-                    [
-                        'relationship' => $this->resource->type().'.'.$alias,
-                        'oauth_clients.id' => getMiddlewareData('AuthToken', 'auth.client'),
-                    ]
-                );
-
+                // Invalid relationship found in request payload. Relationship will be ignored.
                 continue;
             }
 
@@ -89,9 +79,6 @@ class StrictRulesValidator extends Validator
             $relatedRecord = Resources::getClass($type)::find($id);
             $relatedRelationships = array_keys($relatedRecord->getRelated());
 
-            // Log::debug("relationship", [$relationship]);
-            // Log::debug("relationships", [$this->resource->relationships()]);
-
             $parentRelationship = collect(array_filter($relatedRelationships, function ($relRelationship) use ($relatedRecord, $resourceType) {
                 return get_class($relatedRecord->$relRelationship()->getModel()) == $resourceType;
             }))->first();
@@ -101,10 +88,6 @@ class StrictRulesValidator extends Validator
             };
 
             if ($_isToOne($resource->$relationship()) || $_isToOne($relatedRecord->$parentRelationship())) {
-                // Log::debug('payload', [$type, $id]);
-                // Log::debug('existing record', [$this->resource->record()]);
-                // Log::debug('existing record {related}', [$this->resource->record()->$relationship]);
-
                 $requestMatchesExistingState = false;
 
                 if ($this->resource->requestMethodIsUpdate()) {

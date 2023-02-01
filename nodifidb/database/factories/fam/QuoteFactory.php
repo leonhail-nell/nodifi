@@ -5,9 +5,7 @@
 use App\Models\Application\Quote;
 use Faker\Generator as Faker;
 
-$factory->define(Quote::class, function (Faker $faker) {
-    return [
-        'quoteable_type' => 'quote-settings',
-        'quoteable_id' => 1,
-    ];
-});
+$factory->define(Quote::class, fn (Faker $faker) => [
+    'quoteable_type' => 'quote-settings',
+    'quoteable_id' => 1,
+]);

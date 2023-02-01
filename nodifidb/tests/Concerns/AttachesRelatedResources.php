@@ -3,6 +3,7 @@
 namespace Tests\Concerns;
 
 use App\Models\Application\Application;
+use App\Models\Application\Bid;
 use App\Models\Application\BidLender;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Str;
@@ -13,18 +14,19 @@ trait AttachesRelatedResources
     {
         /** @var \App\Models\Application\Bid $bid */
         $bid = $application->bid()->save(
-            FactoryHelpers::factory('bids')->make()
+            factory(Bid::class)->make()
         );
 
         return $bid->bidLenders()->save(
-            FactoryHelpers::factory('bid-lenders')->make()
+            factory(BidLender::class)->make()
         );
     }
 
     protected function attachRelationship(
         string $resource,
         string $relationship,
-        ?Application $application = null
+        ?Application $application,
+        string $model
     ): Model {
         $application ??= $this->application;
         $override = 'attach'.Str::studly($relationship);
@@ -34,7 +36,7 @@ trait AttachesRelatedResources
         }
 
         return $application->{$relationship}()->save(
-            FactoryHelpers::factory($resource)->make()
+            factory($model)->make()
         );
     }
 }

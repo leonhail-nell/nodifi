@@ -2,11 +2,11 @@
 
 namespace Tests\Feature\Services;
 
+use App\Models\Application\Application;
 use Illuminate\Http\Response;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Storage;
 use Tests\Concerns\AuthenticatesApiUsers;
-use Tests\Concerns\FactoryHelpers;
 use Tests\TenantedTestCase;
 
 class DeleteFileServiceTest extends TenantedTestCase
@@ -57,7 +57,7 @@ class DeleteFileServiceTest extends TenantedTestCase
     /** @test */
     public function should_be_able_to_delete_file_from_application()
     {
-        $application = FactoryHelpers::factory('applications')->create();
+        $application = factory(Application::class)->create();
 
         Storage::putFileAs("files/{$application->guid}", UploadedFile::fake()->create('morris_sample.txt'), 'morris_sample.txt');
 
@@ -78,7 +78,7 @@ class DeleteFileServiceTest extends TenantedTestCase
     /** @test */
     public function should_not_be_able_to_delete_non_existing_file_from_application()
     {
-        $application = FactoryHelpers::factory('applications')->create();
+        $application = factory(Application::class)->create();
 
         Storage::putFileAs("files/{$application->guid}", UploadedFile::fake()->create('morris_sample.txt'), 'morris_sample_existing.txt');
 

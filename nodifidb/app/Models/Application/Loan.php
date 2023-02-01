@@ -2,9 +2,9 @@
 
 namespace App\Models\Application;
 
+use App\Models\Model;
 use App\Nodifi\DataTransferObjects\LenderSubmissionFields;
 use App\Nodifi\Enum\Values\LoanType;
-use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class Loan extends Model
@@ -195,7 +195,7 @@ class Loan extends Model
 
     public function application()
     {
-        return $this->belongsTo('\App\Models\Application\Application');
+        return $this->belongsTo(Application::class);
     }
 
     /**
@@ -233,7 +233,7 @@ class Loan extends Model
      */
     public function kind()
     {
-        return $this->belongsTo('\App\Models\Application\Kind');
+        return $this->belongsTo(Kind::class);
     }
 
     public function selectedLenderQuoteAlgorithm(): BelongsTo
@@ -251,12 +251,12 @@ class Loan extends Model
      */
     public function validations()
     {
-        return $this->morphMany('\App\Models\Application\Validation', 'validatable');
+        return $this->morphMany(Validation::class, 'validatable');
     }
 
     public function childParts()
     {
-        return $this->morphMany('App\Models\Application\Part', 'parent_partable');
+        return $this->morphMany(Part::class, 'parent_partable');
     }
 
     public static function foreignKeyName()

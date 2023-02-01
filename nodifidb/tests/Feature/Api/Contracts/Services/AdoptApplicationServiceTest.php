@@ -4,9 +4,9 @@ namespace Tests\Feature\Api\Contracts\Services;
 
 use App\Events\Application\Adopted;
 use App\Events\Services\TriggeredService;
+use App\Models\Application\Application;
 use Illuminate\Support\Facades\Event;
 use Tests\Concerns\AuthenticatesApiUsers;
-use Tests\Concerns\FactoryHelpers;
 use Tests\Concerns\MocksGuzzle;
 use Tests\TenantedTestCase;
 
@@ -23,7 +23,7 @@ class AdoptApplicationServiceTest extends TenantedTestCase
         $user = $this->b2cUser();
 
         /** @var \App\Models\Application\Application $application */
-        $application = FactoryHelpers::factory('applications')->state('guest')->create();
+        $application = factory(Application::class)->state('guest')->create();
 
         $this
             ->postJson(route('run-service', 'adopt'), [

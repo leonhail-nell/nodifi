@@ -2,7 +2,7 @@
 
 namespace App\Models\Application;
 
-use Illuminate\Database\Eloquent\Model;
+use App\Models\Model;
 
 class TermGroup extends Model
 {
@@ -35,7 +35,7 @@ class TermGroup extends Model
 
     public function terms()
     {
-        return $this->belongsToMany('\App\Models\Application\Term', 'term_term_group');
+        return $this->belongsToMany(Term::class, 'term_term_group');
     }
 
     public function getCasts()

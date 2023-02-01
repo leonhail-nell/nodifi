@@ -1,9 +1,10 @@
 <?php
 
+use App\Models\Application\Address;
 use App\Models\Application\Application;
+use App\Models\Application\Occupancy;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\Date;
-use Tests\Concerns\FactoryHelpers;
 
 class PepperConsumerIndividualNBSTestSeeder extends Seeder
 {
@@ -12,7 +13,7 @@ class PepperConsumerIndividualNBSTestSeeder extends Seeder
         Date::setTestNow('2022-12-01');
 
         /** @var Application $application */
-        $application = FactoryHelpers::factory('applications')->state('consumer-non-borrowing-spouse')->create();
+        $application = factory(Application::class)->state('consumer-non-borrowing-spouse')->create();
 
         $application->incomes()->current()->update([
             'end_date' => null,
@@ -20,11 +21,11 @@ class PepperConsumerIndividualNBSTestSeeder extends Seeder
         ]);
 
         $address = $application->addresses()->save(
-            FactoryHelpers::factory('addresses')->make()
+            factory(Address::class)->make()
         );
 
         $occupancy = $application->occupancies()->save(
-            FactoryHelpers::factory('occupancies')->state('current')->make()
+            factory(Occupancy::class)->state('current')->make()
         );
 
         $occupancy->address()->associate($address);
@@ -59,11 +60,11 @@ class PepperConsumerIndividualNBSTestSeeder extends Seeder
         ]);
 
         $address = $application->addresses()->save(
-            FactoryHelpers::factory('addresses')->make()
+            factory(Address::class)->make()
         );
 
         $occupancy = $application->occupancies()->save(
-            FactoryHelpers::factory('occupancies')->state('current')->make()
+            factory(Occupancy::class)->state('current')->make()
         );
 
         $occupancy->address()->associate($address);

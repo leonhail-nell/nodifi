@@ -5,12 +5,12 @@ namespace Tests;
 use App\Nodifi\Facades\NodifiData;
 use App\User;
 use Exception;
-use Illuminate\Foundation\Testing\Assert;
 use Illuminate\Foundation\Testing\TestCase as BaseTestCase;
-use Illuminate\Foundation\Testing\TestResponse;
 use Illuminate\Support\Str;
+use Illuminate\Testing\Assert;
+use Illuminate\Testing\TestResponse;
+use PHPUnit\Util\Annotation\Registry;
 use Tests\Concerns\CreatesApplication;
-use Tests\Concerns\FactoryHelpers;
 
 abstract class TestCase extends BaseTestCase
 {
@@ -41,6 +41,8 @@ abstract class TestCase extends BaseTestCase
                 "Redirect location [{$this->headers->get('Location')}] does not contain [{$uri}]."
             );
         });
+
+        config(['tenancy.filesystem.disks' => ['local']]);
     }
 
     protected function tearDown(): void
@@ -48,11 +50,34 @@ abstract class TestCase extends BaseTestCase
         parent::tearDown();
 
         gc_collect_cycles();
+
+        /**
+         * Backport memory leak fix from Laravel 9.x
+         *
+         * @link https://github.com/laravel/framework/pull/44307
+         *
+         * @todo Remove this when we get to Laravel 9.x
+         */
+        $this->originalExceptionHandler = null;
+    }
+
+    public static function tearDownAfterClass(): void
+    {
+        parent::tearDownAfterClass();
+
+        /**
+         * Backport memory leak fix from Laravel 9.x
+         *
+         * @link https://github.com/laravel/framework/pull/44324
+         *
+         * @todo Remove this when we get to Laravel 9.33
+         */
+        (fn () => true)->call(Registry::getInstance());
     }
 
     public function centralUser(): User
     {
-        return tap(FactoryHelpers::factory('users')->make(), function (User $user): void {
+        return tap(factory(User::class)->make(), function (User $user): void {
             $user->setConnection('central');
             $user->makeVisible('password');
 

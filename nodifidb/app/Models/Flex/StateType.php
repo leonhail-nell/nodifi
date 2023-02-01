@@ -47,6 +47,6 @@ class StateType extends FlexModel
 
     public function states()
     {
-        return $this->hasMany("$this->modelPath\State");
+        return $this->hasMany(State::class);
     }
 }

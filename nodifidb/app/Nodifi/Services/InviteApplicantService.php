@@ -123,7 +123,7 @@ class InviteApplicantService extends Service
             return;
         }
 
-        dispatch(new SendInviteToEditEmail($data));
+        SendInviteToEditEmail::dispatch($data);
     }
 
     private function dispatchSMSInvite(array $data): void
@@ -132,13 +132,13 @@ class InviteApplicantService extends Service
             return;
         }
 
-        dispatch(new SendInviteToEditSMS([
+        SendInviteToEditSMS::dispatch([
             'firstName' => Arr::get($data, 'data.first-name'),
             'mobile' => Arr::get($data, 'data.mobile-phone'),
             'url' => Arr::get($data, 'body.url'),
             'template' => Arr::get($data, 'data.sms-template'),
             'sender' => $this->application->group->name,
-        ]));
+        ]);
     }
 
     private function setGuestAppOwner(User $user): void

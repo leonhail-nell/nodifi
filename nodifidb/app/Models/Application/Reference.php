@@ -2,7 +2,7 @@
 
 namespace App\Models\Application;
 
-use Illuminate\Database\Eloquent\Model;
+use App\Models\Model;
 
 class Reference extends Model
 {
@@ -83,7 +83,7 @@ class Reference extends Model
      */
     public function application()
     {
-        return $this->belongsTo('\App\Models\Application\Application');
+        return $this->belongsTo(Application::class);
     }
 
     /**
@@ -98,7 +98,7 @@ class Reference extends Model
 
     public function address()
     {
-        return $this->belongsTo('\App\Models\Application\Address');
+        return $this->belongsTo(Address::class);
     }
 
     /**
@@ -106,7 +106,7 @@ class Reference extends Model
      */
     public function kind()
     {
-        return $this->belongsTo('\App\Models\Application\Kind');
+        return $this->belongsTo(Kind::class);
     }
 
     /**
@@ -114,12 +114,12 @@ class Reference extends Model
      */
     public function validations()
     {
-        return $this->morphMany('\App\Models\Application\Validation', 'validatable');
+        return $this->morphMany(Validation::class, 'validatable');
     }
 
     public function parentParts()
     {
-        return $this->morphMany('App\Models\Application\Part', 'child_partable');
+        return $this->morphMany(Part::class, 'child_partable');
     }
 
     public static function foreignKeyName()

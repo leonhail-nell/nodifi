@@ -3,6 +3,8 @@
 namespace Tests\Unit\FAM;
 
 use App\Http\Helpers\JsonApi\Resources;
+use App\Models\Application\Application;
+use App\Models\Application\Person;
 use Tests\Concerns\FactoryHelpers;
 use Tests\TenantedTestCase;
 
@@ -15,7 +17,7 @@ class PrimaryApplicantTest extends TenantedTestCase
     public function it_identifies_the_primary_applicant_of_a_consumer_application()
     {
         /** @var \App\Models\Application\Application $application */
-        $application = FactoryHelpers::factory('applications')->create();
+        $application = factory(Application::class)->create();
 
         /** @var \App\Models\Application\Kind $kind */
         $kind = Resources::getModel('kinds')->firstWhere([
@@ -24,7 +26,7 @@ class PrimaryApplicantTest extends TenantedTestCase
         ]);
 
         /** @var \Illuminate\Database\Eloquent\Collection $people */
-        $people = FactoryHelpers::factory('people')->times(3)->create();
+        $people = factory(Person::class)->times(3)->create();
 
         /** @var \App\Models\Application\Person $person */
         $primaryApplicant = $people->first();

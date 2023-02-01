@@ -9,7 +9,6 @@ use Illuminate\Support\Collection;
 use Laravel\Passport\Passport;
 use Tests\AssertApplication;
 use Tests\Concerns\AuthenticatesApiUsers;
-use Tests\Concerns\FactoryHelpers;
 use Tests\Concerns\FlushesJsonApiRequests;
 use Tests\Concerns\HasPayloads;
 use Tests\Feature\Postman\Application\Contracts\Applicant;
@@ -59,7 +58,7 @@ abstract class ApplicationTest extends TenantedTestCase
             $this->actor = $this->resolveActor('user')
         );
 
-        tap(FactoryHelpers::factory('groups')->state('can-own-applications')->create(), function (Group $group) {
+        tap(factory(Group::class)->state('can-own-applications')->create(), function (Group $group) {
             $group->users()->attach($this->actor);
         });
 

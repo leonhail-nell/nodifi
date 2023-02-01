@@ -4,7 +4,7 @@ namespace Tests\Unit\Lixi\Resource;
 
 use App\Nodifi\Lixi\Enum\LiabilityType;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\Liability;
-use Illuminate\Foundation\Testing\Assert;
+use Illuminate\Testing\Assert;
 
 /**
  * @group Lixi

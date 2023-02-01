@@ -2,11 +2,12 @@
 
 namespace Tests\Feature\Api\Contracts\Services;
 
+use App\Models\Application\Application;
 use App\Models\Flex\Flow;
+use App\Models\Flex\Layout;
 use App\Models\Flex\Step;
 use Illuminate\Support\Facades\Storage;
 use Laravel\Passport\Passport;
-use Tests\Concerns\FactoryHelpers;
 use Tests\TenantedTestCase;
 
 class InitDataServiceTest extends TenantedTestCase
@@ -23,7 +24,7 @@ class InitDataServiceTest extends TenantedTestCase
     public function it_can_get_init_data_service_details()
     {
         /** @var \App\Models\Application\Application $application */
-        $application = FactoryHelpers::factory('applications')->state('consumer-individual')->create();
+        $application = factory(Application::class)->state('consumer-individual')->create();
         $this->prepFlowConfig($application, config('nodifi-api-service-init-data.flow_group.b2b-consumer-personal.default'));
 
         $this
@@ -44,11 +45,11 @@ class InitDataServiceTest extends TenantedTestCase
 
     private function prepFlowConfig($application, $flowConfigSlug = 'test-flow-slug')
     {
-        $flow = FactoryHelpers::factory('flows')->create(['slug' => $flowConfigSlug]);
+        $flow = factory(Flow::class)->create(['slug' => $flowConfigSlug]);
         $status = $application->flowStatuses()->create();
         $status->flow()->associate($flow)->save();
 
-        $layout = FactoryHelpers::factory('layouts')->create();
+        $layout = factory(Layout::class)->create();
         collect(['First', 'Second', 'Third', 'Fourth', 'Fifth'])
              ->map(fn ($name, $key): Step => Step::make([
                  'name' => $name,

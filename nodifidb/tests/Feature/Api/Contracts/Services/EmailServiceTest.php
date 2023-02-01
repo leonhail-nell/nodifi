@@ -3,10 +3,10 @@
 namespace Tests\Feature\Api\Contracts\Services;
 
 use App\Mail\SendMail;
+use App\User;
 use CloudCreativity\LaravelJsonApi\Testing\MakesJsonApiRequests;
 use Illuminate\Support\Facades\Mail;
 use Laravel\Passport\Passport;
-use Tests\Concerns\FactoryHelpers;
 use Tests\TenantedTestCase;
 
 class EmailServiceTest extends TenantedTestCase
@@ -25,7 +25,7 @@ class EmailServiceTest extends TenantedTestCase
     public function it_can_email_a_user()
     {
         /** @var \App\User */
-        $user = FactoryHelpers::factory('users')->create();
+        $user = factory(User::class)->create();
 
         $this
             ->withResourceType('users')

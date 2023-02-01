@@ -2,14 +2,17 @@
 
 namespace Tests\Feature;
 
+use App\Models\Application\Application;
 use App\Models\Application\ConnectorType;
+use App\Models\Application\LenderQuoteAlgorithm;
+use App\Models\Application\Loan;
 use App\Nodifi\Lenders\Credentials\Credentials;
 use App\Nodifi\Lenders\Credentials\Exceptions\CredentialsException;
 use App\Nodifi\Lenders\Credentials\NowFinance\Personal as NowFinancePersonal;
 use App\Nodifi\Lenders\Credentials\Plenti\Asset as PlentiAsset;
 use App\Nodifi\Lenders\Credentials\Plenti\Personal as PlentiPersonal;
 use App\Nodifi\Lenders\Credentials\SocietyOne\Personal as SocietyOnePersonal;
-use Tests\Concerns\FactoryHelpers;
+use App\User;
 use Tests\TenantedTestCase;
 
 /**
@@ -32,7 +35,7 @@ class ApplicationLenderCredentialsTest extends TenantedTestCase
         config(["services.{$lender}" => $defaults]);
 
         /** @var \App\Models\Application\Application $application */
-        $application = FactoryHelpers::factory('applications')
+        $application = factory(Application::class)
             ->states('target-assister', $applicationState)
             ->create();
 
@@ -60,7 +63,7 @@ class ApplicationLenderCredentialsTest extends TenantedTestCase
         string $connectorSlug
     ) {
         /** @var \App\User $owner */
-        $owner = FactoryHelpers::factory('users')->create();
+        $owner = factory(User::class)->create();
 
         /** @var \App\Models\Application\Connector $connector */
         $connector = $owner->ownedConnectors()->create([
@@ -73,7 +76,7 @@ class ApplicationLenderCredentialsTest extends TenantedTestCase
         )->save();
 
         /** @var \App\Models\Application\Application $application */
-        $application = FactoryHelpers::factory('applications')
+        $application = factory(Application::class)
             ->states('target-lender', $applicationState)
             ->create();
 
@@ -103,7 +106,7 @@ class ApplicationLenderCredentialsTest extends TenantedTestCase
         string $connectorSlug
     ) {
         /** @var \App\User $owner */
-        $owner = FactoryHelpers::factory('users')->create();
+        $owner = factory(User::class)->create();
 
         /** @var \App\Models\Application\Connector $connector */
         $connector = $owner->ownedConnectors()->create([
@@ -113,7 +116,7 @@ class ApplicationLenderCredentialsTest extends TenantedTestCase
         $connector->type()->associate(ConnectorType::firstWhere('slug', $connectorSlug))->save();
 
         /** @var \App\Models\Application\Application $application */
-        $application = FactoryHelpers::factory('applications')
+        $application = factory(Application::class)
             ->states('target-lender', $applicationState)
             ->create();
 
@@ -128,12 +131,12 @@ class ApplicationLenderCredentialsTest extends TenantedTestCase
     public function it_errors_when_there_is_no_selected_lender_quote_algorithm()
     {
         /** @var \App\Models\Application\Application $application */
-        $application = FactoryHelpers::factory('applications')
+        $application = factory(Application::class)
             ->states('target-lender')
             ->create();
 
         $application->loan()->save(
-            FactoryHelpers::factory('loans')->create([
+            factory(Loan::class)->create([
                 'selected_lender_quote_algorithm_slug' => null,
             ])
         );
@@ -148,16 +151,16 @@ class ApplicationLenderCredentialsTest extends TenantedTestCase
     public function it_errors_when_the_selected_lender_quote_algorithm_has_no_connector_type()
     {
         /** @var \App\Models\Application\Application $application */
-        $application = FactoryHelpers::factory('applications')
+        $application = factory(Application::class)
             ->states('target-lender')
             ->create();
 
-        FactoryHelpers::factory('lender-quote-algorithms')->create([
+        factory(LenderQuoteAlgorithm::class)->create([
             'slug' => 'definitely-exists-without-connector-type',
         ]);
 
         $application->loan()->save(
-            FactoryHelpers::factory('loans')->create([
+            factory(Loan::class)->create([
                 'selected_lender_quote_algorithm_slug' => 'definitely-exists-without-connector-type',
             ])
         );

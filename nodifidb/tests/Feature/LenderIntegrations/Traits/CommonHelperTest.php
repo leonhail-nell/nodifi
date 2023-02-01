@@ -2,8 +2,8 @@
 
 namespace Tests\Feature\LenderIntegrations\Traits;
 
+use App\Models\Application\Person;
 use App\Nodifi\Lenders\Traits\CommonHelper;
-use Tests\Concerns\FactoryHelpers;
 use Tests\TenantedTestCase;
 
 /**
@@ -37,7 +37,7 @@ class CommonHelperTest extends TenantedTestCase
     public function it_can_get_person_title_correctly(string $expected, ?string $gender, ?string $maritalStatus)
     {
         /** @var \App\Models\Application\Person $person */
-        $person = FactoryHelpers::factory('people')->make([
+        $person = factory(Person::class)->make([
             'gender' => $gender,
             'marital_status' => $maritalStatus,
         ]);

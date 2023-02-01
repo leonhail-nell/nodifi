@@ -2,10 +2,11 @@
 
 namespace Tests\Unit\Lixi\Resource\Actions;
 
+use App\Models\Application\Application;
+use App\Models\Application\Person;
 use App\Nodifi\Lixi\Actions\AssociateOtherCommitments;
 use App\Nodifi\Lixi\LixiPackage;
 use App\Nodifi\Lixi\LixiTraveler;
-use Tests\Concerns\FactoryHelpers;
 use Tests\TenantedTestCase;
 
 /**
@@ -18,7 +19,7 @@ class AssociateOtherCommitmentTest extends TenantedTestCase
     public function it_associates_other_commitments_with_an_application()
     {
         $traveler = LixiTraveler::make()->setApplication(
-            FactoryHelpers::factory('applications')->create()
+            factory(Application::class)->create()
         )->setLixiPackage(LixiPackage::make($this->fixture('lixi/package/mycrm-2521440')));
 
         // When associating other commitments, it should add to existing items
@@ -43,12 +44,12 @@ class AssociateOtherCommitmentTest extends TenantedTestCase
     public function it_associates_other_commitments_with_an_applicant()
     {
         $traveler = LixiTraveler::make()->setApplication(
-            $application = FactoryHelpers::factory('applications')->create()
+            $application = factory(Application::class)->create()
         )->setLixiPackage(LixiPackage::make($this->fixture('lixi/package/mycrm-2521440')));
 
         $traveler->setFamResource(
             'Family_5163095',
-            ($person = $application->people()->save(FactoryHelpers::factory('people')->make()))->getKey()
+            ($person = $application->people()->save(factory(Person::class)->make()))->getKey()
         );
 
         AssociateOtherCommitments::make($traveler)->execute();
@@ -64,17 +65,17 @@ class AssociateOtherCommitmentTest extends TenantedTestCase
     public function it_associates_rent_and_board_correctly()
     {
         $traveler = LixiTraveler::make()->setApplication(
-            $application = FactoryHelpers::factory('applications')->create()
+            $application = factory(Application::class)->create()
         )->setLixiPackage(LixiPackage::make($this->fixture('lixi/package/mycrm-139e55a5-88a7-47da-9acc-791154740d5e-rent-and-board')));
 
         $traveler->setFamResource(
             'Family_5163228',
-            ($person1 = $application->people()->save(FactoryHelpers::factory('people')->make()))->getKey()
+            ($person1 = $application->people()->save(factory(Person::class)->make()))->getKey()
         );
 
         $traveler->setFamResource(
             'Family_6666666',
-            ($person2 = $application->people()->save(FactoryHelpers::factory('people')->make()))->getKey()
+            ($person2 = $application->people()->save(factory(Person::class)->make()))->getKey()
         );
 
         AssociateOtherCommitments::make($traveler)->execute();

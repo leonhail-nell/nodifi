@@ -18,7 +18,12 @@ trait YieldsResources
                 continue;
             }
 
-            yield $resource => [$resource, $this->relationshipMethod($resource), $this->relationshipName($resource)];
+            yield $resource => [
+                $resource,
+                $this->relationshipMethod($resource),
+                $this->relationshipName($resource),
+                $this->modelClass($resource),
+            ];
         }
     }
 
@@ -32,7 +37,12 @@ trait YieldsResources
                 continue;
             }
 
-            yield $resource => [$resource, $this->relationshipMethod($resource), $this->relationshipName($resource)];
+            yield $resource => [
+                $resource,
+                $this->relationshipMethod($resource),
+                $this->relationshipName($resource),
+                $this->modelClass($resource),
+            ];
         }
     }
 
@@ -46,7 +56,11 @@ trait YieldsResources
                 continue;
             }
 
-            yield $resource => [$resource, $this->relationshipMethod($resource)];
+            yield $resource => [
+                $resource,
+                $this->relationshipMethod($resource),
+                $this->modelClass($resource),
+            ];
         }
     }
 
@@ -56,7 +70,10 @@ trait YieldsResources
     public function flexResourceProvider(): iterable
     {
         foreach (Resources::FLEX as $resource) {
-            yield $resource => [$resource];
+            yield $resource => [
+                $resource,
+                $this->modelClass($resource, flex: true),
+            ];
         }
     }
 
@@ -77,7 +94,10 @@ trait YieldsResources
     {
         foreach (Resources::FAM as $resource) {
             if (in_array($resource, ['assister-submissions', 'lender-submissions'])) {
-                yield $resource => [$resource];
+                yield $resource => [
+                    $resource,
+                    sprintf('App\\Models\\Application\\%s', Str::studly(Str::singular($resource))),
+                ];
             }
         }
     }
@@ -98,5 +118,12 @@ trait YieldsResources
             'boxes' => 'box',
             'loans' => 'loan',
         ][$resource] ?? $resource);
+    }
+
+    protected function modelClass(string $resource, bool $flex = false): string
+    {
+        $namespace = $flex ? 'App\\Models\\Flex' : 'App\\Models\\Application';
+
+        return sprintf('%s\\%s', $namespace, Str::studly(Str::singular($resource)));
     }
 }

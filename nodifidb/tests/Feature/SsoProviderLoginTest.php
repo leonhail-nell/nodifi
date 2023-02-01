@@ -4,11 +4,11 @@ namespace Tests\Feature;
 
 use App\Http\Helpers\JsonApi\Resources;
 use App\Models\Application\EventLog;
+use App\User;
 use Illuminate\Support\Facades\Event;
 use Laravel\Passport\Events\AccessTokenCreated;
 use Laravel\Socialite\Facades\Socialite;
 use Mockery as m;
-use Tests\Concerns\FactoryHelpers;
 use Tests\TenantedTestCase;
 
 class SsoProviderLoginTest extends TenantedTestCase
@@ -52,7 +52,7 @@ class SsoProviderLoginTest extends TenantedTestCase
     /** @test */
     public function it_works_with_okta_for_callback()
     {
-        $user = FactoryHelpers::factory('users')->state('active')->create();
+        $user = factory(User::class)->state('active')->create();
 
         /** @var \Mockery\MockInterface $socialiteUser */
         $socialiteUser = m::mock('Laravel\Socialite\Two\User');
@@ -82,7 +82,7 @@ class SsoProviderLoginTest extends TenantedTestCase
     /** @test */
     public function it_handles_inactive_local_user()
     {
-        $user = FactoryHelpers::factory('users')->state('inactive')->create();
+        $user = factory(User::class)->state('inactive')->create();
 
         /** @var \Mockery\MockInterface $socialiteUser */
         $socialiteUser = m::mock('Laravel\Socialite\Two\User');
@@ -99,7 +99,7 @@ class SsoProviderLoginTest extends TenantedTestCase
     public function it_should_fire_access_token_created_event_when_logging_in_with_okta()
     {
         Event::fake();
-        $user = FactoryHelpers::factory('users')->state('active')->create();
+        $user = factory(User::class)->state('active')->create();
 
         /** @var \Mockery\MockInterface $socialiteUser */
         $socialiteUser = m::mock('Laravel\Socialite\Two\User');
@@ -117,7 +117,7 @@ class SsoProviderLoginTest extends TenantedTestCase
     /** @test */
     public function it_should_have_event_log_when_logging_in_with_okta()
     {
-        $user = FactoryHelpers::factory('users')->state('active')->create();
+        $user = factory(User::class)->state('active')->create();
 
         /** @var \Mockery\MockInterface $socialiteUser */
         $socialiteUser = m::mock('Laravel\Socialite\Two\User');

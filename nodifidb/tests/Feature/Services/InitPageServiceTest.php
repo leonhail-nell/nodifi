@@ -2,9 +2,11 @@
 
 namespace Tests\Feature\Services;
 
+use App\Models\Application\Group;
+use App\Models\Application\Theme;
+use App\Role;
 use Illuminate\Http\Response;
 use Tests\Concerns\AuthenticatesApiUsers;
-use Tests\Concerns\FactoryHelpers;
 use Tests\TenantedTestCase;
 
 class InitPageServiceTest extends TenantedTestCase
@@ -82,8 +84,8 @@ class InitPageServiceTest extends TenantedTestCase
         /** @var \App\User */
         $user = $this->resolveActor('user');
 
-        /** @var \App\Models\Application\Role */
-        $role = FactoryHelpers::factory('roles')->create([
+        /** @var \App\Role */
+        $role = factory(Role::class)->create([
             'name' => 'Role Test Init Page',
             'id' => 'role-test-init-page-999',
         ]);
@@ -121,7 +123,7 @@ class InitPageServiceTest extends TenantedTestCase
         $user = $this->resolveActor('user');
 
         /** @var \App\Models\Application\Group */
-        $group = FactoryHelpers::factory('groups')->states('with-email-theme', 'can-own-applications')->create([
+        $group = factory(Group::class)->states('with-email-theme', 'can-own-applications')->create([
             'name' => 'A group test',
             'slug' => 'group-test-slug',
         ]);
@@ -166,7 +168,7 @@ class InitPageServiceTest extends TenantedTestCase
         $user = $this->resolveActor('user');
 
         /** @var \App\Models\Application\Group */
-        $group = FactoryHelpers::factory('groups')->states('with-email-theme', 'can-own-applications')->create([
+        $group = factory(Group::class)->states('with-email-theme', 'can-own-applications')->create([
             'name' => 'A group test',
             'slug' => 'group-test-slug',
         ]);
@@ -222,10 +224,10 @@ class InitPageServiceTest extends TenantedTestCase
         $user = $this->resolveActor('user');
 
         /** @var \App\Models\Application\Group */
-        $group = FactoryHelpers::factory('groups')->create(['slug' => 'nodifi']);
+        $group = factory(Group::class)->create(['slug' => 'nodifi']);
 
         /** @var \App\Models\Application\Theme */
-        $theme = FactoryHelpers::factory('themes')->create();
+        $theme = factory(Theme::class)->create();
 
         $group->activeTheme()->associate($theme);
         $theme->groups()->save($group);

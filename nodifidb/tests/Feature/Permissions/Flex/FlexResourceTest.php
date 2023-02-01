@@ -6,7 +6,6 @@ use App\User;
 use CloudCreativity\LaravelJsonApi\Testing\MakesJsonApiRequests;
 use Laravel\Passport\Passport;
 use Tests\Concerns\AuthenticatesApiUsers;
-use Tests\Concerns\FactoryHelpers;
 use Tests\Concerns\YieldsResources;
 use Tests\TenantedTestCase;
 
@@ -34,9 +33,9 @@ abstract class FlexResourceTest extends TenantedTestCase
      *
      * @dataProvider flexResourceProvider
      */
-    public function can_list_a_resource(string $resourceType)
+    public function can_list_a_resource(string $resourceType, string $model)
     {
-        $resource = FactoryHelpers::factory($resourceType)->create();
+        $resource = factory($model)->create();
 
         $this
             ->withResourceType($resourceType)
@@ -49,9 +48,9 @@ abstract class FlexResourceTest extends TenantedTestCase
      *
      * @dataProvider flexResourceProvider
      */
-    public function can_read_a_resource(string $resourceType)
+    public function can_read_a_resource(string $resourceType, string $model)
     {
-        $resource = FactoryHelpers::factory($resourceType)->create();
+        $resource = factory($model)->create();
 
         $this
             ->withResourceType($resourceType)

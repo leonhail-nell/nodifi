@@ -48,6 +48,6 @@ class MethodType extends FlexModel
 
     public function methods()
     {
-        return $this->hasMany("$this->modelPath\Method");
+        return $this->hasMany(Method::class);
     }
 }

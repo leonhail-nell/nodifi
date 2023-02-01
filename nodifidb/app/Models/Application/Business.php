@@ -2,7 +2,8 @@
 
 namespace App\Models\Application;
 
-use Illuminate\Database\Eloquent\Model;
+use App\Models\Flex\FlowStatus;
+use App\Models\Model;
 
 class Business extends Model
 {
@@ -101,7 +102,7 @@ class Business extends Model
      */
     public function application()
     {
-        return $this->belongsTo('\App\Models\Application\Application');
+        return $this->belongsTo(Application::class);
     }
 
     /**
@@ -109,7 +110,7 @@ class Business extends Model
      */
     public function kind()
     {
-        return $this->belongsTo('\App\Models\Application\Kind');
+        return $this->belongsTo(Kind::class);
     }
 
     /**
@@ -117,7 +118,7 @@ class Business extends Model
      */
     public function addresses()
     {
-        return $this->morphToMany('\App\Models\Application\Address', 'addressable');
+        return $this->morphToMany(Address::class, 'addressable');
 //            ->withPivot('start_date', 'end_date', 'residential_situation_pvid'); TODO: Notifi Dave that this column fields does not exist in `addressables` table
     }
 
@@ -126,7 +127,7 @@ class Business extends Model
      */
     public function incomes()
     {
-        return $this->morphToMany('\App\Models\Application\Income', 'incomeable');
+        return $this->morphToMany(Income::class, 'incomeable');
 //            ->withPivot('start_date', 'end_date', 'situation_pvid'); TODO: Notifi Dave that `situation_pvid` field does not exist in `incomeables` table
     }
 
@@ -135,7 +136,7 @@ class Business extends Model
      */
     public function assets()
     {
-        return $this->morphToMany('\App\Models\Application\Asset', 'assetable');
+        return $this->morphToMany(Asset::class, 'assetable');
     }
 
     /**
@@ -143,7 +144,7 @@ class Business extends Model
      */
     public function liabilities()
     {
-        return $this->morphToMany('\App\Models\Application\Liability', 'liabilityable');
+        return $this->morphToMany(Liability::class, 'liabilityable');
     }
 
     /**
@@ -151,7 +152,7 @@ class Business extends Model
      */
     public function expenses()
     {
-        return $this->morphToMany('\App\Models\Application\Expense', 'expenseable');
+        return $this->morphToMany(Expense::class, 'expenseable');
     }
 
     /**
@@ -159,17 +160,17 @@ class Business extends Model
      */
     public function validations()
     {
-        return $this->morphMany('\App\Models\Application\Validation', 'validatable');
+        return $this->morphMany(Validation::class, 'validatable');
     }
 
     public function commitments()
     {
-        return $this->morphToMany('\App\Models\Application\Commitment', 'commitmentable');
+        return $this->morphToMany(Commitment::class, 'commitmentable');
     }
 
     public function flowStatuses()
     {
-        return $this->morphMany('\App\Models\Flex\FlowStatus', 'entity');
+        return $this->morphMany(FlowStatus::class, 'entity');
     }
 
     /**
@@ -214,12 +215,12 @@ class Business extends Model
 
     public function parentParts()
     {
-        return $this->morphMany('App\Models\Application\Part', 'child_partable');
+        return $this->morphMany(Part::class, 'child_partable');
     }
 
     public function childParts()
     {
-        return $this->morphMany('App\Models\Application\Part', 'parent_partable');
+        return $this->morphMany(Part::class, 'parent_partable');
     }
 
     public function isPrimaryBusiness()

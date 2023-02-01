@@ -3,7 +3,8 @@
 namespace Tests\Unit\Helpers;
 
 use App\Http\Helpers\LeadRelatedDataHelpers;
-use Tests\Concerns\FactoryHelpers;
+use App\Models\Application\Application;
+use App\Models\Application\Lead;
 use Tests\TenantedTestCase;
 
 class LeadRelatedDataHelpersTest extends TenantedTestCase
@@ -62,13 +63,13 @@ class LeadRelatedDataHelpersTest extends TenantedTestCase
     public function it_should_return_correct_submission_type(string $expected, ?string $form, array $applicationData)
     {
         /** @var \App\Models\Application\Person $application */
-        $application = FactoryHelpers::factory('applications')->make([
+        $application = factory(Application::class)->make([
             'hybrid_tnf' => data_get($applicationData, 'hybrid-tnf'),
             'tnf' => data_get($applicationData, 'tnf'),
         ]);
 
         $application->leads()->save(
-            FactoryHelpers::factory('leads')->make([
+            factory(Lead::class)->make([
                 'form' => $form,
             ])
         );

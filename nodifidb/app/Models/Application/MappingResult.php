@@ -2,7 +2,7 @@
 
 namespace App\Models\Application;
 
-use Illuminate\Database\Eloquent\Model;
+use App\Models\Model;
 
 class MappingResult extends Model
 {
@@ -51,11 +51,11 @@ class MappingResult extends Model
 
     public function application()
     {
-        return $this->belongsTo('\App\Models\Application\Application');
+        return $this->belongsTo(Application::class);
     }
 
     public function mapping()
     {
-        return $this->belongsTo('\App\Models\Application\Mapping');
+        return $this->belongsTo(Mapping::class);
     }
 }

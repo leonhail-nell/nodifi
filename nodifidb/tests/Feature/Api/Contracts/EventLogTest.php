@@ -2,9 +2,9 @@
 
 namespace Tests\Feature\Api\Contracts;
 
+use App\Models\Application\EventLog;
 use CloudCreativity\LaravelJsonApi\Testing\MakesJsonApiRequests;
 use Laravel\Passport\Passport;
-use Tests\Concerns\FactoryHelpers;
 use Tests\TenantedTestCase;
 
 class EventLogTest extends TenantedTestCase
@@ -22,7 +22,7 @@ class EventLogTest extends TenantedTestCase
     public function it_returns_the_paginated_list_of_event_logs()
     {
         /** @var \App\Models\Application\EventLog $eventLog */
-        $eventLog = FactoryHelpers::factory('event-logs', 2)->create();
+        $eventLog = factory(EventLog::class, 2)->create();
 
         $this
             ->withResourceType('event-logs')
@@ -35,8 +35,8 @@ class EventLogTest extends TenantedTestCase
     /** @test */
     public function it_checks_the_schema_format_of_a_single_event_log()
     {
-        /* @var \App\Models\Application\EventLog $eventLog */
-        $eventLog = FactoryHelpers::factory('event-logs')->create();
+        /** @var \App\Models\Application\EventLog $eventLog */
+        $eventLog = factory(EventLog::class)->create();
 
         $this
             ->withResourceType('event-logs')

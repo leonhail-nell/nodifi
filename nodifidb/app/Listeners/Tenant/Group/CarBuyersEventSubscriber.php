@@ -1,11 +1,10 @@
 <?php
 
-namespace App\Listeners\tenant\group;
+namespace App\Listeners\Tenant\Group;
 
 use App\Events\Lead\Created;
 use App\Nodifi\Facades\SmsSender;
 use Illuminate\Contracts\Queue\ShouldQueue;
-use Illuminate\Support\Facades\Log;
 
 class CarBuyersEventSubscriber implements ShouldQueue
 {
@@ -25,10 +24,6 @@ class CarBuyersEventSubscriber implements ShouldQueue
 
         // if ($application->group->name != self::name) return;
 
-        Log::debug('LISTEN CarBuyersEventSubscriber. Start sending SMS');
-
-        Log::debug('LISTEN CarBuyersEventSubscriber. Lead: ', [$lead]);
-
         if (! is_null($lead)) {
             //* coming from leads, get the data from lead
             $name = $lead->person_1_first_name;
@@ -46,9 +41,7 @@ class CarBuyersEventSubscriber implements ShouldQueue
 
         // $link = getNodifiCloudUrl().self::FE_ROUTE.$application->guid.'?lead_id='.$lead->id.'&flow=flow-8-2';
 
-        Log::info('LISTEN CarBuyersEventSubscriber. Params: ', [$name, $mobile]);
-
-        if (! empty($name) && empty(! $mobile)) {
+        if (! empty($name) && ! empty($mobile)) {
             return SmsSender::send([
                 'sms_text' => __('sms.online_loans.leads_quote', ['name' => $name]),
                 'mobile_number' => $mobile,

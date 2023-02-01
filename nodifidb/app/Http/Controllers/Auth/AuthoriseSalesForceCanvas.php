@@ -130,8 +130,9 @@ class AuthoriseSalesForceCanvas extends Controller
     {
         // Log in the request user, such that they are attached as the application owner
         Auth::login(
-            $this->user = Resources::getModel('users')::with('groups')
-                 ->firstWhere('username', $this->request->input('nodifiUserData.nodifiUsername'))
+            /** @var \App\User */
+            $this->user = User::with('groups')
+                ->firstWhere('username', $this->request->input('nodifiUserData.nodifiUsername'))
         );
     }
 

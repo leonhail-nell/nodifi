@@ -5,7 +5,6 @@ namespace Tests\Feature\Filtering;
 use App\Models\Application\Application;
 use CloudCreativity\LaravelJsonApi\Testing\MakesJsonApiRequests;
 use Laravel\Passport\Passport;
-use Tests\Concerns\FactoryHelpers;
 use Tests\Concerns\FiltersJsonApiRequests;
 use Tests\TenantedTestCase;
 
@@ -26,7 +25,7 @@ class ApplicationResourceTest extends TenantedTestCase
 
         Passport::actingAs($this->resolveActor('admin'));
 
-        $this->resource = FactoryHelpers::factory('applications')->create();
+        $this->resource = factory(Application::class)->create();
     }
 
     /** @test */
@@ -151,7 +150,7 @@ class ApplicationResourceTest extends TenantedTestCase
     /** @test */
     public function it_locates_an_application_using_a_logical_or()
     {
-        $application = FactoryHelpers::factory('applications')->create();
+        $application = factory(Application::class)->create();
 
         $this
             ->withResourceType('applications')
@@ -171,7 +170,7 @@ class ApplicationResourceTest extends TenantedTestCase
     /** @test */
     public function it_locates_an_application_using_combined_logical_conditions()
     {
-        $application = FactoryHelpers::factory('applications')->create();
+        $application = factory(Application::class)->create();
 
         $this
             ->withResourceType('applications')

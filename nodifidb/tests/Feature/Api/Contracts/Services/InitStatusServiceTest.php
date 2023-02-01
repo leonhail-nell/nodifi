@@ -3,12 +3,12 @@
 namespace Tests\Feature\Api\Contracts\Services;
 
 use App\Models\Application\Application;
+use App\Models\Application\Group;
 use FlexSeeder;
 use FlowSeeder;
 use FlowStepStatusSeeder;
 use Illuminate\Support\Facades\Storage;
 use Laravel\Passport\Passport;
-use Tests\Concerns\FactoryHelpers;
 use Tests\TenantedTestCase;
 
 class InitStatusServiceTest extends TenantedTestCase
@@ -31,7 +31,7 @@ class InitStatusServiceTest extends TenantedTestCase
     public function it_can_run_init_status_service_with_schema_assertion()
     {
         $application = Application::latest()->first();
-        $application->group()->associate(FactoryHelpers::factory('groups')->create())->save();
+        $application->group()->associate(factory(Group::class)->create())->save();
 
         $this
             ->patchJson(route('api:v1:applications.update', [

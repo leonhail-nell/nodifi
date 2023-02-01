@@ -2,8 +2,6 @@
 
 namespace App\Events\User;
 
-use Illuminate\Support\Facades\Log;
-
 class Saved
 {
     public $user;
@@ -16,7 +14,5 @@ class Saved
     public function __construct($user)
     {
         $this->user = $user;
-
-        Log::debug('EVENT user updated', ['user' => $user]);
     }
 }

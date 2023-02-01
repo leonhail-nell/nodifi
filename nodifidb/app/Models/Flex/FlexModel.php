@@ -2,13 +2,11 @@
 
 namespace App\Models\Flex;
 
-use Illuminate\Database\Eloquent\Model;
+use App\Models\Model;
 
 abstract class FlexModel extends Model
 {
     const PREFIX = 'flx';
-
-    protected $modelPath = 'App\Models\Flex';
 
     protected $table;
 
@@ -26,9 +24,13 @@ abstract class FlexModel extends Model
         return $this->casts;
     }
 
-    protected function prefix()
+    protected function prefix(?string $key = null): string
     {
-        return self::PREFIX.$this->getVersion().'_';
+        return vsprintf('%s%s_%s', [
+            self::PREFIX,
+            $this->getVersion(),
+            $key,
+        ]);
     }
 
     // * Default to 1. As per agreement, new table versions will use new models

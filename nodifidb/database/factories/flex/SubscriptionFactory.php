@@ -5,8 +5,6 @@
 use App\Models\Flex\Subscription;
 use Faker\Generator as Faker;
 
-$factory->define(Subscription::class, function (Faker $faker) {
-    return [
-        'name' => $faker->name(),
-    ];
-});
+$factory->define(Subscription::class, fn (Faker $faker) => [
+    'name' => $faker->name(),
+]);

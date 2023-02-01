@@ -2,7 +2,7 @@
 
 namespace App\Models\Application;
 
-use Illuminate\Database\Eloquent\Model;
+use App\Models\Model;
 
 class Theme extends Model
 {
@@ -40,12 +40,12 @@ class Theme extends Model
 
     public function organisation()
     {
-        return $this->belongsTo('\App\Models\Application\Organisation');
+        return $this->belongsTo(Organisation::class);
     }
 
     public function groups()
     {
-        return $this->belongsToMany('\App\Models\Application\Group', 'group_theme');
+        return $this->belongsToMany(Group::class, 'group_theme');
     }
 
     public function getCasts()

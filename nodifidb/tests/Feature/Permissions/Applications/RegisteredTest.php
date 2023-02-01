@@ -4,11 +4,11 @@ namespace Tests\Feature\Permissions\Applications;
 
 use App\Http\Helpers\JsonApi\Resources;
 use App\Models\Application\Application;
+use App\Models\Application\Person;
 use App\User;
 use CloudCreativity\LaravelJsonApi\Testing\MakesJsonApiRequests;
 use Laravel\Passport\Passport;
 use Tests\Concerns\AuthenticatesApiUsers;
-use Tests\Concerns\FactoryHelpers;
 use Tests\TenantedTestCase;
 
 /**
@@ -49,7 +49,7 @@ class RegisteredTest extends TenantedTestCase
     {
         /** @var \App\Models\Application $application */
         $application = $this->actor->applications()->save(
-            FactoryHelpers::factory('applications')->make([
+            factory(Application::class)->make([
                 'owner_user_id' => $this->actor->getKey(),
             ])
         );
@@ -64,11 +64,11 @@ class RegisteredTest extends TenantedTestCase
     public function can_update_an_application()
     {
         /** @var \App\Models\Application\Person $person */
-        $person = FactoryHelpers::factory('people')->create();
+        $person = factory(Person::class)->create();
 
         /** @var \App\Models\Application $application */
         $application = $this->actor->applications()->save(
-            FactoryHelpers::factory('applications')->make([
+            factory(Application::class)->make([
                 'owner_user_id' => $this->actor->getKey(),
                 'target' => null,
             ])
@@ -93,7 +93,7 @@ class RegisteredTest extends TenantedTestCase
     {
         /** @var \App\Models\Application $application */
         $application = $this->actor->applications()->save(
-            FactoryHelpers::factory('applications')->make([
+            factory(Application::class)->make([
                 'owner_user_id' => $this->actor->id,
             ])
         );
@@ -112,7 +112,7 @@ class RegisteredTest extends TenantedTestCase
     public function cannot_read_an_application_belonging_to_somebody_else()
     {
         /** @var \App\Models\Application $application */
-        $application = FactoryHelpers::factory('applications')->state('owned')->create();
+        $application = factory(Application::class)->state('owned')->create();
 
         $this
             ->withResourceType('applications')
@@ -124,10 +124,10 @@ class RegisteredTest extends TenantedTestCase
     public function cannot_update_an_application_belonging_to_somebody_else()
     {
         /** @var \App\Models\Application\Person $person */
-        $person = FactoryHelpers::factory('people')->create();
+        $person = factory(Person::class)->create();
 
         /** @var \App\Models\Application $application */
-        $application = FactoryHelpers::factory('applications')->state('owned')->create();
+        $application = factory(Application::class)->state('owned')->create();
 
         $this
             ->withResourceType('applications')
@@ -146,7 +146,7 @@ class RegisteredTest extends TenantedTestCase
     public function cannot_delete_an_application_belonging_to_somebody_else()
     {
         /** @var \App\Models\Application $application */
-        $application = FactoryHelpers::factory('applications')->state('owned')->create();
+        $application = factory(Application::class)->state('owned')->create();
 
         $this
             ->withResourceType('applications')

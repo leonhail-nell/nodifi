@@ -2,7 +2,7 @@
 
 namespace App\Models\Main;
 
-use Illuminate\Database\Eloquent\Model;
+use App\Models\Model;
 
 class Domain extends Model
 {

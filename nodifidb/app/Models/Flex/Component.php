@@ -47,6 +47,6 @@ class Component extends FlexModel
 
     public function blocks()
     {
-        return $this->hasMany("$this->modelPath\Block");
+        return $this->hasMany(Block::class);
     }
 }

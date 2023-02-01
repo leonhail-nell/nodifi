@@ -5,7 +5,6 @@ namespace App\Nodifi;
 use App\Http\Helpers\JsonApi\Resources;
 use App\Models\Application\Application;
 use App\Models\Application\Calculation;
-use Illuminate\Support\Facades\Log;
 
 abstract class CalculationEngine
 {
@@ -43,8 +42,6 @@ abstract class CalculationEngine
      */
     public static function calculateValuesInApplication(Application $application): Calculation
     {
-        Log::debug('in CalculationEngine::calculateValuesInApplication('.$application->id.')');
-
         $calculation = self::calculateValuesInResource($application, 'applications', $application->id);
 
         $application->setRelation('calculation', $calculation);
@@ -60,8 +57,6 @@ abstract class CalculationEngine
         string $resource,
         int $resourceId = 0
     ): Calculation {
-        Log::debug('in CalculationEngine::calculateValuesInResource('.$application->id.', '.$resource.', '.$resourceId.')');
-
         // Delete existing calculation for this resource/record.
         self::deleteCalculation($application);
 

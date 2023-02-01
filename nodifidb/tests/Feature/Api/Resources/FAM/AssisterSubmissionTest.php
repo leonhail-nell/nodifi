@@ -2,10 +2,14 @@
 
 namespace Tests\Feature\Api\Resources\FAM;
 
-use Tests\Concerns\FactoryHelpers;
+use App\Models\Application\Application;
+use App\Models\Application\Assister;
+use App\Models\Application\AssisterSubmission;
 
 final class AssisterSubmissionTest extends SubmissionResourcesTest
 {
+    public string $submissionModel = AssisterSubmission::class;
+
     public string $submissionResource = 'assister-submissions';
 
     /**
@@ -19,10 +23,10 @@ final class AssisterSubmissionTest extends SubmissionResourcesTest
         ?array $returnedExternalData
     ) {
         /** @var \App\Models\Application\Application $application */
-        $application = FactoryHelpers::factory('applications')->create();
+        $application = factory(Application::class)->create();
 
         /** @var \App\Models\Application\Assister $assister */
-        $assister = FactoryHelpers::factory('assisters')->create();
+        $assister = factory(Assister::class)->create();
 
         $this
             ->withResourceType('assister-submissions')

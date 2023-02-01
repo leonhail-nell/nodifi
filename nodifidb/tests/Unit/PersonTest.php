@@ -2,9 +2,11 @@
 
 namespace Tests\Unit;
 
-use App\Http\Helpers\JsonApi\Resources;
+use App\Models\Application\Application;
+use App\Models\Application\Kind;
+use App\Models\Application\Occupancy;
 use App\Models\Application\Person;
-use Tests\Concerns\FactoryHelpers;
+use App\Nodifi\Enum\Kinds\Part;
 use Tests\TenantedTestCase;
 
 class PersonTest extends TenantedTestCase
@@ -13,9 +15,9 @@ class PersonTest extends TenantedTestCase
     public function it_identifies_the_primary_applicant()
     {
         /** @var \App\Models\Application\Application $application */
-        $application = FactoryHelpers::factory('applications')->create();
+        $application = factory(Application::class)->create();
 
-        $kind = Resources::getModel('kinds')->find('3-2');
+        $kind = Kind::make()->forceFill(['id' => (string) Part::applicant()]);
 
         $primary = tap($application->people()->create(['first_name' => 'John']), function (Person $person) use ($kind) {
             /** @var \App\Models\Application\Part $part */
@@ -39,10 +41,10 @@ class PersonTest extends TenantedTestCase
     public function it_identifies_the_current_occupancy()
     {
         /** @var \App\Models\Application\Person */
-        $person = FactoryHelpers::factory('people')->create();
+        $person = factory(Person::class)->create();
 
         /** @var \App\Models\Application\Occupancy */
-        $occupancy = FactoryHelpers::factory('occupancies')->state('current')->create();
+        $occupancy = factory(Occupancy::class)->state('current')->create();
 
         $person->occupancies()->save($occupancy);
 
@@ -53,12 +55,12 @@ class PersonTest extends TenantedTestCase
     public function it_identifies_the_previous_occupancy()
     {
         /** @var \App\Models\Application\Person */
-        $person = FactoryHelpers::factory('people')->create();
+        $person = factory(Person::class)->create();
 
-        FactoryHelpers::factory('occupancies')->state('current')->create();
+        factory(Occupancy::class)->state('current')->create();
 
         /** @var \App\Models\Application\Occupancy */
-        $occupancy = FactoryHelpers::factory('occupancies')->state('previous')->create();
+        $occupancy = factory(Occupancy::class)->state('previous')->create();
 
         $person->occupancies()->save($occupancy);
 
@@ -69,18 +71,18 @@ class PersonTest extends TenantedTestCase
     public function it_identifies_the_correct_previous_occupancy()
     {
         /** @var \App\Models\Application\Person */
-        $person = FactoryHelpers::factory('people')->create();
+        $person = factory(Person::class)->create();
 
-        FactoryHelpers::factory('occupancies')->state('current')->create();
+        factory(Occupancy::class)->state('current')->create();
 
         /** @var \App\Models\Application\Occupancy */
-        $occupancy = FactoryHelpers::factory('occupancies')->state('previous')->create([
+        $occupancy = factory(Occupancy::class)->state('previous')->create([
             'start_date' => '2021-10-28',
             'end_date' => '2022-11-28',
         ]);
 
         /** @var \App\Models\Application\Occupancy */
-        $other = FactoryHelpers::factory('occupancies')->state('previous')->create([
+        $other = factory(Occupancy::class)->state('previous')->create([
             'start_date' => '2018-10-28',
             'end_date' => '2021-10-27',
         ]);

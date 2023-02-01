@@ -3,6 +3,11 @@
 namespace Tests\Feature\Api;
 
 use App\Http\Helpers\JsonApi\Resources;
+use App\Models\Application\Application;
+use App\Models\Application\Assister;
+use App\Models\Application\Bid;
+use App\Models\Application\BidLender;
+use App\Models\Application\Lender;
 use CloudCreativity\LaravelJsonApi\Testing\MakesJsonApiRequests;
 use Illuminate\Support\Collection;
 use Laravel\Passport\Passport;
@@ -34,14 +39,17 @@ class NullFieldsTest extends TenantedTestCase
         if ($resource === 'bid-lenders') {
             $attributes = $this->createBidLender($resource);
         } else {
+            $payload = $this->payload("fam/create-{$resource}", [
+                'applicationId' => factory(Application::class)->create()->getKey(),
+                'assisterId' => factory(Assister::class)->create()->getKey(),
+                'lenderId' => factory(Lender::class)->create()->getKey(),
+            ]);
+
+            $payload->attributes = $attributes = collect($payload->attributes)->map(fn () => null)->asResource($resource);
+
             $this
                 ->withResourceType($resource)
-                ->doCreate($this->payload("fam/create-{$resource}", [
-                    'attributes' => ($attributes = FactoryHelpers::apiFactory($resource, [], ['null']))->toArray(),
-                    'applicationId' => FactoryHelpers::factory('applications')->create()->getKey(),
-                    'assisterId' => FactoryHelpers::factory('assisters')->create()->getKey(),
-                    'lenderId' => FactoryHelpers::factory('lenders')->create()->getKey(),
-                ]))
+                ->doCreate($payload)
                 ->assertStatus(201);
         }
 
@@ -59,12 +67,16 @@ class NullFieldsTest extends TenantedTestCase
      *
      * @dataProvider famResourceProvider
      */
-    public function can_update_a_resource_with_all_fields_set_to_null(string $resourceType)
-    {
-        $resource = FactoryHelpers::factory($resourceType)->state('with-application')->create();
+    public function can_update_a_resource_with_all_fields_set_to_null(
+        string $resourceType,
+        string $method,
+        string $relationship,
+        string $model
+    ) {
+        $resource = factory($model)->state('with-application')->create();
         $attributes = collect($resource->getAttributes())
-            ->reject(fn ($value, $key) => str_contains($key, '_id') || in_array($key, Resources::getRelated($resourceType)))
-            ->except('id', 'created_at', 'updated_at');
+            ->except('id', 'created_at', 'updated_at')
+            ->asResource($resourceType);
 
         $this
             ->withResourceType($resourceType)
@@ -86,7 +98,7 @@ class NullFieldsTest extends TenantedTestCase
     protected function createBidLender(string $resource): Collection
     {
         /** @var \App\Models\Application\Bid $application */
-        $bid = FactoryHelpers::factory('bids')->state('with-application')->create();
+        $bid = factory(Bid::class)->state('with-application')->create();
 
         $application = $bid->application;
 
@@ -95,7 +107,10 @@ class NullFieldsTest extends TenantedTestCase
             ->doCreate($this->payload('fam/create-bid-lenders', [
                 'applicationId' => $application->getKey(),
                 'bidId' => $bid->getKey(),
-                'attributes' => ($attributes = FactoryHelpers::apiFactory($resource, [], ['null']))->toArray(),
+                'attributes' => ($attributes = collect(factory(BidLender::class)->make())
+                    ->asResource($resource)
+                    ->map(fn () => null)
+                )->toArray(),
             ]))
             ->assertStatus(201);
 

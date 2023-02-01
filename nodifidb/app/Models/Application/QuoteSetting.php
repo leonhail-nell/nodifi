@@ -3,8 +3,8 @@
 namespace App\Models\Application;
 
 use App\Http\Helpers\JsonApi\Resources;
+use App\Models\Model;
 use App\User;
-use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Str;
 

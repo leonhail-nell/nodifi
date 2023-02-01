@@ -189,27 +189,6 @@ When creating tests against the central database, you may use the `centralUser()
 $centralUser = $this->centralUser();
 ```
 
-### Factories
-
-In order to maintain consistency with our API resource struture, whilst still leveraging Laravel's [database factories](https://laravel.com/docs/6.x/database-testing), the `FactoryHelpers` class has a new `factory` method, which may be passed a resource identifier. This will return a `FactoryBuilder` instance, which you can then call any method as though `factory(Model::class)` has been called.
-
-```php
-use App\Http\Helpers\JsonApi\Resources;
-use App\User;
-use Tests\Concerns\FactoryHelpers;
-
-// This
-FactoryHelpers::factory('users')->create();
-
-// Is the same as
-factory(Resources::getClass('users')->create());
-
-// Is the same as
-factory(Users::class)->create();
-```
-
-**Note**: All of the `afterCreating` factory hooks that existed in the [legacy testing](#legacy-testing) environment have been removed, as these were error prone and often led to cyclic relationships and stack overflows.
-
 <a name="fixtures" />
 ### Fixtures
 
@@ -272,7 +251,7 @@ By exposing placeholders, you are able to reuse any given request payload for mu
 /** @test */
 public function it_can_make_a_request_to_the_application()
 {
-    $group = FactoryHelpers::factory('groups')->create();
+    $group = factory(Group::class)->create();
 
     $this
         ->withResourceType('applications')

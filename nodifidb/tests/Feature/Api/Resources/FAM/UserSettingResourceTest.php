@@ -2,11 +2,12 @@
 
 namespace Tests\Feature\Api\Resources\FAM;
 
+use App\Models\Application\UserSetting;
+use App\User;
 use Closure;
 use CloudCreativity\LaravelJsonApi\Testing\MakesJsonApiRequests;
 use Illuminate\Http\Response;
 use Laravel\Passport\Passport;
-use Tests\Concerns\FactoryHelpers;
 use Tests\TenantedTestCase;
 
 class UserSettingResourceTest extends TenantedTestCase
@@ -24,7 +25,7 @@ class UserSettingResourceTest extends TenantedTestCase
     public function it_can_create_a_user_setting_resource()
     {
         /** @var \App\User */
-        $user = FactoryHelpers::factory('users')->create();
+        $user = factory(User::class)->create();
         $user->userSetting()->delete();
 
         $this
@@ -71,7 +72,7 @@ class UserSettingResourceTest extends TenantedTestCase
     public function it_can_update_a_user_setting_resource()
     {
         /** @var \App\User */
-        $user = FactoryHelpers::factory('users')->create();
+        $user = factory(User::class)->create();
 
         $this
             ->withResourceType('user-settings')
@@ -109,7 +110,7 @@ class UserSettingResourceTest extends TenantedTestCase
     public function it_can_delete_any_user_setting()
     {
         /** @var \App\Models\Application\UserSetting */
-        $userSetting = FactoryHelpers::factory('user-settings')->create();
+        $userSetting = factory(UserSetting::class)->create();
 
         $this
             ->withResourceType('user-settings')

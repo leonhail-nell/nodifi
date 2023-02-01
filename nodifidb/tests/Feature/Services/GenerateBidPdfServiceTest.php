@@ -6,11 +6,14 @@ use App\Events\Application\Updated;
 use App\Events\Bid\GeneratedPdf;
 use App\Http\Controllers\SalesforceDataController;
 use App\Jobs\ApplicationBidToGoogleSheet;
+use App\Models\Application\Application;
+use App\Models\Application\Bid;
+use App\Models\Application\BidLender;
+use App\User;
 use Illuminate\Support\Facades\Bus;
 use Illuminate\Support\Facades\Event;
 use Laravel\Passport\Passport;
 use Tests\Concerns\AuthenticatesApiUsers;
-use Tests\Concerns\FactoryHelpers;
 use Tests\Concerns\MocksGuzzle;
 use Tests\Fakes\Nodifi\Salesforce\FakeSalesforceController;
 use Tests\TenantedTestCase;
@@ -30,28 +33,28 @@ class GenerateBidPdfServiceTest extends TenantedTestCase
 
         $this->app->bind(SalesforceDataController::class, fn () => new FakeSalesforceController(true));
 
-        /* @var \App\User $user */
-        Passport::actingAs($user = FactoryHelpers::factory('users')->states('active')->create([
+        /** @var \App\User $user */
+        Passport::actingAs($user = factory(User::class)->states('active')->create([
             'username' => 'testing.bidbroker.065099',
         ]));
 
         /** @var \App\Models\Application\Application $application */
-        $application = FactoryHelpers::factory('applications')->state('consumer-individual')->create([
+        $application = factory(Application::class)->state('consumer-individual')->create([
             'owner_user_id' => $user->id,
         ]);
 
         $bid = $application->bid()->save(
-            FactoryHelpers::factory('bids')->make()->forceFill([
+            factory(Bid::class)->make()->forceFill([
                 'application_id' => $application->id,
             ])
         );
         $bid->bidLenders()->save(
-            FactoryHelpers::factory('bid-lenders')->make([
+            factory(BidLender::class)->make([
                 'lender_name' => 'Plenti',
             ])
         );
         $bid->bidLenders()->save(
-            FactoryHelpers::factory('bid-lenders')->state('alternative')->make([
+            factory(BidLender::class)->state('alternative')->make([
                 'lender_name' => 'Macquarie',
             ])
         );
@@ -79,28 +82,28 @@ class GenerateBidPdfServiceTest extends TenantedTestCase
 
         $this->app->bind(SalesforceDataController::class, fn () => new FakeSalesforceController(true));
 
-        /* @var \App\User $user */
-        Passport::actingAs($user = FactoryHelpers::factory('users')->states('active')->create([
+        /** @var \App\User $user */
+        Passport::actingAs($user = factory(User::class)->states('active')->create([
             'username' => 'testing.bidbroker.065099',
         ]));
 
         /** @var \App\Models\Application\Application $application */
-        $application = FactoryHelpers::factory('applications')->state('consumer-individual')->create([
+        $application = factory(Application::class)->state('consumer-individual')->create([
             'owner_user_id' => $user->id,
         ]);
 
         $bid = $application->bid()->save(
-            FactoryHelpers::factory('bids')->make()->forceFill([
+            factory(Bid::class)->make()->forceFill([
                 'application_id' => $application->id,
             ])
         );
         $bid->bidLenders()->save(
-            FactoryHelpers::factory('bid-lenders')->make([
+            factory(BidLender::class)->make([
                 'lender_name' => 'Plenti',
             ])
         );
         $bid->bidLenders()->save(
-            FactoryHelpers::factory('bid-lenders')->state('alternative')->make([
+            factory(BidLender::class)->state('alternative')->make([
                 'lender_name' => 'Macquarie',
             ])
         );

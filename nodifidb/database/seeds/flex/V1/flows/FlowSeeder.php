@@ -54,8 +54,6 @@ class FlowSeeder extends Seeder
 
     public function run()
     {
-        Log::debug('FlowSeeder: Start seed.');
-
         $this->data = BaseData::flows();
 
         $this->parseConfigJsonFilesToArrays();
@@ -64,8 +62,6 @@ class FlowSeeder extends Seeder
 
         // run the next process since all flows are already added
         $this->processFlowsWithParent();
-
-        Log::debug('FlowSeeder: Seed complete.');
     }
 
     protected function createRecordsForAllFlows()
@@ -86,12 +82,8 @@ class FlowSeeder extends Seeder
 
     protected function createRecordsForFlow($data)
     {
-        Log::debug("FlowSeeder: Creating records for flow with slug '{$data['slug']}'.");
-
         if (Flow::where('slug', $data['slug'])->first()) {
             // IMPORTANT: ON PRODUCTION, NEVER EDIT/REMOVE EXISTING FLOWS (or their related records). It can result in id referencing misalignment.
-
-            Log::debug("FlowSeeder: Flow with slug '{$data['slug']}' already exists. Proceeding to next flow.");
 
             return;
         }
@@ -103,8 +95,6 @@ class FlowSeeder extends Seeder
                 'description' => $data['description'],
             ]);
             $flow->save();
-
-            Log::debug("FlowSeeder: Flow with slug '{$data['slug']}' created (flows.id = '{$flow->id}').");
 
             // flow.tags
 
@@ -182,7 +172,7 @@ class FlowSeeder extends Seeder
 
                 $layout = Layout::where('name', $stepData['layout']['name'])->firstOr(function () use ($data, $stepData) {
                     $message = $this->errorLayoutNotFoundInData($stepData['layout']['name'], $data);
-                    throw new \Exception($message);
+                    throw new Exception($message);
                 });
                 $layout->steps()->save($step);
                 $layout->save();
@@ -192,7 +182,7 @@ class FlowSeeder extends Seeder
                 foreach ($stepData['layout']['spaces'] as $spaceData) {
                     $space = Space::where('name', $spaceData['name'])->firstOr(function () use ($data, $spaceData) {
                         $message = $this->errorSpaceNotFoundInData($spaceData['name'], $data);
-                        throw new \Exception($message);
+                        throw new Exception($message);
                     });
 
                     // flow.steps.layout.spaces.blocks
@@ -209,7 +199,7 @@ class FlowSeeder extends Seeder
 
                         $component = Component::where('name', $blockData['component']['name'])->firstOr(function () use ($data, $blockData) {
                             $message = $this->errorComponentNotFoundInData($blockData['component']['name'], $data);
-                            throw new \Exception($message);
+                            throw new Exception($message);
                         });
                         $component->blocks()->save($block);
                         $component->save();
@@ -235,8 +225,6 @@ class FlowSeeder extends Seeder
 
                         if (isset($blockData['settings'])) {
                             foreach ($blockData['settings'] as $setting) {
-                                Log::debug('FlowSeeder: setting', [$setting]);
-
                                 $setting['value'] = $setting['value'] ?? '';
                                 $mSetting = new Setting([
                                     'name' => $setting['name'],
@@ -261,8 +249,6 @@ class FlowSeeder extends Seeder
                     }
                 }
             }
-
-            Log::debug("FlowSeeder: Records successfully created for flow with slug '{$data['slug']}'");
         } catch (Throwable $error) {
             $this->handleError($flow, $error);
         }
@@ -321,13 +307,13 @@ class FlowSeeder extends Seeder
                 $eventName = $listenerData['event']['name'] ?? '';
 
                 if (empty($eventName)) {
-                    throw new \Exception("FlowSeeder: {$listenerableType}.listeners.event.name = '{$eventName}' is not seeded cant find event name.");
+                    throw new Exception("FlowSeeder: {$listenerableType}.listeners.event.name = '{$eventName}' is not seeded cant find event name.");
                 }
 
                 $event = Event::where(['name' => $eventName])->first();
 
                 if (empty($event)) {
-                    throw new \Exception("FlowSeeder: {$listenerableType}.listeners.event.name = '{$event}' is not seeded no record in event.");
+                    throw new Exception("FlowSeeder: {$listenerableType}.listeners.event.name = '{$event}' is not seeded no record in event.");
                 }
 
                 // listeners.method
@@ -337,7 +323,7 @@ class FlowSeeder extends Seeder
                 $methodType = MethodType::where(['side' => $methodSide, 'name' => $methodName])->first();
 
                 if (empty($methodType)) {
-                    throw new \Exception("FlowSeeder: {$listenerableType}.listeners.event.method = '{$methodName}' is not seeded.");
+                    throw new Exception("FlowSeeder: {$listenerableType}.listeners.event.method = '{$methodName}' is not seeded.");
                 }
 
                 // for now, every event is unique and cant have duplicate
@@ -379,7 +365,7 @@ class FlowSeeder extends Seeder
         if (! empty($configParentFlow['slug'])) {
             $pFlow = Flow::where('slug', $configParentFlow['slug'])->first();
             if (empty($pFlow)) {
-                Log::debug("FlowSeeder: Flow with slug '{$data['slug']}' has parent flow '{$configParentFlow['slug']}' that is not yet created.");
+                Log::warning("FlowSeeder: Flow with slug '{$data['slug']}' has parent flow '{$configParentFlow['slug']}' that is not yet created.");
 
                 return;
             }
@@ -391,7 +377,7 @@ class FlowSeeder extends Seeder
             $flow = Flow::where('slug', $data['slug'])->first();
 
             if (empty($flow)) {
-                Log::debug("FlowSeeder: Flow '{$data['slug']}'  is not found. Unable to update parent flow '{$configParentFlow['slug']}.");
+                Log::warning("FlowSeeder: Flow '{$data['slug']}'  is not found. Unable to update parent flow '{$configParentFlow['slug']}.");
 
                 return;
             }
@@ -464,8 +450,6 @@ class FlowSeeder extends Seeder
         $flow->delete();
 
         $cleanUpMessage = "FlowSeeder: An error occurred while running FlowSeeder. The attempted flows record creation (id: '{$flowId}', slug: '{$flowSlug}') and all of its supporting records, have been cleaned up (deleted from the database). Note: The auto increment for the affected tables will shift from the initial creation of the now removed records. See details of the error below.";
-
-        Log::debug($cleanUpMessage);
 
         report($error); // writes error to log
 

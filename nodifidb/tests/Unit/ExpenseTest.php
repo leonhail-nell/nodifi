@@ -2,7 +2,8 @@
 
 namespace Tests\Unit;
 
-use Tests\Concerns\FactoryHelpers;
+use App\Models\Application\Expense;
+use App\Models\Application\Person;
 use Tests\TenantedTestCase;
 
 class ExpenseTest extends TenantedTestCase
@@ -11,11 +12,11 @@ class ExpenseTest extends TenantedTestCase
     public function it_identifies_if_an_expense_is_related_to_a_person()
     {
         /** @var \App\Models\Application\Expense $expense */
-        $expense = FactoryHelpers::factory('expenses')->create();
+        $expense = factory(Expense::class)->create();
 
         /** @var \App\Models\Application\Person $person */
         $person = $expense->people()->save(
-            FactoryHelpers::factory('people')->make()
+            factory(Person::class)->make()
         );
 
         $this->assertTrue($expense->hasPerson($person->getKey()));
@@ -30,7 +31,7 @@ class ExpenseTest extends TenantedTestCase
     public function it_identifies_rental_expenses(string $kind, bool $result)
     {
         /** @var \App\Models\Application\Expense */
-        $expense = FactoryHelpers::factory('expenses')->create([
+        $expense = factory(Expense::class)->create([
             'kind_id' => $kind,
         ]);
 

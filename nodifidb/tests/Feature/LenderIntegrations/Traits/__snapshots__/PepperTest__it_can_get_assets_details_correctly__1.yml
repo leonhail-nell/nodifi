@@ -3,8 +3,8 @@
     type: MOTORVEHICLE
     nvic: 07T421
     class: New
-    assetCost: !!float 55000
-    deposit: !!float 10000
+    assetCost: 55000.0
+    deposit: 10000.0
     yearOfManufacture: 2021
     vin: similique
     registrationNumber: '25679724'
@@ -13,5 +13,5 @@
     colour: red
     registrationState: SA
     engineNumber: '19192376'
-    balloonAmount: !!float 5000
-    tradeIn: { value: !!float 5000, payoutAmount: !!float 2000 }
+    balloonAmount: 5000.0
+    tradeIn: { value: 5000.0, payoutAmount: 2000.0 }

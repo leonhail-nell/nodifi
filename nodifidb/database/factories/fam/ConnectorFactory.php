@@ -11,12 +11,9 @@ use App\Nodifi\Lenders\Credentials\Plenti\Personal;
 use App\Nodifi\Lenders\Credentials\SocietyOne\Personal as SocietyOnePersonal;
 use App\Nodifi\Lenders\Credentials\Wisr\Asset as WisrAsset;
 use App\Nodifi\Lenders\Credentials\Wisr\Personal as WisrPersonal;
-use Faker\Generator as Faker;
 use Illuminate\Support\Facades\Config;
 
-$factory->define(Connector::class, function (Faker $faker) {
-    return [];
-});
+$factory->define(Connector::class, fn () => []);
 
 $factory->state(Connector::class, 'plenti-personal', fn () => [
     'connector_type_id' => ConnectorType::where('slug', ConnectorType::PLENTI_PERSONAL)->value('id'),

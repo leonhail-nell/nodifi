@@ -40,9 +40,6 @@
       <code>find</code>
       <code>initialize</code>
     </InternalMethod>
-    <InvalidReturnType occurrences="1">
-      <code>mixed</code>
-    </InvalidReturnType>
   </file>
   <file src="app/Console/Commands/Concerns/InteractsWithTenants.php">
     <InternalMethod occurrences="1">
@@ -87,11 +84,6 @@
     </UndefinedInterfaceMethod>
   </file>
   <file src="app/Console/Commands/Tenants/TenantsDelete.php">
-    <InvalidReturnType occurrences="1">
-      <code>mixed</code>
-    </InvalidReturnType>
-  </file>
-  <file src="app/Console/Commands/TestCommand.php">
     <InvalidReturnType occurrences="1">
       <code>mixed</code>
     </InvalidReturnType>
@@ -340,9 +332,6 @@
     </UndefinedDocblockClass>
   </file>
   <file src="app/Http/Controllers/Test/ExamplesTestController.php">
-    <InvalidReturnType occurrences="1">
-      <code>Response</code>
-    </InvalidReturnType>
     <UndefinedDocblockClass occurrences="1">
       <code>Response</code>
     </UndefinedDocblockClass>
@@ -361,12 +350,6 @@
     </UndefinedDocblockClass>
   </file>
   <file src="app/Http/Controllers/Test/ValidationTestController.php">
-    <InvalidArgument occurrences="1">
-      <code>$app</code>
-    </InvalidArgument>
-    <InvalidReturnType occurrences="1">
-      <code>Response</code>
-    </InvalidReturnType>
     <UndefinedDocblockClass occurrences="1">
       <code>Response</code>
     </UndefinedDocblockClass>
@@ -386,11 +369,6 @@
     <ParamNameMismatch occurrences="1">
       <code>$user</code>
     </ParamNameMismatch>
-  </file>
-  <file src="app/Http/Controllers/ValidationController.php">
-    <InvalidArgument occurrences="1">
-      <code>$application</code>
-    </InvalidArgument>
   </file>
   <file src="app/Http/Helpers/BidPDFHelpers.php">
     <UndefinedClass occurrences="1">
@@ -513,111 +491,6 @@
       <code>tenant()-&gt;domains</code>
     </InternalProperty>
   </file>
-  <file src="app/Http/Helpers/SalesforceApi/Davispeixoto/ForceDotComToolkitForPhp/QueryResult.php">
-    <UndefinedVariable occurrences="1">
-      <code>$record</code>
-    </UndefinedVariable>
-  </file>
-  <file src="app/Http/Helpers/SalesforceApi/Davispeixoto/ForceDotComToolkitForPhp/SObject.php">
-    <InvalidScalarArgument occurrences="2">
-      <code>$e-&gt;getMessage()</code>
-      <code>$e-&gt;getTraceAsString()</code>
-    </InvalidScalarArgument>
-    <RedundantCondition occurrences="2">
-      <code>! $response</code>
-      <code>! isset($response) &amp;&amp; ! $response</code>
-    </RedundantCondition>
-    <UndefinedThisPropertyAssignment occurrences="5">
-      <code>$this-&gt;Id</code>
-      <code>$this-&gt;queryResult</code>
-      <code>$this-&gt;queryResult</code>
-      <code>$this-&gt;queryResult</code>
-      <code>$this-&gt;sobjects</code>
-    </UndefinedThisPropertyAssignment>
-  </file>
-  <file src="app/Http/Helpers/SalesforceApi/Davispeixoto/ForceDotComToolkitForPhp/SforceBaseClient.php">
-    <FalsableReturnStatement occurrences="2">
-      <code>false</code>
-      <code>false</code>
-    </FalsableReturnStatement>
-    <InvalidClass occurrences="1">
-      <code>sObject[]</code>
-    </InvalidClass>
-    <InvalidReturnStatement occurrences="1">
-      <code>new SforceSearchResult($this-&gt;sforce-&gt;search($arg)-&gt;result)</code>
-    </InvalidReturnStatement>
-    <InvalidReturnType occurrences="1">
-      <code>SearchResult</code>
-    </InvalidReturnType>
-    <MismatchingDocblockParamType occurrences="1">
-      <code>DataCategoryGroupSobjectTypePair</code>
-    </MismatchingDocblockParamType>
-    <UndefinedDocblockClass occurrences="22">
-      <code>DataCategoryGroupSobjectTypePair</code>
-      <code>DeleteResult</code>
-      <code>DeleteResult</code>
-      <code>DeleteResult</code>
-      <code>DescribeDataCategoryGroupResult</code>
-      <code>DescribeGlobalResult</code>
-      <code>DescribeLayoutResult</code>
-      <code>DescribeLayoutResult</code>
-      <code>DescribeTabSetResult</code>
-      <code>DescribsSObjectResult</code>
-      <code>DescribsSObjectResult</code>
-      <code>GetDeletedResult</code>
-      <code>GetUpdatedResult</code>
-      <code>LeadConvertResult</code>
-      <code>LoginResult</code>
-      <code>LogoutResult</code>
-      <code>ProcessResult</code>
-      <code>ProcessResult</code>
-      <code>SearchResult</code>
-      <code>invalidateSessionsResult</code>
-      <code>password</code>
-      <code>timestamp</code>
-    </UndefinedDocblockClass>
-  </file>
-  <file src="app/Http/Helpers/SalesforceApi/Davispeixoto/ForceDotComToolkitForPhp/SforceEnterpriseClient.php">
-    <UndefinedDocblockClass occurrences="4">
-      <code>SaveResult</code>
-      <code>UpdateResult</code>
-      <code>UpsertResult</code>
-      <code>unknown</code>
-    </UndefinedDocblockClass>
-    <UndefinedPropertyFetch occurrences="3">
-      <code>$soapObject-&gt;enc_value</code>
-      <code>$soapObject-&gt;enc_value</code>
-      <code>$soapObject-&gt;enc_value</code>
-    </UndefinedPropertyFetch>
-  </file>
-  <file src="app/Http/Helpers/SalesforceApi/Davispeixoto/ForceDotComToolkitForPhp/SforcePartnerClient.php">
-    <ImplementedReturnTypeMismatch occurrences="1">
-      <code>string</code>
-    </ImplementedReturnTypeMismatch>
-    <InvalidReturnStatement occurrences="1">
-      <code>$this-&gt;_retrieveResult(parent::retrieve($fieldList, $sObjectType, $ids))</code>
-    </InvalidReturnStatement>
-    <InvalidReturnType occurrences="1">
-      <code>string</code>
-    </InvalidReturnType>
-    <UndefinedDocblockClass occurrences="3">
-      <code>SaveResult</code>
-      <code>UpdateResult</code>
-      <code>UpsertResult</code>
-    </UndefinedDocblockClass>
-    <UndefinedVariable occurrences="2">
-      <code>$arg</code>
-      <code>$arg</code>
-    </UndefinedVariable>
-  </file>
-  <file src="app/Http/Helpers/SalesforceApi/Davispeixoto/ForceDotComToolkitForPhp/SforceSearchResult.php">
-    <UndefinedThisPropertyAssignment occurrences="1">
-      <code>$this-&gt;records</code>
-    </UndefinedThisPropertyAssignment>
-    <UndefinedThisPropertyFetch occurrences="1">
-      <code>$this-&gt;records</code>
-    </UndefinedThisPropertyFetch>
-  </file>
   <file src="app/Http/Helpers/TenantUserHelpers.php">
     <UndefinedThisPropertyAssignment occurrences="1">
       <code>$this-&gt;user</code>
@@ -643,11 +516,6 @@
       <code>hasPermission</code>
       <code>hasPermission</code>
     </UndefinedInterfaceMethod>
-  </file>
-  <file src="app/Http/Middleware/IdentifyRequest.php">
-    <InvalidCast occurrences="1">
-      <code>Str::uuid()</code>
-    </InvalidCast>
   </file>
   <file src="app/Http/Requests/Api/Auth/ForgotPasswordRequest.php">
     <InvalidScalarArgument occurrences="1">
@@ -764,29 +632,11 @@
       <code>$authUser-&gt;userSetting</code>
     </NoInterfaceProperties>
   </file>
-  <file src="app/Listeners/tenant/group/CarBuyersEventSubscriber.php">
-    <InvalidArgument occurrences="1">
-      <code>! $mobile</code>
-    </InvalidArgument>
-  </file>
-  <file src="app/Listeners/tenant/group/LeadifyEventSubscriber.php">
-    <InvalidArgument occurrences="1">
-      <code>! $mobile</code>
-    </InvalidArgument>
-  </file>
-  <file src="app/Listeners/tenant/group/PriceMyCarEventSubscriber.php">
-    <InvalidArgument occurrences="1">
-      <code>! $mobile</code>
-    </InvalidArgument>
-  </file>
   <file src="app/Models/Application/Application.php">
     <InternalProperty occurrences="2">
       <code>tenant()-&gt;domains</code>
       <code>tenant()-&gt;domains</code>
     </InternalProperty>
-    <InvalidCast occurrences="1">
-      <code>Str::uuid()</code>
-    </InvalidCast>
     <NoInterfaceProperties occurrences="2">
       <code>$user-&gt;id</code>
       <code>Auth::user()-&gt;id</code>
@@ -819,11 +669,6 @@
     <UndefinedDocblockClass occurrences="1">
       <code>\App\Nodifi\Enum\Values\MedicareCardColour|string|null</code>
     </UndefinedDocblockClass>
-  </file>
-  <file src="app/Models/Application/QuoteSetting.php">
-    <InvalidCast occurrences="1">
-      <code>Str::uuid()</code>
-    </InvalidCast>
   </file>
   <file src="app/Models/Flex/FlexModel.php">
     <TooManyArguments occurrences="1">
@@ -858,6 +703,11 @@
     <UndefinedThisPropertyFetch occurrences="1">
       <code>$this-&gt;path</code>
     </UndefinedThisPropertyFetch>
+  </file>
+  <file src="app/Nodifi/CalculationEngine.php">
+    <UndefinedMagicPropertyFetch occurrences="1">
+      <code>Resources::getModel($resource)-&gt;with('application')-&gt;firstWhere('id', $resourceId)-&gt;application</code>
+    </UndefinedMagicPropertyFetch>
   </file>
   <file src="app/Nodifi/Concerns/Makeable.php">
     <TooManyArguments occurrences="1">
@@ -948,9 +798,6 @@
     </RedundantPropertyInitializationCheck>
   </file>
   <file src="app/Nodifi/Lenders/BaseApi.php">
-    <InvalidCast occurrences="1">
-      <code>Str::uuid()</code>
-    </InvalidCast>
     <UndefinedInterfaceMethod occurrences="1">
       <code>merge</code>
     </UndefinedInterfaceMethod>
@@ -1841,15 +1688,13 @@
     <TooFewArguments occurrences="1">
       <code>new static</code>
     </TooFewArguments>
-    <UndefinedMethod occurrences="8">
+    <UndefinedMethod occurrences="6">
       <code>first</code>
       <code>getArrayableItems</code>
       <code>isEmpty</code>
       <code>mapWithKeys</code>
-      <code>reduce</code>
       <code>reject</code>
       <code>static::set($results, $key, $value)</code>
-      <code>valueRetriever</code>
     </UndefinedMethod>
     <UndefinedThisPropertyAssignment occurrences="1">
       <code>$this-&gt;items</code>

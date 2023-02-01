@@ -2,8 +2,10 @@
 
 namespace Tests\Feature\Services\ApplicationInfo;
 
+use App\Models\Application\Application;
+use App\Models\Application\Expense;
+use App\Models\Application\Person;
 use Illuminate\Support\Arr;
-use Tests\Concerns\FactoryHelpers;
 use Tests\TenantedTestCase;
 
 abstract class ApplicationInfoServiceTest extends TenantedTestCase
@@ -16,7 +18,7 @@ abstract class ApplicationInfoServiceTest extends TenantedTestCase
     public function it_cannot_run_the_service_when_application_id_is_invalid()
     {
         /** @var \App\Models\Application\Application $application */
-        $application = FactoryHelpers::factory('applications')
+        $application = factory(Application::class)
             ->states('grouped', 'consumer-joint')
             ->create();
 
@@ -33,7 +35,7 @@ abstract class ApplicationInfoServiceTest extends TenantedTestCase
     public function it_matches_the_total_field_calculation_of_financial_objects()
     {
         /** @var \App\Models\Application\Application $application */
-        $application = FactoryHelpers::factory('applications')
+        $application = factory(Application::class)
             ->states('grouped', 'consumer-joint')
             ->create();
 
@@ -67,11 +69,11 @@ abstract class ApplicationInfoServiceTest extends TenantedTestCase
     public function total_income_has_a_maximum_of_two_people()
     {
         /** @var \App\Models\Application\Application $application */
-        $application = FactoryHelpers::factory('applications')
+        $application = factory(Application::class)
             ->states('grouped', 'consumer-joint')
             ->create();
 
-        $application->people()->save(FactoryHelpers::factory('people')->make());
+        $application->people()->save(factory(Person::class)->make());
 
         $this->assertSame(3, $application->people()->count());
 
@@ -91,7 +93,7 @@ abstract class ApplicationInfoServiceTest extends TenantedTestCase
     public function total_income_returns_a_json_object_contains_income_per_role_related_to_the_application()
     {
         /** @var \App\Models\Application\Application $application */
-        $application = FactoryHelpers::factory('applications')
+        $application = factory(Application::class)
             ->states('grouped', 'consumer-joint')
             ->create();
 
@@ -114,7 +116,7 @@ abstract class ApplicationInfoServiceTest extends TenantedTestCase
     public function total_expenses_contains_general_expense_and_financial_expense()
     {
         /** @var \App\Models\Application\Application $application */
-        $application = FactoryHelpers::factory('applications')
+        $application = factory(Application::class)
             ->states('grouped', 'consumer-joint')
             ->create();
 
@@ -143,7 +145,7 @@ abstract class ApplicationInfoServiceTest extends TenantedTestCase
     public function total_expenses_general_expenses_does_not_contain_expenses_with_related_liabilities()
     {
         /** @var \App\Models\Application\Application $application */
-        $application = FactoryHelpers::factory('applications')
+        $application = factory(Application::class)
             ->states('grouped', 'consumer-joint')
             ->create();
 
@@ -166,7 +168,7 @@ abstract class ApplicationInfoServiceTest extends TenantedTestCase
     public function it_does_not_include_in_the_total_if_the_financial_object_has_no_related_kind()
     {
         /** @var \App\Models\Application\Application $application */
-        $application = FactoryHelpers::factory('applications')
+        $application = factory(Application::class)
             ->states('grouped', 'with-financial-objects-without-related-kinds')
             ->create();
 
@@ -208,7 +210,7 @@ abstract class ApplicationInfoServiceTest extends TenantedTestCase
     public function total_finance_position_return_values_should_be_always_string_with_2_decimal_places()
     {
         /** @var \App\Models\Application\Application $application */
-        $application = FactoryHelpers::factory('applications')
+        $application = factory(Application::class)
             ->states('grouped', 'consumer-joint')
             ->create();
 
@@ -247,12 +249,12 @@ abstract class ApplicationInfoServiceTest extends TenantedTestCase
     public function total_expense_excluded_daily_frequency_expenses()
     {
         /** @var \App\Models\Application\Application $application */
-        $application = FactoryHelpers::factory('applications')
+        $application = factory(Application::class)
             ->states('grouped', 'consumer-joint')
             ->create();
 
         $application->expenses()->save(
-            FactoryHelpers::factory('expenses')->state('fuel-card-daily-frequency')->make()
+            factory(Expense::class)->state('fuel-card-daily-frequency')->make()
         );
 
         $response = $this

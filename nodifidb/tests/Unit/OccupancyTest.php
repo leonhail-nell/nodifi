@@ -2,8 +2,8 @@
 
 namespace Tests\Unit;
 
+use App\Models\Application\Occupancy;
 use Resources;
-use Tests\Concerns\FactoryHelpers;
 use Tests\TenantedTestCase;
 
 class OccupancyTest extends TenantedTestCase
@@ -12,10 +12,10 @@ class OccupancyTest extends TenantedTestCase
     public function it_identifies_the_current_occupancy()
     {
         /** @var \App\Models\Application\Occupancy $current */
-        $current = FactoryHelpers::factory('occupancies')->state('current')->create();
+        $current = factory(Occupancy::class)->state('current')->create();
 
         /** @var \App\Models\Application\Occupancy $other */
-        $previous = FactoryHelpers::factory('occupancies')->state('previous')->create();
+        $previous = factory(Occupancy::class)->state('previous')->create();
 
         /** @var \Illuminate\Database\Eloquent\Collection<int, \App\Models\Application\Occupancy> $occupancies */
         $occupancies = Resources::getModel('occupancies')::current()->get();
@@ -31,10 +31,10 @@ class OccupancyTest extends TenantedTestCase
     public function it_identifies_the_previous_occupancy()
     {
         /** @var \App\Models\Application\Occupancy $current */
-        $current = FactoryHelpers::factory('occupancies')->state('current')->create();
+        $current = factory(Occupancy::class)->state('current')->create();
 
         /** @var \App\Models\Application\Occupancy $other */
-        $previous = FactoryHelpers::factory('occupancies')->state('previous')->create();
+        $previous = factory(Occupancy::class)->state('previous')->create();
 
         /** @var \Illuminate\Database\Eloquent\Collection<int, \App\Models\Application\Occupancy> $occupancies */
         $occupancies = Resources::getModel('occupancies')::previous()->get();

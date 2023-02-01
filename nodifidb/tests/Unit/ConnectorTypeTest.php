@@ -3,8 +3,8 @@
 namespace Tests\Unit;
 
 use App\Models\Application\ConnectorType;
+use App\Models\Application\LenderQuoteAlgorithm;
 use App\Nodifi\Lenders\Credentials\Credentials;
-use Tests\Concerns\FactoryHelpers;
 use Tests\TenantedTestCase;
 
 /**
@@ -41,7 +41,7 @@ class ConnectorTypeTest extends TenantedTestCase
         ]);
 
         /** @var \App\Models\Application\LenderQuoteAlgorithm $lenderQuoteAlgorithm */
-        $lenderQuoteAlgorithm = FactoryHelpers::factory('lender-quote-algorithms')->create([
+        $lenderQuoteAlgorithm = factory(LenderQuoteAlgorithm::class)->create([
             'slug' => 'the-lender-quote-algorithm',
         ]);
         $lenderQuoteAlgorithm->lenderSubmissionConnectorType()->associate($connectorType)->save();
@@ -59,7 +59,7 @@ class ConnectorTypeTest extends TenantedTestCase
             'name' => 'The LQA connector type',
         ]);
 
-        $lenderQuoteAlgorithm = FactoryHelpers::factory('lender-quote-algorithms')->create([
+        $lenderQuoteAlgorithm = factory(LenderQuoteAlgorithm::class)->create([
             'slug' => 'the-lender-quote-algorithm',
         ]);
         $lenderQuoteAlgorithm->lenderSubmissionConnectorType()->associate($connectorType)->save();

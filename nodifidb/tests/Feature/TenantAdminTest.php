@@ -19,6 +19,9 @@ use Stancl\Tenancy\Tenant;
 use Tests\Concerns\CleansUpTenants;
 use Tests\TestCase;
 
+/**
+ * @group Slow
+ */
 class TenantAdminTest extends TestCase
 {
     use CleansUpTenants;

@@ -7,22 +7,20 @@ use App\Models\Central\LenderFacet;
 use Faker\Generator as Faker;
 use Illuminate\Support\Facades\Date;
 
-$factory->define(Lender::class, function (Faker $faker) {
-    return [
-        'name' => $faker->company(),
-        'logo' => 'https://placehold.co/800x350',
-        'categories' => [
-            'prime' => $faker->boolean(),
-            'midprime' => $faker->boolean(),
-            'subprime' => $faker->boolean(),
-        ],
-        'applicant_types' => [],
-        'loan_types' => [],
-        'centrelink_only' => false,
-        'active_from' => null,
-        'active_to' => null,
-    ];
-});
+$factory->define(Lender::class, fn (Faker $faker) => [
+    'name' => $faker->company(),
+    'logo' => 'https://placehold.co/800x350',
+    'categories' => [
+        'prime' => $faker->boolean(),
+        'midprime' => $faker->boolean(),
+        'subprime' => $faker->boolean(),
+    ],
+    'applicant_types' => [],
+    'loan_types' => [],
+    'centrelink_only' => false,
+    'active_from' => null,
+    'active_to' => null,
+]);
 
 $factory->state(Lender::class, 'prime', fn () => [
     'categories' => ['prime' => true],
@@ -67,7 +65,7 @@ $factory->state(Lender::class, 'inactive', fn () => [
 ]);
 
 $factory
-    ->state(Lender::class, 'with-facets', [])
+    ->state(Lender::class, 'with-facets', fn () => [])
     ->afterCreatingState(Lender::class, 'with-facets', function (Lender $lender) {
         $lender->facets()->save(factory(LenderFacet::class)->make([
             'lender_id' => $lender->id,

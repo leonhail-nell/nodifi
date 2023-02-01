@@ -1,6 +1,6 @@
 -
     type: Salary
-    amount: !!float 119442
+    amount: 119442.0
     frequency: Monthly
     owner: Primary
 -
@@ -10,12 +10,12 @@
     owner: Primary
 -
     type: Salary
-    amount: !!float 12345
+    amount: 12345.0
     frequency: Monthly
     owner: Co-borrower
 -
     type: Pension
-    amount: !!float 54321
+    amount: 54321.0
     frequency: Monthly
     owner: Co-borrower
 -
