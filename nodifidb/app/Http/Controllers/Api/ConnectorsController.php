@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Api;
 
+use App\Http\Requests\Api\DeleteConnectorRequest;
 use App\Http\Requests\Api\ListConnectorRequest;
 use App\Http\Requests\Api\StoreConnectorRequest;
 use App\Http\Requests\Api\UpdateConnectorRequest;
@@ -38,5 +39,12 @@ class ConnectorsController
         ]);
 
         return response()->noContent(Response::HTTP_OK);
+    }
+
+    public function destroy(DeleteConnectorRequest $request, Connector $connector)
+    {
+        $connector->delete();
+
+        return response()->noContent();
     }
 }

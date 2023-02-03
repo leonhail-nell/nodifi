@@ -417,6 +417,108 @@ class ConnectorsTest extends TenantedTestCase
             ->assertUnauthorized();
     }
 
+    /**
+     * @test
+     *
+     * @dataProvider deleteConnectorDataProvider
+     */
+    public function it_deletes_a_connector($connectorTypeSlug, $settings)
+    {
+        $connectorType = ConnectorType::firstWhere('slug', $connectorTypeSlug);
+        factory(Connector::class)->state('active')->create([
+            'id' => 1,
+            'connector_type_id' => $connectorType->id,
+            'settings' => call_user_func_array([Credentials::forConnectorType($connectorType), 'make'], [$settings]),
+            'owner_user_id' => static::ACTOR_ID,
+        ]);
+        $connector = factory(Connector::class)->state('active')->create([
+            'id' => 2,
+            'connector_type_id' => $connectorType->id,
+            'settings' => call_user_func_array([Credentials::forConnectorType($connectorType), 'make'], [$settings]),
+            'owner_user_id' => static::ACTOR_ID,
+        ]);
+
+        $this
+            ->deleteJson(route('connectors.destroy', $connector->id), [], $this->authenticateAsActor())
+            ->assertNoContent(Response::HTTP_NO_CONTENT);
+
+        $this->assertEquals(1, Connector::all()->count());
+        $this->assertEquals(1, Connector::first()->id);
+    }
+
+    /** @test */
+    public function it_fails_to_delete_if_not_found()
+    {
+        $connectorType = ConnectorType::firstWhere('slug', 'connector-submission-asset-plenti');
+        factory(Connector::class)->state('active')->create([
+            'id' => 1,
+            'connector_type_id' => $connectorType->id,
+            'settings' => call_user_func_array(
+                [Credentials::forConnectorType($connectorType), 'make'],
+                [['partner-id' => 'test_id', 'broker-email' => 'test@nodifi.com.au']]
+            ),
+            'owner_user_id' => static::ACTOR_ID,
+        ]);
+
+        $this
+            ->deleteJson(route('connectors.destroy', 2), [], $this->authenticateAsActor())
+            ->assertNotFound();
+
+        $this->assertEquals(1, Connector::all()->count());
+    }
+
+    /**
+     * @test
+     *
+     * @dataProvider unauthorisedUserProvider
+     */
+    public function it_fails_to_delete_if_unathorised($username, $ownerUsername)
+    {
+        $connectorType = ConnectorType::firstWhere('slug', 'connector-submission-asset-plenti');
+        factory(Connector::class)->state('active')->create([
+            'id' => 1,
+            'connector_type_id' => $connectorType->id,
+            'settings' => call_user_func_array(
+                [Credentials::forConnectorType($connectorType), 'make'],
+                [['partner-id' => 'test_id', 'broker-email' => 'test@nodifi.com.au']]
+            ),
+            'owner_user_id' => $this->resolveActor($ownerUsername),
+        ]);
+
+        $this
+            ->deleteJson(
+                route('connectors.destroy', 1),
+                [],
+                $this->authenticateAs($this->resolveActor($username))
+            )
+            ->assertForbidden();
+
+        $this->assertEquals(1, Connector::all()->count());
+    }
+
+    /**
+     * @test
+     */
+    public function it_fails_to_delete_if_unauthenticated()
+    {
+        $connectorType = ConnectorType::firstWhere('slug', 'connector-submission-asset-plenti');
+        factory(Connector::class)->state('active')->create([
+            'id' => 1,
+            'connector_type_id' => $connectorType->id,
+            'settings' => call_user_func_array(
+                [Credentials::forConnectorType($connectorType), 'make'],
+                [['partner-id' => 'test_id', 'broker-email' => 'test@nodifi.com.au']]
+            ),
+            'owner_user_id' => static::ACTOR_ID,
+        ]);
+
+        $this
+            ->deleteJson(route('connectors.destroy', 1))
+            ->assertUnauthorized();
+
+        $this->assertEquals(1, Connector::all()->count());
+    }
+
     public function createConnectorDataProvider(): iterable
     {
         yield [
@@ -547,6 +649,29 @@ class ConnectorsTest extends TenantedTestCase
             ['aggregator-id' => 'test_aggregator', 'broker-id' => 'test_broker', 'api-key' => 'test_api_key'],
             ['aggregator-id' => 'updated_test_aggregator', 'broker-id' => 'updated_test_broker', 'api-key' => 'updated_test_api_key'],
             ['aggregator_id' => 'updated_test_aggregator', 'broker_id' => 'updated_test_broker', 'api_key' => 'updated_test_api_key'],
+        ];
+    }
+
+    public function deleteConnectorDataProvider(): iterable
+    {
+        yield [
+            'connector-submission-asset-plenti',
+            ['partner-id' => 'test_id', 'broker-email' => 'test@nodifi.com.au'],
+        ];
+
+        yield [
+            'connector-submission-personal-plenti',
+            ['partner-id' => 'test_id', 'broker-email' => 'test@nodifi.com.au'],
+        ];
+
+        yield [
+            'connector-submission-personal-now-finance',
+            ['token-key' => 'test_key'],
+        ];
+
+        yield [
+            'connector-submission-personal-society-one',
+            ['aggregator-id' => 'test_aggregator', 'broker-id' => 'test_broker', 'api-key' => 'test_api_key'],
         ];
     }
 

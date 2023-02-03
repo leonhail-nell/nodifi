@@ -57,7 +57,7 @@ Route::middleware(['tenancy', "throttle:$requestsPerMinute,1"])->group(function 
                 });
 
                 Route::resource('connector-types', 'Api\ConnectorTypesController')->only('index');
-                Route::resource('connectors', 'Api\ConnectorsController')->only(['index', 'store', 'update']);
+                Route::resource('connectors', 'Api\ConnectorsController')->only(['index', 'store', 'update', 'destroy']);
 
                 Route::post('serviceability', 'Api\ServiceabilityCalculatorController')
                     ->name('run-serviceability-calculator')
