@@ -496,9 +496,7 @@ class ConnectorsTest extends TenantedTestCase
         $this->assertEquals(1, Connector::all()->count());
     }
 
-    /**
-     * @test
-     */
+    /** @test */
     public function it_fails_to_delete_if_unauthenticated()
     {
         $connectorType = ConnectorType::firstWhere('slug', 'connector-submission-asset-plenti');
