@@ -6,7 +6,6 @@ namespace App\Nodifi\Lenders\DataTransferObjects\SubmitApplication;
 
 use App\Models\Application\Person;
 use App\Nodifi\Enum\Kinds\Part;
-use App\Nodifi\Enum\Values\Frequency;
 use App\Nodifi\Enum\Values\Lookups\Plenti\EmploymentType;
 use App\Nodifi\Lenders\DataTransferObjects\SubmitApplicationRequest;
 
@@ -29,19 +28,5 @@ abstract class PlentiSubmitApplicationRequest extends SubmitApplicationRequest
         }
 
         return EmploymentType::currentlyUnemployed();
-    }
-
-    protected static function monthlyValue(float $amount, string $frequency): float
-    {
-        if (is_null($frequency = Frequency::tryFrom($frequency))) {
-            return 0;
-        }
-
-        // Daily values should be omitted.
-        if ($frequency->isDaily()) {
-            return 0;
-        }
-
-        return (float) bcdiv(bcmul((string) $amount, (string) $frequency->annualMultiplier()), '12');
     }
 }

@@ -1,39 +1,45 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Nodifi\Support;
 
 use App\Nodifi\Concerns\Makeable;
 use App\Nodifi\Contracts\AnnualisedFrequency;
+use App\Nodifi\Money\Money;
 
 class NormalisePaymentFrequency
 {
     use Makeable;
 
-    private ?float $amount;
+    private float $amount;
 
-    private ?AnnualisedFrequency $frequency;
-
-    public function __construct(?AnnualisedFrequency $frequency = null, ?float $amount = null)
-    {
-        $this->amount = $amount;
-        $this->frequency = $frequency;
+    public function __construct(
+        private ?AnnualisedFrequency $frequency = null,
+        Money|float|null $amount = 0.0
+    ) {
+        $this->amount = match (true) {
+            $amount instanceof Money => $amount->toFloat(),
+            is_null($amount) => 0.00,
+            default => $amount,
+        };
     }
 
     public function toMonthly(): float
     {
-        if (is_null($this->frequency) || is_null($this->amount)) {
+        if (is_null($this->frequency)) {
             return 0.00;
         }
 
-        return round(bcdiv($this->toAnnual(), 12, 3), 2);
+        return round((float) bcdiv((string) $this->toAnnual(), '12', 3), 2);
     }
 
     public function toAnnual(): float
     {
-        if (is_null($this->frequency) || is_null($this->amount)) {
+        if (is_null($this->frequency)) {
             return 0.00;
         }
 
-        return round(bcmul($this->amount, $this->frequency->annualMultiplier(), 3), 2);
+        return round((float) bcmul((string) $this->amount, (string) $this->frequency->annualMultiplier(), 3), 2);
     }
 }

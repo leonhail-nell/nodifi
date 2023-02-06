@@ -33,6 +33,15 @@ class MoneyTest extends TestCase
     }
 
     /** @test */
+    public function it_can_convert_money_to_float()
+    {
+        $this->assertSame(10000.00, Money::make(10000)->toFloat());
+        $this->assertSame(5000.10, Money::make(5000.10)->toFloat());
+        $this->assertSame(0.0, Money::make(0)->toFloat());
+        $this->assertSame(0.0, Money::make(null)->toFloat());
+    }
+
+    /** @test */
     public function it_can_convert_money_to_integer()
     {
         $this->assertSame(10000, Money::make(10000)->toInteger());

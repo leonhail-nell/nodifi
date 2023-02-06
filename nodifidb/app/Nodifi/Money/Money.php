@@ -50,6 +50,11 @@ class Money
         return App::make(IntlMoneyFormatter::class)->format($this->money);
     }
 
+    public function toFloat(): float
+    {
+        return (float) $this->toDecimal();
+    }
+
     public function toInteger(): int
     {
         return (int) bcmul(1, $this->toDecimal($this->money), 0);

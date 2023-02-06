@@ -3,6 +3,7 @@
 namespace App\Nodifi\Lenders\DataTransferObjects\RunQuote;
 
 use App\Nodifi\Lenders\DataTransferObjects\RunQuoteResponse;
+use App\Nodifi\Money\Money;
 use App\Nodifi\Support\ComparisonRate;
 use Illuminate\Support\Collection;
 
@@ -39,7 +40,11 @@ class Plenti extends RunQuoteResponse
                 'brokerFee' => $this->originationFee($productQuote),
                 'naf' => (float) $amountFinance,
                 'accountFee' => $this->monthlyAccountFee($productQuote),
-                'comparisonRate' => ComparisonRate::make($loanTerm, $monthlyPayment, $amountFinance)->toFloat(),
+                'comparisonRate' => ComparisonRate::make(
+                    $loanTerm,
+                    Money::make($monthlyPayment),
+                    Money::make($amountFinance),
+                )->toFloat(),
             ],
             'variables' => [
                 'monthlyAccountFee' => $this->monthlyAccountFee($productQuote),

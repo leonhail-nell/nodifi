@@ -22,7 +22,7 @@ class CollectionServiceProvider extends ServiceProvider
             }
 
             return $this->reduce(function ($result, $item) use ($callback, $scale): float {
-                return (float) bcadd($result, $callback($item), $scale);
+                return (float) bcadd((string) $result, (string) $callback($item), $scale);
             }, 0);
         });
 

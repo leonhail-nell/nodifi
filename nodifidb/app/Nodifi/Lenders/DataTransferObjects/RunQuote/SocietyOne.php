@@ -4,6 +4,7 @@ namespace App\Nodifi\Lenders\DataTransferObjects\RunQuote;
 
 use App\Nodifi\Enum\Values\Frequency;
 use App\Nodifi\Lenders\DataTransferObjects\RunQuoteResponse;
+use App\Nodifi\Money\Money;
 use App\Nodifi\Support\ComparisonRate;
 use App\Nodifi\Support\NormalisePaymentFrequency;
 
@@ -24,19 +25,20 @@ class SocietyOne extends RunQuoteResponse
         }
 
         $loanTerm = $this->yearsToMonths(data_get($parameters, 'rateRequest.term'));
-        $monthlyPayment = NormalisePaymentFrequency::make(
+        $naf = Money::make(data_get($estimate, 'totalLoanAmount'));
+        $monthlyPayment = Money::make(NormalisePaymentFrequency::make(
             Frequency::from(data_get($parameters, 'rateRequest.repaymentFrequency')),
             data_get($estimate, 'repaymentAmount'),
-        )->toMonthly();
+        )->toMonthly());
 
         parent::__construct([
             'quotable' => true,
             'actualPayment' => [
                 'customerRate' => (float) data_get($estimate, 'interestRate'),
                 'termInMonths' => $loanTerm,
-                'monthlyPayment' => (float) $monthlyPayment,
+                'monthlyPayment' => $monthlyPayment->toFloat(),
                 'brokerFee' => (float) data_get($parameters, 'rateRequest.brokerServiceFee'),
-                'naf' => $naf = (float) data_get($estimate, 'totalLoanAmount'),
+                'naf' => $naf->toFloat(),
                 'comparisonRate' => ComparisonRate::make($loanTerm, $monthlyPayment, $naf, 0)->toFloat(),
             ],
         ]);

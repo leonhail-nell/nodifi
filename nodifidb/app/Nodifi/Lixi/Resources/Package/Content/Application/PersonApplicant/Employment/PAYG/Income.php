@@ -172,19 +172,19 @@ class Income extends LixiDataTransferObject
 
     public function netAnnualIncome(): float
     {
-        return collect([
+        return (float) collect([
             ['frequency' => $this->commissionFrequency, 'amount' => $this->commissionAmount],
             ['frequency' => $this->grossRegularOvertimeFrequency, 'amount' => $this->grossRegularOvertimeAmount],
             ['frequency' => $this->grossSalaryFrequency, 'amount' => $this->grossSalaryAmount],
         ])
             ->reject(fn ($income) => count(array_filter($income)) !== 2)
-            ->map(fn ($income) => bcmul($income['frequency']->annualMultiplier(), $income['amount'], 3))
+            ->map(fn ($income) => NormalisePaymentFrequency::make($income['frequency'], $income['amount'])->toAnnual())
             ->bcsum();
     }
 
     public function netMonthlyWorkAllowance(): float
     {
-        return collect([
+        return (float) collect([
             [$this->carAllowanceFrequency, $this->carAllowanceAmount],
             [$this->workAllowanceFrequency, $this->workAllowanceAmount],
             [$this->permanentAllowanceFrequency, $this->permanentAllowanceAmount],

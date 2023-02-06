@@ -6,8 +6,10 @@ namespace App\Nodifi\Lenders\DataTransferObjects\SubmitApplication\Plenti\Debt;
 
 use App\Models\Application\Liability;
 use App\Models\Application\Loan;
+use App\Nodifi\Enum\Values\Frequency;
 use App\Nodifi\Enum\Values\Lookups\Plenti\DebtType;
 use App\Nodifi\Lenders\DataTransferObjects\SubmitApplication\Plenti\Debt;
+use App\Nodifi\Support\NormalisePaymentFrequency;
 use Illuminate\Support\Arr;
 
 class Secured extends Debt
@@ -28,7 +30,7 @@ class Secured extends Debt
             'balance' => $liability->amount_owing,
             'claimedLoanAmount' => $liability->amount_financed,
             'claimedMonthlyRepayment' => $liability->expenses->bcsum(
-                fn ($item) => ($item->kind) ? static::monthlyValue($item->payment_amount, $item->payment_frequency) : 0,
+                fn ($item) => NormalisePaymentFrequency::make(Frequency::tryFrom($item->payment_frequency), $item->payment_amount)->toMonthly()
             ),
             'limit' => $liability->credit_limit,
             'payoffFullEveryMonth' => false,

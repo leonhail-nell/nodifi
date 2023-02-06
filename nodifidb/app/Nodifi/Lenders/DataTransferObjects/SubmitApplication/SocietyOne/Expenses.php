@@ -7,6 +7,7 @@ namespace App\Nodifi\Lenders\DataTransferObjects\SubmitApplication\SocietyOne;
 use App\Nodifi\Enum\Values\Frequency;
 use App\Nodifi\Lenders\DataTransferObjects\SubmitApplication\SocietyOneSubmitApplicationRequest;
 use App\Nodifi\Money\Money;
+use App\Nodifi\Support\NormalisePaymentFrequency;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Str;
@@ -57,10 +58,10 @@ class Expenses extends SocietyOneSubmitApplicationRequest
         return Money::make(
             $expenses
                 ->filter->isRental()
-                ->sum(fn ($expense) => static::getMonthlyPayment(
-                    $expense->payment_frequency,
+                ->sum(fn ($expense) => NormalisePaymentFrequency::make(
+                    Frequency::tryFrom($expense->payment_frequency),
                     $expense->payment_amount
-                ))
+                )->toMonthly())
         );
     }
 
@@ -75,15 +76,6 @@ class Expenses extends SocietyOneSubmitApplicationRequest
                     ->filter(fn ($value, $attribute) => Str::startsWith($attribute, 'living_') !== false && is_numeric($value))
                     ->sum()
                 )
-        );
-    }
-
-    private static function getMonthlyPayment($repaymentFrequency, $repaymentAmount): float
-    {
-        return (float) bcdiv(
-            bcmul((string) $repaymentAmount, (string) Frequency::from($repaymentFrequency)->annualMultiplier(), 3),
-            '12',
-            2
         );
     }
 }

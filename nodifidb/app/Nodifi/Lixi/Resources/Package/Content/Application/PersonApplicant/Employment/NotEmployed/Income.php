@@ -8,7 +8,6 @@ use App\Nodifi\Lixi\Enum\ProofCodeNotEmployed;
 use App\Nodifi\Lixi\Enum\YesNo;
 use App\Nodifi\Lixi\LixiDataTransferObject;
 use App\Nodifi\Support\NormalisePaymentFrequency;
-use Illuminate\Support\Facades\App;
 
 class Income extends LixiDataTransferObject
 {
@@ -150,9 +149,6 @@ class Income extends LixiDataTransferObject
             return 0.00;
         }
 
-        return App::make(NormalisePaymentFrequency::class, [
-            'frequency' => $income['frequency'],
-            'amount' => $income['amount'],
-        ])->toAnnual();
+        return NormalisePaymentFrequency::make($income['frequency'], $income['amount'])->toAnnual();
     }
 }

@@ -4,37 +4,26 @@ namespace App\Nodifi\Support;
 
 use App\Http\Helpers\Nodifi\Api\ProxyHelpers;
 use App\Nodifi\Concerns\Makeable;
+use App\Nodifi\Money\Money;
 
 class ComparisonRate
 {
     use Makeable;
 
-    private int $termInMonths;
-
-    private float $monthlyPayment;
-
-    private float $loanAmount;
-
-    private float $balloon;
-
     public function __construct(
-        int $termInMonths,
-        float $monthlyPayment,
-        float $loanAmount,
-        float $balloon = 0
+        private int $termInMonths,
+        private Money $monthlyPayment,
+        private Money $loanAmount,
+        private float $balloon = 0
     ) {
-        $this->termInMonths = $termInMonths;
-        $this->monthlyPayment = $monthlyPayment;
-        $this->loanAmount = $loanAmount;
-        $this->balloon = $balloon;
     }
 
     public function toFloat(): float
     {
         return round(ProxyHelpers::RATE(
             $this->termInMonths,
-            $this->monthlyPayment,
-            $this->loanAmount,
+            $this->monthlyPayment->toFloat(),
+            $this->loanAmount->toFloat(),
             $this->balloon
         ) * 12 * 100, 2);
     }
