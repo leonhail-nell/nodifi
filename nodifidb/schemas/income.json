@@ -50,6 +50,7 @@
         "lender-plenti-occupation": null,
         "lender-now-finance-partner-employed": null,
         "lender-society-one-occupation": null,
+        "primary-income-split": 100,
         "created-at": "2022-11-27 21:18:33",
         "updated-at": "2022-11-27 21:18:33"
       }
@@ -526,6 +527,9 @@
             "string",
             "null"
           ]
+        },
+        "primary-income-split": {
+            "type": "integer"
         },
         "created-at": {
           "type": "string",
