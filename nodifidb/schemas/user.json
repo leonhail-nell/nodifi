@@ -34,6 +34,23 @@
                     "maxLength": 255,
                     "example": "nodifi.user11"
                 },
+                "first-name": {
+                    "type": ["string", "null"],
+                    "maxLength": 255,
+                    "example": "Samuel"
+                },
+                "last-name": {
+                    "type": ["string", "null"],
+                    "maxLength": 255,
+                    "nullable": true,
+                    "example": "Greenwood"
+                },
+                "preferred-name": {
+                    "type": ["string", "null"],
+                    "maxLength": 255,
+                    "nullable": true,
+                    "example": "Sam Greenwood"
+                },
                 "email": {
                     "type": "string",
                     "maxLength": 255,

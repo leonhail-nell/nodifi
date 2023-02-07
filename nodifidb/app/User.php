@@ -43,7 +43,7 @@ class User extends Authenticatable
      * @var array
      */
     protected $fillable = [
-        'active', 'username', 'email', 'password',
+        'active', 'username', 'email', 'password', 'first_name', 'last_name', 'preferred_name',
     ];
 
     /**
@@ -68,6 +68,9 @@ class User extends Authenticatable
         'password' => 'string',
         'email' => 'string',
         'email_verified_at' => 'datetime',
+        'first_name' => 'string',
+        'last_name' => 'string',
+        'preferred_name' => 'string',
         'remember_token' => 'string',
         'created_at' => 'datetime',
         'updated_at' => 'datetime',

@@ -256,6 +256,15 @@
                         0
                       ]
                     },
+                    "first-name": {
+                      "type": ["string", "null"]
+                    },
+                    "last-name": {
+                      "type": ["string", "null"]
+                    },
+                    "preferred-name": {
+                      "type": ["string", "null"]
+                    },
                     "username": {
                       "type": "string"
                     },
