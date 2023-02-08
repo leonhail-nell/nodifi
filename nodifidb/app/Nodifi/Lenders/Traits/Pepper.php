@@ -242,17 +242,18 @@ trait Pepper
     private function getEmployer(Income $income): object
     {
         if (! is_null($income->employment_contact_phone) && ! str_starts_with($income->employment_contact_phone, '0')) {
-            $income->employment_contact_phone = preg_replace('/[^0-9]+/', '', '0'.substr($income->employment_contact_phone, 1));
+            $income->employment_contact_phone = '0'.substr($income->employment_contact_phone, 1);
         }
-
-        $phoneKey = str_starts_with($income->employment_contact_phone, '04') ? 'mobile' : 'phone';
+        
+        $phoneNumber = preg_replace('/[^0-9]+/', '', $income->employment_contact_phone);
+        $phoneKey = str_starts_with($phoneNumber, '04') ? 'mobile' : 'phone';
 
         $employer = [
             'contactName' => $income->employment_contact_person,
             'name' => $income->entityName(),
             'industry' => $income->lender_pepper_industry,
             'ABN' => $income->abn,
-            $phoneKey => $income->employment_contact_phone,
+            $phoneKey => $phoneNumber,
         ];
 
         if (! empty($address = $income->address)) {
