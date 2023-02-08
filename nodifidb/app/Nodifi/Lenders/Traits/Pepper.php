@@ -244,7 +244,7 @@ trait Pepper
         if (! is_null($income->employment_contact_phone) && ! str_starts_with($income->employment_contact_phone, '0')) {
             $income->employment_contact_phone = '0'.substr($income->employment_contact_phone, 1);
         }
-        
+
         $phoneNumber = preg_replace('/[^0-9]+/', '', $income->employment_contact_phone);
         $phoneKey = str_starts_with($phoneNumber, '04') ? 'mobile' : 'phone';
 
