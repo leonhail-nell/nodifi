@@ -257,4 +257,23 @@ class PepperTest extends TenantedTestCase
 
         $this->assertMatchesSnapshot($actual);
     }
+
+    /** @test */
+    public function it_formats_phone_number_for_employer()
+    {
+        $this->seed(PepperConsumerIndividualTestSeeder::class);
+
+        $application = Application::latest()->first();
+
+        $application->incomes()->current()->update([
+            'employment_contact_phone' => '3454544544',
+        ]);
+
+        $actual = (new ApplicantDetails($application))->getApplicants($application->people);
+
+        tap($actual['primaryIndividualApplicant']['employments'][0]['employer'], function (object $employment) {
+            $this->assertObjectHasAttribute('mobile', $employment);
+            $this->assertSame('0454544544', $employment->mobile);
+        });
+    }
 }

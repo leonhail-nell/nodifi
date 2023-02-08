@@ -35,7 +35,6 @@ use App\Nodifi\Enum\Values\MaritalStatus;
 use App\Nodifi\Lenders\Pepper\Enum\Format;
 use App\Nodifi\Lenders\Pepper\Enum\Owner;
 use Illuminate\Support\Collection;
-use Illuminate\Support\Str;
 
 trait Pepper
 {
@@ -208,7 +207,7 @@ trait Pepper
                 'suburb' => $address->suburb,
                 'postcode' => $address->postcode,
                 'countryCode' => $this->getCountryCode($address->country),
-                'addressLine1' => $address->street_number . ' ' . $address->street_name . ' ' . $address->street_type
+                'addressLine1' => $address->street_number.' '.$address->street_name.' '.$address->street_type,
             ];
 
             return $details;
@@ -242,14 +241,18 @@ trait Pepper
 
     private function getEmployer(Income $income): object
     {
-        $phoneKey = Str::startsWith($income->employment_contact_phone, '04') ? 'mobile' : 'phone';
+        if (! str_starts_with($income->employment_contact_phone, '0')) {
+            $income->employment_contact_phone = preg_replace('/[^0-9]+/', '', '0'.substr($income->employment_contact_phone, 1));
+        }
+
+        $phoneKey = str_starts_with($income->employment_contact_phone, '04') ? 'mobile' : 'phone';
 
         $employer = [
             'contactName' => $income->employment_contact_person,
             'name' => $income->entityName(),
             'industry' => $income->lender_pepper_industry,
             'ABN' => $income->abn,
-            $phoneKey => preg_replace('/[^0-9]+/', '', $income->employment_contact_phone),
+            $phoneKey => $income->employment_contact_phone,
         ];
 
         if (! empty($address = $income->address)) {
