@@ -7,6 +7,7 @@ use App\Nodifi\Enum\Kinds\Expense;
 use App\Nodifi\Enum\Kinds\Income;
 use App\Nodifi\Enum\Values\ApplicationType;
 use App\Nodifi\Enum\Values\IncomeSituation;
+use App\Nodifi\Lenders\Pepper\Enum\Format;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\Date;
 use PepperConsumerIndividualNBSTestSeeder;
@@ -240,5 +241,20 @@ class PepperTest extends TenantedTestCase
     {
         yield 'Mobile' => ['mobile', '0400000000'];
         yield 'Landline' => ['phone', '0881234567'];
+    }
+
+    /** @test */
+    public function it_can_set_non_standard_format_for_address()
+    {
+        $application = factory(Application::class)->state('consumer-individual')->create();
+
+        $actual = (new ApplicantDetails($application))->getApplicants($application->people);
+
+        tap($actual['primaryIndividualApplicant']['addresses']['currentAddress'], function ($address) {
+            $this->assertArrayHasKey('addressLine1', $address);
+            $this->assertSame(Format::nonStandard()->value, $address['format']);
+        });
+
+        $this->assertMatchesSnapshot($actual);
     }
 }

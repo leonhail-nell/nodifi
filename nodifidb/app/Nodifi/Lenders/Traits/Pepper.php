@@ -203,14 +203,12 @@ trait Pepper
         if (! empty($address)) {
             $details = [
                 'addressId' => (string) $address->id,
-                'format' => Format::standard()->value,
-                'streetNumber' => $address->street_number,
-                'streetName' => $address->street_name,
-                'streetType' => $address->street_type,
+                'format' => Format::nonStandard()->value,
                 'state' => optional(State::fromNodifi($address->state))->value,
                 'suburb' => $address->suburb,
                 'postcode' => $address->postcode,
                 'countryCode' => $this->getCountryCode($address->country),
+                'addressLine1' => $address->street_number . ' ' . $address->street_name . ' ' . $address->street_type
             ];
 
             return $details;
