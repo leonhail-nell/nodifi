@@ -241,7 +241,7 @@ trait Pepper
 
     private function getEmployer(Income $income): object
     {
-        if (! str_starts_with($income->employment_contact_phone, '0')) {
+        if (! is_null($income->employment_contact_phone) && ! str_starts_with($income->employment_contact_phone, '0')) {
             $income->employment_contact_phone = preg_replace('/[^0-9]+/', '', '0'.substr($income->employment_contact_phone, 1));
         }
 
