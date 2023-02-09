@@ -322,7 +322,7 @@ class LeadCompletedTest extends TenantedTestCase
             ->doCreate([
                 'type' => 'leads',
                 'attributes' => [
-                    'application-type' => '',
+                    'application-type' => 'Consumer - Individual',
                     'form' => $leadForm,
                     'loan-type' => 'Asset Finance',
                     'finance-for-business-purposes' => 'No',
@@ -351,8 +351,8 @@ class LeadCompletedTest extends TenantedTestCase
     public function leadFormSourceProvider(): iterable
     {
         yield 'Price My Car' => ['Price My Car'];
-        // yield 'Leadify' => ['Leadify'];
-        // yield 'Car Buyers' => ['Car Buyers'];
+        yield 'Leadify' => ['Leadify'];
+        yield 'Car Buyers' => ['Car Buyers'];
     }
 
     /**
@@ -412,7 +412,7 @@ class LeadCompletedTest extends TenantedTestCase
      *
      * @dataProvider leadTypeAndExpandedValueProvider
      */
-    public function it_will_expand_the_tick_n_flick_lead_after_submitting_to_salesforce(
+    public function it_will_expand_the_lead_types_except_scenario_after_submitting_to_salesforce(
         string $leadType,
         int $expandedValue
     ) {
@@ -449,7 +449,7 @@ class LeadCompletedTest extends TenantedTestCase
     /**
      * @test
      */
-    public function it_will_push_to_salesforce_if_lead_only()
+    public function it_will_push_to_salesforce_with_filenote_when_form_is_agiltity_referral()
     {
         $this->app->bind(SalesforceDataController::class, fn () => new FakeSalesforceController(true));
 
@@ -490,10 +490,6 @@ class LeadCompletedTest extends TenantedTestCase
                 ],
             ])
             ->assertStatus(Response::HTTP_CREATED);
-
-        tap($application->leads()->first(), function (Lead $lead) {
-            $this->assertNull($lead->expanded);
-        });
 
         tap($application->assisterSubmissions()->active()->first(), function (AssisterSubmission $assisterSubmission) {
             $this->assertEqualsCanonicalizing([
@@ -537,8 +533,13 @@ class LeadCompletedTest extends TenantedTestCase
 
     public function leadTypeAndExpandedValueProvider(): iterable
     {
-        yield 'Start Quote' => ['Start Quote', 0];
+        yield 'Start Quote' => ['Start Quote', 1];
         yield 'Tick N Flick' => ['Tick n Flick', 1];
-        yield 'Agility' => ['Agility Referral', 0];
+        yield 'Price My Car' => ['Price My Car', 1];
+        yield 'Leadify' => ['Leadify', 1];
+        yield 'Car Buyers' => ['Car Buyers', 1];
+        yield 'Dealercell' => ['Dealercell', 1];
+        yield 'Agility Referral' => ['Agility Referral', 1];
+        yield 'Scenario' => ['Scenario', 0];
     }
 }
