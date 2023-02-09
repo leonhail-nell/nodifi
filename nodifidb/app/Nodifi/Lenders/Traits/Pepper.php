@@ -207,7 +207,7 @@ trait Pepper
                 'suburb' => $address->suburb,
                 'postcode' => $address->postcode,
                 'countryCode' => $this->getCountryCode($address->country),
-                'addressLine1' => $address->street_number.' '.$address->street_name.' '.$address->street_type,
+                'addressLine1' => $this->formatAddressLine1($address),
             ];
 
             return $details;
@@ -450,5 +450,10 @@ trait Pepper
     private function formatAmount($amount)
     {
         return (float) $amount ?? 0.00;
+    }
+
+    private function formatAddressLine1($address)
+    {
+        return sprintf('%s %s %s', $address->street_number, $address->street_name, $address->street_type);
     }
 }
