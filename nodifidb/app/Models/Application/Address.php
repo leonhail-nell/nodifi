@@ -139,7 +139,7 @@ class Address extends Model
         ]));
     }
 
-    public function getAddressLine1(): string
+    public function getAddressLine1Attribute(): string
     {
         return sprintf('%s %s %s', $this->street_number, $this->street_name, $this->street_type);
     }

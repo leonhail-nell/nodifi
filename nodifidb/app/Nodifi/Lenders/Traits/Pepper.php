@@ -207,7 +207,7 @@ trait Pepper
                 'suburb' => $address->suburb,
                 'postcode' => $address->postcode,
                 'countryCode' => $this->getCountryCode($address->country),
-                'addressLine1' => $address->getAddressLine1(),
+                'addressLine1' => $address->addressLine1,
             ];
 
             return $details;
