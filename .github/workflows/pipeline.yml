@@ -153,7 +153,7 @@ jobs:
           ssh-add -v - <<< "${{secrets.SSH_PRIVATE_KEY}}"
           ssh-add -l
           cd nodifidb
-          ./vendor/bin/envoy run deploy --env=${{matrix.environment}} -vvv
-          ./vendor/bin/envoy run migrate-tenant --tenant=all --env=${{matrix.environment}}
-          ./vendor/bin/envoy run seed-tenant --tenant=all --class=DatabaseSeeder --env=${{matrix.environment}}
+          ./vendor/bin/envoy run deploy --environment=${{matrix.environment}} -vvv
+          ./vendor/bin/envoy run migrate-tenant --tenant=all --environment=${{matrix.environment}}
+          ./vendor/bin/envoy run seed-tenant --tenant=all --class=DatabaseSeeder --environment=${{matrix.environment}}
 
