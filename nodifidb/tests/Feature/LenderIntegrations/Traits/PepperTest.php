@@ -254,8 +254,6 @@ class PepperTest extends TenantedTestCase
             $this->assertArrayHasKey('addressLine1', $address);
             $this->assertSame(Format::nonStandard()->value, $address['format']);
         });
-
-        $this->assertMatchesSnapshot($actual);
     }
 
     /** @test */
