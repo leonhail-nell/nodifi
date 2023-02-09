@@ -125,7 +125,7 @@ jobs:
     strategy:
       matrix:
         php-versions: ['8.0']
-        environment: [stg, prod]
+        environment: [stg]
     environment: ${{matrix.environment}}
     runs-on: ubuntu-20.04
     needs: [phpunit, php-cs-fixer, php-security]
