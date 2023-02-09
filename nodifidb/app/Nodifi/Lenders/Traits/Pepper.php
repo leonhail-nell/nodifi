@@ -451,5 +451,4 @@ trait Pepper
     {
         return (float) $amount ?? 0.00;
     }
-
 }
