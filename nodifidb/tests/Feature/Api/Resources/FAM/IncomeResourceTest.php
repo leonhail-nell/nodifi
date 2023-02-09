@@ -63,6 +63,7 @@ class IncomeResourceTest extends TenantedTestCase
                     'self-employed-date-registered-gst' => '2020-01-20',
                     'self-employed-gst-registered' => 'Yes',
                     'work-allowance-net-monthly' => '123.45',
+                    'primary-income-split' => 100,
                 ],
                 'relationships' => [
                     'application' => [

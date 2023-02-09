@@ -265,6 +265,9 @@
                     "preferred-name": {
                       "type": ["string", "null"]
                     },
+                    "state": {
+                      "type": ["string", "null"]
+                    },
                     "username": {
                       "type": "string"
                     },

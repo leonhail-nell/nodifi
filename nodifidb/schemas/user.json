@@ -42,14 +42,17 @@
                 "last-name": {
                     "type": ["string", "null"],
                     "maxLength": 255,
-                    "nullable": true,
                     "example": "Greenwood"
                 },
                 "preferred-name": {
                     "type": ["string", "null"],
                     "maxLength": 255,
-                    "nullable": true,
                     "example": "Sam Greenwood"
+                },
+                "state": {
+                    "type": ["string", "null"],
+                    "maxLength": 255,
+                    "example": "NSW"
                 },
                 "email": {
                     "type": "string",

@@ -35,7 +35,6 @@ use App\Nodifi\Enum\Values\MaritalStatus;
 use App\Nodifi\Lenders\Pepper\Enum\Format;
 use App\Nodifi\Lenders\Pepper\Enum\Owner;
 use Illuminate\Support\Collection;
-use Illuminate\Support\Str;
 
 trait Pepper
 {
@@ -203,14 +202,12 @@ trait Pepper
         if (! empty($address)) {
             $details = [
                 'addressId' => (string) $address->id,
-                'format' => Format::standard()->value,
-                'streetNumber' => $address->street_number,
-                'streetName' => $address->street_name,
-                'streetType' => $address->street_type,
+                'format' => Format::nonStandard()->value,
                 'state' => optional(State::fromNodifi($address->state))->value,
                 'suburb' => $address->suburb,
                 'postcode' => $address->postcode,
                 'countryCode' => $this->getCountryCode($address->country),
+                'addressLine1' => $address->addressLine1,
             ];
 
             return $details;
@@ -244,14 +241,19 @@ trait Pepper
 
     private function getEmployer(Income $income): object
     {
-        $phoneKey = Str::startsWith($income->employment_contact_phone, '04') ? 'mobile' : 'phone';
+        if (! is_null($income->employment_contact_phone) && ! str_starts_with($income->employment_contact_phone, '0')) {
+            $income->employment_contact_phone = '0'.substr($income->employment_contact_phone, 1);
+        }
+
+        $phoneNumber = preg_replace('/[^0-9]+/', '', $income->employment_contact_phone);
+        $phoneKey = str_starts_with($phoneNumber, '04') ? 'mobile' : 'phone';
 
         $employer = [
             'contactName' => $income->employment_contact_person,
             'name' => $income->entityName(),
             'industry' => $income->lender_pepper_industry,
             'ABN' => $income->abn,
-            $phoneKey => preg_replace('/[^0-9]+/', '', $income->employment_contact_phone),
+            $phoneKey => $phoneNumber,
         ];
 
         if (! empty($address = $income->address)) {
