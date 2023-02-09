@@ -420,6 +420,7 @@ class LeadCompletedTest extends TenantedTestCase
 
         $application = factory(Application::class)->create();
         $this
+            ->withoutExceptionHandling()
             ->withResourceType('leads')
             ->doCreate([
                 'type' => 'leads',
