@@ -449,8 +449,7 @@ class LeadCompletedTest extends TenantedTestCase
 
         $this->assertEquals($expandedValue, $application->leads()->first()->expanded);
 
-        if(in_array($leadType, [Form::priceMyCar()->value, Form::leadify()->value, Form::carBuyers()->value])){
-
+        if (in_array($leadType, [Form::priceMyCar()->value, Form::leadify()->value, Form::carBuyers()->value])) {
             SmsSender::assertSent([
                 'mobile_number' => '0484371494',
             ]);
