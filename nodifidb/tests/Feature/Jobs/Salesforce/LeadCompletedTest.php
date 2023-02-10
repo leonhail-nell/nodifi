@@ -416,6 +416,9 @@ class LeadCompletedTest extends TenantedTestCase
         string $leadType,
         int $expandedValue
     ) {
+        SmsSender::fake();
+        Mail::fake();
+
         $this->app->bind(SalesforceDataController::class, fn () => new FakeSalesforceController(true));
 
         $application = factory(Application::class)->create();
@@ -445,6 +448,15 @@ class LeadCompletedTest extends TenantedTestCase
             ])->assertStatus(201);
 
         $this->assertEquals($expandedValue, $application->leads()->first()->expanded);
+
+        if(in_array($leadType, [Form::priceMyCar()->value, Form::leadify()->value, Form::carBuyers()->value])){
+
+            SmsSender::assertSent([
+                'mobile_number' => '0484371494',
+            ]);
+
+            Mail::assertNotSent(SendMail::class);
+        }
     }
 
     /**
@@ -503,7 +515,7 @@ class LeadCompletedTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_should_not_expand_non_tick_n_flick_lead()
+    public function it_should_not_expand_scenario_lead()
     {
         $this->app->bind(SalesforceDataController::class, fn () => new FakeSalesforceController(true));
 
@@ -534,7 +546,6 @@ class LeadCompletedTest extends TenantedTestCase
 
     public function leadTypeAndExpandedValueProvider(): iterable
     {
-        yield 'Start Quote' => ['Start Quote', 1];
         yield 'Tick N Flick' => ['Tick n Flick', 1];
         yield 'Price My Car' => ['Price My Car', 1];
         yield 'Leadify' => ['Leadify', 1];
