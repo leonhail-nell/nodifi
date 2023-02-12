@@ -20,6 +20,7 @@ use App\Models\Application\ConnectorType;
 use App\Models\Application\LenderQuoteAlgorithm;
 use App\Nodifi\Concerns\Makeable;
 use App\Nodifi\Enum\Values\ApplicationTarget;
+use App\Nodifi\Lenders\Credentials\Testers\CredentialTester;
 use Illuminate\Contracts\Support\Arrayable;
 use Illuminate\Contracts\Support\Jsonable;
 use Illuminate\Support\Facades\Validator;
@@ -124,6 +125,11 @@ abstract class Credentials implements Arrayable, Jsonable, Stringable
             ConnectorType::WISR_UNSECURED => WisrUnsecured::class,
             default => throw CredentialsException::unhandledConnectorType($connectorType)
         };
+    }
+
+    public function makeTester(): ?CredentialTester
+    {
+        return null;
     }
 
     public function toArray()

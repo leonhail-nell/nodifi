@@ -5,6 +5,7 @@ namespace App\Http\Requests\Api;
 use App\Http\Requests\Concerns\AuthorizesAfterValidation;
 use App\Models\Application\ConnectorType;
 use App\Rules\SingleConnectorOfType;
+use App\Rules\ValidLenderCredential;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Support\Facades\App;
 use Illuminate\Validation\Rule;
@@ -32,6 +33,7 @@ class StoreConnectorRequest extends FormRequest
             'settings' => [
                 'required',
                 'array',
+                App::make(ValidLenderCredential::class),
             ],
             'users' => [
                 'required',

@@ -5,6 +5,8 @@ declare(strict_types=1);
 namespace App\Lenders\Integrations\SocietyOne\Credentials;
 
 use App\Lenders\Credentials\Credentials;
+use App\Nodifi\Lenders\Credentials\Testers\CredentialTester;
+use App\Nodifi\Lenders\Credentials\Testers\SocietyOneCredentialTester;
 use Illuminate\Support\Arr;
 
 /**
@@ -19,6 +21,11 @@ abstract class SocietyOne extends Credentials
     protected string $brokerId;
 
     protected string $apiKey;
+
+    public function makeTester(): ?CredentialTester
+    {
+        return new SocietyOneCredentialTester($this);
+    }
 
     public static function default(): Credentials
     {

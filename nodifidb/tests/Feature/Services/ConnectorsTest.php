@@ -5,8 +5,8 @@ namespace Tests\Feature\Services;
 use App\Lenders\Credentials\Credentials;
 use App\Models\Application\Connector;
 use App\Models\Application\ConnectorType;
-use App\User;
 use Illuminate\Http\Response;
+use Illuminate\Support\Facades\Http;
 use Tests\TenantedTestCase;
 
 /**
@@ -26,11 +26,69 @@ class ConnectorsTest extends TenantedTestCase
 
     /**
      * @test
+     * @dataProvider createWorkingConnectorDataProvider
+     */
+    public function it_creates_a_working_connector($connectorName, $settingsMap)
+    {
+        // We do this to retrieve connector settings with valid UAT credentials.
+        $connector = factory(Connector::class)->states($connectorName)->create();
+        $connector->delete();
+
+        $this
+            ->postJson(route('connectors.store'), [
+                'connector-type' => $connector->type->slug,
+                'settings' => $settingsMap($connector->settings),
+                'users' => [static::ACTOR_ID],
+            ], $this->authenticateAsActor())
+        ->assertCreated()
+        ->assertJsonStructure([
+            'data' => [
+                'id',
+                'type',
+                'owner-user-id',
+            ],
+        ])
+        ->assertJsonPath('data.type', $connector->type->slug);
+
+        $this->assertEquals(1, Connector::all()->count());
+        $this->assertConnector(
+            Connector::first(),
+            ConnectorType::firstWhere('slug', $connector->type->slug),
+            $connector->settings->toArray()
+        );
+    }
+
+    /**
+     * @test
+     *
+     * @dataProvider failsToCreateConnectorThatDoesntWorkDataProvider
+     */
+    public function it_fails_to_create_a_connector_that_doesnt_work($connectorTypeSlug, $settings)
+    {
+        $this
+            ->postJson(route('connectors.store'), [
+                'connector-type' => $connectorTypeSlug,
+                'settings' => $settings,
+                'users' => [static::ACTOR_ID],
+            ], $this->authenticateAsActor())
+            ->assertStatus(Response::HTTP_BAD_REQUEST)
+            ->assertJsonPath('fields', ['settings'])
+            ->assertJsonStructure([
+                'status',
+                'message',
+                'fields',
+            ]);
+    }
+
+    /**
+     * @test
      *
      * @dataProvider createConnectorDataProvider
      */
     public function it_creates_a_connector($connectorTypeSlug, $settings, $expectedSettings)
     {
+        Http::fake();
+
         $this
             ->postJson(route('connectors.store'), [
                 'connector-type' => $connectorTypeSlug,
@@ -62,6 +120,8 @@ class ConnectorsTest extends TenantedTestCase
      */
     public function it_fails_to_create_connector_with_invalid_settings($request, $errorKeys)
     {
+        Http::fake();
+
         $this
             ->postJson(route('connectors.store'), $request, $this->authenticateAsActor())
             ->assertStatus(Response::HTTP_BAD_REQUEST)
@@ -512,6 +572,30 @@ class ConnectorsTest extends TenantedTestCase
             ->assertUnauthorized();
 
         $this->assertDatabaseCount(Connector::class, 1);
+    }
+
+    public function createWorkingConnectorDataProvider(): iterable
+    {
+        yield [
+            'society-one-uat',
+            function ($credentials) {
+                return [
+                    'aggregator-id' => $credentials->aggregatorId,
+                    'broker-id' => $credentials->brokerId,
+                    'api-key' => $credentials->apiKey,
+                ];
+            },
+            ['aggregator_id' => 'test_aggregator', 'broker_id' => 'test_broker', 'api_key' => 'test_api_key'],
+        ];
+    }
+
+    public function failsToCreateConnectorThatDoesntWorkDataProvider(): iterable
+    {
+        yield [
+            'connector-submission-personal-society-one',
+            ['aggregator-id' => 'test_aggregator', 'broker-id' => 'test_broker', 'api-key' => 'test_api_key'],
+            ['aggregator_id' => 'test_aggregator', 'broker_id' => 'test_broker', 'api_key' => 'test_api_key'],
+        ];
     }
 
     public function createConnectorDataProvider(): iterable
