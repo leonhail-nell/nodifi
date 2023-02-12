@@ -26,6 +26,7 @@ class ConnectorsTest extends TenantedTestCase
 
     /**
      * @test
+     *
      * @dataProvider createWorkingConnectorDataProvider
      */
     public function it_creates_a_working_connector($connectorName, $settingsMap)

@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types = 1);
+declare(strict_types=1);
 
 namespace App\Nodifi\Lenders\Credentials\Testers;
 
@@ -31,27 +31,27 @@ class SocietyOneCredentialTester extends CredentialTester
     private function payload()
     {
         return [
-            "loan" => [
-                "amount" => 30000,
-                "purpose" =>  "Other purposes",
-                "term" => 3,
-                "repaymentFrequency" => "Monthly",
-                "brokerServiceFee" => 15000
+            'loan' => [
+                'amount' => 30000,
+                'purpose' => 'Other purposes',
+                'term' => 3,
+                'repaymentFrequency' => 'Monthly',
+                'brokerServiceFee' => 15000,
             ],
-            "applicant" => [
-                "creditScore" => 700,
-                "relationshipStatus" => "Single"
+            'applicant' => [
+                'creditScore' => 700,
+                'relationshipStatus' => 'Single',
             ],
-            "residential" => [
-                "residenceType" => "Renting",
-                "timeAtAddressMonths" => 247,
-                "timeAtAddressYears" => 21
+            'residential' => [
+                'residenceType' => 'Renting',
+                'timeAtAddressMonths' => 247,
+                'timeAtAddressYears' => 21,
             ],
-            "employment" => [
-                "occupation" => "Manager",
-                "currentEmploymentTimeYears" => 6,
-                "currentEmploymentTimeMonths" => 70
-            ]
+            'employment' => [
+                'occupation' => 'Manager',
+                'currentEmploymentTimeYears' => 6,
+                'currentEmploymentTimeMonths' => 70,
+            ],
         ];
     }
 }
