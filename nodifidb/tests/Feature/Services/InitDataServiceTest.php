@@ -78,27 +78,6 @@ class InitDataServiceTest extends TenantedTestCase
         $this->assertSame($flowConfigSlug, $response->json('data.0.output.flow.data.attributes.slug'));
     }
 
-    /** @test */
-    public function it_identifies_invalid_flow_slug()
-    {
-        $application = factory(Application::class)->state('consumer-individual')->create();
-        $this->prepFlowConfig($application);
-
-        $this
-            ->postJson(route('run-service', 'init-data'), [
-                'data' => [
-                    [
-                        'type' => 'init-flow',
-                        'input' => [
-                            'guid' => $application->guid,
-                            'slug' => 'i-do-not-exist',
-                        ],
-                    ],
-                ],
-            ], $this->authenticateAs($this->resolveActor('admin')))
-            ->assertStatus(422);
-    }
-
     /**
      * @test
      *
@@ -449,10 +428,10 @@ class InitDataServiceTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_will_return_422_when_flow_slug_is_in_config_but_the_flow_is_not_seeded()
+    public function it_will_return_422_when_flow_slug_is_not_in_config()
     {
         $application = factory(Application::class)->state('consumer-individual')->create();
-        $flow = config('nodifi-api-service-init-data.flow_group.b2b-consumer-personal.default');
+        $this->prepFlowConfig($application);
 
         $this
             ->postJson(route('run-service', 'init-data'), [
@@ -461,7 +440,28 @@ class InitDataServiceTest extends TenantedTestCase
                         'type' => 'init-flow',
                         'input' => [
                             'guid' => $application->guid,
-                            'slug' => $flow,
+                            'slug' => 'i-do-not-exist',
+                        ],
+                    ],
+                ],
+            ], $this->authenticateAs($this->resolveActor('admin')))
+            ->assertStatus(422)
+            ->assertSee('i-do-not-exist flow is not found in the init data config.');
+    }
+
+    /** @test */
+    public function it_will_return_422_when_flow_slug_is_in_config_but_the_flow_is_not_seeded()
+    {
+        $application = factory(Application::class)->state('consumer-individual')->create();
+        $this->assertEquals('b2b-view-commercial-individual-asset', data_get(config('nodifi-api-service-init-data'), 'flow_group.b2b-view-commercial-individual-asset.default'));
+        $this
+            ->postJson(route('run-service', 'init-data'), [
+                'data' => [
+                    [
+                        'type' => 'init-flow',
+                        'input' => [
+                            'guid' => $application->guid,
+                            'slug' => 'b2b-view-commercial-individual-asset',
                             'entity-type' => 'people',
                             'entity-id' => 1,
                         ],
@@ -469,30 +469,7 @@ class InitDataServiceTest extends TenantedTestCase
                 ],
             ], $this->authenticateAs($this->resolveActor('admin')))
             ->assertStatus(422)
-            ->assertSee('flow is not found in the init data config.');
-    }
-
-    /** @test */
-    public function it_will_return_422_when_flow_slug_is_not_found_in_config()
-    {
-        $application = factory(Application::class)->state('consumer-individual')->create();
-
-        $this
-             ->postJson(route('run-service', 'init-data'), [
-                 'data' => [
-                     [
-                         'type' => 'init-flow',
-                         'input' => [
-                             'guid' => $application->guid,
-                             'slug' => 'consumer-asset-flow',
-                             'entity-type' => 'people',
-                             'entity-id' => 1,
-                         ],
-                     ],
-                 ],
-             ], $this->authenticateAs($this->resolveActor('admin')))
-             ->assertStatus(422)
-             ->assertSee('flow is not found in the init data config.');
+            ->assertSee('Flow record not found for b2b-view-commercial-individual-asset');
     }
 
     public function defaultFlowProvider(): iterable
