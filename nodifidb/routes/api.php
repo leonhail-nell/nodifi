@@ -72,6 +72,8 @@ Route::middleware(['tenancy', "throttle:$requestsPerMinute,1"])->group(function 
 
                 Route::post('{serviceName}', 'Api\NodifiServicesController@run')->name('run-service');
             });
+
+            Route::get('dashboard', 'Api\DashboardController@metrics')->name('dashboard');
         });
     });
 
