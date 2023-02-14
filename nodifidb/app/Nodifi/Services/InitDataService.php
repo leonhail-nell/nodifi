@@ -398,8 +398,9 @@ class InitDataService extends Service
 
     private function getFlowConfig(string $flowSlug): ?Flow
     {
-        $flow =  Flow::with('statuses', 'stepStatuses.step')->firstWhere('slug', $flowSlug);
+        $flow = Flow::with('statuses', 'stepStatuses.step')->firstWhere('slug', $flowSlug);
         abort_if(empty($flow), 422, "Flow record not found for {$flowSlug}");
+
         return $flow;
     }
 
