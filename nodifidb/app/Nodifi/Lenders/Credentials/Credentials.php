@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Nodifi\Lenders\Credentials;
 
+use App\Lenders\SocietyOne\Credentials\Unsecured as SocietyOneUnsecured;
 use App\Models\Application\Application;
 use App\Models\Application\Connector;
 use App\Models\Application\ConnectorType;
@@ -41,7 +42,7 @@ abstract class Credentials implements Arrayable, Jsonable, Stringable
         NowFinance\Personal::LENDER_QUOTE_ALGORITHM => NowFinance\Personal::class,
         Plenti\Asset::LENDER_QUOTE_ALGORITHM => Plenti\Asset::class,
         Plenti\Personal::LENDER_QUOTE_ALGORITHM => Plenti\Personal::class,
-        SocietyOne\Personal::LENDER_QUOTE_ALGORITHM => SocietyOne\Personal::class,
+        SocietyOneUnsecured::LENDER_QUOTE_ALGORITHM => SocietyOneUnsecured::class,
         Morris\Asset::LENDER_QUOTE_ALGORITHM => Morris\Asset::class,
         Pepper\Asset::LENDER_QUOTE_ALGORITHM => Pepper\Asset::class,
         Wisr\Asset::LENDER_QUOTE_ALGORITHM => Wisr\Asset::class,
@@ -104,23 +105,17 @@ abstract class Credentials implements Arrayable, Jsonable, Stringable
      */
     public static function forConnectorType(ConnectorType $connectorType): string
     {
-        $class = [
+        return match ($connectorType->slug) {
             ConnectorType::NOW_FINANCE_PERSONAL => NowFinance\Personal::class,
             ConnectorType::PLENTI_ASSET => Plenti\Asset::class,
             ConnectorType::PLENTI_PERSONAL => Plenti\Personal::class,
-            ConnectorType::SOCIETY_ONE_PERSONAL => SocietyOne\Personal::class,
+            ConnectorType::SOCIETY_ONE_UNSECURED => SocietyOneUnsecured::class,
             ConnectorType::PEPPER_ASSET => Pepper\Asset::class,
             ConnectorType::MORRIS_ASSET => Morris\Asset::class,
             ConnectorType::WISR_ASSET => Wisr\Asset::class,
             ConnectorType::WISR_PERSONAL => Wisr\Personal::class,
-        ][$connectorType->slug] ?? null;
-
-        throw_if(
-            is_null($class),
-            CredentialsException::unhandledConnectorType($connectorType)
-        );
-
-        return $class;
+            default => throw CredentialsException::unhandledConnectorType($connectorType)
+        };
     }
 
     public function toArray()

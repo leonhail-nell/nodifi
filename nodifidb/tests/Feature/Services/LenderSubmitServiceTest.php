@@ -4,6 +4,7 @@ namespace Tests\Feature\Services;
 
 use App\Events\Services\TriggeredService;
 use App\Jobs\LenderSubmitApplication;
+use App\Lenders\SocietyOne\SubmitApplicationFactory as SocietyOneSubmitApplication;
 use App\Mail\SendMail;
 use App\Models\Application\Application;
 use App\Models\Application\Connector;
@@ -15,7 +16,6 @@ use App\Nodifi\Enum\Values\LenderSubmissionStatus;
 use App\Nodifi\Lenders\NowFinance\SubmitApplication;
 use App\Nodifi\Lenders\Pepper\SubmitApplication as PepperSubmitApp;
 use App\Nodifi\Lenders\Plenti\SubmitApplication as PlentiSubmitApp;
-use App\Nodifi\Lenders\SocietyOne\SubmitApplication as SocietyOneSubmitApp;
 use App\User;
 use GuzzleHttp\Client;
 use GuzzleHttp\Psr7\Response;
@@ -906,7 +906,7 @@ class LenderSubmitServiceTest extends TenantedTestCase
     {
         yield 'Now Finance' => ['api-personal-now-finance', 'with-loan-selected-lender-now-finance', '', SubmitApplication::class];
         yield 'Plenti' => ['api-personal-plenti', 'with-loan-selected-lender-plenti', 'consumer-individual', PlentiSubmitApp::class];
-        yield 'Society One' => ['api-personal-society-one', 'with-loan-selected-lender-society-one', '', SocietyOneSubmitApp::class];
+        yield 'Society One' => ['api-personal-society-one', 'with-loan-selected-lender-society-one', '', SocietyOneSubmitApplication::class];
         yield 'Pepper Consumer' => ['nod-asset-pepper-consumer', 'with-loan-selected-lender-pepper-consumer', '', PepperSubmitApp::class];
     }
 
@@ -978,7 +978,7 @@ class LenderSubmitServiceTest extends TenantedTestCase
         Mail::fake();
         Event::fake(TriggeredService::class);
 
-        $this->app->bind(SocietyOneSubmitApp::class, function ($app, $parameters) {
+        $this->app->bind(SocietyOneSubmitApplication::class, function ($app, $parameters) {
             return new FakeSubmitApplication($parameters['application'], $parameters['lenderSlug'], false);
         });
 

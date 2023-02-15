@@ -2,15 +2,20 @@
 
 namespace App\Nodifi\Services;
 
-use App\Http\Controllers\Api\LenderApiController;
 use App\Http\Helpers\JsonApi\Resources;
+use App\Jobs\LenderSubmitApplication as LenderSubmitApplicationJob;
+use App\Lenders\SocietyOne\SubmitApplicationFactory as SocietyOneSubmitApplicationFactory;
 use App\Models\Application\Application;
 use App\Models\Application\LenderSubmission;
 use App\Nodifi\ApplicationSubmitService;
 use App\Nodifi\Enum\Values\ApplicationStage;
 use App\Nodifi\Enum\Values\ApplicationStatus;
 use App\Nodifi\Enum\Values\ApplicationTarget;
-use Illuminate\Support\Facades\App;
+use App\Nodifi\Enum\Values\LenderSubmissionStatus;
+use App\Nodifi\Lenders\Morris\SubmitApplication as MorrisSubmitApplication;
+use App\Nodifi\Lenders\NowFinance\SubmitApplication as NowFinanceSubmitApplication;
+use App\Nodifi\Lenders\Pepper\SubmitApplication as PepperSubmitApplication;
+use App\Nodifi\Lenders\Plenti\SubmitApplication as PlentiSubmitApplication;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Validation\Rule;
 
@@ -47,11 +52,7 @@ class LenderSubmitService extends ApplicationSubmitService
 
         $lenderSubmission = $this->createLenderSubmission();
 
-        App::make(LenderApiController::class, [
-            'lenderSlug' => $this->application->selectionLenderQuoteAlgorithm()->slug,
-            'application' => $this->application,
-            'class' => 'SubmitApplication',
-        ])->run();
+        $this->submitToLender($this->application);
 
         if ($lenderSubmission->refresh()->status->isLenderSubmissionSuccessful()) {
             $this->responseData = [
@@ -96,6 +97,31 @@ class LenderSubmitService extends ApplicationSubmitService
                 'active' => 1,
             ])
         );
+    }
+
+    private function submitToLender(Application $application)
+    {
+        $lenderSlug = $this->application->selectionLenderQuoteAlgorithm()->slug;
+
+        $submitApplicationClass = match ($lenderSlug) {
+            'api-personal-now-finance' => NowFinanceSubmitApplication::class,
+            'api-personal-society-one' => SocietyOneSubmitApplicationFactory::class,
+            'nod-asset-morris' => MorrisSubmitApplication::class,
+            'api-personal-plenti', 'nod-asset-plenti' => PlentiSubmitApplication::class,
+            'nod-asset-pepper-consumer' => PepperSubmitApplication::class,
+            default => null,
+        };
+
+        $lenderSubmission = $this->application->getActiveLenderSubmissionFromLenderSlug($lenderSlug);
+
+        if (! $this->application->target->isAssister()) {
+            $lenderSubmission->update([
+                'status' => LenderSubmissionStatus::lenderSubmissionDispatched(),
+            ]);
+        }
+
+        /** @psalm-suppress TooManyArguments */
+        LenderSubmitApplicationJob::dispatch($application, $lenderSlug, $submitApplicationClass, auth()->user());
     }
 
     private function checkActiveLenderSubmission()

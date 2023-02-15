@@ -23,6 +23,11 @@ abstract class Lookup extends Value
         $path = explode('\\', static::class);
         $lender = $path[count($path) - 2];
 
+        // TODO replace with match
+        if ($lender == 'Lookups') {
+            $lender = $path[count($path) - 4];
+        }
+
         static::$source = collect(
             data_get(require resource_path("files/lookup/lenders/{$lender}/enum.php"), $source)
         );

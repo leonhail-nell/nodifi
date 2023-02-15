@@ -2,6 +2,7 @@
 
 namespace App\Nodifi\Lenders\DataTransferObjects;
 
+use App\Lenders\SocietyOne\DataTransferObjects\RunQuoteResponse as SocietyOneRunQuoteResponse;
 use App\Nodifi\Lenders\DataTransferObjects\RunQuote\ActualPayment;
 use App\Nodifi\Lenders\DataTransferObjects\RunQuote\Variables;
 use Illuminate\Support\Facades\App;
@@ -9,9 +10,9 @@ use Illuminate\Support\Str;
 use Spatie\DataTransferObject\FlexibleDataTransferObject;
 
 /**
- * @method static \App\Nodifi\Lenders\DataTransferObject\RunQuote\NowFinance fromNowFinance(array $parameters = []) Return a NowFinance RunQuoteResponse
- * @method static \App\Nodifi\Lenders\DataTransferObject\RunQuote\Plenti fromPlenti(array $parameters = []) Return a Plenti RunQuoteResponse
- * @method static \App\Nodifi\Lenders\DataTransferObject\RunQuote\SocietyOne fromSocietyOne(array $parameters = []) Return a SocietyOne RunQuoteResponse
+ * @method static \App\Nodifi\Lenders\DataTransferObjects\RunQuote\NowFinance fromNowFinance(array $parameters = []) Return a NowFinance RunQuoteResponse
+ * @method static \App\Nodifi\Lenders\DataTransferObjects\RunQuote\Plenti fromPlenti(array $parameters = []) Return a Plenti RunQuoteResponse
+ * @method static \App\Lenders\SocietyOne\DataTransferObjects\RunQuoteResponse fromSocietyOne(array $parameters = []) Return a RunQuoteResponse RunQuoteResponse
  */
 class RunQuoteResponse extends FlexibleDataTransferObject
 {
@@ -32,8 +33,11 @@ class RunQuoteResponse extends FlexibleDataTransferObject
 
     public static function __callStatic($name, $arguments)
     {
-        if (Str::startsWith($name, 'from')) {
-            $class = 'App\\Nodifi\\Lenders\\DataTransferObjects\\RunQuote\\'.Str::after($name, 'from');
+        if (Str::of($name)->startsWith('from')) {
+            $class = match (Str::of($name)->after('from')->__toString()) {
+                'SocietyOne' => SocietyOneRunQuoteResponse::class,
+                default => 'App\\Nodifi\\Lenders\\DataTransferObjects\\RunQuote\\'.Str::after($name, 'from')
+            };
 
             return App::make($class, [
                 'parameters' => $arguments[0] ?? [],

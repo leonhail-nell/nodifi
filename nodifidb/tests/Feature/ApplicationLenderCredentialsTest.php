@@ -2,6 +2,7 @@
 
 namespace Tests\Feature;
 
+use App\Lenders\SocietyOne\Credentials\Unsecured as SocietyOneUnsecured;
 use App\Models\Application\Application;
 use App\Models\Application\ConnectorType;
 use App\Models\Application\LenderQuoteAlgorithm;
@@ -11,7 +12,6 @@ use App\Nodifi\Lenders\Credentials\Exceptions\CredentialsException;
 use App\Nodifi\Lenders\Credentials\NowFinance\Personal as NowFinancePersonal;
 use App\Nodifi\Lenders\Credentials\Plenti\Asset as PlentiAsset;
 use App\Nodifi\Lenders\Credentials\Plenti\Personal as PlentiPersonal;
-use App\Nodifi\Lenders\Credentials\SocietyOne\Personal as SocietyOnePersonal;
 use App\User;
 use Tests\TenantedTestCase;
 
@@ -201,7 +201,7 @@ class ApplicationLenderCredentialsTest extends TenantedTestCase
             'society-one',
             ['aggregator-id' => 'the aggregator id', 'broker-id' => 'the broker id', 'api-key' => 'the api key'],
             'with-loan-selected-lender-society-one',
-            SocietyOnePersonal::class,
+            SocietyOneUnsecured::class,
             ['aggregatorId' => 'the aggregator id', 'brokerId' => 'the broker id', 'apiKey' => 'the api key'],
         ];
     }
@@ -230,7 +230,7 @@ class ApplicationLenderCredentialsTest extends TenantedTestCase
             'society-one',
             ['aggregator-id' => 'connector aggregator id', 'broker-id' => 'connector broker id', 'api-key' => 'connector api key'],
             'with-loan-selected-lender-society-one',
-            SocietyOnePersonal::class,
+            SocietyOneUnsecured::class,
             ['aggregatorId' => 'connector aggregator id', 'brokerId' => 'connector broker id', 'apiKey' => 'connector api key'],
             'connector-submission-personal-society-one',
         ];

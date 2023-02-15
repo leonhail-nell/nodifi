@@ -3,6 +3,7 @@
 namespace Tests\Feature\Services;
 
 use App\Events\Services\TriggeredService;
+use App\Lenders\SocietyOne\Credentials\Unsecured as SocietyOneUnsecured;
 use App\Models\Application\Application;
 use App\Models\Application\Connector;
 use App\Models\Application\ConnectorType;
@@ -10,7 +11,6 @@ use App\Models\Application\LenderQuoteAlgorithm;
 use App\Nodifi\Lenders\Credentials\Exceptions\CredentialsException;
 use App\Nodifi\Lenders\Credentials\NowFinance\Personal as NowFinancePersonal;
 use App\Nodifi\Lenders\Credentials\Plenti\Personal as PlentiPersonal;
-use App\Nodifi\Lenders\Credentials\SocietyOne\Personal as SocietyOnePersonal;
 use App\Nodifi\Service;
 use App\Nodifi\Services\CalculateService;
 use Illuminate\Support\Facades\Event;
@@ -274,7 +274,7 @@ class LenderFlowServiceTest extends TenantedTestCase
         ];
 
         yield 'Society One' => [
-            SocietyOnePersonal::class,
+            SocietyOneUnsecured::class,
             ['aggregator-id' => 'connector aggregator id', 'broker-id' => 'connector broker id', 'api-key' => 'connector api key'],
             'api-personal-society-one',
             'connector-submission-personal-society-one',

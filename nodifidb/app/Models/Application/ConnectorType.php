@@ -16,7 +16,7 @@ class ConnectorType extends Model
 
     public const PLENTI_PERSONAL = 'connector-submission-personal-plenti';
 
-    public const SOCIETY_ONE_PERSONAL = 'connector-submission-personal-society-one';
+    public const SOCIETY_ONE_UNSECURED = 'connector-submission-personal-society-one';
 
     public const MORRIS_ASSET = 'connector-submission-asset-morris';
 

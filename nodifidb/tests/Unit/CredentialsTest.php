@@ -2,6 +2,7 @@
 
 namespace Tests\Unit;
 
+use App\Lenders\SocietyOne\Credentials\Unsecured as SocietyOneUnsecured;
 use App\Models\Application\Connector;
 use App\Models\Application\ConnectorType;
 use App\Nodifi\Lenders\Credentials\Credentials;
@@ -10,7 +11,6 @@ use App\Nodifi\Lenders\Credentials\NowFinance\Personal as NowFinancePersonal;
 use App\Nodifi\Lenders\Credentials\Plenti\Asset as PlentiAsset;
 use App\Nodifi\Lenders\Credentials\Plenti\Personal as PlentiPersonal;
 use App\Nodifi\Lenders\Credentials\Plenti\Plenti;
-use App\Nodifi\Lenders\Credentials\SocietyOne\Personal as SocietyOnePersonal;
 use Illuminate\Validation\ValidationException;
 use RuntimeException;
 use Tests\TenantedTestCase;
@@ -234,7 +234,7 @@ class CredentialsTest extends TenantedTestCase
 
         $this->assertSame(
             'Required credential values are: `aggregator-id`, `broker-id`, `api-key`',
-            SocietyOnePersonal::describe()
+            SocietyOneUnsecured::describe()
         );
     }
 
@@ -281,8 +281,8 @@ class CredentialsTest extends TenantedTestCase
         ];
 
         yield 'Society One' => [
-            ConnectorType::SOCIETY_ONE_PERSONAL,
-            SocietyOnePersonal::class,
+            ConnectorType::SOCIETY_ONE_UNSECURED,
+            SocietyOneUnsecured::class,
             [
                 'aggregator-id' => 'the-aggregator-id',
                 'broker-id' => 'the-broker-id',
@@ -338,7 +338,7 @@ class CredentialsTest extends TenantedTestCase
 
         yield 'Society One' => [
             'api-personal-society-one',
-            SocietyOnePersonal::class,
+            SocietyOneUnsecured::class,
             'society-one',
             [
                 'aggregator-id' => 'default aggregator id',
