@@ -107,7 +107,7 @@ class SubmitApplication extends BaseApi implements SubmitsApplications
     {
         return vsprintf('application_%s_%s.pdf', [
             Str::of($this->application->calculation->application_name)->lower()->snake(),
-            now()->format('YmdHis'),
+            now()->format('Ymd'),
         ]);
     }
 
