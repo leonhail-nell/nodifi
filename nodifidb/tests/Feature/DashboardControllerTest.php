@@ -25,7 +25,8 @@ class DashboardControllerTest extends TenantedTestCase
         ->getJson(
             route('dashboard', [
                 'data' => [
-                    'user_id' => $this->resolveActor('admin')->id,
+                    'unit' => 'days',
+                    'interval' => 5,
                 ],
             ]),
             $this->authenticateAs($this->resolveActor('admin'))
@@ -34,57 +35,20 @@ class DashboardControllerTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_validates_inactive_user()
-    {
-        $user = factory(User::class)->states('registered', 'inactive')->create();
-
-        $response = $this
-        ->getJson(
-            route('dashboard', [
-                'data' => [
-                    'user_id' => $user->id,
-                ],
-            ]),
-            $this->authenticateAs($this->resolveActor('admin'))
-        )
-        ->assertOk()
-        ->json();
-
-        $this->assertSame($response['message'], 'Inactive User!');
-    }
-
-    /** @test */
-    public function it_checks_if_passed_user_has_existing_applications()
-    {
-        $response = $this
-        ->getJson(
-            route('dashboard', [
-                'data' => [
-                    'user_id' => $this->resolveActor('admin')->id,
-                ],
-            ]),
-            $this->authenticateAs($this->resolveActor('admin'))
-        )
-        ->assertOk()
-        ->json();
-
-        $this->assertSame($response['message'], 'User has no existing Applications!');
-    }
-
-    /** @test */
     public function it_returns_dashboard_metrics_correctly()
     {
-        /** @var \App\Models\Application\Application $application */
-        $application = factory(Application::class)->states(['review', 'owned'])->create();
+        $user = factory(User::class)->states('registered', 'active')->create(['username' => 'testing.transfer.registered']);
+        $application = factory(Application::class)->states(['review', 'owned'])->create(['owner_user_id' => $user->id]);
 
         $response = $this
         ->getJson(
             route('dashboard', [
                 'data' => [
-                    'user_id' => $application->owner_user_id,
+                    'unit' => 'days',
+                    'interval' => 5,
                 ],
             ]),
-            $this->authenticateAs($this->resolveActor('admin'))
+            $this->authenticateAs($this->resolveActor('transfer.registered'))
         )
         ->assertOk()
         ->json();
