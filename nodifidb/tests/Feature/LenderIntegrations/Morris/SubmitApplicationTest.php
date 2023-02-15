@@ -32,7 +32,7 @@ class SubmitApplicationTest extends TenantedTestCase
             'broker-name' => 'Test Broker Name',
             'broker-email' => 'test+broker@morris.nodifi.test',
             'broker-phone' => '0498765432',
-            'morris-submission-email' => 'test+submission@morris.no[difi.test',
+            'morris-submission-email' => 'test+submission@morris.nodifi.test',
         ]]);
 
         Storage::fake();
@@ -90,7 +90,7 @@ class SubmitApplicationTest extends TenantedTestCase
                 && $mail->data->template == 'emails/templates/morris'
                 && $mail->data->subject == 'Submission - Jane Smith'
                 && $mail->hasCc('testing.user@nodifi.com.au')
-                && $mail->hasTo('test+submission@morris.no[difi.test')
+                && $mail->hasTo('test+submission@morris.nodifi.test')
                 && $attachments->count() === 9
                 // Ensure that the generated PDF document was included, along with the original 8 files
                 && $attachments->contains(function ($value) {
@@ -354,7 +354,7 @@ class SubmitApplicationTest extends TenantedTestCase
                 && $mail->data->template == 'emails/templates/morris'
                 && $mail->data->subject == 'Submission - Jane Smith'
                 && $mail->hasCc('testing.user@nodifi.com.au')
-                && $mail->hasTo('test+submission@morris.no[difi.test')
+                && $mail->hasTo('test+submission@morris.nodifi.test')
                 && $attachments->count() === 2
                 // Ensure that the generated PDF document was attached
                 && $attachments->contains(function ($value) {
