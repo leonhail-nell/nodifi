@@ -579,13 +579,11 @@ class ConnectorsTest extends TenantedTestCase
     {
         yield [
             'society-one-uat',
-            function ($credentials) {
-                return [
-                    'aggregator-id' => $credentials->aggregatorId,
-                    'broker-id' => $credentials->brokerId,
-                    'api-key' => $credentials->apiKey,
-                ];
-            },
+            fn ($credentials) => [
+                'aggregator-id' => $credentials->aggregatorId,
+                'broker-id' => $credentials->brokerId,
+                'api-key' => $credentials->apiKey,
+            ],
             ['aggregator_id' => 'test_aggregator', 'broker_id' => 'test_broker', 'api_key' => 'test_api_key'],
         ];
     }
