@@ -30,8 +30,8 @@ class DashboardController extends Controller
 
     public function __construct(Request $request)
     {
-        $this->unit = data_get($request->data, 'unit');
-        $this->interval = data_get($request->data, 'interval');
+        $this->unit = data_get($request->data, 'unit', 'days');
+        $this->interval = data_get($request->data, 'interval', 30);
     }
 
     public function metrics()
