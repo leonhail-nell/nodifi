@@ -157,7 +157,7 @@ class SubmitApplication extends BaseApi implements SubmitsApplications
                 'brokerPhone' => data_get($this->request, 'broker_phone'),
             ],
             'template' => 'emails/templates/morris',
-            'attachment' => $files->map(fn ($filePath) => "app/{$filePath}")->toArray(),
+            'attachment' => $files->toArray(),
         ]))->sendMail();
     }
 
