@@ -27,7 +27,7 @@ jobs:
       - name: Run Pint
         run: |
           cd nodifidb
-          pint --test -q
+          pint --test
   psalm:
     strategy:
       matrix:
