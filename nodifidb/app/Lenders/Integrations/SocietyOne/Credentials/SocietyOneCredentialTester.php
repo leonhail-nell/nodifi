@@ -2,8 +2,9 @@
 
 declare(strict_types=1);
 
-namespace App\Nodifi\Lenders\Credentials\Testers;
+namespace App\Lenders\SocietyOne\Credentials;
 
+use App\Nodifi\Lenders\Credentials\Testers\CredentialTester;
 use Illuminate\Support\Facades\Http;
 
 class SocietyOneCredentialTester extends CredentialTester

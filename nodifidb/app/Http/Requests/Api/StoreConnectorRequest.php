@@ -5,7 +5,7 @@ namespace App\Http\Requests\Api;
 use App\Http\Requests\Concerns\AuthorizesAfterValidation;
 use App\Models\Application\ConnectorType;
 use App\Rules\SingleConnectorOfType;
-use App\Rules\ValidLenderCredential;
+use Illuminate\Contracts\Validation\Validator;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Support\Facades\App;
 use Illuminate\Validation\Rule;
@@ -33,7 +33,6 @@ class StoreConnectorRequest extends FormRequest
             'settings' => [
                 'required',
                 'array',
-                App::make(ValidLenderCredential::class),
             ],
             'users' => [
                 'required',
@@ -45,6 +44,22 @@ class StoreConnectorRequest extends FormRequest
                 'integer',
             ],
         ];
+    }
+
+    public function withValidator($validator)
+    {
+        $this->authorizeWithValidator($validator);
+
+        $validator->after(function (Validator $validator) {
+            /** @var \App\Models\Application\ConnectorType|null */
+            $connectorType = ConnectorType::active()->firstWhere('slug', $this->input('connector-type'));
+
+            if ($validator->errors()->isEmpty()
+                && ! is_null($connectorType)
+                && ! $connectorType->makeCredentials($this->input('settings'))->makeTester()->test()) {
+                $validator->errors()->add('settings', 'The provided lender credentials are invalid.');
+            }
+        });
     }
 
     public function connectorType(): ConnectorType

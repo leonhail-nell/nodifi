@@ -11,6 +11,11 @@ trait AuthorizesAfterValidation
 
     public function withValidator($validator)
     {
+        $this->authorizeWithValidator($validator);
+    }
+
+    protected function authorizeWithValidator($validator)
+    {
         $validator->after(function ($validator) {
             if (! $validator->failed() && ! $this->authorizeValidated()) {
                 $this->failedAuthorization();

@@ -6,7 +6,6 @@ namespace App\Lenders\Integrations\SocietyOne\Credentials;
 
 use App\Lenders\Credentials\Credentials;
 use App\Nodifi\Lenders\Credentials\Testers\CredentialTester;
-use App\Nodifi\Lenders\Credentials\Testers\SocietyOneCredentialTester;
 use Illuminate\Support\Arr;
 
 /**
@@ -22,7 +21,7 @@ abstract class SocietyOne extends Credentials
 
     protected string $apiKey;
 
-    public function makeTester(): ?CredentialTester
+    public function makeTester(): CredentialTester
     {
         return new SocietyOneCredentialTester($this);
     }
