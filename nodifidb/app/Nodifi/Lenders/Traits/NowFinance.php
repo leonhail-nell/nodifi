@@ -164,7 +164,7 @@ trait NowFinance
                 }
 
                 $details[$prefix.'annual_bonus'] = (empty($income->net_monthly_amount)) ? 0 : round(($income->bonus_monthly_net / $income->net_monthly_amount) * 100);
-                $details[$prefix.'sales_incentive_commission'] = (empty($income->net_monthly_amount)) ? 0 : round($income->commission_monthly_net / $income->net_monthly_amount);
+                $details[$prefix.'sales_incentive_commission'] = (empty($income->net_monthly_amount)) ? 0 : round($income->commission_monthly_net / $income->net_monthly_amount) * 100;
             } else {
                 if ($income->income_situation == 'Secondary') {
                     if (! empty($income->net_monthly_amount)) {
