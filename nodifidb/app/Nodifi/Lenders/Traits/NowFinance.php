@@ -150,6 +150,7 @@ trait NowFinance
             $details[$prefix.'income_after_tax'] = round($incomeAfterTax, 2);
             $details[$prefix.'income_frequency'] = data_get($enums, "income_frequency.{$incomePeriod}");
             $details[$prefix.'annual_bonus'] = 0;
+            $details[$prefix.'sales_incentive_commission'] = 0;
 
             if (in_array($income->kind->name, ['PAYG Employment', 'Self-Employed'])) {
                 $details[$prefix.$situation.'job_description'] = $income->job_title ?: '';
@@ -162,12 +163,8 @@ trait NowFinance
                     $details[$prefix.$situation.'employer_primary_contact_phone_number'] = $income->employment_contact_phone ?: '0800000000';
                 }
 
-                $annualBonus = (empty($income->net_monthly_amount)) ? 0 : round(($income->bonus_monthly_net / $income->net_monthly_amount) * 100);
-
-                $sic = (empty($income->net_monthly_amount)) ? 0 : round($income->commission_monthly_net / $income->net_monthly_amount);
-
-                $details[$prefix.'annual_bonus'] = $annualBonus;
-                $details[$prefix.'sales_incentive_commission'] = $sic;
+                $details[$prefix.'annual_bonus'] = (empty($income->net_monthly_amount)) ? 0 : round(($income->bonus_monthly_net / $income->net_monthly_amount) * 100);
+                $details[$prefix.'sales_incentive_commission'] = (empty($income->net_monthly_amount)) ? 0 : round($income->commission_monthly_net / $income->net_monthly_amount);
             } else {
                 if ($income->income_situation == 'Secondary') {
                     if (! empty($income->net_monthly_amount)) {
