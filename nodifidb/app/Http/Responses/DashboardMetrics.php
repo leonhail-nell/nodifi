@@ -19,7 +19,7 @@ class DashboardMetrics implements Responsable
         $this->calculations = $this->calculateMetrics();
     }
 
-    public function toResponse($request)
+    public function toResponse($request): array
     {
         return (new Dashboard([
             'greeting' => sprintf('Welcome %s!', $this->request->user()->preferred_name ?: $this->request->user()->first_name),
