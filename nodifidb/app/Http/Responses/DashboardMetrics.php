@@ -25,8 +25,8 @@ class DashboardMetrics implements Responsable
     public function __construct(
         protected Request $request,
     ) {
-        $this->interval = $this->request->json('data.interval') ?: static::DEFAULT_INTERVAL;
-        $this->unit = $this->request->json('data.unit') ?: static::DEFAULT_UNIT;
+        $this->interval = $this->request->input('data.interval') ?: static::DEFAULT_INTERVAL;
+        $this->unit = $this->request->input('data.unit') ?: static::DEFAULT_UNIT;
 
         $this->calculations = $this->calculateMetrics();
     }

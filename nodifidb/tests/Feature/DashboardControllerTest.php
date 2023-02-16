@@ -84,6 +84,27 @@ class DashboardControllerTest extends TenantedTestCase
     }
 
     /** @test */
+    public function it_accepts_unit_and_interval_via_route()
+    {
+        $this
+            ->getJson(route('dashboard', [
+                'data' => [
+                    'interval' => 7,
+                    'unit' => 'days',
+                ],
+            ]), $this->authenticateAs(User::firstWhere('username', 'testing.admin')))
+            ->assertOk()
+            ->tap(function (TestResponse $r) {
+                collect($r->json('data.metrics'))
+                    ->merge(collect($r->json('data.pipeline')))
+                    ->pluck('interval')->each(function (array $interval) {
+                        $this->assertSame(7, $interval['value']);
+                        $this->assertSame('Days', $interval['unit']);
+                    });
+            });
+    }
+
+    /** @test */
     public function it_handles_preferred_name_in_greeting()
     {
         factory(User::class)->states('registered', 'active')->create([
