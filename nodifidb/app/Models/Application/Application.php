@@ -62,6 +62,7 @@ class Application extends Model
         'settlement_officer_name',
         'submitted_to_assister_date',
         'submitted_to_lender_date',
+        'target',
     ];
 
     /**
