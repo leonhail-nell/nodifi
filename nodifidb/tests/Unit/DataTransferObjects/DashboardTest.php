@@ -6,6 +6,10 @@ use App\DataTransferObjects\Dashboard\Metric;
 use App\DataTransferObjects\Dashboard\Metrics\Interval;
 use Tests\TestCase;
 
+/**
+ * @group Dashboard
+ * @group Dashboard-Metrics
+ */
 class DashboardTest extends TestCase
 {
     /**

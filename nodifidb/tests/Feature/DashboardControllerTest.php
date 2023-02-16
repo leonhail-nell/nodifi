@@ -9,6 +9,10 @@ use Spatie\Snapshots\MatchesSnapshots;
 use Tests\Concerns\AuthenticatesApiUsers;
 use Tests\TenantedTestCase;
 
+/**
+ * @group Dashboard
+ * @group Dashboard-Metrics
+ */
 class DashboardControllerTest extends TenantedTestCase
 {
     use AuthenticatesApiUsers;
