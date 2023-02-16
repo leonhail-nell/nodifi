@@ -8,8 +8,9 @@ class AddCreditOfficerIdToApplication extends Migration
 {
     public function up()
     {
-        Schema::table('application', function (Blueprint $table) {
-            $table->foreignId('credit_officer_user_id')->constrained('users');
+        Schema::table('applications', function (Blueprint $table) {
+            $table->unsignedInteger('credit_officer_user_id')->nullable();
+            $table->foreign('credit_officer_user_id')->references('id')->on('users');
         });
     }
 }

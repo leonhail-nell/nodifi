@@ -1065,13 +1065,4 @@ class Application extends Model
     {
         return $this->belongsTo(User::class, 'credit_officer_user_id');
     }
-
-    public function getLoanWriterAttribute() : User
-    {
-        if($this->target == 'Assister') return $this->creditOfficer();
-
-        return $this->owner();
-    }
-
-
 }
