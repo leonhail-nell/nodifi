@@ -21,9 +21,12 @@ class Interval extends DataTransferObject
     public function toArray(): array
     {
         return [
-            'label' => "{$this->interval} {$this->unit}",
+            'label' => vsprintf('%s %s', [
+                $this->interval,
+                Str::of($this->unit)->singular()->plural($this->interval)->trim(),
+            ]),
             'value' => $this->interval,
-            'unit' => (string) Str::of($this->unit)->ucfirst(),
+            'unit' => (string) Str::of($this->unit)->trim()->ucfirst(),
         ];
     }
 }
