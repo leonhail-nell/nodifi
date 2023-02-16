@@ -12,11 +12,22 @@ use Illuminate\Support\Facades\Date;
 
 class DashboardMetrics implements Responsable
 {
+    public const DEFAULT_INTERVAL = 30;
+
+    public const DEFAULT_UNIT = 'days';
+
     private array $calculations;
+
+    private int $interval;
+
+    private string $unit;
 
     public function __construct(
         protected Request $request,
     ) {
+        $this->interval = $this->request->json('data.interval') ?: static::DEFAULT_INTERVAL;
+        $this->unit = $this->request->json('data.unit') ?: static::DEFAULT_UNIT;
+
         $this->calculations = $this->calculateMetrics();
     }
 
@@ -38,10 +49,7 @@ class DashboardMetrics implements Responsable
             Date::now()->addMinutes(30),
             function (): array {
                 $daysCondition = Date::today()
-                    ->sub(vsprintf('%d %s', [
-                        $this->request->input('data.interval'),
-                        $this->request->input('data.unit'),
-                    ]))
+                    ->sub(sprintf('%d %s', $this->interval, $this->unit))
                     ->format('Y-m-d');
 
                 $calculations = $this->request->user()->ownedApplications()
@@ -80,8 +88,8 @@ class DashboardMetrics implements Responsable
     {
         return new Metric([
             'interval' => [
-                'interval' => $this->request->input('data.interval'),
-                'unit' => $this->request->input('data.unit'),
+                'interval' => $this->interval,
+                'unit' => $this->unit,
             ],
             'label' => $metric,
         ]);
