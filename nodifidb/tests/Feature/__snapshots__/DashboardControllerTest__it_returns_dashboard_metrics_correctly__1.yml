@@ -1,4 +1,10 @@
-data:
-    greetings: 'Welcome !'
-    metrics: { applications: { label: 1, interval: { label: '5 days', value: 5, unit: Days } }, settlements: { label: 0, interval: { label: '5 days', value: 5, unit: Days } }, conversions: { label: 0, interval: { label: '5 days', value: 5, unit: Days } } }
-    pipeline: { review: { label: 1, interval: { label: '5 days', value: 5, unit: Days } }, submitted: { label: 0, interval: { label: '5 days', value: 5, unit: Days } }, approved: { label: 0, interval: { label: '5 days', value: 5, unit: Days } }, committed: { label: 0, interval: { label: '5 days', value: 5, unit: Days } } }
+greeting: 'Welcome Testy Test!'
+metrics:
+    applications: { interval: { label: '5 days', value: 5, unit: Days }, label: '0' }
+    settlements: { interval: { label: '5 days', value: 5, unit: Days }, label: '0' }
+    conversions: { interval: { label: '5 days', value: 5, unit: Days }, label: 0% }
+pipeline:
+    review: { interval: { label: '5 days', value: 5, unit: Days }, label: '0' }
+    submitted: { interval: { label: '5 days', value: 5, unit: Days }, label: '0' }
+    approved: { interval: { label: '5 days', value: 5, unit: Days }, label: '0' }
+    committed: { interval: { label: '5 days', value: 5, unit: Days }, label: '0' }

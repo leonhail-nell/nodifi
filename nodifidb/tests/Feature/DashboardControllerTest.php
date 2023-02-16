@@ -37,8 +37,12 @@ class DashboardControllerTest extends TenantedTestCase
     /** @test */
     public function it_returns_dashboard_metrics_correctly()
     {
-        $user = factory(User::class)->states('registered', 'active')->create(['username' => 'testing.transfer.registered']);
-        $application = factory(Application::class)->states(['review', 'owned'])->create(['owner_user_id' => $user->id]);
+        /** @var \App\User */
+        $user = factory(User::class)->states('registered', 'active')->create([
+            'username' => 'testing.transfer.registered',
+            'preferred_name' => 'Testy Test',
+        ]);
+        factory(Application::class)->states(['review'])->create(['owner_user_id' => $user->id]);
 
         $response = $this
         ->getJson(
