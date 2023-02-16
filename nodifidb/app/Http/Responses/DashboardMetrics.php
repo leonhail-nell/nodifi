@@ -23,11 +23,11 @@ class DashboardMetrics implements Responsable
     public function toResponse($request): JsonResponse
     {
         return response()->json([
-            'data' => (new Dashboard([
+            'data' => Dashboard::make([
                 'greeting' => sprintf('Welcome %s!', $this->request->user()->preferred_name ?: $this->request->user()->first_name),
                 'metrics' => $this->gatherMetrics(),
                 'pipeline' => $this->gatherPipeline(),
-            ]))->toArray(),
+            ])->toArray(),
         ]);
     }
 
