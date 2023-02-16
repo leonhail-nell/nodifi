@@ -76,7 +76,7 @@ class DashboardMetrics implements Responsable
         return [
             'applications' => 0,
             'settlements' => 0,
-            'conversions' => 0,
+            'conversions' => '0%',
             'review' => 0,
             'submitted' => 0,
             'approved' => 0,
