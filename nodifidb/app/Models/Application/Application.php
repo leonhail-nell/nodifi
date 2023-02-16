@@ -53,6 +53,7 @@ class Application extends Model
         'status',
         'stage',
         'credit_officer_name',
+        'credit_officer_user_id',
         'settlement_date',
         'approval_date',
         'closed_date',
@@ -1059,4 +1060,18 @@ class Application extends Model
 
         return 'quoted';
     }
+
+    public function creditOfficer(): ?User
+    {
+        return $this->belongsTo(User::class, 'credit_officer_user_id');
+    }
+
+    public function getLoanWriterAttribute() : User
+    {
+        if($this->target == 'Assister') return $this->creditOfficer();
+
+        return $this->owner();
+    }
+
+
 }
