@@ -62,6 +62,24 @@ class DashboardControllerTest extends TenantedTestCase
     }
 
     /** @test */
+    public function it_fallsback_to_defaults_when_no_applications_exist()
+    {
+        $this
+        ->getJson(route('dashboard'), $this->authenticateAs(User::firstWhere('username', 'testing.admin')))
+        ->assertOk()
+        ->tap(function (TestResponse $r) {
+            $this->assertSame('0', $r->json('data.metrics.applications.label'));
+            $this->assertSame('0', $r->json('data.metrics.settlements.label'));
+            $this->assertSame('0%', $r->json('data.metrics.conversions.label'));
+
+            $this->assertSame('0', $r->json('data.pipeline.review.label'));
+            $this->assertSame('0', $r->json('data.pipeline.submitted.label'));
+            $this->assertSame('0', $r->json('data.pipeline.approved.label'));
+            $this->assertSame('0', $r->json('data.pipeline.committed.label'));
+        });
+    }
+
+    /** @test */
     public function it_handles_preferred_name_in_greeting()
     {
         factory(User::class)->states('registered', 'active')->create([
