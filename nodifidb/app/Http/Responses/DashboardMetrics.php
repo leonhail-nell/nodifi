@@ -5,6 +5,7 @@ namespace App\Http\Responses;
 use App\DataTransferObjects\Dashboard;
 use App\DataTransferObjects\Dashboard\Metric;
 use Illuminate\Contracts\Support\Responsable;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Date;
@@ -19,13 +20,13 @@ class DashboardMetrics implements Responsable
         $this->calculations = $this->calculateMetrics();
     }
 
-    public function toResponse($request): array
+    public function toResponse($request): JsonResponse
     {
-        return (new Dashboard([
+        return response()->json((new Dashboard([
             'greeting' => sprintf('Welcome %s!', $this->request->user()->preferred_name ?: $this->request->user()->first_name),
             'metrics' => $this->gatherMetrics(),
             'pipeline' => $this->gatherPipeline(),
-        ]))->toArray();
+        ]))->toArray());
     }
 
     private function calculateMetrics(): array

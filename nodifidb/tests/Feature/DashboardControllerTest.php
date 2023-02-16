@@ -22,16 +22,16 @@ class DashboardControllerTest extends TenantedTestCase
     public function it_can_request_in_new_endpoint()
     {
         $this
-        ->getJson(
-            route('dashboard', [
-                'data' => [
-                    'unit' => 'days',
-                    'interval' => 5,
-                ],
-            ]),
-            $this->authenticateAs($this->resolveActor('admin'))
-        )
-        ->assertOk();
+            ->getJson(
+                route('dashboard', [
+                    'data' => [
+                        'unit' => 'days',
+                        'interval' => 5,
+                    ],
+                ]),
+                $this->authenticateAs($this->resolveActor('admin'))
+            )
+            ->assertOk();
     }
 
     /** @test */
@@ -44,19 +44,19 @@ class DashboardControllerTest extends TenantedTestCase
         ]);
         factory(Application::class)->states(['review'])->create(['owner_user_id' => $user->id]);
 
-        $response = $this
-        ->getJson(
-            route('dashboard', [
-                'data' => [
-                    'unit' => 'days',
-                    'interval' => 5,
-                ],
-            ]),
-            $this->authenticateAs($this->resolveActor('transfer.registered'))
-        )
-        ->assertOk()
-        ->json();
-
-        $this->assertMatchesObjectSnapshot($response);
+        $this->assertMatchesObjectSnapshot(
+            $this
+                ->getJson(
+                    route('dashboard', [
+                        'data' => [
+                            'unit' => 'days',
+                            'interval' => 5,
+                        ],
+                    ]),
+                    $this->authenticateAs($this->resolveActor('transfer.registered'))
+                )
+                ->assertOk()
+            ->json()
+        );
     }
 }
