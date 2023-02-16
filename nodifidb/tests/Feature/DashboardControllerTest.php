@@ -4,6 +4,7 @@ namespace Tests\Feature\Postman\Authentication;
 
 use App\Models\Application\Application;
 use App\User;
+use Illuminate\Testing\TestResponse;
 use Spatie\Snapshots\MatchesSnapshots;
 use Tests\Concerns\AuthenticatesApiUsers;
 use Tests\TenantedTestCase;
@@ -56,7 +57,53 @@ class DashboardControllerTest extends TenantedTestCase
                     $this->authenticateAs($this->resolveActor('transfer.registered'))
                 )
                 ->assertOk()
-            ->json()
+                ->json('data')
         );
+    }
+
+    /** @test */
+    public function it_handles_preferred_name_in_greeting()
+    {
+        factory(User::class)->states('registered', 'active')->create([
+            'username' => 'testing.transfer.registered',
+            'preferred_name' => 'Drake',
+            'first_name' => 'Aubrey',
+        ]);
+
+        $this
+            ->getJson(
+                route('dashboard', [
+                    'data' => [
+                        'unit' => 'days',
+                        'interval' => 5,
+                    ],
+                ]),
+                $this->authenticateAs($this->resolveActor('transfer.registered'))
+            )
+        ->assertOk()
+        ->tap(fn (TestResponse $r) => $this->assertSame('Welcome Drake!', $r->json('data.greeting')));
+    }
+
+    /** @test */
+    public function it_falls_back_to_first_name_in_greeting()
+    {
+        factory(User::class)->states('registered', 'active')->create([
+            'username' => 'testing.transfer.registered',
+            'preferred_name' => null,
+            'first_name' => 'Aubrey',
+        ]);
+
+        $this
+            ->getJson(
+                route('dashboard', [
+                    'data' => [
+                        'unit' => 'days',
+                        'interval' => 5,
+                    ],
+                ]),
+                $this->authenticateAs($this->resolveActor('transfer.registered'))
+            )
+        ->assertOk()
+        ->tap(fn (TestResponse $r) => $this->assertSame('Welcome Aubrey!', $r->json('data.greeting')));
     }
 }
