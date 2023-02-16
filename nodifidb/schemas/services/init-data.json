@@ -26,6 +26,7 @@
                                     "status": "Draft",
                                     "stage": "Active",
                                     "credit-officer-name": null,
+                                    "credit-officer-user-id": null,
                                     "settlement-officer-name": null,
                                     "settlement-date": null,
                                     "approval-date": null,
@@ -1597,6 +1598,12 @@
                                                         ]
                                                     },
                                                     "credit-officer-name": {
+                                                        "type": [
+                                                            "string",
+                                                            "null"
+                                                        ]
+                                                    },
+                                                    "credit-officer-user-id": {
                                                         "type": [
                                                             "string",
                                                             "null"
