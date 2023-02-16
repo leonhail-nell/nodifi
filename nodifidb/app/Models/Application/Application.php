@@ -1061,7 +1061,7 @@ class Application extends Model
         return 'quoted';
     }
 
-    public function creditOfficer(): ?User
+    public function creditOfficer()
     {
         return $this->belongsTo(User::class, 'credit_officer_user_id');
     }
