@@ -51,12 +51,7 @@ class StoreConnectorRequest extends FormRequest
         $this->authorizeWithValidator($validator);
 
         $validator->after(function (Validator $validator) {
-            /** @var \App\Models\Application\ConnectorType|null */
-            $connectorType = ConnectorType::active()->firstWhere('slug', $this->input('connector-type'));
-
-            if ($validator->errors()->isEmpty()
-                && ! is_null($connectorType)
-                && ! $connectorType->makeCredentials($this->input('settings'))->makeTester()->test()) {
+            if ($this->hasCredentialsError($validator)) {
                 $validator->errors()->add('settings', 'The provided lender credentials are invalid.');
             }
         });
@@ -65,5 +60,11 @@ class StoreConnectorRequest extends FormRequest
     public function connectorType(): ConnectorType
     {
         return ConnectorType::active()->firstWhere('slug', $this->input('connector-type'));
+    }
+
+    private function hasCredentialsError(Validator $validator)
+    {
+        return $validator->errors()->isEmpty()
+            && ! $this->connectorType()->makeCredentials($this->input('settings'))->makeTester()->test();
     }
 }

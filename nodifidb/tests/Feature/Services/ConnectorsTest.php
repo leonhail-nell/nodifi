@@ -6,7 +6,8 @@ use App\Lenders\Credentials\Credentials;
 use App\Models\Application\Connector;
 use App\Models\Application\ConnectorType;
 use Illuminate\Http\Response;
-use Illuminate\Support\Facades\Http;
+use Sammyjo20\Saloon\Http\MockResponse;
+use Sammyjo20\SaloonLaravel\Facades\Saloon;
 use Tests\TenantedTestCase;
 
 /**
@@ -88,7 +89,9 @@ class ConnectorsTest extends TenantedTestCase
      */
     public function it_creates_a_connector($connectorTypeSlug, $settings, $expectedSettings)
     {
-        Http::fake();
+        Saloon::fake([
+            MockResponse::make([], 200),
+        ]);
 
         $this
             ->postJson(route('connectors.store'), [
@@ -121,7 +124,9 @@ class ConnectorsTest extends TenantedTestCase
      */
     public function it_fails_to_create_connector_with_invalid_settings($request, $errorKeys)
     {
-        Http::fake();
+        Saloon::fake([
+            MockResponse::make([], 200),
+        ]);
 
         $this
             ->postJson(route('connectors.store'), $request, $this->authenticateAsActor())
