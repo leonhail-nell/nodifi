@@ -131,6 +131,19 @@ class PlentiTest extends TenantedTestCase
         $this->requestFromApplication($application);
     }
 
+    /** @test */
+    public function it_builds_request_from_application_asset_previous_employment()
+    {
+        $application = Application::firstWhere('guid', SubmittableApplicationsTestSeeder::APPLICATION_SECURED_PLENTI);
+        $application
+            ->getPrimaryPerson()
+            ->incomes()
+            ->firstWhere('income_situation', '=', 'Secondary')
+            ->delete();
+
+        $this->requestFromApplication($application);
+    }
+
     private function requestFromApplication($application)
     {
         $request = new SubmitApplicationRequest($application);

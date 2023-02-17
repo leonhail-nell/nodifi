@@ -81,9 +81,9 @@ use Spatie\Enum\Enum;
  */
 class Occupation extends Enum
 {
-    public static function fromIncome(?Income $income): Occupation
+    public static function fromIncome(Income $income): Occupation
     {
-        return static::tryFrom(data_get($income, 'lender_plenti_occupation')) ?: static::other();
+        return static::tryFrom($income->lender_plenti_occupation) ?: static::other();
     }
 
     protected static function values(): array
