@@ -74,7 +74,7 @@ class LeadCompleted extends SalesforcePush implements ShouldQueue
                 if (! Form::tryFrom($this->lead->form)->equals(Form::tickNFlick())) {
                     if (is_null($this->lead->application_type)) {
                         $this->lead->update(['application_type' => $this->application->applicationType()]);
-                        $this->application->update(['target' => 'Lender']);
+                        $this->application->forceFill(['target' => 'Lender'])->save();
                     }
                 }
 
