@@ -2,7 +2,6 @@
 
 namespace App\Nodifi\Services;
 
-use App\Http\Helpers\JsonApi\Resources;
 use App\Jobs\LenderSubmitApplication as LenderSubmitApplicationJob;
 use App\Lenders\SocietyOne\SubmitApplicationFactory as SocietyOneSubmitApplicationFactory;
 use App\Models\Application\Application;
@@ -52,9 +51,15 @@ class LenderSubmitService extends ApplicationSubmitService
 
         $lenderSubmission = $this->createLenderSubmission();
 
-        $this->submitToLender($this->application);
+        abort_if(
+            is_null($lenderSubmission), // if we fail to create the submission record we need to abort
+            400,
+            'Failed to create lender submission record for Application '.$this->application->id
+        );
 
-        if ($lenderSubmission->refresh()->status->isLenderSubmissionSuccessful()) {
+        $this->submitToLender($this->application, $lenderSubmission);
+
+        if ($lenderSubmission->refresh()?->status?->isLenderSubmissionSuccessful()) {
             $this->responseData = [
                 'message' => $lenderSubmission->status,
                 'data' => [
@@ -88,10 +93,10 @@ class LenderSubmitService extends ApplicationSubmitService
         return $this;
     }
 
-    private function createLenderSubmission(): LenderSubmission
+    private function createLenderSubmission(): ?LenderSubmission
     {
         return $this->application->lenderSubmissions()->save(
-            Resources::getModel('lender-submissions')->make()->forceFill([
+            LenderSubmission::make()->forceFill([
                 'lender_id' => $this->application->selectionLenderQuoteAlgorithm()->lender->id,
                 'lender_quote_algorithm_slug' => $this->application->selectionLenderQuoteAlgorithm()->slug,
                 'active' => 1,
@@ -99,7 +104,7 @@ class LenderSubmitService extends ApplicationSubmitService
         );
     }
 
-    private function submitToLender(Application $application)
+    private function submitToLender(Application $application, LenderSubmission $lenderSubmission)
     {
         $lenderSlug = $this->application->selectionLenderQuoteAlgorithm()->slug;
 
@@ -111,8 +116,6 @@ class LenderSubmitService extends ApplicationSubmitService
             'nod-asset-pepper-consumer' => PepperSubmitApplication::class,
             default => null,
         };
-
-        $lenderSubmission = $this->application->getActiveLenderSubmissionFromLenderSlug($lenderSlug);
 
         if (! $this->application->target->isAssister()) {
             $lenderSubmission->update([

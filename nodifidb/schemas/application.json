@@ -109,6 +109,9 @@
                 "credit-officer-name": {
                     "type": ["string", "null"]
                 },
+                "credit-officer-user-id": {
+                    "type": ["string", "null"]
+                },
                 "settlement-officer-name": {
                     "type": ["string", "null"]
                 },

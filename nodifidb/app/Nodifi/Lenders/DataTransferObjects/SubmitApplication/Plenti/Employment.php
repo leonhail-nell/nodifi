@@ -4,8 +4,7 @@ declare(strict_types=1);
 
 namespace App\Nodifi\Lenders\DataTransferObjects\SubmitApplication\Plenti;
 
-use App\Http\Helpers\Nodifi\Api\ProxyHelpers;
-use App\Models\Application\Person;
+use App\Models\Application\Income;
 use App\Nodifi\Enum\Values\Lookups\Plenti\EmploymentType;
 use App\Nodifi\Lenders\DataTransferObjects\SubmitApplication\PlentiSubmitApplicationRequest;
 use App\Nodifi\Lenders\Enum\Plenti\Industry;
@@ -37,18 +36,16 @@ class Employment extends PlentiSubmitApplicationRequest
         ]));
     }
 
-    public static function fromModel(Person $person): self
+    public static function fromModel(Income $income): self
     {
-        $currentIncome = ProxyHelpers::getCurrentIncome($person->incomes);
-
         return new static([
-            'type' => static::employmentType($person),
-            'employer' => data_get($currentIncome, 'employer_name') ?: 'N/A',
-            'industry' => Industry::fromIncome($currentIncome),
-            'occupation' => Occupation::fromIncome($currentIncome),
-            'years' => data_get($currentIncome, 'years') ?: 0,
-            'months' => data_get($currentIncome, 'months') ?: 0,
-            'isCurrent' => true,
+            'type' => static::employmentType($income->people->first()),
+            'employer' => $income->employer_name ?: 'N/A',
+            'industry' => Industry::fromIncome($income),
+            'occupation' => Occupation::fromIncome($income),
+            'years' => $income->years ?? 0,
+            'months' => $income->months ?? 0,
+            'isCurrent' => $income->isCurrent(),
         ]);
     }
 

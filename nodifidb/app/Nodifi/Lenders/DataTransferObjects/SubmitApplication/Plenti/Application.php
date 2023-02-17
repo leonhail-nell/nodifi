@@ -5,7 +5,9 @@ declare(strict_types=1);
 namespace App\Nodifi\Lenders\DataTransferObjects\SubmitApplication\Plenti;
 
 use App\Models\Application\Application as ApplicationModel;
+use App\Models\Application\Income as IncomeApplication;
 use App\Models\Application\Liability;
+use App\Models\Application\Person;
 use App\Nodifi\Enum\Kinds\Expense;
 use App\Nodifi\Enum\Values\Lookups\Plenti\DebtType;
 use App\Nodifi\Lenders\DataTransferObjects\SubmitApplication\PlentiSubmitApplicationRequest;
@@ -62,9 +64,7 @@ class Application extends PlentiSubmitApplicationRequest
             'expenses' => Expenses::fromModel($primaryPerson, $livingExpense),
             'housing' => Housing::fromModel($primaryPerson, $currentOccupancy),
             'income' => Income::fromModel($primaryPerson, $spouseOfPrimaryPerson, $primaryBusiness),
-            'employment' => [
-                Employment::fromModel($primaryPerson),
-            ],
+            'employment' => static::mapEmployment($primaryPerson),
             'bank' => Bank::fromModel($application->loan),
             'broker' => Broker::fromModel($application),
             'loan' => Loan::fromModel($application->loan, $application->purchases->first()),
@@ -83,5 +83,15 @@ class Application extends PlentiSubmitApplicationRequest
         }
 
         return new static($parameters);
+    }
+
+    private static function mapEmployment(Person $person)
+    {
+        return $person
+            ->incomes
+            ->reject(fn (IncomeApplication $income) => $income->isSecondary())
+            ->map(fn (IncomeApplication $income) => Employment::fromModel($income))
+            ->values()
+            ->toArray();
     }
 }

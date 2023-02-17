@@ -130,7 +130,11 @@ abstract class Credentials implements Arrayable, Jsonable, Stringable
 
     private static function forAssisterApplication(Application $application): self
     {
-        return static::defaultFor($application->selectionLenderQuoteAlgorithm()->slug);
+        return $application->creditOfficer?->ownedConnectors
+            ->first(function (Connector $connector) use ($application) {
+                return $connector->active === true
+                    && $connector->type->is($application->loan->selectedLenderQuoteAlgorithm->lenderSubmissionConnectorType);
+            }) ?? static::defaultFor($application->selectionLenderQuoteAlgorithm()->slug);
     }
 
     /**
