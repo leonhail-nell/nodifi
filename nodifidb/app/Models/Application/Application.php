@@ -615,13 +615,12 @@ class Application extends Model
         }
     }
 
-    public function isCommercial()
+    public function isCommercial(): bool
     {
-        // ! will return false if no loan is present
-        return ($this->loan->finance_for_business_purposes ?? 'No') === 'Yes';
+        return $this->loan?->isCommercial() ?: false;
     }
 
-    public function isConsumer()
+    public function isConsumer(): bool
     {
         return ! $this->isCommercial();
     }
