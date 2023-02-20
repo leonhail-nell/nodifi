@@ -2,9 +2,9 @@
 
 namespace Tests\Feature\Lenders\Requests\SubmitApplication;
 
+use App\Lenders\SocietyOne\Requests\SubmitApplicationQuoteRequest;
+use App\Lenders\SocietyOne\Requests\SubmitApplicationRequest as SocietyOneSubmitApplicationRequest;
 use App\Models\Application\Application;
-use App\Nodifi\Lenders\Requests\SocietyOne\SubmitApplicationQuoteRequest;
-use App\Nodifi\Lenders\Requests\SocietyOne\SubmitApplicationRequest as SocietyOneSubmitApplicationRequest;
 use Carbon\Carbon;
 use Illuminate\Support\Facades\Storage;
 use Spatie\Snapshots\MatchesSnapshots;

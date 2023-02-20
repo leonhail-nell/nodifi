@@ -106,8 +106,8 @@ class SubmitApplication extends BaseApi implements SubmitsApplications
     protected function filename(): string
     {
         return vsprintf('application_%s_%s.pdf', [
-            Str::snake($this->application->calculation->application_name),
-            now()->format('YmdHis'),
+            Str::of($this->application->calculation->application_name)->lower()->snake(),
+            now()->format('Ymd'),
         ]);
     }
 
@@ -157,7 +157,7 @@ class SubmitApplication extends BaseApi implements SubmitsApplications
                 'brokerPhone' => data_get($this->request, 'broker_phone'),
             ],
             'template' => 'emails/templates/morris',
-            'attachment' => $files->map(fn ($filePath) => "app/{$filePath}")->toArray(),
+            'attachment' => $files->toArray(),
         ]))->sendMail();
     }
 

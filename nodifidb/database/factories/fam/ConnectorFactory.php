@@ -2,13 +2,13 @@
 
 /** @var \Illuminate\Database\Eloquent\Factory $factory */
 
+use App\Lenders\SocietyOne\Credentials\Unsecured as SocietyOneUnsecured;
 use App\Models\Application\Connector;
 use App\Models\Application\ConnectorType;
 use App\Nodifi\Lenders\Credentials\Morris\Asset as MorrisAsset;
 use App\Nodifi\Lenders\Credentials\NowFinance\Personal as NowFinancePersonal;
 use App\Nodifi\Lenders\Credentials\Plenti\Asset;
 use App\Nodifi\Lenders\Credentials\Plenti\Personal;
-use App\Nodifi\Lenders\Credentials\SocietyOne\Personal as SocietyOnePersonal;
 use App\Nodifi\Lenders\Credentials\Wisr\Asset as WisrAsset;
 use App\Nodifi\Lenders\Credentials\Wisr\Personal as WisrPersonal;
 use Illuminate\Support\Facades\Config;
@@ -39,8 +39,8 @@ $factory->state(Connector::class, 'now-finance', fn () => [
 ]);
 
 $factory->state(Connector::class, 'society-one', fn () => [
-    'connector_type_id' => ConnectorType::where('slug', ConnectorType::SOCIETY_ONE_PERSONAL)->value('id'),
-    'settings' => SocietyOnePersonal::make([
+    'connector_type_id' => ConnectorType::where('slug', ConnectorType::SOCIETY_ONE_UNSECURED)->value('id'),
+    'settings' => SocietyOneUnsecured::make([
         'aggregator-id' => 'society one factory aggregator',
         'broker-id' => 'society one factory broker',
         'api-key' => 'society one factory api key',
@@ -48,8 +48,8 @@ $factory->state(Connector::class, 'society-one', fn () => [
 ]);
 
 $factory->state(Connector::class, 'society-one-uat', fn () => [
-    'connector_type_id' => ConnectorType::where('slug', ConnectorType::SOCIETY_ONE_PERSONAL)->value('id'),
-    'settings' => SocietyOnePersonal::make([
+    'connector_type_id' => ConnectorType::where('slug', ConnectorType::SOCIETY_ONE_UNSECURED)->value('id'),
+    'settings' => SocietyOneUnsecured::make([
         'aggregator-id' => Config::get('services.society-one.aggregator-id'),
         'broker-id' => Config::get('services.society-one.broker-id'),
         'api-key' => Config::get('services.society-one.api-key'),

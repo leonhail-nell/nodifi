@@ -3,6 +3,7 @@
 namespace App\Models\Application;
 
 use App\Models\Model;
+use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class LenderQuoteAlgorithm extends Model
@@ -75,5 +76,10 @@ class LenderQuoteAlgorithm extends Model
     public function scopeSlug($query, $slug)
     {
         return $query->firstWhere('slug', $slug);
+    }
+
+    public static function fromLenderSlug(string $slug): Collection
+    {
+        return static::whereHas('lender', fn ($query) => $query->where('slug', $slug))->get();
     }
 }

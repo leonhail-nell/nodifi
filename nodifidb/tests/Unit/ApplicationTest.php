@@ -430,6 +430,32 @@ class ApplicationTest extends TenantedTestCase
         $this->assertSame($expected, $application->selectionLenderQuoteAlgorithm()->slug);
     }
 
+    /** @test */
+    public function it_identifies_commercial_applications()
+    {
+        /** @var \App\Models\Application\Application */
+        $application = factory(Application::class)->create();
+        $application->loan()->save(
+            factory(Loan::class)->state('commercial-entity')->make()
+        );
+
+        $this->assertTrue($application->isCommercial());
+        $this->assertFalse($application->isConsumer());
+    }
+
+    /** @test */
+    public function it_identifies_consumer_applications()
+    {
+        /** @var \App\Models\Application\Application */
+        $application = factory(Application::class)->create();
+        $application->loan()->save(
+            factory(Loan::class)->state('consumer-individual')->make()
+        );
+
+        $this->assertTrue($application->isConsumer());
+        $this->assertFalse($application->isCommercial());
+    }
+
     public function actualLenderProvider(): array
     {
         return [

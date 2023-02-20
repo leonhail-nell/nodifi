@@ -1,0 +1,152 @@
+<?php
+
+namespace Tests\Feature\Postman\Authentication;
+
+use App\Models\Application\Application;
+use App\User;
+use Illuminate\Testing\TestResponse;
+use Spatie\Snapshots\MatchesSnapshots;
+use Tests\Concerns\AuthenticatesApiUsers;
+use Tests\TenantedTestCase;
+
+/**
+ * @group Dashboard
+ * @group Dashboard-Metrics
+ */
+class DashboardControllerTest extends TenantedTestCase
+{
+    use AuthenticatesApiUsers;
+    use MatchesSnapshots;
+
+    protected function setUp(): void
+    {
+        parent::setUp();
+    }
+
+    /** @test */
+    public function it_can_request_in_new_endpoint()
+    {
+        $this
+            ->getJson(
+                route('dashboard', [
+                    'data' => [
+                        'unit' => 'days',
+                        'interval' => 5,
+                    ],
+                ]),
+                $this->authenticateAs($this->resolveActor('admin'))
+            )
+            ->assertOk();
+    }
+
+    /** @test */
+    public function it_returns_dashboard_metrics_correctly()
+    {
+        /** @var \App\User */
+        $user = factory(User::class)->states('registered', 'active')->create([
+            'username' => 'testing.transfer.registered',
+            'preferred_name' => 'Testy Test',
+        ]);
+        factory(Application::class)->states(['review'])->create(['owner_user_id' => $user->id]);
+
+        $this->assertMatchesObjectSnapshot(
+            $this
+                ->getJson(
+                    route('dashboard', [
+                        'data' => [
+                            'unit' => 'days',
+                            'interval' => 5,
+                        ],
+                    ]),
+                    $this->authenticateAs($this->resolveActor('transfer.registered'))
+                )
+                ->assertOk()
+                ->json('data')
+        );
+    }
+
+    /** @test */
+    public function it_fallsback_to_defaults_when_no_applications_exist()
+    {
+        $this
+        ->getJson(route('dashboard'), $this->authenticateAs(User::firstWhere('username', 'testing.admin')))
+        ->assertOk()
+        ->tap(function (TestResponse $r) {
+            $this->assertSame('0', $r->json('data.metrics.applications.label'));
+            $this->assertSame('0', $r->json('data.metrics.settlements.label'));
+            $this->assertSame('0%', $r->json('data.metrics.conversions.label'));
+
+            $this->assertSame('0', $r->json('data.pipeline.review.label'));
+            $this->assertSame('0', $r->json('data.pipeline.submitted.label'));
+            $this->assertSame('0', $r->json('data.pipeline.approved.label'));
+            $this->assertSame('0', $r->json('data.pipeline.committed.label'));
+        });
+    }
+
+    /** @test */
+    public function it_accepts_unit_and_interval_via_route()
+    {
+        $this
+            ->getJson(route('dashboard', [
+                'data' => [
+                    'interval' => 7,
+                    'unit' => 'days',
+                ],
+            ]), $this->authenticateAs(User::firstWhere('username', 'testing.admin')))
+            ->assertOk()
+            ->tap(function (TestResponse $r) {
+                collect($r->json('data.metrics'))
+                    ->merge(collect($r->json('data.pipeline')))
+                    ->pluck('interval')->each(function (array $interval) {
+                        $this->assertSame(7, $interval['value']);
+                        $this->assertSame('Days', $interval['unit']);
+                    });
+            });
+    }
+
+    /** @test */
+    public function it_handles_preferred_name_in_greeting()
+    {
+        factory(User::class)->states('registered', 'active')->create([
+            'username' => 'testing.transfer.registered',
+            'preferred_name' => 'Drake',
+            'first_name' => 'Aubrey',
+        ]);
+
+        $this
+            ->getJson(
+                route('dashboard', [
+                    'data' => [
+                        'unit' => 'days',
+                        'interval' => 5,
+                    ],
+                ]),
+                $this->authenticateAs($this->resolveActor('transfer.registered'))
+            )
+        ->assertOk()
+        ->tap(fn (TestResponse $r) => $this->assertSame('Welcome Drake!', $r->json('data.greeting')));
+    }
+
+    /** @test */
+    public function it_falls_back_to_first_name_in_greeting()
+    {
+        factory(User::class)->states('registered', 'active')->create([
+            'username' => 'testing.transfer.registered',
+            'preferred_name' => null,
+            'first_name' => 'Aubrey',
+        ]);
+
+        $this
+            ->getJson(
+                route('dashboard', [
+                    'data' => [
+                        'unit' => 'days',
+                        'interval' => 5,
+                    ],
+                ]),
+                $this->authenticateAs($this->resolveActor('transfer.registered'))
+            )
+        ->assertOk()
+        ->tap(fn (TestResponse $r) => $this->assertSame('Welcome Aubrey!', $r->json('data.greeting')));
+    }
+}

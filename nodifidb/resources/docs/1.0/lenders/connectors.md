@@ -227,4 +227,4 @@ $credentials->apiKey; // nakatomi-financial-customer
 - `App\Nodifi\Lenders\Credentials\NowFinance\Personal`
 - `App\Nodifi\Lenders\Credentials\Plenti\Asset`
 - `App\Nodifi\Lenders\Credentials\Plenti\Personal`
-- `App\Nodifi\Lenders\Credentials\SocietyOne\Personal`
+- `App\Lenders\SocietyOne\Credentials\Unsecured`

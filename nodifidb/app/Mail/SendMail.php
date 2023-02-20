@@ -19,7 +19,7 @@ class SendMail extends Mailable
     public function build()
     {
         collect($this->data->attachment ?? [])
-            ->each(fn (string $path) => $this->attach(storage_path($path)));
+            ->each(fn (string $path) => $this->attachFromStorage($path));
 
         return $this
             ->from(...$this->configureSender())

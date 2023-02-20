@@ -3,6 +3,7 @@
 use App\Providers\BoxApiServiceProvider;
 use App\Providers\CollectionServiceProvider;
 use App\Providers\GoogleDriveServiceProvider;
+use App\Providers\ModelObserverProvider;
 use App\Providers\MoneyProvider;
 use App\Providers\TenantEncryptionProvider;
 
@@ -220,6 +221,7 @@ return [
         GoogleDriveServiceProvider::class,
         MoneyProvider::class,
         BoxApiServiceProvider::class,
+        ModelObserverProvider::class,
 
     ],
 

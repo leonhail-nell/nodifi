@@ -147,8 +147,8 @@
             "vendor/bin/phpunit tests/Feature/SimpleKyc"
         ],
         "helpers": [
-            "@php artisan ide-helper:generate",
-            "@php artisan ide-helper:models -N"
+            "@php artisan tenants:run ide-helper:generate",
+            "@php artisan tenants:run ide-helper:models --option=\"nowrite=1\""
         ],
         "lint": [
             "vendor/bin/tlint"

@@ -3,13 +3,15 @@
 namespace App\Http\Controllers\Api\Proxies\Nodifi;
 
 use App\Events\Services\TriggeredService;
-use App\Http\Controllers\Api\LenderApiController;
 use App\Http\Helpers\Nodifi\Api\ProxyHelpers;
+use App\Lenders\SocietyOne\RunQuoteFactory;
 use App\Models\Application\LenderQuoteAlgorithm;
+use App\Nodifi\Lenders\NowFinance\RunQuote as NowFinanceRunQuote;
+use App\Nodifi\Lenders\Plenti\RunQuote as PlentiRunQuote;
 use Exception;
-use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Validator;
+use Illuminate\Support\Str;
 
 class QuoteController extends NodifiApiController
 {
@@ -130,8 +132,6 @@ class QuoteController extends NodifiApiController
 
         $this->setPostParams($NOD_request_payload);
 
-        // Log::info('Payload: '.json_encode($this->post_params, JSON_PRETTY_PRINT)); // for debug
-
         $rules = ProxyHelpers::getRequiredFields('quotes');
         $validate = Validator::make($this->post_params, $rules);
 
@@ -233,13 +233,26 @@ class QuoteController extends NodifiApiController
                 $result['lenders'][$lender] = $nv1Lenders[$lender];
                 unset($includedLenders[$key]);
             } else {
-                if (substr($lender, 0, 3) == 'api') {
-                    $nonProxyLenders = new LenderApiController($lender, $application);
-                    $nonProxyLenders = $nonProxyLenders->run();
+                if (Str::of($lender)->startsWith('api')) {
+                    $runQuoteClass = match ($lender) {
+                        'api-personal-now-finance' => NowFinanceRunQuote::class,
+                        'api-personal-society-one' => RunQuoteFactory::class,
+                        'api-personal-plenti' => PlentiRunQuote::class,
+                        default => null
+                    };
 
-                    if ($nonProxyLenders) {
-                        $result['lenders'] = array_merge($result['lenders'], $nonProxyLenders);
-                        unset($includedLenders[$key]);
+                    if ($runQuoteClass) {
+                        $apiQuoteResult = app($runQuoteClass, [
+                            'application' => $application,
+                            'lenderSlug' => $lender,
+                            'authenticatedUser' => auth()->user(),
+                        ])->run();
+
+                        if ($apiQuoteResult) {
+                            $lenderResult = ['lenders' => [$lender => $apiQuoteResult]];
+                            $result = array_merge($result, $lenderResult);
+                            unset($includedLenders[$key]);
+                        }
                     }
                 }
             }
@@ -262,7 +275,7 @@ class QuoteController extends NodifiApiController
 
         foreach ($this->lendersSelected as $name => $lender) {
             if ($lender['include'] == 'Yes') {
-                array_push($includedLenders, $name);
+                $includedLenders[] = $name;
             }
         }
 
@@ -275,10 +288,10 @@ class QuoteController extends NodifiApiController
             ->with('lender')
             ->whereIn('slug', $includedLenders)
             ->get()
-            ->mapWithKeys(fn (LenderQuoteAlgorithm $lenderQuoteAlgo) => [
-                $lenderQuoteAlgo->slug => [
-                    'name' => $lenderQuoteAlgo->lender->name,
-                    'logo-class' => $lenderQuoteAlgo->lender->logo,
+            ->mapWithKeys(fn (LenderQuoteAlgorithm $lqa) => [
+                $lqa->slug => [
+                    'name' => $lqa->lender->name,
+                    'logo-class' => $lqa->lender->logo,
                     'supporting-docs' => [
                         'Please check with lender.',
                     ],

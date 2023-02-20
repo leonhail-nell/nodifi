@@ -32,7 +32,7 @@ class SubmitApplicationTest extends TenantedTestCase
             'broker-name' => 'Test Broker Name',
             'broker-email' => 'test+broker@morris.nodifi.test',
             'broker-phone' => '0498765432',
-            'morris-submission-email' => 'test+submission@morris.no[difi.test',
+            'morris-submission-email' => 'test+submission@morris.nodifi.test',
         ]]);
 
         Storage::fake();
@@ -81,7 +81,7 @@ class SubmitApplicationTest extends TenantedTestCase
         Mail::assertSent(SendMail::class, function (SendMail $mail) {
             $mail->build();
 
-            $attachments = collect($mail->attachments);
+            $attachments = collect($mail->diskAttachments);
 
             return $mail->data->body['calculationAppName'] == 'Jane Smith'
                 && $mail->data->body['brokerName'] == 'Test Broker Name'
@@ -90,14 +90,14 @@ class SubmitApplicationTest extends TenantedTestCase
                 && $mail->data->template == 'emails/templates/morris'
                 && $mail->data->subject == 'Submission - Jane Smith'
                 && $mail->hasCc('testing.user@nodifi.com.au')
-                && $mail->hasTo('test+submission@morris.no[difi.test')
+                && $mail->hasTo('test+submission@morris.nodifi.test')
                 && $attachments->count() === 9
                 // Ensure that the generated PDF document was included, along with the original 8 files
                 && $attachments->contains(function ($value) {
-                    return Str::endsWith($value['file'], '/morris_application_jane_smith_20221202100000.pdf');
+                    return Str::endsWith($value['path'], '/morris_application_jane_smith_20221202.pdf');
                 })
                 && $attachments->contains(function ($value) {
-                    return Str::endsWith($value['file'], '/application-pdf.pdf');
+                    return Str::endsWith($value['path'], '/application-pdf.pdf');
                 });
         });
     }
@@ -129,7 +129,7 @@ class SubmitApplicationTest extends TenantedTestCase
                 $this->authenticateAs($this->resolveActor('user'))
             )
             ->assertOk()
-            ->assertJsonPath('data.external-reference', 'morris_application_jane_smith_20221202100000.pdf');
+            ->assertJsonPath('data.external-reference', 'morris_application_jane_smith_20221202.pdf');
     }
 
     /** @test */
@@ -211,7 +211,7 @@ class SubmitApplicationTest extends TenantedTestCase
                             'name' => 'morris_sample.jpg',
                         ],
                         [
-                            'name' => 'morris_application_jane_smith_20221202100000.pdf',
+                            'name' => 'morris_application_jane_smith_20221202.pdf',
                         ],
                         [
                             'name' => 'application-pdf.pdf',
@@ -239,7 +239,7 @@ class SubmitApplicationTest extends TenantedTestCase
         Storage::assertMissing("files/{$application->guid}/morris_sample.png");
         Storage::assertMissing("files/{$application->guid}/morris_sample.jpeg");
         Storage::assertMissing("files/{$application->guid}/morris_sample.jpg");
-        Storage::assertMissing("files/{$application->guid}/morris_application_jane_smith_20221202100000.pdf");
+        Storage::assertMissing("files/{$application->guid}/morris_application_jane_smith_20221202.pdf");
         Storage::assertMissing("application-pdf/{$application->guid}/application-pdf.pdf");
     }
 
@@ -297,7 +297,7 @@ class SubmitApplicationTest extends TenantedTestCase
         Storage::assertExists("files/{$application->guid}/morris_sample.png");
         Storage::assertExists("files/{$application->guid}/morris_sample.jpeg");
         Storage::assertExists("files/{$application->guid}/morris_sample.jpg");
-        Storage::assertExists("files/{$application->guid}/morris_application_jane_smith_20221202100000.pdf");
+        Storage::assertExists("files/{$application->guid}/morris_application_jane_smith_20221202.pdf");
         Storage::assertExists("application-pdf/{$application->guid}/application-pdf.pdf");
     }
 
@@ -321,7 +321,7 @@ class SubmitApplicationTest extends TenantedTestCase
                 ->andReturn([
                     'entries' => [
                         [
-                            'name' => 'morris_application_jane_smith_20221202100000.pdf',
+                            'name' => 'morris_application_jane_smith_20221202.pdf',
                         ],
                         [
                             'name' => 'application-pdf.pdf',
@@ -345,7 +345,7 @@ class SubmitApplicationTest extends TenantedTestCase
         Mail::assertSent(SendMail::class, function (SendMail $mail) use ($requiresConnector) {
             $mail->build();
 
-            $attachments = collect($mail->attachments);
+            $attachments = collect($mail->diskAttachments);
 
             return $mail->data->body['calculationAppName'] == 'Jane Smith'
                 && $mail->data->body['brokerName'] == ($requiresConnector ? 'morris factory broker name' : 'Test Broker Name')
@@ -354,18 +354,18 @@ class SubmitApplicationTest extends TenantedTestCase
                 && $mail->data->template == 'emails/templates/morris'
                 && $mail->data->subject == 'Submission - Jane Smith'
                 && $mail->hasCc('testing.user@nodifi.com.au')
-                && $mail->hasTo('test+submission@morris.no[difi.test')
+                && $mail->hasTo('test+submission@morris.nodifi.test')
                 && $attachments->count() === 2
                 // Ensure that the generated PDF document was attached
                 && $attachments->contains(function ($value) {
-                    return Str::endsWith($value['file'], '/morris_application_jane_smith_20221202100000.pdf');
+                    return Str::endsWith($value['path'], '/morris_application_jane_smith_20221202.pdf');
                 })
                 && $attachments->contains(function ($value) {
-                    return Str::endsWith($value['file'], '/application-pdf.pdf');
+                    return Str::endsWith($value['path'], '/application-pdf.pdf');
                 });
         });
 
-        Storage::assertMissing("files/{$application->guid}/morris_application_jane_smith_20221202100000.pdf");
+        Storage::assertMissing("files/{$application->guid}/morris_application_jane_smith_20221202.pdf");
         Storage::assertMissing("application-pdf/{$application->guid}/application-pdf.pdf");
     }
 
@@ -419,7 +419,7 @@ class SubmitApplicationTest extends TenantedTestCase
         Storage::assertExists("files/{$application->guid}/morris_sample.png");
         Storage::assertExists("files/{$application->guid}/morris_sample.jpeg");
         Storage::assertExists("files/{$application->guid}/morris_sample.jpg");
-        Storage::assertExists("files/{$application->guid}/morris_application_jane_smith_20221202100000.pdf");
+        Storage::assertExists("files/{$application->guid}/morris_application_jane_smith_20221202.pdf");
         Storage::assertExists("application-pdf/{$application->guid}/application-pdf.pdf");
     }
 

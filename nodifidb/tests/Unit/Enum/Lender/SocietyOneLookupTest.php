@@ -2,15 +2,15 @@
 
 namespace Tests\Unit\Enum\Lender;
 
-use App\Nodifi\Enum\Values\Lookups\SocietyOne\DebtType;
-use App\Nodifi\Enum\Values\Lookups\SocietyOne\EmploymentType;
-use App\Nodifi\Enum\Values\Lookups\SocietyOne\Frequency;
-use App\Nodifi\Enum\Values\Lookups\SocietyOne\IncomeType;
-use App\Nodifi\Enum\Values\Lookups\SocietyOne\LoanType;
-use App\Nodifi\Enum\Values\Lookups\SocietyOne\MaritalStatus;
-use App\Nodifi\Enum\Values\Lookups\SocietyOne\Purpose;
-use App\Nodifi\Enum\Values\Lookups\SocietyOne\State;
-use App\Nodifi\Enum\Values\Lookups\SocietyOne\Term;
+use App\Lenders\SocietyOne\Enum\Lookups\DebtType;
+use App\Lenders\SocietyOne\Enum\Lookups\EmploymentType;
+use App\Lenders\SocietyOne\Enum\Lookups\Frequency;
+use App\Lenders\SocietyOne\Enum\Lookups\IncomeType;
+use App\Lenders\SocietyOne\Enum\Lookups\LoanType;
+use App\Lenders\SocietyOne\Enum\Lookups\MaritalStatus;
+use App\Lenders\SocietyOne\Enum\Lookups\Purpose;
+use App\Lenders\SocietyOne\Enum\Lookups\State;
+use App\Lenders\SocietyOne\Enum\Lookups\Term;
 use Spatie\Enum\Phpunit\EnumAssertions;
 
 /**

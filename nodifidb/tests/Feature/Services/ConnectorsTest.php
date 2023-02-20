@@ -356,7 +356,7 @@ class ConnectorsTest extends TenantedTestCase
                 ],
             ])
             ->assertJsonPath('data.0.type', ConnectorType::NOW_FINANCE_PERSONAL)
-            ->assertJsonPath('data.1.type', ConnectorType::SOCIETY_ONE_PERSONAL)
+            ->assertJsonPath('data.1.type', ConnectorType::SOCIETY_ONE_UNSECURED)
             ->assertJsonCount(2, 'data');
     }
 

@@ -46,6 +46,7 @@ $factory->define(Application::class, fn (Faker $faker) => [
     'status' => $faker->randomElement(config('values.application_statuses')),
     'stage' => $faker->randomElement(config('values.application_stages')),
     'archived_at' => null,
+    'credit_officer_user_id' => null,
 ]);
 
 $factory->state(Application::class, 'guest', fn () => [
