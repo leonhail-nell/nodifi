@@ -71,11 +71,10 @@ class LeadCompleted extends SalesforcePush implements ShouldQueue
             }
 
             if (! Form::tryFrom($this->lead?->form)->equals(Form::scenario())) {
-                if (! Form::tryFrom($this->lead?->form)->equals(Form::tickNFlick())) {
-                    if (is_null($this->lead->application_type)) {
-                        $this->lead->update(['application_type' => $this->application->applicationType()]);
-                        $this->application->forceFill(['target' => 'Lender'])->save();
-                    }
+                $this->resetTargetOfReferralLeads();
+
+                if (is_null($this->lead->application_type)) {
+                    $this->lead->update(['application_type' => $this->application->applicationType()]);
                 }
 
                 App::make(LeadExpandService::class, [
@@ -83,13 +82,7 @@ class LeadCompleted extends SalesforcePush implements ShouldQueue
                     'isQueryService' => false,
                 ])->expandTo($this->lead);
 
-                Service::$routeName = 'calculate';
-
-                (new CalculateService([
-                    'data' => [
-                        'application-id' => $this->application->id,
-                    ],
-                ], false))->run();
+                $this->runCalculate();
             }
         } catch (Throwable $e) {
             $this->failed(DataHelpers::makePrettyException($e));
@@ -99,6 +92,26 @@ class LeadCompleted extends SalesforcePush implements ShouldQueue
                 'application' => $this->application->id,
             ]);
         }
+    }
+
+    private function runCalculate()
+    {
+        Service::$routeName = 'calculate';
+
+        (new CalculateService([
+            'data' => [
+                'application-id' => $this->application->id,
+            ],
+        ], false))->run();
+    }
+
+    private function resetTargetOfReferralLeads()
+    {
+        if (Form::tryFrom($this->lead?->form)->equals(Form::tickNFlick())) {
+            return;
+        }
+
+        $this->application->forceFill(['target' => NULL])->save();
     }
 
     public function leadData()
