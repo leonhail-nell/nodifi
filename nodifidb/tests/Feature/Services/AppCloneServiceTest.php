@@ -278,4 +278,24 @@ class AppCloneServiceTest extends TenantedTestCase
 
         Event::assertNotDispatched(Cloned::class);
     }
+
+    /** @test */
+    public function it_can_clone_application_without_duplicates()
+    {
+        $application = factory(Application::class)->state('consumer-individual')->create();
+
+        $clonedAppId = $this
+            ->postJson(route('run-service', 'clone'), [
+                'data' => [
+                    'source-application-id' => $application->id,
+                ],
+            ], $this->authenticateAs($this->resolveActor('admin')))
+            ->assertOk()
+            ->json('data.clone-application-id');
+
+        $clonedApplication = Application::withCount('people')
+                                ->find($clonedAppId);
+
+        $this->assertSame(1, $clonedApplication->people_count);
+    }
 }

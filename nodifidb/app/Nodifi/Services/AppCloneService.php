@@ -6,6 +6,7 @@ use App\Events\Application\Cloned;
 use App\Http\Helpers\JsonApi\Resources;
 use App\Models\Application\Application;
 use App\Nodifi\CalculationEngine;
+use App\Nodifi\Enum\Values\ApplicationType;
 use App\Nodifi\Service;
 use Exception;
 use Illuminate\Database\Eloquent\Relations\MorphTo;
@@ -174,7 +175,7 @@ class AppCloneService extends Service
             foreach ($relResource as $resource) {
                 $resourceClone = $this->getClone($resource);
 
-                if ($parent->$relationship() instanceof MorphTo) {
+                if ($parent->$relationship() instanceof MorphTo && $parent->applicationType() != ApplicationType::consumerIndividual()->value) {
                     $resourceClone = $this->cloneProcess($resource, $relModelInstance, $clone, $relationship);
                     $this->cloneRelationships($resource, $resourceClone, $relResRelationships);
                 } elseif (is_null($resourceClone) && $this->isCloneable($relModelClass) && $relationship != 'people') {
