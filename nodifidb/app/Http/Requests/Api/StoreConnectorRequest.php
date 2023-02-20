@@ -3,9 +3,9 @@
 namespace App\Http\Requests\Api;
 
 use App\Http\Requests\Concerns\AuthorizesAfterValidation;
+use App\Http\Requests\Concerns\TestsCredentials;
 use App\Models\Application\ConnectorType;
 use App\Rules\SingleConnectorOfType;
-use Illuminate\Contracts\Validation\Validator;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Support\Facades\App;
 use Illuminate\Validation\Rule;
@@ -13,6 +13,7 @@ use Illuminate\Validation\Rule;
 class StoreConnectorRequest extends FormRequest
 {
     use AuthorizesAfterValidation;
+    use TestsCredentials;
 
     public function authorizeValidated()
     {
@@ -50,11 +51,7 @@ class StoreConnectorRequest extends FormRequest
     {
         $this->authorizeWithValidator($validator);
 
-        $validator->after(function (Validator $validator) {
-            if ($this->hasCredentialsError($validator)) {
-                $validator->errors()->add('settings', 'The provided lender credentials are invalid.');
-            }
-        });
+        $this->testCredentialsWithValidator($validator);
     }
 
     public function connectorType(): ConnectorType
@@ -62,9 +59,13 @@ class StoreConnectorRequest extends FormRequest
         return ConnectorType::active()->firstWhere('slug', $this->input('connector-type'));
     }
 
-    private function hasCredentialsError(Validator $validator)
+    private function credentialsSettings(): array
     {
-        return $validator->errors()->isEmpty()
-            && ! $this->connectorType()->makeCredentials($this->input('settings'))->makeTester()->test();
+        return $this->input('settings');
+    }
+
+    private function credentialsConnectorType(): ConnectorType
+    {
+        return $this->connectorType();
     }
 }

@@ -124,10 +124,6 @@ class ConnectorsTest extends TenantedTestCase
      */
     public function it_fails_to_create_connector_with_invalid_settings($request, $errorKeys)
     {
-        Saloon::fake([
-            MockResponse::make([], 200),
-        ]);
-
         $this
             ->postJson(route('connectors.store'), $request, $this->authenticateAsActor())
             ->assertStatus(Response::HTTP_BAD_REQUEST)
@@ -251,10 +247,80 @@ class ConnectorsTest extends TenantedTestCase
     /**
      * @test
      *
+     * @dataProvider updatesWorkingConnectorDataProvider
+     */
+    public function it_updates_a_working_connector($connectorName, $settings, $settingsMap)
+    {
+        // We do this to retrieve connector settings with valid UAT credentials.
+        $connector = factory(Connector::class)->states($connectorName)->create();
+        $connector->delete();
+
+        factory(Connector::class)->state('active')->create([
+            'connector_type_id' => $connector->type->id,
+            'settings' => call_user_func_array([Credentials::forConnectorType($connector->type), 'make'], [$settings]),
+            'owner_user_id' => static::ACTOR_ID,
+        ]);
+
+        $this
+            ->patchJson(route('connectors.update', Connector::first()->id), [
+                'settings' => $settingsMap($connector->settings),
+            ], $this->authenticateAsActor())
+            ->assertNoContent(Response::HTTP_OK);
+
+        $this->assertEquals(1, Connector::all()->count());
+        $this->assertConnector(
+            Connector::first(),
+            $connector->type,
+            $connector->settings->toArray()
+        );
+    }
+
+    /**
+     * @test
+     *
+     * @dataProvider failsToUpdateConnectorThatDoesntWorkDataProvider
+     */
+    public function it_fails_to_update_connector_that_doesnt_work($connectorSlug, $settings, $updatedSettings, $expectedSettings)
+    {
+        $connectorType = ConnectorType::firstWhere('slug', $connectorSlug);
+
+        factory(Connector::class)->state('active')->create([
+            'connector_type_id' => $connectorType->id,
+            'settings' => call_user_func_array([Credentials::forConnectorType($connectorType), 'make'], [$settings]),
+            'owner_user_id' => static::ACTOR_ID,
+        ]);
+
+        $this
+            ->patchJson(route('connectors.update', Connector::first()->id), [
+                'settings' => $updatedSettings,
+            ], $this->authenticateAsActor())
+            ->assertStatus(Response::HTTP_BAD_REQUEST)
+            ->assertJsonPath('fields', ['settings'])
+            ->assertJsonStructure([
+                'status',
+                'message',
+                'fields',
+            ]);
+
+        $this->assertEquals(1, Connector::all()->count());
+        $this->assertConnector(
+            Connector::first(),
+            $connectorType,
+            $expectedSettings
+        );
+    }
+
+    /**
+     * @test
+     *
      * @dataProvider updateConnectorDataProvider
      */
     public function it_updates_a_connector($connectorTypeSlug, $settings, $updatedSettings, $expectedSettings)
     {
+        Saloon::fake([
+            MockResponse::make([], 200),
+        ]);
+
         $connectorType = ConnectorType::firstWhere('slug', $connectorTypeSlug);
         Connector::factory()->active()->create([
             'connector_type_id' => $connectorType->id,
@@ -701,6 +767,29 @@ class ConnectorsTest extends TenantedTestCase
                 'users' => [static::ACTOR_ID],
             ],
             ['connector-type'],
+        ];
+    }
+
+    public function updatesWorkingConnectorDataProvider(): iterable
+    {
+        yield [
+            'society-one-uat',
+            ['aggregator-id' => 'test_aggregator', 'broker-id' => 'test_broker', 'api-key' => 'test_api_key'],
+            fn ($credentials) => [
+                'aggregator-id' => $credentials->aggregatorId,
+                'broker-id' => $credentials->brokerId,
+                'api-key' => $credentials->apiKey,
+            ],
+        ];
+    }
+
+    public function failsToUpdateConnectorThatDoesntWorkDataProvider(): iterable
+    {
+        yield [
+            'connector-submission-personal-society-one',
+            ['aggregator-id' => 'test_aggregator', 'broker-id' => 'test_broker', 'api-key' => 'test_api_key'],
+            ['aggregator-id' => 'test_aggregator_updated', 'broker-id' => 'test_broker_updated', 'api-key' => 'test_api_key_updated'],
+            ['aggregator_id' => 'test_aggregator', 'broker_id' => 'test_broker', 'api_key' => 'test_api_key'],
         ];
     }
 
