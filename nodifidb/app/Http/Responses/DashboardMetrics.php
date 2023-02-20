@@ -12,9 +12,9 @@ use Illuminate\Support\Facades\Date;
 
 class DashboardMetrics implements Responsable
 {
-    public const DEFAULT_INTERVAL = 30;
+    public const DEFAULT_INTERVAL = 1;
 
-    public const DEFAULT_UNIT = 'days';
+    public const DEFAULT_UNIT = 'year';
 
     private array $calculations;
 

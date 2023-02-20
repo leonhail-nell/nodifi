@@ -44,6 +44,24 @@ class LoanTest extends TenantedTestCase
     }
 
     /** @test */
+    public function it_identifies_commercial_loans()
+    {
+        tap(factory(Loan::class)->states('commercial-entity')->make(), function (Loan $loan) {
+            $this->assertTrue($loan->isCommercial());
+            $this->assertFalse($loan->isConsumer());
+        });
+    }
+
+    /** @test */
+    public function it_identifies_consumer_loans()
+    {
+        tap(factory(Loan::class)->states('consumer-individual')->make(), function (Loan $loan) {
+            $this->assertTrue($loan->isConsumer());
+            $this->assertFalse($loan->isCommercial());
+        });
+    }
+
+    /** @test */
     public function it_correctly_identifies_quote_fields_for_assister_submission()
     {
         /** @var \App\Models\Application\Application */
@@ -141,5 +159,37 @@ class LoanTest extends TenantedTestCase
         yield 'Asset Finance' => ['Asset Finance'];
         yield 'Property Finance' => ['Property Finance'];
         yield 'Novated Lease' => ['Novated Lease'];
+    }
+
+    /**
+     * @test
+     *
+     * @dataProvider lenderLoanTypeProvider
+     */
+    public function it_updates_actual_lender_quote_algorithm_slug_when_actual_lender_is_updated(
+        string $loanType,
+        string $lender,
+        string $lenderSlug,
+        string $applicationType
+    ) {
+        $loan = factory(Loan::class)->states(['with-application', $applicationType])->create([
+            'loan_type' => $loanType,
+        ]);
+
+        $loan->update(['actual_lender' => $lender]);
+
+        $this->assertSame($lenderSlug, $loan->actual_lender_quote_algorithm_slug);
+    }
+
+    public function lenderLoanTypeProvider(): iterable
+    {
+        yield 'Pepper' => ['Asset Finance', 'pepper', 'nod-asset-pepper', 'commercial-entity'];
+        yield 'Pepper Consumer' => ['Asset Finance', 'pepper', 'nod-asset-pepper-consumer', 'consumer-individual'];
+        yield 'Plenti Auto' => ['Asset Finance', 'plenti', 'nod-asset-plenti', 'commercial-entity'];
+        yield 'Plenti Personal' => ['Unsecured', 'plenti', 'api-personal-plenti', 'consumer-individual'];
+        yield 'Liberty Commercial' => ['Asset Finance', 'liberty', 'nod-asset-liberty-commercial', 'commercial-entity'];
+        yield 'Liberty' => ['Asset Finance', 'liberty', 'nod-asset-liberty', 'consumer-individual'];
+        yield 'Wisr Auto' => ['Asset Finance', 'wisr', 'nod-asset-wisr-auto', 'commercial-entity'];
+        yield 'Wisr' => ['Unsecured', 'wisr', 'nod-personal-wisr', 'consumer-individual'];
     }
 }

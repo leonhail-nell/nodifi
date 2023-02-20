@@ -301,4 +301,14 @@ class Loan extends Model
     {
         return ! $this->isUnsecured();
     }
+
+    public function isCommercial(): bool
+    {
+        return filter_var($this->finance_for_business_purposes, FILTER_VALIDATE_BOOL);
+    }
+
+    public function isConsumer(): bool
+    {
+        return ! $this->isCommercial();
+    }
 }
