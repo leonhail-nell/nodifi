@@ -111,7 +111,7 @@ class LeadCompleted extends SalesforcePush implements ShouldQueue
             return;
         }
 
-        $this->application->forceFill(['target' => NULL])->save();
+        $this->application->forceFill(['target' => null])->save();
     }
 
     public function leadData()
