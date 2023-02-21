@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace App\Nodifi\Lenders\Credentials\Testers;
 
-class NullCredentialTester extends CredentialTester
+class NullCredentialsTester extends CredentialsTester
 {
     public function __construct()
     {

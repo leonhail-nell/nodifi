@@ -6,7 +6,7 @@ namespace App\Nodifi\Lenders\Credentials\Testers;
 
 use App\Nodifi\Lenders\Credentials\Credentials;
 
-abstract class CredentialTester
+abstract class CredentialsTester
 {
     public function __construct(protected Credentials $credentials)
     {

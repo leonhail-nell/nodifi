@@ -5,6 +5,8 @@ declare(strict_types=1);
 namespace App\Lenders\Integrations\Plenti\Credentials;
 
 use App\Lenders\Credentials\Credentials;
+use App\Lenders\Plenti\Credentials\CredentialsTester;
+use App\Nodifi\Lenders\Credentials\Testers\CredentialsTester as BaseCredentialsTester;
 use RuntimeException;
 
 /**
@@ -18,6 +20,11 @@ abstract class Plenti extends Credentials
     protected string $partnerId;
 
     protected string $experience;
+
+    public function makeTester(): BaseCredentialsTester
+    {
+        return new CredentialsTester($this);
+    }
 
     public function experience(): string
     {

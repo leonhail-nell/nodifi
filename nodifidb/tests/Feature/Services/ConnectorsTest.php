@@ -124,6 +124,10 @@ class ConnectorsTest extends TenantedTestCase
      */
     public function it_fails_to_create_connector_with_invalid_settings($request, $errorKeys)
     {
+        Saloon::fake([
+            MockResponse::make([], 200),
+        ]);
+
         $this
             ->postJson(route('connectors.store'), $request, $this->authenticateAsActor())
             ->assertStatus(Response::HTTP_BAD_REQUEST)
@@ -138,6 +142,10 @@ class ConnectorsTest extends TenantedTestCase
     /** @test */
     public function it_fails_to_create_connector_if_one_exists()
     {
+        Saloon::fake([
+            MockResponse::make([], 200),
+        ]);
+
         $connectorType = ConnectorType::firstWhere('slug', ConnectorType::PLENTI_SECURED);
         Connector::factory()->active()->create([
             'connector_type_id' => $connectorType->id,
@@ -173,6 +181,10 @@ class ConnectorsTest extends TenantedTestCase
      */
     public function it_fails_to_create_connector_with_unauthorised_user($username, $ownerUsername)
     {
+        Saloon::fake([
+            MockResponse::make([], 200),
+        ]);
+
         $this
             ->postJson(route('connectors.store'), [
                 'connector-type' => 'connector-submission-asset-plenti',
@@ -192,6 +204,10 @@ class ConnectorsTest extends TenantedTestCase
      */
     public function it_creates_connector_with_authorised_user($username, $ownerUsername)
     {
+        Saloon::fake([
+            MockResponse::make([], 200),
+        ]);
+
         $this
             ->postJson(route('connectors.store'), [
                 'connector-type' => 'connector-submission-asset-plenti',
@@ -207,6 +223,10 @@ class ConnectorsTest extends TenantedTestCase
     /** @test */
     public function it_fails_to_create_connector_with_unauthenticated_user()
     {
+        Saloon::fake([
+            MockResponse::make([], 200),
+        ]);
+
         $this
             ->postJson(route('connectors.store'), [
                 'connector-type' => 'connector-submission-asset-plenti',
@@ -222,6 +242,10 @@ class ConnectorsTest extends TenantedTestCase
     /** @test */
     public function it_correctly_handles_integers_when_validating_merchant_credentials()
     {
+        Saloon::fake([
+            MockResponse::make([], 200),
+        ]);
+
         $this
             ->postJson(route('connectors.store'), [
                 'connector-type' => 'connector-submission-asset-pepper',
@@ -354,6 +378,10 @@ class ConnectorsTest extends TenantedTestCase
         $expectedSettings,
         $errorKeys
     ) {
+        Saloon::fake([
+            MockResponse::make([], 200),
+        ]);
+
         $connectorType = ConnectorType::firstWhere('slug', $connectorTypeSlug);
         Connector::factory()->active()->create([
             'connector_type_id' => $connectorType->id,
@@ -390,6 +418,10 @@ class ConnectorsTest extends TenantedTestCase
      */
     public function it_fails_to_update_connector_with_unauthorised_user($username, $ownerUsername)
     {
+        Saloon::fake([
+            MockResponse::make([], 200),
+        ]);
+
         $connectorType = ConnectorType::firstWhere('slug', ConnectorType::PLENTI_SECURED);
         $connector = Connector::factory()->active()->create([
             'connector_type_id' => $connectorType->id,
@@ -420,6 +452,10 @@ class ConnectorsTest extends TenantedTestCase
      */
     public function it_updates_connector_with_authorised_user($username, $ownerUsername)
     {
+        Saloon::fake([
+            MockResponse::make([], 200),
+        ]);
+
         $connectorType = ConnectorType::firstWhere('slug', ConnectorType::PLENTI_SECURED);
         $connector = Connector::factory()->active()->create([
             'connector_type_id' => $connectorType->id,
@@ -446,6 +482,10 @@ class ConnectorsTest extends TenantedTestCase
     /** @test */
     public function it_fails_to_update_connector_with_unauthenticated_user()
     {
+        Saloon::fake([
+            MockResponse::make([], 200),
+        ]);
+
         $connectorType = ConnectorType::firstWhere('slug', ConnectorType::PLENTI_SECURED);
         Connector::factory()->active()->create([
             'connector_type_id' => $connectorType->id,
@@ -655,7 +695,22 @@ class ConnectorsTest extends TenantedTestCase
                 'broker-id' => $credentials->brokerId,
                 'api-key' => $credentials->apiKey,
             ],
-            ['aggregator_id' => 'test_aggregator', 'broker_id' => 'test_broker', 'api_key' => 'test_api_key'],
+        ];
+
+        yield [
+            'plenti-personal',
+            fn ($credentials) => [
+                'partner-id' => $credentials->partnerId,
+                'broker-email' => $credentials->brokerEmail,
+            ],
+        ];
+
+        yield [
+            'plenti-asset',
+            fn ($credentials) => [
+                'partner-id' => $credentials->partnerId,
+                'broker-email' => $credentials->brokerEmail,
+            ],
         ];
     }
 

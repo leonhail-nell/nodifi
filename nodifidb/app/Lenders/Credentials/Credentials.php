@@ -22,6 +22,8 @@ use App\Nodifi\Concerns\Makeable;
 use App\Nodifi\Enum\Values\ApplicationTarget;
 use App\Nodifi\Lenders\Credentials\Testers\CredentialTester;
 use App\Nodifi\Lenders\Credentials\Testers\NullCredentialTester;
+use App\Nodifi\Lenders\Credentials\Testers\CredentialsTester;
+use App\Nodifi\Lenders\Credentials\Testers\NullCredentialsTester;
 use Illuminate\Contracts\Support\Arrayable;
 use Illuminate\Contracts\Support\Jsonable;
 use Illuminate\Support\Facades\Validator;
@@ -128,9 +130,9 @@ abstract class Credentials implements Arrayable, Jsonable, Stringable
         };
     }
 
-    public function makeTester(): CredentialTester
+    public function makeTester(): CredentialsTester
     {
-        return new NullCredentialTester();
+        return new NullCredentialsTester();
     }
 
     public function toArray()
