@@ -14,6 +14,7 @@ use App\Nodifi\Facades\NodifiData;
 use App\User;
 use Exception;
 use GuzzleHttp\Client;
+use GuzzleHttp\Exception\ClientException;
 use Illuminate\Contracts\Support\Arrayable;
 use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\Config;
@@ -178,32 +179,46 @@ abstract class BaseApi
         }
     }
 
+    private function saveLenderResponse(string $response)
+    {
+        Storage::put(
+            "traces/{$this->traceId}/response",
+            $this->encrypter->encryptString(
+                $response
+            )
+        );
+    }
+
     protected function post($request, $endpoint)
     {
         $client = App::make(Client::class);
         $url = "{$this->url}/{$endpoint}";
 
+        Storage::put(
+            "traces/{$this->traceId}/request",
+            $this->encrypter->encryptString(
+                json_encode($request['json'] ?? $request['form_params'] ?? null)
+            )
+        );
+
         try {
             $response = $client->request('POST', $url, $request);
             $response = $response->getBody()->getContents();
+
+            $this->saveLenderResponse($response);
 
             Log::info('Lender POST request succeeded.', [
                 'application' => $this->application->guid,
                 'lender' => $this->lenderSlug,
             ]);
-        } catch (Exception $exception) {
+        } catch (ClientException $exception) {
             $this->lenderSubmission->update([
                 'external_data' => [
                     'errors' => $exception->getMessage(),
                 ],
             ]);
 
-            Storage::put(
-                "traces/{$this->traceId}",
-                $this->encrypter->encryptString(
-                    json_encode($request['json'] ?? $request['form_params'] ?? null)
-                )
-            );
+            $this->saveLenderResponse((string) $exception->getResponse()->getBody());
 
             $this->sendNotification($endpoint, $exception->getMessage());
 
