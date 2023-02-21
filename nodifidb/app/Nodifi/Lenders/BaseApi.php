@@ -179,14 +179,17 @@ abstract class BaseApi
         }
     }
 
-    private function saveLenderResponse(string $response)
+    private function saveLenderData(string $direction, string $data): void
     {
-        Storage::put(
-            "traces/{$this->traceId}/response",
-            $this->encrypter->encryptString(
-                $response
-            )
-        );
+        try {
+            Storage::put(
+                "traces/{$this->traceId}/{$direction}",
+                $this->encrypter->encryptString(
+                    $data
+                )
+            );
+        } catch(Exception $e) {
+        }
     }
 
     protected function post($request, $endpoint)
@@ -194,18 +197,15 @@ abstract class BaseApi
         $client = App::make(Client::class);
         $url = "{$this->url}/{$endpoint}";
 
-        Storage::put(
-            "traces/{$this->traceId}/request",
-            $this->encrypter->encryptString(
-                json_encode($request['json'] ?? $request['form_params'] ?? null)
-            )
+        $this->saveLenderData('request',
+            json_encode($request['json'] ?? $request['form_params'] ?? null)
         );
 
         try {
             $response = $client->request('POST', $url, $request);
             $response = $response->getBody()->getContents();
 
-            $this->saveLenderResponse($response);
+            $this->saveLenderData('response', $response);
 
             Log::info('Lender POST request succeeded.', [
                 'application' => $this->application->guid,
@@ -222,7 +222,7 @@ abstract class BaseApi
                 /**
                  * @psalm-var ClientException $exception
                  */
-                $this->saveLenderResponse((string) $exception->getResponse()->getBody());
+                $this->saveLenderData('response', (string) $exception->getResponse()->getBody());
             }
 
             $this->sendNotification($endpoint, $exception->getMessage());
