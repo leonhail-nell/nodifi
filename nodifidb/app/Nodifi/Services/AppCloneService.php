@@ -46,6 +46,8 @@ class AppCloneService extends Service
 
     private $clonesContainer = [];
 
+    private ?Application $app;
+
     public function runService()
     {
         $data = $this->data()['data'] ?? null;
@@ -175,10 +177,14 @@ class AppCloneService extends Service
             foreach ($relResource as $resource) {
                 $resourceClone = $this->getClone($resource);
 
-                if ($parent->$relationship() instanceof MorphTo && $parent->applicationType() != ApplicationType::consumerIndividual()->value) {
+                if ($parent->$relationship() instanceof MorphTo) {
                     $resourceClone = $this->cloneProcess($resource, $relModelInstance, $clone, $relationship);
                     $this->cloneRelationships($resource, $resourceClone, $relResRelationships);
                 } elseif (is_null($resourceClone) && $this->isCloneable($relModelClass) && $relationship != 'people') {
+                    if ($this->app->applicationType() == ApplicationType::consumerIndividual()->value && $resource->type == 'person') {
+                        continue;
+                    }
+
                     $resourceClone = $this->cloneProcess($resource, $relModelInstance, $clone, $relationship);
 
                     $this->clonesContainer[] = [
