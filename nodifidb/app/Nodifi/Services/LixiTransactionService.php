@@ -67,15 +67,15 @@ class LixiTransactionService extends Service
                 'errors' => method_exists($e, 'errors') ? $e->errors() : $e->getMessage(),
             ]);
 
+            // Re-throw so this bubbles up to the HTTP kernel for handling
+            throw $e;
+        } finally {
             // Store the *encrypted* package on disk for later review.
             Storage::put(
                 "lixi-request-{$this->requestId()}",
                 Crypt::encryptString(static::$request->getContent())
             );
 
-            // Re-throw so this bubbles up to the HTTP kernel for handling
-            throw $e;
-        } finally {
             if (Config::get('debug.lixi.should_email_package_request')
                 && ! blank($recipients = Config::get('debug.lixi.email_request_recipient'))
             ) {
