@@ -719,7 +719,16 @@ class ConnectorsTest extends TenantedTestCase
         yield [
             'connector-submission-personal-society-one',
             ['aggregator-id' => 'test_aggregator', 'broker-id' => 'test_broker', 'api-key' => 'test_api_key'],
-            ['aggregator_id' => 'test_aggregator', 'broker_id' => 'test_broker', 'api_key' => 'test_api_key'],
+        ];
+
+        yield [
+            'connector-submission-personal-plenti',
+            ['partner-id' => 'foo', 'broker-email' => 'bar@baz'],
+        ];
+
+        yield [
+            'connector-submission-asset-plenti',
+            ['partner-id' => 'foo', 'broker-email' => 'bar@baz'],
         ];
     }
 
@@ -836,6 +845,24 @@ class ConnectorsTest extends TenantedTestCase
                 'api-key' => $credentials->apiKey,
             ],
         ];
+
+        yield [
+            'plenti-personal',
+            ['partner-id' => 'foo', 'broker-email' => 'bar@baz'],
+            fn ($credentials) => [
+                'partner-id' => $credentials->partnerId,
+                'broker-email' => $credentials->brokerEmail,
+            ],
+        ];
+
+        yield [
+            'plenti-asset',
+            ['partner-id' => 'foo', 'broker-email' => 'bar@baz'],
+            fn ($credentials) => [
+                'partner-id' => $credentials->partnerId,
+                'broker-email' => $credentials->brokerEmail,
+            ],
+        ];
     }
 
     public function failsToUpdateConnectorThatDoesntWorkDataProvider(): iterable
@@ -845,6 +872,20 @@ class ConnectorsTest extends TenantedTestCase
             ['aggregator-id' => 'test_aggregator', 'broker-id' => 'test_broker', 'api-key' => 'test_api_key'],
             ['aggregator-id' => 'test_aggregator_updated', 'broker-id' => 'test_broker_updated', 'api-key' => 'test_api_key_updated'],
             ['aggregator_id' => 'test_aggregator', 'broker_id' => 'test_broker', 'api_key' => 'test_api_key'],
+        ];
+
+        yield [
+            'connector-submission-personal-plenti',
+            ['partner-id' => 'foo', 'broker-email' => 'bar@baz'],
+            ['partner-id' => 'foo_updated', 'broker-email' => 'bar_updated@baz'],
+            ['partner_id' => 'foo', 'experience' => 'PersonalLoanBroker', 'broker_email' => 'bar@baz'],
+        ];
+
+        yield [
+            'connector-submission-asset-plenti',
+            ['partner-id' => 'foo', 'broker-email' => 'bar@baz'],
+            ['partner-id' => 'foo_updated', 'broker-email' => 'bar_updated@baz'],
+            ['partner_id' => 'foo', 'experience' => 'Standard', 'broker_email' => 'bar@baz'],
         ];
     }
 
