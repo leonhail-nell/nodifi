@@ -4,18 +4,13 @@ declare(strict_types=1);
 
 namespace App\Lenders\SocietyOne\Requests;
 
-use App\Nodifi\Lenders\Credentials\Credentials;
+use App\Nodifi\Lenders\Requests\TestCredentialsRequest as BaseTestCredentialsRequest;
 use Sammyjo20\Saloon\Constants\Saloon;
-use Sammyjo20\Saloon\Http\SaloonRequest;
 use Sammyjo20\Saloon\Traits\Plugins\HasJsonBody;
 
-class TestCredentialsRequest extends SaloonRequest
+class TestCredentialsRequest extends BaseTestCredentialsRequest
 {
     use HasJsonBody;
-
-    public function __construct(private Credentials $credentials)
-    {
-    }
 
     protected ?string $connector = Connector::class;
 
