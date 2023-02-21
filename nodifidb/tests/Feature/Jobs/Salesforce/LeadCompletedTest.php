@@ -45,8 +45,10 @@ class LeadCompletedTest extends TenantedTestCase
      *
      * @dataProvider leadFormTypeProvider
      */
-    public function it_will_push_to_salesforce_if_lead_is_created(string $formType)
-    {
+    public function it_will_push_to_salesforce_if_lead_is_created(
+        string $formType,
+        ?string $target
+    ) {
         $this->app->bind(SalesforceDataController::class, fn () => new FakeSalesforceController(true));
 
         $application = factory(Application::class)->create();
@@ -89,8 +91,8 @@ class LeadCompletedTest extends TenantedTestCase
             ], $assisterSubmission->external_data);
         });
 
-        tap($application->fresh(), function (Application $application) {
-            EnumAssertions::assertSameEnum(ApplicationTarget::assister(), $application->target);
+        tap($application->fresh(), function (Application $application) use ($target) {
+            $this->assertSame(($target ? ApplicationTarget::assister() : null), $application->target);
             EnumAssertions::assertSameEnum(ApplicationStatus::review(), $application->status);
             EnumAssertions::assertSameEnum(ApplicationStage::applicationReview(), $application->stage);
         });
@@ -98,8 +100,8 @@ class LeadCompletedTest extends TenantedTestCase
 
     public function leadFormTypeProvider(): iterable
     {
-        yield 'Start Quote' => ['Start Quote'];
-        yield 'Tick N Flick' => ['Tick n Flick'];
+        yield 'Start Quote' => ['Start Quote', null];
+        yield 'Tick N Flick' => ['Tick n Flick', 'Assister'];
     }
 
     /**
