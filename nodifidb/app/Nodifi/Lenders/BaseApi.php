@@ -211,14 +211,19 @@ abstract class BaseApi
                 'application' => $this->application->guid,
                 'lender' => $this->lenderSlug,
             ]);
-        } catch (ClientException $exception) {
+        } catch (Exception $exception) {
             $this->lenderSubmission->update([
                 'external_data' => [
                     'errors' => $exception->getMessage(),
                 ],
             ]);
 
-            $this->saveLenderResponse((string) $exception->getResponse()->getBody());
+            if ($exception instanceof ClientException) {
+                /**
+                 * @psalm-var ClientException $exception
+                 */
+                $this->saveLenderResponse((string) $exception->getResponse()->getBody());
+            }
 
             $this->sendNotification($endpoint, $exception->getMessage());
 
