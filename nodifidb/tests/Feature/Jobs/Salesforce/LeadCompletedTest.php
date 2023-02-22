@@ -45,8 +45,10 @@ class LeadCompletedTest extends TenantedTestCase
      *
      * @dataProvider leadFormTypeProvider
      */
-    public function it_will_push_to_salesforce_if_lead_is_created(string $formType)
-    {
+    public function it_will_push_to_salesforce_if_lead_is_created(
+        string $formType,
+        ?string $target
+    ) {
         $this->app->bind(SalesforceDataController::class, fn () => new FakeSalesforceController(true));
 
         $application = factory(Application::class)->create();
@@ -89,8 +91,8 @@ class LeadCompletedTest extends TenantedTestCase
             ], $assisterSubmission->external_data);
         });
 
-        tap($application->fresh(), function (Application $application) {
-            EnumAssertions::assertSameEnum(ApplicationTarget::assister(), $application->target);
+        tap($application->fresh(), function (Application $application) use ($target) {
+            $this->assertSame(($target ? ApplicationTarget::assister() : null), $application->target);
             EnumAssertions::assertSameEnum(ApplicationStatus::review(), $application->status);
             EnumAssertions::assertSameEnum(ApplicationStage::applicationReview(), $application->stage);
         });
@@ -98,8 +100,8 @@ class LeadCompletedTest extends TenantedTestCase
 
     public function leadFormTypeProvider(): iterable
     {
-        yield 'Start Quote' => ['Start Quote'];
-        yield 'Tick N Flick' => ['Tick n Flick'];
+        yield 'Start Quote' => ['Start Quote', null];
+        yield 'Tick N Flick' => ['Tick n Flick', 'Assister'];
     }
 
     /**
@@ -322,7 +324,7 @@ class LeadCompletedTest extends TenantedTestCase
             ->doCreate([
                 'type' => 'leads',
                 'attributes' => [
-                    'application-type' => '',
+                    'application-type' => 'Consumer - Individual',
                     'form' => $leadForm,
                     'loan-type' => 'Asset Finance',
                     'finance-for-business-purposes' => 'No',
@@ -412,14 +414,18 @@ class LeadCompletedTest extends TenantedTestCase
      *
      * @dataProvider leadTypeAndExpandedValueProvider
      */
-    public function it_will_expand_the_tick_n_flick_lead_after_submitting_to_salesforce(
+    public function it_will_expand_the_lead_types_except_scenario_after_submitting_to_salesforce(
         string $leadType,
         int $expandedValue
     ) {
+        SmsSender::fake();
+        Mail::fake();
+
         $this->app->bind(SalesforceDataController::class, fn () => new FakeSalesforceController(true));
 
         $application = factory(Application::class)->create();
         $this
+            ->withoutExceptionHandling()
             ->withResourceType('leads')
             ->doCreate([
                 'type' => 'leads',
@@ -444,12 +450,20 @@ class LeadCompletedTest extends TenantedTestCase
             ])->assertStatus(201);
 
         $this->assertEquals($expandedValue, $application->leads()->first()->expanded);
+
+        if (in_array($leadType, [Form::priceMyCar()->value, Form::leadify()->value, Form::carBuyers()->value])) {
+            SmsSender::assertSent([
+                'mobile_number' => '0484371494',
+            ]);
+
+            Mail::assertNotSent(SendMail::class);
+        }
     }
 
     /**
      * @test
      */
-    public function it_will_push_to_salesforce_if_lead_only()
+    public function it_will_push_to_salesforce_with_filenote_when_form_is_agiltity_referral()
     {
         $this->app->bind(SalesforceDataController::class, fn () => new FakeSalesforceController(true));
 
@@ -491,10 +505,6 @@ class LeadCompletedTest extends TenantedTestCase
             ])
             ->assertStatus(Response::HTTP_CREATED);
 
-        tap($application->leads()->first(), function (Lead $lead) {
-            $this->assertNull($lead->expanded);
-        });
-
         tap($application->assisterSubmissions()->active()->first(), function (AssisterSubmission $assisterSubmission) {
             $this->assertEqualsCanonicalizing([
                 'sf-lead' => 'fake-sf-Lead-id',
@@ -506,7 +516,7 @@ class LeadCompletedTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_should_not_expand_non_tick_n_flick_lead()
+    public function it_should_not_expand_scenario_lead()
     {
         $this->app->bind(SalesforceDataController::class, fn () => new FakeSalesforceController(true));
 
@@ -537,8 +547,12 @@ class LeadCompletedTest extends TenantedTestCase
 
     public function leadTypeAndExpandedValueProvider(): iterable
     {
-        yield 'Start Quote' => ['Start Quote', 0];
         yield 'Tick N Flick' => ['Tick n Flick', 1];
-        yield 'Agility' => ['Agility Referral', 0];
+        yield 'Price My Car' => ['Price My Car', 1];
+        yield 'Leadify' => ['Leadify', 1];
+        yield 'Car Buyers' => ['Car Buyers', 1];
+        yield 'Dealercell' => ['Dealercell', 1];
+        yield 'Agility Referral' => ['Agility Referral', 1];
+        yield 'Scenario' => ['Scenario', 0];
     }
 }

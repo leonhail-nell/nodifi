@@ -7,6 +7,8 @@ use App\Http\Helpers\LeadRelatedDataHelpers as Helpers;
 use App\Models\Application\Lead;
 use App\Nodifi\Enum\Values\Form;
 use App\Nodifi\SalesforcePush;
+use App\Nodifi\Service;
+use App\Nodifi\Services\CalculateService;
 use App\Nodifi\Services\LeadExpandService;
 use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldQueue;
@@ -68,11 +70,19 @@ class LeadCompleted extends SalesforcePush implements ShouldQueue
                 $this->updateLeadToSalesforce($leadDataJSON, $leadData, $this->application);
             }
 
-            if (optional(Form::tryFrom($this->lead->form))->equals(Form::tickNFlick())) {
+            if (! Form::tryFrom($this->lead?->form)->equals(Form::scenario())) {
+                $this->resetTargetOfReferralLeads();
+
+                if (is_null($this->lead->application_type)) {
+                    $this->lead->update(['application_type' => $this->application->applicationType()]);
+                }
+
                 App::make(LeadExpandService::class, [
                     'data' => $this->application,
                     'isQueryService' => false,
                 ])->expandTo($this->lead);
+
+                $this->runCalculate();
             }
         } catch (Throwable $e) {
             $this->failed(DataHelpers::makePrettyException($e));
@@ -82,6 +92,26 @@ class LeadCompleted extends SalesforcePush implements ShouldQueue
                 'application' => $this->application->id,
             ]);
         }
+    }
+
+    private function runCalculate()
+    {
+        Service::$routeName = 'calculate';
+
+        (new CalculateService([
+            'data' => [
+                'application-id' => $this->application->id,
+            ],
+        ], false))->run();
+    }
+
+    private function resetTargetOfReferralLeads()
+    {
+        if (Form::tryFrom($this->lead?->form)->equals(Form::tickNFlick())) {
+            return;
+        }
+
+        $this->application->forceFill(['target' => null])->save();
     }
 
     public function leadData()
