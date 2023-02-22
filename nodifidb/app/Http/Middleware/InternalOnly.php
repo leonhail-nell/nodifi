@@ -11,6 +11,8 @@ class InternalOnly
         '27.33.118.226',
         // Lisa
         '101.186.129.123',
+        // LMG Melbourne Office
+        '103.12.130.163',
     ];
 
     /**
