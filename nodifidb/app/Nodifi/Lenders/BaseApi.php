@@ -14,6 +14,7 @@ use App\Nodifi\Facades\NodifiData;
 use App\User;
 use Exception;
 use GuzzleHttp\Client;
+use GuzzleHttp\Exception\ClientException;
 use Illuminate\Contracts\Support\Arrayable;
 use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\Config;
@@ -178,14 +179,33 @@ abstract class BaseApi
         }
     }
 
+    private function saveLenderData(string $direction, string $data): void
+    {
+        try {
+            Storage::put(
+                "traces/{$this->traceId}/{$direction}",
+                $this->encrypter->encryptString(
+                    $data
+                )
+            );
+        } catch(Exception $e) {
+        }
+    }
+
     protected function post($request, $endpoint)
     {
         $client = App::make(Client::class);
         $url = "{$this->url}/{$endpoint}";
 
+        $this->saveLenderData('request',
+            json_encode($request['json'] ?? $request['form_params'] ?? null)
+        );
+
         try {
             $response = $client->request('POST', $url, $request);
             $response = $response->getBody()->getContents();
+
+            $this->saveLenderData('response', $response);
 
             Log::info('Lender POST request succeeded.', [
                 'application' => $this->application->guid,
@@ -198,12 +218,12 @@ abstract class BaseApi
                 ],
             ]);
 
-            Storage::put(
-                "traces/{$this->traceId}",
-                $this->encrypter->encryptString(
-                    json_encode($request['json'] ?? $request['form_params'] ?? null)
-                )
-            );
+            if ($exception instanceof ClientException) {
+                /**
+                 * @psalm-var ClientException $exception
+                 */
+                $this->saveLenderData('response', (string) $exception->getResponse()->getBody());
+            }
 
             $this->sendNotification($endpoint, $exception->getMessage());
 

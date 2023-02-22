@@ -322,7 +322,6 @@ class LixiTransactionServiceTest extends TenantedTestCase
         $this->assertSame(1, $application->occupancies->count());
         $this->assertSame(2, $application->users->count());
 
-        // Don't store the package on successful ingest
-        Storage::assertMissing("lixi-request-{$response->headers->get('X-Request-ID')}");
+        Storage::assertExists("lixi-request-{$response->headers->get('X-Request-ID')}");
     }
 }
