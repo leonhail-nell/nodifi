@@ -5,6 +5,8 @@ namespace Tests\Feature\Api\Contracts\Services;
 use App\Models\Application\Connector;
 use App\Models\Application\ConnectorType;
 use Laravel\Passport\Passport;
+use Sammyjo20\Saloon\Http\MockResponse;
+use Sammyjo20\SaloonLaravel\Facades\Saloon;
 use Tests\TenantedTestCase;
 
 class LenderApiConnectorServiceTest extends TenantedTestCase
@@ -19,6 +21,10 @@ class LenderApiConnectorServiceTest extends TenantedTestCase
     /** @test */
     public function it_creates_lender_api_connector()
     {
+        Saloon::fake([
+            MockResponse::make([], 200),
+        ]);
+
         $this
             ->postJson(route('connectors.store'), [
                 'connector-type' => 'connector-submission-asset-plenti',
