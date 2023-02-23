@@ -5,11 +5,8 @@ namespace Tests\Feature\Postman\Authentication;
 use App\Http\Controllers\BoxController;
 use App\Jobs\CreateBox;
 use App\Models\Application\Application;
-use App\Models\Application\Box;
 use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\Bus;
-use Illuminate\Support\Facades\Request;
-use Mockery;
 use Spatie\Snapshots\MatchesSnapshots;
 use Tests\Concerns\AuthenticatesApiUsers;
 use Tests\TenantedTestCase;
@@ -40,8 +37,8 @@ class BoxControllerTest extends TenantedTestCase
         ])->create();
 
         /** @var \App\Http\Controllers\BoxController */
-        tap(App::make(BoxController::class), function($box) use ($application) {
-            $result = $box->createFolder($application->id,'testing.localhost');
+        tap(App::make(BoxController::class), function ($box) use ($application) {
+            $result = $box->createFolder($application->id, 'testing.localhost');
 
             $this->assertNotNull($result['folder']);
             $this->assertNotNull($result['token']);
