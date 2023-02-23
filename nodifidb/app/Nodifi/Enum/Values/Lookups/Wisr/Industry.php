@@ -56,5 +56,20 @@ use Spatie\Enum\Enum;
  */
 class Industry extends Enum
 {
-    //
+    protected static function values(): array
+    {
+        return [
+            'agricultureFishingForestry' => 'agriculture-fishing-forestry',
+            'financeInsurance' => 'finance-insurance',
+            'healthServices' => 'health-services',
+            'supermarketsFastFoodPetrol' => 'supermarkets-fast-food-petrol',
+            'constructionManufacturing' => 'construction-manufacturing',
+            'nonProfitReligious' => 'non-profit-religious',
+            'professionalServices' => 'professional-services',
+            'transportLogistics' => 'transport-logistics',
+            'miningEnergy' => 'mining-energy',
+            'homeDuties' => 'home-duties',
+            'realEstate' => 'real-estate',
+        ];
+    }
 }

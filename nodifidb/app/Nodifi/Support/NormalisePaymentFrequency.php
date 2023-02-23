@@ -8,6 +8,9 @@ use App\Nodifi\Concerns\Makeable;
 use App\Nodifi\Contracts\AnnualisedFrequency;
 use App\Nodifi\Money\Money;
 
+/**
+ * @method static self make(\App\Nodifi\Contracts\AnnualisedFrequency|null $frequency, \App\Nodifi\Money\Money|float|null $amount)
+ */
 class NormalisePaymentFrequency
 {
     use Makeable;

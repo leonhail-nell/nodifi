@@ -29,8 +29,12 @@ class LenderHelpers
 
     public static function getEnumValues($lender)
     {
+        $enumMapList = [];
         $path = CommonHelpers::isWindows() ? self::CONFIG_PATH_WINDOWS.'\\'.$lender.'\enum.php' : self::CONFIG_PATH_LINUX.'/'.$lender.'/enum.php';
-        $enumMapList = include base_path($path);
+
+        if (file_exists($path)) {
+            $enumMapList = include base_path($path);
+        }
 
         return $enumMapList;
     }

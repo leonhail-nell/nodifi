@@ -87,4 +87,9 @@ class LenderSubmissionFields extends DataTransferObject
             'secured' => (string) $this->secured,
         ]);
     }
+
+    public function termYears(): int
+    {
+        return (int) floor($this->termMonths / 12);
+    }
 }

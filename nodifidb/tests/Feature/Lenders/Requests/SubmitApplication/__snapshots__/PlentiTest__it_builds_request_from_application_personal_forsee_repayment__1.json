@@ -1,0 +1,154 @@
+{
+    "Action": "RateEstimateCompleted",
+    "Application": {
+        "address": {
+            "previousAddress": {
+                "postCode": "5070",
+                "state": "SA",
+                "street": "Haydn Road",
+                "streetNumber": "111",
+                "suburb": "Payneham South",
+                "unitNumber": "",
+                "yearsAtAddress": "5",
+                "street_number": "111"
+            },
+            "residentialAddress": {
+                "postCode": "2177",
+                "state": "NSW",
+                "street": "Henty Pl",
+                "streetNumber": "18",
+                "suburb": "Bonnyrigg",
+                "unitNumber": "",
+                "yearsAtAddress": "0",
+                "street_number": "18"
+            }
+        },
+        "applicant": {
+            "dateOfBirth": {
+                "isoString": "1983-10-11T00:00:00"
+            },
+            "firstName": "Frank",
+            "lastName": "Thorn",
+            "maritalStatus": "Single",
+            "middleName": "FFFPPPFFFPFP RSONE",
+            "residency": "auPermanentResident"
+        },
+        "bank": {
+            "accountNumber": "263692563",
+            "bsb": {
+                "inputString": "085436"
+            }
+        },
+        "borrowerMetaInfo": {
+            "sourceFromApi": true
+        },
+        "broker": {
+            "brokerEmail": "carol.he+positivelending2@plenti.com.au",
+            "brokerageAmount": "1100",
+            "rateDiscount": "65"
+        },
+        "contact": {
+            "email": "johnsmith@emailaddress.com",
+            "mobileNumber": "0413688492"
+        },
+        "debts": [
+            {
+                "interestRate": 5,
+                "isClosed": false,
+                "isConsolidated": false,
+                "provider": "Latitude\/GE",
+                "balance": "10000",
+                "claimedLoanAmount": "54321",
+                "claimedMonthlyRepayment": "8666",
+                "limit": "12345",
+                "type": "CreditCard"
+            }
+        ],
+        "employment": [
+            {
+                "employer": "Vianca's Corporation For Company",
+                "industry": "FinancialServices",
+                "isCurrent": true,
+                "months": "3",
+                "occupation": "CabinCrew",
+                "type": "FullTime",
+                "years": "6"
+            },
+            {
+                "employer": "Vianca's Corporation For Company",
+                "industry": "FinancialServices",
+                "isCurrent": false,
+                "months": "11",
+                "occupation": "CabinCrew",
+                "type": "FullTime",
+                "years": "0"
+            }
+        ],
+        "expenses": {
+            "foodAndGroceries": {
+                "amount": "100",
+                "frequency": "Monthly"
+            },
+            "forseeRepaymentAbilityChange": true,
+            "netLivingExpenses": "1000",
+            "netLivingExpensesFrequency": "Monthly",
+            "others": {
+                "amount": "600",
+                "frequency": "Monthly"
+            },
+            "phoneAndInternet": {
+                "amount": "100",
+                "frequency": "Monthly"
+            },
+            "transport": {
+                "amount": "100",
+                "frequency": "Monthly"
+            },
+            "utilities": {
+                "amount": "100",
+                "frequency": "Monthly"
+            }
+        },
+        "finances": {
+            "employment": "FullTime",
+            "income": "300000",
+            "numberOfDependants": "0"
+        },
+        "housing": {
+            "monthlyMortgage": "17332",
+            "monthlyRent": "0",
+            "mortgageBalance": "198000",
+            "ownershipStatus": "OwnAHomeWithMortgage",
+            "propertyValue": "251233"
+        },
+        "income": {
+            "employmentStartDate": "2016-08-01T00:00:00",
+            "hasOtherIncome": true,
+            "hasYTDDetail": true,
+            "netIncome": "119442",
+            "netIncomeFrequency": "Monthly",
+            "other": [
+                {
+                    "amount": "119442",
+                    "frequency": "Monthly",
+                    "type": "Other"
+                }
+            ],
+            "spouseNetIncome": "0",
+            "spouseNetIncomeFrequency": "Monthly"
+        },
+        "loan": {
+            "amount": 20000,
+            "purpose": "Car",
+            "term": "36"
+        },
+        "termsAndConditions": {
+            "creditGuideConfirmation": true,
+            "creditReportingAgreement": true,
+            "privacyAgreement": true,
+            "additionalComments": null
+        }
+    },
+    "DefinitionName": "personalLoanBrokerApplication",
+    "Type": 2
+}

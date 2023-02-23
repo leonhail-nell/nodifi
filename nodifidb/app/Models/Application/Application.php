@@ -9,9 +9,14 @@ use App\Models\Flex\Step;
 use App\Models\Flex\StepStatus;
 use App\Models\Model;
 use App\Nodifi\Enum\ApplicantType;
+use App\Nodifi\Enum\Kinds\Business as BusinessKind;
+use App\Nodifi\Enum\Kinds\Loan as LoanKind;
+use App\Nodifi\Enum\Kinds\Part as PartKind;
+use App\Nodifi\Enum\Kinds\Person as PersonKind;
 use App\Nodifi\Enum\Values\ApplicationStage;
 use App\Nodifi\Enum\Values\ApplicationStatus;
 use App\Nodifi\Enum\Values\ApplicationTarget;
+use App\Nodifi\Enum\Values\ApplicationType;
 use App\Nodifi\Enum\Values\Form;
 use App\User;
 use Illuminate\Support\Collection;
@@ -596,9 +601,9 @@ class Application extends Model
 
     // the same as the primary applicant, instead of a person, the business is the primary applicant
 
-    public function primaryBusiness()
+    public function primaryBusiness(): ?Business
     {
-        return $this->businesses()->primaryBusiness()->first();
+        return $this->businesses->first->isPrimaryBusiness();
     }
 
     public function primaryApplicantId()
@@ -610,7 +615,9 @@ class Application extends Model
     {
         if ($this->isConsumer()) {
             return $this->consumerAppType();
-        } elseif ($this->isCommercial()) {
+        }
+
+        if ($this->isCommercial()) {
             return $this->commercialAppType();
         }
     }
@@ -625,64 +632,46 @@ class Application extends Model
         return ! $this->isCommercial();
     }
 
-    public function consumerAppType()
+    public function consumerAppType(): ?string
     {
-        $personApplicantCount = 0;
-        $nonBorrowingSpouseCount = 0;
+        [$applicants, $nbs] = $this->people->load('parentParts')
+            ->filter(function (Person $person) {
+                return $person->parentParts->pluck('kind_id')->contains(fn (string $kindId) => in_array($kindId, [
+                    PartKind::applicant(),
+                    PartKind::nonBorrowingSpouse(),
+                ]));
+            })
+            ->partition(fn (Person $person) => $person->parentParts->contains('kind_id', PartKind::applicant()));
 
-        if ($this->people()->exists()) {
-            foreach ($this->people()->get() as $person) {
-                if ($person->parentParts()->exists() && $person->parentParts()->first()->kind()->exists()) {
-                    if ($person->parentParts()->first()->kind->id == '3-2') {
-                        $personApplicantCount++;
-                    }
-
-                    if ($person->parentParts()->first()->kind->id == '3-6') {
-                        $nonBorrowingSpouseCount++;
-                    }
-                }
-            }
-
-            if ($personApplicantCount === 1 && $nonBorrowingSpouseCount === 1) {
-                return 'Consumer - Individual - Non Borrowing Spouse';
-            } elseif ($personApplicantCount > 1) {
-                return 'Consumer - Joint';
-            } elseif ($personApplicantCount === 1) {
-                return 'Consumer - Individual';
-            }
+        if ($applicants->count() === 1 && $nbs->count() === 1) {
+            return (string) ApplicationType::consumerIndividualNonBorrowingSpouse();
         }
-        // ! is consumer but no applicant
+
+        if ($applicants->count() > 1) {
+            return (string) ApplicationType::consumerJoint();
+        }
+
+        if ($applicants->count() === 1) {
+            return (string) ApplicationType::consumerIndividual();
+        }
+
+        return null;
     }
 
-    public function commercialAppType()
+    public function commercialAppType(): ?string
     {
-        if ($this->loan()->exists() && $this->loan()->first()->kind()->exists()) {
-            switch ($this->loan()->first()->kind->id) {
-                // is commercial loan
-                case '2-2': return 'Commercial - Company';
-                    break;
-                case '2-3': return 'Commercial - Partnership';
-                    break;
-                    // is trust loan
-                case '2-4':  $trustee = $this->primaryBusiness()->childParts()->first()->child()->first();
-                    if ($trustee->kind->id == '4-2') {
-                        // trustee is individual
-                        return 'Commercial - Trust - Individual Trustee';
-                    } elseif ($trustee->kind->id == '5-2') {
-                        // trustee is business
-                        return 'Commercial - Trust - Company Trustee';
-                    }
-                    break;
-                    // is individual loan
-                case '2-5': return 'Commercial - PAYG Chattel Mortgage';
-                    break;
-                case '2-6': return 'Commercial - Sole Trader';
-                    break;
-            }
-        } else {
-            // ! is commercial but no loan or kind in loan present
-            return;
-        }
+        return match (LoanKind::tryFrom($this->loan?->kind_id)) {
+            LoanKind::company() => (string) ApplicationType::commercialCompany(),
+            LoanKind::partnership() => (string) ApplicationType::commercialPartnership(),
+            LoanKind::individual() => (string) ApplicationType::commercialPaygChattelMortgage(),
+            LoanKind::soleTrader() => (string) ApplicationType::commercialSoleTrader(),
+            LoanKind::trust() => match ($this->primaryBusiness()?->childParts->first()?->child?->kind_id) {
+                (string) PersonKind::individual() => (string) ApplicationType::commercialTrustIndividualTrustee(),
+                (string) BusinessKind::company() => (string) ApplicationType::commercialTrustCompanyTrustee(),
+                default => null,
+            },
+            default => null,
+        };
     }
 
     public function primaryApplicantType(): ?string
@@ -692,10 +681,10 @@ class Application extends Model
         }
 
         if ($this->primaryApplicant()) {
-            return (string) ApplicantType::person()->value;
+            return (string) ApplicantType::person();
         }
 
-        return (string) ApplicantType::business()->value;
+        return (string) ApplicantType::business();
     }
 
     public function getNonBorrower(): ?Person
@@ -705,7 +694,7 @@ class Application extends Model
 
     public function applicationName()
     {
-        if ($this->primaryApplicantType() === ApplicantType::person()->value) {
+        if ($this->primaryApplicantType() === (string) ApplicantType::person()) {
             $name = $this->primaryApplicant()->name();
 
             // non-primary applicants and non-borrowing-spouses are only appended if primary applicant is found
@@ -976,9 +965,9 @@ class Application extends Model
         return $flowStatus->sortByDesc('created_at')->first();
     }
 
-    public function getPrimaryPerson()
+    public function getPrimaryPerson(): ?Person
     {
-        if ($this->primaryApplicantType() != ApplicantType::business()->value) {
+        if ($this->primaryApplicantType() != (string) ApplicantType::business()) {
             $resource = $this->primaryApplicant();
         } else {
             // if Commercial, get related people record (Director)
@@ -1011,7 +1000,7 @@ class Application extends Model
 
     public function getSalesforceReferralTypeAttribute(): string
     {
-        if ($this->leads()->whereIn('form', [Form::agilityReferral()->value, Form::tickNFlick()->value])->exists()) {
+        if ($this->leads()->whereIn('form', [(string) Form::agilityReferral(), (string) Form::tickNFlick()])->exists()) {
             return 'Tick n Flick';
         }
 

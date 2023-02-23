@@ -5,8 +5,6 @@ namespace App\Nodifi\Lenders\Traits;
 use App\Http\Helpers\Nodifi\Api\ProxyHelpers;
 use App\Models\Application\Application;
 use App\Models\Application\Person;
-use App\Nodifi\Enum\Values\Gender;
-use App\Nodifi\Enum\Values\MaritalStatus;
 use App\Traits\FinancialObjectsTotalCalculation;
 use DateTime;
 use Illuminate\Support\Facades\App;
@@ -116,14 +114,5 @@ trait CommonHelper
     public function getCountryCode(?string $countryName = 'Australia'): string
     {
         return data_get(App::make(CountryCode::class)->name($countryName ?: 'Australia'), 'alpha3');
-    }
-
-    public function getPersonTitle(Person $person): string
-    {
-        if (optional(Gender::tryFrom($person->gender))->isFemale() ?: false) {
-            return (optional(MaritalStatus::tryFrom($person->marital_status))->isMarried() ?: false) ? 'Mrs' : 'Ms';
-        }
-
-        return 'Mr';
     }
 }

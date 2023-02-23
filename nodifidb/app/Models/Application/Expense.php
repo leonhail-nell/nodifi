@@ -2,11 +2,14 @@
 
 namespace App\Models\Application;
 
+use App\Models\Concerns\CastsEnums;
 use App\Models\Model;
 use App\Nodifi\Enum\Kinds\Expense as ExpenseEnum;
 
 class Expense extends Model
 {
+    use CastsEnums;
+
     // foreign key name
     protected const FOREIGN_KEY_NAME = 'expense_id';
 
@@ -241,7 +244,7 @@ class Expense extends Model
 
     public function isLivingExpenses(): bool
     {
-        return optional(ExpenseEnum::tryFrom($this->kind_id))->isLivingExpenses() ?: false;
+        return ExpenseEnum::tryFrom($this->kind_id)?->equals(ExpenseEnum::livingExpenses()) ?: false;
     }
 
     public function isRental(): bool
@@ -250,5 +253,15 @@ class Expense extends Model
             ExpenseEnum::renterAgent(),
             ExpenseEnum::renterPrivate(),
         ]);
+    }
+
+    public function isShared(): bool
+    {
+        return $this->people->count() > 1;
+    }
+
+    public function getExpenseKindAttribute(): ?ExpenseEnum
+    {
+        return $this->getEnum(ExpenseEnum::class, $this->kind_id);
     }
 }

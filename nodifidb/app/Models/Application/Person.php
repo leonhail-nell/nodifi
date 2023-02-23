@@ -7,7 +7,10 @@ use App\Models\Flex\FlowStatus;
 use App\Models\Model;
 use App\Nodifi\Enum\Kinds\Part as PartKind;
 use App\Nodifi\Enum\Values\Country;
-use App\Nodifi\Lixi\Enum\MedicareCardColour;
+use App\Nodifi\Enum\Values\Gender;
+use App\Nodifi\Enum\Values\MaritalStatus;
+use App\Nodifi\Enum\Values\MedicareColourOfCard;
+use Illuminate\Support\Str;
 
 class Person extends Model
 {
@@ -204,21 +207,21 @@ class Person extends Model
     }
 
     /**
-     * @param  \App\Nodifi\Enum\Values\MedicareCardColour|string|null  $medicareColourOfCard
+     * @param  \App\Nodifi\Enum\Values\MedicareColourOfCard|string|null  $medicareColourOfCard
      *
      * @throws \BadMethodCallException
      */
     public function setMedicareColourOfCardAttribute($medicareColourOfCard)
     {
-        $this->attributes['medicare_colour_of_card'] = $this->setEnum(MedicareCardColour::class, $medicareColourOfCard);
+        $this->attributes['medicare_colour_of_card'] = $this->setEnum(MedicareColourOfCard::class, $medicareColourOfCard);
     }
 
     /**
      * @throws \BadMethodCallException
      */
-    public function getMedicareColourOfCardAttribute(): ?MedicareCardColour
+    public function getMedicareColourOfCardAttribute(): ?MedicareColourOfCard
     {
-        return $this->getEnum(MedicareCardColour::class, $this->attributes['medicare_colour_of_card'] ?? null);
+        return $this->getEnum(MedicareColourOfCard::class, $this->attributes['medicare_colour_of_card'] ?? null);
     }
 
     /**
@@ -382,6 +385,11 @@ class Person extends Model
         return ($this->parentParts->first()->kind_id ?? null) !== PartKind::nonBorrowingSpouse()->value;
     }
 
+    public function isApplicant(): bool
+    {
+        return $this->parentParts->contains('kind_id', PartKind::applicant());
+    }
+
     public function scopePrimaryApplicant($query)
     {
         $query->whereHas('parentParts', function ($query) {
@@ -406,5 +414,44 @@ class Person extends Model
     public function getPreviousOccupancyAttribute(): Occupancy
     {
         return $this->occupancies->sortByDesc('start_date')->first->isPrevious() ?: Occupancy::make();
+    }
+
+    public function getTitleAttribute(): string
+    {
+        if (Gender::tryFrom($this->gender)?->equals(Gender::female() ?: false)) {
+            return (MaritalStatus::tryFrom($this->marital_status)?->equals(MaritalStatus::married()) ?: false) ? 'Mrs' : 'Ms';
+        }
+
+        return 'Mr';
+    }
+
+    public function hasDriversLicence(): bool
+    {
+        return Str::of(implode('', [
+            $this->drivers_licence_state,
+            $this->drivers_licence_expiry,
+            $this->drivers_licence_number,
+            $this->drivers_licence_card_number,
+        ]))->isNotEmpty();
+    }
+
+    public function hasMedicare(): bool
+    {
+        return Str::of(implode('', [
+            $this->medicare_number,
+            $this->medicare_expiry,
+            $this->medicare_colour_of_card,
+            $this->medicare_position_on_card,
+        ]))->isNotEmpty();
+    }
+
+    public function hasPassport(): bool
+    {
+        return Str::of(implode('', [
+            $this->passport_expiry,
+            $this->passport_number,
+            $this->passport_issue_date,
+            $this->passport_country_of_issue,
+        ]))->isNotEmpty();
     }
 }

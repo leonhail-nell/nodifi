@@ -26,6 +26,11 @@ $factory->state(Occupancy::class, 'renting-agent', fn () => [
     'residential_category' => 'Renting',
 ]);
 
+$factory->state(Occupancy::class, 'renting-private', fn () => [
+    'residential_situation' => 'Renter - Private',
+    'residential_category' => 'Renting',
+]);
+
 $factory->state(Occupancy::class, 'current', fn () => [
     'start_date' => Date::now()->subDays(30),
     'end_date' => null,

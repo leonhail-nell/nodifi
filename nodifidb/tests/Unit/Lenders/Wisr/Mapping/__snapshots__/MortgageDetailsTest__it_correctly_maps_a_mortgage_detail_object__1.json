@@ -1,0 +1,8 @@
+{
+    "balance": 99000,
+    "financialInstitution": "Afterpay",
+    "isInvestmentProperty": true,
+    "isJointLoan": false,
+    "repaymentAmount": 1000,
+    "repaymentFrequency": "monthly"
+}

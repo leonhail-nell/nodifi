@@ -31,7 +31,7 @@
     <server name="APP_NODIFI_CLOUD_DOMAIN" value="nodificloud.test"/>
     <server name="APP_NODIFI_CLOUD_PROTOCOL" value="http"/>
     <server name="BCRYPT_ROUNDS" value="4"/>
-    <server name="LOG_CHANNEL" value="null"/>
+    <server name="LOG_CHANNEL" value="blackhole"/>
     <server name="CACHE_DRIVER" value="array"/>
     <server name="MAIL_MAILER" value="array"/>
     <server name="QUEUE_CONNECTION" value="sync"/>

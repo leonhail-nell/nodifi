@@ -2,10 +2,14 @@
 
 namespace App\Models\Application;
 
+use App\Models\Concerns\CastsEnums;
 use App\Models\Model;
+use App\Nodifi\Enum\Kinds\Part as PartKind;
 
 class Part extends Model
 {
+    use CastsEnums;
+
     // foreign key name
     protected const FOREIGN_KEY_NAME = 'part_id';
 
@@ -76,5 +80,10 @@ class Part extends Model
     public function validations()
     {
         return $this->morphMany(Validation::class, 'validatable');
+    }
+
+    public function getKindTypeAttribute(): ?PartKind
+    {
+        return $this->getEnum(PartKind::class, $this->kind_id);
     }
 }

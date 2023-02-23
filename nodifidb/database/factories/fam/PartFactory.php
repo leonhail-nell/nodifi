@@ -36,6 +36,11 @@ $factory->state(Part::class, 'director', fn () => [
     'priority' => 0,
 ]);
 
+$factory->state(Part::class, 'trustee', fn () => [
+    'kind_id' => PartEnum::trustee(),
+    'priority' => 1,
+]);
+
 $factory->state(Part::class, 'with-application', fn () => [
     'application_id' => factory(Application::class),
 ]);

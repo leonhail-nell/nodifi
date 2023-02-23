@@ -84,25 +84,6 @@ class SocietyOneTest extends TenantedTestCase
         $this->applicationQuoteRequestFromApplication($application);
     }
 
-    private function applicationRequestFromApplication($application)
-    {
-        $request = new SocietyOneSubmitApplicationRequest(
-            $application,
-            'test-quote-id'
-        );
-
-        $this->assertMatchesSnapshot($request->defaultData());
-    }
-
-    private function applicationQuoteRequestFromApplication($application)
-    {
-        $request = new SubmitApplicationQuoteRequest(
-            $application
-        );
-
-        $this->assertMatchesSnapshot($request->defaultData());
-    }
-
     /** @test */
     public function it_builds_request_from_application_personal_no_previous_address()
     {
@@ -116,5 +97,24 @@ class SocietyOneTest extends TenantedTestCase
 
         $this->applicationRequestFromApplication($application);
         $this->applicationQuoteRequestFromApplication($application);
+    }
+
+    private function applicationRequestFromApplication($application)
+    {
+        $request = new SocietyOneSubmitApplicationRequest(
+            $application,
+            'test-quote-id'
+        );
+
+        $this->assertMatchesJsonSnapshot($request->defaultData());
+    }
+
+    private function applicationQuoteRequestFromApplication($application)
+    {
+        $request = new SubmitApplicationQuoteRequest(
+            $application
+        );
+
+        $this->assertMatchesJsonSnapshot($request->defaultData());
     }
 }

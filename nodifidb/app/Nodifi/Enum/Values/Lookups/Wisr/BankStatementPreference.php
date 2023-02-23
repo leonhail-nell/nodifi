@@ -14,5 +14,10 @@ use Spatie\Enum\Enum;
  */
 class BankStatementPreference extends Enum
 {
-    //
+    protected static function values(): array
+    {
+        return [
+            'creditSense' => 'credit-sense',
+        ];
+    }
 }

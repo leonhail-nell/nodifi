@@ -8,6 +8,7 @@ use App\Models\Application\Person;
 use App\Nodifi\Lixi\Actions\AssociatePersonApplicantIncome;
 use App\Nodifi\Lixi\LixiPackage;
 use App\Nodifi\Lixi\LixiTraveler;
+use Tests\Concerns\InvokesActions;
 use Tests\TenantedTestCase;
 
 /**
@@ -16,6 +17,8 @@ use Tests\TenantedTestCase;
  */
 class AssociatePersonApplicantIncomeTest extends TenantedTestCase
 {
+    use InvokesActions;
+
     /** @test */
     public function it_associates_the_payg_employer_details()
     {
@@ -28,7 +31,7 @@ class AssociatePersonApplicantIncomeTest extends TenantedTestCase
             ($address = $application->addresses()->save(factory(Address::class)->make()))->getKey()
         );
 
-        AssociatePersonApplicantIncome::make($traveler)->execute();
+        $this->invokeAction(AssociatePersonApplicantIncome::class, $traveler);
 
         $this->assertTrue(
             $application->incomes()->where([
@@ -52,7 +55,7 @@ class AssociatePersonApplicantIncomeTest extends TenantedTestCase
             $application->addresses()->save(factory(Address::class)->make())->getKey()
         );
 
-        AssociatePersonApplicantIncome::make($traveler)->execute();
+        $this->invokeAction(AssociatePersonApplicantIncome::class, $traveler);
 
         $this->assertTrue(
             $application->incomes()->where([
@@ -78,7 +81,7 @@ class AssociatePersonApplicantIncomeTest extends TenantedTestCase
             ($person = $application->people()->save(factory(Person::class)->make()))->getKey()
         );
 
-        AssociatePersonApplicantIncome::make($traveler)->execute();
+        $this->invokeAction(AssociatePersonApplicantIncome::class, $traveler);
 
         $this->assertSame(0, $person->incomes()->count());
     }

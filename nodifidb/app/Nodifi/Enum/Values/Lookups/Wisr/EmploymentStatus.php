@@ -44,4 +44,13 @@ class EmploymentStatus extends Enum implements Nodifiable
     {
         return EmploymentJobStatus::class;
     }
+
+    protected static function values(): array
+    {
+        return [
+            'fullTime' => 'full-time',
+            'partTime' => 'part-time',
+            'selfEmployed' => 'self-employed',
+        ];
+    }
 }

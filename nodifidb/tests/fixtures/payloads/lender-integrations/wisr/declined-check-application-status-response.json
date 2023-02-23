@@ -1,0 +1,20 @@
+{
+    "applicants": [
+        {
+            "firstName": "Silver",
+            "middleName": "FFFPPPFFFPFP RSONE",
+            "lastName": "Declined",
+            "email": "api.test@wisr.com.au"
+        }
+    ],
+    "description": "This loan application has been declined.",
+    "loanId": 7612,
+    "settlementDetails": {
+        "contractsIssued": false
+    },
+    "status": "Declined",
+    "suggestJointLoan": false,
+    "wisrApplicationId": "declined-wisr-application-id",
+    "equifaxHardEnquiryPerformed": false,
+    "illionHardEnquiryPerformed": false
+}

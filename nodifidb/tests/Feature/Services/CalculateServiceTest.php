@@ -12,6 +12,7 @@ use App\Models\Application\Person;
 use App\Nodifi\Enum\Kinds\Business as BusinessKind;
 use App\Nodifi\Enum\Kinds\Loan as LoanKind;
 use App\Nodifi\Enum\Kinds\Part;
+use App\Nodifi\Enum\Values\ApplicationType;
 use App\Nodifi\Service;
 use App\Nodifi\Services\CalculateService;
 use Closure;
@@ -160,7 +161,7 @@ class CalculateServiceTest extends TenantedTestCase
             ->assertOk();
 
         tap($application->fresh()->calculation, function (Calculation $calculation) use ($applicationType) {
-            EnumAssertions::assertSameEnumValue($calculation->application_type, $applicationType);
+            EnumAssertions::assertSameEnum(ApplicationType::from($applicationType), $calculation->application_type);
         });
     }
 

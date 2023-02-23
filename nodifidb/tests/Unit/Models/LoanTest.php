@@ -79,6 +79,7 @@ class LoanTest extends TenantedTestCase
             $this->assertEquals(Money::make(39000), $fields->totalAmountFinanced);
 
             $this->assertSame(60, $fields->termMonths);
+            $this->assertSame(5, $fields->termYears());
 
             EnumAssertions::assertSameEnum(PaymentTerm::inArrears(), $fields->paymentTerms);
             EnumAssertions::assertSameEnum(LenderSubmissionType::actual(), $fields->type);
@@ -104,6 +105,7 @@ class LoanTest extends TenantedTestCase
             $this->assertEquals(Money::make(39000), $fields->totalAmountFinanced);
 
             $this->assertSame(36, $fields->termMonths);
+            $this->assertSame(3, $fields->termYears());
 
             EnumAssertions::assertSameEnum(PaymentTerm::inArrears(), $fields->paymentTerms);
             EnumAssertions::assertSameEnum(LenderSubmissionType::quoted(), $fields->type);
@@ -145,6 +147,50 @@ class LoanTest extends TenantedTestCase
         ]);
 
         $this->assertEquals(Money::make($expected), $loan->lender_submission_fields->totalAmountFinanced);
+    }
+
+    /** @test */
+    public function it_identifies_a_commercial_loan()
+    {
+        $this->assertTrue(
+            factory(Loan::class)->make([
+                'finance_for_business_purposes' => 'Yes',
+            ])->isCommercial()
+        );
+
+        $this->assertFalse(
+            factory(Loan::class)->make([
+                'finance_for_business_purposes' => 'No',
+            ])->isCommercial()
+        );
+
+        $this->assertFalse(
+            factory(Loan::class)->make([
+                'finance_for_business_purposes' => null,
+            ])->isCommercial()
+        );
+    }
+
+    /** @test */
+    public function it_identifies_a_consumer_loan()
+    {
+        $this->assertTrue(
+            factory(Loan::class)->make([
+                'finance_for_business_purposes' => 'No',
+            ])->isConsumer()
+        );
+
+        $this->assertFalse(
+            factory(Loan::class)->make([
+                'finance_for_business_purposes' => 'Yes',
+            ])->isConsumer()
+        );
+
+        $this->assertTrue(
+            factory(Loan::class)->make([
+                'finance_for_business_purposes' => null,
+            ])->isConsumer()
+        );
     }
 
     public function totalAmountFinancedProvider(): iterable

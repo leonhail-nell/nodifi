@@ -6,6 +6,7 @@ use App\Models\Application\Application;
 use App\Nodifi\Lixi\Actions\AssociateRealEstateAssets;
 use App\Nodifi\Lixi\LixiPackage;
 use App\Nodifi\Lixi\LixiTraveler;
+use Tests\Concerns\InvokesActions;
 use Tests\TenantedTestCase;
 
 /**
@@ -14,6 +15,8 @@ use Tests\TenantedTestCase;
  */
 class AssociateRealEstateAssetsTest extends TenantedTestCase
 {
+    use InvokesActions;
+
     /** @test */
     public function it_associates_real_estate_asset_with_an_application()
     {
@@ -26,7 +29,7 @@ class AssociateRealEstateAssetsTest extends TenantedTestCase
             ($person = $application->people()->create())->getKey()
         );
 
-        AssociateRealEstateAssets::make($traveler)->execute();
+        $this->invokeAction(AssociateRealEstateAssets::class, $traveler);
 
         // Owner occupied mortgage
         $this->assertTrue(
@@ -73,7 +76,7 @@ class AssociateRealEstateAssetsTest extends TenantedTestCase
             ($personTwo = $application->people()->create())->getKey()
         );
 
-        AssociateRealEstateAssets::make($traveler)->execute();
+        $this->invokeAction(AssociateRealEstateAssets::class, $traveler);
 
         // Owner occupied asset with no kind
         $this->assertTrue(

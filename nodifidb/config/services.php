@@ -135,5 +135,21 @@ return [
         'subscription-key' => env('WISR_SUBSCRIPTION_KEY'),
         'partner-company-id' => env('WISR_PARTNER_COMPANY_ID'),
         'partner-id' => env('WISR_PARTNER_ID'),
+        'settings' => [
+            'request_rate_estimate' => [
+                'sleep' => 5, // seconds
+            ],
+            'check_rate_estimate' => [
+                'sleep' => 0.5, // seconds
+                'timeout' => 60, // seconds
+            ],
+            'submit_loan' => [
+                'sleep' => 10, // seconds
+            ],
+            'check_loan_application' => [
+                'sleep' => 1, // seconds
+                'timeout' => 60, // seconds
+            ],
+        ],
     ],
 ];

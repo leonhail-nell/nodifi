@@ -107,7 +107,7 @@ trait Pepper
         $licenseState = ucwords(strtolower(trim($person->drivers_licence_state)));
         $data = [
             'applicantId' => (string) $person->id,
-            'title' => $this->getPersonTitle($person),
+            'title' => $person->title,
             'firstName' => $person->first_name,
             'middleName' => $person->middle_name,
             'lastName' => $person->last_name,

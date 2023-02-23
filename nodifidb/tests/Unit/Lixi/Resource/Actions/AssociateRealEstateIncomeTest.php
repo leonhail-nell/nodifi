@@ -8,6 +8,7 @@ use App\Nodifi\Lixi\Actions\AssociateRealEstateIncome;
 use App\Nodifi\Lixi\LixiPackage;
 use App\Nodifi\Lixi\LixiTraveler;
 use Illuminate\Support\Facades\Date;
+use Tests\Concerns\InvokesActions;
 use Tests\TenantedTestCase;
 
 /**
@@ -16,6 +17,8 @@ use Tests\TenantedTestCase;
  */
 class AssociateRealEstateIncomeTest extends TenantedTestCase
 {
+    use InvokesActions;
+
     /** @test */
     public function it_associates_real_estate_income()
     {
@@ -30,7 +33,7 @@ class AssociateRealEstateIncomeTest extends TenantedTestCase
             ($address = $application->addresses()->save(factory(Address::class)->make()))->getKey()
         );
 
-        AssociateRealEstateIncome::make($traveler)->execute();
+        $this->invokeAction(AssociateRealEstateIncome::class, $traveler);
 
         $this->assertTrue(
             $application->incomes()->where([

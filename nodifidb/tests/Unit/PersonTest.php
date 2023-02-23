@@ -92,4 +92,56 @@ class PersonTest extends TenantedTestCase
 
         $this->assertTrue($person->previous_occupancy->is($occupancy));
     }
+
+    /** @test */
+    public function it_identifies_a_primary_person_as_an_applicant()
+    {
+        $this->assertTrue(
+            factory(Person::class)->states(['primary-person', 'applicant'])->create()->isApplicant()
+        );
+
+        $this->assertTrue(
+            factory(Person::class)->states(['secondary-person', 'applicant'])->create()->isApplicant()
+        );
+
+        $this->assertFalse(
+            factory(Person::class)->states('director')->create()->isApplicant()
+        );
+    }
+
+    /** @test */
+    public function it_determines_a_person_has_a_drivers_licence()
+    {
+        $this->assertTrue(
+            factory(Person::class)->state('with-drivers-licence')->create()->hasDriversLicence()
+        );
+
+        $this->assertFalse(
+            factory(Person::class)->state('without-drivers-licence')->create()->hasDriversLicence()
+        );
+    }
+
+    /** @test */
+    public function it_determines_a_person_has_a_medicare_card()
+    {
+        $this->assertTrue(
+            factory(Person::class)->state('with-medicare')->create()->hasMedicare()
+        );
+
+        $this->assertFalse(
+            factory(Person::class)->state('without-medicare')->create()->hasMedicare()
+        );
+    }
+
+    /** @test */
+    public function it_determines_a_person_has_a_passport()
+    {
+        $this->assertTrue(
+            factory(Person::class)->state('with-passport')->create()->hasPassport()
+        );
+
+        $this->assertFalse(
+            factory(Person::class)->state('without-passport')->create()->hasPassport()
+        );
+    }
 }

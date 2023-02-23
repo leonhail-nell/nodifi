@@ -152,6 +152,9 @@
         ],
         "lint": [
             "vendor/bin/tlint"
+        ],
+        "stan": [
+            "vendor/bin/psalm"
         ]
     }
 }

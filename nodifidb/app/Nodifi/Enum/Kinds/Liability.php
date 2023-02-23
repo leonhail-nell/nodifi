@@ -48,7 +48,7 @@ namespace App\Nodifi\Enum\Kinds;
  * @method static bool isLoanRealEstate(int|string $value = null)
  * @method static bool isLineOfCreditSecured(int|string $value = null)
  * @method static bool isMortgageInvestment(int|string $value = null)
- * @method static bool isMortgageOwner Occupied(int|string $value = null)
+ * @method static bool isMortgageOwnerOccupied(int|string $value = null)
  * @method static bool isOtherLiability(int|string $value = null)
  * @method static bool isHECSHELP(int|string $value = null)
  * @method static bool isOtherLiability(int|string $value = null)

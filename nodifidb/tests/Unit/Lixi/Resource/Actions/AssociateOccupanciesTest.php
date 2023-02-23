@@ -9,6 +9,7 @@ use App\Models\Application\Person;
 use App\Nodifi\Lixi\Actions\AssociateOccupancies;
 use App\Nodifi\Lixi\LixiPackage;
 use App\Nodifi\Lixi\LixiTraveler;
+use Tests\Concerns\InvokesActions;
 use Tests\TenantedTestCase;
 
 /**
@@ -17,6 +18,8 @@ use Tests\TenantedTestCase;
  */
 class AssociateOccupanciesTest extends TenantedTestCase
 {
+    use InvokesActions;
+
     /** @test */
     public function it_associates_occupancies_with_an_application()
     {
@@ -36,7 +39,7 @@ class AssociateOccupanciesTest extends TenantedTestCase
             ($person = $application->people()->save(factory(Person::class)->make()))->getKey()
         );
 
-        AssociateOccupancies::make($traveler)->execute();
+        $this->invokeAction(AssociateOccupancies::class, $traveler);
 
         $this->assertTrue(Resources::getModel('occupancies')->where([
             'application_id' => $application->getKey(),
@@ -68,7 +71,7 @@ class AssociateOccupanciesTest extends TenantedTestCase
             ($person = $application->people()->save(factory(Person::class)->make()))->getKey()
         );
 
-        AssociateOccupancies::make($traveler)->execute();
+        $this->invokeAction(AssociateOccupancies::class, $traveler);
 
         $this->assertTrue(Resources::getModel('occupancies')->where([
             'application_id' => $application->getKey(),
@@ -100,7 +103,7 @@ class AssociateOccupanciesTest extends TenantedTestCase
             ($person = $application->people()->save(factory(Person::class)->make()))->getKey()
         );
 
-        AssociateOccupancies::make($traveler)->execute();
+        $this->invokeAction(AssociateOccupancies::class, $traveler);
 
         $this->assertTrue(Resources::getModel('occupancies')->where([
             'application_id' => $application->getKey(),
@@ -134,7 +137,7 @@ class AssociateOccupanciesTest extends TenantedTestCase
             ($person = $application->people()->save(factory(Person::class)->make()))->getKey()
         );
 
-        AssociateOccupancies::make($traveler)->execute();
+        $this->invokeAction(AssociateOccupancies::class, $traveler);
 
         $this->assertSame(2, $person->occupancies()->where('occupancy_situation', 'Previous')->count());
         $this->assertSame(2, $traveler->getApplication()->occupancies()->count());

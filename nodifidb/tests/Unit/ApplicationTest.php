@@ -9,9 +9,11 @@ use App\Models\Application\Lead;
 use App\Models\Application\LenderQuoteAlgorithm;
 use App\Models\Application\Loan;
 use App\Models\Application\Person;
+use App\Nodifi\Enum\Values\ApplicationType;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Str;
 use Ramsey\Uuid\Uuid;
+use Spatie\Enum\Phpunit\EnumAssertions;
 use Tests\TenantedTestCase;
 
 class ApplicationTest extends TenantedTestCase
@@ -431,29 +433,162 @@ class ApplicationTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_identifies_commercial_applications()
+    public function it_determines_consumer_individual()
     {
         /** @var \App\Models\Application\Application */
         $application = factory(Application::class)->create();
-        $application->loan()->save(
-            factory(Loan::class)->state('commercial-entity')->make()
+        $applicant = factory(Person::class)->states(['primary-person', 'applicant'])->create();
+
+        $application->people()->save($applicant);
+
+        EnumAssertions::assertSameEnumValue(
+            ApplicationType::consumerIndividual(),
+            $application->refresh()->consumerAppType(),
         );
+    }
+
+    /** @test */
+    public function it_determines_consumer_joint_app_type()
+    {
+        /** @var \App\Models\Application\Application */
+        $application = factory(Application::class)->create();
+        $applicant = factory(Person::class)->states(['primary-person', 'applicant'])->create();
+        $secondary = factory(Person::class)->states(['secondary-person', 'applicant'])->create();
+
+        $application->people()->saveMany([$applicant, $secondary]);
+
+        EnumAssertions::assertSameEnumValue(
+            ApplicationType::consumerJoint(),
+            $application->refresh()->consumerAppType(),
+        );
+    }
+
+    /** @test */
+    public function it_handles_consumer_app_type_where_no_people_are_present()
+    {
+        $this->assertNull(
+            factory(Application::class)->create()->consumerAppType()
+        );
+    }
+
+    /** @test */
+    public function it_determines_consumer_individual_nbs_app_type()
+    {
+        /** @var \App\Models\Application\Application */
+        $application = factory(Application::class)->create();
+        $applicant = factory(Person::class)->states(['primary-person', 'applicant'])->create();
+        $nbs = factory(Person::class)->state('non-borrowing-spouse')->create();
+
+        $application->people()->saveMany([$applicant, $nbs]);
+
+        EnumAssertions::assertSameEnumValue(
+            ApplicationType::consumerIndividualNonBorrowingSpouse(),
+            $application->refresh()->consumerAppType(),
+        );
+    }
+
+    /** @test */
+    public function it_determines_primary_business()
+    {
+        $this->assertTrue(
+            ($primary = factory(Business::class)->state('primary-company-business')->create())->isPrimaryBusiness()
+        );
+
+        $this->assertFalse(
+            factory(Business::class)->state('commercial-company')->create()->isPrimaryBusiness()
+        );
+
+        /** @var \App\Models\Application\Application */
+        $application = factory(Application::class)->create();
+        $application->businesses()->save($primary);
+
+        $this->assertTrue($application->primaryBusiness()->is($primary));
+
+        $this->assertTrue(Business::primaryBusiness()->where('id', $primary->id)->exists());
+    }
+
+    /**
+     * @test
+     *
+     * @dataProvider commercialApplicationTypeProvider
+     */
+    public function it_identifies_commercial_application_types(string $state, callable $type)
+    {
+        /** @var \App\Models\Application\Loan */
+        $loan = factory(Loan::class)->states(['with-application', $state])->create();
+        $loan->load([
+            'application.businesses.parentParts',
+            'application.businesses.childParts',
+        ]);
+
+        EnumAssertions::assertSameEnumValue($type(), $loan->application->commercialAppType());
+    }
+
+    /** @test */
+    public function it_identifies_a_commercial_application()
+    {
+        /** @var \App\Models\Application\Application */
+        $application = factory(Application::class)->create();
+        $application->loan()->create([
+            'finance_for_business_purposes' => 'Yes',
+        ]);
 
         $this->assertTrue($application->isCommercial());
         $this->assertFalse($application->isConsumer());
     }
 
     /** @test */
-    public function it_identifies_consumer_applications()
+    public function it_identifies_a_consumer_application()
     {
         /** @var \App\Models\Application\Application */
         $application = factory(Application::class)->create();
-        $application->loan()->save(
-            factory(Loan::class)->state('consumer-individual')->make()
-        );
+        $application->loan()->create([
+            'finance_for_business_purposes' => 'No',
+        ]);
 
         $this->assertTrue($application->isConsumer());
         $this->assertFalse($application->isCommercial());
+    }
+
+    /** @test */
+    public function it_identifies_consumer_application_when_loan_is_missing()
+    {
+        /** @var \App\Models\Application\Application */
+        $application = factory(Application::class)->create();
+
+        $this->assertNull($application->loan);
+        $this->assertTrue($application->isConsumer());
+        $this->assertFalse($application->isCommercial());
+    }
+
+    public function commercialApplicationTypeProvider(): array
+    {
+        return [
+            'Company' => [
+                'commercial-entity',
+                fn () => ApplicationType::commercialCompany(),
+            ],
+            'Partnership' => [
+                'commercial-partnership',
+                fn () => ApplicationType::commercialPartnership(),
+            ],
+            'PAYG chattel mortgage' => [
+                'commercial-chattel-mortgage',
+                fn () => ApplicationType::commercialPaygChattelMortgage(),
+            ],
+            'Sole trader' => [
+                'commercial-sole-trader',
+                fn () => ApplicationType::commercialSoleTrader(),
+            ],
+            'Company trustee' => [
+                'commercial-trust',
+                fn () => ApplicationType::commercialTrustCompanyTrustee(),
+            ],
+            'Individual trustee' => [
+                'commercial-individual-trust',
+                fn () => ApplicationType::commercialTrustIndividualTrustee(),
+            ],
+        ];
     }
 
     public function actualLenderProvider(): array

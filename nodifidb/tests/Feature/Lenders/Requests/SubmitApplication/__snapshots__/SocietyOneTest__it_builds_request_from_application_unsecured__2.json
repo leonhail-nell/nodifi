@@ -1,0 +1,55 @@
+{
+    "applicant": {
+        "dateOfBirth": "11\/10\/1983",
+        "dependants": "0",
+        "driverLicenseNumber": "4444DL",
+        "email": "johnsmith@emailaddress.com",
+        "firstName": "Frank",
+        "lastName": "Thorn",
+        "mobileNumber": "0413688492",
+        "relationshipStatus": "Single",
+        "visaStatus": "Australian Citizen"
+    },
+    "currentAddress": {
+        "city": "Bonnyrigg",
+        "postCode": "2177",
+        "residenceType": "Own home with mortgage",
+        "state": "NSW",
+        "streetName": "Henty",
+        "streetNumber": "18",
+        "streetType": "Pl",
+        "timeAtAddressMonths": 10,
+        "timeAtAddressYears": 0,
+        "unitNumber": ""
+    },
+    "employment": {
+        "currentEmploymentTimeMonths": 3,
+        "currentEmploymentTimeYears": 6,
+        "employmentType": "Full-time",
+        "occupation": "Manager"
+    },
+    "loan": {
+        "amount": 20000,
+        "brokerServiceFee": 452,
+        "purpose": "Holiday",
+        "repaymentFrequency": "Monthly",
+        "term": 3
+    },
+    "previousAddress": {
+        "city": "Payneham South",
+        "postCode": "5070",
+        "residenceType": "Own home with mortgage",
+        "state": "SA",
+        "streetName": "Haydn",
+        "streetNumber": "111",
+        "streetType": "Road",
+        "timeAtAddressMonths": 2,
+        "timeAtAddressYears": 7,
+        "unitNumber": ""
+    },
+    "termsAndConditions": {
+        "creditCheckConsent": true,
+        "electronicCommunicationConsent": true,
+        "privacyDisclosureStatement": true
+    }
+}

@@ -7,6 +7,7 @@ use App\Models\Application\Person;
 use App\Nodifi\Lixi\Actions\AssociateOtherCommitments;
 use App\Nodifi\Lixi\LixiPackage;
 use App\Nodifi\Lixi\LixiTraveler;
+use Tests\Concerns\InvokesActions;
 use Tests\TenantedTestCase;
 
 /**
@@ -15,6 +16,8 @@ use Tests\TenantedTestCase;
  */
 class AssociateOtherCommitmentTest extends TenantedTestCase
 {
+    use InvokesActions;
+
     /** @test */
     public function it_associates_other_commitments_with_an_application()
     {
@@ -30,7 +33,7 @@ class AssociateOtherCommitmentTest extends TenantedTestCase
             'payment_amount' => 50.00,
         ]);
 
-        AssociateOtherCommitments::make($traveler)->execute();
+        $this->invokeAction(AssociateOtherCommitments::class, $traveler);
 
         $this->assertSame(1, $traveler->getApplication()->expenses()->where([
             'kind_id' => '11-16',
@@ -52,7 +55,7 @@ class AssociateOtherCommitmentTest extends TenantedTestCase
             ($person = $application->people()->save(factory(Person::class)->make()))->getKey()
         );
 
-        AssociateOtherCommitments::make($traveler)->execute();
+        $this->invokeAction(AssociateOtherCommitments::class, $traveler);
 
         $this->assertSame(1, $person->expenses()->where([
             'kind_id' => '11-16',
@@ -78,7 +81,7 @@ class AssociateOtherCommitmentTest extends TenantedTestCase
             ($person2 = $application->people()->save(factory(Person::class)->make()))->getKey()
         );
 
-        AssociateOtherCommitments::make($traveler)->execute();
+        $this->invokeAction(AssociateOtherCommitments::class, $traveler);
 
         // person 1 is wholly responsible for rent
         $this->assertTrue(

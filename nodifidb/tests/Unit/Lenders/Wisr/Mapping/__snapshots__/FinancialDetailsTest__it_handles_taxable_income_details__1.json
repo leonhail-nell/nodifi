@@ -1,0 +1,25 @@
+{
+    "income": [
+        {
+            "incomeAmount": 678910,
+            "netAmount": 119442,
+            "incomeDescription": "PAYG Employment",
+            "incomeFrequency": "monthly",
+            "isPartnerIncome": false
+        },
+        {
+            "incomeAmount": 12123,
+            "netAmount": 12345,
+            "incomeDescription": "Self-Employed",
+            "incomeFrequency": "monthly",
+            "isPartnerIncome": false
+        },
+        {
+            "incomeAmount": 50300,
+            "netAmount": 119442,
+            "incomeDescription": "PAYG Employment",
+            "incomeFrequency": "monthly",
+            "isPartnerIncome": false
+        }
+    ]
+}

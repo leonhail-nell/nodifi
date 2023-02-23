@@ -8,6 +8,7 @@ use App\Models\Application\Person;
 use App\Nodifi\Lixi\Actions\AssociateLiabilities;
 use App\Nodifi\Lixi\LixiPackage;
 use App\Nodifi\Lixi\LixiTraveler;
+use Tests\Concerns\InvokesActions;
 use Tests\TenantedTestCase;
 
 /**
@@ -16,6 +17,8 @@ use Tests\TenantedTestCase;
  */
 class AssociateLiabilitiesTest extends TenantedTestCase
 {
+    use InvokesActions;
+
     /** @test */
     public function it_associates_liabilities_with_an_application()
     {
@@ -35,7 +38,7 @@ class AssociateLiabilitiesTest extends TenantedTestCase
             ($personTwo = factory(Person::class)->create())->getKey()
         );
 
-        AssociateLiabilities::make($traveler)->execute();
+        $this->invokeAction(AssociateLiabilities::class, $traveler);
 
         $this->assertTrue($traveler->getApplication()->liabilities()->where([
             'kind_id' => '13-3',
@@ -136,7 +139,7 @@ class AssociateLiabilitiesTest extends TenantedTestCase
             ($person = factory(Person::class)->create())->getKey()
         );
 
-        AssociateLiabilities::make($traveler)->execute();
+        $this->invokeAction(AssociateLiabilities::class, $traveler);
 
         $this->assertSame(2, $traveler->getApplication()->liabilities()->count());
         $this->assertSame(2, $person->liabilities()->count());
@@ -155,7 +158,7 @@ class AssociateLiabilitiesTest extends TenantedTestCase
             ($person = factory(Person::class)->create())->getKey()
         );
 
-        AssociateLiabilities::make($traveler)->execute();
+        $this->invokeAction(AssociateLiabilities::class, $traveler);
 
         $this->assertTrue(
             $person->liabilities()->where([
@@ -189,7 +192,7 @@ class AssociateLiabilitiesTest extends TenantedTestCase
             ($person2 = factory(Person::class)->create())->getKey()
         );
 
-        AssociateLiabilities::make($traveler)->execute();
+        $this->invokeAction(AssociateLiabilities::class, $traveler);
 
         $this->assertTrue(
             $business->liabilities()->where([
@@ -238,7 +241,7 @@ class AssociateLiabilitiesTest extends TenantedTestCase
             factory(Person::class)->create()->getKey()
         );
 
-        AssociateLiabilities::make($traveler)->execute();
+        $this->invokeAction(AssociateLiabilities::class, $traveler);
 
         $this->assertTrue(
             $application->liabilities()->where([

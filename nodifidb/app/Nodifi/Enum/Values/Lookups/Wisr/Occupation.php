@@ -24,5 +24,11 @@ use Spatie\Enum\Enum;
  */
 class Occupation extends Enum
 {
-    //
+    protected static function values(): array
+    {
+        return [
+            'officeWorker' => 'office-worker',
+            'homeDuties' => 'home-duties',
+        ];
+    }
 }

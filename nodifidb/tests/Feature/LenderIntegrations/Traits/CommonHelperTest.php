@@ -41,7 +41,7 @@ class CommonHelperTest extends TenantedTestCase
             'gender' => $gender,
             'marital_status' => $maritalStatus,
         ]);
-        $this->assertSame($expected, $this->getPersonTitle($person));
+        $this->assertSame($expected, $person->title);
     }
 
     public function titleProvider(): iterable

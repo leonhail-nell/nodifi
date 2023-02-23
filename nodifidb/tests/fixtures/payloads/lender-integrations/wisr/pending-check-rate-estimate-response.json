@@ -1,0 +1,11 @@
+{
+    "allowApplication": false,
+    "applyUrl": null,
+    "description": "This rate estimate request was received and is still being processed; the outcome is not yet known",
+    "disclaimer": null,
+    "importantInformation": null,
+    "loanId": null,
+    "rateEstimate": null,
+    "status": "RateEstimatePending",
+    "wisrApplicationId": "pending-wisr-application-id"
+}

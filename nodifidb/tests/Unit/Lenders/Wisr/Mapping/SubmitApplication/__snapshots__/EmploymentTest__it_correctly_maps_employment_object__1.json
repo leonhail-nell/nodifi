@@ -1,0 +1,17 @@
+{
+    "employerName": "Vianca's Corporation For Company",
+    "incomeAmount": "678910",
+    "incomeFrequency": "monthly",
+    "isCurrent": true,
+    "isPrimaryIncome": true,
+    "occupation": "professional",
+    "totalMonths": 6,
+    "employerAreaCode": null,
+    "employerMobile": null,
+    "employerPhone": "1300989493",
+    "employerPhoneExtension": null,
+    "employmentStatus": "full-time",
+    "endDate": null,
+    "industry": "technology",
+    "startDate": "08\/2016"
+}

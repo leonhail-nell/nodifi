@@ -10,7 +10,7 @@ Application:
     employment: {  }
     expenses: { foodAndGroceries: { amount: '100', frequency: Monthly }, forseeRepaymentAbilityChange: false, netLivingExpenses: '1000', netLivingExpensesFrequency: Monthly, others: { amount: '600', frequency: Monthly }, phoneAndInternet: { amount: '100', frequency: Monthly }, transport: { amount: '100', frequency: Monthly }, utilities: { amount: '100', frequency: Monthly } }
     finances: { employment: CurrentlyUnemployed, income: '300000', numberOfDependants: '2' }
-    housing: { monthlyMortgage: '8666', monthlyRent: '0', mortgageBalance: '99000', ownershipStatus: OwnAHomeWithMortgage, propertyValue: '127777' }
+    housing: { monthlyMortgage: '17332', monthlyRent: '0', mortgageBalance: '198000', ownershipStatus: OwnAHomeWithMortgage, propertyValue: '251233' }
     income: { hasOtherIncome: false, hasYTDDetail: true, netIncome: '119442', netIncomeFrequency: Monthly, other: {  }, spouseNetIncome: '0', spouseNetIncomeFrequency: Monthly, employmentStartDate: '' }
     loan: { amount: 20000, purpose: Car, term: '36' }
     termsAndConditions: { creditGuideConfirmation: true, creditReportingAgreement: true, privacyAgreement: true, additionalComments: null }

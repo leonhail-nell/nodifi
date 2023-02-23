@@ -524,7 +524,7 @@ class InitDataService extends Service
             return data_get($config, "term_group.{$lender}.default");
         }
 
-        if (ApplicationType::tryFrom($this->application->calculation->application_type)->isConsumerJoint()) {
+        if (ApplicationType::tryFrom($this->application->calculation->application_type)->equals(ApplicationType::consumerJoint())) {
             return data_get($config, "term_group.{$lender}.joint") ?: data_get($config, "term_group.{$lender}.default");
         }
 

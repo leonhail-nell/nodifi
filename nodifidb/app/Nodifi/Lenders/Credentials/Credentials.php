@@ -5,6 +5,8 @@ declare(strict_types=1);
 namespace App\Nodifi\Lenders\Credentials;
 
 use App\Lenders\SocietyOne\Credentials\Unsecured as SocietyOneUnsecured;
+use App\Lenders\Wisr\Credentials\Secured as WisrSecured;
+use App\Lenders\Wisr\Credentials\Unsecured as WisrUnsecured;
 use App\Models\Application\Application;
 use App\Models\Application\Connector;
 use App\Models\Application\ConnectorType;
@@ -45,8 +47,8 @@ abstract class Credentials implements Arrayable, Jsonable, Stringable
         SocietyOneUnsecured::LENDER_QUOTE_ALGORITHM => SocietyOneUnsecured::class,
         Morris\Asset::LENDER_QUOTE_ALGORITHM => Morris\Asset::class,
         Pepper\Asset::LENDER_QUOTE_ALGORITHM => Pepper\Asset::class,
-        Wisr\Asset::LENDER_QUOTE_ALGORITHM => Wisr\Asset::class,
-        Wisr\Personal::LENDER_QUOTE_ALGORITHM => Wisr\Personal::class,
+        WisrSecured::LENDER_QUOTE_ALGORITHM => WisrSecured::class,
+        WisrUnsecured::LENDER_QUOTE_ALGORITHM => WisrUnsecured::class,
     ];
 
     abstract public static function default(): self;
@@ -112,9 +114,9 @@ abstract class Credentials implements Arrayable, Jsonable, Stringable
             ConnectorType::SOCIETY_ONE_UNSECURED => SocietyOneUnsecured::class,
             ConnectorType::PEPPER_ASSET => Pepper\Asset::class,
             ConnectorType::MORRIS_ASSET => Morris\Asset::class,
-            ConnectorType::WISR_ASSET => Wisr\Asset::class,
-            ConnectorType::WISR_PERSONAL => Wisr\Personal::class,
-            default => throw CredentialsException::unhandledConnectorType($connectorType)
+            ConnectorType::WISR_SECURED => WisrSecured::class,
+            ConnectorType::WISR_UNSECURED => WisrUnsecured::class,
+            default => throw CredentialsException::unhandledConnectorType($connectorType),
         };
     }
 

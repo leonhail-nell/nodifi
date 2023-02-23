@@ -2,6 +2,26 @@
 
 namespace App\Nodifi\Enum\Values;
 
+/**
+ * @method static self consumerIndividual()
+ * @method static self consumerIndividualNonBorrowingSpouse()
+ * @method static self consumerJoint()
+ * @method static self commercialCompany()
+ * @method static self commercialPartnership()
+ * @method static self commercialPaygChattelMortgage()
+ * @method static self commercialSoleTrader()
+ * @method static self commercialTrustIndividualTrustee()
+ * @method static self commercialTrustCompanyTrustee()
+ * @method static bool isConsumerIndividual(int|string $value = null)
+ * @method static bool isConsumerIndividualNonBorrowingSpouse(int|string $value = null)
+ * @method static bool isConsumerJoint(int|string $value = null)
+ * @method static bool isCommercialCompany(int|string $value = null)
+ * @method static bool isCommercialPartnership(int|string $value = null)
+ * @method static bool isCommercialPaygChattelMortgage(int|string $value = null)
+ * @method static bool isCommercialSoleTrader(int|string $value = null)
+ * @method static bool isCommercialTrustIndividualTrustee(int|string $value = null)
+ * @method static bool isCommercialTrustCompanyTrustee(int|string $value = null)
+ */
 class ApplicationType extends Value
 {
     public function toNectar(): ?string

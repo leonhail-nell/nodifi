@@ -19,7 +19,7 @@ namespace Database\Seeds\Terms\Bits;
 
 class TermsBaseData
 {
-    const TERMS = [
+    public const TERMS = [
 
         /*
          *
@@ -224,6 +224,11 @@ class TermsBaseData
             'slug' => 'wisr-hard-credit-enquiry-001',
             'description' => '',
             'content' => 'wisr/wisr-hard-credit-enquiry-001.jsonc',
+        ],
+        [
+            'slug' => 'wisr-acknowledge-wisr-criteria-001',
+            'description' => '',
+            'content' => 'wisr/wisr-acknowledge-wisr-criteria-001.jsonc',
         ],
         [
             'slug' => 'wisr-acknowledge-wisr-criteria-001',

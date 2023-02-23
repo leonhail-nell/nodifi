@@ -2,10 +2,14 @@
 
 namespace App\Models\Application;
 
+use App\Models\Concerns\CastsEnums;
 use App\Models\Model;
+use App\Nodifi\Enum\Kinds\Liability as LiabilityKind;
 
 class Liability extends Model
 {
+    use CastsEnums;
+
     // foreign key name
     protected const FOREIGN_KEY_NAME = 'liability_id';
 
@@ -147,5 +151,15 @@ class Liability extends Model
     public static function foreignKeyName()
     {
         return Liability::FOREIGN_KEY_NAME;
+    }
+
+    public function isCreditCard(): bool
+    {
+        return LiabilityKind::tryFrom($this->kind_id)?->equals(LiabilityKind::creditCard()) ?: false;
+    }
+
+    public function getLiabilityKindAttribute(): ?LiabilityKind
+    {
+        return $this->getEnum(LiabilityKind::class, $this->kind_id);
     }
 }

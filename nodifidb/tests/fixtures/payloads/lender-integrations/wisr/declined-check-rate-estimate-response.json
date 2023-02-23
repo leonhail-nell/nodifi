@@ -1,0 +1,13 @@
+{
+    "wisrApplicationId": "declined-wisr-application-id",
+    "loanId": 69420,
+    "status": "RateEstimateDeclined",
+    "allowApplication": false,
+    "description": "The rate estimate request is declined as the customer does not meet our Credit Policy requirements",
+    "rateEstimate": {
+        "indicativeQuotes": [],
+        "equifaxIdMatrixIndicator": "ACCEPT",
+        "equifaxAccessSeekerReceived": true,
+        "illionAccessSeekerReceived": false
+    }
+}

@@ -1,0 +1,108 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Lenders\Wisr\DataTransferObjects\SubmitApplication;
+
+use App\Lenders\Wisr\DataTransferObjects\SubmitApplication\Applicant\FinancialDetails\AssetDetails;
+use App\Lenders\Wisr\DataTransferObjects\SubmitApplication\Applicant\FinancialDetails\CreditCard;
+use App\Lenders\Wisr\DataTransferObjects\SubmitApplication\Applicant\FinancialDetails\LivingExpensesMonthly;
+use App\Lenders\Wisr\DataTransferObjects\SubmitApplication\Applicant\FinancialDetails\NonTaxableIncome;
+use App\Lenders\Wisr\DataTransferObjects\SubmitApplication\Applicant\FinancialDetails\OtherIncome;
+use App\Lenders\Wisr\DataTransferObjects\SubmitApplication\Applicant\FinancialDetails\PersonalLoan;
+use App\Lenders\Wisr\DataTransferObjects\SubmitApplication\Applicant\FinancialDetails\Rent;
+use App\Lenders\Wisr\DataTransferObjects\SubmitApplication\Applicant\FinancialDetails\TaxableIncome;
+use App\Models\Application\Income;
+use App\Models\Application\Liability;
+use App\Models\Application\Person;
+use App\Nodifi\Money\Money;
+use Spatie\DataTransferObject\DataTransferObject;
+
+final class FinancialDetails extends DataTransferObject
+{
+    public ?AssetDetails $assetDetails;
+
+    /** @var \App\Lenders\Wisr\DataTransferObjects\SubmitApplication\Applicant\FinancialDetails\CreditCard[] */
+    public ?array $creditCards;
+
+    public ?LivingExpensesMonthly $livingExpensesMonthly;
+
+    public ?NonTaxableIncome $nonTaxableIncome;
+
+    /** @var \App\Lenders\Wisr\DataTransferObjects\SubmitApplication\Applicant\FinancialDetails\OtherIncome[] */
+    public ?array $otherIncome;
+
+    public ?Money $partnerTotalAnnualIncome;
+
+    /** @var \App\Lenders\Wisr\DataTransferObjects\SubmitApplication\Applicant\FinancialDetails\PersonalLoan[]|null */
+    public ?array $personalLoans;
+
+    public ?Rent $rent;
+
+    public ?TaxableIncome $taxableIncome;
+
+    public ?Money $totalLiabilities;
+
+    public function __construct(array $parameters = [])
+    {
+        parent::__construct(array_merge($parameters, [
+            'partnerTotalAnnualIncome' => Money::make($parameters['partnerTotalAnnualIncome']),
+            'totalLiabilities' => Money::make($parameters['totalLiabilities']),
+        ]));
+    }
+
+    public static function fromModel(Person $person): self
+    {
+        $rentExpense = $person->currentOccupancy?->address?->expenses?->first->isRental();
+
+        return new static([
+            'assetDetails' => AssetDetails::fromModel($person),
+            'creditCards' => static::mapCreditCards($person),
+            'livingExpensesMonthly' => LivingExpensesMonthly::fromModel(
+                $person->expenses->first->isLivingExpenses(),
+            ),
+            'nonTaxableIncome' => NonTaxableIncome::fromModel($person),
+            'otherIncome' => static::mapOtherIncome($person),
+            'partnerTotalAnnualIncome' => 0,
+            'personalLoans' => static::mapPersonalLoans($person),
+            'rent' => $rentExpense ? Rent::fromModel($rentExpense) : null,
+            'taxableIncome' => TaxableIncome::fromModel($person),
+            'totalLiabilities' => 0,
+        ]);
+    }
+
+    private static function mapCreditCards(Person $person): array
+    {
+        return $person->liabilities
+            ->filter(fn (Liability $liability) => $liability->liability_kind->isCreditCard())
+            ->map(fn (Liability $liability) => CreditCard::fromModel($liability))
+            ->values()
+            ->toArray();
+    }
+
+    private static function mapOtherIncome(Person $person): array
+    {
+        return $person->incomes
+            ->filter->isSecondary()
+            ->map(fn (Income $income) => OtherIncome::fromModel($income))
+            ->values()
+            ->toArray();
+    }
+
+    private static function mapPersonalLoans(Person $person): array
+    {
+        return $person->liabilities
+            ->reject(fn (Liability $liability) => $liability->liability_kind->isCreditCard())
+            ->map(fn (Liability $liability) => PersonalLoan::fromModel($liability))
+            ->values()
+            ->toArray();
+    }
+
+    public function toArray(): array
+    {
+        return array_merge(parent::toArray(), [
+            'partnerTotalAnnualIncome' => $this->partnerTotalAnnualIncome->toInteger(),
+            'totalLiabilities' => $this->totalLiabilities->toInteger(),
+        ]);
+    }
+}

@@ -8,6 +8,7 @@ use App\Nodifi\Lixi\LixiPackage;
 use App\Nodifi\Lixi\LixiTraveler;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Arr;
+use Tests\Concerns\InvokesActions;
 use Tests\TenantedTestCase;
 
 /**
@@ -16,6 +17,8 @@ use Tests\TenantedTestCase;
  */
 class AssociatePersonApplicantsTest extends TenantedTestCase
 {
+    use InvokesActions;
+
     /** @test */
     public function it_associates_person_applicants()
     {
@@ -23,7 +26,7 @@ class AssociatePersonApplicantsTest extends TenantedTestCase
             $application = factory(Application::class)->state('with-loan')->create()
         )->setLixiPackage(LixiPackage::make($this->fixture('lixi/package/mycrm-2521440')));
 
-        AssociatePersonApplicants::make($traveler)->execute();
+        $this->invokeAction(AssociatePersonApplicants::class, $traveler);
 
         $this->assertTrue($traveler->getApplication()->people()->where([
             'kind_id' => '4-2',
@@ -54,7 +57,7 @@ class AssociatePersonApplicantsTest extends TenantedTestCase
             $application = factory(Application::class)->state('with-loan')->create()
         )->setLixiPackage(LixiPackage::make($fixture));
 
-        AssociatePersonApplicants::make($traveler)->execute();
+        $this->invokeAction(AssociatePersonApplicants::class, $traveler);
 
         $this->assertSame(1, $traveler->getApplication()->people()->where([
             'kind_id' => '4-2',
@@ -76,7 +79,7 @@ class AssociatePersonApplicantsTest extends TenantedTestCase
             $application = factory(Application::class)->state('with-loan')->create()
         )->setLixiPackage(LixiPackage::make($fixture));
 
-        AssociatePersonApplicants::make($traveler)->execute();
+        $this->invokeAction(AssociatePersonApplicants::class, $traveler);
 
         $this->assertSame(1, $traveler->getApplication()->people()->where([
             'kind_id' => '4-2',
@@ -98,7 +101,7 @@ class AssociatePersonApplicantsTest extends TenantedTestCase
             $application = factory(Application::class)->state('with-loan')->create()
         )->setLixiPackage(LixiPackage::make($fixture));
 
-        AssociatePersonApplicants::make($traveler)->execute();
+        $this->invokeAction(AssociatePersonApplicants::class, $traveler);
 
         $this->assertSame(1, $traveler->getApplication()->people()->where([
             'kind_id' => '4-2',
@@ -120,7 +123,7 @@ class AssociatePersonApplicantsTest extends TenantedTestCase
             factory(Application::class)->create()
         )->setLixiPackage(LixiPackage::make($fixture));
 
-        AssociatePersonApplicants::make($traveler)->execute();
+        $this->invokeAction(AssociatePersonApplicants::class, $traveler);
 
         $this->assertSame(1, $traveler->getApplication()->people()->count());
     }
@@ -132,7 +135,7 @@ class AssociatePersonApplicantsTest extends TenantedTestCase
             $application = factory(Application::class)->state('with-loan')->create()
         )->setLixiPackage(LixiPackage::make($this->fixture('lixi/package/mycrm-2521440')));
 
-        AssociatePersonApplicants::make($traveler)->execute();
+        $this->invokeAction(AssociatePersonApplicants::class, $traveler);
 
         $this->assertTrue($traveler->getApplication()->people()->where([
             'kind_id' => '4-2',
@@ -158,7 +161,7 @@ class AssociatePersonApplicantsTest extends TenantedTestCase
             $application = factory(Application::class)->state('with-loan')->create()
         )->setLixiPackage(LixiPackage::make($this->fixture('lixi/package/mycrm-trust-applicants')));
 
-        AssociatePersonApplicants::make($traveler)->execute();
+        $this->invokeAction(AssociatePersonApplicants::class, $traveler);
 
         $this->assertSame(3, $application->people()->count());
 
@@ -205,7 +208,7 @@ class AssociatePersonApplicantsTest extends TenantedTestCase
             $application = factory(Application::class)->state('with-loan')->create()
         )->setLixiPackage(LixiPackage::make($package));
 
-        AssociatePersonApplicants::make($traveler)->execute();
+        $this->invokeAction(AssociatePersonApplicants::class, $traveler);
 
         $this->assertSame(3, $application->people()->count());
 
@@ -255,7 +258,7 @@ class AssociatePersonApplicantsTest extends TenantedTestCase
             $application = factory(Application::class)->state('with-loan')->create()
         )->setLixiPackage(LixiPackage::make($package));
 
-        AssociatePersonApplicants::make($traveler)->execute();
+        $this->invokeAction(AssociatePersonApplicants::class, $traveler);
 
         $this->assertSame(3, $application->people()->count());
 

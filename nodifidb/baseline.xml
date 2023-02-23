@@ -45,8 +45,7 @@
     <InternalMethod occurrences="1">
       <code>all</code>
     </InternalMethod>
-    <TooManyTemplateParams occurrences="2">
-      <code>$tenants-&gt;pluck(['data.name', 'data.id'])</code>
+    <TooManyTemplateParams occurrences="1">
       <code>tenancy()-&gt;all()</code>
     </TooManyTemplateParams>
   </file>
@@ -665,11 +664,6 @@
       <code>isUnsecured</code>
     </UndefinedMagicMethod>
   </file>
-  <file src="app/Models/Application/Person.php">
-    <UndefinedDocblockClass occurrences="1">
-      <code>\App\Nodifi\Enum\Values\MedicareCardColour|string|null</code>
-    </UndefinedDocblockClass>
-  </file>
   <file src="app/Models/Flex/FlexModel.php">
     <TooManyArguments occurrences="1">
       <code>getVersion</code>
@@ -836,20 +830,10 @@
       <code>0</code>
     </TypeDoesNotContainNull>
   </file>
-  <file src="app/Nodifi/Lenders/DataTransferObjects/RunQuote/SocietyOne.php">
-    <RedundantCast occurrences="1">
-      <code>(float) $monthlyPayment</code>
-    </RedundantCast>
-  </file>
   <file src="app/Nodifi/Lenders/DataTransferObjects/SubmitApplication/Plenti/Debt/Unsecured.php">
     <RedundantCast occurrences="1">
       <code>(float) $this-&gt;interestRate</code>
     </RedundantCast>
-  </file>
-  <file src="app/Nodifi/Lenders/DataTransferObjects/SubmitApplication/PlentiSubmitApplicationRequest.php">
-    <UndefinedMagicMethod occurrences="1">
-      <code>isDaily</code>
-    </UndefinedMagicMethod>
   </file>
   <file src="app/Nodifi/Lenders/DataTransferObjects/SubmitApplication/SocietyOne/Debt.php">
     <RedundantCondition occurrences="1">
@@ -1653,16 +1637,6 @@
     <UndefinedDocblockClass occurrences="1">
       <code>\Illumiante\Validate\ValidationException</code>
     </UndefinedDocblockClass>
-  </file>
-  <file src="app/Nodifi/Support/NormalisePaymentFrequency.php">
-    <InvalidScalarArgument occurrences="6">
-      <code>$this-&gt;amount</code>
-      <code>$this-&gt;frequency-&gt;annualMultiplier()</code>
-      <code>$this-&gt;toAnnual()</code>
-      <code>12</code>
-      <code>bcdiv($this-&gt;toAnnual(), 12, 3)</code>
-      <code>bcmul($this-&gt;amount, $this-&gt;frequency-&gt;annualMultiplier(), 3)</code>
-    </InvalidScalarArgument>
   </file>
   <file src="app/Providers/AppServiceProvider.php">
     <InternalProperty occurrences="1">

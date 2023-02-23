@@ -31,7 +31,7 @@ class ResidencyStatus extends Enum implements Nodifiable
             ResidentialSituation::boarder()->value => static::boarder()->value,
             ResidentialSituation::employerProvided()->value => static::employer()->value,
             ResidentialSituation::livingWithParents()->value => static::livingWithParents()->value,
-            ResidentialSituation::mortgage()->value => static::buyer()->value,
+            ResidentialSituation::mortgageOwnerOccupied()->value => static::buyer()->value,
             ResidentialSituation::ownOutright()->value => static::owner()->value,
             ResidentialSituation::renterAgent()->value => static::renter()->value,
             ResidentialSituation::renterPrivate()->value => static::renter()->value,

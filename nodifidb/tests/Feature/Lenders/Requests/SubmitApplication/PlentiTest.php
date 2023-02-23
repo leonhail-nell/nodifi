@@ -148,6 +148,6 @@ class PlentiTest extends TenantedTestCase
     {
         $request = new SubmitApplicationRequest($application);
 
-        $this->assertMatchesSnapshot($request->defaultData());
+        $this->assertMatchesJsonSnapshot($request->defaultData());
     }
 }

@@ -116,6 +116,10 @@ jobs:
           SOCIETYONE_BROKER_ID: ${{secrets.SOCIETYONE_BROKER_ID_UAT}}
           SOCIETYONE_API_KEY: ${{secrets.SOCIETYONE_API_KEY_UAT}}
           WKHTML_TO_PDF: /usr/bin/wkhtmltopdf
+          WISR_URL: https://apis.sandbox.wisr.tech/apply/v2
+          WISR_SUBSCRIPTION_KEY: ${{secrets.WISR_SUBSCRIPTION_KEY}}
+          WISR_PARTNER_COMPANY_ID: ${{secrets.WISR_PARTNER_COMPANY_ID}}
+          WISR_PARTNER_ID: ${{secrets.WISR_PARTNER_ID}}
           SIMPLEKYC_API_BASE_URL: https://sandbox-aus-api.simplekyc.com
           SIMPLEKYC_OCP_APIM_SUBSCRIPTION_KEY: ${{secrets.SIMPLEKYC_OCP_APIM_SUBSCRIPTION_KEY}}
           SIMPLEKYC_API_USERNAME: "${{secrets.SIMPLEKYC_API_USERNAME}}"

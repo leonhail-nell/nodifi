@@ -1,0 +1,29 @@
+{
+    "wisrApplicationId": "no-record-wisr-application-id",
+    "loanId": 69420,
+    "status": "RateEstimateNoRecord",
+    "allowApplication": true,
+    "description": "A rate estimate request could not be provided as no Equifax Access Seeker file could be found for the customer",
+    "rateEstimate": {
+        "indicativeQuotes": [
+            {
+                "id": "90bd0c38-e5a9-411d-bff1-6513ddb4b5e9",
+                "term": 3,
+                "isEligible": true
+            },
+            {
+                "id": "453b8dd4-84e7-4f7e-8fe8-b058c45e01f2",
+                "term": 5,
+                "isEligible": true
+            },
+            {
+                "id": "022b4df2-87b6-47c9-a8ab-27eb7da7afd9",
+                "term": 7,
+                "isEligible": true
+            }
+        ],
+        "equifaxIdMatrixIndicator": "ACCEPT",
+        "equifaxAccessSeekerReceived": false,
+        "illionAccessSeekerReceived": false
+    }
+}

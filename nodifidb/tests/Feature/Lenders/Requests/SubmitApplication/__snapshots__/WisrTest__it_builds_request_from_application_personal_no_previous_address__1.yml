@@ -1,0 +1,15 @@
+applicants:
+    - { employments: [{ employerName: 'Kramerica Industries', occupation: professional, employerAreaCode: null, employerMobile: null, employerPhone: '1300989493', employerPhoneExtension: null, employmentStatus: full-time, endDate: null, industry: technology, startDate: 01/2018 }, { employerName: 'Vianca''s Corporation For Company', occupation: professional, employerAreaCode: null, employerMobile: null, employerPhone: '1300989493', employerPhoneExtension: null, employmentStatus: full-time, endDate: null, industry: technology, startDate: 08/2016 }, { employerName: 'Vianca''s Corporation For Company', occupation: professional, employerAreaCode: null, employerMobile: null, employerPhone: '1300989493', employerPhoneExtension: null, employmentStatus: full-time, endDate: 12/2012, industry: technology, startDate: 01/2012 }], addresses: [{ addressType: null, country: null, endDate: null, isPrimary: true, postcode: '2177', propertyContactName: null, propertyContactNumber: null, propertyName: null, residencyStatus: buyer, startDate: 01/2022, state: nsw, streetName: Henty, streetNumber: '18', streetType: place, suburb: Bonnyrigg, unit: null }], contact: { alternativeEmail: null, alternativePhone: null, email: api.test@wisr.com.au, faxAreaCode: null, faxNumber: null, homeAreaCode: null, homePhone: null, mobile: '0413688492', workAreaCode: null, workExtension: null, workPhone: null }, doB: 11/10/1983, firstName: Platinum, householdDetails: { dependents: 0, maritalStatus: single }, identities: { driverLicence: { cardNumber: '7410515', expiryDate: 01/11/2025, number: 4444DL, state: tas }, medicare: { cardColour: Green, expiryDate: 11/2025, middleNameInitial: F, number: '1234567890', referenceNumber: 1 }, passport: { number: A123456, country: Australia } }, investmentProperty: { ownsInvestmentProperty: true, investmentPropertyMortgaged: true }, lastName: Accept, middleName: 'FFFPPPFFFPFP RSONE', title: mr, totalIncomeBeforeTax: 691033.0 }
+brokerFee: 452.0
+declarations:
+    accessSeekerCreditReportConsent: true
+    electronicCommunicationConsent: true
+    meetsEligibility: true
+    privacyConsent: true
+googleClickId: null
+loanAmount: 30000.0
+loanPurpose: car
+otherDetail: null
+rateDiscount: 2.0
+requestSecuredRate: false
+securedAssetDetails: null

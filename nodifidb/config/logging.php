@@ -4,6 +4,7 @@ use App\Logging\DataDogContextFormatter;
 use App\Logging\HeaderContextFormatter;
 use App\Logging\RequestTraceContextFormatter;
 use App\Logging\TenantContextFormatter;
+use Monolog\Handler\NullHandler;
 use Monolog\Handler\StreamHandler;
 use Monolog\Handler\SyslogUdpHandler;
 
@@ -100,7 +101,7 @@ return [
             'level' => 'debug',
         ],
 
-        'null' => [
+        'blackhole' => [
             'driver' => 'monolog',
             'handler' => NullHandler::class,
         ],

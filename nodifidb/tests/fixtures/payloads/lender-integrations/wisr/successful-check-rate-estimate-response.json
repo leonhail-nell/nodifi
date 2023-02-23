@@ -1,0 +1,57 @@
+{
+    "allowApplication": true,
+    "applyUrl": "https://wisr.test/apply",
+    "description": "You may proceed",
+    "importantInformation": "This is very important information",
+    "loanId": 69420,
+    "rateEstimate": {
+        "requestedLoanAmount": 20000.0,
+        "rateDiscount": 0,
+        "indicativeQuotes": [
+            {
+                "id": "030e25ad-0873-4981-9a72-da2f194e21db",
+                "term": 3,
+                "rate": 9.45,
+                "monthlyRepayment": 669.96,
+                "totalRepayment": 24118.56,
+                "isEligible": true,
+                "eligibleLoanAmount": 65000.0,
+                "estimateLoanAmount": 20000.0
+            },
+            {
+                "id": "2713cb86-1192-4f4d-8e7a-599694b6b7f4",
+                "term": 5,
+                "rate": 9.95,
+                "monthlyRepayment": 444.19,
+                "totalRepayment": 26651.4,
+                "isEligible": true,
+                "eligibleLoanAmount": 65000.0,
+                "estimateLoanAmount": 20000.0
+            },
+            {
+                "id": "d3945022-df46-47f5-abd7-7737af75fc63",
+                "term": 7,
+                "rate": 10.45,
+                "monthlyRepayment": 352.35,
+                "totalRepayment": 29597.4,
+                "isEligible": true,
+                "eligibleLoanAmount": 65000.0,
+                "estimateLoanAmount": 20000.0
+            }
+        ],
+        "rateType": "Unsecured",
+        "rateCardVersion": "unsecured_v5",
+        "fees": {
+            "totalEstablishmentFee": 95.0,
+            "establishmentFee": 95.0,
+            "brokerFee": 835.0,
+            "privateSaleFee": 0.0,
+            "ppsrFee": 0.0
+        },
+        "equifaxIdMatrixIndicator": "ACCEPT",
+        "equifaxAccessSeekerReceived": true,
+        "illionAccessSeekerReceived": true
+    },
+    "status": "RateEstimateSuccessful",
+    "wisrApplicationId": "successful-wisr-application-id"
+}

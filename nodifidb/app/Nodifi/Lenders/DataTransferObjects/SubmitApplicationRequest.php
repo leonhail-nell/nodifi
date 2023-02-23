@@ -5,9 +5,9 @@ declare(strict_types=1);
 namespace App\Nodifi\Lenders\DataTransferObjects;
 
 use Illuminate\Support\Facades\Validator;
-use Spatie\DataTransferObject\FlexibleDataTransferObject;
+use Spatie\DataTransferObject\DataTransferObject;
 
-abstract class SubmitApplicationRequest extends FlexibleDataTransferObject
+abstract class SubmitApplicationRequest extends DataTransferObject
 {
     public function __construct(array $parameters)
     {

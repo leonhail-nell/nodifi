@@ -1,0 +1,285 @@
+{
+    "applicants": [
+        {
+            "bankStatementPreference": "credit-sense",
+            "declarations": {
+                "acknowledgeWisrLendingCriteria": true,
+                "electronicCommunicationConsent": true,
+                "hardCreditEnquiryConsent": true,
+                "identityCheckConsent": true,
+                "legalAuthorityToSubmit": true,
+                "privacyConsent": true
+            },
+            "employments": [
+                {
+                    "employerName": "Kramerica Industries",
+                    "incomeAmount": "12123",
+                    "incomeFrequency": "monthly",
+                    "isCurrent": false,
+                    "isPrimaryIncome": false,
+                    "occupation": "professional",
+                    "totalMonths": 10,
+                    "employerAreaCode": null,
+                    "employerMobile": null,
+                    "employerPhone": "1300989493",
+                    "employerPhoneExtension": null,
+                    "employmentStatus": "full-time",
+                    "endDate": null,
+                    "industry": "technology",
+                    "startDate": "01\/2018"
+                },
+                {
+                    "employerName": "Vianca's Corporation For Company",
+                    "incomeAmount": "678910",
+                    "incomeFrequency": "monthly",
+                    "isCurrent": true,
+                    "isPrimaryIncome": true,
+                    "occupation": "professional",
+                    "totalMonths": 3,
+                    "employerAreaCode": null,
+                    "employerMobile": null,
+                    "employerPhone": "1300989493",
+                    "employerPhoneExtension": null,
+                    "employmentStatus": "full-time",
+                    "endDate": null,
+                    "industry": "technology",
+                    "startDate": "08\/2016"
+                },
+                {
+                    "employerName": "Vianca's Corporation For Company",
+                    "incomeAmount": "50300",
+                    "incomeFrequency": "monthly",
+                    "isCurrent": false,
+                    "isPrimaryIncome": false,
+                    "occupation": "professional",
+                    "totalMonths": 11,
+                    "employerAreaCode": null,
+                    "employerMobile": null,
+                    "employerPhone": "1300989493",
+                    "employerPhoneExtension": null,
+                    "employmentStatus": "full-time",
+                    "endDate": "12\/2012",
+                    "industry": "technology",
+                    "startDate": "01\/2012"
+                }
+            ],
+            "financialDetails": {
+                "assetDetails": {
+                    "homeContents": 0,
+                    "otherAssets": 0,
+                    "properties": [
+                        {
+                            "isMortgaged": true,
+                            "mortgageDetails": {
+                                "balance": 99000,
+                                "financialInstitution": "Afterpay",
+                                "isInvestmentProperty": true,
+                                "isJointLoan": false,
+                                "repaymentAmount": 1000,
+                                "repaymentFrequency": "monthly"
+                            },
+                            "value": 123456
+                        },
+                        {
+                            "isMortgaged": true,
+                            "mortgageDetails": {
+                                "balance": 99000,
+                                "financialInstitution": "Afterpay",
+                                "isInvestmentProperty": true,
+                                "isJointLoan": false,
+                                "repaymentAmount": 1000,
+                                "repaymentFrequency": "monthly"
+                            },
+                            "value": 123456
+                        },
+                        {
+                            "isMortgaged": true,
+                            "mortgageDetails": {
+                                "balance": 99000,
+                                "financialInstitution": "Resimac",
+                                "isInvestmentProperty": false,
+                                "isJointLoan": false,
+                                "repaymentAmount": 8666.67,
+                                "repaymentFrequency": "weekly"
+                            },
+                            "value": 4321
+                        }
+                    ],
+                    "savings": 54321,
+                    "shares": 0,
+                    "superannuation": 0,
+                    "vehicles": 0
+                },
+                "creditCards": [
+                    {
+                        "balance": 10000,
+                        "closeAccount": false,
+                        "financialInstitution": "Latitude",
+                        "isForConsolidation": false,
+                        "limit": 12345
+                    }
+                ],
+                "livingExpensesMonthly": {
+                    "additionalExpensesOther": 100,
+                    "carHomeInsurance": 0,
+                    "carMotorbikeRegistration": 0,
+                    "clothing": 0,
+                    "councilRates": 0,
+                    "entertainment": 0,
+                    "generalExpensesOther": 0,
+                    "groceriesAlcoholCigarettes": 0,
+                    "healthInsurance": 0,
+                    "petrolMaintenance": 0,
+                    "phoneInternet": 0,
+                    "privateEducation": 100,
+                    "secondCarMotorbike": 0,
+                    "transportationOther": 0,
+                    "utilities": 0
+                },
+                "nonTaxableIncome": {
+                    "income": []
+                },
+                "otherIncome": [
+                    {
+                        "amount": 12123,
+                        "frequency": "monthly",
+                        "source": "self-employed-business-income"
+                    }
+                ],
+                "partnerTotalAnnualIncome": 0,
+                "personalLoans": [
+                    {
+                        "balance": 99000,
+                        "financialInstitution": "Afterpay",
+                        "isForConsolidation": true,
+                        "isJointLoan": false,
+                        "repaymentAmount": 1000,
+                        "repaymentFrequency": "monthly"
+                    },
+                    {
+                        "balance": 99000,
+                        "financialInstitution": "Resimac",
+                        "isForConsolidation": false,
+                        "isJointLoan": false,
+                        "repaymentAmount": 8666.67,
+                        "repaymentFrequency": "weekly"
+                    }
+                ],
+                "rent": null,
+                "taxableIncome": {
+                    "income": [
+                        {
+                            "incomeAmount": 678910,
+                            "netAmount": 119442,
+                            "incomeDescription": "PAYG Employment",
+                            "incomeFrequency": "monthly",
+                            "isPartnerIncome": false
+                        },
+                        {
+                            "incomeAmount": 12123,
+                            "netAmount": 12345,
+                            "incomeDescription": "Self-Employed",
+                            "incomeFrequency": "monthly",
+                            "isPartnerIncome": false
+                        },
+                        {
+                            "incomeAmount": 50300,
+                            "netAmount": 119442,
+                            "incomeDescription": "PAYG Employment",
+                            "incomeFrequency": "monthly",
+                            "isPartnerIncome": false
+                        }
+                    ]
+                },
+                "totalLiabilities": 0
+            },
+            "illionDocumentId": "2DB9QBC3G",
+            "investmentProperty": {
+                "investmentPropertyMortgaged": true,
+                "ownsInvestmentProperty": true
+            },
+            "significantPlannedChanges": {
+                "expenseIncreaseLongTerm": false,
+                "expenseIncreaseShortTerm": false,
+                "hasSignificantPlannedChanges": false,
+                "incomeDecreaseLongTerm": false,
+                "incomeDecreaseShortTerm": false
+            },
+            "addresses": [
+                {
+                    "addressType": null,
+                    "country": null,
+                    "endDate": null,
+                    "isPrimary": true,
+                    "postcode": "2177",
+                    "propertyContactName": null,
+                    "propertyContactNumber": null,
+                    "propertyName": null,
+                    "residencyStatus": "buyer",
+                    "startDate": "01\/2022",
+                    "state": "nsw",
+                    "streetName": "Henty",
+                    "streetNumber": "18",
+                    "streetType": "place",
+                    "suburb": "Bonnyrigg",
+                    "unit": null
+                }
+            ],
+            "contact": {
+                "alternativeEmail": null,
+                "alternativePhone": null,
+                "email": "api.test@wisr.com.au",
+                "faxAreaCode": null,
+                "faxNumber": null,
+                "homeAreaCode": null,
+                "homePhone": null,
+                "mobile": "0413688492",
+                "workAreaCode": null,
+                "workExtension": null,
+                "workPhone": null
+            },
+            "doB": "11\/10\/1983",
+            "firstName": "Platinum",
+            "householdDetails": {
+                "dependents": 0,
+                "maritalStatus": "single"
+            },
+            "identities": {
+                "driverLicence": {
+                    "cardNumber": "7410515",
+                    "expiryDate": "01\/11\/2025",
+                    "number": "4444DL",
+                    "state": "tas"
+                },
+                "medicare": {
+                    "cardColour": "Green",
+                    "expiryDate": "11\/2025",
+                    "middleNameInitial": "F",
+                    "number": "1234567890",
+                    "referenceNumber": 1
+                },
+                "passport": {
+                    "number": "A123456",
+                    "country": "Australia"
+                }
+            },
+            "lastName": "Accept",
+            "middleName": "FFFPPPFFFPFP RSONE",
+            "title": "mr",
+            "totalIncomeBeforeTax": 691033
+        }
+    ],
+    "directDebitBankAccount": {
+        "accountName": "FactoryBank",
+        "accountNumber": "263692563",
+        "bsb": "085436"
+    },
+    "loanAmount": 30000,
+    "loanPurpose": "car",
+    "offerId": "test-offer-id",
+    "otherDetail": null,
+    "loanRequirementsAndObjectives": "Factory consumer application",
+    "requestSecuredRate": false,
+    "securedAssetDetails": null,
+    "useESignatureContract": true
+}

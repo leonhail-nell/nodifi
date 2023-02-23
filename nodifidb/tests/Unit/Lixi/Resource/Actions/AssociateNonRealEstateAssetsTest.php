@@ -6,6 +6,7 @@ use App\Models\Application\Application;
 use App\Nodifi\Lixi\Actions\AssociateNonRealEstateAssets;
 use App\Nodifi\Lixi\LixiPackage;
 use App\Nodifi\Lixi\LixiTraveler;
+use Tests\Concerns\InvokesActions;
 use Tests\TenantedTestCase;
 
 /**
@@ -14,6 +15,8 @@ use Tests\TenantedTestCase;
  */
 class AssociateNonRealEstateAssetsTest extends TenantedTestCase
 {
+    use InvokesActions;
+
     /** @test */
     public function it_associates_non_real_estate_assets()
     {
@@ -31,7 +34,7 @@ class AssociateNonRealEstateAssetsTest extends TenantedTestCase
             ($person2 = $application->people()->create())->getKey()
         );
 
-        AssociateNonRealEstateAssets::make($traveler)->execute();
+        $this->invokeAction(AssociateNonRealEstateAssets::class, $traveler);
 
         // There are four motor bikes associated with both people records
         $this->assertSame(4, $application->assets()->with('people')->where([
@@ -56,7 +59,7 @@ class AssociateNonRealEstateAssetsTest extends TenantedTestCase
             ($person2 = $application->people()->create())->getKey()
         );
 
-        AssociateNonRealEstateAssets::make($traveler)->execute();
+        $this->invokeAction(AssociateNonRealEstateAssets::class, $traveler);
 
         // There are four motor bikes associated with both people records
         $this->assertSame(4, $application->assets()->with('people')->where([
@@ -81,7 +84,7 @@ class AssociateNonRealEstateAssetsTest extends TenantedTestCase
             ($person2 = $application->people()->create())->getKey()
         );
 
-        AssociateNonRealEstateAssets::make($traveler)->execute();
+        $this->invokeAction(AssociateNonRealEstateAssets::class, $traveler);
 
         // The boat is 50% owned by both person 1 and person 2
         $this->assertTrue(
@@ -139,7 +142,7 @@ class AssociateNonRealEstateAssetsTest extends TenantedTestCase
             ($person2 = $application->people()->create())->getKey()
         );
 
-        AssociateNonRealEstateAssets::make($traveler)->execute();
+        $this->invokeAction(AssociateNonRealEstateAssets::class, $traveler);
 
         $this->assertTrue(
             $application
@@ -183,7 +186,7 @@ class AssociateNonRealEstateAssetsTest extends TenantedTestCase
             $application->people()->create()->getKey()
         );
 
-        AssociateNonRealEstateAssets::make($traveler)->execute();
+        $this->invokeAction(AssociateNonRealEstateAssets::class, $traveler);
 
         $this->assertTrue(
             $application

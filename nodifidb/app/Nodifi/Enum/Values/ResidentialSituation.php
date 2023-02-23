@@ -3,7 +3,7 @@
 namespace App\Nodifi\Enum\Values;
 
 /**
- * @method static self mortgage()
+ * @method static self mortgageOwnerOccupied()
  * @method static self ownOutright()
  * @method static self employerProvided()
  * @method static self renterAgent()

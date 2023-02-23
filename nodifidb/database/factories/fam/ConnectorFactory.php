@@ -3,14 +3,14 @@
 /** @var \Illuminate\Database\Eloquent\Factory $factory */
 
 use App\Lenders\SocietyOne\Credentials\Unsecured as SocietyOneUnsecured;
+use App\Lenders\Wisr\Credentials\Secured as WisrSecured;
+use App\Lenders\Wisr\Credentials\Unsecured as WisrUnsecured;
 use App\Models\Application\Connector;
 use App\Models\Application\ConnectorType;
 use App\Nodifi\Lenders\Credentials\Morris\Asset as MorrisAsset;
 use App\Nodifi\Lenders\Credentials\NowFinance\Personal as NowFinancePersonal;
 use App\Nodifi\Lenders\Credentials\Plenti\Asset;
 use App\Nodifi\Lenders\Credentials\Plenti\Personal;
-use App\Nodifi\Lenders\Credentials\Wisr\Asset as WisrAsset;
-use App\Nodifi\Lenders\Credentials\Wisr\Personal as WisrPersonal;
 use Illuminate\Support\Facades\Config;
 
 $factory->define(Connector::class, fn () => []);
@@ -80,8 +80,8 @@ $factory->state(Connector::class, 'morris', fn () => [
 ]);
 
 $factory->state(Connector::class, 'wisr-auto', fn () => [
-    'connector_type_id' => ConnectorType::where('slug', ConnectorType::WISR_ASSET)->value('id'),
-    'settings' => WisrAsset::make([
+    'connector_type_id' => ConnectorType::where('slug', ConnectorType::WISR_SECURED)->value('id'),
+    'settings' => WisrSecured::make([
         'subscription-key' => Config::get('services.wisr.subscription-key'),
         'partner-company-id' => Config::get('services.wisr.partner-company-id'),
         'partner-id' => Config::get('services.wisr.partner-id'),
@@ -89,8 +89,8 @@ $factory->state(Connector::class, 'wisr-auto', fn () => [
 ]);
 
 $factory->state(Connector::class, 'wisr-personal', fn () => [
-    'connector_type_id' => ConnectorType::where('slug', ConnectorType::WISR_PERSONAL)->value('id'),
-    'settings' => WisrPersonal::make([
+    'connector_type_id' => ConnectorType::where('slug', ConnectorType::WISR_UNSECURED)->value('id'),
+    'settings' => WisrUnsecured::make([
         'subscription-key' => Config::get('services.wisr.subscription-key'),
         'partner-company-id' => Config::get('services.wisr.partner-company-id'),
         'partner-id' => Config::get('services.wisr.partner-id'),

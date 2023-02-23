@@ -217,7 +217,7 @@ class PepperTest extends TenantedTestCase
             'business_name' => null,
             'lender_pepper_industry' => null,
             'abn' => null,
-            'employer_contact_phone' => null,
+            'employment_contact_phone' => null,
         ]);
 
         $actual = (new ApplicantDetails($application))->getApplicants($application->people);

@@ -45,4 +45,30 @@ class OccupancyTest extends TenantedTestCase
         $this->assertTrue($occupancies->contains('id', $previous->id));
         $this->assertTrue($previous->isPrevious());
     }
+
+    /** @test */
+    public function it_identifies_rental_property()
+    {
+        tap(factory(Occupancy::class)->state('owner-occupied')->create(), function (Occupancy $occupancy) {
+            $this->assertFalse($occupancy->isRental());
+        });
+
+        tap(factory(Occupancy::class)->state('renting-agent')->create(), function (Occupancy $occupancy) {
+            $this->assertTrue($occupancy->isRental());
+        });
+
+        tap(factory(Occupancy::class)->state('renting-private')->create(), function (Occupancy $occupancy) {
+            $this->assertTrue($occupancy->isRental());
+        });
+    }
+
+    /** @test */
+    public function it_ensures_correct_rental_identification()
+    {
+        tap(factory(Occupancy::class)->state('renting-agent')->create([
+            'residential_category' => 'Owner Occupied',
+        ]), function (Occupancy $occupancy) {
+            $this->assertFalse($occupancy->isRental());
+        });
+    }
 }

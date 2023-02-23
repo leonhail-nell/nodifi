@@ -2,9 +2,9 @@
 
 namespace App\Nodifi\Lixi\Actions;
 
+use App\Actions\Action;
 use App\Nodifi\Lixi\LixiTraveler;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\App;
 
 /**
  * @property-write  \App\Models\Application\Application  $application
@@ -24,22 +24,23 @@ use Illuminate\Support\Facades\App;
  */
 abstract class LixiAction extends Action
 {
-    protected Request $request;
-
     protected LixiTraveler $traveler;
 
-    public function __construct(LixiTraveler $traveler, Request $request = null)
-    {
-        $this->request = $request ?: App::make(Request::class);
-        $this->traveler = $traveler;
+    public function __construct(
+        protected Request $request,
+    ) {
     }
 
     public function __invoke(LixiTraveler $traveler, callable $next)
     {
-        static::make($traveler)->execute();
+        $this->traveler = $traveler;
+
+        $this->execute();
 
         return $next($traveler);
     }
+
+    abstract public function execute(): void;
 
     public function __call($name, $arguments)
     {

@@ -4,6 +4,8 @@ namespace App\Models\Application;
 
 use App\Models\Flex\FlowStatus;
 use App\Models\Model;
+use App\Nodifi\Enum\Kinds\Part as PartKind;
+use Illuminate\Support\Str;
 
 class Business extends Model
 {
@@ -173,46 +175,6 @@ class Business extends Model
         return $this->morphMany(FlowStatus::class, 'entity');
     }
 
-    /**
-     * Return people attached as children to this business.
-     */
-    // ! [FLEX1-569]
-    // public function people()
-    // {
-    //     return $this->morphToMany('\App\Models\Application\Person', 'personable')
-    //         ->withPivot('role_id');
-    // }
-
-    /**
-     * Return businesses attached as children to this business.
-     */
-    // ! [FLEX1-569]
-    // public function businesses()
-    // {
-    //     return $this->morphToMany('\App\Models\Application\Business', 'businessable')
-    //         ->withPivot('role_id');
-    // }
-
-    /**
-     * Return businesses attached as parents to this business.
-     */
-    // ! [FLEX1-569]
-    // public function parentBusinesses()
-    // {
-    //     return $this->morphedByMany('\App\Models\Application\Business', 'businessable')
-    //         ->withPivot('role_id');
-    // }
-
-    /**
-     * Return loans attached as parents to this person.
-     */
-    // ! [FLEX1-569]
-    // public function parentLoans()
-    // {
-    //     return $this->morphedByMany('\App\Models\Application\Loan', 'businessable')
-    //         ->withPivot('role_id');
-    // }
-
     public function parentParts()
     {
         return $this->morphMany(Part::class, 'child_partable');
@@ -225,15 +187,10 @@ class Business extends Model
 
     public function isPrimaryBusiness()
     {
-        $part = $this->parentParts()->where('priority', 1)->first(); // added where clause to look for priority 1
-
-        if (! isset($part)) {
-            return false;
-        }
-
-        $kind = $part->kind()->first();
-
-        return $kind->name == 'Applicant';
+        return $this->parentParts->contains(function (Part $part) {
+            return $part->priority === 1
+                && $part->kind_type->equals(PartKind::applicant());
+        });
     }
 
     public static function foreignKeyName()
@@ -241,19 +198,18 @@ class Business extends Model
         return Business::FOREIGN_KEY_NAME;
     }
 
-    public function name()
+    public function name(): ?string
     {
-        $name = trim($this->business_legal_name);
-
-        return strlen($name) ? $name : null;
+        return Str::of($this->business_legal_name)->trim()->__toString() ?: null;
     }
 
     public function scopePrimaryBusiness($query)
     {
         $query->whereHas('parentParts', function ($query) {
-            $query
-                ->whereHas('kind', fn ($q) => $q->where('name', 'Applicant'))
-                ->where('priority', 1);
+            $query->where([
+                'kind_id' => (string) PartKind::applicant(),
+                'priority' => 1,
+            ]);
         });
     }
 }

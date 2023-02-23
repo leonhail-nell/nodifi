@@ -3,13 +3,14 @@
 namespace App\Models\Application;
 
 use App\Models\Concerns\CalculatesAge;
+use App\Models\Concerns\CastsEnums;
 use App\Models\Model;
 use App\Nodifi\Enum\Kinds\Income as KindsIncome;
 use App\Nodifi\Enum\Values\IncomeSituation;
 
 class Income extends Model
 {
-    use CalculatesAge;
+    use CalculatesAge, CastsEnums;
 
     // foreign key name
     protected const FOREIGN_KEY_NAME = 'income_id';
@@ -276,5 +277,15 @@ class Income extends Model
     public function isPrevious(): bool
     {
         return optional(IncomeSituation::tryFrom($this->income_situation))->isPrevious() ?: false;
+    }
+
+    public function isCentrelink(): bool
+    {
+        return KindsIncome::tryFrom($this->kind?->parent?->name)?->equals(KindsIncome::centrelink()) ?: false;
+    }
+
+    public function getIncomeKindAttribute(): ?KindsIncome
+    {
+        return $this->getEnum(KindsIncome::class, $this->kind->id);
     }
 }

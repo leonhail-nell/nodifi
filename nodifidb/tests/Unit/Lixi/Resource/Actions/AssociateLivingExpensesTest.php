@@ -8,6 +8,7 @@ use App\Models\Application\Person;
 use App\Nodifi\Lixi\Actions\AssociateLivingExpenses;
 use App\Nodifi\Lixi\LixiPackage;
 use App\Nodifi\Lixi\LixiTraveler;
+use Tests\Concerns\InvokesActions;
 use Tests\TenantedTestCase;
 
 /**
@@ -16,6 +17,8 @@ use Tests\TenantedTestCase;
  */
 class AssociateLivingExpensesTest extends TenantedTestCase
 {
+    use InvokesActions;
+
     /** @test */
     public function it_associates_living_expenses_with_an_application()
     {
@@ -23,7 +26,7 @@ class AssociateLivingExpensesTest extends TenantedTestCase
             factory(Application::class)->create()
         )->setLixiPackage(LixiPackage::make($this->fixture('lixi/package/mycrm-2521440')));
 
-        AssociateLivingExpenses::make($traveler)->execute();
+        $this->invokeAction(AssociateLivingExpenses::class, $traveler);
 
         $this->assertSame(1, $traveler->getApplication()->expenses()->where([
             'kind_id' => '11-16',
@@ -44,7 +47,7 @@ class AssociateLivingExpensesTest extends TenantedTestCase
             ($person = $application->people()->save(factory(Person::class)->make()))->getKey()
         );
 
-        AssociateLivingExpenses::make($traveler)->execute();
+        $this->invokeAction(AssociateLivingExpenses::class, $traveler);
 
         $this->assertTrue(
             $application
@@ -75,7 +78,7 @@ class AssociateLivingExpensesTest extends TenantedTestCase
             ($person2 = $application->people()->save(factory(Person::class)->make()))->getKey()
         );
 
-        AssociateLivingExpenses::make($traveler)->execute();
+        $this->invokeAction(AssociateLivingExpenses::class, $traveler);
 
         $this->assertTrue(
             $application
@@ -108,7 +111,7 @@ class AssociateLivingExpensesTest extends TenantedTestCase
             ],
         ]));
 
-        AssociateLivingExpenses::make($traveler)->execute();
+        $this->invokeAction(AssociateLivingExpenses::class, $traveler);
 
         $this->assertTrue($traveler->getApplication()->expenses()->doesntExist());
     }
@@ -139,7 +142,7 @@ class AssociateLivingExpensesTest extends TenantedTestCase
             ],
         ]));
 
-        AssociateLivingExpenses::make($traveler)->execute();
+        $this->invokeAction(AssociateLivingExpenses::class, $traveler);
 
         $expenses = $traveler->getApplication()->expenses()->get();
 
@@ -183,7 +186,7 @@ class AssociateLivingExpensesTest extends TenantedTestCase
             'payment_amount' => 100.00,
         ]);
 
-        AssociateLivingExpenses::make($traveler)->execute();
+        $this->invokeAction(AssociateLivingExpenses::class, $traveler);
 
         $expenses = $traveler->getApplication()->expenses()->get();
 

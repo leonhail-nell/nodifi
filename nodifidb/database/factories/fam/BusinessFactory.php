@@ -4,7 +4,9 @@
 
 use App\Models\Application\Application;
 use App\Models\Application\Business;
-use App\Nodifi\Enum\Kinds\Business as BusinessEnum;
+use App\Models\Application\Part;
+use App\Nodifi\Enum\Kinds\Business as BusinessKind;
+use App\Nodifi\Enum\Kinds\Part as PartKind;
 use Faker\Generator as Faker;
 
 $factory->define(Business::class, fn (Faker $faker) => [
@@ -27,12 +29,24 @@ $factory->state(Business::class, 'with-application', fn () => [
 ]);
 
 $factory->state(Business::class, 'primary-company-business', fn () => [
-    'kind_id' => BusinessEnum::company()->value,
-    'business_legal_name' => 'Vianca`s Corporation',
+    'kind_id' => BusinessKind::company()->value,
+    'business_legal_name' => "Vianca's Corporation",
+])->afterCreatingState(Business::class, 'primary-company-business', function (Business $business) {
+    $business->parentParts()->save(
+        factory(Part::class)->create([
+            'priority' => 1,
+            'kind_id' => (string) PartKind::applicant(),
+        ])
+    );
+});
+
+$factory->state(Business::class, 'company-trustee', fn () => [
+    'kind_id' => (string) BusinessKind::company(),
+    'business_legal_name' => 'Vandelay Industries',
 ]);
 
 $factory->state(Business::class, 'commercial-company', fn () => [
-    'kind_id' => BusinessEnum::company()->value,
+    'kind_id' => BusinessKind::company()->value,
 ]);
 
 $factory

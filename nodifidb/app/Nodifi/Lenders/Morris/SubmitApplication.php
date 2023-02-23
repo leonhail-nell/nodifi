@@ -164,7 +164,7 @@ class SubmitApplication extends BaseApi implements SubmitsApplications
     /**
      * Determine the Applicant based on the primary applicant type.
      *
-     * @return \App\Models\Application\Business|\App\Models\Application\Person
+     * @return \App\Models\Application\Business|\App\Models\Application\Person|null
      */
     private function getApplicant()
     {

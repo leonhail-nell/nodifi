@@ -1,0 +1,20 @@
+{
+    "applicants": [
+        {
+            "firstName": "Silver",
+            "middleName": "FFFPPPFFFPFP RSONE",
+            "lastName": "Accept",
+            "email": "api.test@wisr.com.au"
+        }
+    ],
+    "description": "This loan application has details being updated.",
+    "loanId": 7612,
+    "settlementDetails": {
+        "contractsIssued": false
+    },
+    "status": "Saving",
+    "suggestJointLoan": false,
+    "wisrApplicationId": "successful-wisr-application-id",
+    "equifaxHardEnquiryPerformed": false,
+    "illionHardEnquiryPerformed": false
+}

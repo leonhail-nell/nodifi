@@ -1,0 +1,46 @@
+{
+    "homeContents": 0,
+    "otherAssets": 0,
+    "properties": [
+        {
+            "isMortgaged": true,
+            "mortgageDetails": {
+                "balance": 99000,
+                "financialInstitution": "Afterpay",
+                "isInvestmentProperty": true,
+                "isJointLoan": false,
+                "repaymentAmount": 1000,
+                "repaymentFrequency": "monthly"
+            },
+            "value": 123456
+        },
+        {
+            "isMortgaged": true,
+            "mortgageDetails": {
+                "balance": 99000,
+                "financialInstitution": "Afterpay",
+                "isInvestmentProperty": true,
+                "isJointLoan": false,
+                "repaymentAmount": 1000,
+                "repaymentFrequency": "monthly"
+            },
+            "value": 123456
+        },
+        {
+            "isMortgaged": true,
+            "mortgageDetails": {
+                "balance": 99000,
+                "financialInstitution": "Resimac",
+                "isInvestmentProperty": false,
+                "isJointLoan": false,
+                "repaymentAmount": 8666.67,
+                "repaymentFrequency": "weekly"
+            },
+            "value": 4321
+        }
+    ],
+    "savings": 54321,
+    "shares": 0,
+    "superannuation": 0,
+    "vehicles": 0
+}

@@ -292,6 +292,16 @@ class Loan extends Model
         return LenderSubmissionFields::fromModel($this);
     }
 
+    public function isCommercial(): bool
+    {
+        return filter_var($this->finance_for_business_purposes, FILTER_VALIDATE_BOOLEAN);
+    }
+
+    public function isConsumer(): bool
+    {
+        return ! $this->isCommercial();
+    }
+
     public function isUnsecured(): bool
     {
         return optional(LoanType::tryFrom($this->loan_type))->isUnsecured() ?: false;
@@ -300,15 +310,5 @@ class Loan extends Model
     public function isSecured(): bool
     {
         return ! $this->isUnsecured();
-    }
-
-    public function isCommercial(): bool
-    {
-        return filter_var($this->finance_for_business_purposes, FILTER_VALIDATE_BOOL);
-    }
-
-    public function isConsumer(): bool
-    {
-        return ! $this->isCommercial();
     }
 }

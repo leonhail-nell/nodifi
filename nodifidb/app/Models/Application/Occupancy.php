@@ -4,6 +4,8 @@ namespace App\Models\Application;
 
 use App\Models\Concerns\CalculatesAge;
 use App\Models\Model;
+use App\Nodifi\Enum\Values\ResidentialCategory;
+use App\Nodifi\Enum\Values\ResidentialSituation;
 
 class Occupancy extends Model
 {
@@ -111,6 +113,19 @@ class Occupancy extends Model
     public function isPrevious(): bool
     {
         return $this->occupancy_situation === static::OCCUPANCY_PREVIOUS;
+    }
+
+    public function isRental(): bool
+    {
+        // This is an invalid state, but we should guard against it
+        if (! (ResidentialCategory::tryFrom($this->residential_category)?->equals(ResidentialCategory::renting()) ?: false)) {
+            return false;
+        }
+
+        return in_array(ResidentialSituation::tryFrom($this->residential_situation), [
+            ResidentialSituation::renterAgent(),
+            ResidentialSituation::renterPrivate(),
+        ]);
     }
 
     public function scopeCurrent($query): void

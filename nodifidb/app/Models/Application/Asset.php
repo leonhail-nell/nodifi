@@ -2,10 +2,14 @@
 
 namespace App\Models\Application;
 
+use App\Models\Concerns\CastsEnums;
 use App\Models\Model;
+use App\Nodifi\Enum\Kinds\Asset as AssetKind;
 
 class Asset extends Model
 {
+    use CastsEnums;
+
     // foreign key name
     protected const FOREIGN_KEY_NAME = 'asset_id';
 
@@ -169,5 +173,67 @@ class Asset extends Model
     public function validations()
     {
         return $this->morphMany(Validation::class, 'validatable');
+    }
+
+    public function getAssetKindAttribute(): ?AssetKind
+    {
+        return $this->getEnum(AssetKind::class, $this->kind_id);
+    }
+
+    public function isSavings(): bool
+    {
+        return in_array($this->kind_id, [
+            AssetKind::businessAccount(),
+            AssetKind::personalAccount(),
+            AssetKind::termDeposit(),
+        ]);
+    }
+
+    public function isShares(): bool
+    {
+        return in_array($this->kind_id, [
+            AssetKind::shares(),
+            AssetKind::businessEquity(),
+            AssetKind::managedFunds(),
+            AssetKind::goodwillOfBusiness(),
+        ]);
+    }
+
+    public function isSuperannuation(): bool
+    {
+        return $this->kind_id === AssetKind::superannuation()->value;
+    }
+
+    public function isVehicle(): bool
+    {
+        return in_array(AssetKind::tryFrom($this->kind?->parent?->name), [
+            AssetKind::vehicleMotor(),
+            AssetKind::vehicleOther(),
+            AssetKind::heavyVehicles(),
+        ]);
+    }
+
+    public function isHomeContents(): bool
+    {
+        return $this->kind_id === AssetKind::homeContents()->value;
+    }
+
+    public function isProperty(): bool
+    {
+        return in_array($this->kind_id, [
+            AssetKind::investmentProperty(),
+            AssetKind::ownerOccupied(),
+            AssetKind::propertyOwnerOccupied(),
+        ]);
+    }
+
+    public function isOther(): bool
+    {
+        return ! $this->isSavings()
+            && ! $this->isShares()
+            && ! $this->isSuperannuation()
+            && ! $this->isVehicle()
+            && ! $this->isHomeContents()
+            && ! $this->isProperty();
     }
 }

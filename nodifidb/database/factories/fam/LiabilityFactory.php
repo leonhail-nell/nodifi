@@ -26,6 +26,16 @@ $factory->state(Liability::class, 'with-application', fn () => [
     'application_id' => factory(Application::class),
 ]);
 
+$factory->state(Liability::class, 'mortgage-owner', fn () => [
+    'kind_id' => LiabilityEnum::mortgageOwnerOccupied()->value,
+    'amount_owing' => 99000,
+    'to_be_paid_out' => 'No',
+    'credit_limit' => 12345,
+    'amount_financed' => 54321,
+    'liability_description' => 'This is a test description.',
+    'financial_institution' => 'Resimac',
+]);
+
 $factory->state(Liability::class, 'mortgage-investment', fn () => [
     'kind_id' => LiabilityEnum::mortgageInvestment()->value,
     'amount_owing' => 99000,

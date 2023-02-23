@@ -7,6 +7,7 @@ use App\Models\Application\Application;
 use App\Nodifi\Lixi\Actions\AssociateCompanyApplicants;
 use App\Nodifi\Lixi\LixiPackage;
 use App\Nodifi\Lixi\LixiTraveler;
+use Tests\Concerns\InvokesActions;
 use Tests\TenantedTestCase;
 
 /**
@@ -15,6 +16,8 @@ use Tests\TenantedTestCase;
  */
 class AssociateCompanyApplicantTest extends TenantedTestCase
 {
+    use InvokesActions;
+
     /** @test */
     public function it_associates_company_applicants()
     {
@@ -27,7 +30,7 @@ class AssociateCompanyApplicantTest extends TenantedTestCase
             $address = $application->addresses()->save(factory(Address::class)->make())->getKey()
         );
 
-        AssociateCompanyApplicants::make($traveler)->execute();
+        $this->invokeAction(AssociateCompanyApplicants::class, $traveler);
 
         $this->assertTrue($application->businesses()->where([
             'kind_id' => '5-2',

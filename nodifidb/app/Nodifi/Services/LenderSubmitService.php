@@ -3,7 +3,9 @@
 namespace App\Nodifi\Services;
 
 use App\Jobs\LenderSubmitApplication as LenderSubmitApplicationJob;
+use App\Lenders\Exceptions\LenderSubmissionException;
 use App\Lenders\SocietyOne\SubmitApplicationFactory as SocietyOneSubmitApplicationFactory;
+use App\Lenders\Wisr\SubmitApplication as WisrSubmitApplication;
 use App\Models\Application\Application;
 use App\Models\Application\LenderSubmission;
 use App\Nodifi\ApplicationSubmitService;
@@ -114,7 +116,8 @@ class LenderSubmitService extends ApplicationSubmitService
             'nod-asset-morris' => MorrisSubmitApplication::class,
             'api-personal-plenti', 'nod-asset-plenti' => PlentiSubmitApplication::class,
             'nod-asset-pepper-consumer' => PepperSubmitApplication::class,
-            default => null,
+            'nod-asset-wisr-auto', 'nod-personal-wisr' => WisrSubmitApplication::class,
+            default => throw LenderSubmissionException::unhandledLender($lenderSlug),
         };
 
         if (! $this->application->target->isAssister()) {
