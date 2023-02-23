@@ -58,7 +58,7 @@ class DashboardMetrics implements Responsable
                     ->selectRaw("count(case when created_at >= ? and status = 'Approved' and archived_at IS NULL then 1 end) as approved", [$daysCondition])
                     ->selectRaw("count(case when created_at >= ? and status = 'Committed' and archived_at IS NULL then 1 end) as committed", [$daysCondition])
                     ->first()
-                    ->toArray ?: $this->defaults();
+                    ->toArray() ?: $this->defaults();
 
                 return array_merge($calculations, [
                     'conversions' => $calculations['applications']

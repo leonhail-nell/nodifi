@@ -4,6 +4,7 @@ namespace Tests\Feature\Postman\Authentication;
 
 use App\Models\Application\Application;
 use App\User;
+use Illuminate\Support\Facades\Date;
 use Illuminate\Testing\TestResponse;
 use Spatie\Snapshots\MatchesSnapshots;
 use Tests\Concerns\AuthenticatesApiUsers;
@@ -148,5 +149,59 @@ class DashboardControllerTest extends TenantedTestCase
             )
         ->assertOk()
         ->tap(fn (TestResponse $r) => $this->assertSame('Welcome Aubrey!', $r->json('data.greeting')));
+    }
+
+    /** @test */
+    public function it_does_not_return_applications_that_are_out_of_filter_bounds()
+    {
+        $user = User::firstWhere('username', 'testing.user');
+
+        $user->ownedApplications()->saveMany([
+            factory(Application::class)->make([
+                'created_at' => Date::now()->subDays(31),
+            ]),
+            factory(Application::class)->make([
+                'created_at' => Date::now(),
+            ]),
+        ]);
+
+        $this
+            ->getJson(route('dashboard', [
+                'data' => [
+                    'unit' => 'days',
+                    'interval' => 30,
+                ],
+            ]), $this->authenticateAs($user))
+            ->assertOk()
+            ->tap(function (TestResponse $response) {
+                $this->assertEquals(1, $response->json('data.metrics.applications.label'));
+            });
+    }
+
+    /** @test */
+    public function it_returns_applications_within_filter_bounds()
+    {
+        $user = User::firstWhere('username', 'testing.user');
+
+        $user->ownedApplications()->saveMany([
+            factory(Application::class)->make([
+                'created_at' => Date::now()->subDays(31),
+            ]),
+            factory(Application::class)->make([
+                'created_at' => Date::now(),
+            ]),
+        ]);
+
+        $this
+            ->getJson(route('dashboard', [
+                'data' => [
+                    'unit' => 'days',
+                    'interval' => 60,
+                ],
+            ]), $this->authenticateAs($user))
+            ->assertOk()
+            ->tap(function (TestResponse $response) {
+                $this->assertEquals(2, $response->json('data.metrics.applications.label'));
+            });
     }
 }
