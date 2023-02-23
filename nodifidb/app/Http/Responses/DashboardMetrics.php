@@ -45,7 +45,7 @@ class DashboardMetrics implements Responsable
     private function calculateMetrics(): array
     {
         return Cache::remember(
-            "dashboard-metrics:{$this->request->user()->id}",
+            "dashboard-metrics:{$this->request->user()->id}:{$this->interval}.{$this->unit}",
             Date::now()->addMinutes(30),
             function (): array {
                 $daysCondition = Date::today()
