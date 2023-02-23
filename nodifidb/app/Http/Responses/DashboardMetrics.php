@@ -48,9 +48,7 @@ class DashboardMetrics implements Responsable
             "dashboard-metrics:{$this->request->user()->id}:{$this->interval}.{$this->unit}",
             Date::now()->addMinutes(30),
             function (): array {
-                $daysCondition = Date::today()
-                    ->sub(sprintf('%d %s', $this->interval, $this->unit))
-                    ->format('Y-m-d');
+                $daysCondition = Date::today()->sub(sprintf('%d %s', $this->interval, $this->unit));
 
                 $calculations = $this->request->user()->ownedApplications()
                     ->selectRaw('count(case when created_at >= ? and archived_at IS NULL then 1 end) as applications', [$daysCondition])
