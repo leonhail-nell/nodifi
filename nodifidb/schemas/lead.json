@@ -53,6 +53,18 @@
           ],
           "example": "Asset Finance"
         },
+        "lead-type": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "enum": [
+            "Bad Credit",
+            "Qualified",
+            null
+          ],
+          "example": "Qualified"
+        },
         "form": {
           "type": [
             "string",

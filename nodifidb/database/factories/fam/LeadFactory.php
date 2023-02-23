@@ -4,6 +4,7 @@
 
 use App\Models\Application\Application;
 use App\Models\Application\Lead;
+use App\Nodifi\Enum\Values\LeadType;
 use Faker\Generator as Faker;
 
 $factory->define(Lead::class, fn (Faker $faker) => [
@@ -30,6 +31,7 @@ $factory->define(Lead::class, fn (Faker $faker) => [
     'business_1_abn_number' => '19619419028',
     'business_1_gst_registered' => 'Yes',
     'purchase_1_purchase_price' => '50000',
+    'lead_type' => (string) LeadType::qualified(),
 ]);
 
 $factory->state(Lead::class, 'with-application', fn () => [

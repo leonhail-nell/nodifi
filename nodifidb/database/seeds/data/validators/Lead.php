@@ -5,6 +5,10 @@
  * ! CHANGE THE FIELD's VALUE HERE. or
  * ! we parse this file in the artisan command and update it there.
  */
+
+use App\Nodifi\Enum\Values\LeadType;
+use App\Rules\AcceptedEnum;
+
 $resource = 'leads';
 
 return [
@@ -110,7 +114,7 @@ return [
         'active' => 1,
         'strict' => '1',
         'level' => 'field',
-        'field_id' => '41-34', // financials_available"
+        'field_id' => '41-34', // financials_available
         'validator' => 'Laravel',
         'data' => [
             'rule' => 'nullable',
@@ -122,10 +126,34 @@ return [
         'active' => 1,
         'strict' => '1',
         'level' => 'field',
-        'field_id' => '41-34', // financials_available"
+        'field_id' => '41-34', // financials_available
         'validator' => 'Laravel',
         'data' => [
             'rule' => 'string',
+        ],
+    ],
+    [
+        'id' => '11',
+        'resource' => "$resource",
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '41-36', // lead_type
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'nullable',
+        ],
+    ],
+    [
+        'id' => '12',
+        'resource' => $resource,
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '41-36', // lead_type
+        'validator' => 'Rule',
+        'data' => [
+            'rule' => [AcceptedEnum::class, LeadType::class],
         ],
     ],
 ];

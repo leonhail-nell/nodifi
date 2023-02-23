@@ -4,6 +4,7 @@
         "attributes": {
             "application-type": "Consumer - Individual",
             "loan-type": "Asset Finance",
+            "lead-type": "Qualified",
             "form": "Start Quote",
             "form-version": 1,
             "expanded": 0,

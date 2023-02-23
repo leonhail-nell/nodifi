@@ -177,4 +177,9 @@ return [
         'active' => 1,
         'name' => 'purchase_1_kind',
     ],
+    [
+        'id' => '36',
+        'active' => 1,
+        'name' => 'lead_type',
+    ],
 ];

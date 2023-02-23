@@ -5,6 +5,7 @@ namespace Tests\Unit;
 use App\Http\Helpers\JsonApi\Resources;
 use App\Models\Application\Lead;
 use App\Nodifi\Enum\Values\Form;
+use App\Nodifi\Enum\Values\LeadType;
 use Spatie\Enum\Phpunit\EnumAssertions;
 use Tests\TenantedTestCase;
 
@@ -90,5 +91,49 @@ class LeadTest extends TenantedTestCase
             'Empty loan type with business' => [null, 'Yes', 'Consumer - Asset'],
             'Empty loan type without business' => [null, 'No', 'Consumer - Asset'],
         ];
+    }
+
+    /** @test */
+    public function it_identifies_qualified_lead_type()
+    {
+        $lead = Lead::make([
+            'lead_type' => LeadType::qualified(),
+        ]);
+
+        $this->assertTrue($lead->lead_type->isQualified());
+        $this->assertFalse($lead->lead_type->isBadCredit());
+    }
+
+    /** @test */
+    public function it_identifies_bad_credit_lead_type()
+    {
+        $lead = Lead::make([
+            'lead_type' => LeadType::badCredit(),
+        ]);
+
+        $this->assertFalse($lead->lead_type->isQualified());
+        $this->assertTrue($lead->lead_type->isBadCredit());
+    }
+
+    /**
+     * @test
+     *
+     * @dataProvider leadTypeProvider
+     */
+    public function it_correctly_identifies_the_lead_type(
+        ?string $leadType,
+        ?string $actual
+    ) {
+        $lead = factory(Lead::class)->create([
+            'lead_type' => $actual,
+        ]);
+
+        EnumAssertions::assertSameEnum(LeadType::$leadType(), $lead->lead_type);
+    }
+
+    public function leadTypeProvider(): iterable
+    {
+        yield 'Qualified' => ['qualified', 'Qualified'];
+        yield 'Bad Credit' => ['badCredit', 'Bad Credit'];
     }
 }

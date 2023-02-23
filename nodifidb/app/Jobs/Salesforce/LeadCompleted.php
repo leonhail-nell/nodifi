@@ -148,6 +148,7 @@ class LeadCompleted extends SalesforcePush implements ShouldQueue
             'Primary_Location__c' => Helpers::getLocation(['postcode' => $this->lead->person_1_address_1_postcode, 'suburb' => $this->lead->person_1_address_1_suburb]),
             'Referral_Partner__c' => data_get(json_decode(json_decode($this->application->meta_data, true), true), 'form-data.partnerid') ?? null,
             'Introducer__c' => data_get(json_decode(json_decode($this->application->meta_data, true), true), 'form-data.relid') ?? null,
+            'Lead_Quality__c' => $this->lead->lead_type,
         ];
 
         if (blank($finalJSONList['Introducer__c'])) {

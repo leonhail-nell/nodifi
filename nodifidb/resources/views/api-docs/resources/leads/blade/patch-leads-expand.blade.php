@@ -7,6 +7,7 @@
         "attributes": {
             "application-type": 'Consumer - Individual',
             "loan-type": "Asset Finance",
+            "lead-type": "Qualified",
             "form": "Tick n Flick",
             "form-version": 1,
             "expanded": 1,

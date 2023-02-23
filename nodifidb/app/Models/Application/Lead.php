@@ -5,6 +5,7 @@ namespace App\Models\Application;
 use App\Models\Concerns\CastsEnums;
 use App\Models\Model;
 use App\Nodifi\Enum\Values\Form;
+use App\Nodifi\Enum\Values\LeadType;
 use App\Nodifi\Enum\Values\LoanType;
 
 class Lead extends Model
@@ -59,6 +60,7 @@ class Lead extends Model
         'description',
         'strengths',
         'concerns',
+        'lead_type',
     ];
 
     /**
@@ -109,6 +111,7 @@ class Lead extends Model
         'name' => 'string',
         'description' => 'string',
         'strengths' => 'string',
+        'lead_type' => 'string',
         'concerns' => 'string',
         'created_at' => 'datetime',
         'updated_at' => 'datetime',
@@ -192,5 +195,23 @@ class Lead extends Model
     public function getFormAttribute(): ?Form
     {
         return $this->getEnum(Form::class, $this->attributes['form']);
+    }
+
+    /**
+     * @param  \App\Nodifi\Enum\Values\LeadType|string|null  $leadType
+     *
+     * @throws \BadMethodCallException
+     */
+    public function setLeadTypeAttribute($leadType)
+    {
+        $this->attributes['lead_type'] = $this->setEnum(LeadType::class, $leadType);
+    }
+
+    /**
+     * @throws \BadMethodCallException
+     */
+    public function getLeadTypeAttribute(): ?LeadType
+    {
+        return $this->getEnum(LeadType::class, data_get($this->attributes, 'lead_type'));
     }
 }

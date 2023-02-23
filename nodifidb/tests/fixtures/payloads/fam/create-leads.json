@@ -4,6 +4,7 @@
     "attributes": {
         "application-type": "Consumer - Individual",
         "loan-type": "Asset Finance",
+        "lead-type": "Qualified",
         "form": null,
         "form-version": 1,
         "finance-for-business-purposes": "No",
