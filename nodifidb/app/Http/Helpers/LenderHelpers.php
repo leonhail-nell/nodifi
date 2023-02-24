@@ -12,9 +12,9 @@ class LenderHelpers
 {
     use EmailData;
 
-    const CONFIG_PATH_WINDOWS = 'resources\files\lookup\lenders';
+    const CONFIG_PATH_WINDOWS = 'files\lookup\lenders';
 
-    const CONFIG_PATH_LINUX = 'resources/files/lookup/lenders';
+    const CONFIG_PATH_LINUX = 'files/lookup/lenders';
 
     public static function aux($resource, $type)
     {
@@ -30,10 +30,10 @@ class LenderHelpers
     public static function getEnumValues($lender)
     {
         $enumMapList = [];
-        $path = CommonHelpers::isWindows() ? self::CONFIG_PATH_WINDOWS.'\\'.$lender.'\enum.php' : self::CONFIG_PATH_LINUX.'/'.$lender.'/enum.php';
+        $path = CommonHelpers::isWindows() ? resource_path(self::CONFIG_PATH_WINDOWS.'\\'.$lender.'\enum.php') : resource_path(self::CONFIG_PATH_LINUX.'/'.$lender.'/enum.php');
 
         if (file_exists($path)) {
-            $enumMapList = include base_path($path);
+            $enumMapList = include $path;
         }
 
         return $enumMapList;
