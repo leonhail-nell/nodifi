@@ -4,17 +4,12 @@ namespace App\Http\Helpers;
 
 use App\Http\Controllers\EmailController;
 use App\Models\Application\Application;
-use App\Models\Application\Lender;
 use App\Traits\EmailData;
 use Illuminate\Support\Collection;
 
 class LenderHelpers
 {
     use EmailData;
-
-    const CONFIG_PATH_WINDOWS = 'files\lookup\lenders';
-
-    const CONFIG_PATH_LINUX = 'files/lookup/lenders';
 
     public static function aux($resource, $type)
     {
@@ -29,14 +24,9 @@ class LenderHelpers
 
     public static function getEnumValues($lender)
     {
-        $enumMapList = [];
-        $path = CommonHelpers::isWindows() ? resource_path(self::CONFIG_PATH_WINDOWS.'\\'.$lender.'\enum.php') : resource_path(self::CONFIG_PATH_LINUX.'/'.$lender.'/enum.php');
+        $path = resource_path('files/lookup/lenders/'.$lender.'/enum.php');
 
-        if (file_exists($path)) {
-            $enumMapList = include $path;
-        }
-
-        return $enumMapList;
+        return file_exists($path) ? include $path : [];
     }
 
     public static function getCommitmentTerms(Collection $committedTerms, array $termSlugs): array
@@ -49,8 +39,6 @@ class LenderHelpers
         if (is_null($flowStatus = $application->flowStatuses->sortByDesc('created_at')->first())) {
             return;
         }
-
-        // https://medezi.nodificloud.com/medezi/flows/lender-submission-plenti-2/2/2510543e-baf6-0ffb-62aa-ed347f01f325
 
         $flowSlug = self::getBaseFlowSlug($flowStatus->flow->slug);
 
