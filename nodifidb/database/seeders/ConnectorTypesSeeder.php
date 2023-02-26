@@ -89,6 +89,14 @@ class ConnectorTypesSeeder extends Seeder
                 'lender_submission_flow_slug' => 'lender-submission-wisr',
                 'active' => true,
             ],
+            [
+                'id' => 9,
+                'name' => 'Simple KYC',
+                'description' => 'Populate business structures for an application using Simple KYC.',
+                'slug' => 'connector-simple-kyc',
+                'lender_submission_flow_slug' => '',
+                'active' => true,
+            ],
         ]);
     }
 }

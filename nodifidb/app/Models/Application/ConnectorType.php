@@ -27,6 +27,8 @@ class ConnectorType extends Model
 
     public const WISR_UNSECURED = 'connector-submission-personal-wisr';
 
+    public const SIMPLE_KYC = 'connector-simple-kyc';
+
     protected $fillable = [
         'name',
         'description',

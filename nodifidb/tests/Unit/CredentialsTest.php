@@ -16,6 +16,7 @@ use App\Lenders\Integrations\Wisr\Credentials\Unsecured as WisrUnsecured;
 use App\Models\Application\Connector;
 use App\Models\Application\ConnectorType;
 use App\Nodifi\Encryption\Encrypter;
+use App\Nodifi\Lenders\Credentials\SimpleKYC\SimpleKYC;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
 use RuntimeException;
@@ -63,8 +64,7 @@ class CredentialsTest extends TenantedTestCase
     /** @test */
     public function it_allows_direct_property_access_to_real_mapped_properties()
     {
-        $class = new class extends Credentials
-        {
+        $class = new class extends Credentials {
             protected string $accessibleKebab;
 
             protected string $accessibleSnake;
@@ -95,8 +95,7 @@ class CredentialsTest extends TenantedTestCase
     /** @test */
     public function it_requires_mapping_of_credential_keys_to_real_properties()
     {
-        $class = new class extends Credentials
-        {
+        $class = new class extends Credentials {
             public static function rules(): array
             {
                 return [];
@@ -118,8 +117,7 @@ class CredentialsTest extends TenantedTestCase
     /** @test */
     public function it_disallows_setting_of_arbitrary_properties()
     {
-        $class = new class extends Credentials
-        {
+        $class = new class extends Credentials {
             public static function rules(): array
             {
                 return [];
@@ -242,6 +240,11 @@ class CredentialsTest extends TenantedTestCase
             'Required credential values are: `aggregator-id`, `broker-id`, `api-key`',
             SocietyOneUnsecured::describe()
         );
+
+        $this->assertSame(
+            'Required credential values are: `username`, `password`, `subscription-key`',
+            SimpleKYC::describe()
+        );
     }
 
     /** @test */
@@ -282,6 +285,24 @@ class CredentialsTest extends TenantedTestCase
         yield 'Society One - Personal' => ['credentials/old-society-one-personal', SocietyOneUnsecured::class];
         yield 'Wisr - Secured' => ['credentials/old-wisr-secured', WisrSecured::class];
         yield 'Wisr - Unsecured' => ['credentials/old-wisr-unsecured', WisrUnsecured::class];
+    }
+
+    /** @test */
+    public function it_resolves_default_simple_kyc_credentials()
+    {
+        config(['services.simple-kyc' => [
+            'ocp_apim_subscription_key' => 'the-subscription-key',
+            'api' => [
+                'username' => 'keanu reeves',
+                'password' => 'notkeanu123!',
+            ],
+        ]]);
+
+        $this->assertEqualsCanonicalizing([
+            'username' => 'keanu reeves',
+            'password' => 'notkeanu123!',
+            'subscription-key' => 'the-subscription-key',
+        ], SimpleKyc::default()->toArray());
     }
 
     public function connectorTypesProvider(): iterable
@@ -327,6 +348,21 @@ class CredentialsTest extends TenantedTestCase
                 'aggregator_id' => 'the-aggregator-id',
                 'broker_id' => 'the-broker-id',
                 'api_key' => 'the-api-key',
+            ],
+        ];
+
+        yield 'Simple KYC' => [
+            ConnectorType::SIMPLE_KYC,
+            SimpleKYC::class,
+            [
+                'username' => 'the username',
+                'password' => '12345abc#!',
+                'subscription-key' => 'the-subscription-key',
+            ],
+            [
+                'username' => 'the username',
+                'password' => '12345abc#!',
+                'subscription_key' => 'the-subscription-key',
             ],
         ];
     }
