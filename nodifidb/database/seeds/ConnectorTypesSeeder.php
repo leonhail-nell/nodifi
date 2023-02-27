@@ -75,7 +75,7 @@ class ConnectorTypesSeeder extends Seeder
                 'name' => 'Wisr Auto Submission - Asset',
                 'description' => 'Submit a Wisr asset finance application',
                 'slug' => 'connector-submission-asset-wisr-auto',
-                'lender_submission_flow_slug' => 'lender-submission-wisr-auto',
+                'lender_submission_flow_slug' => 'lender-submission-wisr',
                 'active' => true,
             ],
             [
