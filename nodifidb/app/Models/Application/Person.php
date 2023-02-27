@@ -349,35 +349,25 @@ class Person extends Model
 
     public function isPrimaryApplicant()
     {
-        $part = $this->parentParts->firstWhere('priority', 1); // added where clause to look for priority 1
-        if (! $part) { // added checking if part is existing
-            return false;
-        }
-
-        return $part->kind->name == 'Applicant' && $part->priority == 1;
+        return $this->parentParts->filter(function (Part $part) {
+            return $part->kind_id === (string) PartKind::applicant()
+                && $part->priority === 1;
+        })->isNotEmpty();
     }
 
     public function isNonPrimaryApplicant()
     {
-        $parts = $this->parentParts()->get();
-        foreach ($parts as $part) {
-            if ($part->kind->name == 'Applicant' && $part->priority != 1) {
-                return true;
-            }
-        }
-
-        return false;
+        return $this->parentParts->filter(function (Part $part) {
+            return $part->kind_id === (string) PartKind::applicant()
+                && $part->priority !== 1;
+        })->isNotEmpty();
     }
 
     public function isNonBorrower()
     {
-        $part = $this->parentParts()->first();
-        if (! $part) { // added checking if part is existing
-            return false;
-        }
-        $kind = $part->kind()->first();
-
-        return $kind->name == 'Non-Borrowing Spouse';
+        return $this->parentParts
+            ->filter(fn (Part $part) => $part->kind_id === (string) PartKind::nonBorrowingSpouse())
+            ->isNotEmpty();
     }
 
     public function isBorrower(): bool

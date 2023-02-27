@@ -106,6 +106,14 @@ $factory
         );
     });
 
+$factory
+    ->state(Person::class, 'non-primary-applicant', fn () => [])
+    ->afterCreatingState(Person::class, 'non-primary-applicant', function (Person $person) {
+        $person->parentParts()->save(
+            factory(Part::class)->state('individual-priority-2')->create()
+        );
+    });
+
 $factory->state(Person::class, 'secondary-person', fn () => [
     'kind_id' => PersonKind::individual()->value,
     'first_name' => 'John',

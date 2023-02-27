@@ -5,6 +5,7 @@ namespace Tests\Unit;
 use App\Models\Application\Application;
 use App\Models\Application\Kind;
 use App\Models\Application\Occupancy;
+use App\Models\Application\Part as PartModel;
 use App\Models\Application\Person;
 use App\Nodifi\Enum\Kinds\Part;
 use Tests\TenantedTestCase;
@@ -143,5 +144,74 @@ class PersonTest extends TenantedTestCase
         $this->assertFalse(
             factory(Person::class)->state('without-passport')->create()->hasPassport()
         );
+    }
+
+    /** @test */
+    public function it_identifies_if_its_primary_applicant()
+    {
+        $this->assertTrue(
+            factory(Person::class)->state('applicant')->create()->isPrimaryApplicant()
+        );
+
+        $this->assertFalse(
+            factory(Person::class)->state('director')->create()->isPrimaryApplicant()
+        );
+    }
+
+    /** @test */
+    public function it_identifies_if_its_non_primary_applicant()
+    {
+        $this->assertTrue(
+            factory(Person::class)->state('non-primary-applicant')->create()->isNonPrimaryApplicant()
+        );
+
+        $this->assertFalse(
+            factory(Person::class)->state('applicant')->create()->isNonPrimaryApplicant()
+        );
+
+        $this->assertFalse(
+            factory(Person::class)->state('director')->create()->isNonPrimaryApplicant()
+        );
+    }
+
+    /** @test */
+    public function it_identifies_if_its_non_borrower()
+    {
+        $this->assertTrue(
+            factory(Person::class)->state('non-borrowing-spouse')->create()->isNonBorrower()
+        );
+
+        $this->assertFalse(
+            factory(Person::class)->state('applicant')->create()->isNonBorrower()
+        );
+    }
+
+    /**
+     * @test
+     *
+     * @dataProvider applicantTypeProvider
+     */
+    public function it_identifies_applicant_type_false_when_part_kind_is_null(string $assertion)
+    {
+        /** @var \App\Models\Application\Person */
+        $person = factory(Person::class)->create();
+        $person->parentParts()->save(
+            factory(PartModel::class)->make([
+                'kind_id' => null,
+            ])
+        );
+
+        $this->assertNull($person->parentParts()->first()->kind_id);
+
+        $this->assertFalse($person->{$assertion}());
+    }
+
+    public function applicantTypeProvider(): array
+    {
+        return [
+            'Primary Applicant' => ['isPrimaryApplicant'],
+            'Non Primary Applicant' => ['isNonPrimaryApplicant'],
+            'Non Borrower' => ['isNonBorrower'],
+        ];
     }
 }
