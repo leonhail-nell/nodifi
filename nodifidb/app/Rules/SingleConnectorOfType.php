@@ -9,11 +9,9 @@ use Illuminate\Http\Request;
 
 class SingleConnectorOfType implements Rule
 {
-    protected Request $request;
-
-    public function __construct(Request $request)
-    {
-        $this->request = $request;
+    public function __construct(
+        protected Request $request
+    ) {
     }
 
     public function passes($attribute, $value)
