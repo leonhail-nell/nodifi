@@ -24,7 +24,8 @@ abstract class FillApplicationStrategy
         Validator::validate($parameters, $this->rules());
 
         $this->application = Application::with([
-            array_keys((new Application())->getRelated()),
+            'businesses',
+            'people',
         ])->firstWhere('guid', $this->applicationGuid);
 
         throw_if(

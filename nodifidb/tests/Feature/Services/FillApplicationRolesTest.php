@@ -13,26 +13,31 @@ class FillApplicationRolesTest extends TenantedTestCase
     use AuthenticatesApiUsers;
 
     /** @test */
-    public function it_fills_roles_for_an_application()
+    public function it_fills_roles_for_application()
     {
         $application = factory(Application::class)
             ->states('consumer-individual')
             ->create([
             ]);
 
-        $response = $this
-            // ->withoutExceptionHandling()
+        $this
+            ->withoutExceptionHandling()
             ->postJson(
                 route('fill-application-roles'),
                 [
                     'application-guid' => $application->guid,
-                    'abn' => '1234',
+                    'abn' => '17603167157',
                 ],
                 $this->authenticateAs($this->resolveActor('admin'))
-            );
-        // ->assertOk();
+            )
+        ->assertOk();
 
-        dd($response->json());
+        // dd($response->json());
+    }
+
+    /** @test */
+    public function it_fills_roles_with_acn_for_application()
+    {
     }
 
     /** @test */
@@ -47,6 +52,11 @@ class FillApplicationRolesTest extends TenantedTestCase
 
     /** @test */
     public function it_fails_when_unauthenticated()
+    {
+    }
+
+    /** @test */
+    public function it_only_works_for_commercial_company_applications()
     {
     }
 }
