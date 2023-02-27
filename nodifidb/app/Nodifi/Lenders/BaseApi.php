@@ -133,10 +133,7 @@ abstract class BaseApi
         }
 
         if (! empty($this->payload)) {
-            Storage::put(
-                "traces/{$this->traceId}",
-                $this->encrypter->encryptString(json_encode($this->payload))
-            );
+            $this->saveLenderData('request', $this->encrypter->encryptString(json_encode($this->payload)));
         }
 
         Log::error('Failed to submit application to lender', array_merge([
@@ -183,12 +180,14 @@ abstract class BaseApi
     {
         try {
             Storage::put(
-                "traces/{$this->traceId}/{$direction}",
+                "traces/{$this->traceId}-{$direction}",
                 $this->encrypter->encryptString(
                     $data
                 )
             );
         } catch(Exception $e) {
+            // We want to log but not stop processing
+            Log::error($e->getMessage());
         }
     }
 
