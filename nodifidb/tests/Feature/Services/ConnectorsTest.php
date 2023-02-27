@@ -42,15 +42,15 @@ class ConnectorsTest extends TenantedTestCase
                 'settings' => $settingsMap($connector->settings),
                 'users' => [static::ACTOR_ID],
             ], $this->authenticateAsActor())
-        ->assertCreated()
-        ->assertJsonStructure([
-            'data' => [
-                'id',
-                'type',
-                'owner-user-id',
-            ],
-        ])
-        ->assertJsonPath('data.type', $connector->type->slug);
+            ->assertCreated()
+            ->assertJsonStructure([
+                'data' => [
+                    'id',
+                    'type',
+                    'owner-user-id',
+                ],
+            ])
+            ->assertJsonPath('data.type', $connector->type->slug);
 
         $this->assertEquals(1, Connector::all()->count());
         $this->assertConnector(
@@ -639,7 +639,7 @@ class ConnectorsTest extends TenantedTestCase
      *
      * @dataProvider unauthorisedUserProvider
      */
-    public function it_fails_to_delete_if_unathorised($username, $ownerUsername)
+    public function it_fails_to_delete_if_unauthorised($username, $ownerUsername)
     {
         $connectorType = ConnectorType::firstWhere('slug', 'connector-submission-asset-plenti');
         Connector::factory()->active()->create([

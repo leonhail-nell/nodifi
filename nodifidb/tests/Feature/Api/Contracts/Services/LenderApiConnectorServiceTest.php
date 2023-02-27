@@ -57,16 +57,6 @@ class LenderApiConnectorServiceTest extends TenantedTestCase
             ->assertJsonSchema('schemas/connector.index.json');
     }
 
-    public function connectorTypeProvider(): iterable
-    {
-        yield 'Now Finance - Unsecured' => ['connector-submission-personal-now-finance'];
-        yield 'Plenti - Secured' => ['connector-submission-asset-plenti'];
-        yield 'Plenti - Unsecured' => ['connector-submission-personal-plenti'];
-        yield 'Society One - Unsecured' => ['connector-submission-personal-society-one'];
-        yield 'Pepper - Secured' => ['connector-submission-asset-pepper'];
-        yield 'Morris - Secured' => ['connector-submission-asset-morris'];
-    }
-
     /** @test */
     public function it_returns_the_paginated_list_of_lender_api_connectors()
     {
@@ -83,5 +73,15 @@ class LenderApiConnectorServiceTest extends TenantedTestCase
             ]))
             ->assertOk()
             ->assertJsonSchema('schemas/connector.index.json');
+    }
+
+    public function connectorTypeProvider(): iterable
+    {
+        yield 'Now Finance - Unsecured' => ['connector-submission-personal-now-finance'];
+        yield 'Plenti - Secured' => ['connector-submission-asset-plenti'];
+        yield 'Plenti - Unsecured' => ['connector-submission-personal-plenti'];
+        yield 'Society One - Unsecured' => ['connector-submission-personal-society-one'];
+        yield 'Pepper - Secured' => ['connector-submission-asset-pepper'];
+        yield 'Morris - Secured' => ['connector-submission-asset-morris'];
     }
 }
