@@ -82,6 +82,9 @@ Route::middleware([
                     ->name('run-serviceability-calculator')
                     ->middleware('feature:serviceability_calculator');
 
+                Route::post('populate-application-roles', 'Api\PopulateApplicationRolesController')
+                    ->name('populate-application-roles');
+
                 Route::get('transfer-application/applicable-users', [TransferApplicationController::class, 'applicableUsers'])
                     ->name('transfer-application-applicable-users');
                 Route::get('transfer-application/applicable-groups', [TransferApplicationController::class, 'applicableGroups'])
