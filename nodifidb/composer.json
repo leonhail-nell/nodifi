@@ -55,6 +55,7 @@
         "league/iso3166": "^4.1",
         "moneyphp/money": "^3.3",
         "nyholm/psr7": "^1.2",
+        "predis/predis": "^2.1",
         "sammyjo20/saloon-laravel": "dev-v1-php74",
         "socialiteproviders/okta": "^4.1",
         "spatie/data-transfer-object": "^2.8",
