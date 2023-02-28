@@ -8,18 +8,16 @@ class BoxHelpers
 {
     public static function createFolderHierarchy($boxAPI, $folders, $folder_id, $guid)
     {
-        $parentFolderId = $folder_id;
-
         foreach ($folders as $folder_name) {
             $folder_id = self::folderHierarchyProcess($boxAPI, $folder_name, $folder_id);
 
             if ($folder_name == 'applications') {
-                $parentFolderId = $folder_id;
+                $applicationFolderId = $folder_id;
             }
         }
 
-        if (empty($folder_id)) {
-            $folder_id = self::getB2CFolderId($boxAPI, $parentFolderId, $guid);
+        if (empty($folder_id) && isset($applicationFolderId)) {
+        $folder_id = self::getB2CFolderId($boxAPI, $applicationFolderId, $guid);
         }
 
         $b2c_folder_id = self::folderHierarchyProcess($boxAPI, 'CLIENT FILES', $folder_id);
@@ -54,10 +52,14 @@ class BoxHelpers
     {
         $folders = $boxAPI->getFolderItems($parentFolderId);
 
-        $value = array_values(array_filter(data_get($folders, 'entries'), function ($item) use ($guid) {
-            return $item['type'] === 'folder' && $item['name'] === 'PARTNER FOLDER - '.$guid;
-        }));
+        if (! empty(data_get($folders, 'entries'))) {
+            $value = array_values(array_filter(data_get($folders, 'entries'), function ($item) use ($guid) {
+                return $item['type'] === 'folder' && $item['name'] === 'PARTNER FOLDER - '.$guid;
+            }));
 
-        return ! empty(data_get($value[0], 'id')) ? data_get($value[0], 'id') : null;
+            return ! empty(data_get($value[0], 'id')) ? data_get($value[0], 'id') : null;
+        }
+
+        return null;
     }
 }
