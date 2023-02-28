@@ -25,4 +25,15 @@ final class EmploymentTest extends ApplicationSubmissionTest
             )->toArray()
         );
     }
+
+    /** @test */
+    public function it_handles_null_industry_in_previous_employment()
+    {
+        $income = $this->traveler->getApplication()->getPrimaryPerson()->incomes->first->isPrevious();
+        $income->update([
+            'lender_wisr_industry' => null,
+        ]);
+
+        $this->assertSame('', Employment::fromModel($income)->toArray()['industry']);
+    }
 }

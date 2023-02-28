@@ -46,7 +46,7 @@ final class Employment extends BaseEmployment
             'endDate' => $income->end_date,
             'incomeAmount' => $income->gross_annual_income,
             'incomeFrequency' => Frequency::fromNodifi($income->income_period),
-            'industry' => Industry::from($income->lender_wisr_industry),
+            'industry' => Industry::tryFrom($income->lender_wisr_industry),
             'isCurrent' => $income->isCurrent(),
             'isPrimaryIncome' => $income->isCurrent(),
             'occupation' => Occupation::from($income->lender_wisr_occupation),

@@ -31,7 +31,7 @@ final class Employment extends BaseEmployment
             'employerPhone' => $income->employment_contact_phone,
             'employmentStatus' => EmploymentStatus::fromNodifi($income->employment_job_status),
             'endDate' => $income->end_date,
-            'industry' => Industry::from($income->lender_wisr_industry),
+            'industry' => Industry::tryFrom($income->lender_wisr_industry),
             'occupation' => Occupation::from($income->lender_wisr_occupation),
             'startDate' => $income->start_date,
         ]);
