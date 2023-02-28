@@ -39,7 +39,7 @@ class StoreConnectorRequest extends FormRequest
                 'required',
                 'array',
                 'size:1',
-                Rule::exists('users', 'id'),
+                Rule::exists('users', 'id')->where('active', '1'),
             ],
             'users.*' => [
                 'integer',
