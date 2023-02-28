@@ -16,7 +16,7 @@ class BoxHelpers
             }
         }
 
-        if (empty($folder_id) && isset($applicationFolderId)) {
+        if (blank($folder_id) && isset($applicationFolderId)) {
             $folder_id = self::getB2CFolderId($boxAPI, $applicationFolderId, $guid);
         }
 
@@ -52,14 +52,10 @@ class BoxHelpers
     {
         $folders = $boxAPI->getFolderItems($parentFolderId);
 
-        if (! empty(data_get($folders, 'entries'))) {
-            $value = array_values(array_filter(data_get($folders, 'entries'), function ($item) use ($guid) {
-                return $item['type'] === 'folder' && $item['name'] === 'PARTNER FOLDER - '.$guid;
-            }));
+        $value = array_values(array_filter(data_get($folders, 'entries', []), function ($item) use ($guid) {
+            return $item['type'] === 'folder' && $item['name'] === 'PARTNER FOLDER - '.$guid;
+        }));
 
-            return ! empty(data_get($value[0], 'id')) ? data_get($value[0], 'id') : null;
-        }
-
-        return null;
+        return data_get($value[0], 'id', null);
     }
 }
