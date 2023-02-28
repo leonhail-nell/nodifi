@@ -17,7 +17,7 @@ class BoxHelpers
         }
 
         if (empty($folder_id) && isset($applicationFolderId)) {
-        $folder_id = self::getB2CFolderId($boxAPI, $applicationFolderId, $guid);
+            $folder_id = self::getB2CFolderId($boxAPI, $applicationFolderId, $guid);
         }
 
         $b2c_folder_id = self::folderHierarchyProcess($boxAPI, 'CLIENT FILES', $folder_id);
