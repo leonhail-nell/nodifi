@@ -2,8 +2,8 @@
 
 namespace Tests\Unit\Lenders\Wisr;
 
-use App\Lenders\Wisr\Actions\ApplicationSubmission\RequestRateEstimate;
-use App\Lenders\Wisr\Exceptions\RateEstimateException;
+use App\Lenders\Integrations\Wisr\Actions\ApplicationSubmission\RequestRateEstimate;
+use App\Lenders\Integrations\Wisr\Exceptions\RateEstimateException;
 use Illuminate\Http\Response;
 use Sammyjo20\Saloon\Http\MockResponse;
 use Sammyjo20\SaloonLaravel\Facades\Saloon;

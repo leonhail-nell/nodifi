@@ -2,7 +2,7 @@
 
 namespace Tests\Unit\Lenders\Wisr\Mapping;
 
-use App\Lenders\Wisr\DataTransferObjects\SubmitApplication\Applicant\FinancialDetails\AssetDetails\Property\MortgageDetails;
+use App\Lenders\Integrations\Wisr\DataTransferObjects\SubmitApplication\Applicant\FinancialDetails\AssetDetails\Property\MortgageDetails;
 use Spatie\Snapshots\MatchesSnapshots;
 use Tests\Unit\Lenders\Wisr\ApplicationSubmissionTest;
 

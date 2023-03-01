@@ -3,14 +3,14 @@
 namespace Tests\Feature\Services;
 
 use App\Events\Services\TriggeredService;
-use App\Lenders\SocietyOne\Credentials\Unsecured as SocietyOneUnsecured;
+use App\Lenders\Credentials\Exceptions\CredentialsException;
+use App\Lenders\Integrations\NowFinance\Credentials\Personal as NowFinancePersonal;
+use App\Lenders\Integrations\Plenti\Credentials\Personal as PlentiPersonal;
+use App\Lenders\Integrations\SocietyOne\Credentials\Unsecured as SocietyOneUnsecured;
 use App\Models\Application\Application;
 use App\Models\Application\Connector;
 use App\Models\Application\ConnectorType;
 use App\Models\Application\LenderQuoteAlgorithm;
-use App\Nodifi\Lenders\Credentials\Exceptions\CredentialsException;
-use App\Nodifi\Lenders\Credentials\NowFinance\Personal as NowFinancePersonal;
-use App\Nodifi\Lenders\Credentials\Plenti\Personal as PlentiPersonal;
 use App\Nodifi\Service;
 use App\Nodifi\Services\CalculateService;
 use Illuminate\Support\Facades\Event;

@@ -4,10 +4,10 @@ namespace App\Http\Controllers\Api\Proxies\Nodifi;
 
 use App\Events\Services\TriggeredService;
 use App\Http\Helpers\Nodifi\Api\ProxyHelpers;
-use App\Lenders\SocietyOne\RunQuoteFactory;
+use App\Lenders\Integrations\NowFinance\RunQuote as NowFinanceRunQuote;
+use App\Lenders\Integrations\Plenti\RunQuote as PlentiRunQuote;
+use App\Lenders\Integrations\SocietyOne\RunQuoteFactory;
 use App\Models\Application\LenderQuoteAlgorithm;
-use App\Nodifi\Lenders\NowFinance\RunQuote as NowFinanceRunQuote;
-use App\Nodifi\Lenders\Plenti\RunQuote as PlentiRunQuote;
 use Exception;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Validator;

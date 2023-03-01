@@ -2,7 +2,7 @@
 
 namespace Tests\Unit\Lenders\Wisr\Mapping;
 
-use App\Lenders\Wisr\DataTransferObjects\SubmitApplication\Declarations;
+use App\Lenders\Integrations\Wisr\DataTransferObjects\SubmitApplication\Declarations;
 use App\Models\Application\Application;
 use App\Models\Application\Loan;
 use App\Models\Application\Person;

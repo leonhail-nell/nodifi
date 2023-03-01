@@ -2,7 +2,7 @@
 
 namespace Tests\Unit\Lenders\Wisr\Mapping\RateEstimate;
 
-use App\Lenders\Wisr\DataTransferObjects\RateEstimate\Employment;
+use App\Lenders\Integrations\Wisr\DataTransferObjects\RateEstimate\Employment;
 use Spatie\Snapshots\MatchesSnapshots;
 use Tests\Unit\Lenders\Wisr\ApplicationSubmissionTest;
 

@@ -3,9 +3,9 @@
 namespace App\Console\Commands;
 
 use App\Console\Commands\Concerns\InteractsWithTenants;
+use App\Lenders\Credentials\Credentials;
 use App\Models\Application\Connector;
 use App\Models\Application\ConnectorType;
-use App\Nodifi\Lenders\Credentials\Credentials;
 use App\User;
 use Illuminate\Console\Command;
 use Stancl\Tenancy\Tenant;

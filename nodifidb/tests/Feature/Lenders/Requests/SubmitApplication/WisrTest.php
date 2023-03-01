@@ -2,8 +2,8 @@
 
 namespace Tests\Feature\Lenders\Requests\SubmitApplication;
 
-use App\Lenders\Wisr\Requests\DraftLoanApplicationRequest;
-use App\Lenders\Wisr\Requests\RequestRateEstimateRequest;
+use App\Lenders\Integrations\Wisr\Requests\DraftLoanApplicationRequest;
+use App\Lenders\Integrations\Wisr\Requests\RequestRateEstimateRequest;
 use App\Models\Application\Application;
 use Carbon\Carbon;
 use Illuminate\Support\Facades\Storage;

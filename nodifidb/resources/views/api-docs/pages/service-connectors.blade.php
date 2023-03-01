@@ -92,19 +92,19 @@ curl \
                     <tbody>
                     <tr>
                         <td>connector-submission-asset-plenti</td>
-                        <td>{{ implode(', ', App\Nodifi\Lenders\Credentials\Plenti\Asset::fields()) }}</td>
+                        <td>{{ implode(', ', App\Lenders\Integrations\Plenti\Credentials\Asset::fields()) }}</td>
                     </tr>
                     <tr>
                         <td>connector-submission-personal-plenti</td>
-                        <td>{{ implode(', ', App\Nodifi\Lenders\Credentials\Plenti\Personal::fields()) }}</td>
+                        <td>{{ implode(', ', App\Lenders\Integrations\Plenti\Credentials\Personal::fields()) }}</td>
                     </tr>
                     <tr>
                         <td>connector-submission-personal-now-finance</td>
-                        <td>{{ implode(', ', App\Nodifi\Lenders\Credentials\NowFinance\Personal::fields()) }}</td>
+                        <td>{{ implode(', ', App\Lenders\Integrations\NowFinance\Credentials\Personal::fields()) }}</td>
                     </tr>
                     <tr>
                         <td>connector-submission-personal-society-one</td>
-                        <td>{{ implode(', ', App\Lenders\SocietyOne\Credentials\Unsecured::fields()) }}</td>
+                        <td>{{ implode(', ', App\Lenders\Integrations\SocietyOne\Credentials\Unsecured::fields()) }}</td>
                     </tr>
                     </tbody>
                 </table>

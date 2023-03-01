@@ -2,12 +2,12 @@
 
 namespace Tests\Feature\LenderIntegrations\Traits;
 
+use App\Lenders\Integrations\Pepper\Enum\Format;
 use App\Models\Application\Application;
 use App\Nodifi\Enum\Kinds\Expense;
 use App\Nodifi\Enum\Kinds\Income;
 use App\Nodifi\Enum\Values\ApplicationType;
 use App\Nodifi\Enum\Values\IncomeSituation;
-use App\Nodifi\Lenders\Pepper\Enum\Format;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\Date;
 use PepperConsumerIndividualNBSTestSeeder;

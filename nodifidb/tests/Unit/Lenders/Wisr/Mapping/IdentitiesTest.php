@@ -2,9 +2,9 @@
 
 namespace Tests\Unit\Lenders\Wisr\Mapping;
 
-use App\Lenders\Wisr\DataTransferObjects\Applicant\Identities\DriverLicence;
-use App\Lenders\Wisr\DataTransferObjects\Applicant\Identities\Medicare;
-use App\Lenders\Wisr\DataTransferObjects\Applicant\Identities\Passport;
+use App\Lenders\Integrations\Wisr\DataTransferObjects\Applicant\Identities\DriverLicence;
+use App\Lenders\Integrations\Wisr\DataTransferObjects\Applicant\Identities\Medicare;
+use App\Lenders\Integrations\Wisr\DataTransferObjects\Applicant\Identities\Passport;
 use App\Models\Application\Person;
 use Illuminate\Support\Facades\Date;
 use Spatie\Snapshots\MatchesSnapshots;

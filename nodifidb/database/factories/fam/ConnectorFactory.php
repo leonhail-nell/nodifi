@@ -2,15 +2,15 @@
 
 /** @var \Illuminate\Database\Eloquent\Factory $factory */
 
-use App\Lenders\SocietyOne\Credentials\Unsecured as SocietyOneUnsecured;
-use App\Lenders\Wisr\Credentials\Secured as WisrSecured;
-use App\Lenders\Wisr\Credentials\Unsecured as WisrUnsecured;
+use App\Lenders\Integrations\Morris\Credentials\Asset as MorrisAsset;
+use App\Lenders\Integrations\NowFinance\Credentials\Personal as NowFinancePersonal;
+use App\Lenders\Integrations\Plenti\Credentials\Asset;
+use App\Lenders\Integrations\Plenti\Credentials\Personal;
+use App\Lenders\Integrations\SocietyOne\Credentials\Unsecured as SocietyOneUnsecured;
+use App\Lenders\Integrations\Wisr\Credentials\Secured as WisrSecured;
+use App\Lenders\Integrations\Wisr\Credentials\Unsecured as WisrUnsecured;
 use App\Models\Application\Connector;
 use App\Models\Application\ConnectorType;
-use App\Nodifi\Lenders\Credentials\Morris\Asset as MorrisAsset;
-use App\Nodifi\Lenders\Credentials\NowFinance\Personal as NowFinancePersonal;
-use App\Nodifi\Lenders\Credentials\Plenti\Asset;
-use App\Nodifi\Lenders\Credentials\Plenti\Personal;
 use Illuminate\Support\Facades\Config;
 
 $factory->define(Connector::class, fn () => []);

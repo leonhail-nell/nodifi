@@ -2,10 +2,10 @@
 
 namespace Tests\Feature\Lenders\Responses\RunQuote;
 
-use App\Nodifi\Lenders\DataTransferObjects\RunQuote\ActualPayment;
-use App\Nodifi\Lenders\DataTransferObjects\RunQuote\NowFinance;
-use App\Nodifi\Lenders\DataTransferObjects\RunQuote\Variables;
-use App\Nodifi\Lenders\DataTransferObjects\RunQuoteResponse;
+use App\Lenders\DataTransferObjects\ActualPayment;
+use App\Lenders\DataTransferObjects\RunQuoteResponse;
+use App\Lenders\DataTransferObjects\Variables;
+use App\Lenders\Integrations\NowFinance\DataTransferObjects\RunQuote;
 use Illuminate\Support\Facades\Storage;
 use Tests\Concerns\HasPayloads;
 use Tests\TestCase;
@@ -34,7 +34,7 @@ class NowFinanceTest extends TestCase
         );
 
         $this->assertInstanceOf(RunQuoteResponse::class, $dto);
-        $this->assertInstanceOf(NowFinance::class, $dto);
+        $this->assertInstanceOf(RunQuote::class, $dto);
 
         $this->assertSame('Now Finance', $dto->name);
         $this->assertSame('lender-logo-nowfinance', $dto->logoClass);

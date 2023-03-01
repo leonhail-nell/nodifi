@@ -2,15 +2,15 @@
 
 namespace Tests\Unit\Enum\Lender;
 
-use App\Lenders\SocietyOne\Enum\Lookups\DebtType;
-use App\Lenders\SocietyOne\Enum\Lookups\EmploymentType;
-use App\Lenders\SocietyOne\Enum\Lookups\Frequency;
-use App\Lenders\SocietyOne\Enum\Lookups\IncomeType;
-use App\Lenders\SocietyOne\Enum\Lookups\LoanType;
-use App\Lenders\SocietyOne\Enum\Lookups\MaritalStatus;
-use App\Lenders\SocietyOne\Enum\Lookups\Purpose;
-use App\Lenders\SocietyOne\Enum\Lookups\State;
-use App\Lenders\SocietyOne\Enum\Lookups\Term;
+use App\Lenders\Integrations\SocietyOne\Enum\Lookups\DebtType;
+use App\Lenders\Integrations\SocietyOne\Enum\Lookups\EmploymentType;
+use App\Lenders\Integrations\SocietyOne\Enum\Lookups\Frequency;
+use App\Lenders\Integrations\SocietyOne\Enum\Lookups\IncomeType;
+use App\Lenders\Integrations\SocietyOne\Enum\Lookups\LoanType;
+use App\Lenders\Integrations\SocietyOne\Enum\Lookups\MaritalStatus;
+use App\Lenders\Integrations\SocietyOne\Enum\Lookups\Purpose;
+use App\Lenders\Integrations\SocietyOne\Enum\Lookups\State;
+use App\Lenders\Integrations\SocietyOne\Enum\Lookups\Term;
 use Spatie\Enum\Phpunit\EnumAssertions;
 
 /**

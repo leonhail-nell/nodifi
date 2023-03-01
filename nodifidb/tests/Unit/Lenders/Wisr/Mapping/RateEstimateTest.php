@@ -2,7 +2,7 @@
 
 namespace Tests\Unit\Lenders\Wisr\Mapping;
 
-use App\Lenders\Wisr\DataTransferObjects\RateEstimate;
+use App\Lenders\Integrations\Wisr\DataTransferObjects\RateEstimate;
 use Tests\Unit\Lenders\Wisr\ApplicationSubmissionTest;
 
 /**

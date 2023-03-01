@@ -4,27 +4,27 @@ namespace DummyNamespace;
 
 use App\Http\Helpers\LenderHelpers;
 use App\Models\Application\LenderSubmission;
-use App\Nodifi\Lenders\BaseApi;
+use App\Lenders\BaseApi;
 use App\Nodifi\Lenders\Traits\DummyTrait;
 
 class DummyClass extends BaseApi
 {
     use DummyTrait;
-    
+
     private $endpoint = "put-lender-endpoint-here";
-    
+
     protected function runLender()
-    { 
+    {
         $this->setDefaultQuoteResponse();
         $this->setPayload();
         $this->setRequest();
     }
-    
+
     protected function setPayload()
     {
         $this->payload = [];
     }
-    
+
     protected function setRequest()
     {
         $this->request = [

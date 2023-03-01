@@ -2,9 +2,9 @@
 
 namespace Tests\Unit\Lenders\Wisr;
 
-use App\Lenders\Wisr\Actions\ApplicationSubmission\CheckLoanApplicationStatus;
-use App\Lenders\Wisr\Enum\LoanApplicationStatus;
-use App\Lenders\Wisr\Exceptions\LoanApplicationException;
+use App\Lenders\Integrations\Wisr\Actions\ApplicationSubmission\CheckLoanApplicationStatus;
+use App\Lenders\Integrations\Wisr\Enum\LoanApplicationStatus;
+use App\Lenders\Integrations\Wisr\Exceptions\LoanApplicationException;
 use Illuminate\Http\Response;
 use Illuminate\Support\Facades\Date;
 use Sammyjo20\Saloon\Http\MockResponse;

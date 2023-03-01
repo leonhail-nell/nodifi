@@ -3,9 +3,9 @@
 namespace App\Nodifi;
 
 use App\Http\Helpers\JsonApi\Resources;
+use App\Lenders\Credentials\Credentials;
 use App\Models\Application\Application;
 use App\Nodifi\Enum\Values\Assister;
-use App\Nodifi\Lenders\Credentials\Credentials;
 
 abstract class ApplicationSubmitService extends Service
 {

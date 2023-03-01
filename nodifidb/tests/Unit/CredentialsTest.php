@@ -2,15 +2,15 @@
 
 namespace Tests\Unit;
 
-use App\Lenders\SocietyOne\Credentials\Unsecured as SocietyOneUnsecured;
+use App\Lenders\Credentials\Credentials;
+use App\Lenders\Credentials\Exceptions\CredentialsException;
+use App\Lenders\Integrations\NowFinance\Credentials\Personal as NowFinancePersonal;
+use App\Lenders\Integrations\Plenti\Credentials\Asset as PlentiAsset;
+use App\Lenders\Integrations\Plenti\Credentials\Personal as PlentiPersonal;
+use App\Lenders\Integrations\Plenti\Credentials\Plenti;
+use App\Lenders\Integrations\SocietyOne\Credentials\Unsecured as SocietyOneUnsecured;
 use App\Models\Application\Connector;
 use App\Models\Application\ConnectorType;
-use App\Nodifi\Lenders\Credentials\Credentials;
-use App\Nodifi\Lenders\Credentials\Exceptions\CredentialsException;
-use App\Nodifi\Lenders\Credentials\NowFinance\Personal as NowFinancePersonal;
-use App\Nodifi\Lenders\Credentials\Plenti\Asset as PlentiAsset;
-use App\Nodifi\Lenders\Credentials\Plenti\Personal as PlentiPersonal;
-use App\Nodifi\Lenders\Credentials\Plenti\Plenti;
 use Illuminate\Validation\ValidationException;
 use RuntimeException;
 use Tests\TenantedTestCase;
@@ -243,7 +243,7 @@ class CredentialsTest extends TenantedTestCase
     {
         $this->expectException(RuntimeException::class);
 
-        /** @var \App\Nodifi\Lenders\Credentials\Plenti\Plenti */
+        /** @var \App\Lenders\Integrations\Plenti\Credentials\Plenti */
         $credentials = PlentiUnsetExperienceCredentials::default();
 
         $credentials->experience();

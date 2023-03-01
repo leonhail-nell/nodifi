@@ -2,8 +2,8 @@
 
 namespace Tests\Feature\LenderIntegrations\Traits;
 
+use App\Lenders\CommonHelper;
 use App\Models\Application\Person;
-use App\Nodifi\Lenders\Traits\CommonHelper;
 use Tests\TenantedTestCase;
 
 /**

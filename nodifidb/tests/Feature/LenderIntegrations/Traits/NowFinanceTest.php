@@ -2,7 +2,7 @@
 
 namespace Tests\Feature\LenderIntegrations\Traits;
 
-use App\Nodifi\Lenders\Traits\NowFinance;
+use App\Lenders\Integrations\NowFinance\NowFinance;
 use Tests\TenantedTestCase;
 
 /**

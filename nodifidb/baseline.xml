@@ -172,6 +172,11 @@
       <code>getAuthToken</code>
     </TooManyArguments>
   </file>
+  <file src="app/Http/Controllers/Api/Auth/ForgotPasswordController.php">
+    <UndefinedMagicPropertyFetch occurrences="1">
+      <code>$user-&gt;email</code>
+    </UndefinedMagicPropertyFetch>
+  </file>
   <file src="app/Http/Controllers/ApiDocsController.php">
     <InvalidReturnStatement occurrences="1">
       <code>redirect('/api/docs/v1/introduction')</code>
@@ -193,6 +198,9 @@
     <InternalProperty occurrences="1">
       <code>tenant()-&gt;data</code>
     </InternalProperty>
+    <InvalidPropertyFetch occurrences="1">
+      <code>$this-&gt;user-&gt;groups-&gt;first</code>
+    </InvalidPropertyFetch>
     <InvalidScalarArgument occurrences="1">
       <code>1</code>
     </InvalidScalarArgument>
@@ -224,6 +232,12 @@
     <InternalProperty occurrences="1">
       <code>$tenant-&gt;domains</code>
     </InternalProperty>
+    <UndefinedMagicPropertyFetch occurrences="1">
+      <code>$app-&gt;guid</code>
+    </UndefinedMagicPropertyFetch>
+    <UndefinedPropertyFetch occurrences="1">
+      <code>$app-&gt;guid</code>
+    </UndefinedPropertyFetch>
   </file>
   <file src="app/Http/Controllers/EventLogController.php">
     <NoInterfaceProperties occurrences="1">
@@ -373,6 +387,14 @@
     <UndefinedClass occurrences="1">
       <code>DateTime</code>
     </UndefinedClass>
+    <UndefinedMagicPropertyFetch occurrences="2">
+      <code>$parentKind-&gt;name</code>
+      <code>$parentKind-&gt;parent_kind_id</code>
+    </UndefinedMagicPropertyFetch>
+    <UndefinedPropertyFetch occurrences="2">
+      <code>$parentKind-&gt;name</code>
+      <code>$parentKind-&gt;parent_kind_id</code>
+    </UndefinedPropertyFetch>
   </file>
   <file src="app/Http/Helpers/Boxapi/BoxAppUser.php">
     <ForbiddenCode occurrences="2">
@@ -490,6 +512,16 @@
       <code>tenant()-&gt;domains</code>
     </InternalProperty>
   </file>
+  <file src="app/Http/Helpers/Nodifi/Api/ProxyHelpers.php">
+    <UndefinedMagicPropertyFetch occurrences="2">
+      <code>$parentKind-&gt;name</code>
+      <code>$parentKind-&gt;parent_kind_id</code>
+    </UndefinedMagicPropertyFetch>
+    <UndefinedPropertyFetch occurrences="2">
+      <code>$parentKind-&gt;name</code>
+      <code>$parentKind-&gt;parent_kind_id</code>
+    </UndefinedPropertyFetch>
+  </file>
   <file src="app/Http/Helpers/TenantUserHelpers.php">
     <UndefinedThisPropertyAssignment occurrences="1">
       <code>$this-&gt;user</code>
@@ -521,7 +553,22 @@
       <code>1</code>
     </InvalidScalarArgument>
   </file>
+  <file src="app/Http/Requests/Api/TransferApplication/ApplicabilityRequest.php">
+    <InvalidMethodCall occurrences="1">
+      <code>pluck</code>
+    </InvalidMethodCall>
+  </file>
+  <file src="app/Http/Requests/Api/TransferApplication/TransferApplicationRequest.php">
+    <UndefinedMagicPropertyFetch occurrences="2">
+      <code>$this-&gt;application-&gt;group</code>
+      <code>$this-&gt;application-&gt;owner</code>
+    </UndefinedMagicPropertyFetch>
+  </file>
   <file src="app/Http/Requests/Concerns/AuthorizesUsers.php">
+    <InvalidMethodCall occurrences="2">
+      <code>filter</code>
+      <code>filter</code>
+    </InvalidMethodCall>
     <TooManyTemplateParams occurrences="2">
       <code>\Illuminate\Support\Collection&lt;array-key, \App\Models\Application\Group&gt;|\App\Models\Application\Group|null</code>
       <code>\Illuminate\Support\Collection&lt;array-key, \App\User&gt;|\App\User|null</code>
@@ -592,6 +639,14 @@
       <code>$flowStatus</code>
     </ParamNameMismatch>
   </file>
+  <file src="app/JsonApi/V1/FlowStatuses/Schema.php">
+    <UndefinedMagicPropertyFetch occurrences="1">
+      <code>FlowStatus::find($resource-&gt;id)-&gt;entity</code>
+    </UndefinedMagicPropertyFetch>
+    <UndefinedPropertyFetch occurrences="1">
+      <code>FlowStatus::find($resource-&gt;id)-&gt;entity</code>
+    </UndefinedPropertyFetch>
+  </file>
   <file src="app/JsonApi/V1/HasMany.php">
     <ImplementedReturnTypeMismatch occurrences="1">
       <code>void</code>
@@ -611,10 +666,26 @@
       <code>$person</code>
     </ParamNameMismatch>
   </file>
+  <file src="app/JsonApi/V1/Quotes/Schema.php">
+    <UndefinedMagicPropertyFetch occurrences="1">
+      <code>Quote::find($resource-&gt;id)-&gt;source</code>
+    </UndefinedMagicPropertyFetch>
+    <UndefinedPropertyFetch occurrences="1">
+      <code>Quote::find($resource-&gt;id)-&gt;source</code>
+    </UndefinedPropertyFetch>
+  </file>
   <file src="app/JsonApi/V1/StepStatuses/Adapter.php">
     <ParamNameMismatch occurrences="1">
       <code>$stepStatus</code>
     </ParamNameMismatch>
+  </file>
+  <file src="app/JsonApi/V1/UserSettings/Schema.php">
+    <UndefinedMagicPropertyFetch occurrences="1">
+      <code>UserSetting::find($resource-&gt;id)-&gt;owner</code>
+    </UndefinedMagicPropertyFetch>
+    <UndefinedPropertyFetch occurrences="1">
+      <code>UserSetting::find($resource-&gt;id)-&gt;owner</code>
+    </UndefinedPropertyFetch>
   </file>
   <file src="app/JsonApi/V1/Users/Adapter.php">
     <UndefinedInterfaceMethod occurrences="1">
@@ -625,6 +696,122 @@
     <ParamNameMismatch occurrences="1">
       <code>$user</code>
     </ParamNameMismatch>
+  </file>
+  <file src="app/JsonApi/V1/Validations/Schema.php">
+    <UndefinedMagicPropertyFetch occurrences="1">
+      <code>Validation::find($resource-&gt;id)-&gt;validatable</code>
+    </UndefinedMagicPropertyFetch>
+    <UndefinedPropertyFetch occurrences="1">
+      <code>Validation::find($resource-&gt;id)-&gt;validatable</code>
+    </UndefinedPropertyFetch>
+  </file>
+  <file src="app/Lenders/BaseApi.php">
+    <UndefinedInterfaceMethod occurrences="1">
+      <code>merge</code>
+    </UndefinedInterfaceMethod>
+    <UndefinedThisPropertyAssignment occurrences="1">
+      <code>$this-&gt;prefix</code>
+    </UndefinedThisPropertyAssignment>
+  </file>
+  <file src="app/Lenders/CommonHelper.php">
+    <InvalidNullableReturnType occurrences="1">
+      <code>string</code>
+    </InvalidNullableReturnType>
+    <RedundantCondition occurrences="2">
+      <code>$this-&gt;getTotalMonthlyIncome($application-&gt;getPrimaryPerson()-&gt;incomes)</code>
+      <code>$this-&gt;getTotalMonthlyIncome($application-&gt;primaryBusiness()-&gt;incomes)</code>
+    </RedundantCondition>
+    <TypeDoesNotContainNull occurrences="2">
+      <code>0</code>
+      <code>0</code>
+    </TypeDoesNotContainNull>
+  </file>
+  <file src="app/Lenders/Credentials/Credentials.php">
+    <DuplicateArrayKey occurrences="2">
+      <code>\App\Lenders\Integrations\Morris\Credentials\Asset::LENDER_QUOTE_ALGORITHM =&gt; \App\Lenders\Integrations\Morris\Credentials\Asset::class</code>
+      <code>\App\Lenders\Integrations\Pepper\Credentials\Asset::LENDER_QUOTE_ALGORITHM =&gt; \App\Lenders\Integrations\Pepper\Credentials\Asset::class</code>
+    </DuplicateArrayKey>
+    <ParadoxicalCondition occurrences="2">
+      <code>ConnectorType::MORRIS_ASSET =&gt; \App\Lenders\Integrations\Morris\Credentials\Asset::class</code>
+      <code>ConnectorType::PEPPER_ASSET =&gt; \App\Lenders\Integrations\Pepper\Credentials\Asset::class</code>
+    </ParadoxicalCondition>
+    <UndefinedClass occurrences="5">
+      <code>Morris\Asset</code>
+      <code>Pepper\Asset</code>
+      <code>SocietyOneUnsecured</code>
+      <code>\App\Lenders\Integrations\Wisr\Credentials\Asset</code>
+      <code>\App\Lenders\Integrations\Wisr\Credentials\Personal</code>
+    </UndefinedClass>
+  </file>
+  <file src="app/Lenders/DataTransferObjects/ActualPayment.php">
+    <RedundantCast occurrences="3">
+      <code>(float) $this-&gt;balloon</code>
+      <code>(float) $this-&gt;brokerFee</code>
+      <code>(float) $this-&gt;naf</code>
+    </RedundantCast>
+  </file>
+  <file src="app/Lenders/Integrations/Morris/SubmitApplication.php">
+    <InaccessibleProperty occurrences="1">
+      <code>$asset-&gt;model</code>
+    </InaccessibleProperty>
+  </file>
+  <file src="app/Lenders/Integrations/NowFinance/SubmitApplication.php">
+    <UndefinedThisPropertyAssignment occurrences="3">
+      <code>$this-&gt;applicants</code>
+      <code>$this-&gt;calculation</code>
+      <code>$this-&gt;request</code>
+    </UndefinedThisPropertyAssignment>
+    <UndefinedThisPropertyFetch occurrences="1">
+      <code>$this-&gt;applicants</code>
+    </UndefinedThisPropertyFetch>
+  </file>
+  <file src="app/Lenders/Integrations/Pepper/Pepper.php">
+    <InvalidReturnType occurrences="2">
+      <code>array</code>
+      <code>string</code>
+    </InvalidReturnType>
+    <RedundantCondition occurrences="2">
+      <code>(float) $amount</code>
+      <code>empty($address)</code>
+    </RedundantCondition>
+    <TypeDoesNotContainNull occurrences="1">
+      <code>0.00</code>
+    </TypeDoesNotContainNull>
+  </file>
+  <file src="app/Lenders/Integrations/Pepper/SubmitApplication.php">
+    <UndefinedClass occurrences="1">
+      <code>PepperConnector</code>
+    </UndefinedClass>
+  </file>
+  <file src="app/Lenders/Integrations/Plenti/DataTransferObjects/Debt/Unsecured.php">
+    <RedundantCast occurrences="1">
+      <code>(float) $this-&gt;interestRate</code>
+    </RedundantCast>
+  </file>
+  <file src="app/Lenders/Integrations/Plenti/DataTransferObjects/Loan/Secured.php">
+    <UndefinedMagicPropertyFetch occurrences="2">
+      <code>$purchase-&gt;cash_deposit</code>
+      <code>$purchase-&gt;trade_in_amount</code>
+    </UndefinedMagicPropertyFetch>
+  </file>
+  <file src="app/Lenders/Integrations/Plenti/DataTransferObjects/RunQuote.php">
+    <InvalidScalarArgument occurrences="3">
+      <code>$this-&gt;getUpfrontFee($quote, 'CreditAssistanceFee')</code>
+      <code>$this-&gt;riskFee($quote)</code>
+      <code>0.02</code>
+    </InvalidScalarArgument>
+    <RedundantCast occurrences="1">
+      <code>(float) $commissionIncGst</code>
+    </RedundantCast>
+    <RedundantCondition occurrences="1">
+      <code>(float) data_get($quote, 'repaymentFees.0.amount')</code>
+    </RedundantCondition>
+    <TypeDoesNotContainNull occurrences="1">
+      <code>0</code>
+    </TypeDoesNotContainNull>
+  </file>
+  <file src="app/Lenders/Integrations/Plenti/Requests/RunQuoteRequest.php">
+    <TooManyArguments occurrences="1"/>
   </file>
   <file src="app/Listeners/ApplicationEventSubscriber.php">
     <NoInterfaceProperties occurrences="1">
@@ -663,6 +850,11 @@
       <code>isUnsecured</code>
       <code>isUnsecured</code>
     </UndefinedMagicMethod>
+  </file>
+  <file src="app/Models/Application/LenderQuoteAlgorithm.php">
+    <InvalidReturnStatement occurrences="1">
+      <code>static::whereHas('lender', fn ($query) =&gt; $query-&gt;where('slug', $slug))-&gt;get()</code>
+    </InvalidReturnStatement>
   </file>
   <file src="app/Models/Flex/FlexModel.php">
     <TooManyArguments occurrences="1">
@@ -790,137 +982,6 @@
     <RedundantPropertyInitializationCheck occurrences="1">
       <code>isset($this-&gt;group)</code>
     </RedundantPropertyInitializationCheck>
-  </file>
-  <file src="app/Nodifi/Lenders/BaseApi.php">
-    <UndefinedInterfaceMethod occurrences="1">
-      <code>merge</code>
-    </UndefinedInterfaceMethod>
-    <UndefinedThisPropertyAssignment occurrences="1">
-      <code>$this-&gt;prefix</code>
-    </UndefinedThisPropertyAssignment>
-  </file>
-  <file src="app/Nodifi/Lenders/Credentials/Credentials.php">
-    <InvalidNullableReturnType occurrences="1">
-      <code>class-string</code>
-    </InvalidNullableReturnType>
-    <NullableReturnStatement occurrences="1">
-      <code>$class</code>
-    </NullableReturnStatement>
-  </file>
-  <file src="app/Nodifi/Lenders/DataTransferObjects/RunQuote/ActualPayment.php">
-    <RedundantCast occurrences="3">
-      <code>(float) $this-&gt;balloon</code>
-      <code>(float) $this-&gt;brokerFee</code>
-      <code>(float) $this-&gt;naf</code>
-    </RedundantCast>
-  </file>
-  <file src="app/Nodifi/Lenders/DataTransferObjects/RunQuote/Plenti.php">
-    <InvalidScalarArgument occurrences="3">
-      <code>$this-&gt;getUpfrontFee($quote, 'CreditAssistanceFee')</code>
-      <code>$this-&gt;riskFee($quote)</code>
-      <code>0.02</code>
-    </InvalidScalarArgument>
-    <RedundantCast occurrences="1">
-      <code>(float) $commissionIncGst</code>
-    </RedundantCast>
-    <RedundantCondition occurrences="1">
-      <code>(float) data_get($quote, 'repaymentFees.0.amount')</code>
-    </RedundantCondition>
-    <TypeDoesNotContainNull occurrences="1">
-      <code>0</code>
-    </TypeDoesNotContainNull>
-  </file>
-  <file src="app/Nodifi/Lenders/DataTransferObjects/SubmitApplication/Plenti/Debt/Unsecured.php">
-    <RedundantCast occurrences="1">
-      <code>(float) $this-&gt;interestRate</code>
-    </RedundantCast>
-  </file>
-  <file src="app/Nodifi/Lenders/DataTransferObjects/SubmitApplication/SocietyOne/Debt.php">
-    <RedundantCondition occurrences="1">
-      <code>Frequency::fromNodifi($frequency)</code>
-    </RedundantCondition>
-  </file>
-  <file src="app/Nodifi/Lenders/DataTransferObjects/SubmitApplication/SocietyOne/Expenses.php">
-    <MismatchingDocblockParamType occurrences="3">
-      <code>\Illuminate\Support\Collection&lt;array-key, \App\Models\Application\Expense&gt;</code>
-      <code>\Illuminate\Support\Collection&lt;array-key, \App\Models\Application\Expense&gt;</code>
-      <code>\Illuminate\Support\Collection&lt;array-key, \App\Models\Application\Expense&gt;</code>
-    </MismatchingDocblockParamType>
-    <TooManyTemplateParams occurrences="3">
-      <code>\Illuminate\Support\Collection&lt;array-key, \App\Models\Application\Expense&gt;</code>
-      <code>\Illuminate\Support\Collection&lt;array-key, \App\Models\Application\Expense&gt;</code>
-      <code>\Illuminate\Support\Collection&lt;array-key, \App\Models\Application\Expense&gt;</code>
-    </TooManyTemplateParams>
-  </file>
-  <file src="app/Nodifi/Lenders/NowFinance/SubmitApplication.php">
-    <UndefinedThisPropertyAssignment occurrences="3">
-      <code>$this-&gt;applicants</code>
-      <code>$this-&gt;calculation</code>
-      <code>$this-&gt;request</code>
-    </UndefinedThisPropertyAssignment>
-    <UndefinedThisPropertyFetch occurrences="1">
-      <code>$this-&gt;applicants</code>
-    </UndefinedThisPropertyFetch>
-  </file>
-  <file src="app/Nodifi/Lenders/Pepper/SubmitApplication.php">
-    <UndefinedClass occurrences="1">
-      <code>PepperConnector</code>
-    </UndefinedClass>
-  </file>
-  <file src="app/Nodifi/Lenders/Requests/NowFinance/RunQuoteRequest.php">
-    <InvalidReturnStatement occurrences="1">
-      <code>RunQuoteResponse::fromNowFinance($response-&gt;json())</code>
-    </InvalidReturnStatement>
-    <InvalidReturnType occurrences="1">
-      <code>RunQuoteResponse</code>
-    </InvalidReturnType>
-  </file>
-  <file src="app/Nodifi/Lenders/Requests/Plenti/RunQuoteRequest.php">
-    <InvalidReturnStatement occurrences="1"/>
-    <InvalidReturnType occurrences="1">
-      <code>RunQuoteResponse</code>
-    </InvalidReturnType>
-    <TooManyArguments occurrences="1"/>
-  </file>
-  <file src="app/Nodifi/Lenders/Requests/SocietyOne/RunQuoteRequest.php">
-    <InvalidReturnStatement occurrences="1">
-      <code>RunQuoteResponse::fromSocietyOne($response-&gt;json())</code>
-    </InvalidReturnStatement>
-    <InvalidReturnType occurrences="1">
-      <code>RunQuoteResponse</code>
-    </InvalidReturnType>
-    <InvalidScalarArgument occurrences="1">
-      <code>2</code>
-    </InvalidScalarArgument>
-    <TooManyArguments occurrences="1">
-      <code>Rule::in(2, 3, 5, 7)</code>
-    </TooManyArguments>
-  </file>
-  <file src="app/Nodifi/Lenders/Traits/CommonHelper.php">
-    <InvalidNullableReturnType occurrences="1">
-      <code>string</code>
-    </InvalidNullableReturnType>
-    <RedundantCondition occurrences="2">
-      <code>$this-&gt;getTotalMonthlyIncome($application-&gt;getPrimaryPerson()-&gt;incomes)</code>
-      <code>$this-&gt;getTotalMonthlyIncome($application-&gt;primaryBusiness()-&gt;incomes)</code>
-    </RedundantCondition>
-    <TypeDoesNotContainNull occurrences="2">
-      <code>0</code>
-      <code>0</code>
-    </TypeDoesNotContainNull>
-  </file>
-  <file src="app/Nodifi/Lenders/Traits/Pepper.php">
-    <InvalidReturnType occurrences="2">
-      <code>array</code>
-      <code>string</code>
-    </InvalidReturnType>
-    <RedundantCondition occurrences="2">
-      <code>(float) $amount</code>
-      <code>empty($address)</code>
-    </RedundantCondition>
-    <TypeDoesNotContainNull occurrences="1">
-      <code>0.00</code>
-    </TypeDoesNotContainNull>
   </file>
   <file src="app/Nodifi/Lixi/Actions/AssociateLiabilities.php">
     <TooManyTemplateParams occurrences="1">
@@ -1247,10 +1308,48 @@
       <code>?Phone</code>
     </UndefinedClass>
   </file>
+  <file src="app/Nodifi/MakeFile/pdf/ApplicationPdf.php">
+    <UndefinedMagicPropertyFetch occurrences="6">
+      <code>$application-&gt;assets</code>
+      <code>$application-&gt;guid</code>
+      <code>$application-&gt;id</code>
+      <code>$application-&gt;liabilities</code>
+      <code>$application-&gt;loan</code>
+      <code>$application-&gt;parts</code>
+    </UndefinedMagicPropertyFetch>
+    <UndefinedPropertyFetch occurrences="6">
+      <code>$application-&gt;assets</code>
+      <code>$application-&gt;guid</code>
+      <code>$application-&gt;id</code>
+      <code>$application-&gt;liabilities</code>
+      <code>$application-&gt;loan</code>
+      <code>$application-&gt;parts</code>
+    </UndefinedPropertyFetch>
+  </file>
   <file src="app/Nodifi/MakeFile/pdf/Concerns/GeneratesPdfUrl.php">
     <UndefinedInterfaceMethod occurrences="1">
       <code>getAdapter</code>
     </UndefinedInterfaceMethod>
+  </file>
+  <file src="app/Nodifi/MakeFile/pdf/QuotePdf.php">
+    <UndefinedMagicPropertyFetch occurrences="7">
+      <code>$qs-&gt;deposit</code>
+      <code>$qs-&gt;guid</code>
+      <code>$qs-&gt;id</code>
+      <code>$qs-&gt;loan_product</code>
+      <code>$qs-&gt;name</code>
+      <code>$qs-&gt;quote</code>
+      <code>$qs-&gt;trade_value</code>
+    </UndefinedMagicPropertyFetch>
+    <UndefinedPropertyFetch occurrences="7">
+      <code>$qs-&gt;deposit</code>
+      <code>$qs-&gt;guid</code>
+      <code>$qs-&gt;id</code>
+      <code>$qs-&gt;loan_product</code>
+      <code>$qs-&gt;name</code>
+      <code>$qs-&gt;quote</code>
+      <code>$qs-&gt;trade_value</code>
+    </UndefinedPropertyFetch>
   </file>
   <file src="app/Nodifi/Mapping/Salesforce/ApplicationData.php">
     <TooManyArguments occurrences="1">
@@ -1312,6 +1411,12 @@
       <code>getList</code>
       <code>getLoansLeadMapping</code>
     </TooManyArguments>
+    <UndefinedMagicPropertyFetch occurrences="1">
+      <code>$this-&gt;app-&gt;assistersubmissions</code>
+    </UndefinedMagicPropertyFetch>
+    <UndefinedPropertyFetch occurrences="1">
+      <code>$this-&gt;app-&gt;assistersubmissions</code>
+    </UndefinedPropertyFetch>
     <UndefinedThisPropertyAssignment occurrences="2">
       <code>$this-&gt;app</code>
       <code>$this-&gt;sub</code>
@@ -1324,6 +1429,12 @@
     </UndefinedThisPropertyFetch>
   </file>
   <file src="app/Nodifi/Mapping/Salesforce/Lists/OpportunityList.php">
+    <UndefinedMagicPropertyFetch occurrences="1">
+      <code>$app-&gt;assistersubmissions</code>
+    </UndefinedMagicPropertyFetch>
+    <UndefinedPropertyFetch occurrences="1">
+      <code>$app-&gt;assistersubmissions</code>
+    </UndefinedPropertyFetch>
     <UndefinedThisPropertyAssignment occurrences="1">
       <code>$this-&gt;sub</code>
     </UndefinedThisPropertyAssignment>
@@ -1451,15 +1562,6 @@
       <code>array</code>
     </InvalidReturnType>
   </file>
-  <file src="app/Nodifi/Services/AppCloneService.php">
-    <UndefinedThisPropertyAssignment occurrences="1">
-      <code>$this-&gt;app</code>
-    </UndefinedThisPropertyAssignment>
-    <UndefinedThisPropertyFetch occurrences="2">
-      <code>$this-&gt;app</code>
-      <code>$this-&gt;app</code>
-    </UndefinedThisPropertyFetch>
-  </file>
   <file src="app/Nodifi/Services/AppConvertService.php">
     <UndefinedThisPropertyFetch occurrences="14">
       <code>$this-&gt;applicant_1_id</code>
@@ -1584,6 +1686,14 @@
     </InvalidScalarArgument>
   </file>
   <file src="app/Nodifi/Services/SMSService.php">
+    <UndefinedMagicPropertyFetch occurrences="2">
+      <code>$lead-&gt;person_1_first_name</code>
+      <code>$lead-&gt;person_1_mobile</code>
+    </UndefinedMagicPropertyFetch>
+    <UndefinedPropertyFetch occurrences="2">
+      <code>$lead-&gt;person_1_first_name</code>
+      <code>$lead-&gt;person_1_mobile</code>
+    </UndefinedPropertyFetch>
     <UndefinedThisPropertyAssignment occurrences="3">
       <code>$this-&gt;params</code>
       <code>$this-&gt;recordId</code>
@@ -1681,6 +1791,9 @@
     <UndefinedInterfaceMethod occurrences="1">
       <code>getPdo</code>
     </UndefinedInterfaceMethod>
+    <UndefinedMagicPropertyFetch occurrences="1">
+      <code>$domain-&gt;tenant_id</code>
+    </UndefinedMagicPropertyFetch>
   </file>
   <file src="app/Providers/TenantEncryptionProvider.php">
     <InternalMethod occurrences="2">
@@ -1696,6 +1809,11 @@
       <code>isset($this-&gt;error)</code>
     </RedundantPropertyInitializationCheck>
   </file>
+  <file src="app/Rules/SingleConnectorOfType.php">
+    <InvalidReturnStatement occurrences="1">
+      <code>User::find($this-&gt;request-&gt;input('users.0'))</code>
+    </InvalidReturnStatement>
+  </file>
   <file src="app/Rules/ValidLixiPackage.php">
     <InvalidNullableReturnType occurrences="1">
       <code>message</code>
@@ -1708,6 +1826,16 @@
     <DuplicateArrayKey occurrences="1">
       <code>'visa_expiry_date' =&gt; 'date'</code>
     </DuplicateArrayKey>
+    <UndefinedMagicPropertyFetch occurrences="3">
+      <code>$business-&gt;business_legal_name</code>
+      <code>$person-&gt;first_name</code>
+      <code>$person-&gt;last_name</code>
+    </UndefinedMagicPropertyFetch>
+    <UndefinedPropertyFetch occurrences="3">
+      <code>$business-&gt;business_legal_name</code>
+      <code>$person-&gt;first_name</code>
+      <code>$person-&gt;last_name</code>
+    </UndefinedPropertyFetch>
   </file>
   <file src="app/Traits/EmailData.php">
     <InternalProperty occurrences="2">

@@ -2,7 +2,7 @@
 
 namespace Tests\Unit\Lenders\Wisr;
 
-use App\Lenders\Wisr\Travelers\SubmissionTraveler;
+use App\Lenders\Integrations\Wisr\Travelers\SubmissionTraveler;
 use App\Models\Application\Application;
 use SubmittableApplicationsTestSeeder;
 use Tests\Concerns\InvokesActions;

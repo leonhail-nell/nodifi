@@ -2,8 +2,8 @@
 
 namespace App\Models\Application;
 
+use App\Lenders\Credentials\Credentials;
 use App\Models\Model;
-use App\Nodifi\Lenders\Credentials\Credentials;
 use App\User;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;

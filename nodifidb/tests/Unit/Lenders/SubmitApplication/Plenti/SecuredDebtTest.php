@@ -2,8 +2,8 @@
 
 namespace Tests\Unit\Lenders\SubmitApplication\Plenti;
 
+use App\Lenders\Integrations\Plenti\DataTransferObjects\Debt\Secured;
 use App\Nodifi\Enum\Values\Lookups\Plenti\DebtType;
-use App\Nodifi\Lenders\DataTransferObjects\SubmitApplication\Plenti\Debt\Secured;
 use Tests\TestCase;
 
 /**

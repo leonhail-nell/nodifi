@@ -2,8 +2,8 @@
 
 namespace Tests\Fakes\Nodifi\Lenders\Pepper\DummyClass;
 
+use App\Lenders\Integrations\Pepper\Pepper;
 use App\Models\Application\Application;
-use App\Nodifi\Lenders\Traits\Pepper;
 
 class ApplicantDetails
 {

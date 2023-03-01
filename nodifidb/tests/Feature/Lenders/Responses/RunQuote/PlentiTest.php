@@ -2,10 +2,10 @@
 
 namespace Tests\Feature\Lenders\Responses\RunQuote;
 
-use App\Nodifi\Lenders\DataTransferObjects\RunQuote\ActualPayment;
-use App\Nodifi\Lenders\DataTransferObjects\RunQuote\Plenti;
-use App\Nodifi\Lenders\DataTransferObjects\RunQuote\Variables;
-use App\Nodifi\Lenders\DataTransferObjects\RunQuoteResponse;
+use App\Lenders\DataTransferObjects\ActualPayment;
+use App\Lenders\DataTransferObjects\RunQuoteResponse;
+use App\Lenders\DataTransferObjects\Variables;
+use App\Lenders\Integrations\Plenti\DataTransferObjects\RunQuote;
 use Tests\Concerns\HasPayloads;
 use Tests\TestCase;
 
@@ -30,7 +30,7 @@ class PlentiTest extends TestCase
         ]);
 
         $this->assertInstanceOf(RunQuoteResponse::class, $dto);
-        $this->assertInstanceOf(Plenti::class, $dto);
+        $this->assertInstanceOf(RunQuote::class, $dto);
 
         $this->assertSame('Plenti', $dto->name);
         $this->assertSame('lender-logo-plenti', $dto->logoClass);
@@ -69,7 +69,7 @@ class PlentiTest extends TestCase
         );
 
         $this->assertInstanceOf(RunQuoteResponse::class, $dto);
-        $this->assertInstanceOf(Plenti::class, $dto);
+        $this->assertInstanceOf(RunQuote::class, $dto);
         $this->assertNull($dto->actualPayment);
         $this->assertFalse($dto->quotable);
     }
@@ -84,7 +84,7 @@ class PlentiTest extends TestCase
         );
 
         $this->assertInstanceOf(RunQuoteResponse::class, $dto);
-        $this->assertInstanceOf(Plenti::class, $dto);
+        $this->assertInstanceOf(RunQuote::class, $dto);
         $this->assertNull($dto->actualPayment);
         $this->assertFalse($dto->quotable);
     }

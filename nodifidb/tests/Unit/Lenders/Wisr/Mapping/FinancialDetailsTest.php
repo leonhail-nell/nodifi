@@ -2,14 +2,14 @@
 
 namespace Tests\Unit\Lenders\Wisr\Mapping;
 
-use App\Lenders\Wisr\DataTransferObjects\SubmitApplication\Applicant\FinancialDetails\AssetDetails;
-use App\Lenders\Wisr\DataTransferObjects\SubmitApplication\Applicant\FinancialDetails\CreditCard;
-use App\Lenders\Wisr\DataTransferObjects\SubmitApplication\Applicant\FinancialDetails\LivingExpensesMonthly;
-use App\Lenders\Wisr\DataTransferObjects\SubmitApplication\Applicant\FinancialDetails\NonTaxableIncome;
-use App\Lenders\Wisr\DataTransferObjects\SubmitApplication\Applicant\FinancialDetails\OtherIncome;
-use App\Lenders\Wisr\DataTransferObjects\SubmitApplication\Applicant\FinancialDetails\PersonalLoan;
-use App\Lenders\Wisr\DataTransferObjects\SubmitApplication\Applicant\FinancialDetails\Rent;
-use App\Lenders\Wisr\DataTransferObjects\SubmitApplication\Applicant\FinancialDetails\TaxableIncome;
+use App\Lenders\Integrations\Wisr\DataTransferObjects\SubmitApplication\Applicant\FinancialDetails\AssetDetails;
+use App\Lenders\Integrations\Wisr\DataTransferObjects\SubmitApplication\Applicant\FinancialDetails\CreditCard;
+use App\Lenders\Integrations\Wisr\DataTransferObjects\SubmitApplication\Applicant\FinancialDetails\LivingExpensesMonthly;
+use App\Lenders\Integrations\Wisr\DataTransferObjects\SubmitApplication\Applicant\FinancialDetails\NonTaxableIncome;
+use App\Lenders\Integrations\Wisr\DataTransferObjects\SubmitApplication\Applicant\FinancialDetails\OtherIncome;
+use App\Lenders\Integrations\Wisr\DataTransferObjects\SubmitApplication\Applicant\FinancialDetails\PersonalLoan;
+use App\Lenders\Integrations\Wisr\DataTransferObjects\SubmitApplication\Applicant\FinancialDetails\Rent;
+use App\Lenders\Integrations\Wisr\DataTransferObjects\SubmitApplication\Applicant\FinancialDetails\TaxableIncome;
 use App\Models\Application\Income as ApplicationIncome;
 use Spatie\Snapshots\MatchesSnapshots;
 use Tests\Unit\Lenders\Wisr\ApplicationSubmissionTest;

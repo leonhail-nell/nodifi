@@ -2,7 +2,7 @@
 
 namespace Tests\Unit\Lenders\Wisr\Mapping;
 
-use App\Lenders\Wisr\DataTransferObjects\SubmitApplication\Applicant\SignificantPlannedChanges;
+use App\Lenders\Integrations\Wisr\DataTransferObjects\SubmitApplication\Applicant\SignificantPlannedChanges;
 use App\Models\Application\Application;
 use App\Models\Application\Person;
 use Spatie\Snapshots\MatchesSnapshots;

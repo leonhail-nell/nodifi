@@ -2,9 +2,9 @@
 
 namespace Tests\Unit\Lenders\SubmitApplication\Plenti;
 
+use App\Lenders\Integrations\Plenti\DataTransferObjects\Debt\Unsecured;
 use App\Nodifi\Enum\Values\Lookups\Plenti\DebtType;
 use App\Nodifi\Enum\Values\Lookups\Plenti\Provider;
-use App\Nodifi\Lenders\DataTransferObjects\SubmitApplication\Plenti\Debt\Unsecured;
 use Tests\TestCase;
 
 /**

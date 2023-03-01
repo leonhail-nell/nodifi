@@ -2,8 +2,8 @@
 
 namespace Tests\Feature\Console;
 
+use App\Lenders\Integrations\NowFinance\Credentials\Personal as NowFinancePersonal;
 use App\Models\Application\Connector;
-use App\Nodifi\Lenders\Credentials\NowFinance\Personal as NowFinancePersonal;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Str;
 use Stancl\Tenancy\Tenant;

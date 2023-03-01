@@ -2,9 +2,9 @@
 
 namespace Tests\Feature\Lenders\Responses\RunQuote;
 
-use App\Lenders\SocietyOne\DataTransferObjects\RunQuoteResponse as SocietyOneRunQuoteResponse;
-use App\Nodifi\Lenders\DataTransferObjects\RunQuote\ActualPayment;
-use App\Nodifi\Lenders\DataTransferObjects\RunQuoteResponse;
+use App\Lenders\DataTransferObjects\ActualPayment;
+use App\Lenders\DataTransferObjects\RunQuoteResponse;
+use App\Lenders\Integrations\SocietyOne\DataTransferObjects\RunQuoteResponse as SocietyOneRunQuoteResponse;
 use Tests\Concerns\HasPayloads;
 use Tests\TestCase;
 

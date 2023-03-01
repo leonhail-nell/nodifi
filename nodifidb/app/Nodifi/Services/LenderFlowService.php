@@ -3,10 +3,10 @@
 namespace App\Nodifi\Services;
 
 use App\Http\Helpers\JsonApi\Resources;
+use App\Lenders\Credentials\Credentials;
+use App\Lenders\Credentials\Exceptions\CredentialsException;
 use App\Models\Application\Application;
 use App\Nodifi\Enum\Values\ApplicationType;
-use App\Nodifi\Lenders\Credentials\Credentials;
-use App\Nodifi\Lenders\Credentials\Exceptions\CredentialsException;
 use App\Nodifi\Service;
 use Illuminate\Http\Response;
 use Illuminate\Support\Facades\Validator;

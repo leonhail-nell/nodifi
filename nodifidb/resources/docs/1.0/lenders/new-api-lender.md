@@ -99,10 +99,7 @@ This will generate files like these:
 
 namespace App\Nodifi\Lenders\NewLender;
 
-use App\Http\Helpers\LenderHelpers;
-use App\Models\Application\LenderSubmission;
-use App\Nodifi\Lenders\BaseApi;
-use App\Nodifi\Lenders\Traits\NewLender;
+use App\Lenders\BaseApi;use App\Nodifi\Lenders\Traits\NewLender;
 
 class RunQuote extends BaseApi
 {
@@ -152,10 +149,7 @@ class RunQuote extends BaseApi
 
 namespace App\Nodifi\Lenders\NewLender;
 
-use App\Http\Helpers\LenderHelpers;
-use App\Models\Application\LenderSubmission;
-use App\Nodifi\Lenders\BaseApi;
-use App\Nodifi\Lenders\Traits\NewLender;
+use App\Lenders\BaseApi;use App\Nodifi\Lenders\Traits\NewLender;
 
 class SubmitApplication extends BaseApi
 {

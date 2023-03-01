@@ -139,6 +139,14 @@ class SubmitApplicationTest extends TenantedTestCase
 
     public function lenderProvider(): iterable
     {
+        yield 'Wisr Secured' => [
+            '804808be-ced7-4fdb-b7f8-c8ceb6466e55',
+        ];
+
+        yield 'Wisr Unsecured' => [
+            'eda3cd0f-bfed-4ee0-94bb-2e0d848342c6',
+        ];
+
         yield 'Plenti Personal' => [
             '8a96dbf7-0b21-41c3-a51f-233d6c6f4802',
         ];
@@ -156,18 +164,20 @@ class SubmitApplicationTest extends TenantedTestCase
         // yield 'Now Finance' => [
         //     '4c31dfd9-4347-479a-9faa-d367fc731765',
         // ];
-
-        yield 'Wisr Asset' => [
-            '804808be-ced7-4fdb-b7f8-c8ceb6466e55',
-        ];
-
-        yield 'Wisr Personal' => [
-            'eda3cd0f-bfed-4ee0-94bb-2e0d848342c6',
-        ];
     }
 
     public function invalidLenderProvider(): iterable
     {
+        yield 'Wisr Secured' => [
+            '804808be-ced7-4fdb-b7f8-c8ceb6466e55',
+            'firstName',
+        ];
+
+        yield 'Wisr Unsecured' => [
+            'eda3cd0f-bfed-4ee0-94bb-2e0d848342c6',
+            'firstName',
+        ];
+
         yield 'Plenti Personal' => [
             '8a96dbf7-0b21-41c3-a51f-233d6c6f4802',
             'firstName',
@@ -180,16 +190,6 @@ class SubmitApplicationTest extends TenantedTestCase
 
         yield 'Society One' => [
             '49cadf1d-cf58-41cf-8b12-b2ff2d734bc2',
-            'firstName',
-        ];
-
-        yield 'Wisr Asset' => [
-            '804808be-ced7-4fdb-b7f8-c8ceb6466e55',
-            'firstName',
-        ];
-
-        yield 'Wisr Personal' => [
-            'eda3cd0f-bfed-4ee0-94bb-2e0d848342c6',
             'firstName',
         ];
     }

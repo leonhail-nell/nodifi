@@ -48,7 +48,7 @@ Connector Types are typically added alongside new lender API integrations.
 <a name="credentials-object"></a>
 ## Credentials object
 
-For each direct lender integration, there should be a corresponding credentials object that extends from `App\Nodifi\Lenders\Credentials\Credentials`.
+For each direct lender integration, there should be a corresponding credentials object that extends from `App\Lenders\Credentials\Credentials`.
 
 This class also provides several named constructors that are useful for various use cases. These are listed below in order of likelihood of use.
 
@@ -131,7 +131,7 @@ Next, create the new credentials class.
 
 namespace App\Nodifi\Lenders\Credentials;
 
-use Illuminate\Support\Arr;
+use App\Lenders\Credentials\Credentials;use Illuminate\Support\Arr;
 
 /**
  * @property-read  ?string $apiToken
@@ -224,7 +224,7 @@ $credentials->apiKey; // nakatomi-financial-customer
 <a name="supported-lenders"></a>
 ### Supported lenders
 
-- `App\Nodifi\Lenders\Credentials\NowFinance\Personal`
-- `App\Nodifi\Lenders\Credentials\Plenti\Asset`
-- `App\Nodifi\Lenders\Credentials\Plenti\Personal`
-- `App\Lenders\SocietyOne\Credentials\Unsecured`
+- `App\Lenders\Integrations\NowFinance\Credentials\Personal`
+- `App\Lenders\Integrations\Plenti\Credentials\Asset`
+- `App\Lenders\Integrations\Plenti\Credentials\Personal`
+- `App\Lenders\Integrations\SocietyOne\Credentials\Unsecured`

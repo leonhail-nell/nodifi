@@ -3,9 +3,9 @@
 namespace Tests\Unit;
 
 use App\Http\Helpers\JsonApi\Resources;
+use App\Lenders\Integrations\NowFinance\Credentials\Personal;
 use App\Models\Application\Connector;
 use App\Models\Application\ConnectorType;
-use App\Nodifi\Lenders\Credentials\NowFinance\Personal;
 use App\User;
 use Tests\TenantedTestCase;
 

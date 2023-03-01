@@ -3,8 +3,8 @@
 namespace Tests\Feature\Api\Contracts\Services;
 
 use App\Events\Services\TriggeredService;
+use App\Lenders\Integrations\NowFinance\SubmitApplication;
 use App\Models\Application\Application;
-use App\Nodifi\Lenders\NowFinance\SubmitApplication;
 use Illuminate\Support\Facades\Date;
 use Illuminate\Support\Facades\Event;
 use Tests\Fakes\Nodifi\Lenders\SubmitApplication as FakeSubmitApplication;

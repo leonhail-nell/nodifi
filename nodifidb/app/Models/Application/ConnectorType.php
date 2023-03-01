@@ -2,8 +2,8 @@
 
 namespace App\Models\Application;
 
+use App\Lenders\Credentials\Credentials;
 use App\Models\Model;
-use App\Nodifi\Lenders\Credentials\Credentials;
 use Illuminate\Database\Eloquent\Builder;
 
 class ConnectorType extends Model

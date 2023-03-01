@@ -2,9 +2,9 @@
 
 namespace Tests\Unit;
 
+use App\Lenders\Credentials\Credentials;
 use App\Models\Application\ConnectorType;
 use App\Models\Application\LenderQuoteAlgorithm;
-use App\Nodifi\Lenders\Credentials\Credentials;
 use Tests\TenantedTestCase;
 
 /**

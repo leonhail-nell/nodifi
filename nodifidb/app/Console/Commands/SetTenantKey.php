@@ -3,8 +3,8 @@
 namespace App\Console\Commands;
 
 use App\Console\Commands\Concerns\InteractsWithTenants;
+use App\Lenders\Credentials\Credentials;
 use App\Models\Application\Connector;
-use App\Nodifi\Lenders\Credentials\Credentials;
 use Illuminate\Console\Command;
 use Illuminate\Encryption\Encrypter as IlluminateEncrypter;
 use Illuminate\Support\Facades\Crypt;

@@ -2,7 +2,7 @@
 
 namespace Tests\Unit\Lenders\Wisr\Mapping;
 
-use App\Lenders\Wisr\DataTransferObjects\SubmitApplication;
+use App\Lenders\Integrations\Wisr\DataTransferObjects\SubmitApplication;
 use Tests\Unit\Lenders\Wisr\ApplicationSubmissionTest;
 
 /**

@@ -2,9 +2,9 @@
 
 namespace Tests\Fakes\Nodifi\Lenders;
 
+use App\Lenders\BaseApi;
+use App\Lenders\Credentials\Credentials;
 use App\Models\Application\Application;
-use App\Nodifi\Lenders\BaseApi;
-use App\Nodifi\Lenders\Credentials\Credentials;
 
 class SubmitApplication extends BaseApi
 {

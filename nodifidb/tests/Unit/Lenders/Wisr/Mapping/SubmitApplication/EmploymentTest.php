@@ -2,7 +2,7 @@
 
 namespace Tests\Unit\Lenders\Wisr\Mapping\SubmitApplication;
 
-use App\Lenders\Wisr\DataTransferObjects\SubmitApplication\Employment;
+use App\Lenders\Integrations\Wisr\DataTransferObjects\SubmitApplication\Employment;
 use Illuminate\Support\Facades\Date;
 use Spatie\Snapshots\MatchesSnapshots;
 use Tests\Unit\Lenders\Wisr\ApplicationSubmissionTest;

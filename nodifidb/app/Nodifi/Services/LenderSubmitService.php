@@ -4,8 +4,12 @@ namespace App\Nodifi\Services;
 
 use App\Jobs\LenderSubmitApplication as LenderSubmitApplicationJob;
 use App\Lenders\Exceptions\LenderSubmissionException;
-use App\Lenders\SocietyOne\SubmitApplicationFactory as SocietyOneSubmitApplicationFactory;
-use App\Lenders\Wisr\SubmitApplication as WisrSubmitApplication;
+use App\Lenders\Integrations\Morris\SubmitApplication as MorrisSubmitApplication;
+use App\Lenders\Integrations\NowFinance\SubmitApplication as NowFinanceSubmitApplication;
+use App\Lenders\Integrations\Pepper\SubmitApplication as PepperSubmitApplication;
+use App\Lenders\Integrations\Plenti\SubmitApplication as PlentiSubmitApplication;
+use App\Lenders\Integrations\SocietyOne\SubmitApplicationFactory as SocietyOneSubmitApplicationFactory;
+use App\Lenders\Integrations\Wisr\SubmitApplication as WisrSubmitApplication;
 use App\Models\Application\Application;
 use App\Models\Application\LenderSubmission;
 use App\Nodifi\ApplicationSubmitService;
@@ -13,10 +17,6 @@ use App\Nodifi\Enum\Values\ApplicationStage;
 use App\Nodifi\Enum\Values\ApplicationStatus;
 use App\Nodifi\Enum\Values\ApplicationTarget;
 use App\Nodifi\Enum\Values\LenderSubmissionStatus;
-use App\Nodifi\Lenders\Morris\SubmitApplication as MorrisSubmitApplication;
-use App\Nodifi\Lenders\NowFinance\SubmitApplication as NowFinanceSubmitApplication;
-use App\Nodifi\Lenders\Pepper\SubmitApplication as PepperSubmitApplication;
-use App\Nodifi\Lenders\Plenti\SubmitApplication as PlentiSubmitApplication;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Validation\Rule;
 

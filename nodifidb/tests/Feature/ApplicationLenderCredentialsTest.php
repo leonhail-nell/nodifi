@@ -2,16 +2,16 @@
 
 namespace Tests\Feature;
 
-use App\Lenders\SocietyOne\Credentials\Unsecured as SocietyOneUnsecured;
+use App\Lenders\Credentials\Credentials;
+use App\Lenders\Credentials\Exceptions\CredentialsException;
+use App\Lenders\Integrations\NowFinance\Credentials\Personal as NowFinancePersonal;
+use App\Lenders\Integrations\Plenti\Credentials\Asset as PlentiAsset;
+use App\Lenders\Integrations\Plenti\Credentials\Personal as PlentiPersonal;
+use App\Lenders\Integrations\SocietyOne\Credentials\Unsecured as SocietyOneUnsecured;
 use App\Models\Application\Application;
 use App\Models\Application\ConnectorType;
 use App\Models\Application\LenderQuoteAlgorithm;
 use App\Models\Application\Loan;
-use App\Nodifi\Lenders\Credentials\Credentials;
-use App\Nodifi\Lenders\Credentials\Exceptions\CredentialsException;
-use App\Nodifi\Lenders\Credentials\NowFinance\Personal as NowFinancePersonal;
-use App\Nodifi\Lenders\Credentials\Plenti\Asset as PlentiAsset;
-use App\Nodifi\Lenders\Credentials\Plenti\Personal as PlentiPersonal;
 use App\User;
 use Tests\TenantedTestCase;
 
@@ -39,7 +39,7 @@ class ApplicationLenderCredentialsTest extends TenantedTestCase
             ->states('target-assister', $applicationState)
             ->create();
 
-        /** @var \App\Nodifi\Lenders\Credentials\Credentials $credentials */
+        /** @var \App\Lenders\Credentials\Credentials $credentials */
         $credentials = Credentials::forApplication($application);
 
         $this->assertInstanceOf($credentialsClass, $credentials);
@@ -82,7 +82,7 @@ class ApplicationLenderCredentialsTest extends TenantedTestCase
 
         $application->owner()->associate($owner)->save();
 
-        /** @var \App\Nodifi\Lenders\Credentials\Credentials $credentials */
+        /** @var \App\Lenders\Credentials\Credentials $credentials */
         $credentials = Credentials::forApplication($application);
 
         $this->assertInstanceOf($credentialsClass, $credentials);

@@ -2,9 +2,9 @@
 
 namespace Tests\Feature\Services;
 
+use App\Lenders\Credentials\Credentials;
 use App\Models\Application\Connector;
 use App\Models\Application\ConnectorType;
-use App\Nodifi\Lenders\Credentials\Credentials;
 use App\User;
 use Illuminate\Http\Response;
 use Tests\Concerns\AuthenticatesApiUsers;

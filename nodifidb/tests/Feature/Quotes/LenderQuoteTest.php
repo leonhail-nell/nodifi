@@ -17,7 +17,7 @@ use Tests\TenantedTestCase;
  *
  * @link https://uat-partner-api.societyone.com.au/api-docs/index.html#/Broker/getRateEstimate Society One docs - getRateEstimate
  * @link https://documenter.getpostman.com/view/13117721/Tz5iB21u#73d24239-e973-4fea-bcaf-f7f6284c5999 Now Finance docs - getCustomerRate
- * @link https://api.ratesetter.com.au/integrationguide/personalLoan#/paths/~1FinanceQuote~1application~1quote/post Plenti docs - FinanceQuote/application/quote
+ * @link https://api.ratesetter.com.au/integrationguide/personalLoan#/paths/~1FinanceQuote~1application~1quote/post Plent docs - FinanceQuote/application/quote
  *
  * @group Lenders
  */

@@ -2,10 +2,10 @@
 
 namespace Tests\Feature\Lenders\Requests\SubmitApplication;
 
+use App\Lenders\Integrations\Plenti\Requests\SubmitApplicationRequest;
 use App\Models\Application\Application;
 use App\Models\Application\Person;
 use App\Nodifi\Enum\Values\ResidentialSituation;
-use App\Nodifi\Lenders\Requests\Plenti\SubmitApplicationRequest;
 use Carbon\Carbon;
 use Illuminate\Support\Facades\Storage;
 use Spatie\Snapshots\MatchesSnapshots;

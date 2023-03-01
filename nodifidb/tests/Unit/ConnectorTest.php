@@ -2,10 +2,10 @@
 
 namespace Tests\Unit;
 
-use App\Lenders\SocietyOne\Credentials\Unsecured as SocietyOneUnsecured;
+use App\Lenders\Integrations\NowFinance\Credentials\Personal as NowFinancePersonal;
+use App\Lenders\Integrations\SocietyOne\Credentials\Unsecured as SocietyOneUnsecured;
 use App\Models\Application\Connector;
 use App\Models\Application\ConnectorType;
-use App\Nodifi\Lenders\Credentials\NowFinance\Personal as NowFinancePersonal;
 use Tests\TenantedTestCase;
 
 /**

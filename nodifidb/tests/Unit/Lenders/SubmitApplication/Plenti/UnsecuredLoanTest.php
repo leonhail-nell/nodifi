@@ -2,7 +2,7 @@
 
 namespace Tests\Unit\Lenders\SubmitApplication\Plenti;
 
-use App\Nodifi\Lenders\DataTransferObjects\SubmitApplication\Plenti\Loan\Unsecured;
+use App\Lenders\Integrations\Plenti\DataTransferObjects\Loan\Unsecured;
 use Tests\TestCase;
 
 /**

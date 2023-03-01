@@ -2,8 +2,8 @@
 
 namespace Tests\Feature\Lenders\Requests\SubmitApplication;
 
-use App\Lenders\SocietyOne\Requests\SubmitApplicationQuoteRequest;
-use App\Lenders\SocietyOne\Requests\SubmitApplicationRequest as SocietyOneSubmitApplicationRequest;
+use App\Lenders\Integrations\SocietyOne\Requests\SubmitApplicationQuoteRequest;
+use App\Lenders\Integrations\SocietyOne\Requests\SubmitApplicationRequest as SocietyOneSubmitApplicationRequest;
 use App\Models\Application\Application;
 use Carbon\Carbon;
 use Illuminate\Support\Facades\Storage;
