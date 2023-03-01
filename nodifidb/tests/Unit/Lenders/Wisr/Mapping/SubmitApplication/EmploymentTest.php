@@ -3,6 +3,7 @@
 namespace Tests\Unit\Lenders\Wisr\Mapping\SubmitApplication;
 
 use App\Lenders\Wisr\DataTransferObjects\SubmitApplication\Employment;
+use Illuminate\Support\Facades\Date;
 use Spatie\Snapshots\MatchesSnapshots;
 use Tests\Unit\Lenders\Wisr\ApplicationSubmissionTest;
 
@@ -19,6 +20,7 @@ final class EmploymentTest extends ApplicationSubmissionTest
     /** @test */
     public function it_correctly_maps_employment_object()
     {
+        Date::setTestNow('2023-02-28');
         $this->assertMatchesJsonSnapshot(
             Employment::fromModel(
                 $this->traveler->getApplication()->getPrimaryPerson()->incomes->first(),

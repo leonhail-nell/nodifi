@@ -7,7 +7,9 @@ namespace App\Lenders\Wisr\DataTransferObjects;
 use App\Lenders\Wisr\DataTransferObjects\RateEstimate\Applicant;
 use App\Lenders\Wisr\DataTransferObjects\RateEstimate\Declarations;
 use App\Models\Application\Application as ApplicationModel;
+use App\Models\Application\Loan;
 use App\Nodifi\Enum\Values\Lookups\Wisr\LoanPurpose;
+use App\Nodifi\Enum\Values\PersonalLoanReason;
 use App\Nodifi\Money\Money;
 use Spatie\DataTransferObject\DataTransferObject;
 
@@ -45,7 +47,9 @@ final class RateEstimate extends DataTransferObject
 
     public static function fromModel(ApplicationModel $application): self
     {
-        $loanPurpose = LoanPurpose::fromNodifi($application->loan->personal_loan_reason);
+        $loanPurpose = LoanPurpose::fromNodifi(
+            static::getLoanPurpose($application->loan)
+        );
 
         return new static([
             // A rate estimate must include an array of applicants,
@@ -76,5 +80,12 @@ final class RateEstimate extends DataTransferObject
     private static function getRateDiscount(float $discount): float
     {
         return (float) ($discount < 2) ? $discount : 2.00;
+    }
+
+    private static function getLoanPurpose(Loan $loan): string
+    {
+        return $loan->isUnsecured()
+            ? $loan->personal_loan_reason
+            : (string) PersonalLoanReason::motorOrLeisureVehicle();
     }
 }

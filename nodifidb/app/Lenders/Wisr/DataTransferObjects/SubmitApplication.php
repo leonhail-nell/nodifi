@@ -7,8 +7,10 @@ namespace App\Lenders\Wisr\DataTransferObjects;
 use App\Lenders\Wisr\DataTransferObjects\SubmitApplication\Applicant;
 use App\Lenders\Wisr\DataTransferObjects\SubmitApplication\DirectDebitBankAccount;
 use App\Models\Application\Application;
+use App\Models\Application\Loan;
 use App\Models\Application\Person;
 use App\Nodifi\Enum\Values\Lookups\Wisr\LoanPurpose;
+use App\Nodifi\Enum\Values\PersonalLoanReason;
 use App\Nodifi\Money\Money;
 use Spatie\DataTransferObject\DataTransferObject;
 
@@ -45,7 +47,9 @@ final class SubmitApplication extends DataTransferObject
 
     public static function forRateEstimateOffer(string $offerId, Application $application): self
     {
-        $loanPurpose = LoanPurpose::fromNodifi($application->loan->personal_loan_reason);
+        $loanPurpose = LoanPurpose::fromNodifi(
+            static::getLoanPurpose($application->loan)
+        );
 
         return new static([
             'applicants' => static::mapApplicants($application),
@@ -79,5 +83,12 @@ final class SubmitApplication extends DataTransferObject
             ->map(fn (Person $person) => Applicant::fromModel($person))
             ->values()
             ->toArray();
+    }
+
+    private static function getLoanPurpose(Loan $loan): string
+    {
+        return $loan->isUnsecured()
+            ? $loan->personal_loan_reason
+            : (string) PersonalLoanReason::motorOrLeisureVehicle();
     }
 }
