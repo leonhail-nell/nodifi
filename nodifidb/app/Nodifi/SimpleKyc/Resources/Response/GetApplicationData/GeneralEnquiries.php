@@ -12,8 +12,6 @@ class GeneralEnquiries extends FlexibleDataTransferObject
 
     public string $name;
 
-    public string $type;
-
     public string $amountAud;
 
     public ?CarbonInterface $date;
