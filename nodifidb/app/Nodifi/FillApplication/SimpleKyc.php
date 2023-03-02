@@ -5,29 +5,37 @@ declare(strict_types=1);
 namespace App\Nodifi\FillApplication;
 
 use App\Models\Application\Business;
-use App\Models\Application\Kind;
 use App\Models\Application\Part;
+use App\Models\Application\Person;
 use App\Nodifi\Enum\Kinds\Business as KindsBusiness;
 use App\Nodifi\Enum\Kinds\Part as KindsPart;
+use App\Nodifi\Enum\Kinds\Person as KindsPerson;
 use App\Nodifi\Enum\Values\ApplicationType;
 use App\Nodifi\SimpleKyc\Contracts\Client;
 use App\Nodifi\SimpleKyc\Exceptions\SimpleKycClientException;
 use App\Nodifi\SimpleKyc\Resources\Application;
 use App\Nodifi\SimpleKyc\Resources\Response\GetApplicationData\BusinessOverview;
 use App\Nodifi\SimpleKyc\Resources\Response\GetApplicationData\EntitiesDetail;
+use App\Nodifi\SimpleKyc\Resources\Response\GetApplicationData\InterestedPersons;
 use App\Nodifi\SimpleKyc\Resources\Response\GetApplicationDataResponse;
-use Carbon\Carbon;
+use Carbon\CarbonInterface;
 use Exception;
+use Illuminate\Support\Collection;
+use Illuminate\Support\Str;
 use Ramsey\Uuid\Uuid;
 
 class SimpleKyc extends FillApplicationStrategy
 {
-    private ?Application $createApplicationResponse = null;
+    private Application $createApplicationResponse;
 
-    private ?GetApplicationDataResponse $getApplicationDataResponse = null;
+    private GetApplicationDataResponse $getApplicationDataResponse;
+
+    private string $referenceId;
 
     public function __construct(private Client $client, string $applicationGuid, array $parameters)
     {
+        $this->referenceId = Uuid::uuid4()->toString();
+
         parent::__construct($applicationGuid, $parameters);
     }
 
@@ -38,6 +46,7 @@ class SimpleKyc extends FillApplicationStrategy
             ->retrieveData()
             ->logRequest()
             ->fillBusinessRole()
+            ->refreshApplication()
             ->fillPersonRoles();
     }
 
@@ -77,7 +86,7 @@ class SimpleKyc extends FillApplicationStrategy
         $createApplicationRequest = new Application([
             'abn' => $this->getParameter('abn'),
             'acn' => $this->getParameter('acn'),
-            'referenceId' => Uuid::uuid4()->toString(),
+            'referenceId' => $this->referenceId,
         ]);
 
         $this->createApplicationResponse = $this->client->createApplication($createApplicationRequest);
@@ -110,6 +119,30 @@ class SimpleKyc extends FillApplicationStrategy
 
     private function fillPersonRoles(): self
     {
+        $this->directors()->each(function (InterestedPersons $director) {
+            $person = $this->application->people()->save(Person::create());
+            $person->kind()->associate(KindsPerson::individual()->value);
+
+            $person->first_name = $director->name;
+            $person->middle_name = $director->name;
+            $person->last_name = $director->name;
+            $person->date_of_birth = $director->dob;
+            $person->save();
+
+            $part = $this->application->parts()->save(Part::create());
+            $part->kind()->associate(KindsPart::director()->value);
+            $part->parent()->associate($this->findOrCreateBusiness());
+            $part->child()->associate($person);
+            $part->save();
+        });
+
+        return $this;
+    }
+
+    private function refreshApplication()
+    {
+        $this->application->refresh();
+
         return $this;
     }
 
@@ -125,13 +158,13 @@ class SimpleKyc extends FillApplicationStrategy
             $business = $this->application->businesses()->save(
                 Business::create()
             );
-            $business->kind()->associate(Kind::firstWhere('id', KindsBusiness::company()->value));
+            $business->kind()->associate(KindsBusiness::company()->value);
 
             /** @var \App\Models\Application\Part */
             $part = $this->application->parts()->save(Part::create());
+            $part->kind()->associate(KindsPart::applicant()->value);
             $part->parent()->associate($this->application->loan);
             $part->child()->associate($business);
-            $part->kind()->associate(Kind::firstWhere('id', KindsPart::applicant()->value));
             $part->save();
         }
 
@@ -185,7 +218,7 @@ class SimpleKyc extends FillApplicationStrategy
         );
     }
 
-    private function dateRegisteredAbn(): ?Carbon
+    private function dateRegisteredAbn(): ?CarbonInterface
     {
         return collect($this->entitiesDetail()
                 ->abrHistoricalDetails
@@ -195,7 +228,7 @@ class SimpleKyc extends FillApplicationStrategy
             ?->from;
     }
 
-    private function dateRegisteredGst(): ?Carbon
+    private function dateRegisteredGst(): ?CarbonInterface
     {
         return collect($this->entitiesDetail()
                 ->abrHistoricalDetails
@@ -203,5 +236,16 @@ class SimpleKyc extends FillApplicationStrategy
             ->where('value', 'Registered')
             ->first()
             ?->effectiveFrom;
+    }
+
+    /**
+     * @return \Illuminate\Support\Collection<\App\Nodifi\SimpleKyc\Resources\GetApplicationData\InterestedPersons>
+     */
+    private function directors(): Collection
+    {
+        return collect($this->getApplicationDataResponse->data->interestedPersons)
+            ->filter(fn (InterestedPersons $person) => Str::of($person->roles)
+                ->explode(',')
+                ->contains('Director'));
     }
 }
