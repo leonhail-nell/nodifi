@@ -3,8 +3,7 @@
 namespace App\Jobs\Salesforce\Nectar;
 
 use App\Events\Application\Submitted as AppSubmitted;
-use App\Nodifi\Enum\Values\ApplicationStage;
-use App\Nodifi\Enum\Values\ApplicationStatus;
+use App\Nodifi\Salesforce\DataTransferObjects\Nectar\SalesforceOpportunity;
 use App\Nodifi\SalesforcePush;
 use App\Traits\EmailData;
 use Illuminate\Bus\Queueable;
@@ -13,7 +12,6 @@ use Illuminate\Foundation\Bus\Dispatchable;
 use Illuminate\Queue\InteractsWithQueue;
 use Illuminate\Queue\SerializesModels;
 use Illuminate\Support\Arr;
-use Illuminate\Support\Facades\Date;
 use Illuminate\Support\Facades\Log;
 use Throwable;
 
@@ -21,31 +19,26 @@ class FlowCompleted extends SalesforcePush implements ShouldQueue
 {
     use Dispatchable, EmailData, InteractsWithQueue, Queueable, SerializesModels;
 
-    /**
-     * Execute the job.
-     *
-     * @return void
-     */
+    protected SalesforceOpportunity $opportunity;
+
     public function handle()
     {
+        $this->opportunity = SalesforceOpportunity::fromOpportunity(
+            $this->application,
+            $this->assister,
+        );
+
         try {
-            $salesforceData = $this->map();
-
-            $sfOpportunity = $this->salesforce->fetchOpportunity($salesforceData);
-
-            if (! in_array(data_get($sfOpportunity, '0.StageName'), ['Closed Lost', 'Closed Won']) && $sfOpportunity) {
-                $sfOpportunityId = data_get($sfOpportunity, '0.Id');
-
-                $salesforceData = Arr::except($salesforceData, ['StageName', 'Sub_Stage__c']);
-
-                $this->salesforce->updateSalesforceObj('Opportunity', array_merge(['Id' => $sfOpportunityId], $salesforceData), $this->application);
-            } else {
-                $sfOpportunityId = $this->salesforce->insertSalesforceObj('Opportunity', $salesforceData, $this->application);
-            }
+            $sfOpportunity = $this->salesforce->fetchOpportunity($this->opportunity->toArray());
+            $sfOpportunityId = $this->getSalesforceOpportunityId($sfOpportunity);
 
             $this->success($sfOpportunityId, 'Opportunity');
 
-            event(new AppSubmitted($this->application, $this->auth, ['ip' => $this->ip, 'flow' => $this->flow, 'client' => $this->client]));
+            event(new AppSubmitted($this->application, $this->auth, [
+                'ip' => $this->ip,
+                'flow' => $this->flow,
+                'client' => $this->client,
+            ]));
         } catch (Throwable $e) {
             $this->failed('Opportunity');
 
@@ -56,19 +49,34 @@ class FlowCompleted extends SalesforcePush implements ShouldQueue
         }
     }
 
-    private function map()
+    private function isActiveOpportunity($sfOpportunity): bool
     {
-        return [
-            'Name' => $this->application->calculation->application_name,
-            'Required_Loan_Amount__c' => $this->application->loan->requested_required_loan_amount ?? 0,
-            'Application_Type__c' => $this->application->calculation->application_type->toNectar(),
-            'Loan_Type__c' => $this->application->calculation->app_loan_type->toNectar(),
-            'Nodifi_Application_GUID__c' => $this->application->guid,
-            'Nodifi_Application_ID__c' => $this->application->id,
-            'RecordTypeId' => config("salesforce.{$this->assister->value}.recordtypes.opportunity"),
-            'StageName' => ApplicationStatus::review()->value,
-            'Sub_Stage__c' => ApplicationStage::quoteRequired()->value,
-            'CloseDate' => Date::now()->toDateString(),
-        ];
+        return in_array($sfOpportunity[0]['StageName'] ?? null, [
+            'Closed Lost',
+            'Closed Won',
+        ]);
+    }
+
+    private function updateActiveOpportunity(array|bool|null $opportunity): ?string
+    {
+        return (string) tap($opportunity[0]['Id'] ?? null, function (?string $id): void {
+            $this->salesforce->updateSalesforceObj(
+                'Opportunity',
+                array_merge(['Id' => $id], Arr::except($this->opportunity->toArray(), ['StageName', 'Sub_Stage__c'])),
+                $this->application
+            );
+        });
+    }
+
+    private function getSalesforceOpportunityId($opportunity)
+    {
+        return match (true) {
+            $this->isActiveOpportunity($opportunity) === false => $this->updateActiveOpportunity($opportunity),
+            default => $this->salesforce->insertSalesforceObj(
+                'Opportunity',
+                $this->opportunity->toArray(),
+                $this->application,
+            )
+        };
     }
 }

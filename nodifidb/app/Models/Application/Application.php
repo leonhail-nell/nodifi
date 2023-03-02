@@ -732,7 +732,7 @@ class Application extends Model
             }
         }
 
-        switch ($this->loan->loan_type) {
+        switch ($this->loan?->loan_type) {
             case 'Asset Finance':
             case 'Novated Lease':
             case 'Property Finance':

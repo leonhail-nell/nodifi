@@ -47,6 +47,7 @@
     <server name="TELESCOPE_ENABLED" value="false"/>
     <server name="MAIL_PRODUCT_OWNER_ADDRESS" value="product.owner@nodifi.test"/>
     <server name="MAIL_SALES_SUPPORT_ADDRESS" value="sales.support@nodifi.test"/>
+    <server name="SALESFORCE_NECTAR_OPP_RECORDTYPE" value="nectar-opp-recordtype"/>
   </php>
 </phpunit>
 

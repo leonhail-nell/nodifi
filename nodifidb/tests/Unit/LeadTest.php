@@ -66,9 +66,9 @@ class LeadTest extends TenantedTestCase
     /**
      * @test
      *
-     * @dataProvider leadOppLoanTypeProvider
+     * @dataProvider leadOpportunityLoanTypeProvider
      */
-    public function it_correctly_identifies_the_opp_loan_type(
+    public function it_correctly_identifies_the_opportunity_loan_type(
         ?string $loanType,
         ?string $forBusinessPurposes,
         string $expected
@@ -79,7 +79,7 @@ class LeadTest extends TenantedTestCase
         ])->salesforce_opp_loan_type);
     }
 
-    public function leadOppLoanTypeProvider(): array
+    public function leadOpportunityLoanTypeProvider(): array
     {
         return [
             'Asset Finance with Business' => ['Asset Finance', 'Yes', 'Commercial - Asset'],

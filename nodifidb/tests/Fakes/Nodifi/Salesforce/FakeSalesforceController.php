@@ -59,6 +59,11 @@ class FakeSalesforceController extends SalesforcePush
 
     public static function fetchOpportunity($data)
     {
+        return [
+            [
+                'Id' => 'fake-sf-Opportunity-id',
+            ],
+        ];
     }
 
     public static function fetchBrokerContactById(string $username): array

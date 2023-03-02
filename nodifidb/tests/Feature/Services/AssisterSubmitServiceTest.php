@@ -941,6 +941,7 @@ class AssisterSubmitServiceTest extends TenantedTestCase
 
         $application = factory(Application::class)->states([
             'with-flowStatuses',
+            'consumer-individual',
         ])->create();
 
         $this

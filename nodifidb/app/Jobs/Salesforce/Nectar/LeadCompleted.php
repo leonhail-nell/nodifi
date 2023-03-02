@@ -3,8 +3,7 @@
 namespace App\Jobs\Salesforce\Nectar;
 
 use App\Events\Application\Submitted as AppSubmitted;
-use App\Nodifi\Enum\Values\ApplicationStage;
-use App\Nodifi\Enum\Values\ApplicationStatus;
+use App\Nodifi\Salesforce\DataTransferObjects\Nectar\SalesforceLead;
 use App\Nodifi\SalesforcePush;
 use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldQueue;
@@ -12,7 +11,6 @@ use Illuminate\Foundation\Bus\Dispatchable;
 use Illuminate\Queue\InteractsWithQueue;
 use Illuminate\Queue\SerializesModels;
 use Illuminate\Support\Arr;
-use Illuminate\Support\Facades\Date;
 use Illuminate\Support\Facades\Log;
 use Throwable;
 
@@ -33,11 +31,11 @@ class LeadCompleted extends SalesforcePush implements ShouldQueue
     public function handle()
     {
         try {
-            $salesforceData = $this->map();
+            $salesforceData = SalesforceLead::fromLead($this->lead, $this->assister)->toArray();
 
             $sfOpportunity = $this->salesforce->fetchOpportunity($salesforceData);
 
-            if (! in_array(data_get($sfOpportunity, '0.StageName'), ['Closed Lost', 'Closed Won']) && $sfOpportunity) {
+            if (! in_array(data_get($sfOpportunity ?? false, '0.StageName'), ['Closed Lost', 'Closed Won']) && $sfOpportunity) {
                 $sfOpportunityId = data_get($sfOpportunity, '0.Id');
 
                 $salesforceData = Arr::except($salesforceData, ['StageName', 'Sub_Stage__c']);
@@ -58,20 +56,5 @@ class LeadCompleted extends SalesforcePush implements ShouldQueue
                 'application' => $this->application->id,
             ]);
         }
-    }
-
-    private function map()
-    {
-        return [
-            'Name' => $this->lead->person_1_first_name.' '.$this->lead->person_1_last_name,
-            'Required_Loan_Amount__c' => $this->lead->purchase_1_purchase_price ?? 0,
-            'Loan_Type__c' => $this->lead->salesforce_opp_loan_type,
-            'Nodifi_Application_GUID__c' => $this->application->guid,
-            'Nodifi_Application_ID__c' => $this->application->id,
-            'RecordTypeId' => config("salesforce.$this->assister.recordtypes.opportunity"),
-            'StageName' => ApplicationStatus::review()->value,
-            'Sub_Stage__c' => ApplicationStage::quoteRequired()->value,
-            'CloseDate' => Date::now()->toDateString(),
-        ];
     }
 }

@@ -70,7 +70,7 @@ class LeadCompleted extends SalesforcePush implements ShouldQueue
                 $this->updateLeadToSalesforce($leadDataJSON, $leadData, $this->application);
             }
 
-            if (! Form::tryFrom($this->lead?->form)->equals(Form::scenario())) {
+            if (! Form::tryFrom($this->lead?->form)?->equals(Form::scenario())) {
                 $this->resetTargetOfReferralLeads();
 
                 if (is_null($this->lead->application_type)) {

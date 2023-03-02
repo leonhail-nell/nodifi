@@ -7,6 +7,8 @@ use App\Models\Model;
 use App\Nodifi\Enum\Values\Form;
 use App\Nodifi\Enum\Values\LeadType;
 use App\Nodifi\Enum\Values\LoanType;
+use App\Nodifi\Salesforce\Enum\SalesforceLoanType;
+use App\Nodifi\Salesforce\Enum\SalesforceOppLoanType;
 
 class Lead extends Model
 {
@@ -153,43 +155,35 @@ class Lead extends Model
         return 'leads.created';
     }
 
-    public function getSalesforceLoanTypeAttribute(): string
-    {
-        if (! is_null($this->loan_type) && $this->loan_type !== 'Unsecured') {
-            return $this->loan_type;
-        }
-
-        if ($this->finance_for_business_purposes === 'Yes') {
-            return 'Business Funding';
-        }
-
-        return 'Unsecured Personal Loan';
-    }
-
     public function scopeForm($query, ?Form $form): void
     {
         $query->unless(is_null($form), fn ($q) => $q->where('form', $form->value));
     }
 
-    public function getSalesforceOppLoanTypeAttribute(): ?string
+    public function getSalesforceLoanTypeAttribute(): string
     {
-        if (is_null($loanType = LoanType::tryFrom($this->loan_type))) {
-            return 'Consumer - Asset';
-        }
+        $loanType = LoanType::tryFrom($this->loan_type) ?: LoanType::unsecured();
 
-        if ($loanType->isNovatedLease()) {
-            return 'Novated Lease';
-        }
+        return (string) match (true) {
+            $loanType->equals(LoanType::unsecured()) === false => SalesforceLoanType::tryFrom($this->loan_type),
+            filter_var($this->finance_for_business_purposes, FILTER_VALIDATE_BOOLEAN) => SalesforceLoanType::businessFunding(),
+            default => SalesforceLoanType::unsecuredPersonalLoan()
+        };
+    }
 
-        if ($this->finance_for_business_purposes === 'Yes' && $loanType->isAssetFinance()) {
-            return 'Commercial - Asset';
-        } elseif ($this->finance_for_business_purposes === 'No' && $loanType->isUnsecured()) {
-            return 'Consumer - Personal Loan';
-        } elseif ($this->finance_for_business_purposes === 'Yes' && $loanType->isUnsecured()) {
-            return 'Commercial - Business Funding';
-        }
+    public function getSalesforceOppLoanTypeAttribute(): string
+    {
+        $loanType = LoanType::tryFrom($this->loan_type);
+        $isBusinessFinance = filter_var($this->finance_for_business_purposes, FILTER_VALIDATE_BOOLEAN);
 
-        return 'Consumer - Asset';
+        return (string) match (true) {
+            is_null($loanType) => SalesforceOppLoanType::consumerAsset(),
+            $loanType->isNovatedLease() => SalesforceOppLoanType::novatedLease(),
+            $loanType->equals(LoanType::assetFinance()) && $isBusinessFinance => SalesforceOppLoanType::commercialAsset(),
+            $loanType->equals(LoanType::unsecured()) && $isBusinessFinance => SalesforceOppLoanType::commercialBusinessFunding(),
+            $loanType->equals(LoanType::unsecured()) && ! $isBusinessFinance => SalesforceOppLoanType::consumerPersonalLoan(),
+            default => SalesforceOppLoanType::consumerAsset()
+        };
     }
 
     public function getFormAttribute(): ?Form
