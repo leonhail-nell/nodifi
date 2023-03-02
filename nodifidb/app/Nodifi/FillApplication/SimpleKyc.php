@@ -18,6 +18,7 @@ use App\Nodifi\SimpleKyc\Resources\Response\GetApplicationData\BusinessOverview;
 use App\Nodifi\SimpleKyc\Resources\Response\GetApplicationData\EntitiesDetail;
 use App\Nodifi\SimpleKyc\Resources\Response\GetApplicationData\InterestedPersons;
 use App\Nodifi\SimpleKyc\Resources\Response\GetApplicationDataResponse;
+use App\Nodifi\Support\FullName;
 use Carbon\CarbonInterface;
 use Exception;
 use Illuminate\Support\Collection;
@@ -109,9 +110,20 @@ class SimpleKyc extends FillApplicationStrategy
     private function fillBusinessRole(): self
     {
         $business = $this->findOrCreateBusiness();
+        $businessOverview = $this->businessOverview();
 
-        $this->fillBusiness($business);
-
+        $business->abn_number = $businessOverview->businessNumber;
+        $business->acn_number = $businessOverview->companyNumber;
+        $business->business_legal_name = $businessOverview->legalBusinessName;
+        $business->registered_business_name = $this->entitiesDetail()->name;
+        $business->nature_of_business = $businessOverview->lineOfBusiness;
+        $business->deposit_available = 'No';
+        $business->last_tax_return_available = 'No';
+        $business->cash_flow_forecast_available = 'No';
+        $business->business_phone_number = '';
+        $business->date_registered_abn = $this->dateRegisteredAbn();
+        $business->gst_registered = is_null($this->dateRegisteredGst()) ? 'No' : 'Yes';
+        $business->date_registered_gst = $this->dateRegisteredGst();
         $business->save();
 
         return $this;
@@ -123,9 +135,10 @@ class SimpleKyc extends FillApplicationStrategy
             $person = $this->application->people()->save(Person::create());
             $person->kind()->associate(KindsPerson::individual()->value);
 
-            $person->first_name = $director->name;
-            $person->middle_name = $director->name;
-            $person->last_name = $director->name;
+            $name = FullName::make($director->name);
+            $person->first_name = $name->firstName();
+            $person->middle_name = $name->middleNames();
+            $person->last_name = $name->lastName();
             $person->date_of_birth = $director->dob;
             $person->save();
 
@@ -167,26 +180,6 @@ class SimpleKyc extends FillApplicationStrategy
             $part->child()->associate($business);
             $part->save();
         }
-
-        return $business;
-    }
-
-    private function fillBusiness(Business $business): Business
-    {
-        $businessOverview = $this->businessOverview();
-
-        $business->abn_number = $businessOverview->businessNumber;
-        $business->acn_number = $businessOverview->companyNumber;
-        $business->business_legal_name = $businessOverview->legalBusinessName;
-        $business->registered_business_name = $this->entitiesDetail()->name;
-        $business->nature_of_business = $businessOverview->lineOfBusiness;
-        $business->deposit_available = 'No';
-        $business->last_tax_return_available = 'No';
-        $business->cash_flow_forecast_available = 'No';
-        $business->business_phone_number = '';
-        $business->date_registered_abn = $this->dateRegisteredAbn();
-        $business->gst_registered = is_null($this->dateRegisteredGst()) ? 'No' : 'Yes';
-        $business->date_registered_gst = $this->dateRegisteredGst();
 
         return $business;
     }

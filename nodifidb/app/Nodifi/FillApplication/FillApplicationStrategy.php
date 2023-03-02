@@ -26,8 +26,6 @@ abstract class FillApplicationStrategy
         Validator::validate($parameters, $this->rules());
 
         $this->application = Application::with([
-            'loan',
-            'loan.childParts',
             'loan.childParts.child',
             'businesses',
             'people',
