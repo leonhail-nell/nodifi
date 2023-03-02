@@ -140,7 +140,7 @@ class SubmitApplication extends BaseApi implements SubmitsApplications
 
     protected function setRequest()
     {
-        /** @var \App\Lenders\Integrations\NowFinance\Credentials\Personal $credentials */
+        /** @var \App\Lenders\Integrations\NowFinance\Credentials\Unsecured $credentials */
         $credentials = Credentials::forApplication($this->application);
 
         $this->request = [

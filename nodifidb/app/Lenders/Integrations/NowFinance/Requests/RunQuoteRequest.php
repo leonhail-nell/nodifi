@@ -3,7 +3,7 @@
 namespace App\Lenders\Integrations\NowFinance\Requests;
 
 use App\Lenders\DataTransferObjects\RunQuoteResponse;
-use App\Lenders\Integrations\NowFinance\Credentials\Personal;
+use App\Lenders\Integrations\NowFinance\Credentials\Unsecured;
 use App\Lenders\Requests\LenderQuoteRequest;
 use App\Nodifi\Enum\Values\Lookups\NowFinance\BillingFrequency;
 use Illuminate\Validation\Rule;
@@ -25,7 +25,7 @@ class RunQuoteRequest extends LenderQuoteRequest
 
     public function defaultAuth(): ?AuthenticatorInterface
     {
-        return new TokenAuthenticator(Personal::default()->tokenKey);
+        return new TokenAuthenticator(Unsecured::default()->tokenKey);
     }
 
     public function defaultData(): array

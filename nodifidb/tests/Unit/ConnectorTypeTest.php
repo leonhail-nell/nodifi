@@ -72,7 +72,7 @@ class ConnectorTypeTest extends TenantedTestCase
     /** @test */
     public function it_makes_credentials()
     {
-        $connectorType = ConnectorType::firstWhere('slug', ConnectorType::PLENTI_ASSET);
+        $connectorType = ConnectorType::firstWhere('slug', ConnectorType::PLENTI_SECURED);
         $credentials = $connectorType->makeCredentials([
             'partner-id' => 'lorem',
             'broker-email' => 'dolor@sit',

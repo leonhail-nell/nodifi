@@ -5,7 +5,7 @@ namespace App\Lenders\Integrations\Morris\Credentials;
 use App\Lenders\Credentials\Credentials;
 use Illuminate\Support\Arr;
 
-class Asset extends Morris
+class Secured extends Morris
 {
     public const LENDER_QUOTE_ALGORITHM = 'nod-asset-morris';
 

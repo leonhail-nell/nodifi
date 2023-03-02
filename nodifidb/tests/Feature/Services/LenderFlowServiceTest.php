@@ -4,8 +4,8 @@ namespace Tests\Feature\Services;
 
 use App\Events\Services\TriggeredService;
 use App\Lenders\Credentials\Exceptions\CredentialsException;
-use App\Lenders\Integrations\NowFinance\Credentials\Personal as NowFinancePersonal;
-use App\Lenders\Integrations\Plenti\Credentials\Personal as PlentiPersonal;
+use App\Lenders\Integrations\NowFinance\Credentials\Unsecured as NowFinanceUnsecured;
+use App\Lenders\Integrations\Plenti\Credentials\Unsecured as PlentiUnsecured;
 use App\Lenders\Integrations\SocietyOne\Credentials\Unsecured as SocietyOneUnsecured;
 use App\Models\Application\Application;
 use App\Models\Application\Connector;
@@ -88,10 +88,10 @@ class LenderFlowServiceTest extends TenantedTestCase
 
         tap($application->owner->ownedConnectors()->create([
             'active' => false,
-            'settings' => NowFinancePersonal::make(['token-key' => 'the user token key']),
+            'settings' => NowFinanceUnsecured::make(['token-key' => 'the user token key']),
         ]), function (Connector $connector) {
             $connector->type()->associate(
-                ConnectorType::firstWhere('slug', ConnectorType::NOW_FINANCE_PERSONAL)
+                ConnectorType::firstWhere('slug', ConnectorType::NOW_FINANCE_UNSECURED)
             )->save();
         });
 
@@ -258,7 +258,7 @@ class LenderFlowServiceTest extends TenantedTestCase
     public function lenderFlowProvider(): iterable
     {
         yield 'Now Finance' => [
-            NowFinancePersonal::class,
+            NowFinanceUnsecured::class,
             ['token-key' => 'connector token key'],
             'api-personal-now-finance',
             'connector-submission-personal-now-finance',
@@ -266,7 +266,7 @@ class LenderFlowServiceTest extends TenantedTestCase
         ];
 
         yield 'Plenti - Personal' => [
-            PlentiPersonal::class,
+            PlentiUnsecured::class,
             ['partner-id' => 'connector partner personal id', 'broker-email' => 'plenti.personal@nodifi.test'],
             'api-personal-plenti',
             'connector-submission-personal-plenti',

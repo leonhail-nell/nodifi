@@ -72,7 +72,7 @@ class AddConnectorTest extends TestCase
             tap($user->ownedConnectors, function (Collection $connectors) {
                 $this->assertSame(1, $connectors->count());
 
-                $this->assertSame(ConnectorType::NOW_FINANCE_PERSONAL, $connectors->first()->type->slug);
+                $this->assertSame(ConnectorType::NOW_FINANCE_UNSECURED, $connectors->first()->type->slug);
                 $this->assertEqualsCanonicalizing([
                     'token_key' => 'the test token key',
                 ], $connectors->first()->settings->toArray());
@@ -111,7 +111,7 @@ class AddConnectorTest extends TestCase
                 $this->assertSame(1, $connectors->count());
 
                 tap($connectors->first(), function (Connector $connector) {
-                    $this->assertSame(ConnectorType::PLENTI_PERSONAL, $connector->type->slug);
+                    $this->assertSame(ConnectorType::PLENTI_UNSECURED, $connector->type->slug);
                     $this->assertEqualsCanonicalizing([
                         'partner_id' => 'the test partner id value',
                         'experience' => 'PersonalLoanBroker',

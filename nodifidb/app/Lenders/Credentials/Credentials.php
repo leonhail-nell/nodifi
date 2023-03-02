@@ -6,6 +6,14 @@ namespace App\Lenders\Credentials;
 
 use App\Lenders\Credentials\Concerns\SecuresCredentials;
 use App\Lenders\Credentials\Exceptions\CredentialsException;
+use App\Lenders\Integrations\Morris\Credentials\Secured as MorrisSecured;
+use App\Lenders\Integrations\NowFinance\Credentials\Unsecured as NowFinanceUnsecured;
+use App\Lenders\Integrations\Pepper\Credentials\Secured as PepperSecured;
+use App\Lenders\Integrations\Plenti\Credentials\Secured as PlentiSecured;
+use App\Lenders\Integrations\Plenti\Credentials\Unsecured as PlentiUnsecured;
+use App\Lenders\Integrations\SocietyOne\Credentials\Unsecured as SocietyOneUnsecured;
+use App\Lenders\Integrations\Wisr\Credentials\Secured as WisrSecured;
+use App\Lenders\Integrations\Wisr\Credentials\Unsecured as WisrUnsecured;
 use App\Models\Application\Application;
 use App\Models\Application\Connector;
 use App\Models\Application\ConnectorType;
@@ -38,14 +46,14 @@ abstract class Credentials implements Arrayable, Jsonable, Stringable
      * @var  array<string, class-string>
      */
     private static array $defaults = [
-        \App\Lenders\Integrations\NowFinance\Credentials\Personal::LENDER_QUOTE_ALGORITHM => \App\Lenders\Integrations\NowFinance\Credentials\Personal::class,
-        \App\Lenders\Integrations\Plenti\Credentials\Asset::LENDER_QUOTE_ALGORITHM => \App\Lenders\Integrations\Plenti\Credentials\Asset::class,
-        \App\Lenders\Integrations\Plenti\Credentials\Personal::LENDER_QUOTE_ALGORITHM => \App\Lenders\Integrations\Plenti\Credentials\Personal::class,
-        \App\Lenders\Integrations\SocietyOne\Credentials\Unsecured::LENDER_QUOTE_ALGORITHM => \App\Lenders\Integrations\SocietyOne\Credentials\Unsecured::class,
-        \App\Lenders\Integrations\Wisr\Credentials\Secured::LENDER_QUOTE_ALGORITHM => \App\Lenders\Integrations\Wisr\Credentials\Secured::class,
-        \App\Lenders\Integrations\Wisr\Credentials\Unsecured::LENDER_QUOTE_ALGORITHM => \App\Lenders\Integrations\Wisr\Credentials\Unsecured::class,
-        \App\Lenders\Integrations\Morris\Credentials\Asset::LENDER_QUOTE_ALGORITHM => \App\Lenders\Integrations\Morris\Credentials\Asset::class,
-        \App\Lenders\Integrations\Pepper\Credentials\Asset::LENDER_QUOTE_ALGORITHM => \App\Lenders\Integrations\Pepper\Credentials\Asset::class,
+        MorrisSecured::LENDER_QUOTE_ALGORITHM => MorrisSecured::class,
+        NowFinanceUnsecured::LENDER_QUOTE_ALGORITHM => NowFinanceUnsecured::class,
+        PepperSecured::LENDER_QUOTE_ALGORITHM => PepperSecured::class,
+        PlentiSecured::LENDER_QUOTE_ALGORITHM => PlentiSecured::class,
+        PlentiUnsecured::LENDER_QUOTE_ALGORITHM => PlentiUnsecured::class,
+        SocietyOneUnsecured::LENDER_QUOTE_ALGORITHM => SocietyOneUnsecured::class,
+        WisrSecured::LENDER_QUOTE_ALGORITHM => WisrSecured::class,
+        WisrUnsecured::LENDER_QUOTE_ALGORITHM => WisrUnsecured::class,
     ];
 
     abstract public static function default(): self;
@@ -105,14 +113,14 @@ abstract class Credentials implements Arrayable, Jsonable, Stringable
     public static function forConnectorType(ConnectorType $connectorType): string
     {
         return match ($connectorType->slug) {
-            ConnectorType::NOW_FINANCE_PERSONAL => \App\Lenders\Integrations\NowFinance\Credentials\Personal::class,
-            ConnectorType::PLENTI_ASSET => \App\Lenders\Integrations\Plenti\Credentials\Asset::class,
-            ConnectorType::PLENTI_PERSONAL => \App\Lenders\Integrations\Plenti\Credentials\Personal::class,
-            ConnectorType::SOCIETY_ONE_UNSECURED => \App\Lenders\Integrations\SocietyOne\Credentials\Unsecured::class,
-            ConnectorType::PEPPER_ASSET => \App\Lenders\Integrations\Pepper\Credentials\Asset::class,
-            ConnectorType::MORRIS_ASSET => \App\Lenders\Integrations\Morris\Credentials\Asset::class,
-            ConnectorType::WISR_SECURED => \App\Lenders\Integrations\Wisr\Credentials\Asset::class,
-            ConnectorType::WISR_UNSECURED => \App\Lenders\Integrations\Wisr\Credentials\Personal::class,
+            ConnectorType::MORRIS_SECURED => MorrisSecured::class,
+            ConnectorType::NOW_FINANCE_UNSECURED => NowFinanceUnsecured::class,
+            ConnectorType::PEPPER_SECURED => PepperSecured::class,
+            ConnectorType::PLENTI_SECURED => PlentiSecured::class,
+            ConnectorType::PLENTI_UNSECURED => PlentiUnsecured::class,
+            ConnectorType::SOCIETY_ONE_UNSECURED => SocietyOneUnsecured::class,
+            ConnectorType::WISR_SECURED => WisrSecured::class,
+            ConnectorType::WISR_UNSECURED => WisrUnsecured::class,
             default => throw CredentialsException::unhandledConnectorType($connectorType)
         };
     }

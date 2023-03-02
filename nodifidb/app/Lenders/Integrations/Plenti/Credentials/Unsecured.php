@@ -7,18 +7,18 @@ namespace App\Lenders\Integrations\Plenti\Credentials;
 use App\Lenders\Credentials\Credentials;
 use Illuminate\Support\Arr;
 
-class Asset extends Plenti
+class Unsecured extends Plenti
 {
-    public const LENDER_QUOTE_ALGORITHM = 'nod-asset-plenti';
+    public const LENDER_QUOTE_ALGORITHM = 'api-personal-plenti';
 
-    protected string $experience = 'Standard';
+    protected string $experience = 'PersonalLoanBroker';
 
     public static function default(): Credentials
     {
         $credentials = config('services.plenti');
 
         return static::make([
-            'partner-id' => Arr::get($credentials, 'partner-asset-id'),
+            'partner-id' => Arr::get($credentials, 'partner-personal-id'),
             'broker-email' => Arr::get($credentials, 'email'),
         ]);
     }

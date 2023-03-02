@@ -81,7 +81,7 @@ class ConnectorsTest extends TenantedTestCase
     /** @test */
     public function it_fails_to_create_connector_if_one_exists()
     {
-        $connectorType = ConnectorType::firstWhere('slug', ConnectorType::PLENTI_ASSET);
+        $connectorType = ConnectorType::firstWhere('slug', ConnectorType::PLENTI_SECURED);
         factory(Connector::class)->state('active')->create([
             'connector_type_id' => $connectorType->id,
             'settings' => $connectorType->makeCredentials([
@@ -93,7 +93,7 @@ class ConnectorsTest extends TenantedTestCase
 
         $this
             ->postJson(route('connectors.store'), [
-                'connector-type' => ConnectorType::PLENTI_ASSET,
+                'connector-type' => ConnectorType::PLENTI_SECURED,
                 'settings' => [
                     'partner-id' => 'test',
                     'broker-email' => 'test@example',
@@ -263,7 +263,7 @@ class ConnectorsTest extends TenantedTestCase
      */
     public function it_fails_to_update_connector_with_unauthorised_user($username, $ownerUsername)
     {
-        $connectorType = ConnectorType::firstWhere('slug', ConnectorType::PLENTI_ASSET);
+        $connectorType = ConnectorType::firstWhere('slug', ConnectorType::PLENTI_SECURED);
         $connector = factory(Connector::class)->state('active')->create([
             'connector_type_id' => $connectorType->id,
             'settings' => call_user_func_array([Credentials::forConnectorType($connectorType), 'make'], [['partner-id' => 'test_id', 'broker-email' => 'test@nodifi.com.au']]),
@@ -293,7 +293,7 @@ class ConnectorsTest extends TenantedTestCase
      */
     public function it_updates_connector_with_authorised_user($username, $ownerUsername)
     {
-        $connectorType = ConnectorType::firstWhere('slug', ConnectorType::PLENTI_ASSET);
+        $connectorType = ConnectorType::firstWhere('slug', ConnectorType::PLENTI_SECURED);
         $connector = factory(Connector::class)->state('active')->create([
             'connector_type_id' => $connectorType->id,
             'settings' => call_user_func_array([Credentials::forConnectorType($connectorType), 'make'], [['partner-id' => 'test_id', 'broker-email' => 'test@nodifi.com.au']]),
@@ -319,7 +319,7 @@ class ConnectorsTest extends TenantedTestCase
     /** @test */
     public function it_fails_to_update_connector_with_unauthenticated_user()
     {
-        $connectorType = ConnectorType::firstWhere('slug', ConnectorType::PLENTI_ASSET);
+        $connectorType = ConnectorType::firstWhere('slug', ConnectorType::PLENTI_SECURED);
         factory(Connector::class)->state('active')->create([
             'connector_type_id' => $connectorType->id,
             'settings' => call_user_func_array([Credentials::forConnectorType($connectorType), 'make'], [['partner-id' => 'test_id', 'broker-email' => 'test@nodifi.com.au']]),
@@ -355,7 +355,7 @@ class ConnectorsTest extends TenantedTestCase
                     ],
                 ],
             ])
-            ->assertJsonPath('data.0.type', ConnectorType::NOW_FINANCE_PERSONAL)
+            ->assertJsonPath('data.0.type', ConnectorType::NOW_FINANCE_UNSECURED)
             ->assertJsonPath('data.1.type', ConnectorType::SOCIETY_ONE_UNSECURED)
             ->assertJsonCount(2, 'data');
     }

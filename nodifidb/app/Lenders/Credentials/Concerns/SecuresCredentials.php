@@ -4,9 +4,19 @@ declare(strict_types=1);
 
 namespace App\Lenders\Credentials\Concerns;
 
+use __PHP_Incomplete_Class;
+use App\Lenders\Integrations\Morris\Credentials\Secured as MorrisSecured;
+use App\Lenders\Integrations\Pepper\Credentials\Secured as PepperSecured;
+use App\Lenders\Integrations\Plenti\Credentials\Secured as PlentiSecured;
+use App\Lenders\Integrations\Plenti\Credentials\Unsecured as PlentiUnsecured;
+use App\Lenders\Integrations\SocietyOne\Credentials\Unsecured as SocietyOneUnsecured;
+use App\Lenders\Integrations\Wisr\Credentials\Secured as WisrSecured;
+use App\Lenders\Integrations\Wisr\Credentials\Unsecured as WisrUnsecured;
 use App\Nodifi\Encryption\Encrypter;
 use Illuminate\Encryption\Encrypter as IlluminateEncrypter;
 use Illuminate\Support\Facades\App;
+use Illuminate\Support\Str;
+use RuntimeException;
 
 trait SecuresCredentials
 {
@@ -28,8 +38,40 @@ trait SecuresCredentials
         });
     }
 
+    /**
+     * @throws \RuntimeException
+     */
     public static function unlock(string $credentials): self
     {
-        return unserialize(App::make(Encrypter::class)->decrypt($credentials));
+        $credentials = @unserialize(App::make(Encrypter::class)->decrypt($credentials));
+
+        /**
+         * As part of the lender structure refactor, credentials that were already stored
+         * in the database can no longer be resolved to credential objects. We need to
+         * remap these credentials on to the new objects to preserve functionality.
+         *
+         * @link https://github.com/positivegroup/nodifi-data/pull/251
+         */
+        if ($credentials::class === __PHP_Incomplete_Class::class) {
+            $credentials = (array) $credentials;
+
+            $old = $credentials['__PHP_Incomplete_Class_Name'];
+            $credentials = collect($credentials['credentials'])
+                ->mapWithKeys(fn ($value, $key) => [Str::of($key)->replace('_', '-')->__toString() => $value])
+                ->all();
+
+            $credentials = match ($old) {
+                'App\Lenders\SocietyOne\Credentials\Unsecured' => SocietyOneUnsecured::make($credentials),
+                'App\Lenders\Wisr\Credentials\Secured' => WisrSecured::make($credentials),
+                'App\Lenders\Wisr\Credentials\Unsecured' => WisrUnsecured::make($credentials),
+                'App\Nodifi\Lenders\Credentials\Morris\Asset' => MorrisSecured::make($credentials),
+                'App\Nodifi\Lenders\Credentials\Pepper\Asset' => PepperSecured::make($credentials),
+                'App\Nodifi\Lenders\Credentials\Plenti\Asset' => PlentiSecured::make($credentials),
+                'App\Nodifi\Lenders\Credentials\Plenti\Personal' => PlentiUnsecured::make($credentials),
+                default => throw new RuntimeException("Unable to map incomplete credentials class `{$old}`."),
+            };
+        }
+
+        return $credentials;
     }
 }

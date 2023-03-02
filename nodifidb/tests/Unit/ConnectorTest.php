@@ -2,7 +2,7 @@
 
 namespace Tests\Unit;
 
-use App\Lenders\Integrations\NowFinance\Credentials\Personal as NowFinancePersonal;
+use App\Lenders\Integrations\NowFinance\Credentials\Unsecured as NowFinanceUnsecured;
 use App\Lenders\Integrations\SocietyOne\Credentials\Unsecured as SocietyOneUnsecured;
 use App\Models\Application\Connector;
 use App\Models\Application\ConnectorType;
@@ -18,7 +18,7 @@ class ConnectorTest extends TenantedTestCase
     {
         /** @var \App\Models\Application\Connector $connector */
         $connector = factory(Connector::class)->state('now-finance')->create([
-            'settings' => NowFinancePersonal::make($settings = [
+            'settings' => NowFinanceUnsecured::make($settings = [
                 'token-key' => 'the-super-secret-key',
             ]),
         ]);
@@ -31,12 +31,12 @@ class ConnectorTest extends TenantedTestCase
     {
         /** @var \App\Models\Application\Connector $connector */
         $connector = factory(Connector::class)->create([
-            'settings' => NowFinancePersonal::make([
+            'settings' => NowFinanceUnsecured::make([
                 'token-key' => 'the-super-secret-key',
             ]),
         ]);
 
-        $this->assertInstanceOf(NowFinancePersonal::class, $connector->settings);
+        $this->assertInstanceOf(NowFinanceUnsecured::class, $connector->settings);
 
         $this->assertEqualsCanonicalizing([
             'token_key' => 'the-super-secret-key',

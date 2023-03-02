@@ -8,17 +8,17 @@ use Illuminate\Database\Eloquent\Builder;
 
 class ConnectorType extends Model
 {
-    public const NOW_FINANCE_PERSONAL = 'connector-submission-personal-now-finance';
+    public const MORRIS_SECURED = 'connector-submission-asset-morris';
 
-    public const PEPPER_ASSET = 'connector-submission-asset-pepper';
+    public const NOW_FINANCE_UNSECURED = 'connector-submission-personal-now-finance';
 
-    public const PLENTI_ASSET = 'connector-submission-asset-plenti';
+    public const PEPPER_SECURED = 'connector-submission-asset-pepper';
 
-    public const PLENTI_PERSONAL = 'connector-submission-personal-plenti';
+    public const PLENTI_SECURED = 'connector-submission-asset-plenti';
+
+    public const PLENTI_UNSECURED = 'connector-submission-personal-plenti';
 
     public const SOCIETY_ONE_UNSECURED = 'connector-submission-personal-society-one';
-
-    public const MORRIS_ASSET = 'connector-submission-asset-morris';
 
     public const WISR_SECURED = 'connector-submission-asset-wisr-auto';
 

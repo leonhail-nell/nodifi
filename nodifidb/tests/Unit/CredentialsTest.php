@@ -4,13 +4,19 @@ namespace Tests\Unit;
 
 use App\Lenders\Credentials\Credentials;
 use App\Lenders\Credentials\Exceptions\CredentialsException;
-use App\Lenders\Integrations\NowFinance\Credentials\Personal as NowFinancePersonal;
-use App\Lenders\Integrations\Plenti\Credentials\Asset as PlentiAsset;
-use App\Lenders\Integrations\Plenti\Credentials\Personal as PlentiPersonal;
+use App\Lenders\Integrations\Morris\Credentials\Secured as MorrisSecured;
+use App\Lenders\Integrations\NowFinance\Credentials\Unsecured as NowFinanceUnsecured;
+use App\Lenders\Integrations\Pepper\Credentials\Secured as PepperSecured;
 use App\Lenders\Integrations\Plenti\Credentials\Plenti;
+use App\Lenders\Integrations\Plenti\Credentials\Secured as PlentiSecured;
+use App\Lenders\Integrations\Plenti\Credentials\Unsecured as PlentiUnsecured;
 use App\Lenders\Integrations\SocietyOne\Credentials\Unsecured as SocietyOneUnsecured;
+use App\Lenders\Integrations\Wisr\Credentials\Secured as WisrSecured;
+use App\Lenders\Integrations\Wisr\Credentials\Unsecured as WisrUnsecured;
 use App\Models\Application\Connector;
 use App\Models\Application\ConnectorType;
+use App\Nodifi\Encryption\Encrypter;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
 use RuntimeException;
 use Tests\TenantedTestCase;
@@ -135,7 +141,7 @@ class CredentialsTest extends TenantedTestCase
     /** @test */
     public function it_disallows_direct_credential_access()
     {
-        $nowFinance = NowFinancePersonal::make([
+        $nowFinance = NowFinanceUnsecured::make([
             'token-key' => 'the token key',
         ]);
 
@@ -219,17 +225,17 @@ class CredentialsTest extends TenantedTestCase
     {
         $this->assertSame(
             'Required credential values are: `token-key`',
-            NowFinancePersonal::describe()
+            NowFinanceUnsecured::describe()
         );
 
         $this->assertSame(
             'Required credential values are: `partner-id`, `broker-email`',
-            PlentiAsset::describe()
+            PlentiSecured::describe()
         );
 
         $this->assertSame(
             'Required credential values are: `partner-id`, `broker-email`',
-            PlentiPersonal::describe()
+            PlentiUnsecured::describe()
         );
 
         $this->assertSame(
@@ -249,18 +255,45 @@ class CredentialsTest extends TenantedTestCase
         $credentials->experience();
     }
 
+    /**
+     * @test
+     *
+     * @dataProvider oldCredentialsProvider
+     */
+    public function it_remaps_old_lender_credentials_to_new_classes(
+        string $fixture,
+        string $credentialsClass
+    ) {
+        $id = DB::table('connectors')->insertGetId([
+            'settings' => $this->app->make(Encrypter::class)->encrypt($this->fixture($fixture)),
+        ]);
+
+        $this->assertInstanceOf($credentialsClass, Connector::find($id)->settings);
+    }
+
+    public function oldCredentialsProvider(): iterable
+    {
+        yield 'Morris - Secured' => ['credentials/old-morris-secured', MorrisSecured::class];
+        yield 'Pepper - Secured' => ['credentials/old-pepper-secured', PepperSecured::class];
+        yield 'Plenti - Secured' => ['credentials/old-plenti-secured', PlentiSecured::class];
+        yield 'Plenti - Unsecured' => ['credentials/old-plenti-unsecured', PlentiUnsecured::class];
+        yield 'Society One - Unsecured' => ['credentials/old-society-one-unsecured', SocietyOneUnsecured::class];
+        yield 'Wisr - Secured' => ['credentials/old-wisr-secured', WisrSecured::class];
+        yield 'Wisr - Unsecured' => ['credentials/old-wisr-unsecured', WisrUnsecured::class];
+    }
+
     public function connectorTypesProvider(): iterable
     {
         yield 'Now Finance' => [
-            ConnectorType::NOW_FINANCE_PERSONAL,
-            NowFinancePersonal::class,
+            ConnectorType::NOW_FINANCE_UNSECURED,
+            NowFinanceUnsecured::class,
             ['token-key' => 'the-token-key'],
             ['token_key' => 'the-token-key'],
         ];
 
         yield 'Plenti - Asset' => [
-            ConnectorType::PLENTI_ASSET,
-            PlentiAsset::class,
+            ConnectorType::PLENTI_SECURED,
+            PlentiSecured::class,
             ['partner-id' => 'the-asset-partner-id', 'broker-email' => 'asset.credentials@nodifi.test'],
             [
                 'partner_id' => 'the-asset-partner-id',
@@ -270,8 +303,8 @@ class CredentialsTest extends TenantedTestCase
         ];
 
         yield 'Plenti - Personal' => [
-            ConnectorType::PLENTI_PERSONAL,
-            PlentiPersonal::class,
+            ConnectorType::PLENTI_UNSECURED,
+            PlentiUnsecured::class,
             ['partner-id' => 'the-personal-partner-id', 'broker-email' => 'personal.credentials@nodifi.test'],
             [
                 'partner_id' => 'the-personal-partner-id',
@@ -300,7 +333,7 @@ class CredentialsTest extends TenantedTestCase
     {
         yield 'Now Finance' => [
             'api-personal-now-finance',
-            NowFinancePersonal::class,
+            NowFinanceUnsecured::class,
             'now-finance',
             ['token-key' => 'the-token-key'],
             ['token-key' => 'the-token-key'],
@@ -308,7 +341,7 @@ class CredentialsTest extends TenantedTestCase
 
         yield 'Plenti - Asset' => [
             'nod-asset-plenti',
-            PlentiAsset::class,
+            PlentiSecured::class,
             'plenti',
             [
                 'partner-asset-id' => 'the partner asset id',
@@ -323,7 +356,7 @@ class CredentialsTest extends TenantedTestCase
 
         yield 'Plenti - Personal' => [
             'api-personal-plenti',
-            PlentiPersonal::class,
+            PlentiUnsecured::class,
             'plenti',
             [
                 'partner-personal-id' => 'the partner personal id',

@@ -2,10 +2,10 @@
 
 /** @var \Illuminate\Database\Eloquent\Factory $factory */
 
-use App\Lenders\Integrations\Morris\Credentials\Asset as MorrisAsset;
-use App\Lenders\Integrations\NowFinance\Credentials\Personal as NowFinancePersonal;
-use App\Lenders\Integrations\Plenti\Credentials\Asset;
-use App\Lenders\Integrations\Plenti\Credentials\Personal;
+use App\Lenders\Integrations\Morris\Credentials\Secured as MorrisSecured;
+use App\Lenders\Integrations\NowFinance\Credentials\Unsecured as NowFinanceUnsecured;
+use App\Lenders\Integrations\Plenti\Credentials\Secured as PlentiSecured;
+use App\Lenders\Integrations\Plenti\Credentials\Unsecured as PlentiUnsecured;
 use App\Lenders\Integrations\SocietyOne\Credentials\Unsecured as SocietyOneUnsecured;
 use App\Lenders\Integrations\Wisr\Credentials\Secured as WisrSecured;
 use App\Lenders\Integrations\Wisr\Credentials\Unsecured as WisrUnsecured;
@@ -16,24 +16,24 @@ use Illuminate\Support\Facades\Config;
 $factory->define(Connector::class, fn () => []);
 
 $factory->state(Connector::class, 'plenti-personal', fn () => [
-    'connector_type_id' => ConnectorType::where('slug', ConnectorType::PLENTI_PERSONAL)->value('id'),
-    'settings' => Personal::make([
+    'connector_type_id' => ConnectorType::where('slug', ConnectorType::PLENTI_UNSECURED)->value('id'),
+    'settings' => PlentiUnsecured::make([
         'partner-id' => Config::get('services.plenti.partner-personal-id'),
         'broker-email' => Config::get('services.plenti.email'),
     ]),
 ]);
 
 $factory->state(Connector::class, 'plenti-asset', fn () => [
-    'connector_type_id' => ConnectorType::where('slug', ConnectorType::PLENTI_ASSET)->value('id'),
-    'settings' => Asset::make([
+    'connector_type_id' => ConnectorType::where('slug', ConnectorType::PLENTI_SECURED)->value('id'),
+    'settings' => PlentiSecured::make([
         'partner-id' => Config::get('services.plenti.partner-asset-id'),
         'broker-email' => Config::get('services.plenti.email'),
     ]),
 ]);
 
 $factory->state(Connector::class, 'now-finance', fn () => [
-    'connector_type_id' => ConnectorType::where('slug', ConnectorType::NOW_FINANCE_PERSONAL)->value('id'),
-    'settings' => NowFinancePersonal::make([
+    'connector_type_id' => ConnectorType::where('slug', ConnectorType::NOW_FINANCE_UNSECURED)->value('id'),
+    'settings' => NowFinanceUnsecured::make([
         'token-key' => 'now-finance-factory-key',
     ]),
 ]);
@@ -71,8 +71,8 @@ $factory
     });
 
 $factory->state(Connector::class, 'morris', fn () => [
-    'connector_type_id' => ConnectorType::where('slug', ConnectorType::MORRIS_ASSET)->value('id'),
-    'settings' => MorrisAsset::make([
+    'connector_type_id' => ConnectorType::where('slug', ConnectorType::MORRIS_SECURED)->value('id'),
+    'settings' => MorrisSecured::make([
         'broker-name' => 'morris factory broker name',
         'broker-email' => 'morris factory broker email',
         'broker-phone' => 'morris factory broker phone',

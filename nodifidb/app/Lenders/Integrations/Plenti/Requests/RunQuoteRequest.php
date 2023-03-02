@@ -6,7 +6,7 @@ namespace App\Lenders\Integrations\Plenti\Requests;
 
 use App\Http\Helpers\Nodifi\Api\ProxyHelpers;
 use App\Lenders\DataTransferObjects\RunQuoteResponse;
-use App\Lenders\Integrations\Plenti\Credentials\Personal;
+use App\Lenders\Integrations\Plenti\Credentials\Unsecured;
 use App\Nodifi\Enum\Values\Lookups\Plenti\EmploymentType;
 use App\Nodifi\Enum\Values\Lookups\Plenti\OwnershipStatus;
 use App\Nodifi\Enum\Values\Lookups\Plenti\Purpose;
@@ -34,7 +34,7 @@ class RunQuoteRequest extends \App\Lenders\Requests\LenderQuoteRequest
     public function defaultHeaders(): array
     {
         return [
-            'partnerId' => Personal::default()->partnerId,
+            'partnerId' => Unsecured::default()->partnerId,
         ];
     }
 

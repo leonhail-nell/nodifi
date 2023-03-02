@@ -4,9 +4,9 @@ namespace Tests\Feature;
 
 use App\Lenders\Credentials\Credentials;
 use App\Lenders\Credentials\Exceptions\CredentialsException;
-use App\Lenders\Integrations\NowFinance\Credentials\Personal as NowFinancePersonal;
-use App\Lenders\Integrations\Plenti\Credentials\Asset as PlentiAsset;
-use App\Lenders\Integrations\Plenti\Credentials\Personal as PlentiPersonal;
+use App\Lenders\Integrations\NowFinance\Credentials\Unsecured as NowFinanceUnsecured;
+use App\Lenders\Integrations\Plenti\Credentials\Secured as PlentiSecured;
+use App\Lenders\Integrations\Plenti\Credentials\Unsecured as PlentiUnsecured;
 use App\Lenders\Integrations\SocietyOne\Credentials\Unsecured as SocietyOneUnsecured;
 use App\Models\Application\Application;
 use App\Models\Application\ConnectorType;
@@ -177,7 +177,7 @@ class ApplicationLenderCredentialsTest extends TenantedTestCase
             'now-finance',
             ['token-key' => 'the-token-key'],
             'with-loan-selected-lender-now-finance',
-            NowFinancePersonal::class,
+            NowFinanceUnsecured::class,
             ['tokenKey' => 'the-token-key'],
         ];
 
@@ -185,7 +185,7 @@ class ApplicationLenderCredentialsTest extends TenantedTestCase
             'plenti',
             ['partner-asset-id' => 'the partner asset id', 'email' => 'plenti.asset@nodifi.test'],
             'with-loan-selected-lender-plenti-asset',
-            PlentiAsset::class,
+            PlentiSecured::class,
             ['partnerId' => 'the partner asset id', 'brokerEmail' => 'plenti.asset@nodifi.test'],
         ];
 
@@ -193,7 +193,7 @@ class ApplicationLenderCredentialsTest extends TenantedTestCase
             'plenti',
             ['partner-personal-id' => 'the partner personal id', 'email' => 'plenti.personal@nodifi.test'],
             'with-loan-selected-lender-plenti-personal',
-            PlentiPersonal::class,
+            PlentiUnsecured::class,
             ['partnerId' => 'the partner personal id', 'brokerEmail' => 'plenti.personal@nodifi.test'],
         ];
 
@@ -212,7 +212,7 @@ class ApplicationLenderCredentialsTest extends TenantedTestCase
             'now-finance',
             ['token-key' => 'connector token key'],
             'with-loan-selected-lender-now-finance',
-            NowFinancePersonal::class,
+            NowFinanceUnsecured::class,
             ['tokenKey' => 'connector token key'],
             'connector-submission-personal-now-finance',
         ];
@@ -221,7 +221,7 @@ class ApplicationLenderCredentialsTest extends TenantedTestCase
             'plenti',
             ['partner-id' => 'connector partner personal id', 'broker-email' => 'plenti.personal@nodifi.test'],
             'with-loan-selected-lender-plenti-personal',
-            PlentiPersonal::class,
+            PlentiUnsecured::class,
             ['partnerId' => 'connector partner personal id', 'brokerEmail' => 'plenti.personal@nodifi.test'],
             'connector-submission-personal-plenti',
         ];

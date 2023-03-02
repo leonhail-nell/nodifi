@@ -3,7 +3,7 @@
 namespace Tests\Unit;
 
 use App\Http\Helpers\JsonApi\Resources;
-use App\Lenders\Integrations\NowFinance\Credentials\Personal;
+use App\Lenders\Integrations\NowFinance\Credentials\Unsecured as NowFinanceUnsecured;
 use App\Models\Application\Connector;
 use App\Models\Application\ConnectorType;
 use App\User;
@@ -70,9 +70,9 @@ class UserTest extends TenantedTestCase
         $user = factory(User::class)->create();
         $user->ownedConnectors()->save(
             factory(Connector::class)->make()->forceFill([
-                'connector_type_id' => ConnectorType::where('slug', ConnectorType::NOW_FINANCE_PERSONAL)->value('id'),
+                'connector_type_id' => ConnectorType::where('slug', ConnectorType::NOW_FINANCE_UNSECURED)->value('id'),
                 'active' => true,
-                'settings' => Personal::make([
+                'settings' => NowFinanceUnsecured::make([
                     'token-key' => 'the token key',
                 ]),
             ])
