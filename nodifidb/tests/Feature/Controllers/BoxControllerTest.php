@@ -19,7 +19,6 @@ class BoxControllerTest extends TenantedTestCase
     /** @test */
     public function it_can_create_box_folder()
     {
-        // Bus::fake(CreateBox::class);
         /** @var \App\Models\Application\Application */
         $application = factory(Application::class)->states([
             'target-assister',
