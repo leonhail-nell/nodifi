@@ -43,6 +43,6 @@ final class FullName
             return '';
         }
 
-        return tap(tap($this->names)->pop())->shift()->implode(' ');
+        $this->names->splice(1, $this->names->count() - 2)->implode(' ');
     }
 }
