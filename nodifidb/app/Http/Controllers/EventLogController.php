@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Events\SimpleKycRequestSent;
 use App\Models\Application\Application;
 use App\Models\Application\AssisterSubmission;
 use App\Models\Application\Bid;
@@ -89,6 +90,17 @@ class EventLogController extends Controller
 
                 break;
 
+            case SimpleKycRequestSent::NAME:
+                $this->store([
+                    'user' => Auth::user(),
+                    'application' => $event->application,
+                    'meta' => [
+                        'parameters' => $event->parameters,
+                    ],
+                ]);
+
+                break;
+
             default:
 
                 $this->store();
@@ -156,6 +168,11 @@ class EventLogController extends Controller
 
         // token
         $eventLogs->token_name = config('auth.token.name');
+
+        // meta
+        if (isset($data['meta']) && is_array($data['meta'])) {
+            $eventLogs->meta = $data['meta'];
+        }
 
         $eventLogs->save();
     }

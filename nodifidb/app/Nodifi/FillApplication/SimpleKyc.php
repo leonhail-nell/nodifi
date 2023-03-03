@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Nodifi\FillApplication;
 
+use App\Events\SimpleKycRequestSent;
 use App\Models\Application\Business;
 use App\Models\Application\Part;
 use App\Models\Application\Person;
@@ -84,11 +85,7 @@ class SimpleKyc extends FillApplicationStrategy
 
     private function retrieveData(): self
     {
-        $createApplicationRequest = new Application([
-            'abn' => $this->getParameter('abn'),
-            'acn' => $this->getParameter('acn'),
-            'referenceId' => $this->referenceId,
-        ]);
+        $createApplicationRequest = new Application($this->requestParameters());
 
         $this->createApplicationResponse = $this->client->createApplication($createApplicationRequest);
 
@@ -104,6 +101,11 @@ class SimpleKyc extends FillApplicationStrategy
 
     private function logRequest(): self
     {
+        SimpleKycRequestSent::dispatch(
+            $this->application,
+            $this->requestParameters()
+        );
+
         return $this;
     }
 
@@ -240,5 +242,14 @@ class SimpleKyc extends FillApplicationStrategy
             ->filter(fn (InterestedPersons $person) => Str::of($person->roles)
                 ->explode(',')
                 ->contains('Director'));
+    }
+
+    private function requestParameters(): array
+    {
+        return [
+            'abn' => $this->getParameter('abn'),
+            'acn' => $this->getParameter('acn'),
+            'referenceId' => $this->referenceId,
+        ];
     }
 }

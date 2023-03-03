@@ -36,6 +36,8 @@ class EventLog extends Model
         'flow_id' => 'integer',
         'event_id' => 'integer',
         'ip' => 'string',
+        'meta' => 'json',
+        'group_id' => 'integer',
         'created_at' => 'datetime',
         'updated_at' => 'datetime',
     ];

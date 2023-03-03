@@ -161,6 +161,10 @@ class EventsTableSeeder extends Seeder
                 'id' => 31,
                 'name' => 'components.load',
             ],
+            [
+                'id' => 32,
+                'name' => 'simplekyc.request',
+            ],
         ];
     }
 
