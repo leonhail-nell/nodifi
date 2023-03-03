@@ -20,11 +20,6 @@ class BoxControllerTest extends TenantedTestCase
     use AuthenticatesApiUsers;
     use MatchesSnapshots;
 
-    protected function setUp(): void
-    {
-        parent::setUp();
-    }
-
     /** @test */
     public function it_can_create_box_folder()
     {
