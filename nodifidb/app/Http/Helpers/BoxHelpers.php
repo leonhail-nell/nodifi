@@ -52,10 +52,9 @@ class BoxHelpers
     {
         $folders = $boxAPI->getFolderItems($parentFolderId);
 
-        $value = array_values(array_filter(data_get($folders, 'entries', []), function ($item) use ($guid) {
-            return $item['type'] === 'folder' && $item['name'] === 'PARTNER FOLDER - '.$guid;
-        }));
-
-        return data_get($value[0], 'id', null);
+        return Arr::first($folders['entries'] ?? [], function ($value, $key) {
+            return ($item['type'] ?? null) === 'folder'
+                && ($item['name'] ?? null) === 'PARTNER FOLDER - '.$guid;
+        })['id'] ?? null;
     }
 }
