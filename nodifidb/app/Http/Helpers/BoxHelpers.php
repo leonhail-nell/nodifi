@@ -2,6 +2,7 @@
 
 namespace App\Http\Helpers;
 
+use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\Log;
 
 class BoxHelpers
@@ -52,7 +53,7 @@ class BoxHelpers
     {
         $folders = $boxAPI->getFolderItems($parentFolderId);
 
-        return Arr::first($folders['entries'] ?? [], function ($value, $key) {
+        return Arr::first($folders['entries'] ?? [], function ($item) use ($guid) {
             return ($item['type'] ?? null) === 'folder'
                 && ($item['name'] ?? null) === 'PARTNER FOLDER - '.$guid;
         })['id'] ?? null;
