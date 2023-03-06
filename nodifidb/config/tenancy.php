@@ -169,6 +169,11 @@ return [
         // Stancl\Tenancy\Features\TenantConfig::class, // https://tenancyforlaravel.com/docs/v3/features/tenant-config
         Stancl\Tenancy\Features\CrossDomainRedirect::class, // https://tenancyforlaravel.com/docs/v3/features/cross-domain-redirect
         // Stancl\Tenancy\Features\ViteBundler::class,
+        // Stancl\Tenancy\Features\Timestamps::class, // https://tenancy.samuelstancl.me/docs/v2/features/timestamps/
+    ],
+    'storage_to_config_map' => [ // Used by the TenantConfig feature
+        'wisr-subscription_key' => 'services.wisr.subscription-key',
+        'wisr_partner_company_id' => 'services.wisr.partner-company-id',
     ],
 
     /**
