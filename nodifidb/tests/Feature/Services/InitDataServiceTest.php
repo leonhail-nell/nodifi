@@ -477,6 +477,7 @@ class InitDataServiceTest extends TenantedTestCase
         yield 'Now Finance' => ['lender-submission-now-finance', 'lender-submission-now-finance-3'];
         yield 'Plenti' => ['lender-submission-plenti', 'lender-submission-plenti-3'];
         yield 'Society One' => ['lender-submission-society-one', 'lender-submission-society-one-3'];
+        yield 'Wisr' => ['lender-submission-wisr', 'lender-submission-wisr-1'];
     }
 
     public function medeziFlowProvider(): iterable
@@ -484,6 +485,7 @@ class InitDataServiceTest extends TenantedTestCase
         yield 'Now Finance' => ['lender-submission-now-finance', 'lender-submission-now-finance-2'];
         yield 'Plenti' => ['lender-submission-plenti', 'lender-submission-plenti-2'];
         yield 'Society One' => ['lender-submission-society-one', 'lender-submission-society-one-2'];
+        yield 'Wisr' => ['lender-submission-wisr', 'lender-submission-wisr-1'];
     }
 
     public function termGroupProvider(): iterable
@@ -492,6 +494,8 @@ class InitDataServiceTest extends TenantedTestCase
         yield 'Society One' => ['api-personal-society-one', 'society-pl-submission', 'Unsecured'];
         yield 'Plenti Unsecured' => ['api-personal-plenti', 'plenti-personal-submission', 'Unsecured'];
         yield 'Plenti Secured' => ['nod-asset-plenti', 'plenti-asset-submission', 'Asset Finance'];
+        yield 'Wisr Secured' => ['nod-asset-wisr-auto', 'wisr-asset-submission', 'Asset Finance'];
+        yield 'Wisr Unsecured' => ['nod-personal-wisr', 'wisr-personal-submission', 'Unsecured'];
     }
 
     public function termAndTermGroupProvider(): iterable
@@ -499,6 +503,7 @@ class InitDataServiceTest extends TenantedTestCase
         yield 'Now Finance' => ['api-personal-now-finance', 'now-accuracy-001'];
         yield 'Society One' => ['api-personal-society-one', 'society-credit-check-001'];
         yield 'Plenti' => ['api-personal-plenti', 'plenti-privacy-001'];
+        yield 'Wisr' => ['nod-personal-wisr', 'wisr-meets-eligibility-001'];
     }
 
     private function prepFlowConfig($application, $flowConfigSlug = 'test-flow-slug')
