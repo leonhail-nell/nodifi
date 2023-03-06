@@ -250,7 +250,7 @@ class Income extends Model
             return $this->estimated_term_in_months;
         }
 
-        return optional($this->start_date)->diffInMonths($this->end_date) ?: 0;
+        return $this->start_date?->diffInMonths($this->end_date) ?: 0;
     }
 
     public function getYearsAttribute(): int

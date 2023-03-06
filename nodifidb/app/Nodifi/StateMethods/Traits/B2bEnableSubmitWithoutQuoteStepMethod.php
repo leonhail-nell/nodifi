@@ -8,7 +8,7 @@ trait B2bEnableSubmitWithoutQuoteStepMethod
 
     protected function B2bEnableSubmitWithoutQuoteStep()
     {
-        if (optional($this->app->target)->isAssister() ?: false) {
+        if ($this->app->target?->isAssister() ?: false) {
             return true;
         }
 

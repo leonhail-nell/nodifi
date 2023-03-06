@@ -52,7 +52,7 @@ class OtherCommitment extends LixiDataTransferObject
     public function toNodifi(): array
     {
         return [
-            'kind_id' => optional($this->category)->expenseKind(),
+            'kind_id' => $this->category?->expenseKind(),
             'expense_group' => ExpenseGroup::otherExpense(),
             'payment_amount' => $this->toMonthly(),
             'payment_frequency' => Frequency::monthly(),

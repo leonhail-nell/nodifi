@@ -22,7 +22,7 @@ class AssociateRealEstateAssets extends LixiAction
         collect($this->getPackage()->application()->realEstateAsset)
             ->reject(fn (UniquelyIdentifiable $r) => blank($r->identifier()))
             ->reject(fn (UniquelyIdentifiable $r) => $this->hasFamResource($r->identifier()))
-            ->reject(fn (RealEstateAsset $r) => blank(optional($r->primaryPurpose)->assetKind()))
+            ->reject(fn (RealEstateAsset $r) => blank($r->primaryPurpose?->assetKind()))
             ->each(function (RealEstateAsset $realEstateAsset) {
                 $asset = $this->createAssetResource($realEstateAsset);
                 $lixiLiability = $this->liabilityFor($realEstateAsset);
@@ -57,8 +57,8 @@ class AssociateRealEstateAssets extends LixiAction
         return $this->getApplication()->liabilities()->create(array_merge($lixiLiability->toNodifi(), [
             'kind_id' => $realEstateAsset->primaryPurpose->liabilityKind(),
             'liability_description' => collect([
-                optional($realEstateAsset->primaryPurpose)->toNodifi(),
-                optional($realEstateAsset->primaryUsage)->toNodifi(),
+                $realEstateAsset->primaryPurpose?->toNodifi(),
+                $realEstateAsset->primaryUsage?->toNodifi(),
             ])->filter()->implode(' - '),
         ]));
     }
@@ -75,8 +75,8 @@ class AssociateRealEstateAssets extends LixiAction
             'kind_id' => $realEstateAsset->primaryPurpose->expenseKind(),
             'payment_amount' => $lixiLiability->monthlyRepaymentAmount(),
             'payment_frequency' => Frequency::monthly()->value,
-            'financial_institution' => optional($lixiLiability->accountNumber)->financialInstitutionName(),
-            'other_institution' => optional($lixiLiability->accountNumber)->otherFIName,
+            'financial_institution' => $lixiLiability->accountNumber?->financialInstitutionName(),
+            'other_institution' => $lixiLiability->accountNumber?->otherFIName,
         ]);
     }
 

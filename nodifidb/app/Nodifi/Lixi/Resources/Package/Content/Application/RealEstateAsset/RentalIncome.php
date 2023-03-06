@@ -75,12 +75,12 @@ class RentalIncome extends LixiDataTransferObject
     public function toNodifi(): array
     {
         return [
-            'end_date' => optional($this->endDate)->toDateString(),
+            'end_date' => $this->endDate?->toDateString(),
             'income_period' => Frequency::monthly()->value,
             'income_situation' => IncomeSituation::secondary()->value,
             'investment_income' => $this->toMonthly(),
             'net_monthly_amount' => $this->toMonthly(),
-            'start_date' => optional($this->startDate)->toDateString() ?: Date::today()->subDays(180)->toDateString(),
+            'start_date' => $this->startDate?->toDateString() ?: Date::today()->subDays(180)->toDateString(),
         ];
     }
 

@@ -115,8 +115,7 @@ trait AuthorizesUsers
             fn ($role) => $this->authorizationBaseRole = $role
         );
 
-        return optional($baseRole)
-            ->permissions
+        return $baseRole?->permissions
             ->filter(fn ($permission) => $permission->action === $action
                 && $permission->resource === $resource
                 && $permission->level === $level

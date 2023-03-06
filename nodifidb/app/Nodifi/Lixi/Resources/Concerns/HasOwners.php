@@ -14,9 +14,9 @@ trait HasOwners
     {
         if (is_null($owners)) {
             if (property_exists($this, 'percentOwned')) {
-                $owners = optional($this->percentOwned)->owner;
+                $owners = $this->percentOwned?->owner;
             } elseif (property_exists($this, 'percentResponsible')) {
-                $owners = optional($this->percentResponsible)->owner;
+                $owners = $this->percentResponsible?->owner;
             }
         }
 

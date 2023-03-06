@@ -6,6 +6,6 @@ trait IsApplicationTypeConsumerIndividualNonBorrowingSpouseMethod
 {
     protected function isApplicationTypeConsumerIndividualNonBorrowingSpouse()
     {
-        return optional($this->app->calculation->application_type)->isConsumerIndividualNonBorrowingSpouse() ?: false;
+        return $this->app->calculation->application_type?->isConsumerIndividualNonBorrowingSpouse() ?: false;
     }
 }

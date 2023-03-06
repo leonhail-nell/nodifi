@@ -63,17 +63,17 @@ class BusinessIncome extends LixiDataTransferObject
     public function toNodifi(): array
     {
         return [
-            'end_date' => optional($this->endDate)->toDateString(),
+            'end_date' => $this->endDate?->toDateString(),
             'gross_annual_income' => $this->profitBeforeTax,
             'income_situation' => (string) $this->situation(),
             'reporting_period' => (string) $this->reportingPeriod(),
-            'start_date' => optional($this->startDate)->toDateString(),
+            'start_date' => $this->startDate?->toDateString(),
         ];
     }
 
     public function isCurrent(): bool
     {
-        return Date::now()->between($this->startDate, optional($this->endDate)->endOfDay());
+        return Date::now()->between($this->startDate, $this->endDate?->endOfDay());
     }
 
     public function isPrevious(): bool

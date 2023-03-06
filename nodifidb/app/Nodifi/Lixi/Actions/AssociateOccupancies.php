@@ -22,9 +22,9 @@ class AssociateOccupancies extends LixiAction
             ->filter(fn (PersonApplicant $applicant) => $this->hasFamResource($applicant->uniqueID))
             ->each(function (PersonApplicant $personApplicant) {
                 collect([
-                    optional($personApplicant->contact)->currentAddress,
-                    optional($personApplicant->contact)->previousAddress,
-                    optional($personApplicant->contact)->priorAddress ?: [],
+                    $personApplicant->contact?->currentAddress,
+                    $personApplicant->contact?->previousAddress,
+                    $personApplicant->contact?->priorAddress ?: [],
                 ])
                     ->filter()
                     ->flatten(1)

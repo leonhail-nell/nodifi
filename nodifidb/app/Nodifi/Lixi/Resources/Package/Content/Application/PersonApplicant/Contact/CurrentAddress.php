@@ -47,7 +47,7 @@ class CurrentAddress extends LixiDataTransferObject implements FingerprintsResou
     public function fingerprint(): string
     {
         return sha1(vsprintf('%s.%s', [
-            optional($this->startDate)->toDateString(),
+            $this->startDate?->toDateString(),
             $this->x_ResidentialAddress,
         ]));
     }
@@ -55,9 +55,9 @@ class CurrentAddress extends LixiDataTransferObject implements FingerprintsResou
     public function toNodifi(): array
     {
         return [
-            'residential_situation' => optional($this->housingStatus)->toNodifi(),
+            'residential_situation' => $this->housingStatus?->toNodifi(),
             'occupancy_situation' => OccupancySituation::current()->value,
-            'start_date' => optional($this->startDate)->toDateString(),
+            'start_date' => $this->startDate?->toDateString(),
         ];
     }
 

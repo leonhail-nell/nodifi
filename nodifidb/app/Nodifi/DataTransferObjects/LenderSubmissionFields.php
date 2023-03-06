@@ -62,10 +62,10 @@ class LenderSubmissionFields extends DataTransferObject
             'termMonths' => data_get($loan, "{$loan->target_prefix}_term_months"),
             'totalAmountFinanced' => Money::make($loan->actual_total_amount_financed ?: $loan->requested_required_loan_amount),
             'type' => $loan->target_prefix,
-            'paymentFrequency' => (optional($loan->application->target)->isAssister() ?: false)
+            'paymentFrequency' => ($loan->application->target?->isAssister() ?: false)
                 ? $loan->actual_payment_frequency
                 : $loan->requested_payment_frequency,
-            'requiredLoanAmount' => (optional($loan->application->target)->isAssister() ?: false)
+            'requiredLoanAmount' => ($loan->application->target?->isAssister() ?: false)
                 ? $loan->actual_required_loan_amount
                 : $loan->requested_required_loan_amount,
             'secured' => $loan->isSecured(),

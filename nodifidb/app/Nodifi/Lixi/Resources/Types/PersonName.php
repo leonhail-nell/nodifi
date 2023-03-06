@@ -32,7 +32,7 @@ class PersonName extends LixiDataTransferObject implements Stringable
     public function name(): ?string
     {
         return collect([
-            optional($this->nameTitle)->toNodifi(),
+            $this->nameTitle?->toNodifi(),
             $this->firstName,
             $this->middleNames,
             $this->surname,

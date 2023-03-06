@@ -49,9 +49,9 @@ abstract class Debt extends PlentiSubmitApplicationRequest
     {
         return array_merge(parent::toArray(), [
             'balance' => (string) $this->balance->toInteger(),
-            'claimedLoanAmount' => (string) optional($this->claimedLoanAmount)->toInteger(),
-            'claimedMonthlyRepayment' => (string) optional($this->claimedMonthlyRepayment)->toInteger(),
-            'limit' => (string) optional($this->limit)->toInteger(),
+            'claimedLoanAmount' => (string) $this->claimedLoanAmount?->toInteger(),
+            'claimedMonthlyRepayment' => (string) $this->claimedMonthlyRepayment?->toInteger(),
+            'limit' => (string) $this->limit?->toInteger(),
             'type' => (string) $this->type,
         ]);
     }

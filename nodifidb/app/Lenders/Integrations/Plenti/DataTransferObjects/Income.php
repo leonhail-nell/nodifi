@@ -65,7 +65,7 @@ class Income extends PlentiSubmitApplicationRequest
     public function toArray(): array
     {
         return array_merge(parent::toArray(), [
-            'employmentStartDate' => (string) optional($this->employmentStartDate)->format('Y-m-d\TH:i:s'),
+            'employmentStartDate' => (string) $this->employmentStartDate?->format('Y-m-d\TH:i:s'),
             'netIncome' => (string) $this->netIncome->toInteger(),
             'netIncomeFrequency' => (string) $this->netIncomeFrequency,
             'spouseNetIncome' => (string) $this->spouseNetIncome->toInteger(),

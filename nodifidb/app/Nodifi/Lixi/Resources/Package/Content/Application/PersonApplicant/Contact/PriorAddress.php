@@ -48,7 +48,7 @@ class PriorAddress extends LixiDataTransferObject implements FingerprintsResourc
     public function toNodifi(): array
     {
         return [
-            'residential_situation' => optional($this->housingStatus)->toNodifi(),
+            'residential_situation' => $this->housingStatus?->toNodifi(),
             'occupancy_situation' => OccupancySituation::previous()->value,
             'start_date' => $this->startDate ? $this->startDate->startOfMonth()->toDateString() : null,
             'end_date' => $this->endDate ? $this->endDate->endOfMonth()->toDateString() : null,
@@ -58,8 +58,8 @@ class PriorAddress extends LixiDataTransferObject implements FingerprintsResourc
     public function fingerprint(): string
     {
         return sha1(vsprintf('%s.%s.%s', [
-            optional($this->startDate)->toDateString(),
-            optional($this->endDate)->toDateString(),
+            $this->startDate?->toDateString(),
+            $this->endDate?->toDateString(),
             $this->x_ResidentialAddress,
         ]));
     }

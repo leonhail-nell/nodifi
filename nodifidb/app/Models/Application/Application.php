@@ -714,7 +714,7 @@ class Application extends Model
             return strlen($name) ? $name : null;
         }
 
-        return optional($this->primaryBusiness())->name();
+        return $this->primaryBusiness()?->name();
     }
 
     public function loanAmount()

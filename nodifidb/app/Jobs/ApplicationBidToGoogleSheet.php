@@ -45,7 +45,7 @@ class ApplicationBidToGoogleSheet implements ShouldQueue
 
     private function generateValueRange(): ValueRange
     {
-        $lenders = optional($this->application->bid)->bidLenders ?: collect();
+        $lenders = $this->application->bid?->bidLenders ?: collect();
 
         return new ValueRange([
             'values' => [

@@ -59,10 +59,10 @@ class NotEmployed extends LixiDataTransferObject
     public function toNodifi(): array
     {
         return array_merge([
-            'start_date' => optional($this->startDate)->toDateString(),
-            'end_date' => optional($this->endDate)->toDateString(),
-            'income_situation' => optional($this->status)->toNodifi(),
+            'start_date' => $this->startDate?->toDateString(),
+            'end_date' => $this->endDate?->toDateString(),
+            'income_situation' => $this->status?->toNodifi(),
             'income_period' => Frequency::monthly(),
-        ], optional($this->income)->toNodifi() ?: []);
+        ], $this->income?->toNodifi() ?: []);
     }
 }

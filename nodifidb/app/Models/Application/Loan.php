@@ -275,7 +275,7 @@ class Loan extends Model
 
     public function getLenderLoanAmountAttribute()
     {
-        if (optional($this->application->target)->isAssister()) {
+        if ($this->application->target?->isAssister()) {
             return $this->actual_required_loan_amount;
         }
 
@@ -284,7 +284,7 @@ class Loan extends Model
 
     public function getLenderPaymentFrequencyAttribute()
     {
-        if (optional($this->application->target)->isAssister()) {
+        if ($this->application->target?->isAssister()) {
             return $this->actual_payment_frequency;
         }
 

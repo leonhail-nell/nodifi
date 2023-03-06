@@ -84,13 +84,13 @@ class Address extends LixiDataTransferObject
         ];
 
         if (! blank($this->type)) {
-            $address = optional($this->details())->toNodifi();
+            $address = $this->details()?->toNodifi();
         }
 
         return array_merge($address, [
             'suburb' => $this->suburb,
-            'state' => optional($this->australianState)->toNodifi(),
-            'country' => optional($this->country)->toNodifi(),
+            'state' => $this->australianState?->toNodifi(),
+            'country' => $this->country?->toNodifi(),
             'postcode' => $this->australianPostCode,
         ]);
     }

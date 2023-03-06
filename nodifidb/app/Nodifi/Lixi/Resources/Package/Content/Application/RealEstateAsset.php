@@ -211,10 +211,10 @@ class RealEstateAsset extends LixiDataTransferObject implements IdentifiesOwners
     {
         return [
             'address_id' => $this->x_Address,
-            'kind_id' => optional($this->primaryPurpose)->assetKind(),
-            'asset_description' => optional($this->occupancy)->toNodifi(),
-            'asset_value' => optional($this->estimatedValue)->value,
-            'description_other' => optional($this->transaction)->toNodifi(),
+            'kind_id' => $this->primaryPurpose?->assetKind(),
+            'asset_description' => $this->occupancy?->toNodifi(),
+            'asset_value' => $this->estimatedValue?->value,
+            'description_other' => $this->transaction?->toNodifi(),
         ];
     }
 

@@ -37,7 +37,7 @@ class FinancialAccount extends LixiDataTransferObject
     public function toNodifi(): array
     {
         return [
-            'financial_institution' => optional($this->financialInstitution)->toNodifi(),
+            'financial_institution' => $this->financialInstitution?->toNodifi(),
             'other_institution' => $this->otherFIName ?: null,
             'bank_account_name' => $this->accountName,
             'bank_account_number' => $this->accountNumber,
@@ -47,6 +47,6 @@ class FinancialAccount extends LixiDataTransferObject
 
     public function financialInstitutionName(): ?string
     {
-        return optional($this->financialInstitution)->toNodifi();
+        return $this->financialInstitution?->toNodifi();
     }
 }

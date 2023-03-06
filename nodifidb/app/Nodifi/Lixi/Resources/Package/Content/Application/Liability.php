@@ -257,14 +257,14 @@ class Liability extends LixiDataTransferObject implements IdentifiesOwnership
     public function toNodifi(): array
     {
         return collect([
-            'kind_id' => optional($this->type)->liabilityKind(),
+            'kind_id' => $this->type?->liabilityKind(),
             'amount_owing' => $this->clearingFromThisLoanAmount ?: $this->outstandingBalance,
-            'to_be_paid_out' => optional($this->clearingFromThisLoan)->toNodifi(),
-            'financial_institution' => optional($this->accountNumber)->financialInstitutionName(),
-            'other_institution' => optional($this->accountNumber)->otherFIName,
-            'loan_account_number' => optional($this->accountNumber)->accountNumber,
+            'to_be_paid_out' => $this->clearingFromThisLoan?->toNodifi(),
+            'financial_institution' => $this->accountNumber?->financialInstitutionName(),
+            'other_institution' => $this->accountNumber?->otherFIName,
+            'loan_account_number' => $this->accountNumber?->accountNumber,
         ])->when(
-            optional($this->type)->equals(
+            $this->type?->equals(
                 LiabilityType::creditCard(),
                 LiabilityType::lineOfCredit(),
                 LiabilityType::overdraft(),

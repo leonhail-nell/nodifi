@@ -262,7 +262,7 @@ class CompanyApplicant extends LixiDataTransferObject implements Applicant
                 'kind_id' => Income::businessIncome()->value,
                 'abn' => $this->ABN,
                 'business_name' => $this->businessName,
-                'contact_person_direct_mobile' => optional($this->contact)->officeMobile->number ?? null,
+                'contact_person_direct_mobile' => $this->contact?->officeMobile->number ?? null,
                 'income_period' => null,
                 'reporting_period' => null,
                 'incomeable_type' => 'businesses',

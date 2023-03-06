@@ -136,11 +136,11 @@ class Income extends LixiDataTransferObject
             'commission_monthly_net' => floor($this->netMonthlyCommission()),
             'net_monthly_amount' => floor($this->netMonthlyAmount()),
             'net_standard_pay' => floor($this->grossSalaryAmount),
-            'income_period' => optional($this->grossSalaryFrequency)->toNodifi(),
+            'income_period' => $this->grossSalaryFrequency?->toNodifi(),
             'net_income' => floor($this->netAnnualIncome()),
             'overtime_pay_monthly_net' => floor($this->netMonthlyOvertime()),
             'work_allowance_net_monthly' => floor($this->netMonthlyWorkAllowance()),
-            'income_verification_method' => optional($this->proofCode)->toNodifi(),
+            'income_verification_method' => $this->proofCode?->toNodifi(),
             'gross_annual_income' => $this->grossAnnualIncome(),
         ];
     }

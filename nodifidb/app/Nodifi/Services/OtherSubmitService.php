@@ -55,7 +55,7 @@ class OtherSubmitService extends Service
         ])->after(function ($validator) {
             $this->application = Resources::getModel('applications')->firstWhere('guid', $this->data('data.application'));
 
-            if ($this->application && optional($this->application->target)->isAssister()) {
+            if ($this->application && $this->application->target?->isAssister()) {
                 $validator->errors()->add('application', "Can not change target from 'Assister' to 'Other'");
             }
         })->validate();

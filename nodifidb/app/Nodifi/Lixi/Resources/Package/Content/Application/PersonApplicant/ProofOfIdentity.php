@@ -158,9 +158,9 @@ class ProofOfIdentity extends LixiDataTransferObject
     {
         return [
             'drivers_licence_number' => $this->documentNumber,
-            'drivers_licence_state' => optional($this->stateOfIssue())->toNodifi() ?: $this->placeOfIssue ?: null,
+            'drivers_licence_state' => $this->stateOfIssue()?->toNodifi() ?: $this->placeOfIssue ?: null,
             'drivers_licence_card_number' => null,
-            'drivers_licence_expiry' => optional($this->expiryDate)->toDateString(),
+            'drivers_licence_expiry' => $this->expiryDate?->toDateString(),
         ];
     }
 
@@ -168,7 +168,7 @@ class ProofOfIdentity extends LixiDataTransferObject
     {
         return [
             'passport_number' => $this->documentNumber,
-            'passport_expiry' => optional($this->expiryDate)->toDateString(),
+            'passport_expiry' => $this->expiryDate?->toDateString(),
         ];
     }
 
@@ -177,7 +177,7 @@ class ProofOfIdentity extends LixiDataTransferObject
         return [
             'medicare_number' => trim(vsprintf('%s %s', [
                 $this->documentNumber,
-                optional($this->medicareCard)->individualReferenceNumber,
+                $this->medicareCard?->individualReferenceNumber,
             ])),
         ];
     }

@@ -498,7 +498,7 @@ class InitDataService extends Service
 
     private function isAsset(): bool
     {
-        return optional($this->application->loan)->loan_type === 'Asset Finance';
+        return $this->application->loan?->loan_type === 'Asset Finance';
     }
 
     private function getTermGroupSlug(): ?string

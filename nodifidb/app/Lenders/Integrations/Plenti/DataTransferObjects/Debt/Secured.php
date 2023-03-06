@@ -41,7 +41,7 @@ class Secured extends Debt
     public function toArray(): array
     {
         return array_filter(array_merge(parent::toArray(), [
-            'limit' => (string) optional($this->limit)->toInteger(),
+            'limit' => (string) $this->limit?->toInteger(),
         ]), fn ($value) => ! blank($value));
     }
 }

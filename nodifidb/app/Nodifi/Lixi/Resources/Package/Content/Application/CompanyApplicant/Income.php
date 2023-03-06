@@ -60,8 +60,8 @@ class Income extends LixiDataTransferObject
     public function toNodifi(): array
     {
         return [
-            'start_date' => optional($this->startDate)->toDateString(),
-            'end_date' => optional($this->endDate)->toDateString(),
+            'start_date' => $this->startDate?->toDateString(),
+            'end_date' => $this->endDate?->toDateString(),
             'profit_before_tax_annual' => $this->companyProfitBeforeTax,
         ];
     }

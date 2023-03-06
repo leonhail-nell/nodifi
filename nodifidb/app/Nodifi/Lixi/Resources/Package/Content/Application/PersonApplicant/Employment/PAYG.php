@@ -105,13 +105,13 @@ class PAYG extends LixiDataTransferObject
     {
         return collect([
             'employer_id' => $this->x_Employer,
-            'employment_job_status' => optional($this->basis)->toNodifi(),
-            'income_situation' => optional($this->status)->toNodifi(),
+            'employment_job_status' => $this->basis?->toNodifi(),
+            'income_situation' => $this->status?->toNodifi(),
             'job_title' => $this->positionTitle,
-            'start_date' => optional($this->startDate)->toDateString(),
-            'end_date' => optional($this->endDate)->toDateString(),
+            'start_date' => $this->startDate?->toDateString(),
+            'end_date' => $this->endDate?->toDateString(),
         ])
-            ->merge(optional($this->income)->toNodifi() ?? [])
+            ->merge($this->income?->toNodifi() ?? [])
             ->toArray();
     }
 
