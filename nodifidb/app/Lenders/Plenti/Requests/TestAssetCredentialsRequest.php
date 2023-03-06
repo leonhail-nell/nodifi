@@ -52,15 +52,15 @@ class TestAssetCredentialsRequest extends BaseTestCredentialsRequest
             'housing' => [
                 'ownershipStatus' => 'OwnAHomeWithMortgage',
             ],
-            "extraFields" => [
-                "modelYear" => 2019,
-                "vehicleCondition"=> "New",
-                "vehicleDeposit"=> 1000,
-                "vehicleAddon"=> 2000,
-                "vehicleComprehensiveInsurance"=> 1000,
-                "vehiclePurchasePrice"=> 33000,
-                "brokerage"=> 990
-            ]
+            'extraFields' => [
+                'modelYear' => 2019,
+                'vehicleCondition' => 'New',
+                'vehicleDeposit' => 1000,
+                'vehicleAddon' => 2000,
+                'vehicleComprehensiveInsurance' => 1000,
+                'vehiclePurchasePrice' => 33000,
+                'brokerage' => 990,
+            ],
         ];
     }
 }
