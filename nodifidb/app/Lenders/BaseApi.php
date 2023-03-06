@@ -184,7 +184,7 @@ abstract class BaseApi
                     $data
                 )
             );
-        } catch(Exception $e) {
+        } catch (Exception $e) {
             // We want to log but not stop processing
             Log::error($e->getMessage());
         }
