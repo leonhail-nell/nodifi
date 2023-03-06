@@ -1,6 +1,5 @@
 <?php
 
-use Illuminate\Support\Facades\Facade;
 use App\Providers\BoxApiServiceProvider;
 use App\Providers\CollectionServiceProvider;
 use App\Providers\GoogleDriveServiceProvider;
@@ -9,6 +8,7 @@ use App\Providers\MoneyProvider;
 use App\Providers\StringableServiceProvider;
 use App\Providers\TenancyServiceProvider;
 use App\Providers\TenantEncryptionProvider;
+use Illuminate\Support\Facades\Facade;
 
 return [
 
