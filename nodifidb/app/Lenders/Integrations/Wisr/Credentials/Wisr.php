@@ -19,6 +19,14 @@ abstract class Wisr extends Credentials
 
     protected string $partnerId;
 
+    public function __construct(array $credentials = []) {
+        parent::__construct([
+            'subscription-key' => config('services.wisr.subscription-key'),
+            'partner-company-id' => config('services.wisr.partner-company-id'),
+            'partner-id' => $credentials['partner-id'] ?? null,
+        ]);
+    }
+
     public static function default(): Credentials
     {
         $credentials = config('services.wisr');
@@ -33,8 +41,6 @@ abstract class Wisr extends Credentials
     public static function rules(): array
     {
         return [
-            'subscription-key' => ['required'],
-            'partner-company-id' => ['required'],
             'partner-id' => ['required'],
         ];
     }
@@ -42,8 +48,6 @@ abstract class Wisr extends Credentials
     public function toArray()
     {
         return [
-            'subscription-key' => $this->subscriptionKey,
-            'partner-company-id' => $this->partnerCompanyId,
             'partner-id' => $this->partnerId,
         ];
     }
