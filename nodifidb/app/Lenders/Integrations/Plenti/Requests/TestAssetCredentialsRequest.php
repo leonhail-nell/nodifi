@@ -2,14 +2,14 @@
 
 declare(strict_types=1);
 
-namespace App\Lenders\Plenti\Requests;
+namespace App\Lenders\Integrations\Plenti\Requests;
 
 use App\Nodifi\Lenders\Connectors\PlentiConnector;
 use App\Nodifi\Lenders\Requests\TestCredentialsRequest as BaseTestCredentialsRequest;
 use Sammyjo20\Saloon\Constants\Saloon;
 use Sammyjo20\Saloon\Traits\Plugins\HasJsonBody;
 
-class TestPersonalCredentialsRequest extends BaseTestCredentialsRequest
+class TestAssetCredentialsRequest extends BaseTestCredentialsRequest
 {
     use HasJsonBody;
 
@@ -33,11 +33,11 @@ class TestPersonalCredentialsRequest extends BaseTestCredentialsRequest
     {
         return [
             'experience' => 'Standard',
-            'platform' => 'Retail',
+            'platform' => 'Warehouse',
             'loan' => [
                 'amount' => 10000,
-                'purpose' => 'DebtConsolidation',
-                'securedLoan' => false,
+                'purpose' => 'Car',
+                'securedLoan' => true,
             ],
             'applicant' => [
                 'creditScore' => 995,
@@ -51,6 +51,15 @@ class TestPersonalCredentialsRequest extends BaseTestCredentialsRequest
             ],
             'housing' => [
                 'ownershipStatus' => 'OwnAHomeWithMortgage',
+            ],
+            'extraFields' => [
+                'modelYear' => 2019,
+                'vehicleCondition' => 'New',
+                'vehicleDeposit' => 1000,
+                'vehicleAddon' => 2000,
+                'vehicleComprehensiveInsurance' => 1000,
+                'vehiclePurchasePrice' => 33000,
+                'brokerage' => 990,
             ],
         ];
     }
