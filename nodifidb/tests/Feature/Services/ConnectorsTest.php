@@ -689,7 +689,7 @@ class ConnectorsTest extends TenantedTestCase
     public function createWorkingConnectorDataProvider(): iterable
     {
         yield [
-            'society-one-uat',
+            'society-one',
             fn ($credentials) => [
                 'aggregator-id' => $credentials->aggregatorId,
                 'broker-id' => $credentials->brokerId,
@@ -837,7 +837,7 @@ class ConnectorsTest extends TenantedTestCase
     public function updatesWorkingConnectorDataProvider(): iterable
     {
         yield [
-            'society-one-uat',
+            'society-one',
             ['aggregator-id' => 'test_aggregator', 'broker-id' => 'test_broker', 'api-key' => 'test_api_key'],
             fn ($credentials) => [
                 'aggregator-id' => $credentials->aggregatorId,
