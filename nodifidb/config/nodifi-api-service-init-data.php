@@ -271,9 +271,7 @@ return [
         ],
         'wisr' => [
             'default' => 'wisr-asset-submission',
-            'individual' => 'plenti-personal-submission',
-            'joint' => 'plenti-personal-submission',
-
+            'individual' => 'wisr-personal-submission',
         ],
     ],
 
