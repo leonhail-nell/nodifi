@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace App\Nodifi\Lenders\Credentials\Testers;
+namespace App\Lenders\Credentials\Testers;
 
-use App\Nodifi\Lenders\Credentials\Credentials;
+use App\Lenders\Credentials\Credentials;
 
 abstract class CredentialsTester
 {

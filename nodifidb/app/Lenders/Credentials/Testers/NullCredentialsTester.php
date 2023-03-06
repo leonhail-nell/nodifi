@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace App\Nodifi\Lenders\Credentials\Testers;
+namespace App\Lenders\Credentials\Testers;
 
 class NullCredentialsTester extends CredentialsTester
 {

@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace App\Lenders\Integrations\SocietyOne\Requests;
 
-use App\Nodifi\Lenders\Requests\TestCredentialsRequest as BaseTestCredentialsRequest;
+use App\Lenders\Requests\TestCredentialsRequest as BaseTestCredentialsRequest;
 use Sammyjo20\Saloon\Constants\Saloon;
 use Sammyjo20\Saloon\Traits\Plugins\HasJsonBody;
 

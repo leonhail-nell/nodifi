@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace App\Nodifi\Lenders\Requests;
+namespace App\Lenders\Requests;
 
 use App\Nodifi\Lenders\Credentials\Credentials;
 use Sammyjo20\Saloon\Http\SaloonRequest;
