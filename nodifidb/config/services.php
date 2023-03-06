@@ -8,9 +8,9 @@ return [
     |--------------------------------------------------------------------------
     |
     | This file is for storing the credentials for third party services such
-    | as Stripe, Mailgun, SparkPost and others. This file provides a sane
-    | default location for this type of information, allowing packages
-    | to have a conventional place to find your various credentials.
+    | as Mailgun, Postmark, AWS and more. This file provides the de facto
+    | location for this type of information, allowing packages to have
+    | a conventional file to locate the various service credentials.
     |
     */
 
@@ -18,6 +18,7 @@ return [
         'domain' => env('MAILGUN_DOMAIN'),
         'secret' => env('MAILGUN_SECRET'),
         'endpoint' => env('MAILGUN_ENDPOINT', 'api.mailgun.net'),
+        'scheme' => 'https',
     ],
 
     'postmark' => [
@@ -56,35 +57,15 @@ return [
         ],
     ],
 
-    /*
-     *
-     * box
-     *
-     * box has it's own config at config/boxapi.php
-     * but it can be enabled/disabled globally via the service setting here
-     */
-
     'box' => [
         'enabled' => env('BOX_ENABLED', true),
     ],
-
-    /*
-     *
-     * Identity Providers
-     *
-     */
 
     'okta' => [
         'client_id' => env('OKTA_CLIENT_ID'),
         'client_secret' => env('OKTA_CLIENT_SECRET'),
         'base_url' => env('OKTA_BASE_URL'),
     ],
-
-    /*
-     *
-     * Lenders
-     *
-     */
 
     'society-one' => [
         'url' => env('SOCIETYONE_URL'),
@@ -152,4 +133,5 @@ return [
             ],
         ],
     ],
+
 ];
