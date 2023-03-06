@@ -9,7 +9,7 @@ use App\Nodifi\Lenders\Requests\TestCredentialsRequest as BaseTestCredentialsReq
 use Sammyjo20\Saloon\Constants\Saloon;
 use Sammyjo20\Saloon\Traits\Plugins\HasJsonBody;
 
-class TestCredentialsRequest extends BaseTestCredentialsRequest
+class TestAssetCredentialsRequest extends BaseTestCredentialsRequest
 {
     use HasJsonBody;
 
@@ -33,11 +33,11 @@ class TestCredentialsRequest extends BaseTestCredentialsRequest
     {
         return [
             'experience' => 'Standard',
-            'platform' => 'Retail',
+            'platform' => 'Warehouse',
             'loan' => [
                 'amount' => 10000,
-                'purpose' => 'DebtConsolidation',
-                'securedLoan' => false,
+                'purpose' => 'Car',
+                'securedLoan' => true,
             ],
             'applicant' => [
                 'creditScore' => 995,
@@ -52,6 +52,15 @@ class TestCredentialsRequest extends BaseTestCredentialsRequest
             'housing' => [
                 'ownershipStatus' => 'OwnAHomeWithMortgage',
             ],
+            "extraFields" => [
+                "modelYear" => 2019,
+                "vehicleCondition"=> "New",
+                "vehicleDeposit"=> 1000,
+                "vehicleAddon"=> 2000,
+                "vehicleComprehensiveInsurance"=> 1000,
+                "vehiclePurchasePrice"=> 33000,
+                "brokerage"=> 990
+            ]
         ];
     }
 }
