@@ -7,7 +7,7 @@ namespace App\Lenders\SocietyOne\Credentials;
 use App\Lenders\SocietyOne\Requests\TestCredentialsRequest;
 use App\Nodifi\Lenders\Credentials\Testers\CredentialsTester as BaseCredentialsTester;
 
-class CredentialsTester extends BaseCredentialsTester
+class SocietyOneCredentialTester extends BaseCredentialsTester
 {
     public function test(): bool
     {

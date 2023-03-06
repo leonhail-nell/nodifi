@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace App\Lenders\Integrations\Plenti\Credentials;
 
 use App\Lenders\Credentials\Credentials;
-use App\Lenders\Plenti\Credentials\CredentialsTester;
 use RuntimeException;
 
 /**

@@ -20,8 +20,6 @@ use App\Models\Application\ConnectorType;
 use App\Models\Application\LenderQuoteAlgorithm;
 use App\Nodifi\Concerns\Makeable;
 use App\Nodifi\Enum\Values\ApplicationTarget;
-use App\Nodifi\Lenders\Credentials\Testers\CredentialTester;
-use App\Nodifi\Lenders\Credentials\Testers\NullCredentialTester;
 use App\Nodifi\Lenders\Credentials\Testers\CredentialsTester;
 use App\Nodifi\Lenders\Credentials\Testers\NullCredentialsTester;
 use Illuminate\Contracts\Support\Arrayable;
