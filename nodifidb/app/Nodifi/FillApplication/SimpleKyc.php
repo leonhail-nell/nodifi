@@ -116,9 +116,9 @@ class SimpleKyc extends FillApplicationStrategy
 
         $business->abn_number = $businessOverview->businessNumber;
         $business->acn_number = $businessOverview->companyNumber;
-        $business->business_legal_name = $businessOverview->legalBusinessName;
-        $business->registered_business_name = $this->entitiesDetail()->name;
-        $business->nature_of_business = $businessOverview->lineOfBusiness;
+        $business->business_legal_name = Str::substr($businessOverview->legalBusinessName, 0, 255);
+        $business->registered_business_name = Str::substr($this->entitiesDetail()->name, 0, 255);
+        $business->nature_of_business = Str::substr($businessOverview->lineOfBusiness, 0, 80);
         $business->deposit_available = 'No';
         $business->last_tax_return_available = 'No';
         $business->cash_flow_forecast_available = 'No';
@@ -169,7 +169,7 @@ class SimpleKyc extends FillApplicationStrategy
             ->firstWhere('kind_id', KindsPart::applicant()->value)
             ?->child;
 
-        if (! $business) {
+        if (is_null($business)) {
             $business = $this->application->businesses()->save(
                 Business::create()
             );
@@ -201,7 +201,6 @@ class SimpleKyc extends FillApplicationStrategy
         /** @var \App\Nodifi\SimpleKyc\Resources\Response\GetApplicationData\EntitiesDetail */
         return tap(
             collect($this->getApplicationDataResponse->data->entitiesDetail)
-                ->where('entityDetails.entityType', 'Company')
                 ->where('entityDetails.businessNumber', $this->businessOverview()->businessNumber)
                 ->first(),
             function ($entitiesDetail) {

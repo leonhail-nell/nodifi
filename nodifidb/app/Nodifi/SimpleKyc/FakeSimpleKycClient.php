@@ -2,6 +2,7 @@
 
 namespace App\Nodifi\SimpleKyc;
 
+use App\Nodifi\Concerns\Makeable;
 use App\Nodifi\SimpleKyc\Contracts\Client;
 use App\Nodifi\SimpleKyc\Enum\ApplicationReportType;
 use App\Nodifi\SimpleKyc\Resources\Application;
@@ -25,6 +26,7 @@ use Tests\Concerns\HasPayloads;
 class FakeSimpleKycClient implements Client
 {
     use HasPayloads;
+    use Makeable;
 
     private Response $response;
 
