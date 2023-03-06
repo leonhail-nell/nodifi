@@ -4,7 +4,7 @@ use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 
-class AddLenderWisrColumns extends Migration
+return new class extends Migration
 {
     public function up()
     {
@@ -43,4 +43,4 @@ class AddLenderWisrColumns extends Migration
             $table->decimal('lender_wisr_living_utilities', 10, 2)->nullable()->after('lender_wisr_living_transportation_other');
         });
     }
-}
+};

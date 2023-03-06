@@ -6,7 +6,7 @@ use Illuminate\Support\Facades\Date;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
 
-class UpgradeTenancyPackage extends Migration
+return new class extends Migration
 {
     public function up()
     {
@@ -25,4 +25,4 @@ class UpgradeTenancyPackage extends Migration
             'updated_at' => Date::now(),
         ]);
     }
-}
+};

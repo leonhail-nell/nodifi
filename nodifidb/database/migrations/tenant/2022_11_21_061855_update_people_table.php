@@ -4,7 +4,7 @@ use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 
-class UpdatePeopleTable extends Migration
+return new class extends Migration
 {
     public function up()
     {
@@ -16,4 +16,4 @@ class UpdatePeopleTable extends Migration
             $table->renameColumn('position_on_card', 'medicare_position_on_card')->nullable()->after('medicare_colour_of_card');
         });
     }
-}
+};

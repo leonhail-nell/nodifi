@@ -4,7 +4,7 @@ use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 
-class CreateHemLenderScaleCriteriasTable extends Migration
+return new class extends Migration
 {
     public function up()
     {
@@ -19,4 +19,4 @@ class CreateHemLenderScaleCriteriasTable extends Migration
             $table->foreign('hem_scale_category_id')->references('id')->on('hem_scale_categories');
         });
     }
-}
+};

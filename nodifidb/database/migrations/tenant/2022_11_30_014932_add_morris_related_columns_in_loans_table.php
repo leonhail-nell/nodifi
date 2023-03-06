@@ -4,7 +4,7 @@ use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 
-class AddMorrisRelatedColumnsInLoansTable extends Migration
+return new class extends Migration
 {
     public function up()
     {
@@ -15,4 +15,4 @@ class AddMorrisRelatedColumnsInLoansTable extends Migration
             $table->string('lender_morris_credit_history')->nullable()->after('lender_morris_loan_purpose');
         });
     }
-}
+};

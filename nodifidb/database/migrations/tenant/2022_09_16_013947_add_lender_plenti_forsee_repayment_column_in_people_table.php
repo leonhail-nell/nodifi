@@ -4,7 +4,7 @@ use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 
-class AddLenderPlentiForseeRepaymentColumnInPeopleTable extends Migration
+return new class extends Migration
 {
     /**
      * Run the migrations.
@@ -17,4 +17,4 @@ class AddLenderPlentiForseeRepaymentColumnInPeopleTable extends Migration
             $table->tinyInteger('lender_plenti_forsee_repayment')->after('position_on_card')->default(0)->nullable();
         });
     }
-}
+};

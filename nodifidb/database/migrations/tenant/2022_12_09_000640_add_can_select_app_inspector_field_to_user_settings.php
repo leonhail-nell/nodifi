@@ -4,7 +4,7 @@ use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 
-class AddCanSelectAppInspectorFieldToUserSettings extends Migration
+return new class extends Migration
 {
     public function up()
     {
@@ -12,4 +12,4 @@ class AddCanSelectAppInspectorFieldToUserSettings extends Migration
             $table->tinyInteger('can_select_app_inspector')->after('can_select_application')->default(0)->nullable();
         });
     }
-}
+};

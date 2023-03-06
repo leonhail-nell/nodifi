@@ -4,7 +4,7 @@ use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 
-class CreateCentralLenderFacetsTable extends Migration
+return new class extends Migration
 {
     public function up()
     {
@@ -22,4 +22,4 @@ class CreateCentralLenderFacetsTable extends Migration
             $table->unique(['lender_id', 'applicant_type', 'loan_type', 'type']);
         });
     }
-}
+};

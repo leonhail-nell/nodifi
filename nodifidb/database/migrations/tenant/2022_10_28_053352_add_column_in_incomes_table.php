@@ -4,7 +4,7 @@ use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 
-class AddColumnInIncomesTable extends Migration
+return new class extends Migration
 {
     public function up()
     {
@@ -13,4 +13,4 @@ class AddColumnInIncomesTable extends Migration
             $table->string('lender_pepper_occupation')->after('lender_pepper_industry')->nullable();
         });
     }
-}
+};

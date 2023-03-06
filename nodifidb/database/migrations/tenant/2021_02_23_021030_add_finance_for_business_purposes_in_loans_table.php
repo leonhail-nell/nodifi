@@ -4,7 +4,7 @@ use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 
-class AddFinanceForBusinessPurposesInLoansTable extends Migration
+return new class extends Migration
 {
     /**
      * Run the migrations.
@@ -29,4 +29,4 @@ class AddFinanceForBusinessPurposesInLoansTable extends Migration
             $table->dropColumn(['finance_for_business_purposes']);
         });
     }
-}
+};

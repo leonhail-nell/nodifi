@@ -4,7 +4,7 @@ use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 
-class CreateAuxPlentiTables extends Migration
+return new class extends Migration
 {
     /**
      * Run the migrations.
@@ -49,4 +49,4 @@ class CreateAuxPlentiTables extends Migration
         Schema::drop('aux_plenti_incomes');
         Schema::drop('aux_plenti_loans');
     }
-}
+};

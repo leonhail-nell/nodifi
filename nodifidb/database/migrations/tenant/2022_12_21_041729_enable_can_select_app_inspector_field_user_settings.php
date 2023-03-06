@@ -5,7 +5,7 @@ use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Support\Facades\DB;
 
-class EnableCanSelectAppInspectorFieldUserSettings extends Migration
+return new class extends Migration
 {
     public function up()
     {
@@ -25,4 +25,4 @@ class EnableCanSelectAppInspectorFieldUserSettings extends Migration
                 'can_select_app_inspector' => 1,
             ]);
     }
-}
+};

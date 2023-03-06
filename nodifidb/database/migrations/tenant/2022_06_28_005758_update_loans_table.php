@@ -4,7 +4,7 @@ use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 
-class UpdateLoansTable extends Migration
+return new class extends Migration
 {
     /**
      * Run the migrations.
@@ -35,4 +35,4 @@ class UpdateLoansTable extends Migration
             $table->string('selected_lender_quote_algorithm_slug', 255)->after('lender_plenti_customer_paid_method_when_loan_due')->nullable();
         });
     }
-}
+};

@@ -4,7 +4,7 @@ use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 
-class AddActualFieldsToLoansTable extends Migration
+return new class extends Migration
 {
     /**
      * Run the migrations.
@@ -20,4 +20,4 @@ class AddActualFieldsToLoansTable extends Migration
             $table->double('actual_total_amount_financed')->after('actual_partner_split')->nullable();
         });
     }
-}
+};

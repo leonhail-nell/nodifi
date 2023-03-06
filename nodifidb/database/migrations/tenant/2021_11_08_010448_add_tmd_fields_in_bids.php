@@ -4,7 +4,7 @@ use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 
-class AddTmdFieldsInBids extends Migration
+return new class extends Migration
 {
     /**
      * Run the migrations.
@@ -31,4 +31,4 @@ class AddTmdFieldsInBids extends Migration
             $table->dropColumn(['tmd_client_fit', 'tmd_client_recommendation_reason', 'tmd_client_recommendation_reason_other']);
         });
     }
-}
+};

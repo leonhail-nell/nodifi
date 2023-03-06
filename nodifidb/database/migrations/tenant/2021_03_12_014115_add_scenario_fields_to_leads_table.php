@@ -4,7 +4,7 @@ use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 
-class AddScenarioFieldsToLeadsTable extends Migration
+return new class extends Migration
 {
     /**
      * Run the migrations.
@@ -34,4 +34,4 @@ class AddScenarioFieldsToLeadsTable extends Migration
             $table->dropColumn(['business_1_abn_number', 'business_1_gst_registered', 'name', 'description', 'strengths', 'concerns']);
         });
     }
-}
+};

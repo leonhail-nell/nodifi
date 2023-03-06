@@ -4,7 +4,7 @@ use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 
-class CreateFlexTagsTable extends Migration
+return new class extends Migration
 {
     private $prefix = 'flx1_';
 
@@ -44,4 +44,4 @@ class CreateFlexTagsTable extends Migration
         Schema::dropIfExists("{$this->prefix}flow_{$this->prefix}tag");
         Schema::dropIfExists("{$this->prefix}tags");
     }
-}
+};

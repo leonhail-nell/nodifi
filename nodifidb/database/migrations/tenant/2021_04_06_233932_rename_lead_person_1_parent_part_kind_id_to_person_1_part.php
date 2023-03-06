@@ -4,7 +4,7 @@ use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 
-class RenameLeadPerson1ParentPartKindIdToPerson1Part extends Migration
+return new class extends Migration
 {
     /**
      * Run the migrations.
@@ -29,4 +29,4 @@ class RenameLeadPerson1ParentPartKindIdToPerson1Part extends Migration
             $table->renameColumn('person_1_part', 'person_1_parent_part_kind_id');
         });
     }
-}
+};

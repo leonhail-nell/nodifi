@@ -4,7 +4,7 @@ use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 
-class AlterAssetBrokerFieldInQuoteSettings extends Migration
+return new class extends Migration
 {
     public function up()
     {
@@ -12,4 +12,4 @@ class AlterAssetBrokerFieldInQuoteSettings extends Migration
             $table->string('asset_broker')->after('customer_discount_rate')->nullable()->change();
         });
     }
-}
+};

@@ -4,7 +4,7 @@ use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 
-class AlterCreditOfficerNameColumnInApplicationsTable extends Migration
+return new class extends Migration
 {
     /**
      * Run the migrations.
@@ -17,4 +17,4 @@ class AlterCreditOfficerNameColumnInApplicationsTable extends Migration
             $table->renameColumn('credit_office_name', 'credit_officer_name')->change();
         });
     }
-}
+};

@@ -4,7 +4,7 @@ use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 
-class UpdateFieldsForFlex6216 extends Migration
+return new class extends Migration
 {
     /**
      * Run the migrations.
@@ -31,4 +31,4 @@ class UpdateFieldsForFlex6216 extends Migration
             $table->renameColumn('owner_user_id', 'created_by_user_id');
         });
     }
-}
+};

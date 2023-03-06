@@ -4,7 +4,7 @@ use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 
-class AddAssetBrokerFieldInUserSettings extends Migration
+return new class extends Migration
 {
     public function up()
     {
@@ -12,4 +12,4 @@ class AddAssetBrokerFieldInUserSettings extends Migration
             $table->boolean('asset_broker')->default(false)->after('can_select_application');
         });
     }
-}
+};

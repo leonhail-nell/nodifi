@@ -4,7 +4,7 @@ use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 
-class AddPositionOnCardColumnPeopleTable extends Migration
+return new class extends Migration
 {
     /**
      * Run the migrations.
@@ -17,4 +17,4 @@ class AddPositionOnCardColumnPeopleTable extends Migration
             $table->tinyInteger('position_on_card')->after('lender_society_one_visa_status')->nullable();
         });
     }
-}
+};

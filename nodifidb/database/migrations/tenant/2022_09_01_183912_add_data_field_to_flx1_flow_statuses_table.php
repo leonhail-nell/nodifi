@@ -4,7 +4,7 @@ use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 
-class AddDataFieldToFlx1FlowStatusesTable extends Migration
+return new class extends Migration
 {
     /**
      * Run the migrations.
@@ -17,4 +17,4 @@ class AddDataFieldToFlx1FlowStatusesTable extends Migration
             $table->json('data')->after('completed')->nullable();
         });
     }
-}
+};

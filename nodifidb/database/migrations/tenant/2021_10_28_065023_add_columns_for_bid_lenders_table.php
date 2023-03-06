@@ -4,7 +4,7 @@ use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 
-class AddColumnsForBidLendersTable extends Migration
+return new class extends Migration
 {
     /**
      * Run the migrations.
@@ -34,4 +34,4 @@ class AddColumnsForBidLendersTable extends Migration
             $table->dropColumn(['payment_terms', 'base_rate', 'customer_rate', 'brokerage_commission', 'total_commission', 'monthly_payment']);
         });
     }
-}
+};

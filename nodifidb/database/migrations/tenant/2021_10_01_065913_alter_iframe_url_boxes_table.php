@@ -4,7 +4,7 @@ use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 
-class AlterIframeUrlBoxesTable extends Migration
+return new class extends Migration
 {
     /**
      * Run the migrations.
@@ -31,4 +31,4 @@ class AlterIframeUrlBoxesTable extends Migration
             $table->dropColumn(['iframe_url', 'b2c_iframe_url', 'b2c_token']);
         });
     }
-}
+};

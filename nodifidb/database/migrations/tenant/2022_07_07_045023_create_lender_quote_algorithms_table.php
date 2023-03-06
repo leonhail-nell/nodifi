@@ -4,7 +4,7 @@ use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 
-class CreateLenderQuoteAlgorithmsTable extends Migration
+return new class extends Migration
 {
     /**
      * Run the migrations.
@@ -22,4 +22,4 @@ class CreateLenderQuoteAlgorithmsTable extends Migration
             $table->foreign('lender_id')->references('id')->on('lenders');
         });
     }
-}
+};

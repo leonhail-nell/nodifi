@@ -4,7 +4,7 @@ use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 
-class RenameSubsSfFields extends Migration
+return new class extends Migration
 {
     /**
      * Run the migrations.
@@ -33,4 +33,4 @@ class RenameSubsSfFields extends Migration
             $table->renameColumn('sf_opportunity', 'sf_opportunity_id');
         });
     }
-}
+};

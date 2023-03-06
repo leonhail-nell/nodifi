@@ -4,7 +4,7 @@ use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 
-class AddCloneFieldsToApplications extends Migration
+return new class extends Migration
 {
     /**
      * Run the migrations.
@@ -30,4 +30,4 @@ class AddCloneFieldsToApplications extends Migration
             $table->dropColumn(['source_application_id', 'clone']);
         });
     }
-}
+};

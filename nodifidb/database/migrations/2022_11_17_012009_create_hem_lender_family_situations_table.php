@@ -4,7 +4,7 @@ use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 
-class CreateHemLenderFamilySituationsTable extends Migration
+return new class extends Migration
 {
     public function up()
     {
@@ -19,4 +19,4 @@ class CreateHemLenderFamilySituationsTable extends Migration
             $table->unique(['lender_id', 'hem_family_situation_id'], 'lender_family_unique');
         });
     }
-}
+};

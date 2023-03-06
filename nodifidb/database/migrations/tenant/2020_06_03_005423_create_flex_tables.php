@@ -4,7 +4,7 @@ use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 
-class CreateFlexTables extends Migration
+return new class extends Migration
 {
     private $prefix = 'flx1_'; // {sub_model_code}{sub_model_version}_{standard_laravel_convention}
 
@@ -202,4 +202,4 @@ class CreateFlexTables extends Migration
             $table->dropForeign(['field_id']);
         });
     }
-}
+};

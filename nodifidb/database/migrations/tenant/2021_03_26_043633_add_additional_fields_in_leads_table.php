@@ -4,7 +4,7 @@ use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 
-class AddAdditionalFieldsInLeadsTable extends Migration
+return new class extends Migration
 {
     /**
      * Run the migrations.
@@ -30,4 +30,4 @@ class AddAdditionalFieldsInLeadsTable extends Migration
             $table->dropColumn(['expanded', 'person_1_parent_part_kind_id']);
         });
     }
-}
+};

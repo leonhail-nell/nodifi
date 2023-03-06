@@ -4,7 +4,7 @@ use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 
-class Flex13756 extends Migration
+return new class extends Migration
 {
     /**
      * Run the migrations.
@@ -67,4 +67,4 @@ class Flex13756 extends Migration
         Schema::dropIfExists('flx1_method_types');
         Schema::dropIfExists('flx1_methods');
     }
-}
+};

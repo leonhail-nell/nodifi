@@ -5,7 +5,7 @@ use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
 
-class ConvertApplicationFkToNullable extends Migration
+return new class extends Migration
 {
     const FAM_TABLES = [
         'loans', 'boxes', 'purchases', 'addresses', 'occupancies',
@@ -53,4 +53,4 @@ class ConvertApplicationFkToNullable extends Migration
             $table->unsignedInteger('application_id')->nullable($isNullable)->change();
         });
     }
-}
+};

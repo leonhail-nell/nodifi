@@ -4,7 +4,7 @@ use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 
-class AddCreditOfficerIdToApplication extends Migration
+return new class extends Migration
 {
     public function up()
     {
@@ -13,4 +13,4 @@ class AddCreditOfficerIdToApplication extends Migration
             $table->foreign('credit_officer_user_id')->references('id')->on('users');
         });
     }
-}
+};

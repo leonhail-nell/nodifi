@@ -4,7 +4,7 @@ use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 
-class CreateHemScaleCategoriesTable extends Migration
+return new class extends Migration
 {
     public function up()
     {
@@ -14,4 +14,4 @@ class CreateHemScaleCategoriesTable extends Migration
             $table->timestamps();
         });
     }
-}
+};

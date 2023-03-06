@@ -4,7 +4,7 @@ use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 
-class AddMissingQuoteFieldsFromNodInLoansTable extends Migration
+return new class extends Migration
 {
     /**
      * Run the migrations.
@@ -32,4 +32,4 @@ class AddMissingQuoteFieldsFromNodInLoansTable extends Migration
             $table->dropColumn(['requested_broker_fee', 'requested_writing_rate', 'customer_discount_rate', 'quoted_results']);
         });
     }
-}
+};

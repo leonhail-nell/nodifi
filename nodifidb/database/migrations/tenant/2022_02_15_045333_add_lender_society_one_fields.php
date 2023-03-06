@@ -4,7 +4,7 @@ use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 
-class AddLenderSocietyOneFields extends Migration
+return new class extends Migration
 {
     /**
      * Run the migrations.
@@ -35,4 +35,4 @@ class AddLenderSocietyOneFields extends Migration
             $table->dropColumn(['lender_society_one_occupation']);
         });
     }
-}
+};

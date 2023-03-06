@@ -4,7 +4,7 @@ use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 
-class AlterActiveEmailThemeIdToGroups extends Migration
+return new class extends Migration
 {
     public function up()
     {
@@ -12,4 +12,4 @@ class AlterActiveEmailThemeIdToGroups extends Migration
             $table->unsignedInteger('active_email_theme_id')->nullable()->after('active_theme_id');
         });
     }
-}
+};

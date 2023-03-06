@@ -4,7 +4,7 @@ use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 
-class AddB2cColumnsForBoxesTable extends Migration
+return new class extends Migration
 {
     /**
      * Run the migrations.
@@ -31,4 +31,4 @@ class AddB2cColumnsForBoxesTable extends Migration
             $table->dropColumn(['b2c_folder', 'b2c_token', 'b2c_iframe_url']);
         });
     }
-}
+};
