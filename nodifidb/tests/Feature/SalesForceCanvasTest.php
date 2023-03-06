@@ -12,6 +12,7 @@ use App\User;
 use Database\Seeders\Tests\TestingSeeder;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\App;
+use Illuminate\Support\Facades\URL;
 use Illuminate\Support\Str;
 use Illuminate\Testing\TestResponse;
 use Tests\Concerns\AuthenticatesApiUsers;
@@ -393,6 +394,8 @@ class SalesForceCanvasTest extends TenantedTestCase
         $tenant = $this->createTenant(['name' => 'Nodifi Experience'], 'nodifi.experience.test', createDatabase: true);
 
         $tenant->run(function (Tenant $tenant) use ($organisation) {
+            URL::forceRootUrl('http://nodifi.experience.test');
+
             $this->createClient(null, true);
 
             $this->prepareTenantDatabase($tenant);
@@ -433,7 +436,9 @@ class SalesForceCanvasTest extends TenantedTestCase
             'name' => "{$subdomain} Experience",
         ], "{$subdomain}.experience.test", createDatabase: true);
 
-        $tenant->run(function (Tenant $tenant) use ($organisation, $target) {
+        $tenant->run(function (Tenant $tenant) use ($organisation, $target, $subdomain) {
+            URL::forceRootUrl("http://{$subdomain}.experience.test");
+
             $this->seed(TestingSeeder::class);
 
             $this->createClient(null, true);

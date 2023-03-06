@@ -4,8 +4,6 @@ declare(strict_types=1);
 
 namespace App\Providers;
 
-use App\Jobs\InitialiseTenantRootUrl;
-use App\Jobs\RevertCentralRootUrl;
 use App\Jobs\Tenancy\MigrateDatabase;
 use App\Tenant;
 use Illuminate\Database\Eloquent\Builder;
@@ -77,7 +75,6 @@ class TenancyServiceProvider extends ServiceProvider
             ],
             Events\TenancyInitialized::class => [
                 Listeners\BootstrapTenancy::class,
-                InitialiseTenantRootUrl::class,
             ],
 
             Events\EndingTenancy::class => [],
@@ -88,9 +85,7 @@ class TenancyServiceProvider extends ServiceProvider
             Events\BootstrappingTenancy::class => [],
             Events\TenancyBootstrapped::class => [],
             Events\RevertingToCentralContext::class => [],
-            Events\RevertedToCentralContext::class => [
-                RevertCentralRootUrl::class,
-            ],
+            Events\RevertedToCentralContext::class => [],
 
             // Resource syncing
             Events\SyncedResourceSaved::class => [
