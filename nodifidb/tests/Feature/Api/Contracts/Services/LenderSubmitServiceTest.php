@@ -5,17 +5,25 @@ namespace Tests\Feature\Api\Contracts\Services;
 use App\Events\Services\TriggeredService;
 use App\Lenders\Integrations\NowFinance\SubmitApplication;
 use App\Models\Application\Application;
-use Illuminate\Support\Facades\Date;
+use GuzzleHttp\Psr7\Response;
+use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Event;
+use Tests\Concerns\MocksGuzzle;
 use Tests\Fakes\Nodifi\Lenders\SubmitApplication as FakeSubmitApplication;
 use Tests\TenantedTestCase;
 
 class LenderSubmitServiceTest extends TenantedTestCase
 {
+    use MocksGuzzle;
+
     /** @test */
     public function it_can_run_lender_submit_with_schema_assertion()
     {
-        Date::setTestNow('2023-01-05');
+        $this->mockGuzzle([
+            new Response(200),
+        ]);
+
+        Carbon::setTestNow('2023-01-05');
 
         Event::fake(TriggeredService::class);
 
@@ -24,10 +32,10 @@ class LenderSubmitServiceTest extends TenantedTestCase
         });
 
         /** @var \App\Models\Application\Application $application */
-        $application = factory(Application::class)->states([
-            'target-assister',
-            'with-loan-selected-lender-now-finance',
-        ])->create();
+        $application = Application::factory()
+            ->targetAssister()
+            ->withLoanSelectedLenderNowFinance()
+            ->create();
 
         $this
             ->postJson(route('run-service', 'lender-submit'), [

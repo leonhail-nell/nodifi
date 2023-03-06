@@ -8,7 +8,7 @@ use Illuminate\Validation\ValidationException;
 
 abstract class RunQuote extends BaseApi
 {
-    abstract protected function lender(): Lender;
+    abstract protected function lender(): ?Lender;
 
     abstract protected function makeRequest(): LenderQuoteRequest;
 

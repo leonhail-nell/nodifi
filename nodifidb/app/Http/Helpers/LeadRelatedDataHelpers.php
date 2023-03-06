@@ -128,28 +128,14 @@ class LeadRelatedDataHelpers
         return $mostParent;
     }
 
-    public static function getRecordTypeId($sf_object, $name, $subName = null)
+    public static function getRecordTypeId($sf_object, $name, $subName = null): ?string
     {
-        $path = CommonHelpers::isWindows() ? self::CONFIG_PATH_WINDOWS.'\recordtype.json' : self::CONFIG_PATH_LINUX.'/recordtype.json';
-        $recordTypePath = base_path($path);
-        $recordTypes = json_decode(file_get_contents($recordTypePath), true);
+        $recordTypes = json_decode(file_get_contents(resource_path('files/lookup/recordtype.json')), true);
 
-        switch ($sf_object) {
-            case 'Purchase__c':
-                $recordType = self::getTransformRecordType($name, $subName);
-                break;
-            default:
-                $recordType = $name;
-                break;
-        }
-
-        array_walk_recursive($recordTypes[$sf_object], function ($item, $key) use (&$recordTypeId, &$recordType) {
-            if ($item === $recordType) {
-                $recordTypeId = $key;
-            }
-        });
-
-        return $recordTypeId;
+        return collect($recordTypes[$sf_object] ?? [])->search(match ($sf_object) {
+            'Purchase__c' => self::getTransformRecordType($name, $subName),
+            default => $name,
+        }) ?: null;
     }
 
     private static function getTransformRecordType($name, $subName, $is_null = false)
@@ -488,41 +474,20 @@ class LeadRelatedDataHelpers
 
     public static function getChannel()
     {
-        $domain = tenant()->domains;
-        $tenant = explode('.', array_pop($domain))[0];
-
-        switch ($tenant) {
-            case 'onlineloans':
-                return 'OLOANS';
-                break;
-            case 'loanmarket':
-            case 'plan':
-            case 'choice':
-            case 'fast':
-            case 'byob':
-                return 'LMAF';
-                break;
-            default:
-                return 'NODIFI';
-                break;
-        }
+        return match (getCurrentTenantSubDomain()) {
+            'onlineloans' => 'OLOANS',
+            'loanmarket', 'plan', 'choice', 'fast', 'byob' => 'LMAF',
+            default => 'NODIFI',
+        };
     }
 
     public static function getLeadRecordType($loan_type)
     {
-        switch ($loan_type) {
-            case 'Unsecured':
-                $record_type = 'Unsecured';
-                break;
-            case 'Property Finance':
-                $record_type = 'Mortgage';
-                break;
-            default:
-                $record_type = 'Asset';
-                break;
-        }
-
-        return self::getRecordTypeId('Lead', $record_type);
+        return self::getRecordTypeId('Lead', match ($loan_type) {
+            'Unsecured' => 'Unsecured',
+            'Property Finance' => 'Mortgage',
+            default => 'Asset',
+        });
     }
 
     public static function getRelatedIncomeByPersonId($incomes, $person_id)

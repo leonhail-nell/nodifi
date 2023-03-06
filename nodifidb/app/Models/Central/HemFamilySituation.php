@@ -3,9 +3,12 @@
 namespace App\Models\Central;
 
 use App\Models\Model;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 
 class HemFamilySituation extends Model
 {
+    use HasFactory;
+
     public const SINGLE_0_DEPENDANTS = 1;
 
     public const SINGLE_1_DEPENDANT = 2;

@@ -22,7 +22,7 @@ class BusinessTest extends TenantedTestCase
     public function it_returns_the_paginated_list_of_businesses()
     {
         /** @var \App\Models\Application\Business $business */
-        $business = factory(Business::class, 2)->create();
+        $business = Business::factory()->times(2)->create();
 
         $this
             ->withResourceType('businesses')
@@ -36,7 +36,7 @@ class BusinessTest extends TenantedTestCase
     public function it_checks_the_schema_format_of_a_single_business()
     {
         /** @var \App\Models\Application\Business $business */
-        $business = factory(Business::class)->create();
+        $business = Business::factory()->create();
 
         $this
             ->withResourceType('businesses')
@@ -54,7 +54,7 @@ class BusinessTest extends TenantedTestCase
     public function it_sets_valid_for_gst_registered_enum_values(?string $boolean)
     {
         /** @var \App\Models\Application\Business $business */
-        $business = factory(Business::class)->create([
+        $business = Business::factory()->create([
             'gst_registered' => $boolean,
         ]);
 
@@ -74,7 +74,7 @@ class BusinessTest extends TenantedTestCase
     public function it_sets_valid_for_deposit_available_enum_values(?string $boolean)
     {
         /** @var \App\Models\Application\Business $business */
-        $business = factory(Business::class)->create([
+        $business = Business::factory()->create([
             'deposit_available' => $boolean,
         ]);
 
@@ -94,7 +94,7 @@ class BusinessTest extends TenantedTestCase
     public function it_sets_valid_for_last_tax_return_available_enum_values(?string $boolean)
     {
         /** @var \App\Models\Application\Business $business */
-        $business = factory(Business::class)->create([
+        $business = Business::factory()->create([
             'last_tax_return_available' => $boolean,
         ]);
 
@@ -114,7 +114,7 @@ class BusinessTest extends TenantedTestCase
     public function it_sets_valid_for_cash_flow_forecast_available_enum_values(?string $boolean)
     {
         /** @var \App\Models\Application\Business $business */
-        $business = factory(Business::class)->create([
+        $business = Business::factory()->create([
             'cash_flow_forecast_available' => $boolean,
         ]);
 

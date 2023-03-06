@@ -1,4 +1,5 @@
 <?php 
+
 	$bgcolor = '';
 
 	if(isset(tenant()->domains))
@@ -58,7 +59,7 @@
 
 			        <p align="center" style="margin-bottom: 0px;">Please login to continue</p><br />
 
-			        @if (count($errors) > 0)
+                   @if ($errors->any())
 			            @foreach($errors->all() as $error)
 			                <div class="alert alert-danger">
 			                    {{ $error }}

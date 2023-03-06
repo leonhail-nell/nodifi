@@ -1,6 +1,8 @@
 <?php
 
+use App\Http\Controllers\Auth;
 use Illuminate\Support\Facades\Route;
+use Stancl\Tenancy\Middleware\InitializeTenancyByDomain;
 
 /*
 |--------------------------------------------------------------------------
@@ -8,36 +10,9 @@ use Illuminate\Support\Facades\Route;
 |--------------------------------------------------------------------------
 */
 
-// test routes
+Route::middleware(['universal', InitializeTenancyByDomain::class])->group(function () {
+    Route::get('login/{provider}', [Auth\ProviderLoginController::class, 'redirectToProvider'])->name('sso-login');
+    Route::get('login/{provider}/callback', [Auth\ProviderLoginController::class, 'handleProviderCallback'])->name('sso-callback');
 
-Route::group(['prefix' => 'test'], function () {
-    Route::get('/examples', 'Test\ExamplesTestController@index');
-    Route::get('/validation', 'Test\ValidationTestController@index');
-    Route::get('/jobs/{resource}', 'Test\JobsTestController@index');
-    Route::get('/jobs/salesforce-flow-completed/{flow}/{app_id}', 'Test\JobsTestController@salesforceFlowCompleted');
-    Route::get('/salesforce-fetch-broker-data/{broker_id}', 'Test\SalesforceFetchBrokerDataTestController@index');
-    Route::get('/simple-kyc', 'Test\SimpleKycTestController@index');
-});
-
-Route::middleware('universal')->group(function () {
-    Route::redirect('/', 'login');
-
-    Route::get('login', 'Auth\LoginController@showLoginForm')->middleware('redirect.login');
-    Route::post('login', 'Auth\LoginController@login');
-    Route::post('logout', 'Auth\LoginController@logout');
-
-    Route::get('login/{provider}', 'Auth\ProviderLoginController@redirectToProvider')->name('sso-login');
-    Route::get('login/{provider}/callback', 'Auth\ProviderLoginController@handleProviderCallback')->name('sso-callback');
-
-    Route::post('salesforce/authorise', 'Auth\AuthoriseSalesForceCanvas')->name('authorise-salesforce-canvas');
-});
-
-Route::middleware('internal.only')->group(function () {
-    Route::get('/api/docs/v1/', 'ApiDocsController@index');
-    Route::get('/api/docs/v1/{page}', 'ApiDocsController@page');
-});
-
-Route::middleware('auth')->group(function () {
-    // email testing
-    Route::get('/tools/email-tester', 'Tools\EmailTesterController@index');
+    Route::post('salesforce/authorise', Auth\AuthoriseSalesForceCanvas::class)->name('authorise-salesforce-canvas');
 });

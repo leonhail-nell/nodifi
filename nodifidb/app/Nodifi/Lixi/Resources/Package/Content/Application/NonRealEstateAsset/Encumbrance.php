@@ -8,7 +8,7 @@ use App\Nodifi\Lixi\Concerns\UniquelyIdentified;
 use App\Nodifi\Lixi\Enum\NonRealEstateAssetEncumbrance;
 use App\Nodifi\Lixi\Enum\NonRealEstateSecurityPriority;
 use App\Nodifi\Lixi\LixiDataTransferObject;
-use Illuminate\Support\Carbon;
+use Carbon\CarbonInterface;
 
 class Encumbrance extends LixiDataTransferObject
 {
@@ -27,7 +27,7 @@ class Encumbrance extends LixiDataTransferObject
 
     public ?string $registeredNumber;
 
-    public ?Carbon $registrationDate;
+    public ?CarbonInterface $registrationDate;
 
     public function __construct(array $parameters = [])
     {

@@ -154,7 +154,7 @@ class SynchroniseProductBibleTest extends TestCase
             ],
         ]);
 
-        factory(Lender::class, 10)->state('with-facets')->create();
+        Lender::factory()->count(10)->withFacets()->create();
 
         $this
             ->artisan('sync:product-bible')
@@ -173,7 +173,7 @@ class SynchroniseProductBibleTest extends TestCase
     {
         $this->mockGoogleClient();
 
-        factory(Lender::class, 10)->state('with-facets')->create();
+        Lender::factory()->count(10)->withFacets()->create();
 
         config([
             'google.product_bible' => [

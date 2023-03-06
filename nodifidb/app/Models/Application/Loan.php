@@ -5,10 +5,13 @@ namespace App\Models\Application;
 use App\Models\Model;
 use App\Nodifi\DataTransferObjects\LenderSubmissionFields;
 use App\Nodifi\Enum\Values\LoanType;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class Loan extends Model
 {
+    use HasFactory;
+
     // foreign key name
     protected const FOREIGN_KEY_NAME = 'loan_id';
 
@@ -304,7 +307,7 @@ class Loan extends Model
 
     public function isUnsecured(): bool
     {
-        return optional(LoanType::tryFrom($this->loan_type))->isUnsecured() ?: false;
+        return LoanType::tryFrom($this->loan_type)?->equals(LoanType::unsecured()) ?: false;
     }
 
     public function isSecured(): bool

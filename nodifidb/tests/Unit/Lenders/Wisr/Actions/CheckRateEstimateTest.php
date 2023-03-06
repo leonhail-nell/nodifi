@@ -1,13 +1,15 @@
 <?php
 
-namespace Tests\Unit\Lenders\Wisr;
+namespace Tests\Unit\Lenders\Wisr\Actions;
 
 use App\Lenders\Integrations\Wisr\Actions\ApplicationSubmission\CheckRateEstimateStatus;
 use App\Lenders\Integrations\Wisr\Exceptions\RateEstimateException;
 use Illuminate\Http\Response;
+use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Date;
 use Sammyjo20\Saloon\Http\MockResponse;
 use Sammyjo20\SaloonLaravel\Facades\Saloon;
+use Tests\Unit\Lenders\Wisr\ApplicationSubmissionTest;
 
 /**
  * @group Lenders
@@ -37,7 +39,7 @@ final class CheckRateEstimateTest extends ApplicationSubmissionTest
     /** @test */
     public function it_handles_a_pending_rate_estimate_reaching_timeout()
     {
-        Date::setTestNow('2023-02-10 12:36:00');
+        Carbon::setTestNow('2023-02-10 12:36:00');
 
         $pending = MockResponse::make(
             $this->fixture('payloads/lender-integrations/wisr/pending-check-rate-estimate-response'),
@@ -45,8 +47,8 @@ final class CheckRateEstimateTest extends ApplicationSubmissionTest
         );
 
         Saloon::fake([
-            fn () => tap($pending, fn () => Date::setTestNow(Date::now()->addSeconds(59))),
-            fn () => tap($pending, fn () => Date::setTestNow(Date::now()->addSeconds(2))),
+            fn () => tap($pending, fn () => Carbon::setTestNow(Date::now()->addSeconds(59))),
+            fn () => tap($pending, fn () => Carbon::setTestNow(Date::now()->addSeconds(2))),
         ]);
 
         $this->traveler->setWisrApplicationId('pending-wisr-application-id');

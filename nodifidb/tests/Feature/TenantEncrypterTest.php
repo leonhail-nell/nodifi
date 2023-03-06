@@ -3,14 +3,13 @@
 namespace Tests\Feature;
 
 use App\Nodifi\Encryption\Encrypter;
+use App\Tenant;
 use Illuminate\Contracts\Encryption\DecryptException;
 use Illuminate\Encryption\Encrypter as IlluminateEncrypter;
-use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\Crypt;
 use Illuminate\Support\Str;
 use RuntimeException;
-use Stancl\Tenancy\Tenant;
 use Tests\TenantedTestCase;
 
 class TenantEncrypterTest extends TenantedTestCase
@@ -18,9 +17,7 @@ class TenantEncrypterTest extends TenantedTestCase
     /** @test */
     public function it_can_resolve_a_tenant_encrypter_with_base64_tenant_key()
     {
-        config(['tenancy.create_database' => true]);
-
-        $tenant = Tenant::create('encryption.testing.localhost');
+        $tenant = $this->createTenant(domain: 'encryption.testing.localhost', createDatabase: true);
 
         $this->assertNotNull($tenant->tenant_key);
 
@@ -36,9 +33,10 @@ class TenantEncrypterTest extends TenantedTestCase
     /** @test */
     public function it_can_resolve_a_tenant_encrypter_with_string_tenant_key()
     {
-        config(['tenancy.create_database' => true]);
-
-        $tenant = tap(Tenant::create('encryption.testing.localhost'), function (Tenant $tenant) {
+        $tenant = tap($this->createTenant(
+            domain: 'encryption.testing.localhost',
+            createDatabase: true
+        ), function (Tenant $tenant) {
             $tenant->tenant_key = Str::random(32);
             $tenant->save();
         });
@@ -57,11 +55,12 @@ class TenantEncrypterTest extends TenantedTestCase
     /** @test */
     public function it_throws_an_exception_when_tenant_key_is_null()
     {
-        config(['tenancy.create_database' => true]);
-
         $this->expectException(RuntimeException::class);
 
-        tap(Tenant::create('encryption.testing.localhost'), function (Tenant $tenant) {
+        tap($this->createTenant(
+            domain: 'encryption.testing.localhost',
+            createDatabase: true
+        ), function (Tenant $tenant) {
             $tenant->tenant_key = null;
             $tenant->save();
         })->run(fn () => App::make(Encrypter::class));
@@ -70,12 +69,13 @@ class TenantEncrypterTest extends TenantedTestCase
     /** @test */
     public function it_throws_an_exception_when_tenant_key_does_not_exist()
     {
-        config(['tenancy.create_database' => true]);
-
         $this->expectException(RuntimeException::class);
 
-        tap(Tenant::create('encryption.testing.localhost'), function (Tenant $tenant) {
-            $tenant->data = Arr::except($tenant->data, ['tenant_key']);
+        tap($this->createTenant(
+            domain: 'encryption.testing.localhost',
+            createDatabase: true
+        ), function (Tenant $tenant) {
+            unset($tenant->tenant_key);
             $tenant->save();
         })->run(fn () => App::make(Encrypter::class));
     }
@@ -115,18 +115,16 @@ class TenantEncrypterTest extends TenantedTestCase
     /** @test */
     public function a_tenant_cannot_decrypt_something_encrypted_by_another_tenant()
     {
-        config(['tenancy.create_database' => true]);
-
         $input = 'no cross-tenant leakage';
 
-        $encrypted = Tenant::create('some.testing.localhost')->run(function () use ($input) {
-            return App::make(Encrypter::class)->encrypt($input);
-        });
+        $encrypted = $this
+            ->createTenant(domain: 'some.testing.localhost', createDatabase: true)
+            ->run(fn () => App::make(Encrypter::class)->encrypt($input));
 
         $this->expectException(DecryptException::class);
 
-        Tenant::create('another.testing.localhost')->run(function () use ($encrypted) {
-            App::make(Encrypter::class)->decrypt($encrypted);
-        });
+        $this
+            ->createTenant(domain: 'another.testing.localhost', createDatabase: true)
+            ->run(fn () => App::make(Encrypter::class)->decrypt($encrypted));
     }
 }

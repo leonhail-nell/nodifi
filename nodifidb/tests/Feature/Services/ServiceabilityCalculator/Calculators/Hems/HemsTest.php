@@ -2,8 +2,8 @@
 
 namespace Tests\Feature\Services\ServiceabilityCalculator\Calculators\Hems;
 
-use HemsLendersSeeder;
-use HemsTableSeeder;
+use Database\Seeders\HemsLendersSeeder;
+use Database\Seeders\HemsTableSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\Feature\Services\ServiceabilityCalculator\Calculators\CalculatorTestCase;
 

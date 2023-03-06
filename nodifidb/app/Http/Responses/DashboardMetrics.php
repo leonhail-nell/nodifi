@@ -61,7 +61,7 @@ class DashboardMetrics implements Responsable
                     ->toArray() ?: $this->defaults();
 
                 return array_merge($calculations, [
-                    'conversions' => $calculations['applications']
+                    'conversions' => $calculations['applications'] > 0
                         ? round(($calculations['settlements'] / $calculations['applications']) * 100, 1).'%'
                         : '0%',
                 ]);

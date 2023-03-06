@@ -5,10 +5,11 @@ namespace Tests\Feature\Console;
 use App\Models\Application\Connector;
 use App\Models\Application\ConnectorType;
 use App\User;
+use Database\Seeders\DatabaseSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Str;
-use Stancl\Tenancy\Tenant;
+use Stancl\Tenancy\Database\Models\Tenant;
 use Tests\TestCase;
 
 /**
@@ -30,7 +31,10 @@ class AddConnectorTest extends TestCase
             'tenancy.delete_database_after_tenant_deletion' => true,
         ]);
 
-        $this->tenant = tenancy()->create(Str::random(10).'.nodifi.test', ['name' => 'Tenant Connector']);
+        $this->tenant = tenancy()->model()->create([
+            'name' => 'Tenant Connector',
+        ]);
+        $this->tenant->createDomain(Str::random(10).'.nodifi.test');
 
         $this->beforeApplicationDestroyed(fn () => $this->tenant->delete());
     }
@@ -54,11 +58,11 @@ class AddConnectorTest extends TestCase
 
         $this->artisan('tenants:seed', [
             '--tenants' => $this->tenant->id,
-            '--class' => 'DatabaseSeeder',
+            '--class' => DatabaseSeeder::class,
         ]);
 
         /** @var \App\User $user */
-        $user = $this->tenant->run(fn () => factory(User::class)->state('active')->create());
+        $user = $this->tenant->run(fn () => User::factory()->active()->create());
 
         $this
             ->artisan('tenants:add-connector')
@@ -91,11 +95,11 @@ class AddConnectorTest extends TestCase
 
         $this->artisan('tenants:seed', [
             '--tenants' => $this->tenant->id,
-            '--class' => 'DatabaseSeeder',
+            '--class' => DatabaseSeeder::class,
         ]);
 
         /** @var \App\User $user */
-        $user = $this->tenant->run(fn () => factory(User::class)->state('active')->create());
+        $user = $this->tenant->run(fn () => User::factory()->active()->create());
 
         $this
             ->artisan('tenants:add-connector')
@@ -129,9 +133,9 @@ class AddConnectorTest extends TestCase
     /** @test */
     public function it_identifies_a_tenant_without_encryption_key()
     {
-        $this->markTestSkipped('weird transaction issues');
-
-        $this->tenant->deleteKey('tenant_key');
+        $this->tenant->update([
+            'tenant_key' => null,
+        ]);
 
         $this
             ->artisan('tenants:add-connector')

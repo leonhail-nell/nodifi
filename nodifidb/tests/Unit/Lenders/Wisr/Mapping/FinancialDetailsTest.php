@@ -28,7 +28,7 @@ final class FinancialDetailsTest extends ApplicationSubmissionTest
     public function it_handles_taxable_income_details()
     {
         $this->traveler->getApplication()->getPrimaryPerson()->incomes()->save(
-            factory(ApplicationIncome::class)->state('secondary-age-pension')->make([
+            ApplicationIncome::factory()->secondaryAgePension()->make([
                 'gross_annual_income' => 123456.0,
             ])
         );

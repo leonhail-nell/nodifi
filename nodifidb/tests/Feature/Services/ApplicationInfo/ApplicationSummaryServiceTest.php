@@ -71,8 +71,7 @@ final class ApplicationSummaryServiceTest extends ApplicationInfoServiceTest
     public function it_handles_invalid_monthly_frequency()
     {
         /** @var \App\Models\Application\Application $application */
-        $application = factory(Application::class)
-            ->states('grouped', 'consumer-joint', 'app-summary', 'target-assister')
+        $application = Application::factory()->grouped()->consumerJoint()->appSummary()->targetAssister()
             ->create();
 
         $application->expenses()->create([
@@ -114,8 +113,7 @@ final class ApplicationSummaryServiceTest extends ApplicationInfoServiceTest
     public function it_returns_key_information_and_loan_details_with_matched_data()
     {
         /** @var \App\Models\Application\Application $application */
-        $application = factory(Application::class)
-            ->states('grouped', 'consumer-joint', 'app-summary', 'target-assister')
+        $application = Application::factory()->grouped()->consumerJoint()->appSummary()->targetAssister()
             ->create();
 
         $response = $this
@@ -168,8 +166,7 @@ final class ApplicationSummaryServiceTest extends ApplicationInfoServiceTest
     public function submitted_date_will_be_lender_submitted_date_when_target_is_lender()
     {
         /** @var \App\Models\Application\Application $application */
-        $application = factory(Application::class)
-            ->states('grouped', 'consumer-joint', 'app-summary', 'target-lender')
+        $application = Application::factory()->grouped()->consumerJoint()->appSummary()->targetLender()
             ->create();
 
         $this->assertTrue($application->target->isLender());

@@ -178,7 +178,7 @@ class LixiTransactionValidationTest extends TenantedTestCase
 
         Passport::actingAs($this->resolveActor('admin'));
 
-        factory(User::class)->states('inactive')->create([
+        User::factory()->inactive()->create([
             'email' => 'not.active@nodifi.test',
         ]);
 
@@ -280,7 +280,7 @@ class LixiTransactionValidationTest extends TenantedTestCase
     public function it_requires_a_group_that_can_own_applications()
     {
         /** @var \App\Models\Application\Group $group */
-        $group = factory(Group::class)->state('cannot-own-applications')->create();
+        $group = Group::factory()->cannotOwnApplications()->create();
 
         /** @var \App\User $actor */
         $actor = tap($this->resolveActor('admin'), fn (User $user) => $user->groups()->attach($group));
@@ -305,7 +305,7 @@ class LixiTransactionValidationTest extends TenantedTestCase
     public function it_disallows_a_group_the_request_user_cannot_access()
     {
         /** @var \App\Models\Application\Group $group */
-        $group = factory(Group::class)->state('can-own-applications')->create();
+        $group = Group::factory()->canOwnApplications()->create();
 
         /** @var \App\User $actor */
         Passport::actingAs($actor = $this->resolveActor('group_app_manager'));
@@ -327,12 +327,12 @@ class LixiTransactionValidationTest extends TenantedTestCase
     public function it_allows_a_group_the_request_user_can_access()
     {
         /** @var \App\Models\Application\Group $group */
-        $group = factory(Group::class)->state('can-own-applications')->create();
+        $group = Group::factory()->canOwnApplications()->create();
 
         /** @var \App\User $actor */
         $actor = tap($this->resolveActor('tenant_app_manager'), fn (User $actor) => $actor->groups()->attach($group));
 
-        factory(User::class)->state('active')->create([
+        User::factory()->active()->create([
             'email' => 'chris.sims@nodifi.test',
         ])->groups()->attach($actor->groups->first());
 

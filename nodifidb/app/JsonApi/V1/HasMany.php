@@ -29,8 +29,6 @@ class HasMany extends JsonApiHasMany
 {
     /**
      * @param  Model  $record
-     * @param  array  $relationship
-     * @param  EncodingParametersInterface  $parameters
      * @return void
      */
     public function update($record, array $relationship, EncodingParametersInterface $parameters)
@@ -93,8 +91,6 @@ class HasMany extends JsonApiHasMany
 
     /**
      * @param  Relations\HasMany|Relations\MorphMany  $relation
-     * @param  Collection  $existing
-     * @param $updated
      */
     // NOTE: Overwrote the parent's sync function
     protected function sync($relation, Collection $existing, Collection $updated, $strategy = 'attach')
@@ -124,7 +120,6 @@ class HasMany extends JsonApiHasMany
 
     /**
      * @param  Relations\HasMany|Relations\MorphMany  $relation
-     * @param  Collection  $remove
      */
     // NOTE: Overwrote the parent's detach function
     protected function detach($relation, Collection $remove)

@@ -3,9 +3,12 @@
 namespace App\Models\Application;
 
 use App\Models\Model;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 
 class TermGroup extends Model
 {
+    use HasFactory;
+
     protected const FOREIGN_KEY_NAME = 'term_group_id';
 
     protected $fillable = [

@@ -5,10 +5,13 @@ namespace App\Models\Application;
 use App\Models\Flex\Flow;
 use App\Models\Model;
 use App\User;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Laravel\Passport\Passport;
 
 class EventLog extends Model
 {
+    use HasFactory;
+
     // foreign key name
     protected const FOREIGN_KEY_NAME = 'event_log_id';
 

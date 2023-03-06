@@ -22,7 +22,7 @@ class ExpenseTest extends TenantedTestCase
     public function it_returns_the_paginated_list_of_expenses()
     {
         /** @var \App\Models\Application\Expense $expense */
-        $expense = factory(Expense::class, 2)->create();
+        $expense = Expense::factory()->times(2)->create();
 
         $this
             ->withResourceType('expenses')
@@ -40,7 +40,7 @@ class ExpenseTest extends TenantedTestCase
     public function it_sets_valid_expense_group_enum_values(?string $expenseGroup)
     {
         /** @var \App\Models\Application\Expense $expense */
-        $expense = factory(Expense::class)->create([
+        $expense = Expense::factory()->create([
             'expense_group' => $expenseGroup,
         ]);
 
@@ -60,7 +60,7 @@ class ExpenseTest extends TenantedTestCase
     public function it_sets_valid_payment_frequency_enum_values(?string $paymentFrequency)
     {
         /** @var \App\Models\Application\Expense $expense */
-        $expense = factory(Expense::class)->create([
+        $expense = Expense::factory()->create([
             'payment_frequency' => $paymentFrequency,
         ]);
 
@@ -80,7 +80,7 @@ class ExpenseTest extends TenantedTestCase
     public function it_sets_valid_financial_institution_enum_values(?string $financialInstitution)
     {
         /** @var \App\Models\Application\Expense $expense */
-        $expense = factory(Expense::class)->create([
+        $expense = Expense::factory()->create([
             'financial_institution' => $financialInstitution,
         ]);
 
@@ -100,7 +100,7 @@ class ExpenseTest extends TenantedTestCase
     public function it_sets_valid_to_be_paid_out_enum_values(?string $toBePaidOut)
     {
         /** @var \App\Models\Application\Expense $expense */
-        $expense = factory(Expense::class)->create([
+        $expense = Expense::factory()->create([
             'to_be_paid_out' => $toBePaidOut,
         ]);
 

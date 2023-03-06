@@ -6,7 +6,7 @@ use App\Nodifi\Lixi\Concerns\ParsesDates;
 use App\Nodifi\Lixi\Enum\YesNo;
 use App\Nodifi\Lixi\LixiDataTransferObject;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\TrustApplicant\IncomePrior\Addback;
-use Illuminate\Support\Carbon;
+use Carbon\CarbonInterface;
 
 class IncomePrior extends LixiDataTransferObject
 {
@@ -14,7 +14,7 @@ class IncomePrior extends LixiDataTransferObject
 
     public ?Addback $addback;
 
-    public ?Carbon $endDate;
+    public ?CarbonInterface $endDate;
 
     public ?YesNo $incomeGreaterThanPreviousYear;
 
@@ -24,7 +24,7 @@ class IncomePrior extends LixiDataTransferObject
     /** @var float|int|null */
     public $profitBeforeTax;
 
-    public ?Carbon $startDate;
+    public ?CarbonInterface $startDate;
 
     public ?YesNo $taxOfficeAssessments;
 

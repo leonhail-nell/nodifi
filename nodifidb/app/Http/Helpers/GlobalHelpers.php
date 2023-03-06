@@ -57,18 +57,18 @@ if (! function_exists('getMiddlewareData')) {
 }
 
 if (! function_exists('getCurrentTenant')) {
-    function getCurrentTenant()
+    function getCurrentTenant(): string
     {
-        return tenant()->data['name'] ?? 'Nodifi';
+        /** @psalm-suppress NoInterfaceProperties */
+        return tenancy()->tenant->name ?? 'Nodifi';
     }
 }
 
 if (! function_exists('getCurrentTenantSubDomain')) {
-    function getCurrentTenantSubDomain()
+    function getCurrentTenantSubDomain(): ?string
     {
-        $domain = Arr::first(tenant()->domains);
-
-        return Arr::first(explode('.', $domain));
+        /** @psalm-suppress NoInterfaceProperties */
+        return Arr::first(explode('.', tenant()->domains->first()->domain));
     }
 }
 
@@ -89,7 +89,7 @@ if (! function_exists('getNodifiDataUrl')) {
     {
         $protocol = config('app.nodifi_cloud_protocol');
         $subDomain = getCurrentTenantSubDomain();
-        $domain = config('tenancy.central_domain');
+        $domain = Arr::last(config('tenancy.central_domains'));
 
         return "$protocol://$subDomain.$domain";
     }

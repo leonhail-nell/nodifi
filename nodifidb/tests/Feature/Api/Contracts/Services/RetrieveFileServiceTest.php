@@ -22,7 +22,7 @@ class RetrieveFileServiceTest extends TenantedTestCase
     public function it_can_retrieve_files_from_application()
     {
         /** @var \App\Models\Application\Application */
-        $application = factory(Application::class)->create();
+        $application = Application::factory()->create();
 
         Storage::putFileAs("files/{$application->guid}", UploadedFile::fake()->create('sample.txt'), 'sample.txt');
         Storage::putFileAs("files/{$application->guid}", UploadedFile::fake()->create('sample.json'), 'sample.json');

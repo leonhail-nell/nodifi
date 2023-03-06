@@ -8,7 +8,7 @@ use App\Nodifi\Lixi\Enum\ProofCodeTrust;
 use App\Nodifi\Lixi\Enum\YesNo;
 use App\Nodifi\Lixi\LixiDataTransferObject;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\TrustApplicant\Income\Addback;
-use Illuminate\Support\Carbon;
+use Carbon\CarbonInterface;
 
 class Income extends LixiDataTransferObject
 {
@@ -17,7 +17,7 @@ class Income extends LixiDataTransferObject
 
     public ?Addback $addback;
 
-    public ?Carbon $endDate;
+    public ?CarbonInterface $endDate;
 
     public ?YesNo $incomeGreaterThanPreviousYear;
 
@@ -31,7 +31,7 @@ class Income extends LixiDataTransferObject
 
     public ?YesNo $proofSighted;
 
-    public ?Carbon $startDate;
+    public ?CarbonInterface $startDate;
 
     public ?YesNo $taxOfficeAssessments;
 

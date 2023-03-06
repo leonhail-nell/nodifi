@@ -2,12 +2,12 @@
 
 namespace App\Nodifi\Lixi\Concerns;
 
-use Illuminate\Support\Carbon;
+use Carbon\CarbonInterface;
 use Illuminate\Support\Facades\Date;
 
 trait ParsesDates
 {
-    public function parseDate(?string $date): ?Carbon
+    public function parseDate(?string $date): ?CarbonInterface
     {
         if (blank($date)) {
             return null;

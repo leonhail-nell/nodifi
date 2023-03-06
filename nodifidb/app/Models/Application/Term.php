@@ -3,10 +3,13 @@
 namespace App\Models\Application;
 
 use App\Models\Model;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Support\Collection;
 
 class Term extends Model
 {
+    use HasFactory;
+
     protected const FOREIGN_KEY_NAME = 'term_id';
 
     protected $fillable = [

@@ -53,8 +53,8 @@ final class IncomeTest extends ApplicationSubmissionTest
     {
         return [
             'Monthly' => [119442.0, 119442.0, 'Monthly', 'monthly'],
-            'Weekly' => [119442.0, 517582.0, 'Weekly', 'weekly'],
-            'Fortnightly' => [119442.0, 258791.0, 'Fortnightly', 'fortnightly'],
+            'Weekly' => [119442.0, 119442.0, 'Weekly', 'monthly'],
+            'Fortnightly' => [119442.0, 119442.0, 'Fortnightly', 'monthly'],
         ];
     }
 }

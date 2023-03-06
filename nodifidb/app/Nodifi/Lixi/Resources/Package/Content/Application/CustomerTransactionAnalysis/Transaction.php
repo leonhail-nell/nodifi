@@ -8,7 +8,7 @@ use App\Nodifi\Lixi\Concerns\UniquelyIdentified;
 use App\Nodifi\Lixi\Enum\AggregatedTransactionsCategoryType;
 use App\Nodifi\Lixi\Enum\TransactionType;
 use App\Nodifi\Lixi\LixiDataTransferObject;
-use Illuminate\Support\Carbon;
+use Carbon\CarbonInterface;
 
 class Transaction extends LixiDataTransferObject
 {
@@ -21,7 +21,7 @@ class Transaction extends LixiDataTransferObject
 
     public ?AggregatedTransactionsCategoryType $category;
 
-    public ?Carbon $date;
+    public ?CarbonInterface $date;
 
     public ?string $description;
 

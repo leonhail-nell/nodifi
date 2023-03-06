@@ -1,82 +1,117 @@
 <?php
 
-/** @var \Illuminate\Database\Eloquent\Factory $factory */
+namespace Database\Factories;
 
 use App\Models\Application\Connector;
 use App\Models\Application\Group;
 use App\User;
-use Faker\Generator as Faker;
+use Illuminate\Database\Eloquent\Factories\Factory;
 use Illuminate\Support\Facades\Date;
 use Illuminate\Support\Str;
 
-$factory->define(User::class, fn (Faker $faker) => [
-    'username' => $username = Str::random(),
-    'email' => "{$username}@nodifi.test",
-    'email_verified_at' => Date::now(),
-    'password' => '$2y$10$FAOee1fvKCMgHXE4PW4qr.XadxCLYOBdZs6say1k36kotgtO4sWFi', // secret
-    'remember_token' => 'yes',
-]);
+class UserFactory extends Factory
+{
+    /**
+     * Configure the model factory.
+     *
+     * @return $this
+     */
+    public function configure()
+    {
+        return $this->afterCreating(function (User $user) {
+            if (! $user->userSetting) {
+                $user->userSetting()->create();
+            }
 
-$factory->afterCreating(User::class, function (User $user) {
-    if (! $user->userSetting()->exists()) {
-        $user->userSetting()->create();
+            if ($user->roles->isEmpty()) {
+                $user->roles()->sync(['5-1']);
+            }
+
+            $user->refresh();
+        });
     }
 
-    if ($user->roles->isEmpty()) {
-        $user->roles()->sync(['5-1']);
+    /**
+     * Define the model's default state.
+     *
+     * @return array
+     */
+    public function definition()
+    {
+        return [
+            'username' => $username = Str::random(),
+            'email' => "{$username}@nodifi.test",
+            'email_verified_at' => Date::now(),
+            'password' => '$2y$10$FAOee1fvKCMgHXE4PW4qr.XadxCLYOBdZs6say1k36kotgtO4sWFi',
+            // secret
+            'remember_token' => 'yes',
+        ];
     }
-});
 
-$factory->state(User::class, 'active', fn () => [
-    'active' => 1,
-]);
+    public function active()
+    {
+        return $this->state(fn () => [
+            'active' => 1,
+        ]);
+    }
 
-$factory->state(User::class, 'inactive', fn () => [
-    'active' => 0,
-]);
+    public function inactive()
+    {
+        return $this->state(fn () => [
+            'active' => 0,
+        ]);
+    }
 
-$factory
-    ->state(User::class, 'registered', fn () => [])
-    ->afterCreatingState(User::class, 'registered', function (User $user) {
-        $user->roles()->attach(['5-1']);
-    });
+    public function registered()
+    {
+        return $this->afterCreating(function (User $user) {
+            $user->roles()->attach(['5-1']);
+        });
+    }
 
-$factory
-    ->state(User::class, 'group-app-manager', fn () => [])
-    ->afterCreatingState(User::class, 'group-app-manager', function (User $user) {
-        $user->roles()->attach(['4-1', '5-1']);
-    });
+    public function groupAppManager()
+    {
+        return $this->afterCreating(function (User $user) {
+            $user->roles()->attach(['4-1', '5-1']);
+        });
+    }
 
-$factory
-    ->state(User::class, 'admin', fn () => [])
-    ->afterCreatingState(User::class, 'admin', function (User $user) {
-        $user->roles()->attach(['1-1', '5-1']);
-    });
+    public function admin()
+    {
+        return $this->afterCreating(function (User $user) {
+            $user->roles()->attach(['1-1', '5-1']);
+        });
+    }
 
-$factory
-    ->state(User::class, 'b2b', fn () => [])
-    ->afterCreatingState(User::class, 'b2b', function (User $user) {
-        $user->userSetting()->update(['bid' => 0, 'b2b' => 1]);
-        $user->refresh();
-    });
+    public function b2b()
+    {
+        return $this->afterCreating(function (User $user) {
+            $user->userSetting()->update(['bid' => 0, 'b2b' => 1]);
+            $user->refresh();
+        });
+    }
 
-$factory
-    ->state(User::class, 'b2c', fn () => [])
-    ->afterCreatingState(User::class, 'b2c', function (User $user) {
-        $user->userSetting()->update(['bid' => 0, 'b2b' => 0]);
-        $user->refresh();
-    });
+    public function b2c()
+    {
+        return $this->afterCreating(function (User $user) {
+            $user->userSetting()->update(['bid' => 0, 'b2b' => 0]);
+            $user->refresh();
+        });
+    }
 
-$factory
-    ->state(User::class, 'grouped', fn () => [])
-    ->afterCreatingState(User::class, 'grouped', function (User $user) {
-        $user->groups()->save(factory(Group::class)->make());
-    });
+    public function grouped()
+    {
+        return $this->afterCreating(function (User $user) {
+            $user->groups()->save(Group::factory()->make());
+        });
+    }
 
-$factory
-    ->state(User::class, 'with-connector', fn () => [])
-    ->afterCreatingState(User::class, 'with-connector', function (User $user) {
-        $user->ownedConnectors()->save(
-            factory(Connector::class)->state('with-type')->make()
-        );
-    });
+    public function withConnector()
+    {
+        return $this->afterCreating(function (User $user) {
+            $user->ownedConnectors()->save(
+                Connector::factory()->withType()->make()
+            );
+        });
+    }
+}

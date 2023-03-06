@@ -24,7 +24,7 @@ class InitDataServiceTest extends TenantedTestCase
     public function it_can_get_init_data_service_details()
     {
         /** @var \App\Models\Application\Application $application */
-        $application = factory(Application::class)->state('consumer-individual')->create();
+        $application = Application::factory()->consumerIndividual()->create();
         $this->prepFlowConfig($application, config('nodifi-api-service-init-data.flow_group.b2b-consumer-personal.default'));
 
         $this
@@ -45,11 +45,11 @@ class InitDataServiceTest extends TenantedTestCase
 
     private function prepFlowConfig($application, $flowConfigSlug = 'test-flow-slug')
     {
-        $flow = factory(Flow::class)->create(['slug' => $flowConfigSlug]);
+        $flow = Flow::factory()->create(['slug' => $flowConfigSlug]);
         $status = $application->flowStatuses()->create();
         $status->flow()->associate($flow)->save();
 
-        $layout = factory(Layout::class)->create();
+        $layout = Layout::factory()->create();
         collect(['First', 'Second', 'Third', 'Fourth', 'Fifth'])
              ->map(fn ($name, $key): Step => Step::make([
                  'name' => $name,

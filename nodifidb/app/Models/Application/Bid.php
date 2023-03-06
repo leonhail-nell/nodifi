@@ -3,11 +3,14 @@
 namespace App\Models\Application;
 
 use App\Models\Model;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Support\Facades\Storage;
 use League\Flysystem\AwsS3v3\AwsS3Adapter;
 
 class Bid extends Model
 {
+    use HasFactory;
+
     // foreign key name
     protected const FOREIGN_KEY_NAME = 'bid_id';
 

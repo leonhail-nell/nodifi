@@ -5,11 +5,14 @@ namespace App\Models\Application;
 use App\Http\Helpers\JsonApi\Resources;
 use App\Models\Model;
 use App\User;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Str;
 
 class QuoteSetting extends Model
 {
+    use HasFactory;
+
     // default `type`
     const TYPE = 'quote-settings';
 

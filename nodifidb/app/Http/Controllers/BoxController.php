@@ -27,8 +27,12 @@ class BoxController extends Controller
         // check if domain is set (from a job)
         if (! $domain) {
             $host = request()->getHost();
-            $tenant = tenancy()->findByDomain($host);
-            $domain = $tenant->domains[0];
+            $tenant = tenancy()
+                ->model()
+                ->with('domains')
+                ->whereHas('domains', fn ($query) => $query->where('domain', $host))
+                ->first();
+            $domain = $tenant->domains->first()->domain;
         }
 
         $app = Application::find($application_id);

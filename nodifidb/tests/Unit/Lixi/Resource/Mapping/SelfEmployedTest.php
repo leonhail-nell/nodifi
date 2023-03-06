@@ -3,7 +3,7 @@
 namespace Tests\Unit\Lixi\Resource\Mapping;
 
 use App\Nodifi\Lixi\Resources\Package\Content\Application\PersonApplicant\Employment\SelfEmployed;
-use Illuminate\Support\Facades\Date;
+use Illuminate\Support\Carbon;
 use Illuminate\Testing\Assert;
 use Tests\Unit\Lixi\Resource\MappingTest;
 
@@ -16,7 +16,7 @@ class SelfEmployedTest extends MappingTest
     /** @test */
     public function it_correctly_maps_self_employment()
     {
-        Date::setTestNow('2022-05-25');
+        Carbon::setTestNow('2022-05-25');
 
         $employment = new SelfEmployed($this->fixture('employment-self-employed'));
 

@@ -61,13 +61,13 @@ class RelatedKindsRequiredByKindsTest extends TenantedTestCase
     public function it_has_valid_related_records_within_the_bound_range()
     {
         /** @var \App\Models\Application\Asset $asset */
-        $asset = tap(factory(Asset::class)->create(), function (Asset $asset) {
+        $asset = tap(Asset::factory()->create(), function (Asset $asset) {
             $asset->kind()->associate($this->kinds::resource('assets', 3))->save();
         });
 
         collect($this->relatedKinds)->reverse()->take(4)->each(function ($kind_id) use ($asset) {
             $asset->incomes()->save(
-                factory(Income::class)->make(['kind_id' => $kind_id])
+                Income::factory()->make(['kind_id' => $kind_id])
             );
         });
 
@@ -78,7 +78,7 @@ class RelatedKindsRequiredByKindsTest extends TenantedTestCase
     public function it_has_valid_related_records_below_the_minimum_required()
     {
         /** @var \App\Models\Application\Asset $asset */
-        $asset = tap(factory(Asset::class)->create(), function (Asset $asset) {
+        $asset = tap(Asset::factory()->create(), function (Asset $asset) {
             $asset->kind()->associate($this->kinds::resource('assets', 4))->save();
         });
 
@@ -89,7 +89,7 @@ class RelatedKindsRequiredByKindsTest extends TenantedTestCase
             ->combine(collect($this->wrongRelatedKinds)->reverse()->take(2))
             ->each(function ($kind_id) use ($asset) {
                 $asset->incomes()->save(
-                    factory(Income::class)->make(['kind_id' => $kind_id])
+                    Income::factory()->make(['kind_id' => $kind_id])
                 );
             });
 
@@ -100,14 +100,14 @@ class RelatedKindsRequiredByKindsTest extends TenantedTestCase
     public function it_has_valid_related_kinds_above_the_maximum_allowed()
     {
         /** @var \App\Models\Application\Asset $asset */
-        $asset = tap(factory(Asset::class)->create(), function (Asset $asset) {
+        $asset = tap(Asset::factory()->create(), function (Asset $asset) {
             $asset->kind()->associate($this->kinds::resource('assets', 5))->save();
         });
 
         // Use 5 related records to satisfy the maximum related records condition.
         collect($this->relatedKinds)->reverse()->take(5)->each(function ($kind_id) use ($asset) {
             $asset->incomes()->save(
-                factory(Income::class)->make(['kind_id' => $kind_id])
+                Income::factory()->make(['kind_id' => $kind_id])
             );
         });
 

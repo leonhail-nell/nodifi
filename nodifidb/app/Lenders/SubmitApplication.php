@@ -10,7 +10,7 @@ use Sammyjo20\Saloon\Http\SaloonResponse;
 
 abstract class SubmitApplication extends BaseApi
 {
-    abstract protected function lender(): Lender;
+    abstract protected function lender(): ?Lender;
 
     abstract protected function makeRequest(): ?SaloonRequest;
 

@@ -41,11 +41,11 @@ class LixiTransactionServiceTest extends TenantedTestCase
         $actor->load('groups');
 
         /** @var \App\User $user */
-        $user = factory(User::class)->state('active')->create();
+        $user = User::factory()->active()->create();
         $user->groups()->attach($actor->groups->first()->getKey());
 
         /** @var \App\User $owner */
-        $owner = factory(User::class)->state('active')->create([
+        $owner = User::factory()->active()->create([
             'email' => 'chris.sims@nodifi.test',
         ]);
         $owner->groups()->attach($actor->groups->first()->getKey());
@@ -93,10 +93,10 @@ class LixiTransactionServiceTest extends TenantedTestCase
         $actor->load('groups');
 
         /** @var \App\User $user */
-        $user = factory(User::class)->state('active')->create();
+        $user = User::factory()->active()->create();
         $user->groups()->attach($actor->groups->first()->getKey());
 
-        factory(User::class)->state('active')->create([
+        User::factory()->active()->create([
             'email' => 'chris.sims@nodifi.test',
         ])->groups()->attach($actor->groups->first());
 
@@ -134,7 +134,7 @@ class LixiTransactionServiceTest extends TenantedTestCase
             $actor->load('groups');
         });
 
-        $owner = tap(factory(User::class)->state('active')->create([
+        $owner = tap(User::factory()->active()->create([
             'email' => 'chris.sims@nodifi.test',
         ]), fn (User $user) => $user->groups()->attach($actor->groups->first()));
 
@@ -184,7 +184,7 @@ class LixiTransactionServiceTest extends TenantedTestCase
             $actor->load('groups');
         });
 
-        factory(User::class)->state('active')->create([
+        User::factory()->active()->create([
             'email' => 'chris.sims@nodifi.test',
         ])->groups()->attach($actor->groups->first());
 
@@ -218,7 +218,7 @@ class LixiTransactionServiceTest extends TenantedTestCase
             $actor->load('groups');
         });
 
-        factory(User::class)->state('active')->create([
+        User::factory()->active()->create([
             'email' => 'chris.sims@nodifi.test',
         ])->groups()->attach($actor->groups->first());
 
@@ -270,7 +270,7 @@ class LixiTransactionServiceTest extends TenantedTestCase
             $actor->load('groups');
         });
 
-        $owner = tap(factory(User::class)->state('active')->create([
+        $owner = tap(User::factory()->active()->create([
             'email' => 'chris.sims@nodifi.test',
         ]), fn (User $user) => $user->groups()->attach($actor->groups->firstWhere('name', 'My Group')));
 

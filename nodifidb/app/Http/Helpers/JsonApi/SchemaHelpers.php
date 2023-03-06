@@ -2,7 +2,7 @@
 
 namespace App\Http\Helpers\JsonApi;
 
-use Carbon\Carbon;
+use Illuminate\Support\Facades\Date;
 
 class SchemaHelpers
 {
@@ -49,6 +49,6 @@ class SchemaHelpers
     {
         $format = in_array($type, ['date', 'date:Y-m-d', 'datetime:Y-m-d']) ? 'Y-m-d' : 'Y-m-d H:i:s';
 
-        return Carbon::parse($value)->format($format);
+        return Date::parse($value)->format($format);
     }
 }

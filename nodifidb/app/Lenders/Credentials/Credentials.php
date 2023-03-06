@@ -19,6 +19,7 @@ use App\Models\Application\Connector;
 use App\Models\Application\ConnectorType;
 use App\Models\Application\LenderQuoteAlgorithm;
 use App\Nodifi\Concerns\Makeable;
+use App\Nodifi\Enum\Values\ApplicationTarget;
 use Illuminate\Contracts\Support\Arrayable;
 use Illuminate\Contracts\Support\Jsonable;
 use Illuminate\Support\Facades\Validator;
@@ -98,7 +99,7 @@ abstract class Credentials implements Arrayable, Jsonable, Stringable
 
     public static function forApplication(Application $application): self
     {
-        if (optional($application->target)->isAssister()) {
+        if ($application->target?->equals(ApplicationTarget::assister()) ?: false) {
             return static::forAssisterApplication($application);
         }
 

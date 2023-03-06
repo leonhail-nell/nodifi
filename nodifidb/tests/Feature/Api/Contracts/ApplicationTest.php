@@ -24,7 +24,7 @@ class ApplicationTest extends TenantedTestCase
     public function it_returns_an_individual_application()
     {
         /** @var \App\Models\Application\Application $application */
-        $application = factory(Application::class)->create();
+        $application = Application::factory()->create();
 
         $this
             ->withResourceType('applications')
@@ -42,7 +42,7 @@ class ApplicationTest extends TenantedTestCase
     public function it_sets_valid_target_enum_values(?string $target)
     {
         /** @var \App\Models\Application\Application $application */
-        $application = factory(Application::class)->create([
+        $application = Application::factory()->create([
             'target' => $target,
         ]);
 
@@ -58,7 +58,7 @@ class ApplicationTest extends TenantedTestCase
     public function it_identifies_invalid_target_enum_value()
     {
         /** @var \App\Models\Application\Application $application */
-        $application = tap(factory(Application::class)->make()->setRawAttributes([
+        $application = tap(Application::factory()->make()->setRawAttributes([
             'target' => 'Invalid',
         ]), fn (Application $application) => $application->save());
 
@@ -78,7 +78,7 @@ class ApplicationTest extends TenantedTestCase
     public function it_sets_valid_status_enum_values(?string $status)
     {
         /** @var \App\Models\Application\Application $application */
-        $application = factory(Application::class)->create([
+        $application = Application::factory()->create([
             'status' => $status,
         ]);
 
@@ -95,7 +95,7 @@ class ApplicationTest extends TenantedTestCase
     {
         /** @var \App\Models\Application\Application $application */
         $application = tap(
-            factory(Application::class)->create(),
+            Application::factory()->create(),
             fn (Application $application) => $application->setRawAttributes([
                 'status' => 'Invalid',
             ])->save()
@@ -117,7 +117,7 @@ class ApplicationTest extends TenantedTestCase
     public function it_sets_valid_stage_enum_values(?string $stage)
     {
         /** @var \App\Models\Application\Application $application */
-        $application = factory(Application::class)->create([
+        $application = Application::factory()->create([
             'stage' => $stage,
         ]);
 
@@ -134,7 +134,7 @@ class ApplicationTest extends TenantedTestCase
     {
         /** @var \App\Models\Application\Application $application */
         $application = tap(
-            factory(Application::class)->create(),
+            Application::factory()->create(),
             fn (Application $application) => $application->setRawAttributes([
                 'stage' => 'Invalid',
             ])->save()
@@ -152,7 +152,7 @@ class ApplicationTest extends TenantedTestCase
     public function it_returns_the_paginated_list_of_applications()
     {
         /** @var \Illuminate\Database\Collection<array-key, \App\Models\Application\Application> $applications */
-        $applications = factory(Application::class)->create();
+        $applications = Application::factory()->create();
 
         $this
             ->withResourceType('applications')
@@ -166,7 +166,8 @@ class ApplicationTest extends TenantedTestCase
     public function it_should_delete_an_application_without_commitment_relation()
     {
         /** @var \Illuminate\Database\Collection<array-key, \App\Models\Application\Application> $applications */
-        $application = factory(Application::class)->create();
+        $application = Application::factory()->create();
+
         $this
             ->withResourceType('applications')
             ->doDelete($application->getKey())
@@ -177,12 +178,12 @@ class ApplicationTest extends TenantedTestCase
     public function it_should_return_forbidden_access_when_deleting_an_application_with_commitment_relation()
     {
         /** @var \Illuminate\Database\Collection<array-key, \App\Models\Application\Application> $applications */
-        $application = factory(Application::class)->create([
+        $application = Application::factory()->create([
             'owner_user_id' => $this->resolveActor('admin')->id,
         ]);
         /** @var \App\Models\Application\Commitment $commitment */
         $application->commitments()->save(
-            factory(Commitment::class)->make([
+            Commitment::factory()->make([
                 'committer_user_id' => $application->owner_user_id,
                 'application_id' => $application->id,
             ])

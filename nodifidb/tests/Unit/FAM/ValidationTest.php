@@ -27,8 +27,8 @@ class ValidationTest extends TenantedTestCase
         [$parent, , $relationshipToChild] = $parentData;
         [$child, $childRelationshipType, $relationshipToParent] = $childData;
 
-        $parents = factory($parent)->times(2)->create();
-        $children = factory($child)->times(2)->create();
+        $parents = $parent::factory()->count(2)->create();
+        $children = $child::factory()->count(2)->create();
 
         // relationship
         $parentsChild = $parents->first()->$relationshipToChild()->save($children->first());

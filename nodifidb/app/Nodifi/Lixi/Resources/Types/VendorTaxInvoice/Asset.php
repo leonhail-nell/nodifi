@@ -6,7 +6,7 @@ use App\Nodifi\Lixi\Concerns\ParsesDates;
 use App\Nodifi\Lixi\Concerns\Sequenced;
 use App\Nodifi\Lixi\Enum\GoodsDelivery;
 use App\Nodifi\Lixi\LixiDataTransferObject;
-use Illuminate\Support\Carbon;
+use Carbon\CarbonInterface;
 
 class Asset extends LixiDataTransferObject
 {
@@ -15,7 +15,7 @@ class Asset extends LixiDataTransferObject
 
     public ?string $assetDescription;
 
-    public ?Carbon $deliveryDate;
+    public ?CarbonInterface $deliveryDate;
 
     /** @var float|int|null */
     public $depositPaid;

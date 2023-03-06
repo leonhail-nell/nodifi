@@ -5,6 +5,7 @@ namespace Tests\Feature\Permissions\Applications\Fam\RelatedResource;
 use App\Models\Application\Application;
 use App\User;
 use CloudCreativity\LaravelJsonApi\Testing\MakesJsonApiRequests;
+use Illuminate\Support\Str;
 use Illuminate\Testing\Assert;
 use Laravel\Passport\Passport;
 use Tests\Concerns\AuthenticatesApiUsers;
@@ -29,8 +30,9 @@ abstract class IncludeRelatedResourceTest extends TenantedTestCase
         string $relationship,
         string $relationshipName
     ) {
-        $application = factory(Application::class)
-            ->state("with-{$relationship}")
+        $state = sprintf('with%s', Str::ucfirst($relationship));
+
+        $application = Application::factory()->{$state}()
             ->create()
             ->load($relationship);
 

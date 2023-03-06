@@ -4,9 +4,12 @@ namespace App\Models\Application;
 
 use App\Models\Flex\Listener;
 use App\Models\Model;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 
 class Event extends Model
 {
+    use HasFactory;
+
     // foreign key name
     protected const FOREIGN_KEY_NAME = 'event_id';
 

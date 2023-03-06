@@ -5,10 +5,13 @@ namespace App\Models\Flex;
 use App\Models\Application\EventLog;
 use App\Models\Application\Field;
 use App\Models\Application\ValidationRule;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 
 class Flow extends FlexModel
 {
+    use HasFactory;
+
     const SOURCE_NAMES = [
         'request-a-call',
         'apply-now',

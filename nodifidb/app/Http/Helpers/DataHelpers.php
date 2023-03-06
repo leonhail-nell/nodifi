@@ -2,8 +2,8 @@
 
 namespace App\Http\Helpers;
 
-use Carbon\Carbon;
 use Illuminate\Support\Arr;
+use Illuminate\Support\Facades\Date;
 use Illuminate\Support\Str;
 
 class DataHelpers
@@ -224,7 +224,7 @@ class DataHelpers
 
     public static function parseDateFormat($date, $format = 'Y-m-d H:i:s')
     {
-        $date = Carbon::parse(strtotime($date))->format($format);
+        $date = Date::parse(strtotime($date))->format($format);
 
         return $date;
     }

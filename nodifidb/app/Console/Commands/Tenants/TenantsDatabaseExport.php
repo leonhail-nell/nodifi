@@ -3,8 +3,8 @@
 namespace App\Console\Commands\Tenants;
 
 use App\Libraries\NodifiDBHelperCommand;
-use Carbon\Carbon;
 use Illuminate\Console\Command;
+use Illuminate\Support\Facades\Date;
 
 class TenantsDatabaseExport extends Command
 {
@@ -86,7 +86,7 @@ class TenantsDatabaseExport extends Command
             }
         }
 
-        $filename = Carbon::now()->format('Y_m_d_His').'_'.$dbName;
+        $filename = Date::now()->format('Y_m_d_His').'_'.$dbName;
         $connection = [
             'password' => $config['password'],
             'username' => $config['username'],

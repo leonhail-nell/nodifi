@@ -4,8 +4,14 @@ namespace Tests\Feature\Permissions\Applications\Fam\RelatedResource;
 
 use App\Models\Application\Application;
 use App\User;
+use Illuminate\Support\Str;
 use Laravel\Passport\Passport;
 
+/**
+ * @group Permissions
+ * @group FAM
+ * @group FAM-Related
+ */
 final class UserTest extends IncludeRelatedResourceTest
 {
     public function actor(): User
@@ -23,8 +29,9 @@ final class UserTest extends IncludeRelatedResourceTest
         string $relationship,
         string $relationshipName
     ) {
-        $application = factory(Application::class)
-            ->state("with-{$relationship}")
+        $state = sprintf('with%s', Str::ucfirst($relationship));
+
+        $application = Application::factory()->{$state}()
             ->create()
             ->load($relationship);
 

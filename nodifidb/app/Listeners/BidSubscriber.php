@@ -15,7 +15,8 @@ class BidSubscriber
                 'bid.bidLenders',
                 'eventLogs' => fn ($query) => $query->where('event_id', 6)->latest()->take(1),
             ])->firstWhere('guid', $event->application->guid),
-            tenant()->name,
+            /** @psalm-suppress NoInterfaceProperties */
+            tenancy()->tenant->name,
         );
     }
 

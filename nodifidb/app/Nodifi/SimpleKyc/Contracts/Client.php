@@ -12,9 +12,9 @@ use App\Nodifi\SimpleKyc\Resources\Response\GetApplicationsResponse;
 use App\Nodifi\SimpleKyc\Resources\Response\GetApplicationStatusResponse;
 use App\Nodifi\SimpleKyc\Resources\Response\GetApplicationTreeServiceResponse;
 use App\Nodifi\SimpleKyc\Resources\Response\GetApplicationTreeServicesResponse;
-use DateTime;
+use Carbon\CarbonInterface;
 use Illuminate\Contracts\Support\MessageBag;
-use Zttp\ZttpResponse;
+use Illuminate\Http\Client\Response;
 
 interface Client
 {
@@ -31,7 +31,7 @@ interface Client
      *
      * When the $createdTo argument is omitted, the $createdFrom value will be used.
      */
-    public function getApplications(DateTime $createdFrom, ?DateTime $createdTo = null): GetApplicationsResponse;
+    public function getApplications(CarbonInterface $createdFrom, ?CarbonInterface $createdTo = null): GetApplicationsResponse;
 
     /**
      * Check on the lookup status before proceeding with additional processing.
@@ -88,7 +88,7 @@ interface Client
     /**
      * Return the full response from the previous request.
      */
-    public function response(): ?ZttpResponse;
+    public function response(): ?Response;
 
     /**
      * Return the JSON payload from the previous request.

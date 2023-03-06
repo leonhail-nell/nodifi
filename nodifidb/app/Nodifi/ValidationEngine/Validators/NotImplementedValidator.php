@@ -2,7 +2,6 @@
 
 namespace App\Nodifi\ValidationEngine\Validators;
 
-use App\Models\Application\Validation;
 use App\Nodifi\ValidationEngine\ValidatorInterface;
 
 /**

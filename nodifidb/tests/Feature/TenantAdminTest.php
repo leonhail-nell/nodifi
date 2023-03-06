@@ -5,7 +5,8 @@ namespace Tests\Feature;
 use App\Http\Helpers\JsonApi\Resources;
 use App\Permission;
 use App\User;
-use Database\Seeds\Flex\V1\Bits\BaseData;
+use Database\Seeders\Flex\V1\Bits\BaseData;
+use Database\Seeders\Tenant\TenantName\TenantNameDatabaseSeeder;
 use Illuminate\Auth\AuthenticationException;
 use Illuminate\Database\Events\MigrationsEnded;
 use Illuminate\Database\Events\MigrationsStarted;
@@ -13,9 +14,7 @@ use Illuminate\Foundation\Testing\DatabaseMigrations;
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\Config;
 use Illuminate\Support\Facades\Event;
-use Stancl\Tenancy\Exceptions\DomainsOccupiedByOtherTenantException;
-use Stancl\Tenancy\Exceptions\TenantCouldNotBeIdentifiedException;
-use Stancl\Tenancy\Tenant;
+use Stancl\Tenancy\Database\Models\Tenant;
 use Tests\Concerns\CleansUpTenants;
 use Tests\TestCase;
 
@@ -68,47 +67,44 @@ class TenantAdminTest extends TestCase
         tap(tenancy()->findByDomain('testing.localhost'), function (Tenant $tenant) {
             $this->assertInstanceOf(Tenant::class, $tenant);
 
-            $this->assertArrayHasKey('tenant_key', $tenant->data);
-            $this->assertNotNull($tenant->data['tenant_key']);
+            $this->assertNotNull($tenant->tenant_key);
         });
     }
 
     /** @test */
     public function it_cannot_create_a_tenant_with_a_duplicate_domain()
     {
-        tenancy()->create('testing.localhost');
-
-        $this->expectException(DomainsOccupiedByOtherTenantException::class);
+        tap(tenancy()->model()->create(), function (Tenant $tenant) {
+            $tenant->addDomains('testing.localhost');
+        });
 
         $this
-            ->withoutExceptionHandling()
             ->actingAs($this->centralUser())
             ->post('/tenant-admin/add', [
                 'tenant_name' => 'testing',
             ])
-            ->assertStatus(500);
+            ->assertSessionHasErrors('tenant_name');
     }
 
     /** @test */
     public function it_disallows_access_from_unauthorised_domains()
     {
-        Config::set(['tenancy.exempt_domains' => []]);
-
-        $this->expectException(TenantCouldNotBeIdentifiedException::class);
+        Config::set(['tenancy.central_domains' => []]);
 
         $this
-            ->withoutExceptionHandling()
             ->actingAs($this->centralUser())
             ->post('/tenant-admin/add', [
                 'tenant_name' => 'testing',
             ])
-            ->assertStatus(500);
+            ->assertNotFound();
     }
 
     /** @test */
     public function it_reveals_destructive_actions_in_non_production()
     {
-        tenancy()->create('thisisatest.localhost');
+        tap(tenancy()->model()->create(), function (Tenant $tenant) {
+            $tenant->addDomains('thisisatest.localhost');
+        });
 
         $this
             ->actingAs($this->centralUser())
@@ -124,7 +120,9 @@ class TenantAdminTest extends TestCase
     {
         $this->simulateProduction();
 
-        tenancy()->create('thisisatest.localhost');
+        tap(tenancy()->model()->create(), function (Tenant $tenant) {
+            $tenant->addDomains('thisisatest.localhost');
+        });
 
         $this
             ->actingAs($this->centralUser())
@@ -140,7 +138,9 @@ class TenantAdminTest extends TestCase
     {
         $this->simulateProduction();
 
-        $tenant = tenancy()->create('undeletable.localhost');
+        $tenant = tap(tenancy()->model()->create(), function (Tenant $tenant) {
+            $tenant->addDomains('undeletable.localhost');
+        });
 
         $this
             ->actingAs($this->centralUser())
@@ -157,7 +157,9 @@ class TenantAdminTest extends TestCase
     /** @test */
     public function it_allows_deleting_tenants_out_of_production()
     {
-        $tenant = tenancy()->create('deletable.localhost');
+        $tenant = tap(tenancy()->model()->create(), function (Tenant $tenant) {
+            $tenant->addDomains('deletable.localhost');
+        });
 
         $this
             ->actingAs($this->centralUser())
@@ -178,7 +180,9 @@ class TenantAdminTest extends TestCase
 
         $this->simulateProduction();
 
-        $tenant = tenancy()->create('unrefreshable.localhost');
+        $tenant = tap(tenancy()->model()->create(), function (Tenant $tenant) {
+            $tenant->addDomains('unrefreshable.localhost');
+        });
 
         $this
             ->actingAs($this->centralUser())
@@ -198,7 +202,9 @@ class TenantAdminTest extends TestCase
     /** @test */
     public function it_strips_the_domain_from_the_display_name()
     {
-        tenancy()->create('somekindoftest.localhost');
+        tap(tenancy()->model()->create(), function (Tenant $tenant) {
+            $tenant->addDomains('somekindoftest.localhost');
+        });
 
         $this
             ->actingAs($this->centralUser())
@@ -226,7 +232,9 @@ class TenantAdminTest extends TestCase
     /** @test */
     public function it_migrates_a_new_tenant_database()
     {
-        $tenant = tenancy()->create('testmigrate');
+        $tenant = tap(tenancy()->model()->create(), function (Tenant $tenant) {
+            $tenant->addDomains('testmigrate');
+        });
 
         $this
             ->actingAs($user = $this->centralUser())
@@ -244,7 +252,9 @@ class TenantAdminTest extends TestCase
     /** @test */
     public function it_seeds_a_new_tenant()
     {
-        $tenant = tenancy()->create('testseed');
+        $tenant = tap(tenancy()->model()->create(), function (Tenant $tenant) {
+            $tenant->addDomains('testseed');
+        });
 
         Artisan::call('tenants:migrate', [
             '--tenants' => [$tenant->id],
@@ -264,12 +274,9 @@ class TenantAdminTest extends TestCase
     /** @test */
     public function it_runs_a_tenant_specific_seeder_if_it_exists()
     {
-        $tenant = tenancy()->create('tenantname');
-
-        Artisan::call('tenants:migrate', [
-            '--tenants' => [$tenant->id],
-            '--force' => true,
-        ]);
+        $tenant = tap(tenancy()->model()->create(), function (Tenant $tenant) {
+            $tenant->addDomains('tenant-name');
+        });
 
         $artisan = Artisan::spy();
 
@@ -284,7 +291,7 @@ class TenantAdminTest extends TestCase
             ->shouldHaveReceived('call')
             ->with('tenants:seed', [
                 '--tenants' => [$tenant->id],
-                '--class' => 'TenantnameDatabaseSeeder',
+                '--class' => TenantNameDatabaseSeeder::class,
                 '--force' => true,
             ]);
     }
@@ -292,7 +299,9 @@ class TenantAdminTest extends TestCase
     /** @test */
     public function it_can_setup_flex_for_a_tenant()
     {
-        $tenant = tenancy()->create('flex');
+        $tenant = tap(tenancy()->model()->create(), function (Tenant $tenant) {
+            $tenant->addDomains('flex');
+        });
 
         Artisan::call('tenants:migrate', [
             '--tenants' => [$tenant->id],

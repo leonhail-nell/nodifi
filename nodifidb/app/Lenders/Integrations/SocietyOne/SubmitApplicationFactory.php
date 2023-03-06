@@ -13,7 +13,7 @@ use Sammyjo20\Saloon\Http\SaloonResponse;
 
 class SubmitApplicationFactory extends BaseSubmitApplication implements SubmitsApplications
 {
-    protected function lender(): Lender
+    protected function lender(): ?Lender
     {
         return Lender::firstWhere('slug', 'society-one');
     }

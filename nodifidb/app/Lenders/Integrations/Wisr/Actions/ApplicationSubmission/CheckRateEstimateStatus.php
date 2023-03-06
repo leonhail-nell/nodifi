@@ -98,7 +98,7 @@ final class CheckRateEstimateStatus extends ApplicationSubmission
             }
 
             return $response;
-        }, sleep: 1);
+        }, sleepMilliseconds: 1000);
 
         $this->status = $response?->status ?: RateEstimateStatus::rateEstimatePending();
 

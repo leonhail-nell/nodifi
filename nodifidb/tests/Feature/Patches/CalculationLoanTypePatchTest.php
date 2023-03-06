@@ -4,7 +4,7 @@ namespace Tests\Feature\Patches;
 
 use App\Models\Application\Application;
 use App\Nodifi\Enum\Values\AppLoanType;
-use FLX8893CalculationLoanTypePatch;
+use Database\Seeders\DataMassage\FLX8893CalculationLoanTypePatch;
 use Illuminate\Support\Facades\DB;
 use Spatie\Enum\Phpunit\EnumAssertions;
 use Tests\TenantedTestCase;
@@ -16,7 +16,7 @@ class CalculationLoanTypePatchTest extends TenantedTestCase
     {
         // app_loan_type will become Personal Loan
         /** @var \App\Models\Application\Application */
-        $app1 = factory(Application::class)->create();
+        $app1 = Application::factory()->create();
         DB::table('calculations')->insert([
             'application_id' => $app1->getKey(),
             'app_loan_type' => 'Consumer Loan',
@@ -29,7 +29,7 @@ class CalculationLoanTypePatchTest extends TenantedTestCase
 
         // app_loan_type will become Personal Loan
         /** @var \App\Models\Application\Application */
-        $app2 = factory(Application::class)->create();
+        $app2 = Application::factory()->create();
         DB::table('calculations')->insert([
             'application_id' => $app2->getKey(),
             'app_loan_type' => 'Consumer Loan',
@@ -42,7 +42,7 @@ class CalculationLoanTypePatchTest extends TenantedTestCase
 
         // app_loan_type will become Consumer Asset
         /** @var \App\Models\Application\Application */
-        $app3 = factory(Application::class)->create();
+        $app3 = Application::factory()->create();
         DB::table('calculations')->insert([
             'application_id' => $app3->getKey(),
             'app_loan_type' => 'Consumer Loan',
@@ -55,7 +55,7 @@ class CalculationLoanTypePatchTest extends TenantedTestCase
 
         // this should not be affected with the patch
         /** @var \App\Models\Application\Application */
-        $app4 = factory(Application::class)->create();
+        $app4 = Application::factory()->create();
         DB::table('calculations')->insert([
             'application_id' => $app4->getKey(),
             'app_loan_type' => 'Personal Loan',

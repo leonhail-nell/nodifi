@@ -9,13 +9,14 @@ use App\Models\Application\LenderSubmission;
 use App\Nodifi\Encryption\Encrypter;
 use App\Nodifi\Enum\Values\ApplicationStage;
 use App\Nodifi\Enum\Values\ApplicationStatus;
+use App\Nodifi\Enum\Values\ApplicationTarget;
 use App\Nodifi\Enum\Values\LenderSubmissionStatus;
 use App\Nodifi\Facades\NodifiData;
 use App\User;
 use Exception;
 use GuzzleHttp\Client;
 use GuzzleHttp\Exception\ClientException;
-use Illuminate\Contracts\Support\Arrayable;
+use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\Config;
 use Illuminate\Support\Facades\Date;
@@ -44,6 +45,8 @@ abstract class BaseApi
     protected string $loanType;
 
     protected ?User $authenticatedUser;
+
+    protected array $request = [];
 
     /**
      * List of endpoints you want to send a notification.
@@ -122,7 +125,7 @@ abstract class BaseApi
                 'external_data' => $externalData,
             ]);
 
-            if (optional($this->application->target)->isLender() ?: false) {
+            if ($this->application->target?->equals(ApplicationTarget::lender()) ?: false) {
                 $this->application->update([
                     'status' => ApplicationStatus::draft(),
                     'stage' => ApplicationStage::submissionToTargetFailed(),
@@ -210,7 +213,7 @@ abstract class BaseApi
                 'application' => $this->application->guid,
                 'lender' => $this->lenderSlug,
             ]);
-        } catch (Exception $exception) {
+        } catch (ClientException $exception) {
             $this->lenderSubmission->update([
                 'external_data' => [
                     'errors' => $exception->getMessage(),
@@ -327,12 +330,18 @@ abstract class BaseApi
 
     private function updateApplication()
     {
-        $this->application->update(collect([
-            'submitted_to_lender_date' => Date::now(),
-        ])->when($this->application->target->isLender(), fn (Arrayable $fields) => $fields->merge([
-            'status' => ApplicationStatus::submitted(),
-            'stage' => ApplicationStage::submittedToLender(),
-        ]))->toArray());
+        $this->application->update(
+            collect([
+                'submitted_to_lender_date' => Date::now(),
+            ])
+            ->when(
+                $this->application->target?->equals(ApplicationTarget::lender()) ?: false,
+                fn (Collection $fields) => $fields->merge([
+                    'status' => ApplicationStatus::submitted(),
+                    'stage' => ApplicationStage::submittedToLender(),
+                ])
+            )->toArray()
+        );
     }
 
     protected function loadRelatedEnums(): void

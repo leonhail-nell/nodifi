@@ -4,10 +4,13 @@ namespace App\Nodifi\Lixi\Resources\Package\Content\Application\NonRealEstateAss
 
 use App\Nodifi\Lixi\Enum\OtherAssetType;
 use App\Nodifi\Lixi\LixiDataTransferObject;
+use App\Nodifi\Lixi\Resources\Concerns\HasDescription;
 use App\Nodifi\Lixi\Resources\Contracts\AssetDescriptor;
 
 class OtherAsset extends LixiDataTransferObject implements AssetDescriptor
 {
+    use HasDescription;
+
     public ?string $description;
 
     /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\NonRealEstateAsset\OtherAsset\ExtraFeature[]|null */

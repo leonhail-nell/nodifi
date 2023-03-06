@@ -20,7 +20,7 @@ class ChildKindRequiredTest extends TenantedTestCase
         $validator = new $this->validator;
 
         $kind = Kind::find('10-17');
-        $record = factory(Asset::class)->make();
+        $record = Asset::factory()->make();
         $record->kind()->associate($kind)->save();
 
         $kind_id = $record->kind_id;

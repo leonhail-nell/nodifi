@@ -4,7 +4,7 @@ namespace App\Nodifi\Lixi\Resources\Package\Content\Application\LoanDetails;
 
 use App\Nodifi\Lixi\Concerns\ParsesDates;
 use App\Nodifi\Lixi\LixiDataTransferObject;
-use Illuminate\Support\Carbon;
+use Carbon\CarbonInterface;
 
 class BulkReduction extends LixiDataTransferObject
 {
@@ -13,7 +13,7 @@ class BulkReduction extends LixiDataTransferObject
     /** @var float|int|null */
     public $amount;
 
-    public ?Carbon $estimatedDate;
+    public ?CarbonInterface $estimatedDate;
 
     public function __construct(array $parameters = [])
     {

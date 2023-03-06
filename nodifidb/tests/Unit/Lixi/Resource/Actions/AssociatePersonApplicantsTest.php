@@ -23,7 +23,7 @@ class AssociatePersonApplicantsTest extends TenantedTestCase
     public function it_associates_person_applicants()
     {
         $traveler = LixiTraveler::make()->setApplication(
-            $application = factory(Application::class)->state('with-loan')->create()
+            $application = Application::factory()->withLoan()->create()
         )->setLixiPackage(LixiPackage::make($this->fixture('lixi/package/mycrm-2521440')));
 
         $this->invokeAction(AssociatePersonApplicants::class, $traveler);
@@ -54,7 +54,7 @@ class AssociatePersonApplicantsTest extends TenantedTestCase
         Arr::forget($fixture, 'Package.Content.Application.PersonApplicant');
 
         $traveler = LixiTraveler::make()->setApplication(
-            $application = factory(Application::class)->state('with-loan')->create()
+            $application = Application::factory()->withLoan()->create()
         )->setLixiPackage(LixiPackage::make($fixture));
 
         $this->invokeAction(AssociatePersonApplicants::class, $traveler);
@@ -76,7 +76,7 @@ class AssociatePersonApplicantsTest extends TenantedTestCase
         Arr::set($fixture, 'Package.Content.Application.PersonApplicant', null);
 
         $traveler = LixiTraveler::make()->setApplication(
-            $application = factory(Application::class)->state('with-loan')->create()
+            $application = Application::factory()->withLoan()->create()
         )->setLixiPackage(LixiPackage::make($fixture));
 
         $this->invokeAction(AssociatePersonApplicants::class, $traveler);
@@ -98,7 +98,7 @@ class AssociatePersonApplicantsTest extends TenantedTestCase
         Arr::set($fixture, 'Package.Content.Application.PersonApplicant', []);
 
         $traveler = LixiTraveler::make()->setApplication(
-            $application = factory(Application::class)->state('with-loan')->create()
+            $application = Application::factory()->withLoan()->create()
         )->setLixiPackage(LixiPackage::make($fixture));
 
         $this->invokeAction(AssociatePersonApplicants::class, $traveler);
@@ -120,7 +120,7 @@ class AssociatePersonApplicantsTest extends TenantedTestCase
         Arr::forget($fixture, 'Package.Content.Application.PersonApplicant');
 
         $traveler = LixiTraveler::make()->setApplication(
-            factory(Application::class)->create()
+            Application::factory()->create()
         )->setLixiPackage(LixiPackage::make($fixture));
 
         $this->invokeAction(AssociatePersonApplicants::class, $traveler);
@@ -132,7 +132,7 @@ class AssociatePersonApplicantsTest extends TenantedTestCase
     public function it_associates_proof_of_identity()
     {
         $traveler = LixiTraveler::make()->setApplication(
-            $application = factory(Application::class)->state('with-loan')->create()
+            $application = Application::factory()->withLoan()->create()
         )->setLixiPackage(LixiPackage::make($this->fixture('lixi/package/mycrm-2521440')));
 
         $this->invokeAction(AssociatePersonApplicants::class, $traveler);
@@ -158,7 +158,7 @@ class AssociatePersonApplicantsTest extends TenantedTestCase
     public function it_correctly_sets_applicant_parts()
     {
         $traveler = LixiTraveler::make()->setApplication(
-            $application = factory(Application::class)->state('with-loan')->create()
+            $application = Application::factory()->withLoan()->create()
         )->setLixiPackage(LixiPackage::make($this->fixture('lixi/package/mycrm-trust-applicants')));
 
         $this->invokeAction(AssociatePersonApplicants::class, $traveler);
@@ -205,7 +205,7 @@ class AssociatePersonApplicantsTest extends TenantedTestCase
         Arr::set($package, 'Package.Content.Application.PersonApplicant.1.@PrimaryApplicant', 'Yes');
 
         $traveler = LixiTraveler::make()->setApplication(
-            $application = factory(Application::class)->state('with-loan')->create()
+            $application = Application::factory()->withLoan()->create()
         )->setLixiPackage(LixiPackage::make($package));
 
         $this->invokeAction(AssociatePersonApplicants::class, $traveler);
@@ -255,7 +255,7 @@ class AssociatePersonApplicantsTest extends TenantedTestCase
         [$first, $second, $third] = Arr::get($package, 'Package.Content.Application.PersonApplicant');
 
         $traveler = LixiTraveler::make()->setApplication(
-            $application = factory(Application::class)->state('with-loan')->create()
+            $application = Application::factory()->withLoan()->create()
         )->setLixiPackage(LixiPackage::make($package));
 
         $this->invokeAction(AssociatePersonApplicants::class, $traveler);

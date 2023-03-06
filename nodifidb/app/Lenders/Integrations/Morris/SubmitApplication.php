@@ -26,7 +26,7 @@ class SubmitApplication extends BaseApi implements SubmitsApplications
 
     public string $endpoint = '';
 
-    private array $request = [];
+    protected array $request = [];
 
     private MorrisCredentials $credentials;
 

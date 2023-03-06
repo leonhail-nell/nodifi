@@ -4,9 +4,12 @@ namespace App\Models\Application;
 
 use App\Models\Flex\Flow;
 use App\Models\Model;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 
 class ValidationRule extends Model
 {
+    use HasFactory;
+
     // foreign key name
     protected const FOREIGN_KEY_NAME = 'validation_rule_id';
 

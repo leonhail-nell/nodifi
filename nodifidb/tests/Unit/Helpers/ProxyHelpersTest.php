@@ -3,6 +3,8 @@
 namespace Tests\Unit\Helpers;
 
 use App\Http\Helpers\Nodifi\Api\ProxyHelpers;
+use Illuminate\Support\Carbon;
+use Illuminate\Support\Facades\Date;
 use Tests\TestCase;
 
 class ProxyHelpersTest extends TestCase
@@ -80,5 +82,26 @@ class ProxyHelpersTest extends TestCase
             'Victorian Property Finance Pty Ltd as trustee for The Doug and Claire Owens Fami',
             $inputs['business']['partnerName']
         );
+    }
+
+    /**
+     * @test
+     *
+     * @dataProvider clientAgeProvider
+     */
+    public function it_calculates_client_age($date, int $age)
+    {
+        Carbon::setTestNow('2023-02-24');
+
+        $this->assertSame($age, ProxyHelpers::getClientAge($date));
+    }
+
+    public function clientAgeProvider(): array
+    {
+        return [
+            'Date instance' => [Date::parse('2005-02-24'), 18],
+            'String' => ['2005-02-24', 18],
+            'Null' => [null, 0],
+        ];
     }
 }

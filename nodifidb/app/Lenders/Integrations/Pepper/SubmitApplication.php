@@ -21,7 +21,7 @@ class SubmitApplication extends BaseApi implements SubmitsApplications
 
     protected ?string $connector = PepperConnector::class;
 
-    private $request;
+    protected array $request = [];
 
     private string $termGroup = 'pepper-asset-submission';
 

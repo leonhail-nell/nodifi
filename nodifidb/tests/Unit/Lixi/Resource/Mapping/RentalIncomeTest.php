@@ -3,7 +3,7 @@
 namespace Tests\Unit\Lixi\Resource\Mapping;
 
 use App\Nodifi\Lixi\Resources\Package\Content\Application\RealEstateAsset\RentalIncome;
-use Illuminate\Support\Facades\Date;
+use Illuminate\Support\Carbon;
 use Illuminate\Testing\Assert;
 use Tests\Unit\Lixi\Resource\MappingTest;
 
@@ -30,7 +30,7 @@ class RentalIncomeTest extends MappingTest
     /** @test */
     public function it_maps_start_date_if_not_set()
     {
-        Date::setTestNow('2022-06-28');
+        Carbon::setTestNow('2022-06-28');
 
         $income = new RentalIncome([
             '@StartDate' => null,

@@ -6,8 +6,8 @@ use App\Http\Helpers\Nodifi\Api\ProxyHelpers;
 use App\Models\Application\Application;
 use App\Models\Application\Person;
 use App\Traits\FinancialObjectsTotalCalculation;
-use DateTime;
 use Illuminate\Support\Facades\App;
+use Illuminate\Support\Facades\Date;
 use League\ISO3166\ISO3166 as CountryCode;
 
 trait CommonHelper
@@ -60,7 +60,7 @@ trait CommonHelper
 
         if (! empty($previousAddress)) {
             usort($previousAddress, function ($a, $b) {
-                return new DateTime($a['date']) <=> new DateTime($b['date']);
+                return Date::parse($a['date']) <=> Date::parse($b['date']);
             });
 
             $mostRecentPrevAddr = end($previousAddress);

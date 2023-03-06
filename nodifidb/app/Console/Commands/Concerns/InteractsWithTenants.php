@@ -2,23 +2,23 @@
 
 namespace App\Console\Commands\Concerns;
 
-use Stancl\Tenancy\Tenant;
+use App\Tenant;
+use Stancl\Tenancy\Facades\Tenancy;
 
 trait InteractsWithTenants
 {
     /**
-     * @throws \Stancl\Tenancy\Exceptions\TenantCouldNotBeIdentifiedException
+     * @throws \Stancl\Tenancy\Contracts\TenantCouldNotBeIdentifiedException
      */
     protected function askForTenant(string $question): Tenant
     {
-        /** @var \Illuminate\Support\Collection $tenants */
-        $tenants = tenancy()->all();
+        $tenants = Tenancy::model()->all();
 
         $choice = $this->choice(
             $question,
-            $tenants->pluck('data.name', 'data.id')->toArray()
+            $tenants->pluck('name', 'id')->toArray()
         );
 
-        return $tenants->firstWhere('data.id', $choice);
+        return $tenants->firstWhere('id', $choice);
     }
 }

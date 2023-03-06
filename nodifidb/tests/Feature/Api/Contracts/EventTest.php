@@ -32,7 +32,7 @@ class EventTest extends TenantedTestCase
     public function it_checks_the_schema_format_of_a_single_event()
     {
         /** @var \App\Models\Application\Event $event */
-        $event = factory(Event::class)->create();
+        $event = Event::factory()->create();
 
         $this
             ->withResourceType('events')

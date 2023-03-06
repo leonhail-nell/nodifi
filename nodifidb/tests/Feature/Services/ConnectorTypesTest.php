@@ -19,7 +19,7 @@ class ConnectorTypesTest extends TenantedTestCase
     {
         Passport::actingAs($this->resolveActor('admin'));
 
-        factory(ConnectorType::class)->state('inactive')->times(3)->create();
+        ConnectorType::factory()->inactive()->count(3)->create();
 
         $this
             ->getJson(route('connector-types.index'))
@@ -46,7 +46,7 @@ class ConnectorTypesTest extends TenantedTestCase
     /** @test */
     public function it_fails_to_return_connector_types_for_unauthenticated_user()
     {
-        factory(ConnectorType::class)->state('inactive')->times(3)->create();
+        ConnectorType::factory()->inactive()->count(3)->create();
 
         $this
             ->getJson(route('connector-types.index'))

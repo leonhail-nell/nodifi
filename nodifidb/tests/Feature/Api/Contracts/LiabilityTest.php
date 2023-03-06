@@ -21,7 +21,7 @@ class LiabilityTest extends TenantedTestCase
     /** @test */
     public function it_can_list_liability_resource()
     {
-        factory(Liability::class)->times(20)->create();
+        Liability::factory()->times(20)->create();
 
         $this
             ->withResourceType('liabilities')
@@ -34,7 +34,7 @@ class LiabilityTest extends TenantedTestCase
     public function it_can_show_liability_resource()
     {
         /** @var \App\Models\Application\Liability */
-        $liability = factory(Liability::class)->create();
+        $liability = Liability::factory()->create();
 
         $this
             ->withResourceType('liabilities')
@@ -52,7 +52,7 @@ class LiabilityTest extends TenantedTestCase
     public function it_sets_valid_financial_institution_enum_values(?string $financialInstitution)
     {
         /** @var \App\Models\Application\Liability */
-        $liability = factory(Liability::class)->state('with-application')->create([
+        $liability = Liability::factory()->withApplication()->create([
             'financial_institution' => $financialInstitution,
         ]);
 
@@ -72,7 +72,7 @@ class LiabilityTest extends TenantedTestCase
     public function it_sets_valid_mortgage_structure_enum_values(?string $mortgageStructure)
     {
         /** @var \App\Models\Application\Liability */
-        $liability = factory(Liability::class)->state('with-application')->create([
+        $liability = Liability::factory()->withApplication()->create([
             'mortgage_structure' => $mortgageStructure,
         ]);
 

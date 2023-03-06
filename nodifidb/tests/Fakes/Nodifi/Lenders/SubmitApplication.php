@@ -10,7 +10,7 @@ class SubmitApplication extends BaseApi
 {
     public bool $success;
 
-    public ?string $url = 'https://localhost';
+    public ?string $url = 'http://localhost';
 
     public string $endpoint = 'test-endpoint';
 

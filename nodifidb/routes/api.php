@@ -15,72 +15,94 @@
 //    return $request->user();
 //});
 
+use App\Http\Controllers\Api;
+use App\Http\Controllers\Api\Auth\ForgotPasswordController;
+use App\Http\Controllers\Api\Auth\ResetPasswordController;
+use App\Http\Controllers\Api\BrokerBibleController;
+use App\Http\Controllers\Api\ConnectorsController;
+use App\Http\Controllers\Api\ConnectorTypesController;
+use App\Http\Controllers\Api\DashboardController;
+use App\Http\Controllers\Api\NodifiServicesController;
+use App\Http\Controllers\Api\Proxies\Nodifi\AbnController;
+use App\Http\Controllers\Api\Proxies\Nodifi\GlassesGuideController;
+use App\Http\Controllers\Api\Proxies\Nodifi\QuoteController;
+use App\Http\Controllers\Api\ServiceabilityCalculatorController;
+use App\Http\Controllers\Api\TransferApplicationController;
+use App\Http\Controllers\ApiDocsController;
+use App\Http\Controllers\ApplicationsController;
+use App\Http\Controllers\FlowStatusController;
+use App\Http\Controllers\JsonApiController;
+use App\Http\Controllers\LeadsController;
+use App\Http\Controllers\QuoteSettingsController;
+use App\Http\Controllers\UsersController;
 use CloudCreativity\LaravelJsonApi\Facades\JsonApi;
 use Illuminate\Support\Facades\Route;
+use Stancl\Tenancy\Middleware\InitializeTenancyByDomain;
+use Stancl\Tenancy\Middleware\PreventAccessFromCentralDomains;
 
-$requestsPerMinute = config('app.requests_per_minute'); // default
+Route::middleware([
+    InitializeTenancyByDomain::class,
+    PreventAccessFromCentralDomains::class,
+    'throttle:tenant',
+])->group(function () {
+    Route::get('password/reset', [Api\Auth\ResetPasswordController::class, 'showForm'])->name('password.reset');
 
-/*
-
-// DAVE NOTE : Do not use these routes. I've disabled them. They can potentially destroy a tenants entire production data in 1 request. We may reinstate them one day when we apply appropriate precautionary logic. For now. DO NOT USE.
-
-Route::middleware(['internal.only'])->group(function ()
-{
-    Route::prefix('tenant/api')->group(function() {
-        Route::post('refresh', 'TenantAdminController@apiRefresh');
-        Route::post('seed', 'TenantAdminController@apiSeed');
+    Route::middleware(['internal.only'])->group(function () {
+        Route::get('/api/docs/v1/', [ApiDocsController::class, 'index']);
+        Route::get('/api/docs/v1/{page}', [ApiDocsController::class, 'page']);
     });
-});
-
-*/
-
-Route::middleware(['tenancy', "throttle:$requestsPerMinute,1"])->group(function () {
-    Route::get('password/reset', 'Api\Auth\ResetPasswordController@showForm')->name('password.reset');
 
     Route::prefix('api/v1')->group(function () {
         // Auth : Forgot Password
         Route::prefix('password')->middleware(['auth.token', 'auth:api'])->group(function () {
-            Route::post('forgot-password', 'Api\Auth\ForgotPasswordController@forgotPassword');
-            Route::post('reset', 'Api\Auth\ResetPasswordController@resetPassword');
+            Route::post('forgot-password', [ForgotPasswordController::class, 'forgotPassword']);
+            Route::post('reset', [ResetPasswordController::class, 'resetPassword']);
         });
 
         // Proxies
         Route::middleware(['auth.token', 'auth:api', 'nodifi.services', 'request.identify'])->group(function () {
             Route::prefix('run')->group(function () {
                 // These endpoints are proxied through to the Lightning platform API
-                Route::post('quote', 'Api\Proxies\Nodifi\QuoteController@run')->name('run-quote');
-                Route::post('glasses-guide', 'Api\Proxies\Nodifi\GlassesGuideController@run')->name('run-glasses-guide');
-                Route::post('abn-lookup', 'Api\Proxies\Nodifi\AbnController@run')->name('run-abn-lookup');
+                Route::post('quote', [QuoteController::class, 'run'])->name('run-quote');
+                Route::post('glasses-guide', [GlassesGuideController::class, 'run'])->name('run-glasses-guide');
+                Route::post('abn-lookup', [AbnController::class, 'run'])->name('run-abn-lookup');
 
                 Route::middleware('feature:broker_bible')->prefix('broker-bible')->group(function () {
-                    Route::get('/{appendix?}', 'Api\BrokerBibleController')->name('run-broker-bible');
+                    Route::get('/{appendix?}', BrokerBibleController::class)->name('run-broker-bible');
                 });
 
-                Route::resource('connector-types', 'Api\ConnectorTypesController')->only('index');
-                Route::resource('connectors', 'Api\ConnectorsController')->only(['index', 'store', 'update', 'destroy']);
+                Route::resource('connector-types', ConnectorTypesController::class)->only('index');
+                Route::resource('connectors', ConnectorsController::class)->only(['index', 'store', 'update', 'destroy']);
 
-                Route::post('serviceability', 'Api\ServiceabilityCalculatorController')
+                Route::post('serviceability', ServiceabilityCalculatorController::class)
                     ->name('run-serviceability-calculator')
                     ->middleware('feature:serviceability_calculator');
 
-                Route::get('transfer-application/applicable-users', 'Api\TransferApplicationController@applicableUsers')
+                Route::get('transfer-application/applicable-users', [TransferApplicationController::class, 'applicableUsers'])
                     ->name('transfer-application-applicable-users');
-                Route::get('transfer-application/applicable-groups', 'Api\TransferApplicationController@applicableGroups')
+                Route::get('transfer-application/applicable-groups', [TransferApplicationController::class, 'applicableGroups'])
                     ->name('transfer-application-applicable-groups');
-                Route::post('transfer-application', 'Api\TransferApplicationController@transfer')
+                Route::post('transfer-application', [TransferApplicationController::class, 'transfer'])
                     ->name('transfer-application');
 
-                Route::post('{serviceName}', 'Api\NodifiServicesController@run')->name('run-service');
+                Route::post('{serviceName}', [NodifiServicesController::class, 'run'])->name('run-service');
             });
 
-            Route::get('dashboard', 'Api\DashboardController')->name('dashboard');
+            Route::get('dashboard', DashboardController::class)->name('dashboard');
         });
     });
 
-    Route::middleware(['auth.token', 'store.keys', 'guest.app.validation', 'resource.links', 'nodifi.services', 'wildcard.include'])->group(function () {
-        JsonApi::register('v1')->middleware('debug')->defaultController('JsonApiController')->routes(function ($api, $router) {
+    Route::middleware([
+        'auth.token',
+        'store.keys',
+        'guest.app.validation',
+        'resource.links',
+        'nodifi.services',
+        'wildcard.include',
+    ])->group(function () {
+        JsonApi::register('v1')->defaultController(JsonApiController::class)->routes(function ($api) {
             // CORE ---------------------------------------------------------------------------------------
-            $api->resource('users')->controller('UsersController')->relationships(function ($relation) {
+            $api->resource('users')->controller(UsersController::class)->relationships(function ($relation) {
                 $relation->hasMany('owned-applications');
                 $relation->hasMany('applications');
                 $relation->hasMany('groups');
@@ -89,17 +111,7 @@ Route::middleware(['tenancy', "throttle:$requestsPerMinute,1"])->group(function 
                 $relation->hasMany('quote-settings');
                 $relation->hasMany('committed-commitments');
                 $relation->hasMany('committer-commitments');
-                // $relation->hasOne('preference', 'user-preferences');
             });
-
-            /*
-                        $api->resource('user-preferences')->relationships(function ($relation) {
-                            $relation->hasOne('user');
-                            $relation->hasOne('active-group');
-                            $relation->hasOne('organisation');
-                            $relation->hasMany('event-logs');
-                        });
-            */
 
             $api->resource('roles')->relationships(function ($relation) {
                 $relation->hasMany('users');
@@ -177,7 +189,7 @@ Route::middleware(['tenancy', "throttle:$requestsPerMinute,1"])->group(function 
                 $relation->hasOne('owner');
             });
 
-            $api->resource('quote-settings')->controller('QuoteSettingsController')->relationships(function ($relation) {
+            $api->resource('quote-settings')->controller(QuoteSettingsController::class)->relationships(function ($relation) {
                 $relation->hasOne('owner');
                 $relation->hasOne('quote');
             });
@@ -235,7 +247,7 @@ Route::middleware(['tenancy', "throttle:$requestsPerMinute,1"])->group(function 
             // NOTE: Unsure of how this will  affect the relationship routes
             Route::middleware(['resource.validate'])->group(function () use ($api) {
                 // Primary Objects ----------------------------------------------------------------------
-                $api->resource('applications')->controller('ApplicationsController')->relationships(function ($relation) {
+                $api->resource('applications')->controller(ApplicationsController::class)->relationships(function ($relation) {
                     $relation->hasMany('assets');
                     $relation->hasOne('loan');
                     $relation->hasOne('box');
@@ -427,7 +439,7 @@ Route::middleware(['tenancy', "throttle:$requestsPerMinute,1"])->group(function 
                     $relation->hasMany('validations');
                 });
 
-                $api->resource('leads')->controller('LeadsController')->relationships(function ($relation) {
+                $api->resource('leads')->controller(LeadsController::class)->relationships(function ($relation) {
                     $relation->hasOne('application');
                 });
 
@@ -481,7 +493,7 @@ Route::middleware(['tenancy', "throttle:$requestsPerMinute,1"])->group(function 
                 $relation->hasMany('event-logs');
             })->readOnly();
 
-            $api->resource('flow-statuses')->controller('FlowStatusController')->relationships(function ($relation) {
+            $api->resource('flow-statuses')->controller(FlowStatusController::class)->relationships(function ($relation) {
                 $relation->hasOne('application');
                 $relation->hasOne('flow');
                 $relation->hasMany('step-statuses');

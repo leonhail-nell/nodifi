@@ -3,7 +3,7 @@
 namespace Tests\Feature\Services\BrokerBible;
 
 use App\Models\Central\Lender;
-use BrokerBibleLowDocTestSeeder;
+use Database\Seeders\Tests\BrokerBibleLowDocTestSeeder;
 use Laravel\Passport\Passport;
 use Spatie\Snapshots\MatchesSnapshots;
 use Tests\Concerns\FlagsFeatures;
@@ -87,7 +87,7 @@ class LowDocTest extends TenantedTestCase
         $this->seed(BrokerBibleLowDocTestSeeder::class);
 
         /** @var \App\Models\Central\Lender $omitted */
-        $omitted = factory(Lender::class)->state('active')->create();
+        $omitted = Lender::factory()->active()->create();
         $omitted->facets()->create([
             'applicant_type' => 'Consumer',
             'loan_type' => 'Secured',

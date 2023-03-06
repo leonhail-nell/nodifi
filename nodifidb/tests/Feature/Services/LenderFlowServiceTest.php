@@ -38,11 +38,7 @@ class LenderFlowServiceTest extends TenantedTestCase
         Event::fake(TriggeredService::class);
 
         /** @var \App\Models\Application\Application $application */
-        $application = factory(Application::class)->states([
-            'owned',
-            'target-lender',
-            'consumer-individual',
-        ])->create();
+        $application = Application::factory()->owned()->targetLender()->consumerIndividual()->create();
 
         $this->updateToPersonalLoanAndLender($application, $lender);
 
@@ -78,11 +74,7 @@ class LenderFlowServiceTest extends TenantedTestCase
         Event::fake(TriggeredService::class);
 
         /** @var \App\Models\Application\Application $application */
-        $application = factory(Application::class)->states([
-            'owned',
-            'target-lender',
-            'consumer-individual',
-        ])->create();
+        $application = Application::factory()->owned()->targetLender()->consumerIndividual()->create();
 
         $this->updateToPersonalLoanAndLender($application, 'api-personal-now-finance');
 
@@ -135,11 +127,7 @@ class LenderFlowServiceTest extends TenantedTestCase
         Event::fake(TriggeredService::class);
 
         /** @var \App\Models\Application\Application $application */
-        $application = factory(Application::class)->states([
-            'owned',
-            'target-lender',
-            'consumer-individual',
-        ])->create();
+        $application = Application::factory()->owned()->targetLender()->consumerIndividual()->create();
 
         $this->updateToPersonalLoanAndLender($application, 'api-personal-now-finance');
 
@@ -166,11 +154,7 @@ class LenderFlowServiceTest extends TenantedTestCase
         Event::fake(TriggeredService::class);
 
         /** @var \App\Models\Application\Application $application */
-        $application = factory(Application::class)->states([
-            'owned',
-            'target-lender',
-            'consumer-individual',
-        ])->create();
+        $application = Application::factory()->owned()->targetLender()->consumerIndividual()->create();
 
         $this->updateToPersonalLoanAndLender($application, null);
 
@@ -197,13 +181,9 @@ class LenderFlowServiceTest extends TenantedTestCase
         Event::fake(TriggeredService::class);
 
         /** @var \App\Models\Application\Application $application */
-        $application = factory(Application::class)->states([
-            'owned',
-            'target-lender',
-            'consumer-individual',
-        ])->create();
+        $application = Application::factory()->owned()->targetLender()->consumerIndividual()->create();
 
-        factory(LenderQuoteAlgorithm::class)->create([
+        LenderQuoteAlgorithm::factory()->create([
             'slug' => 'definitely-exists-without-connector-type',
         ]);
 
@@ -239,10 +219,7 @@ class LenderFlowServiceTest extends TenantedTestCase
         Event::fake(TriggeredService::class);
 
         /** @var \App\Models\Application\Application $application */
-        $application = factory(Application::class)->states([
-            'owned',
-            'target-lender',
-        ])->create();
+        $application = Application::factory()->owned()->targetLender()->create();
 
         Passport::actingAs($this->resolveActor('user'));
 

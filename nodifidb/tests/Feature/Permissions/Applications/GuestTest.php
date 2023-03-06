@@ -34,7 +34,7 @@ class GuestTest extends TenantedTestCase
     /** @test */
     public function can_read_a_guest_application_with_guid()
     {
-        $application = factory(Application::class)->state('guest')->create();
+        $application = Application::factory()->guest()->create();
 
         $this
             ->withResourceType('applications')
@@ -49,10 +49,10 @@ class GuestTest extends TenantedTestCase
     /** @test */
     public function can_update_a_guest_application_with_guid()
     {
-        $application = factory(Application::class)->state('guest')->create([
+        $application = Application::factory()->guest()->create([
             'target' => null,
         ]);
-        $person = factory(Person::class)->create();
+        $person = Person::factory()->create();
 
         $this
             ->withResourceType('applications')
@@ -75,7 +75,7 @@ class GuestTest extends TenantedTestCase
     /** @test */
     public function cannot_delete_a_guest_application()
     {
-        $application = factory(Application::class)->state('guest')->create();
+        $application = Application::factory()->guest()->create();
 
         $this
             ->withResourceType('applications')
@@ -94,8 +94,8 @@ class GuestTest extends TenantedTestCase
     /** @test */
     public function cannot_read_another_guests_application()
     {
-        $mine = factory(Application::class)->state('guest')->create();
-        $as = factory(Application::class)->state('guest')->create();
+        $mine = Application::factory()->guest()->create();
+        $as = Application::factory()->guest()->create();
 
         $this
             ->withResourceType('applications')
@@ -110,10 +110,10 @@ class GuestTest extends TenantedTestCase
     /** @test */
     public function cannot_update_another_guests_application()
     {
-        $mine = factory(Application::class)->state('guest')->create();
-        $as = factory(Application::class)->state('guest')->create();
+        $mine = Application::factory()->guest()->create();
+        $as = Application::factory()->guest()->create();
 
-        $person = factory(Resources::getClass('people'))->create();
+        $person = Person::factory()->create();
 
         $this
             ->withResourceType('applications')
@@ -135,8 +135,8 @@ class GuestTest extends TenantedTestCase
     /** @test */
     public function cannot_delete_another_guests_application()
     {
-        $mine = factory(Application::class)->state('guest')->create();
-        $as = factory(Application::class)->state('guest')->create();
+        $mine = Application::factory()->guest()->create();
+        $as = Application::factory()->guest()->create();
 
         $this
             ->withResourceType('applications')

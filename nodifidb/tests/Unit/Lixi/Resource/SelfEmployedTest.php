@@ -4,6 +4,7 @@ namespace Tests\Unit\Lixi\Resource;
 
 use App\Nodifi\Lixi\Resources\Package\Content\Application\PersonApplicant\Employment\SelfEmployed;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\PersonApplicant\Employment\SelfEmployed\BusinessIncome;
+use Illuminate\Support\Carbon;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Date;
 use Illuminate\Testing\Assert;
@@ -64,7 +65,7 @@ class SelfEmployedTest extends TestCase
     /** @test */
     public function it_sorts_previous_business_income_by_start_date()
     {
-        Date::setTestNow('2022-05-25');
+        Carbon::setTestNow('2022-05-25');
 
         $employment = new SelfEmployed([
             'BusinessIncome' => [
@@ -125,7 +126,7 @@ class SelfEmployedTest extends TestCase
         string $start,
         string $end
     ) {
-        Date::setTestNow('2022-05-25');
+        Carbon::setTestNow('2022-05-25');
 
         $employment = new SelfEmployed([
             '@Status' => $status,
@@ -172,7 +173,7 @@ class SelfEmployedTest extends TestCase
     /** @test */
     public function it_normalises_business_income()
     {
-        Date::setTestNow('2022-05-25');
+        Carbon::setTestNow('2022-05-25');
 
         $employment = new SelfEmployed([
             'BusinessIncomePrior' => [

@@ -208,7 +208,7 @@ trait Pepper
                 'suburb' => $address->suburb,
                 'postcode' => $address->postcode,
                 'countryCode' => $this->getCountryCode($address->country),
-                'addressLine1' => $address->addressLine1,
+                'addressLine1' => $address->street_number.' '.$address->street_name.' '.$address->street_type,
             ];
 
             return $details;
@@ -231,7 +231,7 @@ trait Pepper
                 'type' => optional(EmploymentsType::fromNodifi($income->employment_job_status))->value,
                 'status' => optional(Status::fromNodifi($income->income_situation))->value,
                 'occupation' => $income->lender_pepper_occupation,
-                'timeAtEmploymentInMonths' => $income->period_in_months ?? 0,
+                'timeAtEmploymentInMonths' => $income->period_in_months ?: 0,
             ];
 
             data_fill($employments, 'employer', $this->getEmployer($income));

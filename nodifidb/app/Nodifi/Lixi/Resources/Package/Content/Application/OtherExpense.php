@@ -14,7 +14,7 @@ use App\Nodifi\Lixi\Resources\Concerns\HasOwners;
 use App\Nodifi\Lixi\Resources\Contracts\IdentifiesOwnership;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\OtherExpense\Arrears;
 use App\Nodifi\Lixi\Resources\Types\PercentOwned;
-use Illuminate\Support\Carbon;
+use Carbon\CarbonInterface;
 
 class OtherExpense extends LixiDataTransferObject implements IdentifiesOwnership
 {
@@ -32,7 +32,7 @@ class OtherExpense extends LixiDataTransferObject implements IdentifiesOwnership
 
     public ?string $description;
 
-    public ?Carbon $endDate;
+    public ?CarbonInterface $endDate;
 
     public ?FrequencyShort $frequency;
 
@@ -40,7 +40,7 @@ class OtherExpense extends LixiDataTransferObject implements IdentifiesOwnership
 
     public ?PercentOwned $percentOwned;
 
-    public ?Carbon $startDate;
+    public ?CarbonInterface $startDate;
 
     public ?OtherExpenseType $type;
 

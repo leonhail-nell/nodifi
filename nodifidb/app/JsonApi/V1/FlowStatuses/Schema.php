@@ -18,7 +18,7 @@ class Schema extends BaseSchema
             'entity' => [
                 self::DATA => function () use ($resource) {
                     // NOTE: This will depend on Laravel instead of the JSON API Package because in the package, if its morphTo relationship, the data will be placed in the $resource attribute with "able" suffix.
-                    return (FlowStatus::find($resource->id)->entity) ? $resource->entity()->first() : null;
+                    return FlowStatus::with('entity')->firstWhere('id', $resource->id)?->entity ?: null;
                 },
             ],
         ]);

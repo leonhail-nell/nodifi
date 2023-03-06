@@ -52,7 +52,6 @@ class BaseAdapter extends AbstractAdapter
 
     /**
      * @param  Builder  $query
-     * @param  Collection  $filters
      * @return void
      */
     protected function filter($query, Collection $filters)

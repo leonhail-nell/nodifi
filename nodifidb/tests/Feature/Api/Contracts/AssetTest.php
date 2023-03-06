@@ -22,7 +22,7 @@ class AssetTest extends TenantedTestCase
     public function it_returns_the_paginated_list_of_assets()
     {
         /** @var \App\Models\Application\Asset $asset */
-        $asset = factory(Asset::class, 2)->create();
+        $asset = Asset::factory()->times(2)->create();
 
         $this
             ->withResourceType('assets')
@@ -40,7 +40,7 @@ class AssetTest extends TenantedTestCase
     public function it_sets_valid_financial_institution_enum_values(?string $financialInstitution)
     {
         /** @var \App\Models\Application\Asset $asset */
-        $asset = factory(Asset::class)->create([
+        $asset = Asset::factory()->create([
             'financial_institution' => $financialInstitution,
         ]);
 
@@ -60,7 +60,7 @@ class AssetTest extends TenantedTestCase
     public function it_sets_valid_for_being_refinanced_enum_values(?string $boolean)
     {
         /** @var \App\Models\Application\Asset $asset */
-        $asset = factory(Asset::class)->create([
+        $asset = Asset::factory()->create([
             'being_refinanced' => $boolean,
         ]);
 
@@ -80,7 +80,7 @@ class AssetTest extends TenantedTestCase
     public function it_sets_valid_for_being_sold_traded_enum_values(?string $boolean)
     {
         /** @var \App\Models\Application\Asset $asset */
-        $asset = factory(Asset::class)->create([
+        $asset = Asset::factory()->create([
             'being_sold_traded' => $boolean,
         ]);
 
@@ -100,7 +100,7 @@ class AssetTest extends TenantedTestCase
     public function it_sets_valid_for_covered_by_insurance_enum_values(?string $boolean)
     {
         /** @var \App\Models\Application\Asset $asset */
-        $asset = factory(Asset::class)->create([
+        $asset = Asset::factory()->create([
             'covered_by_insurance' => $boolean,
         ]);
 

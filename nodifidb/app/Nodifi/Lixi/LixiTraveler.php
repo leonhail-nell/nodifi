@@ -50,7 +50,7 @@ class LixiTraveler
 
     public function getFamResource(?string $key): ?int
     {
-        return Arr::get($this->famResources, $key);
+        return Arr::get($this->famResources->toArray(), $key);
     }
 
     public function getPackage(): LixiPackage

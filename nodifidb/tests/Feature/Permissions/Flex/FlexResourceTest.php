@@ -35,7 +35,7 @@ abstract class FlexResourceTest extends TenantedTestCase
      */
     public function can_list_a_resource(string $resourceType, string $model)
     {
-        $resource = factory($model)->create();
+        $resource = $model::factory()->create();
 
         $this
             ->withResourceType($resourceType)
@@ -50,7 +50,7 @@ abstract class FlexResourceTest extends TenantedTestCase
      */
     public function can_read_a_resource(string $resourceType, string $model)
     {
-        $resource = factory($model)->create();
+        $resource = $model::factory()->create();
 
         $this
             ->withResourceType($resourceType)

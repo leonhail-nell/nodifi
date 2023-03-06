@@ -6,9 +6,11 @@ use App\Models\Concerns\CalculatesAge;
 use App\Models\Model;
 use App\Nodifi\Enum\Values\ResidentialCategory;
 use App\Nodifi\Enum\Values\ResidentialSituation;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 
 class Occupancy extends Model
 {
+    use HasFactory;
     use CalculatesAge;
 
     public const OCCUPANCY_CURRENT = 'Current';

@@ -2,8 +2,12 @@
 
 namespace App\Models\Flex;
 
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+
 class Subscription extends FlexModel
 {
+    use HasFactory;
+
     protected const FOREIGN_KEY_NAME = 'subscription_id';
 
     /**

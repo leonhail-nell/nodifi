@@ -3,10 +3,13 @@
 namespace App\Nodifi\Lixi\Resources\Package\Content\Application\NonRealEstateAsset;
 
 use App\Nodifi\Lixi\LixiDataTransferObject;
+use App\Nodifi\Lixi\Resources\Concerns\HasDescription;
 use App\Nodifi\Lixi\Resources\Contracts\AssetDescriptor;
 
 class WaterRights extends LixiDataTransferObject implements AssetDescriptor
 {
+    use HasDescription;
+
     public ?int $accessRights;
 
     public ?string $administrativePlanNumber;

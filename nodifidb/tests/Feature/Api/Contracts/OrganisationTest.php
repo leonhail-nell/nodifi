@@ -32,7 +32,7 @@ class OrganisationTest extends TenantedTestCase
     public function it_checks_the_schema_format_of_a_single_organisation()
     {
         /** @var \App\Models\Application\Organisation $organisation */
-        $organisation = factory(Organisation::class)->create([
+        $organisation = Organisation::factory()->create([
             'slug' => 'my-organisation',
         ]);
 

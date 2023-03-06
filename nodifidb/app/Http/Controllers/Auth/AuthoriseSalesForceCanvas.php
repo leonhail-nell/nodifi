@@ -7,6 +7,7 @@ use App\Http\Helpers\JsonApi\Resources;
 use App\Models\Application\Application;
 use App\Nodifi\Encryption\Encrypter;
 use App\Nodifi\Initialisers\ConsumerIndividual;
+use App\Tenant;
 use App\User;
 use CloudCreativity\LaravelJsonApi\Auth\AuthorizesRequests;
 use Illuminate\Http\Request;
@@ -17,6 +18,7 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Redirect;
 use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
+use Stancl\Tenancy\Tenancy;
 
 class AuthoriseSalesForceCanvas extends Controller
 {
@@ -30,17 +32,25 @@ class AuthoriseSalesForceCanvas extends Controller
 
     protected string $signingSecret;
 
-    protected Request $request;
-
     protected User $user;
 
     private ?string $context;
 
     private string $signature;
 
-    public function __invoke(Request $request)
+    private Tenant $tenant;
+
+    public function __construct(
+        protected Request $request,
+        protected Tenancy $tenancy,
+    ) {
+    }
+
+    public function __invoke()
     {
-        $this->setRequest($request);
+        $this->tenant = $this->tenancy->tenant;
+
+        $this->setRequest();
 
         $this->ensureContextPresent();
         $this->ensureSecretConfigured();
@@ -68,9 +78,9 @@ class AuthoriseSalesForceCanvas extends Controller
     private function ensureSecretConfigured(): void
     {
         abort_unless(
-            $secret = Arr::get(tenant()->data, "salesforce.canvas.secret.{$this->request->input('nodifiUserData.organisationId')}"),
+            $secret = Arr::get($this->tenant, "salesforce.canvas.secret.{$this->request->input('nodifiUserData.organisationId')}"),
             Response::HTTP_INTERNAL_SERVER_ERROR,
-            sprintf('Integration not configured for tenant `%s`.', tenant()->name)
+            sprintf('Integration not configured for tenant `%s`.', $this->tenant->name)
         );
 
         $this->signingSecret = App::make(Encrypter::class)->decrypt($secret);
@@ -130,9 +140,10 @@ class AuthoriseSalesForceCanvas extends Controller
     {
         // Log in the request user, such that they are attached as the application owner
         Auth::login(
-            /** @var \App\User */
-            $this->user = User::with('groups')
-                ->firstWhere('username', $this->request->input('nodifiUserData.nodifiUsername'))
+            $this->user = User::query()
+                ->with('groups')
+                ->where('username', $this->request->input('nodifiUserData.nodifiUsername'))
+                ->firstOrFail()
         );
     }
 
@@ -197,10 +208,8 @@ class AuthoriseSalesForceCanvas extends Controller
         ]);
     }
 
-    private function setRequest(Request $request): void
+    private function setRequest(): void
     {
-        $this->request = $request;
-
         if ($this->request->filled('signed_request')) {
             [$this->signature, $this->context] = array_pad(explode('.', $this->request->input('signed_request')), 2, null);
 

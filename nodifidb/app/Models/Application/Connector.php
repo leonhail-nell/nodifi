@@ -6,10 +6,13 @@ use App\Lenders\Credentials\Credentials;
 use App\Models\Model;
 use App\User;
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class Connector extends Model
 {
+    use HasFactory;
+
     protected $fillable = [
         'active',
         'settings',

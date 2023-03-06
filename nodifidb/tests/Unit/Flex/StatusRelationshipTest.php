@@ -3,9 +3,9 @@
 namespace Tests\Unit\Flex;
 
 use App\Models\Application\Application;
-use FlexSeeder;
-use FlowSeeder;
-use FlowStepStatusSeeder;
+use Database\Seeders\Flex\V1\FlexSeeder;
+use Database\Seeders\Flex\V1\Flows\FlowSeeder;
+use Database\Seeders\Flex\V1\Local\FlowStepStatusSeeder;
 use Tests\TenantedTestCase;
 
 /**

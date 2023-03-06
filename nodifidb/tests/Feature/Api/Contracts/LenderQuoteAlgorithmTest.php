@@ -32,7 +32,7 @@ class LenderQuoteAlgorithmTest extends TenantedTestCase
     public function it_checks_the_schema_format_of_a_single_lender_quote_algorithm()
     {
         /** @var \App\Models\LenderQuoteAlgorithm\Term $lenderQuoteAlgorithm */
-        $lenderQuoteAlgorithm = factory(LenderQuoteAlgorithm::class)->create();
+        $lenderQuoteAlgorithm = LenderQuoteAlgorithm::factory()->create();
 
         $this
             ->withResourceType('lender-quote-algorithms')

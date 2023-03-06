@@ -4,10 +4,13 @@ namespace App\Models\Application;
 
 use App\Http\Helpers\JsonApi\Resources;
 use App\Models\Model;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Support\Collection;
 
 class UserSetting extends Model
 {
+    use HasFactory;
+
     // default `type`
     const TYPE = 'user-settings';
 

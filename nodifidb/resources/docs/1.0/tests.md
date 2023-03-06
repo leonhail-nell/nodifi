@@ -1,10 +1,5 @@
 # Tests
 
-<a name="streamlined-testing" />
-## Streamlined testing
-
-In an effort to provide a more robust framework for testing, and code quality assurances, we have started to return to a test architecture more closely aligned with Laravel's defaults.
-
 ### Running tests
 
 Tests may be run using the `composer test` script. Additional arguments, for example, to run an individual test class may be passed directly i.e. `composer test tests/Unit/GlobalHelpersTest.php`
@@ -110,9 +105,23 @@ public function it_should_do_the_thing_we_think_it_should()
 
 When testing a variety of test scenarios using [data providers](https://phpunit.readthedocs.io/en/8.5/writing-tests-for-phpunit.html?highlight=data%20provider#data-providers), the provider should be named using `camelCaseStyle`.
 
+**Note** When using multi-line phpdoc comments, the `@test` annotation _must be within_ the docblock.
+
+This will *not* work.
+
+```php
+/** @test
+ *
+ * @dataProvider variousScenarioProvider
+ */
+```
+
+This *will* work.
+
 ```php
 /**
  * @test
+ *
  * @dataProvider variousScenarioProvider
  */
 public function it_tests_various_scenarios($argument1, $argument2)
@@ -251,7 +260,7 @@ By exposing placeholders, you are able to reuse any given request payload for mu
 /** @test */
 public function it_can_make_a_request_to_the_application()
 {
-    $group = factory(Group::class)->create();
+    $group = Group::factory()->create();
 
     $this
         ->withResourceType('applications')
@@ -308,124 +317,44 @@ For guest endpoints, you may use the `authenticateAsGuest(Client $client = null)
 
 Should you need to generate additional OAuth clients, you may use the `createClient(?User $user = null): Client` method, which will return a password grant client when `$user` is not `null`, otherwise a personal access token client.
 
-<a name="legacy-testing" />
-## Legacy testing
+## Static analysis
 
-**Note**: All legacy tests are currently executed with `markTestSkipped()` until such time as they are either refactored to the [streamlined testing](#streamlined-testing), or removed.
+[Static analysis](https://en.wikipedia.org/wiki/Static_program_analysis) - the process of analysing our application code without executing it - is currently carried out using [Psalm](https://psalm.dev).
 
-### Configuration
-If you need to set your `phpunit` path to something custom, you can do this with a .env setting e.g.
-```
-TEST_SETTINGS_PATHS_PHPUNIT=path\to\my\phpunit
-```
-If you do not set this in your .env file, it will default to `phpunit`.
+This allows us to analyse our and identify issues with functioning, but technically incorrect, code that improves durability and reduces runtime errors that may impact our users but aren't caught in test scenarios.
 
-### Testing via Artisan
+You should analyse code using `composer stan` _before_ pushing to GitHub, catching errors locally that would otherwise lead to early termination of the CI pipeline.
 
-#### Refresh the Artisan cache
-Before you do anything, run `php artisan config:clear` or `php artisan config:cache` to refresh the config.
-#### List Tests
-List tests like this:
-```bash
-php artisan test list
-```
+## Manipulating time
 
----
-This will return something like this:
+As of our [Laravel 8 upgrade](https://github.com/positivegroup/nodifi-data/pull/172), the codebase will use immutable datetime objects across the board. 
 
-| id | name | command |
-| : |  :  |
-| 1 | flex-config | phpunit tests\Unit\Flex\ConfigurationTest.php |
-| 2 | flex-rel | phpunit tests\Unit\Flex\RelationshipsTest.php |
-| 3 | flex-rel-status | phpunit tests\Unit\Flex\StatusRelationshipTest.php |
+By using immutable dates, we limit edge case scenarios that may lead to unpredictable behaviour in our applications.
 
-#### Run Tests
+As this is enforced at the application level in the `App\Providers\AppServiceProvider`, it is important that we use correct functions in our tests when manipulating time.
 
-Run **all** tests:
+If you need to fix a test at a point in time, you should do so using the `Illuminate\Support\Carbon` class.
 
-```bash
-php artisan test
-```
-
----
-You can also run specific tests. Use the info from the `test list` output for the parameters.
-
-Run test by name(s) or id(s):
-
-```bash
-php artisan test {name_1 [, name_2, name_n-1]}
-or
-php artisan test {id_1 [, id_2, id_n-1]}
-
-```
-
-Run tests by id range:
-
-```bash
-php artisan test {id_1-id_n-1}
-```
-
-You also have an --exclude|x option to exclude the selected tests:
-```bash
-php artisan test {name_1 [, name_2, name_n-1]} -x
-or
-php artisan test {id_1-id_n-1} --exclude
-```
-
-
-### Debug
-For any of the above commands, you can append the `--debug` flag or `-d` shortcut. This will give you a more verbose output, depending on how the test files have been implemented:
-```bash
-php artisan test --debug // runs all tests in debug mode
-php artisan test 2 --debug // runs test 2 in debug mode
-php artisan test 3 -d // runs test 3 in debug mode
-```
-
-### Adding New Tests
-When you create a new unit test, add it to the `config/test.php`
-After you've added your test, you should see it appear with an auto-assigned id next time you refresh the Artisan cache and then run `php artisan test list`
-
-### Implementing Tests
-
-#### Logging Output
-In your test classes, use the `App\Http\Helpers\Console` helper class to log your output:
 ```php
-Console::log({message}, {alwaysOutput}); // white output
-Console::info({message}, {alwaysOutput}); // blue output
-Console::success({message}, {alwaysOutput}); // green output
-Console::alert({message}, {alwaysOutput}); // red output
-Console::warning({message}, {alwaysOutput}); // yellow output
+use Illuminate\Support\Carbon;
+
+/** @test */
+public function it_does_something_at_a_fixed_point_in_time()
+{
+    Carbon::setTestNow('2023-02-24 15:05:00');
+
+    // ...
+}
 ```
 
----
-You can also log assertions that will self-colour and prefix fail/success based on their result:
+You should otherwise use the `Illuminate\Support\Facades\Date` facade, rather than interacting with Carbon directly.
+
 ```php
-Console::assertion({assertion name}, {assertion value}, {alwaysOutput});
+// Do
+Date::today()->addMonths(12);
+
+// Do not
+Carbon::today()->addMonths(12);
 ```
 
----
-The `{alwaysOutput}` boolean parameter tells the log to output regardless of the `--debug` flag. This variable defaults to `true` e.g.
-```php
-// tests/Unit/MyTest.php
-Console::log("apple", false);
-Console::log("banana", true);
-Console::log("carrot");
-
-// config/test.php
-'my-test' => 'phpunit tests\Unit\MyTest.php'
-
-// CLI input 1
-php artisan my-test
-
-// CLI output 1
-banana
-carrot
-
-// CLI input 2
-php artisan my-test --debug
-
-// CLI output 2
-apple
-banana
-carrot
-```
+This ensures consistency across the board.

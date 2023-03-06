@@ -4,7 +4,7 @@ return [
 
     /*
     |--------------------------------------------------------------------------
-    | Default Mailer
+    | Mail Enabled
     |--------------------------------------------------------------------------
     |
     | Trigger to globally toggle whether or not mail should be sent.

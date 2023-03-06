@@ -7,14 +7,14 @@ use App\Nodifi\Enum\Values\ApplicationStage;
 use App\Nodifi\Enum\Values\ApplicationStatus;
 use App\Nodifi\Enum\Values\Assister;
 use App\Nodifi\Money\Money;
+use Carbon\CarbonInterface;
 use Illuminate\Support\Arr;
-use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Date;
 use Spatie\DataTransferObject\DataTransferObject;
 
 class SalesforceOpportunity extends DataTransferObject
 {
-    public Carbon $closeDate;
+    public CarbonInterface $closeDate;
 
     public string $guid;
 

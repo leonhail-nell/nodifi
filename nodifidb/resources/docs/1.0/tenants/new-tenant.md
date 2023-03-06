@@ -28,13 +28,13 @@ Note that the `Organisation` found in these seeders is currently a redundant con
 >{warning}
 >**Do NOT seed passwords for production users**
 >
->In the existing tenant user seeders (like those for nodifi at `Database\Seeds\Tenant\Nodifi\Seeders\UsersTableSeeder`), you'll notice that passwords for production environment users are never seeded. They are generated randomly to satisfy the required field, and can then be overwritten via artisan tinker using `Hash::make` or if you have access to the configured email, you can use the standard password reset feature on Nodifi Cloud login.
+>In the existing tenant user seeders (like those for nodifi at `Database\Seeders\Tenant\Nodifi\UsersTableSeeder`), you'll notice that passwords for production environment users are never seeded. They are generated randomly to satisfy the required field, and can then be overwritten via artisan tinker using `Hash::make` or if you have access to the configured email, you can use the standard password reset feature on Nodifi Cloud login.
 >
 > This is a security precaution. We do not want unhashed user passwords in the codebase.
 
 As per the tenancy package docs, a tenant can be targeted for seeding like so:
 ```bash
-php artisan tenants:seed --class={seeder class} --tenants={tenant guid}
+php artisan tenants:seed --class={Database\Seeders\SeederClass} --tenants={tenant guid}
 ```
 So, the tenants main seeder can then be called for the tenant like so:
 ```bash

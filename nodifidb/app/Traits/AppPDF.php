@@ -6,7 +6,7 @@ use App\Http\Helpers\CommonHelpers;
 use App\Http\Helpers\LeadRelatedDataHelpers as Helpers;
 use App\Models\Application\Business;
 use App\Models\Application\Person;
-use DateTime;
+use Carbon\CarbonInterface;
 use Illuminate\Support\Str;
 use Schema;
 
@@ -275,7 +275,7 @@ trait AppPDF
 
     public static function formatDate($date)
     {
-        if ($date instanceof DateTime) {
+        if ($date instanceof CarbonInterface) {
             return $date->format('d M Y');
         }
 
@@ -340,17 +340,18 @@ trait AppPDF
         }
     }
 
-    public static function getRoleName($resource, $id)
+    /**
+     * @throws \Illuminate\Database\Eloquent\ModelNotFoundException
+     */
+    public static function getRoleName($resource, $id): string
     {
         if ($resource == 'businesses') {
-            $business = Business::find($id);
-
-            return $business->business_legal_name;
-        } else {
-            $person = Person::find($id);
-
-            return $person->first_name.' '.$person->last_name;
+            return Business::where('id', $id)->firstOrFail()->business_legal_name;
         }
+
+        return with(Person::where('id', $id)->firstOrFail(), function (Person $person) {
+            return "{$person->first_name} {$person->last_name}";
+        });
     }
 
     public static function getPartNameAndKind($part)

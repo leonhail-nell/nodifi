@@ -14,7 +14,7 @@ class ApplicationPDFServiceTest extends TenantedTestCase
     public function it_should_only_include_fields_starts_with_living()
     {
         /** @var \App\Models\Application\Application */
-        $application = factory(Application::class)->state('consumer-individual')->create();
+        $application = Application::factory()->consumerIndividual()->create();
 
         $appPDFResult = self::getExpenses($application->expenses);
 

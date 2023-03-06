@@ -7,7 +7,7 @@ use App\Models\Application\Application;
 use App\Nodifi\Enum\Kinds\Part as PartEnum;
 use App\Nodifi\Enum\Values\ApplicationStage;
 use App\Nodifi\Enum\Values\ApplicationStatus;
-use Illuminate\Support\Facades\Date;
+use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Event;
 use Spatie\Enum\Phpunit\EnumAssertions;
 use Tests\TenantedTestCase;
@@ -17,7 +17,7 @@ class AppCloneServiceTest extends TenantedTestCase
     /** @test */
     public function it_can_run_the_clone_application_service()
     {
-        $application = factory(Application::class)->states(['grouped', 'consumer-individual'])->create();
+        $application = Application::factory()->grouped()->consumerIndividual()->create();
 
         $this
             ->postJson(route('run-service', 'clone'), [
@@ -34,9 +34,9 @@ class AppCloneServiceTest extends TenantedTestCase
     /** @test */
     public function it_can_clone_address_history_and_occupancies()
     {
-        Date::setTestNow('2020-08-16');
+        Carbon::setTestNow('2020-08-16');
 
-        $application = factory(Application::class)->states(['grouped', 'consumer-individual'])->create();
+        $application = Application::factory()->grouped()->consumerIndividual()->create();
 
         $clonedAppId = $this
             ->postJson(route('run-service', 'clone'), [
@@ -79,7 +79,7 @@ class AppCloneServiceTest extends TenantedTestCase
     /** @test */
     public function it_can_clone_the_people_and_all_related_financial_objects()
     {
-        $application = factory(Application::class)->states(['grouped', 'consumer-joint'])->create();
+        $application = Application::factory()->grouped()->consumerJoint()->create();
 
         $clonedAppId = $this
             ->postJson(route('run-service', 'clone'), [
@@ -118,7 +118,7 @@ class AppCloneServiceTest extends TenantedTestCase
     /** @test */
     public function it_can_clone_all_the_directors_parts()
     {
-        $application = factory(Application::class)->states(['grouped', 'commercial-entity'])->create();
+        $application = Application::factory()->grouped()->commercialEntity()->create();
 
         $clonedAppId = $this
             ->postJson(route('run-service', 'clone'), [
@@ -146,7 +146,7 @@ class AppCloneServiceTest extends TenantedTestCase
     /** @test */
     public function it_can_clone_application_without_any_purchase_records()
     {
-        $application = factory(Application::class)->states(['grouped', 'consumer-individual'])->create();
+        $application = Application::factory()->grouped()->consumerIndividual()->create();
 
         $clonedAppId = $this
             ->postJson(route('run-service', 'clone'), [
@@ -167,13 +167,7 @@ class AppCloneServiceTest extends TenantedTestCase
     {
         Event::fake(Cloned::class);
 
-        $application = factory(Application::class)->states([
-            'grouped',
-            'draft',
-            'with-assisterSubmissions',
-            'consumer-individual',
-            'with-lenderSubmissions',
-        ])->create();
+        $application = Application::factory()->grouped()->draft()->withAssisterSubmissions()->consumerIndividual()->withLenderSubmissions()->create();
 
         $clonedAppId = $this
             ->postJson(route('run-service', 'clone'), [
@@ -203,12 +197,7 @@ class AppCloneServiceTest extends TenantedTestCase
     {
         Event::fake(Cloned::class);
 
-        $application = factory(Application::class)->states([
-            'grouped',
-            'with-assisterSubmissions',
-            'consumer-individual',
-            'with-lenderSubmissions',
-        ])->create();
+        $application = Application::factory()->grouped()->withAssisterSubmissions()->consumerIndividual()->withLenderSubmissions()->create();
 
         $clonedAppId = $this
             ->postJson(route('run-service', 'clone'), [
@@ -236,11 +225,7 @@ class AppCloneServiceTest extends TenantedTestCase
     {
         Event::fake(Cloned::class);
 
-        $application = factory(Application::class)->states([
-            'grouped',
-            'owned',
-            'consumer-individual',
-        ])->create();
+        $application = Application::factory()->grouped()->owned()->consumerIndividual()->create();
 
         $clonedAppId = $this
             ->postJson(route('run-service', 'clone'), [
@@ -282,7 +267,7 @@ class AppCloneServiceTest extends TenantedTestCase
     /** @test */
     public function it_can_clone_application_without_duplicates()
     {
-        $application = factory(Application::class)->state('consumer-individual')->create();
+        $application = Application::factory()->consumerIndividual()->create();
 
         $clonedAppId = $this
             ->postJson(route('run-service', 'clone'), [

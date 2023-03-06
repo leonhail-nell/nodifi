@@ -3,9 +3,9 @@
 namespace Tests\Feature\Services\BrokerBible;
 
 use App\Models\Central\Lender;
+use Database\Seeders\Tests\PrimeLenderTestSeeder;
 use Illuminate\Testing\TestResponse;
 use Laravel\Passport\Passport;
-use PrimeLenderTestSeeder;
 use Spatie\Snapshots\MatchesSnapshots;
 use Tests\Concerns\FlagsFeatures;
 use Tests\TenantedTestCase;
@@ -82,7 +82,7 @@ class ServiceTest extends TenantedTestCase
     {
         $this->seed(PrimeLenderTestSeeder::class);
 
-        factory(Lender::class)->state('inactive')->create([
+        Lender::factory()->inactive()->create([
             'name' => 'The Inactive Lender',
         ]);
 
@@ -101,7 +101,7 @@ class ServiceTest extends TenantedTestCase
     /** @test */
     public function it_ensures_consistent_array_output()
     {
-        factory(Lender::class)->state('active')->create([
+        Lender::factory()->active()->create([
             'name' => 'Not very detailed',
             'categories' => null,
             'applicant_types' => null,
@@ -130,8 +130,7 @@ class ServiceTest extends TenantedTestCase
     /** @test */
     public function it_always_sorts_asset_types_alphabetically()
     {
-        factory(Lender::class)
-            ->state('active')
+        Lender::factory()->active()
             ->create()
             ->facets()->create([
                 'applicant_type' => 'Consumer',
@@ -177,8 +176,7 @@ class ServiceTest extends TenantedTestCase
     /** @test */
     public function it_returns_unique_asset_types_only()
     {
-        factory(Lender::class)
-            ->state('active')
+        Lender::factory()->active()
             ->create()
             ->facets()->create([
                 'applicant_type' => 'Consumer',
@@ -226,7 +224,7 @@ class ServiceTest extends TenantedTestCase
     /** @test */
     public function it_returns_correct_categories_only()
     {
-        factory(Lender::class)->state('active')->create([
+        Lender::factory()->active()->create([
             'name' => 'Test lender',
             'categories' => [
                 'prime' => true,
@@ -249,7 +247,7 @@ class ServiceTest extends TenantedTestCase
     /** @test */
     public function it_returns_applicant_types_alphabetically()
     {
-        factory(Lender::class)->state('active')->create([
+        Lender::factory()->active()->create([
             'applicant_types' => ['Zebra', 'Apple'],
         ]);
 
@@ -273,7 +271,7 @@ class ServiceTest extends TenantedTestCase
     /** @test */
     public function it_returns_loan_types_alphabetically()
     {
-        factory(Lender::class)->state('active')->create([
+        Lender::factory()->active()->create([
             'loan_types' => ['Xenarthra', 'Apple'],
         ]);
 
@@ -298,7 +296,7 @@ class ServiceTest extends TenantedTestCase
     public function it_returns_facets_alphabetically()
     {
         /** @var \App\Models\Central\Lender $lender */
-        $lender = factory(Lender::class)->state('active')->create();
+        $lender = Lender::factory()->active()->create();
         $lender->facets()->createMany([
             ['type' => 'pay-day-lender', 'applicant_type' => 'Consumer'],
             ['type' => 'remote-locations', 'applicant_type' => 'Consumer'],
@@ -328,7 +326,7 @@ class ServiceTest extends TenantedTestCase
     /** @test */
     public function it_returns_lenders_by_category_then_name()
     {
-        factory(Lender::class)->state('active')->createMany([
+        Lender::factory()->active()->createMany([
             ['name' => 'Virtucon'],
             ['name' => 'Umbrella Corp.'],
             ['name' => 'Los Pollos Hermanos'],
@@ -377,7 +375,7 @@ class ServiceTest extends TenantedTestCase
     /** @test */
     public function it_should_return_facet_with_different_applicant_types_and_with_type_keys()
     {
-        $lender = factory(Lender::class)->state('active')->create([
+        $lender = Lender::factory()->active()->create([
             'applicant_types' => ['Commercial', 'Consumer'],
             'loan_types' => ['Secured'],
         ]);

@@ -34,7 +34,7 @@ use App\Nodifi\Lixi\Resources\Package\Content\Application\CompanyApplicant\Relat
 use App\Nodifi\Lixi\Resources\Types\ForeignTaxAssociation;
 use App\Nodifi\Lixi\Resources\Types\ResponsibleLending;
 use App\Nodifi\Lixi\Resources\Types\TaxDeclarationDetails;
-use Illuminate\Support\Carbon;
+use Carbon\CarbonInterface;
 use Illuminate\Support\Collection;
 
 class CompanyApplicant extends LixiDataTransferObject implements Applicant
@@ -45,9 +45,9 @@ class CompanyApplicant extends LixiDataTransferObject implements Applicant
 
     public ?string $ABN;
 
-    public ?Carbon $ABNActiveFrom;
+    public ?CarbonInterface $ABNActiveFrom;
 
-    public ?Carbon $ABNLookupDate;
+    public ?CarbonInterface $ABNLookupDate;
 
     public ?AbnStatus $ABNStatus;
 
@@ -55,9 +55,9 @@ class CompanyApplicant extends LixiDataTransferObject implements Applicant
 
     public ?string $ACN;
 
-    public ?Carbon $ACNActiveFrom;
+    public ?CarbonInterface $ACNActiveFrom;
 
-    public ?Carbon $ACNLookupDate;
+    public ?CarbonInterface $ACNLookupDate;
 
     public ?AcnStatus $ACNStatus;
 
@@ -100,7 +100,7 @@ class CompanyApplicant extends LixiDataTransferObject implements Applicant
 
     public ?string $customerTypeDescription;
 
-    public ?Carbon $dateRegistered;
+    public ?CarbonInterface $dateRegistered;
 
     public ?DeclaredIncome $declaredIncome;
 
@@ -119,7 +119,7 @@ class CompanyApplicant extends LixiDataTransferObject implements Applicant
 
     public ?YesNo $governmentOrganisation;
 
-    public ?Carbon $GSTRegisteredDate;
+    public ?CarbonInterface $GSTRegisteredDate;
 
     /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\CompanyApplicant\Income[]|null */
     public ?array $income;
@@ -229,7 +229,7 @@ class CompanyApplicant extends LixiDataTransferObject implements Applicant
 
     public function isPrimaryApplicant(): bool
     {
-        return optional($this->primaryApplicant)->isYes() ?: false;
+        return $this->primaryApplicant?->equals(YesNo::yes()) ?: false;
     }
 
     public function applicantType(): ApplicantType
@@ -244,7 +244,7 @@ class CompanyApplicant extends LixiDataTransferObject implements Applicant
             'abn_number' => $this->ABN,
             'business_legal_name' => $this->companyName ?: $this->businessName,
             'registered_business_name' => $this->businessName,
-            'business_phone_number' => optional($this->contact)->officePhone->number ?? null,
+            'business_phone_number' => $this->contact?->officePhone?->number,
         ];
     }
 

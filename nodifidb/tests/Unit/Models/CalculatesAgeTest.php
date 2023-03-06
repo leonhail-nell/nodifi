@@ -3,7 +3,8 @@
 namespace Tests\Unit\Models;
 
 use App\Models\Concerns\CalculatesAge;
-use Carbon\Carbon;
+use Carbon\CarbonInterface;
+use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Date;
 use PHPUnit\Framework\TestCase;
 
@@ -19,7 +20,7 @@ class CalculatesAgeTest extends TestCase
      *
      * @dataProvider itReturnsDateDiffProvider
      */
-    public function it_returns_date_diff(Carbon $start, Carbon $end, int $expectedYears, int $expectedMonths)
+    public function it_returns_date_diff(CarbonInterface $start, CarbonInterface $end, int $expectedYears, int $expectedMonths)
     {
         $this->assertEquals($expectedYears, $this->diffDates($start, $end));
         $this->assertEquals($expectedMonths, $this->diffDates($start, $end, true));
@@ -28,7 +29,7 @@ class CalculatesAgeTest extends TestCase
     /** @test */
     public function it_handles_null_inputs()
     {
-        Date::setTestNow('2022-11-28');
+        Carbon::setTestNow('2022-11-28');
 
         $this->assertEquals(1, $this->diffDates(Date::parse('2021-11-28')));
         $this->assertEquals(1, $this->diffDates(null, Date::parse('2021-11-28')));

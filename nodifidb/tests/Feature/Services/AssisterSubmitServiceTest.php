@@ -38,10 +38,7 @@ class AssisterSubmitServiceTest extends TenantedTestCase
 
         Event::fake(TriggeredService::class);
 
-        $application = factory(Application::class)->states([
-            'with-flowStatuses',
-            'consumer-individual',
-        ])->create();
+        $application = Application::factory()->withFlowStatuses()->consumerIndividual()->create();
 
         $this
             ->postJson(route('run-service', 'assister-submit'), [
@@ -82,10 +79,7 @@ class AssisterSubmitServiceTest extends TenantedTestCase
         Bus::fake(FlowCompleted::class);
         Event::fake([TriggeredService::class]);
 
-        $application = factory(Application::class)->states([
-            'with-flowStatuses',
-            'target-assister',
-        ])->create();
+        $application = Application::factory()->withFlowStatuses()->targetAssister()->create();
 
         $this
             ->postJson(route('run-service', 'assister-submit'), [
@@ -126,12 +120,9 @@ class AssisterSubmitServiceTest extends TenantedTestCase
         Bus::fake(FlowCompleted::class);
         Event::fake(TriggeredService::class);
 
-        $application = factory(Application::class)->states([
-            'with-flowStatuses',
-            'target-assister',
-        ])->create();
+        $application = Application::factory()->withFlowStatuses()->targetAssister()->create();
 
-        factory(AssisterSubmission::class)->state('active')->create([
+        AssisterSubmission::factory()->active()->create([
             'assister_id' => Assister::where('slug', 'nodifi-referral-hub')->value('id'),
         ])->application()->associate($application)->save();
 
@@ -156,9 +147,7 @@ class AssisterSubmitServiceTest extends TenantedTestCase
         Bus::fake(FlowCompleted::class);
         Event::fake(TriggeredService::class);
 
-        $application = factory(Application::class)->states([
-            'with-flowStatuses-invite-flow-tag',
-        ])->create();
+        $application = Application::factory()->withFlowStatusesInviteFlowTag()->create();
 
         // dd($application->leads->first());
         // dd($application->flowStatuses->first()->flow->tags->first()->toArray());
@@ -182,10 +171,7 @@ class AssisterSubmitServiceTest extends TenantedTestCase
         Bus::fake(FlowCompleted::class);
         Event::fake(TriggeredService::class);
 
-        $application = factory(Application::class)->states([
-            'with-flowStatuses-invite-flow-tag',
-            'with-tick-n-flick',
-        ])->create();
+        $application = Application::factory()->withFlowStatusesInviteFlowTag()->withTickNFlick()->create();
 
         // dd($application->leads->first());
         // dd($application->flowStatuses->first()->flow->tags->first()->toArray());
@@ -209,10 +195,7 @@ class AssisterSubmitServiceTest extends TenantedTestCase
         Bus::fake(FlowCompleted::class);
         Event::fake(TriggeredService::class);
 
-        $application = factory(Application::class)->states([
-            'with-flowStatuses',
-            'target-assister',
-        ])->create();
+        $application = Application::factory()->withFlowStatuses()->targetAssister()->create();
 
         $this
             ->postJson(route('run-service', 'assister-submit'), [
@@ -243,10 +226,7 @@ class AssisterSubmitServiceTest extends TenantedTestCase
         Bus::fake(FlowCompleted::class);
         Event::fake(TriggeredService::class);
 
-        $application = factory(Application::class)->states([
-            'with-flowStatuses',
-            'target-assister',
-        ])->create();
+        $application = Application::factory()->withFlowStatuses()->targetAssister()->create();
 
         $this
             ->postJson(route('run-service', 'assister-submit'), [
@@ -277,11 +257,7 @@ class AssisterSubmitServiceTest extends TenantedTestCase
         Bus::fake(FlowCompleted::class);
         Event::fake(TriggeredService::class);
 
-        $application = factory(Application::class)->states([
-            'with-flowStatuses',
-            'target-assister',
-            'owned',
-        ])->create();
+        $application = Application::factory()->withFlowStatuses()->targetAssister()->owned()->create();
 
         $this
             ->postJson(route('run-service', 'assister-submit'), [
@@ -302,7 +278,7 @@ class AssisterSubmitServiceTest extends TenantedTestCase
         Bus::fake(FlowCompleted::class);
         Event::fake(TriggeredService::class);
 
-        $application = factory(Application::class)->state('with-flowStatuses')->create();
+        $application = Application::factory()->withFlowStatuses()->create();
 
         $this
             ->postJson(route('run-service', 'assister-submit'), [
@@ -328,10 +304,7 @@ class AssisterSubmitServiceTest extends TenantedTestCase
         Bus::fake(FlowCompleted::class);
         Event::fake(TriggeredService::class);
 
-        $application = factory(Application::class)->states([
-            'with-flowStatuses',
-            'target-assister',
-        ])->create();
+        $application = Application::factory()->withFlowStatuses()->targetAssister()->create();
 
         $this
             ->postJson(route('run-service', 'assister-submit'), [
@@ -353,10 +326,7 @@ class AssisterSubmitServiceTest extends TenantedTestCase
         Bus::fake(FlowCompleted::class);
         Event::fake(TriggeredService::class);
 
-        $application = factory(Application::class)->states([
-            'with-flowStatuses',
-            'target-assister',
-        ])->create();
+        $application = Application::factory()->withFlowStatuses()->targetAssister()->create();
 
         $this
             ->postJson(route('run-service', 'assister-submit'), [
@@ -376,10 +346,7 @@ class AssisterSubmitServiceTest extends TenantedTestCase
         Bus::fake(FlowCompleted::class);
         Event::fake(TriggeredService::class);
 
-        $application = factory(Application::class)->states([
-            'with-flowStatuses',
-            'target-assister',
-        ])->create();
+        $application = Application::factory()->withFlowStatuses()->targetAssister()->create();
 
         $this
             ->postJson(route('run-service', 'assister-submit'), [
@@ -401,11 +368,7 @@ class AssisterSubmitServiceTest extends TenantedTestCase
 
         Event::fake(TriggeredService::class);
 
-        $application = factory(Application::class)->states([
-            'with-flowStatuses',
-            'target-assister',
-            'consumer-individual',
-        ])->create();
+        $application = Application::factory()->withFlowStatuses()->targetAssister()->consumerIndividual()->create();
 
         $this
             ->postJson(route('run-service', 'assister-submit'), [
@@ -437,11 +400,7 @@ class AssisterSubmitServiceTest extends TenantedTestCase
 
         Event::fake(TriggeredService::class);
 
-        $application = factory(Application::class)->states([
-            'target-assister',
-            'with-flowStatuses-marketing-flow',
-            'consumer-individual',
-        ])->create();
+        $application = Application::factory()->targetAssister()->withFlowStatusesMarketingFlow()->consumerIndividual()->create();
 
         $this
             ->postJson(route('run-service', 'assister-submit'), [
@@ -480,11 +439,7 @@ class AssisterSubmitServiceTest extends TenantedTestCase
 
         Event::fake(TriggeredService::class);
 
-        $application = factory(Application::class)->states([
-            'target-assister',
-            'with-flowStatuses-marketing-flow',
-            'consumer-individual',
-        ])->create();
+        $application = Application::factory()->targetAssister()->withFlowStatusesMarketingFlow()->consumerIndividual()->create();
 
         $this
             ->postJson(route('run-service', 'assister-submit'), [
@@ -521,9 +476,7 @@ class AssisterSubmitServiceTest extends TenantedTestCase
         Bus::fake(FlowCompleted::class);
         Event::fake(TriggeredService::class);
 
-        $application = factory(Application::class)->states([
-            'with-flowStatuses',
-        ])->create([
+        $application = Application::factory()->withFlowStatuses()->create([
             'target' => ApplicationTarget::lender(),
         ]);
 
@@ -560,17 +513,13 @@ class AssisterSubmitServiceTest extends TenantedTestCase
 
         Event::fake(TriggeredService::class);
 
-        $application = factory(Application::class)->states([
-            'target-assister',
-            'with-flowStatuses-invite-flow-tag',
-            'consumer-individual',
-        ])->create();
+        $application = Application::factory()->targetAssister()->withFlowStatusesInviteFlowTag()->consumerIndividual()->create();
 
         $application->leads()->save(
-            factory(Lead::class)->state('tick-n-flick')->make()
+            Lead::factory()->tickNFlick()->make()
         );
 
-        factory(AssisterSubmission::class)->state('active')->create([
+        AssisterSubmission::factory()->active()->create([
             'assister_id' => Assister::where('slug', 'nodifi-referral-hub')->value('id'),
         ])->application()->associate($application)->save();
 
@@ -610,17 +559,13 @@ class AssisterSubmitServiceTest extends TenantedTestCase
         Bus::fake(FlowCompleted::class);
         Event::fake(TriggeredService::class);
 
-        $application = factory(Application::class)->states([
-            'target-assister',
-            'with-flowStatuses-invite-flow-tag',
-            'consumer-individual',
-        ])->create();
+        $application = Application::factory()->targetAssister()->withFlowStatusesInviteFlowTag()->consumerIndividual()->create();
 
         $application->leads()->save(
-            factory(Lead::class)->state('scenario')->make()
+            Lead::factory()->scenario()->make()
         );
 
-        factory(AssisterSubmission::class)->state('active')->create([
+        AssisterSubmission::factory()->active()->create([
             'assister_id' => Assister::where('slug', 'nodifi-referral-hub')->value('id'),
         ])->application()->associate($application)->save();
 
@@ -650,11 +595,7 @@ class AssisterSubmitServiceTest extends TenantedTestCase
         Bus::fake(FlowCompleted::class);
         Event::fake(TriggeredService::class);
 
-        $application = factory(Application::class)->states([
-            'target-assister',
-            'with-flowStatuses-invite-flow-tag',
-            'consumer-individual',
-        ])->create();
+        $application = Application::factory()->targetAssister()->withFlowStatusesInviteFlowTag()->consumerIndividual()->create();
 
         $this
             ->postJson(route('run-service', 'assister-submit'), [
@@ -684,17 +625,13 @@ class AssisterSubmitServiceTest extends TenantedTestCase
 
         Event::fake(TriggeredService::class);
 
-        $application = factory(Application::class)->states([
-            'target-assister',
-            'with-flowStatuses',
-            'consumer-individual',
-        ])->create();
+        $application = Application::factory()->targetAssister()->withFlowStatuses()->consumerIndividual()->create();
 
         $application->leads()->save(
-            factory(Lead::class)->state('scenario')->make()
+            Lead::factory()->scenario()->make()
         );
 
-        factory(AssisterSubmission::class)->state('active')->create([
+        AssisterSubmission::factory()->active()->create([
             'assister_id' => Assister::where('slug', 'nodifi-referral-hub')->value('id'),
             'external_data' => [
                 'sf-case' => 'test-case-id',
@@ -741,7 +678,7 @@ class AssisterSubmitServiceTest extends TenantedTestCase
         Bus::fake(FlowCompleted::class);
         Event::fake([TriggeredService::class]);
 
-        $application = factory(Application::class)->states('consumer-individual')->create();
+        $application = Application::factory()->consumerIndividual()->create();
 
         $this
             ->postJson(route('run-service', 'assister-submit'), [
@@ -765,7 +702,7 @@ class AssisterSubmitServiceTest extends TenantedTestCase
         Bus::fake(FlowCompleted::class);
         Event::fake([TriggeredService::class]);
 
-        $application = factory(Application::class)->states('consumer-individual')->create();
+        $application = Application::factory()->consumerIndividual()->create();
 
         $this
             ->postJson(route('run-service', 'assister-submit'), [
@@ -787,10 +724,7 @@ class AssisterSubmitServiceTest extends TenantedTestCase
 
         Event::fake(TriggeredService::class);
 
-        $application = factory(Application::class)->states([
-            'with-flowStatuses',
-            'consumer-individual',
-        ])->create();
+        $application = Application::factory()->withFlowStatuses()->consumerIndividual()->create();
 
         $this
             ->postJson(route('run-service', 'assister-submit'), [
@@ -831,12 +765,7 @@ class AssisterSubmitServiceTest extends TenantedTestCase
     public function it_cannot_set_application_target_via_set_target_only_argument_without_authorisation()
     {
         /** @var \App\Models\Application\Application $application */
-        $application = factory(Application::class)->states([
-            'owned',
-            'target-lender',
-            'with-flowStatuses',
-            'consumer-individual',
-        ])->create();
+        $application = Application::factory()->owned()->targetLender()->withFlowStatuses()->consumerIndividual()->create();
 
         $this
             ->postJson(route('run-service', 'assister-submit'), [
@@ -868,10 +797,7 @@ class AssisterSubmitServiceTest extends TenantedTestCase
 
         Event::fake(TriggeredService::class);
 
-        $application = factory(Application::class)->states([
-            'with-flowStatuses',
-            'consumer-individual',
-        ])->create();
+        $application = Application::factory()->withFlowStatuses()->consumerIndividual()->create();
 
         $this
             ->postJson(route('run-service', 'assister-submit'), [
@@ -914,9 +840,7 @@ class AssisterSubmitServiceTest extends TenantedTestCase
 
         Event::fake(TriggeredService::class);
 
-        $application = factory(Application::class)->states([
-            'with-flowStatuses',
-        ])->create();
+        $application = Application::factory()->withFlowStatuses()->create();
 
         $this
             ->postJson(route('run-service', 'assister-submit'), [
@@ -939,10 +863,7 @@ class AssisterSubmitServiceTest extends TenantedTestCase
         Bus::fake(FlowCompleted::class);
         Event::fake(TriggeredService::class);
 
-        $application = factory(Application::class)->states([
-            'with-flowStatuses',
-            'consumer-individual',
-        ])->create();
+        $application = Application::factory()->withFlowStatuses()->consumerIndividual()->create();
 
         $this
             ->postJson(route('run-service', 'assister-submit'), [
@@ -971,9 +892,7 @@ class AssisterSubmitServiceTest extends TenantedTestCase
         Bus::fake($jobClass);
         Event::fake(TriggeredService::class);
 
-        $application = factory(Application::class)->states([
-            'with-flowStatuses',
-        ])->create();
+        $application = Application::factory()->withFlowStatuses()->create();
 
         $this
             ->postJson(route('run-service', 'assister-submit'), [
@@ -1005,10 +924,7 @@ class AssisterSubmitServiceTest extends TenantedTestCase
 
         Event::fake(TriggeredService::class);
 
-        $application = factory(Application::class)->states([
-            'with-flowStatuses',
-            'consumer-individual',
-        ])->create();
+        $application = Application::factory()->withFlowStatuses()->consumerIndividual()->create();
 
         $this
             ->postJson(route('run-service', 'assister-submit'), [
@@ -1051,10 +967,7 @@ class AssisterSubmitServiceTest extends TenantedTestCase
         Mail::fake();
         Event::fake(TriggeredService::class);
 
-        $application = factory(Application::class)->states([
-            'with-flowStatuses-invite-flow-tag',
-            'with-tick-n-flick',
-        ])->create();
+        $application = Application::factory()->withFlowStatusesInviteFlowTag()->withTickNFlick()->create();
 
         $this
             ->postJson(route('run-service', 'assister-submit'), [

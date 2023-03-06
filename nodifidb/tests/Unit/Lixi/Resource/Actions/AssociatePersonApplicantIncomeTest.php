@@ -23,12 +23,12 @@ class AssociatePersonApplicantIncomeTest extends TenantedTestCase
     public function it_associates_the_payg_employer_details()
     {
         $traveler = LixiTraveler::make()->setApplication(
-            $application = factory(Application::class)->create()
+            $application = Application::factory()->create()
         )->setLixiPackage(LixiPackage::make($this->fixture('lixi/package/mycrm-2521440')));
 
         $traveler->setFamResource(
             'Address_6460336',
-            ($address = $application->addresses()->save(factory(Address::class)->make()))->getKey()
+            ($address = $application->addresses()->save(Address::factory()->make()))->getKey()
         );
 
         $this->invokeAction(AssociatePersonApplicantIncome::class, $traveler);
@@ -47,12 +47,12 @@ class AssociatePersonApplicantIncomeTest extends TenantedTestCase
     public function it_associates_the_self_employed_address()
     {
         $traveler = LixiTraveler::make()->setApplication(
-            $application = factory(Application::class)->create()
+            $application = Application::factory()->create()
         )->setLixiPackage(LixiPackage::make($this->fixture('lixi/package/mycrm-2521440')));
 
         $traveler->setFamResource(
             'Address_6460337',
-            $application->addresses()->save(factory(Address::class)->make())->getKey()
+            $application->addresses()->save(Address::factory()->make())->getKey()
         );
 
         $this->invokeAction(AssociatePersonApplicantIncome::class, $traveler);
@@ -73,12 +73,12 @@ class AssociatePersonApplicantIncomeTest extends TenantedTestCase
     public function it_does_not_associate_income_with_no_kind()
     {
         $traveler = LixiTraveler::make()->setApplication(
-            $application = factory(Application::class)->create()
+            $application = Application::factory()->create()
         )->setLixiPackage(LixiPackage::make($this->fixture('lixi/package/mycrm-2521457-no-income-kind')));
 
         $traveler->setFamResource(
             'Family_5163105',
-            ($person = $application->people()->save(factory(Person::class)->make()))->getKey()
+            ($person = $application->people()->save(Person::factory()->make()))->getKey()
         );
 
         $this->invokeAction(AssociatePersonApplicantIncome::class, $traveler);

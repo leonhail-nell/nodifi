@@ -6,7 +6,7 @@ use App\Lenders\Integrations\Wisr\DataTransferObjects\Applicant\Identities\Drive
 use App\Lenders\Integrations\Wisr\DataTransferObjects\Applicant\Identities\Medicare;
 use App\Lenders\Integrations\Wisr\DataTransferObjects\Applicant\Identities\Passport;
 use App\Models\Application\Person;
-use Illuminate\Support\Facades\Date;
+use Illuminate\Support\Carbon;
 use Spatie\Snapshots\MatchesSnapshots;
 use Tests\TestCase;
 
@@ -24,14 +24,14 @@ class IdentitiesTest extends TestCase
     {
         parent::setUp();
 
-        Date::setTestNow('2023-02-21');
+        Carbon::setTestNow('2023-02-21');
     }
 
     /** @test */
     public function it_handles_applicant_with_drivers_licence_details()
     {
         /** @var \App\Models\Application\Person */
-        $person = factory(Person::class)->state('with-drivers-licence')->make();
+        $person = Person::factory()->withDriversLicence()->make();
 
         $this->assertMatchesJsonSnapshot(
             $dto = DriverLicence::fromModel($person)->toArray()
@@ -46,7 +46,7 @@ class IdentitiesTest extends TestCase
     {
         $this->assertNull(DriverLicence::fromModel(
             /** @var \App\Models\Application\Person */
-            factory(Person::class)->state('without-drivers-licence')->make()
+            Person::factory()->withoutDriversLicence()->make()
         ));
     }
 
@@ -54,7 +54,7 @@ class IdentitiesTest extends TestCase
     public function it_handles_applicant_with_medicare_details()
     {
         /** @var \App\Models\Application\Person */
-        $person = factory(Person::class)->state('with-medicare')->make([
+        $person = Person::factory()->withMedicare()->make([
             'middle_name' => 'drake',
         ]);
 
@@ -72,7 +72,7 @@ class IdentitiesTest extends TestCase
     {
         $this->assertNull(Medicare::fromModel(
             /** @var \App\Models\Application\Person */
-            factory(Person::class)->state('without-medicare')->make()
+            Person::factory()->withoutMedicare()->make()
         ));
     }
 
@@ -80,7 +80,7 @@ class IdentitiesTest extends TestCase
     public function it_handles_applicant_with_passport_details()
     {
         /** @var \App\Models\Application\Person */
-        $person = factory(Person::class)->state('with-passport')->make();
+        $person = Person::factory()->withPassport()->make();
 
         $this->assertMatchesJsonSnapshot(
             $dto = Passport::fromModel($person)->toArray()
@@ -94,7 +94,7 @@ class IdentitiesTest extends TestCase
     {
         $this->assertNull(Passport::fromModel(
             /** @var \App\Models\Application\Person */
-            factory(Person::class)->state('without-passport')->make()
+            Person::factory()->withoutPassport()->make()
         ));
     }
 }

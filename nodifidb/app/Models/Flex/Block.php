@@ -2,8 +2,12 @@
 
 namespace App\Models\Flex;
 
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+
 class Block extends FlexModel
 {
+    use HasFactory;
+
     protected const FOREIGN_KEY_NAME = 'block_id';
 
     /**

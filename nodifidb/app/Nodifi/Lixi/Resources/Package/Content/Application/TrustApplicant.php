@@ -25,7 +25,7 @@ use App\Nodifi\Lixi\Resources\Package\Content\Application\TrustApplicant\IncomeR
 use App\Nodifi\Lixi\Resources\Package\Content\Application\TrustApplicant\IncomeYearToDate;
 use App\Nodifi\Lixi\Resources\Types\ForeignTaxAssociation;
 use App\Nodifi\Lixi\Resources\Types\TaxDeclarationDetails;
-use Illuminate\Support\Carbon;
+use Carbon\CarbonInterface;
 
 class TrustApplicant extends LixiDataTransferObject implements Applicant
 {
@@ -68,7 +68,7 @@ class TrustApplicant extends LixiDataTransferObject implements Applicant
 
     public ?YesNo $established;
 
-    public ?Carbon $establishmentDate;
+    public ?CarbonInterface $establishmentDate;
 
     public ?ExistingCustomer $existingCustomer;
 
@@ -123,7 +123,7 @@ class TrustApplicant extends LixiDataTransferObject implements Applicant
 
     public ?TrustStructure $trustStructure;
 
-    public ?Carbon $vestingDate;
+    public ?CarbonInterface $vestingDate;
 
     public ?string $x_Accountant;
 
@@ -154,13 +154,13 @@ class TrustApplicant extends LixiDataTransferObject implements Applicant
             'abn_number' => $this->ABN,
             'business_legal_name' => $this->trustName ?: $this->businessName,
             'registered_business_name' => $this->businessName,
-            'business_phone_number' => optional($this->contact)->officePhone->number ?? null,
+            'business_phone_number' => $this->contact?->officePhone?->number,
         ];
     }
 
     public function isPrimaryApplicant(): bool
     {
-        return optional($this->primaryApplicant)->isYes() ?: false;
+        return $this->primaryApplicant?->equals(YesNo::yes()) ?: false;
     }
 
     public function applicantType(): ApplicantType

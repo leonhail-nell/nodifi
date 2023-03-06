@@ -5,10 +5,10 @@ namespace App\Console\Commands;
 use App\Console\Commands\Concerns\InteractsWithTenants;
 use App\Lenders\Credentials\Credentials;
 use App\Models\Application\Connector;
+use App\Tenant;
 use Illuminate\Console\Command;
 use Illuminate\Encryption\Encrypter as IlluminateEncrypter;
 use Illuminate\Support\Facades\Crypt;
-use Stancl\Tenancy\Tenant;
 
 class SetTenantKey extends Command
 {
@@ -58,7 +58,9 @@ class SetTenantKey extends Command
 
         // Lastly, update the tenant key with the newly-generated value.
         // We use the default application encrypter for this process.
-        $this->tenant->put('tenant_key', Crypt::encryptString('base64:'.base64_encode($key)));
+        $this->tenant->update([
+            'tenant_key' => Crypt::encryptString('base64:'.base64_encode($key)),
+        ]);
 
         $this->info("Updated tenant `{$this->tenant->id}` with new key!");
 
@@ -67,7 +69,9 @@ class SetTenantKey extends Command
 
     private function createTenantKey()
     {
-        $this->tenant->put('tenant_key', Crypt::encryptString('base64:'.base64_encode($this->generateKey())));
+        $this->tenant->update([
+            'tenant_key' => Crypt::encryptString('base64:'.base64_encode($this->generateKey())),
+        ]);
 
         $this->info('Generated key for tenant!');
     }

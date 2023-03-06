@@ -3,11 +3,9 @@
 namespace App\Nodifi\Services;
 
 use App\Http\Helpers\CommonHelpers;
-use App\Http\Helpers\JsonApi\Resources;
 use App\Libraries\Array2XML;
 use App\Nodifi\CalculationEngine;
 use App\Nodifi\Service;
-use Carbon;
 use GuzzleHttp\Client;
 use Illuminate\Support\Facades\Log;
 
@@ -364,7 +362,7 @@ class EquifaxService extends Service
                         ],
 
                         'scor:gender-code' => $isProduction ? self::GENDER_ALIAS[strtolower($this->person->gender ?? null)] ?? 'U' : 'M',
-                        'scor:date-of-birth' => $isProduction ? Carbon\Carbon::createFromFormat('Y-m-d H:i:s', $this->person->date_of_birth)->format('Y-m-d') : '1970-01-26',
+                        'scor:date-of-birth' => $isProduction ? $this->person?->date_of_birth?->format('Y-m-d') : '1970-01-26',
 
                         'scor:employment' => [
 

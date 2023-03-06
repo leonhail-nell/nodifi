@@ -43,8 +43,8 @@ class Employment extends PlentiSubmitApplicationRequest
             'employer' => $income->employer_name ?: 'N/A',
             'industry' => Industry::fromIncome($income),
             'occupation' => Occupation::fromIncome($income),
-            'years' => $income->years ?? 0,
-            'months' => $income->months ?? 0,
+            'years' => $income->years ?: 0,
+            'months' => $income->months ?: 0,
             'isCurrent' => $income->isCurrent(),
         ]);
     }

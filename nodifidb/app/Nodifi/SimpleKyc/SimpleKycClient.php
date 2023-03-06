@@ -15,15 +15,15 @@ use App\Nodifi\SimpleKyc\Resources\Response\GetApplicationStatusResponse;
 use App\Nodifi\SimpleKyc\Resources\Response\GetApplicationTreeServiceResponse;
 use App\Nodifi\SimpleKyc\Resources\Response\GetApplicationTreeServicesResponse;
 use BadMethodCallException;
-use DateTime;
+use Carbon\CarbonInterface;
+use Illuminate\Http\Client\PendingRequest;
+use Illuminate\Http\Client\Response;
 use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Date;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\MessageBag;
 use Illuminate\Validation\ValidationException;
-use Zttp\PendingZttpRequest;
-use Zttp\ZttpResponse;
 
 class SimpleKycClient implements Client
 {
@@ -41,9 +41,9 @@ class SimpleKycClient implements Client
 
     protected string $password;
 
-    protected PendingZttpRequest $request;
+    protected PendingRequest $request;
 
-    protected ?ZttpResponse $response;
+    protected ?Response $response;
 
     protected MessageBag $errors;
 
@@ -92,7 +92,7 @@ class SimpleKycClient implements Client
         return $application->setId(data_get($this->json(), 'id'));
     }
 
-    public function getApplications(DateTime $createdFrom, ?DateTime $createdTo = null): GetApplicationsResponse
+    public function getApplications(CarbonInterface $createdFrom, ?CarbonInterface $createdTo = null): GetApplicationsResponse
     {
         return GetApplicationsResponse::fromResponse(
             $this->post('/get-apps/get-apps', [
@@ -196,10 +196,9 @@ class SimpleKycClient implements Client
     {
         $method = strtolower($method);
 
-        /** @var \Zttp\ZttpResponse $this->response */
         $this->response = $this->request->{$method}($this->url($url), $fields);
 
-        if ($this->response->isServerError()) {
+        if ($this->response->serverError()) {
             throw SimpleKycClientException::serverError($this->json(), $this->response->status());
         }
 
@@ -227,7 +226,7 @@ class SimpleKycClient implements Client
         return $this;
     }
 
-    public function response(): ZttpResponse
+    public function response(): ?Response
     {
         return $this->response;
     }
@@ -249,7 +248,7 @@ class SimpleKycClient implements Client
     public function isOk(): bool
     {
         return data_get($this->json(), 'response')
-            && $this->response->isOk();
+            && $this->response->ok();
     }
 
     public function notFound(): bool
@@ -259,7 +258,7 @@ class SimpleKycClient implements Client
 
     public function hasClientError(): bool
     {
-        if ($this->response->isClientError()) {
+        if ($this->response->clientError()) {
             return true;
         }
 
@@ -294,9 +293,9 @@ class SimpleKycClient implements Client
     {
         $this->errors = new MessageBag();
 
-        $this->request = tap(new PendingZttpRequest(), function (PendingZttpRequest $request) {
+        $this->request = tap(new PendingRequest(), function (PendingRequest $request) {
             $request
-                ->asFormParams()
+                ->asForm()
                 ->accept('application/json')
                 ->withHeaders([
                     'User-Agent' => self::USER_AGENT,
@@ -309,8 +308,8 @@ class SimpleKycClient implements Client
 
     protected function login(): void
     {
-        $token = Cache::remember(self::TOKEN_CACHE_KEY, $this->tokenTimeout, function () {
-            $response = (new PendingZttpRequest())->accept('application/json')->withHeaders([
+        $token = Cache::remember(self::TOKEN_CACHE_KEY, Date::now()->addSeconds($this->tokenTimeout), function () {
+            $response = (new PendingRequest())->accept('application/json')->withHeaders([
                 'User-Agent' => self::USER_AGENT,
                 'Ocp-Apim-Subscription-Key' => $this->ocpApimSubscriptionKey,
             ])->post($this->url('/login/login'), [
@@ -322,7 +321,7 @@ class SimpleKycClient implements Client
                 throw SimpleKycClientException::fromResponse($response);
             }
 
-            return data_get($response, 'token');
+            return $response['token'] ?? null;
         });
 
         $this->request->withHeaders([

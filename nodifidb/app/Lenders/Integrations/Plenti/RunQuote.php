@@ -14,7 +14,7 @@ class RunQuote extends BaseRunQuote
         return RunQuoteRequest::make($this->application);
     }
 
-    protected function lender(): Lender
+    protected function lender(): ?Lender
     {
         return Lender::firstWhere('slug', 'plenti');
     }

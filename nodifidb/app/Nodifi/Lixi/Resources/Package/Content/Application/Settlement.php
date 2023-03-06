@@ -5,7 +5,7 @@ namespace App\Nodifi\Lixi\Resources\Package\Content\Application;
 use App\Nodifi\Lixi\Concerns\ParsesDates;
 use App\Nodifi\Lixi\Concerns\Sequenced;
 use App\Nodifi\Lixi\LixiDataTransferObject;
-use Illuminate\Support\Carbon;
+use Carbon\CarbonInterface;
 
 class Settlement extends LixiDataTransferObject
 {
@@ -18,7 +18,7 @@ class Settlement extends LixiDataTransferObject
     /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\Settlement\Security[]|null */
     public ?array $security;
 
-    public ?Carbon $settlementBookingDateTime;
+    public ?CarbonInterface $settlementBookingDateTime;
 
     public ?string $settlementReferenceNumber;
 

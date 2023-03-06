@@ -5,10 +5,13 @@ namespace App\Nodifi\Lixi\Resources\Package\Content\Application\NonRealEstateAss
 use App\Nodifi\Lixi\Enum\ExcessUsageCalculationMethod;
 use App\Nodifi\Lixi\Enum\UsageUnitOfMeasurement;
 use App\Nodifi\Lixi\LixiDataTransferObject;
+use App\Nodifi\Lixi\Resources\Concerns\HasDescription;
 use App\Nodifi\Lixi\Resources\Contracts\AssetDescriptor;
 
 class Watercraft extends LixiDataTransferObject implements AssetDescriptor
 {
+    use HasDescription;
+
     public ?ExcessUsageCalculationMethod $excessUsageCalculationMethod;
 
     /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\NonRealEstateAsset\Watercraft\ExtraFeature[]|null */

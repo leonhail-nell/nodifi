@@ -1,5 +1,8 @@
 <?php
 
+use App\Http\Controllers\Auth\LoginController;
+use App\Http\Controllers\BoxController;
+use App\Http\Controllers\TenantAdminController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -13,17 +16,20 @@ use Illuminate\Support\Facades\Route;
 |
 */
 
-Route::middleware(['auth'])->group(function () {
-    Route::get('/tenant-admin', 'TenantAdminController@index');
-    Route::post('/tenant-admin/add', 'TenantAdminController@add');
-    Route::post('/tenant-admin/migrate', 'TenantAdminController@migrate');
-    Route::post('/tenant-admin/refresh', 'TenantAdminController@refresh');
-    Route::post('/tenant-admin/seed', 'TenantAdminController@seed');
-    Route::post('/tenant-admin/setup-flex', 'TenantAdminController@setupFlex');
-    Route::post('/tenant-admin/delete', 'TenantAdminController@delete');
-    Route::post('/tenant-admin/seed-quotable-app', 'TenantAdminController@seedQuotableApp');
-
-    Route::get('/test/generate-pdf', 'Test\GenerateBidPDFTestController@index');
+Route::middleware('auth')->group(function () {
+    Route::get('/tenant-admin', [TenantAdminController::class, 'index'])->name('tenant-admin.index');
+    Route::post('/tenant-admin/add', [TenantAdminController::class, 'add']);
+    Route::post('/tenant-admin/migrate', [TenantAdminController::class, 'migrate']);
+    Route::post('/tenant-admin/refresh', [TenantAdminController::class, 'refresh']);
+    Route::post('/tenant-admin/seed', [TenantAdminController::class, 'seed']);
+    Route::post('/tenant-admin/setup-flex', [TenantAdminController::class, 'setupFlex']);
+    Route::post('/tenant-admin/delete', [TenantAdminController::class, 'delete']);
 });
 
-Route::get('/box/{folder}/{token}', 'BoxController@index');
+Route::redirect('/', 'login');
+
+Route::get('login', [LoginController::class, 'showLoginForm']);
+Route::post('login', [LoginController::class, 'login']);
+Route::post('logout', [LoginController::class, 'logout']);
+
+Route::get('/box/{folder}/{token}', [BoxController::class, 'index']);

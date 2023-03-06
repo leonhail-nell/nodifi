@@ -4,7 +4,7 @@ namespace App\Http\Controllers\Api\Auth;
 
 use App\Http\Controllers\Controller;
 use GuzzleHttp\Client;
-use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\App;
 
 class AuthenticateController extends Controller
 {
@@ -20,30 +20,27 @@ class AuthenticateController extends Controller
 
     protected $api_url;
 
-    protected $tenant;
+    protected ?string $tenant;
 
     public function __construct()
     {
-        $domain = tenant()->domains;
-        $this->tenant = explode('.', array_pop($domain))[0];
-        $this->api_url = config("dat.$this->tenant.dat_api_url");
-
-        // Log::debug('AuthenticateController : ', array($this->username, $this->password, $this->tenant, $this->api_url));
+        $this->tenant = getCurrentTenantSubDomain();
+        $this->api_url = config("dat.{$this->tenant}.dat_api_url");
         $this->access_token = $this->getAuthToken();
     }
 
     private function getAuthToken()
     {
-        $client = new Client();
+        $client = App::make(Client::class);
         $url = $this->api_url.'/oauth/token';
-        $config = config("dat.$this->tenant");
+        $config = config("dat.{$this->tenant}");
 
         $request = $client->request('POST', $url, [
             'headers' => $this->headers,
             'form_params' => [
                 'client_secret' => $config['dat_client_secret'],
-                'username' => ! isset($this->username) ? $config['dat_username'] : $this->username,
-                'password' => ! isset($this->password) ? $config['dat_password'] : $this->password,
+                'username' => isset($this->username) ? $this->username : $config['dat_username'],
+                'password' => isset($this->password) ? $this->password : $config['dat_password'],
                 'client_id' => $config['dat_client_id'],
                 'grant_type' => 'password',
             ],

@@ -6,7 +6,7 @@ use App\Http\Controllers\GeneratePDFController;
 use App\Models\Application\QuoteSetting;
 use App\Nodifi\MakeFile\pdf\Concerns\GeneratesPdfUrl;
 use App\Traits\AppPDF;
-use Carbon\Carbon;
+use Illuminate\Support\Facades\Date;
 
 class QuotePdf
 {
@@ -19,7 +19,8 @@ class QuotePdf
         $file = $request['file'];
         $selectedLenders = $request['selected-lenders'];
 
-        $qs = QuoteSetting::find($id);
+        /** @var \App\Models\Application\QuoteSetting */
+        $qs = QuoteSetting::findOrFail($id);
 
         // * get the quote result
         if (is_null($qs->quote)) {
@@ -47,7 +48,7 @@ class QuotePdf
             foreach ($fields['Quote PDF'][$lb] as $key => $field) {
                 switch ($field['type']) {
                     case 'date':
-                        $val = ! blank(data_get($qs, $key)) ? self::formatDate(Carbon::parse(data_get($qs, $key))) : data_get($qs, $key);
+                        $val = ! blank(data_get($qs, $key)) ? self::formatDate(Date::parse(data_get($qs, $key))) : data_get($qs, $key);
                         break;
                     case 'money':
                         $val = self::formatMoney(data_get($qs, $key));

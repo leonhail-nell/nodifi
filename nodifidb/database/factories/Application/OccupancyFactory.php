@@ -1,0 +1,87 @@
+<?php
+
+namespace Database\Factories\Application;
+
+use App\Models\Application\Application;
+use App\Models\Application\Occupancy;
+use Illuminate\Database\Eloquent\Factories\Factory;
+use Illuminate\Support\Facades\Date;
+
+class OccupancyFactory extends Factory
+{
+    /**
+     * Define the model's default state.
+     *
+     * @return array
+     */
+    public function definition()
+    {
+        return [
+            'start_date' => $this->faker->date(),
+            'end_date' => $this->faker->date(),
+            'residential_situation' => 'Mortgage - Owner Occupied',
+            'occupancy_situation' => $this->faker->randomElement(['Current', 'Previous']),
+            'estimated_term_in_months' => mt_rand(1, 12),
+            'lender_pepper_is_mailing_residential' => 1,
+        ];
+    }
+
+    public function ownerOccupied()
+    {
+        return $this->state(fn () => [
+            'residential_situation' => 'Mortgage - Owner Occupied',
+            'residential_category' => 'Owner Occupied',
+        ]);
+    }
+
+    public function rentingAgent()
+    {
+        return $this->state(fn () => [
+            'residential_situation' => 'Renter - Agent',
+            'residential_category' => 'Renting',
+        ]);
+    }
+
+    public function rentingPrivate()
+    {
+        return $this->state(fn () => [
+            'residential_situation' => 'Renter - Private',
+            'residential_category' => 'Renting',
+        ]);
+    }
+
+    public function current()
+    {
+        return $this->state(fn () => [
+            'start_date' => Date::now()->subDays(30),
+            'end_date' => null,
+            'occupancy_situation' => 'Current',
+            'residential_situation' => 'Mortgage - Owner Occupied',
+        ]);
+    }
+
+    public function previous()
+    {
+        return $this->state(fn () => [
+            'start_date' => Date::now()->subDays(30),
+            'end_date' => Date::now()->subDay(),
+            'occupancy_situation' => 'Previous',
+        ]);
+    }
+
+    public function withApplication()
+    {
+        return $this->state(fn () => [
+            'application_id' => Application::factory(),
+        ]);
+    }
+
+    public function null()
+    {
+        return $this->afterMaking(function (Occupancy $occupancy) {
+            foreach (array_keys($occupancy->getAttributes()) as $attribute) {
+                $occupancy->setAttribute($attribute, null);
+            }
+        });
+    }
+}

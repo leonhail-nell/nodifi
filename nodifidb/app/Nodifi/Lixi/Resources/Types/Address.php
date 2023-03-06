@@ -97,26 +97,17 @@ class Address extends LixiDataTransferObject
 
     public function isValid(): bool
     {
-        return optional($this->details())->isValid() ?: false;
+        return $this->details()?->isValid() ?: false;
     }
 
     public function details(): ?AddressDetails
     {
-        switch (true) {
-            case optional($this->type)->isDXBox():
-                return $this->DXBox;
-                break;
-            case optional($this->type)->isNonStandard():
-                return $this->nonStandard;
-                break;
-            case optional($this->type)->isPOBoxOrBag():
-                return $this->POBox;
-                break;
-            case optional($this->type)->isStandard():
-                return $this->standard;
-                break;
-            default:
-                return null;
-        }
+        return match ($this->type) {
+            AddressType::DXBox() => $this->DXBox,
+            AddressType::nonStandard() => $this->nonStandard,
+            AddressType::POBoxOrBag() => $this->POBox,
+            AddressType::standard() => $this->standard,
+            default => null,
+        };
     }
 }

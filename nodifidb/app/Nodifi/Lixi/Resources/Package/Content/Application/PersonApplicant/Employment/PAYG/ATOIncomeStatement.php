@@ -5,19 +5,19 @@ namespace App\Nodifi\Lixi\Resources\Package\Content\Application\PersonApplicant\
 use App\Nodifi\Lixi\Concerns\ParsesDates;
 use App\Nodifi\Lixi\Concerns\Sequenced;
 use App\Nodifi\Lixi\LixiDataTransferObject;
-use Illuminate\Support\Carbon;
+use Carbon\CarbonInterface;
 
 class ATOIncomeStatement extends LixiDataTransferObject
 {
     use ParsesDates;
     use Sequenced;
 
-    public ?Carbon $endDate;
+    public ?CarbonInterface $endDate;
 
     /** @var float|int|null */
     public $grossIncome;
 
-    public ?Carbon $startDate;
+    public ?CarbonInterface $startDate;
 
     public function __construct(array $parameters = [])
     {

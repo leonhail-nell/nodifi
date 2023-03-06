@@ -4,12 +4,15 @@ namespace App\Nodifi\Mapping\Salesforce\Lists;
 
 use App\Http\Helpers\LeadRelatedDataHelpers as Helpers;
 use App\Models\Application\Application;
+use App\Models\Application\AssisterSubmission;
 use App\Models\Application\Lender;
 use App\Nodifi\Enum\Values\PaymentTerm;
 use App\Nodifi\Mapping\Salesforce\ApplicationData;
 
 class OpportunityList
 {
+    private ?AssisterSubmission $sub;
+
     private function getProp($asset_list, $residential_situation)
     {
         $has_owner_occupied = false;
@@ -39,8 +42,9 @@ class OpportunityList
         $occupancies = ($resources['occupancies']) ?? null;
         $addresses = ($resources['addresses']) ?? null;
         $application = ApplicationData::$application;
-        $app = Application::find($application['id']);
-        $this->sub = $app->assistersubmissions->firstWhere('active', 1);
+        /** @var \App\Models\Application\Application */
+        $app = Application::findOrFail($application['id']);
+        $this->sub = $app->assisterSubmissions->first->isActive();
 
         if (isset($resources['people'])) {
             $person = Helpers::getLeadPrimaryPerson($resources['calculations'], $resources['people']);
@@ -88,7 +92,7 @@ class OpportunityList
                 'Bank_Account_Name__c' => $attributes['bank-account-name'],
                 'Bank_Account_Number__c' => $attributes['bank-account-number'],
                 'Personal_Loan_Reason__c' => $attributes['personal-loan-reason'],
-                'Scenario__c' => data_get($this->sub->external_data, 'sf-case'),
+                'Scenario__c' => data_get($this->sub?->external_data, 'sf-case'),
 
             ],
         ];

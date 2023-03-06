@@ -45,7 +45,7 @@ abstract class FamResourceTest extends TenantedTestCase
 
             Passport::actingAs($actor);
 
-            $this->application = factory(Application::class)->make([
+            $this->application = Application::factory()->make([
                 'owner_user_id' => $actor->getKey(),
             ]);
 
@@ -185,7 +185,7 @@ abstract class FamResourceTest extends TenantedTestCase
         $application ??= $this->application;
 
         $bid = $application->bid()->save(
-            factory(Bid::class)->make()
+            Bid::factory()->make()
         );
 
         $payload = $this->payload('fam/create-bid-lenders', [
@@ -213,7 +213,7 @@ abstract class FamResourceTest extends TenantedTestCase
         $application ??= $this->application;
 
         $bid = $application->bid()->save(
-            factory(Bid::class)->make()
+            Bid::factory()->make()
         );
 
         $payload = $this->payload('fam/create-bid-lenders', [
@@ -235,7 +235,7 @@ abstract class FamResourceTest extends TenantedTestCase
         $application ??= $this->application;
 
         $bid = $application->bid()->save(
-            factory(Bid::class)->make()
+            Bid::factory()->make()
         );
 
         $payload = $this->payload('fam/update-bid-lenders', [

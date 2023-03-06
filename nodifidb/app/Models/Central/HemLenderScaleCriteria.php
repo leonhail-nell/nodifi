@@ -3,10 +3,13 @@
 namespace App\Models\Central;
 
 use App\Models\Model;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class HemLenderScaleCriteria extends Model
 {
+    use HasFactory;
+
     protected $casts = [
         'lender_id' => 'integer',
         'hem_scale_category_id' => 'integer',

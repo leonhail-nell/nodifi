@@ -7,10 +7,13 @@ use App\Nodifi\Lixi\Enum\ExcessUsageCalculationMethod;
 use App\Nodifi\Lixi\Enum\MobileComputingType;
 use App\Nodifi\Lixi\Enum\UsageUnitOfMeasurement;
 use App\Nodifi\Lixi\LixiDataTransferObject;
+use App\Nodifi\Lixi\Resources\Concerns\HasDescription;
 use App\Nodifi\Lixi\Resources\Contracts\AssetDescriptor;
 
 class MobileComputing extends LixiDataTransferObject implements AssetDescriptor
 {
+    use HasDescription;
+
     public ?Condition $condition;
 
     public ?string $description;

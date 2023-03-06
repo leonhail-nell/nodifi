@@ -4,9 +4,12 @@ namespace App\Models\Application;
 
 use App\Models\Model;
 use App\User;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 
 class Group extends Model
 {
+    use HasFactory;
+
     const EVENTS = [
         'created' => 'groups.created',
         'updated' => 'groups.updated',

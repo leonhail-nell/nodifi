@@ -4,13 +4,13 @@ namespace App\Nodifi\Lixi\Resources\Package\Content\Application\RealEstateAsset\
 
 use App\Nodifi\Lixi\Concerns\ParsesDates;
 use App\Nodifi\Lixi\LixiDataTransferObject;
-use Illuminate\Support\Carbon;
+use Carbon\CarbonInterface;
 
 class BuilderLicence extends LixiDataTransferObject
 {
     use ParsesDates;
 
-    public ?Carbon $expiryDate;
+    public ?CarbonInterface $expiryDate;
 
     public ?string $licenceNumber;
 

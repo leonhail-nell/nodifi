@@ -18,7 +18,7 @@ class Schema extends BaseSchema
             'validatable' => [
                 self::DATA => function () use ($resource) {
                     // NOTE: This will depend to Laravel instead of JSON API Package because in the package, if its morphTo relationship, the data will be placed to $resource attribute with "able" suffix.
-                    return (Validation::find($resource->id)->validatable) ? $resource->validatable()->get() : null;
+                    return Validation::with('validatable')->firstWhere('id', $resource->id)?->validatable ?: null;
                 },
             ],
         ]);

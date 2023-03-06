@@ -7,17 +7,18 @@ use App\Models\Application\Application;
 use App\Models\Application\Group;
 use App\Models\Application\Occupancy;
 use App\Nodifi\Encryption\Encrypter;
+use App\Tenant;
 use App\User;
+use Database\Seeders\Tests\TestingSeeder;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\App;
-use Illuminate\Support\Facades\Crypt;
 use Illuminate\Support\Str;
 use Illuminate\Testing\TestResponse;
-use Stancl\Tenancy\Tenant;
 use Tests\Concerns\AuthenticatesApiUsers;
 use Tests\TenantedTestCase;
 
 /**
+ * @group Slow
  * @group SalesforceCanvas
  */
 class SalesForceCanvasTest extends TenantedTestCase
@@ -96,8 +97,8 @@ class SalesForceCanvasTest extends TenantedTestCase
 
         $payload = $this->payload('salesforce-canvas-context', [
             'tenant' => 'some tenant',
-            'username' => ($user = factory(User::class)->states('active', 'grouped')->create())->username,
-            'guid' => ($application = factory(Application::class)->create())->guid,
+            'username' => ($user = User::factory()->active()->grouped()->create())->username,
+            'guid' => ($application = Application::factory()->create())->guid,
             'active' => 'true',
         ]);
 
@@ -123,8 +124,8 @@ class SalesForceCanvasTest extends TenantedTestCase
     {
         $payload = $this->payload('salesforce-canvas-context', [
             'tenant' => 'some tenant',
-            'username' => factory(User::class)->state('inactive')->create()->username,
-            'guid' => factory(Application::class)->create()->guid,
+            'username' => User::factory()->inactive()->create()->username,
+            'guid' => Application::factory()->create()->guid,
             'active' => 'true',
         ]);
 
@@ -141,8 +142,8 @@ class SalesForceCanvasTest extends TenantedTestCase
     {
         $payload = $this->payload('salesforce-canvas-context', [
             'tenant' => 'some tenant',
-            'username' => factory(User::class)->state('inactive')->create()->username,
-            'guid' => factory(Application::class)->create()->guid,
+            'username' => User::factory()->inactive()->create()->username,
+            'guid' => Application::factory()->create()->guid,
             'active' => 'false',
         ]);
 
@@ -159,7 +160,7 @@ class SalesForceCanvasTest extends TenantedTestCase
     {
         $payload = $this->payload('salesforce-canvas-context', [
             'tenant' => 'some tenant',
-            'username' => factory(User::class)->state('inactive')->create()->username,
+            'username' => User::factory()->inactive()->create()->username,
             'guid' => 'this is not a guid',
             'active' => 'true',
         ]);
@@ -178,13 +179,13 @@ class SalesForceCanvasTest extends TenantedTestCase
         $this->createClient(null, true);
 
         /** @var \App\User $user */
-        $owner = factory(User::class)->states('active', 'registered')->create();
+        $owner = User::factory()->active()->registered()->create();
 
         /** @var \App\User $abuser */
-        $abuser = factory(User::class)->states('active', 'registered')->create();
+        $abuser = User::factory()->active()->registered()->create();
 
         /** @var \App\Models\Application\Application $application */
-        $application = factory(Application::class)->create();
+        $application = Application::factory()->create();
         $application->owner()->associate($owner)->save();
 
         $payload = $this->payload('salesforce-canvas-context', [
@@ -209,13 +210,13 @@ class SalesForceCanvasTest extends TenantedTestCase
 
         $payload = $this->payload('salesforce-canvas-context', [
             'tenant' => 'some tenant',
-            'username' => ($user = factory(User::class)->state('active')->create())->username,
+            'username' => ($user = User::factory()->active()->create())->username,
             'guid' => ($guid = (string) Str::uuid()),
             'opportunityId' => Str::random(20),
             'active' => 'true',
         ]);
 
-        $user->groups()->save(factory(Group::class)->state('can-own-applications')->make());
+        $user->groups()->save(Group::factory()->canOwnApplications()->make());
 
         $this
             ->withSalesforceSecret('super-secret')
@@ -245,7 +246,7 @@ class SalesForceCanvasTest extends TenantedTestCase
 
         $payload = $this->payload('salesforce-canvas-context', [
             'tenant' => 'some tenant',
-            'username' => factory(User::class)->state('active')->create()->username,
+            'username' => User::factory()->active()->create()->username,
             'active' => 'true',
             'guid' => ($guid = (string) Str::uuid()),
             'opportunityId' => Str::random(20),
@@ -282,7 +283,7 @@ class SalesForceCanvasTest extends TenantedTestCase
 
         $payload = $this->payload('salesforce-canvas-context', [
             'tenant' => 'some tenant',
-            'username' => factory(User::class)->state('active')->create()->username,
+            'username' => User::factory()->active()->create()->username,
             'active' => 'true',
             'guid' => ($guid = (string) Str::uuid()),
             'opportunityId' => Str::random(20),
@@ -328,7 +329,7 @@ class SalesForceCanvasTest extends TenantedTestCase
 
         $payload = $this->payload('salesforce-canvas-context', [
             'tenant' => 'some tenant',
-            'username' => ($user = factory(User::class)->state('active')->create())->username,
+            'username' => ($user = User::factory()->active()->create())->username,
             'guid' => ($guid = (string) Str::uuid()),
             'opportunityId' => 'thisistheoppid',
             'active' => 'true',
@@ -354,11 +355,11 @@ class SalesForceCanvasTest extends TenantedTestCase
         $this->createClient(null, true);
 
         /** @var \App\Models\Application\Application $application */
-        $application = factory(Application::class)->state('with-set-opportunity-id-active-assisterSubmissions')->create();
+        $application = Application::factory()->withSetOpportunityIdActiveAssisterSubmissions()->create();
 
         $payload = $this->payload('salesforce-canvas-context', [
             'tenant' => 'some tenant',
-            'username' => ($user = factory(User::class)->state('active')->create())->username,
+            'username' => ($user = User::factory()->active()->create())->username,
             'guid' => $application->guid,
             'opportunityId' => 'thisistheoppid',
             'active' => 'true',
@@ -387,13 +388,9 @@ class SalesForceCanvasTest extends TenantedTestCase
     {
         config([
             'salesforce.organisations.psp' => $organisation = Str::random(),
-            'tenancy.create_database' => true,
-            'tenancy.migrate_after_creation' => true,
-            'tenancy.delete_database_after_tenant_deletion' => true,
         ]);
 
-        $tenant = tenancy()->create('nodifi.experience.test', ['name' => 'Nodifi Experience']);
-        $tenant->put('tenant_key', Crypt::encryptString('base64:'.base64_encode(Crypt::generateKey(config('app.cipher')))));
+        $tenant = $this->createTenant(['name' => 'Nodifi Experience'], 'nodifi.experience.test', createDatabase: true);
 
         $tenant->run(function (Tenant $tenant) use ($organisation) {
             $this->createClient(null, true);
@@ -403,8 +400,8 @@ class SalesForceCanvasTest extends TenantedTestCase
             $payload = $this->payload('salesforce-canvas-context', [
                 'organisation' => $organisation,
                 'tenant' => $tenant->name,
-                'username' => factory(User::class)->states('active', 'grouped')->create()->username,
-                'guid' => factory(Application::class)->create()->guid,
+                'username' => User::factory()->active()->grouped()->create()->username,
+                'guid' => Application::factory()->create()->guid,
                 'active' => 'true',
             ]);
 
@@ -430,15 +427,15 @@ class SalesForceCanvasTest extends TenantedTestCase
     ) {
         config([
             'salesforce.organisations.levin' => $organisation = Str::random(),
-            'tenancy.create_database' => true,
-            'tenancy.migrate_after_creation' => true,
-            'tenancy.delete_database_after_tenant_deletion' => true,
         ]);
 
-        $tenant = tenancy()->create("{$subdomain}.experience.test", ['name' => "{$subdomain} Experience"]);
-        $tenant->put('tenant_key', Crypt::encryptString('base64:'.base64_encode(Crypt::generateKey(config('app.cipher')))));
+        $tenant = $this->createTenant([
+            'name' => "{$subdomain} Experience",
+        ], "{$subdomain}.experience.test", createDatabase: true);
 
         $tenant->run(function (Tenant $tenant) use ($organisation, $target) {
+            $this->seed(TestingSeeder::class);
+
             $this->createClient(null, true);
 
             $this->prepareTenantDatabase($tenant);
@@ -446,8 +443,8 @@ class SalesForceCanvasTest extends TenantedTestCase
             $payload = $this->payload('salesforce-canvas-context', [
                 'organisation' => $organisation,
                 'tenant' => $tenant->name,
-                'username' => factory(User::class)->states('active', 'grouped')->create()->username,
-                'guid' => factory(Application::class)->create()->guid,
+                'username' => User::factory()->active()->grouped()->create()->username,
+                'guid' => Application::factory()->create()->guid,
                 'active' => 'true',
             ]);
 
@@ -474,7 +471,7 @@ class SalesForceCanvasTest extends TenantedTestCase
     private function signPayload(string $payload, ?string $organisation = 'organisation-id')
     {
         $secret = App::make(Encrypter::class)->decrypt(
-            Arr::get(tenant()->data, "salesforce.canvas.secret.{$organisation}")
+            Arr::get(tenant(), "salesforce.canvas.secret.{$organisation}")
         );
 
         return base64_encode(
@@ -492,9 +489,9 @@ class SalesForceCanvasTest extends TenantedTestCase
 
     private function withSalesforceSecret(?string $secret = null, ?string $organisation = 'organisation-id'): self
     {
-        tenant()->data = array_merge(tenant()->data, [
+        tenant()->update(Arr::undot([
             "salesforce.canvas.secret.{$organisation}" => $secret ? App::make(Encrypter::class)->encrypt($secret) : null,
-        ]);
+        ]));
 
         return $this;
     }

@@ -22,7 +22,7 @@ class GroupTest extends TenantedTestCase
     public function it_returns_the_paginated_list_of_groups()
     {
         /** @var \App\Models\Application\Group $group */
-        $group = factory(Group::class, 2)->create();
+        $group = Group::factory()->times(2)->create();
 
         $this
             ->withResourceType('groups')
@@ -39,7 +39,7 @@ class GroupTest extends TenantedTestCase
     public function it_sets_valid_group_type_enum_values(?string $groupType)
     {
         /** @var \App\Models\Application\Group $group */
-        $group = factory(Group::class)->create([
+        $group = Group::factory()->create([
             'group_type' => $groupType,
         ]);
 

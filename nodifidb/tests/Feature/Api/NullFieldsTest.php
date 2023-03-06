@@ -40,9 +40,9 @@ class NullFieldsTest extends TenantedTestCase
             $attributes = $this->createBidLender($resource);
         } else {
             $payload = $this->payload("fam/create-{$resource}", [
-                'applicationId' => factory(Application::class)->create()->getKey(),
-                'assisterId' => factory(Assister::class)->create()->getKey(),
-                'lenderId' => factory(Lender::class)->create()->getKey(),
+                'applicationId' => Application::factory()->create()->getKey(),
+                'assisterId' => Assister::factory()->create()->getKey(),
+                'lenderId' => Lender::factory()->create()->getKey(),
             ]);
 
             $payload->attributes = $attributes = collect($payload->attributes)->map(fn () => null)->asResource($resource);
@@ -73,7 +73,7 @@ class NullFieldsTest extends TenantedTestCase
         string $relationship,
         string $model
     ) {
-        $resource = factory($model)->state('with-application')->create();
+        $resource = $model::factory()->withApplication()->create();
         $attributes = collect($resource->getAttributes())
             ->except('id', 'created_at', 'updated_at')
             ->asResource($resourceType);
@@ -98,7 +98,7 @@ class NullFieldsTest extends TenantedTestCase
     protected function createBidLender(string $resource): Collection
     {
         /** @var \App\Models\Application\Bid $application */
-        $bid = factory(Bid::class)->state('with-application')->create();
+        $bid = Bid::factory()->withApplication()->create();
 
         $application = $bid->application;
 
@@ -107,7 +107,7 @@ class NullFieldsTest extends TenantedTestCase
             ->doCreate($this->payload('fam/create-bid-lenders', [
                 'applicationId' => $application->getKey(),
                 'bidId' => $bid->getKey(),
-                'attributes' => ($attributes = collect(factory(BidLender::class)->make())
+                'attributes' => ($attributes = collect(BidLender::factory()->make())
                     ->asResource($resource)
                     ->map(fn () => null)
                 )->toArray(),

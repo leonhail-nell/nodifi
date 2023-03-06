@@ -8,8 +8,8 @@ use App\Models\Application\Application;
 use App\Models\Application\Connector;
 use Closure;
 use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Config;
-use Illuminate\Support\Facades\Date;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
@@ -19,6 +19,7 @@ use Tests\TenantedTestCase;
 
 /**
  * @group Lenders
+ * @group Lenders-Morris
  */
 class SubmitApplicationTest extends TenantedTestCase
 {
@@ -42,17 +43,13 @@ class SubmitApplicationTest extends TenantedTestCase
     /** @test */
     public function should_be_able_to_send_email_with_correct_contents_when_submitting_morris_lender()
     {
-        Date::setTestNow('2022-12-02 10:00:00');
+        Carbon::setTestNow('2022-12-02 10:00:00');
 
         /** @var \App\User */
         $user = $this->resolveActor('user');
 
         /** @var \App\Models\Application\Application */
-        $application = factory(Application::class)->states([
-            'target-assister',
-            'with-flowStatuses',
-            'consumer-individual',
-        ])->create();
+        $application = Application::factory()->targetAssister()->withFlowStatuses()->consumerIndividual()->create();
 
         $application->loan()->update([
             'selected_lender_quote_algorithm_slug' => 'nod-asset-morris',
@@ -105,14 +102,10 @@ class SubmitApplicationTest extends TenantedTestCase
     /** @test */
     public function should_have_correct_lender_submission_external_reference_after_successful_submission_morris_lender()
     {
-        Date::setTestNow('2022-12-02 10:00:00');
+        Carbon::setTestNow('2022-12-02 10:00:00');
 
         /** @var \App\Models\Application\Application */
-        $application = factory(Application::class)->states([
-            'target-assister',
-            'with-flowStatuses',
-            'consumer-individual',
-        ])->create();
+        $application = Application::factory()->targetAssister()->withFlowStatuses()->consumerIndividual()->create();
 
         $application->loan()->update([
             'selected_lender_quote_algorithm_slug' => 'nod-asset-morris',
@@ -136,11 +129,7 @@ class SubmitApplicationTest extends TenantedTestCase
     public function should_be_able_to_have_external_data_after_successful_submission_morris_lender()
     {
         /** @var \App\Models\Application\Application */
-        $application = factory(Application::class)->states([
-            'target-assister',
-            'with-flowStatuses',
-            'consumer-individual',
-        ])->create();
+        $application = Application::factory()->targetAssister()->withFlowStatuses()->consumerIndividual()->create();
 
         $application->loan()->update([
             'selected_lender_quote_algorithm_slug' => 'nod-asset-morris',
@@ -164,14 +153,10 @@ class SubmitApplicationTest extends TenantedTestCase
     /** @test */
     public function should_be_able_to_delete_uploaded_files_to_box_when_submitting_morris_lender()
     {
-        Date::setTestNow('2022-12-02 10:00:00');
+        Carbon::setTestNow('2022-12-02 10:00:00');
 
         /** @var \App\Models\Application\Application */
-        $application = factory(Application::class)->states([
-            'target-assister',
-            'with-flowStatuses',
-            'consumer-individual',
-        ])->create();
+        $application = Application::factory()->targetAssister()->withFlowStatuses()->consumerIndividual()->create();
 
         $application->loan()->update([
             'selected_lender_quote_algorithm_slug' => 'nod-asset-morris',
@@ -246,14 +231,10 @@ class SubmitApplicationTest extends TenantedTestCase
     /** @test */
     public function should_not_delete_uploaded_files_when_uploading_is_incomplete_when_submitting_morris_lender()
     {
-        Date::setTestNow('2022-12-02 10:00:00');
+        Carbon::setTestNow('2022-12-02 10:00:00');
 
         /** @var \App\Models\Application\Application */
-        $application = factory(Application::class)->states([
-            'target-assister',
-            'with-flowStatuses',
-            'consumer-individual',
-        ])->create();
+        $application = Application::factory()->targetAssister()->withFlowStatuses()->consumerIndividual()->create();
 
         $application->loan()->update([
             'selected_lender_quote_algorithm_slug' => 'nod-asset-morris',
@@ -308,7 +289,7 @@ class SubmitApplicationTest extends TenantedTestCase
      */
     public function should_be_able_to_submit_morris_lender_with_application_target(Closure $prepareApplication, bool $requiresConnector)
     {
-        Date::setTestNow('2022-12-02 10:00:00');
+        Carbon::setTestNow('2022-12-02 10:00:00');
 
         /** @var \App\User */
         $user = $this->resolveActor('user');
@@ -372,14 +353,10 @@ class SubmitApplicationTest extends TenantedTestCase
     /** @test */
     public function should_not_request_from_box_when_box_folder_is_blank_upon_submitting_morris_lender()
     {
-        Date::setTestNow('2022-12-02 10:00:00');
+        Carbon::setTestNow('2022-12-02 10:00:00');
 
         /** @var \App\Models\Application\Application */
-        $application = factory(Application::class)->states([
-            'target-assister',
-            'with-flowStatuses',
-            'consumer-individual',
-        ])->create();
+        $application = Application::factory()->targetAssister()->withFlowStatuses()->consumerIndividual()->create();
 
         $application->loan()->update([
             'selected_lender_quote_algorithm_slug' => 'nod-asset-morris',
@@ -430,14 +407,10 @@ class SubmitApplicationTest extends TenantedTestCase
                 $user = $this->resolveActor('user');
 
                 /** @var \App\Models\Application\Connector */
-                $connector = factory(Connector::class)->states('active', 'morris')->create();
+                $connector = Connector::factory()->active()->morrisSecured()->create();
                 $connector->owner()->associate($user)->save();
 
-                $application = factory(Application::class)->states([
-                    'target-lender',
-                    'with-flowStatuses',
-                    'consumer-individual',
-                ])->create([
+                $application = Application::factory()->targetLender()->withFlowStatuses()->consumerIndividual()->create([
                     'owner_user_id' => $user,
                 ]);
 
@@ -451,11 +424,7 @@ class SubmitApplicationTest extends TenantedTestCase
         ];
         yield 'Assister' => [
             function () {
-                $application = factory(Application::class)->states([
-                    'target-assister',
-                    'with-flowStatuses',
-                    'consumer-individual',
-                ])->create();
+                $application = Application::factory()->targetAssister()->withFlowStatuses()->consumerIndividual()->create();
 
                 $application->loan()->update([
                     'selected_lender_quote_algorithm_slug' => 'nod-asset-morris',
@@ -470,13 +439,10 @@ class SubmitApplicationTest extends TenantedTestCase
                 $user = $this->resolveActor('user');
 
                 /** @var \App\Models\Application\Connector */
-                $connector = factory(Connector::class)->states('active', 'morris')->create();
+                $connector = Connector::factory()->active()->morrisSecured()->create();
                 $connector->owner()->associate($user)->save();
 
-                $application = factory(Application::class)->states([
-                    'with-flowStatuses',
-                    'consumer-individual',
-                ])->create([
+                $application = Application::factory()->withFlowStatuses()->consumerIndividual()->create([
                     'owner_user_id' => $user,
                 ]);
 

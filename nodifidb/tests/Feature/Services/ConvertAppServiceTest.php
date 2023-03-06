@@ -23,15 +23,15 @@ class ConvertAppServiceTest extends TenantedTestCase
         string $convertTo,
         string $loanType
     ) {
-        $application = factory(Application::class)->state($applicationType)->create();
+        $application = Application::factory()->{$applicationType}()->create();
 
         /** @var \App\Models\Application\Person $person1 */
         $person1 = $application->people()->save(
-            factory(Person::class)->make()
+            Person::factory()->make()
         );
 
         $part2 = $application->parts()->save(
-            factory(Part::class)->state('director')->make()
+            Part::factory()->director()->make()
         );
 
         $part2->parent()->associate($application->loan);
@@ -79,11 +79,11 @@ class ConvertAppServiceTest extends TenantedTestCase
         string $convertTo,
         string $loanType
     ) {
-        $application = factory(Application::class)->state($applicationType)->create();
+        $application = Application::factory()->{$applicationType}()->create();
 
         /** @var \App\Models\Application\Business $company */
         $company = $application->businesses()->save(
-            factory(Business::class)->make()
+            Business::factory()->make()
         );
 
         $company->kind()->associate(Kind::make()->forceFill([
@@ -91,7 +91,7 @@ class ConvertAppServiceTest extends TenantedTestCase
         ]))->save();
 
         $part1 = $application->parts()->save(
-            factory(Part::class)->state('individual-priority-1')->make()
+            Part::factory()->individualPriority1()->make()
         );
 
         $part1->parent()->associate($application->loan);
@@ -139,11 +139,11 @@ class ConvertAppServiceTest extends TenantedTestCase
         string $convertTo,
         string $loanType
     ) {
-        $application = factory(Application::class)->state($applicationType)->create();
+        $application = Application::factory()->{$applicationType}()->create();
 
         /** @var \App\Models\Application\Business $company */
         $company = $application->businesses()->save(
-            factory(Business::class)->make()
+            Business::factory()->make()
         );
 
         $company->kind()->associate(Kind::make()->forceFill([
@@ -151,7 +151,7 @@ class ConvertAppServiceTest extends TenantedTestCase
         ]))->save();
 
         $part1 = $application->parts()->save(
-            factory(Part::class)->state('individual-priority-1')->make()
+            Part::factory()->individualPriority1()->make()
         );
 
         $part1->parent()->associate($application->loan);
@@ -205,11 +205,11 @@ class ConvertAppServiceTest extends TenantedTestCase
         string $convertTo,
         string $loanType
     ) {
-        $application = factory(Application::class)->state($applicationType)->create();
+        $application = Application::factory()->{$applicationType}()->create();
 
         /** @var \App\Models\Application\Business $company */
         $company = $application->businesses()->save(
-            factory(Business::class)->make()
+            Business::factory()->make()
         );
 
         $company->kind()->associate(Kind::make()->forceFill([
@@ -217,7 +217,7 @@ class ConvertAppServiceTest extends TenantedTestCase
         ]))->save();
 
         $part1 = $application->parts()->save(
-            factory(Part::class)->state('individual-priority-1')->make()
+            Part::factory()->individualPriority1()->make()
         );
 
         $part1->parent()->associate($application->loan);
@@ -264,15 +264,15 @@ class ConvertAppServiceTest extends TenantedTestCase
         string $convertTo,
         string $loanType
     ) {
-        $application = factory(Application::class)->state($applicationType)->create();
+        $application = Application::factory()->{$applicationType}()->create();
 
         /** @var \App\Models\Application\Person $person1 */
         $person1 = $application->people()->save(
-            factory(Person::class)->make()
+            Person::factory()->make()
         );
 
         $part2 = $application->parts()->save(
-            factory(Part::class)->state('director')->make()
+            Part::factory()->director()->make()
         );
 
         $part2->parent()->associate($application->loan);
@@ -281,11 +281,11 @@ class ConvertAppServiceTest extends TenantedTestCase
 
         /** @var \App\Models\Application\Person $person2 */
         $person2 = $application->people()->save(
-            factory(Person::class)->make()
+            Person::factory()->make()
         );
 
         $part3 = $application->parts()->save(
-            factory(Part::class)->state('director')->make()
+            Part::factory()->director()->make()
         );
 
         $part3->parent()->associate($application->loan);
@@ -335,15 +335,15 @@ class ConvertAppServiceTest extends TenantedTestCase
         string $convertTo,
         string $loanType
     ) {
-        $application = factory(Application::class)->state($applicationType)->create();
+        $application = Application::factory()->{$applicationType}()->create();
 
         /** @var \App\Models\Application\Person $person1 */
         $person1 = $application->people()->save(
-            factory(Person::class)->make()
+            Person::factory()->make()
         );
 
         $part2 = $application->parts()->save(
-            factory(Part::class)->state('director')->make()
+            Part::factory()->director()->make()
         );
 
         $part2->parent()->associate($application->loan);
@@ -352,11 +352,11 @@ class ConvertAppServiceTest extends TenantedTestCase
 
         /** @var \App\Models\Application\Person $person2 */
         $person2 = $application->people()->save(
-            factory(Person::class)->make()
+            Person::factory()->make()
         );
 
         $part3 = $application->parts()->save(
-            factory(Part::class)->state('director')->make()
+            Part::factory()->director()->make()
         );
 
         $part3->parent()->associate($application->loan);
@@ -406,11 +406,11 @@ class ConvertAppServiceTest extends TenantedTestCase
         string $convertTo,
         string $loanType
     ) {
-        $application = factory(Application::class)->state($applicationType)->create();
+        $application = Application::factory()->{$applicationType}()->create();
 
         /** @var \App\Models\Application\Business $company */
         $company = $application->businesses()->save(
-            factory(Business::class)->make()
+            Business::factory()->make()
         );
 
         $company->kind()->associate(Kind::make()->forceFill([
@@ -449,11 +449,11 @@ class ConvertAppServiceTest extends TenantedTestCase
         string $convertTo,
         string $loanType
     ) {
-        $application = factory(Application::class)->state($applicationType)->create();
+        $application = Application::factory()->{$applicationType}()->create();
 
         /** @var \App\Models\Application\Business $company */
         $company = $application->businesses()->save(
-            factory(Business::class)->make()
+            Business::factory()->make()
         );
 
         $company->kind()->associate(Kind::make()->forceFill([
@@ -491,46 +491,46 @@ class ConvertAppServiceTest extends TenantedTestCase
     {
         return [
             // commercial-entity
-            'Commercial - Company converted to Consumer - Individual' => ['commercial-entity', 'Consumer - Individual', 'Unsecured'],
-            'Commercial - Company converted to Chattel Mortgage' => ['commercial-entity', 'Commercial - PAYG Chattel Mortgage', 'Asset Finance'],
-            'Commercial - Company converted to Consumer - Sole Trader' => ['commercial-entity', 'Commercial - Sole Trader', 'Asset Finance'],
+            'Commercial - Company converted to Consumer - Individual' => ['commercialEntity', 'Consumer - Individual', 'Unsecured'],
+            'Commercial - Company converted to Chattel Mortgage' => ['commercialEntity', 'Commercial - PAYG Chattel Mortgage', 'Asset Finance'],
+            'Commercial - Company converted to Consumer - Sole Trader' => ['commercialEntity', 'Commercial - Sole Trader', 'Asset Finance'],
 
             // Consumer Individual - Secured
-            'Consumer - Individual converted to Commercial - PAYG Chattel Mortgage' => ['consumer-individual', 'Commercial - PAYG Chattel Mortgage', 'Asset Finance'],
-            'Consumer - Individual converted to Consumer - Sole Trader' => ['consumer-individual', 'Commercial - Sole Trader', 'Asset Finance'],
+            'Consumer - Individual converted to Commercial - PAYG Chattel Mortgage' => ['consumerIndividual', 'Commercial - PAYG Chattel Mortgage', 'Asset Finance'],
+            'Consumer - Individual converted to Consumer - Sole Trader' => ['consumerIndividual', 'Commercial - Sole Trader', 'Asset Finance'],
 
             // Consumer Joint - Secured
-            'Consumer - Joint converted to Consumer - Individual' => ['consumer-joint', 'Consumer - Individual', 'Asset Finance'],
-            'Consumer - Joint converted to Commercial - PAYG Chattel Mortgage' => ['consumer-joint', 'Commercial - PAYG Chattel Mortgage', 'Asset Finance'],
-            'Consumer - Joint converted to Consumer - Sole Trader' => ['consumer-joint', 'Commercial - Sole Trader', 'Asset Finance'],
+            'Consumer - Joint converted to Consumer - Individual' => ['consumerJoint', 'Consumer - Individual', 'Asset Finance'],
+            'Consumer - Joint converted to Commercial - PAYG Chattel Mortgage' => ['consumerJoint', 'Commercial - PAYG Chattel Mortgage', 'Asset Finance'],
+            'Consumer - Joint converted to Consumer - Sole Trader' => ['consumerJoint', 'Commercial - Sole Trader', 'Asset Finance'],
 
             // Consumer - Individual - Non Borrowing Spouse - Secured
-            'Consumer - Individual - Non Borrowing Spouse converted to Consumer - Individual' => ['consumer-individual-nbs', 'Consumer - Individual', 'Asset Finance'],
-            'Consumer - Individual - Non Borrowing Spouse converted to Commercial - PAYG Chattel Mortgage' => ['consumer-individual-nbs', 'Commercial - PAYG Chattel Mortgage', 'Asset Finance'],
-            'Consumer - Individual - Non Borrowing Spouse converted to Consumer - Sole Trader' => ['consumer-individual-nbs', 'Commercial - Sole Trader', 'Asset Finance'],
+            'Consumer - Individual - Non Borrowing Spouse converted to Consumer - Individual' => ['consumerIndividualNbs', 'Consumer - Individual', 'Asset Finance'],
+            'Consumer - Individual - Non Borrowing Spouse converted to Commercial - PAYG Chattel Mortgage' => ['consumerIndividualNbs', 'Commercial - PAYG Chattel Mortgage', 'Asset Finance'],
+            'Consumer - Individual - Non Borrowing Spouse converted to Consumer - Sole Trader' => ['consumerIndividualNbs', 'Commercial - Sole Trader', 'Asset Finance'],
 
             // Commercial Partnership - Secured
-            'Commercial - Partnership converted to Consumer - Individual' => ['commercial-partnership', 'Consumer - Individual', 'Asset Finance'],
-            'Commercial - Partnership converted to Commercial - PAYG Chattel Mortgage' => ['commercial-partnership', 'Commercial - PAYG Chattel Mortgage', 'Asset Finance'],
-            'Commercial - Partnership converted to Consumer - Sole Trader' => ['commercial-partnership', 'Commercial - Sole Trader', 'Asset Finance'],
+            'Commercial - Partnership converted to Consumer - Individual' => ['commercialPartnership', 'Consumer - Individual', 'Asset Finance'],
+            'Commercial - Partnership converted to Commercial - PAYG Chattel Mortgage' => ['commercialPartnership', 'Commercial - PAYG Chattel Mortgage', 'Asset Finance'],
+            'Commercial - Partnership converted to Consumer - Sole Trader' => ['commercialPartnership', 'Commercial - Sole Trader', 'Asset Finance'],
 
             // Commercial - PAYG Chattel Mortgage - Secured
-            'Commercial - PAYG Chattel Mortgage converted to Consumer - Individual' => ['commercial-payg-chattel-mortgage', 'Consumer - Individual', 'Asset Finance'],
-            'Commercial - PAYG Chattel Mortgage converted to Consumer - Sole Trader' => ['commercial-payg-chattel-mortgage', 'Commercial - Sole Trader', 'Asset Finance'],
+            'Commercial - PAYG Chattel Mortgage converted to Consumer - Individual' => ['commercialPaygChattelMortgage', 'Consumer - Individual', 'Asset Finance'],
+            'Commercial - PAYG Chattel Mortgage converted to Consumer - Sole Trader' => ['commercialPaygChattelMortgage', 'Commercial - Sole Trader', 'Asset Finance'],
 
             // Consumer - Sole Trader - Secured
-            'Consumer - Sole Trader converted to Consumer - Individual' => ['commercial-sole-trader', 'Consumer - Individual', 'Asset Finance'],
-            'Consumer - Sole Trader converted to Commercial - PAYG Chattel Mortgage' => ['commercial-sole-trader', 'Commercial - PAYG Chattel Mortgage', 'Asset Finance'],
+            'Consumer - Sole Trader converted to Consumer - Individual' => ['commercialSoleTrader', 'Consumer - Individual', 'Asset Finance'],
+            'Consumer - Sole Trader converted to Commercial - PAYG Chattel Mortgage' => ['commercialSoleTrader', 'Commercial - PAYG Chattel Mortgage', 'Asset Finance'],
 
             // Consumer - Trust - Individual Trustee - Secured
-            'Commercial - Trust - Individual Trustee converted to Consumer - Individual' => ['commercial-trust-individual-trustee', 'Consumer - Individual', 'Asset Finance'],
-            'Commercial - Trust - Individual Trustee converted to Consumer - Sole Trader' => ['commercial-trust-individual-trustee', 'Commercial - Sole Trader', 'Asset Finance'],
-            'Commercial - Trust - Individual Trustee converted to Commercial - PAYG Chattel Mortgage' => ['commercial-trust-individual-trustee', 'Commercial - PAYG Chattel Mortgage', 'Asset Finance'],
+            'Commercial - Trust - Individual Trustee converted to Consumer - Individual' => ['commercialTrustIndividualTrustee', 'Consumer - Individual', 'Asset Finance'],
+            'Commercial - Trust - Individual Trustee converted to Consumer - Sole Trader' => ['commercialTrustIndividualTrustee', 'Commercial - Sole Trader', 'Asset Finance'],
+            'Commercial - Trust - Individual Trustee converted to Commercial - PAYG Chattel Mortgage' => ['commercialTrustIndividualTrustee', 'Commercial - PAYG Chattel Mortgage', 'Asset Finance'],
 
             // Commercial - Trust - Company Trustee - Secured
-            'Commercial - Trust - Company Trustee converted to Consumer - Individual' => ['commercial-trust-company-trustee', 'Consumer - Individual', 'Asset Finance'],
-            'Commercial - Trust - Company Trustee converted to Consumer - Sole Trader' => ['commercial-trust-company-trustee', 'Commercial - Sole Trader', 'Asset Finance'],
-            'Commercial - Trust - Company Trustee converted to Commercial - PAYG Chattel Mortgage' => ['commercial-trust-company-trustee', 'Commercial - PAYG Chattel Mortgage', 'Asset Finance'],
+            'Commercial - Trust - Company Trustee converted to Consumer - Individual' => ['commercialTrustCompanyTrustee', 'Consumer - Individual', 'Asset Finance'],
+            'Commercial - Trust - Company Trustee converted to Consumer - Sole Trader' => ['commercialTrustCompanyTrustee', 'Commercial - Sole Trader', 'Asset Finance'],
+            'Commercial - Trust - Company Trustee converted to Commercial - PAYG Chattel Mortgage' => ['commercialTrustCompanyTrustee', 'Commercial - PAYG Chattel Mortgage', 'Asset Finance'],
         ];
     }
 
@@ -539,32 +539,32 @@ class ConvertAppServiceTest extends TenantedTestCase
         return [
 
             // Consumer Individual - Secured
-            'Consumer - Individual converted to Commercial - Company' => ['consumer-individual', 'Commercial - Company', 'Asset Finance'],
-            'Consumer - Individual converted to Commercial - Partnership' => ['consumer-individual', 'Commercial - Partnership', 'Asset Finance'],
+            'Consumer - Individual converted to Commercial - Company' => ['consumerIndividual', 'Commercial - Company', 'Asset Finance'],
+            'Consumer - Individual converted to Commercial - Partnership' => ['consumerIndividual', 'Commercial - Partnership', 'Asset Finance'],
 
             // Consumer Joint - Secured
-            'Consumer - Joint converted to Commercial - Company' => ['consumer-joint', 'Commercial - Company', 'Asset Finance'],
-            'Consumer - Joint converted to Commercial - Partnership' => ['consumer-joint', 'Commercial - Partnership', 'Asset Finance'],
+            'Consumer - Joint converted to Commercial - Company' => ['consumerJoint', 'Commercial - Company', 'Asset Finance'],
+            'Consumer - Joint converted to Commercial - Partnership' => ['consumerJoint', 'Commercial - Partnership', 'Asset Finance'],
 
             // Consumer - Individual - Non Borrowing Spouse
-            'Consumer - Individual - Non Borrowing Spouse converted to Commercial - Company' => ['consumer-individual-nbs', 'Commercial - Company', 'Asset Finance'],
-            'Consumer - Individual - Non Borrowing Spouse converted to Commercial - Partnership' => ['consumer-individual-nbs', 'Commercial - Partnership', 'Asset Finance'],
+            'Consumer - Individual - Non Borrowing Spouse converted to Commercial - Company' => ['consumerIndividualNbs', 'Commercial - Company', 'Asset Finance'],
+            'Consumer - Individual - Non Borrowing Spouse converted to Commercial - Partnership' => ['consumerIndividualNbs', 'Commercial - Partnership', 'Asset Finance'],
 
             // Commercial - PAYG Chattel Mortgage - Secured
-            'Commercial - PAYG Chattel Mortgage converted to Commercial - Company' => ['commercial-payg-chattel-mortgage', 'Commercial - Company', 'Asset Finance'],
-            'Commercial - PAYG Chattel Mortgage converted to Commercial - Partnership' => ['commercial-payg-chattel-mortgage', 'Commercial - Partnership', 'Asset Finance'],
+            'Commercial - PAYG Chattel Mortgage converted to Commercial - Company' => ['commercialPaygChattelMortgage', 'Commercial - Company', 'Asset Finance'],
+            'Commercial - PAYG Chattel Mortgage converted to Commercial - Partnership' => ['commercialPaygChattelMortgage', 'Commercial - Partnership', 'Asset Finance'],
 
             // Consumer - Sole Trader - Secured
-            'Consumer - Sole Trader converted to Commercial - Company' => ['commercial-sole-trader', 'Commercial - Company', 'Asset Finance'],
-            'Consumer - Sole Trader converted to Commercial - Partnership' => ['commercial-sole-trader', 'Commercial - Partnership', 'Asset Finance'],
+            'Consumer - Sole Trader converted to Commercial - Company' => ['commercialSoleTrader', 'Commercial - Company', 'Asset Finance'],
+            'Consumer - Sole Trader converted to Commercial - Partnership' => ['commercialSoleTrader', 'Commercial - Partnership', 'Asset Finance'],
 
             // Consumer - Sole Trader - Secured
-            'Commercial - Trust - Individual Trustee to Commercial - Company' => ['commercial-trust-individual-trustee', 'Commercial - Company', 'Asset Finance'],
-            'Commercial - Trust - Individual Trustee to Commercial - Partnership' => ['commercial-trust-individual-trustee', 'Commercial - Partnership', 'Asset Finance'],
+            'Commercial - Trust - Individual Trustee to Commercial - Company' => ['commercialTrustIndividualTrustee', 'Commercial - Company', 'Asset Finance'],
+            'Commercial - Trust - Individual Trustee to Commercial - Partnership' => ['commercialTrustIndividualTrustee', 'Commercial - Partnership', 'Asset Finance'],
 
             // Consumer - Sole Trader - Secured
-            'Commercial - Trust - Company Trustee to Commercial - Company' => ['commercial-trust-company-trustee', 'Commercial - Company', 'Asset Finance'],
-            'Commercial - Trust - Company Trustee to Commercial - Partnership' => ['commercial-trust-company-trustee', 'Commercial - Partnership', 'Asset Finance'],
+            'Commercial - Trust - Company Trustee to Commercial - Company' => ['commercialTrustCompanyTrustee', 'Commercial - Company', 'Asset Finance'],
+            'Commercial - Trust - Company Trustee to Commercial - Partnership' => ['commercialTrustCompanyTrustee', 'Commercial - Partnership', 'Asset Finance'],
         ];
     }
 
@@ -573,28 +573,28 @@ class ConvertAppServiceTest extends TenantedTestCase
         return [
 
             // Consumer Individual - Secured
-            'Consumer - Individual converted to Commercial - Trust - Individual Trustee' => ['consumer-individual', 'Commercial - Trust - Individual Trustee', 'Asset Finance'],
+            'Consumer - Individual converted to Commercial - Trust - Individual Trustee' => ['consumerIndividual', 'Commercial - Trust - Individual Trustee', 'Asset Finance'],
 
             // Consumer Joint - Secured
-            'Consumer - Joint converted to Commercial - Trust - Individual Trustee' => ['consumer-joint', 'Commercial - Trust - Individual Trustee', 'Asset Finance'],
+            'Consumer - Joint converted to Commercial - Trust - Individual Trustee' => ['consumerJoint', 'Commercial - Trust - Individual Trustee', 'Asset Finance'],
 
             // Consumer - Individual - Non Borrowing Spouse
-            'Consumer - Individual - Non Borrowing Spouse converted to Commercial - Trust - Individual Trustee' => ['consumer-individual-nbs', 'Commercial - Trust - Individual Trustee', 'Asset Finance'],
+            'Consumer - Individual - Non Borrowing Spouse converted to Commercial - Trust - Individual Trustee' => ['consumerIndividualNbs', 'Commercial - Trust - Individual Trustee', 'Asset Finance'],
 
             // Commercial - PAYG Chattel Mortgage - Secured
-            'Commercial - PAYG Chattel Mortgage converted to Commercial - Trust - Individual Trustee' => ['commercial-payg-chattel-mortgage', 'Commercial - Trust - Individual Trustee', 'Asset Finance'],
+            'Commercial - PAYG Chattel Mortgage converted to Commercial - Trust - Individual Trustee' => ['commercialPaygChattelMortgage', 'Commercial - Trust - Individual Trustee', 'Asset Finance'],
 
             // Consumer - Sole Trader - Secured
-            'Consumer - Sole Trader converted to Commercial - Trust - Individual Trustee' => ['commercial-sole-trader', 'Commercial - Trust - Individual Trustee', 'Asset Finance'],
+            'Consumer - Sole Trader converted to Commercial - Trust - Individual Trustee' => ['commercialSoleTrader', 'Commercial - Trust - Individual Trustee', 'Asset Finance'],
 
             // Commercial - Company - Secured
-            'Commercial - Company to Commercial - Trust - Individual Trustee' => ['commercial-entity', 'Commercial - Trust - Individual Trustee', 'Asset Finance'],
+            'Commercial - Company to Commercial - Trust - Individual Trustee' => ['commercialEntity', 'Commercial - Trust - Individual Trustee', 'Asset Finance'],
 
             // Commercial - Partnership - Secured
-            'Commercial - Partnership to Commercial - Trust - Individual Trustee' => ['commercial-partnership', 'Commercial - Trust - Individual Trustee', 'Asset Finance'],
+            'Commercial - Partnership to Commercial - Trust - Individual Trustee' => ['commercialPartnership', 'Commercial - Trust - Individual Trustee', 'Asset Finance'],
 
             // Commercial - Trust - Company Trustee - Secured
-            'Commercial - Trust - Company Trustee to Commercial - Trust - Individual Trustee' => ['commercial-trust-company-trustee', 'Commercial - Trust - Individual Trustee', 'Asset Finance'],
+            'Commercial - Trust - Company Trustee to Commercial - Trust - Individual Trustee' => ['commercialTrustCompanyTrustee', 'Commercial - Trust - Individual Trustee', 'Asset Finance'],
         ];
     }
 
@@ -603,28 +603,28 @@ class ConvertAppServiceTest extends TenantedTestCase
         return [
 
             // Consumer Individual - Secured
-            'Consumer - Individual converted to Commercial - Trust - Company Trustee' => ['consumer-individual', 'Commercial - Trust - Company Trustee', 'Asset Finance'],
+            'Consumer - Individual converted to Commercial - Trust - Company Trustee' => ['consumerIndividual', 'Commercial - Trust - Company Trustee', 'Asset Finance'],
 
             // Consumer Joint - Secured
-            'Consumer - Joint converted to Commercial - Trust - Company Trustee' => ['consumer-joint', 'Commercial - Trust - Company Trustee', 'Asset Finance'],
+            'Consumer - Joint converted to Commercial - Trust - Company Trustee' => ['consumerJoint', 'Commercial - Trust - Company Trustee', 'Asset Finance'],
 
             // Consumer - Individual - Non Borrowing Spouse
-            'Consumer - Individual - Non Borrowing Spouse converted to Commercial - Trust - Company Trustee' => ['consumer-individual-nbs', 'Commercial - Trust - Company Trustee', 'Asset Finance'],
+            'Consumer - Individual - Non Borrowing Spouse converted to Commercial - Trust - Company Trustee' => ['consumerIndividualNbs', 'Commercial - Trust - Company Trustee', 'Asset Finance'],
 
             // Commercial - PAYG Chattel Mortgage - Secured
-            'Commercial - PAYG Chattel Mortgage converted to Commercial - Trust - Company Trustee' => ['commercial-payg-chattel-mortgage', 'Commercial - Trust - Company Trustee', 'Asset Finance'],
+            'Commercial - PAYG Chattel Mortgage converted to Commercial - Trust - Company Trustee' => ['commercialPaygChattelMortgage', 'Commercial - Trust - Company Trustee', 'Asset Finance'],
 
             // Consumer - Sole Trader - Secured
-            'Consumer - Sole Trader converted to Commercial - Trust - Company Trustee' => ['commercial-sole-trader', 'Commercial - Trust - Company Trustee', 'Asset Finance'],
+            'Consumer - Sole Trader converted to Commercial - Trust - Company Trustee' => ['commercialSoleTrader', 'Commercial - Trust - Company Trustee', 'Asset Finance'],
 
             // Commercial - Company - Secured
-            'Commercial - Company to Commercial - Trust - Company Trustee' => ['commercial-entity', 'Commercial - Trust - Company Trustee', 'Asset Finance'],
+            'Commercial - Company to Commercial - Trust - Company Trustee' => ['commercialEntity', 'Commercial - Trust - Company Trustee', 'Asset Finance'],
 
             // Commercial - Partnership - Secured
-            'Commercial - Partnership to Commercial - Trust - Company Trustee' => ['commercial-partnership', 'Commercial - Trust - Company Trustee', 'Asset Finance'],
+            'Commercial - Partnership to Commercial - Trust - Company Trustee' => ['commercialPartnership', 'Commercial - Trust - Company Trustee', 'Asset Finance'],
 
             // Commercial - Trust - Individual Trustee - Secured
-            'Commercial - Trust - Individual Trustee to Commercial - Trust - Company Trustee' => ['commercial-trust-individual-trustee', 'Commercial - Trust - Company Trustee', 'Asset Finance'],
+            'Commercial - Trust - Individual Trustee to Commercial - Trust - Company Trustee' => ['commercialTrustIndividualTrustee', 'Commercial - Trust - Company Trustee', 'Asset Finance'],
         ];
     }
 
@@ -633,28 +633,28 @@ class ConvertAppServiceTest extends TenantedTestCase
         return [
 
             // Consumer Individual - Secured
-            'Consumer - Individual converted to Consumer - Individual - Non Borrowing Spouse' => ['consumer-individual', 'Consumer - Individual - Non Borrowing Spouse', 'Asset Finance'],
+            'Consumer - Individual converted to Consumer - Individual - Non Borrowing Spouse' => ['consumerIndividual', 'Consumer - Individual - Non Borrowing Spouse', 'Asset Finance'],
 
             // Consumer Joint - Secured
-            'Consumer - Joint converted to Consumer - Individual - Non Borrowing Spouse' => ['consumer-joint', 'Consumer - Individual - Non Borrowing Spouse', 'Asset Finance'],
+            'Consumer - Joint converted to Consumer - Individual - Non Borrowing Spouse' => ['consumerJoint', 'Consumer - Individual - Non Borrowing Spouse', 'Asset Finance'],
 
             // Commercial - PAYG Chattel Mortgage - Secured
-            'Commercial - PAYG Chattel Mortgage converted to Consumer - Individual - Non Borrowing Spouse' => ['commercial-payg-chattel-mortgage', 'Consumer - Individual - Non Borrowing Spouse', 'Asset Finance'],
+            'Commercial - PAYG Chattel Mortgage converted to Consumer - Individual - Non Borrowing Spouse' => ['commercialPaygChattelMortgage', 'Consumer - Individual - Non Borrowing Spouse', 'Asset Finance'],
 
             // Consumer - Sole Trader - Secured
-            'Consumer - Sole Trader converted to Consumer - Individual - Non Borrowing Spouse' => ['commercial-sole-trader', 'Consumer - Individual - Non Borrowing Spouse', 'Asset Finance'],
+            'Consumer - Sole Trader converted to Consumer - Individual - Non Borrowing Spouse' => ['commercialSoleTrader', 'Consumer - Individual - Non Borrowing Spouse', 'Asset Finance'],
 
             // Commercial - Company - Secured
-            'Commercial - Company to Consumer - Individual - Non Borrowing Spouse' => ['commercial-entity', 'Consumer - Individual - Non Borrowing Spouse', 'Asset Finance'],
+            'Commercial - Company to Consumer - Individual - Non Borrowing Spouse' => ['commercialEntity', 'Consumer - Individual - Non Borrowing Spouse', 'Asset Finance'],
 
             // Commercial - Partnership - Secured
-            'Commercial - Partnership to Consumer - Individual - Non Borrowing Spouse' => ['commercial-partnership', 'Consumer - Individual - Non Borrowing Spouse', 'Asset Finance'],
+            'Commercial - Partnership to Consumer - Individual - Non Borrowing Spouse' => ['commercialPartnership', 'Consumer - Individual - Non Borrowing Spouse', 'Asset Finance'],
 
             // Commercial - Trust - Individual Trustee - Secured
-            'Commercial - Trust - Individual Trustee to Consumer - Individual - Non Borrowing Spouse' => ['commercial-trust-individual-trustee', 'Consumer - Individual - Non Borrowing Spouse', 'Asset Finance'],
+            'Commercial - Trust - Individual Trustee to Consumer - Individual - Non Borrowing Spouse' => ['commercialTrustIndividualTrustee', 'Consumer - Individual - Non Borrowing Spouse', 'Asset Finance'],
 
             // Commercial - Trust - Company Trustee - Secured
-            'Commercial - Trust - Company Trustee to Consumer - Individual - Non Borrowing Spouse' => ['commercial-trust-company-trustee', 'Consumer - Individual - Non Borrowing Spouse', 'Asset Finance'],
+            'Commercial - Trust - Company Trustee to Consumer - Individual - Non Borrowing Spouse' => ['commercialTrustCompanyTrustee', 'Consumer - Individual - Non Borrowing Spouse', 'Asset Finance'],
         ];
     }
 
@@ -663,28 +663,28 @@ class ConvertAppServiceTest extends TenantedTestCase
         return [
 
             // Consumer Individual - Secured
-            'Consumer - Individual converted to Consumer - Joint' => ['consumer-individual', 'Consumer - Joint', 'Asset Finance'],
+            'Consumer - Individual converted to Consumer - Joint' => ['consumerIndividual', 'Consumer - Joint', 'Asset Finance'],
 
             // Commercial - PAYG Chattel Mortgage - Secured
-            'Commercial - PAYG Chattel Mortgage converted to Consumer - Joint' => ['commercial-payg-chattel-mortgage', 'Consumer - Joint', 'Asset Finance'],
+            'Commercial - PAYG Chattel Mortgage converted to Consumer - Joint' => ['commercialPaygChattelMortgage', 'Consumer - Joint', 'Asset Finance'],
 
             // Consumer - Sole Trader - Secured
-            'Consumer - Sole Trader converted to Consumer - Joint' => ['commercial-sole-trader', 'Consumer - Joint', 'Asset Finance'],
+            'Consumer - Sole Trader converted to Consumer - Joint' => ['commercialSoleTrader', 'Consumer - Joint', 'Asset Finance'],
 
             // Commercial - Company - Secured
-            'Commercial - Company to Consumer - Joint' => ['commercial-entity', 'Consumer - Joint', 'Asset Finance'],
+            'Commercial - Company to Consumer - Joint' => ['commercialEntity', 'Consumer - Joint', 'Asset Finance'],
 
             // Commercial - Partnership - Secured
-            'Commercial - Partnership to Consumer - Joint' => ['commercial-partnership', 'Consumer - Joint', 'Asset Finance'],
+            'Commercial - Partnership to Consumer - Joint' => ['commercialPartnership', 'Consumer - Joint', 'Asset Finance'],
 
             // Commercial - Trust - Individual Trustee - Secured
-            'Commercial - Trust - Individual Trustee to Consumer - Joint' => ['commercial-trust-individual-trustee', 'Consumer - Joint', 'Asset Finance'],
+            'Commercial - Trust - Individual Trustee to Consumer - Joint' => ['commercialTrustIndividualTrustee', 'Consumer - Joint', 'Asset Finance'],
 
             // Commercial - Trust - Company Trustee - Secured
-            'Commercial - Trust - Company Trustee to Consumer - Joint' => ['commercial-trust-company-trustee', 'Consumer - Joint', 'Asset Finance'],
+            'Commercial - Trust - Company Trustee to Consumer - Joint' => ['commercialTrustCompanyTrustee', 'Consumer - Joint', 'Asset Finance'],
 
             // Consumer - Individual - Non Borrowing Spouse - Secured
-            'Consumer - Individual - Non Borrowing Spouse to Consumer - Joint' => ['consumer-individual-nbs', 'Consumer - Joint', 'Asset Finance'],
+            'Consumer - Individual - Non Borrowing Spouse to Consumer - Joint' => ['consumerIndividualNbs', 'Consumer - Joint', 'Asset Finance'],
         ];
     }
 }

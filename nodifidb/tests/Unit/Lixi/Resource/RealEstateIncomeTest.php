@@ -3,7 +3,7 @@
 namespace Tests\Unit\Lixi\Resource;
 
 use App\Nodifi\Lixi\Resources\Package\Content\Application\RealEstateAsset;
-use Illuminate\Support\Facades\Date;
+use Illuminate\Support\Carbon;
 
 /**
  * @group Lixi
@@ -14,7 +14,7 @@ class RealEstateIncomeTest extends MappingTest
     /** @test */
     public function it_identifies_the_monthly_rental_income_amount()
     {
-        Date::setTestNow('2022-06-28');
+        Carbon::setTestNow('2022-06-28');
 
         $asset = new RealEstateAsset([
             'RentalIncome' => [
@@ -47,7 +47,7 @@ class RealEstateIncomeTest extends MappingTest
     /** @test */
     public function it_handles_no_rental_income_set()
     {
-        Date::setTestNow('2022-06-28');
+        Carbon::setTestNow('2022-06-28');
 
         $this->assertSame([
             'person_id' => null,
@@ -67,7 +67,7 @@ class RealEstateIncomeTest extends MappingTest
     /** @test */
     public function it_handles_rental_income()
     {
-        Date::setTestNow('2022-06-27');
+        Carbon::setTestNow('2022-06-27');
 
         $this->assertSame([
             'person_id' => 'Family_5163091',

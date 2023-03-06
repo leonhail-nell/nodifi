@@ -9,10 +9,12 @@ use App\Nodifi\Enum\Values\LeadType;
 use App\Nodifi\Enum\Values\LoanType;
 use App\Nodifi\Salesforce\Enum\SalesforceLoanType;
 use App\Nodifi\Salesforce\Enum\SalesforceOppLoanType;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 
 class Lead extends Model
 {
     use CastsEnums;
+    use HasFactory;
 
     const EVENTS = [
         'created' => 'leads.created',

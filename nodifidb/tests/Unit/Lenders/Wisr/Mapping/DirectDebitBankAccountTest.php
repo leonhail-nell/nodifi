@@ -21,9 +21,9 @@ final class DirectDebitBankAccountTest extends TenantedTestCase
     /** @test */
     public function it_correctly_maps_direct_debit_bank_account_object()
     {
-        $application = factory(Application::class)->create();
+        $application = Application::factory()->create();
         $loan = $application->loan()->save(
-            factory(Loan::class)->make([
+            Loan::factory()->make([
                 'bank_account_name' => 'FactoryBank',
                 'bank_account_number' => '263692563',
                 'bank_bsb_number' => '085436',

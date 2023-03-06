@@ -31,7 +31,7 @@ abstract class GroupAppTest extends FamResourceTest
         string $model
     ) {
         /** @var \App\Models\Application\Application $application */
-        $application = factory(Application::class)->state('owned')->create();
+        $application = Application::factory()->owned()->create();
 
         $related = $this->attachRelationship($resource, $method, $application, $model);
 
@@ -53,7 +53,7 @@ abstract class GroupAppTest extends FamResourceTest
         string $model
     ) {
         /** @var \App\Models\Application\Application $application */
-        $application = factory(Application::class)->state('owned')->create();
+        $application = Application::factory()->owned()->create();
 
         if ($resource === 'bid-lenders') {
             $this->cannotCreateBidLender($application);
@@ -66,8 +66,8 @@ abstract class GroupAppTest extends FamResourceTest
             ->doCreate($this->payload("fam/create-{$resource}", [
                 'applicationId' => $application->getKey(),
                 'attributes' => ($attributes = FactoryHelpers::apiFactory($resource))->toArray(),
-                'assisterId' => factory(Assister::class)->create()->getKey(),
-                'lenderId' => factory(Lender::class)->create()->getKey(),
+                'assisterId' => Assister::factory()->create()->getKey(),
+                'lenderId' => Lender::factory()->create()->getKey(),
             ]))
             ->assertForbidden();
 
@@ -90,7 +90,7 @@ abstract class GroupAppTest extends FamResourceTest
         string $model
     ) {
         /** @var \App\Models\Application\Application $application */
-        $application = factory(Application::class)->state('owned')->create();
+        $application = Application::factory()->owned()->create();
 
         $related = $this->attachRelationship($resource, $method, $application, $model);
 
@@ -131,7 +131,7 @@ abstract class GroupAppTest extends FamResourceTest
         string $model
     ) {
         /** @var \App\Models\Application\Application $application */
-        $application = factory(Application::class)->state('owned')->create();
+        $application = Application::factory()->owned()->create();
 
         $related = $this->attachRelationship($resource, $method, $application, $model);
 

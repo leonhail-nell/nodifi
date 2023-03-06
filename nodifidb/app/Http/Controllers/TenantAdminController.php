@@ -5,29 +5,35 @@ namespace App\Http\Controllers;
 use App\Jobs\GenerateFlowConfig;
 use App\Models\Flex\Flow;
 use App\Nodifi\Facades\NodifiData;
+use App\Tenant;
+use Database\Seeders\DatabaseSeeder;
+use Database\Seeders\Flex\V1\FlexSeeder;
+use Database\Seeders\Flex\V1\Flows\FlowSeeder;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Artisan;
-use Illuminate\Support\Facades\Redirect;
+use Illuminate\Support\Str;
+use Illuminate\Validation\ValidationException;
 use Laravel\Passport\Passport;
+use Stancl\Tenancy\Tenancy;
 
 class TenantAdminController extends Controller
 {
+    public function __construct(protected Tenancy $tenancy)
+    {
+    }
+
     /**
      * Show the tenant admin interface.
-     *
-     * @return Response
      */
     public function index()
     {
-        $tenants = tenancy()->all();
-
-        return view('tenant-admin', compact('tenants'));
+        return view('tenant-admin', [
+            'tenants' => $this->tenancy->model()->all(),
+        ]);
     }
 
     /**
      * Add a new tenant.
-     *
-     * @return Response
      */
     public function add(Request $request)
     {
@@ -35,7 +41,16 @@ class TenantAdminController extends Controller
         $tenantName = rtrim($tenantName, '.');
         $tenantName .= ".{$request->getHost()}";
 
-        $tenant = tenancy()->create($tenantName);
+        if ($this->tenancy->model()->whereHas('domains', fn ($query) => $query->where('domain', $tenantName))->exists()) {
+            throw ValidationException::withMessages([
+                'tenant_name' => "The domain `{$tenantName}` is already occupied by another tenant.",
+            ]);
+        }
+
+        $tenant = $this->tenancy->model()->create([
+            'name' => $tenantName,
+        ]);
+        $tenant->addDomains($tenantName);
 
         if (NodifiData::isInProduction()) {
             session()->flash(
@@ -44,13 +59,11 @@ class TenantAdminController extends Controller
             );
         }
 
-        return Redirect::action('TenantAdminController@index');
+        return redirect()->route('tenant-admin.index');
     }
 
     /**
      * Run migrations on a tenant.
-     *
-     * @return Response
      */
     public function migrate(Request $request)
     {
@@ -61,13 +74,11 @@ class TenantAdminController extends Controller
             '--force' => true,
         ]);
 
-        return Redirect::action('TenantAdminController@index');
+        return redirect()->route('tenant-admin.index');
     }
 
     /**
      * run seeders for a tenant.
-     *
-     * @return Response
      */
     public function seed(Request $request)
     {
@@ -75,13 +86,11 @@ class TenantAdminController extends Controller
 
         $this->seedTenant($uuid);
 
-        return Redirect::action('TenantAdminController@index');
+        return redirect()->route('tenant-admin.index');
     }
 
     /**
      * run seeders for a tenant.
-     *
-     * @return Response
      */
     public function apiSeed(Request $request)
     {
@@ -107,8 +116,6 @@ class TenantAdminController extends Controller
 
     /**
      * run seeders for a tenant.
-     *
-     * @return Response
      */
     public function setupFlex(Request $request)
     {
@@ -116,31 +123,11 @@ class TenantAdminController extends Controller
 
         $this->goSetupFlex($uuid);
 
-        return Redirect::action('TenantAdminController@index');
-    }
-
-    /**
-     * run seeders for a tenant.
-     *
-     * @return Response
-     */
-    public function seedQuotableApp(Request $request)
-    {
-        $uuid = $request->input('tenant_uuid');
-
-        Artisan::call('tenants:seed', [
-            '--tenants' => [$uuid],
-            '--class' => 'QuotesTestSeeder',
-            '--force' => true,
-        ]);
-
-        return Redirect::action('TenantAdminController@index');
+        return redirect()->route('tenant-admin.index');
     }
 
     /**
      * Refresh a tenant - caution: clears tenant database and re-migrates and runs seeders.
-     *
-     * @return Response
      */
     public function refresh(Request $request)
     {
@@ -148,7 +135,7 @@ class TenantAdminController extends Controller
 
         $this->refreshAndSeed($uuid);
 
-        return Redirect::action('TenantAdminController@index');
+        return redirect()->route('tenant-admin.index');
     }
 
     public function apiRefresh(Request $request)
@@ -164,8 +151,6 @@ class TenantAdminController extends Controller
 
     /**
      * deletes tenant.
-     *
-     * @return Response
      */
     public function delete(Request $request)
     {
@@ -184,34 +169,25 @@ class TenantAdminController extends Controller
             '--force' => true, // note: will not run in production env since the feature will be hidden from the admin dashboard
         ]);
 
-        return Redirect::action('TenantAdminController@index');
+        return redirect()->route('tenant-admin.index');
     }
 
     protected function goSetupFlex($uuid)
     {
         // setup flex (seed and generate config)
-
-        Artisan::call('tenants:seed', [
-            '--tenants' => [$uuid],
-            '--class' => 'FlexSeeder',
-            '--force' => true,
-        ]);
-
-        Artisan::call('tenants:seed', [
-            '--tenants' => [$uuid],
-            '--class' => 'FlowSeeder',
-            '--force' => true,
-        ]);
+        foreach ([FlexSeeder::class, FlowSeeder::class] as $class) {
+            Artisan::call('tenants:seed', [
+                '--tenants' => [$uuid],
+                '--class' => $class,
+                '--force' => true,
+            ]);
+        }
 
         // generate flow configs
-
-        $tenant = tenancy()->find($uuid);
-
-        $tenant->run(function () {
-            return Flow::pluck('id');
-        })->each(function (int $flow) use ($tenant) {
-            GenerateFlowConfig::dispatch($tenant->id, $flow);
-        });
+        $this
+            ->tenancy->find($uuid)
+            ->run(fn () => Flow::pluck('id'))
+            ->each(fn (int $flow) => GenerateFlowConfig::dispatch($uuid, $flow));
     }
 
     private function refreshAndSeed($id)
@@ -237,13 +213,13 @@ class TenantAdminController extends Controller
     {
         Artisan::call('tenants:seed', [
             '--tenants' => [$id],
-            '--class' => 'DatabaseSeeder',
+            '--class' => DatabaseSeeder::class,
             '--force' => true,
         ]);
 
         $domain = $this->getTenantDomain($id);
 
-        $tenantDatabaseSeederClass = "{$domain}DatabaseSeeder";
+        $tenantDatabaseSeederClass = "Database\\Seeders\\Tenant\\{$domain}\\{$domain}DatabaseSeeder";
 
         if (class_exists($tenantDatabaseSeederClass)) {
             Artisan::call('tenants:seed', [
@@ -252,25 +228,23 @@ class TenantAdminController extends Controller
                 '--force' => true,
             ]);
 
-            $tenant = tenancy()->find($id);
-            $tenant->data['name'] = defined("{$tenantDatabaseSeederClass}::TENANT_NAME") ? $tenantDatabaseSeederClass::TENANT_NAME : 'Nodifi';
-            $tenant->save();
+            $this->tenancy->model()->where('id', $id)->update([
+                'data->name' => defined("{$tenantDatabaseSeederClass}::TENANT_NAME") ? $tenantDatabaseSeederClass::TENANT_NAME : 'Nodifi',
+            ]);
         }
     }
 
-    private function getTenantDomain($id)
+    private function getTenantDomain($id): string
     {
-        $tenant = $this->getTenant($id);
-
-        $domain = array_pop($tenant->domains);
-        $domain = explode('.', $domain)[0];
-        $domain = str_replace('-', '', ucwords($domain, '-'));
-
-        return $domain;
+        return (string) Str::of($this->getTenant($id)->domains->first()?->domain)
+            ->before('.')
+            ->ucwords('-')
+            ->replace('-', '');
     }
 
-    private function getTenant($id)
+    private function getTenant($id): ?Tenant
     {
-        return tenancy()->all($id)->first();
+        /** @psalm-var \App\Tenant|null */
+        return $this->tenancy->model()->with('domains')->find($id);
     }
 }

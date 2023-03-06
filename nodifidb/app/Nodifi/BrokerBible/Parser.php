@@ -139,7 +139,7 @@ abstract class Parser
     protected function parseFacets(array $record): Collection
     {
         return collect($record)
-            ->except('lender', 'prime', 'mid-prime', 'sub-prime')
+            ->except(['lender', 'prime', 'mid-prime', 'sub-prime'])
             ->groupBy(fn ($value, $key) => Str::before($key, '-summary'))
             ->reject(fn ($value, $key) => blank($key))
             ->map(function ($facet, $type) {

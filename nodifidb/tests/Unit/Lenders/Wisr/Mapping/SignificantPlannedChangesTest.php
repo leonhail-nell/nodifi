@@ -21,9 +21,9 @@ final class SignificantPlannedChangesTest extends TenantedTestCase
     /** @test */
     public function it_correctly_sets_significant_planned_changes_object()
     {
-        $application = factory(Application::class)->create();
+        $application = Application::factory()->create();
         $person = $application->people()->save(
-            factory(Person::class)->make([
+            Person::factory()->make([
                 'lender_wisr_has_significant_plan' => true,
                 'lender_wisr_expense_increase_short_term' => true,
                 'lender_wisr_expense_increase_long_term' => true,

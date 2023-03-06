@@ -6,7 +6,7 @@ use App\Models\Application\Kind;
 use App\Models\Passport\AuthCode;
 use App\Models\Passport\Client;
 use App\Models\Passport\PersonalAccessClient;
-use App\Models\Passport\RefreshToken; // not used yet
+use App\Models\Passport\RefreshToken;
 use App\Models\Passport\Token;
 use App\Policies\Application\KindPolicy;
 use App\Policies\Application\UserPolicy;
@@ -35,8 +35,7 @@ class AuthServiceProvider extends ServiceProvider
     {
         $this->registerPolicies();
         // Laravel Passport
-        Passport::routes();
-        Passport::$keyPath = storage_path('/');
+        Passport::loadKeysFrom(storage_path('/'));
 
         /*
          * note:

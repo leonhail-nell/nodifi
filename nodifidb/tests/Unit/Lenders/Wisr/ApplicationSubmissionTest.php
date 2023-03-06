@@ -4,7 +4,7 @@ namespace Tests\Unit\Lenders\Wisr;
 
 use App\Lenders\Integrations\Wisr\Travelers\SubmissionTraveler;
 use App\Models\Application\Application;
-use SubmittableApplicationsTestSeeder;
+use Database\Seeders\Tests\SubmittableApplicationsTestSeeder;
 use Tests\Concerns\InvokesActions;
 use Tests\TenantedTestCase;
 

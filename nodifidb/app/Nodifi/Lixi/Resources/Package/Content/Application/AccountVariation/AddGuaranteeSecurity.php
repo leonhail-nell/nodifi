@@ -4,13 +4,13 @@ namespace App\Nodifi\Lixi\Resources\Package\Content\Application\AccountVariation
 
 use App\Nodifi\Lixi\Concerns\ParsesDates;
 use App\Nodifi\Lixi\LixiDataTransferObject;
-use Illuminate\Support\Carbon;
+use Carbon\CarbonInterface;
 
 class AddGuaranteeSecurity extends LixiDataTransferObject
 {
     use ParsesDates;
 
-    public ?Carbon $actionDate;
+    public ?CarbonInterface $actionDate;
 
     public ?string $x_Security;
 

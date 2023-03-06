@@ -77,7 +77,7 @@ abstract class TestCase extends BaseTestCase
 
     public function centralUser(): User
     {
-        return tap(factory(User::class)->make(), function (User $user): void {
+        return tap(User::factory()->make(), function (User $user): void {
             $user->setConnection('central');
             $user->makeVisible('password');
 

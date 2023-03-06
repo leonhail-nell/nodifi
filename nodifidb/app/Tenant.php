@@ -2,40 +2,41 @@
 
 namespace App;
 
-use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Arr;
+use Stancl\Tenancy\Contracts\TenantWithDatabase;
+use Stancl\Tenancy\Database\Concerns\HasDatabase;
+use Stancl\Tenancy\Database\Concerns\HasDomains;
+use Stancl\Tenancy\Database\Models\Tenant as BaseTenant;
 
-class Tenant extends Model
+/**
+ * @property  string|null  $name
+ * @property  string|null  $tenant_key
+ */
+class Tenant extends BaseTenant implements TenantWithDatabase
 {
-    /**
-     * Primary key name.
-     *
-     * @var string
-     */
-    public $primaryKey = 'uuid';
+    use HasDatabase;
+    use HasDomains;
 
     /**
-     * The table associated with the model.
-     *
-     * @var string
+     * @param  string|string[]  $domains
      */
-    protected $table = 'tenants';
+    public function addDomains(array|string $domains): self
+    {
+        $domains = $this->domains()->createMany(array_map(fn (string $domain) => [
+            'domain' => $domain,
+        ], Arr::wrap($domains)));
 
-    /**
-     * Primary key type.
-     *
-     * @var string
-     */
-    protected $keyType = 'bigInteger';
+        $this->setRelation('domains', $domains);
 
-    /**
-     * The attributes that should be cast to native types.
-     *
-     * @var array
-     */
-    protected $casts = [
-        'uuid' => 'integer',
-        'domain' => 'string',
-        'created_at' => 'datetime',
-        'updated_at' => 'datetime',
-    ];
+        return $this;
+    }
+
+    public function clearDomains(): self
+    {
+        $this->domains()->delete();
+
+        $this->setRelation('domains', []);
+
+        return $this;
+    }
 }

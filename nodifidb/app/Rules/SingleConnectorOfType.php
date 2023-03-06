@@ -40,6 +40,6 @@ class SingleConnectorOfType implements Rule
             return null;
         }
 
-        return User::find($this->request->input('users.0'));
+        return User::firstWhere('id', $this->request->input('users.0'));
     }
 }

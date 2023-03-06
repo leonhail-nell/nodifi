@@ -19,12 +19,14 @@ use App\Nodifi\Enum\Values\ApplicationTarget;
 use App\Nodifi\Enum\Values\ApplicationType;
 use App\Nodifi\Enum\Values\Form;
 use App\User;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Str;
 
 class Application extends Model
 {
+    use HasFactory;
     use CastsEnums;
 
     // default `type`
@@ -921,41 +923,21 @@ class Application extends Model
         return $this->attributes['updated_at'];
     }
 
-    public function getChannel()
+    public function getChannel(): string
     {
-        $domain = tenant()->domains;
-        $tenant = explode('.', array_pop($domain))[0];
-
-        switch ($tenant) {
-            case 'onlineloans':
-                return 'OLOANS';
-                break;
-            case 'loanmarket':
-            case 'plan':
-            case 'choice':
-            case 'fast':
-            case 'byob':
-                return 'LMAF';
-                break;
-            default:
-                return 'NODIFI';
-                break;
-        }
+        return match (getCurrentTenantSubDomain()) {
+            'onlineloans' => 'OLOANS',
+            'loanmarket', 'plan', 'choice', 'fast', 'byob' => 'LMAF',
+            default => 'NODIFI',
+        };
     }
 
-    public function getPartition()
+    public function getPartition(): string
     {
-        $domain = tenant()->domains;
-        $tenant = explode('.', array_pop($domain))[0];
-
-        switch ($tenant) {
-            case 'onlineloans':
-                return 'Positive';
-                break;
-            default:
-                return 'Nodifi';
-                break;
-        }
+        return match (getCurrentTenantSubDomain()) {
+            'onlineloans' => 'Positive',
+            default => 'Nodifi'
+        };
     }
 
     public function getMostRecentFlowStatus()
@@ -1032,7 +1014,7 @@ class Application extends Model
 
     public function shouldSubmitToActualLender(): bool
     {
-        if (! (optional($this->target)->isAssister() ?: false)) {
+        if (! ($this->target?->equals(ApplicationTarget::assister()) ?: false)) {
             return false;
         }
 
@@ -1042,7 +1024,7 @@ class Application extends Model
     /* This is to determine what field should we use according to the application target */
     public function targetField(): string
     {
-        if (optional($this->target)->isAssister()) {
+        if ($this->target?->equals(ApplicationTarget::assister()) ?: false) {
             return 'actual';
         }
 

@@ -4,7 +4,7 @@ namespace Tests\Feature\Patches;
 
 use App\Models\Application\Application;
 use App\Models\Application\Lead;
-use FLX8952ExpandLeads;
+use Database\Seeders\DataMassage\FLX8952ExpandLeads;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Date;
 use Tests\TenantedTestCase;
@@ -18,11 +18,11 @@ class FLX8952ExpandLeadsTest extends TenantedTestCase
      */
     public function it_expands_lead_record_correctly(string $loanType, string $financialBusinessPurpose, string $expected)
     {
-        $application = factory(Application::class)->create();
+        $application = Application::factory()->create();
 
         /** @var \App\Models\Application\Lead $lead */
         $lead = $application->leads()->save(
-            factory(Lead::class)->state('tick-n-flick')->make([
+            Lead::factory()->tickNFlick()->make([
                 'application_type' => null,
                 'loan_type' => $loanType,
                 'finance_for_business_purposes' => $financialBusinessPurpose,
@@ -41,17 +41,17 @@ class FLX8952ExpandLeadsTest extends TenantedTestCase
     /** @test */
     public function it_gets_last_90_application_records()
     {
-        Date::setTestNow('2022-08-29');
+        Carbon::setTestNow('2022-08-29');
 
-        $application = factory(Application::class)->create();
+        $application = Application::factory()->create();
 
         $application->forceFill([
-            'created_at' => Carbon::now()->subDays(90)->format('Y-m-d'),
+            'created_at' => Date::now()->subDays(90)->format('Y-m-d'),
         ])->save();
 
         /** @var \App\Models\Application\Lead $lead */
         $lead = $application->leads()->save(
-            factory(Lead::class)->state('tick-n-flick')->make([
+            Lead::factory()->tickNFlick()->make([
                 'expanded' => null,
             ])
         );

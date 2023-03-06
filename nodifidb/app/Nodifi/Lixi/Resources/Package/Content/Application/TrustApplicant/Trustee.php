@@ -5,14 +5,14 @@ namespace App\Nodifi\Lixi\Resources\Package\Content\Application\TrustApplicant;
 use App\Nodifi\Lixi\Concerns\ParsesDates;
 use App\Nodifi\Lixi\Concerns\Sequenced;
 use App\Nodifi\Lixi\LixiDataTransferObject;
-use Illuminate\Support\Carbon;
+use Carbon\CarbonInterface;
 
 class Trustee extends LixiDataTransferObject
 {
     use ParsesDates;
     use Sequenced;
 
-    public ?Carbon $appointmentDate;
+    public ?CarbonInterface $appointmentDate;
 
     public ?string $x_Trustee;
 

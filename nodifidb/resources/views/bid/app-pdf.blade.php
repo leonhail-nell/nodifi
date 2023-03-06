@@ -1,4 +1,5 @@
 <?php 
+
      //dd($pdfData);
     if (! function_exists('hex2rgba')) {
         function hex2rgba($color, $opacity = false) {

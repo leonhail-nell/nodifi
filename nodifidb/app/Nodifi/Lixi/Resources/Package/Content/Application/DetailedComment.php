@@ -6,7 +6,7 @@ use App\Nodifi\Lixi\Concerns\ParsesDates;
 use App\Nodifi\Lixi\Concerns\Sequenced;
 use App\Nodifi\Lixi\Concerns\UniquelyIdentified;
 use App\Nodifi\Lixi\LixiDataTransferObject;
-use Illuminate\Support\Carbon;
+use Carbon\CarbonInterface;
 
 class DetailedComment extends LixiDataTransferObject
 {
@@ -18,7 +18,7 @@ class DetailedComment extends LixiDataTransferObject
 
     public ?string $contextDescription;
 
-    public ?Carbon $createdDate;
+    public ?CarbonInterface $createdDate;
 
     public ?string $x_Author;
 

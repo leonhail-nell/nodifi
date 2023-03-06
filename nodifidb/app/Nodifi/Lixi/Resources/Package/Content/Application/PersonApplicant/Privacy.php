@@ -5,7 +5,7 @@ namespace App\Nodifi\Lixi\Resources\Package\Content\Application\PersonApplicant;
 use App\Nodifi\Lixi\Concerns\ParsesDates;
 use App\Nodifi\Lixi\Enum\YesNo;
 use App\Nodifi\Lixi\LixiDataTransferObject;
-use Illuminate\Support\Carbon;
+use Carbon\CarbonInterface;
 
 class Privacy extends LixiDataTransferObject
 {
@@ -27,7 +27,7 @@ class Privacy extends LixiDataTransferObject
 
     public ?YesNo $creditAuthoritySigned;
 
-    public ?Carbon $dateSigned;
+    public ?CarbonInterface $dateSigned;
 
     public ?YesNo $privacyActConsentSigned;
 

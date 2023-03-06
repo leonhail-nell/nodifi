@@ -22,7 +22,7 @@ class LeadTest extends TenantedTestCase
     public function it_returns_the_paginated_list_of_leads()
     {
         /** @var \App\Models\Application\Lead $lead */
-        $lead = factory(Lead::class, 2)->create();
+        $lead = Lead::factory()->times(2)->create();
 
         $this
             ->withResourceType('leads')
@@ -40,7 +40,7 @@ class LeadTest extends TenantedTestCase
     public function it_sets_valid_application_type_enum_values(?string $applicationType)
     {
         /** @var \App\Models\Application\Lead $lead */
-        $lead = factory(Lead::class)->create([
+        $lead = Lead::factory()->create([
             'application_type' => $applicationType,
         ]);
 
@@ -60,7 +60,7 @@ class LeadTest extends TenantedTestCase
     public function it_sets_valid_loan_type_enum_values_for_leads(?string $loanType)
     {
         /** @var \App\Models\Application\Lead $lead */
-        $lead = factory(Lead::class)->create([
+        $lead = Lead::factory()->create([
             'loan_type' => $loanType,
         ]);
 
@@ -80,7 +80,7 @@ class LeadTest extends TenantedTestCase
     public function it_sets_valid_form_enum_values(?string $form)
     {
         /** @var \App\Models\Application\Lead $lead */
-        $lead = factory(Lead::class)->create([
+        $lead = Lead::factory()->create([
             'form' => $form,
         ]);
 
@@ -100,7 +100,7 @@ class LeadTest extends TenantedTestCase
     public function it_sets_valid_for_business_1_gst_registered_enum_values(?string $boolean)
     {
         /** @var \App\Models\Application\Lead $lead */
-        $lead = factory(Lead::class)->create([
+        $lead = Lead::factory()->create([
             'business_1_gst_registered' => $boolean,
         ]);
 

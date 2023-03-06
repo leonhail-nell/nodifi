@@ -9,11 +9,9 @@ use function DDTrace\current_context;
 
 class DataDogContextFormatter
 {
-    protected Application $application;
-
-    public function __construct(Application $application)
-    {
-        $this->application = $application;
+    public function __construct(
+        protected Application $application
+    ) {
     }
 
     public function __invoke(Logger $logger)
@@ -26,7 +24,7 @@ class DataDogContextFormatter
             return;
         }
 
-        $logger->pushProcessor(function ($record) {
+        $logger->pushProcessor(function (array $record): array {
             /**
              * @psalm-suppress UndefinedFunction
              */

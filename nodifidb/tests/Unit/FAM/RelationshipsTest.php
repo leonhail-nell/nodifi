@@ -27,7 +27,7 @@ class RelationshipsTest extends TenantedTestCase
     public function it_correctly_relates_resources_and_kinds(string $relationship, string $kindId, string $model)
     {
         /** @var \Illuminate\Database\Eloquent\Model $related */
-        $related = factory($model)->create([
+        $related = $model::factory()->create([
             'kind_id' => $kind = Kind::make()->forceFill(['id' => $kindId]),
         ]);
 
@@ -52,12 +52,12 @@ class RelationshipsTest extends TenantedTestCase
     public function it_correctly_resolves_parent_and_child_relationships()
     {
         /** @var \App\Models\Application\Kind $kind */
-        $kind = factory(Kind::class)->create([
-            'parent_kind_id' => ($kindParent = factory(Kind::class)->create())->id,
+        $kind = Kind::factory()->create([
+            'parent_kind_id' => ($kindParent = Kind::factory()->create())->id,
         ]);
 
         $kindChildren = $kind->children()->saveMany(
-            factory(Kind::class)->times(5)->make()
+            Kind::factory()->count(5)->make()
         );
 
         $kind->load('parent', 'children');

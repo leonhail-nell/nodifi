@@ -2,10 +2,13 @@
 
 namespace App\Models\Flex;
 
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class StepStatus extends FlexModel
 {
+    use HasFactory;
+
     protected const FOREIGN_KEY_NAME = 'step_status_id';
 
     /**

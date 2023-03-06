@@ -303,7 +303,7 @@ function logMessage($message) {
   cd {{ $releaseDir }}/nodifidb
 
   {{ $PHP }} artisan migrate --force --database=central
-  {{ $PHP }} artisan db:seed --force --database=central --class=CentralUserSeeder
+  {{ $PHP }} artisan db:seed --force --database=central --class="Database\Seeders\Central\CentralUserSeeder"
 @endtask
 
 @task('passport keys', ['on' => 'primary'])

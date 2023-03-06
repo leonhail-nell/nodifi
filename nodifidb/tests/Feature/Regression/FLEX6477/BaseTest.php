@@ -5,7 +5,7 @@ namespace Tests\Feature\Regression\FLEX6477;
 use App\Http\Helpers\JsonApi\Resources;
 use App\User;
 use CloudCreativity\LaravelJsonApi\Testing\MakesJsonApiRequests;
-use FLEX1_6477Seeder;
+use Database\Seeders\Tests\FLEX1_6477Seeder;
 use Laravel\Passport\Passport;
 use Tests\Concerns\FiltersJsonApiRequests;
 use Tests\TenantedTestCase;

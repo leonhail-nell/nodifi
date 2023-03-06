@@ -52,7 +52,7 @@
 
 @task('seed-tenant', ['on' => 'primary'])
   if [[ -z "{{ $tenant }}" || -z "{{ $class }}" ]]; then
-    echo 'You must pass --tenant=<tenant> --class=<class>'
+    echo 'You must pass --tenant=<tenant> --class=Database\Seeders\<Class>'
     exit 1
   fi
 

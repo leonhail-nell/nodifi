@@ -143,7 +143,7 @@ trait EmailData
             'application-id' => $data->record,
             'sf-error-message' => $data->message,
             'sf-object' => $data->objectAPI,
-            'tenant' => explode('.', tenant()->domains[0])[0],
+            'tenant' => getCurrentTenantSubDomain(),
         ];
     }
 
@@ -153,7 +153,7 @@ trait EmailData
             'file-note-body' => $data->Body__c,
             'sf-lead-id' => $data->Lead__c,
             'application-id' => $data->Application_Id,
-            'tenant' => explode('.', tenant()->domains[0])[0],
+            'tenant' => getCurrentTenantSubDomain(),
         ];
     }
 }

@@ -6,7 +6,7 @@ use App\Lenders\Integrations\NowFinance\Credentials\Unsecured as NowFinanceUnsec
 use App\Models\Application\Connector;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Str;
-use Stancl\Tenancy\Tenant;
+use Stancl\Tenancy\Database\Models\Tenant;
 use Tests\TestCase;
 
 /**
@@ -28,7 +28,10 @@ class SetTenantKeyTest extends TestCase
             'tenancy.delete_database_after_tenant_deletion' => true,
         ]);
 
-        $this->tenant = tenancy()->create(Str::random(10).'.nodifi.test', ['name' => 'Tenant Key']);
+        $this->tenant = tenancy()->model()->create([
+            'name' => 'Tenant Key',
+        ]);
+        $this->tenant->createDomain(Str::random(10).'.nodifi.test');
 
         $this->beforeApplicationDestroyed(fn () => $this->tenant->delete());
     }
@@ -46,16 +49,17 @@ class SetTenantKeyTest extends TestCase
     /** @test */
     public function it_sets_a_new_tenant_key_for_a_tenant_without_one()
     {
-        $this->markTestSkipped('weird transaction issue');
-
-        $this->tenant->deleteKey('tenant_key'); // Because the tenant_key is set when tenant is created
+        // Because the tenant_key is set when tenant is created
+        $this->tenant->update([
+            'tenant_key' => null,
+        ]);
 
         $this
             ->artisan('tenants:set-key')
             ->expectsQuestion('Which tenant do you need to set credentials for?', $this->tenant->id)
             ->assertExitCode(0);
 
-        $this->assertNotNull($this->tenant->tenant_key);
+        $this->assertNotNull($this->tenant->fresh()->tenant_key);
     }
 
     /** @test */
@@ -88,7 +92,7 @@ class SetTenantKeyTest extends TestCase
 
         $this->assertNotNull($originalKey);
 
-        $connector = $this->tenant->run(fn () => factory(Connector::class)->states('active', 'now-finance')->create([
+        $connector = $this->tenant->run(fn () => Connector::factory()->active()->nowFinanceUnsecured()->create([
             'settings' => NowFinanceUnsecured::make([
                 'token-key' => 'the cycled token key',
             ]),

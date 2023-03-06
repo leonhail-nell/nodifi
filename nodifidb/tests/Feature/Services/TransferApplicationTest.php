@@ -20,31 +20,34 @@ class TransferApplicationTest extends TenantedTestCase
     {
         parent::setUp();
 
-        $group = factory(Group::class)
-            ->states('can-own-applications')
+        $group = Group::factory()
+            ->canOwnApplications()
             ->create([
                 'name' => 'Transfer Group',
                 'slug' => 'transfer-group',
             ]);
 
-        factory(User::class)
-            ->states('registered', 'inactive')
+        User::factory()
+            ->registered()
+            ->inactive()
             ->create([
                 'username' => 'testing.transfer.registered-inactive',
             ])
             ->groups()
             ->attach($group);
 
-        factory(User::class)
-            ->states('registered', 'active')
+        User::factory()
+            ->registered()
+            ->active()
             ->create([
                 'username' => 'testing.transfer.registered',
             ])
             ->groups()
             ->attach($group);
 
-        factory(User::class)
-            ->states('registered', 'active')
+        User::factory()
+            ->registered()
+            ->active()
             ->create([
                 'username' => 'testing.transfer_and_testing.registered',
             ])
@@ -54,16 +57,18 @@ class TransferApplicationTest extends TenantedTestCase
                 Group::firstWhere('slug', 'testing-group')->id,
             ]);
 
-        factory(User::class)
-            ->states('group-app-manager', 'active')
+        User::factory()
+            ->groupAppManager()
+            ->active()
             ->create([
                 'username' => 'testing.transfer.group_app_manager',
             ])
             ->groups()
             ->attach($group);
 
-        factory(User::class)
-            ->states('group-app-manager', 'active')
+        User::factory()
+            ->groupAppManager()
+            ->active()
             ->create([
                 'username' => 'testing.transfer_and_testing.group_app_manager',
             ])
@@ -73,8 +78,9 @@ class TransferApplicationTest extends TenantedTestCase
                 $group->id,
             ]);
 
-        factory(User::class)
-            ->states('admin', 'active')
+        User::factory()
+            ->admin()
+            ->active()
             ->create([
                 'username' => 'testing.transfer.admin',
             ])
@@ -145,8 +151,8 @@ class TransferApplicationTest extends TenantedTestCase
         $toUser = $this->resolveActor($toUsername);
         $toGroup = Group::where('slug', $toGroupSlug)->first();
 
-        $application = factory(Application::class)
-            ->states('consumer-individual')
+        $application = Application::factory()
+            ->consumerIndividual()
             ->create([
                 'owner_user_id' => $fromUser->id,
                 'group_id' => $fromGroup->id,
@@ -189,8 +195,8 @@ class TransferApplicationTest extends TenantedTestCase
         $toUser = $this->resolveActor($toUsername);
         $toGroup = Group::firstWhere('slug', $toGroupSlug);
 
-        $application = factory(Application::class)
-            ->states('consumer-individual')
+        $application = Application::factory()
+            ->consumerIndividual()
             ->create([
                 'owner_user_id' => $fromUser->id,
                 'group_id' => $fromGroup->id,
@@ -221,8 +227,8 @@ class TransferApplicationTest extends TenantedTestCase
         $groupId,
         array $invalidFields
     ) {
-        factory(Application::class)
-            ->states('consumer-individual')
+        Application::factory()
+            ->consumerIndividual()
             ->create([
                 'guid' => $applicationGuid,
                 'owner_user_id' => $this->resolveActor('admin')->id,

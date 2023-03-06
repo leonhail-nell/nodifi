@@ -20,7 +20,7 @@ use Throwable;
 
 class SubmitApplication extends BaseSubmitApplication implements SubmitsApplications
 {
-    protected function lender(): Lender
+    protected function lender(): ?Lender
     {
         return Lender::firstWhere('slug', 'wisr');
     }

@@ -2,6 +2,7 @@
 
 namespace App\Nodifi\StateMethods\Traits;
 
+use App\Nodifi\Enum\Values\ApplicationTarget;
 use App\Nodifi\Enum\Values\HybridOptionTenant;
 
 trait B2bEnableSubmitMethod
@@ -38,7 +39,7 @@ trait B2bEnableSubmitMethod
             return false;
         }
 
-        if (! optional($application->target)->isAssister()) {
+        if (! ($application->target?->equals(ApplicationTarget::assister()) ?: false)) {
             return false;
         }
 

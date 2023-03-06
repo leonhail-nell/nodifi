@@ -25,7 +25,7 @@ class ApplicationResourceTest extends TenantedTestCase
 
         Passport::actingAs($this->resolveActor('admin'));
 
-        $this->resource = factory(Application::class)->create();
+        $this->resource = Application::factory()->create();
     }
 
     /** @test */
@@ -150,7 +150,7 @@ class ApplicationResourceTest extends TenantedTestCase
     /** @test */
     public function it_locates_an_application_using_a_logical_or()
     {
-        $application = factory(Application::class)->create();
+        $application = Application::factory()->create();
 
         $this
             ->withResourceType('applications')
@@ -170,7 +170,7 @@ class ApplicationResourceTest extends TenantedTestCase
     /** @test */
     public function it_locates_an_application_using_combined_logical_conditions()
     {
-        $application = factory(Application::class)->create();
+        $application = Application::factory()->create();
 
         $this
             ->withResourceType('applications')

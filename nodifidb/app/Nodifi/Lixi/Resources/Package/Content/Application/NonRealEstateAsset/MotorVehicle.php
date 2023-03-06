@@ -10,12 +10,14 @@ use App\Nodifi\Lixi\Enum\UsageUnitOfMeasurement;
 use App\Nodifi\Lixi\Enum\VehicleSubtype;
 use App\Nodifi\Lixi\Enum\VehicleType;
 use App\Nodifi\Lixi\LixiDataTransferObject;
+use App\Nodifi\Lixi\Resources\Concerns\HasDescription;
 use App\Nodifi\Lixi\Resources\Contracts\AssetDescriptor;
-use Illuminate\Support\Carbon;
+use Carbon\CarbonInterface;
 use Illuminate\Support\Str;
 
 class MotorVehicle extends LixiDataTransferObject implements AssetDescriptor
 {
+    use HasDescription;
     use ParsesDates;
 
     public ?string $additionalIDType;
@@ -73,7 +75,7 @@ class MotorVehicle extends LixiDataTransferObject implements AssetDescriptor
 
     public ?AuState $registeredInState;
 
-    public ?Carbon $registrationExpiryDate;
+    public ?CarbonInterface $registrationExpiryDate;
 
     public ?string $registrationNumber;
 
@@ -123,11 +125,16 @@ class MotorVehicle extends LixiDataTransferObject implements AssetDescriptor
 
     public function isMotorcycle(): bool
     {
-        if (optional($this->type)->isMotorcycle()) {
+        if (! $this->type) {
+            return false;
+        }
+
+        if ($this->type->equals(VehicleType::motorcycle())) {
             return true;
         }
 
-        return optional($this->type)->isCar() && Str::endsWith($this->description, '(Bike)');
+        return $this->type->equals(VehicleType::car())
+            && Str::endsWith($this->description, '(Bike)');
     }
 
     public function references(): array

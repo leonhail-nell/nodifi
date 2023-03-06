@@ -8,10 +8,6 @@ class DatabaseColumnHelpers
 {
     /**
      * retrieves an array of columns of a resource provided an exclusion list.
-     *
-     * @param  string  $resource
-     * @param  array  $exlude_arr
-     * @return array
      */
     public function getTableColumns(string $resource, array $exlude_arr): array
     {

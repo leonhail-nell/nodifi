@@ -6,7 +6,7 @@ use App\Nodifi\Lixi\Concerns\ParsesDates;
 use App\Nodifi\Lixi\Concerns\Sequenced;
 use App\Nodifi\Lixi\Concerns\UniquelyIdentified;
 use App\Nodifi\Lixi\Enum\EventNameApplicationInstructions;
-use DateTimeImmutable;
+use Carbon\CarbonInterface;
 use Spatie\DataTransferObject\FlexibleDataTransferObject;
 
 class Event extends FlexibleDataTransferObject
@@ -15,7 +15,7 @@ class Event extends FlexibleDataTransferObject
     use Sequenced;
     use UniquelyIdentified;
 
-    public ?DateTimeImmutable $dateTime;
+    public ?CarbonInterface $dateTime;
 
     public ?string $details;
 

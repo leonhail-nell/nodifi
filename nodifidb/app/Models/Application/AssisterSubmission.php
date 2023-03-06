@@ -4,9 +4,11 @@ namespace App\Models\Application;
 
 use App\Models\Model;
 use App\Traits\PatchesJsonAttribute;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 
 class AssisterSubmission extends Model
 {
+    use HasFactory;
     use PatchesJsonAttribute;
 
     const EVENTS = [
@@ -79,5 +81,10 @@ class AssisterSubmission extends Model
     public function setExternalDataAttribute($value)
     {
         $this->attributes['external_data'] = $this->patchField('external_data', $value);
+    }
+
+    public function isActive(): bool
+    {
+        return $this->active === 1;
     }
 }

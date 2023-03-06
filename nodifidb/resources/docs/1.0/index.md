@@ -1,5 +1,5 @@
 - ## Get Started
-    <!-- - [Overview](/{{route}}/{{version}}/overview) -->
+    - [Overview](/{{route}}/{{version}}/overview) 
     - [Dependencies](/{{route}}/{{version}}/dependencies)
     - [Setup](/{{route}}/{{version}}/setup)
     - [Testing](/{{route}}/{{version}}/tests)

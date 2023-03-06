@@ -24,7 +24,7 @@ class RelatedRequiredTest extends TenantedTestCase
 
         $this->validator = new RelatedRequiredValidator;
 
-        $this->rule = tap(factory(ValidationRule::class)->create([
+        $this->rule = tap(ValidationRule::factory()->create([
             'id' => 'test-29',
             'resource' => 'assets',
             'active' => '1',
@@ -46,9 +46,9 @@ class RelatedRequiredTest extends TenantedTestCase
     /** @test */
     public function it_has_valid_required_records_within_the_bound_range()
     {
-        $asset = tap(factory(Asset::class)->create(), function (Asset $asset) {
+        $asset = tap(Asset::factory()->create(), function (Asset $asset) {
             $asset->businesses()->saveMany(
-                factory(Business::class)->times(3)->make()
+                Business::factory()->count(3)->make()
             );
         });
 
@@ -58,9 +58,9 @@ class RelatedRequiredTest extends TenantedTestCase
     /** @test */
     public function it_has_less_required_records_than_the_minimum_required()
     {
-        $asset = tap(factory(Asset::class)->create(), function (Asset $asset) {
+        $asset = tap(Asset::factory()->create(), function (Asset $asset) {
             $asset->businesses()->save(
-                factory(Business::class)->make()
+                Business::factory()->make()
             );
         });
 
@@ -70,9 +70,9 @@ class RelatedRequiredTest extends TenantedTestCase
     /** @test */
     public function it_has_more_required_records_than_the_maximum_allowed()
     {
-        $asset = tap(factory(Asset::class)->create(), function (Asset $asset) {
+        $asset = tap(Asset::factory()->create(), function (Asset $asset) {
             $asset->businesses()->saveMany(
-                factory(Business::class)->times(5)->make()
+                Business::factory()->count(5)->make()
             );
         });
 

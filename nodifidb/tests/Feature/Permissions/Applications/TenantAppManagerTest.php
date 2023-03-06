@@ -35,7 +35,7 @@ class TenantAppManagerTest extends TenantedTestCase
     public function can_read_a_guest_application_for_a_group_they_belong_to()
     {
         /** @var \App\Models\Application\Application $application */
-        $application = factory(Application::class)->state('guest')->create([
+        $application = Application::factory()->guest()->create([
             'group_id' => $this->actor->groups->first()->id,
         ]);
 
@@ -49,10 +49,10 @@ class TenantAppManagerTest extends TenantedTestCase
     public function can_update_a_guest_application_for_a_group_they_belong_to()
     {
         /** @var \App\Models\Application\Person $person */
-        $person = factory(Person::class)->create();
+        $person = Person::factory()->create();
 
         /** @var \App\Models\Application\Application $application */
-        $application = factory(Application::class)->state('guest')->create([
+        $application = Application::factory()->guest()->create([
             'group_id' => $this->actor->groups()->value('id'),
             'target' => null,
         ]);
@@ -75,7 +75,7 @@ class TenantAppManagerTest extends TenantedTestCase
     public function can_delete_a_guest_application_for_a_group_they_belong_to()
     {
         /** @var \App\Models\Application\Application $application */
-        $application = factory(Application::class)->state('guest')->create([
+        $application = Application::factory()->guest()->create([
             'group_id' => $this->actor->groups()->value('id'),
         ]);
 
@@ -93,7 +93,7 @@ class TenantAppManagerTest extends TenantedTestCase
     public function can_create_a_guest_application_for_a_group_they_do_not_belong_to()
     {
         /** @var \App\Models\Application\Group $group */
-        $group = factory(Group::class)->state('can-own-applications')->create();
+        $group = Group::factory()->canOwnApplications()->create();
 
         $this
             ->withResourceType('applications')
@@ -110,8 +110,8 @@ class TenantAppManagerTest extends TenantedTestCase
     public function can_read_a_guest_application_for_a_group_they_do_not_belong_to()
     {
         /** @var \App\Models\Application\Application $application */
-        $application = factory(Application::class)->state('guest')->create([
-            'group_id' => factory(Group::class)->state('can-own-applications'),
+        $application = Application::factory()->guest()->create([
+            'group_id' => Group::factory()->canOwnApplications(),
         ]);
 
         $this
@@ -124,11 +124,11 @@ class TenantAppManagerTest extends TenantedTestCase
     public function can_update_a_guest_application_for_a_group_they_do_not_belong_to()
     {
         /** @var \App\Models\Application\Person $person */
-        $person = factory(Person::class)->create();
+        $person = Person::factory()->create();
 
         /** @var \App\Models\Application\Application $application */
-        $application = factory(Application::class)->state('guest')->create([
-            'group_id' => factory(Group::class),
+        $application = Application::factory()->guest()->create([
+            'group_id' => Group::factory(),
             'target' => null,
         ]);
 
@@ -150,7 +150,7 @@ class TenantAppManagerTest extends TenantedTestCase
     public function can_delete_a_guest_application_for_a_group_they_do_not_belong_to()
     {
         /** @var \App\Models\Application\Application $application */
-        $application = factory(Application::class)->state('guest')->create();
+        $application = Application::factory()->guest()->create();
 
         $this
             ->withResourceType('applications')
@@ -180,7 +180,7 @@ class TenantAppManagerTest extends TenantedTestCase
     public function can_read_an_application_for_a_group_they_belong_to()
     {
         /** @var \App\Models\Application\Application $application */
-        $application = factory(Application::class)->create([
+        $application = Application::factory()->create([
             'group_id' => $this->actor->groups->first()->id,
         ]);
 
@@ -194,10 +194,10 @@ class TenantAppManagerTest extends TenantedTestCase
     public function can_update_an_application_for_a_group_they_belong_to()
     {
         /** @var \App\Models\Application\Person $person */
-        $person = factory(Person::class)->create();
+        $person = Person::factory()->create();
 
         /** @var \App\Models\Application\Application $application */
-        $application = factory(Application::class)->create([
+        $application = Application::factory()->create([
             'group_id' => $this->actor->groups()->value('id'),
             'target' => null,
         ]);
@@ -220,7 +220,7 @@ class TenantAppManagerTest extends TenantedTestCase
     public function can_delete_an_application_for_a_group_they_belong_to()
     {
         /** @var \App\Models\Application\Application $application */
-        $application = factory(Application::class)->create([
+        $application = Application::factory()->create([
             'group_id' => $this->actor->groups()->value('id'),
         ]);
 
@@ -238,7 +238,7 @@ class TenantAppManagerTest extends TenantedTestCase
     public function can_create_an_application_for_a_group_they_do_not_belong_to()
     {
         /** @var \App\Models\Application\Group $group */
-        $group = factory(Group::class)->state('can-own-applications')->create();
+        $group = Group::factory()->canOwnApplications()->create();
 
         $this
             ->withResourceType('applications')
@@ -255,8 +255,8 @@ class TenantAppManagerTest extends TenantedTestCase
     public function can_read_an_application_for_a_group_they_do_not_belong_to()
     {
         /** @var \App\Models\Application\Application $application */
-        $application = factory(Application::class)->create([
-            'group_id' => factory(Group::class)->state('can-own-applications'),
+        $application = Application::factory()->create([
+            'group_id' => Group::factory()->canOwnApplications(),
         ]);
 
         $this
@@ -269,11 +269,11 @@ class TenantAppManagerTest extends TenantedTestCase
     public function can_update_an_application_for_a_group_they_do_not_belong_to()
     {
         /** @var \App\Models\Application\Person $person */
-        $person = factory(Person::class)->create();
+        $person = Person::factory()->create();
 
         /** @var \App\Models\Application\Application $application */
-        $application = factory(Application::class)->create([
-            'group_id' => factory(Group::class),
+        $application = Application::factory()->create([
+            'group_id' => Group::factory(),
             'target' => null,
         ]);
 
@@ -295,7 +295,7 @@ class TenantAppManagerTest extends TenantedTestCase
     public function can_delete_an_application_for_a_group_they_do_not_belong_to()
     {
         /** @var \App\Models\Application\Application $application */
-        $application = factory(Application::class)->create();
+        $application = Application::factory()->create();
 
         $this
             ->withResourceType('applications')

@@ -2,8 +2,8 @@
 
 namespace App\Http\Middleware;
 
-use Carbon\Carbon;
 use Closure;
+use Illuminate\Support\Facades\Date;
 use Lcobucci\JWT\Parser;
 
 /**
@@ -19,7 +19,6 @@ class AuthToken
 
     /**
      * @param  \Illuminate\Http\Request  $request
-     * @param  \Closure  $next
      * @return mixed
      */
     public function handle($request, Closure $next)
@@ -68,6 +67,6 @@ class AuthToken
 
     private function isTokenActive($expires_at)
     {
-        return Carbon::now() < Carbon::parse($expires_at);
+        return Date::parse($expires_at)->isFuture();
     }
 }

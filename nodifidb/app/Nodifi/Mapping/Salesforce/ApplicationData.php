@@ -26,6 +26,8 @@ abstract class ApplicationData extends AuthenticateController
 
     private $include_resources = ['parts', 'loan', 'businesses', 'people', 'references', 'purchases', 'assets', 'liabilities', 'expenses', 'incomes', 'occupancies', 'addresses', 'calculation', 'box', 'leads'];
 
+    private string $apiRouteNOD;
+
     public function __construct($app_id)
     {
         parent::__construct();

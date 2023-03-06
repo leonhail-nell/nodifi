@@ -5,7 +5,7 @@ namespace Tests\Unit\Lixi\Resource;
 use App\Nodifi\Enum\Values\IncomeSituation;
 use App\Nodifi\Enum\Values\ReportingPeriod;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\PersonApplicant\Employment\SelfEmployed\BusinessIncome;
-use Illuminate\Support\Facades\Date;
+use Illuminate\Support\Carbon;
 use Tests\TestCase;
 
 /**
@@ -27,7 +27,7 @@ class BusinessIncomeTest extends TestCase
         ?string $reportingPeriod,
         string $incomeSituation
     ) {
-        Date::setTestNow('2022-05-24');
+        Carbon::setTestNow('2022-05-24');
 
         $income = new BusinessIncome([
             'start_date' => $start,

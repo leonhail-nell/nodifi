@@ -4,10 +4,13 @@ namespace App\Nodifi\Lixi\Resources\Package\Content\Application\NonRealEstateAss
 
 use App\Nodifi\Lixi\Enum\LicenceAssetType;
 use App\Nodifi\Lixi\LixiDataTransferObject;
+use App\Nodifi\Lixi\Resources\Concerns\HasDescription;
 use App\Nodifi\Lixi\Resources\Contracts\AssetDescriptor;
 
 class Licence extends LixiDataTransferObject implements AssetDescriptor
 {
+    use HasDescription;
+
     public ?string $licenceNumber;
 
     public ?LicenceAssetType $type;

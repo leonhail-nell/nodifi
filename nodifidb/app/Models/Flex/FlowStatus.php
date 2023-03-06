@@ -4,9 +4,11 @@ namespace App\Models\Flex;
 
 use App\Models\Application\EventLog;
 use App\Traits\PatchesJsonAttribute;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 
 class FlowStatus extends FlexModel
 {
+    use HasFactory;
     use PatchesJsonAttribute;
 
     protected const FOREIGN_KEY_NAME = 'flow_status_id';

@@ -25,20 +25,6 @@ php artisan list
 In addition, we have added the following commands:
 
 ----
-<a name="tenancy-additional-commands-deleting-tenants"></a>
-### Deleting Tenants
-
-1. Delete a tenant:
-```bash
-php artisan tenants:delete --tenants={tenant_id}
-```
-
-2. Delete a tenant and drop the tenant database:
-```bash
-php artisan tenants:delete --tenants={tenant_id} --database
-```
-
-----
 <a name="tenancy-additional-commands-import-export"></a>
 ### Importing and Exporting Tenant Databases
 

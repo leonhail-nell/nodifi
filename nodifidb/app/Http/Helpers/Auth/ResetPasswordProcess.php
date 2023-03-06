@@ -5,7 +5,7 @@ namespace App\Http\Helpers\Auth;
 use App\User;
 use Closure;
 use Config;
-use Illuminate\Support\Carbon;
+use Illuminate\Support\Facades\Date;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Password;
@@ -15,8 +15,6 @@ class ResetPasswordProcess extends Password
     /**
      * Reset the password for the given token.
      *
-     * @param  array  $credentials
-     * @param  \Closure  $callback
      * @return mixed
      */
     public function reset(array $credentials, Closure $callback)
@@ -39,7 +37,6 @@ class ResetPasswordProcess extends Password
     /**
      * Validate a password reset for the given credentials.
      *
-     * @param  array  $credentials
      * @return \App\User|string
      */
     protected function validateReset(array $credentials)
@@ -97,7 +94,9 @@ class ResetPasswordProcess extends Password
      */
     protected function tokenExpired($createdAt)
     {
-        return Carbon::parse($createdAt)->addSeconds((Config::get('auth.passwords.users.expire') * 60))->isPast();
+        return Date::parse($createdAt)
+            ->addSeconds(Config::get('auth.passwords.users.expire') * 60)
+            ->isPast();
     }
 
     /**

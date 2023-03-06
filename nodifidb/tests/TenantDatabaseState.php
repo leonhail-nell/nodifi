@@ -2,9 +2,9 @@
 
 namespace Tests;
 
+use App\Tenant;
 use Illuminate\Support\Facades\File;
 use SplFileInfo;
-use Stancl\Tenancy\Tenant;
 use Symfony\Component\Finder\Finder;
 use Symfony\Component\Process\Process;
 
@@ -14,7 +14,7 @@ class TenantDatabaseState
 
     public static bool $initialised = false;
 
-    public static Tenant $tenant;
+    public static ?Tenant $tenant;
 
     public static function shouldMigrate(): bool
     {
@@ -48,8 +48,8 @@ class TenantDatabaseState
             'migrations' => $migrations,
             'branch' => static::getBranch(),
             'seeders' => [
-                'database' => sha1_file(database_path('seeds/DatabaseSeeder.php')),
-                'testing' => sha1_file(database_path('seeds/tests/TestingSeeder.php')),
+                'database' => sha1_file(database_path('seeders/DatabaseSeeder.php')),
+                'testing' => sha1_file(database_path('seeders/Tests/TestingSeeder.php')),
             ],
         ]));
     }

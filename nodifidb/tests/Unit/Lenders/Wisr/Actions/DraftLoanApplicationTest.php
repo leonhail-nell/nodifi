@@ -1,12 +1,13 @@
 <?php
 
-namespace Tests\Unit\Lenders\Wisr;
+namespace Tests\Unit\Lenders\Wisr\Actions;
 
 use App\Lenders\Integrations\Wisr\Actions\ApplicationSubmission\DraftLoanApplication;
 use App\Lenders\Integrations\Wisr\Exceptions\LoanApplicationException;
 use Illuminate\Http\Response;
 use Sammyjo20\Saloon\Http\MockResponse;
 use Sammyjo20\SaloonLaravel\Saloon;
+use Tests\Unit\Lenders\Wisr\ApplicationSubmissionTest;
 
 /**
  * @group Lenders

@@ -25,8 +25,6 @@ class LoginController extends Controller
 
     private $defaultDb;
 
-    private $centralDomain;
-
     /**
      * Create a new controller instance.
      *
@@ -35,7 +33,6 @@ class LoginController extends Controller
     public function __construct()
     {
         $this->defaultDb = config('database.default');
-        $this->centralDomain = config('tenancy.central_domain');
     }
 
     /**
@@ -43,7 +40,6 @@ class LoginController extends Controller
      *
      * Handle a login request to the application.
      *
-     * @param  \Illuminate\Http\Request  $request
      * @return \Illuminate\Http\RedirectResponse|\Illuminate\Http\Response|\Illuminate\Http\JsonResponse
      *
      * @throws \Illuminate\Validation\ValidationException
@@ -93,7 +89,6 @@ class LoginController extends Controller
      *
      * Log the user out of the application.
      *
-     * @param  \Illuminate\Http\Request  $request
      * @return \Illuminate\Http\Response
      */
     public function logout(Request $request)
@@ -114,7 +109,6 @@ class LoginController extends Controller
     /**
      * The user has been authenticated.
      *
-     * @param  \Illuminate\Http\Request  $request
      * @param  mixed  $user
      * @return mixed
      */
@@ -147,7 +141,7 @@ class LoginController extends Controller
 
     private function isCentral($request)
     {
-        return $request->getHost() == $this->centralDomain;
+        return in_array($request->getHost(), config('tenancy.central_domains'));
     }
 
     private static function preAuthoriseTenantUser($request)
@@ -177,5 +171,14 @@ class LoginController extends Controller
         }
 
         return $preAuthorised;
+    }
+
+    protected function redirectTo()
+    {
+        if (in_array(request()->getHost(), config('tenancy.central_domains'))) {
+            return '/tenant-admin';
+        }
+
+        return '/api/docs/v1';
     }
 }

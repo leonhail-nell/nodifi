@@ -10,7 +10,6 @@ use App\Models\Application\ValidationRule;
 use App\Nodifi\ValidationEngine\Validators\NotImplementedValidator;
 use App\Nodifi\ValidationEngine\Validators\StrictRulesValidator;
 use App\Nodifi\ValidationEngine\Validators\Validator;
-use CloudCreativity\LaravelJsonApi\Document\Error;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Log;
 use Throwable;
@@ -243,7 +242,10 @@ abstract class ValidationEngine
             return new $class();
         }
 
-        Log::debug('Validation class not found', ['class' => $class]);
+        Log::debug('Validation class not found', [
+            'class' => $class,
+            'validator' => $validationRule->validator,
+        ]);
 
         return new NotImplementedValidator();
     }

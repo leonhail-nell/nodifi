@@ -2,9 +2,9 @@
 
 namespace App\Http\Helpers\Boxapi;
 
-use Carbon\CarbonImmutable;
 use Exception;
 use Illuminate\Config\Repository;
+use Illuminate\Support\Facades\Date;
 use Lcobucci\JWT\Configuration;
 use Lcobucci\JWT\Encoding\ChainedFormatter;
 
@@ -74,8 +74,6 @@ class BoxAppUser
 
     /**
      * Overrides configuration settings.
-     *
-     * @param  array  $config
      */
     public function configure(array $config = [])
     {
@@ -97,7 +95,8 @@ class BoxAppUser
             $type = 'user';
         }
 
-        $now = CarbonImmutable::now();
+        /** @var \Carbon\CarbonImmutable */
+        $now = Date::now();
 
         $assertion = $this->jwtConfiguration->builder(ChainedFormatter::withUnixTimestampDates())
             ->withHeader('kid', $this->config['public_key_id'])

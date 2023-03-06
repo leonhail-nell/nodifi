@@ -4,8 +4,8 @@ namespace Tests\Feature\Api\Contracts;
 
 use App\Models\Application\Term;
 use CloudCreativity\LaravelJsonApi\Testing\MakesJsonApiRequests;
+use Database\Seeders\Terms\TermSeeder;
 use Laravel\Passport\Passport;
-use TermSeeder;
 use Tests\TenantedTestCase;
 
 class TermTest extends TenantedTestCase
@@ -35,7 +35,7 @@ class TermTest extends TenantedTestCase
     public function it_checks_the_schema_format_of_a_single_term()
     {
         /** @var \App\Models\Application\Term $term */
-        $term = factory(Term::class)->create();
+        $term = Term::factory()->create();
 
         $this
             ->withResourceType('terms')

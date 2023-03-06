@@ -9,13 +9,13 @@ use App\Models\Application\Lender;
 
 class RunQuoteFactory extends BaseRunQuote
 {
+    protected function lender(): ?Lender
+    {
+        return Lender::firstWhere('slug', 'society-one');
+    }
+
     protected function makeRequest(): LenderQuoteRequest
     {
         return RunQuoteRequest::make($this->application);
-    }
-
-    protected function lender(): Lender
-    {
-        return Lender::firstWhere('slug', 'society-one');
     }
 }

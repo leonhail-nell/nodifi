@@ -7,7 +7,7 @@ use App\Models\Application\Application;
 use App\Nodifi\Lixi\Actions\AssociateRealEstateIncome;
 use App\Nodifi\Lixi\LixiPackage;
 use App\Nodifi\Lixi\LixiTraveler;
-use Illuminate\Support\Facades\Date;
+use Illuminate\Support\Carbon;
 use Tests\Concerns\InvokesActions;
 use Tests\TenantedTestCase;
 
@@ -22,15 +22,15 @@ class AssociateRealEstateIncomeTest extends TenantedTestCase
     /** @test */
     public function it_associates_real_estate_income()
     {
-        Date::setTestNow('2022-06-28');
+        Carbon::setTestNow('2022-06-28');
 
         $traveler = LixiTraveler::make()->setApplication(
-            $application = factory(Application::class)->create()
+            $application = Application::factory()->create()
         )->setLixiPackage(LixiPackage::make($this->fixture('lixi/package/mycrm-2521440')));
 
         $traveler->setFamResource(
             'Address_6460339',
-            ($address = $application->addresses()->save(factory(Address::class)->make()))->getKey()
+            ($address = $application->addresses()->save(Address::factory()->make()))->getKey()
         );
 
         $this->invokeAction(AssociateRealEstateIncome::class, $traveler);

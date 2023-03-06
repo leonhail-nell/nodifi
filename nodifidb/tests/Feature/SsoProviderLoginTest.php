@@ -52,7 +52,7 @@ class SsoProviderLoginTest extends TenantedTestCase
     /** @test */
     public function it_works_with_okta_for_callback()
     {
-        $user = factory(User::class)->state('active')->create();
+        $user = User::factory()->active()->create();
 
         /** @var \Mockery\MockInterface $socialiteUser */
         $socialiteUser = m::mock('Laravel\Socialite\Two\User');
@@ -82,7 +82,7 @@ class SsoProviderLoginTest extends TenantedTestCase
     /** @test */
     public function it_handles_inactive_local_user()
     {
-        $user = factory(User::class)->state('inactive')->create();
+        $user = User::factory()->inactive()->create();
 
         /** @var \Mockery\MockInterface $socialiteUser */
         $socialiteUser = m::mock('Laravel\Socialite\Two\User');
@@ -99,7 +99,8 @@ class SsoProviderLoginTest extends TenantedTestCase
     public function it_should_fire_access_token_created_event_when_logging_in_with_okta()
     {
         Event::fake();
-        $user = factory(User::class)->state('active')->create();
+
+        $user = User::factory()->active()->create();
 
         /** @var \Mockery\MockInterface $socialiteUser */
         $socialiteUser = m::mock('Laravel\Socialite\Two\User');
@@ -117,7 +118,7 @@ class SsoProviderLoginTest extends TenantedTestCase
     /** @test */
     public function it_should_have_event_log_when_logging_in_with_okta()
     {
-        $user = factory(User::class)->state('active')->create();
+        $user = User::factory()->active()->create();
 
         /** @var \Mockery\MockInterface $socialiteUser */
         $socialiteUser = m::mock('Laravel\Socialite\Two\User');

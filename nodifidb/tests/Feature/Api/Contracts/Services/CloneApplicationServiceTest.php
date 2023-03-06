@@ -21,7 +21,7 @@ class CloneApplicationServiceTest extends TenantedTestCase
     public function it_can_clone_an_application()
     {
         /** @var \App\Models\Application\Application */
-        $application = factory(Application::class)->state('consumer-individual')->create();
+        $application = Application::factory()->consumerIndividual()->create();
 
         $this
             ->postJson(

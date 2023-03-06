@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Mail\SendMail;
 use App\Models\Application\Theme;
+use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Mail;
 
@@ -54,16 +55,18 @@ class EmailController extends Controller
 
         $this->mailConfig = config('mail.mailers.smtp');
 
-        config(['mail.mailers.smtp' => [
-            'transport' => $config['transport'] ?? null,
-            'host' => $config['host'] ?? null,
-            'port' => $config['port'] ?? null,
-            'encryption' => $config['encryption'] ?? null,
-            'username' => $config['username'] ?? null,
-            'password' => $config['password'] ?? null,
-            'timeout' => $config['timeout'] ?? null,
-            'auth_mode' => $config['auth_mode'] ?? null,
-        ]]);
+        tap(Arr::get($config, 'mailers.smtp') ?: [], function (array $config) {
+            config([
+                'mail.mailers.smtp.transport' => $config['transport'] ?? null,
+                'mail.mailers.smtp.host' => $config['host'] ?? null,
+                'mail.mailers.smtp.port' => $config['port'] ?? null,
+                'mail.mailers.smtp.encryption' => $config['encryption'] ?? null,
+                'mail.mailers.smtp.username' => $config['username'] ?? null,
+                'mail.mailers.smtp.password' => $config['password'] ?? null,
+                'mail.mailers.smtp.timeout' => $config['timeout'] ?? null,
+                'mail.mailers.smtp.auth_mode' => $config['auth_mode'] ?? null,
+            ]);
+        });
     }
 
     private function restoreMailConfig(): void

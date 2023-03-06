@@ -4,6 +4,7 @@ namespace Tests\Feature\Services;
 
 use App\Models\Application\Quote;
 use App\Models\Application\QuoteSetting;
+use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Date;
 use Tests\Concerns\MocksGuzzle;
 use Tests\TenantedTestCase;
@@ -18,14 +19,13 @@ class QuotePdfServiceTest extends TenantedTestCase
     /** @test */
     public function it_will_always_set_the_abn_gst_to_null_if_application_is_consumer()
     {
-        $quoteSetting = factory(QuoteSetting::class)
-            ->state('consumer-asset')
+        $quoteSetting = QuoteSetting::factory()->consumerAsset()
             ->create([
                 'abn_registered_term' => Date::now(),
                 'gst_registered_term' => Date::now(),
             ]);
 
-        $quoteSetting->quote()->save(factory(Quote::class)->make());
+        $quoteSetting->quote()->save(Quote::factory()->make());
 
         $response = $this
             ->postJson(route('run-service', 'make-file'), [
@@ -45,16 +45,15 @@ class QuotePdfServiceTest extends TenantedTestCase
     /** @test */
     public function it_will_return_correct_values_for_abn_and_gst_if_application_is_commercial()
     {
-        Date::setTestNow('2022-09-06');
+        Carbon::setTestNow('2022-09-06');
 
-        $quoteSetting = factory(QuoteSetting::class)
-            ->state('commercial-asset')
+        $quoteSetting = QuoteSetting::factory()->commercialAsset()
             ->create([
                 'abn_registered_term' => '2019-01-01',
                 'gst_registered_term' => '2019-01-01',
             ]);
 
-        $quoteSetting->quote()->save(factory(Quote::class)->make());
+        $quoteSetting->quote()->save(Quote::factory()->make());
 
         $response = $this
             ->postJson(route('run-service', 'make-file'), [
@@ -74,15 +73,14 @@ class QuotePdfServiceTest extends TenantedTestCase
     /** @test */
     public function it_will_set_the_correct_date_format_for_abn()
     {
-        Date::setTestNow('2022-09-06');
+        Carbon::setTestNow('2022-09-06');
 
-        $quoteSetting = factory(QuoteSetting::class)
-            ->state('commercial-asset')
+        $quoteSetting = QuoteSetting::factory()->commercialAsset()
             ->create([
                 'abn_registered_term' => Date::now(),
             ]);
 
-        $quoteSetting->quote()->save(factory(Quote::class)->make());
+        $quoteSetting->quote()->save(Quote::factory()->make());
 
         $response = $this
             ->postJson(route('run-service', 'make-file'), [
@@ -101,15 +99,14 @@ class QuotePdfServiceTest extends TenantedTestCase
     /** @test */
     public function it_will_set_the_correct_date_format_for_gst()
     {
-        Date::setTestNow('2022-09-06');
+        Carbon::setTestNow('2022-09-06');
 
-        $quoteSetting = factory(QuoteSetting::class)
-        ->state('commercial-asset')
+        $quoteSetting = QuoteSetting::factory()->commercialAsset()
         ->create([
             'gst_registered_term' => Date::now(),
         ]);
 
-        $quoteSetting->quote()->save(factory(Quote::class)->make());
+        $quoteSetting->quote()->save(Quote::factory()->make());
 
         $response = $this
             ->postJson(route('run-service', 'make-file'), [
@@ -128,9 +125,9 @@ class QuotePdfServiceTest extends TenantedTestCase
     /** @test */
     public function it_will_always_return_abn_and_gst_keys_regardless_of_loan_type()
     {
-        $quoteSetting = factory(QuoteSetting::class)->create();
+        $quoteSetting = QuoteSetting::factory()->create();
 
-        $quoteSetting->quote()->save(factory(Quote::class)->make());
+        $quoteSetting->quote()->save(Quote::factory()->make());
 
         $response = $this
             ->postJson(route('run-service', 'make-file'), [

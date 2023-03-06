@@ -30,7 +30,7 @@ class LeadExpandServiceTest extends TenantedTestCase
     public function it_can_run_the_lead_expand_service()
     {
         /** @var \App\Models\Application\Lead $lead */
-        $lead = factory(Lead::class)->create();
+        $lead = Lead::factory()->create();
 
         $this
             ->patchJson(route('api:v1:leads.update', [$lead->getKey(), 'run-expand' => 1]), [
@@ -46,7 +46,7 @@ class LeadExpandServiceTest extends TenantedTestCase
     public function it_should_have_expanded_attribute_to_one_when_lead_expand_service_is_ran()
     {
         /** @var \App\Models\Application\Lead $lead */
-        $lead = factory(Lead::class)->create();
+        $lead = Lead::factory()->create();
 
         $this
             ->patchJson(route('api:v1:leads.update', [$lead->getKey(), 'run-expand' => 1]), [
@@ -69,7 +69,7 @@ class LeadExpandServiceTest extends TenantedTestCase
     public function it_should_validate_lead_required_fields(string $databaseField, string $payloadField, string $applicationType = null)
     {
         /** @var \App\Models\Application\Lead $lead */
-        $lead = factory(Lead::class)->create([
+        $lead = Lead::factory()->create([
             $databaseField => null,
         ]);
 
@@ -99,7 +99,7 @@ class LeadExpandServiceTest extends TenantedTestCase
     public function should_have_related_resources_when_expanded(string $applicationType, bool $isCommercial)
     {
         /** @var \App\Models\Application\Lead $lead */
-        $lead = factory(Lead::class)->create([
+        $lead = Lead::factory()->create([
             'application_type' => $applicationType,
             'person_1_part' => $isCommercial ? $this->faker->word() : null,
         ]);
@@ -127,7 +127,7 @@ class LeadExpandServiceTest extends TenantedTestCase
     public function should_have_draft_status_and_active_stage_when_form_is_scenario()
     {
         /** @var \App\Models\Application\Lead $lead */
-        $lead = factory(Lead::class)->create([
+        $lead = Lead::factory()->create([
             'form' => Form::scenario()->value,
         ]);
 
@@ -165,7 +165,7 @@ class LeadExpandServiceTest extends TenantedTestCase
         Event::fake();
 
         /** @var \App\Models\Application\Lead $lead */
-        $lead = factory(Lead::class)->create();
+        $lead = Lead::factory()->create();
 
         $this
             ->patchJson(route('api:v1:leads.update', [$lead->getKey(), 'run-expand' => 1]), [
@@ -183,7 +183,7 @@ class LeadExpandServiceTest extends TenantedTestCase
     public function should_have_updated_related_loan_details()
     {
         /** @var \App\Models\Application\Lead $lead */
-        $lead = factory(Lead::class)->create();
+        $lead = Lead::factory()->create();
 
         $this->assertNull($lead->application->loan);
 
@@ -205,7 +205,7 @@ class LeadExpandServiceTest extends TenantedTestCase
     public function should_have_correct_mapping_from_lead_to_people_resource()
     {
         /** @var \App\Models\Application\Lead $lead */
-        $lead = factory(Lead::class)->create();
+        $lead = Lead::factory()->create();
 
         $this
             ->patchJson(route('api:v1:leads.update', [$lead->getKey(), 'run-expand' => 1]), [
@@ -233,7 +233,7 @@ class LeadExpandServiceTest extends TenantedTestCase
     public function should_have_updated_business_abn_number_and_gst_registered_from_lead_when_loan_type(string $applicationType)
     {
         /** @var \App\Models\Application\Lead $lead */
-        $lead = factory(Lead::class)->create([
+        $lead = Lead::factory()->create([
             'application_type' => $applicationType,
             'person_1_part' => $this->faker()->word(),
         ]);
@@ -257,7 +257,7 @@ class LeadExpandServiceTest extends TenantedTestCase
     /** @test */
     public function should_have_correct_related_parts_when_commercial_company_application_type()
     {
-        $lead = factory(Lead::class)->create([
+        $lead = Lead::factory()->create([
             'application_type' => 'Commercial - Company',
             'person_1_part' => PartEnum::director()->value,
         ]);
@@ -285,14 +285,14 @@ class LeadExpandServiceTest extends TenantedTestCase
     /** @test */
     public function should_have_correct_related_parts_when_commercial_partnership_application_type()
     {
-        $lead = factory(Lead::class)->create([
+        $lead = Lead::factory()->create([
             'application_type' => 'Commercial - Partnership',
             'person_1_part' => LeadExpandService::PARTNER_PARTS_RESOURCE_KIND,
         ]);
 
         $lead->application->businesses()->delete();
 
-        factory(Business::class)->create([
+        Business::factory()->create([
             'kind_id' => LeadExpandService::PARTNER_PARTS_RESOURCE_KIND,
             'application_id' => $lead->application_id,
         ]);
@@ -321,7 +321,7 @@ class LeadExpandServiceTest extends TenantedTestCase
     /** @test */
     public function should_have_correct_related_parts_when_commercial_trust_individual_trustee_application_type()
     {
-        $lead = factory(Lead::class)->create([
+        $lead = Lead::factory()->create([
             'application_type' => 'Commercial - Trust - Individual Trustee',
             'person_1_part' => LeadExpandService::TRUSTEE_PARTS_RESOURCE_KIND,
         ]);
@@ -350,14 +350,14 @@ class LeadExpandServiceTest extends TenantedTestCase
     /** @test */
     public function should_have_correct_related_parts_when_commercial_trust_company_trustee_application_type()
     {
-        $lead = factory(Lead::class)->create([
+        $lead = Lead::factory()->create([
             'application_type' => 'Commercial - Trust - Company Trustee',
             'person_1_part' => PartEnum::director()->value,
         ]);
 
         $lead->application->businesses()->delete();
 
-        factory(Business::class)->create([
+        Business::factory()->create([
             'kind_id' => LeadExpandService::COMPANY_BUSINESSES_RESOURCE_KIND,
             'application_id' => $lead->application_id,
         ]);
@@ -387,7 +387,7 @@ class LeadExpandServiceTest extends TenantedTestCase
     public function should_create_related_address_and_occupancy_with_current_occupancy_situation_when_having_address_fields()
     {
         /** @var \App\Models\Application\Lead $lead */
-        $lead = factory(Lead::class)->create();
+        $lead = Lead::factory()->create();
 
         $this
             ->patchJson(route('api:v1:leads.update', [$lead->getKey(), 'run-expand' => 1]), [
@@ -418,7 +418,7 @@ class LeadExpandServiceTest extends TenantedTestCase
     public function should_not_create_related_address_and_occupancy_with_current_occupancy_situation_when_it_doesnt_have_address_fields()
     {
         /** @var \App\Models\Application\Lead $lead */
-        $lead = factory(Lead::class)->state('without-address')->create();
+        $lead = Lead::factory()->withoutAddress()->create();
 
         $this
             ->patchJson(route('api:v1:leads.update', [$lead->getKey(), 'run-expand' => 1]), [
@@ -437,7 +437,7 @@ class LeadExpandServiceTest extends TenantedTestCase
     public function should_create_related_purchase_with_purchase_1_kind_when_having_lead_purchase_fields()
     {
         /** @var \App\Models\Application\Lead $lead */
-        $lead = factory(Lead::class)->state('with-purchase-fields')->create([
+        $lead = Lead::factory()->withPurchaseFields()->create([
             'purchase_1_kind' => Kind::firstWhere('resource', 'purchases')->getKey(),
         ]);
 
@@ -465,7 +465,7 @@ class LeadExpandServiceTest extends TenantedTestCase
     public function should_not_create_related_purchase_with_no_lead_purchase_fields()
     {
         /** @var \App\Models\Application\Lead $lead */
-        $lead = factory(Lead::class)->create();
+        $lead = Lead::factory()->create();
 
         $this
             ->patchJson(route('api:v1:leads.update', [$lead->getKey(), 'run-expand' => 1]), [
@@ -483,7 +483,7 @@ class LeadExpandServiceTest extends TenantedTestCase
     public function should_not_create_related_address_with_no_lead_address_fields()
     {
         /** @var \App\Models\Application\Lead $lead */
-        $lead = factory(Lead::class)->state('without-address')->create();
+        $lead = Lead::factory()->withoutAddress()->create();
 
         $this
             ->patchJson(route('api:v1:leads.update', [$lead->getKey(), 'run-expand' => 1]), [
@@ -519,7 +519,7 @@ class LeadExpandServiceTest extends TenantedTestCase
     public function should_not_allow_non_lead_type($resourceType)
     {
         /** @var \App\Models\Application\Lead $lead */
-        $lead = factory(Lead::class)->create();
+        $lead = Lead::factory()->create();
 
         $this
             ->patchJson(route('api:v1:leads.update', [$lead->getKey(), 'run-expand' => 1]), [
@@ -537,7 +537,7 @@ class LeadExpandServiceTest extends TenantedTestCase
     public function should_be_able_to_accept_capitalized_payg_in_commercial_payg_chattel_mortgage_application_type()
     {
         /** @var \App\Models\Application\Lead $lead */
-        $lead = factory(Lead::class)->create([
+        $lead = Lead::factory()->create([
             'application_type' => 'Commercial - PAYG Chattel Mortgage',
         ]);
 

@@ -17,7 +17,7 @@ class PrimaryApplicantTest extends TenantedTestCase
     public function it_identifies_the_primary_applicant_of_a_consumer_application()
     {
         /** @var \App\Models\Application\Application $application */
-        $application = factory(Application::class)->create();
+        $application = Application::factory()->create();
 
         /** @var \App\Models\Application\Kind $kind */
         $kind = Resources::getModel('kinds')->firstWhere([
@@ -26,7 +26,7 @@ class PrimaryApplicantTest extends TenantedTestCase
         ]);
 
         /** @var \Illuminate\Database\Eloquent\Collection $people */
-        $people = factory(Person::class)->times(3)->create();
+        $people = Person::factory()->count(3)->create();
 
         /** @var \App\Models\Application\Person $person */
         $primaryApplicant = $people->first();

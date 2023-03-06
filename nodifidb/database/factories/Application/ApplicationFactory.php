@@ -1,0 +1,1544 @@
+<?php
+
+namespace Database\Factories\Application;
+
+use App\Models\Application\Address;
+use App\Models\Application\Application;
+use App\Models\Application\Asset;
+use App\Models\Application\AssisterSubmission;
+use App\Models\Application\Bid;
+use App\Models\Application\BidLender;
+use App\Models\Application\Box;
+use App\Models\Application\Business;
+use App\Models\Application\Commitment;
+use App\Models\Application\Expense;
+use App\Models\Application\Group;
+use App\Models\Application\Income;
+use App\Models\Application\Lead;
+use App\Models\Application\LenderSubmission;
+use App\Models\Application\Liability;
+use App\Models\Application\Loan;
+use App\Models\Application\Occupancy;
+use App\Models\Application\Part;
+use App\Models\Application\Person;
+use App\Models\Application\Purchase;
+use App\Models\Application\Reference;
+use App\Models\Application\Sub;
+use App\Models\Application\Term;
+use App\Models\Flex\Flow;
+use App\Models\Flex\FlowStatus;
+use App\Nodifi\Enum\Values\ApplicationStage;
+use App\Nodifi\Enum\Values\ApplicationStatus;
+use App\Nodifi\Enum\Values\ApplicationTarget;
+use App\Nodifi\Enum\Values\Frequency;
+use App\Nodifi\Enum\Values\IncomeSituation;
+use App\Nodifi\Service;
+use App\Nodifi\Services\CalculateService;
+use App\User;
+use Illuminate\Database\Eloquent\Factories\Factory;
+use Illuminate\Support\Facades\Date;
+
+class ApplicationFactory extends Factory
+{
+    /**
+     * Define the model's default state.
+     *
+     * @return array
+     */
+    public function definition()
+    {
+        return [
+            'guid' => $this->faker->uuid(),
+            'group_id' => Group::factory()->canOwnApplications(),
+            'owner_user_id' => null,
+            'target' => null,
+            'status' => $this->faker->randomElement(config('values.application_statuses')),
+            'stage' => $this->faker->randomElement(config('values.application_stages')),
+            'archived_at' => null,
+        ];
+    }
+
+    public function guest()
+    {
+        return $this->state(fn () => [
+            'owner_user_id' => null,
+        ]);
+    }
+
+    public function ungrouped()
+    {
+        return $this->state(fn () => [
+            'group_id' => null,
+        ]);
+    }
+
+    public function owned()
+    {
+        return $this->state(fn () => [
+            'owner_user_id' => User::factory()->active(),
+        ]);
+    }
+
+    public function grouped()
+    {
+        return $this->state(fn () => [
+            'group_id' => Group::factory()->canOwnApplications(),
+        ]);
+    }
+
+    public function appSummary()
+    {
+        return $this->state(fn () => [
+            'credit_officer_name' => 'Test Credit Officer Name',
+            'settlement_officer_name' => 'Test Settlement Officer Name',
+            'settlement_date' => '2022-07-23',
+            'approval_date' => '2022-08-23',
+            'submitted_to_assister_date' => '2022-08-23',
+            'submitted_to_lender_date' => '2022-08-19',
+            'approval_condition' => 'Approved',
+            'settlement_docs_req' => 'Documents Settled',
+            'updated_at' => '2022-08-25 06:05:38',
+        ]);
+    }
+
+    public function targetLender()
+    {
+        return $this->state(fn () => [
+            'target' => ApplicationTarget::lender(),
+            'status' => ApplicationStatus::draft(),
+            'stage' => ApplicationStage::active(),
+        ]);
+    }
+
+    public function targetAssister()
+    {
+        return $this->state(fn () => [
+            'target' => ApplicationTarget::assister(),
+            'status' => ApplicationStatus::draft(),
+            'stage' => ApplicationStage::active(),
+        ]);
+    }
+
+    public function targetOther()
+    {
+        return $this->state(fn () => [
+            'target' => ApplicationTarget::other(),
+            'status' => ApplicationStatus::draft(),
+            'stage' => ApplicationStage::active(),
+        ]);
+    }
+
+    public function targetNone()
+    {
+        return $this->state(fn () => [
+            'target' => null,
+            'status' => ApplicationStatus::draft(),
+            'stage' => ApplicationStage::active(),
+        ]);
+    }
+
+    public function review()
+    {
+        return $this->afterCreating(function (Application $application) {
+            $application->status = ApplicationStatus::review();
+            $application->save();
+        });
+    }
+
+    public function draft()
+    {
+        return $this->afterCreating(function (Application $application) {
+            $application->sub()->create();
+            $application->users()->attach($application->owner_user_id);
+        });
+    }
+
+    public function submitted()
+    {
+        return $this->afterCreating(function (Application $application) {
+            $application->sub()->save(Sub::factory()->submitted()->make());
+            $application->users()->attach($application->owner_user_id);
+        });
+    }
+
+    public function settled()
+    {
+        return $this->afterCreating(function (Application $application) {
+            $application->sub()->save(Sub::factory()->settled()->make());
+            $application->users()->attach($application->owner_user_id);
+        });
+    }
+
+    public function lost()
+    {
+        return $this->afterCreating(function (Application $application) {
+            $application->sub()->save(Sub::factory()->lost()->make());
+            $application->users()->attach($application->owner_user_id);
+        });
+    }
+
+    public function archived()
+    {
+        return $this->afterCreating(function (Application $application) {
+            $application->users()->attach($application->owner_user_id);
+        })->state(fn () => [
+            'archived_at' => Date::now(),
+        ]);
+    }
+
+    public function scenario()
+    {
+        return $this->afterCreating(function (Application $application) {
+            $application->sub()->save(Sub::factory()->scenario()->make());
+            $application->users()->attach($application->owner_user_id);
+        });
+    }
+
+    public function withAddresses()
+    {
+        return $this->afterCreating(function (Application $application) {
+            $application->addresses()->save(
+                Address::factory()->make()
+            );
+        });
+    }
+
+    public function withAssets()
+    {
+        return $this->afterCreating(function (Application $application) {
+            $application->assets()->save(
+                Asset::factory()->make()
+            );
+        });
+    }
+
+    public function withBox()
+    {
+        return $this->afterCreating(function (Application $application) {
+            $application->box()->save(
+                Box::factory()->make()
+            );
+        });
+    }
+
+    public function withBusinesses()
+    {
+        return $this->afterCreating(function (Application $application) {
+            $application->businesses()->save(
+                Business::factory()->make()
+            );
+        });
+    }
+
+    public function withExpenses()
+    {
+        return $this->afterCreating(function (Application $application) {
+            $application->expenses()->save(
+                Expense::factory()->make()
+            );
+        });
+    }
+
+    public function withIncomes()
+    {
+        return $this->afterCreating(function (Application $application) {
+            $application->incomes()->save(
+                Income::factory()->make()
+            );
+        });
+    }
+
+    public function withLiabilities()
+    {
+        return $this->afterCreating(function (Application $application) {
+            $application->liabilities()->save(
+                Liability::factory()->make()
+            );
+        });
+    }
+
+    public function withLoan()
+    {
+        return $this->afterCreating(function (Application $application) {
+            $application->loan()->create();
+        });
+    }
+
+    public function withOccupancies()
+    {
+        return $this->afterCreating(function (Application $application) {
+            $application->occupancies()->save(
+                Occupancy::factory()->make()
+            );
+        });
+    }
+
+    public function withParts()
+    {
+        return $this->afterCreating(function (Application $application) {
+            $application->parts()->save(
+                Part::factory()->make()
+            );
+        });
+    }
+
+    public function withPeople()
+    {
+        return $this->afterCreating(function (Application $application) {
+            $application->people()->save(
+                Person::factory()->make()
+            );
+        });
+    }
+
+    public function withPurchases()
+    {
+        return $this->afterCreating(function (Application $application) {
+            $application->purchases()->save(
+                Purchase::factory()->make()
+            );
+        });
+    }
+
+    public function withReferences()
+    {
+        return $this->afterCreating(function (Application $application) {
+            $application->references()->save(
+                Reference::factory()->make()
+            );
+        });
+    }
+
+    public function withBid()
+    {
+        return $this->afterCreating(function (Application $application) {
+            $application->bid()->save(
+                Bid::factory()->make()
+            );
+        });
+    }
+
+    public function withBidLenders()
+    {
+        return $this->afterCreating(function (Application $application) {
+            $application->bid()->save(
+                Bid::factory()->make()
+            )->bidLenders()->save(
+                BidLender::factory()->make()
+            );
+        });
+    }
+
+    public function withLeads()
+    {
+        return $this->afterCreating(function (Application $application) {
+            $application->leads()->save(
+                Lead::factory()->make()
+            );
+        });
+    }
+
+    public function withLenderSubmissions()
+    {
+        return $this->afterCreating(function (Application $application) {
+            $application->lenderSubmissions()->save(
+                LenderSubmission::factory()->make()
+            );
+        });
+    }
+
+    public function withCommitments()
+    {
+        return $this->afterCreating(function (Application $application) {
+            $commitment = $application->commitments()->save(
+                Commitment::factory()->make([
+                    'committer_user_id' => $application->owner_user_id,
+                    'application_id' => $application->id,
+                ])
+            );
+
+            $commitment->terms()->sync(Term::all());
+        });
+    }
+
+    public function withInactiveLenderSubmissionsNowFinance()
+    {
+        return $this->afterCreating(function (Application $application) {
+            $application->lenderSubmissions()->save(
+                LenderSubmission::factory()->inactiveLenderNowFinance()->make()
+            );
+        });
+    }
+
+    public function withActiveLenderSubmissionsNowFinance()
+    {
+        return $this->afterCreating(function (Application $application) {
+            $application->lenderSubmissions()->save(
+                LenderSubmission::factory()->activeLenderNowFinance()->make()
+            );
+        });
+    }
+
+    public function withActiveLenderSubmissionsNotNowFinance()
+    {
+        return $this->afterCreating(function (Application $application) {
+            $application->lenderSubmissions()->save(
+                LenderSubmission::factory()->activeLenderNotNowFinance()->make()
+            );
+        });
+    }
+
+    public function withActiveLenderSubmissionsSnowCapital()
+    {
+        return $this->afterCreating(function (Application $application) {
+            $application->lenderSubmissions()->save(
+                LenderSubmission::factory()->activeLenderSnowCapital()->make()
+            );
+        });
+    }
+
+    public function withAssisterSubmissions()
+    {
+        return $this->afterCreating(function (Application $application) {
+            $application->assisterSubmissions()->save(
+                AssisterSubmission::factory()->make()
+            );
+        });
+    }
+
+    public function withSetOpportunityIdActiveAssisterSubmissions()
+    {
+        return $this->afterCreating(function (Application $application) {
+            $application->assisterSubmissions()->save(
+                AssisterSubmission::factory()->active()->setSfOpportunityId()->make()
+            );
+        });
+    }
+
+    public function withLoanSelectedLenderNowFinance()
+    {
+        return $this->afterCreating(function (Application $application) {
+            $application->loan()->save(
+                Loan::factory()->make([
+                    'selected_lender_quote_algorithm_slug' => 'api-personal-now-finance',
+                ])
+            );
+        });
+    }
+
+    public function withLoanSelectedLenderPlenti()
+    {
+        return $this->afterCreating(function (Application $application) {
+            $application->loan()->save(
+                Loan::factory()->make([
+                    'selected_lender_quote_algorithm_slug' => 'api-personal-plenti',
+                ])
+            );
+        });
+    }
+
+    public function withLoanSelectedLenderSocietyOne()
+    {
+        return $this->afterCreating(function (Application $application) {
+            $application->loan()->save(
+                Loan::factory()->make([
+                    'selected_lender_quote_algorithm_slug' => 'api-personal-society-one',
+                ])
+            );
+        });
+    }
+
+    public function withLoanSelectedLenderMorrisAsset()
+    {
+        return $this->afterCreating(function (Application $application) {
+            $application->loan()->save(
+                Loan::factory()->make([
+                    'selected_lender_quote_algorithm_slug' => 'nod-asset-morris',
+                ])
+            );
+        });
+    }
+
+    public function withLoanSelectedLenderPlentiAsset()
+    {
+        return $this->afterCreating(function (Application $application) {
+            $application->loan()->save(
+                Loan::factory()->make([
+                    'selected_lender_quote_algorithm_slug' => 'nod-asset-plenti',
+                ])
+            );
+        });
+    }
+
+    public function withLoanSelectedLenderPlentiPersonal()
+    {
+        return $this->afterCreating(function (Application $application) {
+            $application->loan()->save(
+                Loan::factory()->make([
+                    'selected_lender_quote_algorithm_slug' => 'api-personal-plenti',
+                ])
+            );
+        });
+    }
+
+    public function withLoanSelectedLenderPepperConsumer()
+    {
+        return $this->afterCreating(function (Application $application) {
+            $application->loan()->save(
+                Loan::factory()->make([
+                    'selected_lender_quote_algorithm_slug' => 'nod-asset-pepper-consumer',
+                ])
+            );
+        });
+    }
+
+    public function withFlowStatuses()
+    {
+        return $this->afterCreating(function (Application $application) {
+            $application->flowStatuses()->save(
+                FlowStatus::factory()->make()
+            );
+        });
+    }
+
+    public function withFlowStatusesMarketingFlow()
+    {
+        return $this->afterCreating(function (Application $application) {
+            $flowStatus = $application->flowStatuses()->save(
+                FlowStatus::factory()->make()
+            );
+            $flowStatus->flow()->associate(
+                Flow::factory()->flowMarketing()->create()
+            )->save();
+        });
+    }
+
+    public function withFlowStatusesInviteFlowTag()
+    {
+        return $this->afterCreating(function (Application $application) {
+            $flowStatus = $application->flowStatuses()->save(
+                FlowStatus::factory()->make()
+            );
+            $flowStatus->flow()->associate(
+                Flow::factory()->b2cConsumerFlowWithTag()->create()
+            )->save();
+        });
+    }
+
+    public function withTickNFlick()
+    {
+        return $this->afterCreating(function (Application $application) {
+            $application->leads()->save(Lead::factory()->tickNFlick()->create());
+        });
+    }
+
+    public function whereIsBarney()
+    {
+        return $this->afterCreating(function (Application $application) {
+            $application->sub()->create();
+            $application->leads()->save(Lead::factory()->make([
+                'name' => 'Barney Rubble',
+                'person_1_first_name' => 'Barney',
+                'person_1_last_name' => 'Barneyson',
+            ]));
+            $application->businesses()->save(Business::factory()->make([
+                'business_legal_name' => 'Barnacle Barney and Sons',
+                'registered_business_name' => 'Barney Barnacle Pty Ltd',
+            ]));
+            $application->people()->save(Person::factory()->make([
+                'first_name' => 'Barney',
+                'last_name' => 'Stinson',
+            ]));
+            $application->users()->attach($application->owner_user_id);
+        });
+    }
+
+    public function consumerIndividual()
+    {
+        return $this->afterCreating(function (Application $application) {
+            /** @var \App\Models\Application\Loan $loan */
+            $loan = $application->loan()->save(
+                Loan::factory()->consumerIndividual()->make()
+            );
+
+            /** @var \App\Models\Application\Person $person */
+            $person = $application->people()->save(
+                Person::factory()->consumerIndividual()->make()
+            );
+
+            $part = $application->parts()->save(
+                Part::factory()->consumerIndividual()->make()
+            );
+
+            $part->parent()->associate($loan);
+            $part->child()->associate($person);
+            $part->save();
+
+            /** @var \App\Models\Application\Address $address */
+            $address = $application->addresses()->save(
+                Address::factory()->make()
+            );
+
+            /** @var \App\Models\Application\Occupancy $occupancy */
+            $occupancy = $application->occupancies()->save(
+                Occupancy::factory()->current()->make()
+            );
+
+            $occupancy->address()->associate($address);
+            $occupancy->person()->associate($person);
+            $occupancy->save();
+
+            /** @var \App\Models\Application\Address $address2 */
+            $address2 = $application->addresses()->save(
+                Address::factory()->make()
+            );
+
+            /** @var \App\Models\Application\Occupancy $occupancy2 */
+            $occupancy2 = $application->occupancies()->save(
+                Occupancy::factory()->previous()->make()
+            );
+
+            $occupancy2->address()->associate($address2);
+            $occupancy2->person()->associate($person);
+            $occupancy2->save();
+
+            /** @var \App\Models\Application\Income $income */
+            $income = $application->incomes()->save(
+                Income::factory()->consumerIndividual()->make()
+            );
+
+            $income->people()->attach($person);
+            $income->save();
+
+            /** @var \App\Models\Application\Expense $expense3 */
+            $expense = $application->expenses()->save(
+                Expense::factory()->livingExpenses()->make()
+            );
+
+            $expense->people()->attach($person);
+            $expense->save();
+
+            $application->purchases()->save(
+                Purchase::factory()->motorVehicle()->make()
+            );
+
+            $application->box()->save(
+                Box::factory()->make()
+            );
+
+            Service::$routeName = 'calculate';
+
+            (new CalculateService([
+                'data' => [
+                    'application-id' => $application->id,
+                ],
+            ], false))->run();
+        });
+    }
+
+    public function consumerJoint()
+    {
+        return $this->afterCreating(function (Application $application) {
+            /** @var \App\Models\Application\Loan $loan */
+            $loan = $application->loan()->save(
+                Loan::factory()->consumerJoint()->make()
+            );
+
+            /** @var \App\Models\Application\Person $primaryPerson */
+            $primaryPerson = $application->people()->save(
+                Person::factory()->primaryPerson()->make()
+            );
+
+            /** @var \App\Models\Application\Part $partPriorityOne */
+            $partPriorityOne = $application->parts()->save(
+                Part::factory()->individualPriority1()->make()
+            );
+
+            $partPriorityOne->parent()->associate($loan);
+            $partPriorityOne->child()->associate($primaryPerson);
+            $partPriorityOne->save();
+
+            /** @var \App\Models\Application\Person $secondaryPerson */
+            $secondaryPerson = $application->people()->save(
+                Person::factory()->secondaryPerson()->make()
+            );
+
+            /** @var \App\Models\Application\Part $partPriorityTwo */
+            $partPriorityTwo = $application->parts()->save(
+                Part::factory()->individualPriority2()->make()
+            );
+
+            $partPriorityTwo->parent()->associate($loan);
+            $partPriorityTwo->child()->associate($secondaryPerson);
+            $partPriorityTwo->save();
+
+            /** @var \App\Models\Application\Income $income1 */
+            $income1 = $application->incomes()->save(
+                Income::factory()->currentPaygEmployment()->make()
+            );
+
+            $income1->people()->attach($primaryPerson);
+            $income1->save();
+
+            /** @var \App\Models\Application\Income $income2 */
+            $income2 = $application->incomes()->save(
+                Income::factory()->secondarySuperannuation()->make()
+            );
+
+            $income2->people()->attach($primaryPerson);
+            $income2->save();
+
+            /** @var \App\Models\Application\Income $income3 */
+            $income3 = $application->incomes()->save(
+                Income::factory()->currentSelfEmployed()->make()
+            );
+
+            $income3->people()->attach($secondaryPerson);
+            $income3->save();
+
+            /** @var \App\Models\Application\Income $income4 */
+            $income4 = $application->incomes()->save(
+                Income::factory()->secondaryAgePension()->make()
+            );
+
+            $income4->people()->attach($secondaryPerson);
+            $income4->save();
+
+            /** @var \App\Models\Application\Income $income5 */
+            $income5 = $application->incomes()->save(
+                Income::factory()->secondaryWorkersCompensations()->make()
+            );
+
+            $income5->people()->attach($secondaryPerson);
+            $income5->save();
+
+            /** @var \App\Models\Application\Asset $asset1 */
+            $asset1 = $application->assets()->save(
+                Asset::factory()->investmentProperty()->make()
+            );
+
+            $asset1->people()->attach($primaryPerson);
+            $asset1->save();
+
+            /** @var \App\Models\Application\Asset $asset2 */
+            $asset2 = $application->assets()->save(
+                Asset::factory()->personalAccount()->make()
+            );
+
+            $asset2->people()->attach($primaryPerson);
+            $asset2->save();
+
+            /** @var \App\Models\Application\Asset $asset3 */
+            $asset3 = $application->assets()->save(
+                Asset::factory()->ownerOccupied()->make()
+            );
+
+            $asset3->people()->attach($primaryPerson);
+            $asset3->save();
+
+            /** @var \App\Models\Application\Liability $liability1 */
+            $liability1 = $application->liabilities()->save(
+                Liability::factory()->mortgageInvestment()->make()
+            );
+
+            $liability1->people()->attach($primaryPerson);
+            $liability1->people()->attach($secondaryPerson);
+            $liability1->save();
+
+            /** @var \App\Models\Application\Liability $liability2 */
+            $liability2 = $application->liabilities()->save(
+                Liability::factory()->creditCard()->make()
+            );
+
+            $liability2->people()->attach($primaryPerson);
+            $liability2->save();
+
+            /** @var \App\Models\Application\Expense $expense1 */
+            $expense1 = $application->expenses()->save(
+                Expense::factory()->mortgageInvestment()->make()
+            );
+
+            $expense1->people()->attach($primaryPerson);
+            $expense1->people()->attach($secondaryPerson);
+            $expense1->liabilities()->attach($liability1);
+            $expense1->save();
+
+            /** @var \App\Models\Application\Expense $expense2 */
+            $expense2 = $application->expenses()->save(
+                Expense::factory()->creditCard()->make()
+            );
+
+            $expense2->people()->attach($primaryPerson);
+            $expense2->liabilities()->attach($liability2);
+            $expense2->save();
+
+            /** @var \App\Models\Application\Expense $expense3 */
+            $expense3 = $application->expenses()->save(
+                Expense::factory()->livingExpenses()->make()
+            );
+
+            $expense3->people()->attach($primaryPerson);
+            $expense3->people()->attach($secondaryPerson);
+            $expense3->save();
+
+            /** @var \App\Models\Application\Expense $expense4 */
+            $expense4 = $application->expenses()->save(
+                Expense::factory()->fuelCard()->make()
+            );
+
+            $expense4->people()->attach($primaryPerson);
+            $expense4->save();
+
+            $application->purchases()->save(
+                Purchase::factory()->motorVehicle()->make()
+            );
+
+            $application->box()->save(
+                Box::factory()->make()
+            );
+
+            Service::$routeName = 'calculate';
+
+            (new CalculateService([
+                'data' => [
+                    'application-id' => $application->id,
+                ],
+            ], false))->run();
+        });
+    }
+
+    public function commercialEntity()
+    {
+        return $this->afterCreating(function (Application $application) {
+            /** @var \App\Models\Application\Loan $loan */
+            $loan = $application->loan()->save(
+                Loan::factory()->commercialEntity()->make()
+            );
+
+            /** @var \App\Models\Application\Business $business1 */
+            $business1 = $application->businesses()->save(
+                Business::factory()->primaryCompanyBusiness()->make()
+            );
+
+            $part1 = $application->parts()->save(
+                Part::factory()->individualPriority1()->make()
+            );
+
+            $part1->parent()->associate($loan);
+            $part1->child()->associate($business1);
+            $part1->save();
+
+            /** @var \App\Models\Application\Person $person1 */
+            $person1 = $application->people()->save(
+                Person::factory()->make()
+            );
+
+            $part2 = $application->parts()->save(
+                Part::factory()->director()->make()
+            );
+
+            $part2->parent()->associate($business1);
+            $part2->child()->associate($person1);
+            $part2->save();
+
+            /** @var \App\Models\Application\Person $person2 */
+            $person2 = $application->people()->save(
+                Person::factory()->make()
+            );
+
+            $part3 = $application->parts()->save(
+                Part::factory()->director()->make()
+            );
+
+            $part3->parent()->associate($business1);
+            $part3->child()->associate($person2);
+            $part3->save();
+
+            /** @var \App\Models\Application\Person $person3 */
+            $person3 = $application->people()->save(
+                Person::factory()->make()
+            );
+
+            $part4 = $application->parts()->save(
+                Part::factory()->director()->make()
+            );
+
+            $part4->parent()->associate($business1);
+            $part4->child()->associate($person3);
+            $part4->save();
+
+            /** @var \App\Models\Application\Income $income */
+            $income = $application->incomes()->save(
+                Income::factory()->currentPaygEmployment()->make()
+            );
+
+            $income->businesses()->attach($business1);
+            $income->save();
+
+            $application->purchases()->save(
+                Purchase::factory()->make()
+            );
+
+            $application->box()->save(
+                Box::factory()->make()
+            );
+
+            Service::$routeName = 'calculate';
+
+            (new CalculateService([
+                'data' => [
+                    'application-id' => $application->id,
+                ],
+            ], false))->run();
+        });
+    }
+
+    public function commercialIndividual()
+    {
+        return $this->afterCreating(function (Application $application) {
+            /** @var \App\Models\Application\Loan $loan */
+            $loan = $application->loan()->save(
+                Loan::factory()->commercialSoleTrader()->make()
+            );
+
+            /** @var \App\Models\Application\Person $person1 */
+            $person = $application->people()->save(
+                Person::factory()->primaryPerson()->make()
+            );
+
+            $part = $application->parts()->save(
+                Part::factory()->individualPriority1()->make()
+            );
+
+            $part->parent()->associate($loan);
+            $part->child()->associate($person);
+            $part->save();
+
+            $application->purchases()->save(
+                Purchase::factory()->make()
+            );
+
+            $application->box()->save(
+                Box::factory()->make()
+            );
+
+            Service::$routeName = 'calculate';
+
+            (new CalculateService([
+                'data' => [
+                    'application-id' => $application->id,
+                ],
+            ], false))->run();
+        });
+    }
+
+    public function consumerIndividualNbs()
+    {
+        return $this->afterCreating(function (Application $application) {
+            /** @var \App\Models\Application\Loan $loan */
+            $loan = $application->loan()->save(
+                Loan::factory()->consumerIndividual()->make()
+            );
+
+            /** @var \App\Models\Application\Person $primaryPerson */
+            $primaryPerson = $application->people()->save(
+                Person::factory()->primaryPerson()->make()
+            );
+
+            /** @var \App\Models\Application\Part $partPriorityOne */
+            $partPriorityOne = $application->parts()->save(
+                Part::factory()->individualPriority1()->make()
+            );
+
+            $partPriorityOne->parent()->associate($loan);
+            $partPriorityOne->child()->associate($primaryPerson);
+            $partPriorityOne->save();
+
+            /** @var \App\Models\Application\Person $secondaryPerson */
+            $secondaryPerson = $application->people()->save(
+                Person::factory()->secondaryPerson()->make()
+            );
+
+            /** @var \App\Models\Application\Part $partPriorityTwo */
+            $partPriorityTwo = $application->parts()->save(
+                Part::factory()->individualPriority2()->make()
+            );
+
+            $partPriorityTwo->parent()->associate($loan);
+            $partPriorityTwo->child()->associate($secondaryPerson);
+            $partPriorityTwo->save();
+
+            Service::$routeName = 'calculate';
+
+            (new CalculateService([
+                'data' => [
+                    'application-id' => $application->id,
+                ],
+            ], false))->run();
+        });
+    }
+
+    public function commercialPartnership()
+    {
+        return $this->afterCreating(function (Application $application) {
+            /** @var \App\Models\Application\Loan $loan */
+            $loan = $application->loan()->save(
+                Loan::factory()->commercialPartnership()->make()
+            );
+
+            /** @var \App\Models\Application\Business $business1 */
+            $business1 = $application->businesses()->save(
+                Business::factory()->primaryCompanyBusiness()->make()
+            );
+
+            $part1 = $application->parts()->save(
+                Part::factory()->individualPriority1()->make()
+            );
+
+            $part1->parent()->associate($loan);
+            $part1->child()->associate($business1);
+            $part1->save();
+
+            /** @var \App\Models\Application\Business $business1 */
+            $business2 = $application->businesses()->save(
+                Business::factory()->commercialCompany()->make()
+            );
+
+            $part2 = $application->parts()->save(
+                Part::factory()->individualPriority2()->make()
+            );
+
+            $part2->parent()->associate($loan);
+            $part2->child()->associate($business2);
+            $part2->save();
+
+            /** @var \App\Models\Application\Person $person1 */
+            $person1 = $application->people()->save(
+                Person::factory()->make()
+            );
+
+            $part3 = $application->parts()->save(
+                Part::factory()->director()->make()
+            );
+
+            $part3->parent()->associate($business1);
+            $part3->child()->associate($person1);
+            $part3->save();
+
+            Service::$routeName = 'calculate';
+
+            (new CalculateService([
+                'data' => [
+                    'application-id' => $application->id,
+                ],
+            ], false))->run();
+        });
+    }
+
+    public function withFinancialObjectsWithoutRelatedKinds()
+    {
+        return $this->afterCreating(function (Application $application) {
+            /** @var \App\Models\Application\Loan $loan */
+            $loan = $application->loan()->save(
+                Loan::factory()->consumerIndividual()->make([
+                    'kind_id' => null,
+                ]));
+
+            /** @var \App\Models\Application\Person $person */
+            $person = $application->people()->save(
+                Person::factory()->primaryPerson()->make()
+            );
+
+            $part = $application->parts()->save(
+                Part::factory()->individualPriority1()->make()
+            );
+
+            $part->parent()->associate($loan);
+            $part->child()->associate($person);
+            $part->save();
+
+            /** @var \App\Models\Application\Income $income */
+            $income = $application->incomes()->save(
+                Income::factory()->make([
+                    'kind_id' => null,
+                    'income_situation' => (string) IncomeSituation::secondary(),
+                    'net_monthly_amount' => 654,
+                ])
+            );
+
+            $income->people()->attach($person);
+            $income->save();
+
+            /** @var \App\Models\Application\Asset $asset */
+            $asset = $application->assets()->save(
+                Asset::factory()->make([
+                    'kind_id' => null,
+                    'asset_value' => 4321,
+                ])
+            );
+
+            $asset->people()->attach($person);
+            $asset->save();
+
+            /** @var \App\Models\Application\Liability $liability1 */
+            $liability = $application->liabilities()->save(
+                Liability::factory()->make([
+                    'kind_id' => null,
+                    'amount_owing' => 65432,
+                    'to_be_paid_out' => 'No',
+                ])
+            );
+
+            $liability->people()->attach($person);
+            $liability->save();
+
+            /** @var \App\Models\Application\Expense $expense1 */
+            $expense1 = $application->expenses()->save(
+                Expense::factory()->make([
+                    'kind_id' => null,
+                    'payment_frequency' => (string) Frequency::monthly(),
+                    'payment_amount' => 1000,
+                    'living_food_and_clothing' => 100,
+                    'living_transport' => 100,
+                    'living_utilities_and_rates' => 100,
+                    'living_lifestyle' => 100,
+                    'living_tv_and_communications' => 100,
+                    'living_child_care_fees' => 100,
+                    'living_family_maintenance' => 100,
+                    'living_insurance' => 100,
+                    'living_education' => 100,
+                    'living_other_living_expenses' => 100,
+                ])
+            );
+
+            $expense1->people()->attach($person);
+            $expense1->save();
+
+            /** @var \App\Models\Application\Expense $expense2 */
+            $expense2 = $application->expenses()->save(
+                Expense::factory()->make([
+                    'kind_id' => '11-11',
+                    'payment_frequency' => (string) Frequency::fortnightly(),
+                    'payment_amount' => 2000,
+                ])
+            );
+
+            $expense2->people()->attach($person);
+            $expense2->liabilities()->attach($liability);
+            $expense2->save();
+
+            $application->purchases()->save(
+                Purchase::factory()->motorVehicle()->make()
+            );
+
+            $application->box()->save(
+                Box::factory()->make()
+            );
+
+            Service::$routeName = 'calculate';
+
+            (new CalculateService([
+                'data' => [
+                    'application-id' => $application->id,
+                ],
+            ], false))->run();
+        });
+    }
+
+    public function commercialPaygChattelMortgage()
+    {
+        return $this->afterCreating(function (Application $application) {
+            /** @var \App\Models\Application\Loan $loan */
+            $loan = $application->loan()->save(
+                Loan::factory()->commercialEntity()->make()
+            );
+
+            /** @var \App\Models\Application\Person $person */
+            $person = $application->people()->save(
+                Person::factory()->consumerIndividual()->make()
+            );
+
+            $part = $application->parts()->save(
+                Part::factory()->consumerIndividual()->make()
+            );
+
+            $part->parent()->associate($loan);
+            $part->child()->associate($person);
+            $part->save();
+
+            Service::$routeName = 'calculate';
+
+            (new CalculateService([
+                'data' => [
+                    'application-id' => $application->id,
+                ],
+            ], false))->run();
+        });
+    }
+
+    public function commercialTrustIndividualTrustee()
+    {
+        return $this->afterCreating(function (Application $application) {
+            /** @var \App\Models\Application\Loan $loan */
+            $loan = $application->loan()->save(
+                Loan::factory()->commercialTrust()->make()
+            );
+
+            /** @var \App\Models\Application\Business $business1 */
+            $business1 = $application->businesses()->save(
+                Business::factory()->commercialCompany()->make()
+            );
+
+            $part1 = $application->parts()->save(
+                Part::factory()->individualPriority1()->make()
+            );
+
+            $part1->parent()->associate($loan);
+            $part1->child()->associate($business1);
+            $part1->save();
+
+            /** @var \App\Models\Application\Person $person1 */
+            $person1 = $application->people()->save(
+                Person::factory()->make()
+            );
+
+            $part2 = $application->parts()->save(
+                Part::factory()->director()->make()
+            );
+
+            $part2->parent()->associate($business1);
+            $part2->child()->associate($person1);
+            $part2->save();
+
+            /** @var \App\Models\Application\Person $person2 */
+            $person2 = $application->people()->save(
+                Person::factory()->make()
+            );
+
+            $part3 = $application->parts()->save(
+                Part::factory()->director()->make()
+            );
+
+            $part3->parent()->associate($business1);
+            $part3->child()->associate($person2);
+            $part3->save();
+
+            /** @var \App\Models\Application\Person $person3 */
+            $person3 = $application->people()->save(
+                Person::factory()->make()
+            );
+
+            $part4 = $application->parts()->save(
+                Part::factory()->director()->make()
+            );
+
+            $part4->parent()->associate($business1);
+            $part4->child()->associate($person3);
+            $part4->save();
+
+            /** @var \App\Models\Application\Income $income */
+            $income = $application->incomes()->save(
+                Income::factory()->currentPaygEmployment()->make()
+            );
+
+            $income->businesses()->attach($business1);
+            $income->save();
+
+            $application->purchases()->save(
+                Purchase::factory()->make()
+            );
+
+            Service::$routeName = 'calculate';
+
+            (new CalculateService([
+                'data' => [
+                    'application-id' => $application->id,
+                ],
+            ], false))->run();
+        });
+    }
+
+    public function commercialSoleTrader()
+    {
+        return $this->afterCreating(function (Application $application) {
+            /** @var \App\Models\Application\Loan $loan */
+            $loan = $application->loan()->save(
+                Loan::factory()->commercialSoleTrader()->make()
+            );
+
+            /** @var \App\Models\Application\Person $person */
+            $person = $application->people()->save(
+                Person::factory()->consumerIndividual()->make()
+            );
+
+            $part = $application->parts()->save(
+                Part::factory()->consumerIndividual()->make()
+            );
+
+            $part->parent()->associate($loan);
+            $part->child()->associate($person);
+            $part->save();
+
+            Service::$routeName = 'calculate';
+
+            (new CalculateService([
+                'data' => [
+                    'application-id' => $application->id,
+                ],
+            ], false))->run();
+        });
+    }
+
+    public function commercialTrustCompanyTrustee()
+    {
+        return $this->afterCreating(function (Application $application) {
+            /** @var \App\Models\Application\Loan $loan */
+            $loan = $application->loan()->save(
+                Loan::factory()->commercialTrust()->make()
+            );
+
+            /** @var \App\Models\Application\Business $business1 */
+            $business1 = $application->businesses()->save(
+                Business::factory()->commercialCompany()->make()
+            );
+
+            $part1 = $application->parts()->save(
+                Part::factory()->individualPriority1()->make()
+            );
+
+            $part1->parent()->associate($loan);
+            $part1->child()->associate($business1);
+            $part1->save();
+
+            /** @var \App\Models\Application\Person $person1 */
+            $person1 = $application->people()->save(
+                Person::factory()->make()
+            );
+
+            $part2 = $application->parts()->save(
+                Part::factory()->director()->make()
+            );
+
+            $part2->parent()->associate($business1);
+            $part2->child()->associate($person1);
+            $part2->save();
+
+            /** @var \App\Models\Application\Person $person2 */
+            $person2 = $application->people()->save(
+                Person::factory()->make()
+            );
+
+            $part3 = $application->parts()->save(
+                Part::factory()->director()->make()
+            );
+
+            $part3->parent()->associate($business1);
+            $part3->child()->associate($person2);
+            $part3->save();
+
+            /** @var \App\Models\Application\Person $person3 */
+            $person3 = $application->people()->save(
+                Person::factory()->make()
+            );
+
+            $part4 = $application->parts()->save(
+                Part::factory()->director()->make()
+            );
+
+            $part4->parent()->associate($business1);
+            $part4->child()->associate($person3);
+            $part4->save();
+
+            /** @var \App\Models\Application\Income $income */
+            $income = $application->incomes()->save(
+                Income::factory()->currentPaygEmployment()->make()
+            );
+
+            $income->businesses()->attach($business1);
+            $income->save();
+
+            $application->purchases()->save(
+                Purchase::factory()->make()
+            );
+
+            Service::$routeName = 'calculate';
+
+            (new CalculateService([
+                'data' => [
+                    'application-id' => $application->id,
+                ],
+            ], false))->run();
+        });
+    }
+
+    public function consumerNonBorrowingSpouse()
+    {
+        return $this->afterCreating(function (Application $application) {
+            /** @var \App\Models\Application\Loan $loan */
+            $loan = $application->loan()->save(
+                Loan::factory()->consumerJoint()->make()
+            );
+
+            /** @var \App\Models\Application\Person $primaryPerson */
+            $primaryPerson = $application->people()->save(
+                Person::factory()->primaryPerson()->make()
+            );
+
+            /** @var \App\Models\Application\Part $partPriorityOne */
+            $partPriorityOne = $application->parts()->save(
+                Part::factory()->individualPriority1()->make()
+            );
+
+            $partPriorityOne->parent()->associate($loan);
+            $partPriorityOne->child()->associate($primaryPerson);
+            $partPriorityOne->save();
+
+            /** @var \App\Models\Application\Person $secondaryPerson */
+            $secondaryPerson = $application->people()->save(
+                Person::factory()->secondaryPerson()->make()
+            );
+
+            /** @var \App\Models\Application\Part $partPriorityTwo */
+            $partPriorityTwo = $application->parts()->save(
+                Part::factory()->nonBorrowingSpouse()->make()
+            );
+
+            $partPriorityTwo->parent()->associate($loan);
+            $partPriorityTwo->child()->associate($secondaryPerson);
+            $partPriorityTwo->save();
+
+            /** @var \App\Models\Application\Income $income1 */
+            $income1 = $application->incomes()->save(
+                Income::factory()->currentPaygEmployment()->make()
+            );
+
+            $income1->people()->attach($primaryPerson);
+            $income1->save();
+
+            /** @var \App\Models\Application\Income $income2 */
+            $income2 = $application->incomes()->save(
+                Income::factory()->secondarySuperannuation()->make()
+            );
+
+            $income2->people()->attach($primaryPerson);
+            $income2->save();
+
+            /** @var \App\Models\Application\Income $income3 */
+            $income3 = $application->incomes()->save(
+                Income::factory()->currentSelfEmployed()->make()
+            );
+
+            $income3->people()->attach($secondaryPerson);
+            $income3->save();
+
+            /** @var \App\Models\Application\Income $income4 */
+            $income4 = $application->incomes()->save(
+                Income::factory()->secondaryAgePension()->make()
+            );
+
+            $income4->people()->attach($secondaryPerson);
+            $income4->save();
+
+            /** @var \App\Models\Application\Income $income5 */
+            $income5 = $application->incomes()->save(
+                Income::factory()->secondaryWorkersCompensations()->make()
+            );
+
+            $income5->people()->attach($secondaryPerson);
+            $income5->save();
+
+            /** @var \App\Models\Application\Asset $asset1 */
+            $asset1 = $application->assets()->save(
+                Asset::factory()->investmentProperty()->make()
+            );
+
+            $asset1->people()->attach($primaryPerson);
+            $asset1->save();
+
+            /** @var \App\Models\Application\Asset $asset2 */
+            $asset2 = $application->assets()->save(
+                Asset::factory()->personalAccount()->make()
+            );
+
+            $asset2->people()->attach($primaryPerson);
+            $asset2->save();
+
+            /** @var \App\Models\Application\Asset $asset3 */
+            $asset3 = $application->assets()->save(
+                Asset::factory()->ownerOccupied()->make()
+            );
+
+            $asset3->people()->attach($primaryPerson);
+            $asset3->save();
+
+            /** @var \App\Models\Application\Liability $liability1 */
+            $liability1 = $application->liabilities()->save(
+                Liability::factory()->mortgageInvestment()->make()
+            );
+
+            $liability1->people()->attach($primaryPerson);
+            $liability1->people()->attach($secondaryPerson);
+            $liability1->save();
+
+            /** @var \App\Models\Application\Liability $liability2 */
+            $liability2 = $application->liabilities()->save(
+                Liability::factory()->creditCard()->make()
+            );
+
+            $liability2->people()->attach($primaryPerson);
+            $liability2->save();
+
+            /** @var \App\Models\Application\Expense $expense1 */
+            $expense1 = $application->expenses()->save(
+                Expense::factory()->mortgageInvestment()->make()
+            );
+
+            $expense1->people()->attach($primaryPerson);
+            $expense1->people()->attach($secondaryPerson);
+            $expense1->liabilities()->attach($liability1);
+            $expense1->save();
+
+            /** @var \App\Models\Application\Expense $expense2 */
+            $expense2 = $application->expenses()->save(
+                Expense::factory()->creditCard()->make()
+            );
+
+            $expense2->people()->attach($primaryPerson);
+            $expense2->liabilities()->attach($liability2);
+            $expense2->save();
+
+            /** @var \App\Models\Application\Expense $expense3 */
+            $expense3 = $application->expenses()->save(
+                Expense::factory()->livingExpenses()->make()
+            );
+
+            $expense3->people()->attach($primaryPerson);
+            $expense3->people()->attach($secondaryPerson);
+            $expense3->save();
+
+            /** @var \App\Models\Application\Expense $expense4 */
+            $expense4 = $application->expenses()->save(
+                Expense::factory()->fuelCard()->make()
+            );
+
+            $expense4->people()->attach($primaryPerson);
+            $expense4->save();
+
+            $application->purchases()->save(
+                Purchase::factory()->motorVehicle()->make()
+            );
+
+            $application->box()->save(
+                Box::factory()->make()
+            );
+
+            Service::$routeName = 'calculate';
+
+            (new CalculateService([
+                'data' => [
+                    'application-id' => $application->id,
+                ],
+            ], false))->run();
+        });
+    }
+}

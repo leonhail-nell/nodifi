@@ -5,9 +5,10 @@ namespace App\Http\Controllers;
 use App\Http\Helpers\CommonHelpers;
 use App\Http\Helpers\DataHelpers;
 use App\Http\Helpers\JsonApi\Resources;
+use App\Models\Application\Lender;
+use App\Models\Application\LenderQuoteAlgorithm;
 use App\Nodifi\Enum\Values\ApplicationStage;
 use App\Nodifi\Enum\Values\ApplicationStatus;
-use Illuminate\Http\Request;
 use Illuminate\Support\Facades\URL;
 
 class ApiDocsController extends Controller
@@ -426,8 +427,8 @@ class ApiDocsController extends Controller
     public static function getReferenceResourceValues()
     {
         return [
-            'lenders' => Resources::getModel('lenders')->get(),
-            'lender-slugs' => Resources::getModel('lender-quote-algorithms')->pluck('slug'),
+            'lenders' => Lender::all(),
+            'lender-slugs' => LenderQuoteAlgorithm::pluck('slug'),
         ];
     }
 }

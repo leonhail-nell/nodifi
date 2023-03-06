@@ -6,6 +6,7 @@ use App\Nodifi\SimpleKyc\Contracts\Client;
 use App\Nodifi\SimpleKyc\Exceptions\SimpleKycClientException;
 use App\Nodifi\SimpleKyc\Resources\Application;
 use App\Nodifi\SimpleKyc\SimpleKycError;
+use Illuminate\Support\Carbon;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\Date;
@@ -17,7 +18,7 @@ class GetApplicationTest extends SimpleKycTest
 
     protected Client $client;
 
-    public function setUp(): void
+    protected function setUp(): void
     {
         parent::setUp();
 
@@ -61,7 +62,7 @@ class GetApplicationTest extends SimpleKycTest
      */
     public function it_can_fetch_all_applications_created_between_two_dates()
     {
-        Date::setTestNow('2022-01-13');
+        Carbon::setTestNow('2022-01-13');
 
         // This application was already created
         $applicationId = '1466-6978-9524-7798';
@@ -87,7 +88,7 @@ class GetApplicationTest extends SimpleKycTest
      */
     public function it_can_ommit_the_created_to_argument()
     {
-        Date::setTestNow('2022-01-13');
+        Carbon::setTestNow('2022-01-13');
 
         // This application was already created
         $applicationId = '8964-3913-8956-8409';

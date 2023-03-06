@@ -39,7 +39,7 @@ class LenderApiConnectorServiceTest extends TenantedTestCase
      */
     public function it_sets_valid_connector_type_values(string $connectorType)
     {
-        factory(Connector::class)->state('active')->create([
+        Connector::factory()->active()->create([
             'connector_type_id' => ConnectorType::where('slug', $connectorType)->value('id'),
             'owner_user_id' => ($user = $this->resolveActor('admin'))->id,
         ]);
@@ -64,7 +64,12 @@ class LenderApiConnectorServiceTest extends TenantedTestCase
     /** @test */
     public function it_returns_the_paginated_list_of_lender_api_connectors()
     {
-        factory(Connector::class)->states('now-finance', 'active')->create(['owner_user_id' => $this->resolveActor('admin')->id]);
+        Connector::factory()
+            ->nowFinanceUnsecured()
+            ->active()
+            ->create([
+                'owner_user_id' => $this->resolveActor('admin')->id,
+            ]);
 
         $this
             ->getJson(route('connectors.index', [

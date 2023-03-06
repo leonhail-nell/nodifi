@@ -5,10 +5,12 @@ namespace App\Models\Application;
 use App\Models\Concerns\CastsEnums;
 use App\Models\Model;
 use App\Nodifi\Enum\Kinds\Asset as AssetKind;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 
 class Asset extends Model
 {
     use CastsEnums;
+    use HasFactory;
 
     // foreign key name
     protected const FOREIGN_KEY_NAME = 'asset_id';

@@ -85,7 +85,7 @@ class InitPageServiceTest extends TenantedTestCase
         $user = $this->resolveActor('user');
 
         /** @var \App\Role */
-        $role = factory(Role::class)->create([
+        $role = Role::factory()->create([
             'name' => 'Role Test Init Page',
             'id' => 'role-test-init-page-999',
         ]);
@@ -123,7 +123,7 @@ class InitPageServiceTest extends TenantedTestCase
         $user = $this->resolveActor('user');
 
         /** @var \App\Models\Application\Group */
-        $group = factory(Group::class)->states('with-email-theme', 'can-own-applications')->create([
+        $group = Group::factory()->withEmailTheme()->canOwnApplications()->create([
             'name' => 'A group test',
             'slug' => 'group-test-slug',
         ]);
@@ -168,7 +168,7 @@ class InitPageServiceTest extends TenantedTestCase
         $user = $this->resolveActor('user');
 
         /** @var \App\Models\Application\Group */
-        $group = factory(Group::class)->states('with-email-theme', 'can-own-applications')->create([
+        $group = Group::factory()->withEmailTheme()->canOwnApplications()->create([
             'name' => 'A group test',
             'slug' => 'group-test-slug',
         ]);
@@ -224,10 +224,10 @@ class InitPageServiceTest extends TenantedTestCase
         $user = $this->resolveActor('user');
 
         /** @var \App\Models\Application\Group */
-        $group = factory(Group::class)->create(['slug' => 'nodifi']);
+        $group = Group::factory()->create(['slug' => 'nodifi']);
 
         /** @var \App\Models\Application\Theme */
-        $theme = factory(Theme::class)->create();
+        $theme = Theme::factory()->create();
 
         $group->activeTheme()->associate($theme);
         $theme->groups()->save($group);

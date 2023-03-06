@@ -8,7 +8,7 @@ use App\Nodifi\Lixi\LixiDataTransferObject;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\Summary\LoanToValuationRatio;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\Summary\RolledUpAmounts;
 use App\Nodifi\Lixi\Resources\Types\DocumentationInstructions;
-use Illuminate\Support\Carbon;
+use Carbon\CarbonInterface;
 
 class Summary extends LixiDataTransferObject
 {
@@ -23,7 +23,7 @@ class Summary extends LixiDataTransferObject
     /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\Summary\Fee[]|null */
     public ?array $fee;
 
-    public ?Carbon $feesDisclosureDate;
+    public ?CarbonInterface $feesDisclosureDate;
 
     public ?YesNo $holdsAConcessionCard;
 

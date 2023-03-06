@@ -51,7 +51,7 @@ class LeadCompletedTest extends TenantedTestCase
     ) {
         $this->app->bind(SalesforceDataController::class, fn () => new FakeSalesforceController(true));
 
-        $application = factory(Application::class)->create();
+        $application = Application::factory()->create();
 
         $this
             ->withResourceType('leads')
@@ -112,7 +112,7 @@ class LeadCompletedTest extends TenantedTestCase
     {
         $this->app->bind(SalesforceDataController::class, fn () => new FakeSalesforceController(true));
 
-        $application = factory(Application::class)->create();
+        $application = Application::factory()->create();
 
         $this
             ->withResourceType('leads')
@@ -162,7 +162,7 @@ class LeadCompletedTest extends TenantedTestCase
     {
         Bus::fake(LeadCompleted::class);
 
-        $application = factory(Application::class)->create();
+        $application = Application::factory()->create();
 
         $this
             ->withResourceType('leads')
@@ -198,7 +198,7 @@ class LeadCompletedTest extends TenantedTestCase
 
         Bus::fake(LeadCompleted::class);
 
-        $application = factory(Application::class)->create();
+        $application = Application::factory()->create();
 
         $this
             ->withResourceType('leads')
@@ -238,7 +238,7 @@ class LeadCompletedTest extends TenantedTestCase
 
         Bus::fake(ScenarioCompleted::class);
 
-        $application = factory(Application::class)->create();
+        $application = Application::factory()->create();
 
         $this
             ->withResourceType('leads')
@@ -274,7 +274,7 @@ class LeadCompletedTest extends TenantedTestCase
     {
         Event::fake(LeadCreated::class);
 
-        $application = factory(Application::class)->create();
+        $application = Application::factory()->create();
 
         $this
             ->withResourceType('leads')
@@ -318,7 +318,7 @@ class LeadCompletedTest extends TenantedTestCase
         SmsSender::fake();
         Mail::fake();
 
-        $application = factory(Application::class)->create();
+        $application = Application::factory()->create();
 
         $this
             ->withResourceType('leads')
@@ -373,7 +373,7 @@ class LeadCompletedTest extends TenantedTestCase
 
         Bus::fake($jobClass);
 
-        $application = factory(Application::class)->create();
+        $application = Application::factory()->create();
 
         $this
             ->withResourceType('leads')
@@ -424,7 +424,7 @@ class LeadCompletedTest extends TenantedTestCase
 
         $this->app->bind(SalesforceDataController::class, fn () => new FakeSalesforceController(true));
 
-        $application = factory(Application::class)->create();
+        $application = Application::factory()->create();
         $this
             ->withoutExceptionHandling()
             ->withResourceType('leads')
@@ -480,7 +480,7 @@ class LeadCompletedTest extends TenantedTestCase
             ],
         ];
 
-        $application = factory(Application::class)->create(['meta_data' => $agilityForm]);
+        $application = Application::factory()->create(['meta_data' => $agilityForm]);
 
         $this
             ->withResourceType('leads')
@@ -522,7 +522,7 @@ class LeadCompletedTest extends TenantedTestCase
     {
         $this->app->bind(SalesforceDataController::class, fn () => new FakeSalesforceController(true));
 
-        $application = factory(Application::class)->create();
+        $application = Application::factory()->create();
 
         $this
             ->withResourceType('leads')

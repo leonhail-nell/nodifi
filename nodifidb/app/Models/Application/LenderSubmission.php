@@ -6,9 +6,11 @@ use App\Models\Concerns\CastsEnums;
 use App\Models\Model;
 use App\Nodifi\Enum\Values\LenderSubmissionStatus;
 use App\Traits\PatchesJsonAttribute;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 
 class LenderSubmission extends Model
 {
+    use HasFactory;
     use CastsEnums, PatchesJsonAttribute;
 
     const EVENTS = [

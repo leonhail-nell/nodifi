@@ -32,7 +32,7 @@ jobs:
         run: |
           cd nodifidb
           composer check-style
-  psalm:
+  static-analysis:
     strategy:
       matrix:
         php-versions: ['8.0']
@@ -53,7 +53,7 @@ jobs:
       - name: Static analysis
         run: |
           cd nodifidb
-          ./vendor/bin/psalm
+          composer stan
   phpunit:
     strategy:
       matrix:
@@ -164,5 +164,5 @@ jobs:
           cd nodifidb
           ./vendor/bin/envoy run deploy --environment=${{matrix.environment}} -vvv
           ./vendor/bin/envoy run migrate-tenant --tenant=all --environment=${{matrix.environment}}
-          ./vendor/bin/envoy run seed-tenant --tenant=all --class=DatabaseSeeder --environment=${{matrix.environment}}
+          ./vendor/bin/envoy run seed-tenant --tenant=all --class="Database\Seeders\DatabaseSeeder" --environment=${{matrix.environment}}
 

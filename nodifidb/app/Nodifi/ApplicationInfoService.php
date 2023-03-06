@@ -13,7 +13,7 @@ abstract class ApplicationInfoService extends Service
 {
     use FinancialObjectsTotalCalculation;
 
-    public ?Application $application;
+    public Application $application;
 
     public ?Loan $loan;
 

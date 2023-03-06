@@ -4,15 +4,14 @@ namespace Tests;
 
 use App\Http\Helpers\Boxapi\BoxAppUser;
 use App\Http\Helpers\Boxapi\FakeBoxAppUser;
+use App\Tenant;
+use Database\Seeders\DatabaseSeeder;
+use Database\Seeders\Tests\TestingSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Routing\Middleware\ThrottleRequests;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\Config;
-use Stancl\Tenancy\Exceptions\TenantDatabaseAlreadyExistsException;
-use Stancl\Tenancy\Exceptions\TenantDoesNotExistException;
-use Stancl\Tenancy\StorageDrivers\Database\TenantRepository;
-use Stancl\Tenancy\Tenant;
 use Tests\Concerns\AuthenticatesApiUsers;
 use Tests\Concerns\CleansUpTenants;
 use Tests\Concerns\HasPayloads;
@@ -27,17 +26,24 @@ abstract class TenantedTestCase extends TestCase
     /** @var class-string[] */
     protected array $seeders = [];
 
-    public function createTenant(array $data = [], string $domain = 'nodifi.testing.localhost'): Tenant
-    {
-        try {
-            $tenant = Tenant::create($domain, $data);
-        } catch (TenantDatabaseAlreadyExistsException $e) {
-            // The test database already exists, so just create the central record
-            Config::set([
-                'tenancy.create_database' => false,
-            ]);
+    public function createTenant(
+        array $data = [],
+        string $domain = 'nodifi.testing.localhost',
+        bool $createDatabase = false
+    ): Tenant {
+        $tenant = with(Tenant::make(array_merge($data, [
+            'name' => 'Nodifi Testing Tenant',
+        ])), function (Tenant $tenant) use ($domain, $createDatabase) {
+            $tenant->setInternal('create_database', $createDatabase);
+            $tenant->save();
 
-            $tenant = Tenant::create($domain, $data);
+            $tenant->addDomains($domain);
+
+            return $tenant;
+        });
+
+        if (! $tenant->database()->manager()->databaseExists($tenant->database()->getName())) {
+            $tenant->database()->manager()->createDatabase($tenant);
         }
 
         return $tenant;
@@ -76,15 +82,14 @@ abstract class TenantedTestCase extends TestCase
 
     protected function initUniversalTenant(): Tenant
     {
-        $tenants = app(TenantRepository::class);
+        /** @var \App\Tenant */
+        $tenants = tenancy()->model();
 
         if (! isset(TenantDatabaseState::$tenant) ||
             // Handle scenarios where an errant RefreshDatabase trait can recreate the central database
             $tenants->where('id', TenantDatabaseState::UNIVERSAL_TENANT_ID)->doesntExist()
         ) {
-            try {
-                TenantDatabaseState::$tenant = tenancy()->findById(TenantDatabaseState::UNIVERSAL_TENANT_ID);
-            } catch (TenantDoesNotExistException $e) {
+            if (! TenantDatabaseState::$tenant = $tenants->find(TenantDatabaseState::UNIVERSAL_TENANT_ID)) {
                 TenantDatabaseState::$tenant = $this->createTenant([
                     'id' => TenantDatabaseState::UNIVERSAL_TENANT_ID,
                     'name' => 'Nodifi Testing Tenant',
@@ -109,9 +114,10 @@ abstract class TenantedTestCase extends TestCase
 
     protected function prepareDomain(): void
     {
+        /** @var \Stancl\Tenancy\Contracts\Domain|null */
         $domain = Arr::first(TenantDatabaseState::$tenant->domains);
 
-        App::make('url')->forceRootUrl("http://{$domain}");
+        App::make('url')->forceRootUrl("http://{$domain->domain}");
     }
 
     public function prepareTenantDatabase(?Tenant $tenant = null): void
@@ -120,13 +126,13 @@ abstract class TenantedTestCase extends TestCase
             return;
         }
 
-        $this->artisan('tenants:migrate', [
+        $this->artisan('tenants:migrate-fresh', [
             '--tenants' => [$tenant->id ?? TenantDatabaseState::$tenant->id],
         ]);
 
         foreach ([
-            'DatabaseSeeder',
-            'TestingSeeder',
+            DatabaseSeeder::class,
+            TestingSeeder::class,
         ] as $seeder) {
             $this->artisan('tenants:seed', [
                 '--tenants' => [$tenant->id ?? TenantDatabaseState::$tenant->id],
@@ -138,7 +144,7 @@ abstract class TenantedTestCase extends TestCase
     protected function beginTenantDatabaseTransaction(): void
     {
         /** @var \Illuminate\Database\Connection $connection */
-        $connection = $this->app['db']->connection(TenantDatabaseState::$tenant->getConnectionName());
+        $connection = $this->app['db']->connection('tenant');
 
         $dispatcher = $connection->getEventDispatcher();
 
@@ -189,5 +195,18 @@ abstract class TenantedTestCase extends TestCase
     protected function afterInitialisingUniversalTenant(): void
     {
         // ...
+    }
+
+    protected function setTenantDomain(string $domain): void
+    {
+        tap(tenant(), function (Tenant $tenant) use ($domain) {
+            $tenant->domains()->delete();
+
+            $tenant->domains()->create([
+                'domain' => $domain,
+            ]);
+
+            $tenant->refresh();
+        });
     }
 }

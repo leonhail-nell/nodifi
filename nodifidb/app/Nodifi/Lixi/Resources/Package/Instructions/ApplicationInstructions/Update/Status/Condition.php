@@ -9,7 +9,7 @@ use App\Nodifi\Lixi\Enum\ConditionOwnerApplicationInstructions;
 use App\Nodifi\Lixi\Enum\ConditionStatusApplicationInstructions;
 use App\Nodifi\Lixi\Enum\PreConditionToStageApplicationInstructions;
 use App\Nodifi\Lixi\Enum\YesNo;
-use DateTimeImmutable;
+use Carbon\CarbonInterface;
 use Spatie\DataTransferObject\FlexibleDataTransferObject;
 
 class Condition extends FlexibleDataTransferObject
@@ -26,7 +26,7 @@ class Condition extends FlexibleDataTransferObject
 
     public ?string $conditionType;
 
-    public ?DateTimeImmutable $createdDateTime;
+    public ?CarbonInterface $createdDateTime;
 
     public ?YesNo $docRequirement;
 
@@ -34,7 +34,7 @@ class Condition extends FlexibleDataTransferObject
 
     public ?PreConditionToStageApplicationInstructions $preconditionToState;
 
-    public ?DateTimeImmutable $udpatedDateTime;
+    public ?CarbonInterface $udpatedDateTime;
 
     /** @var \App\Nodifi\Lixi\Resources\Package\Instructions\ApplicationInstructions\Update\Status\Condition\Prodct[]|null */
     public ?array $product;

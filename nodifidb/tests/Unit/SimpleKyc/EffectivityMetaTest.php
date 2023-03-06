@@ -3,7 +3,7 @@
 namespace Tests\Unit\SimpleKyc;
 
 use App\Nodifi\SimpleKyc\Resources\EffectivityMeta;
-use DateTime;
+use Carbon\CarbonInterface;
 use Illuminate\Support\Facades\Date;
 use Tests\TestCase;
 
@@ -19,9 +19,9 @@ class EffectivityMetaTest extends TestCase
     public function it_correctly_parses_meta_for_value_from_and_current_to(
         array $parameters,
         ?string $value,
-        DateTime $from,
+        CarbonInterface $from,
         string $fromString,
-        ?DateTime $to,
+        ?CarbonInterface $to,
         ?string $toString
     ) {
         $meta = new EffectivityMeta($parameters);

@@ -26,10 +26,10 @@ class RelationshipsTest extends TenantedTestCase
         [$parentRelationship, $parentField, $parentModel] = $parent;
         [$childRelationship, $childField, $childModel] = $child;
 
-        $parent = factory($parentModel)->create();
+        $parent = $parentModel::factory()->create();
 
         $child = $parent->{$childRelationship}()->save(
-            factory($childModel)->make()
+            $childModel::factory()->make()
         );
 
         $this->assertTrue(
@@ -51,9 +51,9 @@ class RelationshipsTest extends TenantedTestCase
         [$parentRelationship, $parentField, $parentModel] = $parent;
         [$childRelationship, $childField, $childModel] = $child;
 
-        $parent = factory($parentModel)->create();
+        $parent = $parentModel::factory()->create();
 
-        $child = factory($childModel)->create();
+        $child = $childModel::factory()->create();
 
         $parent->{$childRelationship}()->associate($child)->save();
 

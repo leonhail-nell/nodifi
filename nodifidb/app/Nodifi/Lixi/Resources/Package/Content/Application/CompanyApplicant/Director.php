@@ -5,14 +5,14 @@ namespace App\Nodifi\Lixi\Resources\Package\Content\Application\CompanyApplicant
 use App\Nodifi\Lixi\Concerns\ParsesDates;
 use App\Nodifi\Lixi\Concerns\Sequenced;
 use App\Nodifi\Lixi\LixiDataTransferObject;
-use Illuminate\Support\Carbon;
+use Carbon\CarbonInterface;
 
 class Director extends LixiDataTransferObject
 {
     use ParsesDates;
     use Sequenced;
 
-    public ?Carbon $appointmentDate;
+    public ?CarbonInterface $appointmentDate;
 
     public ?string $x_Director;
 

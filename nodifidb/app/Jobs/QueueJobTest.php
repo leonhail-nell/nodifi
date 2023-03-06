@@ -34,7 +34,7 @@ class QueueJobTest implements ShouldQueue
      */
     public function handle()
     {
-        $class = '\\App\\Models\\Application\\'.$this->resourceName;
+        $class = '\\App\\Models\Data\Fields\Application\\'.$this->resourceName;
         $resource = new $class();
         try {
             echo "QueueJob - handle. \n";

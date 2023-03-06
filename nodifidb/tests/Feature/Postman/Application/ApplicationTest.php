@@ -58,7 +58,7 @@ abstract class ApplicationTest extends TenantedTestCase
             $this->actor = $this->resolveActor('user')
         );
 
-        tap(factory(Group::class)->state('can-own-applications')->create(), function (Group $group) {
+        tap(Group::factory()->canOwnApplications()->create(), function (Group $group) {
             $group->users()->attach($this->actor);
         });
 

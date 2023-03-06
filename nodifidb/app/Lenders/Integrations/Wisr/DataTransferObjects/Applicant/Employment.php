@@ -8,7 +8,7 @@ use App\Models\Application\Income;
 use App\Models\Application\Person;
 use App\Nodifi\Enum\Values\Lookups\Wisr\EmploymentStatus;
 use App\Nodifi\Enum\Values\Lookups\Wisr\Industry;
-use Carbon\Carbon;
+use Carbon\CarbonInterface;
 use Illuminate\Support\Facades\Date;
 use Spatie\DataTransferObject\DataTransferObject;
 
@@ -24,11 +24,11 @@ abstract class Employment extends DataTransferObject
 
     public EmploymentStatus $employmentStatus;
 
-    public ?Carbon $endDate;
+    public ?CarbonInterface $endDate;
 
     public ?Industry $industry;
 
-    public Carbon $startDate;
+    public CarbonInterface $startDate;
 
     public function __construct(array $parameters = [])
     {

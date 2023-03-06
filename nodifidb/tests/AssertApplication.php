@@ -35,7 +35,6 @@ class AssertApplication
      *
      *
      * @param  int[]  $related
-     * @param  string  $relation
      *
      * @throws \PHPUnit\Framework\ExpectationFailedException
      */

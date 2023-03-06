@@ -63,8 +63,6 @@ class BaseValidators extends AbstractValidators
 
     /**
      * Get query parameter validation rules.
-     *
-     * @return array
      */
     protected function queryRules(): array
     {
@@ -78,8 +76,6 @@ class BaseValidators extends AbstractValidators
 
     /**
      * Get a rule for the allowed include paths.
-     *
-     * @return AllowedIncludePaths
      */
     protected function allowedIncludePaths(): AllowedIncludePaths
     {
@@ -88,8 +84,6 @@ class BaseValidators extends AbstractValidators
 
     /**
      * Get a rule for the allowed sort parameters.
-     *
-     * @return AllowedSortParameters
      */
     protected function allowedSortParameters(): AllowedSortParameters
     {
@@ -98,8 +92,6 @@ class BaseValidators extends AbstractValidators
 
     /**
      * Get a rule for the allowed filtering parameters.
-     *
-     * @return AllowedFilterParameters
      */
     protected function allowedFilteringParameters(): AllowedFilterParameters
     {

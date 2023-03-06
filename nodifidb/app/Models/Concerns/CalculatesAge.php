@@ -2,13 +2,16 @@
 
 namespace App\Models\Concerns;
 
-use Carbon\Carbon;
+use Carbon\CarbonInterface;
 use Illuminate\Support\Facades\Date;
 
 trait CalculatesAge
 {
-    protected function diffDates(?Carbon $start = null, ?Carbon $end = null, bool $isMonths = false): int
-    {
+    protected function diffDates(
+        ?CarbonInterface $start = null,
+        ?CarbonInterface $end = null,
+        bool $isMonths = false,
+    ): int {
         $start ??= Date::now();
         $end ??= Date::now();
 

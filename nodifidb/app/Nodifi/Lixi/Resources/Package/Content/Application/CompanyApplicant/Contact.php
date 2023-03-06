@@ -8,7 +8,7 @@ use App\Nodifi\Lixi\LixiDataTransferObject;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\CompanyApplicant\Contact\ContactPerson;
 use App\Nodifi\Lixi\Resources\Types\Duration;
 use App\Nodifi\Lixi\Resources\Types\Phone;
-use Illuminate\Support\Carbon;
+use Carbon\CarbonInterface;
 
 class Contact extends LixiDataTransferObject
 {
@@ -28,17 +28,17 @@ class Contact extends LixiDataTransferObject
 
     public ?Duration $previousRegisteredAddressDuration;
 
-    public ?Carbon $previousRegisteredAddressEndDate;
+    public ?CarbonInterface $previousRegisteredAddressEndDate;
 
-    public ?Carbon $previousRegisteredAddressStartDate;
+    public ?CarbonInterface $previousRegisteredAddressStartDate;
 
     public ?Duration $principalTradingAddressDuration;
 
-    public ?Carbon $principalTradingAddressStartDate;
+    public ?CarbonInterface $principalTradingAddressStartDate;
 
     public ?Duration $registeredAddressDuration;
 
-    public ?Carbon $registeredAddressStartDate;
+    public ?CarbonInterface $registeredAddressStartDate;
 
     public ?string $webAddress;
 

@@ -48,7 +48,7 @@ class AdminTest extends TenantedTestCase
     public function can_read_an_application()
     {
         /** @var \App\Models\Application\Application $application */
-        $application = factory(Application::class)->state('guest')->create();
+        $application = Application::factory()->guest()->create();
 
         $this
             ->withResourceType('applications')
@@ -60,7 +60,7 @@ class AdminTest extends TenantedTestCase
     public function can_read_a_guest_application()
     {
         /** @var \App\Models\Application $application */
-        $application = factory(Application::class)->state('guest')->create();
+        $application = Application::factory()->guest()->create();
 
         $this
             ->withResourceType('applications')
@@ -72,10 +72,10 @@ class AdminTest extends TenantedTestCase
     public function can_update_an_application()
     {
         /** @var \App\Models\Application\Person $person */
-        $person = factory(Person::class)->create();
+        $person = Person::factory()->create();
 
         /** @var \App\Models\Application\Application $application */
-        $application = factory(Application::class)->create([
+        $application = Application::factory()->create([
             'target' => null,
         ]);
 
@@ -97,10 +97,10 @@ class AdminTest extends TenantedTestCase
     public function can_update_a_guest_application()
     {
         /** @var \App\Models\Application\Person $person */
-        $person = factory(Person::class)->create();
+        $person = Person::factory()->create();
 
         /** @var \App\Models\Application\Application $application */
-        $application = factory(Application::class)->state('guest')->create([
+        $application = Application::factory()->guest()->create([
             'target' => null,
         ]);
 
@@ -122,7 +122,7 @@ class AdminTest extends TenantedTestCase
     public function can_delete_an_application()
     {
         /** @var \App\Models\Application\Application $application */
-        $application = factory(Application::class)->create();
+        $application = Application::factory()->create();
 
         $this
             ->withResourceType('applications')
@@ -138,7 +138,7 @@ class AdminTest extends TenantedTestCase
     public function can_delete_a_guest_application()
     {
         /** @var \App\Models\Application\Application $application */
-        $application = factory(Application::class)->state('guest')->create();
+        $application = Application::factory()->guest()->create();
 
         $this
             ->withResourceType('applications')

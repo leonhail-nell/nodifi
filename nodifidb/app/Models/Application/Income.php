@@ -7,10 +7,13 @@ use App\Models\Concerns\CastsEnums;
 use App\Models\Model;
 use App\Nodifi\Enum\Kinds\Income as KindsIncome;
 use App\Nodifi\Enum\Values\IncomeSituation;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 
 class Income extends Model
 {
-    use CalculatesAge, CastsEnums;
+    use CalculatesAge;
+    use CastsEnums;
+    use HasFactory;
 
     // foreign key name
     protected const FOREIGN_KEY_NAME = 'income_id';
@@ -266,17 +269,17 @@ class Income extends Model
 
     public function isCurrent(): bool
     {
-        return optional(IncomeSituation::tryFrom($this->income_situation))->isCurrent() ?: false;
+        return IncomeSituation::tryFrom($this->income_situation)?->equals(IncomeSituation::current()) ?: false;
     }
 
     public function isSecondary(): bool
     {
-        return optional(IncomeSituation::tryFrom($this->income_situation))->isSecondary() ?: false;
+        return IncomeSituation::tryFrom($this->income_situation)?->equals(IncomeSituation::secondary()) ?: false;
     }
 
     public function isPrevious(): bool
     {
-        return optional(IncomeSituation::tryFrom($this->income_situation))->isPrevious() ?: false;
+        return IncomeSituation::tryFrom($this->income_situation)?->equals(IncomeSituation::previous()) ?: false;
     }
 
     public function isCentrelink(): bool

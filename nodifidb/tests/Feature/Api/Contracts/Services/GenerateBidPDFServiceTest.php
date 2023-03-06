@@ -29,27 +29,27 @@ class GenerateBidPDFServiceTest extends TenantedTestCase
         $this->app->bind(SalesforceDataController::class, fn () => new FakeSalesforceController(true));
 
         /** @var \App\User $user */
-        Passport::actingAs($user = factory(User::class)->states('active')->create([
+        Passport::actingAs($user = User::factory()->active()->create([
             'username' => 'testing.bidbroker.065099',
         ]));
 
         /** @var \App\Models\Application\Application $application */
-        $application = factory(Application::class)->state('consumer-individual')->create([
+        $application = Application::factory()->consumerIndividual()->create([
             'owner_user_id' => $user->id,
         ]);
 
         $bid = $application->bid()->save(
-            factory(Bid::class)->make()->forceFill([
+            Bid::factory()->make()->forceFill([
                 'application_id' => $application->id,
             ])
         );
         $bid->bidLenders()->save(
-            factory(BidLender::class)->make([
+            BidLender::factory()->make([
                 'lender_name' => 'Plenti',
             ])
         );
         $bid->bidLenders()->save(
-            factory(BidLender::class)->state('alternative')->make([
+            BidLender::factory()->alternative()->make([
                 'lender_name' => 'Macquarie',
             ])
         );

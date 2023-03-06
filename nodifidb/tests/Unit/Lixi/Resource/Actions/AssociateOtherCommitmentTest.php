@@ -22,7 +22,7 @@ class AssociateOtherCommitmentTest extends TenantedTestCase
     public function it_associates_other_commitments_with_an_application()
     {
         $traveler = LixiTraveler::make()->setApplication(
-            factory(Application::class)->create()
+            Application::factory()->create()
         )->setLixiPackage(LixiPackage::make($this->fixture('lixi/package/mycrm-2521440')));
 
         // When associating other commitments, it should add to existing items
@@ -47,12 +47,12 @@ class AssociateOtherCommitmentTest extends TenantedTestCase
     public function it_associates_other_commitments_with_an_applicant()
     {
         $traveler = LixiTraveler::make()->setApplication(
-            $application = factory(Application::class)->create()
+            $application = Application::factory()->create()
         )->setLixiPackage(LixiPackage::make($this->fixture('lixi/package/mycrm-2521440')));
 
         $traveler->setFamResource(
             'Family_5163095',
-            ($person = $application->people()->save(factory(Person::class)->make()))->getKey()
+            ($person = $application->people()->save(Person::factory()->make()))->getKey()
         );
 
         $this->invokeAction(AssociateOtherCommitments::class, $traveler);
@@ -68,17 +68,17 @@ class AssociateOtherCommitmentTest extends TenantedTestCase
     public function it_associates_rent_and_board_correctly()
     {
         $traveler = LixiTraveler::make()->setApplication(
-            $application = factory(Application::class)->create()
+            $application = Application::factory()->create()
         )->setLixiPackage(LixiPackage::make($this->fixture('lixi/package/mycrm-139e55a5-88a7-47da-9acc-791154740d5e-rent-and-board')));
 
         $traveler->setFamResource(
             'Family_5163228',
-            ($person1 = $application->people()->save(factory(Person::class)->make()))->getKey()
+            ($person1 = $application->people()->save(Person::factory()->make()))->getKey()
         );
 
         $traveler->setFamResource(
             'Family_6666666',
-            ($person2 = $application->people()->save(factory(Person::class)->make()))->getKey()
+            ($person2 = $application->people()->save(Person::factory()->make()))->getKey()
         );
 
         $this->invokeAction(AssociateOtherCommitments::class, $traveler);

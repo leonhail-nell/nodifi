@@ -22,7 +22,7 @@ class ValidationResourcesRelationshipTest extends TenantedTestCase
      */
     public function it_validates_resource_relationships(string $resource, string $method, string $model)
     {
-        $record = factory($model)->create();
+        $record = $model::factory()->create();
 
         for ($i = 0; $i < 3; $i++) {
             $this->createValidation($resource, $record);

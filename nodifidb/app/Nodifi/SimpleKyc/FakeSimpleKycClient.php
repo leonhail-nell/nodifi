@@ -14,17 +14,19 @@ use App\Nodifi\SimpleKyc\Resources\Response\GetApplicationStatusResponse;
 use App\Nodifi\SimpleKyc\Resources\Response\GetApplicationTreeServiceResponse;
 use App\Nodifi\SimpleKyc\Resources\Response\GetApplicationTreeServicesResponse;
 use BadMethodCallException;
-use DateTime;
-use GuzzleHttp\Psr7\Response;
+use Carbon\CarbonInterface;
+use GuzzleHttp\Psr7\Response as Psr7Response;
+use Illuminate\Contracts\Container\BindingResolutionException;
 use Illuminate\Contracts\Support\MessageBag;
+use Illuminate\Http\Client\Response;
+use PHPUnit\Framework\IncompleteTestError;
 use Tests\Concerns\HasPayloads;
-use Zttp\ZttpResponse;
 
 class FakeSimpleKycClient implements Client
 {
     use HasPayloads;
 
-    private ZttpResponse $response;
+    private Response $response;
 
     private ?string $fixtureName = null;
 
@@ -35,7 +37,11 @@ class FakeSimpleKycClient implements Client
         );
     }
 
-    public function getApplications(DateTime $createdFrom, ?DateTime $createdTo = null): GetApplicationsResponse
+    /**
+     * @throws BindingResolutionException
+     * @throws IncompleteTestError
+     */
+    public function getApplications(CarbonInterface $createdFrom, ?CarbonInterface $createdTo = null): GetApplicationsResponse
     {
         return GetApplicationsResponse::fromResponse(
             $this->respond('simplekyc-api-response-getApplications')->json()
@@ -104,7 +110,7 @@ class FakeSimpleKycClient implements Client
         throw new BadMethodCallException('`updateApplication` is not implemented');
     }
 
-    public function response(): ?ZttpResponse
+    public function response(): ?Response
     {
         return $this->response;
     }
@@ -153,8 +159,8 @@ class FakeSimpleKycClient implements Client
 
     private function respond(string $fixtureName): self
     {
-        $this->response = new ZttpResponse(
-            new Response(200, [], json_encode($this->fixture($this->fixtureName ?: $fixtureName)))
+        $this->response = new Response(
+            new Psr7Response(200, [], json_encode($this->fixture($this->fixtureName ?: $fixtureName)))
         );
 
         return $this;

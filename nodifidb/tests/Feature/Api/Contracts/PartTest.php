@@ -22,7 +22,7 @@ class PartTest extends TenantedTestCase
     public function it_returns_the_paginated_list_of_parts()
     {
         /** @var \App\Models\Application\Part $part */
-        $part = factory(Part::class, 2)->create();
+        $part = Part::factory()->times(2)->create();
 
         $this
             ->withResourceType('parts')
@@ -36,7 +36,7 @@ class PartTest extends TenantedTestCase
     public function it_checks_the_schema_format_of_a_single_part()
     {
         /** @var \App\Models\Application\Part $part */
-        $part = factory(Part::class)->create();
+        $part = Part::factory()->create();
 
         $this
             ->withResourceType('parts')

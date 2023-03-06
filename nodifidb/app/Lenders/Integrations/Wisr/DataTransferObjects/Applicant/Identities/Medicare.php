@@ -6,7 +6,7 @@ namespace App\Lenders\Integrations\Wisr\DataTransferObjects\Applicant\Identities
 
 use App\Models\Application\Person;
 use App\Nodifi\Enum\Values\MedicareColourOfCard;
-use Carbon\Carbon;
+use Carbon\CarbonInterface;
 use Illuminate\Support\Str;
 use Spatie\DataTransferObject\DataTransferObject;
 
@@ -14,7 +14,7 @@ final class Medicare extends DataTransferObject
 {
     public MedicareColourOfCard $cardColour;
 
-    public Carbon $expiryDate;
+    public CarbonInterface $expiryDate;
 
     public ?string $middleNameInitial;
 

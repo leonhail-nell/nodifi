@@ -14,11 +14,11 @@ trait AttachesRelatedResources
     {
         /** @var \App\Models\Application\Bid $bid */
         $bid = $application->bid()->save(
-            factory(Bid::class)->make()
+            Bid::factory()->make()
         );
 
         return $bid->bidLenders()->save(
-            factory(BidLender::class)->make()
+            BidLender::factory()->make()
         );
     }
 
@@ -36,7 +36,7 @@ trait AttachesRelatedResources
         }
 
         return $application->{$relationship}()->save(
-            factory($model)->make()
+            $model::factory()->make()
         );
     }
 }

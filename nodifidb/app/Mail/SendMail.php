@@ -31,8 +31,8 @@ class SendMail extends Mailable
 
     private function configureSender()
     {
-        $emailConfigFromAddress = $this->emailConfig['from']['address'] ?? null;
-        $emailConfigFromName = $this->emailConfig['from']['name'] ?? null;
+        $emailConfigFromAddress = $this->emailConfig['mailers']['smtp']['from']['address'] ?? null;
+        $emailConfigFromName = $this->emailConfig['mailers']['smtp']['from']['name'] ?? null;
 
         if ($emailConfigFromAddress && $emailConfigFromName) {
             return [

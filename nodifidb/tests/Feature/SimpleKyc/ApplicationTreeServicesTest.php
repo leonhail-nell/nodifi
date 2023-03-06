@@ -17,7 +17,7 @@ class ApplicationTreeServicesTest extends SimpleKycTest
 
     protected Client $client;
 
-    public function setUp(): void
+    protected function setUp(): void
     {
         parent::setUp();
 

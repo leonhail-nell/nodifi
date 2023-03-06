@@ -3,7 +3,10 @@
 namespace App\Console\Commands\Tenants;
 
 use App\Http\Helpers\Console;
+use App\Tenant;
 use Illuminate\Console\Command;
+use Stancl\Tenancy\Tenancy;
+use Throwable;
 
 //use Tenancy;
 
@@ -28,7 +31,7 @@ class TenantsDelete extends Command
      *
      * @return void
      */
-    public function __construct()
+    public function __construct(protected Tenancy $tenancy)
     {
         parent::__construct();
     }
@@ -45,8 +48,8 @@ class TenantsDelete extends Command
         $tenantOpt = $this->option('tenants');
 
         try {
-            $tenant = \Tenancy::find($tenantOpt);
-        } catch (\Exception $e) {
+            $tenant = $this->tenancy->find($tenantOpt);
+        } catch (Throwable $e) {
             Console::alert('Error: '.$e->getMessage());
             exit();
         }
@@ -66,14 +69,14 @@ class TenantsDelete extends Command
         }
     }
 
-    private function deleteTenant($tenant, $databaseOpt)
+    private function deleteTenant(Tenant $tenant, $databaseOpt)
     {
         $tenant->delete();
 
         Console::success('Successfully deleted tenant.');
 
         if ($databaseOpt) {
-            $this->dropDatabase($tenant->getDatabaseName());
+            $this->dropDatabase($tenant->database()->getName());
         }
     }
 

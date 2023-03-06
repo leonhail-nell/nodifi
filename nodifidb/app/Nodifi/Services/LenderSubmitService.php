@@ -39,12 +39,12 @@ class LenderSubmitService extends ApplicationSubmitService
         ]);
 
         $this->application->forceFill([
-            'target' => optional($this->application->target)->isAssister()
+            'target' => ($this->application->target?->equals(ApplicationTarget::assister()) ?: false)
                 ? $this->application->target
                 : ApplicationTarget::lender(),
         ])->save();
 
-        if ($this->application->target->isLender()) {
+        if ($this->application->target?->equals(ApplicationTarget::lender()) ?: false) {
             $this->application->update([
                 'status' => ApplicationStatus::draft(),
                 'stage' => ApplicationStage::submittingToTarget(),
@@ -61,7 +61,7 @@ class LenderSubmitService extends ApplicationSubmitService
 
         $this->submitToLender($this->application, $lenderSubmission);
 
-        if ($lenderSubmission->refresh()?->status?->isLenderSubmissionSuccessful()) {
+        if ($lenderSubmission->refresh()?->status?->equals(LenderSubmissionStatus::lenderSubmissionSuccessful())) {
             $this->responseData = [
                 'message' => $lenderSubmission->status,
                 'data' => [
@@ -120,7 +120,7 @@ class LenderSubmitService extends ApplicationSubmitService
             default => throw LenderSubmissionException::unhandledLender($lenderSlug),
         };
 
-        if (! $this->application->target->isAssister()) {
+        if (! $this->application->target?->equals(ApplicationTarget::assister())) {
             $lenderSubmission->update([
                 'status' => LenderSubmissionStatus::lenderSubmissionDispatched(),
             ]);

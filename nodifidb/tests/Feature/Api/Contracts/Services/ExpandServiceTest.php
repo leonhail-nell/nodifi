@@ -16,7 +16,7 @@ class ExpandServiceTest extends TenantedTestCase
     public function it_can_run_the_lead_expand_service_with_schema_assertion()
     {
         /** @var \App\Models\Application\Lead $lead */
-        $lead = factory(Lead::class)->create();
+        $lead = Lead::factory()->create();
 
         $this
             ->patchJson(route('api:v1:leads.update', [$lead->getKey(), 'run-expand' => 1]), [

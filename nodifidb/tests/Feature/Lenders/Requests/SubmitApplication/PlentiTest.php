@@ -6,10 +6,10 @@ use App\Lenders\Integrations\Plenti\Requests\SubmitApplicationRequest;
 use App\Models\Application\Application;
 use App\Models\Application\Person;
 use App\Nodifi\Enum\Values\ResidentialSituation;
-use Carbon\Carbon;
+use Database\Seeders\Tests\SubmittableApplicationsTestSeeder;
+use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Storage;
 use Spatie\Snapshots\MatchesSnapshots;
-use SubmittableApplicationsTestSeeder;
 use Tests\Concerns\HasPayloads;
 use Tests\TenantedTestCase;
 
@@ -23,7 +23,7 @@ class PlentiTest extends TenantedTestCase
     use HasPayloads;
     use MatchesSnapshots;
 
-    public function setUp(): void
+    protected function setUp(): void
     {
         parent::setUp();
 

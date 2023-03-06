@@ -32,7 +32,7 @@ class UserTest extends TenantedTestCase
     public function it_checks_the_schema_format_of_a_single_user()
     {
         /** @var \App\User $user */
-        $user = factory(User::class)->create();
+        $user = User::factory()->create();
 
         $this
             ->withResourceType('users')
@@ -50,7 +50,7 @@ class UserTest extends TenantedTestCase
     public function it_sets_valid_active_enum_values(?int $active)
     {
         /** @var \App\User $user */
-        $user = factory(User::class)->create([
+        $user = User::factory()->create([
             'active' => $active,
         ]);
 

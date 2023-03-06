@@ -16,7 +16,7 @@ use App\Nodifi\Lixi\Resources\Package\Content\Application\Summary\Fee\CreditCard
 use App\Nodifi\Lixi\Resources\Package\Content\Application\Summary\Fee\Percentage;
 use App\Nodifi\Lixi\Resources\Types\Duration;
 use App\Nodifi\Lixi\Resources\Types\FinancialAccount;
-use Illuminate\Support\Carbon;
+use Carbon\CarbonInterface;
 
 class Fee extends LixiDataTransferObject
 {
@@ -67,7 +67,7 @@ class Fee extends LixiDataTransferObject
 
     public ?Percentage $percentage;
 
-    public ?Carbon $startDate;
+    public ?CarbonInterface $startDate;
 
     public ?FeeType $type;
 

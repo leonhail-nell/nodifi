@@ -11,7 +11,7 @@ This validation engine is used to run checks on the data in the database. When t
 ### Creating Validation Rules
 Validation rules are created by populating the `validation_rules` table. This can be done with a seeder:
 ```bash
-php artisan tenants:seed --tenants=[uuid] --class=ValidationRulesTableSeeder
+php artisan tenants:seed --tenants=[uuid] --class="Database\Seeders\ValidationRulesTableSeeder"
 ```
 
 You can create new validation rules by adding your own records to the seeder, or to the `validation_rules` table directly. The columns are described below:

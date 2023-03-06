@@ -21,15 +21,15 @@ class ConvertApplicationServiceTest extends TenantedTestCase
     /** @test */
     public function it_can_convert_an_application()
     {
-        $application = factory(Application::class)->state('commercial-entity')->create();
+        $application = Application::factory()->commercialEntity()->create();
 
         /** @var \App\Models\Application\Person $person1 */
         $person1 = $application->people()->save(
-            factory(Person::class)->make()
+            Person::factory()->make()
         );
 
         $part2 = $application->parts()->save(
-            factory(Part::class)->state('director')->make()
+            Part::factory()->director()->make()
         );
 
         $part2->parent()->associate($application->loan);

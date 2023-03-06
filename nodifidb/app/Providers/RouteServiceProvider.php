@@ -2,23 +2,15 @@
 
 namespace App\Providers;
 
-use App\Models\Main\Domain;
+use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Foundation\Support\Providers\RouteServiceProvider as ServiceProvider;
-use Illuminate\Support\Facades\Config;
-use Illuminate\Support\Facades\DB;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\Facades\Route;
-use Illuminate\Support\Facades\Schema;
 
 class RouteServiceProvider extends ServiceProvider
 {
-    /**
-     * This namespace is applied to your controller routes.
-     *
-     * In addition, it is set as the URL generator's root namespace.
-     *
-     * @var string
-     */
-    protected $namespace = 'App\Http\Controllers';
+    public const HOME = '/';
 
     /**
      * Define your route model bindings, pattern filters, etc.
@@ -27,33 +19,13 @@ class RouteServiceProvider extends ServiceProvider
      */
     public function boot()
     {
-        //
+        $this->configureRateLimiting();
 
-        parent::boot();
-    }
+        $this->routes(function () {
+            $this->mapApiRoutes();
 
-    /**
-     * Define the routes for the application.
-     *
-     * @return void
-     */
-    public function map()
-    {
-        $this->mapApiRoutes();
-
-        $this->mapWebRoutes();
-
-        // The code after this requires a database connection.
-        if ($this->hasDbConnection() && Schema::connection('central')->hasTable('domains')) {
-            // Tenants domain config.
-            $host = request()->getHost();
-
-            if ($domain = Domain::firstWhere('domain', $host)) {
-                $database = Config::get('tenancy.database.prefix').$domain->tenant_id;
-                Config::set('database.connections.mysql.database', $database);
-                Config::set('auth.guards.api.provider', 'tenant_users');
-            }
-        }
+            $this->mapWebRoutes();
+        });
     }
 
     /**
@@ -65,9 +37,11 @@ class RouteServiceProvider extends ServiceProvider
      */
     protected function mapWebRoutes()
     {
-        Route::middleware('web')
-            ->namespace($this->namespace)
-            ->group(base_path('routes/web.php'));
+        foreach (config('tenancy.central_domains') as $domain) {
+            Route::middleware('web')
+                ->domain($domain)
+                ->group(base_path('routes/web.php'));
+        }
     }
 
     /**
@@ -80,26 +54,24 @@ class RouteServiceProvider extends ServiceProvider
     protected function mapApiRoutes()
     {
         Route::middleware('api')
-            ->namespace($this->namespace)
             ->group(base_path('routes/api.php'));
     }
 
     /**
-     * Accesses the underlying PDO connection to check if it exists.
+     * Configure the rate limiters for the application.
      *
-     * @return bool
-     *   True if the connection is active. False if not.
+     * @return void
      */
-    private function hasDbConnection()
+    protected function configureRateLimiting()
     {
-        $hasConnection = true;
+        RateLimiter::for('api', function (Request $request) {
+            return Limit::perMinute(60)->by(optional($request->user())->id ?: $request->ip());
+        });
 
-        try {
-            DB::connection('central')->getPdo();
-        } catch (\Exception $ex) {
-            $hasConnection = false;
-        }
-
-        return $hasConnection;
+        RateLimiter::for('tenant', function (Request $request) {
+            return $request->user()
+                ? Limit::perMinute(config('app.requests_per_minute'))->by($request->user()->id)
+                : Limit::perMinute(config('app.requests_per_minute'));
+        });
     }
 }

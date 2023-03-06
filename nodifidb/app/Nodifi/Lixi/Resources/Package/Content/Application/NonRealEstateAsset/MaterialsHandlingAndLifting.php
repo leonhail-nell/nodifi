@@ -9,10 +9,13 @@ use App\Nodifi\Lixi\Enum\MaterialsHandlingAndLiftingSubtype;
 use App\Nodifi\Lixi\Enum\MaterialsHandlingAndLiftingType;
 use App\Nodifi\Lixi\Enum\UsageUnitOfMeasurement;
 use App\Nodifi\Lixi\LixiDataTransferObject;
+use App\Nodifi\Lixi\Resources\Concerns\HasDescription;
 use App\Nodifi\Lixi\Resources\Contracts\AssetDescriptor;
 
 class MaterialsHandlingAndLifting extends LixiDataTransferObject implements AssetDescriptor
 {
+    use HasDescription;
+
     public ?string $additionalIDType;
 
     public ?string $additionalIDValue;

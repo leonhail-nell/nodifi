@@ -7,15 +7,20 @@ use App\Nodifi\NodifiData;
 use App\Nodifi\SimpleKyc\Contracts\Client;
 use App\Nodifi\SimpleKyc\SimpleKycClient;
 use App\Nodifi\SMS\SendSMS;
+use Carbon\CarbonImmutable;
 use CloudCreativity\LaravelJsonApi\LaravelJsonApi;
 use Exception;
+use Illuminate\Database\Eloquent\Factories\Factory;
 use Illuminate\Database\Eloquent\Relations\Relation;
 use Illuminate\Foundation\Application;
 use Illuminate\Queue\Events\JobFailed;
+use Illuminate\Support\Facades\Date;
 use Illuminate\Support\ServiceProvider;
+use Illuminate\Support\Stringable;
 use Laravel\Passport\Passport;
 use Queue;
-use Stancl\Tenancy\Middleware\PreventAccessFromTenantDomains;
+use Stancl\Tenancy\Middleware\InitializeTenancyByDomain;
+use Stancl\Tenancy\Middleware\PreventAccessFromCentralDomains;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -27,7 +32,10 @@ class AppServiceProvider extends ServiceProvider
     public function register()
     {
         Passport::ignoreMigrations();
-        Passport::routes(null, ['middleware' => 'tenancy']);
+        Passport::routes(null, ['middleware' => [
+            InitializeTenancyByDomain::class,
+            PreventAccessFromCentralDomains::class,
+        ]]);
 
         $this->app->singleton(Client::class, function (Application $app) {
             $config = $app['config']->get('services.simplekyc');
@@ -43,6 +51,12 @@ class AppServiceProvider extends ServiceProvider
 
         $this->app->singleton('nodifi.data', fn () => new NodifiData());
         $this->app->singleton('sms.sender', fn () => new SendSMS());
+
+        if (! $this->app->environment('production')) {
+            Factory::macro('states', function (array $states) {
+                return array_reduce($states, fn ($factory, $state) => $factory->{$state}(), $this);
+            });
+        }
     }
 
     /**
@@ -52,9 +66,20 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot()
     {
+        Date::use(CarbonImmutable::class);
+
         Relation::morphMap(collect(config('models.tenants'))->mapWithKeys(fn (array $model) => [
             $model['name'] => $model['class'],
         ])->toArray());
+
+        Stringable::macro('ucwords', function (?string $separators = null): Stringable {
+            /**
+             * @var \Illuminate\Support\Stringable $this
+             *
+             * @psalm-suppress InaccessibleProperty Because this is a macro, the protected value _is_ accessible
+             */
+            return new Stringable(ucwords($this->value, $separators));
+        });
 
         LaravelJsonApi::defaultApi('v1');
 
@@ -89,14 +114,6 @@ class AppServiceProvider extends ServiceProvider
                 $email->sendMail();
             }
         });
-
-        // Shows an HTML 404 page, rather than the tenancy package's textual
-        // 404 error.
-        $this->app->bind(PreventAccessFromTenantDomains::class, function ($app) {
-            return new PreventAccessFromTenantDomains(function ($request, $next) {
-                return abort(404);
-            });
-        });
     }
 
     /*
@@ -115,7 +132,8 @@ class AppServiceProvider extends ServiceProvider
         $data = unserialize($payload->data->command);
 
         return [
-            'domain' => collect(tenant()->domains)->first(),
+            /** @psalm-suppress NoInterfaceProperties */
+            'domain' => tenant()->domains->first()->domain,
             'app_id' => $data->data[0]->flowStatus->exists() ? $data->data[0]->flowStatus->application->id : null,
             'app_guid' => $data->data[0]->flowStatus->exists() ? $data->data[0]->flowStatus->application->guid : null,
             'app_owner_id' => $data->data[0]->flowStatus->exists() ? $data->data[0]->flowStatus->application->owner_user_id : null,

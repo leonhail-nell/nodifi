@@ -4,11 +4,14 @@ namespace App\Models\Central;
 
 use App\Models\Model;
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Support\Arr;
 
 class LenderFacet extends Model
 {
+    use HasFactory;
+
     public const APPLICANT_COMMERCIAL = 'Commercial';
 
     public const APPLICANT_CONSUMER = 'Consumer';

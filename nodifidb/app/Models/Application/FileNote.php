@@ -3,9 +3,12 @@
 namespace App\Models\Application;
 
 use App\Models\Model;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 
 class FileNote extends Model
 {
+    use HasFactory;
+
     // foreign key name
     protected const FOREIGN_KEY_NAME = 'message_id';
 
@@ -48,7 +51,7 @@ class FileNote extends Model
         'sf_file_note' => 'string',
         'sf_lead' => 'string',
         'sf_opportunity' => 'string',
-        'sf_is_published' => 'integer ',
+        'sf_is_published' => 'integer',
         'sf_created_date' => 'datetime',
         'sf_last_modified_date' => 'datetime',
         'sf_created_by' => 'string',

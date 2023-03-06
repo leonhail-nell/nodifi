@@ -10,12 +10,12 @@ class CalculateServiceTest extends TenantedTestCase
     /** @test */
     public function it_can_run_calculate_service_with_schema_assertion()
     {
-        $this->application = factory(Application::class)->state('commercial-individual', 'with-loan')->create();
+        $application = Application::factory()->commercialIndividual()->withLoan()->create();
 
         $this
             ->postJson(route('run-service', 'calculate'), [
                 'data' => [
-                    'application-id' => $this->application->getKey(),
+                    'application-id' => $application->getKey(),
                 ],
             ], $this->authenticateAs($this->resolveActor('admin')))
             ->assertOk()

@@ -35,8 +35,7 @@ class ApplicationLenderCredentialsTest extends TenantedTestCase
         config(["services.{$lender}" => $defaults]);
 
         /** @var \App\Models\Application\Application $application */
-        $application = factory(Application::class)
-            ->states('target-assister', $applicationState)
+        $application = Application::factory()->targetAssister()->{$applicationState}()
             ->create();
 
         /** @var \App\Lenders\Credentials\Credentials $credentials */
@@ -63,7 +62,7 @@ class ApplicationLenderCredentialsTest extends TenantedTestCase
         string $connectorSlug
     ) {
         /** @var \App\User $owner */
-        $owner = factory(User::class)->create();
+        $owner = User::factory()->create();
 
         /** @var \App\Models\Application\Connector $connector */
         $connector = $owner->ownedConnectors()->create([
@@ -76,8 +75,7 @@ class ApplicationLenderCredentialsTest extends TenantedTestCase
         )->save();
 
         /** @var \App\Models\Application\Application $application */
-        $application = factory(Application::class)
-            ->states('target-lender', $applicationState)
+        $application = Application::factory()->targetLender()->{$applicationState}()
             ->create();
 
         $application->owner()->associate($owner)->save();
@@ -106,7 +104,7 @@ class ApplicationLenderCredentialsTest extends TenantedTestCase
         string $connectorSlug
     ) {
         /** @var \App\User $owner */
-        $owner = factory(User::class)->create();
+        $owner = User::factory()->create();
 
         /** @var \App\Models\Application\Connector $connector */
         $connector = $owner->ownedConnectors()->create([
@@ -116,8 +114,7 @@ class ApplicationLenderCredentialsTest extends TenantedTestCase
         $connector->type()->associate(ConnectorType::firstWhere('slug', $connectorSlug))->save();
 
         /** @var \App\Models\Application\Application $application */
-        $application = factory(Application::class)
-            ->states('target-lender', $applicationState)
+        $application = Application::factory()->targetLender()->{$applicationState}()
             ->create();
 
         $application->owner()->associate($owner)->save();
@@ -131,12 +128,11 @@ class ApplicationLenderCredentialsTest extends TenantedTestCase
     public function it_errors_when_there_is_no_selected_lender_quote_algorithm()
     {
         /** @var \App\Models\Application\Application $application */
-        $application = factory(Application::class)
-            ->states('target-lender')
+        $application = Application::factory()->targetLender()
             ->create();
 
         $application->loan()->save(
-            factory(Loan::class)->create([
+            Loan::factory()->create([
                 'selected_lender_quote_algorithm_slug' => null,
             ])
         );
@@ -151,16 +147,15 @@ class ApplicationLenderCredentialsTest extends TenantedTestCase
     public function it_errors_when_the_selected_lender_quote_algorithm_has_no_connector_type()
     {
         /** @var \App\Models\Application\Application $application */
-        $application = factory(Application::class)
-            ->states('target-lender')
+        $application = Application::factory()->targetLender()
             ->create();
 
-        factory(LenderQuoteAlgorithm::class)->create([
+        LenderQuoteAlgorithm::factory()->create([
             'slug' => 'definitely-exists-without-connector-type',
         ]);
 
         $application->loan()->save(
-            factory(Loan::class)->create([
+            Loan::factory()->create([
                 'selected_lender_quote_algorithm_slug' => 'definitely-exists-without-connector-type',
             ])
         );
@@ -176,7 +171,7 @@ class ApplicationLenderCredentialsTest extends TenantedTestCase
         yield 'Now Finance' => [
             'now-finance',
             ['token-key' => 'the-token-key'],
-            'with-loan-selected-lender-now-finance',
+            'withLoanSelectedLenderNowFinance',
             NowFinanceUnsecured::class,
             ['tokenKey' => 'the-token-key'],
         ];
@@ -184,7 +179,7 @@ class ApplicationLenderCredentialsTest extends TenantedTestCase
         yield 'Plenti - Asset' => [
             'plenti',
             ['partner-asset-id' => 'the partner asset id', 'email' => 'plenti.asset@nodifi.test'],
-            'with-loan-selected-lender-plenti-asset',
+            'withLoanSelectedLenderPlentiAsset',
             PlentiSecured::class,
             ['partnerId' => 'the partner asset id', 'brokerEmail' => 'plenti.asset@nodifi.test'],
         ];
@@ -192,7 +187,7 @@ class ApplicationLenderCredentialsTest extends TenantedTestCase
         yield 'Plenti - Personal' => [
             'plenti',
             ['partner-personal-id' => 'the partner personal id', 'email' => 'plenti.personal@nodifi.test'],
-            'with-loan-selected-lender-plenti-personal',
+            'withLoanSelectedLenderPlentiPersonal',
             PlentiUnsecured::class,
             ['partnerId' => 'the partner personal id', 'brokerEmail' => 'plenti.personal@nodifi.test'],
         ];
@@ -200,7 +195,7 @@ class ApplicationLenderCredentialsTest extends TenantedTestCase
         yield 'Society One' => [
             'society-one',
             ['aggregator-id' => 'the aggregator id', 'broker-id' => 'the broker id', 'api-key' => 'the api key'],
-            'with-loan-selected-lender-society-one',
+            'withLoanSelectedLenderSocietyOne',
             SocietyOneUnsecured::class,
             ['aggregatorId' => 'the aggregator id', 'brokerId' => 'the broker id', 'apiKey' => 'the api key'],
         ];
@@ -211,7 +206,7 @@ class ApplicationLenderCredentialsTest extends TenantedTestCase
         yield 'Now Finance' => [
             'now-finance',
             ['token-key' => 'connector token key'],
-            'with-loan-selected-lender-now-finance',
+            'withLoanSelectedLenderNowFinance',
             NowFinanceUnsecured::class,
             ['tokenKey' => 'connector token key'],
             'connector-submission-personal-now-finance',
@@ -220,7 +215,7 @@ class ApplicationLenderCredentialsTest extends TenantedTestCase
         yield 'Plenti - Personal' => [
             'plenti',
             ['partner-id' => 'connector partner personal id', 'broker-email' => 'plenti.personal@nodifi.test'],
-            'with-loan-selected-lender-plenti-personal',
+            'withLoanSelectedLenderPlentiPersonal',
             PlentiUnsecured::class,
             ['partnerId' => 'connector partner personal id', 'brokerEmail' => 'plenti.personal@nodifi.test'],
             'connector-submission-personal-plenti',
@@ -229,7 +224,7 @@ class ApplicationLenderCredentialsTest extends TenantedTestCase
         yield 'Society One' => [
             'society-one',
             ['aggregator-id' => 'connector aggregator id', 'broker-id' => 'connector broker id', 'api-key' => 'connector api key'],
-            'with-loan-selected-lender-society-one',
+            'withLoanSelectedLenderSocietyOne',
             SocietyOneUnsecured::class,
             ['aggregatorId' => 'connector aggregator id', 'brokerId' => 'connector broker id', 'apiKey' => 'connector api key'],
             'connector-submission-personal-society-one',

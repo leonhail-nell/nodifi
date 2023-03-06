@@ -36,7 +36,7 @@ final class FamResourceTest extends TenantedTestCase
         string $relationship,
         string $model
     ) {
-        $entity = factory($model)->create();
+        $entity = $model::factory()->create();
 
         $this
             ->withResourceType($resource)
@@ -55,7 +55,7 @@ final class FamResourceTest extends TenantedTestCase
         string $relationship,
         string $model
     ) {
-        $entity = factory($model)->create();
+        $entity = $model::factory()->create();
 
         $this
             ->withResourceType($resource)
@@ -75,7 +75,7 @@ final class FamResourceTest extends TenantedTestCase
         string $relationship,
         string $model
     ) {
-        $entity = factory($model)->create();
+        $entity = $model::factory()->create();
 
         $search = $entity->getKey();
 
@@ -104,7 +104,7 @@ final class FamResourceTest extends TenantedTestCase
         string $relationship,
         string $model
     ) {
-        $entity = factory($model)->create();
+        $entity = $model::factory()->create();
 
         $search = $entity->getKey();
 
@@ -133,7 +133,7 @@ final class FamResourceTest extends TenantedTestCase
         string $relationship,
         string $model
     ) {
-        $entity = factory($model)->create();
+        $entity = $model::factory()->create();
 
         $search = $entity->getKey();
 
@@ -161,7 +161,7 @@ final class FamResourceTest extends TenantedTestCase
         string $relationship,
         string $model
     ) {
-        $entity = factory($model)->create();
+        $entity = $model::factory()->create();
 
         $search = $entity->getKey();
 
@@ -189,7 +189,7 @@ final class FamResourceTest extends TenantedTestCase
         string $relationship,
         string $model
     ) {
-        $entity = factory($model)->create(['id' => '123']);
+        $entity = $model::factory()->create(['id' => '123']);
 
         $this
             ->withResourceType($resource)
@@ -208,7 +208,7 @@ final class FamResourceTest extends TenantedTestCase
         string $relationship,
         string $model
     ) {
-        $entity = factory($model)->create(['id' => '123']);
+        $entity = $model::factory()->create(['id' => '123']);
 
         $this
             ->withResourceType($resource)

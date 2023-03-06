@@ -5,9 +5,11 @@ namespace App\Models\Application;
 use App\Models\Concerns\CastsEnums;
 use App\Models\Model;
 use App\Nodifi\Enum\Values\Assister as AssisterSlug;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 
 class Assister extends Model
 {
+    use HasFactory;
     use CastsEnums;
 
     protected const FOREIGN_KEY_NAME = 'assister_id';

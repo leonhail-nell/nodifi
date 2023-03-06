@@ -134,7 +134,7 @@ class SendEmailTest extends TenantedTestCase
     /** @test */
     public function it_sends_correct_forgot_password_user_email()
     {
-        $user = factory(User::class)->make();
+        $user = User::factory()->make();
 
         $data = (object) [
             'to' => $user->email,
@@ -164,10 +164,10 @@ class SendEmailTest extends TenantedTestCase
     public function it_sends_correct_applicant_invite_email()
     {
         /** @var \App\User $user */
-        $user = factory(User::class)->make();
+        $user = User::factory()->make();
 
         /** @var \App\Models\Application\Application $application */
-        $application = factory(Application::class)->make();
+        $application = Application::factory()->make();
 
         $data = (object) [
             'to' => $user->email,
@@ -197,13 +197,13 @@ class SendEmailTest extends TenantedTestCase
     public function it_sends_correct_flow_completed_by_applicant_email()
     {
         /** @var \App\User $applicant */
-        $applicant = factory(User::class)->make();
+        $applicant = User::factory()->make();
 
         /** $var \App\Models\Application\Person $person */
-        $person = factory(Person::class)->make();
+        $person = Person::factory()->make();
 
         /** @var \App\Models\Application\Application $application */
-        $application = factory(Application::class)->make();
+        $application = Application::factory()->make();
 
         $data = (object) [
             'to' => 'michael.dyrynda@nodifi.com.au',
@@ -228,7 +228,7 @@ class SendEmailTest extends TenantedTestCase
     public function it_sends_correct_flow_completed_by_guest_applicant_email()
     {
         /** @var \App\Models\Application\Application $application */
-        $application = factory(Application::class)->make();
+        $application = Application::factory()->make();
 
         $data = (object) [
             'to' => 'michael.dyrynda@nodifi.com.au',

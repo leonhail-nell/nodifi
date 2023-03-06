@@ -3,9 +3,12 @@
 namespace App\Models\Application;
 
 use App\Models\Model;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 
 class Quote extends Model
 {
+    use HasFactory;
+
     // default `type`
     const TYPE = 'quotes';
 

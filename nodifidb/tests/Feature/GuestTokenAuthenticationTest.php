@@ -29,7 +29,7 @@ class GuestTokenAuthenticationTest extends TenantedTestCase
     /** @test */
     public function it_allows_a_guest_to_access_their_guest_application_with_a_guid_key()
     {
-        $application = factory(Application::class)->state('guest')->create();
+        $application = Application::factory()->guest()->create();
 
         $this
             ->withResourceType('applications')
@@ -44,7 +44,7 @@ class GuestTokenAuthenticationTest extends TenantedTestCase
     /** @test */
     public function it_disallows_a_guest_to_access_a_guest_application_with_an_invalid_guid_key()
     {
-        $application = factory(Application::class)->state('guest')->create();
+        $application = Application::factory()->guest()->create();
 
         $this
             ->withResourceType('applications')
@@ -60,7 +60,7 @@ class GuestTokenAuthenticationTest extends TenantedTestCase
     public function it_disallows_a_guest_to_access_a_guest_application_without_a_guid_key()
     {
         /** @var \App\Models\Application\Application $application */
-        $application = factory(Application::class)->state('guest')->create();
+        $application = Application::factory()->guest()->create();
 
         $this
             ->withResourceType('applications')
@@ -72,7 +72,7 @@ class GuestTokenAuthenticationTest extends TenantedTestCase
     public function it_disallows_guest_access_to_an_application_that_is_owned_by_a_user()
     {
         /** @var \App\Models\Application\Application $application */
-        $application = factory(Application::class)->state('owned')->create();
+        $application = Application::factory()->owned()->create();
 
         $this
             ->withResourceType('applications')

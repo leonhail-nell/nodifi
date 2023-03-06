@@ -32,7 +32,7 @@ class KindTest extends TenantedTestCase
     public function it_checks_the_schema_format_of_a_single_kind()
     {
         /** @var \App\Models\Application\Kind $kind */
-        $kind = factory(Kind::class)->create();
+        $kind = Kind::factory()->create();
 
         $this
             ->withResourceType('kinds')

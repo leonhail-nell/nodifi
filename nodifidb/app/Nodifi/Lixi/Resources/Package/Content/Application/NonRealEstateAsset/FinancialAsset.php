@@ -5,12 +5,15 @@ namespace App\Nodifi\Lixi\Resources\Package\Content\Application\NonRealEstateAss
 use App\Nodifi\Lixi\Enum\FinancialAssetType;
 use App\Nodifi\Lixi\Enum\YesNo;
 use App\Nodifi\Lixi\LixiDataTransferObject;
+use App\Nodifi\Lixi\Resources\Concerns\HasDescription;
 use App\Nodifi\Lixi\Resources\Contracts\AssetDescriptor;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\NonRealEstateAsset\FinancialAsset\Shares;
 use App\Nodifi\Lixi\Resources\Types\FinancialAccount;
 
 class FinancialAsset extends LixiDataTransferObject implements AssetDescriptor
 {
+    use HasDescription;
+
     public ?FinancialAccount $accountNumber;
 
     public ?string $description;

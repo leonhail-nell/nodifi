@@ -15,7 +15,7 @@ class Schema extends BaseSchema
             'source' => [
                 self::DATA => function () use ($resource) {
                     // NOTE: This will depend to Laravel instead of JSON API Package because in the package, if its morphTo relationship, the data will be placed to $resource attribute with "able" suffix.
-                    return (Quote::find($resource->id)->source) ? $resource->source()->first() : null;
+                    return Quote::with('source')->firstWhere('id', $resource->id)?->source ?: null;
                 },
             ],
         ]);

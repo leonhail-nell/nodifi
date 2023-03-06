@@ -31,7 +31,7 @@ class CalculateServiceTest extends TenantedTestCase
 
         Service::$routeName = 'calculate';
 
-        $this->application = factory(Application::class)->state('commercial-individual', 'with-loan')->create();
+        $this->application = Application::factory()->commercialIndividual()->withLoan()->create();
     }
 
     /** @test */
@@ -174,7 +174,7 @@ class CalculateServiceTest extends TenantedTestCase
         string $loanType,
         string $expectedCommercialAppLoanType
     ) {
-        $application = factory(Application::class)->state('commercial-entity', 'with-loan')->create();
+        $application = Application::factory()->commercialEntity()->withLoan()->create();
         $application->loan()->update(['loan_type' => $loanType]);
 
         $this
@@ -200,7 +200,7 @@ class CalculateServiceTest extends TenantedTestCase
         string $expectedCommercialAppLoanType,
         string $expectedConsumerAppLoanType
     ) {
-        $application = factory(Application::class)->state('consumer-individual', 'with-loan')->create();
+        $application = Application::factory()->consumerIndividual()->withLoan()->create();
         $application->loan()->update(['loan_type' => $loanType]);
 
         $this
@@ -219,13 +219,13 @@ class CalculateServiceTest extends TenantedTestCase
     public function calculateApplicationTypeProvider(): iterable
     {
         yield 'Commercial - Sole Trader' => [function () {
-            $application = factory(Application::class)->state('commercial-individual', 'with-loan')->create();
+            $application = Application::factory()->commercialIndividual()->withLoan()->create();
 
             return $application;
         }, 'Commercial - Sole Trader'];
 
         yield 'Commercial - Company' => [function () {
-            $application = factory(Application::class)->state('commercial-entity', 'with-loan')->create();
+            $application = Application::factory()->commercialEntity()->withLoan()->create();
 
             $application->loan->first()->kind()->associate(Kind::make()->forceFill([
                 'id' => LoanKind::company(),
@@ -235,30 +235,30 @@ class CalculateServiceTest extends TenantedTestCase
         }, 'Commercial - Company'];
 
         yield 'Commercial - Partnership' => [function () {
-            $application = factory(Application::class)->state('commercial-entity')->create();
+            $application = Application::factory()->commercialEntity()->create();
 
             $application->loan()->delete();
-            $application->loan()->save(factory(Loan::class)->state('commercial-entity')->create(['kind_id' => '2-3']));
+            $application->loan()->save(Loan::factory()->commercialEntity()->create(['kind_id' => '2-3']));
 
             return $application->fresh();
         }, 'Commercial - Partnership'];
 
         yield 'Commercial - Trust - Individual Trustee' => [function () {
-            $application = factory(Application::class)->state('commercial-entity')->create();
+            $application = Application::factory()->commercialEntity()->create();
 
             $application->loan()->delete();
-            $application->loan()->save(factory(Loan::class)->state('commercial-entity')->create(['kind_id' => '2-4']));
+            $application->loan()->save(Loan::factory()->commercialEntity()->create(['kind_id' => '2-4']));
 
             return $application->fresh();
         }, 'Commercial - Trust - Individual Trustee'];
 
         yield 'Commercial - Trust - Company Trustee' => [function () {
-            $application = factory(Application::class)->state('commercial-entity')->create();
+            $application = Application::factory()->commercialEntity()->create();
 
             $application->loan()->delete();
-            $application->loan()->save(factory(Loan::class)->state('commercial-entity')->create(['kind_id' => '2-4']));
+            $application->loan()->save(Loan::factory()->commercialEntity()->create(['kind_id' => '2-4']));
 
-            $business = factory(Business::class)->create(['kind_id' => (string) BusinessKind::company()]);
+            $business = Business::factory()->create(['kind_id' => (string) BusinessKind::company()]);
 
             $applicationBusinessFirstChild = $application->primaryBusiness()->childParts()->first();
             $applicationBusinessFirstChild->child()->associate($business);
@@ -268,10 +268,10 @@ class CalculateServiceTest extends TenantedTestCase
         }, 'Commercial - Trust - Company Trustee'];
 
         yield 'Commercial - PAYG Chattel Mortgage' => [function () {
-            $application = factory(Application::class)->state('commercial-entity')->create();
+            $application = Application::factory()->commercialEntity()->create();
 
             $application->loan()->delete();
-            $application->loan()->save(factory(Loan::class)->state('commercial-entity')->create([
+            $application->loan()->save(Loan::factory()->commercialEntity()->create([
                 'kind_id' => (string) LoanKind::individual(),
             ]));
 
@@ -279,9 +279,9 @@ class CalculateServiceTest extends TenantedTestCase
         }, 'Commercial - PAYG Chattel Mortgage'];
 
         yield 'Consumer - Individual - Non Borrowing Spouse' => [function () {
-            $application = factory(Application::class)->state('consumer-individual')->create();
+            $application = Application::factory()->consumerIndividual()->create();
 
-            $spouse = factory(Person::class)->state('primary-person')->create();
+            $spouse = Person::factory()->primaryPerson()->create();
             $part = $spouse->parentParts()->create();
             $part->kind()->associate(Kind::make()->forceFill(['id' => (string) Part::nonBorrowingSpouse()]));
             $part->save();
@@ -292,13 +292,13 @@ class CalculateServiceTest extends TenantedTestCase
         }, 'Consumer - Individual - Non Borrowing Spouse'];
 
         yield 'Consumer - Joint' => [function () {
-            $application = factory(Application::class)->state('consumer-joint')->create();
+            $application = Application::factory()->consumerJoint()->create();
 
             return $application->fresh();
         }, 'Consumer - Joint'];
 
         yield 'Consumer - Individual' => [function () {
-            $application = factory(Application::class)->state('consumer-individual')->create();
+            $application = Application::factory()->consumerIndividual()->create();
 
             return $application->fresh();
         }, 'Consumer - Individual'];

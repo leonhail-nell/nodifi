@@ -28,9 +28,9 @@ class TermsAndCommitmentsTest extends TenantedTestCase
      */
     public function application_can_have_multiple_lender_commitments()
     {
-        $application = factory(Application::class)->create();
+        $application = Application::factory()->create();
         $application->loan()->save(
-            factory(Loan::class)->make()
+            Loan::factory()->make()
         );
 
         $groupSlugs = [
@@ -74,7 +74,7 @@ class TermsAndCommitmentsTest extends TenantedTestCase
         array $termSlugs,
         array $expectedResult
     ) {
-        $application = factory(Application::class)->create();
+        $application = Application::factory()->create();
 
         $groupSlugs = ['plenti-asset-submission', 'society-pl-submission',
             'now-pl-submission-individual', 'now-pl-submission-joint',

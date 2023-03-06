@@ -72,8 +72,7 @@ final class ApplicationSnapshotServiceTest extends ApplicationInfoServiceTest
     public function it_handles_invalid_monthly_frequency()
     {
         /** @var \App\Models\Application\Application $application */
-        $application = factory(Application::class)
-            ->states('grouped', 'consumer-joint', 'app-summary')
+        $application = Application::factory()->grouped()->consumerJoint()->appSummary()
             ->create();
 
         $application->expenses()->create([
@@ -107,8 +106,7 @@ final class ApplicationSnapshotServiceTest extends ApplicationInfoServiceTest
     public function it_returns_other_application_info_partner_selection_and_actual_selection_with_matched_data()
     {
         /** @var \App\Models\Application\Application $application */
-        $application = factory(Application::class)
-            ->states('grouped', 'consumer-joint', 'app-summary')
+        $application = Application::factory()->grouped()->consumerJoint()->appSummary()
             ->create();
 
         $response = $this
@@ -158,8 +156,7 @@ final class ApplicationSnapshotServiceTest extends ApplicationInfoServiceTest
     public function it_returns_role_tree_with_included_businesses_people_parts()
     {
         /** @var \App\Models\Application\Application $application */
-        $application = factory(Application::class)
-            ->states('grouped', 'commercial-entity', 'app-summary')
+        $application = Application::factory()->grouped()->commercialEntity()->appSummary()
             ->create();
 
         $response = $this
@@ -204,11 +201,7 @@ final class ApplicationSnapshotServiceTest extends ApplicationInfoServiceTest
     public function role_tree_is_not_available_and_finance_position_is_available(?string $kind)
     {
         /** @var \App\Models\Application\Application $application */
-        $application = factory(Application::class)
-           ->states(
-               'grouped',
-               'commercial-individual',
-               'app-summary')
+        $application = Application::factory()->grouped()->commercialIndividual()->appSummary()
             ->create();
 
         $application->loan()->update([
@@ -232,8 +225,7 @@ final class ApplicationSnapshotServiceTest extends ApplicationInfoServiceTest
     public function ensures_the_primary_applicant_sets_correctly_without_calculations_record()
     {
         /** @var \App\Models\Application\Application $application */
-        $application = factory(Application::class)
-            ->states('grouped', 'consumer-individual', 'app-summary')
+        $application = Application::factory()->grouped()->consumerIndividual()->appSummary()
             ->create();
 
         $application->calculation->forceFill([

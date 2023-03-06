@@ -5,10 +5,10 @@ namespace Tests\Feature\Lenders\Requests\SubmitApplication;
 use App\Lenders\Integrations\SocietyOne\Requests\SubmitApplicationQuoteRequest;
 use App\Lenders\Integrations\SocietyOne\Requests\SubmitApplicationRequest as SocietyOneSubmitApplicationRequest;
 use App\Models\Application\Application;
-use Carbon\Carbon;
+use Database\Seeders\Tests\SubmittableApplicationsTestSeeder;
+use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Storage;
 use Spatie\Snapshots\MatchesSnapshots;
-use SubmittableApplicationsTestSeeder;
 use Tests\Concerns\HasPayloads;
 use Tests\TenantedTestCase;
 
@@ -22,7 +22,7 @@ class SocietyOneTest extends TenantedTestCase
     use HasPayloads;
     use MatchesSnapshots;
 
-    public function setUp(): void
+    protected function setUp(): void
     {
         parent::setUp();
 

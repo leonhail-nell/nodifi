@@ -49,7 +49,7 @@ class RegisteredTest extends TenantedTestCase
     {
         /** @var \App\Models\Application $application */
         $application = $this->actor->applications()->save(
-            factory(Application::class)->make([
+            Application::factory()->make([
                 'owner_user_id' => $this->actor->getKey(),
             ])
         );
@@ -64,11 +64,11 @@ class RegisteredTest extends TenantedTestCase
     public function can_update_an_application()
     {
         /** @var \App\Models\Application\Person $person */
-        $person = factory(Person::class)->create();
+        $person = Person::factory()->create();
 
         /** @var \App\Models\Application $application */
         $application = $this->actor->applications()->save(
-            factory(Application::class)->make([
+            Application::factory()->make([
                 'owner_user_id' => $this->actor->getKey(),
                 'target' => null,
             ])
@@ -93,7 +93,7 @@ class RegisteredTest extends TenantedTestCase
     {
         /** @var \App\Models\Application $application */
         $application = $this->actor->applications()->save(
-            factory(Application::class)->make([
+            Application::factory()->make([
                 'owner_user_id' => $this->actor->id,
             ])
         );
@@ -112,7 +112,7 @@ class RegisteredTest extends TenantedTestCase
     public function cannot_read_an_application_belonging_to_somebody_else()
     {
         /** @var \App\Models\Application $application */
-        $application = factory(Application::class)->state('owned')->create();
+        $application = Application::factory()->owned()->create();
 
         $this
             ->withResourceType('applications')
@@ -124,10 +124,10 @@ class RegisteredTest extends TenantedTestCase
     public function cannot_update_an_application_belonging_to_somebody_else()
     {
         /** @var \App\Models\Application\Person $person */
-        $person = factory(Person::class)->create();
+        $person = Person::factory()->create();
 
         /** @var \App\Models\Application $application */
-        $application = factory(Application::class)->state('owned')->create();
+        $application = Application::factory()->owned()->create();
 
         $this
             ->withResourceType('applications')
@@ -146,7 +146,7 @@ class RegisteredTest extends TenantedTestCase
     public function cannot_delete_an_application_belonging_to_somebody_else()
     {
         /** @var \App\Models\Application $application */
-        $application = factory(Application::class)->state('owned')->create();
+        $application = Application::factory()->owned()->create();
 
         $this
             ->withResourceType('applications')

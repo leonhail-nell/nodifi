@@ -22,12 +22,12 @@ class AssociateCompanyApplicantTest extends TenantedTestCase
     public function it_associates_company_applicants()
     {
         $traveler = LixiTraveler::make()->setApplication(
-            $application = factory(Application::class)->state('with-loan')->create()
+            $application = Application::factory()->withLoan()->create()
         )->setLixiPackage(LixiPackage::make($this->fixture('lixi/package/mycrm-company-asset-association')));
 
         $traveler->setFamResource(
             'Address_7645994',
-            $address = $application->addresses()->save(factory(Address::class)->make())->getKey()
+            $address = $application->addresses()->save(Address::factory()->make())->getKey()
         );
 
         $this->invokeAction(AssociateCompanyApplicants::class, $traveler);

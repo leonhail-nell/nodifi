@@ -23,7 +23,7 @@ class AssociateLivingExpensesTest extends TenantedTestCase
     public function it_associates_living_expenses_with_an_application()
     {
         $traveler = LixiTraveler::make()->setApplication(
-            factory(Application::class)->create()
+            Application::factory()->create()
         )->setLixiPackage(LixiPackage::make($this->fixture('lixi/package/mycrm-2521440')));
 
         $this->invokeAction(AssociateLivingExpenses::class, $traveler);
@@ -39,12 +39,12 @@ class AssociateLivingExpensesTest extends TenantedTestCase
     public function it_associates_living_expenses_with_an_applicant()
     {
         $traveler = LixiTraveler::make()->setApplication(
-            $application = factory(Application::class)->create()
+            $application = Application::factory()->create()
         )->setLixiPackage(LixiPackage::make($this->fixture('lixi/package/mycrm-2521440')));
 
         $traveler->setFamResource(
             'Family_5163095',
-            ($person = $application->people()->save(factory(Person::class)->make()))->getKey()
+            ($person = $application->people()->save(Person::factory()->make()))->getKey()
         );
 
         $this->invokeAction(AssociateLivingExpenses::class, $traveler);
@@ -65,17 +65,17 @@ class AssociateLivingExpensesTest extends TenantedTestCase
     public function it_associates_living_expenses_with_all_applicants()
     {
         $traveler = LixiTraveler::make()->setApplication(
-            $application = factory(Application::class)->create()
+            $application = Application::factory()->create()
         )->setLixiPackage(LixiPackage::make($this->fixture('lixi/package/mycrm-b7cd9129-6f0a-47a8-b2a8-d53dcccdb8aa-multiple-applicant-expenses')));
 
         $traveler->setFamResource(
             'Family_7635048',
-            ($person1 = $application->people()->save(factory(Person::class)->make()))->getKey()
+            ($person1 = $application->people()->save(Person::factory()->make()))->getKey()
         );
 
         $traveler->setFamResource(
             'Family_7642234',
-            ($person2 = $application->people()->save(factory(Person::class)->make()))->getKey()
+            ($person2 = $application->people()->save(Person::factory()->make()))->getKey()
         );
 
         $this->invokeAction(AssociateLivingExpenses::class, $traveler);
@@ -95,7 +95,7 @@ class AssociateLivingExpensesTest extends TenantedTestCase
     public function it_handles_no_expense_details()
     {
         $traveler = LixiTraveler::make()->setApplication(
-            factory(Application::class)->create()
+            Application::factory()->create()
         )->setLixiPackage(LixiPackage::make([
             'Package' => [
                 'Content' => [
@@ -120,7 +120,7 @@ class AssociateLivingExpensesTest extends TenantedTestCase
     public function it_handles_no_category_details()
     {
         $traveler = LixiTraveler::make()->setApplication(
-            factory(Application::class)->create()
+            Application::factory()->create()
         )->setLixiPackage(LixiPackage::make([
             'Package' => [
                 'Content' => [
@@ -157,7 +157,7 @@ class AssociateLivingExpensesTest extends TenantedTestCase
     public function it_increments_existing_living_expense_records_of_the_same_kind()
     {
         $traveler = LixiTraveler::make()->setApplication(
-            $application = factory(Application::class)->create()
+            $application = Application::factory()->create()
         )->setLixiPackage(LixiPackage::make([
             'Package' => [
                 'Content' => [

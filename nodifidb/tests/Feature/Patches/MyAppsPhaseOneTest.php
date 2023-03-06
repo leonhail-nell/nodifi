@@ -6,7 +6,7 @@ use App\Models\Application\Application;
 use App\Models\Application\Loan;
 use App\Models\Application\Purchase;
 use App\Nodifi\Enum\Kinds\Purchase as KindsPurchase;
-use MyAppsPhaseOnePatch;
+use Database\Seeders\DataMassage\MyAppsPhaseOnePatch;
 use Tests\TenantedTestCase;
 
 class MyAppsPhaseOneTest extends TenantedTestCase
@@ -15,7 +15,7 @@ class MyAppsPhaseOneTest extends TenantedTestCase
     public function it_maps_loan_fields_correctly()
     {
         /** @var \App\Models\Application\Loan $loan */
-        $loan = factory(Loan::class)->create([
+        $loan = Loan::factory()->create([
             'quoted_term_months' => 12,
             'requested_term_months' => null,
             'quoted_payment_terms' => 'In Arrears',
@@ -27,7 +27,7 @@ class MyAppsPhaseOneTest extends TenantedTestCase
         ]);
 
         $this->seed(MyAppsPhaseOnePatch::class);
-        // dd($loan->toArray());
+
         tap($loan->refresh(), function (Loan $loan) {
             $this->assertEquals(12, $loan->requested_term_months);
             $this->assertEquals('In Arrears', $loan->requested_payment_terms);
@@ -40,7 +40,7 @@ class MyAppsPhaseOneTest extends TenantedTestCase
     public function it_does_not_set_the_application_target_to_lender()
     {
         /** @var \App\Models\Application\Application $application */
-        $application = factory(Application::class)->create([
+        $application = Application::factory()->create([
             'target' => null,
         ]);
 
@@ -53,12 +53,12 @@ class MyAppsPhaseOneTest extends TenantedTestCase
     public function it_does_not_set_application_target_to_assister()
     {
         /** @var \App\Models\Application\Application $application */
-        $application = factory(Application::class)->create([
+        $application = Application::factory()->create([
             'target' => null,
         ]);
 
         $application->loan()->save(
-            factory(Loan::class)->make([
+            Loan::factory()->make([
                 'submit_to_lender' => 'nodifi',
             ])
         );
@@ -72,13 +72,13 @@ class MyAppsPhaseOneTest extends TenantedTestCase
     public function it_correctly_differentiates_plenti_asset_and_personal()
     {
         /** @var \App\Models\Application\Loan $personal */
-        $personal = factory(Loan::class)->create([
+        $personal = Loan::factory()->create([
             'quoted_lender_selected' => 'Plenti',
             'loan_type' => 'Unsecured',
         ]);
 
         /** @var \App\Models\Application\Loan $asset */
-        $asset = factory(Loan::class)->states('with-application')->create([
+        $asset = Loan::factory()->withApplication()->create([
             'quoted_lender_selected' => 'Plenti',
         ]);
 
@@ -92,11 +92,11 @@ class MyAppsPhaseOneTest extends TenantedTestCase
     public function it_does_not_modify_lender_quote_algorithm_for_non_plenti_asset_finance()
     {
         /** @var \App\Models\Application\Loan $asset */
-        $asset = factory(Loan::class)->states('with-application')->create([
+        $asset = Loan::factory()->withApplication()->create([
             'quoted_lender_selected' => 'NowFinance',
         ]);
         $asset->application->purchases()->save(
-            factory(Purchase::class)->create([
+            Purchase::factory()->create([
                 'kind_id' => (string) KindsPurchase::purchase(),
             ])
         );
@@ -112,7 +112,7 @@ class MyAppsPhaseOneTest extends TenantedTestCase
     public function it_ignores_unrecognised_quoted_lender_selected_values()
     {
         /** @var \App\Models\Application\Loan $loan */
-        $loan = factory(Loan::class)->create([
+        $loan = Loan::factory()->create([
             'quoted_lender_selected' => 'Some Unrecognised Lender',
             'selected_lender_quote_algorithm_slug' => null,
         ]);
@@ -132,7 +132,7 @@ class MyAppsPhaseOneTest extends TenantedTestCase
         ?string $lenderQuoteAlgorithmSlug
     ) {
         /** @var \App\Models\Application\Loan $loan */
-        $loan = factory(Loan::class)->create([
+        $loan = Loan::factory()->create([
             'quoted_lender_selected' => $quotedLenderSelected,
             'selected_lender_quote_algorithm_slug' => null,
         ]);

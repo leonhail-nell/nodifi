@@ -14,7 +14,7 @@ class GetApplicationReportsTest extends TestCase
 {
     protected FakeSimpleKycClient $client;
 
-    public function setUp(): void
+    protected function setUp(): void
     {
         parent::setUp();
 

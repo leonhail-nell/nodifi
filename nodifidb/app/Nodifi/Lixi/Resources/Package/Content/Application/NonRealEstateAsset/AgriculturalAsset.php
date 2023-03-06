@@ -11,11 +11,13 @@ use App\Nodifi\Lixi\Enum\GoodToBeUsedLocation;
 use App\Nodifi\Lixi\Enum\LandAreaUnits;
 use App\Nodifi\Lixi\Enum\UsageUnitOfMeasurement;
 use App\Nodifi\Lixi\LixiDataTransferObject;
+use App\Nodifi\Lixi\Resources\Concerns\HasDescription;
 use App\Nodifi\Lixi\Resources\Contracts\AssetDescriptor;
-use Illuminate\Support\Carbon;
+use Carbon\CarbonInterface;
 
 class AgriculturalAsset extends LixiDataTransferObject implements AssetDescriptor
 {
+    use HasDescription;
     use ParsesDates;
 
     public ?string $additionalIDType;
@@ -63,7 +65,7 @@ class AgriculturalAsset extends LixiDataTransferObject implements AssetDescripto
 
     public ?AuState $registeredInState;
 
-    public ?Carbon $registrationExpiryDate;
+    public ?CarbonInterface $registrationExpiryDate;
 
     public ?string $registrationNumber;
 

@@ -6,14 +6,14 @@ namespace App\Lenders\Integrations\Wisr\DataTransferObjects\Applicant\Identities
 
 use App\Models\Application\Person;
 use App\Nodifi\Enum\Values\Lookups\Wisr\State;
-use Carbon\Carbon;
+use Carbon\CarbonInterface;
 use Spatie\DataTransferObject\DataTransferObject;
 
 final class DriverLicence extends DataTransferObject
 {
     public ?string $cardNumber;
 
-    public Carbon $expiryDate;
+    public CarbonInterface $expiryDate;
 
     public string $number;
 

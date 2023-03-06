@@ -21,7 +21,7 @@ class AssociateLoanTest extends TenantedTestCase
     public function it_associates_a_loan_with_an_application()
     {
         $traveler = LixiTraveler::make()->setApplication(
-            factory(Application::class)->create()
+            Application::factory()->create()
         )->setLixiPackage(LixiPackage::make($this->fixture('lixi/package/mycrm-2521440')));
 
         $this->invokeAction(AssociateLoan::class, $traveler);

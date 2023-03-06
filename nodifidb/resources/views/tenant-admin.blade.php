@@ -135,7 +135,7 @@
 			                <tr>
 				                <td>
 				                    <h1>{{ config('app.name') }}
-					                    <span class="base-domain">{{ config('tenancy.central_domain') }}</span>
+					                    <span class="base-domain">{{ Arr::last(config('tenancy.central_domains')) }}</span>
 					                    <span class="badge">{{ app()->environment() }}</span>
 					                </h1>
 				                </td>
@@ -145,14 +145,14 @@
 					                <!-- <a style="font-size: 18px; font-weight:bold;" href="api/docs/v1" >API Docs</a> -->
 				                </td>
 	
-	                      @unless (app()->isLocal())
+	                      @auth
 	                        <td style="text-align: right;">
 	                          <form action="{{ url('logout') }}" method="POST">
 	                            {{ csrf_field() }}
 	                            <button type="submit" class="btn submit-btn-tertiary">Logout</button>
 	                          </form>
 	                        </td>
-	                      @endunless
+	                      @endauth
 	
 			                </tr>
 		                </table>
@@ -162,10 +162,19 @@
 	                  <div class="alert alert-success">
 	                    {!! session('message') !!}
 	                  </div>
+                @elseif ($errors->any())
+                    <div class="alert alert-danger">
+                        <p>There was one or more errors with your submission:</p>
+                        <ul>
+                            @foreach ($errors->all() as $error)
+                                <li>{{ $error }}</li>
+                            @endforeach
+                        </ul>
+                    </div>
 	                @endif
 
 	                <div class="title m-b-md">
-	                    Tenant List
+	                    Tenant List 
 	                </div>
 	
 	                <table>
@@ -183,33 +192,33 @@
 	
 	                    @foreach($tenants as $tenant)
 	                    <tr>
-	                      <td><a href="//{{ $tenant->domains[0] }}" target="_blank"><?php echo str_replace('.'.Request::getHost(), '', $tenant->domains[0]) ?></a></td>
-	                      <td>{{ $tenant->data['id'] }}</td>
+                          <td><a href="//{{ $tenant->domains->first()?->domain }}" target="_blank"><?php echo str_replace('.'.Request::getHost(), '', $tenant->domains->first()?->domain) ?></a></td>
+	                      <td>{{ $tenant->id }}</td>
 	                      <td>
 	                        <form action="{{ url('tenant-admin/migrate') }}" method="POST">
 	                          @csrf
-	                          <input type="hidden" name="tenant_uuid" value="{{ $tenant->data['id'] }}" />
+	                          <input type="hidden" name="tenant_uuid" value="{{ $tenant->id }}" />
 	                          <button type="submit" class="btn btn-primary">Migrate</button>
 	                        </form>
 	                      </td>
 	                      <td>
 	                        <form action="{{ url('tenant-admin/seed') }}" method="POST">
 	                          @csrf
-	                          <input type="hidden" name="tenant_uuid" value="{{ $tenant->data['id'] }}" />
+	                          <input type="hidden" name="tenant_uuid" value="{{ $tenant->id }}" />
 	                          <button type="submit" class="btn btn-primary">Seed</button>
 	                        </form>
 	                      </td>
 	                      <td>
 	                        <form action="{{ url('tenant-admin/setup-flex') }}" method="POST">
 	                          @csrf
-	                          <input type="hidden" name="tenant_uuid" value="{{ $tenant->data['id'] }}" />
+	                          <input type="hidden" name="tenant_uuid" value="{{ $tenant->id }}" />
 	                          <button type="submit" class="btn btn-primary">Flex</button>
 	                        </form>
 	                      </td>
 	                      <td>
 	                        <form action="{{ url('tenant-admin/seed-quotable-app') }}" method="POST">
 	                          @csrf
-	                          <input type="hidden" name="tenant_uuid" value="{{ $tenant->data['id'] }}" />
+	                          <input type="hidden" name="tenant_uuid" value="{{ $tenant->id }}" />
 	                          <button type="submit" class="btn btn-primary">Quotable</button>
 	                        </form>
 	                      </td>
@@ -220,14 +229,14 @@
 	                        <td>
 	                          <form action="{{ url('tenant-admin/refresh') }}" method="POST">
 	                            @csrf
-	                            <input type="hidden" name="tenant_uuid" value="{{ $tenant->data['id'] }}" />
+                              <input type="hidden" name="tenant_uuid" value="{{ $tenant->id }}" />
 	                            <button type="submit" class="btn btn-danger">Refresh</button>
 	                          </form>
 	                        </td>
 	                        <td>
 	                          <form action="{{ url('tenant-admin/delete') }}" method="POST">
 	                            @csrf
-	                            <input type="hidden" name="tenant_uuid" value="{{ $tenant->data['id'] }}" />
+	                            <input type="hidden" name="tenant_uuid" value="{{ $tenant->id }}" />
 	                            <button type="submit" class="btn btn-danger">Delete</button>
 	                          </form>
 	                        </td>

@@ -5,13 +5,13 @@ namespace App\Nodifi\Lixi\Resources\Package\Content\Application\LendingGuarantee
 use App\Nodifi\Lixi\Concerns\ParsesDates;
 use App\Nodifi\Lixi\Enum\YesNo;
 use App\Nodifi\Lixi\LixiDataTransferObject;
-use Illuminate\Support\Carbon;
+use Carbon\CarbonInterface;
 
 class Interview extends LixiDataTransferObject
 {
     use ParsesDates;
 
-    public ?Carbon $date;
+    public ?CarbonInterface $date;
 
     public ?string $details;
 

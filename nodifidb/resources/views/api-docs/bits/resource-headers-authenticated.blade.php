@@ -1,4 +1,3 @@
-
 {{-- <h6><strong>As Authenticated User</strong></h6> --}}
 
 <div class="table-responsive mb-5">

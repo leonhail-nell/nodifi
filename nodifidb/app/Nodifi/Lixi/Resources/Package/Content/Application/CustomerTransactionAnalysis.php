@@ -7,7 +7,7 @@ use App\Nodifi\Lixi\Concerns\Sequenced;
 use App\Nodifi\Lixi\Concerns\UniquelyIdentified;
 use App\Nodifi\Lixi\LixiDataTransferObject;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\CustomerTransactionAnalysis\Result;
-use Illuminate\Support\Carbon;
+use Carbon\CarbonInterface;
 
 class CustomerTransactionAnalysis extends LixiDataTransferObject
 {
@@ -22,11 +22,11 @@ class CustomerTransactionAnalysis extends LixiDataTransferObject
 
     public ?string $dataAggregator;
 
-    public ?Carbon $endDate;
+    public ?CarbonInterface $endDate;
 
     public ?Result $result;
 
-    public ?Carbon $startDate;
+    public ?CarbonInterface $startDate;
 
     /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\CustomerTransactionAnalysis\Transaction[]|null */
     public ?array $transaction;

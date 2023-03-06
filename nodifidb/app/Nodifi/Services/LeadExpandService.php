@@ -126,7 +126,7 @@ class LeadExpandService extends Service
     private function mapLeadDataToFam($lead, $application, $appType)
     {
         // * Update Application Status and Stage if Scenario --------------------------------------------------------
-        if (optional(Form::tryFrom($lead->form))->isScenario()) {
+        if (Form::tryFrom($lead->form)?->equals(Form::scenario()) ?: false) {
             $application->update([
                 'status' => ApplicationStatus::draft(),
                 'stage' => ApplicationStage::active(),

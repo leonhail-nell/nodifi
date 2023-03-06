@@ -16,7 +16,7 @@ class AdminTest extends TenantedTestCase
     public function it_can_authenticate_as_an_admin_user()
     {
         $client = $this->createClient(
-            $user = factory(User::class)->states('active', 'admin')->create([
+            $user = User::factory()->active()->admin()->create([
                 'password' => '$2y$10$SPoygOC05qJFpYSkze1dHO56u2geiZQ1qLAXZ/XFHpzl7IwqPEi5m', // secret
             ])
         );

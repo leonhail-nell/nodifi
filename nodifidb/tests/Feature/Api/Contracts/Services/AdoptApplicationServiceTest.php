@@ -23,7 +23,7 @@ class AdoptApplicationServiceTest extends TenantedTestCase
         $user = $this->b2cUser();
 
         /** @var \App\Models\Application\Application $application */
-        $application = factory(Application::class)->state('guest')->create();
+        $application = Application::factory()->guest()->create();
 
         $this
             ->postJson(route('run-service', 'adopt'), [

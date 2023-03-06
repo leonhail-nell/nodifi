@@ -2,6 +2,6 @@
 
 return [
     'bid-documents' => [
-        'recipients' => explode(',', env('REPORTING_BID_DOCUMENT_RECIPIENTS')),
+        'recipients' => explode(',', env('REPORTING_BID_DOCUMENT_RECIPIENTS') ?: ''),
     ],
 ];

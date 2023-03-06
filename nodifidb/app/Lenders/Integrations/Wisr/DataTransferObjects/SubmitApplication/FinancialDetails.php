@@ -53,7 +53,7 @@ final class FinancialDetails extends DataTransferObject
 
     public static function fromModel(Person $person): self
     {
-        $rentExpense = $person->currentOccupancy?->address?->expenses?->first->isRental();
+        $rentExpense = $person->current_occupancy->address?->expenses?->first->isRental();
 
         return new static([
             'assetDetails' => AssetDetails::fromModel($person),

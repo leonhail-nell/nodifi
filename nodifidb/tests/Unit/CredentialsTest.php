@@ -39,7 +39,7 @@ class CredentialsTest extends TenantedTestCase
         array $expected
     ) {
         /** @var \App\Models\Application\Connector $connector */
-        $connector = factory(Connector::class)->create([
+        $connector = Connector::factory()->create([
             'settings' => call_user_func_array([$credentialClass, 'make'], [$settings]),
         ]);
 
@@ -55,7 +55,7 @@ class CredentialsTest extends TenantedTestCase
     public function it_handles_a_connector_without_settings()
     {
         /** @var \App\Models\Application\Connector $connector */
-        $connector = factory(Connector::class)->create();
+        $connector = Connector::factory()->create();
 
         $this->assertNull($connector->settings);
     }

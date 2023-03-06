@@ -22,7 +22,7 @@ class ReferenceTest extends TenantedTestCase
     public function it_returns_the_paginated_list_of_references()
     {
         /** @var \App\Models\Application\Reference $reference */
-        $reference = factory(Reference::class, 2)->create();
+        $reference = Reference::factory()->times(2)->create();
 
         $this
             ->withResourceType('references')
@@ -40,7 +40,7 @@ class ReferenceTest extends TenantedTestCase
     public function it_sets_valid_relationship_enum_values(?string $relationship)
     {
         /** @var \App\Models\Application\Reference $reference */
-        $reference = factory(Reference::class)->create([
+        $reference = Reference::factory()->create([
             'relationship' => $relationship,
         ]);
 
@@ -60,7 +60,7 @@ class ReferenceTest extends TenantedTestCase
     public function it_sets_valid_is_business_enum_values(?string $isBusiness)
     {
         /** @var \App\Models\Application\Reference $reference */
-        $reference = factory(Reference::class)->create([
+        $reference = Reference::factory()->create([
             'is_business' => $isBusiness,
         ]);
 

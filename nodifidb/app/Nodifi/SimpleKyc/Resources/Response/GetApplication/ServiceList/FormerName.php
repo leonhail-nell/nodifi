@@ -3,7 +3,7 @@
 namespace App\Nodifi\SimpleKyc\Resources\Response\GetApplication\ServiceList;
 
 use App\Nodifi\SimpleKyc\Concerns\ParsesDates;
-use Carbon\Carbon;
+use Carbon\CarbonInterface;
 use Spatie\DataTransferObject\FlexibleDataTransferObject;
 
 class FormerName extends FlexibleDataTransferObject
@@ -12,9 +12,9 @@ class FormerName extends FlexibleDataTransferObject
 
     public string $organisationName;
 
-    public Carbon $startDate;
+    public CarbonInterface $startDate;
 
-    public Carbon $endDate;
+    public CarbonInterface $endDate;
 
     public function __construct(array $parameters)
     {

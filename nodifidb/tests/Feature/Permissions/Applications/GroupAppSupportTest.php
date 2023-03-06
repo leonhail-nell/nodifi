@@ -48,7 +48,7 @@ class GroupAppSupportTest extends TenantedTestCase
     /** @test */
     public function can_read_a_guest_application_in_their_own_group()
     {
-        $application = factory(Application::class)->state('guest')->create([
+        $application = Application::factory()->guest()->create([
             'group_id' => $this->actor->groups()->value('id'),
         ]);
 
@@ -61,7 +61,7 @@ class GroupAppSupportTest extends TenantedTestCase
     /** @test */
     public function can_read_another_users_application_in_their_own_group()
     {
-        $application = factory(Application::class)->state('owned')->create([
+        $application = Application::factory()->owned()->create([
             'group_id' => $this->actor->groups()->value('id'),
         ]);
 
@@ -75,10 +75,10 @@ class GroupAppSupportTest extends TenantedTestCase
     public function can_update_a_guest_application_in_their_own_group()
     {
         /** @var \App\Models\Application\Person $person */
-        $person = factory(Person::class)->create();
+        $person = Person::factory()->create();
 
         /** @var \App\Models\Application\Application $application */
-        $application = factory(Application::class)->state('guest')->create([
+        $application = Application::factory()->guest()->create([
             'group_id' => $this->actor->groups()->value('id'),
             'target' => null,
         ]);
@@ -101,10 +101,10 @@ class GroupAppSupportTest extends TenantedTestCase
     public function can_update_another_users_application_in_their_own_group()
     {
         /** @var \App\Models\Application\Person $person */
-        $person = factory(Person::class)->create();
+        $person = Person::factory()->create();
 
         /** @var \App\Models\Application\Application $application */
-        $application = factory(Application::class)->state('owned')->create([
+        $application = Application::factory()->owned()->create([
             'group_id' => $this->actor->groups()->value('id'),
             'target' => null,
         ]);
@@ -126,7 +126,7 @@ class GroupAppSupportTest extends TenantedTestCase
     public function cannot_delete_a_guest_application_in_their_own_group()
     {
         /** @var \App\Models\Application\Application $application */
-        $application = factory(Application::class)->state('guest')->create([
+        $application = Application::factory()->guest()->create([
             'group_id' => $this->actor->groups()->value('id'),
         ]);
 
@@ -144,7 +144,7 @@ class GroupAppSupportTest extends TenantedTestCase
     public function cannot_delete_another_users_application_in_their_own_group()
     {
         /** @var \App\Models\Application\Application $application */
-        $application = factory(Application::class)->state('owned')->create([
+        $application = Application::factory()->owned()->create([
             'group_id' => $this->actor->groups()->value('id'),
         ]);
 
@@ -162,7 +162,7 @@ class GroupAppSupportTest extends TenantedTestCase
     public function cannot_create_a_guest_application_in_a_group_they_are_not_in()
     {
         /** @var \App\Models\Application\Group $group */
-        $group = factory(Group::class)->state('can-own-applications')->create();
+        $group = Group::factory()->canOwnApplications()->create();
 
         $this
             ->withResourceType('applications')
@@ -176,10 +176,10 @@ class GroupAppSupportTest extends TenantedTestCase
     public function cannot_create_another_users_application_in_a_group_they_are_not_in()
     {
         /** @var \App\Models\Application\Group $group */
-        $group = factory(Group::class)->state('can-own-applications')->create();
+        $group = Group::factory()->canOwnApplications()->create();
 
         /** @var \App\User $user */
-        $user = factory(User::class)->state('active')->create();
+        $user = User::factory()->active()->create();
 
         $this
             ->withResourceType('applications')
@@ -194,8 +194,8 @@ class GroupAppSupportTest extends TenantedTestCase
     public function cannot_read_a_guest_application_in_a_group_they_are_not_in()
     {
         /** @var \App\Models\Application\Application $application */
-        $application = factory(Application::class)->create([
-            'group_id' => factory(Group::class)->state('can-own-applications'),
+        $application = Application::factory()->create([
+            'group_id' => Group::factory()->canOwnApplications(),
         ]);
 
         $this
@@ -208,8 +208,8 @@ class GroupAppSupportTest extends TenantedTestCase
     public function cannot_read_another_users_application_in_a_group_they_are_not_in()
     {
         /** @var \App\Models\Application\Application $application */
-        $application = factory(Application::class)->state('owned')->create([
-            'group_id' => factory(Group::class)->state('can-own-applications'),
+        $application = Application::factory()->owned()->create([
+            'group_id' => Group::factory()->canOwnApplications(),
         ]);
 
         $this
@@ -222,8 +222,8 @@ class GroupAppSupportTest extends TenantedTestCase
     public function can_read_a_guest_application_in_a_group_they_are_not_in_with_the_guid()
     {
         /** @var \App\Models\Application\Application $application */
-        $application = factory(Application::class)->create([
-            'group_id' => factory(Group::class)->state('can-own-applications'),
+        $application = Application::factory()->create([
+            'group_id' => Group::factory()->canOwnApplications(),
         ]);
 
         $this
@@ -240,8 +240,8 @@ class GroupAppSupportTest extends TenantedTestCase
     public function cannot_read_another_users_application_in_a_group_they_are_not_in_with_the_guid()
     {
         /** @var \App\Models\Application\Application $application */
-        $application = factory(Application::class)->state('owned')->create([
-            'group_id' => factory(Group::class)->state('can-own-applications'),
+        $application = Application::factory()->owned()->create([
+            'group_id' => Group::factory()->canOwnApplications(),
         ]);
 
         $this
@@ -258,11 +258,11 @@ class GroupAppSupportTest extends TenantedTestCase
     public function cannot_update_a_guest_application_in_a_group_they_are_not_in()
     {
         /** @var \App\Models\Application\Person $person */
-        $person = factory(Person::class)->create();
+        $person = Person::factory()->create();
 
         /** @var \App\Models\Application\Application $application */
-        $application = factory(Application::class)->create([
-            'group_id' => factory(Group::class),
+        $application = Application::factory()->create([
+            'group_id' => Group::factory(),
         ]);
 
         $this
@@ -278,11 +278,11 @@ class GroupAppSupportTest extends TenantedTestCase
     public function cannot_update_another_users_application_in_a_group_they_are_not_in()
     {
         /** @var \App\Models\Application\Person $person */
-        $person = factory(Person::class)->create();
+        $person = Person::factory()->create();
 
         /** @var \App\Models\Application\Application $application */
-        $application = factory(Application::class)->state('owned')->create([
-            'group_id' => factory(Group::class),
+        $application = Application::factory()->owned()->create([
+            'group_id' => Group::factory(),
         ]);
 
         $this
@@ -298,8 +298,8 @@ class GroupAppSupportTest extends TenantedTestCase
     public function cannot_delete_a_guest_application_in_a_group_they_are_not_in()
     {
         /** @var \App\Models\Application\Application $application */
-        $application = factory(Application::class)->create([
-            'group_id' => factory(Group::class),
+        $application = Application::factory()->create([
+            'group_id' => Group::factory(),
         ]);
 
         $this
@@ -312,8 +312,8 @@ class GroupAppSupportTest extends TenantedTestCase
     public function cannot_delete_another_users_application_in_a_group_they_are_not_in()
     {
         /** @var \App\Models\Application\Application $application */
-        $application = factory(Application::class)->state('owned')->create([
-            'group_id' => factory(Group::class),
+        $application = Application::factory()->owned()->create([
+            'group_id' => Group::factory(),
         ]);
 
         $this
@@ -326,8 +326,8 @@ class GroupAppSupportTest extends TenantedTestCase
     public function cannot_delete_a_guest_application_in_a_group_they_are_not_in_with_the_guid()
     {
         /** @var \App\Models\Application\Application $application */
-        $application = factory(Application::class)->create([
-            'group_id' => factory(Group::class),
+        $application = Application::factory()->create([
+            'group_id' => Group::factory(),
         ]);
 
         $this
@@ -344,8 +344,8 @@ class GroupAppSupportTest extends TenantedTestCase
     public function cannot_delete_another_users_application_in_a_group_they_are_not_in_with_the_guid()
     {
         /** @var \App\Models\Application\Application $application */
-        $application = factory(Application::class)->state('owned')->create([
-            'group_id' => factory(Group::class),
+        $application = Application::factory()->owned()->create([
+            'group_id' => Group::factory(),
         ]);
 
         $this

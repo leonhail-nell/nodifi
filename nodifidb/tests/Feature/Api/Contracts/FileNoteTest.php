@@ -22,7 +22,7 @@ class FileNoteTest extends TenantedTestCase
     public function it_returns_the_paginated_list_of_file_notes()
     {
         /** @var \App\Models\Application\FileNote $fileNote */
-        $fileNote = factory(FileNote::class, 2)->create();
+        $fileNote = FileNote::factory()->times(2)->create();
 
         $this
             ->withResourceType('file-notes')
@@ -36,7 +36,7 @@ class FileNoteTest extends TenantedTestCase
     public function it_checks_the_schema_format_of_a_single_file_note()
     {
         /** @var \App\Models\Application\FileNote $fileNote */
-        $fileNote = factory(FileNote::class)->create();
+        $fileNote = FileNote::factory()->create();
 
         $this
             ->withResourceType('file-notes')
@@ -54,7 +54,7 @@ class FileNoteTest extends TenantedTestCase
     public function it_sets_valid_sf_is_published_enum_Values(?int $sfIsPublished)
     {
         /** @var \App\Models\Application\FileNote $fileNote */
-        $fileNote = factory(FileNote::class)->create([
+        $fileNote = FileNote::factory()->create([
             'sf_is_published' => $sfIsPublished,
         ]);
 

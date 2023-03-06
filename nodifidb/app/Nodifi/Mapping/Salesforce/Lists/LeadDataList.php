@@ -5,12 +5,17 @@ namespace App\Nodifi\Mapping\Salesforce\Lists;
 use App\Http\Controllers\SalesforceDataController;
 use App\Http\Helpers\LeadRelatedDataHelpers as Helpers;
 use App\Models\Application\Application;
+use App\Models\Application\AssisterSubmission;
 use App\Nodifi\Enum\Values\Form;
 use App\Nodifi\Enum\Values\PaymentTerm;
 use App\Nodifi\Mapping\Salesforce\ApplicationData;
 
 class LeadDataList
 {
+    private Application $app;
+
+    private ?AssisterSubmission $sub;
+
     private $partition;
 
     private $channel;
@@ -44,11 +49,12 @@ class LeadDataList
         $business = [];
         $lead_data = [];
 
-        $levin = ApplicationData::$levin;
         $resources = ApplicationData::$resources;
         $application = ApplicationData::$application;
-        $this->app = Application::find($application['id']);
-        $this->sub = $this->app->assistersubmissions->firstWhere('active', 1);
+
+        /** @var \App\Models\Application\Application */
+        $this->app = Application::findOrFail($application['id']);
+        $this->sub = $this->app->assisterSubmissions->first->isActive();
 
         $channel = Helpers::getChannel();
         $partition = Helpers::getPartition($channel);
@@ -266,7 +272,7 @@ class LeadDataList
             'Payment_Terms__c' => (string) data_get($attributes, 'quoted-payment-terms', PaymentTerm::inArrears()),
             'Balloon_Requested__c' => $attributes['quoted-balloon'],
             'Mentioned_Rate__c' => $attributes['quoted-customer-rate'],
-            'Scenario__c' => data_get($this->sub->external_data, 'sf-case'),
+            'Scenario__c' => data_get($this->sub?->external_data, 'sf-case'),
             'LeadSource' => $otherLeadSource,
             'Accepted_Nodifi_Terms__c' => $terms,
 

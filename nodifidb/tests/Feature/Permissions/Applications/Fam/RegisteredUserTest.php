@@ -90,7 +90,7 @@ final class RegisteredUserTest extends FamResourceTest
         string $model
     ) {
         /** @var \App\Models\Application\Application $application */
-        $application = factory(Application::class)->state('owned')->create();
+        $application = Application::factory()->owned()->create();
 
         $related = $this->attachRelationship($resource, $method, $application, $model);
 
@@ -112,7 +112,7 @@ final class RegisteredUserTest extends FamResourceTest
         string $model
     ) {
         /** @var \App\Models\Application\Application $application */
-        $application = factory(Application::class)->state('owned')->create();
+        $application = Application::factory()->owned()->create();
 
         $related = $this->attachRelationship($resource, $method, $application, $model);
 
@@ -153,7 +153,7 @@ final class RegisteredUserTest extends FamResourceTest
         string $model
     ) {
         /** @var \App\Models\Application\Application $application */
-        $application = factory(Application::class)->state('owned')->create();
+        $application = Application::factory()->owned()->create();
 
         $related = $this->attachRelationship($resource, $method, $application, $model);
 

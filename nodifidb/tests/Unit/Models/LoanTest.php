@@ -46,7 +46,7 @@ class LoanTest extends TenantedTestCase
     /** @test */
     public function it_identifies_commercial_loans()
     {
-        tap(factory(Loan::class)->states('commercial-entity')->make(), function (Loan $loan) {
+        tap(Loan::factory()->commercialEntity()->make(), function (Loan $loan) {
             $this->assertTrue($loan->isCommercial());
             $this->assertFalse($loan->isConsumer());
         });
@@ -55,7 +55,7 @@ class LoanTest extends TenantedTestCase
     /** @test */
     public function it_identifies_consumer_loans()
     {
-        tap(factory(Loan::class)->states('consumer-individual')->make(), function (Loan $loan) {
+        tap(Loan::factory()->consumerIndividual()->make(), function (Loan $loan) {
             $this->assertTrue($loan->isConsumer());
             $this->assertFalse($loan->isCommercial());
         });
@@ -65,10 +65,7 @@ class LoanTest extends TenantedTestCase
     public function it_correctly_identifies_quote_fields_for_assister_submission()
     {
         /** @var \App\Models\Application\Application */
-        $application = factory(Application::class)->states([
-            'target-assister',
-            'consumer-individual',
-        ])->create();
+        $application = Application::factory()->targetAssister()->consumerIndividual()->create();
 
         tap($application->loan->lender_submission_fields, function (LenderSubmissionFields $fields) {
             $this->assertEquals(Money::make(2000), $fields->balloon);
@@ -91,10 +88,7 @@ class LoanTest extends TenantedTestCase
     public function it_correctly_identifies_quote_fields_for_direct_submission()
     {
         /** @var \App\Models\Application\Application */
-        $application = factory(Application::class)->states([
-            'target-lender',
-            'consumer-individual',
-        ])->create();
+        $application = Application::factory()->targetLender()->consumerIndividual()->create();
 
         tap($application->loan->lender_submission_fields, function (LenderSubmissionFields $fields) {
             $this->assertEquals(Money::make(100), $fields->balloon);
@@ -117,10 +111,7 @@ class LoanTest extends TenantedTestCase
     public function it_sets_default_value_for_payment_terms()
     {
         /** @var \App\Models\Application\Application */
-        $application = factory(Application::class)->states([
-            'target-lender',
-            'consumer-individual',
-        ])->create();
+        $application = Application::factory()->targetLender()->consumerIndividual()->create();
 
         $application->loan()->update([
             'requested_payment_terms' => null,
@@ -141,7 +132,7 @@ class LoanTest extends TenantedTestCase
     public function it_handles_fallback_of_total_amount_financed(?int $actualTotalAmountFinanced, int $expected)
     {
         /** @var \App\Models\Application\Loan */
-        $loan = factory(Loan::class)->states('with-application')->create([
+        $loan = Loan::factory()->withApplication()->create([
             'actual_total_amount_financed' => $actualTotalAmountFinanced,
             'requested_required_loan_amount' => 1000,
         ]);
@@ -153,19 +144,19 @@ class LoanTest extends TenantedTestCase
     public function it_identifies_a_commercial_loan()
     {
         $this->assertTrue(
-            factory(Loan::class)->make([
+            Loan::factory()->make([
                 'finance_for_business_purposes' => 'Yes',
             ])->isCommercial()
         );
 
         $this->assertFalse(
-            factory(Loan::class)->make([
+            Loan::factory()->make([
                 'finance_for_business_purposes' => 'No',
             ])->isCommercial()
         );
 
         $this->assertFalse(
-            factory(Loan::class)->make([
+            Loan::factory()->make([
                 'finance_for_business_purposes' => null,
             ])->isCommercial()
         );
@@ -175,19 +166,19 @@ class LoanTest extends TenantedTestCase
     public function it_identifies_a_consumer_loan()
     {
         $this->assertTrue(
-            factory(Loan::class)->make([
+            Loan::factory()->make([
                 'finance_for_business_purposes' => 'No',
             ])->isConsumer()
         );
 
         $this->assertFalse(
-            factory(Loan::class)->make([
+            Loan::factory()->make([
                 'finance_for_business_purposes' => 'Yes',
             ])->isConsumer()
         );
 
         $this->assertTrue(
-            factory(Loan::class)->make([
+            Loan::factory()->make([
                 'finance_for_business_purposes' => null,
             ])->isConsumer()
         );
@@ -218,7 +209,7 @@ class LoanTest extends TenantedTestCase
         string $lenderSlug,
         string $applicationType
     ) {
-        $loan = factory(Loan::class)->states(['with-application', $applicationType])->create([
+        $loan = Loan::factory()->withApplication()->{$applicationType}()->create([
             'loan_type' => $loanType,
         ]);
 
@@ -229,13 +220,13 @@ class LoanTest extends TenantedTestCase
 
     public function lenderLoanTypeProvider(): iterable
     {
-        yield 'Pepper' => ['Asset Finance', 'pepper', 'nod-asset-pepper', 'commercial-entity'];
-        yield 'Pepper Consumer' => ['Asset Finance', 'pepper', 'nod-asset-pepper-consumer', 'consumer-individual'];
-        yield 'Plenti Auto' => ['Asset Finance', 'plenti', 'nod-asset-plenti', 'commercial-entity'];
-        yield 'Plenti Personal' => ['Unsecured', 'plenti', 'api-personal-plenti', 'consumer-individual'];
-        yield 'Liberty Commercial' => ['Asset Finance', 'liberty', 'nod-asset-liberty-commercial', 'commercial-entity'];
-        yield 'Liberty' => ['Asset Finance', 'liberty', 'nod-asset-liberty', 'consumer-individual'];
-        yield 'Wisr Auto' => ['Asset Finance', 'wisr', 'nod-asset-wisr-auto', 'commercial-entity'];
-        yield 'Wisr' => ['Unsecured', 'wisr', 'nod-personal-wisr', 'consumer-individual'];
+        yield 'Pepper' => ['Asset Finance', 'pepper', 'nod-asset-pepper', 'commercialEntity'];
+        yield 'Pepper Consumer' => ['Asset Finance', 'pepper', 'nod-asset-pepper-consumer', 'consumerIndividual'];
+        yield 'Plenti Auto' => ['Asset Finance', 'plenti', 'nod-asset-plenti', 'commercialEntity'];
+        yield 'Plenti Personal' => ['Unsecured', 'plenti', 'api-personal-plenti', 'consumerIndividual'];
+        yield 'Liberty Commercial' => ['Asset Finance', 'liberty', 'nod-asset-liberty-commercial', 'commercialEntity'];
+        yield 'Liberty' => ['Asset Finance', 'liberty', 'nod-asset-liberty', 'consumerIndividual'];
+        yield 'Wisr Auto' => ['Asset Finance', 'wisr', 'nod-asset-wisr-auto', 'commercialEntity'];
+        yield 'Wisr' => ['Unsecured', 'wisr', 'nod-personal-wisr', 'consumerIndividual'];
     }
 }

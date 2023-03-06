@@ -2,7 +2,6 @@
 
 namespace App\Nodifi\Services;
 
-use App\Http\Controllers\EmailController;
 use App\Http\Helpers\DataHelpers;
 use App\Http\Helpers\Nodifi\Api\ProxyHelpers;
 use App\Nodifi\Service;
@@ -55,8 +54,7 @@ class SalesforceAccountProvisionService extends Service
     {
         $user = Auth::user();
 
-        $domain = tenant()->domains;
-        $this->tenant = explode('.', array_pop($domain))[0];
+        $this->tenant = getCurrentTenantSubDomain();
 
         if (! in_array($this->tenant, self::allowableTenants)) {
             return false;

@@ -91,7 +91,7 @@ class AssociatePersonApplicants extends LixiAction
     {
         tap($person->parentParts()->make($partAttributes), function (Part $part) use ($kind) {
             $part->application()->associate($this->getApplication());
-            $part->kind()->associate($kind->value ?? null);
+            $part->kind()->associate($kind?->value);
             $part->parent()->associate($this->getApplication()->loan);
             $part->save();
         });

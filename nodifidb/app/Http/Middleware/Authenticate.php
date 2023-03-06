@@ -12,7 +12,6 @@ class Authenticate extends Auth
      * Handle an incoming request.
      *
      * @param  \Illuminate\Http\Request  $request
-     * @param  \Closure  $next
      * @param  string[]  ...$guards
      * @return mixed
      *
@@ -21,12 +20,12 @@ class Authenticate extends Auth
     public function handle($request, Closure $next, ...$guards)
     {
         if (! app()->isLocal() || in_array('api', $guards)) {
-            if ($request->getHost() == config('tenancy.central_domain')) {
+            if (in_array($request->getHost(), config('tenancy.central_domains'))) {
                 config(['database.default' => 'central']);
             }
-
-            $this->authenticate($request, $guards);
         }
+
+        $this->authenticate($request, $guards);
 
         return $next($request);
     }
@@ -36,7 +35,6 @@ class Authenticate extends Auth
      * Determine if the user is logged in to any of the given guards.
      *
      * @param  \Illuminate\Http\Request  $request
-     * @param  array  $guards
      * @return void
      *
      * @throws \Illuminate\Auth\AuthenticationException
@@ -48,18 +46,16 @@ class Authenticate extends Auth
         }
 
         foreach ($guards as $guard) {
-            $authGuard = $this->auth->guard($guard);
+            ($authGuard = $this->auth->guard($guard))->check();
 
-            if ($authGuard->check()) {
-                return $this->auth->shouldUse($guard);
-            } elseif ($authGuard->guest() && config('auth.token.active')) {
+            if ($authGuard->guest() && config('auth.token.active')) {
                 return;
             } elseif (config('auth.token.invalid')) {
                 throw new AuthenticationException('Invalid Token.', $guards);
             }
         }
 
-        $this->unauthenticated($request, $guards);
+        parent::authenticate($request, $guards);
     }
 
     /**

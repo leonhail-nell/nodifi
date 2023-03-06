@@ -21,9 +21,9 @@ final class DeclarationTest extends TenantedTestCase
     /** @test */
     public function it_correctly_sets_rate_estimate_declarations_object()
     {
-        $application = factory(Application::class)->state('with-commitments')->create();
+        $application = Application::factory()->withCommitments()->create();
         $application->loan()->save(
-            factory(Loan::class)->make([
+            Loan::factory()->make([
                 'selected_lender_quote_algorithm_slug' => 'nod-asset-wisr',
             ])
         );

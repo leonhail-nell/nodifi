@@ -37,7 +37,7 @@ class RelationshipModificationTest extends TenantedTestCase
 
     protected function createValidationRule(string $resource): void
     {
-        factory(ValidationRule::class)->create([
+        ValidationRule::factory()->create([
             'id' => 'test-29',
             'active' => 1,
             'resource' => 'applications',
@@ -68,7 +68,7 @@ class RelationshipModificationTest extends TenantedTestCase
         $this
             ->withResourceType('applications')
             ->doCreate($this->payload('create-application', [
-                'group' => factory(Group::class)->state('can-own-applications')->create()->getKey(),
+                'group' => Group::factory()->canOwnApplications()->create()->getKey(),
             ]))
             ->assertStatus(422)
             ->assertJsonFragment([
@@ -90,9 +90,9 @@ class RelationshipModificationTest extends TenantedTestCase
         $this->createValidationRule($resource);
 
         /** @var \App\Models\Application\Application $application */
-        $application = factory(Application::class)->state('owned')->create();
+        $application = Application::factory()->owned()->create();
 
-        $related = factory($model)->times(2)->create();
+        $related = $model::factory()->count(2)->create();
 
         $this
             ->withResourceType('applications')
@@ -125,7 +125,7 @@ class RelationshipModificationTest extends TenantedTestCase
         string $relationshipName,
         string $model
     ) {
-        $application = factory(Application::class)->create();
+        $application = Application::factory()->create();
         $related = $this->attachRelationship($resource, $relationshipMethod, $application, $model);
 
         $this
@@ -155,7 +155,7 @@ class RelationshipModificationTest extends TenantedTestCase
         $this->createValidationRule($resource);
 
         /** @var \App\Models\Application\Application $application */
-        $application = factory(Application::class)->create();
+        $application = Application::factory()->create();
 
         $this
             ->withResourceType('applications')
@@ -183,7 +183,7 @@ class RelationshipModificationTest extends TenantedTestCase
         $this->createValidationRule($resource);
 
         /** @var \App\Models\Application\Application $application */
-        $application = factory(Application::class)->create();
+        $application = Application::factory()->create();
 
         $this
             ->withResourceType('applications')

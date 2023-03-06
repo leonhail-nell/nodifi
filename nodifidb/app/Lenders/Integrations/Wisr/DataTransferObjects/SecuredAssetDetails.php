@@ -8,7 +8,7 @@ use App\Models\Application\Purchase;
 use App\Nodifi\Enum\Values\Lookups\Wisr\SaleType;
 use App\Nodifi\Enum\Values\Lookups\Wisr\State;
 use App\Nodifi\Enum\Values\Lookups\Wisr\VehicleCondition;
-use Illuminate\Support\Carbon;
+use Illuminate\Support\Facades\Date;
 use Spatie\DataTransferObject\DataTransferObject;
 
 final class SecuredAssetDetails extends DataTransferObject
@@ -70,6 +70,6 @@ final class SecuredAssetDetails extends DataTransferObject
 
     private static function approximateAge(int $yearOfManufacture): int
     {
-        return Carbon::parse("01-01-{$yearOfManufacture}")->diffInYears();
+        return Date::parse("01-01-{$yearOfManufacture}")->diffInYears();
     }
 }

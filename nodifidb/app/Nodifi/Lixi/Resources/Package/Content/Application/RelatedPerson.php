@@ -11,7 +11,7 @@ use App\Nodifi\Lixi\Resources\Package\Content\Application\RelatedPerson\Employme
 use App\Nodifi\Lixi\Resources\Types\ForeignTaxAssociation;
 use App\Nodifi\Lixi\Resources\Types\PersonName;
 use App\Nodifi\Lixi\Resources\Types\TaxDeclarationDetails;
-use Illuminate\Support\Carbon;
+use Carbon\CarbonInterface;
 
 class RelatedPerson extends LixiDataTransferObject
 {
@@ -23,7 +23,7 @@ class RelatedPerson extends LixiDataTransferObject
 
     public ?string $CRMReferenceNumber;
 
-    public ?Carbon $dateOfBirth;
+    public ?CarbonInterface $dateOfBirth;
 
     public ?Employment $employment;
 

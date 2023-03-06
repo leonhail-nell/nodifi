@@ -10,7 +10,7 @@ use App\Nodifi\Lixi\Enum\TotalTermType;
 use App\Nodifi\Lixi\Enum\YesNo;
 use App\Nodifi\Lixi\LixiDataTransferObject;
 use App\Nodifi\Lixi\Resources\Types\Duration;
-use Illuminate\Support\Carbon;
+use Carbon\CarbonInterface;
 
 class Term extends LixiDataTransferObject
 {
@@ -33,7 +33,7 @@ class Term extends LixiDataTransferObject
 
     public ?LoanTermUnits $interestTypeUnits;
 
-    public ?Carbon $loanReviewDate;
+    public ?CarbonInterface $loanReviewDate;
 
     public ?Duration $loanReviewPeriod;
 

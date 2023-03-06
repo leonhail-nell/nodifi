@@ -7,6 +7,8 @@ use Tests\TenantedTestCase;
 
 /**
  * @group Services
+ * @group Lenders
+ * @group Lenders-NowFinance
  */
 class NowFinanceTest extends TenantedTestCase
 {

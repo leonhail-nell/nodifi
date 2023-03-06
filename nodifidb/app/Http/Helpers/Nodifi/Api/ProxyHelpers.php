@@ -4,8 +4,8 @@ namespace App\Http\Helpers\Nodifi\Api;
 
 use App\Http\Helpers\DataHelpers;
 use App\Models\Application\Kind;
-use Carbon\Carbon;
 use Illuminate\Support\Arr;
+use Illuminate\Support\Facades\Date;
 use Illuminate\Support\Str;
 
 class ProxyHelpers
@@ -313,13 +313,15 @@ class ProxyHelpers
         return ($is_parent == 'parent') ? $parentKind : $childKind;
     }
 
+    /**
+     * Due to truncation, rather than rounding, in the underlying Carbon library
+     * we must add a day to the comparison day so it is included in the total.
+     *
+     * @link https://carbon.nesbot.com/docs/#api-difference
+     */
     public static function getClientAge($date)
     {
-        if (isset($date)) {
-            return intval(Carbon::now()->format('Y-m-d')) - intval($date->format('Y-m-d'));
-        }
-
-        return 0;
+        return Date::parse($date)->age;
     }
 
     public static function getHowLongWasTheGapWeeks($incomes)
@@ -467,8 +469,8 @@ class ProxyHelpers
             return $occupancies->estimated_term_in_months;
         }
 
-        $start_date = Carbon::parse($occupancies->start_date);
-        $now = Carbon::now();
+        $start_date = Date::parse($occupancies->start_date);
+        $now = Date::now();
 
         $diff = $start_date->diffInMonths($now);
 
@@ -488,8 +490,8 @@ class ProxyHelpers
                 if (! empty($value['estimated_term_in_months'])) {
                     $date_diff[] = $value['estimated_term_in_months'];
                 } else {
-                    $start_date = Carbon::parse($value['start_date']);
-                    $end_date = Carbon::parse($value['end_date']);
+                    $start_date = Date::parse($value['start_date']);
+                    $end_date = Date::parse($value['end_date']);
 
                     $diff = $start_date->diffInMonths($end_date);
 

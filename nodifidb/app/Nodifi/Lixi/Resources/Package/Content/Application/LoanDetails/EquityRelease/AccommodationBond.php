@@ -4,13 +4,13 @@ namespace App\Nodifi\Lixi\Resources\Package\Content\Application\LoanDetails\Equi
 
 use App\Nodifi\Lixi\Concerns\ParsesDates;
 use App\Nodifi\Lixi\LixiDataTransferObject;
-use Illuminate\Support\Carbon;
+use Carbon\CarbonInterface;
 
 class AccommodationBond extends LixiDataTransferObject
 {
     use ParsesDates;
 
-    public ?Carbon $expectedAdmissionDate;
+    public ?CarbonInterface $expectedAdmissionDate;
 
     public ?string $serviceProviderName;
 

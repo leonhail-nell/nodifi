@@ -73,7 +73,7 @@ composer install --no-interaction --prefer-dist
 php artisan migrate --database=central --force
 
 # Seed central users
-php artisan db:seed --database=central --class=CentralUserSeeder --force
+php artisan db:seed --database=central --class="Database\Seeders\Central\CentralUserSeeder" --force
 
 # Cache
 php artisan config:clear
@@ -92,7 +92,7 @@ composer install --no-interaction --prefer-dist --optimize-autoloader --no-dev -
 php artisan migrate --database=central --force
 
 # Seed central users
-php artisan db:seed --database=central --class=CentralUserSeeder --force
+php artisan db:seed --database=central --class="Database\Seeders\CentralUserSeeder" --force
 
 # Cache
 php artisan config:cache
@@ -501,21 +501,21 @@ You may seed:
 * all tenants, by passing `--tenant=all`
 
 ```shell
-> vendor/bin/envoy run seed-tenant --tenant=4f280310-e92f-47e0-8e5a-bbe018db202 --class=NodifiDatabaseSeeder
+> vendor/bin/envoy run seed-tenant --tenant=4f280310-e92f-47e0-8e5a-bbe018db202 --class="Database\Seeders\Tenant\Nodifi\NodifiDatabaseSeeder"
 [deploy@primary1.stg.nodifi-anchorbuild.com]: Running tenant seeder with class NodifiDatabaseSeeder...
 [deploy@primary1.stg.nodifi-anchorbuild.com]: Seeding specified tenants...
 [deploy@primary1.stg.nodifi-anchorbuild.com]: There are 1 tenants to be seeded...
 [deploy@primary1.stg.nodifi-anchorbuild.com]: Tenant: 4f280310-e92f-47e0-8e5a-bbe018db202
-[deploy@primary1.stg.nodifi-anchorbuild.com]: Seeding: Database\Seeds\Tenant\Nodifi\Seeders\OrganisationsTableSeeder
-[deploy@primary1.stg.nodifi-anchorbuild.com]: Seeded:  Database\Seeds\Tenant\Nodifi\Seeders\OrganisationsTableSeeder (0.01 seconds)
-[deploy@primary1.stg.nodifi-anchorbuild.com]: Seeding: Database\Seeds\Tenant\Nodifi\Seeders\ClientSeeder
-[deploy@primary1.stg.nodifi-anchorbuild.com]: Seeded:  Database\Seeds\Tenant\Nodifi\Seeders\ClientSeeder (0.02 seconds)
-[deploy@primary1.stg.nodifi-anchorbuild.com]: Seeding: Database\Seeds\Tenant\Nodifi\Seeders\ThemesTableSeeder
-[deploy@primary1.stg.nodifi-anchorbuild.com]: Seeded:  Database\Seeds\Tenant\Nodifi\Seeders\ThemesTableSeeder (0.07 seconds)
-[deploy@primary1.stg.nodifi-anchorbuild.com]: Seeding: Database\Seeds\Tenant\Nodifi\Seeders\GroupsTableSeeder
-[deploy@primary1.stg.nodifi-anchorbuild.com]: Seeded:  Database\Seeds\Tenant\Nodifi\Seeders\GroupsTableSeeder (0.04 seconds)
-[deploy@primary1.stg.nodifi-anchorbuild.com]: Seeding: Database\Seeds\Tenant\Nodifi\Seeders\UsersTableSeeder
-[deploy@primary1.stg.nodifi-anchorbuild.com]: Seeded:  Database\Seeds\Tenant\Nodifi\Seeders\UsersTableSeeder (5.58 seconds)
+[deploy@primary1.stg.nodifi-anchorbuild.com]: Seeding: Database\Seeders\Tenant\Nodifi\OrganisationsTableSeeder
+[deploy@primary1.stg.nodifi-anchorbuild.com]: Seeded:  Database\Seeders\Tenant\Nodifi\OrganisationsTableSeeder (0.01 seconds)
+[deploy@primary1.stg.nodifi-anchorbuild.com]: Seeding: Database\Seeders\Tenant\Nodifi\ClientSeeder
+[deploy@primary1.stg.nodifi-anchorbuild.com]: Seeded:  Database\Seeders\Tenant\Nodifi\ClientSeeder (0.02 seconds)
+[deploy@primary1.stg.nodifi-anchorbuild.com]: Seeding: Database\Seeders\Tenant\Nodifi\ThemesTableSeeder
+[deploy@primary1.stg.nodifi-anchorbuild.com]: Seeded:  Database\Seeders\Tenant\Nodifi\ThemesTableSeeder (0.07 seconds)
+[deploy@primary1.stg.nodifi-anchorbuild.com]: Seeding: Database\Seeders\Tenant\Nodifi\GroupsTableSeeder
+[deploy@primary1.stg.nodifi-anchorbuild.com]: Seeded:  Database\Seeders\Tenant\Nodifi\GroupsTableSeeder (0.04 seconds)
+[deploy@primary1.stg.nodifi-anchorbuild.com]: Seeding: Database\Seeders\Tenant\Nodifi\UsersTableSeeder
+[deploy@primary1.stg.nodifi-anchorbuild.com]: Seeded:  Database\Seeders\Tenant\Nodifi\UsersTableSeeder (5.58 seconds)
 [deploy@primary1.stg.nodifi-anchorbuild.com]: Database seeding completed successfully.
 ```
 <a name="deploy-aws-seed-flex-for-tenants"></a>
@@ -527,8 +527,8 @@ These classes call all other seeders required to initialise a new tenant, or upd
 
 The Flex seeders are not included in these `{Tenant}DatabaseSeeder` classes, as they don't change often and they contain intensive processes that can take a while to run. They can be run via envoy as separate seeders:
 ```bash
-envoy run seed-tenant --class=FlexSeeder --tenant=TENANTGUID
-envoy run seed-tenant --class=FlowSeeder --tenant=TENANTGUID
+envoy run seed-tenant --class="Database\Seeders\Flex\V1\FlexSeeder" --tenant=TENANTGUID
+envoy run seed-tenant --class="Database\Seeders\Flex\V1\Flows\FlowSeeder" --tenant=TENANTGUID
 ```
 In the above `TENANTGUID` is your tenant guid.
 

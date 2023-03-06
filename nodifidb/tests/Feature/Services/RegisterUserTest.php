@@ -151,7 +151,7 @@ class RegisterUserTest extends TenantedTestCase
     {
         Event::fake(TriggeredService::class);
 
-        factory(User::class)->state('active')->create([
+        User::factory()->active()->create([
             'email' => 'dave.longbottom@nodifi.com.au',
         ]);
 
@@ -174,7 +174,7 @@ class RegisterUserTest extends TenantedTestCase
     {
         Event::fake(TriggeredService::class);
 
-        factory(User::class)->state('inactive')->create([
+        User::factory()->inactive()->create([
             'email' => 'dave.longbottom@nodifi.com.au',
         ]);
 

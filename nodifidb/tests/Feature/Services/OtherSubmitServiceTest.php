@@ -7,9 +7,9 @@ use App\Models\Application\Loan;
 use App\Nodifi\Enum\Values\ApplicationStage;
 use App\Nodifi\Enum\Values\ApplicationStatus;
 use App\Nodifi\Enum\Values\ApplicationTarget;
-use Carbon\Carbon;
 use Illuminate\Http\Response;
 use Illuminate\Support\Arr;
+use Illuminate\Support\Carbon;
 use Spatie\Enum\Phpunit\EnumAssertions;
 use Tests\Concerns\AuthenticatesApiUsers;
 use Tests\TenantedTestCase;
@@ -25,7 +25,7 @@ class OtherSubmitServiceTest extends TenantedTestCase
     public function it_can_run_the_other_submit_service()
     {
         /** @var \App\Models\Application\Application $application */
-        $application = factory(Application::class)->state('with-loan')->create();
+        $application = Application::factory()->withLoan()->create();
 
         $this
             ->postJson(route('run-service', 'other-submit'), [
@@ -42,7 +42,7 @@ class OtherSubmitServiceTest extends TenantedTestCase
     public function it_should_have_updated_loan_details()
     {
         /** @var \App\Models\Application\Application $application */
-        $application = factory(Application::class)->state('with-loan')->create();
+        $application = Application::factory()->withLoan()->create();
 
         $this
             ->postJson(route('run-service', 'other-submit'), [
@@ -65,7 +65,7 @@ class OtherSubmitServiceTest extends TenantedTestCase
         Carbon::setTestNow('2022-09-15');
 
         /** @var \App\Models\Application\Application $application */
-        $application = factory(Application::class)->state('with-loan')->create();
+        $application = Application::factory()->withLoan()->create();
 
         $this
             ->postJson(route('run-service', 'other-submit'), [
@@ -89,7 +89,7 @@ class OtherSubmitServiceTest extends TenantedTestCase
     public function it_should_not_allow_overwrite_of_assister_application_target()
     {
         /** @var \App\Models\Application\Application $application */
-        $application = factory(Application::class)->state('with-loan')->create([
+        $application = Application::factory()->withLoan()->create([
             'target' => ApplicationTarget::assister(),
         ]);
 
@@ -109,7 +109,7 @@ class OtherSubmitServiceTest extends TenantedTestCase
     public function it_should_allow_overwrite_of_lender_application_target()
     {
         /** @var \App\Models\Application\Application $application */
-        $application = factory(Application::class)->state('with-loan')->create([
+        $application = Application::factory()->withLoan()->create([
             'target' => ApplicationTarget::lender(),
         ]);
 
@@ -134,7 +134,7 @@ class OtherSubmitServiceTest extends TenantedTestCase
     public function it_should_validate_required_fields(string $field)
     {
         /** @var \App\Models\Application\Application $application */
-        $application = factory(Application::class)->state('with-loan')->create();
+        $application = Application::factory()->withLoan()->create();
 
         $this
             ->postJson(route('run-service', 'other-submit'), [
@@ -152,7 +152,7 @@ class OtherSubmitServiceTest extends TenantedTestCase
     public function it_should_validate_the_application_ownership_of_the_user()
     {
         /** @var \App\Models\Application\Application $application */
-        $application = factory(Application::class)->states(['owned', 'with-loan'])->create();
+        $application = Application::factory()->owned()->withLoan()->create();
 
         $this
             ->postJson(route('run-service', 'other-submit'), [

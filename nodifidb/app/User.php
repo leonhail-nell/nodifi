@@ -12,6 +12,7 @@ use App\Models\Application\Group;
 use App\Models\Application\QuoteSetting;
 use App\Models\Application\UserSetting;
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Illuminate\Support\Collection;
@@ -21,6 +22,7 @@ use Laravel\Passport\HasApiTokens;
 
 class User extends Authenticatable
 {
+    use HasFactory;
     use HasApiTokens, Notifiable;
 
     // default `type`

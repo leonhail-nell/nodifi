@@ -2,7 +2,6 @@
 
 namespace App\Nodifi\ValidationEngine\Validators;
 
-use App\Models\Application\Kind;
 use App\Nodifi\ValidationEngine\ValidatorInterface;
 
 /**

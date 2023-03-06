@@ -21,10 +21,10 @@ class AssisterSubmitServiceTest extends TenantedTestCase
 
         Event::fake(TriggeredService::class);
 
-        $application = factory(Application::class)->states([
-            'with-flowStatuses',
-            'consumer-individual',
-        ])->create();
+        $application = Application::factory()
+            ->consumerIndividual()
+            ->withFlowStatuses()
+            ->create();
 
         $this
             ->postJson(route('run-service', 'assister-submit'), [

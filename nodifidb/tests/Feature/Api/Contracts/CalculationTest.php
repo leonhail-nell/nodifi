@@ -22,8 +22,8 @@ class CalculationTest extends TenantedTestCase
     public function it_can_list_calculation_resource()
     {
         /** @var \Illumiante\Support\Collection<array-key, App\Models\Application\Application> */
-        factory(Application::class, 20)
-            ->state('consumer-individual')
+        Application::factory()->times(20)
+            ->consumerIndividual()
             ->create();
 
         $this
@@ -37,8 +37,8 @@ class CalculationTest extends TenantedTestCase
     public function it_can_show_calculation_resource()
     {
         /** @var \App\Models\Application\Application */
-        $application = factory(Application::class)
-            ->state('consumer-individual')
+        $application = Application::factory()
+            ->consumerIndividual()
             ->create();
 
         $this
@@ -57,8 +57,8 @@ class CalculationTest extends TenantedTestCase
     public function it_sets_valid_application_type_enum_values(?string $applicationType)
     {
         /** @var \App\Models\Application\Application */
-        $application = factory(Application::class)
-            ->state('consumer-individual')
+        $application = Application::factory()
+            ->consumerIndividual()
             ->create();
 
         $application->calculation()->update(['application_type' => $applicationType]);
@@ -79,8 +79,8 @@ class CalculationTest extends TenantedTestCase
     public function it_sets_valid_app_loan_type_enum_values(?string $appLoanType)
     {
         /** @var \App\Models\Application\Application */
-        $application = factory(Application::class)
-            ->state('consumer-individual')
+        $application = Application::factory()
+            ->consumerIndividual()
             ->create();
 
         $application->calculation()->update(['app_loan_type' => $appLoanType]);

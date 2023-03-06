@@ -30,7 +30,7 @@ class RelatedRequiredByKindsTest extends TenantedTestCase
 
         $this->validator = new RelatedRequiredByKindsValidator;
 
-        $this->rule = tap(factory(ValidationRule::class)->create([
+        $this->rule = tap(ValidationRule::factory()->create([
             'id' => 'test-29',
             'resource' => 'assets',
             'active' => '1',
@@ -54,12 +54,12 @@ class RelatedRequiredByKindsTest extends TenantedTestCase
     public function it_has_valid_related_records_within_the_bound_range()
     {
         /** @var \App\Models\Application\Asset $asset */
-        $asset = tap(factory(Asset::class)->create(), function (Asset $asset) {
+        $asset = tap(Asset::factory()->create(), function (Asset $asset) {
             $asset->kind()->associate($this->kinds::resource('assets', 14))->save();
         });
 
         $asset->businesses()->saveMany(
-            factory(Business::class)->times(3)->make()
+            Business::factory()->count(3)->make()
         );
 
         $this->assertTrue($this->validator->validate($asset, $this->rule));
@@ -69,7 +69,7 @@ class RelatedRequiredByKindsTest extends TenantedTestCase
     public function it_has_valid_related_records_from_other_kind_group_as_kind_is_not_validated()
     {
         /** @var \App\Models\Application\Asset $asset */
-        $asset = tap(factory(Asset::class)->create(), function (Asset $asset) {
+        $asset = tap(Asset::factory()->create(), function (Asset $asset) {
             $asset->kind()->associate($this->kinds::resource('expenses', 18))->save();
         });
 
@@ -80,12 +80,12 @@ class RelatedRequiredByKindsTest extends TenantedTestCase
     public function it_has_valid_related_records_below_the_minimum_required()
     {
         /** @var \App\Models\Application\Asset $asset */
-        $asset = tap(factory(Asset::class)->create(), function (Asset $asset) {
+        $asset = tap(Asset::factory()->create(), function (Asset $asset) {
             $asset->kind()->associate($this->kinds::resource('assets', 14))->save();
         });
 
         $asset->businesses()->save(
-            factory(Business::class)->make()
+            Business::factory()->make()
         );
 
         $this->assertFalse($this->validator->validate($asset, $this->rule));
@@ -95,12 +95,12 @@ class RelatedRequiredByKindsTest extends TenantedTestCase
     public function it_has_valid_related_kinds_above_the_maximum_allowed()
     {
         /** @var \App\Models\Application\Asset $asset */
-        $asset = tap(factory(Asset::class)->create(), function (Asset $asset) {
+        $asset = tap(Asset::factory()->create(), function (Asset $asset) {
             $asset->kind()->associate($this->kinds::resource('assets', 14))->save();
         });
 
         $asset->businesses()->saveMany(
-            factory(Business::class)->times(5)->make()
+            Business::factory()->count(5)->make()
         );
 
         $this->assertFalse($this->validator->validate($asset, $this->rule));

@@ -23,6 +23,6 @@ trait ApplicationTargetMethod
             Log::warning('There is no `target` found in the passed argument', $application->toArray());
         }
 
-        return Str::lower($application->target) === Str::lower($targetArgument);
+        return Str::lower((string) $application->target) === Str::lower($targetArgument);
     }
 }

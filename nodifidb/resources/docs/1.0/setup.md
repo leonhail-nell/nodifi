@@ -31,7 +31,7 @@ CENTRAL_DOMAIN=your-development-url.test
 ```
 7. Seed the central users. You'll need this to access the tenant-admin route (unless you're configured to a local env).
 ```bash
-art db:seed --database=central --class=CentralUserSeeder
+art db:seed --database=central --class="Database\Seeders\Central\CentralUserSeeder"
 ```
 
 ### 2. HTAccess
@@ -86,10 +86,10 @@ This will be done already via the afore mentioned **flex** seeder, but if you ne
 
 ```bash
 // seed flex system
-php artisan tenants:seed --class=FlexSeeder --tenants=[uuid]
+php artisan tenants:seed --class="Database\Seeders\Flex\V1\FlexSeeder" --tenants=[uuid]
 
 // create flow
-php artisan tenants:seed --class=FlowSeeder --tenants=[uuid]
+php artisan tenants:seed --class="Database\Seeders\Flex\V1\Flows\FlowSeeder" --tenants=[uuid]
 
 // generate config for flow
 php artisan flow:config --id=[flow_id] --tenants=[uuid]

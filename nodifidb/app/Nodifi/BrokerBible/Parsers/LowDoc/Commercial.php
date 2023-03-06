@@ -14,7 +14,7 @@ class Commercial extends LowDoc
         $loanType = Arr::get($record, 'application-type');
 
         return collect($record)
-            ->except('lender', 'application-type', 'application-type-summary')
+            ->except(['lender', 'application-type', 'application-type-summary'])
             ->groupBy(fn ($value, $key) => Str::before($key, '-summary'))
             ->map(fn ($facet, $type) => [
                 'applicant_type' => $this->applicantType(),

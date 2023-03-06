@@ -22,7 +22,7 @@ class AssisterSubmissionTest extends TenantedTestCase
     public function it_returns_the_paginated_list_of_assister_submission()
     {
         /** @var \App\Models\Application\AssisterSubmission $assister_submission */
-        $assister_submission = factory(AssisterSubmission::class, 2)->state('set-sf-opportunity-id')->create();
+        $assister_submission = AssisterSubmission::factory()->times(2)->setSfOpportunityId()->create();
 
         $this
             ->withResourceType('assister-submissions')
@@ -36,7 +36,7 @@ class AssisterSubmissionTest extends TenantedTestCase
     public function it_checks_the_schema_format_of_a_single_assister_submission()
     {
         /** @var \App\Models\Application\AssisterSubmission $assister_submission */
-        $assister_submission = factory(AssisterSubmission::class)->state('set-sf-opportunity-id')->create();
+        $assister_submission = AssisterSubmission::factory()->setSfOpportunityId()->create();
 
         $this
             ->withResourceType('assister-submissions')
@@ -54,7 +54,7 @@ class AssisterSubmissionTest extends TenantedTestCase
     public function it_sets_valid_active_enum_values(?string $active)
     {
         /** @var \App\Models\Application\AssisterSubmission $assister_submission */
-        $assister_submission = factory(AssisterSubmission::class)->state('set-sf-opportunity-id')->create([
+        $assister_submission = AssisterSubmission::factory()->setSfOpportunityId()->create([
             'active' => $active,
         ]);
 

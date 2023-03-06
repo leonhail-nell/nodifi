@@ -23,7 +23,7 @@ class LenderFacetTest extends TestCase
     /** @test */
     public function a_lender_has_facets()
     {
-        $lender = factory(Lender::class)->create();
+        $lender = Lender::factory()->create();
         $lender->facets()->createMany([
             [],
             [],
@@ -37,7 +37,7 @@ class LenderFacetTest extends TestCase
     /** @test */
     public function a_facet_is_not_duplicated()
     {
-        $lender = factory(Lender::class)->create();
+        $lender = Lender::factory()->create();
         $lender->facets()->create([
             'type' => 'age-of-vehicle',
             'applicant_type' => 'Consumer',
@@ -56,7 +56,7 @@ class LenderFacetTest extends TestCase
     /** @test */
     public function it_excludes_facet_appendices()
     {
-        factory(LenderFacet::class)->createMany([
+        LenderFacet::factory()->createMany([
             ['loan_type' => 'Other Income', 'type' => 'age-pension'],
             ['loan_type' => 'Secured', 'type' => 'asset-types'],
             ['loan_type' => null, 'type' => 'not-asset-types'],
@@ -79,7 +79,7 @@ class LenderFacetTest extends TestCase
     /** @test */
     public function it_can_filter_by_appendix()
     {
-        factory(LenderFacet::class)->createMany([
+        LenderFacet::factory()->createMany([
             ['loan_type' => 'Other Income', 'type' => 'age-pension'],
             ['loan_type' => 'Secured', 'type' => 'asset-types'],
             ['loan_type' => 'Unsecured', 'type' => 'bankruptcy'],
@@ -102,7 +102,7 @@ class LenderFacetTest extends TestCase
     /** @test */
     public function it_omits_null_appendices_when_filtering()
     {
-        factory(LenderFacet::class)->createMany([
+        LenderFacet::factory()->createMany([
             ['loan_type' => 'Other Income', 'type' => 'age-pension'],
             ['loan_type' => null, 'type' => 'asset-types'],
             ['loan_type' => 'Low Doc', 'type' => 'abn-length'],

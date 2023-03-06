@@ -8,10 +8,13 @@ use App\Nodifi\Lixi\Enum\GoodToBeUsedLocation;
 use App\Nodifi\Lixi\Enum\OfficeEquipmentType;
 use App\Nodifi\Lixi\Enum\UsageUnitOfMeasurement;
 use App\Nodifi\Lixi\LixiDataTransferObject;
+use App\Nodifi\Lixi\Resources\Concerns\HasDescription;
 use App\Nodifi\Lixi\Resources\Contracts\AssetDescriptor;
 
 class OfficeEquipment extends LixiDataTransferObject implements AssetDescriptor
 {
+    use HasDescription;
+
     public ?string $additionalIDType;
 
     public ?string $additionalIDValue;

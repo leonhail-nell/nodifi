@@ -28,7 +28,7 @@ class IncomeTest extends TenantedTestCase
             $actor->load('groups');
         });
 
-        factory(User::class)->state('active')->create([
+        User::factory()->active()->create([
             'email' => 'chris.sims@nodifi.test',
         ])->groups()->attach($actor->groups->first());
 
@@ -68,7 +68,7 @@ class IncomeTest extends TenantedTestCase
             $actor->load('groups');
         });
 
-        factory(User::class)->state('active')->create([
+        User::factory()->active()->create([
             'email' => 'chris.sims@nodifi.test',
         ])->groups()->attach($actor->groups->first());
 
@@ -105,7 +105,7 @@ class IncomeTest extends TenantedTestCase
             $actor->load('groups');
         });
 
-        factory(User::class)->state('active')->create([
+        User::factory()->active()->create([
             'email' => 'chris.sims@nodifi.test',
         ])->groups()->attach($actor->groups->first());
 

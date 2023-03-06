@@ -4,9 +4,12 @@ namespace App\Models\Application;
 
 use App\Models\Flex\Flow;
 use App\Models\Model;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 
 class Field extends Model
 {
+    use HasFactory;
+
     protected const FOREIGN_KEY_NAME = 'field_id';
 
     public $incrementing = false;

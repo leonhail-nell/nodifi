@@ -2,7 +2,6 @@
 
 namespace App\Nodifi\Services;
 
-use App\Http\Helpers\JsonApi\Resources;
 use App\Lenders\Credentials\Credentials;
 use App\Lenders\Credentials\Exceptions\CredentialsException;
 use App\Models\Application\Application;
@@ -78,13 +77,14 @@ class LenderFlowService extends Service
 
     private function setApplication(): void
     {
-        $this->application = Resources::getModel('applications')
+        $this->application = Application::query()
             ->with([
                 'loan.selectedLenderQuoteAlgorithm.lenderSubmissionConnectorType',
                 'loan.actualLenderQuoteAlgorithm.lenderSubmissionConnectorType',
                 'owner.ownedConnectors.type',
             ])
-            ->firstWhere('guid', $this->data('application'));
+            ->where('guid', $this->data('application'))
+            ->firstOrFail();
     }
 
     private function isRestrictedApplicationType(): bool

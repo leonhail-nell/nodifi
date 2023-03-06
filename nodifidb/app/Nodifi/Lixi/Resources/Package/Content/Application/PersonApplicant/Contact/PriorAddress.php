@@ -10,7 +10,7 @@ use App\Nodifi\Lixi\LixiDataTransferObject;
 use App\Nodifi\Lixi\Resources\Contracts\FingerprintsResource;
 use App\Nodifi\Lixi\Resources\Contracts\ResidentialAddress;
 use App\Nodifi\Lixi\Resources\Types\Duration;
-use Illuminate\Support\Carbon;
+use Carbon\CarbonInterface;
 
 class PriorAddress extends LixiDataTransferObject implements FingerprintsResource, ResidentialAddress
 {
@@ -19,13 +19,13 @@ class PriorAddress extends LixiDataTransferObject implements FingerprintsResourc
 
     public ?Duration $duration;
 
-    public ?Carbon $endDate;
+    public ?CarbonInterface $endDate;
 
     public ?HousingStatus $housingStatus;
 
     public ?string $otherHousingStatusDescription;
 
-    public ?Carbon $startDate;
+    public ?CarbonInterface $startDate;
 
     public ?string $x_ResidentialAddress;
 

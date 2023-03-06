@@ -1,0 +1,67 @@
+<?php
+
+namespace Database\Seeders\Tests;
+
+use App\Models\Central\Lender;
+use Illuminate\Database\Seeder;
+
+class BrokerBibleOtherIncomeTestSeeder extends Seeder
+{
+    public function run()
+    {
+        /** @var \App\Models\Central\Lender $lender */
+        $lender = Lender::factory()->prime()->active()->create([
+            'name' => 'The Prime Lender',
+            'logo' => 'lender-logo-theprimelender',
+            'categories' => [
+                'prime' => true,
+                'midprime' => false,
+                'subprime' => false,
+            ],
+            'applicant_types' => ['Consumer'],
+            'loan_types' => ['Secured'],
+        ]);
+
+        $lender->facets()->createMany([
+            [
+                'applicant_type' => 'Consumer',
+                'type' => 'age-of-vehicle',
+                'label' => '20 Years',
+                'summary' => '20 years is an old car',
+            ],
+            [
+                'applicant_type' => 'Consumer',
+                'loan_type' => 'Other Income',
+                'type' => 'general-lender-income-notes',
+                'label' => '',
+                'summary' => 'There is something to be said about this',
+            ],
+            [
+                'applicant_type' => 'Consumer',
+                'type' => 'asset-types',
+                'label' => 'Cars',
+                'summary' => null,
+            ],
+            [
+                'applicant_type' => 'Consumer',
+                'loan_type' => 'Other Income',
+                'type' => 'age-pension',
+                'label' => 'Yes',
+                'summary' => '80% of income received will be used',
+            ],
+            [
+                'applicant_type' => 'Consumer',
+                'type' => 'payment-frequency',
+                'label' => 'Monthly',
+                'summary' => 'Or fortnightly, you choose',
+            ],
+            [
+                'applicant_type' => 'Consumer',
+                'loan_type' => 'Other Income',
+                'type' => 'family-tax-a',
+                'label' => 'Yes',
+                'summary' => 'Up to a total 80% of Family Tax Benefit Part A may be considered',
+            ],
+        ]);
+    }
+}

@@ -5,10 +5,8 @@ declare(strict_types=1);
 namespace App\Lenders\Integrations\Wisr\DataTransferObjects;
 
 use App\Models\Application\Income as ApplicationIncome;
-use App\Nodifi\Enum\Values\Frequency as FrequencyNodifi;
 use App\Nodifi\Enum\Values\Lookups\Wisr\Frequency;
 use App\Nodifi\Money\Money;
-use App\Nodifi\Support\NormalisePaymentFrequency;
 use Spatie\DataTransferObject\DataTransferObject;
 
 final class Income extends DataTransferObject
@@ -40,12 +38,9 @@ final class Income extends DataTransferObject
         return new static([
             'incomeAmount' => $income->gross_annual_income,
             'incomeDescription' => $income->income_kind->label,
-            'incomeFrequency' => Frequency::fromNodifi($income->income_period),
+            'incomeFrequency' => Frequency::monthly(),
             'isPartnerIncome' => $person->isNonBorrower(),
-            'netAmount' => NormalisePaymentFrequency::make(
-                FrequencyNodifi::from($income->income_period),
-                $income->net_monthly_amount ?: 0,
-            )->toMonthly(),
+            'netAmount' => $income->net_monthly_amount,
         ]);
     }
 

@@ -6,7 +6,7 @@ use App\Nodifi\Lixi\Concerns\ParsesDates;
 use App\Nodifi\Lixi\Concerns\Sequenced;
 use App\Nodifi\Lixi\Enum\YesNo;
 use App\Nodifi\Lixi\LixiDataTransferObject;
-use Illuminate\Support\Carbon;
+use Carbon\CarbonInterface;
 
 class Registration extends LixiDataTransferObject
 {
@@ -17,14 +17,14 @@ class Registration extends LixiDataTransferObject
 
     public ?YesNo $purchaseMoneySecurityInterest;
 
-    public ?Carbon $registrationEndDateTime;
+    public ?CarbonInterface $registrationEndDateTime;
 
     /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\NonRealEstateAsset\PPSR\Registration\RegistrationEvent[]|null */
     public ?array $registrationEvent;
 
     public ?string $registrationNumber;
 
-    public ?Carbon $registrationStartDateTime;
+    public ?CarbonInterface $registrationStartDateTime;
 
     public ?string $registrationToken;
 

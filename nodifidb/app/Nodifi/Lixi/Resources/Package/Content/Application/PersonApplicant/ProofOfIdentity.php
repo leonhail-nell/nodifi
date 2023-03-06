@@ -13,7 +13,7 @@ use App\Nodifi\Lixi\Enum\MmMonth;
 use App\Nodifi\Lixi\Enum\YesNo;
 use App\Nodifi\Lixi\LixiDataTransferObject;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\PersonApplicant\ProofOfIdentity\MedicareCard;
-use Illuminate\Support\Carbon;
+use Carbon\CarbonInterface;
 use Illuminate\Support\Collection;
 
 class ProofOfIdentity extends LixiDataTransferObject
@@ -34,9 +34,9 @@ class ProofOfIdentity extends LixiDataTransferObject
 
     public ?CountryCode $countryOfIssue;
 
-    public ?Carbon $dateDocumentVerified;
+    public ?CarbonInterface $dateDocumentVerified;
 
-    public ?Carbon $dateOfIssue;
+    public ?CarbonInterface $dateOfIssue;
 
     public ?YesNo $DOBVerified;
 
@@ -46,7 +46,7 @@ class ProofOfIdentity extends LixiDataTransferObject
 
     public ?DocumentType $documentType;
 
-    public ?Carbon $expiryDate;
+    public ?CarbonInterface $expiryDate;
 
     public ?MmMonth $expiryMonth;
 
@@ -134,7 +134,7 @@ class ProofOfIdentity extends LixiDataTransferObject
 
     public function isMedicare(): bool
     {
-        return optional($this->documentType)->isMedicareCard();
+        return $this->documentType?->equals(DocumentType::medicareCard()) ?: false;
     }
 
     public function stateOfIssue(): ?AuState

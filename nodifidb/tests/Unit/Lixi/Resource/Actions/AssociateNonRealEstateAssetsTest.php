@@ -21,7 +21,7 @@ class AssociateNonRealEstateAssetsTest extends TenantedTestCase
     public function it_associates_non_real_estate_assets()
     {
         $traveler = LixiTraveler::make()->setApplication(
-            $application = factory(Application::class)->create()
+            $application = Application::factory()->create()
         )->setLixiPackage(new LixiPackage($this->fixture('lixi/package/mycrm-2521439')));
 
         $traveler->setFamResource(
@@ -46,7 +46,7 @@ class AssociateNonRealEstateAssetsTest extends TenantedTestCase
     public function it_associates_expenses_for_non_real_estate_assets()
     {
         $traveler = LixiTraveler::make()->setApplication(
-            $application = factory(Application::class)->create()
+            $application = Application::factory()->create()
         )->setLixiPackage(new LixiPackage($this->fixture('lixi/package/mycrm-2521439')));
 
         $traveler->setFamResource(
@@ -71,7 +71,7 @@ class AssociateNonRealEstateAssetsTest extends TenantedTestCase
     public function it_does_not_associate_non_controlling_owners()
     {
         $traveler = LixiTraveler::make()->setApplication(
-            $application = factory(Application::class)->create()
+            $application = Application::factory()->create()
         )->setLixiPackage(new LixiPackage($this->fixture('lixi/package/mycrm-f2b15545-d5db-4aa2-8158-c6f77f1ad57f-non-controlling-owners')));
 
         $traveler->setFamResource(
@@ -124,7 +124,7 @@ class AssociateNonRealEstateAssetsTest extends TenantedTestCase
     public function it_correctly_associates_company_assets()
     {
         $traveler = LixiTraveler::make()->setApplication(
-            $application = factory(Application::class)->create()
+            $application = Application::factory()->create()
         )->setLixiPackage(new LixiPackage($this->fixture('lixi/package/mycrm-company-asset-association')));
 
         $traveler->setFamResource(
@@ -173,7 +173,7 @@ class AssociateNonRealEstateAssetsTest extends TenantedTestCase
     public function it_does_not_resolve_non_real_estate_assets_without_a_kind()
     {
         $traveler = LixiTraveler::make()->setApplication(
-            $application = factory(Application::class)->create()
+            $application = Application::factory()->create()
         )->setLixiPackage(new LixiPackage($this->fixture('lixi/package/mycrm-2521439-kindless-non-real-estate-asset')));
 
         $traveler->setFamResource(

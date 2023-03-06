@@ -1,5 +1,3 @@
-
-
 <div class="section">
 	<div class="item" id="introduction">
 

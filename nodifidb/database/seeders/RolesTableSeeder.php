@@ -1,0 +1,277 @@
+<?php
+
+namespace Database\Seeders;
+
+use App\Http\Helpers\JsonApi\Resources;
+use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\DB;
+
+/**
+ * note:
+ * * ===================================================================
+ * * see Role and Permissions matrix here: https://tinyurl.com/y5ratzud
+ * * ===================================================================.
+ */
+class RolesTableSeeder extends Seeder
+{
+    const RESOURCE = 'roles';
+
+    const CRUD = ['create', 'read', 'update', 'delete'];
+
+    private $permissions;
+
+    /**
+     * Run the database seeds.
+     *
+     * @return void
+     */
+    public function run()
+    {
+        DB::statement('SET FOREIGN_KEY_CHECKS=0;');
+        DB::table(Resources::getTable(self::RESOURCE))->truncate();
+        DB::statement('SET FOREIGN_KEY_CHECKS=1;');
+
+        $this->permissions = Resources::getClass('permissions');
+
+        $roles = Resources::getClass(self::RESOURCE);
+
+        foreach ($this->roles() as $data) {
+            $permissions = $data['permissions'] ?? [];
+            unset($data['permissions']);
+
+            $role = $roles::create($data);
+
+            if ($permissions) {
+                $role->permissions()->sync($permissions);
+            }
+        }
+    }
+
+    private function roles()
+    {
+        /*
+         * Note: Rules Prefix
+         *
+         * * 1	admin
+         * * 2	all (tenant)
+         * * 3	org (organisation) -- REMOVED
+         * * 4	group
+         * * 5	registered (own/user)
+         * * 6	base (all api consumers inc. guests)
+         */
+
+        return [
+
+            // ! For Nodifi developers only. Highest level access. Can CRUD all apps. Can CRUD all users.
+
+            [
+                'id' => '1-1',
+                'name' => 'admin',
+                'permissions' => $this->admin(),
+            ],
+
+            // * TENANT ROLES -----------------------------------------------------------------
+
+            [
+                'id' => '2-1',
+                'name' => 'tenant-app-manager',
+                'permissions' => $this->tenant('app-manager'),
+            ],
+            [
+                'id' => '2-2',
+                'name' => 'tenant-app-viewer',
+                'permissions' => $this->tenant('app-viewer'),
+            ],
+            [
+                'id' => '2-3',
+                'name' => 'tenant-user-manager',
+                'active' => 0,
+                'permissions' => $this->tenant('users'),
+            ],
+
+            // * GROUP ROLES -----------------------------------------------------------------
+
+            [
+                'id' => '4-1',
+                'name' => 'group-app-manager',
+                'permissions' => $this->group('app-manager'),
+            ],
+            [
+                'id' => '4-2',
+                'name' => 'group-app-viewer',
+                'permissions' => $this->group('app-viewer'),
+            ],
+            [
+                'id' => '4-3',
+                'name' => 'group-user-manager',
+                'active' => 0,
+                'permissions' => $this->group('users'),
+            ],
+            [
+                'id' => '4-4',
+                'name' => 'group-app-support',
+                'active' => 1,
+                'permissions' => $this->ids([
+                    $this->permissions::search('read', 'group', ['users', 'user-settings']),
+                    $this->permissions::search('read', 'group', Resources::FAM_SYSTEM),
+                    $this->permissions::search(['create', 'read', 'update'], 'group', ['applications', 'quote-settings', 'flow-statuses', 'step-statuses']),
+                    $this->permissions::search(['create', 'read'], 'group', array_merge(Resources::FAM_FIXED)),
+                    $this->permissions::search(self::CRUD, 'group', Resources::FAM),
+                ]),
+            ],
+
+            // Can read own user. All registered users have this role.
+            [
+                'id' => '5-1',
+                'name' => 'registered',
+                'permissions' => $this->registered(),
+            ],
+            [
+                'id' => '5-2',
+                'name' => 'broker',
+                'permissions' => $this->broker(),
+            ],
+            [
+                'id' => '5-3',
+                'name' => 'dealer',
+                'permissions' => $this->dealer(),
+            ],
+
+            // Not actually a role, does not get related to users, it's just a container for default permissions that are applied to all API consumers (registered and unregistered).
+            [
+                'id' => '6-1',
+                'name' => 'base',
+                'permissions' => $this->base(),
+            ],
+
+        ];
+    }
+
+    private function ids($queries)
+    {
+        $ids = [];
+        if (is_array($queries)) {
+            foreach ($queries as $query) {
+                $ids = array_merge($ids, $query->pluck('id')->toArray());
+            }
+        } else {
+            $ids = $queries->pluck('id')->toArray();
+        }
+
+        return $ids;
+    }
+
+    private function admin()
+    {
+        $crudResources = array_merge(Resources::FAM, Resources::FAM_SYSTEM, Resources::FAM_FIXED, [
+            'organisations', 'users', 'user-preferences',
+            'applications', 'flow-statuses', 'step-statuses', 'validations',
+            'quote-settings', 'quotes', 'groups', 'term-groups', 'assisters',
+        ]);
+
+        $permissions = $this->ids([
+            $this->permissions::search('read', 'all', ['events', 'event-logs']),
+            $this->permissions::search(self::CRUD, 'all', $crudResources),
+            $this->permissions::search('read', 'all', 'calculations'),
+            $this->permissions::search(['create', 'read'], 'all', 'terms'),
+
+        ]);
+
+        return $permissions;
+    }
+
+    private function tenant($type = '')
+    {
+        return $this->higherPermissions($type, 'all');
+    }
+
+    private function group($type = '')
+    {
+        return $this->higherPermissions($type, 'group');
+    }
+
+    private function registered()
+    {
+        $permissions = $this->ids([
+            $this->permissions::search('read', 'own', ['users', 'validations', 'calculations']),
+            $this->permissions::search(['create', 'read', 'update'], 'own', ['applications', 'flow-statuses', 'step-statuses']),
+            $this->permissions::search(self::CRUD, 'own', Resources::FAM),
+            $this->permissions::search('read', 'own', Resources::FAM_SYSTEM),
+            $this->permissions::search(['create', 'read', 'update'], 'own', 'quote-settings'),
+            $this->permissions::search(['create', 'read'], 'own', array_merge(Resources::FAM_FIXED)),
+            $this->permissions::search(['read', 'update'], 'own', 'user-preferences'),
+        ]);
+
+        return $permissions;
+    }
+
+    private function broker()
+    {
+        return [];
+    }
+
+    private function dealer()
+    {
+        return [];
+    }
+
+    private function base()
+    {
+        $permissions = $this->ids([
+            $this->permissions::search('read', 'all', ['groups', 'organisations', 'roles']),
+            $this->permissions::search('read', 'all', Resources::FAM_REFERENCE),
+            $this->permissions::search('read', 'all', Resources::FLEX),
+            $this->permissions::search('read', 'guest', ['validations', 'calculations']),
+            $this->permissions::search(['create', 'read', 'update'], 'guest', ['applications', 'flow-statuses', 'step-statuses']),
+            $this->permissions::search(self::CRUD, 'guest', Resources::FAM),
+            $this->permissions::search('read', 'guest', Resources::FAM_SYSTEM),
+            $this->permissions::search(['create', 'read'], 'guest', array_merge(Resources::FAM_FIXED)),
+            $this->permissions::search(['read'], 'all', ['terms', 'term-groups', 'assisters']),
+        ]);
+
+        return $permissions;
+    }
+
+    private function higherPermissions($type, $level)
+    {
+        $defaultPermissions = $this->ids([
+            $this->permissions::search('read', $level, ['validations', 'calculations']),
+            $this->permissions::search('read', $level, Resources::FAM_SYSTEM),
+            $this->permissions::search('read', $level, 'users'),
+            $this->permissions::search(['read', 'update'], $level, 'user-preferences'),
+        ]);
+
+        switch ($type) {
+            case 'app-viewer':
+                $permissions = $this->ids([
+                    $this->permissions::search('read', $level, Resources::FAM),
+                    $this->permissions::search('read', $level, ['applications', 'flow-statuses', 'step-statuses']),
+                    $this->permissions::search('read', $level, 'quote-settings'),
+                    $this->permissions::search('read', $level, array_merge(Resources::FAM_FIXED)),
+                ]);
+                break;
+
+            case 'app-manager':
+                $permissions = $this->ids([
+                    $this->permissions::search(self::CRUD, $level, Resources::FAM),
+                    $this->permissions::search(self::CRUD, $level, ['applications', 'flow-statuses', 'step-statuses']),
+                    $this->permissions::search(self::CRUD, $level, 'quote-settings'),
+                    $this->permissions::search(['create', 'read'], $level, array_merge(Resources::FAM_FIXED)),
+                    $this->permissions::search('read', $level, ['events', 'event-logs']),
+                ]);
+                break;
+
+            case 'users':
+                $permissions = $this->ids([
+                    $this->permissions::search('update', $level, 'users'),
+                ]);
+                break;
+
+            default:
+                $permissions = [];
+                break;
+        }
+
+        return array_merge($defaultPermissions, $permissions);
+    }
+}

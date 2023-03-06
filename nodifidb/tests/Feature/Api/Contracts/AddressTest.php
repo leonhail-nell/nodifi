@@ -22,7 +22,7 @@ class AddressTest extends TenantedTestCase
     public function it_returns_the_paginated_list_of_addresses()
     {
         /** @var \App\Models\Application\Address $address */
-        $address = factory(Address::class, 2)->create();
+        $address = Address::factory()->times(2)->create();
 
         $this
             ->withResourceType('addresses')
@@ -40,7 +40,7 @@ class AddressTest extends TenantedTestCase
     public function it_sets_valid_state_enum_values(?string $state)
     {
         /** @var \App\Models\Application\Address $address */
-        $address = factory(Address::class)->create([
+        $address = Address::factory()->create([
             'state' => $state,
         ]);
 
@@ -60,7 +60,7 @@ class AddressTest extends TenantedTestCase
     public function it_sets_valid_country_enum_values(?string $country)
     {
         /** @var \App\Models\Application\Address $address */
-        $address = factory(Address::class)->create([
+        $address = Address::factory()->create([
             'country' => $country,
         ]);
 

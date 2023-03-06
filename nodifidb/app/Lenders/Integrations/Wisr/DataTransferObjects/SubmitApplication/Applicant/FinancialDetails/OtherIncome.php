@@ -33,10 +33,10 @@ final class OtherIncome extends DataTransferObject
     {
         return new static([
             'amount' => NormalisePaymentFrequency::make(
-                NodifiFrequency::from($income->income_period),
+                NodifiFrequency::annual(),
                 $income->gross_annual_income ?: 0
             )->toMonthly(),
-            'frequency' => Frequency::fromNodifi($income->income_period),
+            'frequency' => Frequency::monthly(),
             'source' => Source::fromNodifi($income->kind_id),
         ]);
     }

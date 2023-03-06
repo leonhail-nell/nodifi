@@ -14,15 +14,15 @@ class LeadRelatedDataHelpersTest extends TenantedTestCase
      *
      * @dataProvider leadChannelDataProvider
      */
-    public function it_correctly_identifies_the_lead_channel(string $tenant, string $channel)
+    public function it_correctly_identifies_the_lead_channel(string $domain, string $channel)
     {
-        $originalDomains = tenant()->domains;
+        $originalDomain = tenant()->domains->first()->domain;
 
-        tenant()->clearDomains()->addDomains("{$tenant}.localhost");
+        $this->setTenantDomain("{$domain}.localhost");
 
         $this->assertSame($channel, LeadRelatedDataHelpers::getChannel());
 
-        tenant()->clearDomains()->addDomains($originalDomains);
+        $this->setTenantDomain($originalDomain);
     }
 
     public function leadChannelDataProvider(): iterable
@@ -46,6 +46,12 @@ class LeadRelatedDataHelpersTest extends TenantedTestCase
         $this->assertSame($record_type_id, LeadRelatedDataHelpers::getLeadRecordType($loan_type));
     }
 
+    /** @test */
+    public function it_handles_invalid_record_type()
+    {
+        $this->assertNull(LeadRelatedDataHelpers::getRecordTypeId('lkjhsdf', 'sdkjh'));
+    }
+
     public function loanTypeProvider(): iterable
     {
         yield 'Asset Finance' => ['Asset Finance', '0122e0000004Na2AAE'];
@@ -63,13 +69,13 @@ class LeadRelatedDataHelpersTest extends TenantedTestCase
     public function it_should_return_correct_submission_type(string $expected, ?string $form, array $applicationData)
     {
         /** @var \App\Models\Application\Person $application */
-        $application = factory(Application::class)->make([
+        $application = Application::factory()->make([
             'hybrid_tnf' => data_get($applicationData, 'hybrid-tnf'),
             'tnf' => data_get($applicationData, 'tnf'),
         ]);
 
         $application->leads()->save(
-            factory(Lead::class)->make([
+            Lead::factory()->make([
                 'form' => $form,
             ])
         );

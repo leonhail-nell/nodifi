@@ -57,7 +57,7 @@ class DeleteFileServiceTest extends TenantedTestCase
     /** @test */
     public function should_be_able_to_delete_file_from_application()
     {
-        $application = factory(Application::class)->create();
+        $application = Application::factory()->create();
 
         Storage::putFileAs("files/{$application->guid}", UploadedFile::fake()->create('morris_sample.txt'), 'morris_sample.txt');
 
@@ -78,7 +78,7 @@ class DeleteFileServiceTest extends TenantedTestCase
     /** @test */
     public function should_not_be_able_to_delete_non_existing_file_from_application()
     {
-        $application = factory(Application::class)->create();
+        $application = Application::factory()->create();
 
         Storage::putFileAs("files/{$application->guid}", UploadedFile::fake()->create('morris_sample.txt'), 'morris_sample_existing.txt');
 

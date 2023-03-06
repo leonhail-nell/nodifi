@@ -7,8 +7,8 @@ use App\Models\Application\AssisterSubmission;
 use App\Models\Application\Calculation;
 use App\Models\Application\Loan;
 use App\Models\Application\Sub;
+use Database\Seeders\DataMassage\MyAppsPhaseTwoPatch;
 use Illuminate\Support\Facades\DB;
-use MyAppsPhaseTwoPatch;
 use Tests\TenantedTestCase;
 
 class MyAppsPhaseTwoTest extends TenantedTestCase
@@ -17,7 +17,7 @@ class MyAppsPhaseTwoTest extends TenantedTestCase
     public function checks_when_status_is_NULL_or_stage_is_NULL_and_sflead_is_NOT_NULL()
     {
         // setup status="Review" and stage = "Application Review"
-        $application = factory(Application::class)->create();
+        $application = Application::factory()->create();
         DB::table('subs')->insert([
             'application_id' => $application->getKey(),
             'sf_lead' => '5009p00000160snAAA',
@@ -35,7 +35,7 @@ class MyAppsPhaseTwoTest extends TenantedTestCase
     public function checks_when_lead_expanded_is_NOT_1_and_lead_form_is_SCENARIO_and_sflead_is_NULL()
     {
         // setup status="Draft" and stage = "Active"
-        $application = factory(Application::class)->create();
+        $application = Application::factory()->create();
         DB::table('subs')->insert([
             'application_id' => $application->getKey(),
             'sf_lead' => null,
@@ -48,7 +48,7 @@ class MyAppsPhaseTwoTest extends TenantedTestCase
             'form' => 'Scenario',
         ]);
 
-        $application2 = factory(Application::class)->create();
+        $application2 = Application::factory()->create();
         DB::table('subs')->insert([
             'application_id' => $application2->getKey(),
             'sf_lead' => null,
@@ -73,7 +73,7 @@ class MyAppsPhaseTwoTest extends TenantedTestCase
     public function checks_when_lead_expanded_is_1_and_lead_form_is_SCENARIO_and_sflead_is_NULL()
     {
         // setup status="Draft" and stage = "Active"
-        $application = factory(Application::class)->create();
+        $application = Application::factory()->create();
         DB::table('subs')->insert([
             'application_id' => $application->getKey(),
             'sf_lead' => null,
@@ -95,7 +95,7 @@ class MyAppsPhaseTwoTest extends TenantedTestCase
     /** @test */
     public function checks_when_status_has_value_and_stage_has_value_should_retain_the_same_value()
     {
-        $application = factory(Application::class)->create();
+        $application = Application::factory()->create();
         DB::table('subs')->insert([
             'application_id' => $application->getKey(),
             'sf_lead' => null,
@@ -112,7 +112,7 @@ class MyAppsPhaseTwoTest extends TenantedTestCase
     /** @test */
     public function checks_when_status_is_CLOSED_and_stage_is_LOST()
     {
-        $application = factory(Application::class)->create();
+        $application = Application::factory()->create();
         DB::table('subs')->insert([
             'application_id' => $application->getKey(),
             'sf_lead' => '5009p00000160snAAA',
@@ -129,7 +129,7 @@ class MyAppsPhaseTwoTest extends TenantedTestCase
     /** @test */
     public function checks_when_status_is_CLOSED_and_stage_is_WON()
     {
-        $application = factory(Application::class)->create();
+        $application = Application::factory()->create();
         DB::table('subs')->insert([
             'application_id' => $application->getKey(),
             'sf_lead' => '5009p00000160snAAA',
@@ -146,7 +146,7 @@ class MyAppsPhaseTwoTest extends TenantedTestCase
     /** @test */
     public function checks_when_status_is_NEW_OR_stage_is_OPEN()
     {
-        $application = factory(Application::class)->create();
+        $application = Application::factory()->create();
         DB::table('subs')->insert([
             'application_id' => $application->getKey(),
             'sf_lead' => '5009p00000160snAAA',
@@ -154,7 +154,7 @@ class MyAppsPhaseTwoTest extends TenantedTestCase
             'stage' => 'Won',
         ]);
 
-        $application2 = factory(Application::class)->create();
+        $application2 = Application::factory()->create();
         DB::table('subs')->insert([
             'application_id' => $application2->getKey(),
             'sf_lead' => '5009p00000160snAAA',
@@ -174,11 +174,11 @@ class MyAppsPhaseTwoTest extends TenantedTestCase
     /** @test */
     public function it_maps_application_to_application_fields_correctly()
     {
-        $application1 = factory(Application::class)->create([
+        $application1 = Application::factory()->create([
             'created_at' => '2021-05-27 23:58:45',
         ]);
 
-        $application2 = factory(Application::class)->create([
+        $application2 = Application::factory()->create([
             'created_at' => null,
         ]);
 
@@ -191,8 +191,8 @@ class MyAppsPhaseTwoTest extends TenantedTestCase
     /** @test */
     public function it_maps_subs_to_application_fields_correctly()
     {
-        $application = factory(Application::class)->create();
-        $subs = factory(Sub::class)->create([
+        $application = Application::factory()->create();
+        $subs = Sub::factory()->create([
             'application_id' => $application->id,
             'credit_officer_name' => 'John Doe',
             'settlement_officer_name' => 'Jane Doe',
@@ -206,20 +206,20 @@ class MyAppsPhaseTwoTest extends TenantedTestCase
             'sf_scenario' => null,
         ]);
 
-        $applicationWithLead = factory(Application::class)->create();
-        factory(Sub::class)->create([
+        $applicationWithLead = Application::factory()->create();
+        Sub::factory()->create([
             'application_id' => $applicationWithLead->id,
             'sf_lead' => 'Any Value',
         ]);
 
-        $applicationWithScenario = factory(Application::class)->create();
-        factory(Sub::class)->create([
+        $applicationWithScenario = Application::factory()->create();
+        Sub::factory()->create([
             'application_id' => $applicationWithScenario->id,
             'sf_scenario' => 'Any Value',
         ]);
 
-        $applicationWithScenarioAndLead = factory(Application::class)->create();
-        factory(Sub::class)->create([
+        $applicationWithScenarioAndLead = Application::factory()->create();
+        Sub::factory()->create([
             'application_id' => $applicationWithScenarioAndLead->id,
             'sf_scenario' => 'Any Value',
             'sf_lead' => 'Any Value',
@@ -253,8 +253,8 @@ class MyAppsPhaseTwoTest extends TenantedTestCase
     /** @test */
     public function it_maps_subs_to_calculations_fields_correctly()
     {
-        $application = factory(Application::class)->create([]);
-        $subs = factory(Sub::class)->create([
+        $application = Application::factory()->create([]);
+        $subs = Sub::factory()->create([
             'application_id' => $application->id,
             'application_type' => 'Consumer - Individual - Non Borrowing Spouse',
             'primary_applicant_name' => 'Marcus Smith',
@@ -282,13 +282,13 @@ class MyAppsPhaseTwoTest extends TenantedTestCase
     /** @test */
     public function it_maps_subs_to_assister_submissions_fields_correctly()
     {
-        $application = factory(Application::class)->create();
+        $application = Application::factory()->create();
         $sf = [
             'sf-lead' => '00Q9p000001QesVEAS',
             'sf-case' => '5009p00000160snAAA',
             'sf-application-number' => '00563739',
         ];
-        factory(Sub::class)->create([
+        Sub::factory()->create([
             'application_id' => $application->id,
             'sf_lead' => $sf['sf-lead'],
             'sf_scenario' => $sf['sf-case'],
@@ -308,8 +308,8 @@ class MyAppsPhaseTwoTest extends TenantedTestCase
     /** @test */
     public function it_maps_subs_to_loans_fields_correctly()
     {
-        $application = factory(Application::class)->create();
-        $subs = factory(Sub::class)->create([
+        $application = Application::factory()->create();
+        $subs = Sub::factory()->create([
             'application_id' => $application->id,
             'required_loan_amount' => 1200,
             'payment_frequency' => 'Daily',
@@ -349,17 +349,17 @@ class MyAppsPhaseTwoTest extends TenantedTestCase
     /** @test */
     public function it_does_not_overwrite_existing_loan_fields_with_null_subs_values()
     {
-        $application = factory(Application::class)->create([
+        $application = Application::factory()->create([
 
         ]);
-        $loan = factory(Loan::class)->create([
+        $loan = Loan::factory()->create([
             'application_id' => $application->id,
             'sale_type' => 'Dealer',
             'quoted_bank_fees' => 123.45,
             'personal_loan_reason' => 'Education',
             'actual_term_months' => 24,
         ]);
-        factory(Sub::class)->create([
+        Sub::factory()->create([
             'application_id' => $application->id,
             'sale_type' => null,
             'quoted_bank_fees' => null,

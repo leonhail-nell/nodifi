@@ -82,7 +82,7 @@ class ConnectorsTest extends TenantedTestCase
     public function it_fails_to_create_connector_if_one_exists()
     {
         $connectorType = ConnectorType::firstWhere('slug', ConnectorType::PLENTI_SECURED);
-        factory(Connector::class)->state('active')->create([
+        Connector::factory()->active()->create([
             'connector_type_id' => $connectorType->id,
             'settings' => $connectorType->makeCredentials([
                 'partner-id' => 'test',
@@ -195,7 +195,7 @@ class ConnectorsTest extends TenantedTestCase
     public function it_updates_a_connector($connectorTypeSlug, $settings, $updatedSettings, $expectedSettings)
     {
         $connectorType = ConnectorType::firstWhere('slug', $connectorTypeSlug);
-        factory(Connector::class)->state('active')->create([
+        Connector::factory()->active()->create([
             'connector_type_id' => $connectorType->id,
             'settings' => call_user_func_array([Credentials::forConnectorType($connectorType), 'make'], [$settings]),
             'owner_user_id' => static::ACTOR_ID,
@@ -228,7 +228,7 @@ class ConnectorsTest extends TenantedTestCase
         $errorKeys
     ) {
         $connectorType = ConnectorType::firstWhere('slug', $connectorTypeSlug);
-        factory(Connector::class)->state('active')->create([
+        Connector::factory()->active()->create([
             'connector_type_id' => $connectorType->id,
             'settings' => call_user_func_array([Credentials::forConnectorType($connectorType), 'make'], [$settings]),
             'owner_user_id' => static::ACTOR_ID,
@@ -264,7 +264,7 @@ class ConnectorsTest extends TenantedTestCase
     public function it_fails_to_update_connector_with_unauthorised_user($username, $ownerUsername)
     {
         $connectorType = ConnectorType::firstWhere('slug', ConnectorType::PLENTI_SECURED);
-        $connector = factory(Connector::class)->state('active')->create([
+        $connector = Connector::factory()->active()->create([
             'connector_type_id' => $connectorType->id,
             'settings' => call_user_func_array([Credentials::forConnectorType($connectorType), 'make'], [['partner-id' => 'test_id', 'broker-email' => 'test@nodifi.com.au']]),
             'owner_user_id' => $this->resolveActor($ownerUsername)->id,
@@ -294,7 +294,7 @@ class ConnectorsTest extends TenantedTestCase
     public function it_updates_connector_with_authorised_user($username, $ownerUsername)
     {
         $connectorType = ConnectorType::firstWhere('slug', ConnectorType::PLENTI_SECURED);
-        $connector = factory(Connector::class)->state('active')->create([
+        $connector = Connector::factory()->active()->create([
             'connector_type_id' => $connectorType->id,
             'settings' => call_user_func_array([Credentials::forConnectorType($connectorType), 'make'], [['partner-id' => 'test_id', 'broker-email' => 'test@nodifi.com.au']]),
             'owner_user_id' => $this->resolveActor($ownerUsername)->id,
@@ -320,7 +320,7 @@ class ConnectorsTest extends TenantedTestCase
     public function it_fails_to_update_connector_with_unauthenticated_user()
     {
         $connectorType = ConnectorType::firstWhere('slug', ConnectorType::PLENTI_SECURED);
-        factory(Connector::class)->state('active')->create([
+        Connector::factory()->active()->create([
             'connector_type_id' => $connectorType->id,
             'settings' => call_user_func_array([Credentials::forConnectorType($connectorType), 'make'], [['partner-id' => 'test_id', 'broker-email' => 'test@nodifi.com.au']]),
             'owner_user_id' => static::ACTOR_ID,
@@ -336,10 +336,10 @@ class ConnectorsTest extends TenantedTestCase
     {
         $fields = ['owner_user_id' => static::ACTOR_ID];
 
-        factory(Connector::class)->states('now-finance', 'active')->create($fields);
-        factory(Connector::class)->states('society-one', 'active')->create($fields);
-        factory(Connector::class)->states('society-one')->create($fields); // Inactive.
-        factory(Connector::class)->states('now-finance', 'active')->create(); // Not owned.
+        Connector::factory()->nowFinanceUnsecured()->active()->create($fields);
+        Connector::factory()->societyOneUnsecured()->active()->create($fields);
+        Connector::factory()->societyOneUnsecured()->create($fields); // Inactive.
+        Connector::factory()->nowFinanceUnsecured()->active()->create(); // Not owned.
 
         $this
             ->getJson(route('connectors.index', [
@@ -425,13 +425,13 @@ class ConnectorsTest extends TenantedTestCase
     public function it_deletes_a_connector($connectorTypeSlug, $settings)
     {
         $connectorType = ConnectorType::firstWhere('slug', $connectorTypeSlug);
-        factory(Connector::class)->state('active')->create([
+        Connector::factory()->active()->create([
             'id' => 1,
             'connector_type_id' => $connectorType->id,
             'settings' => call_user_func_array([Credentials::forConnectorType($connectorType), 'make'], [$settings]),
             'owner_user_id' => static::ACTOR_ID,
         ]);
-        $connector = factory(Connector::class)->state('active')->create([
+        $connector = Connector::factory()->active()->create([
             'id' => 2,
             'connector_type_id' => $connectorType->id,
             'settings' => call_user_func_array([Credentials::forConnectorType($connectorType), 'make'], [$settings]),
@@ -450,7 +450,7 @@ class ConnectorsTest extends TenantedTestCase
     public function it_fails_to_delete_if_not_found()
     {
         $connectorType = ConnectorType::firstWhere('slug', 'connector-submission-asset-plenti');
-        factory(Connector::class)->state('active')->create([
+        Connector::factory()->active()->create([
             'id' => 1,
             'connector_type_id' => $connectorType->id,
             'settings' => call_user_func_array(
@@ -475,7 +475,7 @@ class ConnectorsTest extends TenantedTestCase
     public function it_fails_to_delete_if_unathorised($username, $ownerUsername)
     {
         $connectorType = ConnectorType::firstWhere('slug', 'connector-submission-asset-plenti');
-        factory(Connector::class)->state('active')->create([
+        Connector::factory()->active()->create([
             'id' => 1,
             'connector_type_id' => $connectorType->id,
             'settings' => call_user_func_array(
@@ -496,11 +496,13 @@ class ConnectorsTest extends TenantedTestCase
         $this->assertEquals(1, Connector::all()->count());
     }
 
-    /** @test */
+    /**
+     * @test
+     */
     public function it_fails_to_delete_if_unauthenticated()
     {
         $connectorType = ConnectorType::firstWhere('slug', 'connector-submission-asset-plenti');
-        factory(Connector::class)->state('active')->create([
+        Connector::factory()->active()->create([
             'id' => 1,
             'connector_type_id' => $connectorType->id,
             'settings' => call_user_func_array(

@@ -7,12 +7,12 @@ use App\Nodifi\Enum\Values\ApplicationStage;
 use App\Nodifi\Enum\Values\ApplicationStatus;
 use App\Nodifi\Enum\Values\ApplicationTarget;
 use App\Nodifi\Enum\Values\LenderSubmissionStatus;
-use Illuminate\Support\Facades\Date;
+use Database\Seeders\Tests\SubmittableApplicationsTestSeeder;
+use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Storage;
 use Sammyjo20\Saloon\Http\MockResponse;
 use Sammyjo20\SaloonLaravel\Facades\Saloon;
 use Spatie\Enum\Phpunit\EnumAssertions;
-use SubmittableApplicationsTestSeeder;
 use Tests\TenantedTestCase;
 
 /**
@@ -25,7 +25,7 @@ use Tests\TenantedTestCase;
  */
 class SubmitApplicationTest extends TenantedTestCase
 {
-    public function setUp(): void
+    protected function setUp(): void
     {
         parent::setUp();
 
@@ -41,7 +41,7 @@ class SubmitApplicationTest extends TenantedTestCase
      */
     public function it_submits_an_application(string $applicationGuid)
     {
-        Date::setTestNow('2022-12-16 00:00:00');
+        Carbon::setTestNow('2022-12-16 00:00:00');
 
         $application = Application::firstWhere('guid', $applicationGuid);
 

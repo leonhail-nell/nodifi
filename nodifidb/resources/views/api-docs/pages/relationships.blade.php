@@ -1,5 +1,3 @@
-
-	  
 <div id="resource-relationships" class="section">
 	
 <!-- 	<h2 class="section-title">Getting Started</h2> -->

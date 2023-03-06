@@ -21,7 +21,7 @@ class AssociateRealEstateAssetsTest extends TenantedTestCase
     public function it_associates_real_estate_asset_with_an_application()
     {
         $traveler = LixiTraveler::make()->setApplication(
-            $application = factory(Application::class)->create()
+            $application = Application::factory()->create()
         )->setLixiPackage(new LixiPackage($this->fixture('lixi/package/mycrm-3f2553ca-5ee8-4ea1-aa31-0d62b3d1bb05-mortgage-liability')));
 
         $traveler->setFamResource(
@@ -63,7 +63,7 @@ class AssociateRealEstateAssetsTest extends TenantedTestCase
     public function it_does_not_associate_a_real_estate_asset_with_no_kind()
     {
         $traveler = LixiTraveler::make()->setApplication(
-            $application = factory(Application::class)->create()
+            $application = Application::factory()->create()
         )->setLixiPackage(new LixiPackage($this->fixture('lixi/package/mycrm-2521439-kindless-real-estate-asset')));
 
         $traveler->setFamResource(

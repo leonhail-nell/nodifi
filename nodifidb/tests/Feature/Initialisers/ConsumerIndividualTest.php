@@ -18,7 +18,7 @@ class ConsumerIndividualTest extends TenantedTestCase
     public function it_can_initialise_a_new_consumer_individual_application()
     {
         /** @var \App\Models\Application\Application $application */
-        $application = factory(Application::class)->state('ungrouped')->create();
+        $application = Application::factory()->ungrouped()->create();
 
         $application = ConsumerIndividual::make($application)->handle();
 
@@ -43,7 +43,7 @@ class ConsumerIndividualTest extends TenantedTestCase
     public function it_can_specify_primary_applicant_details_when_intialising_an_application()
     {
         /** @var \App\Models\Application\Application $application */
-        $application = factory(Application::class)->create();
+        $application = Application::factory()->create();
 
         ConsumerIndividual::make($application)->withApplicant([
             'first_name' => 'Michael',
@@ -62,7 +62,7 @@ class ConsumerIndividualTest extends TenantedTestCase
     public function it_can_specify_loan_details_when_initialising_an_application()
     {
         /** @var \App\Models\Application\Application $application */
-        $application = factory(Application::class)->create();
+        $application = Application::factory()->create();
 
         ConsumerIndividual::make($application)->withLoan([
             'loan_type' => 'Asset Finance',
@@ -77,7 +77,7 @@ class ConsumerIndividualTest extends TenantedTestCase
     public function it_can_specify_sub_details_when_initialising_an_application()
     {
         /** @var \App\Models\Application\Application $application */
-        $application = factory(Application::class)->create();
+        $application = Application::factory()->create();
 
         ConsumerIndividual::make($application)->withAssisterSub([
             'active' => 1,
@@ -93,7 +93,7 @@ class ConsumerIndividualTest extends TenantedTestCase
     public function it_can_specify_current_occupancy_details_when_initialising_an_application()
     {
         /** @var \App\Models\Application\Application $application */
-        $application = factory(Application::class)->create();
+        $application = Application::factory()->create();
 
         /** @var \App\Models\Application\Application $application */
         $application = ConsumerIndividual::make($application)->withCurrentOccupancy([
@@ -120,7 +120,7 @@ class ConsumerIndividualTest extends TenantedTestCase
     public function it_associates_the_request_user_if_set()
     {
         /** @var \App\Models\Application\Application $application */
-        $application = factory(Application::class)->create();
+        $application = Application::factory()->create();
 
         Auth::login($user = $this->resolveActor('admin'));
 
@@ -134,7 +134,7 @@ class ConsumerIndividualTest extends TenantedTestCase
     public function it_can_associate_an_application_with_a_group()
     {
         /** @var \App\Models\Application\Application $application */
-        $application = factory(Application::class)->state('ungrouped')->create();
+        $application = Application::factory()->ungrouped()->create();
 
         Auth::login($user = $this->resolveActor('user'));
 
@@ -149,7 +149,7 @@ class ConsumerIndividualTest extends TenantedTestCase
     public function it_accounts_for_missing_group()
     {
         /** @var \App\Models\Application\Application $application */
-        $application = factory(Application::class)->state('ungrouped')->create();
+        $application = Application::factory()->ungrouped()->create();
 
         Auth::login($this->resolveActor('user'));
 
@@ -164,10 +164,10 @@ class ConsumerIndividualTest extends TenantedTestCase
     public function it_prevents_using_groups_that_cannot_own_applications()
     {
         /** @var \App\Models\Application\Application $application */
-        $application = factory(Application::class)->state('ungrouped')->create();
+        $application = Application::factory()->ungrouped()->create();
 
         /** @var \App\Models\Application\Group $group */
-        $group = factory(Group::class)->state('cannot-own-applications')->create();
+        $group = Group::factory()->cannotOwnApplications()->create();
 
         Auth::login($this->resolveActor('user'));
 

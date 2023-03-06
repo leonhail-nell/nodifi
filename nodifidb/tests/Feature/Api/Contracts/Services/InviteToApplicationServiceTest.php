@@ -23,7 +23,7 @@ class InviteToApplicationServiceTest extends TenantedTestCase
 
         config(['app.nodifi_cloud_domain' => 'nodificloud.test']);
 
-        $application = factory(Application::class)->state('guest')->create();
+        $application = Application::factory()->guest()->create();
 
         $userCount = Resources::getModel('users')->count();
 

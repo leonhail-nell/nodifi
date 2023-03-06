@@ -4,10 +4,13 @@ namespace App\Models\Central;
 
 use App\Models\Model;
 use App\Nodifi\Money\Money;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class HemServiceability extends Model
 {
+    use HasFactory;
+
     protected $casts = [
         'lender_id' => 'integer',
         'hem_lender_family_situation_id' => 'integer',

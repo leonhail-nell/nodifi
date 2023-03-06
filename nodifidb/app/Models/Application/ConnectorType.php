@@ -5,9 +5,12 @@ namespace App\Models\Application;
 use App\Lenders\Credentials\Credentials;
 use App\Models\Model;
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 
 class ConnectorType extends Model
 {
+    use HasFactory;
+
     public const MORRIS_SECURED = 'connector-submission-asset-morris';
 
     public const NOW_FINANCE_UNSECURED = 'connector-submission-personal-now-finance';

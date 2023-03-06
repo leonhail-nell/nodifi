@@ -7,7 +7,7 @@ use App\Nodifi\Lixi\Concerns\Sequenced;
 use App\Nodifi\Lixi\Concerns\UniquelyIdentified;
 use App\Nodifi\Lixi\Enum\RealEstateValuationType;
 use App\Nodifi\Lixi\LixiDataTransferObject;
-use Illuminate\Support\Carbon;
+use Carbon\CarbonInterface;
 
 class RealEstateValuation extends LixiDataTransferObject
 {
@@ -20,7 +20,7 @@ class RealEstateValuation extends LixiDataTransferObject
 
     public ?RealEstateValuationType $valuationType;
 
-    public ?Carbon $valuedDate;
+    public ?CarbonInterface $valuedDate;
 
     public ?string $valuerAssignedID;
 

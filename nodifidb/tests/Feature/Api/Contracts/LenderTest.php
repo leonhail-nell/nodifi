@@ -32,7 +32,7 @@ class LenderTest extends TenantedTestCase
     public function it_checks_the_schema_format_of_a_single_lender()
     {
         /** @var \App\Models\Application\Lender $lender */
-        $lender = factory(Lender::class)->create();
+        $lender = Lender::factory()->create();
 
         $this
             ->withResourceType('lenders')

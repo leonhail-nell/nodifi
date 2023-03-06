@@ -12,7 +12,7 @@ class IncomeTest extends TenantedTestCase
     public function it_identifies_current_income()
     {
         $this->assertTrue(
-            factory(Income::class)->states('current-payg-employment')->create()->isCurrent()
+            Income::factory()->currentPaygEmployment()->create()->isCurrent()
         );
     }
 
@@ -20,7 +20,7 @@ class IncomeTest extends TenantedTestCase
     public function it_identifies_secondary_income()
     {
         $this->assertTrue(
-            factory(Income::class)->states('secondary-payg-employment')->create()->isSecondary()
+            Income::factory()->secondaryPaygEmployment()->create()->isSecondary()
         );
     }
 
@@ -28,16 +28,16 @@ class IncomeTest extends TenantedTestCase
     public function it_identifies_previous_income()
     {
         $this->assertTrue(
-            factory(Income::class)->states('previous-payg-employment')->create()->isPrevious()
+            Income::factory()->previousPaygEmployment()->create()->isPrevious()
         );
     }
 
     /** @test */
     public function it_handles_null_income_situation()
     {
-        $this->assertFalse(factory(Income::class)->create(['income_situation' => null])->isCurrent());
-        $this->assertFalse(factory(Income::class)->create(['income_situation' => null])->isSecondary());
-        $this->assertFalse(factory(Income::class)->create(['income_situation' => null])->isPrevious());
+        $this->assertFalse(Income::factory()->create(['income_situation' => null])->isCurrent());
+        $this->assertFalse(Income::factory()->create(['income_situation' => null])->isSecondary());
+        $this->assertFalse(Income::factory()->create(['income_situation' => null])->isPrevious());
     }
 
     /**

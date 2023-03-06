@@ -7,16 +7,14 @@ use Illuminate\Log\Logger;
 
 class RequestTraceContextFormatter
 {
-    protected Request $request;
-
-    public function __construct(Request $request)
-    {
-        $this->request = $request;
+    public function __construct(
+        protected Request $request
+    ) {
     }
 
     public function __invoke(Logger $logger)
     {
-        $logger->pushProcessor(function ($record) {
+        $logger->pushProcessor(function (array $record): array {
             if ($trace = $this->request->header('X-Request-ID')) {
                 $record['extra']['trace'] = $trace;
             }

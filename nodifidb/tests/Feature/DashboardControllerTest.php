@@ -1,6 +1,6 @@
 <?php
 
-namespace Tests\Feature\Postman\Authentication;
+namespace Tests\Feature;
 
 use App\Models\Application\Application;
 use App\User;
@@ -18,11 +18,6 @@ class DashboardControllerTest extends TenantedTestCase
 {
     use AuthenticatesApiUsers;
     use MatchesSnapshots;
-
-    protected function setUp(): void
-    {
-        parent::setUp();
-    }
 
     /** @test */
     public function it_can_request_in_new_endpoint()
@@ -44,11 +39,11 @@ class DashboardControllerTest extends TenantedTestCase
     public function it_returns_dashboard_metrics_correctly()
     {
         /** @var \App\User */
-        $user = factory(User::class)->states('registered', 'active')->create([
+        $user = User::factory()->registered()->active()->create([
             'username' => 'testing.transfer.registered',
             'preferred_name' => 'Testy Test',
         ]);
-        factory(Application::class)->states(['review'])->create(['owner_user_id' => $user->id]);
+        Application::factory()->review()->create(['owner_user_id' => $user->id]);
 
         $this->assertMatchesObjectSnapshot(
             $this
@@ -108,7 +103,7 @@ class DashboardControllerTest extends TenantedTestCase
     /** @test */
     public function it_handles_preferred_name_in_greeting()
     {
-        factory(User::class)->states('registered', 'active')->create([
+        User::factory()->registered()->active()->create([
             'username' => 'testing.transfer.registered',
             'preferred_name' => 'Drake',
             'first_name' => 'Aubrey',
@@ -131,7 +126,7 @@ class DashboardControllerTest extends TenantedTestCase
     /** @test */
     public function it_falls_back_to_first_name_in_greeting()
     {
-        factory(User::class)->states('registered', 'active')->create([
+        User::factory()->registered()->active()->create([
             'username' => 'testing.transfer.registered',
             'preferred_name' => null,
             'first_name' => 'Aubrey',
@@ -157,10 +152,10 @@ class DashboardControllerTest extends TenantedTestCase
         $user = User::firstWhere('username', 'testing.user');
 
         $user->ownedApplications()->saveMany([
-            factory(Application::class)->make([
+            Application::factory()->make([
                 'created_at' => Date::now()->subDays(31),
             ]),
-            factory(Application::class)->make([
+            Application::factory()->make([
                 'created_at' => Date::now(),
             ]),
         ]);
@@ -184,10 +179,10 @@ class DashboardControllerTest extends TenantedTestCase
         $user = User::firstWhere('username', 'testing.user');
 
         $user->ownedApplications()->saveMany([
-            factory(Application::class)->make([
+            Application::factory()->make([
                 'created_at' => Date::now()->subDays(31),
             ]),
-            factory(Application::class)->make([
+            Application::factory()->make([
                 'created_at' => Date::now(),
             ]),
         ]);

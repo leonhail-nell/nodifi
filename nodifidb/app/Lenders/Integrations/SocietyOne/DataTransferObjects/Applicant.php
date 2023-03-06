@@ -8,13 +8,13 @@ use App\Lenders\Integrations\SocietyOne\Enum\Lookups\MaritalStatus;
 use App\Lenders\Integrations\SocietyOne\Enum\NumberOfDependants;
 use App\Lenders\Integrations\SocietyOne\Enum\VisaStatus;
 use App\Models\Application\Application;
+use Carbon\CarbonInterface;
 use Illuminate\Support\Arr;
-use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Date;
 
 class Applicant extends SubmitApplicationRequest
 {
-    public Carbon $dateOfBirth;
+    public CarbonInterface $dateOfBirth;
 
     public NumberOfDependants $dependants;
 

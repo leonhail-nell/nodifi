@@ -1,4 +1,3 @@
-
 @extends('emails.layouts.layout1')
 
 @section('content')

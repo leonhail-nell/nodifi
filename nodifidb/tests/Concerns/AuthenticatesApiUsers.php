@@ -20,7 +20,7 @@ trait AuthenticatesApiUsers
 
     public function b2cUser(array $attributes = []): ?User
     {
-        return factory(User::class)->states('active', 'b2c')->create($attributes);
+        return User::factory()->active()->b2c()->create($attributes);
     }
 
     /**
@@ -57,8 +57,6 @@ trait AuthenticatesApiUsers
     /**
      * Generate a password grant token and return relevant authorisation header.
      *
-     * @param  \App\User  $user
-     * @param  string  $password
      * @return array<string, string>
      */
     public function authenticateAs(User $user, string $password = 'secret'): array
@@ -83,7 +81,6 @@ trait AuthenticatesApiUsers
      *
      * @param  \App\User|null  $user  When supplied, returns a password grant client, else return a client credentials client.
      * @param  bool  $personal  Whether or not to create a personal access client.
-     * @return \Laravel\Passport\Client
      */
     public function createClient(?User $user = null, bool $personal = false): Client
     {

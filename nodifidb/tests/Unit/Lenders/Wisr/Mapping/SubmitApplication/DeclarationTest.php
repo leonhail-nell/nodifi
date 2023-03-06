@@ -1,6 +1,6 @@
 <?php
 
-namespace Tests\Unit\Lenders\Wisr\Mapping;
+namespace Tests\Unit\Lenders\Wisr\Mapping\SubmitApplication;
 
 use App\Lenders\Integrations\Wisr\DataTransferObjects\SubmitApplication\Declarations;
 use App\Models\Application\Application;
@@ -22,12 +22,12 @@ final class DeclarationTest extends TenantedTestCase
     /** @test */
     public function it_correctly_sets_declarations_object()
     {
-        $application = factory(Application::class)->state('with-commitments')->create();
+        $application = Application::factory()->withCommitments()->create();
         $person = $application->people()->save(
-            factory(Person::class)->state('primary-person')->make()
+            Person::factory()->primaryPerson()->make()
         );
         $application->loan()->save(
-            factory(Loan::class)->make([
+            Loan::factory()->make([
                 'selected_lender_quote_algorithm_slug' => 'nod-asset-wisr',
             ])
         );

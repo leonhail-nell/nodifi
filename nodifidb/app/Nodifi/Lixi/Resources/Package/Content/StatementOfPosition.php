@@ -7,7 +7,7 @@ use App\Nodifi\Lixi\Concerns\Sequenced;
 use App\Nodifi\Lixi\Concerns\UniquelyIdentified;
 use App\Nodifi\Lixi\Enum\YesNo;
 use App\Nodifi\Lixi\LixiDataTransferObject;
-use Illuminate\Support\Carbon;
+use Carbon\CarbonInterface;
 
 class StatementOfPosition extends LixiDataTransferObject
 {
@@ -18,7 +18,7 @@ class StatementOfPosition extends LixiDataTransferObject
     /** @var \App\Nodifi\Lixi\Resources\Package\Content\StatementOfPosition\Applicant[]|null */
     public ?array $applicant;
 
-    public ?Carbon $date;
+    public ?CarbonInterface $date;
 
     public ?YesNo $isSigned;
 

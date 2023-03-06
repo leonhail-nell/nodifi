@@ -6,9 +6,9 @@ use App\Console\Commands\Concerns\InteractsWithTenants;
 use App\Lenders\Credentials\Credentials;
 use App\Models\Application\Connector;
 use App\Models\Application\ConnectorType;
+use App\Tenant;
 use App\User;
 use Illuminate\Console\Command;
-use Stancl\Tenancy\Tenant;
 
 class AddConnector extends Command
 {

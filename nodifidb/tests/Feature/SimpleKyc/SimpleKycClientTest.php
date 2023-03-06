@@ -6,6 +6,7 @@ use App\Nodifi\SimpleKyc\Contracts\Client;
 use App\Nodifi\SimpleKyc\Exceptions\SimpleKycClientException;
 use App\Nodifi\SimpleKyc\Resources\Application;
 use App\Nodifi\SimpleKyc\SimpleKycClient;
+use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Config;
@@ -48,24 +49,24 @@ class SimpleKycClientTest extends SimpleKycTest
         // Expire the cached token in 2 hours
         Config::set(['services.simplekyc.api.token_timeout' => 2 * 60 * 60]);
 
-        Date::setTestNow(Date::now());
+        Carbon::setTestNow(Date::now());
 
         // This will have logged in and stored a valid token
         $client = App::make(Client::class);
         $token = $client->token();
 
         // Token still valid
-        Date::setTestNow(Date::now()->addHour());
+        Carbon::setTestNow(Date::now()->addHour());
 
         $this->assertSame($token, $client->token());
 
         // Token still valid
-        Date::setTestNow(Date::now()->addHour());
+        Carbon::setTestNow(Date::now()->addHour());
 
         $this->assertSame($token, $client->token());
 
         // Token expired
-        Date::setTestNow(Date::now()->addSecond());
+        Carbon::setTestNow(Date::now()->addSecond());
 
         $this->assertNull($client->token());
 

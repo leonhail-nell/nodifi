@@ -9,7 +9,7 @@ use App\Nodifi\Lixi\Enum\MasterAgreementStatus;
 use App\Nodifi\Lixi\Enum\MasterAgreementType;
 use App\Nodifi\Lixi\LixiDataTransferObject;
 use App\Nodifi\Lixi\Resources\Types\PercentOwned;
-use Illuminate\Support\Carbon;
+use Carbon\CarbonInterface;
 
 class MasterAgreement extends LixiDataTransferObject
 {
@@ -23,11 +23,11 @@ class MasterAgreement extends LixiDataTransferObject
     /** @var float|int|null */
     public $approvedLimit;
 
-    public ?Carbon $dateOfExecution;
+    public ?CarbonInterface $dateOfExecution;
 
     public ?string $description;
 
-    public ?Carbon $endDate;
+    public ?CarbonInterface $endDate;
 
     public ?string $lenderAgreementNumber;
 

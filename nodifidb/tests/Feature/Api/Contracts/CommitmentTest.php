@@ -24,7 +24,7 @@ class CommitmentTest extends TenantedTestCase
     public function it_returns_the_paginated_list_of_commitments()
     {
         /** @var \App\Models\Application\Commitment $commitment */
-        $commitment = factory(Commitment::class, 2)->create([
+        $commitment = Commitment::factory()->times(2)->create([
             'committer_user_id' => (string) $this->actor->id,
         ]);
 
@@ -40,7 +40,7 @@ class CommitmentTest extends TenantedTestCase
     public function it_checks_the_schema_format_of_a_single_commitment()
     {
         /** @var \App\Models\Application\Commitment $commitment */
-        $commitment = factory(Commitment::class)->create([
+        $commitment = Commitment::factory()->create([
             'committer_user_id' => (string) $this->actor->id,
         ]);
 

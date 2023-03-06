@@ -6,9 +6,9 @@ use App\Models\Application\Application;
 use App\Models\Application\Asset;
 use App\Models\Application\Group;
 use CloudCreativity\LaravelJsonApi\Testing\MakesJsonApiRequests;
+use Database\Seeders\Tests\ValidationRulesTestSeeder;
 use Laravel\Passport\Passport;
 use Tests\TenantedTestCase;
-use ValidationRulesTestSeeder;
 
 class StrictRulesTest extends TenantedTestCase
 {
@@ -47,7 +47,7 @@ class StrictRulesTest extends TenantedTestCase
     public function it_requires_an_asset_description_be_provided_when_updating(?string $description, int $status)
     {
         /** @var \App\Models\Application\Asset $asset */
-        $asset = factory(Asset::class)->create();
+        $asset = Asset::factory()->create();
 
         $this
             ->withResourceType('assets')
@@ -71,7 +71,7 @@ class StrictRulesTest extends TenantedTestCase
         $this->seed(ValidationRulesTestSeeder::class);
 
         /** @var \App\Models\Application\Application $application */
-        $application = factory(Application::class)->create();
+        $application = Application::factory()->create();
 
         $this
             ->withResourceType('assets')
@@ -97,7 +97,7 @@ class StrictRulesTest extends TenantedTestCase
     public function it_does_not_run_non_strict_validations_when_reading_an_asset()
     {
         /** @var \App\Models\Application\Asset $asset */
-        $asset = factory(Asset::class)->create([
+        $asset = Asset::factory()->create([
             'asset_description' => '',
         ]);
 
@@ -113,7 +113,7 @@ class StrictRulesTest extends TenantedTestCase
     public function it_does_not_run_non_strict_validations_when_updating_an_asset()
     {
         /** @var \App\Models\Application\Asset $asset */
-        $asset = factory(Asset::class)->create([
+        $asset = Asset::factory()->create([
             'asset_description' => '',
         ]);
 
@@ -139,7 +139,7 @@ class StrictRulesTest extends TenantedTestCase
     public function it_requires_valid_status_when_creating_an_application(?string $statusName, int $status)
     {
         /** @var \App\Models\Application\Group $group */
-        $group = factory(Group::class)->state('can-own-applications')->create();
+        $group = Group::factory()->canOwnApplications()->create();
 
         $this
             ->withResourceType('applications')
@@ -168,7 +168,7 @@ class StrictRulesTest extends TenantedTestCase
     public function it_requires_valid_status_when_updating_an_application(?string $statusName, int $status)
     {
         /** @var \App\Models\Application\Application $application */
-        $application = factory(Application::class)->create();
+        $application = Application::factory()->create();
 
         $this
             ->withResourceType('applications')
@@ -190,7 +190,7 @@ class StrictRulesTest extends TenantedTestCase
     public function it_requires_valid_stage_when_creating_an_application(?string $stage, int $status)
     {
         /** @var \App\Models\Application\Group $group */
-        $group = factory(Group::class)->state('can-own-applications')->create();
+        $group = Group::factory()->canOwnApplications()->create();
 
         $this
             ->withResourceType('applications')
@@ -219,7 +219,7 @@ class StrictRulesTest extends TenantedTestCase
     public function it_requires_valid_stage_when_updating_an_application(?string $stage, int $status)
     {
         /** @var \App\Models\Application\Application $application */
-        $application = factory(Application::class)->create();
+        $application = Application::factory()->create();
 
         $this
             ->withResourceType('applications')
@@ -241,7 +241,7 @@ class StrictRulesTest extends TenantedTestCase
     public function it_requires_valid_target_when_updating_an_application(?string $target, int $status)
     {
         /** @var \App\Models\Application\Application $application */
-        $application = factory(Application::class)->create();
+        $application = Application::factory()->create();
 
         $this
             ->withResourceType('applications')
@@ -263,7 +263,7 @@ class StrictRulesTest extends TenantedTestCase
     public function it_validates_primary_country_of_citizenship_should_exists_in_country_enum(?string $name, int $statusCode)
     {
         /** @var \App\Models\Application\Application $application */
-        $application = factory(Application::class)->create();
+        $application = Application::factory()->create();
 
         $this
             ->withResourceType('people')

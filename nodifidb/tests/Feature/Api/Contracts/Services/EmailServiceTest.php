@@ -25,7 +25,7 @@ class EmailServiceTest extends TenantedTestCase
     public function it_can_email_a_user()
     {
         /** @var \App\User */
-        $user = factory(User::class)->create();
+        $user = User::factory()->create();
 
         $this
             ->withResourceType('users')

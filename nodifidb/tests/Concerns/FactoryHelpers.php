@@ -3,7 +3,7 @@
 namespace Tests\Concerns;
 
 use App\Http\Helpers\JsonApi\Resources;
-use Illuminate\Database\Eloquent\FactoryBuilder;
+use Illuminate\Database\Eloquent\Factories\Factory;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Str;
 
@@ -16,7 +16,7 @@ class FactoryHelpers
 
         return $count == 1
             ? static::factory($name)->make($data)
-            : static::factory($name)->times($count)->make($data);
+            : static::factory($name)->count($count)->make($data);
     }
 
     // the reason for this function is to avoid errors with polymorphic relationships in the json api package
@@ -48,9 +48,9 @@ class FactoryHelpers
         return Resources::getRandomRecords($resource, $filter, $count);
     }
 
-    public static function factory($name, ?int $count = null): FactoryBuilder
+    public static function factory($name): Factory
     {
-        return factory(Resources::getClass($name), $count);
+        return Resources::getClass($name)::factory();
     }
 
     /**
@@ -60,7 +60,7 @@ class FactoryHelpers
     {
         $class = sprintf('App\\Models\\Application\\%s', Str::studly(Str::singular($resource)));
 
-        return collect(factory($class)->states($states)->make($data)->toArray())->asResource($resource);
+        return collect($class::factory()->states($states)->make($data)->toArray())->asResource($resource);
     }
 
     public static function normalise(Collection $attributes, bool $database = true): Collection

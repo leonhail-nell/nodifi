@@ -7,7 +7,7 @@ use App\Nodifi\Lixi\Concerns\Sequenced;
 use App\Nodifi\Lixi\Concerns\UniquelyIdentified;
 use App\Nodifi\Lixi\Enum\YesNo;
 use App\Nodifi\Lixi\LixiDataTransferObject;
-use Illuminate\Support\Carbon;
+use Carbon\CarbonInterface;
 
 class Payment extends LixiDataTransferObject
 {
@@ -21,7 +21,7 @@ class Payment extends LixiDataTransferObject
     /** @var float|int|null */
     public $capitalisedInterestAmount;
 
-    public ?Carbon $date;
+    public ?CarbonInterface $date;
 
     /** @var float|int|null */
     public $GSTAmount;

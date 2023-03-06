@@ -1,15 +1,17 @@
 <?php
 
-namespace Tests\Unit\Lenders\Wisr;
+namespace Tests\Unit\Lenders\Wisr\Actions;
 
 use App\Lenders\Integrations\Wisr\Actions\ApplicationSubmission\CheckLoanApplicationStatus;
 use App\Lenders\Integrations\Wisr\Enum\LoanApplicationStatus;
 use App\Lenders\Integrations\Wisr\Exceptions\LoanApplicationException;
 use Illuminate\Http\Response;
+use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Date;
 use Sammyjo20\Saloon\Http\MockResponse;
 use Sammyjo20\SaloonLaravel\Facades\Saloon;
 use Spatie\Enum\Phpunit\EnumAssertions;
+use Tests\Unit\Lenders\Wisr\ApplicationSubmissionTest;
 
 /**
  * @group Lenders
@@ -71,8 +73,8 @@ final class CheckApplicationStatusTest extends ApplicationSubmissionTest
         );
 
         Saloon::fake([
-            fn () => tap($saving, fn () => Date::setTestNow(Date::now()->addSeconds(59))),
-            fn () => tap($saving, fn () => Date::setTestNow(Date::now()->addSeconds(2))),
+            fn () => tap($saving, fn () => Carbon::setTestNow(Date::now()->addSeconds(59))),
+            fn () => tap($saving, fn () => Carbon::setTestNow(Date::now()->addSeconds(2))),
         ]);
 
         $this->traveler->setWisrApplicationId('successful-wisr-application-id');

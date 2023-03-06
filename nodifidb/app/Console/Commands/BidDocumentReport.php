@@ -2,14 +2,15 @@
 
 namespace App\Console\Commands;
 
+use App\Tenant;
+use Carbon\CarbonInterface;
 use Exception;
 use Illuminate\Console\Command;
 use Illuminate\Mail\Message;
-use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Date;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Mail;
-use Stancl\Tenancy\Tenant;
+use Stancl\Tenancy\Tenancy;
 
 class BidDocumentReport extends Command
 {
@@ -23,6 +24,11 @@ class BidDocumentReport extends Command
 
     protected $fh;
 
+    public function __construct(protected Tenancy $tenancy)
+    {
+        parent::__construct();
+    }
+
     public function handle()
     {
         [$tenants, $start, $end] = $this->prepare();
@@ -34,7 +40,8 @@ class BidDocumentReport extends Command
         }
 
         foreach ($tenants as $tenant) {
-            $tenant = tenancy()->find($tenant);
+            /** @var \App\Tenant */
+            $tenant = $this->tenancy->find($tenant);
 
             foreach ($this->report($tenant, $start, $end) as $record) {
                 $this->writeCsv(array_merge([
@@ -67,14 +74,16 @@ class BidDocumentReport extends Command
     }
 
     /**
-     * @return array<array, \Illuminate\Support\Carbon, \Illuminate\Support\Carbon>
+     * @return array<array, \Carbon\CarbonInterface, \Carbon\CarbonInterface>
      */
     private function prepare(): array
     {
         if (blank($tenants = $this->option('tenants'))) {
             foreach (['plan', 'choice', 'fast', 'loanmarket'] as $tenant) {
                 try {
-                    $tenants[] = tenancy()->findByDomain("{$tenant}.nodifidata.com")->id;
+                    $tenants[] = $this->tenancy->model()
+                        ->whereHas('domains', fn ($query) => $query->where('domain', "{$tenant}.nodifidata.com"))
+                        ->id;
                 } catch (Exception $e) {
                     // no-op; tenant doesn't exist
                 }
@@ -94,7 +103,7 @@ class BidDocumentReport extends Command
         return [$tenants, $start, $end];
     }
 
-    private function report(Tenant $tenant, Carbon $start, Carbon $end): array
+    private function report(Tenant $tenant, CarbonInterface $start, CarbonInterface $end): array
     {
         return $tenant->run(function () use ($start, $end) {
             return DB::select(<<<'SQL'

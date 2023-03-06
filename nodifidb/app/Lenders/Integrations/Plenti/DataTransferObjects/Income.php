@@ -12,13 +12,13 @@ use App\Models\Application\Business;
 use App\Models\Application\Income as IncomeModel;
 use App\Models\Application\Person;
 use App\Nodifi\Money\Money;
-use Carbon\Carbon;
+use Carbon\CarbonInterface;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\Date;
 
 class Income extends PlentiSubmitApplicationRequest
 {
-    public ?Carbon $employmentStartDate;
+    public ?CarbonInterface $employmentStartDate;
 
     public bool $hasOtherIncome;
 

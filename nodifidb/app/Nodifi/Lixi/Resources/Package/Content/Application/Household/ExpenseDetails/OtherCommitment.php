@@ -13,7 +13,7 @@ use App\Nodifi\Lixi\LixiDataTransferObject;
 use App\Nodifi\Lixi\Resources\Concerns\HasOwners;
 use App\Nodifi\Lixi\Resources\Types\PercentOwned;
 use App\Nodifi\Support\NormalisePaymentFrequency;
-use Illuminate\Support\Carbon;
+use Carbon\CarbonInterface;
 
 class OtherCommitment extends LixiDataTransferObject
 {
@@ -29,13 +29,13 @@ class OtherCommitment extends LixiDataTransferObject
 
     public ?string $description;
 
-    public ?Carbon $endDate;
+    public ?CarbonInterface $endDate;
 
     public ?FrequencyFull $frequency;
 
     public ?PercentOwned $percentResponsible;
 
-    public ?Carbon $startDate;
+    public ?CarbonInterface $startDate;
 
     public function __construct(array $parameters = [])
     {

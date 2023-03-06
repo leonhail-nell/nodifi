@@ -17,7 +17,7 @@ class UserTest extends TenantedTestCase
     public function it_can_authenticate_as_a_regular_user()
     {
         $client = $this->createClient(
-            $user = factory(User::class)->states('active', 'registered')->create([
+            $user = User::factory()->active()->registered()->create([
                 'password' => Hash::make('secret'),
             ])
         );

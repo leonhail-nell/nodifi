@@ -37,7 +37,7 @@ use App\Nodifi\Lixi\Resources\Types\ForeignTaxAssociation;
 use App\Nodifi\Lixi\Resources\Types\PersonName;
 use App\Nodifi\Lixi\Resources\Types\ResponsibleLending;
 use App\Nodifi\Lixi\Resources\Types\TaxDeclarationDetails;
-use Illuminate\Support\Carbon;
+use Carbon\CarbonInterface;
 use Illuminate\Support\Collection;
 
 class PersonApplicant extends LixiDataTransferObject implements Applicant
@@ -80,9 +80,9 @@ class PersonApplicant extends LixiDataTransferObject implements Applicant
 
     public ?string $customerTypeDescription;
 
-    public ?Carbon $dateOfBirth;
+    public ?CarbonInterface $dateOfBirth;
 
-    public ?Carbon $dateOfCitizenship;
+    public ?CarbonInterface $dateOfCitizenship;
 
     public ?YesNo $directorOfNonBorrowingCompany;
 
@@ -123,7 +123,7 @@ class PersonApplicant extends LixiDataTransferObject implements Applicant
 
     public ?YesNo $immigrant;
 
-    public ?Carbon $immigrationDate;
+    public ?CarbonInterface $immigrationDate;
 
     /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\PersonApplicant\IndependentAdvice[]|null */
     public ?array $independentAdvice;
@@ -167,7 +167,7 @@ class PersonApplicant extends LixiDataTransferObject implements Applicant
 
     public ?YesNo $onBehalfOfUnincorporatedAssociation;
 
-    public ?Carbon $permanentResidencyDate;
+    public ?CarbonInterface $permanentResidencyDate;
 
     public ?PersonName $personName;
 
@@ -213,7 +213,7 @@ class PersonApplicant extends LixiDataTransferObject implements Applicant
 
     public ?TaxDeclarationDetails $taxDeclarationDetails;
 
-    public ?Carbon $temporaryVisaExpiryDate;
+    public ?CarbonInterface $temporaryVisaExpiryDate;
 
     public ?YesNo $underDuress;
 
@@ -288,7 +288,7 @@ class PersonApplicant extends LixiDataTransferObject implements Applicant
 
     public function isPrimaryApplicant(): bool
     {
-        return optional($this->primaryApplicant)->isYes() ?: false;
+        return $this->primaryApplicant?->equals(YesNo::yes()) ?: false;
     }
 
     public function applicantType(): ApplicantType
@@ -303,12 +303,12 @@ class PersonApplicant extends LixiDataTransferObject implements Applicant
             'first_name' => data_get($this, 'personName.firstName') ?: null,
             'middle_name' => data_get($this, 'personName.middleNames') ?: null,
             'last_name' => data_get($this, 'personName.surname') ?: null,
-            'date_of_birth' => optional($this->dateOfBirth)->toDateString(),
-            'primary_country_of_citizenship' => optional($this->citizenship)->toNodifi(),
-            'gender' => optional($this->gender)->toNodifi(),
-            'marital_status' => optional($this->maritalStatus)->toNodifi(),
+            'date_of_birth' => $this->dateOfBirth?->toDateString(),
+            'primary_country_of_citizenship' => $this->citizenship?->toNodifi(),
+            'gender' => $this->gender?->toNodifi(),
+            'marital_status' => $this->maritalStatus?->toNodifi(),
             'email' => data_get($this, 'contact.emailAddress.0.email'),
-            'mobile_phone' => optional($this->contact)->mobile->number ?? null,
+            'mobile_phone' => $this->contact?->mobile?->number,
         ];
     }
 

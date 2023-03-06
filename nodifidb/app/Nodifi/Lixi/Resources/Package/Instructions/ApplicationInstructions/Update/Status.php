@@ -4,14 +4,14 @@ namespace App\Nodifi\Lixi\Resources\Package\Instructions\ApplicationInstructions
 
 use App\Nodifi\Lixi\Concerns\ParsesDates;
 use App\Nodifi\Lixi\Enum\StatusNameApplicationInstructions;
-use DateTimeImmutable;
+use Carbon\CarbonInterface;
 use Spatie\DataTransferObject\FlexibleDataTransferObject;
 
 class Status extends FlexibleDataTransferObject
 {
     use ParsesDates;
 
-    public ?DateTimeImmutable $dateTime;
+    public ?CarbonInterface $dateTime;
 
     public ?string $details;
 

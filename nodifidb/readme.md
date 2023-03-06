@@ -37,7 +37,7 @@
 12. Create a tenant and migrate and seed.
 13. Add subdomain/tenant to your host file. (e.g. your-tenant.nodifidb.test)
 14. Run this seeder to create an `admin` user for the LOCAL environment and setup the client and client secret. Use your tenant's UUID.
-    `php artisan tenants:seed --class=LocalTenantSetupSeeder --tenants=your-tenant-uuid`
+    `php artisan tenants:seed --class="Database\Seeders\Tests\LocalTenantSetupSeeder" --tenants=your-tenant-uuid`
 15. Generate Passport Keys
     `php artisan passport:keys`
 ---

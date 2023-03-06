@@ -22,7 +22,7 @@ class DeleteFileServiceTest extends TenantedTestCase
     public function it_can_delete_a_file_from_application()
     {
         /** @var \App\Models\Application\Application */
-        $application = factory(Application::class)->create();
+        $application = Application::factory()->create();
 
         Storage::putFileAs("files/{$application->guid}", UploadedFile::fake()->create('sample.txt'), 'sample.txt');
 
