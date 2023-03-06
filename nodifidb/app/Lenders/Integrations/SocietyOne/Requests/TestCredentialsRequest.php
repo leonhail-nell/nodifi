@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace App\Lenders\SocietyOne\Requests;
+namespace App\Lenders\Integrations\SocietyOne\Requests;
 
 use App\Nodifi\Lenders\Requests\TestCredentialsRequest as BaseTestCredentialsRequest;
 use Sammyjo20\Saloon\Constants\Saloon;

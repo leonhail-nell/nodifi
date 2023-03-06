@@ -23,7 +23,7 @@ abstract class SocietyOne extends Credentials
 
     public function makeTester(): BaseCredentialsTester
     {
-        return new CredentialsTester($this);
+        return new SocietyOneCredentialTester($this);
     }
 
     public static function default(): Credentials

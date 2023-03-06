@@ -2,12 +2,11 @@
 
 declare(strict_types=1);
 
-namespace App\Lenders\SocietyOne\Credentials;
+namespace App\Lenders\Integrations\SocietyOne\Credentials;
 
-use App\Lenders\SocietyOne\Requests\TestCredentialsRequest;
-use App\Nodifi\Lenders\Credentials\Testers\CredentialsTester as BaseCredentialsTester;
+use App\Lenders\Integrations\SocietyOne\Requests\TestCredentialsRequest;
 
-class SocietyOneCredentialTester extends BaseCredentialsTester
+class SocietyOneCredentialTester extends CredentialsTester
 {
     public function test(): bool
     {
