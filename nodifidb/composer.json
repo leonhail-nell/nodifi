@@ -32,7 +32,6 @@
         "binarytorch/larecipe": "^2.6.1",
         "cloudcreativity/laravel-json-api": "dev-1.x-php80",
         "doctrine/dbal": "^2.13.9",
-        "fruitcake/laravel-cors": "^2.2",
         "google/apiclient": "^2.13",
         "guzzlehttp/guzzle": "^6.3.1|^7.5",
         "laravel/envoy": "^2.8.6",
