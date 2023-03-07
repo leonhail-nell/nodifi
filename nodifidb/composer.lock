@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "04316a604942443ed3fc53aa05f66a4f",
+    "content-hash": "e3a126a01e5d0e52060505406d505f8c",
     "packages": [
         {
             "name": "aws/aws-crt-php",
@@ -479,7 +479,7 @@
             "version": "dev-1.x-php80",
             "source": {
                 "type": "git",
-                "url": "git@github.com:positivegroup/laravel-json-api.git",
+                "url": "https://github.com/positivegroup/laravel-json-api.git",
                 "reference": "f263d746e009ce2817a7018c42ac864835da532e"
             },
             "require": {
@@ -580,7 +580,7 @@
             "version": "dev-1.x-php80",
             "source": {
                 "type": "git",
-                "url": "git@github.com:positivegroup/utils-object.git",
+                "url": "https://github.com/positivegroup/utils-object.git",
                 "reference": "c7599ea64556228c81eac6a5f7be29a2b6c25364"
             },
             "require": {
@@ -10596,7 +10596,7 @@
             "version": "dev-v2.1.0-php80",
             "source": {
                 "type": "git",
-                "url": "git@github.com:positivegroup/json-api-testing.git",
+                "url": "https://github.com/positivegroup/json-api-testing.git",
                 "reference": "064e94c87dec350ea991926e1991b0175db20814"
             },
             "require": {
