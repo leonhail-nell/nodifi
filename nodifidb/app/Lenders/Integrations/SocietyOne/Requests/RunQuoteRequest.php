@@ -2,8 +2,6 @@
 
 namespace App\Lenders\Integrations\SocietyOne\Requests;
 
-use App\Lenders\Credentials\Credentials;
-use App\Lenders\Credentials\Exceptions\CredentialsException;
 use App\Lenders\DataTransferObjects\RunQuoteResponse;
 use App\Lenders\Integrations\SocietyOne\Credentials\Unsecured;
 use App\Lenders\Integrations\SocietyOne\Enum\Lookups\MaritalStatus;
@@ -29,17 +27,13 @@ class RunQuoteRequest extends LenderQuoteRequest
 
     public function defaultHeaders(): array
     {
-        try {
-            $credentials = Credentials::forApplication($this->application);
-        } catch(CredentialsException $e) {
-            $credentials = Unsecured::default();
-        } finally {
-            return [
-                'x-aggregator-id' => $credentials->aggregatorId,
-                'x-broker-id' => $credentials->brokerId,
-                'x-api-key' => $credentials->apiKey,
-            ];
-        }
+        $credentials = Unsecured::default();
+
+        return [
+            'x-aggregator-id' => $credentials->aggregatorId,
+            'x-broker-id' => $credentials->brokerId,
+            'x-api-key' => $credentials->apiKey,
+        ];
     }
 
     public function defaultData(): array

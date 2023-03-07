@@ -2,8 +2,6 @@
 
 namespace App\Lenders\Integrations\NowFinance\Requests;
 
-use App\Lenders\Credentials\Credentials;
-use App\Lenders\Credentials\Exceptions\CredentialsException;
 use App\Lenders\DataTransferObjects\RunQuoteResponse;
 use App\Lenders\Integrations\NowFinance\Credentials\Unsecured;
 use App\Lenders\Requests\LenderQuoteRequest;
@@ -27,13 +25,7 @@ class RunQuoteRequest extends LenderQuoteRequest
 
     public function defaultAuth(): ?AuthenticatorInterface
     {
-        try {
-            $credentials = Credentials::forApplication($this->application);
-        } catch(CredentialsException $e) {
-            $credentials = Unsecured::default();
-        } finally {
-            return new TokenAuthenticator($credentials->tokenKey);
-        }
+        return new TokenAuthenticator(Unsecured::default()->tokenKey);
     }
 
     public function defaultData(): array
