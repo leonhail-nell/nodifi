@@ -7,7 +7,7 @@ use App\Models\Application\Business;
 use App\Models\Application\Kind;
 use App\Models\Application\Lead;
 use App\Models\Application\Part;
-use App\Nodifi\Enum\Kinds\Part as PartEnum;
+use App\Nodifi\Enum\Kinds\Part as PartKind;
 use App\Nodifi\Enum\Values\ApplicationStage;
 use App\Nodifi\Enum\Values\ApplicationStatus;
 use App\Nodifi\Enum\Values\Form;
@@ -257,9 +257,10 @@ class LeadExpandServiceTest extends TenantedTestCase
     /** @test */
     public function should_have_correct_related_parts_when_commercial_company_application_type()
     {
+        /** @var \App\Models\Application\Lead */
         $lead = Lead::factory()->create([
             'application_type' => 'Commercial - Company',
-            'person_1_part' => PartEnum::director()->value,
+            'person_1_part' => (string) PartKind::director(),
         ]);
 
         $this
@@ -352,7 +353,7 @@ class LeadExpandServiceTest extends TenantedTestCase
     {
         $lead = Lead::factory()->create([
             'application_type' => 'Commercial - Trust - Company Trustee',
-            'person_1_part' => PartEnum::director()->value,
+            'person_1_part' => PartKind::director()->value,
         ]);
 
         $lead->application->businesses()->delete();
