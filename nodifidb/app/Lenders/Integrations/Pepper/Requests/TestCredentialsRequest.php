@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace App\Lenders\Integrations\Pepper\Requests;
 
-use App\Lenders\Integrations\Plenti\Requests\PepperConnector;
 use App\Lenders\Requests\TestCredentialsRequest as BaseTestCredentialsRequest;
 use Sammyjo20\Saloon\Constants\Saloon;
 use Sammyjo20\Saloon\Traits\Plugins\HasJsonBody;
@@ -19,7 +18,7 @@ class TestCredentialsRequest extends BaseTestCredentialsRequest
 
     public function defineEndpoint(): string
     {
-        return ' /v3/applications/supplierSearch';
+        return '/v3/applications/supplierSearch';
     }
 
     public function defaultHeaders(): array

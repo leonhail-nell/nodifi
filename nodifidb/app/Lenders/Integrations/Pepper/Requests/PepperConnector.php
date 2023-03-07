@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace App\Lenders\Integrations\Plenti\Requests;
+namespace App\Lenders\Integrations\Pepper\Requests;
 
 use Sammyjo20\Saloon\Http\SaloonConnector;
 use Sammyjo20\Saloon\Traits\Plugins\AcceptsJson;
