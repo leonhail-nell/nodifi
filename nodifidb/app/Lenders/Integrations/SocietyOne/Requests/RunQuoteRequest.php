@@ -2,13 +2,14 @@
 
 namespace App\Lenders\Integrations\SocietyOne\Requests;
 
+use App\Lenders\Credentials\Credentials;
 use App\Lenders\DataTransferObjects\RunQuoteResponse;
-use App\Lenders\Integrations\SocietyOne\Credentials\Unsecured;
 use App\Lenders\Integrations\SocietyOne\Enum\Lookups\MaritalStatus;
 use App\Lenders\Integrations\SocietyOne\Enum\Lookups\Purpose;
 use App\Lenders\Integrations\SocietyOne\Enum\Lookups\ResidenceType;
 use App\Lenders\Integrations\SocietyOne\Enum\Lookups\Term;
 use App\Lenders\Requests\LenderQuoteRequest;
+use App\Models\Application\ConnectorType;
 use App\Models\Application\Person;
 use Illuminate\Validation\Rule;
 use Sammyjo20\Saloon\Constants\Saloon;
@@ -27,7 +28,10 @@ class RunQuoteRequest extends LenderQuoteRequest
 
     public function defaultHeaders(): array
     {
-        $credentials = Unsecured::default();
+        $credentials = Credentials::forApplicationQuote(
+            $this->application,
+            ConnectorType::firstWhere('slug', ConnectorType::SOCIETY_ONE_UNSECURED)
+        );
 
         return [
             'x-aggregator-id' => $credentials->aggregatorId,

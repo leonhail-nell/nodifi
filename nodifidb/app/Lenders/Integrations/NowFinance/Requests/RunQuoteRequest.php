@@ -2,9 +2,10 @@
 
 namespace App\Lenders\Integrations\NowFinance\Requests;
 
+use App\Lenders\Credentials\Credentials;
 use App\Lenders\DataTransferObjects\RunQuoteResponse;
-use App\Lenders\Integrations\NowFinance\Credentials\Unsecured;
 use App\Lenders\Requests\LenderQuoteRequest;
+use App\Models\Application\ConnectorType;
 use App\Nodifi\Enum\Values\Lookups\NowFinance\BillingFrequency;
 use Illuminate\Validation\Rule;
 use Sammyjo20\Saloon\Constants\Saloon;
@@ -25,7 +26,12 @@ class RunQuoteRequest extends LenderQuoteRequest
 
     public function defaultAuth(): ?AuthenticatorInterface
     {
-        return new TokenAuthenticator(Unsecured::default()->tokenKey);
+        $credentials = Credentials::forApplicationQuote(
+            $this->application,
+            ConnectorType::firstWhere('slug', ConnectorType::NOW_FINANCE_UNSECURED)
+        );
+
+        return new TokenAuthenticator($credentials->tokenKey);
     }
 
     public function defaultData(): array

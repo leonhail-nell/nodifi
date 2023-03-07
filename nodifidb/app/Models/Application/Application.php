@@ -20,6 +20,7 @@ use App\Nodifi\Enum\Values\ApplicationType;
 use App\Nodifi\Enum\Values\Form;
 use App\User;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Str;
@@ -1034,5 +1035,14 @@ class Application extends Model
     public function creditOfficer()
     {
         return $this->belongsTo(User::class, 'credit_officer_user_id');
+    }
+
+    public function userConnector(): BelongsTo
+    {
+        if ($this->target?->equals(ApplicationTarget::assister()) ?: false) {
+            return $this->creditOfficer();
+        }
+
+        return $this->owner();
     }
 }

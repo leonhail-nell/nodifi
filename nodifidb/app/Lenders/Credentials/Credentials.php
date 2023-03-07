@@ -136,8 +136,16 @@ abstract class Credentials implements Arrayable, Jsonable, Stringable
         return json_encode($this->toArray(), $options);
     }
 
+    /**
+     * @throws \App\Lenders\Credentials\Exceptions\CredentialsException
+     */
     private static function forAssisterApplication(Application $application): self
     {
+        throw_if(
+            is_null($application->selectionLenderQuoteAlgorithm()),
+            CredentialsException::noLenderQuoteAlgorithm()
+        );
+
         return $application->creditOfficer?->ownedConnectors
             ->first(function (Connector $connector) use ($application) {
                 return $connector->active === true
@@ -254,5 +262,13 @@ abstract class Credentials implements Arrayable, Jsonable, Stringable
                 $this->{$name} = $value;
             })
             ->toArray();
+    }
+
+    public static function forApplicationQuote(Application $application, ConnectorType $connectorType): self
+    {
+        return $application->userConnector?->ownedConnectors->first(function (Connector $connector) use ($connectorType) {
+            return $connector->active === true
+                && $connector->type->is($connectorType);
+        })->settings ?? call_user_func([Credentials::forConnectorType($connectorType), 'default']);
     }
 }

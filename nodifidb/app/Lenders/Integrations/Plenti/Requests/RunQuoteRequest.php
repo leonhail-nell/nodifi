@@ -5,8 +5,9 @@ declare(strict_types=1);
 namespace App\Lenders\Integrations\Plenti\Requests;
 
 use App\Http\Helpers\Nodifi\Api\ProxyHelpers;
+use App\Lenders\Credentials\Credentials;
 use App\Lenders\DataTransferObjects\RunQuoteResponse;
-use App\Lenders\Integrations\Plenti\Credentials\Unsecured;
+use App\Models\Application\ConnectorType;
 use App\Nodifi\Enum\Values\Lookups\Plenti\EmploymentType;
 use App\Nodifi\Enum\Values\Lookups\Plenti\OwnershipStatus;
 use App\Nodifi\Enum\Values\Lookups\Plenti\Purpose;
@@ -33,8 +34,13 @@ class RunQuoteRequest extends \App\Lenders\Requests\LenderQuoteRequest
 
     public function defaultHeaders(): array
     {
+        $credentials = Credentials::forApplicationQuote(
+            $this->application,
+            ConnectorType::firstWhere('slug', ConnectorType::PLENTI_UNSECURED)
+        );
+
         return [
-            'partnerId' => Unsecured::default()->partnerId,
+            'partnerId' => $credentials->partnerId,
         ];
     }
 
