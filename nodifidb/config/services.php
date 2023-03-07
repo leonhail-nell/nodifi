@@ -57,16 +57,28 @@ return [
         ],
     ],
 
+    /**
+     * Box
+     *
+     * Box has its own config at config/boxapi.php, but it can be
+     * enabled/disabled globally via the service setting here.
+     */
     'box' => [
         'enabled' => env('BOX_ENABLED', true),
     ],
 
+    /**
+     * Identity Providers
+     */
     'okta' => [
         'client_id' => env('OKTA_CLIENT_ID'),
         'client_secret' => env('OKTA_CLIENT_SECRET'),
         'base_url' => env('OKTA_BASE_URL'),
     ],
 
+    /**
+     * Lenders
+     */
     'society-one' => [
         'url' => env('SOCIETYONE_URL'),
         'mode' => env('SOCIETYONE_MODE', 'development'),
