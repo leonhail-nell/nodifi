@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace App\Lenders\Integrations\Plenti\Credentials;
 
 use App\Lenders\Credentials\Credentials;
-use App\Nodifi\Lenders\Credentials\Testers\CredentialsTester as BaseCredentialsTester;
+use App\Lenders\Credentials\Testers\CredentialsTester as BaseCredentialsTester;
 use Illuminate\Support\Arr;
 
 class Secured extends Plenti

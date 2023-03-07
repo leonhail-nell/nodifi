@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace App\Lenders\Requests;
 
-use App\Nodifi\Lenders\Credentials\Credentials;
+use App\Lenders\Credentials\Credentials;
 use Sammyjo20\Saloon\Http\SaloonRequest;
 
 class TestCredentialsRequest extends SaloonRequest

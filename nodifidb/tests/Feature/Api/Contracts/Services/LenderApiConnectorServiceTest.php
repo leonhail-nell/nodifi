@@ -15,6 +15,8 @@ class LenderApiConnectorServiceTest extends TenantedTestCase
     {
         parent::setUp();
 
+        $this->withoutExceptionHandling();
+
         Passport::actingAs($this->resolveActor('admin'));
     }
 

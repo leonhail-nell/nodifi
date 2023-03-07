@@ -6,6 +6,8 @@ namespace App\Lenders\Credentials;
 
 use App\Lenders\Credentials\Concerns\SecuresCredentials;
 use App\Lenders\Credentials\Exceptions\CredentialsException;
+use App\Lenders\Credentials\Testers\CredentialsTester;
+use App\Lenders\Credentials\Testers\NullCredentialsTester;
 use App\Lenders\Integrations\Morris\Credentials\Secured as MorrisSecured;
 use App\Lenders\Integrations\NowFinance\Credentials\Unsecured as NowFinanceUnsecured;
 use App\Lenders\Integrations\Pepper\Credentials\Secured as PepperSecured;
@@ -20,8 +22,6 @@ use App\Models\Application\ConnectorType;
 use App\Models\Application\LenderQuoteAlgorithm;
 use App\Nodifi\Concerns\Makeable;
 use App\Nodifi\Enum\Values\ApplicationTarget;
-use App\Lenders\Credentials\Testers\CredentialsTester;
-use App\Lenders\Credentials\Testers\NullCredentialsTester;
 use Illuminate\Contracts\Support\Arrayable;
 use Illuminate\Contracts\Support\Jsonable;
 use Illuminate\Support\Facades\Validator;
