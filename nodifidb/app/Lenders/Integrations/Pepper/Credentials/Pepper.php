@@ -28,6 +28,11 @@ abstract class Pepper extends Credentials
         ]);
     }
 
+    public function makeTester(): CredentialsTester
+    {
+        return new CredentialsTester($this);
+    }
+
     public static function default(): self
     {
         return static::make(Arr::only(config('services.pepper'), [
