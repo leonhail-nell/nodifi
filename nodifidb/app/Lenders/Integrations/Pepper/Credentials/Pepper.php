@@ -16,10 +16,6 @@ use Illuminate\Support\Arr;
  */
 abstract class Pepper extends Credentials
 {
-    protected string $clientId;
-
-    protected string $clientSecret;
-
     protected string $loanWriter;
 
     protected int $merchant;
@@ -27,8 +23,6 @@ abstract class Pepper extends Credentials
     public function __construct(array $credentials = [])
     {
         parent::__construct([
-            'client-id' => Arr::get($credentials, 'client-id'),
-            'client-secret' => Arr::get($credentials, 'client-secret'),
             'loan-writer' => Arr::get($credentials, 'loan-writer'),
             'merchant' => (int) Arr::get($credentials, 'merchant'),
         ]);
@@ -37,8 +31,6 @@ abstract class Pepper extends Credentials
     public static function default(): self
     {
         return static::make(Arr::only(config('services.pepper'), [
-            'client-id',
-            'client-secret',
             'loan-writer',
             'merchant',
         ]));
@@ -55,8 +47,6 @@ abstract class Pepper extends Credentials
     public function toArray()
     {
         return [
-            'client_id' => $this->clientId,
-            'client_secret' => $this->clientSecret,
             'loan_writer' => $this->loanWriter,
             'merchant' => $this->merchant,
         ];
