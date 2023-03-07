@@ -131,4 +131,68 @@ class LenderQuoteTest extends TenantedTestCase
     {
         $this->assertSame($value, data_get($lenders, "{$lender}.actual-payment.{$key}"));
     }
+
+    /**
+     * @test
+     */
+    public function it_returns_complete_quotable_results()
+    {
+        Saloon::fake([
+            MockResponse::make($this->fixture('plenti-response-consumer-individual'), 200),
+            MockResponse::make($this->fixture('society-one-response-consumer-individual'), 200),
+            MockResponse::make($this->fixture('now-finance-response-consumer-individual'), 200),
+        ]);
+
+        /** @var \App\Models\Application\Application $application */
+        $application = Application::factory()->consumerIndividual()->owned()->create();
+
+        $this->mockGuzzle([
+            new Response(200, [], json_encode(['data' => ['token' => 'thisisthetoken']])),
+            new Response(200, [], $this->fixture('lightning-response-run-quote-consumer-individual', false)),
+            new Response(200, [], $this->fixture('plenti-response-consumer-individual', false)),
+            new Response(200, [], $this->fixture('society-one-response-consumer-individual', false)),
+            new Response(200, [], $this->fixture('now-finance-response-consumer-individual', false)),
+        ]);
+
+        $this
+            ->patchJson(route('api:v1:applications.update', [
+                'record' => $application->getKey(),
+                'run-quote' => '',
+                'include' => 'quote',
+            ]), [
+                'data' => [
+                    'type' => 'applications',
+                    'id' => (string) $application->getKey(),
+                    'attributes' => (object) [],
+                ],
+                'meta' => [
+                    'service' => [
+                        'data' => [
+                            'lenders' => [
+                                'api-personal-plenti' => [
+                                    'include' => 'Yes',
+                                ],
+                                'api-personal-society-one' => [
+                                    'include' => 'Yes',
+                                ],
+                                'api-personal-now-finance' => [
+                                    'include' => 'Yes',
+                                ],
+                            ],
+                        ],
+                    ],
+                ],
+            ], array_merge($this->authenticateAs($this->resolveActor('admin'), 'secret'), [
+                'X-Request-ID' => 'lender-test',
+            ]))
+            ->tap(function (TestResponse $response) {
+                $lenders = data_get(
+                    json_decode($response->json('included.0.attributes.results'), true),
+                    'lenders'
+                );
+
+                $this->assertEquals(3, collect($lenders)->where('quotable', 'Yes')->count());
+            })
+            ->assertOk();
+    }
 }

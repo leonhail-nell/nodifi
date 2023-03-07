@@ -249,8 +249,7 @@ class QuoteController extends NodifiApiController
                         ])->run();
 
                         if ($apiQuoteResult) {
-                            $lenderResult = ['lenders' => [$lender => $apiQuoteResult]];
-                            $result = array_merge($result, $lenderResult);
+                            $result['lenders'][$lender] = $apiQuoteResult;
                             unset($includedLenders[$key]);
                         }
                     }
