@@ -22,9 +22,7 @@ abstract class Wisr extends Credentials
     public function __construct(array $credentials = [])
     {
         parent::__construct([
-            'subscription-key' => config('services.wisr.subscription-key'),
-            'partner-company-id' => config('services.wisr.partner-company-id'),
-            'partner-id' => $credentials['partner-id'] ?? null,
+           'partner-id' => $credentials['partner-id'] ?? null,
         ]);
     }
 

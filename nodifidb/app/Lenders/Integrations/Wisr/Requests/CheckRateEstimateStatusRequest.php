@@ -43,8 +43,8 @@ final class CheckRateEstimateStatusRequest extends SubmitApplicationRequest
         return [
             'Content-Type' => 'application/json',
             'Accept' => 'application/json',
-            'subscription-key' => $this->credentials->subscriptionKey,
-            'partner-company-id' => $this->credentials->partnerCompanyId,
+            'subscription-key' => config('services.wisr.subscription-key'),
+            'partner-company-id' => config('services.wisr.partner-company-id'),
             'partner-id' => $this->credentials->partnerId,
         ];
     }
