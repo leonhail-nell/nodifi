@@ -18,6 +18,8 @@ class BaseAuthorizer extends AbstractAuthorizer
 
     protected $forbiddenMessage = 'Forbidden Access';
 
+    protected $guards = ['api'];
+
     // * PARENT ATTRIBUTES / HELPERS
 
     protected function accessible()
