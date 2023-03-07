@@ -33,7 +33,7 @@ class ConnectorsTest extends TenantedTestCase
     public function it_creates_a_working_connector($connectorName, $settingsMap)
     {
         // We do this to retrieve connector settings with valid UAT credentials.
-        $connector = factory(Connector::class)->states($connectorName)->create();
+        $connector = Connector::factory()->state($connectorName)->create();
         $connector->delete();
 
         $this
@@ -276,10 +276,10 @@ class ConnectorsTest extends TenantedTestCase
     public function it_updates_a_working_connector($connectorName, $settings, $settingsMap)
     {
         // We do this to retrieve connector settings with valid UAT credentials.
-        $connector = factory(Connector::class)->states($connectorName)->create();
+        $connector = Connector::factory()->state($connectorName)->create();
         $connector->delete();
 
-        factory(Connector::class)->state('active')->create([
+        Connector::factory()->state('active')->create([
             'connector_type_id' => $connector->type->id,
             'settings' => call_user_func_array([Credentials::forConnectorType($connector->type), 'make'], [$settings]),
             'owner_user_id' => static::ACTOR_ID,
@@ -308,7 +308,7 @@ class ConnectorsTest extends TenantedTestCase
     {
         $connectorType = ConnectorType::firstWhere('slug', $connectorSlug);
 
-        factory(Connector::class)->state('active')->create([
+        Connector::factory()->state('active')->create([
             'connector_type_id' => $connectorType->id,
             'settings' => call_user_func_array([Credentials::forConnectorType($connectorType), 'make'], [$settings]),
             'owner_user_id' => static::ACTOR_ID,
