@@ -7,6 +7,7 @@ use App\Models\Application\Theme;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Mail;
+use Symfony\Component\Mailer\Exception\TransportExceptionInterface;
 
 class EmailController extends Controller
 {
@@ -33,18 +34,19 @@ class EmailController extends Controller
 
         $this->configureMail($this->themeConfig);
 
-        Mail::to($this->data->to)
-            ->cc($this->data->cc ?? [])
-            ->bcc($this->data->bcc ?? [])
-            ->send(new SendMail($this->data, $this->themeConfig));
+        try {
+            Mail::to($this->data->to)
+                ->cc($this->data->cc ?? [])
+                ->bcc($this->data->bcc ?? [])
+                ->send(new SendMail($this->data, $this->themeConfig));
+        } catch (TransportExceptionInterface $e) {
+            Log::error('Failed to send email', [
+                'debug' => $e->getDebug(),
+            ]);
+        }
 
         // Restore mail config in case subsequent mail is sent in this request
         $this->restoreMailConfig();
-
-        // check for failures
-        if (count(Mail::failures()) > 0) {
-            Log::info('sendMail Error.', ['data' => $this->data]);
-        }
     }
 
     private function configureMail(?array $config): void
