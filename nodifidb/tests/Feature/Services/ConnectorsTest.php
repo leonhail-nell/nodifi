@@ -6,6 +6,7 @@ use App\Lenders\Credentials\Credentials;
 use App\Models\Application\Connector;
 use App\Models\Application\ConnectorType;
 use Illuminate\Http\Response;
+use Illuminate\Support\Str;
 use Sammyjo20\Saloon\Http\MockResponse;
 use Sammyjo20\SaloonLaravel\Facades\Saloon;
 use Tests\TenantedTestCase;
@@ -32,8 +33,10 @@ class ConnectorsTest extends TenantedTestCase
      */
     public function it_creates_a_working_connector($connectorName, $settingsMap)
     {
+        $methodName = (string) Str::of($connectorName)->camel();
+
         // We do this to retrieve connector settings with valid UAT credentials.
-        $connector = Connector::factory()->state($connectorName)->create();
+        $connector = Connector::factory()->{$methodName}()->create();
         $connector->delete();
 
         $this
@@ -275,11 +278,12 @@ class ConnectorsTest extends TenantedTestCase
      */
     public function it_updates_a_working_connector($connectorName, $settings, $settingsMap)
     {
+        $methodName = (string) Str::of($connectorName)->camel();
         // We do this to retrieve connector settings with valid UAT credentials.
-        $connector = Connector::factory()->state($connectorName)->create();
+        $connector = Connector::factory()->{$methodName}()->create();
         $connector->delete();
 
-        Connector::factory()->state('active')->create([
+        Connector::factory()->active()->create([
             'connector_type_id' => $connector->type->id,
             'settings' => call_user_func_array([Credentials::forConnectorType($connector->type), 'make'], [$settings]),
             'owner_user_id' => static::ACTOR_ID,
@@ -308,7 +312,7 @@ class ConnectorsTest extends TenantedTestCase
     {
         $connectorType = ConnectorType::firstWhere('slug', $connectorSlug);
 
-        Connector::factory()->state('active')->create([
+        Connector::factory()->active()->create([
             'connector_type_id' => $connectorType->id,
             'settings' => call_user_func_array([Credentials::forConnectorType($connectorType), 'make'], [$settings]),
             'owner_user_id' => static::ACTOR_ID,
@@ -689,7 +693,7 @@ class ConnectorsTest extends TenantedTestCase
     public function createWorkingConnectorDataProvider(): iterable
     {
         yield [
-            'society-one',
+            'society-one-unsecured',
             fn ($credentials) => [
                 'aggregator-id' => $credentials->aggregatorId,
                 'broker-id' => $credentials->brokerId,
@@ -698,7 +702,7 @@ class ConnectorsTest extends TenantedTestCase
         ];
 
         yield [
-            'plenti-personal',
+            'plenti-unsecured',
             fn ($credentials) => [
                 'partner-id' => $credentials->partnerId,
                 'broker-email' => $credentials->brokerEmail,
@@ -706,7 +710,7 @@ class ConnectorsTest extends TenantedTestCase
         ];
 
         yield [
-            'plenti-asset',
+            'plenti-secured',
             fn ($credentials) => [
                 'partner-id' => $credentials->partnerId,
                 'broker-email' => $credentials->brokerEmail,
@@ -837,7 +841,7 @@ class ConnectorsTest extends TenantedTestCase
     public function updatesWorkingConnectorDataProvider(): iterable
     {
         yield [
-            'society-one',
+            'society-one-unsecured',
             ['aggregator-id' => 'test_aggregator', 'broker-id' => 'test_broker', 'api-key' => 'test_api_key'],
             fn ($credentials) => [
                 'aggregator-id' => $credentials->aggregatorId,
@@ -847,7 +851,7 @@ class ConnectorsTest extends TenantedTestCase
         ];
 
         yield [
-            'plenti-personal',
+            'plenti-unsecured',
             ['partner-id' => 'foo', 'broker-email' => 'bar@baz'],
             fn ($credentials) => [
                 'partner-id' => $credentials->partnerId,
@@ -856,7 +860,7 @@ class ConnectorsTest extends TenantedTestCase
         ];
 
         yield [
-            'plenti-asset',
+            'plenti-secured',
             ['partner-id' => 'foo', 'broker-email' => 'bar@baz'],
             fn ($credentials) => [
                 'partner-id' => $credentials->partnerId,
