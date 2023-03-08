@@ -2,6 +2,7 @@
 
 namespace Tests\Concerns;
 
+use Illuminate\Support\Facades\Blade;
 use PHPUnit\Framework\Assert;
 
 trait HasPayloads
@@ -27,8 +28,6 @@ trait HasPayloads
             Assert::markTestIncomplete("Please check that the `{$fixture}` payload exists at `{$path}`.");
         }
 
-        return json_decode((string) view([
-            'template' => file_get_contents($path),
-        ], $replacements));
+        return json_decode((string) Blade::render(file_get_contents($path), $replacements));
     }
 }
