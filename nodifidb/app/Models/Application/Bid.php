@@ -5,7 +5,7 @@ namespace App\Models\Application;
 use App\Models\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Support\Facades\Storage;
-use League\Flysystem\AwsS3v3\AwsS3Adapter;
+use League\Flysystem\AwsS3V3\AwsS3V3Adapter;
 
 class Bid extends Model
 {
@@ -122,7 +122,7 @@ class Bid extends Model
             return null;
         }
 
-        if (Storage::disk()->getAdapter() instanceof AwsS3Adapter) {
+        if (Storage::disk()->getAdapter() instanceof AwsS3V3Adapter) {
             return Storage::temporaryUrl($this->attributes['file_url'], now()->addMinutes(5), [
                 'ResponseContentType' => 'application/pdf',
             ]);
