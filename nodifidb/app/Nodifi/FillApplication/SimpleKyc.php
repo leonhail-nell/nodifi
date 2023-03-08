@@ -22,7 +22,9 @@ use App\Nodifi\SimpleKyc\Resources\Response\GetApplicationDataResponse;
 use App\Nodifi\Support\FullName;
 use Carbon\CarbonInterface;
 use Exception;
+use Illuminate\Http\Response;
 use Illuminate\Support\Collection;
+use Illuminate\Support\Facades\Config;
 use Illuminate\Support\Str;
 use Ramsey\Uuid\Uuid;
 
@@ -70,13 +72,13 @@ class SimpleKyc extends FillApplicationStrategy
     {
         abort_if(
             is_null($this->application->loan),
-            400,
+            Response::HTTP_BAD_REQUEST,
             'Can only fill roles for applications with a loan.'
         );
 
         abort_unless(
             $this->application->applicationType() === (string) ApplicationType::commercialCompany(),
-            400,
+            Response::HTTP_BAD_REQUEST,
             'Can only fill roles for commercial company applications.'
         );
 
@@ -90,9 +92,9 @@ class SimpleKyc extends FillApplicationStrategy
         $this->createApplicationResponse = $this->client->createApplication($createApplicationRequest);
 
         $this->getApplicationDataResponse = retry(
-            4,
+            Config::get('services.simplekyc.polling_attempts'),
             fn () => $this->client->getApplicationData($this->createApplicationResponse),
-            20000,
+            Config::get('services.simplekyc.polling_interval'),
             fn (Exception $ex) => $ex instanceof SimpleKycClientException
         );
 

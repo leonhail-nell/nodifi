@@ -21,6 +21,7 @@ use App\Nodifi\SimpleKyc\Resources\Response\GetApplicationDataResponse;
 use App\User;
 use Illuminate\Http\Response;
 use Illuminate\Support\Arr;
+use Illuminate\Support\Facades\Config;
 use Illuminate\Support\Facades\Date;
 use Ramsey\Uuid\Uuid;
 use Spatie\Snapshots\MatchesSnapshots;
@@ -68,6 +69,8 @@ class FillApplicationRolesTest extends TenantedTestCase
         parent::setUp();
 
         Date::setTestNow(Date::make('2023-01-01'));
+        Config::set('services.simplekyc.polling_attempts', 4);
+        Config::set('services.simplekyc.polling_interval', 100);
 
         $this->actor = $this->resolveActor('admin');
     }

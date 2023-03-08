@@ -47,6 +47,8 @@ return [
 
     'simplekyc' => [
         'ocp_apim_subscription_key' => env('SIMPLEKYC_OCP_APIM_SUBSCRIPTION_KEY'),
+        'polling_attempts' => env('SIMPLEKYC_POLLING_ATTEMPTS', 4),
+        'polling_interval' => env('SIMPLEKYC_POLLING_INTERVAL', 20000), // 20 seconds in milliseconds
 
         'api' => [
             'base_url' => env('SIMPLEKYC_API_BASE_URL'),
