@@ -18,11 +18,7 @@ class BoxControllerTest extends TenantedTestCase
     public function it_can_create_box_folder()
     {
         /** @var \App\Models\Application\Application */
-        $application = factory(Application::class)->states([
-            'target-assister',
-            'with-box',
-            'consumer-individual',
-        ])->create();
+        $application = Application::factory()->targetAssister()->withBox()->consumerIndividual()->create();
 
         /** @var \App\Http\Controllers\BoxController */
         tap(App::make(BoxController::class), function ($box) use ($application) {
