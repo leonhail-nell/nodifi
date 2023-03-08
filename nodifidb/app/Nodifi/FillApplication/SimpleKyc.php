@@ -70,13 +70,13 @@ class SimpleKyc extends FillApplicationStrategy
     {
         abort_if(
             is_null($this->application->loan),
-            422,
+            400,
             'Can only fill roles for applications with a loan.'
         );
 
         abort_unless(
             $this->application->applicationType() === (string) ApplicationType::commercialCompany(),
-            422,
+            400,
             'Can only fill roles for commercial company applications.'
         );
 

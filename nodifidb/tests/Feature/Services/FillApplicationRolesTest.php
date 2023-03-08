@@ -11,16 +11,49 @@ use App\Models\Application\EventLog;
 use App\Models\Application\Kind;
 use App\Models\Application\Loan;
 use App\Models\Application\Part as ApplicationPart;
+use App\Nodifi\Enum\Kinds\Loan as KindsLoan;
 use App\Nodifi\Enum\Kinds\Part;
 use App\Nodifi\SimpleKyc\Contracts\Client;
+use App\Nodifi\SimpleKyc\Exceptions\SimpleKycClientException;
 use App\Nodifi\SimpleKyc\FakeSimpleKycClient;
+use App\Nodifi\SimpleKyc\Resources\Application as ResourcesApplication;
+use App\Nodifi\SimpleKyc\Resources\Response\GetApplicationDataResponse;
 use App\User;
+use Illuminate\Http\Response;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\Date;
+use Ramsey\Uuid\Uuid;
 use Spatie\Snapshots\MatchesSnapshots;
 use Tests\Concerns\AuthenticatesApiUsers;
 use Tests\Concerns\HasPayloads;
 use Tests\TenantedTestCase;
+
+class FailureFakeSimpleKycClient extends FakeSimpleKycClient
+{
+    private $tries = 0;
+
+    public function __construct(private $failOnCreate, private $failOnGet, private $attempts = 1)
+    {
+    }
+
+    public function createApplication(ResourcesApplication $application): ResourcesApplication
+    {
+        if ($this->failOnCreate) {
+            throw new SimpleKycClientException();
+        }
+
+        return parent::createApplication($application);
+    }
+
+    public function getApplicationData(ResourcesApplication $application): GetApplicationDataResponse
+    {
+        if (! $this->failOnGet && ++$this->tries === $this->attempts) {
+            return parent::getApplicationData($application);
+        }
+
+        throw new SimpleKycClientException();
+    }
+}
 
 class FillApplicationRolesTest extends TenantedTestCase
 {
@@ -48,31 +81,9 @@ class FillApplicationRolesTest extends TenantedTestCase
     {
         $this->app->singleton(Client::class, fn () => FakeSimpleKycClient::make()->overrideResponse($fixtureName));
 
-        /** @var \App\Models\Application\Application $application */
-        $application = factory(Application::class)
-            ->create([
-                'owner_user_id' => $this->actor->id,
-            ]);
-
-        $application->loan()->save(
-            factory(Loan::class)->state('commercial-entity')->make()
-        );
-
-        if ($hasExistingBusiness) {
-            $application->businesses()->save(
-                factory(Business::class)->state('commercial-company')->make()
-            );
-
-            /** @var \App\Models\Application\Part $part */
-            $part = $application->parts()->save(ApplicationPart::create());
-            $part->parent()->associate($application->loan);
-            $part->child()->associate($application->businesses->first());
-            $part->kind()->associate(Kind::firstWhere('id', Part::applicant()->value));
-            $part->save();
-        }
+        $application = $this->makeApplication($hasExistingBusiness);
 
         $this
-            ->withoutExceptionHandling()
             ->postJson(
                 route('fill-application-roles'),
                 [
@@ -82,35 +93,7 @@ class FillApplicationRolesTest extends TenantedTestCase
             )
         ->assertOk();
 
-        // Business objects exist in part tree.
-        $loanParts = $application->refresh()->loan->childParts;
-        $this->assertEquals(1, $application->loan->childParts->count());
-        $this->assertMatchesSnapshot(
-            $loanParts->map->only(['kind_id', 'child_partable_type'])->toArray()
-        );
-        $this->assertMatchesSnapshot(
-            Arr::except($loanParts->get(0)->child->toArray(), ['id', 'application_id'])
-        );
-
-        // People objects exist in part tree.
-        $businessParts = $loanParts->get(0)->child->childParts;
-        $this->assertMatchesSnapshot(
-            $businessParts->map->only(['kind_id', 'child_partable_type'])->toArray()
-        );
-        $this->assertMatchesSnapshot(
-            $businessParts->map->child->map->only(['first_name', 'last_name', 'middle_name', 'date_of_birth'])->toArray()
-        );
-
-        // People and businesses have been assigned to the application as well
-        // as the part tree.
-        $this->assertEqualsCanonicalizing(
-            $loanParts->map->child->pluck('id')->toArray(),
-            $application->businesses->pluck('id')->toArray()
-        );
-        $this->assertEqualsCanonicalizing(
-            $businessParts->map->child->pluck('id')->toArray(),
-            $application->people->pluck('id')->toArray()
-        );
+        $this->assertApplication($application->refresh());
 
         // The request was logged.
         $event = EventLog::whereHas('event', fn ($query) => $query->where('name', SimpleKycRequestSent::NAME))->first();
@@ -123,41 +106,167 @@ class FillApplicationRolesTest extends TenantedTestCase
     /** @test */
     public function it_retries_get_data_api_request()
     {
+        $this->app->singleton(Client::class, fn () => FailureFakeSimpleKycClient::make(false, false, 4));
+
+        $application = $this->makeApplication(false);
+
+        $this
+            ->postJson(
+                route('fill-application-roles'),
+                [
+                    'application-guid' => $application->guid,
+                    'acn' => '020001807',
+                ],
+                $this->authenticateAsActor()
+            )
+        ->assertOk();
+
+        // Application is populated.
+        $this->assertApplication($application->refresh());
+
+        // Event is logged.
+        $event = EventLog::whereHas('event', fn ($query) => $query->where('name', SimpleKycRequestSent::NAME))->first();
+        $this->assertNotNull($event);
+        $this->assertEquals($application->id, $event->application_id);
+        $this->assertEquals($this->actor->id, $event->user_id);
+        $this->assertEquals($application->group_id, $event->group_id);
     }
 
     /** @test */
     public function it_handles_failed_create_api_request()
     {
+        $this->app->singleton(Client::class, fn () => FailureFakeSimpleKycClient::make(true, false));
+
+        $application = $this->makeApplication(false);
+
+        $this
+            ->postJson(
+                route('fill-application-roles'),
+                [
+                    'application-guid' => $application->guid,
+                    'acn' => '020001807',
+                ],
+                $this->authenticateAsActor()
+            )
+            ->assertStatus(Response::HTTP_INTERNAL_SERVER_ERROR);
+
+        // Application has not changed.
+        $this->assertEquals(0, $application->businesses->count());
+
+        // No event log.
+        $this->assertNull(EventLog::whereHas('event', fn ($query) => $query->where('name', SimpleKycRequestSent::NAME))->first());
     }
 
     /** @test */
-    public function it_handles_failed_get_data_api_request()
+    public function it_handles_failed_data_api_request()
     {
+        $this->app->singleton(Client::class, fn () => FailureFakeSimpleKycClient::make(false, true));
+
+        $application = $this->makeApplication(false);
+
+        $this
+            ->postJson(
+                route('fill-application-roles'),
+                [
+                    'application-guid' => $application->guid,
+                    'acn' => '020001807',
+                ],
+                $this->authenticateAsActor()
+            )
+            ->assertStatus(Response::HTTP_INTERNAL_SERVER_ERROR);
+
+        // Application has not changed.
+        $this->assertEquals(0, $application->businesses->count());
+
+        // No event log.
+        $this->assertNull(EventLog::whereHas('event', fn ($query) => $query->where('name', SimpleKycRequestSent::NAME))->first());
     }
 
-    /** @test */
-    public function it_fails_with_invalid_request()
+    /**
+     * @test
+     *
+     * @dataProvider itFailsWithInvalidRequestDataProvider
+     */
+    public function it_fails_with_invalid_request($request, $invalidFields)
     {
-    }
+        $this->app->singleton(Client::class, FakeSimpleKycClient::class);
 
-    /** @test */
-    public function it_fails_when_authorised()
-    {
+        $this
+            ->postJson(
+                route('fill-application-roles'),
+                $request,
+                $this->authenticateAsActor()
+            )
+            ->assertStatus(Response::HTTP_BAD_REQUEST)
+            ->assertJsonPath('fields', $invalidFields);
     }
 
     /** @test */
     public function it_fails_when_unauthenticated()
     {
+        $this->app->singleton(Client::class, FakeSimpleKycClient::class);
+
+        $this
+            ->postJson(
+                route('fill-application-roles'),
+                [
+                    'application-guid' => '',
+                    'abn' => '',
+                ]
+            )
+            ->assertUnauthorized();
     }
 
     /** @test */
     public function it_only_works_for_commercial_company_applications()
     {
+        $this->app->singleton(Client::class, FakeSimpleKycClient::class);
+
+        $application = $this->makeApplication(false);
+        $application->loan->kind_id = KindsLoan::trust()->value;
+        $application->loan->save();
+
+        $response = $this
+            ->postJson(
+                route('fill-application-roles'),
+                [
+                    'application-guid' => $application->guid,
+                    'acn' => '020001807',
+                ],
+                $this->authenticateAsActor()
+            )
+            ->assertStatus(Response::HTTP_BAD_REQUEST);
+
+        $this->assertEquals(
+            'Can only fill roles for commercial company applications.',
+            $response->json()['message']
+        );
     }
 
     /** @test */
     public function it_only_works_for_applications_with_a_loan()
     {
+        $this->app->singleton(Client::class, FakeSimpleKycClient::class);
+
+        $application = $this->makeApplication(false);
+        $application->loan->delete();
+        $application->save();
+
+        $response = $this
+            ->postJson(
+                route('fill-application-roles'),
+                [
+                    'application-guid' => $application->guid,
+                    'acn' => '020001807',
+                ],
+                $this->authenticateAsActor()
+            )
+            ->assertStatus(Response::HTTP_BAD_REQUEST);
+
+        $this->assertEquals(
+            'Can only fill roles for applications with a loan.',
+            $response->json()['message']
+        );
     }
 
     public function itFillsRolesForApplicationsDataProvider(): iterable
@@ -185,5 +294,121 @@ class FillApplicationRolesTest extends TenantedTestCase
             ['abn' => '17603167157'],
             false,
         ];
+    }
+
+    public function itFailsWithInvalidRequestDataProvider(): iterable
+    {
+        yield [
+            [
+                'application-guid' => 'not-a-guid',
+                'abn' => '17603167157',
+            ],
+            [
+                'application-guid',
+            ],
+        ];
+
+        yield [
+            [
+                'application-guid' => Uuid::uuid4(),
+                'abn' => '17603167157',
+            ],
+            [
+                'application-guid',
+            ],
+        ];
+
+        yield [
+            [
+                'application-guid' => Uuid::uuid4(),
+                'acn' => '020001807',
+                'abn' => '17603167157',
+            ],
+            [
+                'application-guid',
+            ],
+        ];
+
+        yield [
+            [
+                'application-guid' => Uuid::uuid4(),
+                'abn' => '176123467157',
+            ],
+            [
+                'application-guid',
+                'abn',
+            ],
+        ];
+
+        yield [
+            [
+                'application-guid' => Uuid::uuid4(),
+                'acn' => '176123467157',
+            ],
+            [
+                'application-guid',
+                'acn',
+            ],
+        ];
+    }
+
+    private function makeApplication(bool $withExistingBusiness): Application
+    {
+        /** @var \App\Models\Application\Application $application */
+        $application = factory(Application::class)
+            ->create([
+                'owner_user_id' => $this->actor->id,
+            ]);
+
+        $application->loan()->save(
+            factory(Loan::class)->state('commercial-entity')->make()
+        );
+
+        if ($withExistingBusiness) {
+            $application->businesses()->save(
+                factory(Business::class)->state('commercial-company')->make()
+            );
+
+            /** @var \App\Models\Application\Part $part */
+            $part = $application->parts()->save(ApplicationPart::create());
+            $part->parent()->associate($application->loan);
+            $part->child()->associate($application->businesses->first());
+            $part->kind()->associate(Kind::firstWhere('id', Part::applicant()->value));
+            $part->save();
+        }
+
+        return $application;
+    }
+
+    private function assertApplication(Application $application): void
+    {
+        // Business objects exist in part tree.
+        $loanParts = $application->refresh()->loan->childParts;
+        $this->assertMatchesSnapshot(
+            $loanParts->map->only(['kind_id', 'child_partable_type'])->toArray()
+        );
+        $this->assertMatchesSnapshot(
+            Arr::except($loanParts->get(0)->child->toArray(), ['id', 'application_id'])
+        );
+
+        // People objects exist in part tree.
+        $businessParts = $loanParts->get(0)->child->childParts;
+        $this->assertMatchesSnapshot(
+            $businessParts->map->only(['kind_id', 'child_partable_type'])->toArray()
+        );
+        $this->assertMatchesSnapshot(
+            $businessParts->map->child->map->only(['first_name', 'last_name', 'middle_name', 'date_of_birth'])->toArray()
+        );
+
+        // People and businesses have been assigned to the application as well
+        // as the part tree.
+        $this->assertEqualsCanonicalizing(
+            $loanParts->map->child->pluck('id')->toArray(),
+            $application->businesses->pluck('id')->toArray()
+        );
+        $this->assertEqualsCanonicalizing(
+            $businessParts->map->child->pluck('id')->toArray(),
+            $application->people->pluck('id')->toArray()
+        );
     }
 }
