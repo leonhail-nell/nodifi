@@ -66,15 +66,14 @@
         "laravel/pint": "^1.5.0",
         "mockery/mockery": "^1.5.1",
         "nunomaduro/collision": "^6.3",
+        "nunomaduro/larastan": "^2.0",
         "phpunit/phpunit": "9.5.27 as 8.99.99",
-        "psalm/plugin-laravel": "^2.0.2",
         "sixlive/laravel-json-schema-assertions": "^4.1",
         "spatie/laravel-ignition": "^1.4",
         "spatie/laravel-ray": "^1.32.2",
         "spatie/phpunit-snapshot-assertions": "^4.2.16",
-        "tightenco/tlint": "^6.3",
-        "vimeo/psalm": "^4.30",
         "wpb/string-blade-compiler": "^6.0.3"
+        "tightenco/tlint": "^6.3"
     },
     "config": {
         "optimize-autoloader": true,
@@ -149,7 +148,7 @@
             "@php artisan vendor:publish --tag=laravel-assets --ansi --force"
         ],
         "stan": [
-            "vendor/bin/psalm"
+            "vendor/bin/phpstan analyse"
         ]
     }
 }

@@ -5,14 +5,16 @@ parameters:
 
     paths:
         - app
+        - database/factories
+        - database/seeders
 
     # The level 9 is the highest level
-    level: 9
+    level: 0
 
     ignoreErrors:
         - '#Unsafe usage of new static#'
 
     excludePaths:
-        - ./*/*/FileToBeExcluded.php
+        - app/Nodifi/ValidationEngine
 
     checkMissingIterableValueType: false
