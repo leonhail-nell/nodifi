@@ -179,7 +179,6 @@ class AccountRoleList
             'RecordTypeId' => Helpers::getPeopleRoleRecordType($role_type),
             'Account__c' => "levin-$this->levin-Account-$count",
             'Role_Type__c' => Helpers::getRoleType($role_type, $this->primary_role, $id),
-            'Application__c' => "levin-$this->levin-Application__c-0",
             'Mobile_Phone__c' => $attributes['mobile-phone'],
             'Other_Phone__c' => $attributes['other-phone'],
             'Email__c' => $attributes['email'],

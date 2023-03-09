@@ -610,7 +610,6 @@ trait AppPDF
                 'secondary_country_of_citizenship' => 'string',
                 'visa' => 'string',
                 'visa_expiry_date' => 'date',
-                'visa_expiry_date' => 'date',
             ],
             'Credit History' => [
                 'credit_status' => 'string',
