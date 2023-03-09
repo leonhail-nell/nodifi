@@ -113,7 +113,7 @@ class Application extends FlexibleDataTransferObject
 
     public function __toString(): string
     {
-        return $this->application_id ?: '';
+        return $this->applicationId ?: '';
     }
 
     protected function mapParameters(array $parameters): array
