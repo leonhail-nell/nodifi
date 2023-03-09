@@ -1,6 +1,6 @@
 <?php
 
-namespace Tests\Feature\Postman\Authentication;
+namespace Tests\Feature;
 
 use App\Http\Controllers\BoxController;
 use App\Models\Application\Application;
