@@ -225,31 +225,23 @@ class SalesforceDataController extends Controller
 
     public static function insertAddress($address)
     {
-        $toSanitize = [
+        $address = DataHelpers::sanitizeNames($address, fields: [
             'suburb',
             'street_number',
             'street_name',
             'street_type',
             'suburb',
             'postcode',
-        ];
-
-        $address = DataHelpers::sanitizeNames($address, $toSanitize);
-
-        foreach ($address as $key => $value) {
-            ${$key} = $value;
-        }
-
-        $suburb = strtoupper($suburb);
+        ]);
 
         $query_input_data = [
-            'Street_Number__c' => $street_number,
-            'Street_Name__c' => $street_name,
-            'Street_Type__c' => $street_type,
-            'Suburb__c' => $suburb,
-            'State__c' => $state,
-            'Postcode__c' => $postcode,
-            'Country__c' => $country,
+            'Street_Number__c' => $address['street_number'],
+            'Street_Name__c' => $address['street_name'],
+            'Street_Type__c' => $address['street_type'],
+            'Suburb__c' => strtoupper($address['suburb']),
+            'State__c' => $address['state'],
+            'Postcode__c' => $address['postcode'],
+            'Country__c' => $address['country'],
         ];
 
         $query_input_data = DataHelpers::removeEmptyItemsFromArray($query_input_data);
@@ -261,28 +253,21 @@ class SalesforceDataController extends Controller
 
     public static function fetchAddress($address)
     {
-        foreach ($address as $key => $value) {
-            ${$key} = $value;
-        }
-
-        $suburb = DataHelpers::sanitizeNames($suburb);
-        $suburb = strtoupper($suburb);
-        $street_name = DataHelpers::sanitizeNames($street_name);
-
-        $conditions = [
-            ($street_number != null) ? "Street_Number__c = '$street_number'" : null,
-            ($street_name != null) ? "Street_Name__c = '$street_name'" : null,
-            ($street_type != null) ? "Street_Type__c='$street_type'" : null,
-            ($suburb != null) ? "Suburb__c='$suburb'" : null,
-            ($state != null) ? "State__c='$state'" : null,
-            ($postcode != null) ? "Postcode__c='$postcode'" : null,
-            ($country != null) ? "Country__c='$country'" : null,
-        ];
+        $address['suburb'] = strtoupper(DataHelpers::sanitizeNames($address['suburb']));
+        $address['street_name'] = DataHelpers::sanitizeNames($address['street_name']);
 
         $query_input_data = [
             'object' => 'Address__c',
             'fields_list' => self::getAddressList(),
-            'conditions' => array_filter($conditions),
+            'conditions' => array_filter([
+                ($address['street_number'] != null) ? "Street_Number__c = '{$address['street_number']}'" : null,
+                ($address['street_name'] != null) ? "Street_Name__c = '{$address['street_name']}'" : null,
+                ($address['street_type'] != null) ? "Street_Type__c='{$address['street_type']}'" : null,
+                ($address['suburb'] != null) ? "Suburb__c='{$address['suburb']}'" : null,
+                ($address['state'] != null) ? "State__c='{$address['state']}'" : null,
+                ($address['postcode'] != null) ? "Postcode__c='{$address['postcode']}'" : null,
+                ($address['country'] != null) ? "Country__c='{$address['country']}'" : null,
+            ]),
         ];
 
         return self::tryFetchData($query_input_data);
