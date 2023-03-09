@@ -4,6 +4,8 @@ namespace App\Models\Application;
 
 use App\Models\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\MorphMany;
 
 class Reference extends Model
 {
@@ -84,7 +86,7 @@ class Reference extends Model
     /**
      * Return Application attached.
      */
-    public function application()
+    public function application(): BelongsTo
     {
         return $this->belongsTo(Application::class);
     }
@@ -99,7 +101,7 @@ class Reference extends Model
     //         ->withPivot('role_id');
     // }
 
-    public function address()
+    public function address(): BelongsTo
     {
         return $this->belongsTo(Address::class);
     }
@@ -107,7 +109,7 @@ class Reference extends Model
     /**
      * Return kind attached.
      */
-    public function kind()
+    public function kind(): BelongsTo
     {
         return $this->belongsTo(Kind::class);
     }
@@ -115,12 +117,12 @@ class Reference extends Model
     /**
      * Return validations attached.
      */
-    public function validations()
+    public function validations(): MorphMany
     {
         return $this->morphMany(Validation::class, 'validatable');
     }
 
-    public function parentParts()
+    public function parentParts(): MorphMany
     {
         return $this->morphMany(Part::class, 'child_partable');
     }

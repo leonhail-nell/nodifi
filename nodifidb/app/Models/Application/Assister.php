@@ -6,6 +6,7 @@ use App\Models\Concerns\CastsEnums;
 use App\Models\Model;
 use App\Nodifi\Enum\Values\Assister as AssisterSlug;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Assister extends Model
 {
@@ -37,7 +38,7 @@ class Assister extends Model
         return $this->casts;
     }
 
-    public function assisterSubmissions()
+    public function assisterSubmissions(): HasMany
     {
         return $this->hasMany(AssisterSubmission::class);
     }

@@ -4,6 +4,7 @@ namespace App\Models\Application;
 
 use App\Models\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Relations\MorphTo;
 
 class Quote extends Model
 {
@@ -53,7 +54,7 @@ class Quote extends Model
         return $this->casts;
     }
 
-    public function source()
+    public function source(): MorphTo
     {
         return $this->morphTo('quoteable');
     }

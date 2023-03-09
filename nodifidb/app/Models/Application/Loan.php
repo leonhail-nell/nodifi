@@ -8,6 +8,7 @@ use App\Nodifi\Enum\Values\LoanType;
 use App\Nodifi\Enum\Values\PersonalLoanReason;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\MorphMany;
 
 class Loan extends Model
 {
@@ -197,7 +198,7 @@ class Loan extends Model
         return $this->casts;
     }
 
-    public function application()
+    public function application(): BelongsTo
     {
         return $this->belongsTo(Application::class);
     }
@@ -235,7 +236,7 @@ class Loan extends Model
     /**
      * Return kind attached.
      */
-    public function kind()
+    public function kind(): BelongsTo
     {
         return $this->belongsTo(Kind::class);
     }
@@ -253,12 +254,12 @@ class Loan extends Model
     /**
      * Return validations attached.
      */
-    public function validations()
+    public function validations(): MorphMany
     {
         return $this->morphMany(Validation::class, 'validatable');
     }
 
-    public function childParts()
+    public function childParts(): MorphMany
     {
         return $this->morphMany(Part::class, 'parent_partable');
     }

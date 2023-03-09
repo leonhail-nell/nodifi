@@ -10,6 +10,7 @@ use App\Nodifi\Enum\Values\LoanType;
 use App\Nodifi\Salesforce\Enum\SalesforceLoanType;
 use App\Nodifi\Salesforce\Enum\SalesforceOppLoanType;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class Lead extends Model
 {
@@ -147,7 +148,7 @@ class Lead extends Model
     /**
      * Return Application attached.
      */
-    public function application()
+    public function application(): BelongsTo
     {
         return $this->belongsTo(Application::class);
     }

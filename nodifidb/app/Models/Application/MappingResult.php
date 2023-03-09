@@ -3,6 +3,7 @@
 namespace App\Models\Application;
 
 use App\Models\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class MappingResult extends Model
 {
@@ -49,12 +50,12 @@ class MappingResult extends Model
         return self::FOREIGN_KEY_NAME;
     }
 
-    public function application()
+    public function application(): BelongsTo
     {
         return $this->belongsTo(Application::class);
     }
 
-    public function mapping()
+    public function mapping(): BelongsTo
     {
         return $this->belongsTo(Mapping::class);
     }

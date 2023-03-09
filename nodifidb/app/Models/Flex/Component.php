@@ -3,6 +3,7 @@
 namespace App\Models\Flex;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Component extends FlexModel
 {
@@ -49,7 +50,7 @@ class Component extends FlexModel
         ];
     }
 
-    public function blocks()
+    public function blocks(): HasMany
     {
         return $this->hasMany(Block::class);
     }

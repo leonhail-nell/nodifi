@@ -2,6 +2,9 @@
 
 namespace App\Models\Flex;
 
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\MorphTo;
+
 class Method extends FlexModel
 {
     protected const FOREIGN_KEY_NAME = 'method_id';
@@ -48,12 +51,12 @@ class Method extends FlexModel
         ];
     }
 
-    public function methodable()
+    public function methodable(): MorphTo
     {
         return $this->morphTo();
     }
 
-    public function methodType()
+    public function methodType(): BelongsTo
     {
         return $this->belongsTo(MethodType::class);
     }

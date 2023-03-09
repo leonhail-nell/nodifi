@@ -4,6 +4,7 @@ namespace App\Models\Application;
 
 use App\Models\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 
 class TermGroup extends Model
 {
@@ -36,7 +37,7 @@ class TermGroup extends Model
         ];
     }
 
-    public function terms()
+    public function terms(): BelongsToMany
     {
         return $this->belongsToMany(Term::class, 'term_term_group');
     }

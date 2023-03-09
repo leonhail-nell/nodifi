@@ -3,6 +3,7 @@
 namespace App\Models\Flex;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 
 class Subscription extends FlexModel
 {
@@ -49,7 +50,7 @@ class Subscription extends FlexModel
         ];
     }
 
-    public function blocks()
+    public function blocks(): BelongsToMany
     {
         return $this->belongsToMany(Block::class, vsprintf('%s_%s', [
             $this->prefix('block'),

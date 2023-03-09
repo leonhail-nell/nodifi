@@ -6,6 +6,9 @@ use App\Models\Concerns\CastsEnums;
 use App\Models\Model;
 use App\Nodifi\Enum\Kinds\Asset as AssetKind;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\MorphMany;
+use Illuminate\Database\Eloquent\Relations\MorphToMany;
 
 class Asset extends Model
 {
@@ -108,7 +111,7 @@ class Asset extends Model
     /**
      * Return Application attached.
      */
-    public function application()
+    public function application(): BelongsTo
     {
         return $this->belongsTo(Application::class);
     }
@@ -116,7 +119,7 @@ class Asset extends Model
     /**
      * Return businesses attached.
      */
-    public function businesses()
+    public function businesses(): MorphToMany
     {
         return $this->morphedByMany(Business::class, 'assetable');
     }
@@ -124,7 +127,7 @@ class Asset extends Model
     /**
      * Return people attached.
      */
-    public function people()
+    public function people(): MorphToMany
     {
         return $this->morphedByMany(Person::class, 'assetable');
     }
@@ -132,7 +135,7 @@ class Asset extends Model
     /**
      * Return addresses attached.
      */
-    public function address()
+    public function address(): BelongsTo
     {
         return $this->belongsTo(Address::class);
     }
@@ -140,7 +143,7 @@ class Asset extends Model
     /**
      * Return incomes attached.
      */
-    public function incomes()
+    public function incomes(): MorphToMany
     {
         return $this->morphedByMany(Income::class, 'assetable');
     }
@@ -148,7 +151,7 @@ class Asset extends Model
     /**
      * Return liabilities attached.
      */
-    public function liabilities()
+    public function liabilities(): MorphToMany
     {
         return $this->morphedByMany(Liability::class, 'assetable');
     }
@@ -156,7 +159,7 @@ class Asset extends Model
     /**
      * Return expenses attached.
      */
-    public function expenses()
+    public function expenses(): MorphToMany
     {
         return $this->morphedByMany(Expense::class, 'assetable');
     }
@@ -164,7 +167,7 @@ class Asset extends Model
     /**
      * Return kinds attached.
      */
-    public function kind()
+    public function kind(): BelongsTo
     {
         return $this->belongsTo(Kind::class);
     }
@@ -172,7 +175,7 @@ class Asset extends Model
     /**
      * Return validations attached.
      */
-    public function validations()
+    public function validations(): MorphMany
     {
         return $this->morphMany(Validation::class, 'validatable');
     }

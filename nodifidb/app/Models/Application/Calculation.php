@@ -6,6 +6,7 @@ use App\Models\Concerns\CastsEnums;
 use App\Models\Model;
 use App\Nodifi\Enum\Values\ApplicationType;
 use App\Nodifi\Enum\Values\AppLoanType;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class Calculation extends Model
 {
@@ -49,7 +50,7 @@ class Calculation extends Model
         return $this->casts;
     }
 
-    public function application()
+    public function application(): BelongsTo
     {
         return $this->belongsTo(Application::class);
     }

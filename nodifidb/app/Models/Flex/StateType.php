@@ -2,6 +2,8 @@
 
 namespace App\Models\Flex;
 
+use Illuminate\Database\Eloquent\Relations\HasMany;
+
 class StateType extends FlexModel
 {
     protected const FOREIGN_KEY_NAME = 'state_type_id';
@@ -45,7 +47,7 @@ class StateType extends FlexModel
         ];
     }
 
-    public function states()
+    public function states(): HasMany
     {
         return $this->hasMany(State::class);
     }

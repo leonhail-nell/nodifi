@@ -4,6 +4,8 @@ namespace App\Models\Application;
 
 use App\Models\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\MorphMany;
 
 class Box extends Model
 {
@@ -71,7 +73,7 @@ class Box extends Model
         return $this->casts;
     }
 
-    public function application()
+    public function application(): BelongsTo
     {
         return $this->belongsTo(Application::class);
     }
@@ -79,7 +81,7 @@ class Box extends Model
     /**
      * Return validations attached.
      */
-    public function validations()
+    public function validations(): MorphMany
     {
         return $this->morphMany(Validation::class, 'validatable');
     }

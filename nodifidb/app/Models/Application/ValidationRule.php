@@ -5,6 +5,9 @@ namespace App\Models\Application;
 use App\Models\Flex\Flow;
 use App\Models\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class ValidationRule extends Model
 {
@@ -53,17 +56,17 @@ class ValidationRule extends Model
         return $this->casts;
     }
 
-    public function validations()
+    public function validations(): HasMany
     {
         return $this->hasMany(Validation::class);
     }
 
-    public function field()
+    public function field(): BelongsTo
     {
         return $this->belongsTo(Field::class);
     }
 
-    public function flows()
+    public function flows(): BelongsToMany
     {
         return $this->belongsToMany(Flow::class, 'flx1_flow_validation_rule');
     }

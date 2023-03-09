@@ -11,6 +11,10 @@ use App\Nodifi\Enum\Values\Gender;
 use App\Nodifi\Enum\Values\MaritalStatus;
 use App\Nodifi\Enum\Values\MedicareColourOfCard;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\MorphMany;
+use Illuminate\Database\Eloquent\Relations\MorphToMany;
 use Illuminate\Support\Str;
 
 class Person extends Model
@@ -247,7 +251,7 @@ class Person extends Model
     /**
      * Return application this person belongs to.
      */
-    public function application()
+    public function application(): BelongsTo
     {
         return $this->belongsTo(Application::class);
     }
@@ -255,7 +259,7 @@ class Person extends Model
     /**
      * Return incomes attached.
      */
-    public function incomes()
+    public function incomes(): MorphToMany
     {
         return $this->morphToMany(Income::class, 'incomeable');
 //            ->withPivot('start_date', 'end_date', 'situation'); TODO: Notifi Dave that `situation` field does not exist in `incomeables` table
@@ -264,7 +268,7 @@ class Person extends Model
     /**
      * Return assets attached.
      */
-    public function assets()
+    public function assets(): MorphToMany
     {
         return $this->morphToMany(Asset::class, 'assetable');
     }
@@ -272,7 +276,7 @@ class Person extends Model
     /**
      * Return liabilities attached.
      */
-    public function liabilities()
+    public function liabilities(): MorphToMany
     {
         return $this->morphToMany(Liability::class, 'liabilityable');
     }
@@ -280,7 +284,7 @@ class Person extends Model
     /**
      * Return expenses attached.
      */
-    public function expenses()
+    public function expenses(): MorphToMany
     {
         return $this->morphToMany(Expense::class, 'expenseable');
     }
@@ -288,7 +292,7 @@ class Person extends Model
     /**
      * Return occupancies attached.
      */
-    public function occupancies()
+    public function occupancies(): HasMany
     {
         return $this->hasMany(Occupancy::class);
     }
@@ -296,7 +300,7 @@ class Person extends Model
     /**
      * Return validations attached.
      */
-    public function validations()
+    public function validations(): MorphMany
     {
         return $this->morphMany(Validation::class, 'validatable');
     }
@@ -324,22 +328,22 @@ class Person extends Model
     /**
      * Return kind attached.
      */
-    public function kind()
+    public function kind(): BelongsTo
     {
         return $this->belongsTo(Kind::class);
     }
 
-    public function parentParts()
+    public function parentParts(): MorphMany
     {
         return $this->morphMany(Part::class, 'child_partable');
     }
 
-    public function commitments()
+    public function commitments(): MorphToMany
     {
         return $this->morphToMany(Commitment::class, 'commitmentable');
     }
 
-    public function flowStatuses()
+    public function flowStatuses(): MorphMany
     {
         return $this->morphMany(FlowStatus::class, 'entity');
     }

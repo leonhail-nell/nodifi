@@ -2,6 +2,10 @@
 
 namespace App\Models\Flex;
 
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\MorphMany;
+use Illuminate\Database\Eloquent\Relations\MorphTo;
+
 class Listener extends FlexModel
 {
     protected const FOREIGN_KEY_NAME = 'listener_id';
@@ -50,32 +54,32 @@ class Listener extends FlexModel
         ];
     }
 
-    public function event()
+    public function event(): BelongsTo
     {
         return $this->belongsTo(\App\Models\Application\Event::class);
     }
 
-    public function step()
+    public function step(): BelongsTo
     {
         return $this->belongsTo(Step::class);
     }
 
-    public function setting()
+    public function setting(): BelongsTo
     {
         return $this->belongsTo(Setting::class);
     }
 
-    public function block()
+    public function block(): BelongsTo
     {
         return $this->belongsTo(Block::class);
     }
 
-    public function listenerables()
+    public function listenerables(): MorphTo
     {
         return $this->morphTo();
     }
 
-    public function method()
+    public function method(): MorphMany
     {
         return $this->morphMany(Method::class, 'methodable');
     }

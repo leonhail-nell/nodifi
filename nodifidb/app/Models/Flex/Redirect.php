@@ -2,6 +2,8 @@
 
 namespace App\Models\Flex;
 
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+
 class Redirect extends FlexModel
 {
     protected const FOREIGN_KEY_NAME = 'redirect_id';
@@ -48,7 +50,7 @@ class Redirect extends FlexModel
         ];
     }
 
-    public function flow()
+    public function flow(): BelongsTo
     {
         return $this->belongsTo(Flow::class);
     }

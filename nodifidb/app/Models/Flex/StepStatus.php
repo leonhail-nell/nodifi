@@ -60,12 +60,12 @@ class StepStatus extends FlexModel
         ];
     }
 
-    public function flowStatus()
+    public function flowStatus(): BelongsTo
     {
         return $this->belongsTo(FlowStatus::class);
     }
 
-    public function step()
+    public function step(): BelongsTo
     {
         return $this->belongsTo(Step::class);
     }

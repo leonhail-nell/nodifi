@@ -5,6 +5,8 @@ namespace App\Models\Application;
 use App\Http\Helpers\JsonApi\Resources;
 use App\Models\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Kind extends Model
 {
@@ -78,62 +80,62 @@ class Kind extends Model
         return $this->casts;
     }
 
-    public function loans()
+    public function loans(): HasMany
     {
         return $this->hasMany(Loan::class);
     }
 
-    public function people()
+    public function people(): HasMany
     {
         return $this->hasMany(Person::class);
     }
 
-    public function businesses()
+    public function businesses(): HasMany
     {
         return $this->hasMany(Business::class);
     }
 
-    public function purchases()
+    public function purchases(): HasMany
     {
         return $this->hasMany(Purchase::class);
     }
 
-    public function assets()
+    public function assets(): HasMany
     {
         return $this->hasMany(Asset::class);
     }
 
-    public function liabilities()
+    public function liabilities(): HasMany
     {
         return $this->hasMany(Liability::class);
     }
 
-    public function incomes()
+    public function incomes(): HasMany
     {
         return $this->hasMany(Income::class);
     }
 
-    public function expenses()
+    public function expenses(): HasMany
     {
         return $this->hasMany(Expense::class);
     }
 
-    public function references()
+    public function references(): HasMany
     {
         return $this->hasMany(Reference::class);
     }
 
-    public function parts()
+    public function parts(): HasMany
     {
         return $this->hasMany(Part::class);
     }
 
-    public function parent()
+    public function parent(): BelongsTo
     {
         return $this->belongsTo(Kind::class, 'parent_kind_id');
     }
 
-    public function children()
+    public function children(): HasMany
     {
         return $this->hasMany(Kind::class, 'parent_kind_id');
     }

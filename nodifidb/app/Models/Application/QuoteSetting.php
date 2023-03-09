@@ -6,6 +6,8 @@ use App\Http\Helpers\JsonApi\Resources;
 use App\Models\Model;
 use App\User;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\MorphOne;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Str;
 
@@ -173,12 +175,12 @@ class QuoteSetting extends Model
         return $this->casts;
     }
 
-    public function owner()
+    public function owner(): BelongsTo
     {
         return $this->belongsTo(User::class, 'user_id');
     }
 
-    public function quote()
+    public function quote(): MorphOne
     {
         return $this->morphOne(Quote::class, 'quoteable');
     }

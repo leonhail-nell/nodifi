@@ -4,6 +4,7 @@ namespace App\Models\Application;
 
 use App\Models\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Support\Collection;
 
 class Term extends Model
@@ -40,7 +41,7 @@ class Term extends Model
         return $this->casts;
     }
 
-    public function termGroups()
+    public function termGroups(): BelongsToMany
     {
         return $this->belongsToMany(TermGroup::class, 'term_term_group');
     }

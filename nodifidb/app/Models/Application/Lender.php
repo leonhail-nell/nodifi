@@ -4,6 +4,7 @@ namespace App\Models\Application;
 
 use App\Models\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Lender extends Model
 {
@@ -63,12 +64,12 @@ class Lender extends Model
         return self::FOREIGN_KEY_NAME;
     }
 
-    public function lenderQuoteAlgorithms()
+    public function lenderQuoteAlgorithms(): HasMany
     {
         return $this->hasMany(LenderQuoteAlgorithm::class);
     }
 
-    public function lenderSubmissions()
+    public function lenderSubmissions(): HasMany
     {
         return $this->hasMany(LenderSubmission::class);
     }

@@ -3,6 +3,7 @@
 namespace App\Models\Flex;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 
 class Tag extends FlexModel
 {
@@ -49,7 +50,7 @@ class Tag extends FlexModel
         ];
     }
 
-    public function flows()
+    public function flows(): BelongsToMany
     {
         return $this->belongsToMany(Flow::class, vsprintf('%s_%s', [
             $this->prefix('flow'),

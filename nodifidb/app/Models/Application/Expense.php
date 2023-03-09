@@ -6,6 +6,9 @@ use App\Models\Concerns\CastsEnums;
 use App\Models\Model;
 use App\Nodifi\Enum\Kinds\Expense as ExpenseEnum;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\MorphMany;
+use Illuminate\Database\Eloquent\Relations\MorphToMany;
 
 class Expense extends Model
 {
@@ -160,7 +163,7 @@ class Expense extends Model
     /**
      * Return Application attached.
      */
-    public function application()
+    public function application(): BelongsTo
     {
         return $this->belongsTo(Application::class);
     }
@@ -168,7 +171,7 @@ class Expense extends Model
     /**
      * Return businesses attached.
      */
-    public function businesses()
+    public function businesses(): MorphToMany
     {
         return $this->morphedByMany(Business::class, 'expenseable');
     }
@@ -176,7 +179,7 @@ class Expense extends Model
     /**
      * Return people attached.
      */
-    public function people()
+    public function people(): MorphToMany
     {
         return $this->morphedByMany(Person::class, 'expenseable');
     }
@@ -184,7 +187,7 @@ class Expense extends Model
     /**
      * Return addresses attached.
      */
-    public function address()
+    public function address(): BelongsTo
     {
         return $this->belongsTo(Address::class);
     }
@@ -192,7 +195,7 @@ class Expense extends Model
     /**
      * Return assets attached.
      */
-    public function assets()
+    public function assets(): MorphToMany
     {
         return $this->morphToMany(Asset::class, 'assetable');
     }
@@ -200,7 +203,7 @@ class Expense extends Model
     /**
      * Return liabilities attached.
      */
-    public function liabilities()
+    public function liabilities(): MorphToMany
     {
         return $this->morphedByMany(Liability::class, 'expenseable');
     }
@@ -208,7 +211,7 @@ class Expense extends Model
     /**
      * Return kind attached.
      */
-    public function kind()
+    public function kind(): BelongsTo
     {
         return $this->belongsTo(Kind::class);
     }
@@ -216,7 +219,7 @@ class Expense extends Model
     /**
      * Return validations attached.
      */
-    public function validations()
+    public function validations(): MorphMany
     {
         return $this->morphMany(Validation::class, 'validatable');
     }

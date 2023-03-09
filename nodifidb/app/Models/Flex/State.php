@@ -2,6 +2,9 @@
 
 namespace App\Models\Flex;
 
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\MorphMany;
+
 class State extends FlexModel
 {
     protected const FOREIGN_KEY_NAME = 'state_id';
@@ -47,17 +50,17 @@ class State extends FlexModel
         ];
     }
 
-    public function step()
+    public function step(): BelongsTo
     {
         return $this->belongsTo(Step::class);
     }
 
-    public function stateType()
+    public function stateType(): BelongsTo
     {
         return $this->belongsTo(StateType::class);
     }
 
-    public function methods()
+    public function methods(): MorphMany
     {
         return $this->morphMany(Method::class, 'methodable');
     }

@@ -3,6 +3,8 @@
 namespace App\Models\Flex;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\MorphMany;
 
 class Setting extends FlexModel
 {
@@ -53,12 +55,12 @@ class Setting extends FlexModel
         ];
     }
 
-    public function block()
+    public function block(): BelongsTo
     {
         return $this->belongsTo(Block::class);
     }
 
-    public function listeners()
+    public function listeners(): MorphMany
     {
         return $this->morphMany(Listener::class, 'listenerable');
     }

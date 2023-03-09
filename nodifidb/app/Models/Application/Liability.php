@@ -6,6 +6,9 @@ use App\Models\Concerns\CastsEnums;
 use App\Models\Model;
 use App\Nodifi\Enum\Kinds\Liability as LiabilityKind;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\MorphMany;
+use Illuminate\Database\Eloquent\Relations\MorphToMany;
 
 class Liability extends Model
 {
@@ -97,7 +100,7 @@ class Liability extends Model
     /**
      * Return Application attached.
      */
-    public function application()
+    public function application(): BelongsTo
     {
         return $this->belongsTo(Application::class);
     }
@@ -105,7 +108,7 @@ class Liability extends Model
     /**
      * Return businesses attached.
      */
-    public function businesses()
+    public function businesses(): MorphToMany
     {
         return $this->morphedByMany(Business::class, 'liabilityable');
     }
@@ -113,7 +116,7 @@ class Liability extends Model
     /**
      * Return people attached.
      */
-    public function people()
+    public function people(): MorphToMany
     {
         return $this->morphedByMany(Person::class, 'liabilityable');
     }
@@ -121,7 +124,7 @@ class Liability extends Model
     /**
      * Return assets attached.
      */
-    public function assets()
+    public function assets(): MorphToMany
     {
         return $this->morphToMany(Asset::class, 'assetable');
     }
@@ -129,7 +132,7 @@ class Liability extends Model
     /**
      * Return expenses attached.
      */
-    public function expenses()
+    public function expenses(): MorphToMany
     {
         return $this->morphToMany(Expense::class, 'expenseable');
     }
@@ -137,7 +140,7 @@ class Liability extends Model
     /**
      * Return kind attached.
      */
-    public function kind()
+    public function kind(): BelongsTo
     {
         return $this->belongsTo(Kind::class);
     }
@@ -145,7 +148,7 @@ class Liability extends Model
     /**
      * Return validations attached.
      */
-    public function validations()
+    public function validations(): MorphMany
     {
         return $this->morphMany(Validation::class, 'validatable');
     }

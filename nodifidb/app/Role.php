@@ -4,6 +4,7 @@ namespace App;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 
 class Role extends Model
 {
@@ -76,22 +77,22 @@ class Role extends Model
         return $this->casts;
     }
 
-    public function users()
+    public function users(): BelongsToMany
     {
         return $this->belongsToMany(User::class);
     }
 
-    public function permissions()
+    public function permissions(): BelongsToMany
     {
         return $this->belongsToMany(Permission::class, 'permission_role');
     }
 
-    public function assignees()
+    public function assignees(): BelongsToMany
     {
         return $this->belongsToMany(self::class, null, 'assignee_role_id', 'assigner_role_id');
     }
 
-    public function assigners()
+    public function assigners(): BelongsToMany
     {
         return $this->belongsToMany(self::class, null, 'assigner_role_id', 'assignee_role_id');
     }

@@ -4,6 +4,10 @@ namespace App\Models\Application;
 
 use App\Models\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\MorphMany;
+use Illuminate\Database\Eloquent\Relations\MorphToMany;
 
 class Address extends Model
 {
@@ -81,42 +85,42 @@ class Address extends Model
         return $this->casts;
     }
 
-    public function application()
+    public function application(): BelongsTo
     {
         return $this->belongsTo(Application::class);
     }
 
-    public function location()
+    public function location(): BelongsTo
     {
         return $this->belongsTo(Location::class);
     }
 
-    public function businesses()
+    public function businesses(): MorphToMany
     {
         return $this->morphedByMany(Business::class, 'addressable'); // dave note: businesses dont need the pivot data
     }
 
-    public function references()
+    public function references(): HasMany
     {
         return $this->hasMany(Reference::class);
     }
 
-    public function assets()
+    public function assets(): HasMany
     {
         return $this->hasMany(Asset::class);
     }
 
-    public function expenses()
+    public function expenses(): HasMany
     {
         return $this->hasMany(Expense::class);
     }
 
-    public function incomes()
+    public function incomes(): HasMany
     {
         return $this->hasMany(Income::class);
     }
 
-    public function occupancies()
+    public function occupancies(): HasMany
     {
         return $this->hasMany(Occupancy::class);
     }
@@ -124,7 +128,7 @@ class Address extends Model
     /**
      * Return validations attached.
      */
-    public function validations()
+    public function validations(): MorphMany
     {
         return $this->morphMany(Validation::class, 'validatable');
     }

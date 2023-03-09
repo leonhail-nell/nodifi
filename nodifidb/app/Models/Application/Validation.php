@@ -4,6 +4,8 @@ namespace App\Models\Application;
 
 use App\Models\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\MorphTo;
 
 class Validation extends Model
 {
@@ -57,22 +59,22 @@ class Validation extends Model
         return $this->casts;
     }
 
-    public function application()
+    public function application(): BelongsTo
     {
         return $this->belongsTo(Application::class);
     }
 
-    public function validationRule()
+    public function validationRule(): BelongsTo
     {
         return $this->belongsTo(ValidationRule::class);
     }
 
-    public function field()
+    public function field(): BelongsTo
     {
         return $this->belongsTo(Field::class);
     }
 
-    public function validatable()
+    public function validatable(): MorphTo
     {
         return $this->morphTo();
     }

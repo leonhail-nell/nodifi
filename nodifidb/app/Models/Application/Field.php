@@ -5,6 +5,8 @@ namespace App\Models\Application;
 use App\Models\Flex\Flow;
 use App\Models\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Field extends Model
 {
@@ -47,17 +49,17 @@ class Field extends Model
         ];
     }
 
-    public function validations()
+    public function validations(): HasMany
     {
         return $this->hasMany(Validation::class);
     }
 
-    public function validationRules()
+    public function validationRules(): HasMany
     {
         return $this->hasMany(ValidationRule::class);
     }
 
-    public function flows()
+    public function flows(): BelongsToMany
     {
         return $this->belongsToMany(Flow::class, 'field_flx1_flow');
     }

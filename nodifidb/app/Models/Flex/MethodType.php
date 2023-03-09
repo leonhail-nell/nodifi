@@ -2,6 +2,8 @@
 
 namespace App\Models\Flex;
 
+use Illuminate\Database\Eloquent\Relations\HasMany;
+
 class MethodType extends FlexModel
 {
     protected const FOREIGN_KEY_NAME = 'method_type_id';
@@ -46,7 +48,7 @@ class MethodType extends FlexModel
         ];
     }
 
-    public function methods()
+    public function methods(): HasMany
     {
         return $this->hasMany(Method::class);
     }

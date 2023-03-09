@@ -21,6 +21,11 @@ use App\Nodifi\Enum\Values\Form;
 use App\User;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
+use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\HasManyThrough;
+use Illuminate\Database\Eloquent\Relations\HasOne;
+use Illuminate\Database\Eloquent\Relations\MorphOne;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Str;
@@ -242,12 +247,12 @@ class Application extends Model
     /**
      * Return user attached.
      */
-    public function owner()
+    public function owner(): BelongsTo
     {
         return $this->belongsTo(User::class, 'owner_user_id', 'id');
     }
 
-    public function users()
+    public function users(): BelongsToMany
     {
         return $this->belongsToMany(User::class, 'application_user');
     }
@@ -255,7 +260,7 @@ class Application extends Model
     /**
      * Return loan attached.
      */
-    public function loan()
+    public function loan(): HasOne
     {
         return $this->hasOne(Loan::class);
     }
@@ -263,7 +268,7 @@ class Application extends Model
     /**
      * Return box attached.
      */
-    public function box()
+    public function box(): HasOne
     {
         return $this->hasOne(Box::class);
     }
@@ -271,7 +276,7 @@ class Application extends Model
     /**
      * Return purchases attached.
      */
-    public function purchases()
+    public function purchases(): HasMany
     {
         return $this->hasMany(Purchase::class);
     }
@@ -279,7 +284,7 @@ class Application extends Model
     /**
      * Return addresses attached.
      */
-    public function addresses()
+    public function addresses(): HasMany
     {
         return $this->hasMany(Address::class);
     }
@@ -287,7 +292,7 @@ class Application extends Model
     /**
      * Return occupancies attached.
      */
-    public function occupancies()
+    public function occupancies(): HasMany
     {
         return $this->hasMany(Occupancy::class);
     }
@@ -295,7 +300,7 @@ class Application extends Model
     /**
      * Return people attached.
      */
-    public function people()
+    public function people(): HasMany
     {
         return $this->hasMany(Person::class);
     }
@@ -303,7 +308,7 @@ class Application extends Model
     /**
      * Return businesses attached.
      */
-    public function businesses()
+    public function businesses(): HasMany
     {
         return $this->hasMany(Business::class);
     }
@@ -311,7 +316,7 @@ class Application extends Model
     /**
      * Return occupancies attached.
      */
-    public function references()
+    public function references(): HasMany
     {
         return $this->hasMany(Reference::class);
     }
@@ -319,7 +324,7 @@ class Application extends Model
     /**
      * Return assets attached.
      */
-    public function assets()
+    public function assets(): HasMany
     {
         return $this->hasMany(Asset::class);
     }
@@ -327,7 +332,7 @@ class Application extends Model
     /**
      * Return liabilities attached.
      */
-    public function liabilities()
+    public function liabilities(): HasMany
     {
         return $this->hasMany(Liability::class);
     }
@@ -335,7 +340,7 @@ class Application extends Model
     /**
      * Return incomes attached.
      */
-    public function incomes()
+    public function incomes(): HasMany
     {
         return $this->hasMany(Income::class);
     }
@@ -343,7 +348,7 @@ class Application extends Model
     /**
      * Return expenses attached.
      */
-    public function expenses()
+    public function expenses(): HasMany
     {
         return $this->hasMany(Expense::class);
     }
@@ -351,7 +356,7 @@ class Application extends Model
     /**
      * Return validations attached.
      */
-    public function validations()
+    public function validations(): HasMany
     {
         return $this->hasMany(Validation::class);
     }
@@ -360,82 +365,82 @@ class Application extends Model
      *  groups
      * */
 
-    public function group()
+    public function group(): BelongsTo
     {
         return $this->belongsTo(Group::class);
     }
 
-    public function flowStatuses()
+    public function flowStatuses(): HasMany
     {
         return $this->hasMany(FlowStatus::class);
     }
 
-    public function stepStatuses()
+    public function stepStatuses(): HasManyThrough
     {
         return $this->hasManyThrough(StepStatus::class, FlowStatus::class);
     }
 
-    public function parts()
+    public function parts(): HasMany
     {
         return $this->hasMany(Part::class);
     }
 
-    public function eventLogs()
+    public function eventLogs(): HasMany
     {
         return $this->hasMany(EventLog::class);
     }
 
-    public function sub()
+    public function sub(): HasOne
     {
         return $this->hasOne(Sub::class);
     }
 
-    public function bid()
+    public function bid(): HasOne
     {
         return $this->hasOne(Bid::class);
     }
 
-    public function bidLenders()
+    public function bidLenders(): HasManyThrough
     {
         return $this->hasManyThrough(BidLender::class, Bid::class);
     }
 
-    public function leads()
+    public function leads(): HasMany
     {
         return $this->hasMany(Lead::class);
     }
 
-    public function calculation()
+    public function calculation(): HasOne
     {
         return $this->hasOne(Calculation::class);
     }
 
-    public function quote()
+    public function quote(): MorphOne
     {
         return $this->morphOne(Quote::class, 'quoteable');
     }
 
-    public function mappingResults()
+    public function mappingResults(): HasMany
     {
         return $this->hasMany(MappingResult::class);
     }
 
-    public function fileNotes()
+    public function fileNotes(): HasMany
     {
         return $this->hasMany(FileNote::class);
     }
 
-    public function commitments()
+    public function commitments(): HasMany
     {
         return $this->hasMany(Commitment::class);
     }
 
-    public function assisterSubmissions()
+    public function assisterSubmissions(): HasMany
     {
         return $this->hasMany(AssisterSubmission::class);
     }
 
-    public function lenderSubmissions()
+    public function lenderSubmissions(): HasMany
     {
         return $this->hasMany(LenderSubmission::class);
     }
@@ -1032,7 +1037,7 @@ class Application extends Model
         return 'quoted';
     }
 
-    public function creditOfficer()
+    public function creditOfficer(): BelongsTo
     {
         return $this->belongsTo(User::class, 'credit_officer_user_id');
     }

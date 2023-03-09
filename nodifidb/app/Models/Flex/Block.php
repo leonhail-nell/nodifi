@@ -3,6 +3,10 @@
 namespace App\Models\Flex;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
+use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\MorphMany;
 
 class Block extends FlexModel
 {
@@ -57,27 +61,27 @@ class Block extends FlexModel
         ];
     }
 
-    public function settings()
+    public function settings(): HasMany
     {
         return $this->hasMany(Setting::class);
     }
 
-    public function step()
+    public function step(): BelongsTo
     {
         return $this->belongsTo(Step::class);
     }
 
-    public function component()
+    public function component(): BelongsTo
     {
         return $this->belongsTo(Component::class);
     }
 
-    public function space()
+    public function space(): BelongsTo
     {
         return $this->belongsTo(Space::class);
     }
 
-    public function subscriptions()
+    public function subscriptions(): BelongsToMany
     {
         return $this->belongsToMany(Subscription::class, vsprintf('%s_%s', [
             $this->prefix('block'),
@@ -85,7 +89,7 @@ class Block extends FlexModel
         ]));
     }
 
-    public function listeners()
+    public function listeners(): MorphMany
     {
         return $this->morphMany(Listener::class, 'listenerable');
     }

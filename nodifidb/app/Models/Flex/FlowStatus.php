@@ -2,9 +2,13 @@
 
 namespace App\Models\Flex;
 
+use App\Models\Application\Application;
 use App\Models\Application\EventLog;
 use App\Traits\PatchesJsonAttribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\MorphTo;
 
 class FlowStatus extends FlexModel
 {
@@ -67,27 +71,27 @@ class FlowStatus extends FlexModel
         ];
     }
 
-    public function application()
+    public function application(): BelongsTo
     {
-        return $this->belongsTo(\App\Models\Application\Application::class);
+        return $this->belongsTo(Application::class);
     }
 
-    public function flow()
+    public function flow(): BelongsTo
     {
         return $this->belongsTo(Flow::class);
     }
 
-    public function eventLogs()
+    public function eventLogs(): HasMany
     {
         return $this->hasMany(EventLog::class);
     }
 
-    public function stepStatuses()
+    public function stepStatuses(): HasMany
     {
         return $this->hasMany(StepStatus::class);
     }
 
-    public function entity()
+    public function entity(): MorphTo
     {
         return $this->morphTo('entity');
     }

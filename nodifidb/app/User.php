@@ -13,6 +13,11 @@ use App\Models\Application\QuoteSetting;
 use App\Models\Application\UserSetting;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
+use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\MorphOne;
+use Illuminate\Database\Eloquent\Relations\MorphToMany;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Illuminate\Support\Collection;
@@ -120,57 +125,57 @@ class User extends Authenticatable
         return $this->where($usernameOrEmail)->where('active', 1)->first();
     }
 
-    public function creator()
+    public function creator(): BelongsTo
     {
         return $this->belongsTo(self::class, 'created_by_user_id');
     }
 
-    public function ownedApplications()
+    public function ownedApplications(): HasMany
     {
         return $this->hasMany(Application::class, 'owner_user_id', 'id');
     }
 
-    public function ownedConnectors()
+    public function ownedConnectors(): HasMany
     {
         return $this->hasMany(Connector::class, 'owner_user_id', 'id');
     }
 
-    public function applications()
+    public function applications(): BelongsToMany
     {
         return $this->belongsToMany(Application::class, 'application_user');
     }
 
-    public function roles()
+    public function roles(): BelongsToMany
     {
         return $this->belongsToMany(Role::class);
     }
 
-    public function groups()
+    public function groups(): BelongsToMany
     {
         return $this->belongsToMany(Group::class, 'group_user');
     }
 
-    public function userSetting()
+    public function userSetting(): MorphOne
     {
         return $this->morphOne(UserSetting::class, 'settingable');
     }
 
-    public function quoteSettings()
+    public function quoteSettings(): HasMany
     {
         return $this->hasMany(QuoteSetting::class);
     }
 
-    public function eventLogs()
+    public function eventLogs(): HasMany
     {
         return $this->hasMany(EventLog::class);
     }
 
-    public function committedCommitments()
+    public function committedCommitments(): MorphToMany
     {
         return $this->morphToMany(Commitment::class, 'commitmentable');
     }
 
-    public function committerCommitments()
+    public function committerCommitments(): HasMany
     {
         return $this->hasMany(Commitment::class, 'committer_user_id', 'id');
     }

@@ -7,6 +7,7 @@ use App\Models\Model;
 use App\Nodifi\Enum\Values\LenderSubmissionStatus;
 use App\Traits\PatchesJsonAttribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class LenderSubmission extends Model
 {
@@ -89,17 +90,17 @@ class LenderSubmission extends Model
 
     // Relationships
 
-    public function application()
+    public function application(): BelongsTo
     {
         return $this->belongsTo(Application::class);
     }
 
-    public function lender()
+    public function lender(): BelongsTo
     {
         return $this->belongsTo(Lender::class);
     }
 
-    public function lenderQuoteAlgorithm()
+    public function lenderQuoteAlgorithm(): BelongsTo
     {
         return $this->belongsTo(LenderQuoteAlgorithm::class, 'lender_quote_algorithm_slug', 'slug');
     }

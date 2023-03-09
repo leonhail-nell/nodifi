@@ -4,6 +4,8 @@ namespace App\Models\Application;
 
 use App\Models\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\HasManyThrough;
 
 class Organisation extends Model
 {
@@ -41,17 +43,17 @@ class Organisation extends Model
         ];
     }
 
-    public function themes()
+    public function themes(): HasMany
     {
         return $this->hasMany(Theme::class);
     }
 
-    public function groups()
+    public function groups(): HasMany
     {
         return $this->hasMany(Group::class);
     }
 
-    public function applications()
+    public function applications(): HasManyThrough
     {
         return $this->hasManyThrough(Application::class, Group::class);
     }

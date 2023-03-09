@@ -3,6 +3,7 @@
 namespace App\Models\Application;
 
 use App\Models\Model;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Software extends Model
 {
@@ -52,7 +53,7 @@ class Software extends Model
         return self::FOREIGN_KEY_NAME;
     }
 
-    public function mappings()
+    public function mappings(): HasMany
     {
         return $this->hasMany(Mapping::class);
     }

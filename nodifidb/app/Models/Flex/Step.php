@@ -3,6 +3,9 @@
 namespace App\Models\Flex;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\MorphMany;
 
 class Step extends FlexModel
 {
@@ -59,32 +62,32 @@ class Step extends FlexModel
         ];
     }
 
-    public function blocks()
+    public function blocks(): HasMany
     {
         return $this->hasMany(Block::class);
     }
 
-    public function flow()
+    public function flow(): BelongsTo
     {
         return $this->belongsTo(Flow::class);
     }
 
-    public function layout()
+    public function layout(): BelongsTo
     {
         return $this->belongsTo(Layout::class);
     }
 
-    public function statuses()
+    public function statuses(): HasMany
     {
         return $this->hasMany(StepStatus::class);
     }
 
-    public function states()
+    public function states(): HasMany
     {
         return $this->hasMany(State::class);
     }
 
-    public function listeners()
+    public function listeners(): MorphMany
     {
         return $this->morphMany(Listener::class, 'listenerable');
     }

@@ -5,6 +5,7 @@ namespace App\Models\Application;
 use App\Http\Helpers\JsonApi\Resources;
 use App\Models\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Relations\MorphTo;
 use Illuminate\Support\Collection;
 
 class UserSetting extends Model
@@ -110,7 +111,7 @@ class UserSetting extends Model
         return $this->casts;
     }
 
-    public function owner()
+    public function owner(): MorphTo
     {
         return $this->morphTo('settingable');
     }

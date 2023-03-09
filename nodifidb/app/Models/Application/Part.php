@@ -6,6 +6,9 @@ use App\Models\Concerns\CastsEnums;
 use App\Models\Model;
 use App\Nodifi\Enum\Kinds\Part as PartKind;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\MorphMany;
+use Illuminate\Database\Eloquent\Relations\MorphTo;
 
 class Part extends Model
 {
@@ -54,22 +57,22 @@ class Part extends Model
         return $this->casts;
     }
 
-    public function application()
+    public function application(): BelongsTo
     {
         return $this->belongsTo(Application::class);
     }
 
-    public function kind()
+    public function kind(): BelongsTo
     {
         return $this->belongsTo(Kind::class);
     }
 
-    public function parent()
+    public function parent(): MorphTo
     {
         return $this->morphTo('parent_partable');
     }
 
-    public function child()
+    public function child(): MorphTo
     {
         return $this->morphTo('child_partable');
     }
@@ -79,7 +82,7 @@ class Part extends Model
         return self::FOREIGN_KEY_NAME;
     }
 
-    public function validations()
+    public function validations(): MorphMany
     {
         return $this->morphMany(Validation::class, 'validatable');
     }

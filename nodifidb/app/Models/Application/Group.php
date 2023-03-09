@@ -5,6 +5,9 @@ namespace App\Models\Application;
 use App\Models\Model;
 use App\User;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Group extends Model
 {
@@ -84,12 +87,12 @@ class Group extends Model
         return $this->casts;
     }
 
-    public function users()
+    public function users(): BelongsToMany
     {
         return $this->belongsToMany(User::class, 'group_user');
     }
 
-    public function applications()
+    public function applications(): HasMany
     {
         return $this->hasMany(Application::class);
     }
@@ -99,37 +102,37 @@ class Group extends Model
     //     return $this->belongsTo('\App\User', 'created_by_user_id');
     // }
 
-    public function themes()
+    public function themes(): BelongsToMany
     {
         return $this->belongsToMany(Theme::class, 'group_theme');
     }
 
-    public function activeTheme()
+    public function activeTheme(): BelongsTo
     {
         return $this->belongsTo(Theme::class);
     }
 
-    public function organisation()
+    public function organisation(): BelongsTo
     {
         return $this->belongsTo(Organisation::class);
     }
 
-    public function parent()
+    public function parent(): BelongsTo
     {
         return $this->belongsTo(self::class, 'parent_id');
     }
 
-    public function children()
+    public function children(): HasMany
     {
         return $this->hasMany(self::class, 'parent_id');
     }
 
-    public function eventLogs()
+    public function eventLogs(): HasMany
     {
         return $this->hasMany(EventLog::class);
     }
 
-    public function activeEmailTheme()
+    public function activeEmailTheme(): BelongsTo
     {
         return $this->belongsTo(Theme::class);
     }

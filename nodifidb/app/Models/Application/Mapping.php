@@ -3,6 +3,8 @@
 namespace App\Models\Application;
 
 use App\Models\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Mapping extends Model
 {
@@ -50,12 +52,12 @@ class Mapping extends Model
         return self::FOREIGN_KEY_NAME;
     }
 
-    public function software()
+    public function software(): BelongsTo
     {
         return $this->belongsTo(Software::class);
     }
 
-    public function mappingResults()
+    public function mappingResults(): HasMany
     {
         return $this->hasMany(MappingResult::class);
     }

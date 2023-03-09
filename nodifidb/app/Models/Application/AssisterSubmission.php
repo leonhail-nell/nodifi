@@ -5,6 +5,7 @@ namespace App\Models\Application;
 use App\Models\Model;
 use App\Traits\PatchesJsonAttribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class AssisterSubmission extends Model
 {
@@ -53,12 +54,12 @@ class AssisterSubmission extends Model
         ];
     }
 
-    public function application()
+    public function application(): BelongsTo
     {
         return $this->belongsTo(Application::class);
     }
 
-    public function assister()
+    public function assister(): BelongsTo
     {
         return $this->belongsTo(Assister::class);
     }

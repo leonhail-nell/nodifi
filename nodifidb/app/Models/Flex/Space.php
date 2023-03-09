@@ -3,6 +3,8 @@
 namespace App\Models\Flex;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Space extends FlexModel
 {
@@ -50,12 +52,12 @@ class Space extends FlexModel
         ];
     }
 
-    public function blocks()
+    public function blocks(): HasMany
     {
         return $this->hasMany(Block::class);
     }
 
-    public function layouts()
+    public function layouts(): BelongsToMany
     {
         return $this->belongsToMany(Layout::class, $this->prefix('layout_space'));
     }

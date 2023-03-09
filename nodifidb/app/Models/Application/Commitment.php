@@ -5,6 +5,9 @@ namespace App\Models\Application;
 use App\Models\Model;
 use App\User;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
+use Illuminate\Database\Eloquent\Relations\MorphToMany;
 
 class Commitment extends Model
 {
@@ -62,32 +65,32 @@ class Commitment extends Model
 
     // Relationships
 
-    public function application()
+    public function application(): BelongsTo
     {
         return $this->belongsTo(Application::class);
     }
 
-    public function terms()
+    public function terms(): BelongsToMany
     {
         return $this->belongsToMany(Term::class, 'commitment_term');
     }
 
-    public function committedPeople()
+    public function committedPeople(): MorphToMany
     {
         return $this->morphedByMany(Person::class, 'commitmentable');
     }
 
-    public function committedBusinesses()
+    public function committedBusinesses(): MorphToMany
     {
         return $this->morphedByMany(Business::class, 'commitmentable');
     }
 
-    public function committedUsers()
+    public function committedUsers(): MorphToMany
     {
         return $this->morphedByMany(User::class, 'commitmentable');
     }
 
-    public function committer()
+    public function committer(): BelongsTo
     {
         return $this->belongsTo(User::class, 'committer_user_id', 'id');
     }

@@ -71,7 +71,7 @@ class LenderQuoteAlgorithm extends Model
         return $this->belongsTo(ConnectorType::class);
     }
 
-    public function lender()
+    public function lender(): BelongsTo
     {
         return $this->belongsTo(Lender::class);
     }

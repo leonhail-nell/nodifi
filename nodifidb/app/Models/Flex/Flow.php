@@ -6,6 +6,9 @@ use App\Models\Application\EventLog;
 use App\Models\Application\Field;
 use App\Models\Application\ValidationRule;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
+use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\HasManyThrough;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 
 class Flow extends FlexModel
@@ -77,42 +80,42 @@ class Flow extends FlexModel
         return $this->hasOne(Flow::class, 'parent_flow_id');
     }
 
-    public function steps()
+    public function steps(): HasMany
     {
         return $this->hasMany(Step::class);
     }
 
-    public function statuses()
+    public function statuses(): HasMany
     {
         return $this->hasMany(FlowStatus::class);
     }
 
-    public function stepStatuses()
+    public function stepStatuses(): HasManyThrough
     {
         return $this->hasManyThrough(StepStatus::class, Step::class);
     }
 
-    public function validationRules()
+    public function validationRules(): BelongsToMany
     {
         return $this->belongsToMany(ValidationRule::class, 'flx1_flow_validation_rule');
     }
 
-    public function fields()
+    public function fields(): BelongsToMany
     {
         return $this->belongsToMany(Field::class, 'field_flx1_flow');
     }
 
-    public function eventLogs()
+    public function eventLogs(): HasMany
     {
         return $this->hasMany(EventLog::class);
     }
 
-    public function redirect()
+    public function redirect(): HasOne
     {
         return $this->hasOne(Redirect::class);
     }
 
-    public function tags()
+    public function tags(): BelongsToMany
     {
         return $this->belongsToMany(Tag::class, vsprintf('%s_%s', [
             $this->prefix('flow'),

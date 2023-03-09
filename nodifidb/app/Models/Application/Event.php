@@ -5,6 +5,7 @@ namespace App\Models\Application;
 use App\Models\Flex\Listener;
 use App\Models\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Event extends Model
 {
@@ -46,12 +47,12 @@ class Event extends Model
         ];
     }
 
-    public function eventLogs()
+    public function eventLogs(): HasMany
     {
         return $this->hasMany(EventLog::class);
     }
 
-    public function listeners()
+    public function listeners(): HasMany
     {
         return $this->hasMany(Listener::class);
     }
