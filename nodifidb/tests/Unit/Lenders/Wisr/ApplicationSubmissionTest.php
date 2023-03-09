@@ -21,7 +21,8 @@ abstract class ApplicationSubmissionTest extends TenantedTestCase
         SubmittableApplicationsTestSeeder::class,
     ];
 
-    protected SubmissionTraveler $traveler;
+    /** @var \App\Lenders\Integrations\Wisr\Travelers\SubmissionTraveler */
+    protected $traveler;
 
     protected function setUp(): void
     {
