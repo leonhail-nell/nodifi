@@ -15,9 +15,11 @@ if (! function_exists('debug')) {
      *
      * @param  string  $name
      * @param  mixed  $data
-     * @return \HttpException|\NotFoundHttpException
+     *
+     * @throws \Symfony\Component\HttpKernel\Exception\HttpException
+     * @throws \Symfony\Component\HttpKernel\Exception\NotFoundHttpException
      */
-    function debug($name, $data)
+    function debug($name, $data): void
     {
         // note: from Debug middelware
         if ($name == config('debug.code')) {

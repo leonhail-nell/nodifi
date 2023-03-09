@@ -50,7 +50,9 @@ class TenantsDatabaseExport extends Command
 
         // make sure it has value
         if (empty($tenantGuid)) {
-            return $this->error('Please specify tenant database');
+            $this->error('Please specify tenant database');
+
+            return;
         }
 
         // get the correct path for domain
@@ -59,23 +61,31 @@ class TenantsDatabaseExport extends Command
 
         // check if domain is found
         if (empty($domain)) {
-            return $this->error(sprintf('Tenant domain not found for database %s', $dbName));
+            $this->error(sprintf('Tenant domain not found for database %s', $dbName));
+
+            return;
         }
 
         // lets check if the path exist
         if (! file_exists($path)) {
-            return $this->error(sprintf('Directory %s does not exist', $path));
+            $this->error(sprintf('Directory %s does not exist', $path));
+
+            return;
         }
 
         // lets chec if database exisit
         if (! $nodifiHelper->isDatabaseExist($dbName)) {
-            return $this->error(sprintf('Database %s does not exist', $dbName));
+            $this->error(sprintf('Database %s does not exist', $dbName));
+
+            return;
         }
 
         $size = $nodifiHelper->getDatabseSize($dbName);
         // make sure it has value
         if (is_null($size)) {
-            return $this->error(sprintf('Unable to retrieve information for database %s', $dbName));
+            $this->error(sprintf('Unable to retrieve information for database %s', $dbName));
+
+            return;
         }
 
         if ($size >= $limit) {
@@ -97,7 +107,9 @@ class TenantsDatabaseExport extends Command
         ];
 
         if (! $nodifiHelper->executeDumpAndZip($connection)) {
-            return $this->error($nodifiHelper->getError());
+            $this->error($nodifiHelper->getError());
+
+            return;
         }
 
         $this->comment(sprintf('Success: database %s exported to %s', $dbName, $path.'/'.$filename));

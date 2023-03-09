@@ -48,17 +48,23 @@ class TenantsDatabaseEmpty extends Command
 
         // check env
         if (strtolower($environment) == 'production') {
-            return $this->error('it CAN NOT be run on production env');
+            $this->error('it CAN NOT be run on production env');
+
+            return;
         }
 
         // make sure it has value
         if (empty($tenantGuid)) {
-            return $this->error('Please specify tenant database');
+            $this->error('Please specify tenant database');
+
+            return;
         }
 
         // lets chec if database exisit
         if (! $nodifiHelper->isDatabaseExist($dbName)) {
-            return $this->error(sprintf('Database %s does not exist', $dbName));
+            $this->error(sprintf('Database %s does not exist', $dbName));
+
+            return;
         }
 
         // warn user about the executtion

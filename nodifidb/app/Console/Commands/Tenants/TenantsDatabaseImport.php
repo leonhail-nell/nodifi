@@ -56,29 +56,39 @@ class TenantsDatabaseImport extends Command
 
         // check env
         if (strtolower($environment) == 'production') {
-            return $this->error('it CAN NOT be run on production env');
+            $this->error('it CAN NOT be run on production env');
+
+            return;
         }
 
         // make sure it has value
         if (empty($tenantGuid)) {
-            return $this->error('Please specify tenant database');
+            $this->error('Please specify tenant database');
+
+            return;
         }
 
         // check if domain is found
         if (empty($domain)) {
-            return $this->error(sprintf('Tenant domain not found for database %s', $dbName));
+            $this->error(sprintf('Tenant domain not found for database %s', $dbName));
+
+            return;
         }
 
         // lets chec if database exisit
         if (! $nodifiHelper->isDatabaseExist($dbName)) {
-            return $this->error(sprintf('Database %s does not exist', $dbName));
+            $this->error(sprintf('Database %s does not exist', $dbName));
+
+            return;
         }
 
         // lets check if its just to display the list
         if ($this->option('list')) {
             // lets check if the path exist
             if (! file_exists($path)) {
-                return $this->error(sprintf('Directory %s does not exist', $path));
+                $this->error(sprintf('Directory %s does not exist', $path));
+
+                return;
             }
 
             $files = scandir($path);
@@ -113,7 +123,9 @@ class TenantsDatabaseImport extends Command
         }
 
         if (! file_exists($fullPath)) {
-            return $this->error(sprintf('Source file %s does not exist', $source));
+            $this->error(sprintf('Source file %s does not exist', $source));
+
+            return;
         }
 
         $this->warn("\n".sprintf('Warning! This will replace all tables and existing data in the database %s', $dbName));
@@ -132,7 +144,9 @@ class TenantsDatabaseImport extends Command
         ];
 
         if (! $nodifiHelper->executeUnzipImport($connection)) {
-            return $this->error($nodifiHelper->getError());
+            $this->error($nodifiHelper->getError());
+
+            return;
         }
         $removeExtention = str_replace('.zip', '', $source);
         $this->info(sprintf('Success: source %s imported to database %s', $removeExtention, $dbName));

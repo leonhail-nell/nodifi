@@ -102,11 +102,10 @@ class AddLender extends Command
      *
      * @param  string  $className
      * @param  string  $name
-     * @return string
      *
      * @throws \Illuminate\Contracts\Filesystem\FileNotFoundException
      */
-    private function buildClass($className, $name)
+    private function buildClass($className, $name): void
     {
         $stub = $this->files->get($this->getStub($className));
 
@@ -119,7 +118,7 @@ class AddLender extends Command
         if (class_exists(str_replace('.php', '', $path))) {
             $this->error('Lender '.$className.' Class already exists!');
 
-            return false;
+            return;
         }
 
         $this->makeDirectory($path);
@@ -132,11 +131,10 @@ class AddLender extends Command
      * Build the trait with the given name.
      *
      * @param  string  $name
-     * @return string
      *
      * @throws \Illuminate\Contracts\Filesystem\FileNotFoundException
      */
-    private function buildTrait($name)
+    private function buildTrait($name): void
     {
         $slash = CommonHelpers::isWindows() ? '\\' : '/';
         $stub = $this->files->get($this->getStub());
@@ -146,7 +144,7 @@ class AddLender extends Command
         if (trait_exists(str_replace('.php', '', $path))) {
             $this->error('Lender Trait already exists!');
 
-            return false;
+            return;
         }
 
         $this->makeDirectory($path);
@@ -158,11 +156,9 @@ class AddLender extends Command
     /**
      * Build the enum with the given name.
      *
-     * @return string
-     *
      * @throws \Illuminate\Contracts\Filesystem\FileNotFoundException
      */
-    private function buildEnum()
+    private function buildEnum(): void
     {
         $stub = $this->files->get($this->getStub('enum'));
         $path = CommonHelpers::isWindows() ? "resources\\files\lookup\lenders\\".$this->getNameInput().'\\enum.php' : 'resources/files/lookup/lenders/'.$this->getNameInput().'/enum.php';
@@ -172,7 +168,7 @@ class AddLender extends Command
         if (file_exists($path)) {
             $this->error('Lender Enum already exists!');
 
-            return false;
+            return;
         }
 
         $this->makeDirectory($path);
@@ -184,11 +180,9 @@ class AddLender extends Command
     /**
      * Append the lender key in the config/lenders.php.
      *
-     * @return string
-     *
      * @throws \Illuminate\Contracts\Filesystem\FileNotFoundException
      */
-    private function appendConfig()
+    private function appendConfig(): void
     {
         $configPath = CommonHelpers::isWindows() ? 'config\lenders.php' : 'config/lenders.php';
         $path = base_path($configPath);
@@ -200,7 +194,7 @@ class AddLender extends Command
         if (strpos($this->files->get($path), $lenderKey) !== false) {
             $this->error('Lender key already exists!');
 
-            return false;
+            return;
         }
 
         $loanType = trim($this->option('type'));
