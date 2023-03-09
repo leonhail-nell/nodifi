@@ -26,8 +26,6 @@ abstract class FamResourceTest extends TenantedTestCase
     use MakesJsonApiRequests;
     use YieldsResources;
 
-    protected Application $application;
-
     /** @var callable[] */
     protected array $applicationScaffolds = [];
 
