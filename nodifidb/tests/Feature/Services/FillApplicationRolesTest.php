@@ -358,18 +358,18 @@ class FillApplicationRolesTest extends TenantedTestCase
     private function makeApplication(bool $withExistingBusiness): Application
     {
         /** @var \App\Models\Application\Application $application */
-        $application = factory(Application::class)
+        $application = Application::factory()
             ->create([
                 'owner_user_id' => $this->actor->id,
             ]);
 
         $application->loan()->save(
-            factory(Loan::class)->state('commercial-entity')->make()
+            Loan::factory()->commercialEntity()->create()
         );
 
         if ($withExistingBusiness) {
             $application->businesses()->save(
-                factory(Business::class)->state('commercial-company')->make()
+                Business::factory()->commercialCompany()->create()
             );
 
             /** @var \App\Models\Application\Part $part */

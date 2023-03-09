@@ -22,6 +22,7 @@ use App\Http\Controllers\Api\BrokerBibleController;
 use App\Http\Controllers\Api\ConnectorsController;
 use App\Http\Controllers\Api\ConnectorTypesController;
 use App\Http\Controllers\Api\DashboardController;
+use App\Http\Controllers\Api\FillApplicationRolesController;
 use App\Http\Controllers\Api\MyCrmApplicationController;
 use App\Http\Controllers\Api\NodifiServicesController;
 use App\Http\Controllers\Api\Proxies\Nodifi\AbnController;
@@ -82,7 +83,7 @@ Route::middleware([
                     ->name('run-serviceability-calculator')
                     ->middleware('feature:serviceability_calculator');
 
-                Route::post('fill-application-roles', 'Api\FillApplicationRolesController')
+                Route::post('fill-application-roles', FillApplicationRolesController::class)
                     ->name('fill-application-roles');
 
                 Route::get('transfer-application/applicable-users', [TransferApplicationController::class, 'applicableUsers'])

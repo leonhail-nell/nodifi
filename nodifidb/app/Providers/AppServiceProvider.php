@@ -3,7 +3,6 @@
 namespace App\Providers;
 
 use App\Http\Controllers\EmailController;
-use App\Nodifi\Lenders\Credentials\SimpleKYC\SimpleKYC;
 use App\Nodifi\NodifiData;
 use App\Nodifi\SimpleKyc\Contracts\Client;
 use App\Nodifi\SimpleKyc\SimpleKycClient;
@@ -39,13 +38,12 @@ class AppServiceProvider extends ServiceProvider
 
         $this->app->singleton(Client::class, function (Application $app) {
             $config = $app['config']->get('services.simplekyc');
-            $credentials = SimpleKYC::default();
 
             return new SimpleKycClient(
                 $config['api']['base_url'],
-                $credentials->subscriptionKey,
-                $credentials->username,
-                $credentials->password,
+                $config['api']['subscriptionKey'],
+                $config['api']['username'],
+                $config['api']['password'],
                 $config['api']['token_timeout'],
             );
         });
