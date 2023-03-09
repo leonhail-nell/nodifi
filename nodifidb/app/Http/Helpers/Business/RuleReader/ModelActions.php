@@ -2,9 +2,9 @@
 
 namespace App\Http\Helpers\Business\RuleReader;
 
-use Doctrine\Common\Inflector\Inflector;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\Config;
+use Illuminate\Support\Str;
 
 class ModelActions
 {
@@ -46,16 +46,16 @@ class ModelActions
         foreach ($rules as $k => $v) {
             if (strpos($k, '_r_') !== false) {
                 $kBag = explode('_r_', $k);
-                $relationship = Inflector::pluralize($kBag[0]);
+                $relationship = Str::plural($kBag[0]);
                 $relationshipField = $kBag[1];
                 // TODO: make helper to determine if the user is a tenant level or central level
                 $configModel = Config::get('models.tenants.'.$relationship.'.class');
 
-                if (isset($this->relationships[$relationship]) || isset($this->relationships[Inflector::singularize($relationship)])) {
-                    if (isset($this->relationships[Inflector::pluralize($relationship)])) {
-                        $rel = Inflector::pluralize($relationship);
+                if (isset($this->relationships[$relationship]) || isset($this->relationships[Str::plural($relationship)])) {
+                    if (isset($this->relationships[Str::plural($relationship)])) {
+                        $rel = Str::plural($relationship);
                     } else {
-                        $rel = Inflector::singularize($relationship);
+                        $rel = Str::plural($relationship);
                     }
 
                     if ($this->isAssoc($this->relationships[$rel]['data'])) {
