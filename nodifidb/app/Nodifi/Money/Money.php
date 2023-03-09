@@ -8,6 +8,9 @@ use Money\Formatter\DecimalMoneyFormatter;
 use Money\Formatter\IntlMoneyFormatter;
 use Money\Money as BaseMoney;
 
+/**
+ * @mixin \Money\Money
+ */
 class Money
 {
     use Makeable;
