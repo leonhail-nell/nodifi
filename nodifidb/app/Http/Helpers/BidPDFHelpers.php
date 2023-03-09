@@ -5,6 +5,7 @@ namespace App\Http\Helpers;
 use App\Models\Application\Application;
 use App\Models\Application\Kind;
 use Illuminate\Database\Eloquent\Collection;
+use Illuminate\Support\Facades\Date;
 
 class BidPDFHelpers
 {
@@ -19,7 +20,7 @@ class BidPDFHelpers
 
     public static function validateDate($date, $format = 'Y-m-d')
     {
-        $d = DateTime::createFromFormat($format, $date);
+        $d = Date::createFromFormat($format, $date);
         // The Y ( 4 digits year ) returns TRUE for any integer with any number of digits so changing the comparison from == to === fixes the issue.
         return $d && $d->format($format) === $date;
     }
