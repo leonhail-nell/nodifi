@@ -55,8 +55,6 @@ class StepStatus extends FlexModel
         return [
             'flowStatus' => 'flow-status',
             'step' => null,
-            // 'flow'        => null,
-            // 'application' => null,
         ];
     }
 
@@ -69,34 +67,4 @@ class StepStatus extends FlexModel
     {
         return $this->belongsTo(Step::class);
     }
-
-    // ! NOTE: Custom relationship function doesn't work with Laravel JSON API Package.
-
-    // public function flow()
-    // {
-    //     $flowStatus = $this->flowStatus()->first();
-    //     if (isset($flowStatus)) {
-    //         // Laravel currently has no way for the child relationship to use a middle table
-    //         // to get a record from parent table. i.e. hasManyThrough
-    //         // This is an alternative approach
-    //         return $flowStatus->flow();
-    //     }
-
-    //     // return an empty relationship
-    //     return new BelongsTo($this->newQuery(), $this, '', '', '');
-    // }
-
-    // public function application()
-    // {
-    //     $flowStatus = $this->flowStatus()->first();
-    //     if (isset($flowStatus)) {
-    //         // Laravel currently has no way for the child relationship to use a middle table
-    //         // to get a record from parent table. i.e. hasManyThrough
-    //         // This is an alternative approach
-    //         return $flowStatus->application();
-    //     }
-
-    //     // return an empty relationship
-    //     return new BelongsTo($this->newQuery(), $this, '', '', '');
-    // }
 }

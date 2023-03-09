@@ -204,36 +204,6 @@ class Loan extends Model
     }
 
     /**
-     * Return businesses attached as children to this loan.
-     */
-    // ! [FLEX1-569]
-    // public function businesses()
-    // {
-    //     return $this->morphToMany('\App\Models\Application\Business', 'businessable')
-    //         ->withPivot('role_id');
-    // }
-
-    /**
-     * Return people attached as children to this loan.
-     */
-    // ! [FLEX1-569]
-    // public function people()
-    // {
-    //     return $this->morphToMany('\App\Models\Application\Person', 'personable')
-    //         ->withPivot('role_id');
-    // }
-
-    /**
-     * Return references attached as children to this loan.
-     */
-    // ! [FLEX1-569]
-    // public function references()
-    // {
-    //     return $this->morphToMany('\App\Models\Application\Reference', 'referenceable')
-    //         ->withPivot('role_id');
-    // }
-
-    /**
      * Return kind attached.
      */
     public function kind(): BelongsTo

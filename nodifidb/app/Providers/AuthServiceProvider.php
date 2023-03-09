@@ -32,19 +32,6 @@ class AuthServiceProvider extends ServiceProvider
         // Laravel Passport
         Passport::loadKeysFrom(storage_path('/'));
 
-        /*
-         * note:
-         *
-         * * commented these out because we're not going to use the central database as
-         * * the storage for our client secrets and tokens.
-         * * Those will be stored in a per-tenant basis.
-         */
-        // Passport::useTokenModel(Token::class);
-        // Passport::useClientModel(Client::class);
-        // Passport::useAuthCodeModel(AuthCode::class);
-        // Passport::usePersonalAccessClientModel(PersonalAccessClient::class);
-        // Passport::useRefreshTokenModel(RefreshToken::class);
-
         // expiry
         Passport::tokensExpireIn(now()->addDay());
     }

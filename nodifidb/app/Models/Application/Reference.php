@@ -91,16 +91,6 @@ class Reference extends Model
         return $this->belongsTo(Application::class);
     }
 
-    /**
-     * Return loans attached as parents to this person.
-     */
-    // ! [FLEX1-569]
-    // public function parentLoans()
-    // {
-    //     return $this->morphedByMany('\App\Models\Application\Loan', 'referenceable')
-    //         ->withPivot('role_id');
-    // }
-
     public function address(): BelongsTo
     {
         return $this->belongsTo(Address::class);

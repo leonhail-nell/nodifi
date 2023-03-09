@@ -306,26 +306,6 @@ class Person extends Model
     }
 
     /**
-     * Return businesses attached as parents to this person.
-     */
-    // ! [FLEX1-569]
-    // public function parentBusinesses()
-    // {
-    //     return $this->morphedByMany('\App\Models\Application\Business', 'personable')
-    //         ->withPivot('role_id');
-    // }
-
-    /**
-     * Return loans attached as parents to this person.
-     */
-    // ! [FLEX1-569]
-    // public function parentLoans()
-    // {
-    //     return $this->morphedByMany('\App\Models\Application\Loan', 'personable')
-    //         ->withPivot('role_id');
-    // }
-
-    /**
      * Return kind attached.
      */
     public function kind(): BelongsTo
