@@ -101,7 +101,7 @@ class TenantAppManagerTest extends TenantedTestCase
             ]))
             ->assertStatus(201);
 
-        $this->assertCount(Application::class, 1);
+        $this->assertDatabaseCount(Application::class, 1);
         $this->assertNull(Application::value('target'));
     }
 
@@ -171,7 +171,7 @@ class TenantAppManagerTest extends TenantedTestCase
             ]))
             ->assertStatus(201);
 
-        $this->assertCount(Application::class, 1);
+        $this->assertDatabaseCount(Application::class, 1);
         $this->assertNull(Application::value('target'));
     }
 

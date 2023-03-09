@@ -82,7 +82,7 @@ class GuestApplicationTest extends TenantedTestCase
             ->assertForbidden();
 
         $this->assertDatabaseHas(Application::class, [
-            'id' => $theirs->id,
+            'id' => $application->id,
         ]);
     }
 
