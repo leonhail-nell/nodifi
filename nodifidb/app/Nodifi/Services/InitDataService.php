@@ -557,13 +557,11 @@ class InitDataService extends Service
     }
 
     /**
-     * @return array
-     *
      * @throws \Symfony\Component\HttpKernel\Exception\HttpException
      */
-    private function validateApp()
+    private function validateApp(): array
     {
-        if (! isset($this->application) || empty($this->application->id)) {
+        if (! isset($this->application) || empty($this->application?->id)) {
             return [
                 'type' => 'init-flow',
                 'output' => null,
@@ -574,6 +572,8 @@ class InitDataService extends Service
         if (! $this->isAppAccessible()) {
             abort(403, 'Forbidden Access.');
         }
+
+        return [];
     }
 
     private function isAppAccessible(): bool

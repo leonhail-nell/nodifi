@@ -115,7 +115,7 @@ class AppConvertService extends Service
         foreach ($data as $key => $value) {
             $key = str_replace('-', '_', $key);
 
-            $this->$key = $value;
+            $this->{$key} = $value;
         }
     }
 
