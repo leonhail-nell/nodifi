@@ -4,6 +4,7 @@ namespace Database\Seeders\DataMassage;
 
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Str;
 
 /**
  *  Seeder convert all Secured into Asses
@@ -18,21 +19,19 @@ class UpdateLoanProductQuotesettingsSeeder extends Seeder
         'Commercial Secured' => 'Commercial Asset',
     ];
 
-    /**
-     * Run the database seeds.
-     *
-     * @return void
-     */
     public function run()
     {
-        $idUpdated = [];
         foreach ($this->replaceRecords  as $from => $to) {
             // lets get all the records affected
-            $ids = DB::table('quote_settings')->where('loan_product', $from)->get()->pluck('id');
-            DB::table('quote_settings')->whereIn('id', $ids)->update(['loan_product' => $to]);
-            $this->command->info(
-                count($ids)." records converted from '".$from."' to '".$to."'"
-            );
+            $ids = DB::table('quote_settings')->where('loan_product', $from)->get('id');
+            $count = DB::table('quote_settings')->whereIn('id', $ids)->update(['loan_product' => $to]);
+
+            $this->command->info(vsprintf('%d %s converted from `%s` to `%s`', [
+                $count,
+                Str::plural('record', $count),
+                $from,
+                $to,
+            ]));
         }
     }
 }
