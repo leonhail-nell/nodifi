@@ -24,9 +24,17 @@ class SalesforceAccountProvisionService extends Service
 
     const allowableTenants = ['plan', 'fast', 'choice', 'loanmarket', 'byob'];
 
-    protected $name = 'salesforce-account-provision';
+    protected $api_url;
+
+    protected $config;
 
     protected $headers = [];
+
+    protected $name = 'salesforce-account-provision';
+
+    protected $path;
+
+    protected $tenant;
 
     protected function runService()
     {

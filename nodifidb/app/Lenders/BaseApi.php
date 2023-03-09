@@ -47,6 +47,8 @@ abstract class BaseApi
 
     protected array $request = [];
 
+    protected string $prefix;
+
     /**
      * List of endpoints you want to send a notification.
      */

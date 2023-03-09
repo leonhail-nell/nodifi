@@ -4,7 +4,11 @@ namespace App\Events\Bid;
 
 class GeneratedPdf
 {
+    public $application;
+
     public $bid;
+
+    public $eventName;
 
     /**
      * Create a new event instance.

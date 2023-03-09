@@ -4,7 +4,11 @@ namespace App\Events\Calculation;
 
 class Calculate
 {
+    public $application;
+
     public $calculation;
+
+    public $eventName;
 
     /**
      * Create a new event instance.

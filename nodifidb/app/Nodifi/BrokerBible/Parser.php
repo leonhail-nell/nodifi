@@ -31,6 +31,8 @@ abstract class Parser
 
     protected Collection $headers;
 
+    protected string $path;
+
     protected static array $parsers = [
         self::CONSUMER_SECURED => SecuredConsumer::class,
         self::CONSUMER_UNSECURED => UnsecuredConsumer::class,

@@ -9,7 +9,7 @@ class PurchaseList
 {
     private $resource;
 
-    private $object;
+    private $sf_object;
 
     private $levin;
 

@@ -18,6 +18,8 @@ class AccountRoleList
 
     private $loan_type;
 
+    private $primary_person;
+
     private $primary_role;
 
     private $occupancies;

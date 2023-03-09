@@ -7,9 +7,17 @@ use App\Nodifi\Service;
 
 class InitStatusesService extends Service
 {
+    protected $allowedActions = ['update'];
+
+    protected $application;
+
+    protected $entity_id;
+
+    protected $entity_type;
+
     protected $name = 'init-statuses';
 
-    protected $allowedActions = ['update'];
+    protected $param;
 
     protected $setFromClass = false;
 

@@ -7,11 +7,13 @@ use Illuminate\Support\Facades\Log;
 
 class Registered
 {
-    public $user;
+    public $data;
 
     public $eventName;
 
-    public $data;
+    public ?string $ip;
+
+    public $user;
 
     /**
      * Create a new event instance.

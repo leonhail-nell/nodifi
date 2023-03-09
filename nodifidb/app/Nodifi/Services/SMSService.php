@@ -12,11 +12,15 @@ class SMSService extends Service
 {
     const SENDER = 'Nodifi';
 
-    protected $name = 'send-sms';
-
     private $applicantName;
 
     private $applicantPhone;
+
+    private $params;
+
+    private $recordId;
+
+    protected $name = 'send-sms';
 
     public function runService()
     {

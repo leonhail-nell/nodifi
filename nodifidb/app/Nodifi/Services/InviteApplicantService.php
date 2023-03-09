@@ -23,6 +23,8 @@ class InviteApplicantService extends Service
 {
     use EmailData;
 
+    protected Application $application;
+
     protected $name = 'invite';
 
     protected function runService()

@@ -31,6 +31,18 @@ class AppConvertService extends Service
 
     protected $name = 'convert';
 
+    protected $applicant_1_id;
+
+    protected $applicant_2_id;
+
+    protected $application_id;
+
+    protected $application_type;
+
+    protected $non_borrowing_spouse_1_id;
+
+    protected $trustee_1_id;
+
     public function runService()
     {
         $this->validate();

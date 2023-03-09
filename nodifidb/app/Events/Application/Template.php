@@ -2,13 +2,18 @@
 
 namespace App\Events\Application;
 
+use App\User;
 use Illuminate\Support\Facades\Auth;
 
 class Template
 {
     public $application;
 
+    public ?string $eventName;
+
     public $template;
+
+    public ?User $user;
 
     /**
      * Create a new event instance.
@@ -21,6 +26,6 @@ class Template
         $this->application = $sourceApp;
         $this->template = $template;
 
-        $this->eventName = $sourceApp::EVENTS['template'];
+        $this->eventName = $sourceApp::EVENTS['template'] ?? null;
     }
 }

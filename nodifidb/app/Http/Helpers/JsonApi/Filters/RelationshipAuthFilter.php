@@ -7,17 +7,19 @@ use Illuminate\Support\Facades\Auth;
 
 class RelationshipAuthFilter
 {
-    private $records;
-
     private $filteredRecords;
 
-    private $unfilteredRecords;
+    private $query;
 
-    private $resource;
+    private $queryType;
+
+    private $records;
 
     private $relationship;
 
-    private $queryType;
+    private $resource;
+
+    private $unfilteredRecords;
 
     public function __construct($resource, $relationship)
     {

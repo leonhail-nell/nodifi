@@ -39,6 +39,10 @@ class SubmitApplication extends BaseApi implements SubmitsApplications
 
     private $committedTermSlugs;
 
+    private $calculation;
+
+    private $applicants;
+
     protected function runLender()
     {
         try {

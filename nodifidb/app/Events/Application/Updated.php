@@ -8,6 +8,8 @@ class Updated
 
     public $data;
 
+    public ?string $eventName;
+
     /**
      * Create a new event instance.
      *
@@ -16,7 +18,7 @@ class Updated
     public function __construct($application, $data = null)
     {
         $this->application = $application;
-        $this->eventName = $application::EVENTS['updated'];
+        $this->eventName = $application::EVENTS['updated'] ?? null;
         $this->data = $data;
     }
 }

@@ -38,6 +38,8 @@ class BoxAppUser
 
     protected $auth_header = '';
 
+    protected $auth_header_php = '';
+
     // These urls below used for Box Content API
     protected $token_url = 'https://www.box.com/api/oauth2/token';
 

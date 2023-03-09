@@ -15,6 +15,8 @@ class TenantUserHelpers
 
     private $isAuthorized = false;
 
+    private ?User $user;
+
     public function createUser($url, $params)
     {
         $client = new Client();
@@ -32,10 +34,10 @@ class TenantUserHelpers
 
     public function isAuthorized($email, $password)
     {
-        $user = User::where('email', $email)->first();
-        if ($user) {
-            if (Hash::check($password, $user->password)) {
-                $this->user = $user;
+        $this->user ??= User::firstWhere('email', $email);
+
+        if ($this->user) {
+            if (Hash::check($password, $this->user->password)) {
                 $this->isAuthorized = true;
             }
         }

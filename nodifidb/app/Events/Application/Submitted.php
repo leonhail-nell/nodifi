@@ -6,13 +6,15 @@ class Submitted
 {
     public $application;
 
-    public $user;
-
     public $client;
 
     public $eventName;
 
+    public $flow;
+
     public $ip;
+
+    public $user;
 
     /**
      * Create a new event instance.

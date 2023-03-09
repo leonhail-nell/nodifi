@@ -5,15 +5,22 @@ namespace App\Events\Lead;
 use App\Models\Application\Application;
 use App\Models\Application\Lead;
 use App\Nodifi\Enum\Values\Assister;
+use App\User;
 use Illuminate\Support\Facades\Auth;
 
 class Created
 {
-    public ?Lead $lead;
-
     public ?Application $application;
 
     public ?Assister $assister;
+
+    public ?string $eventName;
+
+    public ?string $ip;
+
+    public ?Lead $lead;
+
+    public ?User $user;
 
     /**
      * Create a new event instance.

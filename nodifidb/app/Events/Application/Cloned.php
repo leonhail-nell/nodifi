@@ -2,6 +2,7 @@
 
 namespace App\Events\Application;
 
+use App\User;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Log;
 
@@ -10,6 +11,10 @@ class Cloned
     public $application;
 
     public $clonedApp;
+
+    public ?string $eventName;
+
+    public ?User $user;
 
     /**
      * Create a new event instance.
@@ -22,7 +27,7 @@ class Cloned
         $this->application = $sourceApp;
         $this->clonedApp = $clonedApp;
 
-        $this->eventName = $sourceApp::EVENTS['clone'];
+        $this->eventName = $sourceApp::EVENTS['clone'] ?? null;
 
         Log::info('EVENT: Application cloned.', [
             'requesting-user-id' => $this->user->id,

@@ -53,7 +53,17 @@ class EquifaxService extends Service
 
     private $application;
 
+    private $calculation;
+
+    private $employerName;
+
+    private $loans;
+
+    private $occupancies;
+
     private $person;
+
+    private $streetTypes;
 
     protected function runService()
     {
