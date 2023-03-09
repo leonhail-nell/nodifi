@@ -38,7 +38,7 @@ final class FullName
     public function firstName(): string
     {
         if ($this->middleNames->isEmpty() && $this->lastName->isEmpty()) {
-            return $this->names->first(null, '');
+            return $this->names->first(null, '') ?: '';
         }
 
         return $this->firstName->implode(' ');
@@ -54,7 +54,7 @@ final class FullName
             return '';
         }
 
-        return $this->names->last();
+        return $this->names->last() ?: '';
     }
 
     public function middleNames(): string

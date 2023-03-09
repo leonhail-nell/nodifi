@@ -193,11 +193,6 @@ class SimpleKyc extends FillApplicationStrategy
 
     private function businessOverview(): BusinessOverview
     {
-        throw_if(
-            is_null($this->getApplicationDataResponse->data->businessOverview),
-            new Exception('cannot fill application as the data is not available.')
-        );
-
         return $this->getApplicationDataResponse->data->businessOverview;
     }
 
