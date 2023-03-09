@@ -4,7 +4,6 @@ namespace App\Nodifi\Services;
 
 use App\Events\Application\Converted;
 use App\Http\Helpers\Business\TemplateHelpers;
-use App\Http\Helpers\JsonApi\Resources;
 use App\Models\Application\Application;
 use App\Models\Application\Business;
 use App\Models\Application\Person;

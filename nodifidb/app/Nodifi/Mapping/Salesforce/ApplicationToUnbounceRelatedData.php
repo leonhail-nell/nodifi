@@ -4,6 +4,7 @@ namespace App\Nodifi\Mapping\Salesforce;
 
 use App\Http\Helpers\DataHelpers;
 use App\Http\Helpers\LeadRelatedDataHelpers as Helpers;
+use Exception;
 
 class ApplicationToUnbounceRelatedData extends ApplicationData
 {

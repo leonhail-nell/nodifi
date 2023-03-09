@@ -3,7 +3,7 @@
 namespace App\Nodifi\Lixi\Resources\Types\Signature;
 
 use App\Nodifi\Lixi\LixiDataTransferObject;
-use App\Nodifi\Lixi\Resources\Phone;
+use App\Nodifi\Lixi\Resources\Types\Phone;
 
 class Contact extends LixiDataTransferObject
 {

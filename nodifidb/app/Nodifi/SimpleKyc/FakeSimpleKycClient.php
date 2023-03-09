@@ -17,8 +17,8 @@ use BadMethodCallException;
 use Carbon\CarbonInterface;
 use GuzzleHttp\Psr7\Response as Psr7Response;
 use Illuminate\Contracts\Container\BindingResolutionException;
-use Illuminate\Contracts\Support\MessageBag;
 use Illuminate\Http\Client\Response;
+use Illuminate\Support\MessageBag;
 use PHPUnit\Framework\IncompleteTestError;
 use Tests\Concerns\HasPayloads;
 

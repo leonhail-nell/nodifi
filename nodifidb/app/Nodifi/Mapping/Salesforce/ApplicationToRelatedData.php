@@ -6,6 +6,7 @@ use App\Http\Controllers\SalesforceDataController;
 use App\Http\Helpers\DataHelpers;
 use App\Http\Helpers\LeadRelatedDataHelpers as Helpers;
 use App\Nodifi\Mapping\Salesforce\Lists\LeadDataList;
+use Exception;
 use Str;
 
 class ApplicationToRelatedData extends ApplicationData

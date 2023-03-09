@@ -5,6 +5,8 @@ namespace App\Nodifi\Lixi\Resources\Package\Instructions\ErrorInstructions;
 use App\Nodifi\Lixi\Concerns\Sequenced;
 use App\Nodifi\Lixi\Concerns\UniquelyIdentified;
 use App\Nodifi\Lixi\Enum\AnnotationType;
+use App\Nodifi\Lixi\Enum\ErrorInstructionsType;
+use App\Nodifi\Lixi\Enum\ErrorSource;
 use Spatie\DataTransferObject\FlexibleDataTransferObject;
 
 class Annotation extends FlexibleDataTransferObject
