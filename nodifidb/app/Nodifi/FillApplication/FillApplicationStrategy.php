@@ -24,15 +24,18 @@ abstract class FillApplicationStrategy
     {
         Validator::validate($parameters, $this->rules());
 
-        $this->application = Application::with([
-            'loan',
-            'businesses',
-            'people',
-        ])->firstWhere('guid', $this->applicationGuid);
-
-        throw_if(
-            is_null($this->application),
-            new Exception(sprintf('Application %s does not exist', $this->applicationGuid))
+        $this->application = tap(
+            Application::with([
+                'loan',
+                'businesses',
+                'people',
+            ])->firstWhere('guid', $this->applicationGuid),
+            function ($application) {
+                throw_if(
+                    is_null($application),
+                    new Exception(sprintf('Application %s does not exist', $this->applicationGuid))
+                );
+            }
         );
     }
 
@@ -47,7 +50,7 @@ abstract class FillApplicationStrategy
                 'applicationGuid' => $applicationGuid,
                 'parameters' => $parameters,
             ]),
-            default => new Exception('Fill application strategy does not exist.'),
+            default => throw new Exception('Fill application strategy does not exist.'),
         };
     }
 

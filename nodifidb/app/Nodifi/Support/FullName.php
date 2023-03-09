@@ -12,16 +12,16 @@ final class FullName
 {
     use Makeable;
 
-    /** @var \Illuminate\Support\Collection<string> */
+    /** @var \Illuminate\Support\Collection<array-key, string> */
     private Collection $firstName;
 
-    /** @var \Illuminate\Support\Collection<string> */
+    /** @var \Illuminate\Support\Collection<array-key, string> */
     private Collection $middleNames;
 
-    /** @var \Illuminate\Support\Collection<string> */
+    /** @var \Illuminate\Support\Collection<array-key, string> */
     private Collection $lastName;
 
-    /** @var \Illuminate\Support\Collection<string> */
+    /** @var \Illuminate\Support\Collection<array-key, string> */
     private Collection $names;
 
     public function __construct(private string $first, private ?string $middle = null, private ?string $last = null)
@@ -71,7 +71,7 @@ final class FullName
     }
 
     /**
-     * @return \Illuminate\Support\Collection<string>
+     * @return \Illuminate\Support\Collection<array-key, string>
      */
     private function normalisedName(string $name)
     {

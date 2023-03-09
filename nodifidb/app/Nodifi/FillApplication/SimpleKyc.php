@@ -194,7 +194,7 @@ class SimpleKyc extends FillApplicationStrategy
     private function businessOverview(): BusinessOverview
     {
         throw_if(
-            is_null($this->getApplicationDataResponse->data->businessOverview ?? null),
+            is_null($this->getApplicationDataResponse->data->businessOverview),
             new Exception('cannot fill application as the data is not available.')
         );
 
@@ -237,7 +237,7 @@ class SimpleKyc extends FillApplicationStrategy
     }
 
     /**
-     * @return \Illuminate\Support\Collection<\App\Nodifi\SimpleKyc\Resources\GetApplicationData\InterestedPersons>
+     * @return \Illuminate\Support\Collection<array-key, \App\Nodifi\SimpleKyc\Resources\Response\GetApplicationData\InterestedPersons>
      */
     private function directors(): Collection
     {
