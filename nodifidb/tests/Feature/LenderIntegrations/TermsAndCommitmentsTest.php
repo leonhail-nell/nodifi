@@ -85,6 +85,7 @@ class TermsAndCommitmentsTest extends TenantedTestCase
             $terms = Term::forGroup($slug)->pluck('id');
 
             if ($slug == 'now-pl-submission-joint') {
+                // @phpstan-ignore-next-line
                 $terms = Term::forGroup($slug)->pluck('id')->except([3, 5]);
             }
 

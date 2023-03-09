@@ -2,6 +2,7 @@
 
 namespace Tests\Feature\Services;
 
+use App\Events\Services\TriggeredService;
 use App\Models\Application\Group;
 use App\User;
 use Illuminate\Support\Facades\Event;

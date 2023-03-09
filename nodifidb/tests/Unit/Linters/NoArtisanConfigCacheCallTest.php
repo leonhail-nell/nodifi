@@ -76,7 +76,6 @@ class NoArtisanConfigCacheCallTest extends TestCase
             'tenancy:install' => ["Artisan::call('tenancy:install');", false],
             'config:call' => ["Artisan::call('config:call');", false],
             'config:cache but from env' => ["env('config:cache');", false],
-            'config:cache but from env' => ["env('config:cache');", false],
         ];
     }
 }

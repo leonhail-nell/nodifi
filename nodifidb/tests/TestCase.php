@@ -34,6 +34,7 @@ abstract class TestCase extends BaseTestCase
 
         // This was added in Laravel 8.65.0, so can be removed later.
         TestResponse::macro('assertRedirectContains', function ($uri) {
+            /** @var \Illuminate\Testing\TestResponse $this */
             Assert::assertTrue($this->isRedirect());
 
             Assert::assertTrue(

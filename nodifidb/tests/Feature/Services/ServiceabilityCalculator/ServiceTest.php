@@ -2,7 +2,6 @@
 
 namespace Tests\Feature\Services\ServiceabilityCalculator;
 
-use App\User;
 use Illuminate\Http\Response;
 use Tests\Concerns\AuthenticatesApiUsers;
 use Tests\TenantedTestCase;
@@ -14,8 +13,6 @@ use Tests\TenantedTestCase;
 class ServiceTest extends TenantedTestCase
 {
     use AuthenticatesApiUsers;
-
-    protected User $actor;
 
     protected function setUp(): void
     {

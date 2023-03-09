@@ -19,8 +19,6 @@ class GroupAppManagerTest extends TenantedTestCase
     use AuthenticatesApiUsers;
     use MakesJsonApiRequests;
 
-    protected User $actor;
-
     protected function setUp(): void
     {
         parent::setUp();

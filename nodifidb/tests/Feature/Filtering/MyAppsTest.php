@@ -3,7 +3,6 @@
 namespace Tests\Feature\Filtering;
 
 use App\Models\Application\Application;
-use App\User;
 use CloudCreativity\LaravelJsonApi\Testing\MakesJsonApiRequests;
 use Laravel\Passport\Passport;
 use Tests\Concerns\FiltersJsonApiRequests;
@@ -13,8 +12,6 @@ class MyAppsTest extends TenantedTestCase
 {
     use FiltersJsonApiRequests;
     use MakesJsonApiRequests;
-
-    protected User $actor;
 
     protected function setUp(): void
     {

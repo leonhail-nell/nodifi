@@ -7,7 +7,6 @@ use App\Models\Application\Connector;
 use App\Models\Application\ConnectorType;
 use App\User;
 use Illuminate\Http\Response;
-use Tests\Concerns\AuthenticatesApiUsers;
 use Tests\TenantedTestCase;
 
 /**
@@ -16,11 +15,7 @@ use Tests\TenantedTestCase;
  */
 class ConnectorsTest extends TenantedTestCase
 {
-    use AuthenticatesApiUsers;
-
     private const ACTOR_ID = '1';
-
-    protected User $actor;
 
     protected function setUp(): void
     {
@@ -52,7 +47,7 @@ class ConnectorsTest extends TenantedTestCase
             ])
             ->assertJsonPath('data.type', $connectorTypeSlug);
 
-        $this->assertEquals(1, Connector::all()->count());
+        $this->assertDatabaseCount(Connector::class, 1);
         $this->assertConnector(
             Connector::first(),
             ConnectorType::firstWhere('slug', $connectorTypeSlug),
@@ -207,7 +202,7 @@ class ConnectorsTest extends TenantedTestCase
             ], $this->authenticateAsActor())
             ->assertNoContent(Response::HTTP_OK);
 
-        $this->assertEquals(1, Connector::all()->count());
+        $this->assertDatabaseCount(Connector::class, 1);
         $this->assertConnector(
             Connector::first(),
             $connectorType,
@@ -248,7 +243,7 @@ class ConnectorsTest extends TenantedTestCase
             ]);
 
         // Asserts the connector did not update.
-        $this->assertEquals(1, Connector::all()->count());
+        $this->assertDatabaseCount(Connector::class, 1);
         $this->assertConnector(
             Connector::first(),
             $connectorType,
@@ -442,8 +437,8 @@ class ConnectorsTest extends TenantedTestCase
             ->deleteJson(route('connectors.destroy', $connector->id), [], $this->authenticateAsActor())
             ->assertNoContent(Response::HTTP_NO_CONTENT);
 
-        $this->assertEquals(1, Connector::all()->count());
-        $this->assertEquals(1, Connector::first()->id);
+        $this->assertDatabaseCount(Connector::class, 1);
+        $this->assertEquals(1, Connector::value('id'));
     }
 
     /** @test */
@@ -464,7 +459,7 @@ class ConnectorsTest extends TenantedTestCase
             ->deleteJson(route('connectors.destroy', 2), [], $this->authenticateAsActor())
             ->assertNotFound();
 
-        $this->assertEquals(1, Connector::all()->count());
+        $this->assertDatabaseCount(Connector::class, 1);
     }
 
     /**
@@ -493,7 +488,7 @@ class ConnectorsTest extends TenantedTestCase
             )
             ->assertForbidden();
 
-        $this->assertEquals(1, Connector::all()->count());
+        $this->assertDatabaseCount(Connector::class, 1);
     }
 
     /**
@@ -516,7 +511,7 @@ class ConnectorsTest extends TenantedTestCase
             ->deleteJson(route('connectors.destroy', 1))
             ->assertUnauthorized();
 
-        $this->assertEquals(1, Connector::all()->count());
+        $this->assertDatabaseCount(Connector::class, 1);
     }
 
     public function createConnectorDataProvider(): iterable

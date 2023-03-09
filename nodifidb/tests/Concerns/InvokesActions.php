@@ -4,6 +4,8 @@ namespace Tests\Concerns;
 
 trait InvokesActions
 {
+    protected $traveler;
+
     /**
      * @param  class-string<\App\Contracts\Action>  $action
      */

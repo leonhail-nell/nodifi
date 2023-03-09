@@ -5,7 +5,6 @@ namespace Tests\Feature\Permissions\Applications;
 use App\Models\Application\Application;
 use App\Models\Application\Group;
 use App\Models\Application\Person;
-use App\User;
 use CloudCreativity\LaravelJsonApi\Testing\MakesJsonApiRequests;
 use Laravel\Passport\Passport;
 use Tests\Concerns\AuthenticatesApiUsers;
@@ -18,8 +17,6 @@ class TenantAppManagerTest extends TenantedTestCase
 {
     use AuthenticatesApiUsers;
     use MakesJsonApiRequests;
-
-    protected User $actor;
 
     protected function setUp(): void
     {

@@ -41,7 +41,7 @@ class StatusRelationshipTest extends TenantedTestCase
         $flowStatuses = $application->flowStatuses()->get();
 
         $flowStatus = $flowStatuses->first();
-        $flow = $flowStatus->flow()->get()->first();
+        $flow = $flowStatus->flow()->first();
 
         $this->assertNotEmpty($flow->statuses()->get());
         $this->assertNotEmpty($flow->stepStatuses()->get());

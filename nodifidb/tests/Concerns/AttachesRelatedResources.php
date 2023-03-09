@@ -10,6 +10,8 @@ use Illuminate\Support\Str;
 
 trait AttachesRelatedResources
 {
+    protected ?Application $application;
+
     protected function attachBidLenders(Application $application): BidLender
     {
         /** @var \App\Models\Application\Bid $bid */

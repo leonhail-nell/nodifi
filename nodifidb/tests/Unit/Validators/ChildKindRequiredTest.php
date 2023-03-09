@@ -32,7 +32,7 @@ class ChildKindRequiredTest extends TenantedTestCase
 
             $kind_id = ($kind_id == $id) ? $kind_id : null;
 
-            $expectedResult = $recordKind->children()->get()->isEmpty();
+            $expectedResult = $recordKind->children()->doesntExist();
             $expectedMessage = $this->getExpectedMessage('assets', $expectedResult, $recordKind);
 
             $record->kind()->associate($recordKind)->save();

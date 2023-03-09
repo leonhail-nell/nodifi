@@ -320,7 +320,6 @@ class MyAppsPhaseTwoTest extends TenantedTestCase
             'loan_rate' => 25,
             'brokerage_inc_gst' => 123.45,
             'sale_type' => 'Dealer',
-            'total_bank_fees' => 234.45,
             'unsecured_loan_reason' => 'Vehicle Repairs',
             'loan_term' => '60 months',
             'total_amount_financed' => 145,

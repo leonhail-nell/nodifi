@@ -9,6 +9,8 @@ use Laravel\Passport\ClientRepository;
 
 trait AuthenticatesApiUsers
 {
+    protected ?User $actor;
+
     public function resolveActor(string $actor, bool $testing = true): ?User
     {
         if ($testing) {

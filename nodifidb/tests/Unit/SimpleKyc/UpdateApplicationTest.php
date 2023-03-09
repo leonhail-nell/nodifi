@@ -2,6 +2,7 @@
 
 namespace Tests\Unit\SimpleKyc;
 
+use App\Nodifi\SimpleKyc\Contracts\Client;
 use App\Nodifi\SimpleKyc\FakeSimpleKycClient;
 use App\Nodifi\SimpleKyc\Resources\Application;
 use BadMethodCallException;

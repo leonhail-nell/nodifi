@@ -20,8 +20,6 @@ class CommitmentTest extends TenantedTestCase
 {
     use MakesJsonApiRequests;
 
-    protected User $actor;
-
     protected function setUp(): void
     {
         parent::setUp();

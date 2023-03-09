@@ -15,8 +15,6 @@ abstract class FlexResourceTest extends TenantedTestCase
     use MakesJsonApiRequests;
     use YieldsResources;
 
-    protected User $actor;
-
     abstract public function actor(): User;
 
     protected function setUp(): void

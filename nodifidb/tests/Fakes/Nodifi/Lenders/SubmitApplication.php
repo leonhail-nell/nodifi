@@ -29,7 +29,9 @@ class SubmitApplication extends BaseApi
     protected function runLender()
     {
         if (! $this->success) {
-            return $this->failed('This test is not made to succeed.');
+            $this->failed('This test is not made to succeed.');
+
+            return;
         }
 
         $this->saveResponse([

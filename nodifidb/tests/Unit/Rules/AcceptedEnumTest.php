@@ -59,7 +59,7 @@ class AcceptedEnumTest extends TenantedTestCase
 
         Validator::make(
             ['primary_country_of_citizenship' => 'An invalid country with ,,, comma'],
-            ['primary_country_of_citizenship' => new AcceptedEnum(SomeClass::class)],
+            ['primary_country_of_citizenship' => new AcceptedEnum(SomeClass::class)], // @phpstan-ignore-line
         )->passes();
     }
 

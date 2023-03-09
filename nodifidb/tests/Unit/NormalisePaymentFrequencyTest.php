@@ -12,6 +12,7 @@ class NormalisePaymentFrequencyTest extends TestCase
     /** @test */
     public function it_handles_no_input()
     {
+        // @phpstan-ignore-next-line
         tap(NormalisePaymentFrequency::make(), function (NormalisePaymentFrequency $payment) {
             $this->assertSame(0.00, $payment->toMonthly());
             $this->assertSame(0.00, $payment->toAnnual());
