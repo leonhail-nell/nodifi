@@ -136,6 +136,7 @@ class SimpleKyc extends FillApplicationStrategy
     private function fillPersonRoles(): self
     {
         $this->directors()->each(function (InterestedPersons $director) {
+            /** @var \App\Models\Application\Person $person */
             $person = $this->application->people()->save(Person::create());
             $person->kind()->associate(KindsPerson::individual()->value);
 
@@ -146,6 +147,7 @@ class SimpleKyc extends FillApplicationStrategy
             $person->date_of_birth = $director->dob;
             $person->save();
 
+            /** @var \App\Models\Application\Part $part */
             $part = $this->application->parts()->save(Part::create());
             $part->kind()->associate(KindsPart::director()->value);
             $part->parent()->associate($this->findOrCreateBusiness());
@@ -172,12 +174,13 @@ class SimpleKyc extends FillApplicationStrategy
             ?->child;
 
         if (is_null($business)) {
+            /** @var \App\Models\Application\Business $business */
             $business = $this->application->businesses()->save(
                 Business::create()
             );
             $business->kind()->associate(KindsBusiness::company()->value);
 
-            /** @var \App\Models\Application\Part */
+            /** @var \App\Models\Application\Part $part */
             $part = $this->application->parts()->save(Part::create());
             $part->kind()->associate(KindsPart::applicant()->value);
             $part->parent()->associate($this->application->loan);
@@ -200,7 +203,6 @@ class SimpleKyc extends FillApplicationStrategy
 
     private function entitiesDetail(): EntitiesDetail
     {
-        /** @var \App\Nodifi\SimpleKyc\Resources\Response\GetApplicationData\EntitiesDetail */
         return tap(
             collect($this->getApplicationDataResponse->data->entitiesDetail)
                 ->where('entityDetails.businessNumber', $this->businessOverview()->businessNumber)

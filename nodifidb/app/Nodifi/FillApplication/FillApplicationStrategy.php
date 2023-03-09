@@ -6,7 +6,6 @@ namespace App\Nodifi\FillApplication;
 
 use App\Models\Application\Application;
 use App\Nodifi\Concerns\Makeable;
-use App\Nodifi\SimpleKyc\Contracts\Client;
 use Exception;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\App;
@@ -44,7 +43,10 @@ abstract class FillApplicationStrategy
     public static function fromStrategy(string $fillStrategy, string $applicationGuid, array $parameters): FillApplicationStrategy
     {
         return match ($fillStrategy) {
-            static::SIMPLE_KYC => SimpleKyc::make(App::make(Client::class), $applicationGuid, $parameters),
+            static::SIMPLE_KYC => App::make(SimpleKyc::class, [
+                'applicationGuid' => $applicationGuid,
+                'parameters' => $parameters,
+            ]),
             default => new Exception('Fill application strategy does not exist.'),
         };
     }

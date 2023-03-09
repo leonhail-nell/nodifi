@@ -15,7 +15,7 @@ class FillApplicationRolesController extends Controller
         FillApplicationStrategy::fromStrategy(
             FillApplicationStrategy::SIMPLE_KYC,
             $request->input('application-guid'),
-            collect($request->all())->only('abn', 'acn')->toArray()
+            $request->only('abn', 'acn')
         )->fill();
     }
 }

@@ -48,11 +48,11 @@ class FailureFakeSimpleKycClient extends FakeSimpleKycClient
 
     public function getApplicationData(ResourcesApplication $application): GetApplicationDataResponse
     {
-        if (! $this->failOnGet && ++$this->tries === $this->attempts) {
-            return parent::getApplicationData($application);
+        if ($this->failOnGet || ++$this->tries === $this->attempts) {
+            throw new SimpleKycClientException();
         }
 
-        throw new SimpleKycClientException();
+        return parent::getApplicationData($application);
     }
 }
 

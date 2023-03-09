@@ -41,7 +41,7 @@ class AppServiceProvider extends ServiceProvider
 
             return new SimpleKycClient(
                 $config['api']['base_url'],
-                $config['api']['subscriptionKey'],
+                $config['ocp_apim_subscription_key'],
                 $config['api']['username'],
                 $config['api']['password'],
                 $config['api']['token_timeout'],
