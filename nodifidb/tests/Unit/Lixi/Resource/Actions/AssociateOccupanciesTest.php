@@ -2,9 +2,9 @@
 
 namespace Tests\Unit\Lixi\Resource\Actions;
 
-use App\Http\Helpers\JsonApi\Resources;
 use App\Models\Application\Address;
 use App\Models\Application\Application;
+use App\Models\Application\Occupancy;
 use App\Models\Application\Person;
 use App\Nodifi\Lixi\Actions\AssociateOccupancies;
 use App\Nodifi\Lixi\LixiPackage;
@@ -41,7 +41,7 @@ class AssociateOccupanciesTest extends TenantedTestCase
 
         $this->invokeAction(AssociateOccupancies::class, $traveler);
 
-        $this->assertTrue(Resources::getModel('occupancies')->where([
+        $this->assertDatabaseHas(Occupancy::class, [
             'application_id' => $application->getKey(),
             'address_id' => $address->getKey(),
             'person_id' => $person->getKey(),
@@ -49,7 +49,7 @@ class AssociateOccupanciesTest extends TenantedTestCase
             'start_date' => '2012-04-01',
             'residential_situation' => 'Renter - Agent',
             'occupancy_situation' => 'Current',
-        ])->exists());
+        ]);
     }
 
     /** @test */
@@ -73,7 +73,7 @@ class AssociateOccupanciesTest extends TenantedTestCase
 
         $this->invokeAction(AssociateOccupancies::class, $traveler);
 
-        $this->assertTrue(Resources::getModel('occupancies')->where([
+        $this->assertDatabaseHas(Occupancy::class, [
             'application_id' => $application->getKey(),
             'address_id' => $address->getKey(),
             'person_id' => $person->getKey(),
@@ -81,7 +81,7 @@ class AssociateOccupanciesTest extends TenantedTestCase
             'start_date' => '2021-06-01',
             'residential_situation' => 'Renter - Agent',
             'occupancy_situation' => 'Previous',
-        ])->exists());
+        ]);
     }
 
     /** @test */
@@ -105,7 +105,7 @@ class AssociateOccupanciesTest extends TenantedTestCase
 
         $this->invokeAction(AssociateOccupancies::class, $traveler);
 
-        $this->assertTrue(Resources::getModel('occupancies')->where([
+        $this->assertDatabaseHas(Occupancy::class, [
             'application_id' => $application->getKey(),
             'address_id' => $address->getKey(),
             'person_id' => $person->getKey(),
@@ -113,7 +113,7 @@ class AssociateOccupanciesTest extends TenantedTestCase
             'start_date' => '2019-06-01',
             'residential_situation' => 'Renter - Agent',
             'occupancy_situation' => 'Previous',
-        ])->exists());
+        ]);
     }
 
     /** @test */

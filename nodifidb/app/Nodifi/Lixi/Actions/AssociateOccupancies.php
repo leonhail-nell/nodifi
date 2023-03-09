@@ -2,7 +2,7 @@
 
 namespace App\Nodifi\Lixi\Actions;
 
-use App\Http\Helpers\JsonApi\Resources;
+use App\Models\Application\Occupancy;
 use App\Nodifi\Lixi\Resources\Contracts\FingerprintsResource;
 use App\Nodifi\Lixi\Resources\Contracts\ResidentialAddress;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\PersonApplicant;
@@ -38,8 +38,7 @@ class AssociateOccupancies extends LixiAction
 
     private function associateOccupancy(PersonApplicant $applicant, ResidentialAddress $address)
     {
-        Resources::getModel('occupancies')
-            ->fill($address->toNodifi())
+        Occupancy::make($address->toNodifi())
             ->application()->associate($this->getApplication()->getKey())
             ->person()->associate($this->getFamResource($applicant->uniqueID))
             ->address()->associate($this->getFamResource($address->residentialAddressId()))

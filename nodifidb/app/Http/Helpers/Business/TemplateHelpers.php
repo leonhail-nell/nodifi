@@ -3,6 +3,8 @@
 namespace App\Http\Helpers\Business;
 
 use App\Http\Helpers\JsonApi\Resources;
+use App\Models\Application\Kind;
+use App\Models\Application\Part;
 use Illuminate\Support\Str;
 
 class TemplateHelpers
@@ -84,7 +86,7 @@ class TemplateHelpers
         $part = $app->parts()->where('kind_id', $partKind)->where($attributes);
 
         if ($part->doesntExist()) {
-            $part = Resources::getModel('parts');
+            $part = Part::make();
 
             if ($attributes) {
                 foreach ($attributes as $field => $value) {
@@ -92,7 +94,7 @@ class TemplateHelpers
                 }
             }
 
-            $part->kind()->associate(Resources::getClass('kinds')::find($partKind));
+            $part->kind()->associate(Kind::find($partKind));
 
             $part->application()->associate($app);
             $part->parent()->associate($parentPart);

@@ -2,6 +2,7 @@
 
 namespace App\Nodifi\Lixi\Resources\Package\Content\Application\PersonApplicant\Employment;
 
+use App\Models\Application\Person;
 use App\Nodifi\Enum\Kinds\Income as IncomeKind;
 use App\Nodifi\Enum\Values\EmploymentJobStatus;
 use App\Nodifi\Enum\Values\Frequency;
@@ -28,7 +29,6 @@ use Carbon\CarbonInterface;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Date;
-use Resources;
 
 class SelfEmployed extends LixiDataTransferObject
 {
@@ -128,7 +128,7 @@ class SelfEmployed extends LixiDataTransferObject
             ->when($this->businessIncomePrevious, fn (Collection $c) => $c->push($this->businessIncomePrevious->toNodifi()))
             ->when($this->businessIncomePrior, fn (Collection $c) => $c->push($this->businessIncomePrior->toNodifi()))
             ->map(fn ($income) => array_merge($income, [
-                'incomeable_type' => Resources::getModel('people')->getMorphClass(),
+                'incomeable_type' => Person::make()->getMorphClass(),
                 'incomeable_id' => $this->uniqueID,
             ]))
             ->unique('start_date')

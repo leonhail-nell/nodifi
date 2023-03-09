@@ -2,7 +2,7 @@
 
 namespace App\Nodifi\Services;
 
-use App\Http\Helpers\JsonApi\Resources;
+use App\Models\Application\Group;
 use App\Nodifi\Service;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Model;
@@ -133,7 +133,7 @@ class InitPageService extends Service
                 ],
             ],
             [
-                'data' => $groups = Resources::getModel('groups')->all(),
+                'data' => $groups = Group::all(),
                 'resource' => 'groups',
                 'excludes' => [
                     'created_at',

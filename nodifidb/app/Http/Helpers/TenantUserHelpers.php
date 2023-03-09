@@ -2,7 +2,6 @@
 
 namespace App\Http\Helpers;
 
-use App\Http\Helpers\JsonApi\Resources;
 use App\User;
 use GuzzleHttp\Client;
 use Illuminate\Support\Facades\Config;
@@ -114,7 +113,7 @@ class TenantUserHelpers
 
     public static function createUsername(?string $firstName = null, ?string $lastName = null): string
     {
-        $nextId = Resources::getModel('users')->nextId();
+        $nextId = User::make()->nextId();
 
         if (blank($firstName) || blank($lastName)) {
             return sprintf('%s.%d', Str::random(6), $nextId);
@@ -128,7 +127,7 @@ class TenantUserHelpers
         return vsprintf('%s.%s.%s', [
             $firstName,
             $lastName,
-            Resources::getModel('users')->nextId(),
+            User::make()->nextId(),
         ]);
     }
 }

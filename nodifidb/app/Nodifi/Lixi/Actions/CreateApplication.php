@@ -9,7 +9,7 @@ class CreateApplication extends LixiAction
 {
     public function execute(): void
     {
-        $application = tap(Resources::getModel('applications'), function (Application $application) {
+        $application = tap(Application::make(), function (Application $application) {
             $application->source_external_reference = $this->sourceExternalReference($application);
 
             $application->group()->associate($this->request->input('groups.id'));

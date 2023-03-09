@@ -3,7 +3,6 @@
 namespace App\Nodifi\Services;
 
 use App\Events\Application\Adopted;
-use App\Http\Helpers\JsonApi\Resources;
 use App\Models\Application\Application;
 use App\Nodifi\Service;
 use App\User;
@@ -44,7 +43,7 @@ class AdoptApplicationService extends Service
             'application-guid' => [
                 'required',
                 'uuid',
-                Rule::exists(Resources::getClass('applications'), 'guid'),
+                Rule::exists(Application::class, 'guid'),
             ],
         ])->validate();
 
@@ -56,7 +55,10 @@ class AdoptApplicationService extends Service
      */
     private function ensureApplicationIsOwnerless(): self
     {
-        $application = Resources::getClass('applications')::where('guid', $this->data('data.application-guid'))->whereNull('owner_user_id')->first();
+        $application = Application::firstWhere([
+            'guid' => $this->data('data.application-guid'),
+            'owner_user_id' => null,
+        ]);
 
         abort_if(is_null($application), 422, 'Cannot adopt. Application already has an owner.');
 

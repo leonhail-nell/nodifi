@@ -2,7 +2,6 @@
 
 namespace Tests\Feature;
 
-use App\Http\Helpers\JsonApi\Resources;
 use App\Models\Application\Application;
 use App\Models\Application\Group;
 use App\Models\Application\Occupancy;
@@ -227,9 +226,9 @@ class SalesForceCanvasTest extends TenantedTestCase
             ->assertRedirectContains(getNodifiCloudUrl('/login/salesforce/redirect', ['access_token' => '']));
 
         $this->assertSame(1, $user->tokens()->count());
-        $this->assertTrue(Resources::getModel('applications')::where('guid', $guid)->exists());
+        $this->assertTrue(Application::where('guid', $guid)->exists());
 
-        tap(Resources::getModel('applications')->with('owner', 'group')->firstWhere('guid', $guid), function (Application $application) use ($user) {
+        tap(Application::with('owner', 'group')->firstWhere('guid', $guid), function (Application $application) use ($user) {
             $this->assertTrue($application->owner->is($user));
             $this->assertTrue($application->group->is($user->groups->first()));
             $this->assertTrue($application->users()->where('user_id', $user->id)->exists());
@@ -264,7 +263,7 @@ class SalesForceCanvasTest extends TenantedTestCase
             ]))
             ->assertRedirectContains(getNodifiCloudUrl('/login/salesforce/redirect', ['access_token' => '']));
 
-        tap(Resources::getModel('applications')->firstWhere('guid', $guid), function (Application $application) {
+        tap(Application::firstWhere('guid', $guid), function (Application $application) {
             $this->assertTrue(
                 $application
                     ->whereHas('people', fn ($query) => $query->primaryApplicant()->where([
@@ -303,12 +302,11 @@ class SalesForceCanvasTest extends TenantedTestCase
             ->assertRedirectContains(getNodifiCloudUrl('/login/salesforce/redirect', ['access_token' => '']));
 
         /** @var \App\Models\Application\Application $application */
-        $application = Resources::getModel('applications')
-            ->with([
-                'occupancies' => function ($query) {
-                    $query->current()->with('address');
-                },
-            ])->firstWhere('guid', $guid);
+        $application = Application::with([
+            'occupancies' => function ($query) {
+                $query->current()->with('address');
+            },
+        ])->firstWhere('guid', $guid);
 
         $this->assertNotEmpty($application->occupancies);
 
@@ -344,8 +342,8 @@ class SalesForceCanvasTest extends TenantedTestCase
             ->assertRedirectContains(getNodifiCloudUrl('/login/salesforce/redirect', ['access_token' => '']));
 
         $this->assertSame(1, $user->tokens()->count());
-        $this->assertTrue(Resources::getModel('applications')::where('guid', $guid)->exists());
-        $this->assertTrue(Resources::getModel('applications')::whereHas('assisterSubmissions', function ($query) {
+        $this->assertTrue(Application::where('guid', $guid)->exists());
+        $this->assertTrue(Application::whereHas('assisterSubmissions', function ($query) {
             $query->active()->whereJsonContains('external_data->sf-opportunity', 'thisistheoppid');
         })->exists());
     }
@@ -374,8 +372,8 @@ class SalesForceCanvasTest extends TenantedTestCase
             ->assertRedirectContains(getNodifiCloudUrl('/login/salesforce/redirect', ['access_token' => '']));
 
         $this->assertSame(1, $user->tokens()->count());
-        $this->assertTrue(Resources::getModel('applications')::where('guid', $application->guid)->exists());
-        $this->assertTrue(Resources::getModel('applications')::whereHas('assisterSubmissions', function ($query) {
+        $this->assertTrue(Application::where('guid', $application->guid)->exists());
+        $this->assertTrue(Application::whereHas('assisterSubmissions', function ($query) {
             $query->active()->whereJsonContains('external_data->sf-opportunity', 'alreadyset');
         })->exists());
     }

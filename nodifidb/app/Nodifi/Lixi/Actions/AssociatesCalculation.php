@@ -2,7 +2,7 @@
 
 namespace App\Nodifi\Lixi\Actions;
 
-use App\Http\Helpers\JsonApi\Resources;
+use App\Models\Application\Calculation;
 use App\Nodifi\Enum\Values\ApplicationType;
 
 class AssociatesCalculation extends LixiAction
@@ -10,7 +10,7 @@ class AssociatesCalculation extends LixiAction
     public function execute(): void
     {
         $this->getApplication()->calculation()->save(
-            Resources::getModel('calculations')->forceFill([
+            Calculation::make()->forceFill([
                 'application_type' => ApplicationType::consumerIndividual()->value,
                 'primary_applicant_id' => $this->primaryApplicant(),
                 'primary_applicant_type' => 'people',

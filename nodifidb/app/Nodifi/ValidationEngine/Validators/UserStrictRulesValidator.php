@@ -3,7 +3,7 @@
 namespace App\Nodifi\ValidationEngine\Validators;
 
 use App\Http\Helpers\JsonApi\RequestResource;
-use App\Http\Helpers\JsonApi\Resources;
+use App\User;
 
 class UserStrictRulesValidator extends StrictRulesValidator
 {
@@ -15,7 +15,10 @@ class UserStrictRulesValidator extends StrictRulesValidator
             return;
         }
 
-        $activeEmailDoesntExist = Resources::getClass('users')::where(['email' => $attributes['email'], 'active' => 1])->doesntExist();
+        $activeEmailDoesntExist = User::where([
+            'email' => $attributes['email'],
+            'active' => 1,
+        ])->doesntExist();
 
         $this->errorMessage = 'Email is already in use.';
         $this->passed = $activeEmailDoesntExist;
@@ -29,7 +32,7 @@ class UserStrictRulesValidator extends StrictRulesValidator
             return;
         }
 
-        $usernameDoesntExist = Resources::getClass('users')::where('username', $attributes['username'])->doesntExist();
+        $usernameDoesntExist = User::where('username', $attributes['username'])->doesntExist();
 
         $this->errorMessage = 'Username is already in use.';
         $this->passed = $usernameDoesntExist;

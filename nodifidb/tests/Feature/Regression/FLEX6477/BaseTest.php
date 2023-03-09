@@ -2,7 +2,8 @@
 
 namespace Tests\Feature\Regression\FLEX6477;
 
-use App\Http\Helpers\JsonApi\Resources;
+use App\Models\Application\Application;
+use App\Models\Application\Group;
 use App\User;
 use CloudCreativity\LaravelJsonApi\Testing\MakesJsonApiRequests;
 use Database\Seeders\Tests\FLEX1_6477Seeder;
@@ -58,8 +59,8 @@ abstract class BaseTest extends TenantedTestCase
      */
     public function it_can_initiate_an_application_flow_for_a_single_applicant_consumer_asset(string $username, int $owningGroup, bool $validGroupOwner)
     {
-        $owner = Resources::getModel('users')->firstWhere('username', $username);
-        $group = Resources::getModel('groups')->firstWhere('name', $this->groupName($owningGroup));
+        $owner = User::firstWhere('username', $username);
+        $group = Group::firstWhere('name', $this->groupName($owningGroup));
 
         $applicationId = $this
             ->postJsonApi(route('api:v1:applications.create'), [
@@ -74,8 +75,7 @@ abstract class BaseTest extends TenantedTestCase
         if ($validGroupOwner) {
             $this->assertNotNull($applicationId);
 
-            /** @var \App\Models\Application\Application $application */
-            $application = Resources::getModel('applications')->with('owner', 'group', 'loan', 'parts')->find($applicationId);
+            $application = Application::with('owner', 'group', 'loan', 'parts')->find($applicationId);
 
             $this->assertTrue($application->owner->is($owner));
             $this->assertTrue($application->group->is($group));

@@ -2,7 +2,6 @@
 
 namespace App\Nodifi;
 
-use App\Http\Helpers\JsonApi\Resources;
 use App\Lenders\Credentials\Credentials;
 use App\Models\Application\Application;
 use App\Nodifi\Enum\Values\Assister;
@@ -42,18 +41,16 @@ abstract class ApplicationSubmitService extends Service
 
     private function setApplication(): void
     {
-        $this->application = Resources::getModel('applications')
-             ->with([
-                 'assisterSubmissions',
-                 'leads',
-                 'loan' => fn ($query) => $query->with([
-                     'selectedLenderQuoteAlgorithm.lenderSubmissionConnectorType',
-                     'selectedLenderQuoteAlgorithm.lender',
-                     'actualLenderQuoteAlgorithm.lenderSubmissionConnectorType',
-                     'actualLenderQuoteAlgorithm.lender',
-                 ]),
-                 'owner.ownedConnectors.type',
-             ])
-             ->guid($this->data('data.application'));
+        $this->application = Application::with([
+            'assisterSubmissions',
+            'leads',
+            'loan' => fn ($query) => $query->with([
+                'selectedLenderQuoteAlgorithm.lenderSubmissionConnectorType',
+                'selectedLenderQuoteAlgorithm.lender',
+                'actualLenderQuoteAlgorithm.lenderSubmissionConnectorType',
+                'actualLenderQuoteAlgorithm.lender',
+            ]),
+            'owner.ownedConnectors.type',
+        ])->guid($this->data('data.application'));
     }
 }

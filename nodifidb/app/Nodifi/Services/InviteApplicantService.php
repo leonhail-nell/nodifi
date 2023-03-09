@@ -4,7 +4,6 @@ namespace App\Nodifi\Services;
 
 use App\Events\Application\Invited;
 use App\Exceptions\InviteApplicantException;
-use App\Http\Helpers\JsonApi\Resources;
 use App\Http\Helpers\TenantUserHelpers;
 use App\Jobs\SendInviteToEditEmail;
 use App\Jobs\SendInviteToEditSMS;
@@ -31,7 +30,7 @@ class InviteApplicantService extends Service
     {
         $this->validate();
 
-        $this->application = Resources::getClass('applications')::firstWhere('guid', $this->data('data.application'));
+        $this->application = Application::where('guid', $this->data('data.application'))->firstOrFail();
 
         if (! $this->application->accessible('update')) {
             $this->responseStatus = 403;
@@ -108,7 +107,7 @@ class InviteApplicantService extends Service
 
     private function getUser(): User
     {
-        return Resources::getClass('users')::firstOrCreate([
+        return User::firstOrCreate([
             'email' => $this->data('data.email'),
             'active' => 1,
         ], [

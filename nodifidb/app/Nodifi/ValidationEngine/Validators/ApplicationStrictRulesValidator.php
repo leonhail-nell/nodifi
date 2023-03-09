@@ -4,6 +4,8 @@ namespace App\Nodifi\ValidationEngine\Validators;
 
 use App\Http\Helpers\JsonApi\RequestResource;
 use App\Http\Helpers\JsonApi\Resources;
+use App\Models\Application\Group;
+use App\User;
 
 class ApplicationStrictRulesValidator extends StrictRulesValidator
 {
@@ -44,7 +46,7 @@ class ApplicationStrictRulesValidator extends StrictRulesValidator
             return;
         }
 
-        $accessibleUsers = Resources::getClass('users')::allAccessible($this->authUser);
+        $accessibleUsers = User::allAccessible($this->authUser);
 
         foreach ($users as $user) {
             [$type, $id] = $user;
@@ -104,7 +106,7 @@ class ApplicationStrictRulesValidator extends StrictRulesValidator
         }
 
         [$type, $id] = collect($group)->first();
-        $group = Resources::getClass('groups')::find($id);
+        $group = Group::find($id);
 
         $this->errorMessage = "Cannot relate. Group ($id) cannot have applications.";
         $this->passed = $group->canOwnApps();

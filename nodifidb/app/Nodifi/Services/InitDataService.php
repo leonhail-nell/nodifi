@@ -355,12 +355,11 @@ class InitDataService extends Service
      */
     private function getApp(string $guid): Application
     {
-        return $this->application = Resources::getModel('applications')
-            ->with([
-                'box',
-                'owner' => fn ($query) => $query->with('userSetting', 'roles', 'groups'),
-                ...array_values(Arr::except(Resources::getRelatedAliases('applications'), ['box', 'owner'])),
-            ])
+        return $this->application = Application::with([
+            'box',
+            'owner' => fn ($query) => $query->with('userSetting', 'roles', 'groups'),
+            ...array_values(Arr::except(Resources::getRelatedAliases('applications'), ['box', 'owner'])),
+        ])
             ->where('guid', $guid)
             ->firstOrFail();
     }

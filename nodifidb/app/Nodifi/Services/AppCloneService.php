@@ -3,7 +3,6 @@
 namespace App\Nodifi\Services;
 
 use App\Events\Application\Cloned;
-use App\Http\Helpers\JsonApi\Resources;
 use App\Models\Application\Application;
 use App\Nodifi\CalculationEngine;
 use App\Nodifi\Enum\Values\ApplicationType;
@@ -58,7 +57,7 @@ class AppCloneService extends Service
             return;
         }
 
-        $this->app = Resources::getClass('applications')::find($data['source-application-id']);
+        $this->app = Application::find($data['source-application-id']);
 
         $this->validateApp();
 

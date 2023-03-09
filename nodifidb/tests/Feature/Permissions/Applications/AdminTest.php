@@ -2,7 +2,6 @@
 
 namespace Tests\Feature\Permissions\Applications;
 
-use App\Http\Helpers\JsonApi\Resources;
 use App\Models\Application\Application;
 use App\Models\Application\Person;
 use App\User;
@@ -40,8 +39,8 @@ class AdminTest extends TenantedTestCase
             ]))
             ->assertStatus(201);
 
-        $this->assertSame(1, Resources::getModel('applications')->count());
-        $this->assertNull(Resources::getModel('applications')->value('target'));
+        $this->assertDatabaseCount(Application::class, 1);
+        $this->assertNull(Application::value('target'));
     }
 
     /** @test */
@@ -129,9 +128,9 @@ class AdminTest extends TenantedTestCase
             ->doDelete($application->id)
             ->assertNoContent();
 
-        $this->assertTrue(
-            Resources::getModel('applications')->where('id', $application->id)->doesntExist()
-        );
+        $this->assertDatabaseMissing(Application::class, [
+            'id' => $application->id,
+        ]);
     }
 
     /** @test */
@@ -145,8 +144,8 @@ class AdminTest extends TenantedTestCase
             ->doDelete($application->id)
             ->assertNoContent();
 
-        $this->assertTrue(
-            Resources::getModel('applications')->where('id', $application->id)->doesntExist()
-        );
+        $this->assertDatabaseMissing(Application::class, [
+            'id' => $application->id,
+        ]);
     }
 }

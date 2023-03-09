@@ -12,6 +12,8 @@
 namespace App\Nodifi\ValidationEngine\Validators;
 
 use App\Http\Helpers\JsonApi\Resources;
+use App\Permission;
+use App\User;
 use Illuminate\Support\Facades\Auth;
 
 class CanRelateRecordValidator extends Validator
@@ -70,8 +72,8 @@ class CanRelateRecordValidator extends Validator
         $this->relationshipClass = $this->getRelationshipClass(Resources::getModel($record->type()), $this->getRelationship(Resources::getModel($record->type()), $this->relationship, null));
         $this->relationshipType = $this->getRelationshipType($this->relationshipClass);
 
-        $this->permissions = Resources::getClass('permissions');
-        $this->user = Resources::getClass('users');
+        $this->permissions = Permission::class;
+        $this->user = User::class;
     }
 
     private function hasPermission($user, $resource)

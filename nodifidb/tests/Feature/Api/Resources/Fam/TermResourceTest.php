@@ -2,7 +2,6 @@
 
 namespace Tests\Feature\Api\Resources\Fam;
 
-use App\Http\Helpers\JsonApi\Resources;
 use App\Models\Application\Term;
 use App\Models\Application\TermGroup;
 use CloudCreativity\LaravelJsonApi\Testing\MakesJsonApiRequests;
@@ -159,7 +158,9 @@ class TermResourceTest extends TenantedTestCase
             ])
             ->assertStatus(201);
 
-        $this->assertTrue(Resources::getModel('term-groups')->where('slug', 'plenti-for-applicaton')->exists());
+        $this->assertDatabaseHas(TermGroup::class, [
+            'slug' => 'plenti-for-applicaton',
+        ]);
     }
 
     /** @test */
@@ -397,7 +398,7 @@ class TermResourceTest extends TenantedTestCase
     {
         $this->seed(TermSeeder::class);
 
-        $termGroup = Resources::getModel('term-groups')->firstWhere('slug', $slug);
+        $termGroup = TermGroup::firstWhere('slug', $slug);
 
         $this->assertSame($termGroup->getOriginal('source'), 'seed');
     }

@@ -2,8 +2,8 @@
 
 namespace Tests\Feature\Permissions\Applications;
 
-use App\Http\Helpers\JsonApi\Resources;
 use App\Models\Application\Application;
+use App\Models\Application\Group;
 use App\Models\Application\Person;
 use CloudCreativity\LaravelJsonApi\Testing\MakesJsonApiRequests;
 use Tests\Concerns\AuthenticatesApiUsers;
@@ -23,12 +23,12 @@ class GuestTest extends TenantedTestCase
         $this
             ->withResourceType('applications')
             ->doCreate($this->payload('create-application', [
-                'group' => Resources::getModel('groups')->value('id'),
+                'group' => Group::value('id'),
             ]), [], $this->authenticateAsGuest())
             ->assertStatus(201);
 
-        $this->assertSame(1, Resources::getModel('applications')->count());
-        $this->assertNull(Resources::getModel('applications')->value('target'));
+        $this->assertDatabaseCount(Application::class, 1);
+        $this->assertNull(Application::value('target'));
     }
 
     /** @test */
@@ -86,9 +86,9 @@ class GuestTest extends TenantedTestCase
             ], $this->authenticateAsGuest())
             ->assertForbidden();
 
-        $this->assertTrue(
-            Resources::getModel('applications')->where('id', $application->id)->exists()
-        );
+        $this->assertDatabaseHas(Application::class, [
+            'id' => $application->id,
+        ]);
     }
 
     /** @test */
@@ -147,8 +147,8 @@ class GuestTest extends TenantedTestCase
             ], $this->authenticateAsGuest())
             ->assertForbidden();
 
-        $this->assertTrue(
-            Resources::getModel('applications')->where('id', $as->id)->exists()
-        );
+        $this->assertDatabaseHas(Application::class, [
+            'id' => $as->id,
+        ]);
     }
 }

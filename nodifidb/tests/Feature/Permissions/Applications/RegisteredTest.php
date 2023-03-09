@@ -2,7 +2,6 @@
 
 namespace Tests\Feature\Permissions\Applications;
 
-use App\Http\Helpers\JsonApi\Resources;
 use App\Models\Application\Application;
 use App\Models\Application\Person;
 use App\User;
@@ -41,7 +40,7 @@ class RegisteredTest extends TenantedTestCase
             ->assertStatus(201);
 
         $this->assertSame(1, $this->actor->applications()->count());
-        $this->assertNull(Resources::getModel('applications')->value('target'));
+        $this->assertNull(Application::value('target'));
     }
 
     /** @test */
@@ -103,9 +102,9 @@ class RegisteredTest extends TenantedTestCase
             ->doDelete($application->id)
             ->assertForbidden();
 
-        $this->assertTrue(
-            Resources::getModel('applications')::where('id', $application->getKey())->exists()
-        );
+        $this->assertDatabaseHas(Application::class, [
+            'id' => $application->getKey(),
+        ]);
     }
 
     /** @test */
@@ -153,8 +152,8 @@ class RegisteredTest extends TenantedTestCase
             ->doDelete($application->id)
             ->assertForbidden();
 
-        $this->assertTrue(
-            Resources::getModel('applications')::where('id', $application->getKey())->exists()
-        );
+        $this->assertDatabaseHas(Application::class, [
+            'id' => $application->getKey(),
+        ]);
     }
 }

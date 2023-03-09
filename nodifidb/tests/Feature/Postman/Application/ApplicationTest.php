@@ -2,7 +2,7 @@
 
 namespace Tests\Feature\Postman\Application;
 
-use App\Http\Helpers\JsonApi\Resources;
+use App\Models\Application\Application as ApplicationModel;
 use App\Models\Application\Group;
 use CloudCreativity\LaravelJsonApi\Testing\MakesJsonApiRequests;
 use Illuminate\Support\Collection;
@@ -193,7 +193,7 @@ abstract class ApplicationTest extends TenantedTestCase
 
     public function fetchApplication(): AssertApplication
     {
-        $this->application->guid = Resources::getModel('applications')::where('id', $this->application->id)->value('guid');
+        $this->application->guid = ApplicationModel::where('id', $this->application->id)->value('guid');
 
         return new AssertApplication(
             $this

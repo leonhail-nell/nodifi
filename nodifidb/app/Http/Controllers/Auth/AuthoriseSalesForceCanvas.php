@@ -3,7 +3,6 @@
 namespace App\Http\Controllers\Auth;
 
 use App\Http\Controllers\Controller;
-use App\Http\Helpers\JsonApi\Resources;
 use App\Models\Application\Application;
 use App\Nodifi\Encryption\Encrypter;
 use App\Nodifi\Initialisers\ConsumerIndividual;
@@ -151,8 +150,8 @@ class AuthoriseSalesForceCanvas extends Controller
     {
         $guid = $this->request->input('opportunityData.Nodifi_Application_GUID__c');
 
-        if (! $application = Resources::getModel('applications')::firstWhere('guid', $guid)) {
-            $application = Resources::getModel('applications')->create([
+        if (! $application = Application::firstWhere('guid', $guid)) {
+            $application = Application::create([
                 'guid' => $guid,
             ]);
 

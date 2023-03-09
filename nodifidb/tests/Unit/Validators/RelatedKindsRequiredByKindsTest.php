@@ -2,7 +2,6 @@
 
 namespace Tests\Unit\Validators;
 
-use App\Http\Helpers\JsonApi\Resources;
 use App\Models\Application\Asset;
 use App\Models\Application\Income;
 use App\Models\Application\Kind;
@@ -16,8 +15,6 @@ class RelatedKindsRequiredByKindsTest extends TenantedTestCase
     private ValidatorInterface $validator;
 
     private ValidationRule $rule;
-
-    private Kind $kinds;
 
     /** @param string[] */
     private array $validatable = ['10-3', '10-4', '10-5', '10-8', '10-9', '10-10', '10-11'];
@@ -34,9 +31,7 @@ class RelatedKindsRequiredByKindsTest extends TenantedTestCase
 
         $this->validator = new RelatedKindsRequiredByKindsValidator;
 
-        $this->kinds = Resources::getModel('kinds');
-
-        $this->rule = tap(Resources::getModel('validation-rules')->forceFill([
+        $this->rule = tap(ValidationRule::make()->forceFill([
             'id' => 'test-29',
             'resource' => 'assets',
             'active' => '1',
@@ -62,7 +57,7 @@ class RelatedKindsRequiredByKindsTest extends TenantedTestCase
     {
         /** @var \App\Models\Application\Asset $asset */
         $asset = tap(Asset::factory()->create(), function (Asset $asset) {
-            $asset->kind()->associate($this->kinds::resource('assets', 3))->save();
+            $asset->kind()->associate(Kind::resource('assets', 3))->save();
         });
 
         collect($this->relatedKinds)->reverse()->take(4)->each(function ($kind_id) use ($asset) {
@@ -79,7 +74,7 @@ class RelatedKindsRequiredByKindsTest extends TenantedTestCase
     {
         /** @var \App\Models\Application\Asset $asset */
         $asset = tap(Asset::factory()->create(), function (Asset $asset) {
-            $asset->kind()->associate($this->kinds::resource('assets', 4))->save();
+            $asset->kind()->associate(Kind::resource('assets', 4))->save();
         });
 
         // Combine two valid, with two invalid kinds, in order to satisfy the minimum related records condition.
@@ -101,7 +96,7 @@ class RelatedKindsRequiredByKindsTest extends TenantedTestCase
     {
         /** @var \App\Models\Application\Asset $asset */
         $asset = tap(Asset::factory()->create(), function (Asset $asset) {
-            $asset->kind()->associate($this->kinds::resource('assets', 5))->save();
+            $asset->kind()->associate(Kind::resource('assets', 5))->save();
         });
 
         // Use 5 related records to satisfy the maximum related records condition.

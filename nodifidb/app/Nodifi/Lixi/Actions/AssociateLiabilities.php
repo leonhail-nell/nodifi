@@ -2,7 +2,6 @@
 
 namespace App\Nodifi\Lixi\Actions;
 
-use App\Http\Helpers\JsonApi\Resources;
 use App\Models\Application\Business;
 use App\Models\Application\Expense;
 use App\Models\Application\Liability;
@@ -22,12 +21,12 @@ class AssociateLiabilities extends LixiAction
             ->each(function (LixiLiability $lixiLiability) {
                 /** @var \App\Models\Application\Liability $liability */
                 $liability = $this->getApplication()->liabilities()->save(
-                    Resources::getModel('liabilities')->forceFill($lixiLiability->toNodifi())
+                    Liability::make()->forceFill($lixiLiability->toNodifi())
                 );
 
                 /** @var \App\Models\Application\Expense $expense */
                 $expense = $this->getApplication()->expenses()->save(
-                    Resources::getModel('expenses')->forceFill([
+                    Expense::make()->forceFill([
                         'kind_id' => $lixiLiability->type->expenseKind(),
                         'payment_amount' => $lixiLiability->monthlyRepaymentAmount(),
                         'payment_frequency' => Frequency::monthly()->value,
@@ -58,7 +57,7 @@ class AssociateLiabilities extends LixiAction
     private function associatePeople(Collection $people, Liability $liability, Expense $expense): void
     {
         $people
-            ->map(fn ($party) => Resources::getModel('people')->forceFill([
+            ->map(fn ($party) => Person::make()->forceFill([
                 'id' => $this->getFamResource($party),
             ]))
             ->each(function (Person $person) use ($liability, $expense) {
@@ -70,7 +69,7 @@ class AssociateLiabilities extends LixiAction
     private function associateBusinesses(Collection $businesses, Liability $liability, Expense $expense): void
     {
         $businesses
-            ->map(fn ($party) => Resources::getModel('businesses')->forceFill([
+            ->map(fn ($party) => Business::make()->forceFill([
                 'id' => $this->getFamResource($party),
             ]))
             ->each(function (Business $business) use ($liability, $expense) {

@@ -2,8 +2,8 @@
 
 namespace App\Nodifi\Lixi\Resources\Package\Content\Application;
 
-use App\Http\Helpers\JsonApi\Resources;
-use App\Nodifi\Enum\Kinds\Person;
+use App\Models\Application\Person;
+use App\Nodifi\Enum\Kinds\Person as PersonKind;
 use App\Nodifi\Lixi\Concerns\ParsesDates;
 use App\Nodifi\Lixi\Concerns\Sequenced;
 use App\Nodifi\Lixi\Concerns\UniquelyIdentified;
@@ -299,7 +299,7 @@ class PersonApplicant extends LixiDataTransferObject implements Applicant
     public function toNodifi(): array
     {
         return [
-            'kind_id' => Person::individual()->value,
+            'kind_id' => PersonKind::individual()->value,
             'first_name' => data_get($this, 'personName.firstName') ?: null,
             'middle_name' => data_get($this, 'personName.middleNames') ?: null,
             'last_name' => data_get($this, 'personName.surname') ?: null,
@@ -322,7 +322,7 @@ class PersonApplicant extends LixiDataTransferObject implements Applicant
             ->flatten(1)
             ->sortByDesc('start_date')
             ->transform(fn ($income) => array_merge($income, [
-                'incomeable_type' => Resources::getModel('people')->getMorphClass(),
+                'incomeable_type' => Person::make()->getMorphClass(),
                 'incomeable_id' => $this->uniqueID,
             ]))
             ->values();

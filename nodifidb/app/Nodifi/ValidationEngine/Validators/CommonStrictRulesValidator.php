@@ -42,7 +42,7 @@ class CommonStrictRulesValidator extends Validator
 
         $type = $resource->type();
 
-        $slugDoesntExist = Resources::getClass("$type")::where(['slug' => $attributes['slug']])->doesntExist();
+        $slugDoesntExist = Resources::getClass($type)::where(['slug' => $attributes['slug']])->doesntExist();
 
         $this->errorMessage = 'Slug is already in use.';
         $this->passed = $slugDoesntExist;

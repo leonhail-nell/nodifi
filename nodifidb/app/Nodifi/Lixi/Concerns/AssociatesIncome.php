@@ -4,6 +4,7 @@ namespace App\Nodifi\Lixi\Concerns;
 
 use App\Http\Helpers\JsonApi\Resources;
 use App\Models\Application\Income;
+use App\Models\Application\Person;
 use Illuminate\Support\Arr;
 
 trait AssociatesIncome
@@ -20,7 +21,7 @@ trait AssociatesIncome
 
         // Create the income record
         tap($this->traveler->getApplication()->incomes()->save(
-            Resources::getModel('incomes')::make()->forceFill($income)
+            Income::make()->forceFill($income)
         ), function (Income $income) use ($incomeableType, $incomeableId, $personId) {
             if ($incomeableType && $incomeableId) {
                 // Associate the income with the corresponding incomeable
@@ -30,7 +31,7 @@ trait AssociatesIncome
             }
 
             // Associate the income with the corresponding person record
-            if ($person = Resources::getModel('people')->find($personId)) {
+            if ($person = Person::find($personId)) {
                 $person->incomes()->attach($income);
             }
         });

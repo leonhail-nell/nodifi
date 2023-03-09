@@ -2,10 +2,10 @@
 
 namespace Tests\Feature\Api\Resources\Fam;
 
-use App\Http\Helpers\JsonApi\Resources;
 use App\Models\Application\Application;
 use App\Models\Application\Business;
 use App\Models\Application\Commitment;
+use App\Models\Application\Kind;
 use App\Models\Application\Loan;
 use App\Models\Application\Person;
 use App\Models\Application\Term;
@@ -96,7 +96,7 @@ class CommitmentTest extends TenantedTestCase
             ]);
 
         $this->assertTrue(
-            Resources::getModel('commitments')->where('application_id', $application->getKey())->exists()
+            Commitment::where('application_id', $application->getKey())->exists()
         );
     }
 
@@ -151,7 +151,7 @@ class CommitmentTest extends TenantedTestCase
                 ],
             ]);
 
-        $this->assertTrue(Resources::getModel('commitments')->where('application_id', $application->getKey())->exists());
+        $this->assertTrue(Commitment::where('application_id', $application->getKey())->exists());
     }
 
     /** @test */
@@ -205,7 +205,7 @@ class CommitmentTest extends TenantedTestCase
                 ],
             ]);
 
-        $this->assertTrue(Resources::getModel('commitments')->where('application_id', $application->getKey())->exists());
+        $this->assertTrue(Commitment::where('application_id', $application->getKey())->exists());
     }
 
     /** @test */
@@ -259,7 +259,7 @@ class CommitmentTest extends TenantedTestCase
                 ],
             ]);
 
-        $this->assertTrue(Resources::getModel('commitments')->where('application_id', $application->getKey())->exists());
+        $this->assertTrue(Commitment::where('application_id', $application->getKey())->exists());
     }
 
     /** @test */
@@ -275,7 +275,7 @@ class CommitmentTest extends TenantedTestCase
             /** @var \App\Models\Application\Part $part */
             $part = $person->parentParts()->create(['priority' => 1]);
             $part->kind()->associate(
-                Resources::getModel('kinds')->make()->forceFill(['id' => Part::applicant()])
+                Kind::make()->forceFill(['id' => (string) Part::applicant()])
             )->save();
         });
 
@@ -335,7 +335,7 @@ class CommitmentTest extends TenantedTestCase
             ]);
 
         $this->assertTrue(
-            Resources::getModel('commitments')->where('application_id', $application->getKey())->exists()
+            Commitment::where('application_id', $application->getKey())->exists()
         );
     }
 
@@ -348,8 +348,7 @@ class CommitmentTest extends TenantedTestCase
         /** @var \App\Models\Application\Term $term */
         $term = Term::factory()->create();
 
-        /** @var \App\Models\Application\Kind $kind */
-        $kind = Resources::getModel('kinds')->make()->forceFill(['id' => Part::applicant()]);
+        $kind = Kind::make()->forceFill(['id' => Part::applicant()]);
 
         /** @var \App\Models\Application\Lender $primary */
         $primary = tap($application->people()->create(['last_name' => 'Doe']), function (Person $person) use ($kind) {
@@ -429,7 +428,7 @@ class CommitmentTest extends TenantedTestCase
             ]);
 
         $this->assertTrue(
-            Resources::getModel('commitments')->where('application_id', $application->getKey())->exists()
+            Commitment::where('application_id', $application->getKey())->exists()
         );
     }
 
@@ -447,7 +446,7 @@ class CommitmentTest extends TenantedTestCase
             /** @var \App\Models\Application\Part $part */
             $part = $business->parentParts()->create(['priority' => 1]);
             $part->kind()->associate(
-                Resources::getModel('kinds')->make()->forceFill(['id' => Part::applicant()])
+                Kind::make()->forceFill(['id' => Part::applicant()])
             )->save();
         });
 
@@ -507,7 +506,7 @@ class CommitmentTest extends TenantedTestCase
             ]);
 
         $this->assertTrue(
-            Resources::getModel('commitments')->where('application_id', $application->getKey())->exists()
+            Commitment::where('application_id', $application->getKey())->exists()
         );
     }
 
@@ -524,7 +523,7 @@ class CommitmentTest extends TenantedTestCase
         $term2 = Term::factory()->create();
 
         /** @var \App\Models\Application\Kind $kind */
-        $kind = Resources::getModel('kinds')->make()->forceFill(['id' => Part::applicant()]);
+        $kind = Kind::make()->forceFill(['id' => Part::applicant()]);
 
         /** @var \App\Models\Application\Person $peoplePrimary */
         $peoplePrimary = tap($application->people()->create([
@@ -563,8 +562,7 @@ class CommitmentTest extends TenantedTestCase
             $part->kind()->associate($kind)->save();
         });
 
-        /** @var \App\User $user */
-        $user = Resources::getModel('users')->max('id');
+        $user = User::max('id');
 
         $this
             ->withResourceType('commitments')
@@ -686,7 +684,7 @@ class CommitmentTest extends TenantedTestCase
             ]);
 
         $this->assertTrue(
-            Resources::getModel('commitments')->where('application_id', $application->getKey())->exists()
+            Commitment::where('application_id', $application->getKey())->exists()
         );
     }
 
@@ -720,7 +718,7 @@ class CommitmentTest extends TenantedTestCase
             ->assertNotFound();
 
         $this->assertTrue(
-            Resources::getModel('commitments')->where('application_id', 'i-do-not-exist')->doesntExist()
+            Commitment::where('application_id', 'i-do-not-exist')->doesntExist()
         );
     }
 
@@ -754,7 +752,7 @@ class CommitmentTest extends TenantedTestCase
             ->assertNotFound();
 
         $this->assertTrue(
-            Resources::getModel('commitments')->where('application_id', $application->getKey())->doesntExist()
+            Commitment::where('application_id', $application->getKey())->doesntExist()
         );
     }
 
@@ -799,7 +797,7 @@ class CommitmentTest extends TenantedTestCase
             ->assertNotFound();
 
         $this->assertTrue(
-            Resources::getModel('commitments')->where('application_id', $application->getKey())->doesntExist()
+            Commitment::where('application_id', $application->getKey())->doesntExist()
         );
     }
 
@@ -844,7 +842,7 @@ class CommitmentTest extends TenantedTestCase
             ->assertNotFound();
 
         $this->assertTrue(
-            Resources::getModel('commitments')->where('application_id', $application->getKey())->doesntExist()
+            Commitment::where('application_id', $application->getKey())->doesntExist()
         );
     }
 
@@ -889,7 +887,7 @@ class CommitmentTest extends TenantedTestCase
             ->assertNotFound();
 
         $this->assertTrue(
-            Resources::getModel('commitments')->where('application_id', $application->getKey())->doesntExist()
+            Commitment::where('application_id', $application->getKey())->doesntExist()
         );
     }
 

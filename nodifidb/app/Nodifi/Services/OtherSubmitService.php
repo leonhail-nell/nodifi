@@ -2,7 +2,6 @@
 
 namespace App\Nodifi\Services;
 
-use App\Http\Helpers\JsonApi\Resources;
 use App\Models\Application\Application;
 use App\Nodifi\Enum\Values\ApplicationStage;
 use App\Nodifi\Enum\Values\ApplicationStatus;
@@ -53,7 +52,7 @@ class OtherSubmitService extends Service
                 'nullable',
             ],
         ])->after(function ($validator) {
-            $this->application = Resources::getModel('applications')->firstWhere('guid', $this->data('data.application'));
+            $this->application = Application::firstWhere('guid', $this->data('data.application'));
 
             if ($this->application && $this->application->target?->isAssister()) {
                 $validator->errors()->add('application', "Can not change target from 'Assister' to 'Other'");

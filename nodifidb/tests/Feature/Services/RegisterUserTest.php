@@ -4,7 +4,6 @@ namespace Tests\Feature\Services;
 
 use App\Events\Services\TriggeredService;
 use App\Events\User\Registered;
-use App\Http\Helpers\JsonApi\Resources;
 use App\User;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Event;
@@ -23,7 +22,7 @@ class RegisterUserTest extends TenantedTestCase
     {
         Event::fake([TriggeredService::class, Registered::class]);
 
-        $next = Resources::getModel('users')->nextId();
+        $next = User::make()->nextId();
         $username = "hoity.otoity.{$next}";
 
         $this
@@ -45,12 +44,9 @@ class RegisterUserTest extends TenantedTestCase
             ])
             ->assertJsonMissing(['password']);
 
-        /** @var \App\User $user */
-        $user = Resources::getModel('users')
-            ->with('groups', 'roles', 'userSetting')
-            ->firstWhere('username', $username);
+        $user = User::with('groups', 'roles', 'userSetting')->firstWhere('username', $username);
 
-        $this->assertInstanceOf(Resources::getClass('users'), $user);
+        $this->assertInstanceOf(User::class, $user);
         $this->assertTrue($user->groups->isEmpty());
         $this->assertTrue($user->hasRole('registered'));
         $this->assertTrue($user->userSetting->where([

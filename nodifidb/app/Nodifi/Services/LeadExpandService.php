@@ -4,7 +4,7 @@ namespace App\Nodifi\Services;
 
 use App\Events\Lead\Expand;
 use App\Http\Helpers\Business\TemplateHelpers;
-use App\Http\Helpers\JsonApi\Resources;
+use App\Models\Application\Kind;
 use App\Nodifi\Enum\Values\ApplicationStage;
 use App\Nodifi\Enum\Values\ApplicationStatus;
 use App\Nodifi\Enum\Values\Form;
@@ -209,7 +209,7 @@ class LeadExpandService extends Service
         }
 
         // * Conditionally Create Purchase ------------------------------------------------------------
-        $kind = Resources::getClass('kinds')::firstWhere([
+        $kind = Kind::firstWhere([
             'id' => $lead->purchase_1_kind,
             'resource' => 'purchases',
         ]);

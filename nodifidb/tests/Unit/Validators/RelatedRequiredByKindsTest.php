@@ -2,7 +2,6 @@
 
 namespace Tests\Unit\Validators;
 
-use App\Http\Helpers\JsonApi\Resources;
 use App\Models\Application\Asset;
 use App\Models\Application\Business;
 use App\Models\Application\Kind;
@@ -26,7 +25,7 @@ class RelatedRequiredByKindsTest extends TenantedTestCase
     {
         parent::setUp();
 
-        $this->kinds = Resources::getModel('kinds');
+        $this->kinds = Kind::make();
 
         $this->validator = new RelatedRequiredByKindsValidator;
 

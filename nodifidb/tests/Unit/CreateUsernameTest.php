@@ -2,8 +2,8 @@
 
 namespace Tests\Unit;
 
-use App\Http\Helpers\JsonApi\Resources;
 use App\Http\Helpers\TenantUserHelpers;
+use App\User;
 use Tests\TenantedTestCase;
 
 class CreateUsernameTest extends TenantedTestCase
@@ -15,7 +15,7 @@ class CreateUsernameTest extends TenantedTestCase
      */
     public function it_generates_usernames_as_expected(string $firstName, string $lastName, string $expected)
     {
-        $next = Resources::getModel('users')->nextId();
+        $next = User::make()->nextId();
 
         $this->assertSame(
             "{$expected}.{$next}",
@@ -26,7 +26,7 @@ class CreateUsernameTest extends TenantedTestCase
     /** @test */
     public function it_uses_a_random_string_if_first_name_is_missing()
     {
-        $next = Resources::getModel('users')->nextId();
+        $next = User::make()->nextId();
 
         $this->assertMatchesRegularExpression('/^[a-z0-9]{6}\.\d+$/i', $username = TenantUserHelpers::createUsername('', 'Last'));
         $this->assertStringEndsWith(".{$next}", $username);
@@ -35,7 +35,7 @@ class CreateUsernameTest extends TenantedTestCase
     /** @test */
     public function it_uses_a_random_string_if_first_name_is_null()
     {
-        $next = Resources::getModel('users')->nextId();
+        $next = User::make()->nextId();
 
         $this->assertMatchesRegularExpression('/^[a-z0-9]{6}\.\d+$/i', $username = TenantUserHelpers::createUsername(null, 'Last'));
         $this->assertStringEndsWith(".{$next}", $username);
@@ -44,7 +44,7 @@ class CreateUsernameTest extends TenantedTestCase
     /** @test */
     public function it_uses_a_random_string_if_last_name_is_missing()
     {
-        $next = Resources::getModel('users')->nextId();
+        $next = User::make()->nextId();
 
         $this->assertMatchesRegularExpression('/^[a-z0-9]{6}\.\d+$/i', $username = TenantUserHelpers::createUsername('First', ''));
         $this->assertStringEndsWith(".{$next}", $username);
@@ -53,7 +53,7 @@ class CreateUsernameTest extends TenantedTestCase
     /** @test */
     public function it_uses_a_random_string_if_last_name_is_null()
     {
-        $next = Resources::getModel('users')->nextId();
+        $next = User::make()->nextId();
 
         $this->assertMatchesRegularExpression('/^[a-z0-9]{6}\.\d+$/i', $username = TenantUserHelpers::createUsername('First', null));
         $this->assertStringEndsWith(".{$next}", $username);
@@ -62,7 +62,7 @@ class CreateUsernameTest extends TenantedTestCase
     /** @test */
     public function it_uses_a_random_string_if_both_names_missing()
     {
-        $next = Resources::getModel('users')->nextId();
+        $next = User::make()->nextId();
 
         $this->assertMatchesRegularExpression('/^[a-z0-9]{6}\.\d+$/i', $username = TenantUserHelpers::createUsername('', ''));
         $this->assertStringEndsWith(".{$next}", $username);
@@ -71,7 +71,7 @@ class CreateUsernameTest extends TenantedTestCase
     /** @test */
     public function it_uses_a_random_string_if_both_names_null()
     {
-        $next = Resources::getModel('users')->nextId();
+        $next = User::make()->nextId();
 
         $this->assertMatchesRegularExpression('/^[a-z0-9]{6}\.\d+$/i', $username = TenantUserHelpers::createUsername(null, null));
         $this->assertStringEndsWith(".{$next}", $username);
@@ -80,7 +80,7 @@ class CreateUsernameTest extends TenantedTestCase
     /** @test */
     public function it_uses_a_random_string_if_names_omitted()
     {
-        $next = Resources::getModel('users')->nextId();
+        $next = User::make()->nextId();
 
         $this->assertMatchesRegularExpression('/^[a-z0-9]{6}\.\d+$/i', $username = TenantUserHelpers::createUsername());
         $this->assertStringEndsWith(".{$next}", $username);

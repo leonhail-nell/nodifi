@@ -56,7 +56,7 @@ class NullFieldsTest extends TenantedTestCase
         // Box resources are created with attributes returned from an external source
         if (! in_array($resource, ['boxes'])) {
             $this->assertDatabaseHas(
-                Resources::getModel($resource)->getTable(),
+                Resources::getModel($resource),
                 FactoryHelpers::normalise($attributes)->toArray()
             );
         }
@@ -89,7 +89,7 @@ class NullFieldsTest extends TenantedTestCase
         // Box resources are created with attributes returned from an external source
         if (! in_array($resourceType, ['boxes'])) {
             $this->assertDatabaseHas(
-                Resources::getModel($resourceType)->getTable(),
+                Resources::getModel($resourceType),
                 FactoryHelpers::normalise($attributes)->toArray()
             );
         }

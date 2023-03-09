@@ -287,12 +287,12 @@ public function it_does_a_thing_with_an_actor()
     $actor = $this->resolveActor('admin');
 
     // Same as
-    $actor = Resources::getModel('users')->firstWhere('username', 'testing.admin');
+    $actor = User::firstWhere('username', 'testing.admin');
 
     $customActor = $this->resolveActor('michael.dyrynda', false);
 
     // Same as
-    $actor = Resources::getModel('users')->firstWhere('username', 'michael.dyrynda');
+    $actor = User::firstWhere('username', 'michael.dyrynda');
 }
 ```
 

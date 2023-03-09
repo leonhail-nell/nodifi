@@ -87,7 +87,7 @@ class PartKindValidator extends RelatedRequiredValidator implements ValidatorInt
         $range = $this->descMinMax();
         $relationship = $this->relationship;
 
-        $kinds = Resources::getClass('kinds');
+        $kinds = Kind::class;
         $relatedKinds = [];
         foreach ($this->data['related']['kinds'] as $kindId) {
             $name = $kinds::find($kindId)->name;

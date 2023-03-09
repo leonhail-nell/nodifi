@@ -2,7 +2,6 @@
 
 namespace Tests\Unit\Models;
 
-use App\Http\Helpers\JsonApi\Resources;
 use App\Models\Application\Lead;
 use App\Nodifi\Enum\Values\Form;
 use App\Nodifi\Enum\Values\LeadType;
@@ -60,7 +59,7 @@ class LeadTest extends TenantedTestCase
             'form' => null,
         ]);
 
-        $this->assertSame(1, Resources::getModel('leads')->form($lead->form)->count());
+        $this->assertDatabaseCount(Lead::form($lead->form), 1);
     }
 
     /**

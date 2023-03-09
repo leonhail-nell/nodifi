@@ -2,7 +2,6 @@
 
 namespace Tests\Unit\Models;
 
-use App\Http\Helpers\JsonApi\Resources;
 use App\Lenders\Integrations\NowFinance\Credentials\Unsecured as NowFinanceUnsecured;
 use App\Models\Application\Connector;
 use App\Models\Application\ConnectorType;
@@ -15,10 +14,10 @@ class UserTest extends TenantedTestCase
     public function it_fetches_the_next_id()
     {
         // Get the current maximum ID value
-        $latest = Resources::getModel('users')->max('id');
+        $latest = User::max('id');
 
         // Make sure that the nextId is the current latest + 1
-        $this->assertSame($latest + 1, Resources::getModel('users')->nextId());
+        $this->assertSame($latest + 1, User::make()->nextId());
     }
 
     /** @test */

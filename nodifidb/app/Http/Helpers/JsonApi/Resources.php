@@ -4,6 +4,7 @@ namespace App\Http\Helpers\JsonApi;
 
 use App\Http\Helpers\CommonHelpers;
 use App\Http\Helpers\Console;
+use App\Role;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\Cache;
@@ -207,7 +208,7 @@ class Resources
 
     public static function hasBasePermissions($action, $resource, $level = null)
     {
-        return self::getClass('roles')::basePermissions($action, $resource, $level)->exists();
+        return Role::basePermissions($action, $resource, $level)->exists();
     }
 
     public static function __callStatic($name, $arguments)

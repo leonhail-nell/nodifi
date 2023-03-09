@@ -139,7 +139,7 @@ final class TenantAppManagerTest extends FamResourceTest
             $this->assertSame(1, $application->{$method}()->count());
         } else {
             $this->assertDatabaseHas(
-                Resources::getModel($resource)->getTable(),
+                Resources::getModel($resource),
                 FactoryHelpers::normalise($attributes)->toArray()
             );
         }

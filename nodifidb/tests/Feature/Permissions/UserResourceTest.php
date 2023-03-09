@@ -2,7 +2,7 @@
 
 namespace Tests\Feature\Permissions;
 
-use App\Http\Helpers\JsonApi\Resources;
+use App\User;
 use CloudCreativity\LaravelJsonApi\Testing\MakesJsonApiRequests;
 use Laravel\Passport\Passport;
 use Tests\Concerns\AuthenticatesApiUsers;
@@ -27,7 +27,7 @@ class UserResourceTest extends TenantedTestCase
             ->doSearch([])
             ->assertStatus(200)
             ->assertFetchedMany(
-                Resources::getModel('users')->whereIn('username', $visible)->pluck('id')
+                User::class::whereIn('username', $visible)->pluck('id')
             );
     }
 

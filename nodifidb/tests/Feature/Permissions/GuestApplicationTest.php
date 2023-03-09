@@ -2,7 +2,6 @@
 
 namespace Tests\Feature\Permissions;
 
-use App\Http\Helpers\JsonApi\Resources;
 use App\Models\Application\Application;
 use App\Models\Application\Group;
 use App\Models\Application\Person;
@@ -23,11 +22,11 @@ class GuestApplicationTest extends TenantedTestCase
         $this
             ->withResourceType('applications')
             ->doCreate($this->payload('create-application', [
-                'group' => Resources::getModel('groups')->value('id'),
+                'group' => Group::value('id'),
             ]), [], $this->authenticateAsGuest())
             ->assertStatus(201);
 
-        $this->assertSame(1, Resources::getModel('applications')->count());
+        $this->assertDatabaseCount(Application::class, 1);
     }
 
     /** @test */
@@ -82,9 +81,9 @@ class GuestApplicationTest extends TenantedTestCase
             ], $this->authenticateAsGuest())
             ->assertForbidden();
 
-        $this->assertTrue(
-            Resources::getModel('applications')->where('id', $application->id)->exists()
-        );
+        $this->assertDatabaseHas(Application::class, [
+            'id' => $theirs->id,
+        ]);
     }
 
     /** @test */
@@ -143,9 +142,9 @@ class GuestApplicationTest extends TenantedTestCase
             ], $this->authenticateAsGuest())
             ->assertForbidden();
 
-        $this->assertTrue(
-            Resources::getModel('applications')->where('id', $theirs->id)->exists()
-        );
+        $this->assertDatabaseHas(Application::class, [
+            'id' => $theirs->id,
+        ]);
     }
 
     // Group app manager
@@ -162,7 +161,7 @@ class GuestApplicationTest extends TenantedTestCase
             ]), [], $this->authenticateAs($actor))
             ->assertStatus(201);
 
-        $this->assertSame(1, Resources::getModel('applications')->count());
+        $this->assertDatabaseCount(Application::class, 1);
     }
 
     /** @test */
@@ -217,9 +216,9 @@ class GuestApplicationTest extends TenantedTestCase
             ->doDelete($application->id, [], $this->authenticateAs($actor))
             ->assertNoContent();
 
-        $this->assertTrue(
-            Resources::getModel('applications')->where('id', $application->id)->doesntExist()
-        );
+        $this->assertDatabaseMissing(Application::class, [
+            'id' => $application->id,
+        ]);
     }
 
     /** @test */

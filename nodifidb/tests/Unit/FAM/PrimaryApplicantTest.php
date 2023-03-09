@@ -2,8 +2,8 @@
 
 namespace Tests\Unit\FAM;
 
-use App\Http\Helpers\JsonApi\Resources;
 use App\Models\Application\Application;
+use App\Models\Application\Kind;
 use App\Models\Application\Person;
 use Tests\Concerns\FactoryHelpers;
 use Tests\TenantedTestCase;
@@ -19,8 +19,7 @@ class PrimaryApplicantTest extends TenantedTestCase
         /** @var \App\Models\Application\Application $application */
         $application = Application::factory()->create();
 
-        /** @var \App\Models\Application\Kind $kind */
-        $kind = Resources::getModel('kinds')->firstWhere([
+        $kind = Kind::firstWhere([
             'resource' => 'parts',
             'name' => 'Applicant',
         ]);

@@ -3,7 +3,7 @@
 namespace App\Nodifi\ValidationEngine\Validators;
 
 use App\Http\Helpers\JsonApi\RequestResource;
-use App\Http\Helpers\JsonApi\Resources;
+use App\Models\Application\Application;
 
 class AppStatusValidator extends Validator
 {
@@ -17,7 +17,7 @@ class AppStatusValidator extends Validator
     {
         if ($resource->requestMethod() == 'create') {
             $appid = collect($resource->relationships('application'))->first()[1];
-            $app = Resources::getClass('applications')::find($appid);
+            $app = Application::find($appid);
         } else {
             $app = $resource->record()->application ?? null;
         }

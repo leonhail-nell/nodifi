@@ -2,7 +2,6 @@
 
 namespace Database\Seeders\DataMassage;
 
-use App\Http\Helpers\JsonApi\Resources;
 use App\Models\Application\Application;
 use App\Models\Application\Lead;
 use App\Nodifi\Enum\Values\Form;
@@ -33,8 +32,7 @@ class FLX8952ExpandLeads extends Seeder
             ->whereNull('expanded')
             ->where('form', Form::tickNFlick()->value);
 
-        return Resources::getModel('applications')
-            ->with(['leads' => $leadCondition])
+        return Application::with(['leads' => $leadCondition])
             ->whereHas('leads', $leadCondition)
             ->where('created_at', '>=', Date::now()->subDays(90));
     }

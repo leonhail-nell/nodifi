@@ -2,7 +2,7 @@
 
 namespace App\Nodifi\Lixi\Actions;
 
-use App\Http\Helpers\JsonApi\Resources;
+use App\Models\Application\Business;
 use App\Nodifi\Lixi\Resources\Contracts\UniquelyIdentifiable;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\TrustApplicant;
 
@@ -17,7 +17,7 @@ class AssociateTrustApplicants extends LixiAction
                 $this->setFamResource(
                     $applicant->identifier(),
                     $this->getApplication()->businesses()->save(
-                        Resources::getModel('businesses')->forceFill($applicant->toNodifi())
+                        Business::make()->forceFill($applicant->toNodifi())
                     )->getKey()
                 );
             });

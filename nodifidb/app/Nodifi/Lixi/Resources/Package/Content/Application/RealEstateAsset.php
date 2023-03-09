@@ -2,7 +2,7 @@
 
 namespace App\Nodifi\Lixi\Resources\Package\Content\Application;
 
-use App\Http\Helpers\JsonApi\Resources;
+use App\Models\Application\Asset;
 use App\Nodifi\Enum\Kinds\Income;
 use App\Nodifi\Enum\Values\EmploymentJobStatus;
 use App\Nodifi\Enum\Values\Frequency;
@@ -222,7 +222,7 @@ class RealEstateAsset extends LixiDataTransferObject implements IdentifiesOwners
     {
         return [
             'person_id' => $this->ownership()->keys()->first(),
-            'incomeable_type' => Resources::getModel('assets')->getMorphClass(),
+            'incomeable_type' => Asset::make()->getMorphClass(),
             'incomeable_id' => $this->uniqueID,
             'kind_id' => Income::rentalIncome()->value,
             'address_id' => $this->x_Address,

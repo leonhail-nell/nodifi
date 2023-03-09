@@ -121,7 +121,7 @@ class AppConvertService extends Service
 
     private function convert()
     {
-        $app = Resources::getClass('applications')::where('id', $this->application_id)->first();
+        $app = Application::find($this->application_id);
 
         if (! $app->accessible('update')) {
             abort(403, 'You have no access to this application.');

@@ -2,7 +2,6 @@
 
 namespace Tests\Unit\Models;
 
-use App\Http\Helpers\JsonApi\Resources;
 use App\Models\Application\Occupancy;
 use Tests\TenantedTestCase;
 
@@ -17,8 +16,7 @@ class OccupancyTest extends TenantedTestCase
         /** @var \App\Models\Application\Occupancy $other */
         $previous = Occupancy::factory()->previous()->create();
 
-        /** @var \Illuminate\Database\Eloquent\Collection<int, \App\Models\Application\Occupancy> $occupancies */
-        $occupancies = Resources::getModel('occupancies')::current()->get();
+        $occupancies = Occupancy::current()->get();
 
         $this->assertTrue($occupancies->contains('id', $current->id));
         $this->assertTrue($current->isCurrent());
@@ -36,8 +34,7 @@ class OccupancyTest extends TenantedTestCase
         /** @var \App\Models\Application\Occupancy $other */
         $previous = Occupancy::factory()->previous()->create();
 
-        /** @var \Illuminate\Database\Eloquent\Collection<int, \App\Models\Application\Occupancy> $occupancies */
-        $occupancies = Resources::getModel('occupancies')::previous()->get();
+        $occupancies = Occupancy::previous()->get();
 
         $this->assertFalse($occupancies->contains('id', $current->id));
         $this->assertFalse($current->isPrevious());

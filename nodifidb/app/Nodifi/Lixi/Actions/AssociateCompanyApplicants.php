@@ -2,7 +2,6 @@
 
 namespace App\Nodifi\Lixi\Actions;
 
-use App\Http\Helpers\JsonApi\Resources;
 use App\Models\Application\Business;
 use App\Nodifi\Lixi\Resources\Contracts\UniquelyIdentifiable;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\CompanyApplicant;
@@ -19,7 +18,7 @@ class AssociateCompanyApplicants extends LixiAction
                     $applicant->identifier(),
                     /** @var \App\Models\Application\Business $business */
                     ($business = $this->getApplication()->businesses()->save(
-                        Resources::getModel('businesses')->forceFill($applicant->toNodifi())
+                        Business::make()->forceFill($applicant->toNodifi())
                     ))->getKey()
                 );
 

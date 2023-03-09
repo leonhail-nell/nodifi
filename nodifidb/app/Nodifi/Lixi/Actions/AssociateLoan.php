@@ -2,7 +2,7 @@
 
 namespace App\Nodifi\Lixi\Actions;
 
-use App\Http\Helpers\JsonApi\Resources;
+use App\Models\Application\Loan as ApplicationLoan;
 use App\Nodifi\Enum\Kinds\Loan;
 use App\Nodifi\Enum\Values\LoanType;
 
@@ -10,7 +10,7 @@ class AssociateLoan extends LixiAction
 {
     public function execute(): void
     {
-        $this->getApplication()->loan()->save(Resources::getModel('loans')->forceFill([
+        $this->getApplication()->loan()->save(ApplicationLoan::make()->forceFill([
             'kind_id' => $this->request->input('loans.kind') ?: Loan::individual()->value,
             'loan_type' => $this->request->input('loans.type') ?: LoanType::assetFinance()->value,
             'lead_purpose' => $this->request->input('loans.product'),

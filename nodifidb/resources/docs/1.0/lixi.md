@@ -254,7 +254,7 @@ $traveler
 The integer identifiers may also be used for making slim models, when models resources are required for relating resources.
 
 ```php
-Resources::getModel('assets')->forceFill([
+Asset::make()->forceFill([
     'id' => $traveler->getFamResource($asset->uniqueID),
 ])->incomes()->attach($income);
 ```

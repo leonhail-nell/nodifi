@@ -2,7 +2,6 @@
 
 namespace App\Nodifi\Lixi\Actions;
 
-use App\Http\Helpers\JsonApi\Resources;
 use App\Models\Application\Expense;
 use App\Models\Application\Person;
 use App\Nodifi\Enum\Kinds\Expense as ExpenseKind;
@@ -52,7 +51,7 @@ class AssociateOtherCommitments extends LixiAction
                 ->filter(fn ($percent) => $percent > 0)
                 ->keys()
                 ->filter(fn ($owner) => $this->hasFamResource($owner))
-                ->map(fn ($owner) => Resources::getModel('people')->forceFill(['id' => $this->getFamResource($owner)]))
+                ->map(fn ($owner) => Person::make()->forceFill(['id' => $this->getFamResource($owner)]))
                 ->each(fn (Person $person) => $expense->people()->attach($person));
 
             $expense->save();

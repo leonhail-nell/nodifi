@@ -2,7 +2,6 @@
 
 namespace App\Nodifi\Lixi\Actions;
 
-use App\Http\Helpers\JsonApi\Resources;
 use App\Models\Application\Part;
 use App\Models\Application\Person;
 use App\Nodifi\Enum\Kinds\Part as PartKind;
@@ -58,7 +57,7 @@ class AssociatePersonApplicants extends LixiAction
                 $this->setFamResource(
                     $applicant->identifier(),
                     ($person = $this->createPerson(
-                        Resources::getModel('people')->forceFill($this->prepareApplicant($applicant))->toArray()
+                        Person::make()->forceFill($this->prepareApplicant($applicant))->toArray()
                     ))->getKey()
                 );
 

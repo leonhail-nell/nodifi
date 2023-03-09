@@ -6,6 +6,7 @@ use App\Http\Helpers\JsonApi\Resources;
 use App\Models\Application\Application;
 use App\Models\Application\Assister;
 use App\Models\Application\Bid;
+use App\Models\Application\BidLender;
 use App\Models\Application\Lender;
 use App\User;
 use CloudCreativity\LaravelJsonApi\Testing\MakesJsonApiRequests;
@@ -93,10 +94,10 @@ abstract class FamResourceTest extends TenantedTestCase
 
         // Box resources have values set from the creation of the external resource
         if ($resource === 'boxes') {
-            $this->assertSame(1, Resources::getModel($resource)->count());
+            $this->assertDatabaseCount(Resources::getModel($resource), 1);
         } else {
             $this->assertDatabaseHas(
-                Resources::getModel($resource)->getTable(),
+                Resources::getModel($resource),
                 FactoryHelpers::normalise($attributes)->toArray()
             );
         }
@@ -146,11 +147,9 @@ abstract class FamResourceTest extends TenantedTestCase
             ->assertOk();
 
         if ($resource === 'bid-lenders') {
-            Resources::getModel('bid-lenders')
-                ->where(FactoryHelpers::normalise($attributes)->toArray())
-                ->exists();
+            BidLender::where(FactoryHelpers::normalise($attributes)->toArray())->exists();
         } else {
-            $this->assertDatabaseHas(Resources::getModel($resource)->getTable(), array_merge([
+            $this->assertDatabaseHas(Resources::getModel($resource), array_merge([
                 'id' => $related->getKey(),
                 'application_id' => $this->application->getKey(),
             ], FactoryHelpers::normalise($attributes)->toArray()));

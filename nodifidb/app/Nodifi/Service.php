@@ -4,7 +4,7 @@ namespace App\Nodifi;
 
 use App\Events\Services\TriggeredService;
 use App\Http\Helpers\CommonHelpers;
-use App\Http\Helpers\JsonApi\Resources;
+use App\Models\Application\Application;
 use Exception;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\Event;
@@ -249,7 +249,7 @@ abstract class Service
             return;
         }
 
-        $application = Resources::getClass('applications')::firstWhere('guid', $this->data('data.application'));
+        $application = Application::firstWhere('guid', $this->data('data.application'));
 
         $service = Str::camel($this->name);
 

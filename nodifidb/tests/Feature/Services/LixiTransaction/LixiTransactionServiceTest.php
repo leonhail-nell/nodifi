@@ -3,8 +3,8 @@
 namespace Tests\Feature\Services\LixiTransaction;
 
 use App\Events\Services\TriggeredService;
-use App\Http\Helpers\JsonApi\Resources;
 use App\Models\Application\Application;
+use App\Models\Application\Group;
 use App\Models\Application\Person;
 use App\Nodifi\Enum\Kinds\Loan as LoanKind;
 use App\Nodifi\Enum\Values\ApplicationType;
@@ -63,7 +63,7 @@ class LixiTransactionServiceTest extends TenantedTestCase
             ->assertCreated();
 
         tap(
-            Resources::getModel('applications')->with('owner.groups')->firstWhere('guid', $response->json('application.guid')),
+            Application::with('owner.groups')->firstWhere('guid', $response->json('application.guid')),
             function (Application $application) use ($actor, $user, $owner) {
                 $this->assertSame('Lixi-the-uuid-is-unique (LoanScenario-2521439-)', $application->source_external_reference);
                 $this->assertTrue($application->owner->is($owner));
@@ -113,7 +113,7 @@ class LixiTransactionServiceTest extends TenantedTestCase
             ->assertCreated();
 
         tap(
-            Resources::getModel('applications')->with('owner.groups')->firstWhere('guid', $response->json('application.guid')),
+            Application::with('owner.groups')->firstWhere('guid', $response->json('application.guid')),
             function (Application $application) use ($actor) {
                 $this->assertSame(0, $application->users()->where('user_id', $actor->getKey())->count());
             }
@@ -150,10 +150,7 @@ class LixiTransactionServiceTest extends TenantedTestCase
             ])
             ->assertCreated();
 
-        /** @var \App\Models\Application\Application $application */
-        $application = Resources::getModel('applications')
-            ->with('loan', 'owner')
-            ->firstWhere('guid', $response->json('application.guid'));
+        $application = Application::with('loan', 'owner')->firstWhere('guid', $response->json('application.guid'));
 
         tap($application, function (Application $application) use ($owner) {
             $this->assertTrue($owner->is($application->owner));
@@ -175,7 +172,7 @@ class LixiTransactionServiceTest extends TenantedTestCase
         $actor = tap($this->resolveActor('admin'), function (User $actor) {
             Passport::actingAs($actor);
 
-            $actor->groups()->save(Resources::getModel('groups')->forceFill([
+            $actor->groups()->save(Group::make()->forceFill([
                 'name' => 'My Group',
                 'slug' => 'my-group',
                 'can_own_applications' => 1,
@@ -238,8 +235,7 @@ class LixiTransactionServiceTest extends TenantedTestCase
             ])
             ->assertCreated();
 
-        /** @var \App\Models\Application\Application $application */
-        $application = Resources::getModel('applications')
+        $application = Application::query()
             ->with('people', 'calculation')
             ->firstWhere('guid', $response->json('application.guid'));
 
@@ -292,9 +288,21 @@ class LixiTransactionServiceTest extends TenantedTestCase
             ->assertCreated();
 
         /** @var \App\Models\Application\Application $application */
-        $application = Resources::getModel('applications')
-            ->with('owner', 'users', 'group', 'loan', 'calculation', 'addresses', 'people', 'businesses', 'liabilities', 'assets', 'incomes', 'expenses', 'occupancies')
-            ->firstWhere('guid', $response->json('application.guid'));
+        $application = Application::with([
+            'owner',
+            'users',
+            'group',
+            'loan',
+            'calculation',
+            'addresses',
+            'people',
+            'businesses',
+            'liabilities',
+            'assets',
+            'incomes',
+            'expenses',
+            'occupancies',
+        ])->firstWhere('guid', $response->json('application.guid'));
 
         $this->assertNotNull($application);
 

@@ -2,11 +2,11 @@
 
 namespace App\Nodifi\Lixi\Actions;
 
-use App\Http\Helpers\JsonApi\Resources;
+use App\Models\Application\Address;
 use App\Nodifi\Lixi\Concerns\AssociatesOwnership;
 use App\Nodifi\Lixi\LixiDataTransferObject;
 use App\Nodifi\Lixi\Resources\Contracts\UniquelyIdentifiable;
-use App\Nodifi\Lixi\Resources\Types\Address;
+use App\Nodifi\Lixi\Resources\Types\Address as AddressType;
 use Illuminate\Support\Arr;
 
 class AssociateAddresses extends LixiAction
@@ -18,11 +18,11 @@ class AssociateAddresses extends LixiAction
         collect($this->getPackage()->application()->address)
             ->reject(fn (UniquelyIdentifiable $r) => blank($r->identifier()))
             ->reject(fn (UniquelyIdentifiable $r) => $this->hasFamResource($r->identifier()))
-            ->each(function (Address $object) {
+            ->each(function (AddressType $object) {
                 $this->setFamResource(
                     $object->identifier(),
                     ($this->getApplication()->addresses()->save(
-                        Resources::getModel('addresses')->forceFill($this->prepareResource($object))
+                        Address::make()->forceFill($this->prepareResource($object))
                     ))->getKey(),
                 );
             });

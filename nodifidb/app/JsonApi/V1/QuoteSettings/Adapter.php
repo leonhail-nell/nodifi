@@ -2,8 +2,8 @@
 
 namespace App\JsonApi\V1\QuoteSettings;
 
-use App\Http\Helpers\JsonApi\Resources;
 use App\JsonApi\V1\BaseAdapter;
+use App\User;
 use CloudCreativity\LaravelJsonApi\Document\ResourceObject;
 use Illuminate\Support\Facades\Auth;
 
@@ -19,7 +19,7 @@ class Adapter extends BaseAdapter
     private function attachOwner($quoteSetting)
     {
         $userInPayload = $quoteSetting->owner();
-        $user = (config('app.env') == 'testing') ? Resources::getModel('users')::first() : Auth::user();
+        $user = (config('app.env') == 'testing') ? User::first() : Auth::user();
 
         if ($userInPayload->doesntExist() && $user) {
             $quoteSetting->owner()->associate($user)->save();

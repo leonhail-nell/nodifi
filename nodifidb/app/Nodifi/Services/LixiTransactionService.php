@@ -2,7 +2,6 @@
 
 namespace App\Nodifi\Services;
 
-use App\Http\Helpers\JsonApi\Resources;
 use App\Http\Requests\LixiTransactionRequest;
 use App\Models\Application\Group;
 use App\Nodifi\Lixi\LixiPackage;
@@ -58,7 +57,7 @@ class LixiTransactionService extends Service
             App::make(LixiTransactionRequest::class);
 
             $this->package = new LixiPackage(static::$request->json('lixi'));
-            $this->group = Resources::getModel('groups')->find(static::$request->json('groups.id'));
+            $this->group = Group::find(static::$request->json('groups.id'));
         } catch (Throwable $e) {
             Log::warning("Invalid Lixi transaction request. {$e->getMessage()}", [
                 'request-id' => $this->requestId(),

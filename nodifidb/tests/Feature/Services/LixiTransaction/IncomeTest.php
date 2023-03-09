@@ -2,7 +2,7 @@
 
 namespace Tests\Feature\Services\LixiTransaction;
 
-use App\Http\Helpers\JsonApi\Resources;
+use App\Models\Application\Application;
 use App\Models\Application\Income;
 use App\User;
 use Laravel\Passport\Passport;
@@ -44,8 +44,7 @@ class IncomeTest extends TenantedTestCase
             ])
             ->assertCreated();
 
-        /** @var \App\Models\Application\Application $application */
-        $application = Resources::getModel('applications')
+        $application = Application::query()
             ->with('incomes', "{$resource}.incomes")
             ->firstWhere('guid', $response->json('application.guid'));
 
@@ -84,10 +83,7 @@ class IncomeTest extends TenantedTestCase
             ])
             ->assertCreated();
 
-        /** @var \App\Models\Application\Application $application */
-        $application = Resources::getModel('applications')
-            ->with('people.incomes')
-            ->firstWhere('guid', $response->json('application.guid'));
+        $application = Application::with('people.incomes')->firstWhere('guid', $response->json('application.guid'));
 
         // Ensure the income is attached to the person
         $this->assertSame(1, $application->people->filter(function ($person) {
@@ -121,10 +117,7 @@ class IncomeTest extends TenantedTestCase
             ])
             ->assertCreated();
 
-        /** @var \App\Models\Application\Application $application */
-        $application = Resources::getModel('applications')
-            ->with('people.incomes')
-            ->firstWhere('guid', $response->json('application.guid'));
+        $application = Application::with('people.incomes')->firstWhere('guid', $response->json('application.guid'));
 
         $this->assertTrue($application->people->pluck('incomes')->flatten(1)->contains(function (Income $income) {
             return $income->employment_contact_phone === '0400000111'

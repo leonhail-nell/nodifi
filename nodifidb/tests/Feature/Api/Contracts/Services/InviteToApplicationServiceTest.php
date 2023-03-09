@@ -4,10 +4,10 @@ namespace Tests\Feature\Api\Contracts\Services;
 
 use App\Events\Application\Invited;
 use App\Events\Services\TriggeredService;
-use App\Http\Helpers\JsonApi\Resources;
 use App\Mail\SendMail;
 use App\Models\Application\Application;
 use App\Nodifi\Facades\SmsSender;
+use App\User;
 use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\Mail;
 use Tests\TenantedTestCase;
@@ -25,7 +25,7 @@ class InviteToApplicationServiceTest extends TenantedTestCase
 
         $application = Application::factory()->guest()->create();
 
-        $userCount = Resources::getModel('users')->count();
+        $userCount = User::count();
 
         $this
             ->postJson(route('run-service', 'invite'), [
@@ -42,7 +42,7 @@ class InviteToApplicationServiceTest extends TenantedTestCase
             ->assertJsonSchema('schemas/services/invite-to-application.json');
 
         $this->assertTrue($application->users()->where('email', 'michael.dyrynda@nodifi.test')->exists());
-        $this->assertEquals(++$userCount, Resources::getModel('users')->count());
+        $this->assertEquals(++$userCount, User::count());
 
         Event::assertNotDispatched(
             TriggeredService::class, fn (TriggeredService $event) => $event->eventName === 'run.invite'
@@ -50,7 +50,7 @@ class InviteToApplicationServiceTest extends TenantedTestCase
 
         Event::assertDispatched(Invited::class, function (Invited $event) use ($application) {
             return $event->application->is($application)
-                && $event->user->is(Resources::getModel('users')->firstWhere('email', 'michael.dyrynda@nodifi.test'));
+                && $event->user->is(User::firstWhere('email', 'michael.dyrynda@nodifi.test'));
         });
 
         Mail::assertSent(SendMail::class);

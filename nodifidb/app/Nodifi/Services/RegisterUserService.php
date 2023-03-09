@@ -3,7 +3,6 @@
 namespace App\Nodifi\Services;
 
 use App\Events\User\Registered;
-use App\Http\Helpers\JsonApi\Resources;
 use App\Http\Helpers\TenantUserHelpers;
 use App\Nodifi\Service;
 use App\Rules\Password;
@@ -53,7 +52,7 @@ class RegisterUserService extends Service
             'email' => [
                 'required',
                 'email:rfc',
-                Rule::unique(Resources::getClass('users'))->where('active', 1),
+                Rule::unique(User::class)->where('active', 1),
             ],
             'password' => ['required', new Password],
         ])->validate();
@@ -65,7 +64,7 @@ class RegisterUserService extends Service
     {
         $data = $this->data('data');
 
-        $this->user = tap(Resources::getModel('users')->create([
+        $this->user = tap(User::create([
             'username' => TenantUserHelpers::createUsername($data['first-name'], $data['last-name']),
             'password' => Hash::make($data['password']),
             'email' => $data['email'],

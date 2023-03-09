@@ -230,7 +230,7 @@ class User extends Authenticatable
         $hasBasePermission = Cache::store('array')->remember(
             "base-permissions:{$this->id}:{$permissionKey}",
             Date::now()->addDay(),
-            fn () => Resources::getClass('roles')::basePermissions($actions, $resources, $levels)->exists()
+            fn () => Role::basePermissions($actions, $resources, $levels)->exists()
         );
 
         return $hasPermission || $hasBasePermission;

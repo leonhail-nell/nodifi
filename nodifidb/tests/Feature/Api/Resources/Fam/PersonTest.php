@@ -2,7 +2,6 @@
 
 namespace Tests\Feature\Api\Resources\Fam;
 
-use App\Http\Helpers\JsonApi\Resources;
 use App\Models\Application\Application;
 use App\Models\Application\Person;
 use CloudCreativity\LaravelJsonApi\Testing\MakesJsonApiRequests;
@@ -37,7 +36,7 @@ class PersonTest extends TenantedTestCase
             ])
             ->assertStatus(422);
 
-        $this->assertTrue(Resources::getModel('people')->doesntExist());
+        $this->assertDatabaseCount(Person::class, 0);
     }
 
     /**
@@ -99,7 +98,7 @@ class PersonTest extends TenantedTestCase
 
         $this->assertSame(
             $comprehensiveCreditScore,
-            Resources::getModel('people')->where([
+            Person::where([
                 'first_name' => 'John',
                 'middle_name' => 'Jonah',
                 'last_name' => 'Jameson',
@@ -219,7 +218,7 @@ class PersonTest extends TenantedTestCase
             ->assertStatus(201);
 
         $this->assertTrue(
-            Resources::getModel('people')->where([
+            Person::where([
                 'first_name' => 'John',
                 'last_name' => 'Jameson',
             ])->exists()

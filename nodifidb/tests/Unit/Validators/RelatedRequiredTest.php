@@ -2,7 +2,6 @@
 
 namespace Tests\Unit\Validators;
 
-use App\Http\Helpers\JsonApi\Resources;
 use App\Models\Application\Asset;
 use App\Models\Application\Business;
 use App\Models\Application\ValidationRule;
@@ -19,8 +18,6 @@ class RelatedRequiredTest extends TenantedTestCase
     protected function setUp(): void
     {
         parent::setUp();
-
-        $this->kinds = Resources::getModel('kinds');
 
         $this->validator = new RelatedRequiredValidator;
 

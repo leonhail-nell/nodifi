@@ -2,7 +2,6 @@
 
 namespace Tests\Feature\Api\Resources\Fam;
 
-use App\Http\Helpers\JsonApi\Resources;
 use App\Models\Application\Application;
 use App\Models\Application\Occupancy;
 use CloudCreativity\LaravelJsonApi\Testing\MakesJsonApiRequests;
@@ -50,7 +49,7 @@ class OccupancyResourceTest extends TenantedTestCase
             ])
             ->assertStatus(201);
 
-        $this->assertTrue(Resources::getModel('occupancies')->exists());
+        $this->assertTrue(Occupancy::exists());
     }
 
     /** @test */
