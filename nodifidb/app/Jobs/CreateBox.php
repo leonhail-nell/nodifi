@@ -42,10 +42,10 @@ class CreateBox implements ShouldQueue
 
         $box = $application->box()->exists() ? $application->box : App::make(Box::class);
 
-        if(!blank($box->folder)){
+        if (! blank($box->folder)) {
             return;
         }
-        
+
         $result = App::make(BoxController::class)->createFolder($this->applicationId, $this->domain);
 
         array_walk($result, function ($item, $key) use (&$box) {
@@ -54,6 +54,5 @@ class CreateBox implements ShouldQueue
 
         $box->application_id = $this->applicationId;
         $box->save();
-
     }
 }
