@@ -219,9 +219,7 @@ abstract class BaseApi
             ]);
 
             if ($exception instanceof ClientException) {
-                /**
-                 * @psalm-var ClientException $exception
-                 */
+                /** @var \GuzzleHttp\Exception\ClientException $exception */
                 $this->saveLenderData('response', (string) $exception->getResponse()->getBody());
             }
 
