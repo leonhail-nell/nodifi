@@ -39,8 +39,6 @@ trait AssociatesIncome
     /**
      * Identify the FAM resource type from the incomeable_type if set.
      * The `incomeable_type` will be unset from the `$income` parameter.
-     *
-     * @psalm-param-out  array  $income
      */
     private function identifyFamResourceType(array &$income): ?string
     {
@@ -50,8 +48,6 @@ trait AssociatesIncome
     /**
      * Get the corresponding FAM resource ID for the given Lixi `$key`.
      * The `$key` index will be unset from the `$income` parameter.
-     *
-     * @psalm-param-out  array  $income
      */
     private function identifyFamResourceId(array &$income, string $key): ?int
     {

@@ -18,7 +18,6 @@ class LocationFactory extends Factory
             'name' => $this->faker->name(),
             'postcode' => $this->faker->numberBetween(1000, 9999),
             'locality' => $this->faker->locale(),
-            /** @psalm-suppress UndefinedMagicMethod */
             'state_abr' => $this->faker->stateAbbr(),
             'country' => $this->faker->country(),
         ];

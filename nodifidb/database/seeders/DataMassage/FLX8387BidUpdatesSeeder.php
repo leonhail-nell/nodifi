@@ -39,7 +39,6 @@ class FLX8387BidUpdatesSeeder extends Seeder
         ];
 
         try {
-            /** @psalm-suppress NoInterfaceProperties */
             $tenantId = tenant()->id;
             Log::info('FLX8387BidUpdatesSeeder - tenant', [$tenantId]);
         } catch (\Exception $e) {

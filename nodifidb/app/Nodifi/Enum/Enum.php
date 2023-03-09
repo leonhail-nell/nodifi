@@ -34,9 +34,7 @@ abstract class Enum extends BaseEnum
     }
 
     /**
-     * @return string[]
-     *
-     * @psalm-return array<string|int, string>
+     * @return array<string|int, string>
      */
     public static function toArray(): array
     {

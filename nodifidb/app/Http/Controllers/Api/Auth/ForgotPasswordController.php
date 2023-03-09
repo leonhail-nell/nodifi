@@ -44,7 +44,7 @@ class ForgotPasswordController extends Controller
             'active' => 1,
         ]);
 
-        /** @psalm-suppress UndefinedInterfaceMethod */
+        // @phpstan-ignore-next-line
         $token = Password::broker()->getRepository()->create($user);
 
         App::make(EmailController::class, [

@@ -61,7 +61,6 @@ if (! function_exists('getMiddlewareData')) {
 if (! function_exists('getCurrentTenant')) {
     function getCurrentTenant(): string
     {
-        /** @psalm-suppress NoInterfaceProperties */
         return tenancy()->tenant->name ?? 'Nodifi';
     }
 }
@@ -69,7 +68,6 @@ if (! function_exists('getCurrentTenant')) {
 if (! function_exists('getCurrentTenantSubDomain')) {
     function getCurrentTenantSubDomain(): ?string
     {
-        /** @psalm-suppress NoInterfaceProperties */
         return Arr::first(explode('.', tenant()->domains->first()->domain));
     }
 }

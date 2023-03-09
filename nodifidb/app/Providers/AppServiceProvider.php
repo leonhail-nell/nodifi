@@ -16,6 +16,7 @@ use Illuminate\Foundation\Application;
 use Illuminate\Queue\Events\JobFailed;
 use Illuminate\Support\Facades\Date;
 use Illuminate\Support\ServiceProvider;
+use Illuminate\Support\Stringable;
 use Laravel\Passport\Passport;
 use Queue;
 use Stancl\Tenancy\Middleware\InitializeTenancyByDomain;
@@ -71,6 +72,11 @@ class AppServiceProvider extends ServiceProvider
             $model['name'] => $model['class'],
         ])->toArray());
 
+        Stringable::macro('ucwords', function (?string $separators = null): Stringable {
+            /** @var \Illuminate\Support\Stringable $this */
+            return new Stringable(ucwords($this->value, $separators));
+        });
+
         LaravelJsonApi::defaultApi('v1');
 
         Queue::failing(function (JobFailed $event) {
@@ -122,7 +128,6 @@ class AppServiceProvider extends ServiceProvider
         $data = unserialize($payload->data->command);
 
         return [
-            /** @psalm-suppress NoInterfaceProperties */
             'domain' => tenant()->domains->first()->domain,
             'app_id' => $data->data[0]->flowStatus->exists() ? $data->data[0]->flowStatus->application->id : null,
             'app_guid' => $data->data[0]->flowStatus->exists() ? $data->data[0]->flowStatus->application->guid : null,

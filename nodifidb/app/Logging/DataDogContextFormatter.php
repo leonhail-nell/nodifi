@@ -5,7 +5,7 @@ namespace App\Logging;
 use Illuminate\Contracts\Foundation\Application;
 use Illuminate\Log\Logger;
 use Illuminate\Support\Arr;
-use function DDTrace\current_context;
+use function DDTrace\current_context; // @phpstan-ignore-line
 
 class DataDogContextFormatter
 {
@@ -25,10 +25,7 @@ class DataDogContextFormatter
         }
 
         $logger->pushProcessor(function (array $record): array {
-            /**
-             * @psalm-suppress UndefinedFunction
-             */
-            $record['dd'] = Arr::only(current_context(), [
+            $record['dd'] = Arr::only(current_context(), [ // @phpstan-ignore-line
                 'trace_id',
                 'span_id',
             ]);

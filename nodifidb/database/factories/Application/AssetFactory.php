@@ -20,9 +20,7 @@ class AssetFactory extends Factory
             'asset_description' => $this->faker->text(100),
             'asset_value' => $this->faker->randomFloat(),
             'bank_account_name' => $this->faker->name(),
-            /** @psalm-suppress UndefinedMagicMethod */
             'bank_account_number' => $this->faker->bankAccountNumber(),
-            /** @psalm-suppress UndefinedMagicMethod */
             'bsb_number' => $this->faker->bankAccountNumber(),
             'being_refinanced' => $this->faker->randomElement(config('values.boolean')),
             'being_sold_traded' => $this->faker->randomElement(config('values.boolean')),

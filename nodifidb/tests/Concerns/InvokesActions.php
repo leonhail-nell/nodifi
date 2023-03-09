@@ -5,7 +5,7 @@ namespace Tests\Concerns;
 trait InvokesActions
 {
     /**
-     * @psalm-param  class-string<\App\Contracts\Action>  $action
+     * @param  class-string<\App\Contracts\Action>  $action
      */
     public function invokeAction(string $action, $traveler = null): void
     {

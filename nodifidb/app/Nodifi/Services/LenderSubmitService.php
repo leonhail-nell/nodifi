@@ -126,7 +126,6 @@ class LenderSubmitService extends ApplicationSubmitService
             ]);
         }
 
-        /** @psalm-suppress TooManyArguments */
         LenderSubmitApplicationJob::dispatch($application, $lenderSlug, $submitApplicationClass, auth()->user());
     }
 

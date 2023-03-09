@@ -17,7 +17,6 @@ class TenantContextFormatter
     public function __invoke(Logger $logger)
     {
         $logger->pushProcessor(function (array $record): array {
-            /** @psalm-suppress NoInterfaceProperties */
             $record['extra']['tenant'] = $this->tenancy->tenant->id ?? null;
             $record['extra']['user'] = $this->request->user()->id ?? null;
 
