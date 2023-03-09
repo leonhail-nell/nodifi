@@ -70,6 +70,6 @@ class Organisation extends Model
 
     public function scopeSlug($query, $slug)
     {
-        return $query->where('slug', $slug)->first()->id;
+        return $query->where('slug', $slug)->value('id');
     }
 }
