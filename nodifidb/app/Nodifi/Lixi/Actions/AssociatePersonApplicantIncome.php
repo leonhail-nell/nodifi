@@ -23,7 +23,7 @@ class AssociatePersonApplicantIncome extends LixiAction
             ->transform(function (array $income) {
                 $kind = Income::tryFrom(Arr::get($income, 'kind_id'));
 
-                $isPAYG = $kind?->equals(Income::paygEmployment()) ?: false;
+                $isPAYG = $kind?->equals(Income::PAYGEmployment()) ?: false;
                 $employer = $this->employer($income);
                 $contact = $this->contactPerson($employer);
 

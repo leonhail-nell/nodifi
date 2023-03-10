@@ -2,15 +2,15 @@
 
 namespace App\Nodifi\Lixi\Actions;
 
-use App\Http\Helpers\JsonApi\Resources;
 use App\Models\Application\Application;
+use App\User;
 
 class CreateApplication extends LixiAction
 {
     public function execute(): void
     {
         $application = tap(Application::make(), function (Application $application) {
-            $application->source_external_reference = $this->sourceExternalReference($application);
+            $application->source_external_reference = $this->sourceExternalReference();
 
             $application->group()->associate($this->request->input('groups.id'));
 
@@ -43,7 +43,7 @@ class CreateApplication extends LixiAction
     private function attachOwner(Application $application)
     {
         $application->owner()->associate(
-            Resources::users()
+            User::query()
                 ->active()
                 ->firstWhere('email', $this->getPackage()->application()->salesChannel->loanWriter->contact->email)
         );

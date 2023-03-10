@@ -25,9 +25,9 @@ class PlentiTest extends TestCase
      */
     public function it_transforms_run_quote_request_from_plenti($fixture, $term, $expected)
     {
-        $dto = RunQuoteResponse::fromPlenti($this->fixture($fixture), [
+        $dto = RunQuoteResponse::fromPlenti($this->fixture($fixture, [
             'term' => $term,
-        ]);
+        ]));
 
         $this->assertInstanceOf(RunQuoteResponse::class, $dto);
         $this->assertInstanceOf(RunQuote::class, $dto);
@@ -64,8 +64,9 @@ class PlentiTest extends TestCase
     public function it_transforms_run_quote_request_from_plenti_with_bad_term()
     {
         $dto = RunQuoteResponse::fromPlenti(
-            $this->fixture('payloads/lender-integrations/requests/run-quote-request-response-plenti'),
-            ['term' => 1]
+            $this->fixture('payloads/lender-integrations/requests/run-quote-request-response-plenti', [
+                'term' => 1,
+            ])
         );
 
         $this->assertInstanceOf(RunQuoteResponse::class, $dto);

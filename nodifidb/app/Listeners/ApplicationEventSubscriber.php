@@ -40,7 +40,11 @@ class ApplicationEventSubscriber
             $setting = 'attach_to_users_on_applications_updated';
         }
 
-        if ($authUser && $authUser->userSetting->$setting == 1) {
+        if (! isset($setting)) {
+            return;
+        }
+
+        if ($authUser && $authUser->userSetting->{$setting} == 1) {
             if (is_null($application->users()->find($authUser))) {
                 $application->users()->save($authUser);
             }

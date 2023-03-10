@@ -4,6 +4,9 @@ namespace App\Http\Resources\Lenders;
 
 use Illuminate\Http\Resources\Json\JsonResource;
 
+/**
+ * @mixin \App\Models\Application\ConnectorType
+ */
 class ConnectorType extends JsonResource
 {
     public function toArray($request)

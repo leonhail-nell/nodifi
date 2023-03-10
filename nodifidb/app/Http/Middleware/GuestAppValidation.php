@@ -42,7 +42,7 @@ class GuestAppValidation
                 }
 
                 if (isset($app)) {
-                    $this->validateAppGuid($app, $request, $resourceType);
+                    $this->validateAppGuid($app);
                 }
 
                 if (strtolower($request->method()) == 'patch') {

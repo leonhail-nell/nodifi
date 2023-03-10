@@ -161,6 +161,8 @@ class AdapterHelpers
                     $orWhereNull = false;
 
                     foreach ($conditions as $condition) {
+                        $value = '';
+                        $operator = '';
                         // if condition is a logical operator
                         if (in_array($condition, self::LOGICAL_OPERATORS)) {
                             $logicalOperator = $condition == ',' ? 'or' : 'and';

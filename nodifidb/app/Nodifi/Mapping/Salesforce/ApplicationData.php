@@ -76,7 +76,7 @@ abstract class ApplicationData extends AuthenticateController
 
         // dd($resources['leads']);
 
-        return $resources;
+        return $resources ?? [];
     }
 
     public function map()

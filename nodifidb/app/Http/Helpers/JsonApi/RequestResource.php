@@ -90,7 +90,7 @@ class RequestResource
             $method = 'delete';
         }
 
-        return $method;
+        return $method ?? null;
     }
 
     public function requestMethodIsCreate()

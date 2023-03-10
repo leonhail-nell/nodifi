@@ -421,8 +421,8 @@ return [
         'Manual Clone',
     ],
     'marital_statuses' => [
-        'Single',
         'Married',
+        'Single',
         'DeFacto',
         'Separated',
         'Divorced',

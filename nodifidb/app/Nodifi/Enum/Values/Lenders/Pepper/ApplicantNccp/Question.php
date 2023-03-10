@@ -10,13 +10,11 @@ abstract class Question extends Enum
 {
     protected static function definitions(): Collection
     {
-        $source = static::source();
-
         $path = explode('\\', static::class);
         $lender = Str::snake($path[count($path) - 3]);
         $subFolder = Str::snake($path[count($path) - 2]);
 
-        return collect(config("values.lenders.{$lender}.{$subFolder}.{$source}"))
+        return collect(config("values.lenders.{$lender}.{$subFolder}"))
             ->mapWithKeys(fn ($value) => [$value => $value]);
     }
 }

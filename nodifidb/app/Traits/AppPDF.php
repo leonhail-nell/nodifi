@@ -59,6 +59,7 @@ trait AppPDF
             // * always check if object has related kind
 
             if (! empty($income->kind)) {
+                $data = [];
                 foreach ($fields['Application PDF']['Incomes'] as $key => $field) {
                     $val = $income->$key;
 
@@ -221,7 +222,7 @@ trait AppPDF
             }
         }
 
-        return $arr ?? [];
+        return $arr;
     }
 
     public static function getCarDetails($asset)
@@ -501,6 +502,7 @@ trait AppPDF
 
     public static function getPurchasesData($application)
     {
+        $purchases_pdf = [];
         $purchases = $application->purchases()->get();
 
         if (count($purchases) > 0) {
@@ -539,11 +541,10 @@ trait AppPDF
                 ];
             }
 
-            foreach ($purchases_pdf as $purchase_pdf) {
-                $purchase_pdfs[] = self::getFormattedKeys($purchase_pdf);
-            }
-
-            return $purchase_pdfs;
+            return array_map(
+                fn ($purchase_pdf) => self::getFormattedKeys($purchase_pdf),
+                $purchases_pdf,
+            );
         }
     }
 
@@ -552,7 +553,10 @@ trait AppPDF
         $references = $application->references()->get();
 
         if (count($references) > 0) {
+            $referencesArr = [];
+
             foreach ($references as $reference) {
+                $data = [];
                 $fields = self::getFields();
 
                 foreach ($fields['Application PDF']['References'] as $key => $field) {
@@ -657,6 +661,7 @@ trait AppPDF
                 $dataArr['Incomes'] = self::getIncomes($role, $roleName, $fields);
             } else {
                 // * Business model
+                $data = [];
 
                 foreach ($fields['Application PDF']['Business Details'] as $key => $field) {
                     $val = $role->$key;

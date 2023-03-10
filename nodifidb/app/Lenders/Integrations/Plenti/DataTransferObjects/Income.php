@@ -56,7 +56,7 @@ class Income extends PlentiSubmitApplicationRequest
             'netIncome' => static::netMonthlyAmount($person, $business),
             'netIncomeFrequency' => Frequency::monthly(),
             'spouseNetIncome' => $spouseOfPerson ? static::netMonthlyAmount($person, $business) : '0',
-            'spouseNetIncomeFrequency' => Frequency::Monthly(),
+            'spouseNetIncomeFrequency' => Frequency::monthly(),
             'hasOtherIncome' => ! empty(static::secondaryIncome($person)),
             'other' => static::secondaryIncome($person),
         ]);

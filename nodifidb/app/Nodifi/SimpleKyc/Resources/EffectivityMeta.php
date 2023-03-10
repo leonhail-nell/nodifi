@@ -66,26 +66,22 @@ class EffectivityMeta extends FlexibleDataTransferObject
 
     protected function parseFrom(array $parameters): ?CarbonInterface
     {
-        if (Arr::has($parameters, 'from')) {
-            $value = Arr::get($parameters, 'from');
-        } elseif (Arr::has($parameters, 'effectiveFrom')) {
-            $value = Arr::get($parameters, 'effectiveFrom');
-        } elseif (Arr::has($parameters, 'startDate')) {
-            $value = Arr::get($parameters, 'startDate');
-        }
-
-        return $this->parseDate($value);
+        return $this->parseDate(match (true) {
+            isset($parameters['from']) => $parameters['from'],
+            isset($parameters['effectiveFrom']) => $parameters['effectiveFrom'],
+            isset($parameters['startDate']) => $parameters['startDate'],
+            default => null,
+        });
     }
 
     protected function parseTo(array $parameters): ?CarbonInterface
     {
-        if (Arr::has($parameters, 'to')) {
-            $value = Arr::get($parameters, 'to');
-        } elseif (Arr::has($parameters, 'effectiveTo')) {
-            $value = Arr::get($parameters, 'effectiveTo');
-        } elseif (Arr::has($parameters, 'endDate')) {
-            $value = Arr::get($parameters, 'endDate');
-        }
+        $value = match (true) {
+            isset($parameters['to']) => $parameters['to'],
+            isset($parameters['effectiveTo']) => $parameters['effectiveTo'],
+            isset($parameters['endDate']) => $parameters['endDate'],
+            default => null,
+        };
 
         if (in_array($value, [self::DATE_CURRENT, self::DATE_ACTIVE_TO])) {
             return null;

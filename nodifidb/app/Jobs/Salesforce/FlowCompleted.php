@@ -170,6 +170,10 @@ class FlowCompleted extends SalesforcePush implements ShouldQueue
             }
         }
 
-        return [$leadDataJSON, $fileNoteBody ?? null, $finalJSONList];
+        return [
+            $leadDataJSON ?? null,
+            $fileNoteBody ?? null,
+            $finalJSONList ?? null,
+        ];
     }
 }

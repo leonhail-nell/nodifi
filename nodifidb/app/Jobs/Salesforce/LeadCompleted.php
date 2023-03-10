@@ -57,7 +57,7 @@ class LeadCompleted extends SalesforcePush implements ShouldQueue
             $leadSalesforce = $this->salesforce->fetchLead($leadDataJSON);
 
             if (blank($leadSalesforce)) {
-                $sfLeadId = $this->createLeadToSalesforce($leadDataJSON, $leadData, $this->application);
+                $sfLeadId = $this->createLeadToSalesforce($leadDataJSON, $leadData);
 
                 if ($this->lead->form == Form::agilityReferral()->value) {
                     $this->createFileNote($sfLeadId, $this->getAgilityReferralFilenoteData());
@@ -67,7 +67,7 @@ class LeadCompleted extends SalesforcePush implements ShouldQueue
             } else {
                 data_set($leadData, 'Id', $leadSalesforce);
 
-                $this->updateLeadToSalesforce($leadDataJSON, $leadData, $this->application);
+                $this->updateLeadToSalesforce($leadDataJSON, $leadData);
             }
 
             if (! Form::tryFrom($this->lead?->form)?->equals(Form::scenario())) {

@@ -83,7 +83,7 @@ class LeadDataList
         $this->purchase_list = $purchaseList->getList($resources);
         $this->loans = $resources['loans'];
 
-        $lead_data = $this->getLoansLeadMapping($resources['loans']);
+        $lead_data = $this->getLoansLeadMapping();
 
         foreach ($resources['accounts'] as $key => $value) {
             $attributes = $value['attributes'];

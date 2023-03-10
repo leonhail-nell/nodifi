@@ -2,7 +2,7 @@
 
 namespace Tests\Feature\Api\Contracts;
 
-use App\Http\Helpers\JsonApi\Resources;
+use App\Models\Application\Assister;
 use CloudCreativity\LaravelJsonApi\Testing\MakesJsonApiRequests;
 use Laravel\Passport\Passport;
 use Tests\TenantedTestCase;
@@ -35,7 +35,7 @@ class AssisterTest extends TenantedTestCase
      */
     public function it_sets_valid_assister_slug_enum_values(?string $assisterSlug)
     {
-        $assiter = Resources::assisters()->firstWhere('slug', $assisterSlug);
+        $assiter = Assister::firstWhere('slug', $assisterSlug);
 
         $this
             ->withResourceType('assisters')

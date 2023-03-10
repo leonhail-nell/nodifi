@@ -61,7 +61,7 @@ class AdditionalIncome extends FlexibleDataTransferObject
             Part::beneficialOwner(),
             Part::partner(),
         ])) {
-            return IncomeType::selfEmployedCompany();
+            return IncomeType::selfEmployed();
         }
 
         return IncomeType::other();

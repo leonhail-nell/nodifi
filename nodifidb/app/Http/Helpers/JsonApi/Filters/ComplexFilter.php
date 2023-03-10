@@ -33,7 +33,7 @@ class ComplexFilter extends Filter
 
             $strFilter = Str::after(Str::beforeLast($filter, ']'), '[');
 
-            $this->filterComplex($strFilter, true);
+            $this->filterComplex($strFilter);
         }
 
         debug('filter', Str::replaceArray('?', $this->mainQuery->getBindings(), $this->mainQuery->toSql()));
@@ -57,10 +57,10 @@ class ComplexFilter extends Filter
                     if ($comparisonType == 'field') {
                         $filter = $this->filterField($compareFrom, $operator, $compareTo);
                     } elseif ($comparisonType == 'relationship') {
-                        $filter = $this->filterRelationship($compareFrom, $operator, $compareTo, $where);
+                        $filter = $this->filterRelationship($compareFrom, $operator, $compareTo);
                     }
 
-                    $query->$where($filter);
+                    $query->{$where}($filter ?? null);
                 }
             };
 
@@ -92,6 +92,8 @@ class ComplexFilter extends Filter
 
     private function nullFieldFilter($operator, $field)
     {
+        $nullWhere = null;
+
         if ($operator == '=') {
             $nullWhere = 'whereNull';
         } elseif ($operator == '!=') {
@@ -157,7 +159,7 @@ class ComplexFilter extends Filter
             $nullWhere = 'has';
         }
 
-        $ids = $this->resourceClass::$nullWhere($relationship)->pluck('id')->toArray();
+        $ids = isset($nullWhere) ? $this->resourceClass::$nullWhere($relationship)->pluck('id')->toArray() : [];
 
         return function ($query) use ($ids) {
             $query->whereIntegerInRaw('id', $ids);

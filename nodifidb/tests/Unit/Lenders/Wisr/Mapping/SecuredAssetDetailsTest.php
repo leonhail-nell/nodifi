@@ -26,9 +26,7 @@ final class SecuredAssetDetailsTest extends ApplicationSubmissionTest
     {
         $application = $this->traveler->getApplication();
 
-        $securedAsset = SecuredAssetDetails::fromModel(
-            $application->purchases->first()
-        );
+        $securedAsset = SecuredAssetDetails::fromModel($application->purchases->first());
 
         $this->assertMatchesJsonSnapshot($securedAsset->toArray());
     }

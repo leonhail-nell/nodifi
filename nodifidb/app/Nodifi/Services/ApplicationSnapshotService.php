@@ -135,7 +135,7 @@ class ApplicationSnapshotService extends ApplicationInfoService
             ];
         }
 
-        return $relationships;
+        return $relationships ?? [];
     }
 
     private function getRelationData($relation): array

@@ -60,7 +60,7 @@ class Money
 
     public function toInteger(): int
     {
-        return (int) bcmul(1, $this->toDecimal($this->money), 0);
+        return (int) bcmul(1, $this->toDecimal(), 0);
     }
 
     public function __call($name, $arguments)

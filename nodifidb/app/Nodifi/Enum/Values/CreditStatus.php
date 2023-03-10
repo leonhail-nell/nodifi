@@ -2,12 +2,11 @@
 
 namespace App\Nodifi\Enum\Values;
 
-/*
+/**
  * @method static self noInfringements()
  * @method static self paidInfringements()
  * @method static self unpaidInfringements()
  * @method static self unsure()
- *
  * @method static self isNoInfringements(int|string $value = null)
  * @method static self isPaidInfringements(int|string $value = null)
  * @method static self isUnpaidInfringements(int|string $value = null)

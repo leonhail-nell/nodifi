@@ -19,6 +19,8 @@ class ExpenseList
         $address_list = ApplicationData::$address_list;
 
         if (is_array($expenses)) {
+            $expenses_list = [];
+
             foreach ($expenses as $key => $value) {
                 unset($accounts);
                 $attributes = $value['attributes'];

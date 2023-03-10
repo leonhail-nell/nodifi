@@ -44,6 +44,8 @@ class IncomeList
         $incomes = isset($resources['incomes']) ? $resources['incomes'] : null;
 
         if (is_array($incomes)) {
+            $incomeList = [];
+
             foreach ($incomes as $income) {
                 $address_id = '';
                 $relationships = $income['relationships'];

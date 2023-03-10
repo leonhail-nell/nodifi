@@ -76,7 +76,6 @@ return [
         'Unsecured Personal Loan' => 'PersonalLoan',
         'Other Liability' => 'PersonalLoan',
         'HECS-HELP' => 'PersonalLoan',
-        'Other Liability' => 'PersonalLoan',
         'Outstanding Taxation' => 'PersonalLoan',
     ],
     'finance_type' => [

@@ -23,6 +23,7 @@ trait BidPDF
 
     public static function getApplicants($application)
     {
+        $borrower = [];
         $people = $application->people()->has('parentParts')->get();
 
         foreach ($people as $person) {
@@ -278,6 +279,7 @@ trait BidPDF
 
     public static function getBorrowerSummary($application)
     {
+        $borrower = [];
         $people = $application->people()->has('parentParts')->get();
 
         foreach ($people as $person) {

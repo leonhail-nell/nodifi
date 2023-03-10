@@ -245,7 +245,7 @@ class FlowSeeder extends Seeder
                 }
             }
         } catch (Throwable $error) {
-            $this->handleError($flow, $error);
+            $this->handleError($flow ?? Flow::make(), $error);
         }
     }
 

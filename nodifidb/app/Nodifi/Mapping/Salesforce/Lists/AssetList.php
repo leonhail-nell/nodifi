@@ -16,6 +16,7 @@ class AssetList
         $address_list = ApplicationData::$address_list;
 
         if (is_array($assets)) {
+            $asset_list = [];
             $count = 0;
             $sf_address_id = '';
             $fo_resource = ['expenses', 'liabilities', 'incomes'];

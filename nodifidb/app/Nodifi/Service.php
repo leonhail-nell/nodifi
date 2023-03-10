@@ -188,6 +188,8 @@ abstract class Service
 
     private function cantRunQueryService()
     {
+        $allowedHttpMethods = [];
+
         // * DOES NOT run service if it is a Query Service and doesn't have the Service's Query Param i.e. $this->paramName
         $inQueryParams = array_key_exists($this->name(), $this->queryParams());
 

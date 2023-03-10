@@ -128,9 +128,9 @@ class AppConvertService extends Service
         }
 
         $this->dismantle($app);
+        $loan = $app->loan?->first();
 
-        if ($app->loan()->exists()) {
-            $loan = $app->loan()->first();
+        if ($loan) {
             switch ($this->application_type) {
                 case 'Consumer - Individual':
                 case 'Consumer - Joint':

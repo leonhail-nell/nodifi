@@ -671,7 +671,7 @@ class Application extends Model
         return match (LoanKind::tryFrom($this->loan?->kind_id)) {
             LoanKind::company() => (string) ApplicationType::commercialCompany(),
             LoanKind::partnership() => (string) ApplicationType::commercialPartnership(),
-            LoanKind::individual() => (string) ApplicationType::commercialPaygChattelMortgage(),
+            LoanKind::individual() => (string) ApplicationType::commercialPAYGChattelMortgage(),
             LoanKind::soleTrader() => (string) ApplicationType::commercialSoleTrader(),
             LoanKind::trust() => match ($this->primaryBusiness()?->childParts->first()?->child?->kind_id) {
                 (string) PersonKind::individual() => (string) ApplicationType::commercialTrustIndividualTrustee(),

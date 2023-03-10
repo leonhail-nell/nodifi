@@ -384,7 +384,7 @@ class LeadRelatedDataHelpers
                 break;
 
             default:
-
+                $record_type = null;
                 Log::info('getPeopleRoleRecordType Error. RecordType Not Found. ', ['Role ' => $role]);
 
                 break;
@@ -624,9 +624,12 @@ class LeadRelatedDataHelpers
 
     public static function getAddressList($addresses)
     {
+        $address_list = null;
+
         if ($addresses != null) {
             // get the address data
             foreach ($addresses as $key => $value) {
+                $addresses_arr = [];
                 $attributes = $value['attributes'];
                 $relationships = $value['relationships'];
 
@@ -656,8 +659,6 @@ class LeadRelatedDataHelpers
                     // 'occupancies'   =>  $this->flatOccupancies($relationships['occupancies']['data'])
                 ];
             }
-        } else {
-            $address_list = null;
         }
 
         return $address_list;

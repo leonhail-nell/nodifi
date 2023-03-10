@@ -47,7 +47,7 @@ trait EvaluateConditionsMethod
          * 0 = disabled / not included state
          */
 
-        return $state;
+        return $state ?? 0;
     }
 
     private function getRecord($data)

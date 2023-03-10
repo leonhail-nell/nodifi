@@ -115,6 +115,9 @@ abstract class ApplicationTest extends TenantedTestCase
      */
     public function makeResource(): int
     {
+        $resource = $fixture = null;
+        $payload = [];
+
         // When two arguments are passed, the second is a prepared payload
         if (func_num_args() === 2) {
             [$resource, $payload] = func_get_args();
@@ -127,6 +130,7 @@ abstract class ApplicationTest extends TenantedTestCase
                 'applicationId' => $this->application->id,
             ], $replacements));
         }
+
         $id = (int) $this
             ->withResourceType($resource)
             ->doCreate($payload)

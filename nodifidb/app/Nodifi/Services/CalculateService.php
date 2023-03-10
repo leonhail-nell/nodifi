@@ -3,7 +3,6 @@
 namespace App\Nodifi\Services;
 
 use App\Events\Calculation\Calculate;
-use App\Http\Helpers\JsonApi\Resources;
 use App\Models\Application\Application;
 use App\Nodifi\CalculationEngine;
 use App\Nodifi\Service;
@@ -28,7 +27,7 @@ class CalculateService extends Service
         // extraneous database queries, allow passing of the Application instance.
         $application = $data['application-id'] instanceof Application
             ? $data['application-id']
-            : Resources::applications()->find($data['application-id']);
+            : Application::find($data['application-id']);
 
         try {
             CalculationEngine::calculateValuesInApplication($application);
@@ -70,7 +69,7 @@ class CalculateService extends Service
             ];
         } else {
             $id = $data['data']['application-id']->id ?? $data['data']['application-id'];
-            $application = Resources::applications()->find($id);
+            $application = Application::find($id);
 
             if (is_null($application)) {
                 $this->responseStatus = 400;

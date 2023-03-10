@@ -30,5 +30,11 @@ namespace App\Nodifi\Enum\Kinds;
  */
 class Purchase extends Kind
 {
-    //
+    protected static function values(): array
+    {
+        return [
+            'agriculturalMachinery' => '9-22',
+            'yellowGoods' => '9-24',
+        ];
+    }
 }

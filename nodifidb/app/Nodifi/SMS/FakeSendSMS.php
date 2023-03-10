@@ -28,11 +28,7 @@ class FakeSendSMS
         ];
     }
 
-    /**
-     * @param  callable|array  $sendable
-     * @param  int|null  $times
-     */
-    public function assertSent($sendable, $times = null): void
+    public function assertSent(callable|array $sendable, ?int $times = null): void
     {
         if (is_numeric($times)) {
             $this->assertSentTimes($sendable, $times);
@@ -46,11 +42,7 @@ class FakeSendSMS
         );
     }
 
-    /**
-     * @param  callable|array  $sendable
-     * @param  int  $times
-     */
-    public function assertSentTimes($sendable, $times = 1): void
+    public function assertSentTimes(callable|array $sendable, int $times = 1): void
     {
         PHPUnit::assertTrue(
             ($count = $this->sent($sendable)->count()) === $times,
@@ -58,10 +50,7 @@ class FakeSendSMS
         );
     }
 
-    /**
-     * @param  callable|array  $sendable
-     */
-    public function assertNotSent($sendable): void
+    public function assertNotSent(callable|array $sendable): void
     {
         PHPUnit::assertTrue(
             $this->sent($sendable)->isEmpty(),
@@ -76,10 +65,7 @@ class FakeSendSMS
         PHPUnit::assertEmpty($this->sms, "{$count} SMS were sent unexpectedly.");
     }
 
-    /**
-     * @param  callable|array  $sendable
-     */
-    public function sent($sendable, $callback = null): Collection
+    public function sent(callable|array $sendable, ?callable $callback = null): Collection
     {
         if (! $this->hasSent($sendable)) {
             return collect();
@@ -90,18 +76,12 @@ class FakeSendSMS
         return $this->smsOf($sendable)->filter(fn ($sendable) => $callback($sendable));
     }
 
-    /**
-     * @param  callable|array  $sendable
-     */
-    public function hasSent($sendable): bool
+    public function hasSent(callable|array $sendable): bool
     {
         return $this->smsOf($sendable)->isNotEmpty();
     }
 
-    /**
-     * @param  callable|array  $sendable
-     */
-    protected function smsOf($sendable): Collection
+    protected function smsOf(callable|array $sendable): Collection
     {
         if (is_array($sendable)) {
             $sendable = fn ($sms) => empty(array_diff_assoc($sendable, $sms));

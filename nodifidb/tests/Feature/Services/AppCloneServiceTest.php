@@ -184,11 +184,9 @@ class AppCloneServiceTest extends TenantedTestCase
         });
 
         tap(Application::find($clonedAppId), function (Application $clonedApplication) {
-            $this->assertTrue(
-                $clonedApplication->sub()->doesntExist(),
-                $clonedApplication->assisterSubmissions()->doesntExist(),
-                $clonedApplication->lenderSubmissions()->doesntExist(),
-            );
+            $this->assertTrue($clonedApplication->sub()->doesntExist());
+            $this->assertTrue($clonedApplication->assisterSubmissions()->doesntExist());
+            $this->assertTrue($clonedApplication->lenderSubmissions()->doesntExist());
         });
     }
 

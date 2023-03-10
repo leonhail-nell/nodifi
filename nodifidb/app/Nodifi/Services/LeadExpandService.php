@@ -163,6 +163,7 @@ class LeadExpandService extends Service
 
         if (in_array($appType, self::APP_TYPES_FOR_BUSINESS_APPLICANTS)) {
             $business = $application->businesses()->first();
+            $businessCompany = null;
 
             if ($appType == 'CommercialTrustCompanyTrustee') {
                 $business = $application->businesses()->where('kind_id', self::TRUST_BUSINESSES_RESOURCE_KIND)->first();

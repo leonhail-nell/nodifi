@@ -64,7 +64,7 @@ class AssisterSubmitService extends ApplicationSubmitService
         );
 
         abort_if(
-            is_null($this->getApplicableFlow($this->application)),
+            is_null($this->getApplicableFlow()),
             422,
             'Invalid related flow. Cannot submit the application to assister.'
         );

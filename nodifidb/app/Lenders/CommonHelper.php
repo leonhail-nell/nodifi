@@ -43,7 +43,7 @@ trait CommonHelper
 
     public function getCurrentAddressOccupancy($occupancies)
     {
-        $previousAddress = [];
+        $address = $previousAddress = [];
 
         foreach ($occupancies as $key => $occupancy) {
             if ($occupancy->occupancy_situation == 'Current') {

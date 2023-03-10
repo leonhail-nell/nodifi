@@ -489,7 +489,7 @@ class InitDataService extends Service
         ];
 
         if (in_array($resourceType, ['step-statuses', 'flow-statuses'])) {
-            $result['relationships'] = $relationships;
+            $result['relationships'] = $relationships ?? [];
         }
 
         return $result;
@@ -612,6 +612,7 @@ class InitDataService extends Service
      */
     private function getModelRelationship($resourceModel, $resourceName)
     {
+        $result = [];
         $resourceRelationships = Resources::getRelatedAliases($resourceName);
         $resourceModel->load(...array_values($resourceRelationships));
 

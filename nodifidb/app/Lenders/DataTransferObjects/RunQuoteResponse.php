@@ -11,7 +11,7 @@ use Spatie\DataTransferObject\FlexibleDataTransferObject;
 
 /**
  * @method static \App\Lenders\Integrations\NowFinance\DataTransferObjects\RunQuote fromNowFinance(array $parameters = []) Return a NowFinance RunQuoteResponse
- * @method static \App\Lenders\Integrations\Plenti\DataTransferObjects\RunQuote fromPlenti(array $parameters = []) Return a RunQuote RunQuoteResponse
+ * @method static \App\Lenders\Integrations\Plenti\DataTransferObjects\RunQuote fromPlenti(array $parameters = [], array $context = []) Return a Plenti RunQuoteResponse
  * @method static \App\Lenders\Integrations\SocietyOne\DataTransferObjects\RunQuoteResponse fromSocietyOne(array $parameters = []) Return a RunQuoteResponse RunQuoteResponse
  */
 class RunQuoteResponse extends FlexibleDataTransferObject

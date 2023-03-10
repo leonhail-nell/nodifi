@@ -75,7 +75,7 @@ class BidPDFHelpers
                 break;
         }
 
-        return $array;
+        return $array ?? [];
     }
 
     public static function getResourceHasPeopleParentParts(Application $application, string $resource, array $relationships): Collection

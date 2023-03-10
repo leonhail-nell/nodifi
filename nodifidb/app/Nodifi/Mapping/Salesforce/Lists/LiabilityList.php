@@ -15,6 +15,7 @@ class LiabilityList
 
         if (is_array($liabilities)) {
             $count = 0;
+            $liability_list = [];
             $fo_resource = ['assets', 'expenses', 'incomes'];
 
             foreach ($liabilities as $key => $value) {

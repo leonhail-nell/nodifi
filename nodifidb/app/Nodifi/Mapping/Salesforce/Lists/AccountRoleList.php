@@ -28,6 +28,7 @@ class AccountRoleList
 
     public function getList()
     {
+        $accountList = $roleList = [];
         $resources = ApplicationData::$resources;
         $channel = Helpers::getChannel();
         $partition = Helpers::getPartition($channel);

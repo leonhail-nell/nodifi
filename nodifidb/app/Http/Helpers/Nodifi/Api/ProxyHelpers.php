@@ -486,6 +486,8 @@ class ProxyHelpers
         }
 
         if (! empty($occupancies)) {
+            $date_diff = [];
+
             foreach ($occupancies as $key => $value) {
                 if (! empty($value['estimated_term_in_months'])) {
                     $date_diff[] = $value['estimated_term_in_months'];
@@ -548,6 +550,7 @@ class ProxyHelpers
         $financial_max_iterations = 128;
         $financial_precision = 1.0e-08;
 
+        $f = 0;
         $pv = -$pv;
 
         $rate = $guess;

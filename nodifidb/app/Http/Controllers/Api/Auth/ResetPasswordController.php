@@ -87,6 +87,8 @@ class ResetPasswordController extends Controller
 
     public function getPasswordResponse($response)
     {
+        $jsonData = $code = null;
+
         switch ($response) {
             case Password::PASSWORD_RESET:
                 $jsonData = ['status' => 'success', 'message' => 'Password reset successfully.'];

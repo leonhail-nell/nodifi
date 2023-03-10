@@ -63,7 +63,7 @@ abstract class SalesforcePush
 
         $this->assister = $assister;
 
-        $this->createAssisterSub($this->assister->value);
+        $this->createAssisterSub();
         $this->assisterSub = $this->application->assisterSubmissions()->active()->first();
     }
 

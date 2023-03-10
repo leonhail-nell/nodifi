@@ -224,7 +224,7 @@ class DataHelpers
             $new_array[] = array_filter($value);
         }
 
-        return $new_array;
+        return $new_array ?? [];
     }
 
     public static function parseDateFormat($date, $format = 'Y-m-d H:i:s')

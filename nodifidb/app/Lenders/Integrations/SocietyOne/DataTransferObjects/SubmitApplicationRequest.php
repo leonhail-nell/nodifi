@@ -41,6 +41,6 @@ abstract class SubmitApplicationRequest extends BaseSubmitApplicationRequest
             return EmploymentType::selfEmployed();
         }
 
-        return EmploymentType::currentlyUnemployed();
+        return EmploymentType::unemployed();
     }
 }

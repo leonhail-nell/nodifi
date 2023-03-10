@@ -5,6 +5,9 @@ namespace App\Http\Resources\BrokerBible;
 use Illuminate\Http\Resources\Json\JsonResource;
 use Illuminate\Support\Str;
 
+/**
+ * @mixin \App\Models\Central\LenderFacet
+ */
 class LenderApplicant extends JsonResource
 {
     public function toArray($request)
@@ -13,7 +16,7 @@ class LenderApplicant extends JsonResource
             'applicant-type' => $this->first()->applicant_type,
             'name' => $this->first()->name,
             'data' => LenderFacet::collection(
-                $this->keyBy(fn ($facet) => Str::kebab(strtolower($facet->loan_type)))
+                $this->keyBy(fn ($facet) => Str::kebab(strtolower($facet->loan_type))) // @phpstan-ignore-line
             ),
         ];
     }
