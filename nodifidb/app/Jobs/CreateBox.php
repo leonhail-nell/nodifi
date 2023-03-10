@@ -3,21 +3,22 @@
 namespace App\Jobs;
 
 use App\Http\Controllers\BoxController;
+use App\Models\Application\Application;
 use App\Models\Application\Box;
 use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Bus\Dispatchable;
 use Illuminate\Queue\InteractsWithQueue;
 use Illuminate\Queue\SerializesModels;
-use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\App;
 
 class CreateBox implements ShouldQueue
 {
     use Dispatchable, InteractsWithQueue, Queueable, SerializesModels;
 
-    private $applicationId;
+    public int $applicationId;
 
-    private $domain;
+    public string $domain;
 
     /**
      * Create a new job instance.
@@ -37,18 +38,21 @@ class CreateBox implements ShouldQueue
      */
     public function handle()
     {
-        $result = [$this->applicationId];
-        $boxJob = new BoxController();
-        $box = new Box();
-        $result = $boxJob->createFolder($this->applicationId, $this->domain);
+        $application = Application::find($this->applicationId);
 
-        foreach ($result as $key => $value) {
-            $box->{$key} = $value;
+        $box = $application->box()->exists() ? $application->box : App::make(Box::class);
+
+        if (! blank($box->folder)) {
+            return;
         }
+
+        $result = App::make(BoxController::class)->createFolder($this->applicationId, $this->domain);
+
+        array_walk($result, function ($item, $key) use (&$box) {
+            $box->{$key} = $item;
+        });
 
         $box->application_id = $this->applicationId;
         $box->save();
-        // uncomment next line for debugging purposes
-        // Log::debug('Box Job executed with result: '. json_encode($result));
     }
 }

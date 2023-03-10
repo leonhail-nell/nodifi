@@ -2,14 +2,23 @@
 
 namespace App\Http\Helpers;
 
+use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\Log;
 
 class BoxHelpers
 {
-    public static function createFolderHierarchy($boxAPI, $folders, $folder_id)
+    public static function createFolderHierarchy($boxAPI, $folders, $folder_id, $guid)
     {
         foreach ($folders as $folder_name) {
             $folder_id = self::folderHierarchyProcess($boxAPI, $folder_name, $folder_id);
+
+            if ($folder_name == 'applications') {
+                $applicationFolderId = $folder_id;
+            }
+        }
+
+        if (blank($folder_id) && isset($applicationFolderId)) {
+            $folder_id = self::getB2CFolderId($boxAPI, $applicationFolderId, $guid);
         }
 
         $b2c_folder_id = self::folderHierarchyProcess($boxAPI, 'CLIENT FILES', $folder_id);
@@ -38,5 +47,15 @@ class BoxHelpers
         Log::debug('Folder Id: '.$folderId.'Foler Name: '.$folder_name);
 
         return $folderId;
+    }
+
+    private static function getB2CFolderId($boxAPI, $parentFolderId, $guid)
+    {
+        $folders = $boxAPI->getFolderItems($parentFolderId);
+
+        return Arr::first($folders['entries'] ?? [], function ($item) use ($guid) {
+            return ($item['type'] ?? null) === 'folder'
+                && ($item['name'] ?? null) === 'PARTNER FOLDER - '.$guid;
+        })['id'] ?? null;
     }
 }
