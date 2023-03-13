@@ -22,8 +22,7 @@ final class SecuredAssetDetailsTest extends ApplicationSubmissionTest
         $application = $this->traveler->getApplication();
 
         $securedAsset = SecuredAssetDetails::fromModel(
-            $application->purchases->first(),
-            $application->loan
+            $application->purchases->first()
         );
 
         $this->assertMatchesJsonSnapshot($securedAsset->toArray());
@@ -41,8 +40,7 @@ final class SecuredAssetDetailsTest extends ApplicationSubmissionTest
         ]);
 
         $securedAsset = SecuredAssetDetails::fromModel(
-            $application->purchases->first(),
-            $application->loan
+            $application->purchases->first()
         );
 
         tap($securedAsset->toArray(), function (array $serialised) {
@@ -67,14 +65,41 @@ final class SecuredAssetDetailsTest extends ApplicationSubmissionTest
         ]);
 
         $securedAsset = SecuredAssetDetails::fromModel(
-            $application->purchases->first(),
-            $application->loan
+            $application->purchases->first()
         );
 
         tap($securedAsset->toArray(), function (array $serialised) use ($yearOfManufacture, $expected) {
             $this->assertEquals($yearOfManufacture, $serialised['yearOfManufacture']);
             $this->assertEquals($expected, $serialised['approximateAge']);
         });
+    }
+
+    /** @test */
+    public function it_returns_null_when_purchase_is_empty()
+    {
+        $application = $this->traveler->getApplication();
+        $application->purchases()->delete();
+
+        $securedAsset = SecuredAssetDetails::fromModel(
+            $application->purchases->first()
+        );
+
+        $this->assertNull($securedAsset);
+    }
+
+    /** @test */
+    public function it_returns_null_when_app_is_unsecured()
+    {
+        $application = $this->traveler->getApplication();
+        $application->loan->update([
+            'loan_type' => 'Unsecured',
+        ]);
+
+        $securedAsset = SecuredAssetDetails::fromModel(
+            $application->purchases->first()
+        );
+
+        $this->assertNull($securedAsset);
     }
 
     public function yearOfManufactureProvider(): array
