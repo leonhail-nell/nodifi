@@ -40,8 +40,12 @@ final class SecuredAssetDetails extends DataTransferObject
         ]));
     }
 
-    public static function fromModel(Purchase $purchase): ?self
+    public static function fromModel(?Purchase $purchase): ?self
     {
+        if (is_null($purchase)) {
+            return null;
+        }
+
         if (! $purchase->application->loan->isSecured()) {
             return null;
         }
