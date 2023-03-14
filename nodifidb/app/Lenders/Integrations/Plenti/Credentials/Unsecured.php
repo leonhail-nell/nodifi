@@ -16,7 +16,7 @@ class Unsecured extends Plenti
 
     public function makeTester(): BaseCredentialsTester
     {
-        return new PersonalCredentialsTester($this);
+        return new UnsecuredCredentialsTester($this);
     }
 
     public static function default(): Credentials
