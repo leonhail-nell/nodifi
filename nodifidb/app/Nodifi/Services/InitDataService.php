@@ -242,13 +242,9 @@ class InitDataService extends Service
         ];
 
         if (blank(data_get($boxInfo = $this->application->box, 'folder'))) {
-            // get the domain before dispatching the box job as this will return an error if not done beforehand
-            $host = request()->getHost();
-            $tenant = tenancy()->findByDomain($host);
-            $domain = $tenant->domains[0];
 
             if (config('services.box.enabled')) {
-                dispatch(new BoxJob($this->application->id, $domain));
+                dispatch(new BoxJob($this->application->id, parse_url(getNodifiDataUrl(), PHP_URL_HOST)));
             }
 
             return $result;

@@ -24,16 +24,7 @@ class BoxController extends Controller
         $boxAPI = App::make(BoxAppUser::class);
         $parentFolderId = config('boxapi.folder_id');
 
-        // check if domain is set (from a job)
-        if (! $domain) {
-            $host = request()->getHost();
-            $tenant = tenancy()
-                ->model()
-                ->with('domains')
-                ->whereHas('domains', fn ($query) => $query->where('domain', $host))
-                ->first();
-            $domain = $tenant->domains->first()->domain;
-        }
+        $domain = blank($domain) ? parse_url(getNodifiDataUrl(), PHP_URL_HOST) : $domain;
 
         $app = Application::find($application_id);
 
