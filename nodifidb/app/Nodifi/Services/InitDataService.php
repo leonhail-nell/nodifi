@@ -242,7 +242,6 @@ class InitDataService extends Service
         ];
 
         if (blank(data_get($boxInfo = $this->application->box, 'folder'))) {
-
             if (config('services.box.enabled')) {
                 dispatch(new BoxJob($this->application->id, parse_url(getNodifiDataUrl(), PHP_URL_HOST)));
             }
