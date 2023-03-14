@@ -3,6 +3,9 @@
 namespace Tests\Unit\Lenders\Wisr\Mapping;
 
 use App\Lenders\Integrations\Wisr\DataTransferObjects\Address;
+use App\Models\Application\Address as ApplicationAddress;
+use App\Models\Application\Occupancy;
+use Illuminate\Support\Facades\Date;
 use Spatie\Snapshots\MatchesSnapshots;
 use Tests\Unit\Lenders\Wisr\ApplicationSubmissionTest;
 
@@ -22,5 +25,49 @@ final class AddressTest extends ApplicationSubmissionTest
         $this->assertMatchesJsonSnapshot(
             Address::fromModel($this->traveler->getApplication()->getPrimaryPerson()->current_occupancy)->toArray()
         );
+    }
+
+    /** @test */
+    public function it_handles_occupancy_with_missing_address()
+    {
+        $occupancy = $this->traveler->getApplication()->getPrimaryPerson()->current_occupancy;
+        $occupancy->address()->delete();
+
+        $this->assertNull(
+            Address::fromModel($occupancy)
+        );
+    }
+
+    /** @test */
+    public function it_sorts_occupancy_correct_order()
+    {
+        $person = $this->traveler->getApplication()->getPrimaryPerson();
+        $person->current_occupancy->update([
+            'start_date' => Date::parse('2023-01-02'),
+        ]);
+        $person->previous_occupancy->update([
+            'start_date' => Date::parse('2013-01-01'),
+            'end_date' => Date::parse('2020-03-01'),
+        ]);
+
+        $previousOccupancy = $person->occupancies()->save(
+            Occupancy::factory()->ownerOccupied()->previous()->create([
+                'start_date' => Date::parse('2020-03-01'),
+                'end_date' => Date::parse('2023-01-02'),
+            ])
+        );
+
+        $previousAddress = $this->traveler->getApplication()->addresses()->save(
+            ApplicationAddress::factory()->make()
+        );
+        $previousAddress->occupancies()->save($previousOccupancy);
+
+        $person->refresh();
+
+        $addressList = Address::fromPerson($person);
+
+        $this->assertSame('01/2023', $addressList[0]->toArray()['startDate']);
+        $this->assertSame('03/2020', $addressList[1]->toArray()['startDate']);
+        $this->assertSame('01/2013', $addressList[2]->toArray()['startDate']);
     }
 }

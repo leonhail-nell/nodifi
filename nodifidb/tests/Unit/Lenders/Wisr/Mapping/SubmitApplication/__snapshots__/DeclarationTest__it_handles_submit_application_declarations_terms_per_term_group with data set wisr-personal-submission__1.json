@@ -1,0 +1,8 @@
+{
+    "acknowledgeWisrLendingCriteria": true,
+    "electronicCommunicationConsent": true,
+    "hardCreditEnquiryConsent": true,
+    "identityCheckConsent": true,
+    "legalAuthorityToSubmit": true,
+    "privacyConsent": true
+}

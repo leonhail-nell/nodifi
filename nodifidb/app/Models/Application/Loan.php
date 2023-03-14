@@ -5,6 +5,7 @@ namespace App\Models\Application;
 use App\Models\Model;
 use App\Nodifi\DataTransferObjects\LenderSubmissionFields;
 use App\Nodifi\Enum\Values\LoanType;
+use App\Nodifi\Enum\Values\PersonalLoanReason;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
@@ -313,5 +314,12 @@ class Loan extends Model
     public function isSecured(): bool
     {
         return ! $this->isUnsecured();
+    }
+
+    public function getLoanPurposeAttribute()
+    {
+        return (string) $this->isUnsecured()
+            ? $this->personal_loan_reason
+            : PersonalLoanReason::motorOrLeisureVehicle();
     }
 }

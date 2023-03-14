@@ -1,3 +1,11 @@
 {
-    "income": []
+    "income": [
+        {
+            "incomeAmount": 123456,
+            "netAmount": 54321,
+            "incomeDescription": "Age Pension",
+            "incomeFrequency": "monthly",
+            "isPartnerIncome": false
+        }
+    ]
 }

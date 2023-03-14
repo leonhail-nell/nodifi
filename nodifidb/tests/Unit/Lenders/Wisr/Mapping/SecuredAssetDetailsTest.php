@@ -2,7 +2,12 @@
 
 namespace Tests\Unit\Lenders\Wisr\Mapping;
 
+use App\Lenders\Integrations\Wisr\DataTransferObjects\RateEstimate;
 use App\Lenders\Integrations\Wisr\DataTransferObjects\SecuredAssetDetails;
+use App\Lenders\Integrations\Wisr\DataTransferObjects\SubmitApplication;
+use App\Nodifi\Enum\Values\LoanType;
+use App\Nodifi\Enum\Values\Lookups\Wisr\VehicleCondition;
+use Spatie\Enum\Phpunit\EnumAssertions;
 use Spatie\Snapshots\MatchesSnapshots;
 use Tests\Unit\Lenders\Wisr\ApplicationSubmissionTest;
 
@@ -32,22 +37,44 @@ final class SecuredAssetDetailsTest extends ApplicationSubmissionTest
     public function it_handles_null_secured_asset_details()
     {
         $application = $this->traveler->getApplication();
+        $application->loan->update([
+            'loan_type' => (string) LoanType::unsecured(),
+        ]);
+
+        $this->assertNull(RateEstimate::fromModel($application)->securedAssetDetails);
+        $this->assertNull(SubmitApplication::forRateEstimateOffer('testing', $application)->securedAssetDetails);
+    }
+
+    /** @test */
+    public function it_handles_empty_secured_asset_object_when_unsecured_loan()
+    {
+        $application = $this->traveler->getApplication();
+        $application->loan->update([
+            'loan_type' => (string) LoanType::unsecured(),
+            'sale_type' => null,
+        ]);
         $application->purchases()->first()->update([
+            'year_of_manufacture' => null,
             'vendor_known' => null,
             'odometer' => null,
             'vin' => null,
             'registration_number' => null,
+            'registration_state' => null,
         ]);
 
-        $securedAsset = SecuredAssetDetails::fromModel(
-            $application->purchases->first()
-        );
+        tap(SecuredAssetDetails::fromModel($application->purchases->first()), function (SecuredAssetDetails $asset) {
+            $this->assertSame(0, $asset->approximateAge);
 
-        tap($securedAsset->toArray(), function (array $serialised) {
-            $this->assertNull($serialised['odometerReading']);
-            $this->assertNull($serialised['registrationPlate']);
-            $this->assertNull($serialised['vin']);
-            $this->assertFalse($serialised['isKnown']);
+            $this->assertNull($asset->odometerReading);
+            $this->assertNull($asset->registrationPlate);
+            $this->assertNull($asset->registrationState);
+            $this->assertNull($asset->saleType);
+            $this->assertNull($asset->vin);
+            $this->assertNull($asset->yearOfManufacture);
+
+            $this->assertFalse($asset->isKnown);
+
+            EnumAssertions::assertSameEnum(VehicleCondition::new(), $asset->condition);
         });
     }
 
@@ -64,9 +91,7 @@ final class SecuredAssetDetailsTest extends ApplicationSubmissionTest
             'year_of_manufacture' => $yearOfManufacture,
         ]);
 
-        $securedAsset = SecuredAssetDetails::fromModel(
-            $application->purchases->first()
-        );
+        $securedAsset = SecuredAssetDetails::fromModel($application->purchases->first());
 
         tap($securedAsset->toArray(), function (array $serialised) use ($yearOfManufacture, $expected) {
             $this->assertEquals($yearOfManufacture, $serialised['yearOfManufacture']);

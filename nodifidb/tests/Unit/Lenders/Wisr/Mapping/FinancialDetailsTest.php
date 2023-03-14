@@ -10,7 +10,12 @@ use App\Lenders\Integrations\Wisr\DataTransferObjects\SubmitApplication\Applican
 use App\Lenders\Integrations\Wisr\DataTransferObjects\SubmitApplication\Applicant\FinancialDetails\PersonalLoan;
 use App\Lenders\Integrations\Wisr\DataTransferObjects\SubmitApplication\Applicant\FinancialDetails\Rent;
 use App\Lenders\Integrations\Wisr\DataTransferObjects\SubmitApplication\Applicant\FinancialDetails\TaxableIncome;
-use App\Models\Application\Income as ApplicationIncome;
+use App\Models\Application\Application;
+use App\Models\Application\Asset;
+use App\Models\Application\Income;
+use App\Models\Application\Person;
+use App\Nodifi\Enum\Kinds\Asset as AssetKind;
+use Illuminate\Support\Arr;
 use Spatie\Snapshots\MatchesSnapshots;
 use Tests\Unit\Lenders\Wisr\ApplicationSubmissionTest;
 
@@ -27,23 +32,72 @@ final class FinancialDetailsTest extends ApplicationSubmissionTest
     /** @test */
     public function it_handles_taxable_income_details()
     {
-        $this->traveler->getApplication()->getPrimaryPerson()->incomes()->save(
-            ApplicationIncome::factory()->secondaryAgePension()->make([
-                'gross_annual_income' => 123456.0,
-            ])
-        );
-
         $this->assertMatchesJsonSnapshot(
             TaxableIncome::fromModel($this->traveler->getApplication()->getPrimaryPerson())->toArray()
         );
     }
 
     /** @test */
+    public function it_excludes_centrelink_for_taxable_income()
+    {
+        $person = Application::factory()->create()->people()->save(
+            Person::factory()->primaryPerson()->make()
+        );
+        $person->incomes()->save(
+            Income::factory()->currentSelfEmployed()->make([
+                'gross_annual_income' => 654321.0,
+            ])
+        );
+        $person->incomes()->save(
+            Income::factory()->secondaryAgePension()->make([
+                'gross_annual_income' => 123456.0,
+            ])
+        );
+
+        $taxableIncome = TaxableIncome::fromModel($person)->toArray();
+
+        $this->assertCount(1, $taxableIncome['income']);
+        $this->assertEquals(654321.0, Arr::first($taxableIncome['income'])['incomeAmount']);
+        $this->assertEquals('Self-Employed', Arr::first($taxableIncome['income'])['incomeDescription']);
+    }
+
+    /** @test */
     public function it_handles_non_taxable_income_details()
     {
-        $this->assertMatchesJsonSnapshot(
-            NonTaxableIncome::fromModel($this->traveler->getApplication()->getPrimaryPerson())->toArray()
+        $person = $this->traveler->getApplication()->getPrimaryPerson();
+        $person->incomes()->save(
+            Income::factory()->secondaryAgePension()->make([
+                'gross_annual_income' => 123456.0,
+            ])
         );
+
+        $this->assertMatchesJsonSnapshot(
+            NonTaxableIncome::fromModel($person)->toArray()
+        );
+    }
+
+    /** @test */
+    public function it_includes_centrelink_for_non_taxable_income()
+    {
+        $person = Application::factory()->create()->people()->save(
+            Person::factory()->primaryPerson()->make()
+        );
+        $person->incomes()->save(
+            Income::factory()->currentSelfEmployed()->make([
+                'gross_annual_income' => 654321.0,
+            ])
+        );
+        $person->incomes()->save(
+            Income::factory()->secondaryAgePension()->make([
+                'gross_annual_income' => 123456.0,
+            ])
+        );
+
+        $nonTaxableIncome = NonTaxableIncome::fromModel($person)->toArray();
+
+        $this->assertCount(1, $nonTaxableIncome['income']);
+        $this->assertEquals(123456.0, Arr::first($nonTaxableIncome['income'])['incomeAmount']);
+        $this->assertEquals('Age Pension', Arr::first($nonTaxableIncome['income'])['incomeDescription']);
     }
 
     /** @test */
@@ -62,6 +116,29 @@ final class FinancialDetailsTest extends ApplicationSubmissionTest
         $this->assertMatchesJsonSnapshot(
             AssetDetails::fromModel($this->traveler->getApplication()->getPrimaryPerson())->toArray()
         );
+    }
+
+    /**
+     * @test
+     *
+     * @dataProvider assetGroupProvider
+     */
+    public function it_correctly_computes_sum_value(callable $kind, int $value, string $assetGroup, string $assertion)
+    {
+        $person = Application::factory()->create()->people()->save(
+            Person::factory()->primaryPerson()->make()
+        );
+        $asset = $person->assets()->save(
+            Asset::factory()->make([
+                'kind_id' => $kind(),
+                'asset_value' => $value,
+            ])
+        );
+
+        $assetDetails = AssetDetails::fromModel($person)->toArray();
+
+        $this->assertTrue($asset->{$assertion}());
+        $this->assertEquals($value, $assetDetails[$assetGroup]);
     }
 
     /** @test */
@@ -84,6 +161,24 @@ final class FinancialDetailsTest extends ApplicationSubmissionTest
         );
     }
 
+    /**
+     * @test
+     *
+     * @dataProvider nonMonthlyFrequencyProvider
+     */
+    public function it_normalises_non_monthly_repayment_amount_for_personal_loans(string $frequency, float $amount, float $expected)
+    {
+        $liability = $this->traveler->getApplication()->getPrimaryPerson()->liabilities->reject->isCreditCard()->first();
+        $liability->expenses->first()->update([
+            'payment_amount' => $amount,
+            'payment_frequency' => $frequency,
+        ]);
+
+        $personalLoan = PersonalLoan::fromModel($liability)->toArray();
+
+        $this->assertEquals($expected, $personalLoan['repaymentAmount']);
+    }
+
     /** @test */
     public function it_handles_rent_details()
     {
@@ -102,5 +197,43 @@ final class FinancialDetailsTest extends ApplicationSubmissionTest
                 $this->traveler->getApplication()->getPrimaryPerson()->incomes->first->isSecondary(),
             )->toArray()
         );
+    }
+
+    /** @test */
+    public function it_normalises_non_monthly_repayment_amount_for_other_income()
+    {
+        $income = $this->traveler->getApplication()->getPrimaryPerson()->incomes->first->isSecondary();
+        $income->update([
+            'gross_annual_income' => 120.00,
+        ]);
+
+        $otherIncome = OtherIncome::fromModel($income)->toArray();
+
+        $this->assertEquals(10.00, $otherIncome['amount']);
+    }
+
+    public function nonMonthlyFrequencyProvider(): iterable
+    {
+        return [
+            'Daily' => ['Daily', 1.00, 30.42],
+            'Weekly' => ['Weekly', 7.00, 30.33],
+            'Fortnightly' => ['Fortnightly', 14.00, 30.33],
+            'Monthly' => ['Monthly', 30.00, 30.00],
+            'Quarterly' => ['Quarterly', 90.00, 30.00],
+            'Half-Yearly' => ['Half-Yearly', 182.00, 30.33],
+            'Annual' => ['Annual', 365.00, 30.42],
+        ];
+    }
+
+    public function assetGroupProvider(): array
+    {
+        return [
+            'Home contents' => [fn () => AssetKind::homeContents(), 1234, 'homeContents', 'isHomeContents'],
+            'Personal account' => [fn () => AssetKind::personalAccount(), 4567, 'savings', 'isSavings'],
+            'Shares' => [fn () => AssetKind::shares(), 7891, 'shares', 'isShares'],
+            'Industrial plant' => [fn () => AssetKind::industrialPlantLathesEtc(), 6547, 'otherAssets', 'isOther'],
+            'Superannuation' => [fn () => AssetKind::superannuation(), 9875, 'superannuation', 'isSuperannuation'],
+            'Motor Vehicle' => [fn () => AssetKind::motorVehicle(), 4321, 'vehicles', 'isVehicle'],
+        ];
     }
 }

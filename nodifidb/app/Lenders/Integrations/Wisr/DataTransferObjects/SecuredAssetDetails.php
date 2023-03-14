@@ -64,8 +64,12 @@ final class SecuredAssetDetails extends DataTransferObject
         ]);
     }
 
-    private static function approximateAge(int $yearOfManufacture): int
+    private static function approximateAge(?int $yearOfManufacture): int
     {
+        if (is_null($yearOfManufacture)) {
+            return 0;
+        }
+
         return Date::parse("01-01-{$yearOfManufacture}")->diffInYears();
     }
 }

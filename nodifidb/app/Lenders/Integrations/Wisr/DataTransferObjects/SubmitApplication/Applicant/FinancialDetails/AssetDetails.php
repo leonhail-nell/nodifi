@@ -55,11 +55,11 @@ final class AssetDetails extends DataTransferObject
     {
         return array_merge(parent::toArray(), [
             'homeContents' => $this->homeContents->toFloat(),
-            'otherAssets' => $this->superannuation->toFloat(),
+            'otherAssets' => $this->otherAssets->toFloat(),
             'savings' => $this->savings->toFloat(),
             'shares' => $this->shares->toFloat(),
             'superannuation' => $this->superannuation->toFloat(),
-            'vehicles' => $this->superannuation->toFloat(),
+            'vehicles' => $this->vehicles->toFloat(),
         ]);
     }
 }

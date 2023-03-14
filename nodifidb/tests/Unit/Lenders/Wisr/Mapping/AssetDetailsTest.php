@@ -21,8 +21,23 @@ final class AssetDetailsTest extends ApplicationSubmissionTest
     {
         $this->assertMatchesJsonSnapshot(
             Property::fromModel(
-                $this->traveler->getApplication()->getPrimaryPerson()->assets->filter->isProperty()->first()
+                $this->traveler->getApplication()->getPrimaryPerson()->assets->first->isProperty()
             )->toArray()
         );
+    }
+
+    /** @test */
+    public function it_handles_mortgage_details_correctly()
+    {
+        $asset = $this->traveler->getApplication()->getPrimaryPerson()->assets->first->isProperty();
+        $asset->liabilities->first()->update([
+            'amount_owing' => 1000,
+            'financial_institution' => 'Wisr Auto',
+        ]);
+        $property = Property::fromModel($asset)->toArray();
+
+        $this->assertSame('Wisr Auto', $property['mortgageDetails']['financialInstitution']);
+        $this->assertSame(1000.00, $property['mortgageDetails']['balance']);
+        $this->assertTrue($property['mortgageDetails']['isInvestmentProperty']);
     }
 }

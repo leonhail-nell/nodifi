@@ -7,7 +7,9 @@ use App\Models\Application\Loan;
 use App\Nodifi\DataTransferObjects\LenderSubmissionFields;
 use App\Nodifi\Enum\LenderSubmissionType;
 use App\Nodifi\Enum\Values\Frequency;
+use App\Nodifi\Enum\Values\LoanType;
 use App\Nodifi\Enum\Values\PaymentTerm;
+use App\Nodifi\Enum\Values\PersonalLoanReason;
 use App\Nodifi\Money\Money;
 use Spatie\Enum\Phpunit\EnumAssertions;
 use Tests\TenantedTestCase;
@@ -216,6 +218,51 @@ class LoanTest extends TenantedTestCase
         $loan->update(['actual_lender' => $lender]);
 
         $this->assertSame($lenderSlug, $loan->actual_lender_quote_algorithm_slug);
+    }
+
+    /**
+     * @test
+     *
+     * @dataProvider loanPurposeProvider
+     */
+    public function it_correctly_identifies_loan_purpose(
+        callable $loanType,
+        callable $personalLoanReason,
+        ?string $expected
+    ) {
+        $loan = Loan::make([
+            'loan_type' => (string) $loanType(),
+            'personal_loan_reason' => (string) $personalLoanReason(),
+        ]);
+
+        $this->assertSame($expected, (string) $loan->loan_purpose);
+    }
+
+    public function loanPurposeProvider(): iterable
+    {
+        yield 'Unsecured with reason' => [
+            fn () => LoanType::unsecured(),
+            fn () => PersonalLoanReason::education(),
+            'Education',
+        ];
+
+        yield 'Unsecured without reason' => [
+            fn () => LoanType::unsecured(),
+            fn () => null,
+            '',
+        ];
+
+        yield 'Secured with reason' => [
+            fn () => LoanType::assetFinance(),
+            fn () => PersonalLoanReason::education(),
+            'Motor or Leisure Vehicle',
+        ];
+
+        yield 'Secured without reason' => [
+            fn () => LoanType::assetFinance(),
+            fn () => null,
+            'Motor or Leisure Vehicle',
+        ];
     }
 
     public function lenderLoanTypeProvider(): iterable
