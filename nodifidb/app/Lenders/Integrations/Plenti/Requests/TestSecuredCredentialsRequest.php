@@ -8,7 +8,7 @@ use App\Lenders\Requests\TestCredentialsRequest as BaseTestCredentialsRequest;
 use Sammyjo20\Saloon\Constants\Saloon;
 use Sammyjo20\Saloon\Traits\Plugins\HasJsonBody;
 
-class TestAssetCredentialsRequest extends BaseTestCredentialsRequest
+class TestSecuredCredentialsRequest extends BaseTestCredentialsRequest
 {
     use HasJsonBody;
 
