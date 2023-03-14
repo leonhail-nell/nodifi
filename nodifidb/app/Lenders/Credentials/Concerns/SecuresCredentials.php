@@ -6,6 +6,7 @@ namespace App\Lenders\Credentials\Concerns;
 
 use __PHP_Incomplete_Class;
 use App\Lenders\Integrations\Morris\Credentials\Secured as MorrisSecured;
+use App\Lenders\Integrations\NowFinance\Credentials\Unsecured as NowFinanceUnsecured;
 use App\Lenders\Integrations\Pepper\Credentials\Secured as PepperSecured;
 use App\Lenders\Integrations\Plenti\Credentials\Secured as PlentiSecured;
 use App\Lenders\Integrations\Plenti\Credentials\Unsecured as PlentiUnsecured;
@@ -68,6 +69,8 @@ trait SecuresCredentials
                 'App\Nodifi\Lenders\Credentials\Pepper\Asset' => PepperSecured::make($credentials),
                 'App\Nodifi\Lenders\Credentials\Plenti\Asset' => PlentiSecured::make($credentials),
                 'App\Nodifi\Lenders\Credentials\Plenti\Personal' => PlentiUnsecured::make($credentials),
+                'App\Nodifi\Lenders\Credentials\SocietyOne\Personal' => SocietyOneUnsecured::make($credentials),
+                'App\Nodifi\Lenders\Credentials\NowFinance\Personal' => NowFinanceUnsecured::make($credentials),
                 default => throw new RuntimeException("Unable to map incomplete credentials class `{$old}`."),
             };
         }

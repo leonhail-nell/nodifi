@@ -273,11 +273,13 @@ class CredentialsTest extends TenantedTestCase
 
     public function oldCredentialsProvider(): iterable
     {
+        yield 'NowFinance - Personal' => ['credentials/old-now-finance-personal', NowFinanceUnsecured::class];
         yield 'Morris - Secured' => ['credentials/old-morris-secured', MorrisSecured::class];
         yield 'Pepper - Secured' => ['credentials/old-pepper-secured', PepperSecured::class];
         yield 'Plenti - Secured' => ['credentials/old-plenti-secured', PlentiSecured::class];
         yield 'Plenti - Unsecured' => ['credentials/old-plenti-unsecured', PlentiUnsecured::class];
         yield 'Society One - Unsecured' => ['credentials/old-society-one-unsecured', SocietyOneUnsecured::class];
+        yield 'Society One - Personal' => ['credentials/old-society-one-personal', SocietyOneUnsecured::class];
         yield 'Wisr - Secured' => ['credentials/old-wisr-secured', WisrSecured::class];
         yield 'Wisr - Unsecured' => ['credentials/old-wisr-unsecured', WisrUnsecured::class];
     }
