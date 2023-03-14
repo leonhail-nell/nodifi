@@ -22,8 +22,7 @@ final class SecuredAssetDetailsTest extends ApplicationSubmissionTest
         $application = $this->traveler->getApplication();
 
         $securedAsset = SecuredAssetDetails::fromModel(
-            $application->purchases->first(),
-            $application->loan
+            $application->purchases->first()
         );
 
         $this->assertMatchesJsonSnapshot($securedAsset->toArray());
@@ -41,8 +40,7 @@ final class SecuredAssetDetailsTest extends ApplicationSubmissionTest
         ]);
 
         $securedAsset = SecuredAssetDetails::fromModel(
-            $application->purchases->first(),
-            $application->loan
+            $application->purchases->first()
         );
 
         tap($securedAsset->toArray(), function (array $serialised) {
@@ -67,8 +65,7 @@ final class SecuredAssetDetailsTest extends ApplicationSubmissionTest
         ]);
 
         $securedAsset = SecuredAssetDetails::fromModel(
-            $application->purchases->first(),
-            $application->loan
+            $application->purchases->first()
         );
 
         tap($securedAsset->toArray(), function (array $serialised) use ($yearOfManufacture, $expected) {

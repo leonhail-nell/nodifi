@@ -42,10 +42,6 @@ final class SecuredAssetDetails extends DataTransferObject
 
     public static function fromModel(Purchase $purchase): ?self
     {
-        if (! $purchase->application->loan->isSecured()) {
-            return null;
-        }
-
         return new static([
             'approximateAge' => static::approximateAge($purchase->year_of_manufacture),
             'condition' => VehicleCondition::from($purchase->condition),
