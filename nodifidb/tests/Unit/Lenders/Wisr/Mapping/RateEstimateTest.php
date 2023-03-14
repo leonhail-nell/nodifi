@@ -36,13 +36,12 @@ final class RateEstimateTest extends ApplicationSubmissionTest
     }
 
     /** @test */
-    public function it_returns_null_secured_asset_details_when_purchases_is_empty()
+    public function it_returns_null_secured_asset_details_when_app_is_unsecured()
     {
         $application = $this->traveler->getApplication();
         $application->loan->update([
             'loan_type' => 'Unsecured',
         ]);
-        $application->purchases()->delete();
 
         $this->assertNull(
             RateEstimate::fromModel($application)->toArray()['securedAssetDetails']
