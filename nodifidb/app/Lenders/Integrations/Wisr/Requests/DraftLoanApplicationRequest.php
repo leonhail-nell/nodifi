@@ -37,10 +37,6 @@ final class DraftLoanApplicationRequest extends SubmitApplicationRequest
     public function defaultHeaders(): array
     {
         return [
-            'Content-Type' => 'application/json',
-            'Accept' => 'application/json',
-            'subscription-key' => config('services.wisr.subscription-key'),
-            'partner-company-id' => config('services.wisr.partner-company-id'),
             'partner-id' => $this->credentials->partnerId,
         ];
     }

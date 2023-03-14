@@ -17,4 +17,12 @@ class WisrConnector extends SaloonConnector
     {
         return config('services.wisr.url');
     }
+
+    public function defaultHeaders(): array
+    {
+        return [
+            'subscription-key' => config('services.wisr.subscription-key'),
+            'partner-company-id' => config('services.wisr.partner-company-id'),
+        ];
+    }
 }
