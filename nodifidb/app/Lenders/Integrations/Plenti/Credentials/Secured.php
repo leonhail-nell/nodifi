@@ -16,7 +16,7 @@ class Secured extends Plenti
 
     public function makeTester(): BaseCredentialsTester
     {
-        return new AssetCredentialsTester($this);
+        return new SecuredCredentialsTester($this);
     }
 
     public static function default(): Credentials
