@@ -6,11 +6,15 @@ namespace App\Lenders\Integrations\Pepper\Requests;
 
 use App\Lenders\Requests\TestCredentialsRequest as BaseTestCredentialsRequest;
 use Sammyjo20\Saloon\Constants\Saloon;
+use Sammyjo20\Saloon\Http\Auth\TokenAuthenticator;
+use Sammyjo20\Saloon\Interfaces\AuthenticatorInterface;
+use Sammyjo20\Saloon\Traits\AuthenticatesRequests;
 use Sammyjo20\Saloon\Traits\Plugins\HasJsonBody;
 
 class TestCredentialsRequest extends BaseTestCredentialsRequest
 {
     use HasJsonBody;
+    use AuthenticatesRequests;
 
     protected ?string $connector = PepperConnector::class;
 
@@ -21,14 +25,12 @@ class TestCredentialsRequest extends BaseTestCredentialsRequest
         return '/v3/applications/supplierSearch';
     }
 
-    public function defaultHeaders(): array
+    public function defaultAuth(): ?AuthenticatorInterface
     {
-        return [
-            'Authorization' => 'Basic '.base64_encode(vsprintf('%s:%s', [
-                config('services.pepper.client-id'),
-                config('services.pepper.client-secret'),
-            ])),
-        ];
+        return new TokenAuthenticator(base64_encode(vsprintf('%s:%s', [
+            config('services.pepper.client-id'),
+            config('services.pepper.client-secret'),
+        ])));
     }
 
     public function defaultData(): array
