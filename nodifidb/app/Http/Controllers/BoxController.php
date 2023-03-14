@@ -24,11 +24,7 @@ class BoxController extends Controller
         $boxAPI = App::make(BoxAppUser::class);
         $parentFolderId = config('boxapi.folder_id');
 
-        if (blank($domain)) {
-            $host = request()->getHost();
-            $tenant = tenancy()->findByDomain($host);
-            $domain = $tenant->domains->first()->domain;
-        }
+        $domain = blank($domain) ? getCurrentTenantDomain() : $domain;
 
         $app = Application::find($application_id);
 

@@ -197,3 +197,11 @@ if (! function_exists('getDefaultAssister')) {
         return Assister::tryFrom(config("tenants.$tenant.assisters.default"));
     }
 }
+
+if (! function_exists('getCurrentTenantDomain')) {
+    function getCurrentTenantDomain(): ?string
+    {
+        /** @psalm-suppress NoInterfaceProperties */
+        return tenant()->domains->first()->domain;
+    }
+}

@@ -243,10 +243,7 @@ class InitDataService extends Service
 
         if (blank(data_get($boxInfo = $this->application->box, 'folder'))) {
             if (config('services.box.enabled')) {
-                $host = request()->getHost();
-                $tenant = tenancy()->findByDomain($host);
-
-                dispatch(new BoxJob($this->application->id, $tenant->domains->first()->domain));
+                dispatch(new BoxJob($this->application->id, getCurrentTenantDomain()));
             }
 
             return $result;
