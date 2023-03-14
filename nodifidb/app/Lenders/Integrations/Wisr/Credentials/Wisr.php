@@ -22,7 +22,7 @@ abstract class Wisr extends Credentials
     public function __construct(array $credentials = [])
     {
         parent::__construct([
-            'partner-id' => $credentials['partner-id'] ?? null,
+            'partner-id' => data_get($credentials, 'partner-id')
         ]);
     }
 
