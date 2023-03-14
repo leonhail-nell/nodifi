@@ -75,19 +75,6 @@ final class SecuredAssetDetailsTest extends ApplicationSubmissionTest
     }
 
     /** @test */
-    public function it_returns_null_when_purchase_is_empty()
-    {
-        $application = $this->traveler->getApplication();
-        $application->purchases()->delete();
-
-        $securedAsset = SecuredAssetDetails::fromModel(
-            $application->purchases->first()
-        );
-
-        $this->assertNull($securedAsset);
-    }
-
-    /** @test */
     public function it_returns_null_when_app_is_unsecured()
     {
         $application = $this->traveler->getApplication();
