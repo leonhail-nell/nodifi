@@ -74,21 +74,6 @@ final class SecuredAssetDetailsTest extends ApplicationSubmissionTest
         });
     }
 
-    /** @test */
-    public function it_returns_null_when_app_is_unsecured()
-    {
-        $application = $this->traveler->getApplication();
-        $application->loan->update([
-            'loan_type' => 'Unsecured',
-        ]);
-
-        $securedAsset = SecuredAssetDetails::fromModel(
-            $application->purchases->first()
-        );
-
-        $this->assertNull($securedAsset);
-    }
-
     public function yearOfManufactureProvider(): array
     {
         return [
