@@ -7,7 +7,7 @@ namespace App\Lenders\Integrations\Plenti\Credentials;
 use App\Lenders\Credentials\Testers\CredentialsTester as BaseCredentialsTester;
 use App\Lenders\Integrations\Plenti\Requests\TestPersonalCredentialsRequest;
 
-class PersonalCredentialsTester extends BaseCredentialsTester
+class UnsecuredCredentialsTester extends BaseCredentialsTester
 {
     public function test(): bool
     {
