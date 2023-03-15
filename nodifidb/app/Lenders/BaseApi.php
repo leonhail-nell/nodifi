@@ -136,7 +136,7 @@ abstract class BaseApi
         }
 
         if (! empty($this->payload)) {
-            $this->saveLenderData('request', $this->encrypter->encryptString(json_encode($this->payload)));
+            $this->saveLenderData('request', json_encode($this->payload));
         }
 
         Log::error('Failed to submit application to lender', array_merge([
