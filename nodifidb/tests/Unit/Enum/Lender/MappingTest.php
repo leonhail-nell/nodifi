@@ -56,11 +56,28 @@ class MappingTest extends TestCase
         );
     }
 
+    /**
+     * @test
+     *
+     * @dataProvider lenderMappingProvider
+     */
+    public function it_maps_an_enum_to_the_correct_lender_value_with_kebab_case(string $expected, string $nodifi)
+    {
+        $this->assertSame($expected, Mappable::fromNodifi(Frequency::{$nodifi}())->value);
+    }
+
     public function reverseLenderMappingProvider(): iterable
     {
         yield 'First value - weekly' => ['firstValue', 'Weekly'];
         yield 'Second value - fortnightly' => ['secondValue', 'fortnightly'];
         yield 'Third value - monthly' => ['thirdValue', 'Monthly'];
+    }
+
+    public function lenderMappingProvider(): iterable
+    {
+        yield 'first-value - weekly' => ['first-value', 'Weekly'];
+        yield 'second-value - fortnightly' => ['second-value', 'Fortnightly'];
+        yield 'third-value - monthly' => ['third-value', 'Monthly'];
     }
 }
 
@@ -90,5 +107,14 @@ class Mappable extends BaseEnum implements Nodifiable
     public function nodifiEnum(): string
     {
         return Frequency::class;
+    }
+
+    protected static function values(): array
+    {
+        return [
+            'firstValue' => 'first-value',
+            'secondValue' => 'second-value',
+            'thirdValue' => 'third-value',
+        ];
     }
 }

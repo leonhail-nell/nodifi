@@ -42,4 +42,11 @@ class ResidencyStatus extends Enum implements Nodifiable
     {
         return ResidentialSituation::class;
     }
+
+    protected static function values(): array
+    {
+        return [
+            'livingWithParents' => 'living-with-parents',
+        ];
+    }
 }
