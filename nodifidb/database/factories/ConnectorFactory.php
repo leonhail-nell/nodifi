@@ -1,18 +1,14 @@
 <?php
 
-/** @var \Illuminate\Database\Eloquent\Factory $factory */
-
 use App\Lenders\SocietyOne\Credentials\Unsecured as SocietyOneUnsecured;
 use App\Lenders\Wisr\Credentials\Secured as WisrSecured;
 use App\Lenders\Wisr\Credentials\Unsecured as WisrUnsecured;
-use App\Models\Application\Connector;
 use App\Models\Application\ConnectorType;
 use App\Nodifi\Lenders\Credentials\Morris\Asset as MorrisAsset;
 use App\Nodifi\Lenders\Credentials\NowFinance\Personal as NowFinancePersonal;
 use App\Nodifi\Lenders\Credentials\Plenti\Asset;
 use App\Nodifi\Lenders\Credentials\Plenti\Personal;
 use Illuminate\Database\Eloquent\Factories\Factory;
-use Illuminate\Support\Facades\Config;
 
 class ConnectorFactory extends Factory
 {
@@ -24,10 +20,10 @@ class ConnectorFactory extends Factory
     public function plentiSecured()
     {
         return [
-            'connector_type_id' => ConnectorType::where('slug', ConnectorType::PLENTI_ASSET)->value('id'),
+            'connector_type_id' => ConnectorType::where('slug', ConnectorType::PLENTI_SECURED)->value('id'),
             'settings' => Asset::make([
-                'partner-id' => Config::get('services.plenti.partner-asset-id'),
-                'broker-email' => Config::get('services.plenti.email'),
+                'partner-id' => config('services.plenti.partner-asset-id'),
+                'broker-email' => config('services.plenti.email'),
             ]),
         ];
     }
@@ -58,9 +54,9 @@ class ConnectorFactory extends Factory
         return [
             'connector_type_id' => ConnectorType::where('slug', ConnectorType::SOCIETY_ONE_UNSECURED)->value('id'),
             'settings' => SocietyOneUnsecured::make([
-                'aggregator-id' => Config::get('services.society-one.aggregator-id'),
-                'broker-id' => Config::get('services.society-one.broker-id'),
-                'api-key' => Config::get('services.society-one.api-key'),
+                'aggregator-id' => config('services.society-one.aggregator-id'),
+                'broker-id' => config('services.society-one.broker-id'),
+                'api-key' => config('services.society-one.api-key'),
             ]),
         ];
     }
@@ -68,7 +64,7 @@ class ConnectorFactory extends Factory
     public function morris()
     {
         return [
-            'connector_type_id' => ConnectorType::where('slug', ConnectorType::MORRIS_ASSET)->value('id'),
+            'connector_type_id' => ConnectorType::where('slug', ConnectorType::MORRIS_SECURED)->value('id'),
             'settings' => MorrisAsset::make([
                 'broker-name' => 'morris factory broker name',
                 'broker-email' => 'morris factory broker email',
@@ -89,9 +85,9 @@ class ConnectorFactory extends Factory
         return [
             'connector_type_id' => ConnectorType::where('slug', ConnectorType::WISR_SECURED)->value('id'),
             'settings' => WisrSecured::make([
-                'subscription-key' => Config::get('services.wisr.subscription-key'),
-                'partner-company-id' => Config::get('services.wisr.partner-company-id'),
-                'partner-id' => Config::get('services.wisr.partner-id'),
+                'subscription-key' => config('services.wisr.subscription-key'),
+                'partner-company-id' => config('services.wisr.partner-company-id'),
+                'partner-id' => config('services.wisr.partner-id'),
             ]),
         ];
     }
@@ -101,9 +97,9 @@ class ConnectorFactory extends Factory
         return [
             'connector_type_id' => ConnectorType::where('slug', ConnectorType::WISR_UNSECURED)->value('id'),
             'settings' => WisrUnsecured::make([
-                'subscription-key' => Config::get('services.wisr.subscription-key'),
-                'partner-company-id' => Config::get('services.wisr.partner-company-id'),
-                'partner-id' => Config::get('services.wisr.partner-id'),
+                'subscription-key' => config('services.wisr.subscription-key'),
+                'partner-company-id' => config('services.wisr.partner-company-id'),
+                'partner-id' => config('services.wisr.partner-id'),
             ]),
         ];
     }
