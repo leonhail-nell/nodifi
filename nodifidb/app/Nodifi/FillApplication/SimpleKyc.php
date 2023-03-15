@@ -238,7 +238,7 @@ class SimpleKyc extends FillApplicationStrategy
     {
         return collect($this->getApplicationDataResponse->data->interestedPersons)
             ->filter(fn (InterestedPersons $person) => Str::of($person->roles)
-                ->explode(',')
+                ->explode(', ')
                 ->contains('Director'));
     }
 
