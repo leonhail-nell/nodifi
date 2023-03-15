@@ -3,7 +3,6 @@
 namespace App\Lenders\Integrations\NowFinance;
 
 use App\Nodifi\Enum\Values\ApplicationType;
-use App\Nodifi\Enum\Values\MaritalStatus;
 
 class AccessSeeker
 {
@@ -37,18 +36,11 @@ class AccessSeeker
 
     public function setPayload()
     {
-        $liabilities = $this->primaryApplicant->liabilities()->get();
+        $liabilities = $this->primaryApplicant?->liabilities ?: collect();
         $numOfDebts = $this->getNumberOfDebts($this->loan->personal_loan_reason, $liabilities);
         $debtsDetails = ($numOfDebts > 0) ? $this->getDebtsDetails($liabilities) : [];
-        $maritalStatus = data_get($this->primaryApplicant, 'marital_status');
-        $appType = data_get($this->calculation, 'application_type');
-        $isJointApplication = $this->isJointApplication($maritalStatus, $appType);
-
-        if ($isJointApplication) {
-            $applicants = $this->people;
-        } else {
-            $applicants = collect([$this->primaryApplicant]);
-        }
+        $isJointApplication = $this->isJointApplication($this->calculation->application_type);
+        $applicants = $isJointApplication ? $this->people : collect([$this->primaryApplicant]);
 
         $applicantDetails = $this->getApplicantDetails($applicants, $this->enums);
 
@@ -57,7 +49,7 @@ class AccessSeeker
             'loan_amount' => $this->loan->lender_loan_amount ?: 0,
             'term_in_months' => $this->loan->lender_submission_fields->termMonths,
             'billing_frequency' => $this->enums['billing_frequency'][$this->loan->lender_payment_frequency],
-            'joint_application' => $isJointApplication,
+            'joint_application' => (int) $isJointApplication,
 
             'no_of_debts' => $numOfDebts,
 
@@ -67,14 +59,11 @@ class AccessSeeker
         ]);
     }
 
-    private function isJointApplication(string $maritalStatus, string $appType)
+    private function isJointApplication(?ApplicationType $applicationType): bool
     {
-        return in_array(
-            $maritalStatus,
-            [
-                MaritalStatus::married()->value,
-                MaritalStatus::deFacto()->value,
-            ],
-        ) && $appType != ApplicationType::consumerIndividual()->value ? 1 : 0;
+        return ! in_array($applicationType, [
+            ApplicationType::consumerIndividual(),
+            ApplicationType::consumerIndividualNonBorrowingSpouse(),
+        ]);
     }
 }

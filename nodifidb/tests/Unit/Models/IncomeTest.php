@@ -50,6 +50,48 @@ class IncomeTest extends TenantedTestCase
         $this->assertSame($assertion, Income::make(['kind_id' => $kind()])->isCentreLink());
     }
 
+    /** @test */
+    public function it_identifies_income_entity_when_kind_not_set()
+    {
+        $income = Income::factory()->make([
+            'kind_id' => null,
+            'employer_name' => 'Kramerica Industries',
+        ]);
+
+        $this->assertSame('Kramerica Industries', $income->entityName());
+    }
+
+    /** @test */
+    public function it_identifies_self_employed_entity_name()
+    {
+        $income = Income::factory()->selfEmployed()->make([
+            'employer_name' => 'Kramerica Industries',
+            'business_name' => 'Vandelay Industries',
+        ]);
+
+        $this->assertSame('Vandelay Industries', $income->entityName());
+    }
+
+    /** @test */
+    public function it_identifies_payg_entity_name()
+    {
+        $income = Income::factory()->currentPaygEmployment()->make([
+            'employer_name' => 'Kramerica Industries',
+        ]);
+
+        $this->assertSame('Kramerica Industries', $income->entityName());
+    }
+
+    /** @test */
+    public function it_identifies_payg_entity_when_employer_is_null()
+    {
+        $income = Income::factory()->currentPaygEmployment()->make([
+            'employer_name' => null,
+        ]);
+
+        $this->assertNull($income->entityName());
+    }
+
     public function centreLinksProvider(): array
     {
         return [

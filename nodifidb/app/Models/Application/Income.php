@@ -5,7 +5,7 @@ namespace App\Models\Application;
 use App\Models\Concerns\CalculatesAge;
 use App\Models\Concerns\CastsEnums;
 use App\Models\Model;
-use App\Nodifi\Enum\Kinds\Income as KindsIncome;
+use App\Nodifi\Enum\Kinds\Income as IncomeKind;
 use App\Nodifi\Enum\Values\IncomeSituation;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 
@@ -232,15 +232,11 @@ class Income extends Model
 
     public function entityName(): ?string
     {
-        if (is_null($type = KindsIncome::tryFrom($this->kind->name ?? null))) {
-            return $this->employer_name;
-        }
-
-        if ($type->isSelfEmployed()) {
-            return $this->business_name;
-        }
-
-        return $this->employer_name;
+        return match (true) {
+            is_null($this->kind_id) => $this->employer_name,
+            ($this->income_kind?->equals(IncomeKind::selfEmployed()) ?: false) => $this->business_name,
+            default => $this->employer_name,
+        };
     }
 
     public function scopeCurrent($query): void
@@ -284,11 +280,11 @@ class Income extends Model
 
     public function isCentrelink(): bool
     {
-        return KindsIncome::tryFrom($this->kind?->parent?->name)?->equals(KindsIncome::centrelink()) ?: false;
+        return IncomeKind::tryFrom($this->kind?->parent?->name)?->equals(IncomeKind::centrelink()) ?: false;
     }
 
-    public function getIncomeKindAttribute(): ?KindsIncome
+    public function getIncomeKindAttribute(): ?IncomeKind
     {
-        return $this->getEnum(KindsIncome::class, $this->kind->id);
+        return $this->getEnum(IncomeKind::class, $this->kind_id);
     }
 }

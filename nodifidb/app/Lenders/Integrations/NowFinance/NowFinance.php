@@ -4,7 +4,9 @@ namespace App\Lenders\Integrations\NowFinance;
 
 use App\Http\Helpers\Nodifi\Api\ProxyHelpers;
 use App\Lenders\CommonHelper;
+use App\Nodifi\Enum\Kinds\Income;
 use App\Nodifi\Enum\Values\Frequency;
+use App\Nodifi\Enum\Values\IncomeSituation;
 use Illuminate\Support\Collection;
 
 trait NowFinance
@@ -136,6 +138,7 @@ trait NowFinance
     public function getEmployerIncomeDetails($incomes, $enums, $prefix)
     {
         $details[$prefix.'other_income_after_tax'] = 0;
+        $details[$prefix.'income_after_tax'] = 0;
 
         foreach ($incomes as $income) {
             $employmentStatus = data_get($enums, "employment_status.{$income->employment_job_status}") ?? 'other';
@@ -146,14 +149,18 @@ trait NowFinance
                 $details[$prefix.$situation.'other_employment_description'] = $income->kind->name;
             }
 
-            $incomeAfterTax = $this->getIncomeAfterTax($income->net_monthly_amount, $incomePeriod);
+            if (is_null($income->net_monthly_amount) && ($income->income_kind?->isProperty() ?: false)) {
+                $incomeAfterTax = $this->getIncomeAfterTax($income->investment_income, $incomePeriod);
+            } else {
+                $incomeAfterTax = $this->getIncomeAfterTax($income->net_monthly_amount, $incomePeriod);
+            }
 
-            $details[$prefix.'income_after_tax'] = round($incomeAfterTax, 2);
+            $details[$prefix.'income_after_tax'] += (int) round($incomeAfterTax, 2);
             $details[$prefix.'income_frequency'] = data_get($enums, "income_frequency.{$incomePeriod}");
             $details[$prefix.'annual_bonus'] = 0;
             $details[$prefix.'sales_incentive_commission'] = 0;
 
-            if (in_array($income->kind->name, ['PAYG Employment', 'Self-Employed'])) {
+            if (in_array($income->income_kind, [Income::PAYGEmployment(), Income::selfEmployed()])) {
                 $details[$prefix.$situation.'job_description'] = $income->job_title ?: '';
                 $details[$prefix.$situation.'employer_name'] = $income->employer_name ?: '';
                 $details[$prefix.$situation.'employment_status'] = $employmentStatus;
@@ -164,14 +171,18 @@ trait NowFinance
                     $details[$prefix.$situation.'employer_primary_contact_phone_number'] = $income->employment_contact_phone ?: '0800000000';
                 }
 
-                $details[$prefix.'annual_bonus'] = (empty($income->net_monthly_amount)) ? 0 : round(($income->bonus_monthly_net / $income->net_monthly_amount) * 100);
-                $details[$prefix.'sales_incentive_commission'] = (empty($income->net_monthly_amount)) ? 0 : round($income->commission_monthly_net / $income->net_monthly_amount) * 100;
+                $details[$prefix.'annual_bonus'] = (int) ! empty($income->net_monthly_amount)
+                    ? round(($income->bonus_monthly_net / $income->net_monthly_amount) * 100)
+                    : 0;
+                $details[$prefix.'sales_incentive_commission'] = (int) ! empty($income->net_monthly_amount)
+                    ? round($income->commission_monthly_net / $income->net_monthly_amount) * 100
+                    : 0;
             } else {
-                if ($income->income_situation == 'Secondary') {
+                if (IncomeSituation::tryFrom($income->income_situation)?->equals(IncomeSituation::secondary())) {
                     if (! empty($income->net_monthly_amount)) {
                         $otherIncomeAfterTax = $this->getIncomeAfterTax($income->net_monthly_amount, $incomePeriod);
 
-                        $details[$prefix.'other_income_after_tax'] += round($otherIncomeAfterTax, 2);
+                        $details[$prefix.'other_income_after_tax'] += (int) round($otherIncomeAfterTax, 2);
                         $details[$prefix.'other_income_frequency'] = data_get($enums, "income_frequency.{$incomePeriod}");
                         $details[$prefix.'other_income_description'] = 'Secondary Income';
                     }
@@ -216,7 +227,7 @@ trait NowFinance
             }
         }
 
-        return $details;
+        return collect($details)->map(fn ($expense) => (int) round($expense))->toArray();
     }
 
     public function getAccommodationExpensesDetails($liabilities, $enums)
@@ -258,7 +269,7 @@ trait NowFinance
             }
         }
 
-        return $details;
+        return collect($details)->map(fn ($expense) => (int) round($expense))->toArray();
     }
 
     public function getPrimaryIdType($person)

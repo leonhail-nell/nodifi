@@ -4,7 +4,7 @@ namespace Database\Factories\Application;
 
 use App\Models\Application\Application;
 use App\Models\Application\Income;
-use App\Nodifi\Enum\Kinds\Income as IncomeEnum;
+use App\Nodifi\Enum\Kinds\Income as IncomeKind;
 use App\Nodifi\Enum\Values\Frequency;
 use App\Nodifi\Enum\Values\IncomeSituation;
 use Illuminate\Database\Eloquent\Factories\Factory;
@@ -70,7 +70,7 @@ class IncomeFactory extends Factory
     public function consumerIndividual()
     {
         return $this->state(fn () => [
-            'kind_id' => (string) IncomeEnum::paygEmployment(),
+            'kind_id' => (string) IncomeKind::paygEmployment(),
             'income_situation' => (string) IncomeSituation::current(),
             'net_monthly_amount' => 12345,
             'employment_job_status' => 'Full-Time',
@@ -91,7 +91,7 @@ class IncomeFactory extends Factory
     public function currentPaygEmployment()
     {
         return $this->state(fn () => [
-            'kind_id' => (string) IncomeEnum::paygEmployment(),
+            'kind_id' => (string) IncomeKind::paygEmployment(),
             'income_situation' => (string) IncomeSituation::current(),
             'income_period' => (string) Frequency::monthly(),
             'net_monthly_amount' => 119442.0,
@@ -112,7 +112,7 @@ class IncomeFactory extends Factory
     public function secondaryPaygEmployment()
     {
         return $this->state(fn () => [
-            'kind_id' => (string) IncomeEnum::paygEmployment(),
+            'kind_id' => (string) IncomeKind::paygEmployment(),
             'income_period' => (string) Frequency::monthly(),
             'income_situation' => (string) IncomeSituation::secondary(),
             'employer_name' => 'Acme Company',
@@ -124,7 +124,7 @@ class IncomeFactory extends Factory
     public function previousPaygEmployment()
     {
         return $this->state(fn () => [
-            'kind_id' => (string) IncomeEnum::paygEmployment(),
+            'kind_id' => (string) IncomeKind::paygEmployment(),
             'income_period' => (string) Frequency::monthly(),
             'income_situation' => (string) IncomeSituation::previous(),
             'employer_name' => 'Acme Company',
@@ -133,10 +133,17 @@ class IncomeFactory extends Factory
         ]);
     }
 
+    public function selfEmployed()
+    {
+        return $this->state(fn () => [
+            'kind_id' => (string) IncomeKind::selfEmployed(),
+        ]);
+    }
+
     public function currentSelfEmployed()
     {
         return $this->state(fn () => [
-            'kind_id' => (string) IncomeEnum::selfEmployed(),
+            'kind_id' => (string) IncomeKind::selfEmployed(),
             'income_situation' => (string) IncomeSituation::current(),
             'net_monthly_amount' => 12345,
             'additional_notes' => 'This is test addition notes',
@@ -146,7 +153,7 @@ class IncomeFactory extends Factory
     public function secondarySelfEmployed()
     {
         return $this->state(fn () => [
-            'kind_id' => (string) IncomeEnum::selfEmployed(),
+            'kind_id' => (string) IncomeKind::selfEmployed(),
             'income_situation' => (string) IncomeSituation::secondary(),
             'income_period' => (string) Frequency::monthly(),
             'gross_annual_income' => 54321,
@@ -158,7 +165,7 @@ class IncomeFactory extends Factory
     public function secondaryAgePension()
     {
         return $this->state(fn () => [
-            'kind_id' => (string) IncomeEnum::agePension(),
+            'kind_id' => (string) IncomeKind::agePension(),
             'income_period' => (string) Frequency::monthly(),
             'income_situation' => (string) IncomeSituation::secondary(),
             'benefit_amount' => 54321.0,
@@ -169,7 +176,7 @@ class IncomeFactory extends Factory
     public function secondaryWorkersCompensations()
     {
         return $this->state(fn () => [
-            'kind_id' => (string) IncomeEnum::workersCompensation(),
+            'kind_id' => (string) IncomeKind::workersCompensation(),
             'income_period' => (string) Frequency::fortnightly(),
             'income_situation' => (string) IncomeSituation::secondary(),
             'net_income' => 123.0,
@@ -182,7 +189,7 @@ class IncomeFactory extends Factory
     public function secondarySuperannuation()
     {
         return $this->state(fn () => [
-            'kind_id' => (string) IncomeEnum::superannuation(),
+            'kind_id' => (string) IncomeKind::superannuation(),
             'income_period' => (string) Frequency::weekly(),
             'income_situation' => (string) IncomeSituation::secondary(),
             'investment_income' => 123.0,

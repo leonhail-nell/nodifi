@@ -66,4 +66,11 @@ namespace App\Nodifi\Enum\Kinds;
  */
 class Income extends Kind
 {
+    public function isProperty(): bool
+    {
+        return in_array($this->value, [
+            static::rentalIncome(),
+            static::investmentIncome(),
+        ]);
+    }
 }
