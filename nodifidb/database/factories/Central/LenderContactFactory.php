@@ -1,0 +1,28 @@
+<?php
+
+namespace Database\Factories\Central;
+
+use App\Models\Central\Lender;
+use App\Nodifi\Enum\Values\State;
+use Illuminate\Database\Eloquent\Factories\Factory;
+
+class LenderContactFactory extends Factory
+{
+    /**
+     * Define the model's default state.
+     *
+     * @return array
+     */
+    public function definition()
+    {
+        return [
+            'lender_id' => Lender::factory(),
+            'type' => $this->faker->randomElement(['Broker Support', 'Customer Support']),
+            'name' => $this->faker->name(),
+            'mobile' => $this->faker->phoneNumber(),
+            'email' => $this->faker->unique()->safeEmail(),
+            'position' => $this->faker->word(),
+            'state' => $this->faker->randomElement(State::toValues()),
+        ];
+    }
+}
