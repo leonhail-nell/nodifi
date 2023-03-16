@@ -109,7 +109,7 @@ class LenderFactory extends Factory
             ]));
         });
     }
-    
+
     public function withContacts()
     {
         return $this->afterCreating(function (Lender $lender) {

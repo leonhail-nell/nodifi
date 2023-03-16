@@ -18,7 +18,7 @@ class CreateCentralLenderContactsTable extends Migration
             $table->string('position')->nullable()->default(null);
             $table->string('state')->nullable();
             $table->timestamps();
-            
+
             $table->foreign('lender_id')->references('id')->on('lenders')->onUpdate('cascade')->onDelete('cascade');
             $table->unique(['email', 'type', 'state']);
         });
