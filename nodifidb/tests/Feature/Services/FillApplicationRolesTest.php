@@ -428,16 +428,16 @@ class FillApplicationRolesTest extends TenantedTestCase
             ]);
 
         $application->loan()->save(
-            Loan::factory()->commercialEntity()->create()
+            Loan::factory()->commercialEntity()->make()
         );
 
         if ($withExistingBusiness) {
             $application->businesses()->save(
-                Business::factory()->commercialCompany()->create()
+                Business::factory()->commercialCompany()->make()
             );
 
             /** @var \App\Models\Application\Part $part */
-            $part = $application->parts()->save(ApplicationPart::create());
+            $part = $application->parts()->save(ApplicationPart::make());
             $part->parent()->associate($application->loan);
             $part->child()->associate($application->businesses->first());
             $part->kind()->associate(Kind::firstWhere('id', Part::applicant()->value));
