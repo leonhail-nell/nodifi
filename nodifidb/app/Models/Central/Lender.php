@@ -40,6 +40,11 @@ class Lender extends Model
     {
         return $this->hasMany(LenderFacet::class)->orderBy('type');
     }
+    
+    public function contacts(): HasMany
+    {
+        return $this->hasMany(LenderContact::class)->orderBy('type');
+    }
 
     public function isActive(): bool
     {
