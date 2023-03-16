@@ -6,7 +6,6 @@ namespace App\Nodifi\FillApplication;
 
 use App\Models\Application\Application;
 use App\Nodifi\Concerns\Makeable;
-use Exception;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\DB;
@@ -24,19 +23,11 @@ abstract class FillApplicationStrategy
     {
         Validator::validate($parameters, $this->rules());
 
-        $this->application = tap(
-            Application::with([
-                'loan',
-                'businesses',
-                'people',
-            ])->firstWhere('guid', $this->applicationGuid),
-            function ($application) {
-                throw_if(
-                    is_null($application),
-                    new Exception(sprintf('Application %s does not exist', $this->applicationGuid))
-                );
-            }
-        );
+        $this->application = Application::with([
+            'loan',
+            'businesses',
+            'people',
+        ])->where('guid', $this->applicationGuid)->firstOrFail();
     }
 
     abstract protected function strategy(): void;
@@ -52,7 +43,7 @@ abstract class FillApplicationStrategy
                 'applicationGuid' => $applicationGuid,
                 'parameters' => $parameters,
             ]),
-            default => throw new Exception('Fill application strategy does not exist.'),
+            default => throw FillApplicationException::missingStrategy($fillStrategy),
         };
     }
 
