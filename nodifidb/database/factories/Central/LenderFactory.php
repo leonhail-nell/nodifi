@@ -3,6 +3,7 @@
 namespace Database\Factories\Central;
 
 use App\Models\Central\Lender;
+use App\Models\Central\LenderContact;
 use App\Models\Central\LenderFacet;
 use Illuminate\Database\Eloquent\Factories\Factory;
 use Illuminate\Support\Facades\Date;
@@ -104,6 +105,15 @@ class LenderFactory extends Factory
     {
         return $this->afterCreating(function (Lender $lender) {
             $lender->facets()->save(LenderFacet::factory()->make([
+                'lender_id' => $lender->id,
+            ]));
+        });
+    }
+
+    public function withContacts()
+    {
+        return $this->afterCreating(function (Lender $lender) {
+            $lender->contacts()->save(LenderContact::factory()->make([
                 'lender_id' => $lender->id,
             ]));
         });
