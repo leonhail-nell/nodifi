@@ -11,12 +11,12 @@ class CreateCentralLenderContactsTable extends Migration
         Schema::create('lender_contacts', function (Blueprint $table) {
             $table->bigIncrements('id');
             $table->unsignedBigInteger('lender_id')->nullable();
-            $table->string('type')->nullable();
-            $table->string('name')->nullable();
-            $table->string('mobile')->nullable();
-            $table->string('email')->nullable();
+            $table->string('type');
+            $table->string('name');
+            $table->string('mobile');
+            $table->string('email');
             $table->string('position')->nullable()->default(null);
-            $table->string('state')->nullable();
+            $table->string('state');
             $table->timestamps();
 
             $table->foreign('lender_id')->references('id')->on('lenders')->onUpdate('cascade')->onDelete('cascade');
