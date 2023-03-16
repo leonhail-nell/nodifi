@@ -116,22 +116,22 @@ class SimpleKyc extends FillApplicationStrategy
 
     private function fillBusinessRole(): self
     {
-        $business = $this->findOrCreateBusiness();
         $businessOverview = $this->businessOverview();
 
-        $business->abn_number = $businessOverview->businessNumber;
-        $business->acn_number = $businessOverview->companyNumber;
-        $business->business_legal_name = Str::substr($businessOverview->legalBusinessName, 0, 255);
-        $business->registered_business_name = Str::substr($this->entitiesDetail()->name, 0, 255);
-        $business->nature_of_business = Str::substr($businessOverview->lineOfBusiness, 0, 80);
-        $business->deposit_available = 'No';
-        $business->last_tax_return_available = 'No';
-        $business->cash_flow_forecast_available = 'No';
-        $business->business_phone_number = '';
-        $business->date_registered_abn = $this->dateRegisteredAbn();
-        $business->gst_registered = is_null($this->dateRegisteredGst()) ? 'No' : 'Yes';
-        $business->date_registered_gst = $this->dateRegisteredGst();
-        $business->save();
+        $this->findOrCreateBusiness()->update([
+            'abn_number' => $businessOverview->businessNumber,
+            'acn_number' => $businessOverview->companyNumber,
+            'business_legal_name' => Str::substr($businessOverview->legalBusinessName, 0, 255),
+            'registered_business_name' => Str::substr($this->entitiesDetail()->name, 0, 255),
+            'nature_of_business' => Str::substr($businessOverview->lineOfBusiness, 0, 80),
+            'deposit_available' => 'No',
+            'last_tax_return_available' => 'No',
+            'cash_flow_forecast_available' => 'No',
+            'business_phone_number' => '',
+            'date_registered_abn' => $this->dateRegisteredAbn(),
+            'gst_registered' => is_null($this->dateRegisteredGst()) ? 'No' : 'Yes',
+            'date_registered_gst' => $this->dateRegisteredGst(),
+        ]);
 
         return $this;
     }
@@ -216,9 +216,7 @@ class SimpleKyc extends FillApplicationStrategy
 
     private function dateRegisteredAbn(): ?CarbonInterface
     {
-        return collect($this->entitiesDetail()
-                ->abrHistoricalDetails
-                ->abnStatus)
+        return collect($this->entitiesDetail()->abrHistoricalDetails->abnStatus)
             ->where('value', 'Active')
             ->first()
             ?->from;
@@ -226,9 +224,7 @@ class SimpleKyc extends FillApplicationStrategy
 
     private function dateRegisteredGst(): ?CarbonInterface
     {
-        return collect($this->entitiesDetail()
-                ->abrHistoricalDetails
-                ->gst)
+        return collect($this->entitiesDetail()->abrHistoricalDetails->gst)
             ->where('value', 'Registered')
             ->first()
             ?->effectiveFrom;
@@ -240,9 +236,7 @@ class SimpleKyc extends FillApplicationStrategy
     private function directors(): Collection
     {
         return collect($this->getApplicationDataResponse->data->interestedPersons)
-            ->filter(fn (InterestedPersons $person) => Str::of($person->roles)
-                ->explode(', ')
-                ->contains('Director'));
+            ->filter(fn (InterestedPersons $person) => Str::of($person->roles)->explode(', ')->contains('Director'));
     }
 
     private function requestParameters(): array
