@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace App\Nodifi\FillApplication;
+namespace App\Nodifi\FillApplication\Exceptions;
 
 use InvalidArgumentException;
 

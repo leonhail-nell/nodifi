@@ -13,6 +13,7 @@ use App\Models\Application\Loan;
 use App\Models\Application\Part as ApplicationPart;
 use App\Nodifi\Enum\Kinds\Loan as KindsLoan;
 use App\Nodifi\Enum\Kinds\Part;
+use App\Nodifi\FillApplication\Exceptions\FillApplicationHttpException;
 use App\Nodifi\SimpleKyc\Contracts\Client;
 use App\Nodifi\SimpleKyc\Exceptions\SimpleKycClientException;
 use App\Nodifi\SimpleKyc\FakeSimpleKycClient;
@@ -289,7 +290,7 @@ class FillApplicationRolesTest extends TenantedTestCase
             ->assertStatus(Response::HTTP_BAD_REQUEST);
 
         $this->assertEquals(
-            'Can only fill roles for commercial company applications.',
+            FillApplicationHttpException::NOT_COMMERCIAL_COMPANY,
             $response->json()['message']
         );
 
@@ -323,7 +324,7 @@ class FillApplicationRolesTest extends TenantedTestCase
             ->assertStatus(Response::HTTP_BAD_REQUEST);
 
         $this->assertEquals(
-            'Can only fill roles for applications with a loan.',
+            FillApplicationHttpException::LOAN_MISSING,
             $response->json()['message']
         );
 

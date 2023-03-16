@@ -12,6 +12,7 @@ use App\Nodifi\Enum\Kinds\Business as KindsBusiness;
 use App\Nodifi\Enum\Kinds\Part as KindsPart;
 use App\Nodifi\Enum\Kinds\Person as KindsPerson;
 use App\Nodifi\Enum\Values\ApplicationType;
+use App\Nodifi\FillApplication\Exceptions\FillApplicationHttpException;
 use App\Nodifi\SimpleKyc\Contracts\Client;
 use App\Nodifi\SimpleKyc\Exceptions\SimpleKycClientException;
 use App\Nodifi\SimpleKyc\Resources\Application;
@@ -22,12 +23,10 @@ use App\Nodifi\SimpleKyc\Resources\Response\GetApplicationDataResponse;
 use App\Nodifi\Support\FullName;
 use Carbon\CarbonInterface;
 use Exception;
-use Illuminate\Http\Response;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Config;
 use Illuminate\Support\Str;
 use Ramsey\Uuid\Uuid;
-use Symfony\Component\HttpKernel\Exception\HttpException;
 
 class SimpleKyc extends FillApplicationStrategy
 {
@@ -79,16 +78,14 @@ class SimpleKyc extends FillApplicationStrategy
 
     private function validateCommercialCompany(): self
     {
-        abort_if(
+        throw_if(
             is_null($this->application->loan),
-            Response::HTTP_BAD_REQUEST,
-            'Can only fill roles for applications with a loan.'
+            FillApplicationHttpException::applicationMissingLoan()
         );
 
-        abort_unless(
+        throw_unless(
             $this->application->applicationType() === (string) ApplicationType::commercialCompany(),
-            Response::HTTP_BAD_REQUEST,
-            'Can only fill roles for commercial company applications.'
+            FillApplicationHttpException::applicationNotCommercialCompany()
         );
 
         return $this;
@@ -108,7 +105,7 @@ class SimpleKyc extends FillApplicationStrategy
                 fn (Exception $ex) => $ex instanceof SimpleKycClientException
             );
         } catch (SimpleKycClientException $ex) {
-            throw new HttpException(400, 'Failed to fill application.', $ex);
+            throw FillApplicationHttpException::failed();
         }
 
         return $this;
@@ -208,7 +205,7 @@ class SimpleKyc extends FillApplicationStrategy
             function ($entitiesDetail) {
                 throw_if(
                     is_null($entitiesDetail),
-                    new Exception('cannot fill application as the data is not available.')
+                    FillApplicationHttpException::dataUnavailable()
                 );
             }
         );

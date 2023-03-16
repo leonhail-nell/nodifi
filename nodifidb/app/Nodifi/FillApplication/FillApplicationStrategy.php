@@ -6,6 +6,7 @@ namespace App\Nodifi\FillApplication;
 
 use App\Models\Application\Application;
 use App\Nodifi\Concerns\Makeable;
+use App\Nodifi\FillApplication\Exceptions\FillApplicationException;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\DB;
