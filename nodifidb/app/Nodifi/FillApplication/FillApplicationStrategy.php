@@ -41,6 +41,8 @@ abstract class FillApplicationStrategy
 
     abstract protected function strategy(): void;
 
+    abstract protected function log(): void;
+
     abstract protected function rules(): array;
 
     public static function fromStrategy(string $fillStrategy, string $applicationGuid, array $parameters): FillApplicationStrategy
@@ -56,11 +58,15 @@ abstract class FillApplicationStrategy
 
     public function fill(): void
     {
-        DB::transaction(function () {
-            $this->strategy();
+        try {
+            DB::transaction(function () {
+                $this->strategy();
 
-            $this->application->save();
-        });
+                $this->application->save();
+            });
+        } finally {
+            $this->log();
+        }
     }
 
     protected function getParameter(string $name): mixed

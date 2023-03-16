@@ -27,6 +27,7 @@ use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Config;
 use Illuminate\Support\Str;
 use Ramsey\Uuid\Uuid;
+use Symfony\Component\HttpKernel\Exception\HttpException;
 
 class SimpleKyc extends FillApplicationStrategy
 {
@@ -48,10 +49,18 @@ class SimpleKyc extends FillApplicationStrategy
         $this
             ->validateCommercialCompany()
             ->retrieveData()
-            ->logRequest()
             ->fillBusinessRole()
             ->refreshApplication()
             ->fillPersonRoles();
+    }
+
+    protected function log(): void
+    {
+        SimpleKycRequestSent::dispatch(
+            $this->application,
+            $this->requestParameters(),
+            isset($this->getApplicationDataResponse)
+        );
     }
 
     protected function rules(): array
@@ -89,24 +98,18 @@ class SimpleKyc extends FillApplicationStrategy
     {
         $createApplicationRequest = new Application($this->requestParameters());
 
-        $this->createApplicationResponse = $this->client->createApplication($createApplicationRequest);
+        try {
+            $this->createApplicationResponse = $this->client->createApplication($createApplicationRequest);
 
-        $this->getApplicationDataResponse = retry(
-            Config::get('services.simplekyc.polling_attempts'),
-            fn () => $this->client->getApplicationData($this->createApplicationResponse),
-            Config::get('services.simplekyc.polling_interval'),
-            fn (Exception $ex) => $ex instanceof SimpleKycClientException
-        );
-
-        return $this;
-    }
-
-    private function logRequest(): self
-    {
-        SimpleKycRequestSent::dispatch(
-            $this->application,
-            $this->requestParameters()
-        );
+            $this->getApplicationDataResponse = retry(
+                Config::get('services.simplekyc.polling_attempts'),
+                fn () => $this->client->getApplicationData($this->createApplicationResponse),
+                Config::get('services.simplekyc.polling_interval'),
+                fn (Exception $ex) => $ex instanceof SimpleKycClientException
+            );
+        } catch (SimpleKycClientException $ex) {
+            throw new HttpException(400, 'Failed to fill application.', $ex);
+        }
 
         return $this;
     }

@@ -96,6 +96,7 @@ class EventLogController extends Controller
                     'application' => $event->application,
                     'meta' => [
                         'parameters' => $event->parameters,
+                        'success' => $event->success,
                     ],
                 ]);
 

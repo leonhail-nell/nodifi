@@ -103,6 +103,7 @@ class FillApplicationRolesTest extends TenantedTestCase
         // The request was logged.
         $event = EventLog::whereHas('event', fn ($query) => $query->where('name', SimpleKycRequestSent::NAME))->first();
         $this->assertNotNull($event);
+        $this->assertTrue($event->meta['success']);
         $this->assertEquals($application->id, $event->application_id);
         $this->assertEquals($this->actor->id, $event->user_id);
         $this->assertEquals($application->group_id, $event->group_id);
@@ -136,6 +137,7 @@ class FillApplicationRolesTest extends TenantedTestCase
         // The request was logged.
         $event = EventLog::whereHas('event', fn ($query) => $query->where('name', SimpleKycRequestSent::NAME))->first();
         $this->assertNotNull($event);
+        $this->assertTrue($event->meta['success']);
         $this->assertEquals($application->id, $event->application_id);
         $this->assertEquals($this->actor->id, $event->user_id);
         $this->assertEquals($application->group_id, $event->group_id);
@@ -165,6 +167,7 @@ class FillApplicationRolesTest extends TenantedTestCase
         // Event is logged.
         $event = EventLog::whereHas('event', fn ($query) => $query->where('name', SimpleKycRequestSent::NAME))->first();
         $this->assertNotNull($event);
+        $this->assertTrue($event->meta['success']);
         $this->assertEquals($application->id, $event->application_id);
         $this->assertEquals($this->actor->id, $event->user_id);
         $this->assertEquals($application->group_id, $event->group_id);
@@ -186,13 +189,18 @@ class FillApplicationRolesTest extends TenantedTestCase
                 ],
                 $this->authenticateAsActor()
             )
-            ->assertStatus(Response::HTTP_INTERNAL_SERVER_ERROR);
+            ->assertStatus(Response::HTTP_BAD_REQUEST);
 
         // Application has not changed.
         $this->assertEquals(0, $application->businesses->count());
 
-        // No event log.
-        $this->assertNull(EventLog::whereHas('event', fn ($query) => $query->where('name', SimpleKycRequestSent::NAME))->first());
+        // Event is logged.
+        $event = EventLog::whereHas('event', fn ($query) => $query->where('name', SimpleKycRequestSent::NAME))->first();
+        $this->assertNotNull($event);
+        $this->assertFalse($event->meta['success']);
+        $this->assertEquals($application->id, $event->application_id);
+        $this->assertEquals($this->actor->id, $event->user_id);
+        $this->assertEquals($application->group_id, $event->group_id);
     }
 
     /** @test */
@@ -211,13 +219,18 @@ class FillApplicationRolesTest extends TenantedTestCase
                 ],
                 $this->authenticateAsActor()
             )
-            ->assertStatus(Response::HTTP_INTERNAL_SERVER_ERROR);
+            ->assertStatus(Response::HTTP_BAD_REQUEST);
 
         // Application has not changed.
         $this->assertEquals(0, $application->businesses->count());
 
-        // No event log.
-        $this->assertNull(EventLog::whereHas('event', fn ($query) => $query->where('name', SimpleKycRequestSent::NAME))->first());
+        // Event is logged.
+        $event = EventLog::whereHas('event', fn ($query) => $query->where('name', SimpleKycRequestSent::NAME))->first();
+        $this->assertNotNull($event);
+        $this->assertFalse($event->meta['success']);
+        $this->assertEquals($application->id, $event->application_id);
+        $this->assertEquals($this->actor->id, $event->user_id);
+        $this->assertEquals($application->group_id, $event->group_id);
     }
 
     /**
@@ -279,6 +292,14 @@ class FillApplicationRolesTest extends TenantedTestCase
             'Can only fill roles for commercial company applications.',
             $response->json()['message']
         );
+
+        // Event is logged.
+        $event = EventLog::whereHas('event', fn ($query) => $query->where('name', SimpleKycRequestSent::NAME))->first();
+        $this->assertNotNull($event);
+        $this->assertFalse($event->meta['success']);
+        $this->assertEquals($application->id, $event->application_id);
+        $this->assertEquals($this->actor->id, $event->user_id);
+        $this->assertEquals($application->group_id, $event->group_id);
     }
 
     /** @test */
@@ -305,6 +326,14 @@ class FillApplicationRolesTest extends TenantedTestCase
             'Can only fill roles for applications with a loan.',
             $response->json()['message']
         );
+
+        // Event is logged.
+        $event = EventLog::whereHas('event', fn ($query) => $query->where('name', SimpleKycRequestSent::NAME))->first();
+        $this->assertNotNull($event);
+        $this->assertFalse($event->meta['success']);
+        $this->assertEquals($application->id, $event->application_id);
+        $this->assertEquals($this->actor->id, $event->user_id);
+        $this->assertEquals($application->group_id, $event->group_id);
     }
 
     public function itFillsRolesForApplicationsDataProvider(): iterable

@@ -18,7 +18,8 @@ class SimpleKycRequestSent
 
     public function __construct(
         public Application $application,
-        public array $parameters
+        public array $parameters,
+        public bool $success
     ) {
         $this->eventName = static::NAME;
     }
