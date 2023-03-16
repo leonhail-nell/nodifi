@@ -10,10 +10,6 @@ class LenderContact extends Model
 {
     use HasFactory;
 
-    protected $casts = [
-        'lender_id' => 'integer',
-    ];
-
     protected $connection = 'central';
 
     public function lender(): BelongsTo
