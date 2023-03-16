@@ -19,7 +19,7 @@ class LenderContactFactory extends Factory
             'lender_id' => Lender::factory(),
             'type' => $this->faker->randomElement(['Broker Support', 'Customer Support']),
             'name' => $this->faker->name(),
-            'mobile' => $this->faker->phoneNumber(),
+            'phone' => $this->faker->phoneNumber(),
             'email' => $this->faker->unique()->safeEmail(),
             'position' => $this->faker->word(),
             'state' => $this->faker->randomElement(State::toValues()),

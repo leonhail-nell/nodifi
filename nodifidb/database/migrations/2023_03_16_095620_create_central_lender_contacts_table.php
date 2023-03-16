@@ -13,7 +13,7 @@ class CreateCentralLenderContactsTable extends Migration
             $table->unsignedBigInteger('lender_id')->nullable();
             $table->string('type');
             $table->string('name');
-            $table->string('mobile');
+            $table->string('phone');
             $table->string('email');
             $table->string('position')->nullable()->default(null);
             $table->string('state');
