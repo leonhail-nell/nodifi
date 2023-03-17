@@ -100,6 +100,13 @@ class SelfEmployed extends LixiDataTransferObject
     {
         return $this
             ->income()
+            ->pipe(fn (Collection $incomes) => $incomes->when($incomes->isEmpty(), fn (Collection $i) => $i->push([
+                'end_date' => $this->endDate?->toDateString(),
+                'start_date' => $this->startDate?->toDateString(),
+                'income_situation' => $this->status?->toNodifi(),
+                'gross_annual_income' => 0,
+                'reporting_period' => null,
+            ])))
             ->map(fn ($income) => array_merge($income, [
                 'employer_id' => $this->x_Employer,
                 'kind_id' => IncomeKind::selfEmployed()->value,
