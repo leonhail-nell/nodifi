@@ -47,6 +47,30 @@ class PersonApplicantTest extends TestCase
     }
 
     /** @test */
+    public function it_identifies_self_employed_employment_with_no_income()
+    {
+        $person = new PersonApplicant($this->fixture('lixi/employed-person-no-self-employed-income'));
+
+        tap($person->income(), function (Collection $income) {
+            $this->assertCount(1, $income);
+
+            Assert::assertArraySubset([
+                [
+                    'incomeable_type' => 'people',
+                    'incomeable_id' => 'Family_5163095',
+                    'employer_id' => 'EmployerCompany_2948154',
+                    'kind_id' => '12-29',
+                    'employment_job_status' => 'Self-Employed - Sole-Trader',
+                    'start_date' => '2009-04-04',
+                    'gross_annual_income' => 0,
+                    'reporting_period' => null,
+                    'income_situation' => 'Previous',
+                ],
+            ], $income);
+        });
+    }
+
+    /** @test */
     public function it_supports_single_previous_name()
     {
         $personApplicant = new PersonApplicant([
