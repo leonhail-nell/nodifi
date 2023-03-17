@@ -84,7 +84,8 @@ Route::middleware([
                     ->middleware('feature:serviceability_calculator');
 
                 Route::post('fill-application-roles', FillApplicationRolesController::class)
-                    ->name('fill-application-roles');
+                    ->name('fill-application-roles')
+                    ->middleware('feature:fill_application');
 
                 Route::get('transfer-application/applicable-users', [TransferApplicationController::class, 'applicableUsers'])
                     ->name('transfer-application-applicable-users');

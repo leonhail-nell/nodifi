@@ -24,8 +24,10 @@ use Illuminate\Http\Response;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\Config;
 use Illuminate\Support\Facades\Date;
+use Illuminate\Support\Facades\Event;
 use Ramsey\Uuid\Uuid;
 use Spatie\Snapshots\MatchesSnapshots;
+use Stancl\Tenancy\Events\TenantCreated;
 use Tests\Concerns\AuthenticatesApiUsers;
 use Tests\Concerns\HasPayloads;
 use Tests\TenantedTestCase;
@@ -74,6 +76,19 @@ class FillApplicationRolesTest extends TenantedTestCase
         Config::set('services.simplekyc.polling_interval', 100);
 
         $this->actor = $this->resolveActor('admin');
+    }
+
+    protected function beforeInitialisingUniversalTenant(): void
+    {
+        Event::listen(TenantCreated::class, function (TenantCreated $event) {
+            $event->tenant->update([
+                'features' => [
+                    'fill_application' => [
+                        'enabled' => true,
+                    ],
+                ],
+            ]);
+        });
     }
 
     /**

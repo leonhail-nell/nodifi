@@ -12,6 +12,7 @@ use Illuminate\Support\Facades\Route;
 use Illuminate\Support\ServiceProvider;
 use Stancl\JobPipeline\JobPipeline;
 use Stancl\Tenancy\Events;
+use Stancl\Tenancy\Features\TenantConfig;
 use Stancl\Tenancy\Jobs;
 use Stancl\Tenancy\Listeners;
 use Stancl\Tenancy\Middleware;
@@ -115,6 +116,8 @@ class TenancyServiceProvider extends ServiceProvider
         $this->mapRoutes();
 
         $this->makeTenancyMiddlewareHighestPriority();
+
+        $this->mapTenantDataToConfig();
     }
 
     protected function bootEvents()
@@ -154,5 +157,13 @@ class TenancyServiceProvider extends ServiceProvider
         foreach (array_reverse($tenancyMiddleware) as $middleware) {
             $this->app[\Illuminate\Contracts\Http\Kernel::class]->prependToMiddlewarePriority($middleware);
         }
+    }
+
+    private function mapTenantDataToConfig(): void
+    {
+        // Maps feature flags.
+        TenantConfig::$storageToConfigMap = collect(config('features'))
+            ->mapWithKeys(fn ($feature, $key) => [sprintf('features.%s.enabled', $key) => sprintf('features.%s.enabled', $key)])
+            ->toArray();
     }
 }
