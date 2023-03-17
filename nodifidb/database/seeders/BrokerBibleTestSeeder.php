@@ -3,6 +3,7 @@
 namespace Database\Seeders;
 
 use App\Models\Central\Lender;
+use App\Models\Central\LenderContact;
 use App\Models\Central\LenderFacet;
 use Illuminate\Database\Seeder;
 
@@ -110,6 +111,9 @@ class BrokerBibleTestSeeder extends Seeder
         Lender::factory()->count(5)->active()->consumer()->secured()
             ->create()
             ->each(function (Lender $lender) {
+                LenderContact::factory()->count(5)->create([
+                    'lender_id' => $lender->id,
+                ]);
                 foreach (static::CONSUMER_SECURED_FACETS as $type) {
                     LenderFacet::factory()->create([
                         'lender_id' => $lender->id,
@@ -123,6 +127,9 @@ class BrokerBibleTestSeeder extends Seeder
         Lender::factory()->count(5)->active()->commercial()->secured()
             ->create()
             ->each(function (Lender $lender) {
+                LenderContact::factory()->count(3)->create([
+                    'lender_id' => $lender->id,
+                ]);
                 foreach (static::COMMERCIAL_SECURED_FACETS as $type) {
                     LenderFacet::factory()->create([
                         'lender_id' => $lender->id,
@@ -136,6 +143,9 @@ class BrokerBibleTestSeeder extends Seeder
         Lender::factory()->count(5)->active()->consumer()->unsecured()
             ->create()
             ->each(function (Lender $lender) {
+                LenderContact::factory()->count(4)->create([
+                    'lender_id' => $lender->id,
+                ]);
                 foreach (static::CONSUMER_UNSECURED_FACETS as $type) {
                     LenderFacet::factory()->create([
                         'lender_id' => $lender->id,
@@ -149,6 +159,9 @@ class BrokerBibleTestSeeder extends Seeder
         Lender::factory()->count(5)->active()->commercial()->unsecured()
             ->create()
             ->each(function (Lender $lender) {
+                LenderContact::factory()->count(5)->create([
+                    'lender_id' => $lender->id,
+                ]);
                 foreach (static::COMMERCIAL_UNSECURED_FACETS as $type) {
                     LenderFacet::factory()->create([
                         'lender_id' => $lender->id,
