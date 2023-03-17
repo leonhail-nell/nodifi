@@ -3,7 +3,6 @@
 namespace App\Http\Resources\BrokerBible;
 
 use Illuminate\Http\Resources\Json\JsonResource;
-use App\Http\Resources\BrokerBible\LenderContact;
 
 class Contacts extends JsonResource
 {

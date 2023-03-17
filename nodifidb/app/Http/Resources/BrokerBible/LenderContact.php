@@ -2,9 +2,9 @@
 
 namespace App\Http\Resources\BrokerBible;
 
-use Illuminate\Http\Resources\Json\JsonResource;
-use App\Models\Central\LenderContact as LenderContactModel;
 use App\Http\Resources\BrokerBible\DataTransferObject\LenderContact as LenderContactDTO;
+use App\Models\Central\LenderContact as LenderContactModel;
+use Illuminate\Http\Resources\Json\JsonResource;
 
 class LenderContact extends JsonResource
 {
