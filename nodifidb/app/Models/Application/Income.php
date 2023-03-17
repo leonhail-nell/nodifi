@@ -283,6 +283,17 @@ class Income extends Model
         return IncomeKind::tryFrom($this->kind?->parent?->name)?->equals(IncomeKind::centrelink()) ?: false;
     }
 
+    public function isPAYGEmployment(): bool
+    {
+        return in_array(
+            $this->income_kind,
+            [
+                IncomeKind::PAYGEmployment(),
+                IncomeKind::selfEmployed(),
+            ]
+        );
+    }
+
     public function getIncomeKindAttribute(): ?IncomeKind
     {
         return $this->getEnum(IncomeKind::class, $this->kind_id);

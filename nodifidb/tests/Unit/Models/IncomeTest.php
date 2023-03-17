@@ -92,6 +92,16 @@ class IncomeTest extends TenantedTestCase
         $this->assertNull($income->entityName());
     }
 
+    /**
+     * @test
+     *
+     * @dataProvider paygEmploymentProvider
+     */
+    public function it_identifies_payg_employment(callable $kind, bool $assertion)
+    {
+        $this->assertSame($assertion, Income::make(['kind_id' => $kind()])->isPAYGEmployment());
+    }
+
     public function centreLinksProvider(): array
     {
         return [
@@ -108,6 +118,16 @@ class IncomeTest extends TenantedTestCase
             'Widows Allowance' => [fn () => KindsIncome::widowsAllowance(), true],
             'Youth Allowance' => [fn () => KindsIncome::youthAllowance(), true],
             'Child Support' => [fn () => KindsIncome::childSupport(), false],
+            'Null' => [fn () => null, false],
+        ];
+    }
+
+    public function paygEmploymentProvider(): array
+    {
+        return [
+            'PAYG Employment' => [fn () => KindsIncome::PAYGEmployment(), true],
+            'Self Employed' => [fn () => KindsIncome::selfEmployed(), true],
+            'Other Income' => [fn () => KindsIncome::otherIncome(), false],
             'Null' => [fn () => null, false],
         ];
     }
