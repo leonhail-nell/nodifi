@@ -2,7 +2,6 @@
 
 namespace App\Http\Resources\BrokerBible;
 
-use App\Http\Resources\BrokerBible\DataTransferObject\LenderContact as LenderContactDTO;
 use App\Models\Central\LenderContact as LenderContactModel;
 use Illuminate\Http\Resources\Json\JsonResource;
 
@@ -15,13 +14,13 @@ class LenderContact extends JsonResource
         )->toArray();
     }
 
-    public function toLenderContact(LenderContactModel $data): LenderContactDTO
+    public function toLenderContact(LenderContactModel $data): array
     {
-        return new LenderContactDTO([
+        return [
             'name' => $data->name,
             'phone' => $data->phone,
             'email' => $data->email,
             'position' => $data->position,
-        ]);
+        ];
     }
 }
