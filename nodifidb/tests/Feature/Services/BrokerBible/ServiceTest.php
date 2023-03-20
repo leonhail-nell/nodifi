@@ -2,13 +2,14 @@
 
 namespace Tests\Feature\Services\BrokerBible;
 
-use App\Models\Central\Lender;
-use Database\Seeders\Tests\PrimeLenderTestSeeder;
-use Illuminate\Testing\TestResponse;
-use Laravel\Passport\Passport;
-use Spatie\Snapshots\MatchesSnapshots;
-use Tests\Concerns\FlagsFeatures;
 use Tests\TenantedTestCase;
+use Tests\Concerns\FlagsFeatures;
+use Spatie\Snapshots\MatchesSnapshots;
+use Laravel\Passport\Passport;
+use Illuminate\Testing\TestResponse;
+use Database\Seeders\Tests\PrimeLenderTestSeeder;
+use App\Models\Central\LenderContact;
+use App\Models\Central\Lender;
 
 /**
  * @group Services
@@ -443,5 +444,93 @@ class ServiceTest extends TenantedTestCase
                     ],
                 ],
             ]);
+    }
+
+    /** @test */
+    public function it_returns_correct_contact_types()
+    {
+        $this->seed(PrimeLenderTestSeeder::class);
+
+        Passport::actingAs($this->resolveActor('admin'));
+
+        $response = $this
+            ->getJson(route('run-broker-bible'))
+            ->assertJson([
+                'data' => [
+                    [
+                        'contacts' => [
+                            'Broker Support' => [],
+                            'Customer Support' => [],
+                            'Individual' => [],
+                        ]
+                    ],
+                ]
+            ])
+            ->assertOk();
+            
+        $this->assertMatchesJsonSnapshot($response->json());
+    }
+    
+    /** @test */
+    public function individual_contact_can_appear_on_multiple_states()
+    {
+        $lender = Lender::factory()->active()->create(['name' => 'Virtucon']);
+        
+        $lender->contacts()->save(
+            LenderContact::factory()->create([
+                'type' => 'Individual',
+                'name' => 'Myrna Reichel',
+                'phone' => '(03) 9753 7392',
+                'email' => 'jenkins.weston@example.com',
+                'position' => 'Manager',
+                'state' => ['nsw','vic','qld'],
+            ])
+        );
+
+        $lender->contacts()->save(
+            LenderContact::factory()->create([
+                'type' => 'Individual',
+                'name' => 'Angeline Towne',
+                'phone' => '07-7555-2229',
+                'email' => 'prohaska.geovanni@example.org',
+                'position' => 'Manager',
+                'state' => ['nsw','vic'],
+            ])
+        );
+
+        $lender->contacts()->save(
+            LenderContact::factory()->create([
+                'type' => 'Individual',
+                'name' => 'Raymond Vandervort I',
+                'phone' => '0647-8117',
+                'email' => 'mtorp@example.com',
+                'position' => 'Janitor',
+                'state' => ['nsw','tas'],
+            ])
+        );
+
+        Passport::actingAs($this->resolveActor('admin'));
+
+        $this
+            ->getJson(route('run-broker-bible'))
+            ->tap(function (TestResponse $response) {
+                $data = $response->json('data.0.contacts.Individual');
+                
+                $this->assertEquals(4, count($data));
+                
+                $this->assertArrayHasKey('New South Wales', $data);
+                $this->assertEquals(3, count($data['New South Wales']));
+                
+                $this->assertArrayHasKey('Victoria', $data);
+                $this->assertEquals(2, count($data['Victoria']));
+                
+                $this->assertArrayHasKey('Queensland', $data);
+                $this->assertEquals(1, count($data['Queensland']));
+                
+                $this->assertArrayHasKey('Tasmania', $data);
+                $this->assertEquals(1, count($data['Tasmania']));
+                
+            })
+            ->assertOk();
     }
 }
