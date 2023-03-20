@@ -19,11 +19,13 @@ use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Date;
 use Laravel\Passport\HasApiTokens;
+use Visanduma\NovaTwoFactor\ProtectWith2FA;
 
 class User extends Authenticatable
 {
     use HasFactory;
     use HasApiTokens, Notifiable;
+    use ProtectWith2FA;
 
     // default `type`
     const TYPE = 'users';

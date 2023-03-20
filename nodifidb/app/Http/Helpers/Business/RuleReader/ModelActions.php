@@ -141,7 +141,7 @@ class ModelActions
                     $relationship = $fieldBag[0];
                     $relationshipField = $fieldBag[1];
 
-                    return $this->actor->$relationship[$relationshipField] == $value;
+                    return data_get($this->actor->$relationship, $relationshipField) == $value;
                 }
 
                 return $this->actor->$field == $value;

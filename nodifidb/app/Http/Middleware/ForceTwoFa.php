@@ -1,0 +1,28 @@
+<?php
+
+namespace App\Http\Middleware;
+
+use Closure;
+use Illuminate\Http\Request;
+
+class ForceTwoFa
+{
+    private array $except = ['nova-two-factor', '/', 'login'];
+
+    public function handle(Request $request, Closure $next)
+    {
+        if (app()->isLocal()) {
+            return $next($request);
+        }
+
+        if (! config('nova-two-factor.enabled') || in_array($request->path(), $this->except) || str_contains($request->url(), 'two-factor')) {
+            return $next($request);
+        }
+
+        if (! $request->user()?->twoFa?->google2fa_enable) {
+            return redirect('/nova-two-factor');
+        }
+
+        return $next($request);
+    }
+}

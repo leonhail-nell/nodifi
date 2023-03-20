@@ -38,7 +38,7 @@ class CentralUserSeeder extends Seeder
         return [
             [
                 'username' => 'admin.developer', // for the team to use
-                'email' => 'dave.longbottom@nodifi.com.au',
+                'email' => 'admin.developer@nodifi.com.au',
             ],
             [
                 'username' => 'dave.longbottom',
@@ -47,6 +47,10 @@ class CentralUserSeeder extends Seeder
             [
                 'username' => 'michael.dyrynda',
                 'email' => 'michael.dyrynda@nodifi.com.au',
+            ],
+            [
+                'username' => 'sam.greenwood',
+                'email' => 'sam.greenwood@nodifi.com.au',
             ],
         ];
     }

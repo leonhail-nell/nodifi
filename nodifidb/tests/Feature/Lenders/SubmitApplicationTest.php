@@ -154,17 +154,6 @@ class SubmitApplicationTest extends TenantedTestCase
         yield 'Plenti Asset' => [
             '62553a2f-a5e7-4fa2-81e5-1c9372e6bbf4',
         ];
-
-        // Temporarily disable the Soc One as per Sam until we sort this out
-        // yield 'Society One' => [
-        //     '49cadf1d-cf58-41cf-8b12-b2ff2d734bc2',
-        // ];
-
-        // This lender API cannot be tested as it requires
-        // IP whitelisting.
-        // yield 'Now Finance' => [
-        //     '4c31dfd9-4347-479a-9faa-d367fc731765',
-        // ];
     }
 
     public function invalidLenderProvider(): iterable
@@ -186,11 +175,6 @@ class SubmitApplicationTest extends TenantedTestCase
 
         yield 'Plenti Asset' => [
             '62553a2f-a5e7-4fa2-81e5-1c9372e6bbf4',
-            'firstName',
-        ];
-
-        yield 'Society One' => [
-            '49cadf1d-cf58-41cf-8b12-b2ff2d734bc2',
             'firstName',
         ];
     }

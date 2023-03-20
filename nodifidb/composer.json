@@ -7,20 +7,24 @@
         "laravel"
     ],
     "license": "MIT",
-    "repositories": [
-        {
+    "repositories": {
+        "nova": {
+            "type": "composer",
+            "url": "https://nova.laravel.com"
+        },
+        "0": {
             "type": "vcs",
             "url": "https://github.com/positivegroup/laravel-json-api.git"
         },
-        {
+        "1": {
             "type": "vcs",
             "url": "https://github.com/positivegroup/json-api-testing.git"
         },
-        {
+        "2": {
             "type": "vcs",
             "url": "https://github.com/positivegroup/utils-object.git"
         }
-    ],
+    },
     "require": {
         "php": "^8.0",
         "ext-zip": "^1.15",
@@ -33,6 +37,7 @@
         "guzzlehttp/guzzle": "^6.3.1|^7.5",
         "laravel/envoy": "^2.8.6",
         "laravel/framework": "^8.83.27",
+        "laravel/nova": "^4.22",
         "laravel/passport": "^10.4.2",
         "laravel/tinker": "^2.8.1",
         "laravel/ui": "^3.4.6",
@@ -41,14 +46,17 @@
         "league/iso3166": "^4.2.1",
         "moneyphp/money": "^3.3.3",
         "nyholm/psr7": "^1.5.1",
+        "outl1ne/nova-multiselect-field": "^4.2",
         "predis/predis": "^2.1.1",
         "sammyjo20/saloon-laravel": "^1.6",
         "socialiteproviders/okta": "^4.2.1",
         "spatie/data-transfer-object": "^2.8.4",
         "spatie/enum": "^3.13",
         "stancl/tenancy": "^3.6.1",
+        "stepanenko3/nova-json": "^3.1",
         "symfony/process": "^5.4.21",
-        "symfony/psr-http-message-bridge": "^2.1.4"
+        "symfony/psr-http-message-bridge": "^2.1.4",
+        "visanduma/nova-two-factor": "^2.2"
     },
     "require-dev": {
         "barryvdh/laravel-ide-helper": "^2.13.0",

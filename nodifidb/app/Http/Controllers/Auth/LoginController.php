@@ -115,7 +115,7 @@ class LoginController extends Controller
     protected function authenticated(Request $request, $user)
     {
         if ($this->isCentral($request)) {
-            $this->redirectTo = 'tenant-admin';
+            $this->redirectTo = 'admin';
         } else {
             /*
              * note:
@@ -176,7 +176,7 @@ class LoginController extends Controller
     protected function redirectTo()
     {
         if (in_array(request()->getHost(), config('tenancy.central_domains'))) {
-            return '/tenant-admin';
+            return '/admin';
         }
 
         return '/api/docs/v1';

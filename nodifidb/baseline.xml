@@ -220,11 +220,6 @@
       <code>$suburb</code>
     </UndefinedVariable>
   </file>
-  <file src="app/Http/Controllers/TenantAdminController.php">
-    <InvalidTemplateParam occurrences="1">
-      <code>$this-&gt;tenancy-&gt;model()-&gt;all()</code>
-    </InvalidTemplateParam>
-  </file>
   <file src="app/Http/Controllers/Tools/EmailTesterController.php">
     <InvalidReturnStatement occurrences="1">
       <code>view('emails.email-tester')</code>
@@ -449,7 +444,9 @@
     </ParamNameMismatch>
   </file>
   <file src="app/JsonApi/V1/FlowStatuses/Schema.php">
-    <UndefinedMagicPropertyFetch occurrences="1"/>
+    <UndefinedMagicPropertyFetch occurrences="1">
+      <code>FlowStatus::with('entity')-&gt;firstWhere('id', $resource-&gt;id)?-&gt;entity</code>
+    </UndefinedMagicPropertyFetch>
   </file>
   <file src="app/JsonApi/V1/HasMany.php">
     <ImplementedReturnTypeMismatch occurrences="1">
@@ -471,7 +468,9 @@
     </ParamNameMismatch>
   </file>
   <file src="app/JsonApi/V1/Quotes/Schema.php">
-    <UndefinedMagicPropertyFetch occurrences="1"/>
+    <UndefinedMagicPropertyFetch occurrences="1">
+      <code>Quote::with('source')-&gt;firstWhere('id', $resource-&gt;id)?-&gt;source</code>
+    </UndefinedMagicPropertyFetch>
   </file>
   <file src="app/JsonApi/V1/StepStatuses/Adapter.php">
     <ParamNameMismatch occurrences="1">
@@ -479,7 +478,9 @@
     </ParamNameMismatch>
   </file>
   <file src="app/JsonApi/V1/UserSettings/Schema.php">
-    <UndefinedMagicPropertyFetch occurrences="1"/>
+    <UndefinedMagicPropertyFetch occurrences="1">
+      <code>UserSetting::with('owner')-&gt;firstWhere('id', $resource-&gt;id)?-&gt;owner</code>
+    </UndefinedMagicPropertyFetch>
   </file>
   <file src="app/JsonApi/V1/Users/Adapter.php">
     <UndefinedInterfaceMethod occurrences="1">
@@ -492,7 +493,9 @@
     </ParamNameMismatch>
   </file>
   <file src="app/JsonApi/V1/Validations/Schema.php">
-    <UndefinedMagicPropertyFetch occurrences="1"/>
+    <UndefinedMagicPropertyFetch occurrences="1">
+      <code>Validation::with('validatable')-&gt;firstWhere('id', $resource-&gt;id)?-&gt;validatable</code>
+    </UndefinedMagicPropertyFetch>
   </file>
   <file src="app/Lenders/BaseApi.php">
     <UndefinedThisPropertyAssignment occurrences="1">
@@ -511,12 +514,6 @@
       <code>0</code>
       <code>0</code>
     </TypeDoesNotContainNull>
-  </file>
-  <file src="app/Lenders/Credentials/Credentials.php">
-    <UndefinedClass occurrences="2">
-      <code>\App\Lenders\Integrations\Wisr\Credentials\Asset</code>
-      <code>\App\Lenders\Integrations\Wisr\Credentials\Personal</code>
-    </UndefinedClass>
   </file>
   <file src="app/Lenders/DataTransferObjects/ActualPayment.php">
     <RedundantCast occurrences="3">
@@ -607,17 +604,9 @@
       <code>'group_id' =&gt; 'integer'</code>
     </DuplicateArrayKey>
   </file>
-  <file src="app/Models/Application/Income.php">
-    <UndefinedMagicMethod occurrences="1">
-      <code>isSelfEmployed</code>
-    </UndefinedMagicMethod>
-  </file>
   <file src="app/Models/Application/Lead.php">
-    <UndefinedMagicMethod occurrences="4">
-      <code>isAssetFinance</code>
+    <UndefinedMagicMethod occurrences="1">
       <code>isNovatedLease</code>
-      <code>isUnsecured</code>
-      <code>isUnsecured</code>
     </UndefinedMagicMethod>
   </file>
   <file src="app/Models/Flex/FlexModel.php">
@@ -1077,18 +1066,9 @@
     </UndefinedInterfaceMethod>
   </file>
   <file src="app/Nodifi/Mapping/Salesforce/ApplicationData.php">
-    <TooFewArguments occurrences="1">
-      <code>parent::__construct()</code>
-    </TooFewArguments>
     <TooManyArguments occurrences="1">
       <code>data</code>
     </TooManyArguments>
-    <UndefinedThisPropertyAssignment occurrences="1">
-      <code>$this-&gt;apiRouteNOD</code>
-    </UndefinedThisPropertyAssignment>
-    <UndefinedThisPropertyFetch occurrences="1">
-      <code>$this-&gt;apiRouteNOD</code>
-    </UndefinedThisPropertyFetch>
   </file>
   <file src="app/Nodifi/Mapping/Salesforce/ApplicationToRelatedData.php">
     <InvalidThrow occurrences="1">
@@ -1139,21 +1119,6 @@
       <code>getList</code>
       <code>getLoansLeadMapping</code>
     </TooManyArguments>
-    <UndefinedThisPropertyAssignment occurrences="2">
-      <code>$this-&gt;app</code>
-      <code>$this-&gt;sub</code>
-    </UndefinedThisPropertyAssignment>
-    <UndefinedThisPropertyFetch occurrences="4">
-      <code>$this-&gt;app</code>
-      <code>$this-&gt;app</code>
-      <code>$this-&gt;app</code>
-      <code>$this-&gt;sub</code>
-    </UndefinedThisPropertyFetch>
-  </file>
-  <file src="app/Nodifi/Mapping/Salesforce/Lists/OpportunityList.php">
-    <UndefinedThisPropertyAssignment occurrences="1">
-      <code>$this-&gt;sub</code>
-    </UndefinedThisPropertyAssignment>
   </file>
   <file src="app/Nodifi/Mapping/Salesforce/Lists/PurchaseList.php">
     <UndefinedThisPropertyAssignment occurrences="1">
@@ -1433,15 +1398,15 @@
       <code>\Illumiante\Validate\ValidationException</code>
     </UndefinedDocblockClass>
   </file>
+  <file src="app/Nova/Facet.php">
+    <UndefinedMethod occurrences="1">
+      <code>Facet::pluck('type')</code>
+    </UndefinedMethod>
+  </file>
   <file src="app/Providers/AppServiceProvider.php">
     <NoInterfaceProperties occurrences="1">
       <code>tenant()-&gt;domains</code>
     </NoInterfaceProperties>
-  </file>
-  <file src="app/Providers/AuthServiceProvider.php">
-    <UndefinedClass occurrences="1">
-      <code>KindPolicy</code>
-    </UndefinedClass>
   </file>
   <file src="app/Providers/CollectionServiceProvider.php">
     <InvalidArgument occurrences="2">
@@ -1496,11 +1461,6 @@
     <UndefinedMagicMethod occurrences="1">
       <code>isDaily</code>
     </UndefinedMagicMethod>
-  </file>
-  <file src="app/Traits/Nodifi/APIRequest.php">
-    <UndefinedThisPropertyFetch occurrences="1">
-      <code>$this-&gt;apiRouteNOD</code>
-    </UndefinedThisPropertyFetch>
   </file>
   <file src="database/factories/Application/AssetFactory.php">
     <UndefinedMagicMethod occurrences="2">

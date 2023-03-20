@@ -2,14 +2,9 @@
 
 namespace App\Providers;
 
-use App\Models\Application\Kind;
-use App\Models\Passport\AuthCode;
-use App\Models\Passport\Client;
-use App\Models\Passport\PersonalAccessClient;
-use App\Models\Passport\RefreshToken;
-use App\Models\Passport\Token;
-use App\Policies\Application\KindPolicy;
-use App\Policies\Application\UserPolicy;
+use App\Policies\TenantPolicy;
+use App\Policies\UserPolicy;
+use App\Tenant;
 use App\User;
 use Illuminate\Foundation\Support\Providers\AuthServiceProvider as ServiceProvider;
 use Laravel\Passport\Passport;
@@ -23,7 +18,7 @@ class AuthServiceProvider extends ServiceProvider
      */
     protected $policies = [
         User::class => UserPolicy::class,
-        Kind::class => KindPolicy::class,
+        Tenant::class => TenantPolicy::class,
     ];
 
     /**
