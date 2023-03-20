@@ -44,13 +44,4 @@ class LenderContact extends Model
     {
         return $this->type === static::TYPE_INDIVIDUAL;
     }
-
-    public function perStates(): ?Collection
-    {
-        return collect($this->state)->mapWithKeys(function ($state) {
-            $state = State::fromAbbreviation(Str::upper($state))->value;
-
-            return [$state => $this];
-        });
-    }
 }
