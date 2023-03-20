@@ -16,7 +16,7 @@ class Lender extends JsonResource
             'applicant-types' => collect($this->applicant_types ?: [])->sort()->values(),
             'loan-types' => collect($this->loan_types ?: [])->sort()->values(),
             'box-folder-id' => $this->box_folder_id ?? null,
-            'box-token' => $this->box_folder_id ? app(BoxAppUser::class)->get_token(),
+            'box-token' => $this->box_folder_id ?? app(BoxAppUser::class)->get_token(),
             'facets' => $this->whenLoaded('facets', Facets::make($this->facets)),
             'contacts' => $this->whenLoaded('contacts', Contacts::make($this->contacts)),
         ];
