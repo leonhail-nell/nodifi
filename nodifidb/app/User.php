@@ -33,6 +33,8 @@ class User extends Authenticatable
     // foreign key name
     protected const FOREIGN_KEY_NAME = 'user_id';
 
+    protected $connection = 'central';
+
     public static $excludeFromSchemaAttributes = [
         'password',
         'remember_token',
