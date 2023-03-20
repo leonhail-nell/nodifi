@@ -155,9 +155,10 @@ class SubmitApplicationTest extends TenantedTestCase
             '62553a2f-a5e7-4fa2-81e5-1c9372e6bbf4',
         ];
 
-        yield 'Society One' => [
-            '49cadf1d-cf58-41cf-8b12-b2ff2d734bc2',
-        ];
+        // Temporarily disable the Soc One as per Sam until we sort this out
+        // yield 'Society One' => [
+        //     '49cadf1d-cf58-41cf-8b12-b2ff2d734bc2',
+        // ];
 
         // This lender API cannot be tested as it requires
         // IP whitelisting.
