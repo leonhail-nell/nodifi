@@ -9,10 +9,13 @@ class Contacts extends JsonResource
     public function toArray($request)
     {
         return [
-            'business' => LenderContact::collection(
-                $this->resource->groupBy->type
+            'Broker Support' => LenderContact::make(
+                $this->resource->filter->isBrokerSupport()
             ),
-            'individual' => LenderContact::collection(
+            'Customer Support' => LenderContact::make(
+                $this->resource->filter->isCustomerSupport()
+            ),
+            'Individual' => LenderContact::collection(
                 $this->resource->groupBy->state
             ),
         ];
