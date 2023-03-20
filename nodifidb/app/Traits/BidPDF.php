@@ -492,7 +492,7 @@ trait BidPDF
             if ($kind->name == 'Individual') {
                 $purchases = $application->purchases()->first();
                 if (! empty($purchases)) {
-                    $year = $purchases->year;
+                    $year = $purchases->year_of_manufacture;
                     $make = $purchases->make;
                     $model = $purchases->model;
                 }
