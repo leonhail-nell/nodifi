@@ -23,7 +23,7 @@ class Contacts extends JsonResource
                     return array_reduce(array_keys($item->toArray()), function ($carry, $key) use ($item) {
                         $carry[$key] ??= collect();
                         $carry[$key]->push($item[$key]);
-        
+
                         return $carry;
                     }, $carry);
                 }))

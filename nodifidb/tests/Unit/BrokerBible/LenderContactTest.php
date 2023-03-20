@@ -2,11 +2,10 @@
 
 namespace Tests\Unit\BrokerBible;
 
-use Tests\TestCase;
-use Illuminate\Foundation\Testing\RefreshDatabase;
-use App\Models\Central\LenderContact;
 use App\Models\Central\Lender;
-use App\Http\Resources\BrokerBible\Contacts as ContactResource;
+use App\Models\Central\LenderContact;
+use Illuminate\Foundation\Testing\RefreshDatabase;
+use Tests\TestCase;
 
 /**
  * @group BrokerBible
@@ -31,7 +30,7 @@ class LenderContactTest extends TestCase
                 'phone' => '(03) 9753 7392',
                 'email' => 'jenkins.weston@example.com',
                 'position' => 'Manager',
-                'state' => ['nsw','vic','qld'],
+                'state' => ['nsw', 'vic', 'qld'],
             ])
         );
 
@@ -53,7 +52,7 @@ class LenderContactTest extends TestCase
                 'phone' => '0647-8117',
                 'email' => 'mtorp@example.com',
                 'position' => 'Janitor',
-                'state' => ['nsw','tas'],
+                'state' => ['nsw', 'tas'],
             ])
         );
 
@@ -61,25 +60,24 @@ class LenderContactTest extends TestCase
 
         $this->assertTrue(LenderContact::first()->lender->is($lender));
     }
-    
+
     /** @test */
     public function it_returns_individual_contact_by_states()
-    {   
+    {
         $lenderContact = LenderContact::factory()->create([
             'type' => 'Individual',
             'name' => 'Myrna Reichel',
             'phone' => '(03) 9753 7392',
             'email' => 'jenkins.weston@example.com',
             'position' => 'Manager',
-            'state' => ['nsw','vic','qld'],
-        ],);
-        
+            'state' => ['nsw', 'vic', 'qld'],
+        ], );
+
         $data = $lenderContact->perStates()->toArray();
-        
+
         $this->assertSame(3, count($data));
         $this->assertArrayHasKey('New South Wales', $data);
         $this->assertArrayHasKey('Victoria', $data);
         $this->assertArrayHasKey('Queensland', $data);
-        
     }
 }

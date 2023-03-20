@@ -2,14 +2,14 @@
 
 namespace Tests\Feature\Services\BrokerBible;
 
-use Tests\TenantedTestCase;
-use Tests\Concerns\FlagsFeatures;
-use Spatie\Snapshots\MatchesSnapshots;
-use Laravel\Passport\Passport;
-use Illuminate\Testing\TestResponse;
-use Database\Seeders\Tests\PrimeLenderTestSeeder;
-use App\Models\Central\LenderContact;
 use App\Models\Central\Lender;
+use App\Models\Central\LenderContact;
+use Database\Seeders\Tests\PrimeLenderTestSeeder;
+use Illuminate\Testing\TestResponse;
+use Laravel\Passport\Passport;
+use Spatie\Snapshots\MatchesSnapshots;
+use Tests\Concerns\FlagsFeatures;
+use Tests\TenantedTestCase;
 
 /**
  * @group Services
@@ -462,20 +462,20 @@ class ServiceTest extends TenantedTestCase
                             'Broker Support' => [],
                             'Customer Support' => [],
                             'Individual' => [],
-                        ]
+                        ],
                     ],
-                ]
+                ],
             ])
             ->assertOk();
-            
+
         $this->assertMatchesJsonSnapshot($response->json());
     }
-    
+
     /** @test */
     public function individual_contact_can_appear_on_multiple_states()
     {
         $lender = Lender::factory()->active()->create(['name' => 'Virtucon']);
-        
+
         $lender->contacts()->save(
             LenderContact::factory()->create([
                 'type' => 'Individual',
@@ -483,7 +483,7 @@ class ServiceTest extends TenantedTestCase
                 'phone' => '(03) 9753 7392',
                 'email' => 'jenkins.weston@example.com',
                 'position' => 'Manager',
-                'state' => ['nsw','vic','qld'],
+                'state' => ['nsw', 'vic', 'qld'],
             ])
         );
 
@@ -494,7 +494,7 @@ class ServiceTest extends TenantedTestCase
                 'phone' => '07-7555-2229',
                 'email' => 'prohaska.geovanni@example.org',
                 'position' => 'Manager',
-                'state' => ['nsw','vic'],
+                'state' => ['nsw', 'vic'],
             ])
         );
 
@@ -505,7 +505,7 @@ class ServiceTest extends TenantedTestCase
                 'phone' => '0647-8117',
                 'email' => 'mtorp@example.com',
                 'position' => 'Janitor',
-                'state' => ['nsw','tas'],
+                'state' => ['nsw', 'tas'],
             ])
         );
 
@@ -515,21 +515,20 @@ class ServiceTest extends TenantedTestCase
             ->getJson(route('run-broker-bible'))
             ->tap(function (TestResponse $response) {
                 $data = $response->json('data.0.contacts.Individual');
-                
+
                 $this->assertEquals(4, count($data));
-                
+
                 $this->assertArrayHasKey('New South Wales', $data);
                 $this->assertEquals(3, count($data['New South Wales']));
-                
+
                 $this->assertArrayHasKey('Victoria', $data);
                 $this->assertEquals(2, count($data['Victoria']));
-                
+
                 $this->assertArrayHasKey('Queensland', $data);
                 $this->assertEquals(1, count($data['Queensland']));
-                
+
                 $this->assertArrayHasKey('Tasmania', $data);
                 $this->assertEquals(1, count($data['Tasmania']));
-                
             })
             ->assertOk();
     }
