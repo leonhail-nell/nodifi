@@ -9,6 +9,11 @@
             "facets": {
                 "commercial": [],
                 "consumer": []
+            },
+            "contacts": {
+                "Broker Support": [],
+                "Customer Support": [],
+                "Individual": []
             }
         }
     ]
