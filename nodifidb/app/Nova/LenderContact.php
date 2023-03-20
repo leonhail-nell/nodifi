@@ -49,28 +49,28 @@ class LenderContact extends Resource
             ID::make()->sortable(),
             BelongsTo::make('Lender'),
             Select::make('Type')->options([
-                'individual' => 'Individual',
-                'broker_support' => 'Broker Support',
-                'customer_support' => 'Customer Support',
+                'Individual' => 'Individual',
+                'Broker Support' => 'Broker Support',
+                'Customer Support' => 'Customer Support',
             ])->displayUsingLabels(),
             Text::make('Name'),
             Email::make('Email'),
             Text::make('Phone'),
             Text::make('Position')->hide()->rules('sometimes')->dependsOn('type', function (Text $field, NovaRequest $request, FormData $formData) {
-                if ($formData->get('type') == 'individual') {
+                if ($formData->get('type') == 'Individual') {
                     $field->show();
                 }
             }),
             Multiselect::make('State')->options([
-                'national' => 'National',
-                'sa' => 'SA',
-                'wa' => 'WA',
-                'nsw' => 'NSW',
-                'vic' => 'VIC',
-                'tas' => 'TAS',
-                'qld' => 'QLD',
-                'act' => 'ACT',
-                'nt' => 'NT',
+                'National' => 'National',
+                'SA' => 'SA',
+                'WA' => 'WA',
+                'NSW' => 'NSW',
+                'VIC' => 'VIC',
+                'TAS' => 'TAS',
+                'QLD' => 'QLD',
+                'ACT' => 'ACT',
+                'NT' => 'NT',
             ])->hide()->rules('sometimes')->dependsOn('type', function (Multiselect $field, NovaRequest $request, FormData $formData) {
                 if ($formData->get('type') == 'individual') {
                     $field->show();
