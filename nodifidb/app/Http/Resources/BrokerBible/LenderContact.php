@@ -10,17 +10,12 @@ class LenderContact extends JsonResource
     public function toArray($request)
     {
         return $this->map(
-            fn (LenderContactModel $lenderContact) => $this->toLenderContact($lenderContact)
+            fn (LenderContactModel $lenderContact) => [
+                'name' => $lenderContact->name,
+                'phone' => $lenderContact->phone,
+                'email' => $lenderContact->email,
+                'position' => $lenderContact->position,
+            ]
         )->toArray();
-    }
-
-    public function toLenderContact(LenderContactModel $data): array
-    {
-        return [
-            'name' => $data->name,
-            'phone' => $data->phone,
-            'email' => $data->email,
-            'position' => $data->position,
-        ];
     }
 }
