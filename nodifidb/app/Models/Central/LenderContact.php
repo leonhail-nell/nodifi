@@ -3,11 +3,8 @@
 namespace App\Models\Central;
 
 use App\Models\Model;
-use App\Nodifi\Enum\Values\State;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
-use Illuminate\Support\Collection;
-use Illuminate\Support\Str;
 
 class LenderContact extends Model
 {

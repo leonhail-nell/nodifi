@@ -17,10 +17,9 @@ class Contacts extends JsonResource
             'Customer Support' => LenderContact::collection(
                 $this->resource->filter->isCustomerSupport()
             ),
-            'Individual' =>
-                $this->resource->filter->isIndividual()->groupBy->state->mapWithKeys(function($items, $key) {
+            'Individual' => $this->resource->filter->isIndividual()->groupBy->state->mapWithKeys(function ($items, $key) {
                     return [(string) State::fromAbbreviation(Str::upper($key)) => LenderContact::collection($items)];
-                })
+                }),
         ];
     }
 }
