@@ -7,9 +7,9 @@ namespace App\Lenders\Integrations\Wisr\DataTransferObjects\Response;
 use App\Concerns\CastsFromSaloon;
 use App\Lenders\Integrations\Wisr\DataTransferObjects\Response\CheckRateEstimate\RateEstimate;
 use App\Lenders\Integrations\Wisr\Enum\RateEstimateStatus;
-use Spatie\DataTransferObject\DataTransferObject;
+use Spatie\DataTransferObject\FlexibleDataTransferObject;
 
-final class CheckRateEstimateStatus extends DataTransferObject
+final class CheckRateEstimateStatus extends FlexibleDataTransferObject
 {
     use CastsFromSaloon;
 

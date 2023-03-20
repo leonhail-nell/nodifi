@@ -5,9 +5,9 @@ declare(strict_types=1);
 namespace App\Lenders\Integrations\Wisr\DataTransferObjects\Response\CheckRateEstimate;
 
 use App\Nodifi\Money\Money;
-use Spatie\DataTransferObject\DataTransferObject;
+use Spatie\DataTransferObject\FlexibleDataTransferObject;
 
-final class IndicativeQuote extends DataTransferObject
+final class IndicativeQuote extends FlexibleDataTransferObject
 {
     /**
      * The typo belongs to Wisr...

@@ -7,9 +7,9 @@ namespace App\Lenders\Integrations\Wisr\DataTransferObjects\Response;
 use App\Concerns\CastsFromSaloon;
 use App\Lenders\Integrations\Wisr\DataTransferObjects\Response\CheckLoanApplication\SettlementDetail;
 use App\Lenders\Integrations\Wisr\Enum\LoanApplicationStatus;
-use Spatie\DataTransferObject\DataTransferObject;
+use Spatie\DataTransferObject\FlexibleDataTransferObject;
 
-final class CheckLoanApplicationStatus extends DataTransferObject
+final class CheckLoanApplicationStatus extends FlexibleDataTransferObject
 {
     use CastsFromSaloon;
 

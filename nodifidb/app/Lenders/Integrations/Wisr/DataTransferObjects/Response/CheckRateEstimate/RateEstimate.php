@@ -7,9 +7,9 @@ namespace App\Lenders\Integrations\Wisr\DataTransferObjects\Response\CheckRateEs
 use App\Lenders\Integrations\Wisr\Enum\EquifaxIdMatrixIndicator;
 use App\Lenders\Integrations\Wisr\Enum\RateType;
 use App\Nodifi\Money\Money;
-use Spatie\DataTransferObject\DataTransferObject;
+use Spatie\DataTransferObject\FlexibleDataTransferObject;
 
-final class RateEstimate extends DataTransferObject
+final class RateEstimate extends FlexibleDataTransferObject
 {
     public bool $equifaxAccessSeekerReceived;
 

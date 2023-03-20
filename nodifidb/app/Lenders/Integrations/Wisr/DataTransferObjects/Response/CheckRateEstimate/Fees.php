@@ -5,9 +5,9 @@ declare(strict_types=1);
 namespace App\Lenders\Integrations\Wisr\DataTransferObjects\Response\CheckRateEstimate;
 
 use App\Nodifi\Money\Money;
-use Spatie\DataTransferObject\DataTransferObject;
+use Spatie\DataTransferObject\FlexibleDataTransferObject;
 
-final class Fees extends DataTransferObject
+final class Fees extends FlexibleDataTransferObject
 {
     public Money $brokerFee;
 
