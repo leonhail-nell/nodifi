@@ -16,7 +16,7 @@ class Contacts extends JsonResource
                 $this->resource->filter->isCustomerSupport()
             ),
             'Individual' => LenderContact::collection(
-                $this->resource->groupBy->state
+                $this->resource->filter->isCustomerSupport()->groupBy->state
             ),
         ];
     }
