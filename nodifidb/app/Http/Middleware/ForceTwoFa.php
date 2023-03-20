@@ -7,7 +7,7 @@ use Illuminate\Http\Request;
 
 class ForceTwoFa
 {
-    private array $except = ['nova-two-factor', '/', 'login'];
+    private array $except = ['admin/nova-two-factor', '/', 'admin', 'admin/login'];
 
     public function handle(Request $request, Closure $next)
     {
@@ -20,7 +20,7 @@ class ForceTwoFa
         }
 
         if (! $request->user()?->twoFa?->google2fa_enable) {
-            return redirect('/nova-two-factor');
+            return redirect('/admin/nova-two-factor');
         }
 
         return $next($request);
