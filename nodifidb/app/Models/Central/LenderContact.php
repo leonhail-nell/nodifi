@@ -12,8 +12,29 @@ class LenderContact extends Model
 
     protected $connection = 'central';
 
+    public const TYPE_BROKER_SUPPORT = 'Broker Support';
+
+    public const TYPE_CUSTOMER_SUPPORT = 'Customer Support';
+
+    public const TYPE_INDIVIDUAL = 'Individual';
+
     public function lender(): BelongsTo
     {
         return $this->belongsTo(Lender::class);
+    }
+
+    public function isBrokerSupport(): bool
+    {
+        return $this->type === static::TYPE_BROKER_SUPPORT;
+    }
+
+    public function isCustomerSupport(): bool
+    {
+        return $this->type === static::TYPE_CUSTOMER_SUPPORT;
+    }
+
+    public function isIndividual(): bool
+    {
+        return $this->type === static::TYPE_INDIVIDUAL;
     }
 }
