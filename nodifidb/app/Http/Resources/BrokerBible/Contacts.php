@@ -20,7 +20,7 @@ class Contacts extends JsonResource
             ),
             'Individual' => LenderContact::collection(
                 $this->resource->filter->isIndividual()->groupBy('state')->mapWithKeys(function($items, $key) {
-                    return [(string) Str::of(State::fromAbbreviation(Str::upper($key))) => $items];
+                    return [(string) State::fromAbbreviation(Str::upper($key)) => $items];
                 }))
         ];
     }
