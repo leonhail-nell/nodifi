@@ -22,7 +22,12 @@ class LenderContactFactory extends Factory
             'phone' => $this->faker->phoneNumber(),
             'email' => $this->faker->unique()->safeEmail(),
             'position' => $this->faker->word(),
-            'state' => $this->faker->randomElement(State::toValues()),
+            'state' => $this->faker->randomElement([
+                ['sa', 'nsw', 'qld'],
+                ['sa', 'nt', 'tas'],
+                ['vic', 'wa'],
+                ['vic', 'nsw'],
+            ]),
         ];
     }
 }

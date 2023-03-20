@@ -71,7 +71,7 @@ class BrokerBibleLowDocTestSeeder extends Seeder
                 'phone' => '(03) 9753 7392',
                 'email' => 'jenkins.weston@example.com',
                 'position' => 'Manager',
-                'state' => 'Western Australia',
+                'state' => ['nsw','vic','tas'],
             ],
             [
                 'type' => 'Customer Support',
@@ -79,7 +79,7 @@ class BrokerBibleLowDocTestSeeder extends Seeder
                 'phone' => '07-7555-2229',
                 'email' => 'prohaska.geovanni@example.org',
                 'position' => 'Manager',
-                'state' => 'Western Australia',
+                'state' => ['nsw','qld'],
             ],
             [
                 'type' => 'Individual',
@@ -87,7 +87,7 @@ class BrokerBibleLowDocTestSeeder extends Seeder
                 'phone' => '0647-8117',
                 'email' => 'mtorp@example.com',
                 'position' => 'Janitor',
-                'state' => 'Western Australia',
+                'state' => ['nsw','sa'],
             ],
             [
                 'type' => 'Individual',
@@ -95,7 +95,7 @@ class BrokerBibleLowDocTestSeeder extends Seeder
                 'phone' => '(08) 8994 3849',
                 'email' => 'evie.goyette@example.com',
                 'position' => 'Doctor',
-                'state' => 'Tasmania',
+                'state' => ['tas','vic','qld'],
             ],
             [
                 'type' => 'Individual',
@@ -103,7 +103,7 @@ class BrokerBibleLowDocTestSeeder extends Seeder
                 'phone' => '02-7935-2329',
                 'email' => 'denice.sy@example.com',
                 'position' => 'Staff',
-                'state' => 'Tasmania',
+                'state' => ['nsw','vic','qld'],
             ],
         ]);
     }
