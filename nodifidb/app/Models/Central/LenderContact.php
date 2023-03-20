@@ -48,7 +48,7 @@ class LenderContact extends Model
     public function perStates(): ?Collection
     {
         return collect($this->state)->mapWithKeys(function ($state) {
-            $state = State::fromAbbreviation(Str::upper($state))?->value;
+            $state = State::fromAbbreviation(Str::upper($state))->value;
 
             return [$state => $this];
         });
