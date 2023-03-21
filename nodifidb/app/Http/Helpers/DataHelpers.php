@@ -5,6 +5,7 @@ namespace App\Http\Helpers;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\Date;
 use Illuminate\Support\Str;
+use Stringable;
 
 class DataHelpers
 {
@@ -185,6 +186,10 @@ class DataHelpers
         return array_filter($array, function ($value) {
             if (is_null($value)) {
                 return false;
+            }
+
+            if ($value instanceof Stringable) {
+                return trim($value->__toString()) !== '';
             }
 
             if (is_string($value)) {

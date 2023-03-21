@@ -1,138 +1,31 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Lenders\Integrations\Pepper;
 
-use App\Http\Helpers\DataHelpers;
-use App\Lenders\BaseApi;
-use App\Lenders\Credentials\Credentials;
-use App\Lenders\Integrations\Pepper\Credentials\Pepper as PepperCredentials;
+use App\Lenders\Integrations\Pepper\Requests\SubmitApplicationRequest;
+use App\Lenders\SubmitApplication as BaseSubmitApplication;
 use App\Lenders\SubmitsApplications;
-use App\Nodifi\Enum\Values\Lookups\Pepper\SupplierType;
-use Exception;
-use Illuminate\Support\Arr;
+use App\Models\Application\Lender;
+use Sammyjo20\Saloon\Http\SaloonResponse;
 
-class SubmitApplication extends BaseApi implements SubmitsApplications
+class SubmitApplication extends BaseSubmitApplication implements SubmitsApplications
 {
-    use Pepper;
-
-    public string $endpoint = 'applications/consumer';
-
-    protected PepperCredentials $credentials;
-
-    protected ?string $connector = PepperConnector::class;
-
-    protected array $request = [];
-
-    private string $termGroup = 'pepper-asset-submission';
-
-    protected function runLender()
+    protected function lender(): ?Lender
     {
-        try {
-            $this->credentials = Credentials::forApplication($this->application);
-
-            $this->setPayload();
-
-            $this->setRequest();
-
-            $response = $this->post($this->request, $this->endpoint);
-
-            $response = is_array($response) ? $response : json_decode($response, true);
-
-            if (blank(data_get($response, 'application.applicationNo'))) {
-                $this->failed(json_encode(data_get($response, 'message')));
-
-                return;
-            }
-
-            $this->saveResponse($response, data_get($response, 'application.applicationNo'));
-        } catch (Exception $exception) {
-            $this->failed(DataHelpers::makePrettyException($exception));
-        }
+        return Lender::firstWhere('slug', 'pepper');
     }
 
-    protected function setRequest(): void
+    protected function makeRequest(): ?SubmitApplicationRequest
     {
-        $this->request = [
-            'headers' => [
-                'Authorization' => 'Basic '.base64_encode(vsprintf('%s:%s', [
-                    $this->credentials->clientId,
-                    $this->credentials->clientSecret,
-                ])),
-                'Content-Type' => 'application/json',
-            ],
-            'json' => $this->payload,
-        ];
-    }
-
-    protected function setPayload(): void
-    {
-        $this->loadApplicationResources();
-
-        $loan = $this->application->loan;
-        $incomes = $this->application->incomes->filter->isCurrent();
-        $expense = $this->application->expenses->first->isLivingExpenses();
-        $expensesLiability = $this->application->expenses->reject->isLivingExpenses();
-
-        $termSlugs = data_get($this->enums, "terms.{$this->loanType}");
-
-        $appInfo = [
-            'loanWriter' => $this->credentials->loanWriter,
-            'merchant' => $this->credentials->merchant,
-            'riskTier' => $loan->lender_pepper_risk_tier,
-
-            'supplierType' => optional(SupplierType::fromNodifi($loan->sale_type))->value,
-            'messageToCreditAnalyst' => $loan->submission_comments,
-
-            'serviceability' => [
-                'income' => $this->getIncome($incomes),
-                'basicExpenses' => $this->getBasicExpenses($expense),
-                'otherExpenses' => $this->getOtherExpenses($expense, $expensesLiability),
-                'applicantAssets' => $this->getApplicantAssets($this->application->assets),
-                'liabilities' => $this->getLiabilities($this->application->liabilities),
-            ],
-
-            'financialDetails' => $this->getFinancialDetails($loan),
-            'assets' => $this->getAssets($this->application->purchases),
-        ];
-
-        $applicantsInfo = $this->getApplicants($this->application->people);
-        $termsAndCondition = $this->commit($this->application, $this->termGroup, $termSlugs);
-
-        $privacyFlagTerm = data_get($termsAndCondition, 'privacyFlag');
-
-        data_fill(
-            $applicantsInfo, 'primaryIndividualApplicant.privacyFlag',
-            $privacyFlagTerm
-        );
-
-        if (! is_null(data_get($applicantsInfo, 'additionalIndividualApplicant'))) {
-            data_fill(
-                $applicantsInfo, 'additionalIndividualApplicant.privacyFlag',
-                $privacyFlagTerm
-            );
-        }
-
-        if (! is_null($applicationNo = $this->getApplicationNo($this->application->lenderSubmissions))) {
-            data_fill($appInfo, 'applicationNo', $applicationNo);
-        }
-
-        $this->payload = array_merge(
-            Arr::except($termsAndCondition, 'privacyFlag'),
-            $appInfo,
-            $applicantsInfo,
+        return SubmitApplicationRequest::make(
+            $this->application
         );
     }
 
-    private function loadApplicationResources()
+    protected function responseId(SaloonResponse $response): string
     {
-        $this->application->with([
-            'loan',
-            'lenderSubmissions',
-            'people',
-            'incomes',
-            'expenses' => fn ($query) => $query->with(['liabilities', 'kind']),
-            'liabilities' => fn ($query) => $query->with(['expenses', 'kind']),
-            'assets',
-        ])->first();
+        return $response->json('application.applicationNo') ?: '';
     }
 }

@@ -1,0 +1,126 @@
+<?php
+
+namespace Tests\Unit;
+
+use Illuminate\Support\Str;
+use League\ISO3166\ISO3166;
+use Tests\TestCase;
+
+class StringableTest extends TestCase
+{
+    /**
+     * @test
+     *
+     * @dataProvider phoneNumberProvider
+     */
+    public function it_handles_australian_phone_numbers(?string $number, string $expected)
+    {
+        $this->assertSame($expected, Str::of($number)->toPhoneNumber()->__toString());
+    }
+
+    /** @test */
+    public function it_optionally_handles_australian_mobile_numbers()
+    {
+        $this->assertSame('', Str::of('0498 765 432')->toAustralianPhoneNumber()->__toString());
+        $this->assertSame('0498765432', Str::of('0498 765 432')->toAustralianPhoneNumber(disallowMobile: false)->__toString());
+    }
+
+    /** @test */
+    public function it_truncates_australian_phone_numbers()
+    {
+        $this->assertSame('132233', Str::of('1322332223333')->toAustralianPhoneNumber()->__toString());
+        $this->assertSame('1300123456', Str::of('1300123456777777')->toAustralianPhoneNumber()->__toString());
+        $this->assertSame('1800123456', Str::of('1800123456777777')->toAustralianPhoneNumber()->__toString());
+
+        $this->assertSame('0298765432', Str::of('0298765432222222')->toAustralianPhoneNumber()->__toString());
+        $this->assertSame('0398765432', Str::of('0398765432222222')->toAustralianPhoneNumber()->__toString());
+        $this->assertSame('0798765432', Str::of('0798765432222222')->toAustralianPhoneNumber()->__toString());
+        $this->assertSame('0898765432', Str::of('0898765432222222')->toAustralianPhoneNumber()->__toString());
+
+        // We disallow mobile numbers by default, looking instead for 'landline' numbers
+        $this->assertSame('', Str::of('0498765432222222')->toAustralianPhoneNumber()->__toString());
+        $this->assertSame('0498765432', Str::of('0498765432222222')->toAustralianPhoneNumber(disallowMobile: false)->__toString());
+    }
+
+    /** @test */
+    public function it_handles_mobile_numbers()
+    {
+        $this->assertSame('0498765432', Str::of('0498 765 432')->toMobileNumber()->__toString());
+
+        $this->assertSame('', Str::of('13 22 33')->toMobileNumber()->__toString());
+        $this->assertSame('', Str::of('1800 123 456')->toMobileNumber()->__toString());
+        $this->assertSame('', Str::of('02 9876 5432')->toMobileNumber()->__toString());
+        $this->assertSame('', Str::of('03 9876 5432')->toMobileNumber()->__toString());
+        $this->assertSame('', Str::of('07 9876 5432')->toMobileNumber()->__toString());
+        $this->assertSame('', Str::of('08 9876 5432')->toMobileNumber()->__toString());
+    }
+
+    /** @test */
+    public function it_converts_country_name_to_iso_alpha3()
+    {
+        $this->assertSame('AUS', Str::of('Australia')->toISO3166()->__toString());
+        $this->assertSame('AUS', Str::of('Australia')->toCountryCode()->__toString());
+
+        $this->assertSame('NZL', Str::of('New Zealand')->toISO3166()->__toString());
+        $this->assertSame('NZL', Str::of('New Zealand')->toCountryCode()->__toString());
+
+        // Handle empty
+        $this->assertSame('', Str::of('')->toISO3166()->__toString());
+        $this->assertSame('', Str::of('')->toCountryCode()->__toString());
+
+        $this->assertSame('', Str::of(null)->toISO3166()->__toString());
+        $this->assertSame('', Str::of(null)->toCountryCode()->__toString());
+    }
+
+    /** @test */
+    public function it_supports_different_key_names()
+    {
+        $string = Str::of('Australia');
+
+        $this->assertSame('Australia', $string->toISO3166(key: ISO3166::KEY_NAME)->__toString());
+        $this->assertSame('Australia', $string->toCountryCode(key: ISO3166::KEY_NAME)->__toString());
+
+        $this->assertSame('AU', $string->toISO3166(key: ISO3166::KEY_ALPHA2)->__toString());
+        $this->assertSame('AU', $string->toCountryCode(key: ISO3166::KEY_ALPHA2)->__toString());
+
+        $this->assertSame('AUS', $string->toISO3166(key: ISO3166::KEY_ALPHA3)->__toString());
+        $this->assertSame('AUS', $string->toCountryCode(key: ISO3166::KEY_ALPHA3)->__toString());
+
+        $this->assertSame('036', $string->toISO3166(key: ISO3166::KEY_NUMERIC)->__toString());
+        $this->assertSame('036', $string->toCountryCode(key: ISO3166::KEY_NUMERIC)->__toString());
+
+        // Default is Alpha-3
+        $this->assertSame('AUS', $string->toISO3166()->__toString());
+        $this->assertSame('AUS', $string->toCountryCode()->__toString());
+    }
+
+    public function phoneNumberProvider(): array
+    {
+        return [
+            'ACT number' => ['02 9876 5432', '0298765432'],
+            'ACT number - hyphens' => ['02-9876-5432', '0298765432'],
+            'Mobile number' => ['0498 765 432', '0498765432'],
+            'Mobile number - hyphens' => ['0498-765-432', '0498765432'],
+            'NSW number' => ['02 9876 5432', '0298765432'],
+            'NSW number - hyphens' => ['02-9876-5432', '0298765432'],
+            'NT number' => ['08 9876 5432', '0898765432'],
+            'NT number - hyphens' => ['08-9876-5432', '0898765432'],
+            'QLD number' => ['07 9876 5432', '0798765432'],
+            'QLD number - hyphens' => ['07-9876-5432', '0798765432'],
+            'SA number' => ['08 9876 5432', '0898765432'],
+            'SA number - hyphens' => ['08-9876-5432', '0898765432'],
+            'TAS number' => ['03 9876 5432', '0398765432'],
+            'TAS number - hyphens' => ['03-9876-5432', '0398765432'],
+            'VIC number' => ['03 9876 5432', '0398765432'],
+            'VIC number - hyphens' => ['03-9876-5432', '0398765432'],
+            'WA number' => ['08 9876 5432', '0898765432'],
+            'WA number - hyphens' => ['08-9876-5432', '0898765432'],
+            '13 number' => ['13 22 33', '132233'],
+            '13 number - hyphens' => ['13-22-33', '132233'],
+            '1300 number' => ['1300 123 456', '1300123456'],
+            '1300 number' => ['1300-123-456', '1300123456'],
+            '1800 number' => ['1800 123 456', '1800123456'],
+            '1800 number - hyphens' => ['1800-123-456', '1800123456'],
+        ];
+    }
+}

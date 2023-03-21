@@ -1,0 +1,58 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Lenders\Integrations\Pepper\DataTransferObjects;
+
+use App\Lenders\Integrations\Pepper\DataTransferObjects\Applicant\AdditionalIndividualApplicant\Addresses;
+use App\Lenders\Integrations\Pepper\DataTransferObjects\Applicant\ApplicantNccp;
+use App\Lenders\Integrations\Pepper\DataTransferObjects\Applicant\DriversLicence;
+use App\Lenders\Integrations\Pepper\DataTransferObjects\Applicant\Passport;
+use App\Models\Application\Person;
+use App\Nodifi\Enum\Values\Lenders\Pepper\ResidencyStatus;
+
+final class AdditionalIndividualApplicant extends Applicant
+{
+    public Addresses $addresses;
+
+    public string $relationshipWithprimaryIndividualApplicant;
+
+    public static function fromModel(Person $person): self
+    {
+        return new static([
+            'addresses' => Addresses::fromModel($person),
+            'applicantId' => $person->id,
+            'applicantNCCP' => ApplicantNccp::fromModel($person),
+            'country' => $person->primary_country_of_citizenship,
+            'dateOfBirth' => $person->date_of_birth,
+            'driversLicence' => DriversLicence::fromModel($person),
+            'email' => $person->email,
+            'employments' => static::getEmployments($person),
+            'firstName' => $person->first_name,
+            'gender' => $person->gender,
+            'homePhone' => $person->other_phone,
+            'lastName' => $person->last_name,
+            'maritalStatus' => $person->marital_status,
+            'middleName' => $person->middle_name,
+            'mobile' => $person->mobile_phone,
+            'numberOfDependants' => $person->number_of_dependants,
+            'passport' => Passport::fromModel($person),
+            'privacyFlag' => TermsAndConditions::fromModel($person->application)->privacyFlag,
+            'relationshipWithprimaryIndividualApplicant' => $person->lender_pepper_relationship,
+            'residencyStatus' => ResidencyStatus::from($person->lender_pepper_residency),
+            'title' => $person->title,
+        ]);
+    }
+
+    public function toArray(): array
+    {
+        return array_of_strings(parent::toArray(), except: [
+            'addresses',
+            'applicantNCCP',
+            'employments',
+            'numberOfDependants',
+            'passport',
+            'privacyFlag',
+        ]);
+    }
+}

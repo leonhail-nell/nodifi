@@ -1,0 +1,19 @@
+{
+    "currentAddress": {
+        "mailingAsResidential": true,
+        "residentialStatus": "Buyer",
+        "timeAtAddressInMonths": 10
+    },
+    "previousAddress": [
+        {
+            "addressLine1": "111 Haydn Road",
+            "countryCode": "AUS",
+            "format": "Non Standard",
+            "postcode": "5070",
+            "residentialStatus": "Buyer",
+            "state": "SA",
+            "suburb": "Payneham South",
+            "timeAtAddressInMonths": 86
+        }
+    ]
+}

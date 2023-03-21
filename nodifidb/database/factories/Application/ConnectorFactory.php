@@ -4,6 +4,7 @@ namespace Database\Factories\Application;
 
 use App\Lenders\Integrations\Morris\Credentials\Secured as MorrisSecured;
 use App\Lenders\Integrations\NowFinance\Credentials\Unsecured as NowFinanceUnsecured;
+use App\Lenders\Integrations\Pepper\Credentials\Secured as PepperSecured;
 use App\Lenders\Integrations\Plenti\Credentials\Secured as PlentiSecured;
 use App\Lenders\Integrations\Plenti\Credentials\Unsecured as PlentiUnsecured;
 use App\Lenders\Integrations\SocietyOne\Credentials\Unsecured as SocietyOneUnsecured;
@@ -120,6 +121,19 @@ class ConnectorFactory extends Factory
                 'subscription-key' => Config::get('services.wisr.subscription-key'),
                 'partner-company-id' => Config::get('services.wisr.partner-company-id'),
                 'partner-id' => Config::get('services.wisr.partner-id'),
+            ]),
+        ]);
+    }
+
+    public function pepperSecured()
+    {
+        return $this->state(fn () => [
+            'connector_type_id' => ConnectorType::where('slug', ConnectorType::PEPPER_SECURED)->value('id'),
+            'settings' => PepperSecured::make([
+                'client-id' => Config::get('services.pepper.client-id'),
+                'client-secret' => Config::get('services.pepper.client-secret'),
+                'loan-writer' => Config::get('services.pepper.loan-writer'),
+                'merchant' => Config::get('services.pepper.merchant'),
             ]),
         ]);
     }

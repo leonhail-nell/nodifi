@@ -3,7 +3,9 @@
 namespace Tests\Unit\Helpers;
 
 use App\Nodifi\Enum\Values\Assister;
+use Illuminate\Support\Str;
 use Spatie\Enum\Phpunit\EnumAssertions;
+use Stringable;
 use Tests\TenantedTestCase;
 
 class GlobalHelpersTest extends TenantedTestCase
@@ -170,7 +172,7 @@ class GlobalHelpersTest extends TenantedTestCase
         $this->assertCount(1, $collection);
     }
 
-    /** @ttest */
+    /** @test */
     public function it_handles_converting_an_empty_array()
     {
         $this->assertEmpty(array_of(ValueObject::class, null));
@@ -182,6 +184,103 @@ class GlobalHelpersTest extends TenantedTestCase
     {
         config(['tenants.nodifitestingtenant.assisters.default' => 'nectar-referral-hub']);
         EnumAssertions::assertSameEnum(Assister::nectarReferralHub(), getDefaultAssister());
+    }
+
+    /** @test */
+    public function it_converts_arrays_of_strings()
+    {
+        $this->assertSame([
+            'string',
+            '',
+            'AUS',
+        ], array_of_strings([
+            'string',
+            null,
+            Str::of('Australia')->toCountryCode(), // Stringable
+        ]));
+
+        $this->assertSame([], array_of_strings([]));
+        $this->assertSame([], array_of_strings(null));
+    }
+
+    /** @test */
+    public function it_selectively_converts_arrays_of_strings()
+    {
+        $this->assertSame([
+            'string' => 'string',
+            'null' => '',
+            'boolean' => true,
+            'integer' => 1,
+            'float' => 42.00,
+            'stringable' => 'AUS',
+        ], array_of_strings([
+            'string' => 'string',
+            'null' => null,
+            'boolean' => true,
+            'integer' => 1,
+            'float' => 42.00,
+            'stringable' => Str::of('Australia')->toCountryCode(),
+        ], only: [
+            'string', 'null', 'stringable',
+        ]));
+    }
+
+    /** @test */
+    public function it_selectively_omits_arrays_of_strings()
+    {
+        $this->assertSame([
+            'string' => 'string',
+            'null' => '',
+            'boolean' => true,
+            'integer' => 1,
+            'float' => 42.00,
+            'stringable' => 'AUS',
+        ], array_of_strings([
+            'string' => 'string',
+            'null' => null,
+            'boolean' => true,
+            'integer' => 1,
+            'float' => 42.00,
+            'stringable' => Str::of('Australia')->toCountryCode(),
+        ], except: [
+            'boolean', 'integer', 'float',
+        ]));
+    }
+
+    /** @test */
+    public function it_does_not_cast_objects()
+    {
+        $object = new class
+        {
+            public string $greet = 'Hello';
+        };
+
+        $this->assertSame($object, array_of_strings([$object])[0]);
+    }
+
+    /** @test */
+    public function it_casts_stringables()
+    {
+        $object = new class implements Stringable
+        {
+            private string $greet = 'Hello';
+
+            public function __toString(): string
+            {
+                return $this->greet;
+            }
+        };
+
+        $this->assertSame('Hello', array_of_strings([$object])[0]);
+    }
+
+    /** @test */
+    public function it_does_not_cast_nested_arrays()
+    {
+        $this->assertSame([
+            'string',
+            [],
+        ], array_of_strings(['string', []]));
     }
 }
 

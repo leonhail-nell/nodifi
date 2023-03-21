@@ -30,7 +30,7 @@ namespace App\Nodifi\Enum\Kinds;
  * @method static self incomeProtectionPayment()
  * @method static self otherIncome()
  * @method static self workersCompensation()
- * @method static self PAYGEmployment()
+ * @method static self paygEmployment()
  * @method static self selfEmployed()
  * @method static self businessIncome()
  * @method static self isIncome(int|string $value = null)
@@ -60,7 +60,7 @@ namespace App\Nodifi\Enum\Kinds;
  * @method static self isIncomeProtectionPayment(int|string $value = null)
  * @method static self isOtherIncome(int|string $value = null)
  * @method static self isWorkersCompensation(int|string $value = null)
- * @method static self isPAYGEmployment(int|string $value = null)
+ * @method static self isPaygEmployment(int|string $value = null)
  * @method static self isSelfEmployed(int|string $value = null)
  * @method static self isBusinessIncome(int|string $value = null)
  */

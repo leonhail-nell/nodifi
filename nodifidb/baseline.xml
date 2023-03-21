@@ -536,24 +536,6 @@
       <code>$this-&gt;applicants</code>
     </UndefinedThisPropertyFetch>
   </file>
-  <file src="app/Lenders/Integrations/Pepper/Pepper.php">
-    <InvalidReturnType occurrences="2">
-      <code>array</code>
-      <code>string</code>
-    </InvalidReturnType>
-    <RedundantCondition occurrences="2">
-      <code>(float) $amount</code>
-      <code>empty($address)</code>
-    </RedundantCondition>
-    <TypeDoesNotContainNull occurrences="1">
-      <code>0.00</code>
-    </TypeDoesNotContainNull>
-  </file>
-  <file src="app/Lenders/Integrations/Pepper/SubmitApplication.php">
-    <UndefinedClass occurrences="1">
-      <code>PepperConnector</code>
-    </UndefinedClass>
-  </file>
   <file src="app/Lenders/Integrations/Plenti/DataTransferObjects/Debt/Unsecured.php">
     <RedundantCast occurrences="1">
       <code>(float) $this-&gt;interestRate</code>
@@ -1430,6 +1412,16 @@
     <UndefinedThisPropertyFetch occurrences="1">
       <code>$this-&gt;items</code>
     </UndefinedThisPropertyFetch>
+  </file>
+  <file src="app/Providers/StringableServiceProvider.php">
+    <InaccessibleProperty occurrences="6">
+      <code>$this-&gt;value</code>
+      <code>$this-&gt;value</code>
+      <code>$this-&gt;value</code>
+      <code>$this-&gt;value</code>
+      <code>$this-&gt;value</code>
+      <code>$this-&gt;value</code>
+    </InaccessibleProperty>
   </file>
   <file src="app/Rules/Password.php">
     <InvalidNullableReturnType occurrences="1">

@@ -1,0 +1,349 @@
+{
+    "additionalIndividualApplicant": {
+        "addresses": {
+            "currentAddress": {
+                "mailingAsResidential": true,
+                "residentialStatus": "Buyer",
+                "timeAtAddressInMonths": 10
+            },
+            "previousAddress": [
+                {
+                    "addressLine1": "111 Haydn Road",
+                    "countryCode": "AUS",
+                    "format": "Non Standard",
+                    "postcode": "5070",
+                    "residentialStatus": "Buyer",
+                    "state": "SA",
+                    "suburb": "Payneham South",
+                    "timeAtAddressInMonths": 86
+                }
+            ]
+        },
+        "relationshipWithprimaryIndividualApplicant": "Spouse",
+        "applicantNCCP": {
+            "whatIsThePurposeOfThisApplication": "Purchase the asset",
+            "whyDoesThisLoanTermSuitYourRequirements": "Want the maximum amount of time with the minimum repayment",
+            "whatAreYouLookingForInYourLoan": [
+                "Competitive Interest Rate",
+                "Service",
+                "Broker Recommendation"
+            ],
+            "anyForeseeableChangesImpactingLoanRepayment": true,
+            "typeOfChangeExpected": "Extended unpaid leave (e.g. study or parental leave)",
+            "howApplicantIntendToDoLoanRepaymentAfterChange": "foreseeable Changes details",
+            "increaseInLoanAmountForFinancingCostOfInsurance": true,
+            "balloonPaymentAtTheEndOfTheLoan": true,
+            "whatToDoWithBalloonPaymentAtTheEndOfTheLoanTerm": "Payout",
+            "whyAreYouLookingAtRefinancing": "Reduced Repayments",
+            "detailedReasonForReinancing": "Details of refinancing",
+            "isApplicantPlanningToRetireBeforeLoanCompletion": true,
+            "howTheApplicantProposeToRepayTheLoan": {
+                "response": "Other",
+                "details": "Repayment details after retirement"
+            }
+        },
+        "dateOfBirth": "1990-05-05",
+        "driversLicence": {
+            "cardNumber": "10293847",
+            "expiry": "2027-05-01",
+            "number": "C1001",
+            "state": "TAS"
+        },
+        "email": "johnsmith@emailaddress.com",
+        "employments": [
+            {
+                "employer": {
+                    "ABN": "98227389",
+                    "contactName": "Abbigail Casper",
+                    "industry": "ACCOMMODATION AND FOOD SERVICES",
+                    "name": "Vianca's Corporation For Company",
+                    "phone": "1300989493"
+                },
+                "occupation": "Local Government Legislator",
+                "status": "Current",
+                "timeAtEmploymentInMonths": 56,
+                "type": "Full Time"
+            }
+        ],
+        "firstName": "John",
+        "gender": "M",
+        "homePhone": "0233688492",
+        "lastName": "Smith",
+        "maritalStatus": "Single",
+        "middleName": "FFFPPPFFFPFP RSONE",
+        "mobile": "0413688492",
+        "numberOfDependants": 0,
+        "passport": {
+            "country": "AUS",
+            "expiry": "2022-12-31",
+            "number": "A123456"
+        },
+        "privacyFlag": true,
+        "residencyStatus": "Citizen",
+        "title": "Mr"
+    },
+    "assets": [
+        {
+            "assetCost": 55000,
+            "balloonAmount": 3000,
+            "category": "MOTORVEHICLE",
+            "class": "New",
+            "colour": "red",
+            "complianceDate": "2022-02-20",
+            "deposit": 10000,
+            "engineNumber": "19192376",
+            "nvic": "07T421",
+            "odometer": 45000,
+            "registrationNumber": "25679724",
+            "tradeIn": {
+                "paymentAmount": 2000,
+                "value": 5000
+            },
+            "type": "MOTORVEHICLE",
+            "vin": "LRWYHCEK4MCR00103",
+            "yearOfManufacture": 2021
+        }
+    ],
+    "brokerDeclaration": true,
+    "brokersReference": "88d67be1-f4d8-4ae5-bd79-164516520a71",
+    "financialDetails": {
+        "interestRate": 65,
+        "loanTermInMonths": "36",
+        "originationFee": 1100,
+        "paymentFrequency": "Monthly",
+        "paymentMode": "Arrears"
+    },
+    "loanWriter": "vianca.aquino@positivegroup.com.au",
+    "merchant": 7536,
+    "messageToCreditAnalyst": "Factory consumer application",
+    "paymentDetails": {
+        "accountName": "FactoryBank",
+        "accountNumber": "263692563",
+        "bsb": "085-436"
+    },
+    "primaryIndividualApplicant": {
+        "addresses": {
+            "currentAddress": {
+                "mailingAsResidential": true,
+                "residentialStatus": "Buyer",
+                "addressLine1": "18 Henty Place",
+                "countryCode": "AUS",
+                "format": "Non Standard",
+                "postcode": "2177",
+                "state": "NSW",
+                "suburb": "Bonnyrigg",
+                "timeAtAddressInMonths": 10
+            },
+            "previousAddress": [
+                {
+                    "addressLine1": "111 Haydn Road",
+                    "countryCode": "AUS",
+                    "format": "Non Standard",
+                    "postcode": "5070",
+                    "residentialStatus": "Buyer",
+                    "state": "SA",
+                    "suburb": "Payneham South",
+                    "timeAtAddressInMonths": 86
+                }
+            ]
+        },
+        "applicantNCCP": {
+            "whatIsThePurposeOfThisApplication": "Purchase the asset",
+            "whyDoesThisLoanTermSuitYourRequirements": "Want the maximum amount of time with the minimum repayment",
+            "whatAreYouLookingForInYourLoan": [
+                "Competitive Interest Rate",
+                "Service",
+                "Broker Recommendation"
+            ],
+            "anyForeseeableChangesImpactingLoanRepayment": true,
+            "typeOfChangeExpected": "Extended unpaid leave (e.g. study or parental leave)",
+            "howApplicantIntendToDoLoanRepaymentAfterChange": "foreseeable Changes details",
+            "increaseInLoanAmountForFinancingCostOfInsurance": true,
+            "balloonPaymentAtTheEndOfTheLoan": true,
+            "whatToDoWithBalloonPaymentAtTheEndOfTheLoanTerm": "Payout",
+            "whyAreYouLookingAtRefinancing": "Reduced Repayments",
+            "detailedReasonForReinancing": "Details of refinancing",
+            "isApplicantPlanningToRetireBeforeLoanCompletion": true,
+            "howTheApplicantProposeToRepayTheLoan": {
+                "response": "Other",
+                "details": "Repayment details after retirement"
+            }
+        },
+        "dateOfBirth": "1983-10-11",
+        "driversLicence": {
+            "cardNumber": "7410515",
+            "expiry": "2025-11-01",
+            "number": "4444DL",
+            "state": "TAS"
+        },
+        "email": "johnsmith@emailaddress.com",
+        "employments": [
+            {
+                "employer": {
+                    "ABN": "98227389",
+                    "contactName": "Abbigail Casper",
+                    "industry": "ACCOMMODATION AND FOOD SERVICES",
+                    "name": "Acme Company",
+                    "phone": "1300989493"
+                },
+                "occupation": "Local Government Legislator",
+                "status": "Current",
+                "timeAtEmploymentInMonths": 58,
+                "type": "Full Time"
+            },
+            {
+                "employer": {
+                    "ABN": "98227389",
+                    "contactName": "Abbigail Casper",
+                    "industry": "ACCOMMODATION AND FOOD SERVICES",
+                    "name": "Vianca's Corporation For Company",
+                    "phone": "1300989493"
+                },
+                "occupation": "Local Government Legislator",
+                "status": "Current",
+                "timeAtEmploymentInMonths": 75,
+                "type": "Full Time"
+            },
+            {
+                "employer": {
+                    "ABN": "98227389",
+                    "contactName": "Abbigail Casper",
+                    "industry": "ACCOMMODATION AND FOOD SERVICES",
+                    "name": "Vianca's Corporation For Company",
+                    "phone": "1300989493"
+                },
+                "occupation": "Local Government Legislator",
+                "status": "Previous",
+                "timeAtEmploymentInMonths": 11,
+                "type": "Full Time"
+            }
+        ],
+        "firstName": "Frank",
+        "gender": "M",
+        "homePhone": "0233688492",
+        "lastName": "Thorn",
+        "maritalStatus": "Single",
+        "middleName": "FFFPPPFFFPFP RSONE",
+        "mobile": "0413688492",
+        "numberOfDependants": 0,
+        "passport": {
+            "country": "AUS",
+            "expiry": "2022-12-31",
+            "number": "A123456"
+        },
+        "privacyFlag": true,
+        "residencyStatus": "Citizen",
+        "title": "Mr"
+    },
+    "riskTier": "A",
+    "serviceability": {
+        "applicantAssets": [],
+        "basicExpenses": [
+            {
+                "type": "Basic",
+                "amount": 100,
+                "frequency": "Monthly"
+            },
+            {
+                "type": "Clothing",
+                "amount": 0,
+                "frequency": "Monthly"
+            },
+            {
+                "type": "HomeInsurance",
+                "amount": 0,
+                "frequency": "Monthly"
+            },
+            {
+                "type": "Travel",
+                "amount": 0,
+                "frequency": "Monthly"
+            },
+            {
+                "type": "Utilities",
+                "amount": 100,
+                "frequency": "Monthly"
+            },
+            {
+                "type": "VehicleInsurance",
+                "amount": 0,
+                "frequency": "Monthly"
+            },
+            {
+                "type": "Fees",
+                "amount": 200,
+                "frequency": "Monthly"
+            },
+            {
+                "type": "Entertainment",
+                "amount": 100,
+                "frequency": "Monthly"
+            }
+        ],
+        "income": [
+            {
+                "type": "Salary",
+                "owner": "Primary",
+                "frequency": "Monthly",
+                "amount": 119442
+            },
+            {
+                "type": "Salary",
+                "owner": "Primary",
+                "frequency": "Monthly",
+                "amount": 119442
+            },
+            {
+                "type": "Salary",
+                "owner": "Co-borrower",
+                "frequency": "Monthly",
+                "amount": 119442
+            }
+        ],
+        "liabilities": [],
+        "otherExpenses": [
+            {
+                "type": "AdditionalVehicleExpenses",
+                "amount": 0,
+                "frequency": "Monthly"
+            },
+            {
+                "type": "Household",
+                "amount": 0,
+                "frequency": "Monthly"
+            },
+            {
+                "type": "Investments",
+                "amount": 0,
+                "frequency": "Monthly"
+            },
+            {
+                "type": "LifeInsurance",
+                "amount": 0,
+                "frequency": "Monthly"
+            },
+            {
+                "type": "Medical",
+                "amount": 0,
+                "frequency": "Monthly"
+            },
+            {
+                "type": "OwnerOccupiedExpenses",
+                "amount": 0,
+                "frequency": "Monthly"
+            },
+            {
+                "type": "AlimonyPayment",
+                "amount": 100,
+                "frequency": "Monthly"
+            },
+            {
+                "type": "Other",
+                "description": "Test description",
+                "amount": 100,
+                "frequency": "Monthly"
+            }
+        ]
+    },
+    "supplierType": "AssetSupplier"
+}

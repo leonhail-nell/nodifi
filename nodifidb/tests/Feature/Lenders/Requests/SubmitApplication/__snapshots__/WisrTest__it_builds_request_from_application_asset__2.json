@@ -285,6 +285,198 @@
             "middleName": "FFFPPPFFFPFP RSONE",
             "title": "mr",
             "totalIncomeBeforeTax": 691033
+        },
+        {
+            "bankStatementPreference": "credit-sense",
+            "declarations": {
+                "acknowledgeWisrLendingCriteria": true,
+                "electronicCommunicationConsent": true,
+                "hardCreditEnquiryConsent": true,
+                "identityCheckConsent": true,
+                "legalAuthorityToSubmit": true,
+                "privacyConsent": true
+            },
+            "employments": [
+                {
+                    "employerName": "Vianca's Corporation For Company",
+                    "incomeAmount": "678910",
+                    "incomeFrequency": "monthly",
+                    "isCurrent": true,
+                    "isPrimaryIncome": true,
+                    "occupation": "professional",
+                    "totalMonths": 8,
+                    "employerAreaCode": null,
+                    "employerMobile": null,
+                    "employerPhone": "1300989493",
+                    "employerPhoneExtension": null,
+                    "employmentStatus": "full-time",
+                    "endDate": null,
+                    "industry": "technology",
+                    "startDate": "02\/2018"
+                }
+            ],
+            "financialDetails": {
+                "assetDetails": {
+                    "homeContents": 0,
+                    "otherAssets": 0,
+                    "properties": [
+                        {
+                            "isMortgaged": true,
+                            "mortgageDetails": {
+                                "balance": 99000,
+                                "financialInstitution": "Resimac",
+                                "isInvestmentProperty": false,
+                                "isJointLoan": false,
+                                "repaymentAmount": 8666.67,
+                                "repaymentFrequency": "weekly"
+                            },
+                            "value": 4321
+                        }
+                    ],
+                    "savings": 0,
+                    "shares": 0,
+                    "superannuation": 0,
+                    "vehicles": 0
+                },
+                "creditCards": [],
+                "livingExpensesMonthly": {
+                    "additionalExpensesOther": 100,
+                    "carHomeInsurance": 0,
+                    "carMotorbikeRegistration": 0,
+                    "clothing": 0,
+                    "councilRates": 0,
+                    "entertainment": 0,
+                    "generalExpensesOther": 0,
+                    "groceriesAlcoholCigarettes": 0,
+                    "healthInsurance": 0,
+                    "petrolMaintenance": 0,
+                    "phoneInternet": 0,
+                    "privateEducation": 100,
+                    "secondCarMotorbike": 0,
+                    "transportationOther": 0,
+                    "utilities": 0
+                },
+                "nonTaxableIncome": {
+                    "income": []
+                },
+                "otherIncome": [],
+                "partnerTotalAnnualIncome": 0,
+                "personalLoans": [
+                    {
+                        "balance": 99000,
+                        "financialInstitution": "Resimac",
+                        "isForConsolidation": false,
+                        "isJointLoan": false,
+                        "repaymentAmount": 8666.67,
+                        "repaymentFrequency": "weekly"
+                    }
+                ],
+                "rent": null,
+                "taxableIncome": {
+                    "income": [
+                        {
+                            "incomeAmount": 678910,
+                            "netAmount": 119442,
+                            "incomeDescription": "PAYG Employment",
+                            "incomeFrequency": "monthly",
+                            "isPartnerIncome": false
+                        }
+                    ]
+                },
+                "totalLiabilities": 0
+            },
+            "illionDocumentId": "2DB9QBC3G",
+            "investmentProperty": {
+                "investmentPropertyMortgaged": false,
+                "ownsInvestmentProperty": false
+            },
+            "significantPlannedChanges": {
+                "expenseIncreaseLongTerm": false,
+                "expenseIncreaseShortTerm": false,
+                "hasSignificantPlannedChanges": false,
+                "incomeDecreaseLongTerm": false,
+                "incomeDecreaseShortTerm": false
+            },
+            "addresses": [
+                {
+                    "addressType": null,
+                    "country": null,
+                    "endDate": null,
+                    "isPrimary": true,
+                    "postcode": "2177",
+                    "propertyContactName": null,
+                    "propertyContactNumber": null,
+                    "propertyName": null,
+                    "residencyStatus": "buyer",
+                    "startDate": "01\/2022",
+                    "state": "nsw",
+                    "streetName": "Henty",
+                    "streetNumber": "18",
+                    "streetType": "place",
+                    "suburb": "Bonnyrigg",
+                    "unit": null
+                },
+                {
+                    "addressType": null,
+                    "country": null,
+                    "endDate": "03\/2020",
+                    "isPrimary": false,
+                    "postcode": "5070",
+                    "propertyContactName": null,
+                    "propertyContactNumber": null,
+                    "propertyName": null,
+                    "residencyStatus": "buyer",
+                    "startDate": "01\/2013",
+                    "state": "sa",
+                    "streetName": "Haydn",
+                    "streetNumber": "111",
+                    "streetType": "road",
+                    "suburb": "Payneham South",
+                    "unit": null
+                }
+            ],
+            "contact": {
+                "alternativeEmail": null,
+                "alternativePhone": null,
+                "email": "johnsmith@emailaddress.com",
+                "faxAreaCode": null,
+                "faxNumber": null,
+                "homeAreaCode": null,
+                "homePhone": null,
+                "mobile": "0413688492",
+                "workAreaCode": null,
+                "workExtension": null,
+                "workPhone": null
+            },
+            "doB": "05\/05\/1990",
+            "firstName": "John",
+            "householdDetails": {
+                "dependents": 0,
+                "maritalStatus": "single"
+            },
+            "identities": {
+                "driverLicence": {
+                    "cardNumber": "10293847",
+                    "expiryDate": "01\/05\/2027",
+                    "number": "C1001",
+                    "state": "tas"
+                },
+                "medicare": {
+                    "cardColour": "Blue",
+                    "expiryDate": "12\/2022",
+                    "middleNameInitial": "F",
+                    "number": "1234567890",
+                    "referenceNumber": 1
+                },
+                "passport": {
+                    "number": "A123456",
+                    "country": "Australia"
+                }
+            },
+            "lastName": "Smith",
+            "middleName": "FFFPPPFFFPFP RSONE",
+            "title": "mr",
+            "totalIncomeBeforeTax": 678910
         }
     ],
     "directDebitBankAccount": {

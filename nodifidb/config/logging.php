@@ -115,7 +115,7 @@ return [
             'level' => env('LOG_LEVEL', 'debug'),
         ],
 
-        'blackhole' => [
+        'null' => [
             'driver' => 'monolog',
             'handler' => NullHandler::class,
         ],

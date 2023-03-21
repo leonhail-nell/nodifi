@@ -5,6 +5,7 @@ use App\Providers\CollectionServiceProvider;
 use App\Providers\GoogleDriveServiceProvider;
 use App\Providers\ModelObserverProvider;
 use App\Providers\MoneyProvider;
+use App\Providers\StringableServiceProvider;
 use App\Providers\TenancyServiceProvider;
 use App\Providers\TenantEncryptionProvider;
 
@@ -225,6 +226,7 @@ return [
         MoneyProvider::class,
         BoxApiServiceProvider::class,
         ModelObserverProvider::class,
+        StringableServiceProvider::class,
 
     ],
 

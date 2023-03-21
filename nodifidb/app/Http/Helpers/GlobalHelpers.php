@@ -157,6 +157,33 @@ if (! function_exists('array_of')) {
     }
 }
 
+if (! function_exists('array_of_strings')) {
+    /**
+     * Take an array of inputs, and return an array of their string counterparts.
+     *
+     * @param  array<array-key, mixed>  $input
+     * @param  array<array-key, string>  $only  When specified, only the given keys will be converted to strings
+     * @param  array<array-key, string>  $except  When specified, all but the given keys will be converted to strings
+     * @return array<array-key, mixed>
+     */
+    function array_of_strings(?array $input, array $only = [], array $except = []): array
+    {
+        if (empty($input)) {
+            return [];
+        }
+
+        return collect($input)
+            ->mapWithKeys(fn (mixed $value, string $key): mixed => [$key => match (true) {
+                ! empty($only) && ! in_array($key, $only) => $value,
+                ! empty($except) && in_array($key, $except) => $value,
+                $value instanceof Stringable => (string) $value,
+                is_object($value), is_array($value) => $value,
+                default => (string) $value,
+            }])
+            ->toArray();
+    }
+}
+
 if (! function_exists('getGroupSlug')) {
     function getGroupSlug($mixedData = []): ?string
     {

@@ -1,0 +1,59 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Lenders\Integrations\Pepper\Enum;
+
+use App\Nodifi\Enum\Concerns\MapsToLender;
+use App\Nodifi\Enum\Contracts\Nodifiable;
+use App\Nodifi\Enum\Values\ResidentialSituation as NodifiResidentialSituation;
+use Spatie\Enum\Enum;
+
+/**
+ * @method static self boarder()
+ * @method static self buyer()
+ * @method static self livingwithParents()
+ * @method static self other()
+ * @method static self owner()
+ * @method static self renter()
+ * @method static bool isBoarder(int|string $value = null)
+ * @method static bool isBuyer(int|string $value = null)
+ * @method static bool isLivingwithParents(int|string $value = null)
+ * @method static bool isOther(int|string $value = null)
+ * @method static bool isOwner(int|string $value = null)
+ * @method static bool isRenter(int|string $value = null)
+ */
+class ResidentialStatus extends Enum implements Nodifiable
+{
+    use MapsToLender;
+
+    public static function map(): array
+    {
+        return [
+            NodifiResidentialSituation::boarder()->value => static::boarder()->value,
+            NodifiResidentialSituation::employerProvided()->value => static::other()->value,
+            NodifiResidentialSituation::livingWithParents()->value => static::livingWithParents()->value,
+            NodifiResidentialSituation::mortgageOwnerOccupied()->value => static::buyer()->value,
+            NodifiResidentialSituation::ownOutright()->value => static::owner()->value,
+            NodifiResidentialSituation::renterAgent()->value => static::renter()->value,
+            NodifiResidentialSituation::renterPrivate()->value => static::renter()->value,
+        ];
+    }
+
+    public function nodifiEnum(): string
+    {
+        return NodifiResidentialSituation::class;
+    }
+
+    protected static function values(): array
+    {
+        return [
+            'boarder' => 'Boarder',
+            'buyer' => 'Buyer',
+            'livingWithParents' => 'LivingwithParents',
+            'other' => 'Other',
+            'owner' => 'Owner',
+            'renter' => 'Renter',
+        ];
+    }
+}

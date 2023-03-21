@@ -147,6 +147,10 @@ class SubmitApplicationTest extends TenantedTestCase
             'eda3cd0f-bfed-4ee0-94bb-2e0d848342c6',
         ];
 
+        yield 'Pepper Consumer' => [
+            '88d67be1-f4d8-4ae5-bd79-164516520a71',
+        ];
+
         yield 'Plenti Personal' => [
             '8a96dbf7-0b21-41c3-a51f-233d6c6f4802',
         ];

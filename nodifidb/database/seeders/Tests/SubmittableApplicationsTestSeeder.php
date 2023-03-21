@@ -26,8 +26,8 @@ use App\Nodifi\Service;
 use App\Nodifi\Services\CalculateService;
 use App\User;
 use Database\Seeders\Terms\TermSeeder;
-use Date;
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\Date;
 
 class SubmittableApplicationsTestSeeder extends Seeder
 {
@@ -44,6 +44,8 @@ class SubmittableApplicationsTestSeeder extends Seeder
     public const APPLICATION_SECURED_WISR = '804808be-ced7-4fdb-b7f8-c8ceb6466e55';
 
     public const APPLICATION_UNSECURED_WISR = 'eda3cd0f-bfed-4ee0-94bb-2e0d848342c6';
+
+    public const APPLICATION_SECURED_PEPPER = '88d67be1-f4d8-4ae5-bd79-164516520a71';
 
     public function run()
     {
@@ -75,6 +77,10 @@ class SubmittableApplicationsTestSeeder extends Seeder
             'owner_user_id' => $user->id,
         ]);
 
+        Connector::factory()->active()->pepperSecured()->create([
+            'owner_user_id' => $user->id,
+        ]);
+
         $this->seedApplication($user, static::APPLICATION_UNSECURED_PLENTI, 'api-personal-plenti');
         $this->seedApplication($user, static::APPLICATION_SECURED_PLENTI, 'nod-asset-plenti', LoanType::assetFinance());
         $this->seedApplication($user, static::APPLICATION_UNSECURED_SOCIETY_ONE, 'api-personal-society-one');
@@ -82,6 +88,7 @@ class SubmittableApplicationsTestSeeder extends Seeder
         $this->seedApplication($user, static::APPLICATION_UNSECURED_NOW_FINANCE, 'api-personal-now-finance');
         $this->seedApplication($user, static::APPLICATION_SECURED_WISR, 'nod-asset-wisr-auto', LoanType::assetFinance());
         $this->seedApplication($user, static::APPLICATION_UNSECURED_WISR, 'nod-personal-wisr');
+        $this->seedApplication($user, static::APPLICATION_SECURED_PEPPER, 'nod-asset-pepper-consumer', LoanType::assetFinance());
     }
 
     private function seedApplication(
@@ -99,6 +106,8 @@ class SubmittableApplicationsTestSeeder extends Seeder
         $lastName = 'Thorn';
         $email = 'johnsmith@emailaddress.com';
         $otherIncomeState = 'secondaryPaygEmployment';
+        $otherPhone = '0413688492';
+        $saleType = 'Private Sale';
 
         // Application
         /** @var \App\Models\Application\Application */
@@ -119,6 +128,12 @@ class SubmittableApplicationsTestSeeder extends Seeder
             $otherIncomeState = 'secondarySelfEmployed';
         }
 
+        if ($lenderSlug == 'nod-asset-pepper-consumer') {
+            $streetType = 'Place';
+            $otherPhone = '0233688492';
+            $saleType = 'Dealer';
+        }
+
         // Loans
         $loan = $application->loan()->save(
             Loan::factory()->consumerIndividual()->create([
@@ -129,7 +144,7 @@ class SubmittableApplicationsTestSeeder extends Seeder
                 'bank_bsb_number' => '085436',
                 'customer_discount_rate' => 65,
                 'personal_loan_reason' => $loanReason,
-                'sale_type' => 'Private Sale',
+                'sale_type' => $saleType,
                 'quoted_term_months' => 36,
                 'requested_term_months' => 36,
                 'actual_term_months' => 36,
@@ -141,6 +156,7 @@ class SubmittableApplicationsTestSeeder extends Seeder
                 'lender_plenti_customer_reason' => 'PlannedUpgradeOfVehicle',
                 'lender_plenti_customer_reason_explanation' => 'I have explained the reason.',
                 'lender_plenti_customer_paid_method_when_loan_due' => 'Refinance',
+                'lender_pepper_risk_tier' => 'A',
             ])
         );
 
@@ -164,6 +180,24 @@ class SubmittableApplicationsTestSeeder extends Seeder
                 'medicare_position_on_card' => 1,
                 'medicare_expiry' => Date::now()->addYears(3),
                 'drivers_licence_expiry' => Date::now()->addYears(3),
+                'other_phone' => $otherPhone,
+                'lender_pepper_purpose' => 'Purchase the asset',
+                'lender_pepper_term_suit' => 'Want the maximum amount of time with the minimum repayment',
+                'lender_pepper_term_suit_details' => 'Test Details',
+                'lender_pepper_foreseeable_change' => 1,
+                'lender_pepper_loan_looking_for' => ['Competitive Interest Rate', 'Service', 'Broker Recommendation'],
+                'lender_pepper_change_expected' => 'Extended unpaid leave (e.g. study or parental leave)',
+                'lender_pepper_loan_repayment_after_change' => 'foreseeable Changes details',
+                'lender_pepper_increase_loan_amount' => 1,
+                'lender_pepper_is_balloon_payment' => 1,
+                'lender_pepper_balloon_payment' => 'Payout',
+                'lender_pepper_reduced_payment' => 'Reduced Repayments',
+                'lender_pepper_detailed_reason_for_refinance' => 'Details of refinancing',
+                'lender_pepper_is_planning_to_retire' => 1,
+                'lender_pepper_response' => 'Other',
+                'lender_pepper_details' => 'Repayment details after retirement',
+                'lender_pepper_residency' => 'Citizen',
+                'lender_pepper_relationship' => 'Spouse',
             ])
         );
 
@@ -174,6 +208,24 @@ class SubmittableApplicationsTestSeeder extends Seeder
                 'middle_name' => 'FFFPPPFFFPFP RSONE', // Used for credit checks in the Plenti uat API.
                 'lender_plenti_residency' => 'onVisa',
                 'medicare_colour_of_card' => MedicareColourOfCard::blue(),
+                'other_phone' => $otherPhone,
+                'lender_pepper_purpose' => 'Purchase the asset',
+                'lender_pepper_term_suit' => 'Want the maximum amount of time with the minimum repayment',
+                'lender_pepper_term_suit_details' => 'Test Details',
+                'lender_pepper_foreseeable_change' => 1,
+                'lender_pepper_loan_looking_for' => ['Competitive Interest Rate', 'Service', 'Broker Recommendation'],
+                'lender_pepper_change_expected' => 'Extended unpaid leave (e.g. study or parental leave)',
+                'lender_pepper_loan_repayment_after_change' => 'foreseeable Changes details',
+                'lender_pepper_increase_loan_amount' => 1,
+                'lender_pepper_is_balloon_payment' => 1,
+                'lender_pepper_balloon_payment' => 'Payout',
+                'lender_pepper_reduced_payment' => 'Reduced Repayments',
+                'lender_pepper_detailed_reason_for_refinance' => 'Details of refinancing',
+                'lender_pepper_is_planning_to_retire' => 1,
+                'lender_pepper_response' => 'Other',
+                'lender_pepper_details' => 'Repayment details after retirement',
+                'lender_pepper_residency' => 'Citizen',
+                'lender_pepper_relationship' => 'Spouse',
             ])
         );
 
@@ -225,38 +277,58 @@ class SubmittableApplicationsTestSeeder extends Seeder
         // Incomes
         $primary->incomes()->save(
             Income::factory()->currentPaygEmployment()->create([
+                'abn' => '98227389',
+                'employment_contact_person' => 'Abbigail Casper',
+                'estimated_term_in_months' => null,
                 'lender_society_one_occupation' => 'Manager',
                 'lender_wisr_occupation' => Occupation::professional(),
                 'lender_wisr_industry' => Industry::technology(),
+                'lender_pepper_industry' => 'ACCOMMODATION AND FOOD SERVICES',
+                'lender_pepper_occupation' => 'Local Government Legislator',
             ])
-        );
+        )->application()->associate($application)->save();
         $primary->incomes()->save(
             Income::factory()->states([$otherIncomeState])->create([
+                'abn' => '98227389',
+                'employment_contact_person' => 'Abbigail Casper',
                 'employment_job_status' => 'Full-Time',
                 'gross_annual_income' => 12123,
                 'lender_wisr_occupation' => Occupation::professional(),
                 'lender_wisr_industry' => Industry::technology(),
+                'lender_pepper_industry' => 'ACCOMMODATION AND FOOD SERVICES',
+                'lender_pepper_occupation' => 'Local Government Legislator',
                 'start_date' => '2018-01-01',
                 'end_date' => null,
+                'estimated_term_in_months' => null,
             ])
-        );
+        )->application()->associate($application)->save();
         $primary->incomes()->save(
             Income::factory()->currentPaygEmployment()->create([
+                'abn' => '98227389',
+                'employment_contact_person' => 'Abbigail Casper',
+                'estimated_term_in_months' => null,
                 'income_situation' => IncomeSituation::previous()->value,
                 'gross_annual_income' => 50300,
                 'start_date' => '2012-01-01',
                 'end_date' => '2012-12-31',
                 'lender_wisr_occupation' => Occupation::professional(),
                 'lender_wisr_industry' => Industry::technology(),
+                'lender_pepper_industry' => 'ACCOMMODATION AND FOOD SERVICES',
+                'lender_pepper_occupation' => 'Local Government Legislator',
             ])
-        );
+        )->application()->associate($application)->save();
         $secondary->incomes()->save(
             Income::factory()->currentPaygEmployment()->create([
+                'abn' => '98227389',
+                'employment_contact_person' => 'Abbigail Casper',
+                'estimated_term_in_months' => null,
                 'start_date' => '2018-02-21',
                 'lender_wisr_occupation' => Occupation::professional(),
                 'lender_wisr_industry' => Industry::technology(),
+                'lender_pepper_industry' => 'ACCOMMODATION AND FOOD SERVICES',
+                'lender_pepper_occupation' => 'Local Government Legislator',
             ])
-        );
+        )->application()->associate($application)->save();
 
         // Expenses
         $expense1 = $primary->expenses()->save(
@@ -388,6 +460,13 @@ class SubmittableApplicationsTestSeeder extends Seeder
         $part2->parent()->associate($application);
         $part2->child()->associate($primaryBusiness);
         $part2->save();
+
+        $part3 = $application->parts()->save(
+            Part::factory()->individualPriority2()->make()
+        );
+        $part3->parent()->associate($loan);
+        $part3->child()->associate($secondary);
+        $part3->save();
 
         Service::$routeName = 'calculate';
         (new CalculateService([

@@ -26,8 +26,6 @@ class SubmitApplicationQuoteRequest extends BaseSubmitApplicationRequest
     public function defaultHeaders(): array
     {
         return [
-            'Content-Type' => 'application/json',
-            'Accept' => 'application/json',
             'x-aggregator-id' => $this->credentials->aggregatorId,
             'x-broker-id' => $this->credentials->brokerId,
             'x-api-key' => $this->credentials->apiKey,

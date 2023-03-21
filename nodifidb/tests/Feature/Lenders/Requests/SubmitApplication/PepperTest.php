@@ -1,0 +1,69 @@
+<?php
+
+namespace Tests\Feature\Lenders\Requests\SubmitApplication;
+
+use App\Lenders\Integrations\Pepper\Requests\SubmitApplicationRequest;
+use App\Models\Application\Application;
+use Database\Seeders\Tests\SubmittableApplicationsTestSeeder;
+use Illuminate\Support\Arr;
+use Illuminate\Support\Carbon;
+use Illuminate\Support\Facades\Storage;
+use Spatie\Snapshots\MatchesSnapshots;
+use Tests\Concerns\HasPayloads;
+use Tests\TenantedTestCase;
+
+/**
+ * @group Lenders
+ * @group SubmitApplication
+ * @group SubmitApplicationRequests
+ */
+class PepperTest extends TenantedTestCase
+{
+    use HasPayloads;
+    use MatchesSnapshots;
+
+    public function setUp(): void
+    {
+        parent::setUp();
+
+        Carbon::setTestNow('2022-11-01');
+
+        $this->seed(SubmittableApplicationsTestSeeder::class);
+
+        Storage::fake();
+    }
+
+    /** @test */
+    public function it_builds_request_from_application_asset()
+    {
+        $application = Application::firstWhere('guid', SubmittableApplicationsTestSeeder::APPLICATION_SECURED_PEPPER);
+
+        $this->applicationRequestFromApplication($application);
+    }
+
+    private function applicationRequestFromApplication($application)
+    {
+        $request = new SubmitApplicationRequest($application);
+
+        $data = Arr::except(
+            $request->defaultData(),
+            [
+                'additionalIndividualApplicant.addresses.currentAddress.addressId',
+                'additionalIndividualApplicant.addresses.previousAddress.0.addressId',
+                'additionalIndividualApplicant.applicantId',
+                'additionalIndividualApplicant.employments.0.employmentId',
+                'primaryIndividualApplicant.addresses.currentAddress.addressId',
+                'primaryIndividualApplicant.addresses.previousAddress.0.addressId',
+                'primaryIndividualApplicant.applicantId',
+                'primaryIndividualApplicant.employments.0.employmentId',
+                'primaryIndividualApplicant.employments.1.employmentId',
+                'primaryIndividualApplicant.employments.2.employmentId',
+                'serviceability.income.0.incomeId',
+                'serviceability.income.1.incomeId',
+                'serviceability.income.2.incomeId',
+            ]
+        );
+
+        $this->assertMatchesJsonSnapshot($data);
+    }
+}
