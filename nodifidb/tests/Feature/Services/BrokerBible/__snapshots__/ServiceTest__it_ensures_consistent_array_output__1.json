@@ -6,6 +6,8 @@
             "categories": [],
             "applicant-types": [],
             "loan-types": [],
+            "box-folder-id": null,
+            "box-token": null,
             "facets": {
                 "commercial": [],
                 "consumer": []
