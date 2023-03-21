@@ -76,6 +76,27 @@ class IdentitiesTest extends TestCase
         ));
     }
 
+    /**
+     * @test
+     *
+     * @dataProvider middleNameProvider
+     */
+    public function it_handles_applicant_middle_name_for_medicare(?string $middleName, ?string $expected)
+    {
+        /** @var \App\Models\Application\Person */
+        $person = Person::factory()->withMedicare()->make([
+            'middle_name' => $middleName,
+        ]);
+
+        $this->assertMatchesJsonSnapshot(
+            $dto = Medicare::fromModel($person)->toArray()
+        );
+
+        $this->assertSame('Green', $dto['cardColour']);
+        $this->assertSame('12/2023', $dto['expiryDate']);
+        $this->assertSame($expected, $dto['middleNameInitial']);
+    }
+
     /** @test */
     public function it_handles_applicant_with_passport_details()
     {
@@ -96,5 +117,14 @@ class IdentitiesTest extends TestCase
             /** @var \App\Models\Application\Person */
             Person::factory()->withoutPassport()->make()
         ));
+    }
+
+    public function middleNameProvider(): array
+    {
+        return [
+            'null' => [null, null],
+            'empty string' => ['', null],
+            'actual value' => ['Drake', 'D'],
+        ];
     }
 }

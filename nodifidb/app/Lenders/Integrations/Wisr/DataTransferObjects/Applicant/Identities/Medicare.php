@@ -42,7 +42,7 @@ final class Medicare extends DataTransferObject
         return array_merge(parent::toArray(), [
             'cardColour' => (string) $this->cardColour,
             'expiryDate' => $this->expiryDate->format('m/Y'),
-            'middleNameInitial' => (string) $this->middleNameInitial,
+            'middleNameInitial' => $this->middleNameInitial ?: null,
         ]);
     }
 }
