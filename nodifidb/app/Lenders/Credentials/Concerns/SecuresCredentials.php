@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Lenders\Credentials\Concerns;
 
 use __PHP_Incomplete_Class;
+use App\Lenders\Credentials\Exceptions\CredentialsException;
 use App\Lenders\Integrations\Morris\Credentials\Secured as MorrisSecured;
 use App\Lenders\Integrations\NowFinance\Credentials\Unsecured as NowFinanceUnsecured;
 use App\Lenders\Integrations\Pepper\Credentials\Secured as PepperSecured;
@@ -42,14 +43,24 @@ trait SecuresCredentials
     /**
      * @throws \RuntimeException
      */
-    public static function unlock(string $credentials): self
+    public static function unlock(string $credentials)
     {
-        $credentials = @unserialize(App::make(Encrypter::class)->decrypt($credentials));
+        try {
+            $credentials = @unserialize(App::make(Encrypter::class)->decrypt($credentials));
+        } catch(CredentialsException) {
+            $credentials = @unserialize(App::make(Encrypter::class)->decrypt($credentials), ['allowed_classes' => false]);
+        } 
 
         /**
          * As part of the lender structure refactor, credentials that were already stored
          * in the database can no longer be resolved to credential objects. We need to
          * remap these credentials on to the new objects to preserve functionality.
+         *
+         * Additionally, we have dropped fields from the current Pepper objects
+         * these need to have the additional fields thrown away but as they
+         * exist in the serialized object, they fail to unserialize so we
+         * force them to be an incomplete class and go through
+         * the solution we have for legacy credentials
          *
          * @link https://github.com/positivegroup/nodifi-data/pull/251
          */
@@ -62,6 +73,7 @@ trait SecuresCredentials
                 ->all();
 
             $credentials = match ($old) {
+                'App\Lenders\Integrations\Pepper\Credentials\Secured' => PepperSecured::make($credentials),
                 'App\Lenders\SocietyOne\Credentials\Unsecured' => SocietyOneUnsecured::make($credentials),
                 'App\Lenders\Wisr\Credentials\Secured' => WisrSecured::make($credentials),
                 'App\Lenders\Wisr\Credentials\Unsecured' => WisrUnsecured::make($credentials),
