@@ -12,6 +12,8 @@
             "loan-types": [
                 "Secured"
             ],
+            "box-folder-id": null,
+            "box-token": null,
             "facets": {
                 "commercial": [],
                 "consumer": {
@@ -51,16 +53,18 @@
                 "Broker Support": [
                     {
                         "name": "Myrna Reichel",
-                        "phone": "(03) 9753 7392",
+                        "type": "Broker Support",
                         "email": "jenkins.weston@example.com",
+                        "phone": "(03) 9753 7392",
                         "position": "Manager"
                     }
                 ],
                 "Customer Support": [
                     {
                         "name": "Angeline Towne",
-                        "phone": "07-7555-2229",
+                        "type": "Customer Support",
                         "email": "prohaska.geovanni@example.org",
+                        "phone": "07-7555-2229",
                         "position": "Manager"
                     }
                 ],
@@ -68,58 +72,66 @@
                     "New South Wales": [
                         {
                             "name": "Raymond Vandervort I",
-                            "phone": "0647-8117",
+                            "type": "Individual",
                             "email": "mtorp@example.com",
+                            "phone": "0647-8117",
                             "position": "Janitor"
                         },
                         {
                             "name": "Denice Sy",
-                            "phone": "02-7935-2329",
+                            "type": "Individual",
                             "email": "denice.sy@example.com",
+                            "phone": "02-7935-2329",
                             "position": "Staff"
                         }
                     ],
                     "South Australia": [
                         {
                             "name": "Raymond Vandervort I",
-                            "phone": "0647-8117",
+                            "type": "Individual",
                             "email": "mtorp@example.com",
+                            "phone": "0647-8117",
                             "position": "Janitor"
                         }
                     ],
                     "Tasmania": [
                         {
                             "name": "Dr. Nicklaus Abbott III",
-                            "phone": "(08) 8994 3849",
+                            "type": "Individual",
                             "email": "evie.goyette@example.com",
+                            "phone": "(08) 8994 3849",
                             "position": "Doctor"
                         }
                     ],
                     "Victoria": [
                         {
                             "name": "Dr. Nicklaus Abbott III",
-                            "phone": "(08) 8994 3849",
+                            "type": "Individual",
                             "email": "evie.goyette@example.com",
+                            "phone": "(08) 8994 3849",
                             "position": "Doctor"
                         },
                         {
                             "name": "Denice Sy",
-                            "phone": "02-7935-2329",
+                            "type": "Individual",
                             "email": "denice.sy@example.com",
+                            "phone": "02-7935-2329",
                             "position": "Staff"
                         }
                     ],
                     "Queensland": [
                         {
                             "name": "Dr. Nicklaus Abbott III",
-                            "phone": "(08) 8994 3849",
+                            "type": "Individual",
                             "email": "evie.goyette@example.com",
+                            "phone": "(08) 8994 3849",
                             "position": "Doctor"
                         },
                         {
                             "name": "Denice Sy",
-                            "phone": "02-7935-2329",
+                            "type": "Individual",
                             "email": "denice.sy@example.com",
+                            "phone": "02-7935-2329",
                             "position": "Staff"
                         }
                     ]
