@@ -3,7 +3,7 @@
 namespace Tests\Unit\Models;
 
 use App\Models\Application\Liability;
-use App\Nodifi\Enum\Kinds\Liability as KindsLiability;
+use App\Nodifi\Enum\Kinds\Liability as LiabilityKind;
 use Tests\TenantedTestCase;
 
 /**
@@ -24,8 +24,8 @@ class LiabilityTest extends TenantedTestCase
     public function creditCardProvider(): array
     {
         return [
-            'Credit Card' => [fn () => KindsLiability::creditCard(), true],
-            'Fuel Card' => [fn () => KindsLiability::fuelCard(), false],
+            'Credit Card' => [fn () => LiabilityKind::creditCard(), true],
+            'Fuel Card' => [fn () => LiabilityKind::fuelCard(), false],
             'Null' => [fn () => null, false],
         ];
     }

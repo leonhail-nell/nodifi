@@ -3,7 +3,7 @@
 namespace Tests\Unit\Models;
 
 use App\Models\Application\Asset;
-use App\Nodifi\Enum\Kinds\Asset as KindsAsset;
+use App\Nodifi\Enum\Kinds\Asset as AssetKind;
 use Tests\TenantedTestCase;
 
 class AssetTest extends TenantedTestCase
@@ -71,93 +71,93 @@ class AssetTest extends TenantedTestCase
     public function savingsAssetProvider(): array
     {
         return [
-            'Business account' => [fn () => KindsAsset::businessAccount(), true],
-            'Personal account' => [fn () => KindsAsset::personalAccount(), true],
-            'Term deposit' => [fn () => KindsAsset::termDeposit(), true],
-            'Shares' => [fn () => KindsAsset::shares(), false],
+            'Business account' => [fn () => AssetKind::businessAccount(), true],
+            'Personal account' => [fn () => AssetKind::personalAccount(), true],
+            'Term deposit' => [fn () => AssetKind::termDeposit(), true],
+            'Shares' => [fn () => AssetKind::shares(), false],
         ];
     }
 
     public function sharesAssetProvider(): array
     {
         return [
-            'Shares' => [fn () => KindsAsset::shares(), true],
-            'Business equity' => [fn () => KindsAsset::businessEquity(), true],
-            'Managerd funds' => [fn () => KindsAsset::managedFunds(), true],
-            'Goodwill of business' => [fn () => KindsAsset::goodwillOfBusiness(), true],
-            'Business account' => [fn () => KindsAsset::businessAccount(), false],
+            'Shares' => [fn () => AssetKind::shares(), true],
+            'Business equity' => [fn () => AssetKind::businessEquity(), true],
+            'Managerd funds' => [fn () => AssetKind::managedFunds(), true],
+            'Goodwill of business' => [fn () => AssetKind::goodwillOfBusiness(), true],
+            'Business account' => [fn () => AssetKind::businessAccount(), false],
         ];
     }
 
     public function vehicleAssetProvider(): array
     {
         return [
-            'Motor Vehicle' => [fn () => KindsAsset::motorVehicle(), true],
-            'Boat' => [fn () => KindsAsset::boat(), true],
-            'Camper trailer' => [fn () => KindsAsset::camperTrailer(), true],
-            'Caravan' => [fn () => KindsAsset::caravan(), true],
-            'Heavy vehicles' => [fn () => KindsAsset::heavyVehicles(), true],
-            'Prime mover' => [fn () => KindsAsset::primeMover(), true],
-            'Rigid truck' => [fn () => KindsAsset::rigidTruck45t(), true],
-            'Trailer (truck)' => [fn () => KindsAsset::trailerTruck(), true],
-            'Bus' => [fn () => KindsAsset::bus(), true],
-            'Crane' => [fn () => KindsAsset::crane(), true],
-            'Motor bike' => [fn () => KindsAsset::motorBike(), true],
-            'Jetski' => [fn () => KindsAsset::jetski(), true],
-            'Motor home' => [fn () => KindsAsset::motorHome(), true],
-            'Light trailer' => [fn () => KindsAsset::lightTrailer(), true],
-            'Horse float' => [fn () => KindsAsset::horseFloat(), true],
-            'Machinery' => [fn () => KindsAsset::machinery(), false],
+            'Motor Vehicle' => [fn () => AssetKind::motorVehicle(), true],
+            'Boat' => [fn () => AssetKind::boat(), true],
+            'Camper trailer' => [fn () => AssetKind::camperTrailer(), true],
+            'Caravan' => [fn () => AssetKind::caravan(), true],
+            'Heavy vehicles' => [fn () => AssetKind::heavyVehicles(), true],
+            'Prime mover' => [fn () => AssetKind::primeMover(), true],
+            'Rigid truck' => [fn () => AssetKind::rigidTruck45t(), true],
+            'Trailer (truck)' => [fn () => AssetKind::trailerTruck(), true],
+            'Bus' => [fn () => AssetKind::bus(), true],
+            'Crane' => [fn () => AssetKind::crane(), true],
+            'Motor bike' => [fn () => AssetKind::motorBike(), true],
+            'Jetski' => [fn () => AssetKind::jetski(), true],
+            'Motor home' => [fn () => AssetKind::motorHome(), true],
+            'Light trailer' => [fn () => AssetKind::lightTrailer(), true],
+            'Horse float' => [fn () => AssetKind::horseFloat(), true],
+            'Machinery' => [fn () => AssetKind::machinery(), false],
         ];
     }
 
     public function homeContentsAssetProvider(): array
     {
         return [
-            'Home contents' => [fn () => KindsAsset::homeContents(), true],
-            'Motor vehicle' => [fn () => KindsAsset::motorVehicle(), false],
+            'Home contents' => [fn () => AssetKind::homeContents(), true],
+            'Motor vehicle' => [fn () => AssetKind::motorVehicle(), false],
         ];
     }
 
     public function propertyAssetProvider(): array
     {
         return [
-            'Investment property' => [fn () => KindsAsset::investmentProperty(), true],
-            'Owner occupied' => [fn () => KindsAsset::ownerOccupied(), true],
-            'Property - owner occupied' => [fn () => KindsAsset::propertyOwnerOccupied(), true],
-            'Motor vehicle' => [fn () => KindsAsset::motorVehicle(), false],
+            'Investment property' => [fn () => AssetKind::investmentProperty(), true],
+            'Owner occupied' => [fn () => AssetKind::ownerOccupied(), true],
+            'Property - owner occupied' => [fn () => AssetKind::propertyOwnerOccupied(), true],
+            'Motor vehicle' => [fn () => AssetKind::motorVehicle(), false],
         ];
     }
 
     public function otherAssetProvider(): array
     {
         return [
-            'Industrial plant' => [fn () => KindsAsset::industrialPlantLathesEtc(), true],
-            'Computer hardware' => [fn () => KindsAsset::computerHardware(), true],
-            'Machinery' => [fn () => KindsAsset::machinery(), true],
-            'Business account' => [fn () => KindsAsset::businessAccount(), false],
-            'Personal account' => [fn () => KindsAsset::personalAccount(), false],
-            'Term deposit' => [fn () => KindsAsset::termDeposit(), false],
-            'Shares' => [fn () => KindsAsset::shares(), false],
-            'Business equity' => [fn () => KindsAsset::businessEquity(), false],
-            'Managerd funds' => [fn () => KindsAsset::managedFunds(), false],
-            'Goodwill of business' => [fn () => KindsAsset::goodwillOfBusiness(), false],
-            'Motor Vehicle' => [fn () => KindsAsset::motorVehicle(), false],
-            'Boat' => [fn () => KindsAsset::boat(), false],
-            'Camper trailer' => [fn () => KindsAsset::camperTrailer(), false],
-            'Caravan' => [fn () => KindsAsset::caravan(), false],
-            'Heavy vehicles' => [fn () => KindsAsset::heavyVehicles(), false],
-            'Prime mover' => [fn () => KindsAsset::primeMover(), false],
-            'Rigid truck' => [fn () => KindsAsset::rigidTruck45t(), false],
-            'Trailer (truck)' => [fn () => KindsAsset::trailerTruck(), false],
-            'Bus' => [fn () => KindsAsset::bus(), false],
-            'Crane' => [fn () => KindsAsset::crane(), false],
-            'Motor bike' => [fn () => KindsAsset::motorBike(), false],
-            'Jetski' => [fn () => KindsAsset::jetski(), false],
-            'Motor home' => [fn () => KindsAsset::motorHome(), false],
-            'Light trailer' => [fn () => KindsAsset::lightTrailer(), false],
-            'Horse float' => [fn () => KindsAsset::horseFloat(), false],
-            'Home contents' => [fn () => KindsAsset::homeContents(), false],
+            'Industrial plant' => [fn () => AssetKind::industrialPlantLathesEtc(), true],
+            'Computer hardware' => [fn () => AssetKind::computerHardware(), true],
+            'Machinery' => [fn () => AssetKind::machinery(), true],
+            'Business account' => [fn () => AssetKind::businessAccount(), false],
+            'Personal account' => [fn () => AssetKind::personalAccount(), false],
+            'Term deposit' => [fn () => AssetKind::termDeposit(), false],
+            'Shares' => [fn () => AssetKind::shares(), false],
+            'Business equity' => [fn () => AssetKind::businessEquity(), false],
+            'Managerd funds' => [fn () => AssetKind::managedFunds(), false],
+            'Goodwill of business' => [fn () => AssetKind::goodwillOfBusiness(), false],
+            'Motor Vehicle' => [fn () => AssetKind::motorVehicle(), false],
+            'Boat' => [fn () => AssetKind::boat(), false],
+            'Camper trailer' => [fn () => AssetKind::camperTrailer(), false],
+            'Caravan' => [fn () => AssetKind::caravan(), false],
+            'Heavy vehicles' => [fn () => AssetKind::heavyVehicles(), false],
+            'Prime mover' => [fn () => AssetKind::primeMover(), false],
+            'Rigid truck' => [fn () => AssetKind::rigidTruck45t(), false],
+            'Trailer (truck)' => [fn () => AssetKind::trailerTruck(), false],
+            'Bus' => [fn () => AssetKind::bus(), false],
+            'Crane' => [fn () => AssetKind::crane(), false],
+            'Motor bike' => [fn () => AssetKind::motorBike(), false],
+            'Jetski' => [fn () => AssetKind::jetski(), false],
+            'Motor home' => [fn () => AssetKind::motorHome(), false],
+            'Light trailer' => [fn () => AssetKind::lightTrailer(), false],
+            'Horse float' => [fn () => AssetKind::horseFloat(), false],
+            'Home contents' => [fn () => AssetKind::homeContents(), false],
         ];
     }
 }

@@ -3,7 +3,7 @@
 namespace Tests\Unit\Models;
 
 use App\Models\Application\Income;
-use App\Nodifi\Enum\Kinds\Income as KindsIncome;
+use App\Nodifi\Enum\Kinds\Income as IncomeKind;
 use Tests\TenantedTestCase;
 
 class IncomeTest extends TenantedTestCase
@@ -105,19 +105,19 @@ class IncomeTest extends TenantedTestCase
     public function centreLinksProvider(): array
     {
         return [
-            'Age Pension' => [fn () => KindsIncome::agePension(), true],
-            'Carer Allowance' => [fn () => KindsIncome::carerAllowance(), true],
-            'Child Care Benefit' => [fn () => KindsIncome::childCareBenefit(), true],
-            'Defence Service Pension' => [fn () => KindsIncome::defenceServicePension(), true],
-            'Disability Support Pension' => [fn () => KindsIncome::disabilitySupportPension(), true],
-            'Family Allowance' => [fn () => KindsIncome::familyAllowance(), true],
-            'Family Tax Benefit' => [fn () => KindsIncome::familyTaxBenefit(), true],
-            'Newstart' => [fn () => KindsIncome::newstart(), true],
-            'Other Benefits' => [fn () => KindsIncome::otherBenefits(), true],
-            'Parenting Payments' => [fn () => KindsIncome::parentingPayments(), true],
-            'Widows Allowance' => [fn () => KindsIncome::widowsAllowance(), true],
-            'Youth Allowance' => [fn () => KindsIncome::youthAllowance(), true],
-            'Child Support' => [fn () => KindsIncome::childSupport(), false],
+            'Age Pension' => [fn () => IncomeKind::agePension(), true],
+            'Carer Allowance' => [fn () => IncomeKind::carerAllowance(), true],
+            'Child Care Benefit' => [fn () => IncomeKind::childCareBenefit(), true],
+            'Defence Service Pension' => [fn () => IncomeKind::defenceServicePension(), true],
+            'Disability Support Pension' => [fn () => IncomeKind::disabilitySupportPension(), true],
+            'Family Allowance' => [fn () => IncomeKind::familyAllowance(), true],
+            'Family Tax Benefit' => [fn () => IncomeKind::familyTaxBenefit(), true],
+            'Newstart' => [fn () => IncomeKind::newstart(), true],
+            'Other Benefits' => [fn () => IncomeKind::otherBenefits(), true],
+            'Parenting Payments' => [fn () => IncomeKind::parentingPayments(), true],
+            'Widows Allowance' => [fn () => IncomeKind::widowsAllowance(), true],
+            'Youth Allowance' => [fn () => IncomeKind::youthAllowance(), true],
+            'Child Support' => [fn () => IncomeKind::childSupport(), false],
             'Null' => [fn () => null, false],
         ];
     }
@@ -125,9 +125,9 @@ class IncomeTest extends TenantedTestCase
     public function paygEmploymentProvider(): array
     {
         return [
-            'PAYG Employment' => [fn () => KindsIncome::PAYGEmployment(), true],
-            'Self Employed' => [fn () => KindsIncome::selfEmployed(), true],
-            'Other Income' => [fn () => KindsIncome::otherIncome(), false],
+            'PAYG Employment' => [fn () => IncomeKind::PAYGEmployment(), true],
+            'Self Employed' => [fn () => IncomeKind::selfEmployed(), true],
+            'Other Income' => [fn () => IncomeKind::otherIncome(), false],
             'Null' => [fn () => null, false],
         ];
     }

@@ -4,7 +4,7 @@ namespace Tests\Feature\Services;
 
 use App\Events\Application\Cloned;
 use App\Models\Application\Application;
-use App\Nodifi\Enum\Kinds\Part as PartEnum;
+use App\Nodifi\Enum\Kinds\Part as PartKind;
 use App\Nodifi\Enum\Values\ApplicationStage;
 use App\Nodifi\Enum\Values\ApplicationStatus;
 use Illuminate\Support\Carbon;
@@ -139,7 +139,7 @@ class AppCloneServiceTest extends TenantedTestCase
         $this->assertSame(4, $clonedApplication->parts_count);
 
         foreach ($clonedApplication->people as $clonedPerson) {
-            EnumAssertions::assertSameEnumLabel(PartEnum::director(), $clonedPerson->parentParts->first()->kind->name);
+            EnumAssertions::assertSameEnumLabel(PartKind::director(), $clonedPerson->parentParts->first()->kind->name);
         }
     }
 

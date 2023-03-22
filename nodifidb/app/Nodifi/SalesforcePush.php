@@ -11,7 +11,7 @@ use App\Models\Flex\Flow;
 use App\Nodifi\Enum\Values\ApplicationStage;
 use App\Nodifi\Enum\Values\ApplicationStatus;
 use App\Nodifi\Enum\Values\ApplicationTarget;
-use App\Nodifi\Enum\Values\Assister as AssisterSlug;
+use App\Nodifi\Enum\Values\Assister as AssisterValue;
 use App\Nodifi\Mapping\Salesforce\FrontendSubmission;
 use App\Traits\EmailData;
 use Illuminate\Support\Arr;
@@ -29,7 +29,7 @@ abstract class SalesforcePush
 
     public ?Lead $lead;
 
-    public AssisterSlug $assister;
+    public AssisterValue $assister;
 
     public $levin;
 
@@ -47,7 +47,7 @@ abstract class SalesforcePush
 
     public $client;
 
-    public function __construct(?Application $application, ?Lead $lead, AssisterSlug $assister, ?Flow $flow = null, $auth = null, $ip = null, $client = null)
+    public function __construct(?Application $application, ?Lead $lead, AssisterValue $assister, ?Flow $flow = null, $auth = null, $ip = null, $client = null)
     {
         $this->application = $application;
         $this->flow = $flow;
