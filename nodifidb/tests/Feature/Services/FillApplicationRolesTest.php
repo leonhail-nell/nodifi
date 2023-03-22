@@ -81,6 +81,8 @@ class FillApplicationRolesTest extends TenantedTestCase
     protected function beforeInitialisingUniversalTenant(): void
     {
         Event::listen(TenantCreated::class, function (TenantCreated $event) {
+            dump('Creating tenant event fired.');
+
             $event->tenant->update([
                 'features' => [
                     'fill_application' => [

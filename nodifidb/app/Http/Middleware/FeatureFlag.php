@@ -9,6 +9,8 @@ class FeatureFlag
 {
     public function handle($request, Closure $next, string $feature)
     {
+        dump(tenant()->features);
+
         abort_unless(
             config("features.{$feature}.enabled") === true,
             Response::HTTP_NOT_FOUND,
