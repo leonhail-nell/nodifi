@@ -1,0 +1,36 @@
+parameters:
+	ignoreErrors:
+		-
+			message: "#^Access to an undefined property App\\\\Http\\\\Resources\\\\BrokerBible\\\\Lender\\:\\:\\$applicant_types\\.$#"
+			count: 1
+			path: app/Http/Resources/BrokerBible/Lender.php
+
+		-
+			message: "#^Access to an undefined property App\\\\Http\\\\Resources\\\\BrokerBible\\\\Lender\\:\\:\\$box_folder_id\\.$#"
+			count: 1
+			path: app/Http/Resources/BrokerBible/Lender.php
+
+		-
+			message: "#^Access to an undefined property App\\\\Http\\\\Resources\\\\BrokerBible\\\\Lender\\:\\:\\$categories\\.$#"
+			count: 1
+			path: app/Http/Resources/BrokerBible/Lender.php
+
+		-
+			message: "#^Access to an undefined property App\\\\Http\\\\Resources\\\\BrokerBible\\\\Lender\\:\\:\\$loan_types\\.$#"
+			count: 1
+			path: app/Http/Resources/BrokerBible/Lender.php
+
+		-
+			message: "#^Access to an undefined property App\\\\Models\\\\Central\\\\Lender\\:\\:\\$active_from\\.$#"
+			count: 1
+			path: app/Models/Central/Lender.php
+
+		-
+			message: "#^Access to an undefined property App\\\\Models\\\\Central\\\\Lender\\:\\:\\$active_to\\.$#"
+			count: 1
+			path: app/Models/Central/Lender.php
+
+		-
+			message: "#^Access to an undefined property App\\\\Models\\\\Central\\\\Lender\\:\\:\\$categories\\.$#"
+			count: 3
+			path: app/Models/Central/Lender.php
