@@ -43,7 +43,10 @@ class RateEstimateException extends RuntimeException
 
     public static function unableToStart(SaloonResponse $response): static
     {
-        return new static("Unable to start Wisr rate estimate: {$response->status()}");
+        return static::fromResponse(
+            'Unable to start Wisr rate estimate',
+            $response,
+        );
     }
 
     public static function missingWisrApplicationId(): static
