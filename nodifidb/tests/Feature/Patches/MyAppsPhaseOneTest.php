@@ -5,7 +5,7 @@ namespace Tests\Feature\Patches;
 use App\Models\Application\Application;
 use App\Models\Application\Loan;
 use App\Models\Application\Purchase;
-use App\Nodifi\Enum\Kinds\Purchase as KindsPurchase;
+use App\Nodifi\Enum\Kinds\Purchase as PurchaseKind;
 use Database\Seeders\DataMassage\MyAppsPhaseOnePatch;
 use Tests\TenantedTestCase;
 
@@ -97,7 +97,7 @@ class MyAppsPhaseOneTest extends TenantedTestCase
         ]);
         $asset->application->purchases()->save(
             Purchase::factory()->create([
-                'kind_id' => (string) KindsPurchase::purchase(),
+                'kind_id' => (string) PurchaseKind::motorVehicle(),
             ])
         );
 
