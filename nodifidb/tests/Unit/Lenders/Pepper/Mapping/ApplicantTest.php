@@ -75,4 +75,56 @@ final class ApplicantTest extends ApplicationSubmissionTest
             $this->assertSame('NZL', $applicant['country']);
         });
     }
+
+    /** @test */
+    public function it_does_not_include_passport_if_passport_is_not_present()
+    {
+        $applicant = $this->application->people->first->isPrimaryApplicant();
+        $applicant->update([
+            'passport_expiry' => null,
+            'passport_number' => null,
+            'passport_country_of_issue' => null,
+        ]);
+
+        $this->assertNull(PrimaryIndividualApplicant::fromModel($applicant)->passport);
+    }
+
+    /** @test */
+    public function it_does_not_include_drivers_licence_if_drivers_licence_is_not_present()
+    {
+        $applicant = $this->application->people->first->isPrimaryApplicant();
+        $applicant->update([
+            'drivers_licence_state' => null,
+            'drivers_licence_expiry' => null,
+            'drivers_licence_number' => null,
+        ]);
+
+        $this->assertNull(PrimaryIndividualApplicant::fromModel($applicant)->driversLicence);
+    }
+
+    /** @test */
+    public function it_does_not_include_passport_if_passport_is_not_present_additional_applicant()
+    {
+        $applicant = $this->application->people->first->isNonPrimaryApplicant();
+        $applicant->update([
+            'passport_expiry' => null,
+            'passport_number' => null,
+            'passport_country_of_issue' => null,
+        ]);
+
+        $this->assertNull(AdditionalIndividualApplicant::fromModel($applicant)->passport);
+    }
+
+    /** @test */
+    public function it_does_not_include_drivers_licence_if_drivers_licence_is_not_present_additional_applicant()
+    {
+        $applicant = $this->application->people->first->isNonPrimaryApplicant();
+        $applicant->update([
+            'drivers_licence_state' => null,
+            'drivers_licence_expiry' => null,
+            'drivers_licence_number' => null,
+        ]);
+
+        $this->assertNull(AdditionalIndividualApplicant::fromModel($applicant)->driversLicence);
+    }
 }

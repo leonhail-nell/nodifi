@@ -419,12 +419,9 @@ class Person extends Model
 
     public function hasDriversLicence(): bool
     {
-        return Str::of(implode('', [
-            $this->drivers_licence_state,
-            $this->drivers_licence_expiry,
-            $this->drivers_licence_number,
-            $this->drivers_licence_card_number,
-        ]))->isNotEmpty();
+        return Str::of($this->drivers_licence_state)->isNotEmpty()
+            && Str::of($this->drivers_licence_expiry)->isNotEmpty()
+            && Str::of($this->drivers_licence_number)->isNotEmpty();
     }
 
     public function hasMedicare(): bool
@@ -439,11 +436,8 @@ class Person extends Model
 
     public function hasPassport(): bool
     {
-        return Str::of(implode('', [
-            $this->passport_expiry,
-            $this->passport_number,
-            $this->passport_issue_date,
-            $this->passport_country_of_issue,
-        ]))->isNotEmpty();
+        return Str::of($this->passport_expiry)->isNotEmpty()
+            && Str::of($this->passport_number)->isNotEmpty()
+            && Str::of((string) $this->passport_country_of_issue)->isNotEmpty();
     }
 }

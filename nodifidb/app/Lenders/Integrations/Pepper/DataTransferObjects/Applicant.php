@@ -31,7 +31,7 @@ abstract class Applicant extends DataTransferObject
 
     public CarbonInterface $dateOfBirth;
 
-    public DriversLicence $driversLicence;
+    public ?DriversLicence $driversLicence;
 
     public string $email;
 
