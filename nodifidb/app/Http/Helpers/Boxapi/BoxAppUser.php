@@ -129,15 +129,18 @@ class BoxAppUser
                 curl_close($ch);
 
                 try {
-                    $this->access_token = json_decode($result, true)['access_token'];
+                    $this->access_token = json_decode($result, true)['access_token'] ?? null;
                     $this->auth_header = "-H \"Authorization: Bearer $this->access_token\"";
-                    $this->auth_header_php = "Authorization: Bearer $this->access_token";
+
+                    throw_if(is_null($this->access_token), "Can't get the access_token for this user configuration");
                 } catch (Exception $exception) {
-                    throw new Exception("Can't get the access_token for this user configuration...");
+                    throw new Exception("Can't get the access_token for this user configuration");
                 }
             }, rand(0, 100), function (Exception $e) {
-                return $e->getMessage() == "Can't get the access_token for this user configuration...";
+                return $e->getMessage() == "Can't get the access_token for this user configuration";
             });
+
+            throw new Exception("Can't get the access_token for this user configuration after 3 attempts.");
         });
     }
 
