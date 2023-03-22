@@ -10,18 +10,24 @@ use App\Nodifi\Enum\Values\ResidentialSituation as NodifiResidentialSituation;
 use Spatie\Enum\Enum;
 
 /**
- * @method static self boarder()
  * @method static self buyer()
- * @method static self livingwithParents()
- * @method static self other()
  * @method static self owner()
  * @method static self renter()
- * @method static bool isBoarder(int|string $value = null)
+ * @method static self boarder()
+ * @method static self rentFree()
+ * @method static self rentBuy()
+ * @method static self lifeTenure()
+ * @method static self livingWithParents()
+ * @method static self other()
  * @method static bool isBuyer(int|string $value = null)
- * @method static bool isLivingwithParents(int|string $value = null)
- * @method static bool isOther(int|string $value = null)
  * @method static bool isOwner(int|string $value = null)
  * @method static bool isRenter(int|string $value = null)
+ * @method static bool isBoarder(int|string $value = null)
+ * @method static bool isRentFree(int|string $value = null)
+ * @method static bool isRentBuy(int|string $value = null)
+ * @method static bool isLifeTenure(int|string $value = null)
+ * @method static bool isLivingWithParents(int|string $value = null)
+ * @method static bool isOther(int|string $value = null)
  */
 class ResidentialStatus extends Enum implements Nodifiable
 {
@@ -48,12 +54,15 @@ class ResidentialStatus extends Enum implements Nodifiable
     protected static function values(): array
     {
         return [
-            'boarder' => 'Boarder',
             'buyer' => 'Buyer',
-            'livingWithParents' => 'LivingwithParents',
-            'other' => 'Other',
             'owner' => 'Owner',
             'renter' => 'Renter',
+            'boarder' => 'Boarder',
+            'rentFree' => 'RentFree',
+            'rentBuy' => 'RentBuy',
+            'lifeTenure' => 'LifeTenure',
+            'livingWithParents' => 'LivingwithParents',
+            'other' => 'Other',
         ];
     }
 }
