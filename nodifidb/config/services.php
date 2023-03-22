@@ -114,8 +114,8 @@ return [
         'url' => env('PEPPER_URL'),
         'client-id' => env('PEPPER_CLIENT_ID'),
         'client-secret' => env('PEPPER_CLIENT_SECRET'),
-        'loan-writer' => env('PEPPER_LOAN_WRITER'),
-        'merchant' => env('PEPPER_MERCHANT'),
+        'loan-writer' => env('PEPPER_LOAN_WRITER', 'joe@nodifi.com.au'),
+        'merchant' => env('PEPPER_MERCHANT', 1234),
     ],
 
     'google' => [

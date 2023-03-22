@@ -130,8 +130,6 @@ class ConnectorFactory extends Factory
         return $this->state(fn () => [
             'connector_type_id' => ConnectorType::where('slug', ConnectorType::PEPPER_SECURED)->value('id'),
             'settings' => PepperSecured::make([
-                'client-id' => Config::get('services.pepper.client-id'),
-                'client-secret' => Config::get('services.pepper.client-secret'),
                 'loan-writer' => Config::get('services.pepper.loan-writer'),
                 'merchant' => Config::get('services.pepper.merchant'),
             ]),

@@ -34,8 +34,8 @@ final class SubmitApplicationRequest extends BaseSubmitApplicationRequest
     public function getAuthenticator(): ?AuthenticatorInterface
     {
         return new BasicAuthenticator(
-            $this->credentials->clientId,
-            $this->credentials->clientSecret
+            config('services.pepper.client-id'),
+            config('services.pepper.client-secret')
         );
     }
 

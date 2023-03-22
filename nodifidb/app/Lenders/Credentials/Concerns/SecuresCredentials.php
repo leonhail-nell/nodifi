@@ -49,7 +49,7 @@ trait SecuresCredentials
             $credentials = @unserialize(App::make(Encrypter::class)->decrypt($credentials));
         } catch(CredentialsException) {
             $credentials = @unserialize(App::make(Encrypter::class)->decrypt($credentials), ['allowed_classes' => false]);
-        } 
+        }
 
         /**
          * As part of the lender structure refactor, credentials that were already stored
