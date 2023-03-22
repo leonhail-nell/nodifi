@@ -97,50 +97,47 @@ class BoxAppUser
         }
 
         return Cache::remember(sprintf('box_token.%s.%s', $id, $type), data_get($this->config, 'expiration', 30), function () use ($id, $type) {
-            /** @var \Carbon\CarbonImmutable */
-            $now = Date::now();
+            retry(3, function () use ($id, $type) {
+                /** @var \Carbon\CarbonImmutable */
+                $now = Date::now();
 
-            $assertion = $this->jwtConfiguration->builder(ChainedFormatter::withUnixTimestampDates())
-                ->withHeader('kid', $this->config['public_key_id'])
-                ->issuedBy($this->config['au_client_id'])
-                ->relatedTo($id)
-                ->withClaim('box_sub_type', $type)
-                ->permittedFor($this->audience_url)
-                ->identifiedBy(uniqid('ABC'))
-                ->issuedAt($now)
-                ->expiresAt($now->addSeconds($this->config['expiration']))
-                ->getToken($this->jwtConfiguration->signer(), $this->jwtConfiguration->signingKey());
+                $assertion = $this->jwtConfiguration->builder(ChainedFormatter::withUnixTimestampDates())
+                    ->withHeader('kid', $this->config['public_key_id'])
+                    ->issuedBy($this->config['au_client_id'])
+                    ->relatedTo($id)
+                    ->withClaim('box_sub_type', $type)
+                    ->permittedFor($this->audience_url)
+                    ->identifiedBy(uniqid('ABC'))
+                    ->issuedAt($now)
+                    ->expiresAt($now->addSeconds($this->config['expiration']))
+                    ->getToken($this->jwtConfiguration->signer(), $this->jwtConfiguration->signingKey());
 
-            $ch = curl_init();
-            curl_setopt_array($ch, [
-                CURLOPT_URL => $this->token_url,
-                CURLOPT_POST => true,
-                CURLOPT_POSTFIELDS => [
-                    'grant_type' => 'urn:ietf:params:oauth:grant-type:jwt-bearer',
-                    'client_id' => $this->config['au_client_id'],
-                    'client_secret' => $this->config['au_client_secret'],
-                    'assertion' => $assertion->toString(),
-                ],
-                CURLOPT_RETURNTRANSFER => true,
-            ]);
-            $result = curl_exec($ch);
-            curl_close($ch);
+                $ch = curl_init();
+                curl_setopt_array($ch, [
+                    CURLOPT_URL => $this->token_url,
+                    CURLOPT_POST => true,
+                    CURLOPT_POSTFIELDS => [
+                        'grant_type' => 'urn:ietf:params:oauth:grant-type:jwt-bearer',
+                        'client_id' => $this->config['au_client_id'],
+                        'client_secret' => $this->config['au_client_secret'],
+                        'assertion' => $assertion->toString(),
+                    ],
+                    CURLOPT_RETURNTRANSFER => true,
+                ]);
 
-            try {
-                // check to see if the jti is invalid as we send requests too quickly
-                $error = data_get(json_decode($result), 'error_description') === "Please check the 'jti' claim. A unique 'jti' value is required.";
+                $result = curl_exec($ch);
+                curl_close($ch);
 
-                if ($error) {
-                    usleep(rand(0, 100));
-                    return $this->getToken(...func_get_args());
+                try {
+                    $this->access_token = json_decode($result, true)['access_token'];
+                    $this->auth_header = "-H \"Authorization: Bearer $this->access_token\"";
+                    $this->auth_header_php = "Authorization: Bearer $this->access_token";
+                } catch (Exception $exception) {
+                    throw new Exception("Can't get the access_token for this user configuration...");
                 }
-
-                $this->access_token = json_decode($result, true)['access_token'];
-                $this->auth_header = "-H \"Authorization: Bearer $this->access_token\"";
-                $this->auth_header_php = "Authorization: Bearer $this->access_token";
-            } catch (Exception $exception) {
-                throw new Exception("Can't get the access_token for this user configuration...");
-            }
+            }, rand(0, 100), function (Exception $e) {
+                return $e->getMessage() == "Can't get the access_token for this user configuration...";
+            });
         });
     }
 
