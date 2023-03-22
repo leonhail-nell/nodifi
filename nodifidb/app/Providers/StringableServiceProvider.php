@@ -13,17 +13,17 @@ class StringableServiceProvider extends ServiceProvider
     {
         Stringable::macro('ucwords', function (?string $separators = null): Stringable {
             /** @var \Illuminate\Support\Stringable $this */
-            return new Stringable(ucwords($this->value, $separators));
+            return new Stringable(ucwords($this->value, $separators)); // @phpstan-ignore-line
         });
 
         Stringable::macro('toPhoneNumber', function (): Stringable {
             /** @var \Illuminate\Support\Stringable $this */
-            return (new Stringable($this->value))->replaceMatches('/[^0-9]+/', '');
+            return (new Stringable($this->value))->replaceMatches('/[^0-9]+/', ''); // @phpstan-ignore-line
         });
 
         Stringable::macro('toAustralianPhoneNumber', function (bool $disallowMobile = true): Stringable {
             /** @var \Illuminate\Support\Stringable $this */
-            $phone = (new Stringable($this->value))->toPhoneNumber();
+            $phone = (new Stringable($this->value))->toPhoneNumber(); // @phpstan-ignore-line
 
             return match (true) {
                 $phone->startsWith('04') && $disallowMobile => new Stringable,
@@ -35,26 +35,26 @@ class StringableServiceProvider extends ServiceProvider
 
         Stringable::macro('toMobileNumber', function (): Stringable {
             /** @var \Illuminate\Support\Stringable $this */
-            return (new Stringable($this->value))
+            return (new Stringable($this->value)) // @phpstan-ignore-line
                 ->toPhoneNumber()
                 ->whenStartsWith('04', fn (Stringable $phone) => $phone->substr(0, 10), fn () => new Stringable);
         });
 
         Stringable::macro('toISO3166', function (string $key = ISO3166::KEY_ALPHA3): Stringable {
             /** @var \Illuminate\Support\Stringable $this */
-            if (blank($this->value)) {
+            if (blank($this->value)) { // @phpstan-ignore-line
                 return new Stringable;
             }
 
             return new Stringable(
-                App::make(ISO3166::class)->name($this->value)[$key] ?? null
+                App::make(ISO3166::class)->name($this->value)[$key] ?? null // @phpstan-ignore-line
             );
         });
 
         // This is an alias of toISO3166
         Stringable::macro('toCountryCode', function (...$arguments): Stringable {
             /** @var \Illuminate\Support\Stringable $this */
-            return (new Stringable($this->value))->toISO3166(...$arguments);
+            return (new Stringable($this->value))->toISO3166(...$arguments); // @phpstan-ignore-line
         });
     }
 }
