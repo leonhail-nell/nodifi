@@ -4,6 +4,9 @@ namespace App\Http\Resources\BrokerBible;
 
 use Illuminate\Http\Resources\Json\JsonResource;
 
+/**
+ * @mixin \App\Models\Central\LenderContact
+ */
 class LenderContact extends JsonResource
 {
     public function toArray($request)
