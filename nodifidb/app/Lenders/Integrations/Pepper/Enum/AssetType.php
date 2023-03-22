@@ -38,16 +38,16 @@ class AssetType extends BaseEnum implements Nodifiable
     public static function map(): array
     {
         return [
-            Purchase::motorVehicle()->label => static::motorvehicle()->value,
-            Purchase::marineEngine()->label => static::boat()->value,
-            Purchase::motorbikeRoadRegistered()->label => static::motorbike()->value,
-            Purchase::motorhome()->label => static::caravan()->value,
-            Purchase::trailBikeUnregistered()->label => static::motorbike()->value,
-            Purchase::boatMoared()->label => static::boat()->value,
-            Purchase::boatTrailered()->label => static::boat()->value,
-            Purchase::camperTrailer()->label => static::caravan()->value,
-            Purchase::caravan()->label => static::caravan()->value,
-            Purchase::jetski()->label => static::personalWatercraft()->value,
+            Purchase::motorVehicle()->value => static::motorvehicle()->value,
+            Purchase::marineEngine()->value => static::boat()->value,
+            Purchase::motorbikeRoadRegistered()->value => static::motorbike()->value,
+            Purchase::motorhome()->value => static::caravan()->value,
+            Purchase::trailBikeUnregistered()->value => static::motorbike()->value,
+            Purchase::boatMoared()->value => static::boat()->value,
+            Purchase::boatTrailered()->value => static::boat()->value,
+            Purchase::camperTrailer()->value => static::caravan()->value,
+            Purchase::caravan()->value => static::caravan()->value,
+            Purchase::jetski()->value => static::personalWatercraft()->value,
         ];
     }
 

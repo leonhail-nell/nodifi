@@ -35,31 +35,36 @@ class IncomeType extends Enum implements Nodifiable
 {
     use MapsToLender;
 
+    public static function lenderDefault(): ?Enum
+    {
+        return static::other();
+    }
+
     public static function map(): array
     {
         return [
-            NodifiIncome::paygEmployment()->label => static::salary()->value,
-            NodifiIncome::selfEmployed()->label => static::salary()->value,
-            NodifiIncome::newstart()->label => static::centrelink()->value,
-            NodifiIncome::otherBenefits()->label => static::centrelink()->value,
-            NodifiIncome::parentingPayments()->label => static::centrelink()->value,
-            NodifiIncome::widowsAllowance()->label => static::centrelink()->value,
-            NodifiIncome::youthAllowance()->label => static::centrelink()->value,
-            NodifiIncome::dividends()->label => static::dividends()->value,
-            NodifiIncome::otherInvestment()->label => static::other()->value,
-            NodifiIncome::privatePension()->label => static::pension()->value,
-            NodifiIncome::rentalIncome()->label => static::rental()->value,
-            NodifiIncome::superannuation()->label => static::superannuation()->value,
-            NodifiIncome::incomeProtectionPayment()->label => static::other()->value,
-            NodifiIncome::otherIncome()->label => static::other()->value,
-            NodifiIncome::workersCompensation()->label => static::other()->value,
-            NodifiIncome::agePension()->label => static::pension()->value,
-            NodifiIncome::carerAllowance()->label => static::centrelink()->value,
-            NodifiIncome::childCareBenefit()->label => static::centrelink()->value,
-            NodifiIncome::defenceServicePension()->label => static::pension()->value,
-            NodifiIncome::disabilitySupportPension()->label => static::pension()->value,
-            NodifiIncome::familyAllowance()->label => static::centrelink()->value,
-            NodifiIncome::familyTaxBenefit()->label => static::centrelink()->value,
+            NodifiIncome::paygEmployment()->value => static::salary()->value,
+            NodifiIncome::selfEmployed()->value => static::salary()->value,
+            NodifiIncome::newstart()->value => static::centrelink()->value,
+            NodifiIncome::otherBenefits()->value => static::centrelink()->value,
+            NodifiIncome::parentingPayments()->value => static::centrelink()->value,
+            NodifiIncome::widowsAllowance()->value => static::centrelink()->value,
+            NodifiIncome::youthAllowance()->value => static::centrelink()->value,
+            NodifiIncome::dividends()->value => static::dividends()->value,
+            NodifiIncome::otherInvestment()->value => static::other()->value,
+            NodifiIncome::privatePension()->value => static::pension()->value,
+            NodifiIncome::rentalIncome()->value => static::rental()->value,
+            NodifiIncome::superannuation()->value => static::superannuation()->value,
+            NodifiIncome::incomeProtectionPayment()->value => static::other()->value,
+            NodifiIncome::otherIncome()->value => static::other()->value,
+            NodifiIncome::workersCompensation()->value => static::other()->value,
+            NodifiIncome::agePension()->value => static::pension()->value,
+            NodifiIncome::carerAllowance()->value => static::centrelink()->value,
+            NodifiIncome::childCareBenefit()->value => static::centrelink()->value,
+            NodifiIncome::defenceServicePension()->value => static::pension()->value,
+            NodifiIncome::disabilitySupportPension()->value => static::pension()->value,
+            NodifiIncome::familyAllowance()->value => static::centrelink()->value,
+            NodifiIncome::familyTaxBenefit()->value => static::centrelink()->value,
         ];
     }
 

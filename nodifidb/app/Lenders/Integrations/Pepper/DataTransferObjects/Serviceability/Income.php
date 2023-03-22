@@ -36,7 +36,7 @@ final class Income extends DataTransferObject
 
     public static function fromModel(NodifiEnum $income): self
     {
-        $type = IncomeType::fromNodifi($income->income_kind->label);
+        $type = IncomeType::fromNodifi($income->income_kind);
 
         return new static([
             'incomeId' => $income->id,

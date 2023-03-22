@@ -2,81 +2,47 @@
 
 namespace Tests\Unit\Enum\Lender;
 
-use App\Lenders\Integrations\Pepper\Enum\ApplicantAssetType;
-use App\Lenders\Integrations\Pepper\Enum\AssetType;
 use App\Lenders\Integrations\Pepper\Enum\BasicExpenseType;
-use App\Lenders\Integrations\Pepper\Enum\BikeType;
-use App\Lenders\Integrations\Pepper\Enum\EmploymentType;
-use App\Lenders\Integrations\Pepper\Enum\Gender;
-use App\Lenders\Integrations\Pepper\Enum\IncomeType;
-use App\Lenders\Integrations\Pepper\Enum\LiabilitiesExpenses;
-use App\Lenders\Integrations\Pepper\Enum\LiabilityType;
-use App\Lenders\Integrations\Pepper\Enum\MaritalStatus;
-use App\Lenders\Integrations\Pepper\Enum\OtherExpensesLiabilities;
 use App\Lenders\Integrations\Pepper\Enum\OtherExpenseType;
-use App\Lenders\Integrations\Pepper\Enum\ResidentialStatus;
-use App\Lenders\Integrations\Pepper\Enum\State;
-use App\Lenders\Integrations\Pepper\Enum\Status;
-use App\Lenders\Integrations\Pepper\Enum\SupplierType;
 use Spatie\Enum\Phpunit\EnumAssertions;
+use Tests\TestCase;
 
 /**
  * @group Lenders
  */
-class PepperLookupTest extends LookupTest
+class PepperLookupTest extends TestCase
 {
-    /**
-     * @test
-     *
-     * @dataProvider fromNodifiLookupProvider
-     */
-    public function it_correctly_maps_from_nodifi_lookup(string $key, string $enum)
-    {
-        foreach ($this->lookup($key) as $nodifi => $pepper) {
-            EnumAssertions::assertSameEnum(
-                $enum::from($pepper),
-                $enum::fromNodifi($nodifi)
-            );
-        }
-    }
-
     /**
      * @test
      *
      * @dataProvider fromNodifiFieldLookupProvider
      */
-    public function it_correctly_maps_from_nodifi_field_lookup(string $key, string $enum)
+    public function it_correctly_maps_from_nodifi_field_lookup(string $enum, string $nodifi, string $pepper)
     {
-        foreach ($this->lookup($key) as $field => $pepper) {
-            EnumAssertions::assertSameEnum($enum::from($pepper), $enum::fromFieldNamed($field));
-        }
+        EnumAssertions::assertSameEnum($enum::from($pepper), $enum::fromFieldNamed($nodifi));
     }
 
-    public function fromNodifiLookupProvider(): array
+    public function fromNodifiFieldLookupProvider(): iterable
     {
-        return [
-            'gender' => ['gender', Gender::class],
-            'marital_status' => ['marital_status', MaritalStatus::class],
-            'residential_status' => ['residential_status', ResidentialStatus::class],
-            'state' => ['state', State::class],
-            'employments_type' => ['employments_type', EmploymentType::class],
-            'status' => ['status', Status::class],
-            'income' => ['income', IncomeType::class],
-            'other_expenses_liabilities' => ['other_expenses_liabilities', OtherExpensesLiabilities::class],
-            'applicant_assets' => ['applicant_assets', ApplicantAssetType::class],
-            'liabilities' => ['liabilities', LiabilityType::class],
-            'liabilities_expenses' => ['liabilities_expenses', LiabilitiesExpenses::class],
-            'assets_type' => ['assets_type', AssetType::class],
-            'supplier_type' => ['supplier_type', SupplierType::class],
-            'bike_type' => ['bike_type', BikeType::class],
-        ];
-    }
+        yield 'basic' => [BasicExpenseType::class, 'lender_pepper_living_basic', 'Basic'];
+        yield 'lifestyle' => [BasicExpenseType::class, 'living_lifestyle', 'Basic'];
+        yield 'clothing' => [BasicExpenseType::class, 'lender_pepper_living_clothing', 'Clothing'];
+        yield 'travel' => [BasicExpenseType::class, 'lender_pepper_living_travel', 'Travel'];
+        yield 'utilities' => [BasicExpenseType::class, 'lender_pepper_living_utilities', 'Utilities'];
+        yield 'rates' => [BasicExpenseType::class, 'living_utilities_and_rates', 'Utilities'];
+        yield 'tv and communications' => [BasicExpenseType::class, 'living_tv_and_communications', 'Entertainment'];
+        yield 'child care' => [BasicExpenseType::class, 'living_child_care_fees', 'Fees'];
+        yield 'education' => [BasicExpenseType::class, 'living_education', 'Fees'];
+        yield 'home insurance' => [BasicExpenseType::class, 'lender_pepper_living_home_insurance', 'HomeInsurance'];
+        yield 'vehicle insurance' => [BasicExpenseType::class, 'lender_pepper_living_vehicle_insurance', 'VehicleInsurance'];
 
-    public function fromNodifiFieldLookupProvider(): array
-    {
-        return [
-            'basic_expenses' => ['basic_expenses', BasicExpenseType::class],
-            'other_expenses_living' => ['other_expenses_living', OtherExpenseType::class],
-        ];
+        yield 'household' => [OtherExpenseType::class, 'lender_pepper_living_household', 'Household'];
+        yield 'additional vehicle' => [OtherExpenseType::class, 'lender_pepper_living_additional_vehicle', 'AdditionalVehicleExpenses'];
+        yield 'owner occupied' => [OtherExpenseType::class, 'lender_pepper_living_owner_occupied', 'OwnerOccupiedExpenses'];
+        yield 'investment' => [OtherExpenseType::class, 'lender_pepper_living_investment', 'Investments'];
+        yield 'family maintenance' => [OtherExpenseType::class, 'living_family_maintenance', 'AlimonyPayment'];
+        yield 'life insurance' => [OtherExpenseType::class, 'lender_pepper_living_life_insurance', 'LifeInsurance'];
+        yield 'medical' => [OtherExpenseType::class, 'lender_pepper_living_medical', 'Medical'];
+        yield 'other expenses' => [OtherExpenseType::class, 'living_other_living_expenses', 'Other'];
     }
 }

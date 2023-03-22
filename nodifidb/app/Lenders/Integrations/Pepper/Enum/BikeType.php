@@ -22,8 +22,8 @@ class BikeType extends Enum implements Nodifiable
     public static function map(): array
     {
         return [
-            NodifiPurchase::motorbikeRoadRegistered()->label => static::onRoad()->value,
-            NodifiPurchase::trailBikeUnregistered()->label => static::offRoad()->value,
+            NodifiPurchase::motorbikeRoadRegistered()->value => static::onRoad()->value,
+            NodifiPurchase::trailBikeUnregistered()->value => static::offRoad()->value,
         ];
     }
 

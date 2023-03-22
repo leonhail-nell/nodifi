@@ -87,8 +87,8 @@ final class Asset extends DataTransferObject
 
     public static function fromModel(Purchase $purchase): self
     {
-        $type = AssetType::fromNodifi($purchase->kind->name);
-        $category = AssetCategory::fromNodifi($purchase->kind->name);
+        $type = AssetType::fromNodifi($purchase->kind_id);
+        $category = AssetCategory::fromNodifi($purchase->kind_id);
 
         return new static([
             'assetCost' => $purchase->purchase_price,

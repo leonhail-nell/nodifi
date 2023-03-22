@@ -27,28 +27,33 @@ class LiabilityType extends Enum implements Nodifiable
 {
     use MapsToLender;
 
+    public static function lenderDefault(): ?Enum
+    {
+        return static::other();
+    }
+
     public static function map(): array
     {
         return [
-            NodifiLiability::novatedLease()->label => static::motorVehicleLoan()->value,
-            NodifiLiability::otherAssetLoan()->label => static::loan()->value,
-            NodifiLiability::interestFreeNonCard()->label => static::other()->value,
-            NodifiLiability::loanAsGuarantor()->label => static::other()->value,
-            NodifiLiability::otherLoan()->label => static::loan()->value,
-            NodifiLiability::payDayLoan()->label => static::loan()->value,
-            NodifiLiability::unsecuredPersonalLoan()->label => static::loan()->value,
-            NodifiLiability::lineOfCreditSecured()->label => static::overdraft()->value,
-            NodifiLiability::mortgageInvestment()->label => static::mortgage()->value,
-            NodifiLiability::mortgageOwnerOccupied()->label => static::mortgage()->value,
-            NodifiLiability::HECSHELP()->label => static::other()->value,
-            NodifiLiability::otherLiability()->label => static::other()->value,
-            NodifiLiability::outstandingTaxation()->label => static::other()->value,
-            NodifiLiability::creditCard()->label => static::card()->value,
-            NodifiLiability::fuelCard()->label => static::card()->value,
-            NodifiLiability::lineOfCreditUnsecured()->label => static::overdraft()->value,
-            NodifiLiability::overdraft()->label => static::overdraft()->value,
-            NodifiLiability::storeCard()->label => static::card()->value,
-            NodifiLiability::carLoan()->label => static::motorVehicleLoan()->value,
+            NodifiLiability::novatedLease()->value => static::motorVehicleLoan()->value,
+            NodifiLiability::otherAssetLoan()->value => static::loan()->value,
+            NodifiLiability::interestFreeNonCard()->value => static::other()->value,
+            NodifiLiability::loanAsGuarantor()->value => static::other()->value,
+            NodifiLiability::otherLoan()->value => static::loan()->value,
+            NodifiLiability::payDayLoan()->value => static::loan()->value,
+            NodifiLiability::unsecuredPersonalLoan()->value => static::loan()->value,
+            NodifiLiability::lineOfCreditSecured()->value => static::overdraft()->value,
+            NodifiLiability::mortgageInvestment()->value => static::mortgage()->value,
+            NodifiLiability::mortgageOwnerOccupied()->value => static::mortgage()->value,
+            NodifiLiability::HECSHELP()->value => static::other()->value,
+            NodifiLiability::otherLiability()->value => static::other()->value,
+            NodifiLiability::outstandingTaxation()->value => static::other()->value,
+            NodifiLiability::creditCard()->value => static::card()->value,
+            NodifiLiability::fuelCard()->value => static::card()->value,
+            NodifiLiability::lineOfCreditUnsecured()->value => static::overdraft()->value,
+            NodifiLiability::overdraft()->value => static::overdraft()->value,
+            NodifiLiability::storeCard()->value => static::card()->value,
+            NodifiLiability::carLoan()->value => static::motorVehicleLoan()->value,
         ];
     }
 

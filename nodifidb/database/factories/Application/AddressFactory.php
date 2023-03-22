@@ -19,7 +19,7 @@ class AddressFactory extends Factory
         return [
             'street_number' => $this->faker->randomDigit(),
             'street_name' => $this->faker->streetName(),
-            'street_type' => $this->faker->streetSuffix(),
+            'street_type' => 'Road',
             'suburb' => $this->faker->randomElement(['Norwood', 'Edwardstown', 'Netley']),
             'state' => 'South Australia',
             'postcode' => '5000',

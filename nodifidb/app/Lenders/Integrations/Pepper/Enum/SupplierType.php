@@ -22,8 +22,8 @@ class SupplierType extends Enum implements Nodifiable
     public static function map(): array
     {
         return [
-            NodifiSaleType::dealer()->label => static::assetSupplier()->value,
-            NodifiSaleType::privateSale()->label => static::privateSale()->value,
+            NodifiSaleType::dealer()->value => static::assetSupplier()->value,
+            NodifiSaleType::privateSale()->value => static::privateSale()->value,
         ];
     }
 
