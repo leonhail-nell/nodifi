@@ -16,7 +16,6 @@ use Illuminate\Foundation\Application;
 use Illuminate\Queue\Events\JobFailed;
 use Illuminate\Support\Facades\Date;
 use Illuminate\Support\ServiceProvider;
-use Illuminate\Support\Stringable;
 use Laravel\Passport\Passport;
 use Queue;
 use Stancl\Tenancy\Middleware\InitializeTenancyByDomain;
@@ -71,11 +70,6 @@ class AppServiceProvider extends ServiceProvider
         Relation::morphMap(collect(config('models.tenants'))->mapWithKeys(fn (array $model) => [
             $model['name'] => $model['class'],
         ])->toArray());
-
-        Stringable::macro('ucwords', function (?string $separators = null): Stringable {
-            /** @var \Illuminate\Support\Stringable $this */
-            return new Stringable(ucwords($this->value, $separators));
-        });
 
         LaravelJsonApi::defaultApi('v1');
 
