@@ -43,7 +43,7 @@ class IncomeType extends Enum implements Nodifiable
     public static function map(): array
     {
         return [
-            NodifiIncome::paygEmployment()->value => static::salary()->value,
+            NodifiIncome::PAYGEmployment()->value => static::salary()->value,
             NodifiIncome::selfEmployed()->value => static::salary()->value,
             NodifiIncome::newstart()->value => static::centrelink()->value,
             NodifiIncome::otherBenefits()->value => static::centrelink()->value,
