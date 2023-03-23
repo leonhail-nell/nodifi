@@ -24,10 +24,8 @@ use Illuminate\Http\Response;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\Config;
 use Illuminate\Support\Facades\Date;
-use Illuminate\Support\Facades\Event;
 use Ramsey\Uuid\Uuid;
 use Spatie\Snapshots\MatchesSnapshots;
-use Stancl\Tenancy\Events\TenantCreated;
 use Tests\Concerns\AuthenticatesApiUsers;
 use Tests\Concerns\HasPayloads;
 use Tests\TenantedTestCase;
@@ -74,23 +72,9 @@ class FillApplicationRolesTest extends TenantedTestCase
         Date::setTestNow(Date::make('2023-01-01'));
         Config::set('services.simplekyc.polling_attempts', 4);
         Config::set('services.simplekyc.polling_interval', 100);
+        Config::set('features.fill_application.enabled', true);
 
         $this->actor = $this->resolveActor('admin');
-    }
-
-    protected function beforeInitialisingUniversalTenant(): void
-    {
-        Event::listen(TenantCreated::class, function (TenantCreated $event) {
-            dump('Creating tenant event fired.');
-
-            $event->tenant->update([
-                'features' => [
-                    'fill_application' => [
-                        'enabled' => true,
-                    ],
-                ],
-            ]);
-        });
     }
 
     /**
@@ -284,6 +268,25 @@ class FillApplicationRolesTest extends TenantedTestCase
                 ]
             )
             ->assertUnauthorized();
+    }
+
+    /** @test */
+    public function it_fails_when_feature_disabled()
+    {
+        $this->app->singleton(Client::class, FakeSimpleKycClient::class);
+
+        Config::set('features.fill_application.enabled', false);
+
+        $this
+            ->postJson(
+                route('fill-application-roles'),
+                [
+                    'application-guid' => '',
+                    'abn' => '',
+                ],
+                $this->authenticateAsActor()
+            )
+            ->assertNotFound();
     }
 
     /** @test */
