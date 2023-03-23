@@ -63,6 +63,7 @@ abstract class CalculationEngine
         // Given that we are always going to calculatie values for a resource that
         // belongs to $application, we will either have the application already,
         // or we need to return it relative to the resource that is loaded.
+        /** @var \App\Models\Application\Application */
         $record = $resource === 'applications'
             ? $application
             : Resources::getModel($resource)->with('application')->firstWhere('id', $resourceId)->application;

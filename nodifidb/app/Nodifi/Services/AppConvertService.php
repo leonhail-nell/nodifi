@@ -218,7 +218,7 @@ class AppConvertService extends Service
                 break;
         }
 
-        $this->calculate($app);
+        $this->calculate($app->refresh());
 
         event(new Converted($app));
     }
