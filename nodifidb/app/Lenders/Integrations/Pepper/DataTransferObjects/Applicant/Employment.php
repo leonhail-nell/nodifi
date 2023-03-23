@@ -17,7 +17,7 @@ final class Employment extends DataTransferObject
 
     public string $employmentId;
 
-    public string $occupation;
+    public ?string $occupation;
 
     public Status $status;
 

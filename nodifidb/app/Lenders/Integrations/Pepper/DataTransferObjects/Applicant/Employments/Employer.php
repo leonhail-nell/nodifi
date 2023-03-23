@@ -18,7 +18,7 @@ final class Employer extends DataTransferObject
 
     public string $contactName;
 
-    public IndustryType $industry;
+    public ?IndustryType $industry;
 
     public Stringable $mobile;
 
@@ -29,7 +29,7 @@ final class Employer extends DataTransferObject
     public function __construct(array $parameters = [])
     {
         parent::__construct(array_merge($parameters, [
-            'industry' => IndustryType::from($parameters['industry']),
+            'industry' => IndustryType::tryFrom($parameters['industry']),
         ]));
     }
 
