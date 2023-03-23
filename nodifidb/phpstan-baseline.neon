@@ -6,11 +6,6 @@ parameters:
 			path: app/Http/Resources/BrokerBible/Lender.php
 
 		-
-			message: "#^Access to an undefined property App\\\\Http\\\\Resources\\\\BrokerBible\\\\Lender\\:\\:\\$box_folder_id\\.$#"
-			count: 1
-			path: app/Http/Resources/BrokerBible/Lender.php
-
-		-
 			message: "#^Access to an undefined property App\\\\Http\\\\Resources\\\\BrokerBible\\\\Lender\\:\\:\\$categories\\.$#"
 			count: 1
 			path: app/Http/Resources/BrokerBible/Lender.php
