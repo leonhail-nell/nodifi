@@ -30,6 +30,7 @@ use App\Http\Controllers\Api\ServiceabilityCalculatorController;
 use App\Http\Controllers\Api\TransferApplicationController;
 use App\Http\Controllers\ApiDocsController;
 use App\Http\Controllers\ApplicationsController;
+use App\Http\Controllers\BoxController;
 use App\Http\Controllers\FlowStatusController;
 use App\Http\Controllers\JsonApiController;
 use App\Http\Controllers\LeadsController;
@@ -61,6 +62,8 @@ Route::middleware([
 
         // Proxies
         Route::middleware(['auth.token', 'auth:api', 'nodifi.services', 'request.identify'])->group(function () {
+            Route::get('box-token', [BoxController::class, 'token']);
+
             Route::prefix('run')->group(function () {
                 // These endpoints are proxied through to the Lightning platform API
                 Route::post('quote', [QuoteController::class, 'run'])->name('run-quote');

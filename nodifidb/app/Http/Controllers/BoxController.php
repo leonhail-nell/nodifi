@@ -19,7 +19,8 @@ class BoxController extends Controller
         return view('box.index');
     }
 
-    public function token() {
+    public function token()
+    {
         return response()->json(['token' => app(BoxAppUser::class)->get_token()]);
     }
 
