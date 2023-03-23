@@ -1,6 +1,12 @@
-name: pipeline
+name: pull-request
+
 on:
-  - push
+  push:
+    branches-ignore:
+      - master
+  pull_request:
+    types: [opened, review_requested, ready_for_review]
+
 jobs:
   php-security:
     runs-on: ubuntu-20.04
@@ -62,6 +68,7 @@ jobs:
         php-versions: ['8.0']
         test-group: ['tests/Unit', 'tests/Feature --exclude-group FAM,Slow,Lixi,Serviceability,Lenders', 'tests/Feature --group FAM,Slow', 'tests/Feature --group=Lixi,Serviceability,Lenders']
     runs-on: ubuntu-20.04
+    if: github.ref != 'refs/heads/master'
     # Docs: https://docs.github.com/en/actions/using-containerized-services
     services:
       mariadb:
@@ -137,41 +144,4 @@ jobs:
           sudo apt-get update
           sudo apt-get install wkhtmltopdf -y
           composer test -- ${{ matrix.test-group }}
-  deploy:
-    strategy:
-      matrix:
-        php-versions: ['8.0']
-        environment: [stg, prod]
-      fail-fast: false
-    environment: ${{matrix.environment}}
-    runs-on: ubuntu-20.04
-    needs: [phpunit, pint, php-security]
-    if: github.ref == 'refs/heads/master'
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v3
-      # Docs: https://github.com/shivammathur/setup-php
-      - name: Setup PHP
-        uses: shivammathur/setup-php@v2
-        with:
-          php-version: ${{ matrix.php-versions }}
-      - name: Install dependencies
-        run: |
-          cd nodifidb
-          cp .env.example .env
-          composer config http-basic.nova.laravel.com ${{secrets.NOVA_USERNAME}} ${{secrets.NOVA_LICENSE_KEY}}
-          composer install --no-progress --prefer-dist --optimize-autoloader
-      - name: Deploy
-        run: |
-          mkdir -p ~/.ssh
-          cp .github/ssh_config ~/.ssh/config
-          cp .github/known_hosts ~/.ssh/known_hosts
-          chmod 600 ~/.ssh/*
-          eval `ssh-agent -s`
-          ssh-add -v - <<< "${{secrets.SSH_PRIVATE_KEY}}"
-          ssh-add -l
-          cd nodifidb
-          ./vendor/bin/envoy run deploy --environment=${{matrix.environment}} -vvv
-          ./vendor/bin/envoy run migrate-tenant --tenant=all --environment=${{matrix.environment}}
-          ./vendor/bin/envoy run seed-tenant --tenant=all --class="\\\\Database\\\\Seeders\\\\DatabaseSeeder" --environment=${{matrix.environment}}
 
