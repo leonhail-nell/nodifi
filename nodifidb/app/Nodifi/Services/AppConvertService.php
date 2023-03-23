@@ -11,7 +11,6 @@ use App\Nodifi\CalculationEngine;
 use App\Nodifi\Service;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Validation\Rule;
-use Illuminate\Validation\ValidationException;
 
 class AppConvertService extends Service
 {
@@ -53,7 +52,7 @@ class AppConvertService extends Service
 
     private function validate()
     {
-        $validator = Validator::make($this->data('data'), array_merge([
+        Validator::validate($this->data('data'), array_merge([
             'application-id' => [
                 'required',
                 Rule::exists(Application::class, 'id'),
@@ -78,10 +77,6 @@ class AppConvertService extends Service
                 Rule::exists(Person::class, 'id'),
             ],
         ], $this->trusteeRule()));
-
-        if ($validator->fails()) {
-            throw new ValidationException($validator);
-        }
     }
 
     private function trusteeRule(): array
