@@ -2,7 +2,6 @@
 
 namespace App\Http\Resources\BrokerBible;
 
-use App\Http\Helpers\Boxapi\BoxAppUser;
 use Illuminate\Http\Resources\Json\JsonResource;
 
 class Lender extends JsonResource
