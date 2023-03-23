@@ -117,6 +117,7 @@ class TermGroupsBaseData
                 'wisr-legal-authority-001',
                 'wisr-identity-check-001',
                 'wisr-electronic-communication-001',
+                'wisr-acknowledge-wisr-criteria-001',
                 'wisr-hard-credit-enquiry-001',
             ],
         ],
@@ -131,6 +132,7 @@ class TermGroupsBaseData
                 'wisr-identity-check-001',
                 'wisr-electronic-communication-001',
                 'wisr-acknowledge-wisr-criteria-001',
+                'wisr-hard-credit-enquiry-001',
             ],
         ],
     ];
