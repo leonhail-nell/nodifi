@@ -58,7 +58,7 @@ class PersonFactory extends Factory
             'gender' => $this->faker->randomElement(config('values.genders')),
             'credit_status' => (string) CreditStatus::noInfringements(),
             'visa' => '010',
-            'comprehensive_credit_score' => 500,
+            'comprehensive_credit_score' => 800,
             'lender_plenti_forsee_repayment' => $this->faker->randomElement([0, 1]),
             'other_first_name' => $this->faker->firstName(),
             'other_middle_name' => $this->faker->lastName(),
