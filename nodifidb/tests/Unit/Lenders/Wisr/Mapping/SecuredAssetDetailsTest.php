@@ -74,6 +74,8 @@ final class SecuredAssetDetailsTest extends ApplicationSubmissionTest
 
             $this->assertFalse($asset->isKnown);
 
+            $this->assertNull($asset->toArray()['registrationState']);
+
             EnumAssertions::assertSameEnum(VehicleCondition::new(), $asset->condition);
         });
     }

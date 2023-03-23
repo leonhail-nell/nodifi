@@ -59,7 +59,7 @@ final class SecuredAssetDetails extends DataTransferObject
     {
         return array_merge(parent::toArray(), [
             'condition' => (string) $this->condition,
-            'registrationState' => (string) $this->registrationState,
+            'registrationState' => $this->registrationState?->value,
             'saleType' => (string) $this->saleType,
         ]);
     }
