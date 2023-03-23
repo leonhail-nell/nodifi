@@ -66,7 +66,6 @@ class LenderHelpers
                 'application-id' => data_get($data, 'application.guid'),
                 'api-endpoint' => $data['api-endpoint'],
                 'error-message' => $data['error-message'],
-                'trace-id' => $data['trace'],
                 'lender' => $lender,
             ],
             'template' => 'emails/templates/bits/error-lender-api',

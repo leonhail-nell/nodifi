@@ -23,7 +23,6 @@ use Illuminate\Support\Facades\Date;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Facades\Validator;
-use Illuminate\Support\Str;
 use RuntimeException;
 
 abstract class BaseApi
@@ -69,14 +68,11 @@ abstract class BaseApi
 
     protected Encrypter $encrypter;
 
-    protected string $traceId;
-
     public function __construct(Application $application, string $lenderSlug, ?Encrypter $encrypter = null, ?User $authenticatedUser = null)
     {
         $this->application = $application;
         $this->lenderSlug = $lenderSlug;
         $this->encrypter = $encrypter ?: App::make(Encrypter::class);
-        $this->traceId = request()->header('X-Request-ID', (string) Str::uuid());
 
         $this->lender = Lender::fromQuoteAlgorithmSlug($lenderSlug);
 
@@ -183,7 +179,7 @@ abstract class BaseApi
     {
         try {
             Storage::put(
-                "traces/{$this->traceId}-{$direction}",
+                "traces/{$this->application->guid}-{$this->lenderSubmission->id}-{$direction}",
                 $this->encrypter->encryptString(
                     $data
                 )
@@ -317,7 +313,6 @@ abstract class BaseApi
             'application' => $this->application,
             'api-endpoint' => $endpoint,
             'error-message' => $message,
-            'trace' => $this->traceId,
         ], $this->lenderSlug);
     }
 
