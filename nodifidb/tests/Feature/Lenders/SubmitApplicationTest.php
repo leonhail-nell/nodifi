@@ -140,45 +140,45 @@ class SubmitApplicationTest extends TenantedTestCase
     public function lenderProvider(): iterable
     {
         yield 'Wisr Secured' => [
-            '804808be-ced7-4fdb-b7f8-c8ceb6466e55',
+            SubmittableApplicationsTestSeeder::APPLICATION_SECURED_WISR,
         ];
 
         yield 'Wisr Unsecured' => [
-            'eda3cd0f-bfed-4ee0-94bb-2e0d848342c6',
+            SubmittableApplicationsTestSeeder::APPLICATION_UNSECURED_WISR,
         ];
 
-        yield 'Pepper Consumer' => [
-            '88d67be1-f4d8-4ae5-bd79-164516520a71',
+        yield 'Pepper Consumer Secured' => [
+            SubmittableApplicationsTestSeeder::APPLICATION_SECURED_PEPPER,
         ];
 
-        yield 'Plenti Personal' => [
-            '8a96dbf7-0b21-41c3-a51f-233d6c6f4802',
+        yield 'Plenti Unsecured' => [
+            SubmittableApplicationsTestSeeder::APPLICATION_UNSECURED_PLENTI,
         ];
 
-        yield 'Plenti Asset' => [
-            '62553a2f-a5e7-4fa2-81e5-1c9372e6bbf4',
+        yield 'Plenti Secured' => [
+            SubmittableApplicationsTestSeeder::APPLICATION_SECURED_PLENTI,
         ];
     }
 
     public function invalidLenderProvider(): iterable
     {
         yield 'Wisr Secured' => [
-            '804808be-ced7-4fdb-b7f8-c8ceb6466e55',
+            SubmittableApplicationsTestSeeder::APPLICATION_SECURED_WISR,
             'firstName',
         ];
 
         yield 'Wisr Unsecured' => [
-            'eda3cd0f-bfed-4ee0-94bb-2e0d848342c6',
+            SubmittableApplicationsTestSeeder::APPLICATION_UNSECURED_WISR,
             'firstName',
         ];
 
-        yield 'Plenti Personal' => [
-            '8a96dbf7-0b21-41c3-a51f-233d6c6f4802',
+        yield 'Plenti Unsecured' => [
+            SubmittableApplicationsTestSeeder::APPLICATION_UNSECURED_PLENTI,
             'firstName',
         ];
 
-        yield 'Plenti Asset' => [
-            '62553a2f-a5e7-4fa2-81e5-1c9372e6bbf4',
+        yield 'Plenti Secured' => [
+            SubmittableApplicationsTestSeeder::APPLICATION_SECURED_PLENTI,
             'firstName',
         ];
     }
