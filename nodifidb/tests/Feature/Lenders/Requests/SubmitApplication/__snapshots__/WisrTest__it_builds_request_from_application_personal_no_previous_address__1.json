@@ -42,7 +42,6 @@
             "addresses": [
                 {
                     "addressType": null,
-                    "country": null,
                     "endDate": null,
                     "isPrimary": true,
                     "postcode": "2177",
@@ -94,7 +93,7 @@
                 },
                 "passport": {
                     "number": "A123456",
-                    "country": "Australia"
+                    "country": "australia"
                 }
             },
             "investmentProperty": {

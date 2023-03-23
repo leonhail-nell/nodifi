@@ -208,7 +208,6 @@
             "addresses": [
                 {
                     "addressType": null,
-                    "country": null,
                     "endDate": null,
                     "isPrimary": true,
                     "postcode": "2177",
@@ -226,7 +225,6 @@
                 },
                 {
                     "addressType": null,
-                    "country": null,
                     "endDate": "03\/2020",
                     "isPrimary": false,
                     "postcode": "5070",
@@ -278,7 +276,7 @@
                 },
                 "passport": {
                     "number": "A123456",
-                    "country": "Australia"
+                    "country": "australia"
                 }
             },
             "lastName": "Accept",
@@ -400,7 +398,6 @@
             "addresses": [
                 {
                     "addressType": null,
-                    "country": null,
                     "endDate": null,
                     "isPrimary": true,
                     "postcode": "2177",
@@ -418,7 +415,6 @@
                 },
                 {
                     "addressType": null,
-                    "country": null,
                     "endDate": "03\/2020",
                     "isPrimary": false,
                     "postcode": "5070",
@@ -470,7 +466,7 @@
                 },
                 "passport": {
                     "number": "A123456",
-                    "country": "Australia"
+                    "country": "australia"
                 }
             },
             "lastName": "Smith",

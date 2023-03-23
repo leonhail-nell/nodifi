@@ -107,7 +107,7 @@ class IdentitiesTest extends TestCase
             $dto = Passport::fromModel($person)->toArray()
         );
 
-        $this->assertSame('Australia', $dto['country']);
+        $this->assertSame('australia', $dto['country']);
     }
 
     /** @test */

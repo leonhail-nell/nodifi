@@ -6,6 +6,7 @@ namespace App\Lenders\Integrations\Wisr\DataTransferObjects\Applicant\Identities
 
 use App\Models\Application\Person;
 use App\Nodifi\Enum\Values\Country;
+use Illuminate\Support\Str;
 use Spatie\DataTransferObject\DataTransferObject;
 
 final class Passport extends DataTransferObject
@@ -36,7 +37,7 @@ final class Passport extends DataTransferObject
     public function toArray(): array
     {
         return array_merge(parent::toArray(), [
-            'country' => (string) $this->country,
+            'country' => (string) Str::of((string) $this->country->value)->kebab(),
         ]);
     }
 }

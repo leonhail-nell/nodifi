@@ -15,8 +15,6 @@ final class Address extends DataTransferObject
 {
     public ?string $addressType;
 
-    public ?string $country;
-
     public ?string $endDate;
 
     public bool $isPrimary;
