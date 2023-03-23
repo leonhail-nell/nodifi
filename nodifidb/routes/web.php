@@ -22,4 +22,3 @@ Route::post('login', [LoginController::class, 'login']);
 Route::post('logout', [LoginController::class, 'logout']);
 
 Route::get('/box/{folder}/{token}', [BoxController::class, 'index']);
-Route::get('/box-token', [BoxController::class, 'token']);
