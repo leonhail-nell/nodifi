@@ -139,8 +139,6 @@ class BoxAppUser
             }, rand(0, 100), function (Exception $e) {
                 return $e->getMessage() == "Can't get the access_token for this user configuration";
             });
-
-            throw new Exception("Can't get the access_token for this user configuration after 3 attempts.");
         });
     }
 
