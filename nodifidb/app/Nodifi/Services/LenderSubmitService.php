@@ -18,6 +18,7 @@ use App\Nodifi\Enum\Values\ApplicationStatus;
 use App\Nodifi\Enum\Values\ApplicationTarget;
 use App\Nodifi\Enum\Values\LenderSubmissionStatus;
 use Illuminate\Support\Facades\Validator;
+use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
 
 class LenderSubmitService extends ApplicationSubmitService
@@ -72,6 +73,14 @@ class LenderSubmitService extends ApplicationSubmitService
                 ],
             ];
         } else {
+            if ($this->application->target?->equals(ApplicationTarget::assister())) {
+                $flowStatus = $this->application->flowStatuses?->sortByDesc('flow_id')->first();
+
+                if (Str::of($flowStatus->flow?->slug)->startsWith('lender-submission')) {
+                    $flowStatus->update(['completed' => 0]);
+                }
+            }
+
             $this->responseData = [
                 'message' => $lenderSubmission->status,
                 'data' => [

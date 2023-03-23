@@ -930,6 +930,7 @@ class LenderSubmitServiceTest extends TenantedTestCase
             ->json('message');
 
         $this->assertSame('Lender Submission Failed', $response);
+        $this->assertSame(0, $application->flowStatuses->where(['completed' => 1])->count());
 
         Event::assertDispatched(
             TriggeredService::class, fn (TriggeredService $e) => $e->eventName === 'run.lenderSubmit'
