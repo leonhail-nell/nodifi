@@ -4,7 +4,9 @@ namespace Tests\Feature;
 
 use App\Http\Controllers\BoxController;
 use App\Models\Application\Application;
+use App\User;
 use Illuminate\Support\Facades\App;
+use Illuminate\Testing\TestResponse;
 use Spatie\Snapshots\MatchesSnapshots;
 use Tests\Concerns\AuthenticatesApiUsers;
 use Tests\TenantedTestCase;
@@ -36,5 +38,16 @@ class BoxControllerTest extends TenantedTestCase
 
         $this->assertNotNull($box->folder);
         $this->assertNotNull($box->b2c_folder);
+    }
+
+    /** @test */
+    public function it_returns_box_token()
+    {
+        $this
+            ->getJson(route('box-token'), $this->authenticateAs(User::firstWhere('username', 'testing.admin')))
+            ->assertOk()
+            ->tap(function (TestResponse $response) {
+                $this->assertNotNull($response->json('token'));
+            });
     }
 }
