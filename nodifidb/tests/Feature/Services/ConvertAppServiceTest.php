@@ -13,6 +13,13 @@ use Tests\TenantedTestCase;
 
 class ConvertAppServiceTest extends TenantedTestCase
 {
+    protected function setUp(): void
+    {
+        parent::setUp();
+
+        $this->withoutEvents();
+    }
+
     /**
      * @test
      *
