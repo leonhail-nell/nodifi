@@ -19,6 +19,10 @@ class BoxController extends Controller
         return view('box.index');
     }
 
+    public function token() {
+        return response()->json(['token' => app(BoxAppUser::class)->get_token()]);
+    }
+
     public function createFolder($application_id, $domain = null)
     {
         $boxAPI = App::make(BoxAppUser::class);
