@@ -141,9 +141,12 @@ jobs:
           SIMPLEKYC_OCP_APIM_SUBSCRIPTION_KEY: ${{secrets.SIMPLEKYC_OCP_APIM_SUBSCRIPTION_KEY}}
           SIMPLEKYC_API_USERNAME: "${{secrets.SIMPLEKYC_API_USERNAME}}"
           SIMPLEKYC_API_PASSWORD: ${{secrets.SIMPLEKYC_API_PASSWORD}}
+          SIMPLEKYC_VERIFY_API_BASE_URL: https://api-uat.simplekyc.com/nodifi/verify/v1
+          SIMPLEKYC_VERIFY_API_USERNAME: "${{secrets.SIMPLEKYC_VERIFY_API_USERNAME}}"
+          SIMPLEKYC_VERIFY_API_PASSWORD: ${{secrets.SIMPLEKYC_VERIFY_API_PASSWORD}}
+          SIMPLEKYC_VERIFY_API_SUBSCRIPTION_KEY: ${{secrets.SIMPLEKYC_VERIFY_API_SUBSCRIPTION_KEY}}
         run: |
           cd nodifidb
           sudo apt-get update
           sudo apt-get install wkhtmltopdf -y
           composer test -- ${{ matrix.test-group }}
-

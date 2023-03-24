@@ -1,0 +1,315 @@
+{
+  "response": true,
+  "message": "Get App has successfully",
+  "applicationId": "8797-1228-2167-9243",
+  "responseCode": "SKYC-200",
+  "data": {
+    "reportDetails": {
+      "businessNumber": "43952017356",
+      "skycReference": "8797-1228-2167-9243",
+      "customerReference": "",
+      "createdOn": "21-03-2023 at 11:30 AM",
+      "userId": "UAT-Nodifi purple-uat",
+      "userGroup": "Nodifi",
+      "primaryCustomer": "HEARTBEAT CENTRE INCORPORATED AS THE OPERATOR OF A PBI"
+    },
+    "businessOverview": {
+      "legalBusinessName": "HEARTBEAT CENTRE INCORPORATED AS THE OPERATOR OF A PBI",
+      "entityType": "Other Unincorporated Entity",
+      "companyNumber": "",
+      "companyNumberStatus": "",
+      "businessNumber": "43952017356",
+      "businessNumberStatus": "Active from 03-12-2012",
+      "arbn": "",
+      "registeredOffice": "",
+      "principalPlaceOfBusiness": {},
+      "mailingAddress": "",
+      "registeredLocation": {},
+      "abrAddress": "NSW, 2450 Effective from: 09-10-2014",
+      "website": "",
+      "email": "",
+      "previousStateOfNumber": "",
+      "previousStateOfRegistration": "",
+      "duns": "",
+      "dateOfEstablishment": "03-12-2012",
+      "countryOfEstablishment": "Australia",
+      "typeOfCompany": "Other Unincorporated Entity",
+      "companyClass": "",
+      "companySubclass": "",
+      "typeOfNonProfit": "N\/A",
+      "phone": "",
+      "parentCompany": "",
+      "lineOfBusiness": "",
+      "sicCode": "",
+      "gstStatus": "",
+      "abnLastUpdated": "09-04-2019",
+      "nextReviewDate": "",
+      "dateDeRegistered": "",
+      "typeOfTrust": "",
+      "typeOfDistribution": "",
+      "legalBusinessNameOnAbr": ""
+    },
+    "reportSummary": [],
+    "formerNames": [],
+    "businessNames": [],
+    "tradingNames": [],
+    "abrHistoricalDetails": {
+      "entityName": [
+        {
+          "value": "HEARTBEAT CENTRE INCORPORATED AS THE OPERATOR OF A PBI",
+          "from": "03 Dec 2012",
+          "to": "(Current)"
+        }
+      ],
+      "abnStatus": [
+        {
+          "value": "Active",
+          "from": "03 Dec 2012",
+          "to": "(Current)"
+        }
+      ],
+      "entityType": "Other Unincorporated Entity",
+      "gst": [],
+      "mainBusinessLocation": [
+        {
+          "value": "NSW 2450",
+          "from": "09 Oct 2014",
+          "to": "(Current)"
+        },
+        {
+          "value": "NSW 2450",
+          "from": "03 Dec 2012",
+          "to": "09 Oct 2014"
+        }
+      ],
+      "businessName": [],
+      "tradingName": []
+    },
+    "interestedPersons": [],
+    "nonBeneficialOwnership": [],
+    "unidentified": [],
+    "intermediateBeneficialOwnership": [
+      {
+        "name": "HEARTBEAT CENTRE INCORPORATED AS THE OPERATOR OF A PBI",
+        "entityType": "Association",
+        "roles": "Primary Customer",
+        "ownershipPercentage": "100%",
+        "address": {
+          "type": null,
+          "lines": [],
+          "unit": null,
+          "number": null,
+          "street": null,
+          "neighbourhood": null,
+          "city": null,
+          "postalCode": null,
+          "state": null,
+          "country": null,
+          "countryName": null,
+          "pafId": null,
+          "startDate": null,
+          "endDate": null,
+          "coords": null,
+          "careOf": null,
+          "main": false,
+          "formatted": true,
+          "unformattedAddress": "",
+          "poBox": null,
+          "level": null,
+          "stairCase": null,
+          "entrance": null,
+          "suburb": null,
+          "cityDistrict": null,
+          "island": null,
+          "house": null,
+          "stateDistrict": null,
+          "countryRegion": null,
+          "sourceApi": null,
+          "sourceRole": null,
+          "raw": [],
+          "modified": null
+        },
+        "country": "AU",
+        "pepAndSanctions": "Not Checked",
+        "statusMediaCheck": "Not run",
+        "pcn": "",
+        "id": 791,
+        "abn": 0,
+        "acn": 0,
+        "other": "",
+        "sources": [
+          {
+            "source": "Australian Business Register (ABR)",
+            "extractDate": "21-03-2023",
+            "status": "Match Found"
+          },
+          {
+            "source": "AUSTRAC",
+            "extractDate": "21-03-2023",
+            "status": "Not a remitter"
+          },
+          {
+            "source": "ASIC Connect",
+            "extractDate": "21-03-2023",
+            "status": "No Match Found"
+          },
+          {
+            "source": "Parliament Members Record",
+            "extractDate": "",
+            "status": "The Service is down"
+          }
+        ],
+        "nameScreening": {},
+        "mediaCheck": {}
+      }
+    ],
+    "ultimateOwnership": {
+      "naturalPeople": [],
+      "holdingEntities": []
+    },
+    "flagsToInvestigate": [
+      {
+        "colour": "Orange",
+        "name": "HEARTBEAT CENTRE INCORPORATED AS THE OPERATOR OF A PBI ",
+        "flagDetail": "No Significant Shareholders",
+        "descriptor": "noSignificantShareholders"
+      }
+    ],
+    "entitiesDetail": [
+      {
+        "name": "HEARTBEAT CENTRE INCORPORATED AS THE OPERATOR OF A PBI",
+        "sources": [
+          {
+            "source": "Australian Business Register (ABR)",
+            "extractDate": "21-03-2023",
+            "status": "Match Found"
+          },
+          {
+            "source": "AUSTRAC",
+            "extractDate": "21-03-2023",
+            "status": "Not a remitter"
+          },
+          {
+            "source": "ASIC Connect",
+            "extractDate": "21-03-2023",
+            "status": "No Match Found"
+          },
+          {
+            "source": "Parliament Members Record",
+            "extractDate": "",
+            "status": "The Service is down"
+          }
+        ],
+        "entityDetails": {
+          "legalBusinessName": "HEARTBEAT CENTRE INCORPORATED AS THE OPERATOR OF A PBI",
+          "entityType": "Other Unincorporated Entity",
+          "companyNumber": "",
+          "companyNumberStatus": "",
+          "businessNumber": "43952017356",
+          "businessNumberStatus": "Active from 03-12-2012",
+          "arbn": "",
+          "registeredOffice": "",
+          "principalPlaceOfBusiness": {},
+          "mailingAddress": "",
+          "registeredLocation": {},
+          "abrAddress": "NSW, 2450 Effective from: 09-10-2014",
+          "website": "",
+          "email": "",
+          "previousStateOfNumber": "",
+          "previousStateOfRegistration": "",
+          "duns": "",
+          "dateOfEstablishment": "03-12-2012",
+          "countryOfEstablishment": "Australia",
+          "typeOfCompany": "Other Unincorporated Entity",
+          "companyClass": "",
+          "companySubclass": "",
+          "typeOfNonProfit": "N\/A",
+          "phone": "",
+          "parentCompany": "",
+          "lineOfBusiness": "",
+          "sicCode": "",
+          "gstStatus": "",
+          "abnLastUpdated": "09-04-2019",
+          "nextReviewDate": "",
+          "dateDeRegistered": "",
+          "typeOfTrust": "",
+          "typeOfDistribution": "",
+          "legalBusinessNameOnAbr": ""
+        },
+        "formerNames": [],
+        "businessNames": [],
+        "tradingNames": [],
+        "abrHistoricalDetails": {
+          "entityName": [
+            {
+              "value": "HEARTBEAT CENTRE INCORPORATED AS THE OPERATOR OF A PBI",
+              "from": "03 Dec 2012",
+              "to": "(Current)"
+            }
+          ],
+          "abnStatus": [
+            {
+              "value": "Active",
+              "from": "03 Dec 2012",
+              "to": "(Current)"
+            }
+          ],
+          "entityType": "Other Unincorporated Entity",
+          "gst": [],
+          "mainBusinessLocation": [
+            {
+              "value": "NSW 2450",
+              "from": "09 Oct 2014",
+              "to": "(Current)"
+            },
+            {
+              "value": "NSW 2450",
+              "from": "03 Dec 2012",
+              "to": "09 Oct 2014"
+            }
+          ],
+          "businessName": [],
+          "tradingName": []
+        },
+        "primaryCustomerCheckedAsic": [],
+        "ultimateBosCheckedAsic": [],
+        "acncDetails": [],
+        "ownershipStructure": {
+          "issuedCapital": [],
+          "shareholders": [],
+          "partner": []
+        },
+        "officerRoles": [],
+        "additionalInformation": [],
+        "generalEnquiries": [],
+        "documentsLodgedWithAsic": [],
+        "austrac": {},
+        "fairTrading": {},
+        "trusts": {},
+        "professionalRegisterVerification": []
+      }
+    ],
+    "googleSearchScreenshots": [],
+    "googleNewsScreenshots": [],
+    "weblinks": {
+      "tree": "https:\/\/purple-uat.simplekyc.com\/autologin\/16?expires=2310078661&path=S-QQBF0Ut0EVVVTUVZkQtM1LpBXYtUWZyR3L-S&signature=4fda72e8c659cbf4b72d50f29d0221d960c362416bd79bfb6b51d39b412cf76b",
+      "report": "https:\/\/purple-uat.simplekyc.com\/autologin\/16?expires=2310078661&path=S-QQBF0Ut0EVVVTUVZkQtM1L0J3bwVmctkGch9SZyVHdjVnc0N3L-S&signature=510739072dd3682a000e28e16ead0c82756b9de0ad33fad296cf50077002c519"
+    },
+    "settingsApplied": {
+      "countryRiskLevel": "Afghanistan (extreme risk), Bosnia and Herzegovina (extreme risk), Korea, Democratic People´s Republic of (extreme risk), Guyana (extreme risk), Iran (Islamic Republic of) (extreme risk), Iraq (extreme risk), Lao People´s Democratic Republic (extreme risk), Syrian Arab Republic (extreme risk), Uganda (extreme risk), Vanuatu (extreme risk), Yemen (extreme risk)",
+      "beneficialOwnershipControl": "",
+      "beneficialOwnershipUltimateControl": {
+        "beneficialOwnershipThreshold": ">= 25%",
+        "ownershipCalculationMethod": "Total Outstanding Shares",
+        "calculateBasedOffIssuedSharesOrAllocatedShares": "100 % = Number of Allocated Shares"
+      },
+      "jointOwnershipSettings": "Duplicated over shareholding entities",
+      "visualTreeAutomaticPullSettings": {
+        "stopAtLessThanTwentyFivePercentDefinedAsBeneficialOwnership": "Yes",
+        "stopIfHitMaximumOfRegistryPulls": 6,
+        "stopIfNonBeneficiallyOwned": "No",
+        "stopIfCompanyIsAShareholderOfANonBeneficiallyOwnedCompany": "Yes"
+      }
+    }
+  }
+}

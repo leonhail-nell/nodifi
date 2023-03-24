@@ -1,0 +1,551 @@
+{
+  "response": true,
+  "message": "OK. New application created successfully",
+  "applicationId": "5361-8109-6671-4257",
+  "responseCode": "SKYC-200",
+  "data": {
+    "applicationId": "5361-8109-6671-4257",
+    "treeUrl": "https:\/\/purple-uat.simplekyc.com\/autologin\/16?expires=2309569833&path=S-QQBF0Ut0EVJJTUVZkQtM1LpBXYtUWZyR3L-S&signature=cb523094c0500e604faf096f547fd67d82c847bbd559d37db334dbc8b09bb6a9",
+    "reportUrl": "https:\/\/purple-uat.simplekyc.com\/autologin\/16?expires=2309569833&path=S-QQBF0Ut0EVJJTUVZkQtM1L0J3bwVmctkGch9SZyVHdjVnc0N3L-S&signature=2eb61cb96d1335a4d893ea3b6056f92febbc8c3f78b1837ee2c066fb922b21fe",
+    "guestUrl": "https:\/\/purple-uat.simplekyc.com\/autologin\/16?expires=2309569833&path=S-QQBFUes52bkFWZy9zUt0EVJJTUVZkQtM1LpBXYtUWZyR3L-S&signature=45aecd46d3f668c82f1405436722aa6dc7b3abaf4ea6707dce8892d14007cf1a",
+    "pdfUrl": "https:\/\/purple-uat.simplekyc.com\/structure\/preview-report\/download\/L-eyJpdiI6InlVRnZJdlJ3eDFWMmtXNExMTHNMeWc9PSIsInZhbHVlIjoiSXBWVTlrXC9KUTBUV1hKZThObGswWWc9PSIsIm1hYyI6IjQ3ODU5MTBjZjFiMDFiMmYwMzJkNGEyZGEwYzc3ZDk3NWM3YjU4MDRiYzMyYjIxZmE4OTljYzQxNTZmMDQ2MGQifQ-L?token=1560595902",
+    "businessOverview": {
+      "registeredOffice": {
+        "type": "Registered Office",
+        "lines": [],
+        "unit": null,
+        "number": "111",
+        "street": "Eagle Street",
+        "neighbourhood": null,
+        "city": "Brisbane",
+        "postalCode": "4000",
+        "state": "QLD",
+        "country": "AU",
+        "countryName": "AUSTRALIA",
+        "pafId": null,
+        "startDate": null,
+        "endDate": null,
+        "coords": null,
+        "careOf": null,
+        "main": false,
+        "formatted": true,
+        "unformattedAddress": "LEVEL 26, 111 EAGLE STREET, BRISBANE, QLD, 4000, AU",
+        "poBox": null,
+        "level": "level 26",
+        "stairCase": null,
+        "entrance": null,
+        "suburb": null,
+        "cityDistrict": null,
+        "island": null,
+        "house": null,
+        "stateDistrict": null,
+        "countryRegion": null,
+        "sourceApi": null,
+        "sourceRole": null,
+        "raw": [
+          {
+            "label": "level",
+            "value": "level 26"
+          },
+          {
+            "label": "houseNumber",
+            "value": "111"
+          },
+          {
+            "label": "street",
+            "value": "Eagle Street"
+          },
+          {
+            "label": "city",
+            "value": "Brisbane"
+          },
+          {
+            "label": "state",
+            "value": "QLD"
+          },
+          {
+            "label": "postalCode",
+            "value": "4000"
+          },
+          {
+            "label": "country",
+            "value": "AUSTRALIA"
+          },
+          {
+            "label": "countryCode",
+            "value": "AU"
+          }
+        ],
+        "modified": false
+      },
+      "principalPlaceOfBusiness": {
+        "type": "Principal Place of Business",
+        "lines": [],
+        "unit": null,
+        "number": "256-262",
+        "street": "Marion Road",
+        "neighbourhood": null,
+        "city": null,
+        "postalCode": "5037",
+        "state": "SA",
+        "country": "AU",
+        "countryName": "AUSTRALIA",
+        "pafId": null,
+        "startDate": null,
+        "endDate": null,
+        "coords": null,
+        "careOf": null,
+        "main": false,
+        "formatted": true,
+        "unformattedAddress": "'A' LEVEL 1, 256-262 MARION ROAD, NETLEY, SA, 5037, AU",
+        "poBox": null,
+        "level": "a level 1",
+        "stairCase": null,
+        "entrance": null,
+        "suburb": "Netley",
+        "cityDistrict": null,
+        "island": null,
+        "house": null,
+        "stateDistrict": null,
+        "countryRegion": null,
+        "sourceApi": null,
+        "sourceRole": null,
+        "raw": [
+          {
+            "label": "level",
+            "value": "a level 1"
+          },
+          {
+            "label": "houseNumber",
+            "value": "256-262"
+          },
+          {
+            "label": "street",
+            "value": "Marion Road"
+          },
+          {
+            "label": "suburb",
+            "value": "Netley"
+          },
+          {
+            "label": "state",
+            "value": "SA"
+          },
+          {
+            "label": "postalCode",
+            "value": "5037"
+          },
+          {
+            "label": "country",
+            "value": "AUSTRALIA"
+          },
+          {
+            "label": "countryCode",
+            "value": "AU"
+          }
+        ],
+        "modified": false
+      },
+      "mailingAddress": null,
+      "abrAddress": "SA, 5037 Effective from: 05 Dec 2022",
+      "website": "nodifi.com.au",
+      "email": "",
+      "duns": 744790203,
+      "dateOfEstablishment": "18-12-2018",
+      "countryOfEstablishment": "Australia",
+      "typeOfCompany": "Australian Private Company",
+      "companyClass": "Limited By Shares",
+      "companySubclass": "Proprietary  Company",
+      "typeOfNonProfit": "N\/A",
+      "phone": "",
+      "parentCompany": "",
+      "lineOfBusiness": "INSURANCE BROKERS",
+      "sicCode": "6411: Engaged as insurance agents, brokers, and service ",
+      "gstStatus": "Effective from: 01 Apr 2019",
+      "abnLastUpdated": "11-01-2023",
+      "typeOfTrust": "",
+      "typeOfDistribution": "",
+      "legalBusinessNameOnAbr": "",
+      "legalBusinessName": "NODIFI PTY LTD",
+      "companyNumber": "619419028",
+      "companyNumberStatus": "Registered"
+    },
+    "persons": [
+      {
+        "skycId": "",
+        "firstName": "NICOLE",
+        "middleName": "JAYNE",
+        "lastName": "GLEN",
+        "dob": "10-10-1971",
+        "verificationId": "unknown",
+        "addresses": [
+          {
+            "type": "Physical Address",
+            "lines": [],
+            "unit": null,
+            "number": "217",
+            "street": "Uhlmann Road",
+            "neighbourhood": null,
+            "city": null,
+            "postalCode": "4505",
+            "state": "QLD",
+            "country": "AU",
+            "countryName": "AUSTRALIA",
+            "pafId": null,
+            "startDate": null,
+            "endDate": null,
+            "coords": null,
+            "careOf": null,
+            "main": true,
+            "formatted": true,
+            "unformattedAddress": "217 UHLMANN ROAD, BURPENGARY, QLD, 4505, AU",
+            "poBox": null,
+            "level": null,
+            "stairCase": null,
+            "entrance": null,
+            "suburb": "Burpengary",
+            "cityDistrict": null,
+            "island": null,
+            "house": null,
+            "stateDistrict": null,
+            "countryRegion": null,
+            "sourceApi": "ASIC",
+            "sourceRole": "Director",
+            "raw": [
+              {
+                "label": "houseNumber",
+                "value": "217"
+              },
+              {
+                "label": "street",
+                "value": "Uhlmann Road"
+              },
+              {
+                "label": "suburb",
+                "value": "Burpengary"
+              },
+              {
+                "label": "state",
+                "value": "QLD"
+              },
+              {
+                "label": "postalCode",
+                "value": "4505"
+              },
+              {
+                "label": "country",
+                "value": "AUSTRALIA"
+              },
+              {
+                "label": "countryCode",
+                "value": "AU"
+              }
+            ],
+            "modified": null
+          }
+        ],
+        "beneficialOwnership": 0,
+        "nonBeneficialOwnership": 0,
+        "ownershipTotal": 0,
+        "roles": [
+          "Director"
+        ],
+        "openSearch": "",
+        "country": "AU",
+        "signatory": "",
+        "pepAndSanctions": "",
+        "mediaCheck": "",
+        "flags": []
+      },
+      {
+        "skycId": "",
+        "firstName": "THOMAS",
+        "middleName": "",
+        "lastName": "CAESAROWICZ",
+        "dob": "10-06-1988",
+        "verificationId": "unknown",
+        "addresses": [
+          {
+            "type": "Physical Address",
+            "lines": [],
+            "unit": null,
+            "number": "8",
+            "street": "Gore Street",
+            "neighbourhood": null,
+            "city": null,
+            "postalCode": "5045",
+            "state": "SA",
+            "country": "AU",
+            "countryName": "AUSTRALIA",
+            "pafId": null,
+            "startDate": null,
+            "endDate": null,
+            "coords": null,
+            "careOf": null,
+            "main": true,
+            "formatted": true,
+            "unformattedAddress": "8 GORE STREET, GLENELG NORTH, SA, 5045, AU",
+            "poBox": null,
+            "level": null,
+            "stairCase": null,
+            "entrance": null,
+            "suburb": "Glenelg North",
+            "cityDistrict": null,
+            "island": null,
+            "house": null,
+            "stateDistrict": null,
+            "countryRegion": null,
+            "sourceApi": "ASIC",
+            "sourceRole": "Director",
+            "raw": [
+              {
+                "label": "houseNumber",
+                "value": "8"
+              },
+              {
+                "label": "street",
+                "value": "Gore Street"
+              },
+              {
+                "label": "suburb",
+                "value": "Glenelg North"
+              },
+              {
+                "label": "state",
+                "value": "SA"
+              },
+              {
+                "label": "postalCode",
+                "value": "5045"
+              },
+              {
+                "label": "country",
+                "value": "AUSTRALIA"
+              },
+              {
+                "label": "countryCode",
+                "value": "AU"
+              }
+            ],
+            "modified": null
+          }
+        ],
+        "beneficialOwnership": 0,
+        "nonBeneficialOwnership": 0,
+        "ownershipTotal": 0,
+        "roles": [
+          "Director"
+        ],
+        "openSearch": "",
+        "country": "AU",
+        "signatory": "",
+        "pepAndSanctions": "",
+        "mediaCheck": "",
+        "flags": []
+      },
+      {
+        "skycId": "",
+        "firstName": "SAM",
+        "middleName": "RAYMOND",
+        "lastName": "WHITE",
+        "dob": "15-03-1971",
+        "verificationId": "unknown",
+        "addresses": [
+          {
+            "type": "Physical Address",
+            "lines": [],
+            "unit": null,
+            "number": "14",
+            "street": "Dumaresq Road",
+            "neighbourhood": null,
+            "city": null,
+            "postalCode": "2029",
+            "state": "NSW",
+            "country": "AU",
+            "countryName": "AUSTRALIA",
+            "pafId": null,
+            "startDate": null,
+            "endDate": null,
+            "coords": null,
+            "careOf": null,
+            "main": true,
+            "formatted": true,
+            "unformattedAddress": "14 DUMARESQ ROAD, ROSE BAY, NSW, 2029, AU",
+            "poBox": null,
+            "level": null,
+            "stairCase": null,
+            "entrance": null,
+            "suburb": "Rose Bay",
+            "cityDistrict": null,
+            "island": null,
+            "house": null,
+            "stateDistrict": null,
+            "countryRegion": null,
+            "sourceApi": "ASIC",
+            "sourceRole": "Director",
+            "raw": [
+              {
+                "label": "houseNumber",
+                "value": "14"
+              },
+              {
+                "label": "street",
+                "value": "Dumaresq Road"
+              },
+              {
+                "label": "suburb",
+                "value": "Rose Bay"
+              },
+              {
+                "label": "state",
+                "value": "NSW"
+              },
+              {
+                "label": "postalCode",
+                "value": "2029"
+              },
+              {
+                "label": "country",
+                "value": "AUSTRALIA"
+              },
+              {
+                "label": "countryCode",
+                "value": "AU"
+              }
+            ],
+            "modified": null
+          }
+        ],
+        "beneficialOwnership": 0,
+        "nonBeneficialOwnership": 0,
+        "ownershipTotal": 0,
+        "roles": [
+          "Director"
+        ],
+        "openSearch": "",
+        "country": "AU",
+        "signatory": "",
+        "pepAndSanctions": "",
+        "mediaCheck": "",
+        "flags": []
+      },
+      {
+        "skycId": "",
+        "firstName": "EWEN",
+        "middleName": "KENNETH",
+        "lastName": "STAFFORD",
+        "dob": "17-11-1963",
+        "verificationId": "unknown",
+        "addresses": [
+          {
+            "type": "Physical Address",
+            "lines": [],
+            "unit": "unit 2",
+            "number": "256",
+            "street": "Walsh Street",
+            "neighbourhood": null,
+            "city": null,
+            "postalCode": "3141",
+            "state": "VIC",
+            "country": "AU",
+            "countryName": "AUSTRALIA",
+            "pafId": null,
+            "startDate": null,
+            "endDate": null,
+            "coords": null,
+            "careOf": null,
+            "main": true,
+            "formatted": true,
+            "unformattedAddress": "UNIT 2, 256 WALSH STREET, SOUTH YARRA, VIC, 3141, AU",
+            "poBox": null,
+            "level": null,
+            "stairCase": null,
+            "entrance": null,
+            "suburb": "South Yarra",
+            "cityDistrict": null,
+            "island": null,
+            "house": null,
+            "stateDistrict": null,
+            "countryRegion": null,
+            "sourceApi": "ASIC",
+            "sourceRole": "Director",
+            "raw": [
+              {
+                "label": "unit",
+                "value": "unit 2"
+              },
+              {
+                "label": "houseNumber",
+                "value": "256"
+              },
+              {
+                "label": "street",
+                "value": "Walsh Street"
+              },
+              {
+                "label": "suburb",
+                "value": "South Yarra"
+              },
+              {
+                "label": "state",
+                "value": "VIC"
+              },
+              {
+                "label": "postalCode",
+                "value": "3141"
+              },
+              {
+                "label": "country",
+                "value": "AUSTRALIA"
+              },
+              {
+                "label": "countryCode",
+                "value": "AU"
+              }
+            ],
+            "modified": null
+          }
+        ],
+        "beneficialOwnership": 0,
+        "nonBeneficialOwnership": 0,
+        "ownershipTotal": 0,
+        "roles": [
+          "Director"
+        ],
+        "openSearch": "",
+        "country": "AU",
+        "signatory": "",
+        "pepAndSanctions": "",
+        "mediaCheck": "",
+        "flags": []
+      }
+    ],
+    "nonPersons": [],
+    "flagsToInvestigate": [
+      {
+        "colour": "Blue",
+        "name": "LOAN MARKET GROUP ASSET FINANCE PTY LTD ",
+        "flagDetail": "Please pull registry information to get entity status.",
+        "descriptor": "statusFlag"
+      },
+      {
+        "colour": "Blue",
+        "name": "LOAN MARKET GROUP ASSET FINANCE PTY LTD ",
+        "flagDetail": "Asic pull below config threshold. Please pull manually in tree.",
+        "descriptor": "pulledFailFlag"
+      },
+      {
+        "colour": "Red",
+        "name": "LOAN MARKET GROUP ASSET FINANCE PTY LTD ",
+        "flagDetail": "Non Beneficially Held Shares detected, with ownership greater than 25% of the investigated entity.",
+        "descriptor": "nonBeneficiallyHeldSharesFlag"
+      },
+      {
+        "colour": "Orange",
+        "name": "NODIFI PTY LTD ",
+        "flagDetail": "No Significant Shareholders",
+        "descriptor": "noSignificantShareholders"
+      }
+    ]
+  }
+}

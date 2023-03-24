@@ -1,0 +1,12 @@
+{
+  "errorId": "ERROR-401",
+  "message": "User access rejected",
+  "informationLink": "",
+  "details": {
+    "errorCode": "SK-401-1",
+    "issue": "User access rejected",
+    "field": "",
+    "location": "",
+    "value": ""
+  }
+}

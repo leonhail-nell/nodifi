@@ -1,0 +1,329 @@
+{
+  "response": true,
+  "message": "Get App has successfully",
+  "applicationId": "3167-9554-1971-1552",
+  "responseCode": "SKYC-200",
+  "data": {
+    "reportDetails": {
+      "businessNumber": "62950639680",
+      "skycReference": "3167-9554-1971-1552",
+      "customerReference": "",
+      "createdOn": "21-03-2023 at 11:31 AM",
+      "userId": "UAT-Nodifi purple-uat",
+      "userGroup": "Nodifi",
+      "primaryCustomer": "DEPARTMENT OF DEFENCE"
+    },
+    "businessOverview": {
+      "legalBusinessName": "DEPARTMENT OF DEFENCE",
+      "entityType": "Commonwealth Government Entity",
+      "companyNumber": "",
+      "companyNumberStatus": "",
+      "businessNumber": "62950639680",
+      "businessNumberStatus": "Active from 01-11-1999",
+      "arbn": "",
+      "registeredOffice": "",
+      "principalPlaceOfBusiness": {},
+      "mailingAddress": "",
+      "registeredLocation": "",
+      "abrAddress": "WA, 6010 Effective from: 08-06-2000",
+      "website": "",
+      "email": "",
+      "previousStateOfNumber": "",
+      "previousStateOfRegistration": "",
+      "duns": "",
+      "dateOfEstablishment": "",
+      "countryOfEstablishment": "",
+      "typeOfCompany": "Commonwealth Government Entity",
+      "companyClass": "",
+      "companySubclass": "",
+      "typeOfNonProfit": "N\/A",
+      "phone": "",
+      "parentCompany": "",
+      "lineOfBusiness": "",
+      "sicCode": "",
+      "gstStatus": "",
+      "abnLastUpdated": "08-06-2000",
+      "nextReviewDate": "",
+      "dateDeRegistered": "",
+      "typeOfTrust": "",
+      "typeOfDistribution": "",
+      "legalBusinessNameOnAbr": ""
+    },
+    "reportSummary": [],
+    "formerNames": [],
+    "businessNames": [],
+    "tradingNames": [
+      {
+        "name": "11\/28 RWAR ALL RANKS MESS KARRAKATTA",
+        "effectiveFrom": "08-06-2000",
+        "effectiveTo": "(Current)"
+      }
+    ],
+    "abrHistoricalDetails": {
+      "entityName": [
+        {
+          "value": "DEPARTMENT OF DEFENCE",
+          "from": "08 Jun 2000",
+          "to": "(Current)"
+        }
+      ],
+      "abnStatus": [
+        {
+          "value": "Active",
+          "from": "01 Nov 1999",
+          "to": "(Current)"
+        }
+      ],
+      "entityType": "Commonwealth Government Entity",
+      "gst": [],
+      "mainBusinessLocation": [
+        {
+          "value": "WA 6010",
+          "from": "08 Jun 2000",
+          "to": "(Current)"
+        }
+      ],
+      "businessName": [],
+      "tradingName": [
+        {
+          "name": "11\/28 RWAR ALL RANKS MESS KARRAKATTA",
+          "effectiveFrom": "08 Jun 2000",
+          "effectiveTo": "(Current)"
+        }
+      ]
+    },
+    "interestedPersons": [],
+    "nonBeneficialOwnership": [],
+    "unidentified": [],
+    "intermediateBeneficialOwnership": [
+      {
+        "name": "DEPARTMENT OF DEFENCE",
+        "entityType": "Government Body",
+        "roles": "Primary Customer",
+        "ownershipPercentage": "100%",
+        "address": {
+          "type": null,
+          "lines": [],
+          "unit": null,
+          "number": null,
+          "street": null,
+          "neighbourhood": null,
+          "city": null,
+          "postalCode": null,
+          "state": null,
+          "country": null,
+          "countryName": null,
+          "pafId": null,
+          "startDate": null,
+          "endDate": null,
+          "coords": null,
+          "careOf": null,
+          "main": false,
+          "formatted": true,
+          "unformattedAddress": "",
+          "poBox": null,
+          "level": null,
+          "stairCase": null,
+          "entrance": null,
+          "suburb": null,
+          "cityDistrict": null,
+          "island": null,
+          "house": null,
+          "stateDistrict": null,
+          "countryRegion": null,
+          "sourceApi": null,
+          "sourceRole": null,
+          "raw": [],
+          "modified": null
+        },
+        "country": "AU",
+        "pepAndSanctions": "Not Checked",
+        "statusMediaCheck": "Not run",
+        "pcn": "",
+        "id": 792,
+        "abn": 0,
+        "acn": 0,
+        "other": "",
+        "sources": [
+          {
+            "source": "Australian Business Register (ABR)",
+            "extractDate": "21-03-2023",
+            "status": "Match Found"
+          },
+          {
+            "source": "AUSTRAC",
+            "extractDate": "21-03-2023",
+            "status": "Not a remitter"
+          },
+          {
+            "source": "ASIC Connect",
+            "extractDate": "21-03-2023",
+            "status": "The Service is down"
+          },
+          {
+            "source": "Parliament Members Record",
+            "extractDate": "",
+            "status": "The Service is down"
+          }
+        ],
+        "nameScreening": {},
+        "mediaCheck": {}
+      }
+    ],
+    "ultimateOwnership": {
+      "naturalPeople": [],
+      "holdingEntities": []
+    },
+    "flagsToInvestigate": [
+      {
+        "colour": "Orange",
+        "name": "DEPARTMENT OF DEFENCE ",
+        "flagDetail": "No Significant Shareholders",
+        "descriptor": "noSignificantShareholders"
+      }
+    ],
+    "entitiesDetail": [
+      {
+        "name": "DEPARTMENT OF DEFENCE",
+        "sources": [
+          {
+            "source": "Australian Business Register (ABR)",
+            "extractDate": "21-03-2023",
+            "status": "Match Found"
+          },
+          {
+            "source": "AUSTRAC",
+            "extractDate": "21-03-2023",
+            "status": "Not a remitter"
+          },
+          {
+            "source": "ASIC Connect",
+            "extractDate": "21-03-2023",
+            "status": "The Service is down"
+          },
+          {
+            "source": "Parliament Members Record",
+            "extractDate": "",
+            "status": "The Service is down"
+          }
+        ],
+        "entityDetails": {
+          "legalBusinessName": "DEPARTMENT OF DEFENCE",
+          "entityType": "Commonwealth Government Entity",
+          "companyNumber": "",
+          "companyNumberStatus": "",
+          "businessNumber": "62950639680",
+          "businessNumberStatus": "Active from 01-11-1999",
+          "arbn": "",
+          "registeredOffice": "",
+          "principalPlaceOfBusiness": {},
+          "mailingAddress": "",
+          "registeredLocation": "",
+          "abrAddress": "WA, 6010 Effective from: 08-06-2000",
+          "website": "",
+          "email": "",
+          "previousStateOfNumber": "",
+          "previousStateOfRegistration": "",
+          "duns": "",
+          "dateOfEstablishment": "",
+          "countryOfEstablishment": "",
+          "typeOfCompany": "Commonwealth Government Entity",
+          "companyClass": "",
+          "companySubclass": "",
+          "typeOfNonProfit": "N\/A",
+          "phone": "",
+          "parentCompany": "",
+          "lineOfBusiness": "",
+          "sicCode": "",
+          "gstStatus": "",
+          "abnLastUpdated": "08-06-2000",
+          "nextReviewDate": "",
+          "dateDeRegistered": "",
+          "typeOfTrust": "",
+          "typeOfDistribution": "",
+          "legalBusinessNameOnAbr": ""
+        },
+        "formerNames": [],
+        "businessNames": [],
+        "tradingNames": [
+          {
+            "name": "11\/28 RWAR ALL RANKS MESS KARRAKATTA",
+            "effectiveFrom": "08-06-2000",
+            "effectiveTo": "(Current)"
+          }
+        ],
+        "abrHistoricalDetails": {
+          "entityName": [
+            {
+              "value": "DEPARTMENT OF DEFENCE",
+              "from": "08 Jun 2000",
+              "to": "(Current)"
+            }
+          ],
+          "abnStatus": [
+            {
+              "value": "Active",
+              "from": "01 Nov 1999",
+              "to": "(Current)"
+            }
+          ],
+          "entityType": "Commonwealth Government Entity",
+          "gst": [],
+          "mainBusinessLocation": [
+            {
+              "value": "WA 6010",
+              "from": "08 Jun 2000",
+              "to": "(Current)"
+            }
+          ],
+          "businessName": [],
+          "tradingName": [
+            {
+              "name": "11\/28 RWAR ALL RANKS MESS KARRAKATTA",
+              "effectiveFrom": "08 Jun 2000",
+              "effectiveTo": "(Current)"
+            }
+          ]
+        },
+        "primaryCustomerCheckedAsic": [],
+        "ultimateBosCheckedAsic": [],
+        "acncDetails": [],
+        "ownershipStructure": {
+          "issuedCapital": [],
+          "shareholders": [],
+          "partner": []
+        },
+        "officerRoles": [],
+        "additionalInformation": [],
+        "generalEnquiries": [],
+        "documentsLodgedWithAsic": [],
+        "austrac": {},
+        "fairTrading": {},
+        "trusts": {},
+        "professionalRegisterVerification": []
+      }
+    ],
+    "googleSearchScreenshots": [],
+    "googleNewsScreenshots": [],
+    "weblinks": {
+      "tree": "https:\/\/purple-uat.simplekyc.com\/autologin\/16?expires=2310078755&path=S-QQBF0Ut0EVZdXUVZkQtM1LpBXYtUWZyR3L-S&signature=bd8853c056f045c91516516cd0d623cd3e2f3d0c1c634e4085586b50069ac6f6",
+      "report": "https:\/\/purple-uat.simplekyc.com\/autologin\/16?expires=2310078755&path=S-QQBF0Ut0EVZdXUVZkQtM1L0J3bwVmctkGch9SZyVHdjVnc0N3L-S&signature=040a2c65b0e90dee0135dee9187ea93d7b41955a14ab4045d19d28ca461b1224"
+    },
+    "settingsApplied": {
+      "countryRiskLevel": "Afghanistan (extreme risk), Bosnia and Herzegovina (extreme risk), Korea, Democratic People´s Republic of (extreme risk), Guyana (extreme risk), Iran (Islamic Republic of) (extreme risk), Iraq (extreme risk), Lao People´s Democratic Republic (extreme risk), Syrian Arab Republic (extreme risk), Uganda (extreme risk), Vanuatu (extreme risk), Yemen (extreme risk)",
+      "beneficialOwnershipControl": "director, signatory",
+      "beneficialOwnershipUltimateControl": {
+        "beneficialOwnershipThreshold": ">= 25%",
+        "ownershipCalculationMethod": "Total Outstanding Shares",
+        "calculateBasedOffIssuedSharesOrAllocatedShares": "100 % = Number of Allocated Shares"
+      },
+      "jointOwnershipSettings": "Duplicated over shareholding entities",
+      "visualTreeAutomaticPullSettings": {
+        "stopAtLessThanTwentyFivePercentDefinedAsBeneficialOwnership": "Yes",
+        "stopIfHitMaximumOfRegistryPulls": 6,
+        "stopIfNonBeneficiallyOwned": "No",
+        "stopIfCompanyIsAShareholderOfANonBeneficiallyOwnedCompany": "Yes"
+      }
+    }
+  }
+}

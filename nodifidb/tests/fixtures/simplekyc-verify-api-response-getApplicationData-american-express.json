@@ -1,0 +1,3494 @@
+{
+  "response": true,
+  "message": "Get App has successfully",
+  "applicationId": "5708-3215-4254-7430",
+  "responseCode": "SKYC-200",
+  "data": {
+    "reportDetails": {
+      "businessNumber": "92108952085",
+      "skycReference": "5708-3215-4254-7430",
+      "customerReference": "",
+      "createdOn": "21-03-2023 at 11:10 AM",
+      "userId": "UAT-Nodifi purple-uat",
+      "userGroup": "Nodifi",
+      "primaryCustomer": "AMERICAN EXPRESS AUSTRALIA LIMITED"
+    },
+    "businessOverview": {
+      "legalBusinessName": "AMERICAN EXPRESS AUSTRALIA LIMITED",
+      "entityType": "Australian Public Company",
+      "companyNumber": "108952085",
+      "companyNumberStatus": "Registered",
+      "businessNumber": "92108952085",
+      "businessNumberStatus": "Active from 01-08-2004",
+      "arbn": "",
+      "registeredOffice": {
+        "type": "Registered Office",
+        "lines": [],
+        "unit": null,
+        "number": "12",
+        "street": "Shelley Street",
+        "neighbourhood": null,
+        "city": null,
+        "postalCode": "2000",
+        "state": "NSW",
+        "country": "AU",
+        "countryName": "AUSTRALIA",
+        "pafId": null,
+        "startDate": null,
+        "endDate": null,
+        "coords": null,
+        "careOf": null,
+        "main": false,
+        "formatted": true,
+        "unformattedAddress": "'AMERICAN EXPRESS' HOUSE LEVEL 1, 12 SHELLEY STREET, SYDNEY, NSW, 2000, AU",
+        "poBox": null,
+        "level": "level 1",
+        "stairCase": null,
+        "entrance": null,
+        "suburb": "Sydney",
+        "cityDistrict": null,
+        "island": null,
+        "house": "american express house",
+        "stateDistrict": null,
+        "countryRegion": null,
+        "sourceApi": "ASIC",
+        "sourceRole": null,
+        "raw": [
+          {
+            "label": "house",
+            "value": "american express house"
+          },
+          {
+            "label": "level",
+            "value": "level 1"
+          },
+          {
+            "label": "houseNumber",
+            "value": "12"
+          },
+          {
+            "label": "street",
+            "value": "Shelley Street"
+          },
+          {
+            "label": "suburb",
+            "value": "Sydney"
+          },
+          {
+            "label": "state",
+            "value": "NSW"
+          },
+          {
+            "label": "postalCode",
+            "value": "2000"
+          },
+          {
+            "label": "country",
+            "value": "AUSTRALIA"
+          },
+          {
+            "label": "countryCode",
+            "value": "AU"
+          }
+        ],
+        "modified": false
+      },
+      "principalPlaceOfBusiness": {
+        "type": "Principal Place of Business",
+        "lines": [],
+        "unit": null,
+        "number": "12",
+        "street": "Shelley Street",
+        "neighbourhood": null,
+        "city": null,
+        "postalCode": "2000",
+        "state": "NSW",
+        "country": "AU",
+        "countryName": "AUSTRALIA",
+        "pafId": null,
+        "startDate": null,
+        "endDate": null,
+        "coords": null,
+        "careOf": null,
+        "main": true,
+        "formatted": true,
+        "unformattedAddress": "'AMERICAN EXPRESS' HOUSE LEVEL 1, 12 SHELLEY STREET, SYDNEY, NSW, 2000, AU",
+        "poBox": null,
+        "level": "level 1",
+        "stairCase": null,
+        "entrance": null,
+        "suburb": "Sydney",
+        "cityDistrict": null,
+        "island": null,
+        "house": "american express house",
+        "stateDistrict": null,
+        "countryRegion": null,
+        "sourceApi": "ASIC",
+        "sourceRole": null,
+        "raw": [
+          {
+            "label": "house",
+            "value": "american express house"
+          },
+          {
+            "label": "level",
+            "value": "level 1"
+          },
+          {
+            "label": "houseNumber",
+            "value": "12"
+          },
+          {
+            "label": "street",
+            "value": "Shelley Street"
+          },
+          {
+            "label": "suburb",
+            "value": "Sydney"
+          },
+          {
+            "label": "state",
+            "value": "NSW"
+          },
+          {
+            "label": "postalCode",
+            "value": "2000"
+          },
+          {
+            "label": "country",
+            "value": "AUSTRALIA"
+          },
+          {
+            "label": "countryCode",
+            "value": "AU"
+          }
+        ],
+        "modified": false
+      },
+      "mailingAddress": {},
+      "registeredLocation": {
+        "type": "Registered Location",
+        "lines": [],
+        "unit": null,
+        "number": null,
+        "street": null,
+        "neighbourhood": null,
+        "city": null,
+        "postalCode": null,
+        "state": null,
+        "country": null,
+        "countryName": null,
+        "pafId": null,
+        "startDate": null,
+        "endDate": null,
+        "coords": null,
+        "careOf": null,
+        "main": false,
+        "formatted": false,
+        "unformattedAddress": "SYDNEY, NSW, 2000, AU",
+        "poBox": null,
+        "level": null,
+        "stairCase": null,
+        "entrance": null,
+        "suburb": null,
+        "cityDistrict": null,
+        "island": null,
+        "house": null,
+        "stateDistrict": null,
+        "countryRegion": null,
+        "sourceApi": null,
+        "sourceRole": null,
+        "raw": [],
+        "modified": null
+      },
+      "abrAddress": "NSW, 2000 Effective from: 01-08-2004",
+      "website": "americanexpress.com.au",
+      "email": "enquiries@fftravel.com.au",
+      "previousStateOfNumber": "",
+      "previousStateOfRegistration": "",
+      "duns": 752478276,
+      "dateOfEstablishment": "05-05-2004",
+      "countryOfEstablishment": "Australia",
+      "typeOfCompany": "Australian Public Company",
+      "companyClass": "Limited By Shares",
+      "companySubclass": "Unlisted Public Company",
+      "typeOfNonProfit": "N\/A",
+      "phone": "02 92711111",
+      "parentCompany": "",
+      "lineOfBusiness": "Provides commercial banking and financial services; holding company",
+      "sicCode": "6022: Engaged as state commercial banks 6099: Engaged in  functions related to deposit banking 7389: Provides  business services 6719: Engaged as holding companies ",
+      "gstStatus": "Effective from: 01-08-2004",
+      "abnLastUpdated": "01-08-2004",
+      "nextReviewDate": "05-05-2023",
+      "dateDeRegistered": "",
+      "typeOfTrust": "",
+      "typeOfDistribution": "",
+      "legalBusinessNameOnAbr": ""
+    },
+    "reportSummary": [
+      {
+        "sources": [
+          {
+            "source": "Parliament Members Record",
+            "extractDate": "21-03-2023",
+            "status": "No Results Found"
+          }
+        ],
+        "firstName": "DANAE",
+        "middleName": "RHIANNON",
+        "lastName": "BLUNDELL-WIGNALL",
+        "nameUnstructured": "DANAE RHIANNON BLUNDELL-WIGNALL",
+        "dateOfBirth": "24-02-1979",
+        "address": {
+          "type": "Physical Address",
+          "lines": [],
+          "unit": "unit 517",
+          "number": "357",
+          "street": "Glenmore Road",
+          "neighbourhood": null,
+          "city": null,
+          "postalCode": "2021",
+          "state": "NSW",
+          "country": "AU",
+          "countryName": "AUSTRALIA",
+          "pafId": null,
+          "startDate": null,
+          "endDate": null,
+          "coords": null,
+          "careOf": null,
+          "main": true,
+          "formatted": true,
+          "unformattedAddress": "UNIT 517, 357 GLENMORE ROAD, PADDINGTON, NSW, 2021, AU",
+          "poBox": null,
+          "level": null,
+          "stairCase": null,
+          "entrance": null,
+          "suburb": "Paddington",
+          "cityDistrict": null,
+          "island": null,
+          "house": null,
+          "stateDistrict": null,
+          "countryRegion": null,
+          "sourceApi": "ASIC",
+          "sourceRole": "Director",
+          "raw": [
+            {
+              "label": "unit",
+              "value": "unit 517"
+            },
+            {
+              "label": "houseNumber",
+              "value": "357"
+            },
+            {
+              "label": "street",
+              "value": "Glenmore Road"
+            },
+            {
+              "label": "suburb",
+              "value": "Paddington"
+            },
+            {
+              "label": "state",
+              "value": "NSW"
+            },
+            {
+              "label": "postalCode",
+              "value": "2021"
+            },
+            {
+              "label": "country",
+              "value": "AUSTRALIA"
+            },
+            {
+              "label": "countryCode",
+              "value": "AU"
+            }
+          ],
+          "modified": null
+        },
+        "placeOfBirth": "",
+        "birthStateCountry": "",
+        "nameScreening": {},
+        "mediaCheck": {}
+      },
+      {
+        "sources": [
+          {
+            "source": "Parliament Members Record",
+            "extractDate": "21-03-2023",
+            "status": "No Results Found"
+          }
+        ],
+        "firstName": "JACINTA",
+        "middleName": "",
+        "lastName": "RAVENS",
+        "nameUnstructured": "JACINTA RAVENS",
+        "dateOfBirth": "25-06-1971",
+        "address": {
+          "type": "Physical Address",
+          "lines": [],
+          "unit": null,
+          "number": "370",
+          "street": "Annandale Street",
+          "neighbourhood": null,
+          "city": null,
+          "postalCode": "2038",
+          "state": "NSW",
+          "country": "AU",
+          "countryName": "AUSTRALIA",
+          "pafId": null,
+          "startDate": null,
+          "endDate": null,
+          "coords": null,
+          "careOf": null,
+          "main": true,
+          "formatted": true,
+          "unformattedAddress": "370 ANNANDALE STREET, ANNANDALE, NSW, 2038, AU",
+          "poBox": null,
+          "level": null,
+          "stairCase": null,
+          "entrance": null,
+          "suburb": "Annandale",
+          "cityDistrict": null,
+          "island": null,
+          "house": null,
+          "stateDistrict": null,
+          "countryRegion": null,
+          "sourceApi": "ASIC",
+          "sourceRole": "Director",
+          "raw": [
+            {
+              "label": "houseNumber",
+              "value": "370"
+            },
+            {
+              "label": "street",
+              "value": "Annandale Street"
+            },
+            {
+              "label": "suburb",
+              "value": "Annandale"
+            },
+            {
+              "label": "state",
+              "value": "NSW"
+            },
+            {
+              "label": "postalCode",
+              "value": "2038"
+            },
+            {
+              "label": "country",
+              "value": "AUSTRALIA"
+            },
+            {
+              "label": "countryCode",
+              "value": "AU"
+            }
+          ],
+          "modified": null
+        },
+        "placeOfBirth": "",
+        "birthStateCountry": "",
+        "nameScreening": {},
+        "mediaCheck": {}
+      },
+      {
+        "sources": [
+          {
+            "source": "Parliament Members Record",
+            "extractDate": "21-03-2023",
+            "status": "No Results Found"
+          }
+        ],
+        "firstName": "STEPHEN",
+        "middleName": "",
+        "lastName": "PENDERGAST",
+        "nameUnstructured": "STEPHEN PENDERGAST",
+        "dateOfBirth": "17-09-1970",
+        "address": {
+          "type": "Physical Address",
+          "lines": [],
+          "unit": null,
+          "number": "6",
+          "street": "Commercial Road",
+          "neighbourhood": null,
+          "city": null,
+          "postalCode": "2040",
+          "state": "NSW",
+          "country": "AU",
+          "countryName": "AUSTRALIA",
+          "pafId": null,
+          "startDate": null,
+          "endDate": null,
+          "coords": null,
+          "careOf": null,
+          "main": true,
+          "formatted": true,
+          "unformattedAddress": "6 COMMERCIAL ROAD, LILYFIELD, NSW, 2040, AU",
+          "poBox": null,
+          "level": null,
+          "stairCase": null,
+          "entrance": null,
+          "suburb": "Lilyfield",
+          "cityDistrict": null,
+          "island": null,
+          "house": null,
+          "stateDistrict": null,
+          "countryRegion": null,
+          "sourceApi": "ASIC",
+          "sourceRole": "Director",
+          "raw": [
+            {
+              "label": "houseNumber",
+              "value": "6"
+            },
+            {
+              "label": "street",
+              "value": "Commercial Road"
+            },
+            {
+              "label": "suburb",
+              "value": "Lilyfield"
+            },
+            {
+              "label": "state",
+              "value": "NSW"
+            },
+            {
+              "label": "postalCode",
+              "value": "2040"
+            },
+            {
+              "label": "country",
+              "value": "AUSTRALIA"
+            },
+            {
+              "label": "countryCode",
+              "value": "AU"
+            }
+          ],
+          "modified": null
+        },
+        "placeOfBirth": "",
+        "birthStateCountry": "",
+        "nameScreening": {},
+        "mediaCheck": {}
+      },
+      {
+        "sources": [
+          {
+            "source": "Parliament Members Record",
+            "extractDate": "21-03-2023",
+            "status": "No Results Found"
+          }
+        ],
+        "firstName": "EMILY",
+        "middleName": "",
+        "lastName": "DOWD",
+        "nameUnstructured": "EMILY DOWD",
+        "dateOfBirth": "02-07-1978",
+        "address": {
+          "type": "Physical Address",
+          "lines": [],
+          "unit": null,
+          "number": "15",
+          "street": "Maida Street",
+          "neighbourhood": null,
+          "city": null,
+          "postalCode": "2040",
+          "state": "NSW",
+          "country": "AU",
+          "countryName": "AUSTRALIA",
+          "pafId": null,
+          "startDate": null,
+          "endDate": null,
+          "coords": null,
+          "careOf": null,
+          "main": true,
+          "formatted": true,
+          "unformattedAddress": "15 MAIDA STREET, LILYFIELD, NSW, 2040, AU",
+          "poBox": null,
+          "level": null,
+          "stairCase": null,
+          "entrance": null,
+          "suburb": "Lilyfield",
+          "cityDistrict": null,
+          "island": null,
+          "house": null,
+          "stateDistrict": null,
+          "countryRegion": null,
+          "sourceApi": "ASIC",
+          "sourceRole": "Director",
+          "raw": [
+            {
+              "label": "houseNumber",
+              "value": "15"
+            },
+            {
+              "label": "street",
+              "value": "Maida Street"
+            },
+            {
+              "label": "suburb",
+              "value": "Lilyfield"
+            },
+            {
+              "label": "state",
+              "value": "NSW"
+            },
+            {
+              "label": "postalCode",
+              "value": "2040"
+            },
+            {
+              "label": "country",
+              "value": "AUSTRALIA"
+            },
+            {
+              "label": "countryCode",
+              "value": "AU"
+            }
+          ],
+          "modified": null
+        },
+        "placeOfBirth": "",
+        "birthStateCountry": "",
+        "nameScreening": {},
+        "mediaCheck": {}
+      },
+      {
+        "sources": [
+          {
+            "source": "Parliament Members Record",
+            "extractDate": "21-03-2023",
+            "status": "No Results Found"
+          }
+        ],
+        "firstName": "HIMANSHU",
+        "middleName": "",
+        "lastName": "GUPTA",
+        "nameUnstructured": "HIMANSHU GUPTA",
+        "dateOfBirth": "11-10-1978",
+        "address": {
+          "type": "Physical Address",
+          "lines": [],
+          "unit": null,
+          "number": "51",
+          "street": "Somerset Avenue",
+          "neighbourhood": null,
+          "city": null,
+          "postalCode": "2074",
+          "state": "NSW",
+          "country": "AU",
+          "countryName": "AUSTRALIA",
+          "pafId": null,
+          "startDate": null,
+          "endDate": null,
+          "coords": null,
+          "careOf": null,
+          "main": true,
+          "formatted": true,
+          "unformattedAddress": "51 SOMERSET AVENUE, NORTH TURRAMURRA, NSW, 2074, AU",
+          "poBox": null,
+          "level": null,
+          "stairCase": null,
+          "entrance": null,
+          "suburb": "North Turramurra",
+          "cityDistrict": null,
+          "island": null,
+          "house": null,
+          "stateDistrict": null,
+          "countryRegion": null,
+          "sourceApi": "ASIC",
+          "sourceRole": "Director",
+          "raw": [
+            {
+              "label": "houseNumber",
+              "value": "51"
+            },
+            {
+              "label": "street",
+              "value": "Somerset Avenue"
+            },
+            {
+              "label": "suburb",
+              "value": "North Turramurra"
+            },
+            {
+              "label": "state",
+              "value": "NSW"
+            },
+            {
+              "label": "postalCode",
+              "value": "2074"
+            },
+            {
+              "label": "country",
+              "value": "AUSTRALIA"
+            },
+            {
+              "label": "countryCode",
+              "value": "AU"
+            }
+          ],
+          "modified": null
+        },
+        "placeOfBirth": "",
+        "birthStateCountry": "",
+        "nameScreening": {},
+        "mediaCheck": {}
+      },
+      {
+        "sources": [
+          {
+            "source": "Parliament Members Record",
+            "extractDate": "21-03-2023",
+            "status": "No Results Found"
+          }
+        ],
+        "firstName": "MADELAINE",
+        "middleName": "",
+        "lastName": "JURETA",
+        "nameUnstructured": "MADELAINE JURETA",
+        "dateOfBirth": "03-10-1968",
+        "address": {
+          "type": "Physical Address",
+          "lines": [],
+          "unit": null,
+          "number": "3",
+          "street": "Cardinal Street",
+          "neighbourhood": null,
+          "city": null,
+          "postalCode": "2088",
+          "state": "NSW",
+          "country": "AU",
+          "countryName": "AUSTRALIA",
+          "pafId": null,
+          "startDate": null,
+          "endDate": null,
+          "coords": null,
+          "careOf": null,
+          "main": true,
+          "formatted": true,
+          "unformattedAddress": "3 CARDINAL STREET, MOSMAN, NSW, 2088, AU",
+          "poBox": null,
+          "level": null,
+          "stairCase": null,
+          "entrance": null,
+          "suburb": "Mosman",
+          "cityDistrict": null,
+          "island": null,
+          "house": null,
+          "stateDistrict": null,
+          "countryRegion": null,
+          "sourceApi": "ASIC",
+          "sourceRole": "Director",
+          "raw": [
+            {
+              "label": "houseNumber",
+              "value": "3"
+            },
+            {
+              "label": "street",
+              "value": "Cardinal Street"
+            },
+            {
+              "label": "suburb",
+              "value": "Mosman"
+            },
+            {
+              "label": "state",
+              "value": "NSW"
+            },
+            {
+              "label": "postalCode",
+              "value": "2088"
+            },
+            {
+              "label": "country",
+              "value": "AUSTRALIA"
+            },
+            {
+              "label": "countryCode",
+              "value": "AU"
+            }
+          ],
+          "modified": null
+        },
+        "placeOfBirth": "",
+        "birthStateCountry": "",
+        "nameScreening": {},
+        "mediaCheck": {}
+      },
+      {
+        "sources": [
+          {
+            "source": "Parliament Members Record",
+            "extractDate": "21-03-2023",
+            "status": "No Results Found"
+          }
+        ],
+        "firstName": "ROBERT",
+        "middleName": "JOSEPH",
+        "lastName": "TEDESCO",
+        "nameUnstructured": "ROBERT JOSEPH TEDESCO",
+        "dateOfBirth": "03-03-1973",
+        "address": {
+          "type": "Physical Address",
+          "lines": [],
+          "unit": null,
+          "number": "58",
+          "street": "Yanko Road",
+          "neighbourhood": null,
+          "city": null,
+          "postalCode": "2073",
+          "state": "NSW",
+          "country": "AU",
+          "countryName": "AUSTRALIA",
+          "pafId": null,
+          "startDate": null,
+          "endDate": null,
+          "coords": null,
+          "careOf": null,
+          "main": true,
+          "formatted": true,
+          "unformattedAddress": "58 YANKO ROAD, WEST PYMBLE, NSW, 2073, AU",
+          "poBox": null,
+          "level": null,
+          "stairCase": null,
+          "entrance": null,
+          "suburb": "West Pymble",
+          "cityDistrict": null,
+          "island": null,
+          "house": null,
+          "stateDistrict": null,
+          "countryRegion": null,
+          "sourceApi": "ASIC",
+          "sourceRole": "Director",
+          "raw": [
+            {
+              "label": "houseNumber",
+              "value": "58"
+            },
+            {
+              "label": "street",
+              "value": "Yanko Road"
+            },
+            {
+              "label": "suburb",
+              "value": "West Pymble"
+            },
+            {
+              "label": "state",
+              "value": "NSW"
+            },
+            {
+              "label": "postalCode",
+              "value": "2073"
+            },
+            {
+              "label": "country",
+              "value": "AUSTRALIA"
+            },
+            {
+              "label": "countryCode",
+              "value": "AU"
+            }
+          ],
+          "modified": null
+        },
+        "placeOfBirth": "",
+        "birthStateCountry": "",
+        "nameScreening": {},
+        "mediaCheck": {}
+      },
+      {
+        "sources": [
+          {
+            "source": "Parliament Members Record",
+            "extractDate": "21-03-2023",
+            "status": "No Results Found"
+          }
+        ],
+        "firstName": "CORRINA",
+        "middleName": "",
+        "lastName": "DAVISON",
+        "nameUnstructured": "CORRINA DAVISON",
+        "dateOfBirth": "20-07-1972",
+        "address": {
+          "type": "Physical Address",
+          "lines": [],
+          "unit": null,
+          "number": "house g 12-20",
+          "street": "Shelley Street",
+          "neighbourhood": null,
+          "city": null,
+          "postalCode": "2000",
+          "state": "NSW",
+          "country": "AU",
+          "countryName": "AUSTRALIA",
+          "pafId": null,
+          "startDate": null,
+          "endDate": null,
+          "coords": null,
+          "careOf": null,
+          "main": true,
+          "formatted": true,
+          "unformattedAddress": "AMERICAN EXPRESS AUSTRALIA LIMITED, '(CD) AMERICAN EXPRESS' HOUSE G, 12-20 SHELLEY STREET, SYDNEY, NSW, 2000, AU",
+          "poBox": null,
+          "level": null,
+          "stairCase": null,
+          "entrance": null,
+          "suburb": "Sydney",
+          "cityDistrict": null,
+          "island": null,
+          "house": "cd american express",
+          "stateDistrict": null,
+          "countryRegion": null,
+          "sourceApi": "ASIC",
+          "sourceRole": "Director",
+          "raw": [
+            {
+              "label": "house",
+              "value": "cd american express"
+            },
+            {
+              "label": "houseNumber",
+              "value": "house g 12-20"
+            },
+            {
+              "label": "street",
+              "value": "Shelley Street"
+            },
+            {
+              "label": "suburb",
+              "value": "Sydney"
+            },
+            {
+              "label": "state",
+              "value": "NSW"
+            },
+            {
+              "label": "postalCode",
+              "value": "2000"
+            },
+            {
+              "label": "country",
+              "value": "AUSTRALIA"
+            },
+            {
+              "label": "countryCode",
+              "value": "AU"
+            }
+          ],
+          "modified": null
+        },
+        "placeOfBirth": "",
+        "birthStateCountry": "",
+        "nameScreening": {},
+        "mediaCheck": {}
+      }
+    ],
+    "formerNames": [],
+    "businessNames": [],
+    "tradingNames": [],
+    "abrHistoricalDetails": {
+      "entityName": [
+        {
+          "value": "AMERICAN EXPRESS AUSTRALIA LIMITED",
+          "from": "01 Aug 2004",
+          "to": "(Current)"
+        }
+      ],
+      "abnStatus": [
+        {
+          "value": "Active",
+          "from": "01 Aug 2004",
+          "to": "(Current)"
+        }
+      ],
+      "entityType": "Australian Public Company",
+      "gst": [
+        {
+          "value": "Registered",
+          "from": "01 Aug 2004",
+          "to": "(Current)"
+        }
+      ],
+      "mainBusinessLocation": [
+        {
+          "value": "NSW 2000",
+          "from": "01 Aug 2004",
+          "to": "(Current)"
+        }
+      ],
+      "businessName": [],
+      "tradingName": []
+    },
+    "interestedPersons": [
+      {
+        "firstName": "DANAE",
+        "middleName": "RHIANNON",
+        "lastName": "BLUNDELL-WIGNALL",
+        "nameUnstructured": "DANAE RHIANNON BLUNDELL-WIGNALL",
+        "roles": "Director",
+        "ownership": "",
+        "dob": "24-02-1979",
+        "address": {
+          "type": "Physical Address",
+          "lines": [],
+          "unit": "unit 517",
+          "number": "357",
+          "street": "Glenmore Road",
+          "neighbourhood": null,
+          "city": null,
+          "postalCode": "2021",
+          "state": "NSW",
+          "country": "AU",
+          "countryName": "AUSTRALIA",
+          "pafId": null,
+          "startDate": null,
+          "endDate": null,
+          "coords": null,
+          "careOf": null,
+          "main": true,
+          "formatted": true,
+          "unformattedAddress": "UNIT 517, 357 GLENMORE ROAD, PADDINGTON, NSW, 2021, AU",
+          "poBox": null,
+          "level": null,
+          "stairCase": null,
+          "entrance": null,
+          "suburb": "Paddington",
+          "cityDistrict": null,
+          "island": null,
+          "house": null,
+          "stateDistrict": null,
+          "countryRegion": null,
+          "sourceApi": "ASIC",
+          "sourceRole": "Director",
+          "raw": [
+            {
+              "label": "unit",
+              "value": "unit 517"
+            },
+            {
+              "label": "houseNumber",
+              "value": "357"
+            },
+            {
+              "label": "street",
+              "value": "Glenmore Road"
+            },
+            {
+              "label": "suburb",
+              "value": "Paddington"
+            },
+            {
+              "label": "state",
+              "value": "NSW"
+            },
+            {
+              "label": "postalCode",
+              "value": "2021"
+            },
+            {
+              "label": "country",
+              "value": "AUSTRALIA"
+            },
+            {
+              "label": "countryCode",
+              "value": "AU"
+            },
+            {
+              "label": "houseNumber",
+              "value": "357"
+            },
+            {
+              "label": "postalCode",
+              "value": "2021"
+            },
+            {
+              "label": "countryCode",
+              "value": "AU"
+            }
+          ],
+          "modified": null
+        },
+        "country": "AU",
+        "signatory": "Unknown",
+        "idVerification": "Unknown",
+        "proofOfAddress": "Unknown",
+        "pepAndSanctions": "Not Checked",
+        "statusMediaCheck": "Not run",
+        "pcn": "",
+        "id": 698
+      },
+      {
+        "firstName": "JACINTA",
+        "middleName": "",
+        "lastName": "RAVENS",
+        "nameUnstructured": "JACINTA RAVENS",
+        "roles": "Director",
+        "ownership": "",
+        "dob": "25-06-1971",
+        "address": {
+          "type": "Physical Address",
+          "lines": [],
+          "unit": null,
+          "number": "370",
+          "street": "Annandale Street",
+          "neighbourhood": null,
+          "city": null,
+          "postalCode": "2038",
+          "state": "NSW",
+          "country": "AU",
+          "countryName": "AUSTRALIA",
+          "pafId": null,
+          "startDate": null,
+          "endDate": null,
+          "coords": null,
+          "careOf": null,
+          "main": true,
+          "formatted": true,
+          "unformattedAddress": "370 ANNANDALE STREET, ANNANDALE, NSW, 2038, AU",
+          "poBox": null,
+          "level": null,
+          "stairCase": null,
+          "entrance": null,
+          "suburb": "Annandale",
+          "cityDistrict": null,
+          "island": null,
+          "house": null,
+          "stateDistrict": null,
+          "countryRegion": null,
+          "sourceApi": "ASIC",
+          "sourceRole": "Director",
+          "raw": [
+            {
+              "label": "houseNumber",
+              "value": "370"
+            },
+            {
+              "label": "street",
+              "value": "Annandale Street"
+            },
+            {
+              "label": "suburb",
+              "value": "Annandale"
+            },
+            {
+              "label": "state",
+              "value": "NSW"
+            },
+            {
+              "label": "postalCode",
+              "value": "2038"
+            },
+            {
+              "label": "country",
+              "value": "AUSTRALIA"
+            },
+            {
+              "label": "countryCode",
+              "value": "AU"
+            },
+            {
+              "label": "houseNumber",
+              "value": "370"
+            },
+            {
+              "label": "postalCode",
+              "value": "2038"
+            },
+            {
+              "label": "countryCode",
+              "value": "AU"
+            }
+          ],
+          "modified": null
+        },
+        "country": "AU",
+        "signatory": "Unknown",
+        "idVerification": "Unknown",
+        "proofOfAddress": "Unknown",
+        "pepAndSanctions": "Not Checked",
+        "statusMediaCheck": "Not run",
+        "pcn": "",
+        "id": 699
+      },
+      {
+        "firstName": "STEPHEN",
+        "middleName": "",
+        "lastName": "PENDERGAST",
+        "nameUnstructured": "STEPHEN PENDERGAST",
+        "roles": "Director",
+        "ownership": "",
+        "dob": "17-09-1970",
+        "address": {
+          "type": "Physical Address",
+          "lines": [],
+          "unit": null,
+          "number": "6",
+          "street": "Commercial Road",
+          "neighbourhood": null,
+          "city": null,
+          "postalCode": "2040",
+          "state": "NSW",
+          "country": "AU",
+          "countryName": "AUSTRALIA",
+          "pafId": null,
+          "startDate": null,
+          "endDate": null,
+          "coords": null,
+          "careOf": null,
+          "main": true,
+          "formatted": true,
+          "unformattedAddress": "6 COMMERCIAL ROAD, LILYFIELD, NSW, 2040, AU",
+          "poBox": null,
+          "level": null,
+          "stairCase": null,
+          "entrance": null,
+          "suburb": "Lilyfield",
+          "cityDistrict": null,
+          "island": null,
+          "house": null,
+          "stateDistrict": null,
+          "countryRegion": null,
+          "sourceApi": "ASIC",
+          "sourceRole": "Director",
+          "raw": [
+            {
+              "label": "houseNumber",
+              "value": "6"
+            },
+            {
+              "label": "street",
+              "value": "Commercial Road"
+            },
+            {
+              "label": "suburb",
+              "value": "Lilyfield"
+            },
+            {
+              "label": "state",
+              "value": "NSW"
+            },
+            {
+              "label": "postalCode",
+              "value": "2040"
+            },
+            {
+              "label": "country",
+              "value": "AUSTRALIA"
+            },
+            {
+              "label": "countryCode",
+              "value": "AU"
+            },
+            {
+              "label": "houseNumber",
+              "value": "6"
+            },
+            {
+              "label": "postalCode",
+              "value": "2040"
+            },
+            {
+              "label": "countryCode",
+              "value": "AU"
+            }
+          ],
+          "modified": null
+        },
+        "country": "AU",
+        "signatory": "Unknown",
+        "idVerification": "Unknown",
+        "proofOfAddress": "Unknown",
+        "pepAndSanctions": "Not Checked",
+        "statusMediaCheck": "Not run",
+        "pcn": "",
+        "id": 700
+      },
+      {
+        "firstName": "EMILY",
+        "middleName": "",
+        "lastName": "DOWD",
+        "nameUnstructured": "EMILY DOWD",
+        "roles": "Director",
+        "ownership": "",
+        "dob": "02-07-1978",
+        "address": {
+          "type": "Physical Address",
+          "lines": [],
+          "unit": null,
+          "number": "15",
+          "street": "Maida Street",
+          "neighbourhood": null,
+          "city": null,
+          "postalCode": "2040",
+          "state": "NSW",
+          "country": "AU",
+          "countryName": "AUSTRALIA",
+          "pafId": null,
+          "startDate": null,
+          "endDate": null,
+          "coords": null,
+          "careOf": null,
+          "main": true,
+          "formatted": true,
+          "unformattedAddress": "15 MAIDA STREET, LILYFIELD, NSW, 2040, AU",
+          "poBox": null,
+          "level": null,
+          "stairCase": null,
+          "entrance": null,
+          "suburb": "Lilyfield",
+          "cityDistrict": null,
+          "island": null,
+          "house": null,
+          "stateDistrict": null,
+          "countryRegion": null,
+          "sourceApi": "ASIC",
+          "sourceRole": "Director",
+          "raw": [
+            {
+              "label": "houseNumber",
+              "value": "15"
+            },
+            {
+              "label": "street",
+              "value": "Maida Street"
+            },
+            {
+              "label": "suburb",
+              "value": "Lilyfield"
+            },
+            {
+              "label": "state",
+              "value": "NSW"
+            },
+            {
+              "label": "postalCode",
+              "value": "2040"
+            },
+            {
+              "label": "country",
+              "value": "AUSTRALIA"
+            },
+            {
+              "label": "countryCode",
+              "value": "AU"
+            },
+            {
+              "label": "houseNumber",
+              "value": "15"
+            },
+            {
+              "label": "postalCode",
+              "value": "2040"
+            },
+            {
+              "label": "countryCode",
+              "value": "AU"
+            }
+          ],
+          "modified": null
+        },
+        "country": "AU",
+        "signatory": "Unknown",
+        "idVerification": "Unknown",
+        "proofOfAddress": "Unknown",
+        "pepAndSanctions": "Not Checked",
+        "statusMediaCheck": "Not run",
+        "pcn": "",
+        "id": 701
+      },
+      {
+        "firstName": "HIMANSHU",
+        "middleName": "",
+        "lastName": "GUPTA",
+        "nameUnstructured": "HIMANSHU GUPTA",
+        "roles": "Director",
+        "ownership": "",
+        "dob": "11-10-1978",
+        "address": {
+          "type": "Physical Address",
+          "lines": [],
+          "unit": null,
+          "number": "51",
+          "street": "Somerset Avenue",
+          "neighbourhood": null,
+          "city": null,
+          "postalCode": "2074",
+          "state": "NSW",
+          "country": "AU",
+          "countryName": "AUSTRALIA",
+          "pafId": null,
+          "startDate": null,
+          "endDate": null,
+          "coords": null,
+          "careOf": null,
+          "main": true,
+          "formatted": true,
+          "unformattedAddress": "51 SOMERSET AVENUE, NORTH TURRAMURRA, NSW, 2074, AU",
+          "poBox": null,
+          "level": null,
+          "stairCase": null,
+          "entrance": null,
+          "suburb": "North Turramurra",
+          "cityDistrict": null,
+          "island": null,
+          "house": null,
+          "stateDistrict": null,
+          "countryRegion": null,
+          "sourceApi": "ASIC",
+          "sourceRole": "Director",
+          "raw": [
+            {
+              "label": "houseNumber",
+              "value": "51"
+            },
+            {
+              "label": "street",
+              "value": "Somerset Avenue"
+            },
+            {
+              "label": "suburb",
+              "value": "North Turramurra"
+            },
+            {
+              "label": "state",
+              "value": "NSW"
+            },
+            {
+              "label": "postalCode",
+              "value": "2074"
+            },
+            {
+              "label": "country",
+              "value": "AUSTRALIA"
+            },
+            {
+              "label": "countryCode",
+              "value": "AU"
+            },
+            {
+              "label": "houseNumber",
+              "value": "51"
+            },
+            {
+              "label": "postalCode",
+              "value": "2074"
+            },
+            {
+              "label": "countryCode",
+              "value": "AU"
+            }
+          ],
+          "modified": null
+        },
+        "country": "AU",
+        "signatory": "Unknown",
+        "idVerification": "Unknown",
+        "proofOfAddress": "Unknown",
+        "pepAndSanctions": "Not Checked",
+        "statusMediaCheck": "Not run",
+        "pcn": "",
+        "id": 702
+      },
+      {
+        "firstName": "MADELAINE",
+        "middleName": "",
+        "lastName": "JURETA",
+        "nameUnstructured": "MADELAINE JURETA",
+        "roles": "Director",
+        "ownership": "",
+        "dob": "03-10-1968",
+        "address": {
+          "type": "Physical Address",
+          "lines": [],
+          "unit": null,
+          "number": "3",
+          "street": "Cardinal Street",
+          "neighbourhood": null,
+          "city": null,
+          "postalCode": "2088",
+          "state": "NSW",
+          "country": "AU",
+          "countryName": "AUSTRALIA",
+          "pafId": null,
+          "startDate": null,
+          "endDate": null,
+          "coords": null,
+          "careOf": null,
+          "main": true,
+          "formatted": true,
+          "unformattedAddress": "3 CARDINAL STREET, MOSMAN, NSW, 2088, AU",
+          "poBox": null,
+          "level": null,
+          "stairCase": null,
+          "entrance": null,
+          "suburb": "Mosman",
+          "cityDistrict": null,
+          "island": null,
+          "house": null,
+          "stateDistrict": null,
+          "countryRegion": null,
+          "sourceApi": "ASIC",
+          "sourceRole": "Director",
+          "raw": [
+            {
+              "label": "houseNumber",
+              "value": "3"
+            },
+            {
+              "label": "street",
+              "value": "Cardinal Street"
+            },
+            {
+              "label": "suburb",
+              "value": "Mosman"
+            },
+            {
+              "label": "state",
+              "value": "NSW"
+            },
+            {
+              "label": "postalCode",
+              "value": "2088"
+            },
+            {
+              "label": "country",
+              "value": "AUSTRALIA"
+            },
+            {
+              "label": "countryCode",
+              "value": "AU"
+            },
+            {
+              "label": "houseNumber",
+              "value": "3"
+            },
+            {
+              "label": "postalCode",
+              "value": "2088"
+            },
+            {
+              "label": "countryCode",
+              "value": "AU"
+            }
+          ],
+          "modified": null
+        },
+        "country": "AU",
+        "signatory": "Unknown",
+        "idVerification": "Unknown",
+        "proofOfAddress": "Unknown",
+        "pepAndSanctions": "Not Checked",
+        "statusMediaCheck": "Not run",
+        "pcn": "",
+        "id": 703
+      },
+      {
+        "firstName": "ROBERT",
+        "middleName": "JOSEPH",
+        "lastName": "TEDESCO",
+        "nameUnstructured": "ROBERT JOSEPH TEDESCO",
+        "roles": "Director",
+        "ownership": "",
+        "dob": "03-03-1973",
+        "address": {
+          "type": "Physical Address",
+          "lines": [],
+          "unit": null,
+          "number": "58",
+          "street": "Yanko Road",
+          "neighbourhood": null,
+          "city": null,
+          "postalCode": "2073",
+          "state": "NSW",
+          "country": "AU",
+          "countryName": "AUSTRALIA",
+          "pafId": null,
+          "startDate": null,
+          "endDate": null,
+          "coords": null,
+          "careOf": null,
+          "main": true,
+          "formatted": true,
+          "unformattedAddress": "58 YANKO ROAD, WEST PYMBLE, NSW, 2073, AU",
+          "poBox": null,
+          "level": null,
+          "stairCase": null,
+          "entrance": null,
+          "suburb": "West Pymble",
+          "cityDistrict": null,
+          "island": null,
+          "house": null,
+          "stateDistrict": null,
+          "countryRegion": null,
+          "sourceApi": "ASIC",
+          "sourceRole": "Director",
+          "raw": [
+            {
+              "label": "houseNumber",
+              "value": "58"
+            },
+            {
+              "label": "street",
+              "value": "Yanko Road"
+            },
+            {
+              "label": "suburb",
+              "value": "West Pymble"
+            },
+            {
+              "label": "state",
+              "value": "NSW"
+            },
+            {
+              "label": "postalCode",
+              "value": "2073"
+            },
+            {
+              "label": "country",
+              "value": "AUSTRALIA"
+            },
+            {
+              "label": "countryCode",
+              "value": "AU"
+            },
+            {
+              "label": "houseNumber",
+              "value": "58"
+            },
+            {
+              "label": "postalCode",
+              "value": "2073"
+            },
+            {
+              "label": "countryCode",
+              "value": "AU"
+            }
+          ],
+          "modified": null
+        },
+        "country": "AU",
+        "signatory": "Unknown",
+        "idVerification": "Unknown",
+        "proofOfAddress": "Unknown",
+        "pepAndSanctions": "Not Checked",
+        "statusMediaCheck": "Not run",
+        "pcn": "",
+        "id": 704
+      },
+      {
+        "firstName": "CORRINA",
+        "middleName": "",
+        "lastName": "DAVISON",
+        "nameUnstructured": "CORRINA DAVISON",
+        "roles": "Director",
+        "ownership": "",
+        "dob": "20-07-1972",
+        "address": {
+          "type": "Physical Address",
+          "lines": [],
+          "unit": null,
+          "number": "house g 12-20",
+          "street": "Shelley Street",
+          "neighbourhood": null,
+          "city": null,
+          "postalCode": "2000",
+          "state": "NSW",
+          "country": "AU",
+          "countryName": "AUSTRALIA",
+          "pafId": null,
+          "startDate": null,
+          "endDate": null,
+          "coords": null,
+          "careOf": null,
+          "main": true,
+          "formatted": true,
+          "unformattedAddress": "AMERICAN EXPRESS AUSTRALIA LIMITED, '(CD) AMERICAN EXPRESS' HOUSE G, 12-20 SHELLEY STREET, SYDNEY, NSW, 2000, AU",
+          "poBox": null,
+          "level": null,
+          "stairCase": null,
+          "entrance": null,
+          "suburb": "Sydney",
+          "cityDistrict": null,
+          "island": null,
+          "house": "cd american express",
+          "stateDistrict": null,
+          "countryRegion": null,
+          "sourceApi": "ASIC",
+          "sourceRole": "Director",
+          "raw": [
+            {
+              "label": "house",
+              "value": "cd american express"
+            },
+            {
+              "label": "houseNumber",
+              "value": "house g 12-20"
+            },
+            {
+              "label": "street",
+              "value": "Shelley Street"
+            },
+            {
+              "label": "suburb",
+              "value": "Sydney"
+            },
+            {
+              "label": "state",
+              "value": "NSW"
+            },
+            {
+              "label": "postalCode",
+              "value": "2000"
+            },
+            {
+              "label": "country",
+              "value": "AUSTRALIA"
+            },
+            {
+              "label": "countryCode",
+              "value": "AU"
+            },
+            {
+              "label": "houseNumber",
+              "value": "house g 12-20"
+            },
+            {
+              "label": "postalCode",
+              "value": "2000"
+            },
+            {
+              "label": "countryCode",
+              "value": "AU"
+            }
+          ],
+          "modified": null
+        },
+        "country": "AU",
+        "signatory": "Unknown",
+        "idVerification": "Unknown",
+        "proofOfAddress": "Unknown",
+        "pepAndSanctions": "Not Checked",
+        "statusMediaCheck": "Not run",
+        "pcn": "",
+        "id": 705
+      }
+    ],
+    "nonBeneficialOwnership": [],
+    "unidentified": [],
+    "intermediateBeneficialOwnership": [
+      {
+        "name": "AMERICAN EXPRESS AUSTRALIA LIMITED",
+        "entityType": "Company",
+        "roles": "Primary Customer",
+        "ownershipPercentage": "100%",
+        "address": {
+          "type": "Principal Place of Business",
+          "lines": [],
+          "unit": null,
+          "number": "12",
+          "street": "Shelley Street",
+          "neighbourhood": null,
+          "city": null,
+          "postalCode": "2000",
+          "state": "NSW",
+          "country": "AU",
+          "countryName": "AUSTRALIA",
+          "pafId": null,
+          "startDate": null,
+          "endDate": null,
+          "coords": null,
+          "careOf": null,
+          "main": true,
+          "formatted": true,
+          "unformattedAddress": "'AMERICAN EXPRESS' HOUSE LEVEL 1, 12 SHELLEY STREET, SYDNEY, NSW, 2000, AU",
+          "poBox": null,
+          "level": "level 1",
+          "stairCase": null,
+          "entrance": null,
+          "suburb": "Sydney",
+          "cityDistrict": null,
+          "island": null,
+          "house": "american express house",
+          "stateDistrict": null,
+          "countryRegion": null,
+          "sourceApi": "ASIC",
+          "sourceRole": null,
+          "raw": [
+            {
+              "label": "house",
+              "value": "american express house"
+            },
+            {
+              "label": "level",
+              "value": "level 1"
+            },
+            {
+              "label": "houseNumber",
+              "value": "12"
+            },
+            {
+              "label": "street",
+              "value": "Shelley Street"
+            },
+            {
+              "label": "suburb",
+              "value": "Sydney"
+            },
+            {
+              "label": "state",
+              "value": "NSW"
+            },
+            {
+              "label": "postalCode",
+              "value": "2000"
+            },
+            {
+              "label": "country",
+              "value": "AUSTRALIA"
+            },
+            {
+              "label": "countryCode",
+              "value": "AU"
+            }
+          ],
+          "modified": null
+        },
+        "country": "AU",
+        "pepAndSanctions": "Not Checked",
+        "statusMediaCheck": "Not run",
+        "pcn": "",
+        "id": 706,
+        "abn": 0,
+        "acn": 0,
+        "other": "",
+        "sources": [
+          {
+            "source": "Illion-ASIC",
+            "extractDate": "21-03-2023",
+            "status": "Match Found"
+          },
+          {
+            "source": "Australian Business Register (ABR)",
+            "extractDate": "21-03-2023",
+            "status": "Match Found"
+          },
+          {
+            "source": "AUSTRAC",
+            "extractDate": "21-03-2023",
+            "status": "Not a remitter"
+          },
+          {
+            "source": "ASIC Connect",
+            "extractDate": "21-03-2023",
+            "status": "Match Found"
+          },
+          {
+            "source": "Parliament Members Record",
+            "extractDate": "21-03-2023",
+            "status": "No Match Found"
+          }
+        ],
+        "nameScreening": {},
+        "mediaCheck": {}
+      }
+    ],
+    "ultimateOwnership": {
+      "naturalPeople": [],
+      "holdingEntities": []
+    },
+    "flagsToInvestigate": [
+      {
+        "colour": "Blue",
+        "name": "AMERICAN EXPRESS AUSTRALIA LIMITED ",
+        "flagDetail": "This is an Unlisted Public Company.",
+        "descriptor": "unlistedPublicCompanyFlag"
+      },
+      {
+        "colour": "Blue",
+        "name": "AMERICAN EXPRESS COMPANY ",
+        "flagDetail": "Please pull registry information to get entity status.",
+        "descriptor": "statusFlag"
+      },
+      {
+        "colour": "Blue",
+        "name": "AMERICAN EXPRESS COMPANY ",
+        "flagDetail": "Asic pull below config threshold. Please pull manually in tree.",
+        "descriptor": "pulledFailFlag"
+      },
+      {
+        "colour": "Red",
+        "name": "Extensive shareholding ",
+        "flagDetail": "Entity identified as Possible Public Company",
+        "descriptor": "possiblePublicCompanyFlag"
+      },
+      {
+        "colour": "Orange",
+        "name": "AMERICAN EXPRESS AUSTRALIA LIMITED ",
+        "flagDetail": "No Significant Shareholders",
+        "descriptor": "noSignificantShareholders"
+      }
+    ],
+    "entitiesDetail": [
+      {
+        "name": "AMERICAN EXPRESS AUSTRALIA LIMITED",
+        "sources": [
+          {
+            "source": "Illion-ASIC",
+            "extractDate": "21-03-2023",
+            "status": "Match Found"
+          },
+          {
+            "source": "Australian Business Register (ABR)",
+            "extractDate": "21-03-2023",
+            "status": "Match Found"
+          },
+          {
+            "source": "AUSTRAC",
+            "extractDate": "21-03-2023",
+            "status": "Not a remitter"
+          },
+          {
+            "source": "ASIC Connect",
+            "extractDate": "21-03-2023",
+            "status": "Match Found"
+          },
+          {
+            "source": "Parliament Members Record",
+            "extractDate": "21-03-2023",
+            "status": "No Match Found"
+          }
+        ],
+        "entityDetails": {
+          "legalBusinessName": "AMERICAN EXPRESS AUSTRALIA LIMITED",
+          "entityType": "Australian Public Company",
+          "companyNumber": "108952085",
+          "companyNumberStatus": "Registered",
+          "businessNumber": "92108952085",
+          "businessNumberStatus": "Active from 01-08-2004",
+          "arbn": "",
+          "registeredOffice": {
+            "type": "Registered Office",
+            "lines": [],
+            "unit": null,
+            "number": "12",
+            "street": "Shelley Street",
+            "neighbourhood": null,
+            "city": null,
+            "postalCode": "2000",
+            "state": "NSW",
+            "country": "AU",
+            "countryName": "AUSTRALIA",
+            "pafId": null,
+            "startDate": null,
+            "endDate": null,
+            "coords": null,
+            "careOf": null,
+            "main": false,
+            "formatted": true,
+            "unformattedAddress": "'AMERICAN EXPRESS' HOUSE LEVEL 1, 12 SHELLEY STREET, SYDNEY, NSW, 2000, AU",
+            "poBox": null,
+            "level": "level 1",
+            "stairCase": null,
+            "entrance": null,
+            "suburb": "Sydney",
+            "cityDistrict": null,
+            "island": null,
+            "house": "american express house",
+            "stateDistrict": null,
+            "countryRegion": null,
+            "sourceApi": "ASIC",
+            "sourceRole": null,
+            "raw": [
+              {
+                "label": "house",
+                "value": "american express house"
+              },
+              {
+                "label": "level",
+                "value": "level 1"
+              },
+              {
+                "label": "houseNumber",
+                "value": "12"
+              },
+              {
+                "label": "street",
+                "value": "Shelley Street"
+              },
+              {
+                "label": "suburb",
+                "value": "Sydney"
+              },
+              {
+                "label": "state",
+                "value": "NSW"
+              },
+              {
+                "label": "postalCode",
+                "value": "2000"
+              },
+              {
+                "label": "country",
+                "value": "AUSTRALIA"
+              },
+              {
+                "label": "countryCode",
+                "value": "AU"
+              }
+            ],
+            "modified": false
+          },
+          "principalPlaceOfBusiness": {
+            "type": "Principal Place of Business",
+            "lines": [],
+            "unit": null,
+            "number": "12",
+            "street": "Shelley Street",
+            "neighbourhood": null,
+            "city": null,
+            "postalCode": "2000",
+            "state": "NSW",
+            "country": "AU",
+            "countryName": "AUSTRALIA",
+            "pafId": null,
+            "startDate": null,
+            "endDate": null,
+            "coords": null,
+            "careOf": null,
+            "main": true,
+            "formatted": true,
+            "unformattedAddress": "'AMERICAN EXPRESS' HOUSE LEVEL 1, 12 SHELLEY STREET, SYDNEY, NSW, 2000, AU",
+            "poBox": null,
+            "level": "level 1",
+            "stairCase": null,
+            "entrance": null,
+            "suburb": "Sydney",
+            "cityDistrict": null,
+            "island": null,
+            "house": "american express house",
+            "stateDistrict": null,
+            "countryRegion": null,
+            "sourceApi": "ASIC",
+            "sourceRole": null,
+            "raw": [
+              {
+                "label": "house",
+                "value": "american express house"
+              },
+              {
+                "label": "level",
+                "value": "level 1"
+              },
+              {
+                "label": "houseNumber",
+                "value": "12"
+              },
+              {
+                "label": "street",
+                "value": "Shelley Street"
+              },
+              {
+                "label": "suburb",
+                "value": "Sydney"
+              },
+              {
+                "label": "state",
+                "value": "NSW"
+              },
+              {
+                "label": "postalCode",
+                "value": "2000"
+              },
+              {
+                "label": "country",
+                "value": "AUSTRALIA"
+              },
+              {
+                "label": "countryCode",
+                "value": "AU"
+              }
+            ],
+            "modified": false
+          },
+          "mailingAddress": {},
+          "registeredLocation": {
+            "type": "Registered Location",
+            "lines": [],
+            "unit": null,
+            "number": null,
+            "street": null,
+            "neighbourhood": null,
+            "city": null,
+            "postalCode": null,
+            "state": null,
+            "country": null,
+            "countryName": null,
+            "pafId": null,
+            "startDate": null,
+            "endDate": null,
+            "coords": null,
+            "careOf": null,
+            "main": false,
+            "formatted": false,
+            "unformattedAddress": "SYDNEY, NSW, 2000, AU",
+            "poBox": null,
+            "level": null,
+            "stairCase": null,
+            "entrance": null,
+            "suburb": null,
+            "cityDistrict": null,
+            "island": null,
+            "house": null,
+            "stateDistrict": null,
+            "countryRegion": null,
+            "sourceApi": null,
+            "sourceRole": null,
+            "raw": [],
+            "modified": null
+          },
+          "abrAddress": "NSW, 2000 Effective from: 01-08-2004",
+          "website": "americanexpress.com.au",
+          "email": "enquiries@fftravel.com.au",
+          "previousStateOfNumber": "",
+          "previousStateOfRegistration": "",
+          "duns": 752478276,
+          "dateOfEstablishment": "05-05-2004",
+          "countryOfEstablishment": "Australia",
+          "typeOfCompany": "Australian Public Company",
+          "companyClass": "Limited By Shares",
+          "companySubclass": "Unlisted Public Company",
+          "typeOfNonProfit": "N\/A",
+          "phone": "02 92711111",
+          "parentCompany": "",
+          "lineOfBusiness": "Provides commercial banking and financial services; holding company",
+          "sicCode": "6022: Engaged as state commercial banks 6099: Engaged in  functions related to deposit banking 7389: Provides  business services 6719: Engaged as holding companies ",
+          "gstStatus": "Effective from: 01-08-2004",
+          "abnLastUpdated": "01-08-2004",
+          "nextReviewDate": "05-05-2023",
+          "dateDeRegistered": "",
+          "typeOfTrust": "",
+          "typeOfDistribution": "",
+          "legalBusinessNameOnAbr": ""
+        },
+        "formerNames": [],
+        "businessNames": [],
+        "tradingNames": [],
+        "abrHistoricalDetails": {
+          "entityName": [
+            {
+              "value": "AMERICAN EXPRESS AUSTRALIA LIMITED",
+              "from": "01 Aug 2004",
+              "to": "(Current)"
+            }
+          ],
+          "abnStatus": [
+            {
+              "value": "Active",
+              "from": "01 Aug 2004",
+              "to": "(Current)"
+            }
+          ],
+          "entityType": "Australian Public Company",
+          "gst": [
+            {
+              "value": "Registered",
+              "from": "01 Aug 2004",
+              "to": "(Current)"
+            }
+          ],
+          "mainBusinessLocation": [
+            {
+              "value": "NSW 2000",
+              "from": "01 Aug 2004",
+              "to": "(Current)"
+            }
+          ],
+          "businessName": [],
+          "tradingName": []
+        },
+        "primaryCustomerCheckedAsic": [],
+        "ultimateBosCheckedAsic": [],
+        "acncDetails": [],
+        "ownershipStructure": {
+          "issuedCapital": [
+            {
+              "documentNumber": "",
+              "classCode": "ORD",
+              "classTitle": "ORDINARY SHARES",
+              "sharesIssued": "355645559",
+              "totalPaidOnShares": "354734368.29",
+              "totalAmountDue": "0"
+            }
+          ],
+          "shareholders": [
+            {
+              "firstName": "",
+              "middleName": "",
+              "lastName": "",
+              "nameUnstructured": "Extensive shareholding ",
+              "entityType": "Extensive Shareholding",
+              "cn": "",
+              "address": {},
+              "dateOfBirth": "",
+              "classCode": "ORD",
+              "numberOfSharesHeld": 355645559,
+              "percentageInShareClass": 0,
+              "beneficiallyHeld": "Yes",
+              "paid": "No",
+              "document_num": "",
+              "source": "Illion-ASIC"
+            }
+          ],
+          "partner": []
+        },
+        "officerRoles": [
+          {
+            "firstName": "CORRINA",
+            "middleName": "",
+            "lastName": "DAVISON",
+            "nameUnstructured": "CORRINA DAVISON",
+            "officerRole": "Director",
+            "residentialAddress": {
+              "type": "Physical Address",
+              "lines": [],
+              "unit": null,
+              "number": "house g 12-20",
+              "street": "Shelley Street",
+              "neighbourhood": null,
+              "city": null,
+              "postalCode": "2000",
+              "state": "NSW",
+              "country": "AU",
+              "countryName": "AUSTRALIA",
+              "pafId": null,
+              "startDate": null,
+              "endDate": null,
+              "coords": null,
+              "careOf": null,
+              "main": true,
+              "formatted": true,
+              "unformattedAddress": "AMERICAN EXPRESS AUSTRALIA LIMITED, '(CD) AMERICAN EXPRESS' HOUSE G, 12-20 SHELLEY STREET, SYDNEY, NSW, 2000, AU",
+              "poBox": null,
+              "level": null,
+              "stairCase": null,
+              "entrance": null,
+              "suburb": "Sydney",
+              "cityDistrict": null,
+              "island": null,
+              "house": "cd american express",
+              "stateDistrict": null,
+              "countryRegion": null,
+              "sourceApi": "ASIC",
+              "sourceRole": "Director",
+              "raw": [
+                {
+                  "label": "house",
+                  "value": "cd american express"
+                },
+                {
+                  "label": "houseNumber",
+                  "value": "house g 12-20"
+                },
+                {
+                  "label": "street",
+                  "value": "Shelley Street"
+                },
+                {
+                  "label": "suburb",
+                  "value": "Sydney"
+                },
+                {
+                  "label": "state",
+                  "value": "NSW"
+                },
+                {
+                  "label": "postalCode",
+                  "value": "2000"
+                },
+                {
+                  "label": "country",
+                  "value": "AUSTRALIA"
+                },
+                {
+                  "label": "countryCode",
+                  "value": "AU"
+                }
+              ],
+              "modified": false
+            },
+            "dateOfBirth": "20-07-1972",
+            "placeOfBirth": "PENRITH (NSW)",
+            "appointedDate": "19-11-2018",
+            "source": "Illion-ASIC"
+          },
+          {
+            "firstName": "ROBERT",
+            "middleName": "JOSEPH",
+            "lastName": "TEDESCO",
+            "nameUnstructured": "ROBERT JOSEPH TEDESCO",
+            "officerRole": "Director",
+            "residentialAddress": {
+              "type": "Physical Address",
+              "lines": [],
+              "unit": null,
+              "number": "58",
+              "street": "Yanko Road",
+              "neighbourhood": null,
+              "city": null,
+              "postalCode": "2073",
+              "state": "NSW",
+              "country": "AU",
+              "countryName": "AUSTRALIA",
+              "pafId": null,
+              "startDate": null,
+              "endDate": null,
+              "coords": null,
+              "careOf": null,
+              "main": true,
+              "formatted": true,
+              "unformattedAddress": "58 YANKO ROAD, WEST PYMBLE, NSW, 2073, AU",
+              "poBox": null,
+              "level": null,
+              "stairCase": null,
+              "entrance": null,
+              "suburb": "West Pymble",
+              "cityDistrict": null,
+              "island": null,
+              "house": null,
+              "stateDistrict": null,
+              "countryRegion": null,
+              "sourceApi": "ASIC",
+              "sourceRole": "Director",
+              "raw": [
+                {
+                  "label": "houseNumber",
+                  "value": "58"
+                },
+                {
+                  "label": "street",
+                  "value": "Yanko Road"
+                },
+                {
+                  "label": "suburb",
+                  "value": "West Pymble"
+                },
+                {
+                  "label": "state",
+                  "value": "NSW"
+                },
+                {
+                  "label": "postalCode",
+                  "value": "2073"
+                },
+                {
+                  "label": "country",
+                  "value": "AUSTRALIA"
+                },
+                {
+                  "label": "countryCode",
+                  "value": "AU"
+                }
+              ],
+              "modified": false
+            },
+            "dateOfBirth": "03-03-1973",
+            "placeOfBirth": "RYDE (NSW)",
+            "appointedDate": "03-12-2019",
+            "source": "Illion-ASIC"
+          },
+          {
+            "firstName": "MADELAINE",
+            "middleName": "",
+            "lastName": "JURETA",
+            "nameUnstructured": "MADELAINE JURETA",
+            "officerRole": "Director",
+            "residentialAddress": {
+              "type": "Physical Address",
+              "lines": [],
+              "unit": null,
+              "number": "3",
+              "street": "Cardinal Street",
+              "neighbourhood": null,
+              "city": null,
+              "postalCode": "2088",
+              "state": "NSW",
+              "country": "AU",
+              "countryName": "AUSTRALIA",
+              "pafId": null,
+              "startDate": null,
+              "endDate": null,
+              "coords": null,
+              "careOf": null,
+              "main": true,
+              "formatted": true,
+              "unformattedAddress": "3 CARDINAL STREET, MOSMAN, NSW, 2088, AU",
+              "poBox": null,
+              "level": null,
+              "stairCase": null,
+              "entrance": null,
+              "suburb": "Mosman",
+              "cityDistrict": null,
+              "island": null,
+              "house": null,
+              "stateDistrict": null,
+              "countryRegion": null,
+              "sourceApi": "ASIC",
+              "sourceRole": "Director",
+              "raw": [
+                {
+                  "label": "houseNumber",
+                  "value": "3"
+                },
+                {
+                  "label": "street",
+                  "value": "Cardinal Street"
+                },
+                {
+                  "label": "suburb",
+                  "value": "Mosman"
+                },
+                {
+                  "label": "state",
+                  "value": "NSW"
+                },
+                {
+                  "label": "postalCode",
+                  "value": "2088"
+                },
+                {
+                  "label": "country",
+                  "value": "AUSTRALIA"
+                },
+                {
+                  "label": "countryCode",
+                  "value": "AU"
+                }
+              ],
+              "modified": false
+            },
+            "dateOfBirth": "03-10-1968",
+            "placeOfBirth": "SYDNEY (NSW)",
+            "appointedDate": "19-02-2020",
+            "source": "Illion-ASIC"
+          },
+          {
+            "firstName": "HIMANSHU",
+            "middleName": "",
+            "lastName": "GUPTA",
+            "nameUnstructured": "HIMANSHU GUPTA",
+            "officerRole": "Director",
+            "residentialAddress": {
+              "type": "Physical Address",
+              "lines": [],
+              "unit": null,
+              "number": "51",
+              "street": "Somerset Avenue",
+              "neighbourhood": null,
+              "city": null,
+              "postalCode": "2074",
+              "state": "NSW",
+              "country": "AU",
+              "countryName": "AUSTRALIA",
+              "pafId": null,
+              "startDate": null,
+              "endDate": null,
+              "coords": null,
+              "careOf": null,
+              "main": true,
+              "formatted": true,
+              "unformattedAddress": "51 SOMERSET AVENUE, NORTH TURRAMURRA, NSW, 2074, AU",
+              "poBox": null,
+              "level": null,
+              "stairCase": null,
+              "entrance": null,
+              "suburb": "North Turramurra",
+              "cityDistrict": null,
+              "island": null,
+              "house": null,
+              "stateDistrict": null,
+              "countryRegion": null,
+              "sourceApi": "ASIC",
+              "sourceRole": "Director",
+              "raw": [
+                {
+                  "label": "houseNumber",
+                  "value": "51"
+                },
+                {
+                  "label": "street",
+                  "value": "Somerset Avenue"
+                },
+                {
+                  "label": "suburb",
+                  "value": "North Turramurra"
+                },
+                {
+                  "label": "state",
+                  "value": "NSW"
+                },
+                {
+                  "label": "postalCode",
+                  "value": "2074"
+                },
+                {
+                  "label": "country",
+                  "value": "AUSTRALIA"
+                },
+                {
+                  "label": "countryCode",
+                  "value": "AU"
+                }
+              ],
+              "modified": false
+            },
+            "dateOfBirth": "11-10-1978",
+            "placeOfBirth": "GHAZIABAD, UTTAR PRADESH (INDIA)",
+            "appointedDate": "25-06-2020",
+            "source": "Illion-ASIC"
+          },
+          {
+            "firstName": "EMILY",
+            "middleName": "",
+            "lastName": "DOWD",
+            "nameUnstructured": "EMILY DOWD",
+            "officerRole": "Director",
+            "residentialAddress": {
+              "type": "Physical Address",
+              "lines": [],
+              "unit": null,
+              "number": "15",
+              "street": "Maida Street",
+              "neighbourhood": null,
+              "city": null,
+              "postalCode": "2040",
+              "state": "NSW",
+              "country": "AU",
+              "countryName": "AUSTRALIA",
+              "pafId": null,
+              "startDate": null,
+              "endDate": null,
+              "coords": null,
+              "careOf": null,
+              "main": true,
+              "formatted": true,
+              "unformattedAddress": "15 MAIDA STREET, LILYFIELD, NSW, 2040, AU",
+              "poBox": null,
+              "level": null,
+              "stairCase": null,
+              "entrance": null,
+              "suburb": "Lilyfield",
+              "cityDistrict": null,
+              "island": null,
+              "house": null,
+              "stateDistrict": null,
+              "countryRegion": null,
+              "sourceApi": "ASIC",
+              "sourceRole": "Director",
+              "raw": [
+                {
+                  "label": "houseNumber",
+                  "value": "15"
+                },
+                {
+                  "label": "street",
+                  "value": "Maida Street"
+                },
+                {
+                  "label": "suburb",
+                  "value": "Lilyfield"
+                },
+                {
+                  "label": "state",
+                  "value": "NSW"
+                },
+                {
+                  "label": "postalCode",
+                  "value": "2040"
+                },
+                {
+                  "label": "country",
+                  "value": "AUSTRALIA"
+                },
+                {
+                  "label": "countryCode",
+                  "value": "AU"
+                }
+              ],
+              "modified": false
+            },
+            "dateOfBirth": "02-07-1978",
+            "placeOfBirth": "CAMBERLEY, SURREY (UNITED KINGDOM)",
+            "appointedDate": "25-11-2021",
+            "source": "Illion-ASIC"
+          },
+          {
+            "firstName": "STEPHEN",
+            "middleName": "",
+            "lastName": "PENDERGAST",
+            "nameUnstructured": "STEPHEN PENDERGAST",
+            "officerRole": "Director",
+            "residentialAddress": {
+              "type": "Physical Address",
+              "lines": [],
+              "unit": null,
+              "number": "6",
+              "street": "Commercial Road",
+              "neighbourhood": null,
+              "city": null,
+              "postalCode": "2040",
+              "state": "NSW",
+              "country": "AU",
+              "countryName": "AUSTRALIA",
+              "pafId": null,
+              "startDate": null,
+              "endDate": null,
+              "coords": null,
+              "careOf": null,
+              "main": true,
+              "formatted": true,
+              "unformattedAddress": "6 COMMERCIAL ROAD, LILYFIELD, NSW, 2040, AU",
+              "poBox": null,
+              "level": null,
+              "stairCase": null,
+              "entrance": null,
+              "suburb": "Lilyfield",
+              "cityDistrict": null,
+              "island": null,
+              "house": null,
+              "stateDistrict": null,
+              "countryRegion": null,
+              "sourceApi": "ASIC",
+              "sourceRole": "Director",
+              "raw": [
+                {
+                  "label": "houseNumber",
+                  "value": "6"
+                },
+                {
+                  "label": "street",
+                  "value": "Commercial Road"
+                },
+                {
+                  "label": "suburb",
+                  "value": "Lilyfield"
+                },
+                {
+                  "label": "state",
+                  "value": "NSW"
+                },
+                {
+                  "label": "postalCode",
+                  "value": "2040"
+                },
+                {
+                  "label": "country",
+                  "value": "AUSTRALIA"
+                },
+                {
+                  "label": "countryCode",
+                  "value": "AU"
+                }
+              ],
+              "modified": false
+            },
+            "dateOfBirth": "17-09-1970",
+            "placeOfBirth": "BALMAIN (NSW)",
+            "appointedDate": "01-01-2022",
+            "source": "Illion-ASIC"
+          },
+          {
+            "firstName": "JACINTA",
+            "middleName": "",
+            "lastName": "RAVENS",
+            "nameUnstructured": "JACINTA RAVENS",
+            "officerRole": "Director",
+            "residentialAddress": {
+              "type": "Physical Address",
+              "lines": [],
+              "unit": null,
+              "number": "370",
+              "street": "Annandale Street",
+              "neighbourhood": null,
+              "city": null,
+              "postalCode": "2038",
+              "state": "NSW",
+              "country": "AU",
+              "countryName": "AUSTRALIA",
+              "pafId": null,
+              "startDate": null,
+              "endDate": null,
+              "coords": null,
+              "careOf": null,
+              "main": true,
+              "formatted": true,
+              "unformattedAddress": "370 ANNANDALE STREET, ANNANDALE, NSW, 2038, AU",
+              "poBox": null,
+              "level": null,
+              "stairCase": null,
+              "entrance": null,
+              "suburb": "Annandale",
+              "cityDistrict": null,
+              "island": null,
+              "house": null,
+              "stateDistrict": null,
+              "countryRegion": null,
+              "sourceApi": "ASIC",
+              "sourceRole": "Director",
+              "raw": [
+                {
+                  "label": "houseNumber",
+                  "value": "370"
+                },
+                {
+                  "label": "street",
+                  "value": "Annandale Street"
+                },
+                {
+                  "label": "suburb",
+                  "value": "Annandale"
+                },
+                {
+                  "label": "state",
+                  "value": "NSW"
+                },
+                {
+                  "label": "postalCode",
+                  "value": "2038"
+                },
+                {
+                  "label": "country",
+                  "value": "AUSTRALIA"
+                },
+                {
+                  "label": "countryCode",
+                  "value": "AU"
+                }
+              ],
+              "modified": false
+            },
+            "dateOfBirth": "25-06-1971",
+            "placeOfBirth": "LONDON (UNITED KINGDOM)",
+            "appointedDate": "01-01-2022",
+            "source": "Illion-ASIC"
+          },
+          {
+            "firstName": "DANAE",
+            "middleName": "RHIANNON",
+            "lastName": "BLUNDELL-WIGNALL",
+            "nameUnstructured": "DANAE RHIANNON BLUNDELL-WIGNALL",
+            "officerRole": "Director",
+            "residentialAddress": {
+              "type": "Physical Address",
+              "lines": [],
+              "unit": "unit 517",
+              "number": "357",
+              "street": "Glenmore Road",
+              "neighbourhood": null,
+              "city": null,
+              "postalCode": "2021",
+              "state": "NSW",
+              "country": "AU",
+              "countryName": "AUSTRALIA",
+              "pafId": null,
+              "startDate": null,
+              "endDate": null,
+              "coords": null,
+              "careOf": null,
+              "main": true,
+              "formatted": true,
+              "unformattedAddress": "UNIT 517, 357 GLENMORE ROAD, PADDINGTON, NSW, 2021, AU",
+              "poBox": null,
+              "level": null,
+              "stairCase": null,
+              "entrance": null,
+              "suburb": "Paddington",
+              "cityDistrict": null,
+              "island": null,
+              "house": null,
+              "stateDistrict": null,
+              "countryRegion": null,
+              "sourceApi": "ASIC",
+              "sourceRole": "Director",
+              "raw": [
+                {
+                  "label": "unit",
+                  "value": "unit 517"
+                },
+                {
+                  "label": "houseNumber",
+                  "value": "357"
+                },
+                {
+                  "label": "street",
+                  "value": "Glenmore Road"
+                },
+                {
+                  "label": "suburb",
+                  "value": "Paddington"
+                },
+                {
+                  "label": "state",
+                  "value": "NSW"
+                },
+                {
+                  "label": "postalCode",
+                  "value": "2021"
+                },
+                {
+                  "label": "country",
+                  "value": "AUSTRALIA"
+                },
+                {
+                  "label": "countryCode",
+                  "value": "AU"
+                }
+              ],
+              "modified": false
+            },
+            "dateOfBirth": "24-02-1979",
+            "placeOfBirth": "CANBERRA (ACT)",
+            "appointedDate": "16-11-2022",
+            "source": "Illion-ASIC"
+          },
+          {
+            "firstName": "",
+            "middleName": "",
+            "lastName": "",
+            "nameUnstructured": "AMERICAN EXPRESS COMPANY",
+            "officerRole": "Ultimate Holding Company",
+            "residentialAddress": {},
+            "dateOfBirth": "",
+            "placeOfBirth": "",
+            "appointedDate": "",
+            "source": "Illion-ASIC"
+          }
+        ],
+        "additionalInformation": {
+          "courtActions": 1,
+          "enquiries": 8,
+          "collections": 0,
+          "directors": 8,
+          "directorCourtActions": 0,
+          "directorFailedBusiness": 0,
+          "tradeReferences": 0
+        },
+        "generalEnquiries": [
+          {
+            "name": "BANK OF QUEENSLAND LIMITED",
+            "type": "",
+            "amountAud": "",
+            "date": "14-03-2023"
+          },
+          {
+            "name": "BANK OF QUEENSLAND LIMITED",
+            "type": "",
+            "amountAud": "",
+            "date": "09-03-2023"
+          },
+          {
+            "name": "COMMONWEALTH BANK OF AUSTRALIA",
+            "type": "",
+            "amountAud": "",
+            "date": "24-02-2023"
+          },
+          {
+            "name": "TELSTRA COPORATION LTD",
+            "type": "",
+            "amountAud": "",
+            "date": "16-02-2023"
+          },
+          {
+            "name": "BANK OF QUEENSLAND LIMITED",
+            "type": "",
+            "amountAud": "",
+            "date": "23-11-2022"
+          },
+          {
+            "name": "BANK OF QUEENSLAND LIMITED",
+            "type": "",
+            "amountAud": "",
+            "date": "20-10-2022"
+          },
+          {
+            "name": "TOLL TRANSPORT PTY. LIMITED",
+            "type": "",
+            "amountAud": "",
+            "date": "15-09-2022"
+          }
+        ],
+        "documentsLodgedWithAsic": [
+          {
+            "documentNumber": "7EBY66223",
+            "dateReceived": "22-11-2022",
+            "formCode": "484",
+            "description": "CHANGE TO COMPANY DETAILS",
+            "detailDescription": [
+              {
+                "formCode": "484E",
+                "description": "APPOINTMENT OR CESSATION OF A COMPANY OFFICEHOLDER"
+              }
+            ]
+          },
+          {
+            "documentNumber": "5EGZ07306",
+            "dateReceived": "28-10-2022",
+            "formCode": "484",
+            "description": "CHANGE TO COMPANY DETAILS",
+            "detailDescription": [
+              {
+                "formCode": "484E",
+                "description": "APPOINTMENT OR CESSATION OF A COMPANY OFFICEHOLDER"
+              }
+            ]
+          },
+          {
+            "documentNumber": "7EBR16984",
+            "dateReceived": "31-03-2022",
+            "formCode": "388",
+            "description": "FINANCIAL REPORT",
+            "detailDescription": [
+              {
+                "formCode": "388A",
+                "description": "FINANCIAL REPORT - PUBLIC COMPANY OR DISCLOSING ENTITY"
+              }
+            ]
+          },
+          {
+            "documentNumber": "7EBO82856",
+            "dateReceived": "14-01-2022",
+            "formCode": "484",
+            "description": "CHANGE TO COMPANY DETAILS",
+            "detailDescription": [
+              {
+                "formCode": "484E",
+                "description": "APPOINTMENT OR CESSATION OF A COMPANY OFFICEHOLDER"
+              }
+            ]
+          },
+          {
+            "documentNumber": "7EBO48205",
+            "dateReceived": "22-12-2021",
+            "formCode": "484",
+            "description": "CHANGE TO COMPANY DETAILS",
+            "detailDescription": [
+              {
+                "formCode": "484E",
+                "description": "APPOINTMENT OR CESSATION OF A COMPANY OFFICEHOLDER"
+              }
+            ]
+          },
+          {
+            "documentNumber": "031258859",
+            "dateReceived": "28-04-2021",
+            "formCode": "902",
+            "description": "SUPPLEMENTARY DOCUMENT",
+            "detailDescription": [
+              {
+                "formCode": "484E",
+                "description": "APPOINTMENT OR CESSATION OF A COMPANY OFFICEHOLDER"
+              }
+            ]
+          },
+          {
+            "documentNumber": "7EBG16834",
+            "dateReceived": "01-04-2021",
+            "formCode": "388",
+            "description": "FINANCIAL REPORT",
+            "detailDescription": [
+              {
+                "formCode": "388A",
+                "description": "FINANCIAL REPORT - PUBLIC COMPANY OR DISCLOSING ENTITY"
+              }
+            ]
+          },
+          {
+            "documentNumber": "7EAZ11316",
+            "dateReceived": "31-07-2020",
+            "formCode": "484",
+            "description": "CHANGE TO COMPANY DETAILS",
+            "detailDescription": [
+              {
+                "formCode": "484E",
+                "description": "APPOINTMENT OR CESSATION OF A COMPANY OFFICEHOLDER"
+              }
+            ]
+          },
+          {
+            "documentNumber": "7EAX14849",
+            "dateReceived": "03-06-2020",
+            "formCode": "484",
+            "description": "CHANGE TO COMPANY DETAILS",
+            "detailDescription": [
+              {
+                "formCode": "484E",
+                "description": "APPOINTMENT OR CESSATION OF A COMPANY OFFICEHOLDER"
+              }
+            ]
+          },
+          {
+            "documentNumber": "7EAV23528",
+            "dateReceived": "31-03-2020",
+            "formCode": "388",
+            "description": "FINANCIAL REPORT",
+            "detailDescription": [
+              {
+                "formCode": "388A",
+                "description": "FINANCIAL REPORT - PUBLIC COMPANY OR DISCLOSING ENTITY"
+              }
+            ]
+          },
+          {
+            "documentNumber": "7EAU08145",
+            "dateReceived": "21-02-2020",
+            "formCode": "484",
+            "description": "CHANGE TO COMPANY DETAILS",
+            "detailDescription": [
+              {
+                "formCode": "484E",
+                "description": "APPOINTMENT OR CESSATION OF A COMPANY OFFICEHOLDER"
+              }
+            ]
+          },
+          {
+            "documentNumber": "7EAT63289",
+            "dateReceived": "07-02-2020",
+            "formCode": "484",
+            "description": "CHANGE TO COMPANY DETAILS",
+            "detailDescription": [
+              {
+                "formCode": "484E",
+                "description": "APPOINTMENT OR CESSATION OF A COMPANY OFFICEHOLDER"
+              }
+            ]
+          },
+          {
+            "documentNumber": "7EAR71209",
+            "dateReceived": "27-11-2019",
+            "formCode": "484",
+            "description": "CHANGE TO COMPANY DETAILS",
+            "detailDescription": [
+              {
+                "formCode": "484E",
+                "description": "APPOINTMENT OR CESSATION OF A COMPANY OFFICEHOLDER"
+              }
+            ]
+          },
+          {
+            "documentNumber": "7EAM93413",
+            "dateReceived": "01-07-2019",
+            "formCode": "492",
+            "description": "REQUEST FOR CORRECTION",
+            "detailDescription": [
+              {
+                "formCode": "484E",
+                "description": "APPOINTMENT OR CESSATION OF A COMPANY OFFICEHOLDER"
+              }
+            ]
+          },
+          {
+            "documentNumber": "7EAJ67966",
+            "dateReceived": "22-03-2019",
+            "formCode": "388",
+            "description": "FINANCIAL REPORT",
+            "detailDescription": [
+              {
+                "formCode": "388A",
+                "description": "FINANCIAL REPORT - PUBLIC COMPANY OR DISCLOSING ENTITY"
+              }
+            ]
+          },
+          {
+            "documentNumber": "7EAJ63901",
+            "dateReceived": "21-03-2019",
+            "formCode": "484",
+            "description": "CHANGE TO COMPANY DETAILS",
+            "detailDescription": [
+              {
+                "formCode": "484E",
+                "description": "APPOINTMENT OR CESSATION OF A COMPANY OFFICEHOLDER"
+              }
+            ]
+          },
+          {
+            "documentNumber": "7EAI84582",
+            "dateReceived": "22-02-2019",
+            "formCode": "484",
+            "description": "CHANGE TO COMPANY DETAILS",
+            "detailDescription": [
+              {
+                "formCode": "484E",
+                "description": "APPOINTMENT OR CESSATION OF A COMPANY OFFICEHOLDER"
+              }
+            ]
+          },
+          {
+            "documentNumber": "7EAH16272",
+            "dateReceived": "17-12-2018",
+            "formCode": "484",
+            "description": "CHANGE TO COMPANY DETAILS",
+            "detailDescription": [
+              {
+                "formCode": "484E",
+                "description": "APPOINTMENT OR CESSATION OF A COMPANY OFFICEHOLDER"
+              }
+            ]
+          },
+          {
+            "documentNumber": "7EAG40378",
+            "dateReceived": "23-11-2018",
+            "formCode": "484",
+            "description": "CHANGE TO COMPANY DETAILS",
+            "detailDescription": [
+              {
+                "formCode": "484E",
+                "description": "APPOINTMENT OR CESSATION OF A COMPANY OFFICEHOLDER"
+              }
+            ]
+          },
+          {
+            "documentNumber": "7EAD08170",
+            "dateReceived": "13-08-2018",
+            "formCode": "484",
+            "description": "CHANGE TO COMPANY DETAILS",
+            "detailDescription": [
+              {
+                "formCode": "484E",
+                "description": "APPOINTMENT OR CESSATION OF A COMPANY OFFICEHOLDER"
+              }
+            ]
+          },
+          {
+            "documentNumber": "8E0046044",
+            "dateReceived": "29-03-2018",
+            "formCode": "388",
+            "description": "FINANCIAL REPORT",
+            "detailDescription": [
+              {
+                "formCode": "388A",
+                "description": "FINANCIAL REPORT - PUBLIC COMPANY OR DISCLOSING ENTITY"
+              }
+            ]
+          },
+          {
+            "documentNumber": "7E9949045",
+            "dateReceived": "28-02-2018",
+            "formCode": "484",
+            "description": "CHANGE TO COMPANY DETAILS",
+            "detailDescription": [
+              {
+                "formCode": "484E",
+                "description": "APPOINTMENT OR CESSATION OF A COMPANY OFFICEHOLDER"
+              }
+            ]
+          },
+          {
+            "documentNumber": "7E9863372",
+            "dateReceived": "01-02-2018",
+            "formCode": "484",
+            "description": "CHANGE TO COMPANY DETAILS",
+            "detailDescription": [
+              {
+                "formCode": "484E",
+                "description": "APPOINTMENT OR CESSATION OF A COMPANY OFFICEHOLDER"
+              }
+            ]
+          },
+          {
+            "documentNumber": "7E8930976",
+            "dateReceived": "31-03-2017",
+            "formCode": "388",
+            "description": "FINANCIAL REPORT",
+            "detailDescription": [
+              {
+                "formCode": "388A",
+                "description": "FINANCIAL REPORT - PUBLIC COMPANY OR DISCLOSING ENTITY"
+              }
+            ]
+          },
+          {
+            "documentNumber": "7E8786789",
+            "dateReceived": "20-02-2017",
+            "formCode": "484",
+            "description": "CHANGE TO COMPANY DETAILS",
+            "detailDescription": [
+              {
+                "formCode": "484E",
+                "description": "APPOINTMENT OR CESSATION OF A COMPANY OFFICEHOLDER"
+              }
+            ]
+          },
+          {
+            "documentNumber": "7E8786769",
+            "dateReceived": "20-02-2017",
+            "formCode": "484",
+            "description": "CHANGE TO COMPANY DETAILS",
+            "detailDescription": [
+              {
+                "formCode": "484A1",
+                "description": "CHANGE OFFICEHOLDER NAME OR ADDRESS"
+              }
+            ]
+          },
+          {
+            "documentNumber": "7E8533325",
+            "dateReceived": "17-11-2016",
+            "formCode": "484",
+            "description": "CHANGE TO COMPANY DETAILS",
+            "detailDescription": [
+              {
+                "formCode": "484E",
+                "description": "APPOINTMENT OR CESSATION OF A COMPANY OFFICEHOLDER"
+              }
+            ]
+          },
+          {
+            "documentNumber": "7E8320880",
+            "dateReceived": "07-09-2016",
+            "formCode": "484",
+            "description": "CHANGE TO COMPANY DETAILS",
+            "detailDescription": [
+              {
+                "formCode": "484E",
+                "description": "APPOINTMENT OR CESSATION OF A COMPANY OFFICEHOLDER"
+              }
+            ]
+          },
+          {
+            "documentNumber": "7E8014740",
+            "dateReceived": "01-06-2016",
+            "formCode": "484",
+            "description": "CHANGE TO COMPANY DETAILS",
+            "detailDescription": [
+              {
+                "formCode": "484A1",
+                "description": "CHANGE OFFICEHOLDER NAME OR ADDRESS"
+              }
+            ]
+          },
+          {
+            "documentNumber": "7E8014667",
+            "dateReceived": "01-06-2016",
+            "formCode": "484",
+            "description": "CHANGE TO COMPANY DETAILS",
+            "detailDescription": [
+              {
+                "formCode": "484E",
+                "description": "APPOINTMENT OR CESSATION OF A COMPANY OFFICEHOLDER"
+              }
+            ]
+          },
+          {
+            "documentNumber": "7E7818864",
+            "dateReceived": "24-03-2016",
+            "formCode": "388",
+            "description": "FINANCIAL REPORT",
+            "detailDescription": [
+              {
+                "formCode": "388A",
+                "description": "FINANCIAL REPORT - PUBLIC COMPANY OR DISCLOSING ENTITY"
+              }
+            ]
+          },
+          {
+            "documentNumber": "7E6836944",
+            "dateReceived": "30-03-2015",
+            "formCode": "388",
+            "description": "FINANCIAL REPORT",
+            "detailDescription": [
+              {
+                "formCode": "388A",
+                "description": "FINANCIAL REPORT - PUBLIC COMPANY OR DISCLOSING ENTITY"
+              }
+            ]
+          },
+          {
+            "documentNumber": "7E6179789",
+            "dateReceived": "02-07-2014",
+            "formCode": "484",
+            "description": "CHANGE TO COMPANY DETAILS",
+            "detailDescription": [
+              {
+                "formCode": "484E",
+                "description": "APPOINTMENT OR CESSATION OF A COMPANY OFFICEHOLDER"
+              }
+            ]
+          },
+          {
+            "documentNumber": "7E6073033",
+            "dateReceived": "25-05-2014",
+            "formCode": "484",
+            "description": "CHANGE TO COMPANY DETAILS",
+            "detailDescription": [
+              {
+                "formCode": "484E",
+                "description": "APPOINTMENT OR CESSATION OF A COMPANY OFFICEHOLDER"
+              }
+            ]
+          },
+          {
+            "documentNumber": "7E5949099",
+            "dateReceived": "31-03-2014",
+            "formCode": "388",
+            "description": "FINANCIAL REPORT",
+            "detailDescription": [
+              {
+                "formCode": "388A",
+                "description": "FINANCIAL REPORT - PUBLIC COMPANY OR DISCLOSING ENTITY"
+              }
+            ]
+          },
+          {
+            "documentNumber": "7E5857228",
+            "dateReceived": "21-02-2014",
+            "formCode": "484",
+            "description": "CHANGE TO COMPANY DETAILS",
+            "detailDescription": [
+              {
+                "formCode": "484A1",
+                "description": "CHANGE OFFICEHOLDER NAME OR ADDRESS"
+              }
+            ]
+          },
+          {
+            "documentNumber": "7E5235904",
+            "dateReceived": "22-05-2013",
+            "formCode": "484",
+            "description": "CHANGE TO COMPANY DETAILS",
+            "detailDescription": [
+              {
+                "formCode": "484E",
+                "description": "APPOINTMENT OR CESSATION OF A COMPANY OFFICEHOLDER"
+              }
+            ]
+          },
+          {
+            "documentNumber": "7E5235684",
+            "dateReceived": "22-05-2013",
+            "formCode": "484",
+            "description": "CHANGE TO COMPANY DETAILS",
+            "detailDescription": [
+              {
+                "formCode": "484E",
+                "description": "APPOINTMENT OR CESSATION OF A COMPANY OFFICEHOLDER"
+              }
+            ]
+          },
+          {
+            "documentNumber": "7E5119676",
+            "dateReceived": "28-03-2013",
+            "formCode": "388",
+            "description": "FINANCIAL REPORT",
+            "detailDescription": [
+              {
+                "formCode": "388A",
+                "description": "FINANCIAL REPORT - PUBLIC COMPANY OR DISCLOSING ENTITY"
+              }
+            ]
+          },
+          {
+            "documentNumber": "7E5035745",
+            "dateReceived": "20-02-2013",
+            "formCode": "484",
+            "description": "CHANGE TO COMPANY DETAILS",
+            "detailDescription": [
+              {
+                "formCode": "484A1",
+                "description": "CHANGE OFFICEHOLDER NAME OR ADDRESS"
+              }
+            ]
+          },
+          {
+            "documentNumber": "0L0310424",
+            "dateReceived": "20-11-2012",
+            "formCode": "FS02",
+            "description": "COPY OF AFS LICENCE",
+            "detailDescription": [
+              {
+                "formCode": "484A1",
+                "description": "CHANGE OFFICEHOLDER NAME OR ADDRESS"
+              }
+            ]
+          },
+          {
+            "documentNumber": "1F0422165",
+            "dateReceived": "31-10-2012",
+            "formCode": "484",
+            "description": "CHANGE TO COMPANY DETAILS",
+            "detailDescription": [
+              {
+                "formCode": "484A1",
+                "description": "CHANGE OFFICEHOLDER NAME OR ADDRESS"
+              },
+              {
+                "formCode": "484E",
+                "description": "APPOINTMENT OR CESSATION OF A COMPANY OFFICEHOLDER"
+              }
+            ]
+          },
+          {
+            "documentNumber": "7E4370584",
+            "dateReceived": "30-03-2012",
+            "formCode": "388",
+            "description": "FINANCIAL REPORT",
+            "detailDescription": [
+              {
+                "formCode": "388C",
+                "description": "FINANCIAL REPORT - SUPPLEMENTARY - COMPANY"
+              },
+              {
+                "formCode": "484E",
+                "description": "APPOINTMENT OR CESSATION OF A COMPANY OFFICEHOLDER"
+              }
+            ]
+          },
+          {
+            "documentNumber": "7E4370559",
+            "dateReceived": "30-03-2012",
+            "formCode": "388",
+            "description": "FINANCIAL REPORT",
+            "detailDescription": [
+              {
+                "formCode": "388A",
+                "description": "FINANCIAL REPORT - PUBLIC COMPANY OR DISCLOSING ENTITY"
+              },
+              {
+                "formCode": "484E",
+                "description": "APPOINTMENT OR CESSATION OF A COMPANY OFFICEHOLDER"
+              }
+            ]
+          },
+          {
+            "documentNumber": "028038083",
+            "dateReceived": "15-03-2012",
+            "formCode": "484",
+            "description": "CHANGE TO COMPANY DETAILS",
+            "detailDescription": [
+              {
+                "formCode": "484E",
+                "description": "APPOINTMENT OR CESSATION OF A COMPANY OFFICEHOLDER"
+              },
+              {
+                "formCode": "484E",
+                "description": "APPOINTMENT OR CESSATION OF A COMPANY OFFICEHOLDER"
+              }
+            ]
+          },
+          {
+            "documentNumber": "027890699",
+            "dateReceived": "13-03-2012",
+            "formCode": "484",
+            "description": "CHANGE TO COMPANY DETAILS",
+            "detailDescription": [
+              {
+                "formCode": "484E",
+                "description": "APPOINTMENT OR CESSATION OF A COMPANY OFFICEHOLDER"
+              },
+              {
+                "formCode": "484E",
+                "description": "APPOINTMENT OR CESSATION OF A COMPANY OFFICEHOLDER"
+              }
+            ]
+          },
+          {
+            "documentNumber": "027995692",
+            "dateReceived": "02-02-2012",
+            "formCode": "484",
+            "description": "CHANGE TO COMPANY DETAILS",
+            "detailDescription": [
+              {
+                "formCode": "484E",
+                "description": "APPOINTMENT OR CESSATION OF A COMPANY OFFICEHOLDER"
+              },
+              {
+                "formCode": "484E",
+                "description": "APPOINTMENT OR CESSATION OF A COMPANY OFFICEHOLDER"
+              }
+            ]
+          },
+          {
+            "documentNumber": "027231262",
+            "dateReceived": "02-12-2011",
+            "formCode": "484",
+            "description": "CHANGE TO COMPANY DETAILS",
+            "detailDescription": [
+              {
+                "formCode": "484G",
+                "description": "NOTIFICATION OF SHARE ISSUE"
+              },
+              {
+                "formCode": "484O",
+                "description": "CHANGES TO SHARE STRUCTURE"
+              }
+            ]
+          },
+          {
+            "documentNumber": "027231261",
+            "dateReceived": "02-12-2011",
+            "formCode": "902",
+            "description": "SUPPLEMENTARY DOCUMENT",
+            "detailDescription": [
+              {
+                "formCode": "484G",
+                "description": "NOTIFICATION OF SHARE ISSUE"
+              },
+              {
+                "formCode": "484O",
+                "description": "CHANGES TO SHARE STRUCTURE"
+              }
+            ]
+          },
+          {
+            "documentNumber": "1F0368566",
+            "dateReceived": "19-08-2011",
+            "formCode": "484",
+            "description": "CHANGE TO COMPANY DETAILS",
+            "detailDescription": [
+              {
+                "formCode": "484E",
+                "description": "APPOINTMENT OR CESSATION OF A COMPANY OFFICEHOLDER"
+              },
+              {
+                "formCode": "484O",
+                "description": "CHANGES TO SHARE STRUCTURE"
+              }
+            ]
+          }
+        ],
+        "austrac": {},
+        "fairTrading": {},
+        "trusts": {},
+        "professionalRegisterVerification": []
+      }
+    ],
+    "googleSearchScreenshots": [],
+    "googleNewsScreenshots": [],
+    "weblinks": {
+      "tree": "https:\/\/purple-uat.simplekyc.com\/autologin\/16?expires=2310077494&path=S-QQBF0Ut0EVRRTUVZkQtM1LpBXYtUWZyR3L-S&signature=d8d1f64381d9322e542a0de4708f0dd72ca3a8d735969264d11e1aa15f37518a",
+      "report": "https:\/\/purple-uat.simplekyc.com\/autologin\/16?expires=2310077494&path=S-QQBF0Ut0EVRRTUVZkQtM1L0J3bwVmctkGch9SZyVHdjVnc0N3L-S&signature=3ed1697d53c63dc4f6fae9684b6db94d9398a7dcc05e43ab55a5e33ec08d97a3"
+    },
+    "settingsApplied": {
+      "countryRiskLevel": "Afghanistan (extreme risk), Bosnia and Herzegovina (extreme risk), Korea, Democratic People´s Republic of (extreme risk), Guyana (extreme risk), Iran (Islamic Republic of) (extreme risk), Iraq (extreme risk), Lao People´s Democratic Republic (extreme risk), Syrian Arab Republic (extreme risk), Uganda (extreme risk), Vanuatu (extreme risk), Yemen (extreme risk)",
+      "beneficialOwnershipControl": "Ultimate Holding Company, other controller, director",
+      "beneficialOwnershipUltimateControl": {
+        "beneficialOwnershipThreshold": ">= 25%",
+        "ownershipCalculationMethod": "Total Outstanding Shares",
+        "calculateBasedOffIssuedSharesOrAllocatedShares": "100 % = Number of Allocated Shares"
+      },
+      "jointOwnershipSettings": "Duplicated over shareholding entities",
+      "visualTreeAutomaticPullSettings": {
+        "stopAtLessThanTwentyFivePercentDefinedAsBeneficialOwnership": "Yes",
+        "stopIfHitMaximumOfRegistryPulls": 6,
+        "stopIfNonBeneficiallyOwned": "No",
+        "stopIfCompanyIsAShareholderOfANonBeneficiallyOwnedCompany": "Yes"
+      }
+    }
+  }
+}

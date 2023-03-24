@@ -1,0 +1,227 @@
+{
+  "response": true,
+  "message": "OK. New application created successfully",
+  "applicationId": "6745-5232-1943-4634",
+  "responseCode": "SKYC-200",
+  "data": {
+    "applicationId": "6745-5232-1943-4634",
+    "treeUrl": "https:\/\/purple-uat.simplekyc.com\/autologin\/16?expires=2310078381&path=S-QQBF0Ut0EVVNTUVZkQtM1LpBXYtUWZyR3L-S&signature=531df6bbaf8b5f38b8c9d9527f07df461f73171fd23e1418c235daa408cc7800",
+    "reportUrl": "https:\/\/purple-uat.simplekyc.com\/autologin\/16?expires=2310078381&path=S-QQBF0Ut0EVVNTUVZkQtM1L0J3bwVmctkGch9SZyVHdjVnc0N3L-S&signature=d237ec590a5f209af46a8b3c0b89f5303d27388572ad443b144dd8dca34f562b",
+    "guestUrl": "https:\/\/purple-uat.simplekyc.com\/autologin\/16?expires=2310078381&path=S-QQBFUes52bkFWZy9zUt0EVVNTUVZkQtM1LpBXYtUWZyR3L-S&signature=75a1a0881c522125a1bf5afbfa501dbc53cb30257514e51839a188d7402faeae",
+    "pdfUrl": "https:\/\/purple-uat.simplekyc.com\/structure\/preview-report\/download\/L-eyJpdiI6InpzV05mT0ZKSEZHQThBMEtub2xFUVE9PSIsInZhbHVlIjoiTG9DM1BGTlJLNUNJa2ZJVFo0bUtXUT09IiwibWFjIjoiMzk5M2MxN2E3YTcxOTFmNjIwMDFlZThkZmZlNDUxMzVhMWZjNTQxOTIwYzViNTk4NmRiYWEzMDAyOTAzM2E3YSJ9-L?token=1823675152",
+    "businessOverview": {
+      "registeredOffice": null,
+      "principalPlaceOfBusiness": null,
+      "mailingAddress": null,
+      "abrAddress": "VIC, 3910 Effective from: 02 Sep 2019",
+      "website": "gaytana-adorna.com\/",
+      "email": "",
+      "duns": 750131930,
+      "dateOfEstablishment": "01-11-1999",
+      "countryOfEstablishment": "Australia",
+      "typeOfCompany": "Other Incorporated Entity",
+      "companyClass": "Does Not Have An Equivalent Australian Liability",
+      "companySubclass": "Registrable Australian Corp- Non Association",
+      "typeOfNonProfit": "N\/A",
+      "phone": "03 95896879",
+      "parentCompany": "",
+      "lineOfBusiness": "EMPLOYMENT AGENCIES",
+      "sicCode": "7361: Operates employment agencies ",
+      "gstStatus": "Effective from: 01 Jul 2000",
+      "abnLastUpdated": "24-03-2021",
+      "typeOfTrust": "",
+      "typeOfDistribution": "",
+      "legalBusinessNameOnAbr": "",
+      "legalBusinessName": "ROSA VERITAS INC",
+      "companyNumber": "007507002",
+      "companyNumberStatus": "Registered"
+    },
+    "persons": [
+      {
+        "skycId": "",
+        "firstName": "ROBERT",
+        "middleName": "",
+        "lastName": "JOHN",
+        "dob": "31-08-1958",
+        "verificationId": "unknown",
+        "addresses": [
+          {
+            "type": "Physical Address",
+            "lines": [],
+            "unit": null,
+            "number": "28",
+            "street": "Southgateway",
+            "neighbourhood": null,
+            "city": null,
+            "postalCode": "3910",
+            "state": "VIC",
+            "country": "AU",
+            "countryName": "AUSTRALIA",
+            "pafId": null,
+            "startDate": null,
+            "endDate": null,
+            "coords": null,
+            "careOf": null,
+            "main": true,
+            "formatted": true,
+            "unformattedAddress": "28 SOUTHGATEWAY, LANGWARRIN, VIC, 3910, AU",
+            "poBox": null,
+            "level": null,
+            "stairCase": null,
+            "entrance": null,
+            "suburb": "Langwarrin",
+            "cityDistrict": null,
+            "island": null,
+            "house": null,
+            "stateDistrict": null,
+            "countryRegion": null,
+            "sourceApi": "ASIC",
+            "sourceRole": "Director",
+            "raw": [
+              {
+                "label": "houseNumber",
+                "value": "28"
+              },
+              {
+                "label": "street",
+                "value": "Southgateway"
+              },
+              {
+                "label": "suburb",
+                "value": "Langwarrin"
+              },
+              {
+                "label": "state",
+                "value": "VIC"
+              },
+              {
+                "label": "postalCode",
+                "value": "3910"
+              },
+              {
+                "label": "country",
+                "value": "AUSTRALIA"
+              },
+              {
+                "label": "countryCode",
+                "value": "AU"
+              }
+            ],
+            "modified": null
+          }
+        ],
+        "beneficialOwnership": 0,
+        "nonBeneficialOwnership": 0,
+        "ownershipTotal": 0,
+        "roles": [
+          "Director"
+        ],
+        "openSearch": "",
+        "country": "AU",
+        "signatory": "",
+        "pepAndSanctions": "",
+        "mediaCheck": "",
+        "flags": []
+      },
+      {
+        "skycId": "",
+        "firstName": "ANTOINETTE",
+        "middleName": "MARINA",
+        "lastName": "SCHOENMAKER",
+        "dob": "15-06-1961",
+        "verificationId": "unknown",
+        "addresses": [
+          {
+            "type": "Physical Address",
+            "lines": [],
+            "unit": "unit 17",
+            "number": "51",
+            "street": "Ocean Parade",
+            "neighbourhood": null,
+            "city": "Coffs Harbour",
+            "postalCode": "2450",
+            "state": "NSW",
+            "country": "AU",
+            "countryName": "AUSTRALIA",
+            "pafId": null,
+            "startDate": null,
+            "endDate": null,
+            "coords": null,
+            "careOf": null,
+            "main": true,
+            "formatted": true,
+            "unformattedAddress": "UNIT 17, 51 OCEAN PARADE, COFFS HARBOUR, NSW, 2450, AU",
+            "poBox": null,
+            "level": null,
+            "stairCase": null,
+            "entrance": null,
+            "suburb": null,
+            "cityDistrict": null,
+            "island": null,
+            "house": null,
+            "stateDistrict": null,
+            "countryRegion": null,
+            "sourceApi": "ASIC",
+            "sourceRole": "Director",
+            "raw": [
+              {
+                "label": "unit",
+                "value": "unit 17"
+              },
+              {
+                "label": "houseNumber",
+                "value": "51"
+              },
+              {
+                "label": "street",
+                "value": "Ocean Parade"
+              },
+              {
+                "label": "city",
+                "value": "Coffs Harbour"
+              },
+              {
+                "label": "state",
+                "value": "NSW"
+              },
+              {
+                "label": "postalCode",
+                "value": "2450"
+              },
+              {
+                "label": "country",
+                "value": "AUSTRALIA"
+              },
+              {
+                "label": "countryCode",
+                "value": "AU"
+              }
+            ],
+            "modified": null
+          }
+        ],
+        "beneficialOwnership": 0,
+        "nonBeneficialOwnership": 0,
+        "ownershipTotal": 0,
+        "roles": [
+          "Director"
+        ],
+        "openSearch": "",
+        "country": "AU",
+        "signatory": "",
+        "pepAndSanctions": "",
+        "mediaCheck": "",
+        "flags": []
+      }
+    ],
+    "nonPersons": [],
+    "flagsToInvestigate": [
+      {
+        "colour": "Orange",
+        "name": "ROSA VERITAS INC ",
+        "flagDetail": "No Significant Shareholders",
+        "descriptor": "noSignificantShareholders"
+      }
+    ]
+  }
+}

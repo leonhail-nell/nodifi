@@ -1,0 +1,279 @@
+{
+  "response": true,
+  "message": "OK. New application created successfully",
+  "applicationId": "7294-1955-1834-3403",
+  "responseCode": "SKYC-200",
+  "data": {
+    "applicationId": "7294-1955-1834-3403",
+    "treeUrl": "https:\/\/purple-uat.simplekyc.com\/autologin\/16?expires=2310077304&path=S-QQBF0Ut0EVRNTUVZkQtM1LpBXYtUWZyR3L-S&signature=c0d910023fe20d3bf5547869eec0d27009f800526a7c9f687022d806fdf410bd",
+    "reportUrl": "https:\/\/purple-uat.simplekyc.com\/autologin\/16?expires=2310077304&path=S-QQBF0Ut0EVRNTUVZkQtM1L0J3bwVmctkGch9SZyVHdjVnc0N3L-S&signature=a1ce6a040787e3e71838b0c3002ebc0ba3cc8045e2853b6d45dece52d38d085b",
+    "guestUrl": "https:\/\/purple-uat.simplekyc.com\/autologin\/16?expires=2310077304&path=S-QQBFUes52bkFWZy9zUt0EVRNTUVZkQtM1LpBXYtUWZyR3L-S&signature=15e8a212c2c658bd87ab2792c1ec23c62b79369adcc8501cc5a09dc46be8a762",
+    "pdfUrl": "https:\/\/purple-uat.simplekyc.com\/structure\/preview-report\/download\/L-eyJpdiI6IjJcL2NcL3Nhbk1tUVZhcWVKd1FxXC9WWXc9PSIsInZhbHVlIjoiSE53eHI5cG14WGJ3K2ZnMFJ1M0lDZz09IiwibWFjIjoiZmI1MzM2YTk4Y2M3ZTVjMjU1ZmVkNzk0NjU4Y2Y4ZmFkZjM5MmVhODgyYWZlMTE1YWQ1YjlkZDRjMGVkOTNmOSJ9-L?token=1059552606",
+    "businessOverview": {
+      "registeredOffice": {
+        "type": "Registered Office",
+        "lines": [],
+        "unit": "suite 4",
+        "number": "2",
+        "street": "Centro Avenue",
+        "neighbourhood": null,
+        "city": null,
+        "postalCode": "6008",
+        "state": "WA",
+        "country": "AU",
+        "countryName": "AUSTRALIA",
+        "pafId": null,
+        "startDate": null,
+        "endDate": null,
+        "coords": null,
+        "careOf": null,
+        "main": false,
+        "formatted": true,
+        "unformattedAddress": "SUITE 4, 2 CENTRO AVENUE, SUBIACO, WA, 6008, AU",
+        "poBox": null,
+        "level": null,
+        "stairCase": null,
+        "entrance": null,
+        "suburb": "Subiaco",
+        "cityDistrict": null,
+        "island": null,
+        "house": null,
+        "stateDistrict": null,
+        "countryRegion": null,
+        "sourceApi": null,
+        "sourceRole": null,
+        "raw": [
+          {
+            "label": "unit",
+            "value": "suite 4"
+          },
+          {
+            "label": "houseNumber",
+            "value": "2"
+          },
+          {
+            "label": "street",
+            "value": "Centro Avenue"
+          },
+          {
+            "label": "suburb",
+            "value": "Subiaco"
+          },
+          {
+            "label": "state",
+            "value": "WA"
+          },
+          {
+            "label": "postalCode",
+            "value": "6008"
+          },
+          {
+            "label": "country",
+            "value": "AUSTRALIA"
+          },
+          {
+            "label": "countryCode",
+            "value": "AU"
+          }
+        ],
+        "modified": false
+      },
+      "principalPlaceOfBusiness": {
+        "type": "Principal Place of Business",
+        "lines": [],
+        "unit": null,
+        "number": "14",
+        "street": "Green Street",
+        "neighbourhood": null,
+        "city": null,
+        "postalCode": "6060",
+        "state": "WA",
+        "country": "AU",
+        "countryName": "AUSTRALIA",
+        "pafId": null,
+        "startDate": null,
+        "endDate": null,
+        "coords": null,
+        "careOf": null,
+        "main": false,
+        "formatted": true,
+        "unformattedAddress": "14 GREEN STREET, JOONDANNA, WA, 6060, AU",
+        "poBox": null,
+        "level": null,
+        "stairCase": null,
+        "entrance": null,
+        "suburb": "Joondanna",
+        "cityDistrict": null,
+        "island": null,
+        "house": null,
+        "stateDistrict": null,
+        "countryRegion": null,
+        "sourceApi": null,
+        "sourceRole": null,
+        "raw": [
+          {
+            "label": "houseNumber",
+            "value": "14"
+          },
+          {
+            "label": "street",
+            "value": "Green Street"
+          },
+          {
+            "label": "suburb",
+            "value": "Joondanna"
+          },
+          {
+            "label": "state",
+            "value": "WA"
+          },
+          {
+            "label": "postalCode",
+            "value": "6060"
+          },
+          {
+            "label": "country",
+            "value": "AUSTRALIA"
+          },
+          {
+            "label": "countryCode",
+            "value": "AU"
+          }
+        ],
+        "modified": false
+      },
+      "mailingAddress": null,
+      "abrAddress": "WA, 6060 Effective from: 18 Oct 2019",
+      "website": "afinebalancephysio.com.au",
+      "email": "reception@afinebalancephysio.com.au",
+      "duns": 743574758,
+      "dateOfEstablishment": "24-03-2010",
+      "countryOfEstablishment": "Australia",
+      "typeOfCompany": "Australian Private Company",
+      "companyClass": "Limited By Shares",
+      "companySubclass": "Proprietary  Company",
+      "typeOfNonProfit": "N\/A",
+      "phone": "08 94449663",
+      "parentCompany": "",
+      "lineOfBusiness": "PHYSIOTHERAPHY CLINIC",
+      "sicCode": "8049: Operates  offices of health practitioner ",
+      "gstStatus": "Effective from: 01 Apr 2010",
+      "abnLastUpdated": "18-10-2019",
+      "typeOfTrust": "",
+      "typeOfDistribution": "",
+      "legalBusinessNameOnAbr": "",
+      "legalBusinessName": "A FINE BALANCE PTY LTD",
+      "companyNumber": "142682513",
+      "companyNumberStatus": "Registered"
+    },
+    "persons": [
+      {
+        "skycId": "",
+        "firstName": "ROSHAN",
+        "middleName": "",
+        "lastName": "SINGH",
+        "dob": "07-10-1981",
+        "verificationId": "unknown",
+        "addresses": [
+          {
+            "type": "Physical Address",
+            "lines": [],
+            "unit": null,
+            "number": "160",
+            "street": "Coogee Street",
+            "neighbourhood": null,
+            "city": null,
+            "postalCode": "6016",
+            "state": "WA",
+            "country": "AU",
+            "countryName": "AUSTRALIA",
+            "pafId": null,
+            "startDate": null,
+            "endDate": null,
+            "coords": null,
+            "careOf": null,
+            "main": true,
+            "formatted": true,
+            "unformattedAddress": "160 COOGEE STREET, MOUNT HAWTHORN, WA, 6016, AU",
+            "poBox": null,
+            "level": null,
+            "stairCase": null,
+            "entrance": null,
+            "suburb": "Mount Hawthorn",
+            "cityDistrict": null,
+            "island": null,
+            "house": null,
+            "stateDistrict": null,
+            "countryRegion": null,
+            "sourceApi": "ASIC",
+            "sourceRole": "Director",
+            "raw": [
+              {
+                "label": "houseNumber",
+                "value": "160"
+              },
+              {
+                "label": "street",
+                "value": "Coogee Street"
+              },
+              {
+                "label": "suburb",
+                "value": "Mount Hawthorn"
+              },
+              {
+                "label": "state",
+                "value": "WA"
+              },
+              {
+                "label": "postalCode",
+                "value": "6016"
+              },
+              {
+                "label": "country",
+                "value": "AUSTRALIA"
+              },
+              {
+                "label": "countryCode",
+                "value": "AU"
+              }
+            ],
+            "modified": null
+          }
+        ],
+        "beneficialOwnership": 0,
+        "nonBeneficialOwnership": 100,
+        "ownershipTotal": 100,
+        "roles": [
+          "Director"
+        ],
+        "openSearch": "",
+        "country": "AU",
+        "signatory": "",
+        "pepAndSanctions": "",
+        "mediaCheck": "",
+        "flags": []
+      }
+    ],
+    "nonPersons": [],
+    "flagsToInvestigate": [
+      {
+        "colour": "Blue",
+        "name": "ROSHAN SINGH ",
+        "flagDetail": "Non Beneficially Held Shares detected, with ownership identified with less than 10% of the investigated entity.",
+        "descriptor": "nonBeneficiallyHeldSharesFlag"
+      },
+      {
+        "colour": "Red",
+        "name": "ROSHAN SINGH ",
+        "flagDetail": "Non Beneficially Held Shares detected, with ownership greater than 25% of the investigated entity.",
+        "descriptor": "nonBeneficiallyHeldSharesFlag"
+      },
+      {
+        "colour": "Orange",
+        "name": "A FINE BALANCE PTY LTD ",
+        "flagDetail": "No Significant Shareholders",
+        "descriptor": "noSignificantShareholders"
+      }
+    ]
+  }
+}

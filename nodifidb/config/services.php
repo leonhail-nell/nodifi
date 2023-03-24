@@ -55,6 +55,14 @@ return [
             'token' => env('SIMPLEKYC_API_TOKEN'),
             'token_timeout' => env('SIMPLEKYC_TOKEN_TIMEOUT', 11 * 60 * 60), // 11 hours in seconds
         ],
+
+        'verify_api' => [
+            'base_url' => env('SIMPLEKYC_VERIFY_API_BASE_URL'),
+            'username' => env('SIMPLEKYC_VERIFY_API_USERNAME'),
+            'password' => env('SIMPLEKYC_VERIFY_API_PASSWORD'),
+            'token_timeout' => env('SIMPLEKYC_VERIFY_API_TOKEN_TIMEOUT', 11 * 60 * 60),
+            'subscription_key' => env('SIMPLEKYC_VERIFY_API_SUBSCRIPTION_KEY'),
+        ],
     ],
 
     /**

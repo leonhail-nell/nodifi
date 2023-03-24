@@ -1,0 +1,50 @@
+{
+  "response": true,
+  "message": "OK. New application created successfully",
+  "applicationId": "8369-9359-1818-5227",
+  "responseCode": "SKYC-200",
+  "data": {
+    "applicationId": "8369-9359-1818-5227",
+    "treeUrl": "https:\/\/purple-uat.simplekyc.com\/autologin\/16?expires=2310078482&path=S-QQBF0Ut0EVVRTUVZkQtM1LpBXYtUWZyR3L-S&signature=ddc3e11fa6a0cce6bd09a25906326902a1b2767a066dcc538bafe23249c3d778",
+    "reportUrl": "https:\/\/purple-uat.simplekyc.com\/autologin\/16?expires=2310078482&path=S-QQBF0Ut0EVVRTUVZkQtM1L0J3bwVmctkGch9SZyVHdjVnc0N3L-S&signature=d0ca3f75f1f8f3caa0a35ee3705308953d8d52039fe29455e75b3493ec8e968c",
+    "guestUrl": "https:\/\/purple-uat.simplekyc.com\/autologin\/16?expires=2310078482&path=S-QQBFUes52bkFWZy9zUt0EVVRTUVZkQtM1LpBXYtUWZyR3L-S&signature=3e099096c3ea1aa123b7b5b159870b9e9d1227cdb410c352e7364f9a347333fb",
+    "pdfUrl": "https:\/\/purple-uat.simplekyc.com\/structure\/preview-report\/download\/L-eyJpdiI6InBFM1wvaTBRSGlVWDF6dloxMFpna01nPT0iLCJ2YWx1ZSI6Im4weUx0OUZmNVRhdFFoVDhTWUJBMFE9PSIsIm1hYyI6IjkwMzgxYzg2NGY3NjA4MTM2NDNiNjAyZDk5ZWM5MDgzMzZmMGRiMTcyYzA0OTBiNDgyYWIxYWRjZDUxOTAyNDkifQ-L?token=574876744",
+    "businessOverview": {
+      "registeredOffice": null,
+      "principalPlaceOfBusiness": null,
+      "mailingAddress": null,
+      "abrAddress": "NSW, 2150 Effective from: 24 Sep 2014",
+      "website": "",
+      "email": "",
+      "duns": "",
+      "dateOfEstablishment": "01-07-2009",
+      "countryOfEstablishment": "Australia",
+      "typeOfCompany": "State Government Statutory Authority",
+      "companyClass": "",
+      "companySubclass": "",
+      "typeOfNonProfit": "N\/A",
+      "phone": "",
+      "parentCompany": "",
+      "lineOfBusiness": "",
+      "sicCode": "",
+      "gstStatus": "Effective from: 01 Jul 2009",
+      "abnLastUpdated": "05-09-2019",
+      "typeOfTrust": "",
+      "typeOfDistribution": "",
+      "legalBusinessNameOnAbr": "",
+      "legalBusinessName": "",
+      "companyNumber": "",
+      "companyNumberStatus": ""
+    },
+    "persons": [],
+    "nonPersons": [],
+    "flagsToInvestigate": [
+      {
+        "colour": "Orange",
+        "name": "DEPARTMENT OF JUSTICE ",
+        "flagDetail": "No Significant Shareholders",
+        "descriptor": "noSignificantShareholders"
+      }
+    ]
+  }
+}

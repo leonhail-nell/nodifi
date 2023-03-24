@@ -1,0 +1,4107 @@
+{
+  "response": true,
+  "message": "Get App has successfully",
+  "applicationId": "2979-1302-9443-3692",
+  "responseCode": "SKYC-200",
+  "data": {
+    "reportDetails": {
+      "businessNumber": "17603167157",
+      "skycReference": "2979-1302-9443-3692",
+      "customerReference": "",
+      "createdOn": "17-03-2023 at 01:19 PM",
+      "userId": "UAT-Nodifi purple-uat",
+      "userGroup": "Nodifi",
+      "primaryCustomer": "PUNCH LOVE PTY LTD"
+    },
+    "businessOverview": {
+      "legalBusinessName": "PUNCH LOVE PTY LTD",
+      "entityType": "Australian Private Company",
+      "companyNumber": "603167157",
+      "companyNumberStatus": "Registered",
+      "businessNumber": "17603167157",
+      "businessNumberStatus": "Active from 02-12-2014",
+      "arbn": "",
+      "registeredOffice": {
+        "type": "Registered Office",
+        "lines": [],
+        "unit": null,
+        "number": "14",
+        "street": "Macquarie Street",
+        "neighbourhood": null,
+        "city": null,
+        "postalCode": "2280",
+        "state": "NSW",
+        "country": "AU",
+        "countryName": "AUSTRALIA",
+        "pafId": null,
+        "startDate": null,
+        "endDate": null,
+        "coords": null,
+        "careOf": null,
+        "main": false,
+        "formatted": true,
+        "unformattedAddress": "EMERGE BUSINESS ADVISORY, 14 MACQUARIE STREET, BELMONT, NSW, 2280, AU",
+        "poBox": null,
+        "level": null,
+        "stairCase": null,
+        "entrance": null,
+        "suburb": "Belmont",
+        "cityDistrict": null,
+        "island": null,
+        "house": null,
+        "stateDistrict": null,
+        "countryRegion": null,
+        "sourceApi": "ASIC",
+        "sourceRole": null,
+        "raw": [
+          {
+            "label": "houseNumber",
+            "value": "14"
+          },
+          {
+            "label": "street",
+            "value": "Macquarie Street"
+          },
+          {
+            "label": "suburb",
+            "value": "Belmont"
+          },
+          {
+            "label": "state",
+            "value": "NSW"
+          },
+          {
+            "label": "postalCode",
+            "value": "2280"
+          },
+          {
+            "label": "country",
+            "value": "AUSTRALIA"
+          },
+          {
+            "label": "countryCode",
+            "value": "AU"
+          }
+        ],
+        "modified": false
+      },
+      "principalPlaceOfBusiness": {
+        "type": "Principal Place of Business",
+        "lines": [],
+        "unit": null,
+        "number": "15",
+        "street": "Greenway Crescent",
+        "neighbourhood": null,
+        "city": "Windsor",
+        "postalCode": "2756",
+        "state": "NSW",
+        "country": "AU",
+        "countryName": "AUSTRALIA",
+        "pafId": null,
+        "startDate": null,
+        "endDate": null,
+        "coords": null,
+        "careOf": null,
+        "main": true,
+        "formatted": true,
+        "unformattedAddress": "15 GREENWAY CRESCENT, WINDSOR, NSW, 2756, AU",
+        "poBox": null,
+        "level": null,
+        "stairCase": null,
+        "entrance": null,
+        "suburb": null,
+        "cityDistrict": null,
+        "island": null,
+        "house": null,
+        "stateDistrict": null,
+        "countryRegion": null,
+        "sourceApi": "ASIC",
+        "sourceRole": null,
+        "raw": [
+          {
+            "label": "houseNumber",
+            "value": "15"
+          },
+          {
+            "label": "street",
+            "value": "Greenway Crescent"
+          },
+          {
+            "label": "city",
+            "value": "Windsor"
+          },
+          {
+            "label": "state",
+            "value": "NSW"
+          },
+          {
+            "label": "postalCode",
+            "value": "2756"
+          },
+          {
+            "label": "country",
+            "value": "AUSTRALIA"
+          },
+          {
+            "label": "countryCode",
+            "value": "AU"
+          }
+        ],
+        "modified": false
+      },
+      "mailingAddress": {},
+      "registeredLocation": {
+        "type": "Registered Location",
+        "lines": [],
+        "unit": null,
+        "number": null,
+        "street": null,
+        "neighbourhood": null,
+        "city": null,
+        "postalCode": null,
+        "state": null,
+        "country": null,
+        "countryName": null,
+        "pafId": null,
+        "startDate": null,
+        "endDate": null,
+        "coords": null,
+        "careOf": null,
+        "main": false,
+        "formatted": false,
+        "unformattedAddress": "BELMONT, NSW, 2280, AU",
+        "poBox": null,
+        "level": null,
+        "stairCase": null,
+        "entrance": null,
+        "suburb": null,
+        "cityDistrict": null,
+        "island": null,
+        "house": null,
+        "stateDistrict": null,
+        "countryRegion": null,
+        "sourceApi": null,
+        "sourceRole": null,
+        "raw": [],
+        "modified": null
+      },
+      "abrAddress": "NSW, 2756 Effective from: 02-12-2014",
+      "website": "punchlove.com.au",
+      "email": "",
+      "previousStateOfNumber": "",
+      "previousStateOfRegistration": "",
+      "duns": 758157510,
+      "dateOfEstablishment": "02-12-2014",
+      "countryOfEstablishment": "Australia",
+      "typeOfCompany": "Australian Private Company",
+      "companyClass": "Limited By Shares",
+      "companySubclass": "Proprietary  Company",
+      "typeOfNonProfit": "N\/A",
+      "phone": "",
+      "parentCompany": "",
+      "lineOfBusiness": "GYMS AND FITNESS CENTERS",
+      "sicCode": "7991: Operates physical fitness facilities ",
+      "gstStatus": "Effective from: 02-12-2014",
+      "abnLastUpdated": "14-02-2015",
+      "nextReviewDate": "02-12-2023",
+      "dateDeRegistered": "",
+      "typeOfTrust": "",
+      "typeOfDistribution": "",
+      "legalBusinessNameOnAbr": ""
+    },
+    "reportSummary": [
+      {
+        "sources": [
+          {
+            "source": "Parliament Members Record",
+            "extractDate": "17-03-2023",
+            "status": "No Results Found"
+          }
+        ],
+        "firstName": "NICOLA",
+        "middleName": "",
+        "lastName": "FOX",
+        "nameUnstructured": "NICOLA FOX",
+        "dateOfBirth": "21-07-1970",
+        "address": {
+          "type": "Physical Address",
+          "lines": [],
+          "unit": null,
+          "number": "15",
+          "street": "Greenway Crescent",
+          "neighbourhood": null,
+          "city": "Windsor",
+          "postalCode": "2756",
+          "state": "NSW",
+          "country": "AU",
+          "countryName": "AUSTRALIA",
+          "pafId": null,
+          "startDate": null,
+          "endDate": null,
+          "coords": null,
+          "careOf": null,
+          "main": true,
+          "formatted": true,
+          "unformattedAddress": "15 GREENWAY CRESCENT, WINDSOR, NSW, 2756, AU",
+          "poBox": null,
+          "level": null,
+          "stairCase": null,
+          "entrance": null,
+          "suburb": null,
+          "cityDistrict": null,
+          "island": null,
+          "house": null,
+          "stateDistrict": null,
+          "countryRegion": null,
+          "sourceApi": "ASIC",
+          "sourceRole": "Director",
+          "raw": [
+            {
+              "label": "houseNumber",
+              "value": "15"
+            },
+            {
+              "label": "street",
+              "value": "Greenway Crescent"
+            },
+            {
+              "label": "city",
+              "value": "Windsor"
+            },
+            {
+              "label": "state",
+              "value": "NSW"
+            },
+            {
+              "label": "postalCode",
+              "value": "2756"
+            },
+            {
+              "label": "country",
+              "value": "AUSTRALIA"
+            },
+            {
+              "label": "countryCode",
+              "value": "AU"
+            }
+          ],
+          "modified": null
+        },
+        "placeOfBirth": "",
+        "birthStateCountry": "",
+        "nameScreening": {},
+        "mediaCheck": {}
+      },
+      {
+        "sources": [
+          {
+            "source": "Parliament Members Record",
+            "extractDate": "17-03-2023",
+            "status": "No Results Found"
+          }
+        ],
+        "firstName": "KARINA",
+        "middleName": "",
+        "lastName": "GROTH",
+        "nameUnstructured": "KARINA GROTH",
+        "dateOfBirth": "04-09-1974",
+        "address": {
+          "type": "Physical Address",
+          "lines": [],
+          "unit": null,
+          "number": "50",
+          "street": "Robertson Street",
+          "neighbourhood": null,
+          "city": "Kurrajong",
+          "postalCode": "2758",
+          "state": "NSW",
+          "country": "AU",
+          "countryName": "AUSTRALIA",
+          "pafId": null,
+          "startDate": null,
+          "endDate": null,
+          "coords": null,
+          "careOf": null,
+          "main": true,
+          "formatted": true,
+          "unformattedAddress": "50 ROBERTSON STREET, KURRAJONG, NSW, 2758, AU",
+          "poBox": null,
+          "level": null,
+          "stairCase": null,
+          "entrance": null,
+          "suburb": null,
+          "cityDistrict": null,
+          "island": null,
+          "house": null,
+          "stateDistrict": null,
+          "countryRegion": null,
+          "sourceApi": "ASIC",
+          "sourceRole": "Director",
+          "raw": [
+            {
+              "label": "houseNumber",
+              "value": "50"
+            },
+            {
+              "label": "street",
+              "value": "Robertson Street"
+            },
+            {
+              "label": "city",
+              "value": "Kurrajong"
+            },
+            {
+              "label": "state",
+              "value": "NSW"
+            },
+            {
+              "label": "postalCode",
+              "value": "2758"
+            },
+            {
+              "label": "country",
+              "value": "AUSTRALIA"
+            },
+            {
+              "label": "countryCode",
+              "value": "AU"
+            }
+          ],
+          "modified": null
+        },
+        "placeOfBirth": "",
+        "birthStateCountry": "",
+        "nameScreening": {},
+        "mediaCheck": {}
+      }
+    ],
+    "formerNames": [
+      {
+        "name": "SUCKER PUNCH SALLY WOMEN'S FITNESS PTY. LIMITED",
+        "effectiveFrom": "02-12-2014",
+        "effectiveTo": "12-02-2015"
+      }
+    ],
+    "businessNames": [],
+    "tradingNames": [],
+    "abrHistoricalDetails": {
+      "entityName": [
+        {
+          "value": "PUNCH LOVE PTY LTD",
+          "from": "13 Feb 2015",
+          "to": "(Current)"
+        },
+        {
+          "value": "SUCKER PUNCH SALLY WOMEN'S FITNESS PTY. LIMITED",
+          "from": "02 Dec 2014",
+          "to": "13 Feb 2015"
+        }
+      ],
+      "abnStatus": [
+        {
+          "value": "Active",
+          "from": "02 Dec 2014",
+          "to": "(Current)"
+        }
+      ],
+      "entityType": "Australian Private Company",
+      "gst": [
+        {
+          "value": "Registered",
+          "from": "02 Dec 2014",
+          "to": "(Current)"
+        }
+      ],
+      "mainBusinessLocation": [
+        {
+          "value": "NSW 2756",
+          "from": "02 Dec 2014",
+          "to": "(Current)"
+        }
+      ],
+      "businessName": [],
+      "tradingName": []
+    },
+    "interestedPersons": [
+      {
+        "firstName": "NICOLA",
+        "middleName": "",
+        "lastName": "FOX",
+        "nameUnstructured": "NICOLA FOX",
+        "roles": "Director",
+        "ownership": "",
+        "dob": "21-07-1970",
+        "address": {
+          "type": "Physical Address",
+          "lines": [],
+          "unit": null,
+          "number": "15",
+          "street": "Greenway Crescent",
+          "neighbourhood": null,
+          "city": "Windsor",
+          "postalCode": "2756",
+          "state": "NSW",
+          "country": "AU",
+          "countryName": "AUSTRALIA",
+          "pafId": null,
+          "startDate": null,
+          "endDate": null,
+          "coords": null,
+          "careOf": null,
+          "main": true,
+          "formatted": true,
+          "unformattedAddress": "15 GREENWAY CRESCENT, WINDSOR, NSW, 2756, AU",
+          "poBox": null,
+          "level": null,
+          "stairCase": null,
+          "entrance": null,
+          "suburb": null,
+          "cityDistrict": null,
+          "island": null,
+          "house": null,
+          "stateDistrict": null,
+          "countryRegion": null,
+          "sourceApi": "ASIC",
+          "sourceRole": "Director",
+          "raw": [
+            {
+              "label": "houseNumber",
+              "value": "15"
+            },
+            {
+              "label": "street",
+              "value": "Greenway Crescent"
+            },
+            {
+              "label": "city",
+              "value": "Windsor"
+            },
+            {
+              "label": "state",
+              "value": "NSW"
+            },
+            {
+              "label": "postalCode",
+              "value": "2756"
+            },
+            {
+              "label": "country",
+              "value": "AUSTRALIA"
+            },
+            {
+              "label": "countryCode",
+              "value": "AU"
+            },
+            {
+              "label": "houseNumber",
+              "value": "15"
+            },
+            {
+              "label": "postalCode",
+              "value": "2756"
+            },
+            {
+              "label": "countryCode",
+              "value": "AU"
+            }
+          ],
+          "modified": null
+        },
+        "country": "AU",
+        "signatory": "Unknown",
+        "idVerification": "Unknown",
+        "proofOfAddress": "Unknown",
+        "pepAndSanctions": "Not Checked",
+        "statusMediaCheck": "Not run",
+        "pcn": "",
+        "id": 680
+      },
+      {
+        "firstName": "KARINA",
+        "middleName": "",
+        "lastName": "GROTH",
+        "nameUnstructured": "KARINA GROTH",
+        "roles": "Director",
+        "ownership": "",
+        "dob": "04-09-1974",
+        "address": {
+          "type": "Physical Address",
+          "lines": [],
+          "unit": null,
+          "number": "50",
+          "street": "Robertson Street",
+          "neighbourhood": null,
+          "city": "Kurrajong",
+          "postalCode": "2758",
+          "state": "NSW",
+          "country": "AU",
+          "countryName": "AUSTRALIA",
+          "pafId": null,
+          "startDate": null,
+          "endDate": null,
+          "coords": null,
+          "careOf": null,
+          "main": true,
+          "formatted": true,
+          "unformattedAddress": "50 ROBERTSON STREET, KURRAJONG, NSW, 2758, AU",
+          "poBox": null,
+          "level": null,
+          "stairCase": null,
+          "entrance": null,
+          "suburb": null,
+          "cityDistrict": null,
+          "island": null,
+          "house": null,
+          "stateDistrict": null,
+          "countryRegion": null,
+          "sourceApi": "ASIC",
+          "sourceRole": "Director",
+          "raw": [
+            {
+              "label": "houseNumber",
+              "value": "50"
+            },
+            {
+              "label": "street",
+              "value": "Robertson Street"
+            },
+            {
+              "label": "city",
+              "value": "Kurrajong"
+            },
+            {
+              "label": "state",
+              "value": "NSW"
+            },
+            {
+              "label": "postalCode",
+              "value": "2758"
+            },
+            {
+              "label": "country",
+              "value": "AUSTRALIA"
+            },
+            {
+              "label": "countryCode",
+              "value": "AU"
+            },
+            {
+              "label": "houseNumber",
+              "value": "50"
+            },
+            {
+              "label": "postalCode",
+              "value": "2758"
+            },
+            {
+              "label": "countryCode",
+              "value": "AU"
+            }
+          ],
+          "modified": null
+        },
+        "country": "AU",
+        "signatory": "Unknown",
+        "idVerification": "Unknown",
+        "proofOfAddress": "Unknown",
+        "pepAndSanctions": "Not Checked",
+        "statusMediaCheck": "Not run",
+        "pcn": "",
+        "id": 681
+      }
+    ],
+    "nonBeneficialOwnership": [
+      {
+        "name": "GROTH FAMILY INVESTMENTS PTY. LIMITED",
+        "entityType": "Company",
+        "ownershipPercentage": "50%",
+        "address": {
+          "type": "Physical Address",
+          "lines": [],
+          "unit": null,
+          "number": "50",
+          "street": "Robertson Street",
+          "neighbourhood": null,
+          "city": "Kurrajong",
+          "postalCode": "2758",
+          "state": "NSW",
+          "country": "AU",
+          "countryName": "AUSTRALIA",
+          "pafId": null,
+          "startDate": null,
+          "endDate": null,
+          "coords": null,
+          "careOf": null,
+          "main": true,
+          "formatted": true,
+          "unformattedAddress": "50 ROBERTSON STREET, KURRAJONG, NSW, 2758, AU",
+          "poBox": null,
+          "level": null,
+          "stairCase": null,
+          "entrance": null,
+          "suburb": null,
+          "cityDistrict": null,
+          "island": null,
+          "house": null,
+          "stateDistrict": null,
+          "countryRegion": null,
+          "sourceApi": "ASIC",
+          "sourceRole": null,
+          "raw": [
+            {
+              "label": "houseNumber",
+              "value": "50"
+            },
+            {
+              "label": "street",
+              "value": "Robertson Street"
+            },
+            {
+              "label": "city",
+              "value": "Kurrajong"
+            },
+            {
+              "label": "state",
+              "value": "NSW"
+            },
+            {
+              "label": "postalCode",
+              "value": "2758"
+            },
+            {
+              "label": "country",
+              "value": "AUSTRALIA"
+            },
+            {
+              "label": "countryCode",
+              "value": "AU"
+            }
+          ],
+          "modified": null
+        },
+        "country": "",
+        "pcn": "",
+        "id": 0,
+        "abn": 0,
+        "acn": 0,
+        "other": ""
+      },
+      {
+        "name": "FOX BUTTIGIEG FAMILY INVESTMENTS PTY. LIMITED",
+        "entityType": "Company",
+        "ownershipPercentage": "50%",
+        "address": {
+          "type": "Physical Address",
+          "lines": [],
+          "unit": null,
+          "number": "18",
+          "street": "Manns Road",
+          "neighbourhood": null,
+          "city": null,
+          "postalCode": "2756",
+          "state": "NSW",
+          "country": "AU",
+          "countryName": "AUSTRALIA",
+          "pafId": null,
+          "startDate": null,
+          "endDate": null,
+          "coords": null,
+          "careOf": null,
+          "main": true,
+          "formatted": true,
+          "unformattedAddress": "18 MANNS ROAD, WILBERFORCE, NSW, 2756, AU",
+          "poBox": null,
+          "level": null,
+          "stairCase": null,
+          "entrance": null,
+          "suburb": "Wilberforce",
+          "cityDistrict": null,
+          "island": null,
+          "house": null,
+          "stateDistrict": null,
+          "countryRegion": null,
+          "sourceApi": "ASIC",
+          "sourceRole": null,
+          "raw": [
+            {
+              "label": "houseNumber",
+              "value": "18"
+            },
+            {
+              "label": "street",
+              "value": "Manns Road"
+            },
+            {
+              "label": "suburb",
+              "value": "Wilberforce"
+            },
+            {
+              "label": "state",
+              "value": "NSW"
+            },
+            {
+              "label": "postalCode",
+              "value": "2756"
+            },
+            {
+              "label": "country",
+              "value": "AUSTRALIA"
+            },
+            {
+              "label": "countryCode",
+              "value": "AU"
+            }
+          ],
+          "modified": null
+        },
+        "country": "",
+        "pcn": "",
+        "id": 0,
+        "abn": 0,
+        "acn": 0,
+        "other": ""
+      }
+    ],
+    "unidentified": [],
+    "intermediateBeneficialOwnership": [
+      {
+        "name": "PUNCH LOVE PTY LTD",
+        "entityType": "Company",
+        "roles": "Primary Customer",
+        "ownershipPercentage": "100%",
+        "address": {
+          "type": "Principal Place of Business",
+          "lines": [],
+          "unit": null,
+          "number": "15",
+          "street": "Greenway Crescent",
+          "neighbourhood": null,
+          "city": "Windsor",
+          "postalCode": "2756",
+          "state": "NSW",
+          "country": "AU",
+          "countryName": "AUSTRALIA",
+          "pafId": null,
+          "startDate": null,
+          "endDate": null,
+          "coords": null,
+          "careOf": null,
+          "main": true,
+          "formatted": true,
+          "unformattedAddress": "15 GREENWAY CRESCENT, WINDSOR, NSW, 2756, AU",
+          "poBox": null,
+          "level": null,
+          "stairCase": null,
+          "entrance": null,
+          "suburb": null,
+          "cityDistrict": null,
+          "island": null,
+          "house": null,
+          "stateDistrict": null,
+          "countryRegion": null,
+          "sourceApi": "ASIC",
+          "sourceRole": null,
+          "raw": [
+            {
+              "label": "houseNumber",
+              "value": "15"
+            },
+            {
+              "label": "street",
+              "value": "Greenway Crescent"
+            },
+            {
+              "label": "city",
+              "value": "Windsor"
+            },
+            {
+              "label": "state",
+              "value": "NSW"
+            },
+            {
+              "label": "postalCode",
+              "value": "2756"
+            },
+            {
+              "label": "country",
+              "value": "AUSTRALIA"
+            },
+            {
+              "label": "countryCode",
+              "value": "AU"
+            }
+          ],
+          "modified": null
+        },
+        "country": "AU",
+        "pepAndSanctions": "Not Checked",
+        "statusMediaCheck": "Not run",
+        "pcn": "",
+        "id": 682,
+        "abn": 0,
+        "acn": 0,
+        "other": "",
+        "sources": [
+          {
+            "source": "Illion-ASIC",
+            "extractDate": "17-03-2023",
+            "status": "Match Found"
+          },
+          {
+            "source": "Australian Business Register (ABR)",
+            "extractDate": "17-03-2023",
+            "status": "Match Found"
+          },
+          {
+            "source": "AUSTRAC",
+            "extractDate": "17-03-2023",
+            "status": "Not a remitter"
+          },
+          {
+            "source": "ASIC Connect",
+            "extractDate": "17-03-2023",
+            "status": "Match Found"
+          },
+          {
+            "source": "Parliament Members Record",
+            "extractDate": "17-03-2023",
+            "status": "No Match Found"
+          }
+        ],
+        "nameScreening": {},
+        "mediaCheck": {}
+      },
+      {
+        "name": "GROTH FAMILY INVESTMENTS PTY. LIMITED",
+        "entityType": "Company",
+        "roles": "Shareholder",
+        "ownershipPercentage": "",
+        "address": {
+          "type": "Physical Address",
+          "lines": [],
+          "unit": null,
+          "number": "50",
+          "street": "Robertson Street",
+          "neighbourhood": null,
+          "city": "Kurrajong",
+          "postalCode": "2758",
+          "state": "NSW",
+          "country": "AU",
+          "countryName": "AUSTRALIA",
+          "pafId": null,
+          "startDate": null,
+          "endDate": null,
+          "coords": null,
+          "careOf": null,
+          "main": true,
+          "formatted": true,
+          "unformattedAddress": "50 ROBERTSON STREET, KURRAJONG, NSW, 2758, AU",
+          "poBox": null,
+          "level": null,
+          "stairCase": null,
+          "entrance": null,
+          "suburb": null,
+          "cityDistrict": null,
+          "island": null,
+          "house": null,
+          "stateDistrict": null,
+          "countryRegion": null,
+          "sourceApi": "ASIC",
+          "sourceRole": null,
+          "raw": [
+            {
+              "label": "houseNumber",
+              "value": "50"
+            },
+            {
+              "label": "street",
+              "value": "Robertson Street"
+            },
+            {
+              "label": "city",
+              "value": "Kurrajong"
+            },
+            {
+              "label": "state",
+              "value": "NSW"
+            },
+            {
+              "label": "postalCode",
+              "value": "2758"
+            },
+            {
+              "label": "country",
+              "value": "AUSTRALIA"
+            },
+            {
+              "label": "countryCode",
+              "value": "AU"
+            }
+          ],
+          "modified": null
+        },
+        "country": "AU",
+        "pepAndSanctions": "Not Checked",
+        "statusMediaCheck": "Not run",
+        "pcn": "",
+        "id": 683,
+        "abn": 0,
+        "acn": 0,
+        "other": "",
+        "sources": [
+          {
+            "source": "Illion-ASIC",
+            "extractDate": "17-03-2023",
+            "status": "Match Found"
+          },
+          {
+            "source": "Australian Business Register (ABR)",
+            "extractDate": "17-03-2023",
+            "status": "Match Found"
+          },
+          {
+            "source": "AUSTRAC",
+            "extractDate": "17-03-2023",
+            "status": "Not a remitter"
+          },
+          {
+            "source": "ASIC Connect",
+            "extractDate": "17-03-2023",
+            "status": "Match Found"
+          },
+          {
+            "source": "Parliament Members Record",
+            "extractDate": "17-03-2023",
+            "status": "No Match Found"
+          }
+        ],
+        "nameScreening": {},
+        "mediaCheck": {}
+      },
+      {
+        "name": "FOX BUTTIGIEG FAMILY INVESTMENTS PTY. LIMITED",
+        "entityType": "Company",
+        "roles": "Shareholder",
+        "ownershipPercentage": "",
+        "address": {
+          "type": "Physical Address",
+          "lines": [],
+          "unit": null,
+          "number": "18",
+          "street": "Manns Road",
+          "neighbourhood": null,
+          "city": null,
+          "postalCode": "2756",
+          "state": "NSW",
+          "country": "AU",
+          "countryName": "AUSTRALIA",
+          "pafId": null,
+          "startDate": null,
+          "endDate": null,
+          "coords": null,
+          "careOf": null,
+          "main": true,
+          "formatted": true,
+          "unformattedAddress": "18 MANNS ROAD, WILBERFORCE, NSW, 2756, AU",
+          "poBox": null,
+          "level": null,
+          "stairCase": null,
+          "entrance": null,
+          "suburb": "Wilberforce",
+          "cityDistrict": null,
+          "island": null,
+          "house": null,
+          "stateDistrict": null,
+          "countryRegion": null,
+          "sourceApi": "ASIC",
+          "sourceRole": null,
+          "raw": [
+            {
+              "label": "houseNumber",
+              "value": "18"
+            },
+            {
+              "label": "street",
+              "value": "Manns Road"
+            },
+            {
+              "label": "suburb",
+              "value": "Wilberforce"
+            },
+            {
+              "label": "state",
+              "value": "NSW"
+            },
+            {
+              "label": "postalCode",
+              "value": "2756"
+            },
+            {
+              "label": "country",
+              "value": "AUSTRALIA"
+            },
+            {
+              "label": "countryCode",
+              "value": "AU"
+            }
+          ],
+          "modified": null
+        },
+        "country": "AU",
+        "pepAndSanctions": "Not Checked",
+        "statusMediaCheck": "Not run",
+        "pcn": "",
+        "id": 684,
+        "abn": 0,
+        "acn": 0,
+        "other": "",
+        "sources": [
+          {
+            "source": "Illion-ASIC",
+            "extractDate": "17-03-2023",
+            "status": "Match Found"
+          },
+          {
+            "source": "Australian Business Register (ABR)",
+            "extractDate": "17-03-2023",
+            "status": "Match Found"
+          },
+          {
+            "source": "AUSTRAC",
+            "extractDate": "17-03-2023",
+            "status": "Not a remitter"
+          },
+          {
+            "source": "ASIC Connect",
+            "extractDate": "17-03-2023",
+            "status": "Match Found"
+          },
+          {
+            "source": "Parliament Members Record",
+            "extractDate": "17-03-2023",
+            "status": "No Match Found"
+          }
+        ],
+        "nameScreening": {},
+        "mediaCheck": {}
+      }
+    ],
+    "ultimateOwnership": {
+      "naturalPeople": [
+        {
+          "firstName": "JOHN",
+          "middleName": "",
+          "lastName": "GROTH",
+          "nameUnstructured": "JOHN GROTH",
+          "dob": "15-08-1972",
+          "address": {
+            "type": "Physical Address",
+            "lines": [],
+            "unit": null,
+            "number": "50",
+            "street": "Robertson Street",
+            "neighbourhood": null,
+            "city": "Kurrajong",
+            "postalCode": "2758",
+            "state": "NSW",
+            "country": "AU",
+            "countryName": "AUSTRALIA",
+            "pafId": null,
+            "startDate": null,
+            "endDate": null,
+            "coords": null,
+            "careOf": null,
+            "main": true,
+            "formatted": true,
+            "unformattedAddress": "50 ROBERTSON STREET, KURRAJONG, NSW, 2758, AU",
+            "poBox": null,
+            "level": null,
+            "stairCase": null,
+            "entrance": null,
+            "suburb": null,
+            "cityDistrict": null,
+            "island": null,
+            "house": null,
+            "stateDistrict": null,
+            "countryRegion": null,
+            "sourceApi": "ASIC",
+            "sourceRole": "Director",
+            "raw": [
+              {
+                "label": "houseNumber",
+                "value": "50"
+              },
+              {
+                "label": "street",
+                "value": "Robertson Street"
+              },
+              {
+                "label": "city",
+                "value": "Kurrajong"
+              },
+              {
+                "label": "state",
+                "value": "NSW"
+              },
+              {
+                "label": "postalCode",
+                "value": "2758"
+              },
+              {
+                "label": "country",
+                "value": "AUSTRALIA"
+              },
+              {
+                "label": "countryCode",
+                "value": "AU"
+              }
+            ],
+            "modified": null
+          },
+          "country": "AU",
+          "totalPercentage": "25%",
+          "boPercentage": "0%",
+          "nonBeneficialOwnership": "25%"
+        },
+        {
+          "firstName": "KARINA",
+          "middleName": "",
+          "lastName": "GROTH",
+          "nameUnstructured": "KARINA GROTH",
+          "dob": "04-09-1974",
+          "address": {
+            "type": "Physical Address",
+            "lines": [],
+            "unit": null,
+            "number": "50",
+            "street": "Robertson Street",
+            "neighbourhood": null,
+            "city": "Kurrajong",
+            "postalCode": "2758",
+            "state": "NSW",
+            "country": "AU",
+            "countryName": "AUSTRALIA",
+            "pafId": null,
+            "startDate": null,
+            "endDate": null,
+            "coords": null,
+            "careOf": null,
+            "main": true,
+            "formatted": true,
+            "unformattedAddress": "50 ROBERTSON STREET, KURRAJONG, NSW, 2758, AU",
+            "poBox": null,
+            "level": null,
+            "stairCase": null,
+            "entrance": null,
+            "suburb": null,
+            "cityDistrict": null,
+            "island": null,
+            "house": null,
+            "stateDistrict": null,
+            "countryRegion": null,
+            "sourceApi": "ASIC",
+            "sourceRole": "Director",
+            "raw": [
+              {
+                "label": "houseNumber",
+                "value": "50"
+              },
+              {
+                "label": "street",
+                "value": "Robertson Street"
+              },
+              {
+                "label": "city",
+                "value": "Kurrajong"
+              },
+              {
+                "label": "state",
+                "value": "NSW"
+              },
+              {
+                "label": "postalCode",
+                "value": "2758"
+              },
+              {
+                "label": "country",
+                "value": "AUSTRALIA"
+              },
+              {
+                "label": "countryCode",
+                "value": "AU"
+              }
+            ],
+            "modified": null
+          },
+          "country": "AU",
+          "totalPercentage": "25%",
+          "boPercentage": "0%",
+          "nonBeneficialOwnership": "25%"
+        },
+        {
+          "firstName": "JAMIE",
+          "middleName": "",
+          "lastName": "BUTTIGIEG",
+          "nameUnstructured": "JAMIE BUTTIGIEG",
+          "dob": "26-12-1977",
+          "address": {
+            "type": "Physical Address",
+            "lines": [],
+            "unit": null,
+            "number": "15",
+            "street": "Greenway Crescent",
+            "neighbourhood": null,
+            "city": "Windsor",
+            "postalCode": "2756",
+            "state": "NSW",
+            "country": "AU",
+            "countryName": "AUSTRALIA",
+            "pafId": null,
+            "startDate": null,
+            "endDate": null,
+            "coords": null,
+            "careOf": null,
+            "main": true,
+            "formatted": true,
+            "unformattedAddress": "15 GREENWAY CRESCENT, WINDSOR, NSW, 2756, AU",
+            "poBox": null,
+            "level": null,
+            "stairCase": null,
+            "entrance": null,
+            "suburb": null,
+            "cityDistrict": null,
+            "island": null,
+            "house": null,
+            "stateDistrict": null,
+            "countryRegion": null,
+            "sourceApi": "ASIC",
+            "sourceRole": "Director",
+            "raw": [
+              {
+                "label": "houseNumber",
+                "value": "15"
+              },
+              {
+                "label": "street",
+                "value": "Greenway Crescent"
+              },
+              {
+                "label": "city",
+                "value": "Windsor"
+              },
+              {
+                "label": "state",
+                "value": "NSW"
+              },
+              {
+                "label": "postalCode",
+                "value": "2756"
+              },
+              {
+                "label": "country",
+                "value": "AUSTRALIA"
+              },
+              {
+                "label": "countryCode",
+                "value": "AU"
+              }
+            ],
+            "modified": null
+          },
+          "country": "AU",
+          "totalPercentage": "25%",
+          "boPercentage": "0%",
+          "nonBeneficialOwnership": "25%"
+        },
+        {
+          "firstName": "NICOLA",
+          "middleName": "",
+          "lastName": "FOX",
+          "nameUnstructured": "NICOLA FOX",
+          "dob": "21-07-1970",
+          "address": {
+            "type": "Physical Address",
+            "lines": [],
+            "unit": null,
+            "number": "15",
+            "street": "Greenway Crescent",
+            "neighbourhood": null,
+            "city": "Windsor",
+            "postalCode": "2756",
+            "state": "NSW",
+            "country": "AU",
+            "countryName": "AUSTRALIA",
+            "pafId": null,
+            "startDate": null,
+            "endDate": null,
+            "coords": null,
+            "careOf": null,
+            "main": true,
+            "formatted": true,
+            "unformattedAddress": "15 GREENWAY CRESCENT, WINDSOR, NSW, 2756, AU",
+            "poBox": null,
+            "level": null,
+            "stairCase": null,
+            "entrance": null,
+            "suburb": null,
+            "cityDistrict": null,
+            "island": null,
+            "house": null,
+            "stateDistrict": null,
+            "countryRegion": null,
+            "sourceApi": "ASIC",
+            "sourceRole": "Director",
+            "raw": [
+              {
+                "label": "houseNumber",
+                "value": "15"
+              },
+              {
+                "label": "street",
+                "value": "Greenway Crescent"
+              },
+              {
+                "label": "city",
+                "value": "Windsor"
+              },
+              {
+                "label": "state",
+                "value": "NSW"
+              },
+              {
+                "label": "postalCode",
+                "value": "2756"
+              },
+              {
+                "label": "country",
+                "value": "AUSTRALIA"
+              },
+              {
+                "label": "countryCode",
+                "value": "AU"
+              }
+            ],
+            "modified": null
+          },
+          "country": "AU",
+          "totalPercentage": "25%",
+          "boPercentage": "0%",
+          "nonBeneficialOwnership": "25%"
+        }
+      ],
+      "holdingEntities": []
+    },
+    "flagsToInvestigate": [
+      {
+        "colour": "Red",
+        "name": "GROTH FAMILY INVESTMENTS PTY. LIMITED ",
+        "flagDetail": "Non Beneficially Held Shares detected, with ownership greater than 25% of the investigated entity.",
+        "descriptor": "nonBeneficiallyHeldSharesFlag"
+      },
+      {
+        "colour": "Blue",
+        "name": "GROTH FAMILY INVESTMENTS PTY. LIMITED ",
+        "flagDetail": "No GST Registration",
+        "descriptor": "GSTFlag"
+      },
+      {
+        "colour": "Red",
+        "name": "FOX BUTTIGIEG FAMILY INVESTMENTS PTY. LIMITED ",
+        "flagDetail": "Non Beneficially Held Shares detected, with ownership greater than 25% of the investigated entity.",
+        "descriptor": "nonBeneficiallyHeldSharesFlag"
+      },
+      {
+        "colour": "Blue",
+        "name": "FOX BUTTIGIEG FAMILY INVESTMENTS PTY. LIMITED ",
+        "flagDetail": "No GST Registration",
+        "descriptor": "GSTFlag"
+      },
+      {
+        "colour": "Orange",
+        "name": "PUNCH LOVE PTY LTD ",
+        "flagDetail": "No Significant Shareholders",
+        "descriptor": "noSignificantShareholders"
+      }
+    ],
+    "entitiesDetail": [
+      {
+        "name": "PUNCH LOVE PTY LTD",
+        "sources": [
+          {
+            "source": "Illion-ASIC",
+            "extractDate": "17-03-2023",
+            "status": "Match Found"
+          },
+          {
+            "source": "Australian Business Register (ABR)",
+            "extractDate": "17-03-2023",
+            "status": "Match Found"
+          },
+          {
+            "source": "AUSTRAC",
+            "extractDate": "17-03-2023",
+            "status": "Not a remitter"
+          },
+          {
+            "source": "ASIC Connect",
+            "extractDate": "17-03-2023",
+            "status": "Match Found"
+          },
+          {
+            "source": "Parliament Members Record",
+            "extractDate": "17-03-2023",
+            "status": "No Match Found"
+          }
+        ],
+        "entityDetails": {
+          "legalBusinessName": "PUNCH LOVE PTY LTD",
+          "entityType": "Australian Private Company",
+          "companyNumber": "603167157",
+          "companyNumberStatus": "Registered",
+          "businessNumber": "17603167157",
+          "businessNumberStatus": "Active from 02-12-2014",
+          "arbn": "",
+          "registeredOffice": {
+            "type": "Registered Office",
+            "lines": [],
+            "unit": null,
+            "number": "14",
+            "street": "Macquarie Street",
+            "neighbourhood": null,
+            "city": null,
+            "postalCode": "2280",
+            "state": "NSW",
+            "country": "AU",
+            "countryName": "AUSTRALIA",
+            "pafId": null,
+            "startDate": null,
+            "endDate": null,
+            "coords": null,
+            "careOf": null,
+            "main": false,
+            "formatted": true,
+            "unformattedAddress": "EMERGE BUSINESS ADVISORY, 14 MACQUARIE STREET, BELMONT, NSW, 2280, AU",
+            "poBox": null,
+            "level": null,
+            "stairCase": null,
+            "entrance": null,
+            "suburb": "Belmont",
+            "cityDistrict": null,
+            "island": null,
+            "house": null,
+            "stateDistrict": null,
+            "countryRegion": null,
+            "sourceApi": "ASIC",
+            "sourceRole": null,
+            "raw": [
+              {
+                "label": "houseNumber",
+                "value": "14"
+              },
+              {
+                "label": "street",
+                "value": "Macquarie Street"
+              },
+              {
+                "label": "suburb",
+                "value": "Belmont"
+              },
+              {
+                "label": "state",
+                "value": "NSW"
+              },
+              {
+                "label": "postalCode",
+                "value": "2280"
+              },
+              {
+                "label": "country",
+                "value": "AUSTRALIA"
+              },
+              {
+                "label": "countryCode",
+                "value": "AU"
+              }
+            ],
+            "modified": false
+          },
+          "principalPlaceOfBusiness": {
+            "type": "Principal Place of Business",
+            "lines": [],
+            "unit": null,
+            "number": "15",
+            "street": "Greenway Crescent",
+            "neighbourhood": null,
+            "city": "Windsor",
+            "postalCode": "2756",
+            "state": "NSW",
+            "country": "AU",
+            "countryName": "AUSTRALIA",
+            "pafId": null,
+            "startDate": null,
+            "endDate": null,
+            "coords": null,
+            "careOf": null,
+            "main": true,
+            "formatted": true,
+            "unformattedAddress": "15 GREENWAY CRESCENT, WINDSOR, NSW, 2756, AU",
+            "poBox": null,
+            "level": null,
+            "stairCase": null,
+            "entrance": null,
+            "suburb": null,
+            "cityDistrict": null,
+            "island": null,
+            "house": null,
+            "stateDistrict": null,
+            "countryRegion": null,
+            "sourceApi": "ASIC",
+            "sourceRole": null,
+            "raw": [
+              {
+                "label": "houseNumber",
+                "value": "15"
+              },
+              {
+                "label": "street",
+                "value": "Greenway Crescent"
+              },
+              {
+                "label": "city",
+                "value": "Windsor"
+              },
+              {
+                "label": "state",
+                "value": "NSW"
+              },
+              {
+                "label": "postalCode",
+                "value": "2756"
+              },
+              {
+                "label": "country",
+                "value": "AUSTRALIA"
+              },
+              {
+                "label": "countryCode",
+                "value": "AU"
+              }
+            ],
+            "modified": false
+          },
+          "mailingAddress": {},
+          "registeredLocation": {
+            "type": "Registered Location",
+            "lines": [],
+            "unit": null,
+            "number": null,
+            "street": null,
+            "neighbourhood": null,
+            "city": null,
+            "postalCode": null,
+            "state": null,
+            "country": null,
+            "countryName": null,
+            "pafId": null,
+            "startDate": null,
+            "endDate": null,
+            "coords": null,
+            "careOf": null,
+            "main": false,
+            "formatted": false,
+            "unformattedAddress": "BELMONT, NSW, 2280, AU",
+            "poBox": null,
+            "level": null,
+            "stairCase": null,
+            "entrance": null,
+            "suburb": null,
+            "cityDistrict": null,
+            "island": null,
+            "house": null,
+            "stateDistrict": null,
+            "countryRegion": null,
+            "sourceApi": null,
+            "sourceRole": null,
+            "raw": [],
+            "modified": null
+          },
+          "abrAddress": "NSW, 2756 Effective from: 02-12-2014",
+          "website": "punchlove.com.au",
+          "email": "",
+          "previousStateOfNumber": "",
+          "previousStateOfRegistration": "",
+          "duns": 758157510,
+          "dateOfEstablishment": "02-12-2014",
+          "countryOfEstablishment": "Australia",
+          "typeOfCompany": "Australian Private Company",
+          "companyClass": "Limited By Shares",
+          "companySubclass": "Proprietary  Company",
+          "typeOfNonProfit": "N\/A",
+          "phone": "",
+          "parentCompany": "",
+          "lineOfBusiness": "GYMS AND FITNESS CENTERS",
+          "sicCode": "7991: Operates physical fitness facilities ",
+          "gstStatus": "Effective from: 02-12-2014",
+          "abnLastUpdated": "14-02-2015",
+          "nextReviewDate": "02-12-2023",
+          "dateDeRegistered": "",
+          "typeOfTrust": "",
+          "typeOfDistribution": "",
+          "legalBusinessNameOnAbr": ""
+        },
+        "formerNames": [
+          {
+            "name": "SUCKER PUNCH SALLY WOMEN'S FITNESS PTY. LIMITED",
+            "effectiveFrom": "02-12-2014",
+            "effectiveTo": "12-02-2015"
+          }
+        ],
+        "businessNames": [],
+        "tradingNames": [],
+        "abrHistoricalDetails": {
+          "entityName": [
+            {
+              "value": "PUNCH LOVE PTY LTD",
+              "from": "13 Feb 2015",
+              "to": "(Current)"
+            },
+            {
+              "value": "SUCKER PUNCH SALLY WOMEN'S FITNESS PTY. LIMITED",
+              "from": "02 Dec 2014",
+              "to": "13 Feb 2015"
+            }
+          ],
+          "abnStatus": [
+            {
+              "value": "Active",
+              "from": "02 Dec 2014",
+              "to": "(Current)"
+            }
+          ],
+          "entityType": "Australian Private Company",
+          "gst": [
+            {
+              "value": "Registered",
+              "from": "02 Dec 2014",
+              "to": "(Current)"
+            }
+          ],
+          "mainBusinessLocation": [
+            {
+              "value": "NSW 2756",
+              "from": "02 Dec 2014",
+              "to": "(Current)"
+            }
+          ],
+          "businessName": [],
+          "tradingName": []
+        },
+        "primaryCustomerCheckedAsic": [],
+        "ultimateBosCheckedAsic": [],
+        "acncDetails": [],
+        "ownershipStructure": {
+          "issuedCapital": [
+            {
+              "documentNumber": "",
+              "classCode": "ORD",
+              "classTitle": "ORDINARY",
+              "sharesIssued": "200",
+              "totalPaidOnShares": "200",
+              "totalAmountDue": "0"
+            }
+          ],
+          "shareholders": [
+            {
+              "firstName": "",
+              "middleName": "",
+              "lastName": "",
+              "nameUnstructured": "GROTH FAMILY INVESTMENTS PTY. LIMITED ",
+              "entityType": "Company",
+              "cn": "",
+              "address": {
+                "type": "Physical Address",
+                "lines": [],
+                "unit": null,
+                "number": "50",
+                "street": "Robertson Street",
+                "neighbourhood": null,
+                "city": "Kurrajong",
+                "postalCode": "2758",
+                "state": "NSW",
+                "country": "AU",
+                "countryName": "AUSTRALIA",
+                "pafId": null,
+                "startDate": null,
+                "endDate": null,
+                "coords": null,
+                "careOf": null,
+                "main": true,
+                "formatted": true,
+                "unformattedAddress": "50 ROBERTSON STREET, KURRAJONG, NSW, 2758, AU",
+                "poBox": null,
+                "level": null,
+                "stairCase": null,
+                "entrance": null,
+                "suburb": null,
+                "cityDistrict": null,
+                "island": null,
+                "house": null,
+                "stateDistrict": null,
+                "countryRegion": null,
+                "sourceApi": "ASIC",
+                "sourceRole": null,
+                "raw": [
+                  {
+                    "label": "houseNumber",
+                    "value": "50"
+                  },
+                  {
+                    "label": "street",
+                    "value": "Robertson Street"
+                  },
+                  {
+                    "label": "city",
+                    "value": "Kurrajong"
+                  },
+                  {
+                    "label": "state",
+                    "value": "NSW"
+                  },
+                  {
+                    "label": "postalCode",
+                    "value": "2758"
+                  },
+                  {
+                    "label": "country",
+                    "value": "AUSTRALIA"
+                  },
+                  {
+                    "label": "countryCode",
+                    "value": "AU"
+                  }
+                ],
+                "modified": false
+              },
+              "dateOfBirth": "",
+              "classCode": "ORD",
+              "numberOfSharesHeld": 100,
+              "percentageInShareClass": 50,
+              "beneficiallyHeld": "No",
+              "paid": "Yes",
+              "document_num": "7E7685238",
+              "source": "Illion-ASIC"
+            },
+            {
+              "firstName": "",
+              "middleName": "",
+              "lastName": "",
+              "nameUnstructured": "FOX BUTTIGIEG FAMILY INVESTMENTS PTY. LIMITED ",
+              "entityType": "Company",
+              "cn": "",
+              "address": {
+                "type": "Physical Address",
+                "lines": [],
+                "unit": null,
+                "number": "18",
+                "street": "Manns Road",
+                "neighbourhood": null,
+                "city": null,
+                "postalCode": "2756",
+                "state": "NSW",
+                "country": "AU",
+                "countryName": "AUSTRALIA",
+                "pafId": null,
+                "startDate": null,
+                "endDate": null,
+                "coords": null,
+                "careOf": null,
+                "main": true,
+                "formatted": true,
+                "unformattedAddress": "18 MANNS ROAD, WILBERFORCE, NSW, 2756, AU",
+                "poBox": null,
+                "level": null,
+                "stairCase": null,
+                "entrance": null,
+                "suburb": "Wilberforce",
+                "cityDistrict": null,
+                "island": null,
+                "house": null,
+                "stateDistrict": null,
+                "countryRegion": null,
+                "sourceApi": "ASIC",
+                "sourceRole": null,
+                "raw": [
+                  {
+                    "label": "houseNumber",
+                    "value": "18"
+                  },
+                  {
+                    "label": "street",
+                    "value": "Manns Road"
+                  },
+                  {
+                    "label": "suburb",
+                    "value": "Wilberforce"
+                  },
+                  {
+                    "label": "state",
+                    "value": "NSW"
+                  },
+                  {
+                    "label": "postalCode",
+                    "value": "2756"
+                  },
+                  {
+                    "label": "country",
+                    "value": "AUSTRALIA"
+                  },
+                  {
+                    "label": "countryCode",
+                    "value": "AU"
+                  }
+                ],
+                "modified": false
+              },
+              "dateOfBirth": "",
+              "classCode": "ORD",
+              "numberOfSharesHeld": 100,
+              "percentageInShareClass": 50,
+              "beneficiallyHeld": "No",
+              "paid": "Yes",
+              "document_num": "7E7685238",
+              "source": "Illion-ASIC"
+            }
+          ],
+          "partner": []
+        },
+        "officerRoles": [
+          {
+            "firstName": "KARINA",
+            "middleName": "",
+            "lastName": "GROTH",
+            "nameUnstructured": "KARINA GROTH",
+            "officerRole": "Director",
+            "residentialAddress": {
+              "type": "Physical Address",
+              "lines": [],
+              "unit": null,
+              "number": "50",
+              "street": "Robertson Street",
+              "neighbourhood": null,
+              "city": "Kurrajong",
+              "postalCode": "2758",
+              "state": "NSW",
+              "country": "AU",
+              "countryName": "AUSTRALIA",
+              "pafId": null,
+              "startDate": null,
+              "endDate": null,
+              "coords": null,
+              "careOf": null,
+              "main": true,
+              "formatted": true,
+              "unformattedAddress": "50 ROBERTSON STREET, KURRAJONG, NSW, 2758, AU",
+              "poBox": null,
+              "level": null,
+              "stairCase": null,
+              "entrance": null,
+              "suburb": null,
+              "cityDistrict": null,
+              "island": null,
+              "house": null,
+              "stateDistrict": null,
+              "countryRegion": null,
+              "sourceApi": "ASIC",
+              "sourceRole": "Director",
+              "raw": [
+                {
+                  "label": "houseNumber",
+                  "value": "50"
+                },
+                {
+                  "label": "street",
+                  "value": "Robertson Street"
+                },
+                {
+                  "label": "city",
+                  "value": "Kurrajong"
+                },
+                {
+                  "label": "state",
+                  "value": "NSW"
+                },
+                {
+                  "label": "postalCode",
+                  "value": "2758"
+                },
+                {
+                  "label": "country",
+                  "value": "AUSTRALIA"
+                },
+                {
+                  "label": "countryCode",
+                  "value": "AU"
+                }
+              ],
+              "modified": false
+            },
+            "dateOfBirth": "04-09-1974",
+            "placeOfBirth": "EPPING (NSW)",
+            "appointedDate": "30-01-2016",
+            "source": "Illion-ASIC"
+          },
+          {
+            "firstName": "NICOLA",
+            "middleName": "",
+            "lastName": "FOX",
+            "nameUnstructured": "NICOLA FOX",
+            "officerRole": "Director",
+            "residentialAddress": {
+              "type": "Physical Address",
+              "lines": [],
+              "unit": null,
+              "number": "15",
+              "street": "Greenway Crescent",
+              "neighbourhood": null,
+              "city": "Windsor",
+              "postalCode": "2756",
+              "state": "NSW",
+              "country": "AU",
+              "countryName": "AUSTRALIA",
+              "pafId": null,
+              "startDate": null,
+              "endDate": null,
+              "coords": null,
+              "careOf": null,
+              "main": true,
+              "formatted": true,
+              "unformattedAddress": "15 GREENWAY CRESCENT, WINDSOR, NSW, 2756, AU",
+              "poBox": null,
+              "level": null,
+              "stairCase": null,
+              "entrance": null,
+              "suburb": null,
+              "cityDistrict": null,
+              "island": null,
+              "house": null,
+              "stateDistrict": null,
+              "countryRegion": null,
+              "sourceApi": "ASIC",
+              "sourceRole": "Director",
+              "raw": [
+                {
+                  "label": "houseNumber",
+                  "value": "15"
+                },
+                {
+                  "label": "street",
+                  "value": "Greenway Crescent"
+                },
+                {
+                  "label": "city",
+                  "value": "Windsor"
+                },
+                {
+                  "label": "state",
+                  "value": "NSW"
+                },
+                {
+                  "label": "postalCode",
+                  "value": "2756"
+                },
+                {
+                  "label": "country",
+                  "value": "AUSTRALIA"
+                },
+                {
+                  "label": "countryCode",
+                  "value": "AU"
+                }
+              ],
+              "modified": false
+            },
+            "dateOfBirth": "21-07-1970",
+            "placeOfBirth": "HENDERSON, AUCKLAND (NEW ZEALAND)",
+            "appointedDate": "02-12-2014",
+            "source": "Illion-ASIC"
+          }
+        ],
+        "additionalInformation": {
+          "courtActions": 0,
+          "enquiries": 35,
+          "collections": 0,
+          "directors": 2,
+          "directorCourtActions": 0,
+          "directorFailedBusiness": 0,
+          "tradeReferences": 0
+        },
+        "generalEnquiries": [
+          {
+            "name": "COMMONWEALTH BANK OF AUSTRALIA",
+            "type": "",
+            "amountAud": "",
+            "date": "21-02-2023"
+          },
+          {
+            "name": "COMMONWEALTH BANK OF AUSTRALIA",
+            "type": "",
+            "amountAud": "",
+            "date": "20-02-2023"
+          },
+          {
+            "name": "COMMONWEALTH BANK OF AUSTRALIA",
+            "type": "",
+            "amountAud": "",
+            "date": "01-02-2023"
+          },
+          {
+            "name": "COMMONWEALTH BANK OF AUSTRALIA",
+            "type": "",
+            "amountAud": "",
+            "date": "30-01-2023"
+          },
+          {
+            "name": "COMMONWEALTH BANK OF AUSTRALIA",
+            "type": "",
+            "amountAud": "",
+            "date": "08-12-2022"
+          },
+          {
+            "name": "COMMONWEALTH BANK OF AUSTRALIA",
+            "type": "",
+            "amountAud": "",
+            "date": "07-12-2022"
+          },
+          {
+            "name": "COMMONWEALTH BANK OF AUSTRALIA",
+            "type": "",
+            "amountAud": "",
+            "date": "06-12-2022"
+          },
+          {
+            "name": "COMMONWEALTH BANK OF AUSTRALIA",
+            "type": "",
+            "amountAud": "",
+            "date": "01-12-2022"
+          },
+          {
+            "name": "COMMONWEALTH BANK OF AUSTRALIA",
+            "type": "",
+            "amountAud": "",
+            "date": "29-11-2022"
+          },
+          {
+            "name": "COMMONWEALTH BANK OF AUSTRALIA",
+            "type": "",
+            "amountAud": "",
+            "date": "24-11-2022"
+          },
+          {
+            "name": "COMMONWEALTH BANK OF AUSTRALIA",
+            "type": "",
+            "amountAud": "",
+            "date": "18-11-2022"
+          },
+          {
+            "name": "COMMONWEALTH BANK OF AUSTRALIA",
+            "type": "",
+            "amountAud": "",
+            "date": "09-11-2022"
+          },
+          {
+            "name": "BANK OF QUEENSLAND LIMITED",
+            "type": "",
+            "amountAud": "",
+            "date": "07-11-2022"
+          },
+          {
+            "name": "COMMONWEALTH BANK OF AUSTRALIA",
+            "type": "",
+            "amountAud": "",
+            "date": "07-11-2022"
+          },
+          {
+            "name": "BANK OF QUEENSLAND LIMITED",
+            "type": "",
+            "amountAud": "",
+            "date": "04-11-2022"
+          },
+          {
+            "name": "BANK OF QUEENSLAND LIMITED",
+            "type": "",
+            "amountAud": "",
+            "date": "03-11-2022"
+          },
+          {
+            "name": "Jack",
+            "type": "",
+            "amountAud": "",
+            "date": "01-11-2022"
+          },
+          {
+            "name": "COMMONWEALTH BANK OF AUSTRALIA",
+            "type": "",
+            "amountAud": "",
+            "date": "01-11-2022"
+          },
+          {
+            "name": "COMMONWEALTH BANK OF AUSTRALIA",
+            "type": "",
+            "amountAud": "",
+            "date": "31-10-2022"
+          },
+          {
+            "name": "Siew",
+            "type": {
+              "0": "Hire Purchase"
+            },
+            "amountAud": "",
+            "date": "27-10-2022"
+          },
+          {
+            "name": "Siew",
+            "type": "",
+            "amountAud": "",
+            "date": "27-10-2022"
+          },
+          {
+            "name": "COMMONWEALTH BANK OF AUSTRALIA",
+            "type": "",
+            "amountAud": "",
+            "date": "27-10-2022"
+          },
+          {
+            "name": "COMMONWEALTH BANK OF AUSTRALIA",
+            "type": "",
+            "amountAud": "",
+            "date": "24-10-2022"
+          },
+          {
+            "name": "COMMONWEALTH BANK OF AUSTRALIA",
+            "type": "",
+            "amountAud": "",
+            "date": "22-10-2022"
+          },
+          {
+            "name": "PROCURET OPERATING PTY LTD",
+            "type": "",
+            "amountAud": "",
+            "date": "08-08-2022"
+          },
+          {
+            "name": "PROCURET OPERATING PTY LTD",
+            "type": "",
+            "amountAud": "",
+            "date": "04-08-2022"
+          }
+        ],
+        "documentsLodgedWithAsic": [
+          {
+            "documentNumber": "2ELS36725",
+            "dateReceived": "20-08-2021",
+            "formCode": "484",
+            "description": "CHANGE TO COMPANY DETAILS",
+            "detailDescription": [
+              {
+                "formCode": "484B",
+                "description": "CHANGE OF REGISTERED ADDRESS"
+              }
+            ]
+          },
+          {
+            "documentNumber": "7EAG89301",
+            "dateReceived": "07-12-2018",
+            "formCode": "484",
+            "description": "CHANGE TO COMPANY DETAILS",
+            "detailDescription": [
+              {
+                "formCode": "484B",
+                "description": "CHANGE OF REGISTERED ADDRESS"
+              },
+              {
+                "formCode": "484C",
+                "description": "CHANGE OF PRINCIPAL PLACE OF BUSINESS"
+              },
+              {
+                "formCode": "484A1",
+                "description": "CHANGE OFFICEHOLDER NAME OR ADDRESS"
+              }
+            ]
+          },
+          {
+            "documentNumber": "7E7685238",
+            "dateReceived": "10-02-2016",
+            "formCode": "484",
+            "description": "CHANGE TO COMPANY DETAILS",
+            "detailDescription": [
+              {
+                "formCode": "484N",
+                "description": "CHANGES TO (MEMBERS) SHARE HOLDINGS"
+              },
+              {
+                "formCode": "484C",
+                "description": "CHANGE OF PRINCIPAL PLACE OF BUSINESS"
+              },
+              {
+                "formCode": "484A1",
+                "description": "CHANGE OFFICEHOLDER NAME OR ADDRESS"
+              }
+            ]
+          },
+          {
+            "documentNumber": "7E7685194",
+            "dateReceived": "10-02-2016",
+            "formCode": "484",
+            "description": "CHANGE TO COMPANY DETAILS",
+            "detailDescription": [
+              {
+                "formCode": "484E",
+                "description": "APPOINTMENT OR CESSATION OF A COMPANY OFFICEHOLDER"
+              },
+              {
+                "formCode": "484O",
+                "description": "CHANGES TO SHARE STRUCTURE"
+              },
+              {
+                "formCode": "484G",
+                "description": "NOTIFICATION OF SHARE ISSUE"
+              },
+              {
+                "formCode": "484N",
+                "description": "CHANGES TO (MEMBERS) SHARE HOLDINGS"
+              }
+            ]
+          },
+          {
+            "documentNumber": "7E6723482",
+            "dateReceived": "13-02-2015",
+            "formCode": "205",
+            "description": "NOTIFICATION OF RESOLUTION",
+            "detailDescription": [
+              {
+                "formCode": "205A",
+                "description": "CHANGE OF COMPANY NAME"
+              },
+              {
+                "formCode": "484O",
+                "description": "CHANGES TO SHARE STRUCTURE"
+              },
+              {
+                "formCode": "484G",
+                "description": "NOTIFICATION OF SHARE ISSUE"
+              },
+              {
+                "formCode": "484N",
+                "description": "CHANGES TO (MEMBERS) SHARE HOLDINGS"
+              }
+            ]
+          },
+          {
+            "documentNumber": "2E1272831",
+            "dateReceived": "03-12-2014",
+            "formCode": "484",
+            "description": "CHANGE TO COMPANY DETAILS",
+            "detailDescription": [
+              {
+                "formCode": "484E",
+                "description": "APPOINTMENT OR CESSATION OF A COMPANY OFFICEHOLDER"
+              },
+              {
+                "formCode": "484O",
+                "description": "CHANGES TO SHARE STRUCTURE"
+              },
+              {
+                "formCode": "484G",
+                "description": "NOTIFICATION OF SHARE ISSUE"
+              },
+              {
+                "formCode": "484N",
+                "description": "CHANGES TO (MEMBERS) SHARE HOLDINGS"
+              }
+            ]
+          },
+          {
+            "documentNumber": "2E1272789",
+            "dateReceived": "03-12-2014",
+            "formCode": "484",
+            "description": "CHANGE TO COMPANY DETAILS",
+            "detailDescription": [
+              {
+                "formCode": "484O",
+                "description": "CHANGES TO SHARE STRUCTURE"
+              },
+              {
+                "formCode": "484G",
+                "description": "NOTIFICATION OF SHARE ISSUE"
+              },
+              {
+                "formCode": "484H",
+                "description": "NOTIFICATION OF SHARE CANCELLATION - REDEEMABLE PREFERENCES"
+              },
+              {
+                "formCode": "484N",
+                "description": "CHANGES TO (MEMBERS) SHARE HOLDINGS"
+              }
+            ]
+          },
+          {
+            "documentNumber": "2E1272599",
+            "dateReceived": "03-12-2014",
+            "formCode": "484",
+            "description": "CHANGE TO COMPANY DETAILS",
+            "detailDescription": [
+              {
+                "formCode": "484E",
+                "description": "APPOINTMENT OR CESSATION OF A COMPANY OFFICEHOLDER"
+              },
+              {
+                "formCode": "484G",
+                "description": "NOTIFICATION OF SHARE ISSUE"
+              },
+              {
+                "formCode": "484H",
+                "description": "NOTIFICATION OF SHARE CANCELLATION - REDEEMABLE PREFERENCES"
+              },
+              {
+                "formCode": "484N",
+                "description": "CHANGES TO (MEMBERS) SHARE HOLDINGS"
+              }
+            ]
+          },
+          {
+            "documentNumber": "2E1272581",
+            "dateReceived": "03-12-2014",
+            "formCode": "484",
+            "description": "CHANGE TO COMPANY DETAILS",
+            "detailDescription": [
+              {
+                "formCode": "484E",
+                "description": "APPOINTMENT OR CESSATION OF A COMPANY OFFICEHOLDER"
+              },
+              {
+                "formCode": "484G",
+                "description": "NOTIFICATION OF SHARE ISSUE"
+              },
+              {
+                "formCode": "484H",
+                "description": "NOTIFICATION OF SHARE CANCELLATION - REDEEMABLE PREFERENCES"
+              },
+              {
+                "formCode": "484N",
+                "description": "CHANGES TO (MEMBERS) SHARE HOLDINGS"
+              }
+            ]
+          },
+          {
+            "documentNumber": "2E1270634",
+            "dateReceived": "02-12-2014",
+            "formCode": "201",
+            "description": "APPLICATION FOR INCORPORATION (DIVN 1)",
+            "detailDescription": [
+              {
+                "formCode": "201C",
+                "description": "PROPRIETARY COMPANY"
+              },
+              {
+                "formCode": "484G",
+                "description": "NOTIFICATION OF SHARE ISSUE"
+              },
+              {
+                "formCode": "484H",
+                "description": "NOTIFICATION OF SHARE CANCELLATION - REDEEMABLE PREFERENCES"
+              },
+              {
+                "formCode": "484N",
+                "description": "CHANGES TO (MEMBERS) SHARE HOLDINGS"
+              }
+            ]
+          }
+        ],
+        "austrac": {},
+        "fairTrading": {},
+        "trusts": {},
+        "professionalRegisterVerification": []
+      },
+      {
+        "name": "GROTH FAMILY INVESTMENTS PTY. LIMITED",
+        "sources": [
+          {
+            "source": "Illion-ASIC",
+            "extractDate": "17-03-2023",
+            "status": "Match Found"
+          },
+          {
+            "source": "Australian Business Register (ABR)",
+            "extractDate": "",
+            "status": "No Match Found"
+          },
+          {
+            "source": "AUSTRAC",
+            "extractDate": "17-03-2023",
+            "status": "Not a remitter"
+          },
+          {
+            "source": "ASIC Connect",
+            "extractDate": "17-03-2023",
+            "status": "Match Found"
+          }
+        ],
+        "entityDetails": {
+          "legalBusinessName": "GROTH FAMILY INVESTMENTS PTY. LIMITED",
+          "entityType": "Company",
+          "companyNumber": "609970309",
+          "companyNumberStatus": "Registered",
+          "businessNumber": "",
+          "businessNumberStatus": "",
+          "arbn": "",
+          "registeredOffice": {
+            "type": "Registered Office",
+            "lines": [],
+            "unit": null,
+            "number": "50",
+            "street": "Robertson Street",
+            "neighbourhood": null,
+            "city": "Kurrajong",
+            "postalCode": "2758",
+            "state": "NSW",
+            "country": "AU",
+            "countryName": "AUSTRALIA",
+            "pafId": null,
+            "startDate": null,
+            "endDate": null,
+            "coords": null,
+            "careOf": null,
+            "main": false,
+            "formatted": true,
+            "unformattedAddress": "50 ROBERTSON STREET, KURRAJONG, NSW, 2758, AU",
+            "poBox": null,
+            "level": null,
+            "stairCase": null,
+            "entrance": null,
+            "suburb": null,
+            "cityDistrict": null,
+            "island": null,
+            "house": null,
+            "stateDistrict": null,
+            "countryRegion": null,
+            "sourceApi": "ASIC",
+            "sourceRole": null,
+            "raw": [
+              {
+                "label": "houseNumber",
+                "value": "50"
+              },
+              {
+                "label": "street",
+                "value": "Robertson Street"
+              },
+              {
+                "label": "city",
+                "value": "Kurrajong"
+              },
+              {
+                "label": "state",
+                "value": "NSW"
+              },
+              {
+                "label": "postalCode",
+                "value": "2758"
+              },
+              {
+                "label": "country",
+                "value": "AUSTRALIA"
+              },
+              {
+                "label": "countryCode",
+                "value": "AU"
+              }
+            ],
+            "modified": false
+          },
+          "principalPlaceOfBusiness": {
+            "type": "Principal Place of Business",
+            "lines": [],
+            "unit": null,
+            "number": "50",
+            "street": "Robertson Street",
+            "neighbourhood": null,
+            "city": "Kurrajong",
+            "postalCode": "2758",
+            "state": "NSW",
+            "country": "AU",
+            "countryName": "AUSTRALIA",
+            "pafId": null,
+            "startDate": null,
+            "endDate": null,
+            "coords": null,
+            "careOf": null,
+            "main": true,
+            "formatted": true,
+            "unformattedAddress": "50 ROBERTSON STREET, KURRAJONG, NSW, 2758, AU",
+            "poBox": null,
+            "level": null,
+            "stairCase": null,
+            "entrance": null,
+            "suburb": null,
+            "cityDistrict": null,
+            "island": null,
+            "house": null,
+            "stateDistrict": null,
+            "countryRegion": null,
+            "sourceApi": "ASIC",
+            "sourceRole": null,
+            "raw": [
+              {
+                "label": "houseNumber",
+                "value": "50"
+              },
+              {
+                "label": "street",
+                "value": "Robertson Street"
+              },
+              {
+                "label": "city",
+                "value": "Kurrajong"
+              },
+              {
+                "label": "state",
+                "value": "NSW"
+              },
+              {
+                "label": "postalCode",
+                "value": "2758"
+              },
+              {
+                "label": "country",
+                "value": "AUSTRALIA"
+              },
+              {
+                "label": "countryCode",
+                "value": "AU"
+              }
+            ],
+            "modified": false
+          },
+          "mailingAddress": {},
+          "registeredLocation": {
+            "type": "Registered Location",
+            "lines": [],
+            "unit": null,
+            "number": null,
+            "street": null,
+            "neighbourhood": null,
+            "city": null,
+            "postalCode": null,
+            "state": null,
+            "country": null,
+            "countryName": null,
+            "pafId": null,
+            "startDate": null,
+            "endDate": null,
+            "coords": null,
+            "careOf": null,
+            "main": false,
+            "formatted": false,
+            "unformattedAddress": "KURRAJONG, NSW, 2758, AU",
+            "poBox": null,
+            "level": null,
+            "stairCase": null,
+            "entrance": null,
+            "suburb": null,
+            "cityDistrict": null,
+            "island": null,
+            "house": null,
+            "stateDistrict": null,
+            "countryRegion": null,
+            "sourceApi": null,
+            "sourceRole": null,
+            "raw": [],
+            "modified": null
+          },
+          "abrAddress": {},
+          "website": "",
+          "email": "",
+          "previousStateOfNumber": "",
+          "previousStateOfRegistration": "",
+          "duns": 744138237,
+          "dateOfEstablishment": "23-12-2015",
+          "countryOfEstablishment": "Australia",
+          "typeOfCompany": "Australian Proprietary Company",
+          "companyClass": "Limited By Shares",
+          "companySubclass": "Proprietary  Company",
+          "typeOfNonProfit": "N\/A",
+          "phone": "",
+          "parentCompany": "PUNCH LOVE PTY LTD",
+          "lineOfBusiness": "INVESTMENT",
+          "sicCode": "6799: Engaged as investors ",
+          "gstStatus": "",
+          "abnLastUpdated": "",
+          "nextReviewDate": "23-12-2023",
+          "dateDeRegistered": "",
+          "typeOfTrust": "",
+          "typeOfDistribution": "",
+          "legalBusinessNameOnAbr": ""
+        },
+        "formerNames": [],
+        "businessNames": [],
+        "tradingNames": [],
+        "abrHistoricalDetails": {
+          "entityName": [],
+          "abnStatus": [],
+          "entityType": "",
+          "gst": [],
+          "mainBusinessLocation": [],
+          "businessName": [],
+          "tradingName": []
+        },
+        "primaryCustomerCheckedAsic": [],
+        "ultimateBosCheckedAsic": [],
+        "acncDetails": [],
+        "ownershipStructure": {
+          "issuedCapital": [
+            {
+              "documentNumber": "2E2938895",
+              "classCode": "ORD",
+              "classTitle": "ORDINARY",
+              "sharesIssued": "20",
+              "totalPaidOnShares": "20",
+              "totalAmountDue": "0"
+            }
+          ],
+          "shareholders": [
+            {
+              "firstName": "JOHN",
+              "middleName": "",
+              "lastName": "GROTH",
+              "nameUnstructured": "JOHN GROTH ",
+              "entityType": "person",
+              "cn": "",
+              "address": {
+                "type": "Physical Address",
+                "lines": [],
+                "unit": null,
+                "number": "50",
+                "street": "Robertson Street",
+                "neighbourhood": null,
+                "city": "Kurrajong",
+                "postalCode": "2758",
+                "state": "NSW",
+                "country": "AU",
+                "countryName": "AUSTRALIA",
+                "pafId": null,
+                "startDate": null,
+                "endDate": null,
+                "coords": null,
+                "careOf": null,
+                "main": true,
+                "formatted": true,
+                "unformattedAddress": "50 ROBERTSON STREET, KURRAJONG, NSW, 2758, AU",
+                "poBox": null,
+                "level": null,
+                "stairCase": null,
+                "entrance": null,
+                "suburb": null,
+                "cityDistrict": null,
+                "island": null,
+                "house": null,
+                "stateDistrict": null,
+                "countryRegion": null,
+                "sourceApi": "ASIC",
+                "sourceRole": "Director",
+                "raw": [
+                  {
+                    "label": "houseNumber",
+                    "value": "50"
+                  },
+                  {
+                    "label": "street",
+                    "value": "Robertson Street"
+                  },
+                  {
+                    "label": "city",
+                    "value": "Kurrajong"
+                  },
+                  {
+                    "label": "state",
+                    "value": "NSW"
+                  },
+                  {
+                    "label": "postalCode",
+                    "value": "2758"
+                  },
+                  {
+                    "label": "country",
+                    "value": "AUSTRALIA"
+                  },
+                  {
+                    "label": "countryCode",
+                    "value": "AU"
+                  }
+                ],
+                "modified": false
+              },
+              "dateOfBirth": "15-08-1972",
+              "classCode": "ORD",
+              "numberOfSharesHeld": 10,
+              "percentageInShareClass": 25,
+              "beneficiallyHeld": "Yes",
+              "paid": "Yes",
+              "document_num": "2E2938895",
+              "source": "Illion-ASIC"
+            },
+            {
+              "firstName": "KARINA",
+              "middleName": "",
+              "lastName": "GROTH",
+              "nameUnstructured": "KARINA GROTH ",
+              "entityType": "person",
+              "cn": "",
+              "address": {
+                "type": "Physical Address",
+                "lines": [],
+                "unit": null,
+                "number": "50",
+                "street": "Robertson Street",
+                "neighbourhood": null,
+                "city": "Kurrajong",
+                "postalCode": "2758",
+                "state": "NSW",
+                "country": "AU",
+                "countryName": "AUSTRALIA",
+                "pafId": null,
+                "startDate": null,
+                "endDate": null,
+                "coords": null,
+                "careOf": null,
+                "main": true,
+                "formatted": true,
+                "unformattedAddress": "50 ROBERTSON STREET, KURRAJONG, NSW, 2758, AU",
+                "poBox": null,
+                "level": null,
+                "stairCase": null,
+                "entrance": null,
+                "suburb": null,
+                "cityDistrict": null,
+                "island": null,
+                "house": null,
+                "stateDistrict": null,
+                "countryRegion": null,
+                "sourceApi": "ASIC",
+                "sourceRole": "Director",
+                "raw": [
+                  {
+                    "label": "houseNumber",
+                    "value": "50"
+                  },
+                  {
+                    "label": "street",
+                    "value": "Robertson Street"
+                  },
+                  {
+                    "label": "city",
+                    "value": "Kurrajong"
+                  },
+                  {
+                    "label": "state",
+                    "value": "NSW"
+                  },
+                  {
+                    "label": "postalCode",
+                    "value": "2758"
+                  },
+                  {
+                    "label": "country",
+                    "value": "AUSTRALIA"
+                  },
+                  {
+                    "label": "countryCode",
+                    "value": "AU"
+                  }
+                ],
+                "modified": false
+              },
+              "dateOfBirth": "04-09-1974",
+              "classCode": "ORD",
+              "numberOfSharesHeld": 10,
+              "percentageInShareClass": 25,
+              "beneficiallyHeld": "Yes",
+              "paid": "Yes",
+              "document_num": "2E2938895",
+              "source": "Illion-ASIC"
+            }
+          ],
+          "partner": []
+        },
+        "officerRoles": [
+          {
+            "firstName": "JOHN",
+            "middleName": "",
+            "lastName": "GROTH",
+            "nameUnstructured": "JOHN GROTH",
+            "officerRole": "Director",
+            "residentialAddress": {
+              "type": "Physical Address",
+              "lines": [],
+              "unit": null,
+              "number": "50",
+              "street": "Robertson Street",
+              "neighbourhood": null,
+              "city": "Kurrajong",
+              "postalCode": "2758",
+              "state": "NSW",
+              "country": "AU",
+              "countryName": "AUSTRALIA",
+              "pafId": null,
+              "startDate": null,
+              "endDate": null,
+              "coords": null,
+              "careOf": null,
+              "main": true,
+              "formatted": true,
+              "unformattedAddress": "50 ROBERTSON STREET, KURRAJONG, NSW, 2758, AU",
+              "poBox": null,
+              "level": null,
+              "stairCase": null,
+              "entrance": null,
+              "suburb": null,
+              "cityDistrict": null,
+              "island": null,
+              "house": null,
+              "stateDistrict": null,
+              "countryRegion": null,
+              "sourceApi": "ASIC",
+              "sourceRole": "Director",
+              "raw": [
+                {
+                  "label": "houseNumber",
+                  "value": "50"
+                },
+                {
+                  "label": "street",
+                  "value": "Robertson Street"
+                },
+                {
+                  "label": "city",
+                  "value": "Kurrajong"
+                },
+                {
+                  "label": "state",
+                  "value": "NSW"
+                },
+                {
+                  "label": "postalCode",
+                  "value": "2758"
+                },
+                {
+                  "label": "country",
+                  "value": "AUSTRALIA"
+                },
+                {
+                  "label": "countryCode",
+                  "value": "AU"
+                }
+              ],
+              "modified": false
+            },
+            "dateOfBirth": "15-08-1972",
+            "placeOfBirth": "SYDNEY (NSW)",
+            "appointedDate": "23-12-2015",
+            "source": "Illion-ASIC"
+          },
+          {
+            "firstName": "KARINA",
+            "middleName": "",
+            "lastName": "GROTH",
+            "nameUnstructured": "KARINA GROTH",
+            "officerRole": "Director",
+            "residentialAddress": {
+              "type": "Physical Address",
+              "lines": [],
+              "unit": null,
+              "number": "50",
+              "street": "Robertson Street",
+              "neighbourhood": null,
+              "city": "Kurrajong",
+              "postalCode": "2758",
+              "state": "NSW",
+              "country": "AU",
+              "countryName": "AUSTRALIA",
+              "pafId": null,
+              "startDate": null,
+              "endDate": null,
+              "coords": null,
+              "careOf": null,
+              "main": true,
+              "formatted": true,
+              "unformattedAddress": "50 ROBERTSON STREET, KURRAJONG, NSW, 2758, AU",
+              "poBox": null,
+              "level": null,
+              "stairCase": null,
+              "entrance": null,
+              "suburb": null,
+              "cityDistrict": null,
+              "island": null,
+              "house": null,
+              "stateDistrict": null,
+              "countryRegion": null,
+              "sourceApi": "ASIC",
+              "sourceRole": "Director",
+              "raw": [
+                {
+                  "label": "houseNumber",
+                  "value": "50"
+                },
+                {
+                  "label": "street",
+                  "value": "Robertson Street"
+                },
+                {
+                  "label": "city",
+                  "value": "Kurrajong"
+                },
+                {
+                  "label": "state",
+                  "value": "NSW"
+                },
+                {
+                  "label": "postalCode",
+                  "value": "2758"
+                },
+                {
+                  "label": "country",
+                  "value": "AUSTRALIA"
+                },
+                {
+                  "label": "countryCode",
+                  "value": "AU"
+                }
+              ],
+              "modified": false
+            },
+            "dateOfBirth": "04-09-1974",
+            "placeOfBirth": "EPPING (NSW)",
+            "appointedDate": "23-12-2015",
+            "source": "Illion-ASIC"
+          }
+        ],
+        "additionalInformation": {
+          "courtActions": 0,
+          "enquiries": 19,
+          "collections": 0,
+          "directors": 2,
+          "directorCourtActions": 0,
+          "directorFailedBusiness": 0,
+          "tradeReferences": 0
+        },
+        "generalEnquiries": [
+          {
+            "name": "COMMONWEALTH BANK OF AUSTRALIA",
+            "type": "",
+            "amountAud": "",
+            "date": "21-02-2023"
+          },
+          {
+            "name": "COMMONWEALTH BANK OF AUSTRALIA",
+            "type": "",
+            "amountAud": "",
+            "date": "20-02-2023"
+          },
+          {
+            "name": "COMMONWEALTH BANK OF AUSTRALIA",
+            "type": "",
+            "amountAud": "",
+            "date": "01-02-2023"
+          },
+          {
+            "name": "COMMONWEALTH BANK OF AUSTRALIA",
+            "type": "",
+            "amountAud": "",
+            "date": "30-01-2023"
+          },
+          {
+            "name": "COMMONWEALTH BANK OF AUSTRALIA",
+            "type": "",
+            "amountAud": "",
+            "date": "08-12-2022"
+          },
+          {
+            "name": "COMMONWEALTH BANK OF AUSTRALIA",
+            "type": "",
+            "amountAud": "",
+            "date": "07-12-2022"
+          },
+          {
+            "name": "COMMONWEALTH BANK OF AUSTRALIA",
+            "type": "",
+            "amountAud": "",
+            "date": "06-12-2022"
+          },
+          {
+            "name": "COMMONWEALTH BANK OF AUSTRALIA",
+            "type": "",
+            "amountAud": "",
+            "date": "01-12-2022"
+          },
+          {
+            "name": "COMMONWEALTH BANK OF AUSTRALIA",
+            "type": "",
+            "amountAud": "",
+            "date": "29-11-2022"
+          },
+          {
+            "name": "COMMONWEALTH BANK OF AUSTRALIA",
+            "type": "",
+            "amountAud": "",
+            "date": "24-11-2022"
+          },
+          {
+            "name": "COMMONWEALTH BANK OF AUSTRALIA",
+            "type": "",
+            "amountAud": "",
+            "date": "18-11-2022"
+          },
+          {
+            "name": "COMMONWEALTH BANK OF AUSTRALIA",
+            "type": "",
+            "amountAud": "",
+            "date": "09-11-2022"
+          },
+          {
+            "name": "COMMONWEALTH BANK OF AUSTRALIA",
+            "type": "",
+            "amountAud": "",
+            "date": "07-11-2022"
+          },
+          {
+            "name": "COMMONWEALTH BANK OF AUSTRALIA",
+            "type": "",
+            "amountAud": "",
+            "date": "01-11-2022"
+          },
+          {
+            "name": "COMMONWEALTH BANK OF AUSTRALIA",
+            "type": "",
+            "amountAud": "",
+            "date": "31-10-2022"
+          },
+          {
+            "name": "COMMONWEALTH BANK OF AUSTRALIA",
+            "type": "",
+            "amountAud": "",
+            "date": "27-10-2022"
+          },
+          {
+            "name": "COMMONWEALTH BANK OF AUSTRALIA",
+            "type": "",
+            "amountAud": "",
+            "date": "24-10-2022"
+          },
+          {
+            "name": "COMMONWEALTH BANK OF AUSTRALIA",
+            "type": "",
+            "amountAud": "",
+            "date": "22-10-2022"
+          }
+        ],
+        "documentsLodgedWithAsic": [
+          {
+            "documentNumber": "2E2938911",
+            "dateReceived": "24-12-2015",
+            "formCode": "484",
+            "description": "CHANGE TO COMPANY DETAILS",
+            "detailDescription": [
+              {
+                "formCode": "484E",
+                "description": "APPOINTMENT OR CESSATION OF A COMPANY OFFICEHOLDER"
+              }
+            ]
+          },
+          {
+            "documentNumber": "2E2938895",
+            "dateReceived": "24-12-2015",
+            "formCode": "484",
+            "description": "CHANGE TO COMPANY DETAILS",
+            "detailDescription": [
+              {
+                "formCode": "484O",
+                "description": "CHANGES TO SHARE STRUCTURE"
+              },
+              {
+                "formCode": "484G",
+                "description": "NOTIFICATION OF SHARE ISSUE"
+              },
+              {
+                "formCode": "484H",
+                "description": "NOTIFICATION OF SHARE CANCELLATION - REDEEMABLE PREFERENCES"
+              },
+              {
+                "formCode": "484N",
+                "description": "CHANGES TO (MEMBERS) SHARE HOLDINGS"
+              }
+            ]
+          },
+          {
+            "documentNumber": "2E2938882",
+            "dateReceived": "24-12-2015",
+            "formCode": "484",
+            "description": "CHANGE TO COMPANY DETAILS",
+            "detailDescription": [
+              {
+                "formCode": "484E",
+                "description": "APPOINTMENT OR CESSATION OF A COMPANY OFFICEHOLDER"
+              },
+              {
+                "formCode": "484G",
+                "description": "NOTIFICATION OF SHARE ISSUE"
+              },
+              {
+                "formCode": "484H",
+                "description": "NOTIFICATION OF SHARE CANCELLATION - REDEEMABLE PREFERENCES"
+              },
+              {
+                "formCode": "484N",
+                "description": "CHANGES TO (MEMBERS) SHARE HOLDINGS"
+              }
+            ]
+          },
+          {
+            "documentNumber": "2E2938869",
+            "dateReceived": "24-12-2015",
+            "formCode": "484",
+            "description": "CHANGE TO COMPANY DETAILS",
+            "detailDescription": [
+              {
+                "formCode": "484E",
+                "description": "APPOINTMENT OR CESSATION OF A COMPANY OFFICEHOLDER"
+              },
+              {
+                "formCode": "484G",
+                "description": "NOTIFICATION OF SHARE ISSUE"
+              },
+              {
+                "formCode": "484H",
+                "description": "NOTIFICATION OF SHARE CANCELLATION - REDEEMABLE PREFERENCES"
+              },
+              {
+                "formCode": "484N",
+                "description": "CHANGES TO (MEMBERS) SHARE HOLDINGS"
+              }
+            ]
+          },
+          {
+            "documentNumber": "2E2936600",
+            "dateReceived": "23-12-2015",
+            "formCode": "201",
+            "description": "APPLICATION FOR INCORPORATION (DIVN 1)",
+            "detailDescription": [
+              {
+                "formCode": "201C",
+                "description": "PROPRIETARY COMPANY"
+              },
+              {
+                "formCode": "484G",
+                "description": "NOTIFICATION OF SHARE ISSUE"
+              },
+              {
+                "formCode": "484H",
+                "description": "NOTIFICATION OF SHARE CANCELLATION - REDEEMABLE PREFERENCES"
+              },
+              {
+                "formCode": "484N",
+                "description": "CHANGES TO (MEMBERS) SHARE HOLDINGS"
+              }
+            ]
+          }
+        ],
+        "austrac": {},
+        "fairTrading": {},
+        "trusts": {},
+        "professionalRegisterVerification": []
+      },
+      {
+        "name": "FOX BUTTIGIEG FAMILY INVESTMENTS PTY. LIMITED",
+        "sources": [
+          {
+            "source": "Illion-ASIC",
+            "extractDate": "17-03-2023",
+            "status": "Match Found"
+          },
+          {
+            "source": "Australian Business Register (ABR)",
+            "extractDate": "",
+            "status": "No Match Found"
+          },
+          {
+            "source": "AUSTRAC",
+            "extractDate": "17-03-2023",
+            "status": "Not a remitter"
+          },
+          {
+            "source": "ASIC Connect",
+            "extractDate": "17-03-2023",
+            "status": "Match Found"
+          }
+        ],
+        "entityDetails": {
+          "legalBusinessName": "FOX BUTTIGIEG FAMILY INVESTMENTS PTY. LIMITED",
+          "entityType": "Company",
+          "companyNumber": "609970489",
+          "companyNumberStatus": "Registered",
+          "businessNumber": "",
+          "businessNumberStatus": "",
+          "arbn": "",
+          "registeredOffice": {
+            "type": "Registered Office",
+            "lines": [],
+            "unit": null,
+            "number": "15",
+            "street": "Greenway Crescent",
+            "neighbourhood": null,
+            "city": "Windsor",
+            "postalCode": "2756",
+            "state": "NSW",
+            "country": "AU",
+            "countryName": "AUSTRALIA",
+            "pafId": null,
+            "startDate": null,
+            "endDate": null,
+            "coords": null,
+            "careOf": null,
+            "main": false,
+            "formatted": true,
+            "unformattedAddress": "15 GREENWAY CRESCENT, WINDSOR, NSW, 2756, AU",
+            "poBox": null,
+            "level": null,
+            "stairCase": null,
+            "entrance": null,
+            "suburb": null,
+            "cityDistrict": null,
+            "island": null,
+            "house": null,
+            "stateDistrict": null,
+            "countryRegion": null,
+            "sourceApi": "ASIC",
+            "sourceRole": null,
+            "raw": [
+              {
+                "label": "houseNumber",
+                "value": "15"
+              },
+              {
+                "label": "street",
+                "value": "Greenway Crescent"
+              },
+              {
+                "label": "city",
+                "value": "Windsor"
+              },
+              {
+                "label": "state",
+                "value": "NSW"
+              },
+              {
+                "label": "postalCode",
+                "value": "2756"
+              },
+              {
+                "label": "country",
+                "value": "AUSTRALIA"
+              },
+              {
+                "label": "countryCode",
+                "value": "AU"
+              }
+            ],
+            "modified": false
+          },
+          "principalPlaceOfBusiness": {
+            "type": "Principal Place of Business",
+            "lines": [],
+            "unit": null,
+            "number": "15",
+            "street": "Greenway Crescent",
+            "neighbourhood": null,
+            "city": "Windsor",
+            "postalCode": "2756",
+            "state": "NSW",
+            "country": "AU",
+            "countryName": "AUSTRALIA",
+            "pafId": null,
+            "startDate": null,
+            "endDate": null,
+            "coords": null,
+            "careOf": null,
+            "main": true,
+            "formatted": true,
+            "unformattedAddress": "15 GREENWAY CRESCENT, WINDSOR, NSW, 2756, AU",
+            "poBox": null,
+            "level": null,
+            "stairCase": null,
+            "entrance": null,
+            "suburb": null,
+            "cityDistrict": null,
+            "island": null,
+            "house": null,
+            "stateDistrict": null,
+            "countryRegion": null,
+            "sourceApi": "ASIC",
+            "sourceRole": null,
+            "raw": [
+              {
+                "label": "houseNumber",
+                "value": "15"
+              },
+              {
+                "label": "street",
+                "value": "Greenway Crescent"
+              },
+              {
+                "label": "city",
+                "value": "Windsor"
+              },
+              {
+                "label": "state",
+                "value": "NSW"
+              },
+              {
+                "label": "postalCode",
+                "value": "2756"
+              },
+              {
+                "label": "country",
+                "value": "AUSTRALIA"
+              },
+              {
+                "label": "countryCode",
+                "value": "AU"
+              }
+            ],
+            "modified": false
+          },
+          "mailingAddress": {},
+          "registeredLocation": {
+            "type": "Registered Location",
+            "lines": [],
+            "unit": null,
+            "number": null,
+            "street": null,
+            "neighbourhood": null,
+            "city": null,
+            "postalCode": null,
+            "state": null,
+            "country": null,
+            "countryName": null,
+            "pafId": null,
+            "startDate": null,
+            "endDate": null,
+            "coords": null,
+            "careOf": null,
+            "main": false,
+            "formatted": false,
+            "unformattedAddress": "WINDSOR, NSW, 2756, AU",
+            "poBox": null,
+            "level": null,
+            "stairCase": null,
+            "entrance": null,
+            "suburb": null,
+            "cityDistrict": null,
+            "island": null,
+            "house": null,
+            "stateDistrict": null,
+            "countryRegion": null,
+            "sourceApi": null,
+            "sourceRole": null,
+            "raw": [],
+            "modified": null
+          },
+          "abrAddress": {},
+          "website": "",
+          "email": "",
+          "previousStateOfNumber": "",
+          "previousStateOfRegistration": "",
+          "duns": 744138246,
+          "dateOfEstablishment": "23-12-2015",
+          "countryOfEstablishment": "Australia",
+          "typeOfCompany": "Australian Proprietary Company",
+          "companyClass": "Limited By Shares",
+          "companySubclass": "Proprietary  Company",
+          "typeOfNonProfit": "N\/A",
+          "phone": "",
+          "parentCompany": "PUNCH LOVE PTY LTD",
+          "lineOfBusiness": "INVESTMENT",
+          "sicCode": "6799: Engaged as investors ",
+          "gstStatus": "",
+          "abnLastUpdated": "",
+          "nextReviewDate": "23-12-2023",
+          "dateDeRegistered": "",
+          "typeOfTrust": "",
+          "typeOfDistribution": "",
+          "legalBusinessNameOnAbr": ""
+        },
+        "formerNames": [],
+        "businessNames": [],
+        "tradingNames": [],
+        "abrHistoricalDetails": {
+          "entityName": [],
+          "abnStatus": [],
+          "entityType": "",
+          "gst": [],
+          "mainBusinessLocation": [],
+          "businessName": [],
+          "tradingName": []
+        },
+        "primaryCustomerCheckedAsic": [],
+        "ultimateBosCheckedAsic": [],
+        "acncDetails": [],
+        "ownershipStructure": {
+          "issuedCapital": [
+            {
+              "documentNumber": "2E2938902",
+              "classCode": "ORD",
+              "classTitle": "ORDINARY",
+              "sharesIssued": "20",
+              "totalPaidOnShares": "20",
+              "totalAmountDue": "0"
+            }
+          ],
+          "shareholders": [
+            {
+              "firstName": "JAMIE",
+              "middleName": "",
+              "lastName": "BUTTIGIEG",
+              "nameUnstructured": "JAMIE BUTTIGIEG ",
+              "entityType": "person",
+              "cn": "",
+              "address": {
+                "type": "Physical Address",
+                "lines": [],
+                "unit": null,
+                "number": "15",
+                "street": "Greenway Crescent",
+                "neighbourhood": null,
+                "city": "Windsor",
+                "postalCode": "2756",
+                "state": "NSW",
+                "country": "AU",
+                "countryName": "AUSTRALIA",
+                "pafId": null,
+                "startDate": null,
+                "endDate": null,
+                "coords": null,
+                "careOf": null,
+                "main": true,
+                "formatted": true,
+                "unformattedAddress": "15 GREENWAY CRESCENT, WINDSOR, NSW, 2756, AU",
+                "poBox": null,
+                "level": null,
+                "stairCase": null,
+                "entrance": null,
+                "suburb": null,
+                "cityDistrict": null,
+                "island": null,
+                "house": null,
+                "stateDistrict": null,
+                "countryRegion": null,
+                "sourceApi": "ASIC",
+                "sourceRole": "Director",
+                "raw": [
+                  {
+                    "label": "houseNumber",
+                    "value": "15"
+                  },
+                  {
+                    "label": "street",
+                    "value": "Greenway Crescent"
+                  },
+                  {
+                    "label": "city",
+                    "value": "Windsor"
+                  },
+                  {
+                    "label": "state",
+                    "value": "NSW"
+                  },
+                  {
+                    "label": "postalCode",
+                    "value": "2756"
+                  },
+                  {
+                    "label": "country",
+                    "value": "AUSTRALIA"
+                  },
+                  {
+                    "label": "countryCode",
+                    "value": "AU"
+                  }
+                ],
+                "modified": false
+              },
+              "dateOfBirth": "26-12-1977",
+              "classCode": "ORD",
+              "numberOfSharesHeld": 10,
+              "percentageInShareClass": 25,
+              "beneficiallyHeld": "Yes",
+              "paid": "Yes",
+              "document_num": "0EHF67838",
+              "source": "Illion-ASIC"
+            },
+            {
+              "firstName": "NICOLA",
+              "middleName": "",
+              "lastName": "FOX",
+              "nameUnstructured": "NICOLA FOX ",
+              "entityType": "person",
+              "cn": "",
+              "address": {
+                "type": "Physical Address",
+                "lines": [],
+                "unit": null,
+                "number": "15",
+                "street": "Greenway Crescent",
+                "neighbourhood": null,
+                "city": "Windsor",
+                "postalCode": "2756",
+                "state": "NSW",
+                "country": "AU",
+                "countryName": "AUSTRALIA",
+                "pafId": null,
+                "startDate": null,
+                "endDate": null,
+                "coords": null,
+                "careOf": null,
+                "main": true,
+                "formatted": true,
+                "unformattedAddress": "15 GREENWAY CRESCENT, WINDSOR, NSW, 2756, AU",
+                "poBox": null,
+                "level": null,
+                "stairCase": null,
+                "entrance": null,
+                "suburb": null,
+                "cityDistrict": null,
+                "island": null,
+                "house": null,
+                "stateDistrict": null,
+                "countryRegion": null,
+                "sourceApi": "ASIC",
+                "sourceRole": "Director",
+                "raw": [
+                  {
+                    "label": "houseNumber",
+                    "value": "15"
+                  },
+                  {
+                    "label": "street",
+                    "value": "Greenway Crescent"
+                  },
+                  {
+                    "label": "city",
+                    "value": "Windsor"
+                  },
+                  {
+                    "label": "state",
+                    "value": "NSW"
+                  },
+                  {
+                    "label": "postalCode",
+                    "value": "2756"
+                  },
+                  {
+                    "label": "country",
+                    "value": "AUSTRALIA"
+                  },
+                  {
+                    "label": "countryCode",
+                    "value": "AU"
+                  }
+                ],
+                "modified": false
+              },
+              "dateOfBirth": "21-07-1970",
+              "classCode": "ORD",
+              "numberOfSharesHeld": 10,
+              "percentageInShareClass": 25,
+              "beneficiallyHeld": "Yes",
+              "paid": "Yes",
+              "document_num": "0EHF67838",
+              "source": "Illion-ASIC"
+            }
+          ],
+          "partner": []
+        },
+        "officerRoles": [
+          {
+            "firstName": "JAMIE",
+            "middleName": "",
+            "lastName": "BUTTIGIEG",
+            "nameUnstructured": "JAMIE BUTTIGIEG",
+            "officerRole": "Director",
+            "residentialAddress": {
+              "type": "Physical Address",
+              "lines": [],
+              "unit": null,
+              "number": "15",
+              "street": "Greenway Crescent",
+              "neighbourhood": null,
+              "city": "Windsor",
+              "postalCode": "2756",
+              "state": "NSW",
+              "country": "AU",
+              "countryName": "AUSTRALIA",
+              "pafId": null,
+              "startDate": null,
+              "endDate": null,
+              "coords": null,
+              "careOf": null,
+              "main": true,
+              "formatted": true,
+              "unformattedAddress": "15 GREENWAY CRESCENT, WINDSOR, NSW, 2756, AU",
+              "poBox": null,
+              "level": null,
+              "stairCase": null,
+              "entrance": null,
+              "suburb": null,
+              "cityDistrict": null,
+              "island": null,
+              "house": null,
+              "stateDistrict": null,
+              "countryRegion": null,
+              "sourceApi": "ASIC",
+              "sourceRole": "Director",
+              "raw": [
+                {
+                  "label": "houseNumber",
+                  "value": "15"
+                },
+                {
+                  "label": "street",
+                  "value": "Greenway Crescent"
+                },
+                {
+                  "label": "city",
+                  "value": "Windsor"
+                },
+                {
+                  "label": "state",
+                  "value": "NSW"
+                },
+                {
+                  "label": "postalCode",
+                  "value": "2756"
+                },
+                {
+                  "label": "country",
+                  "value": "AUSTRALIA"
+                },
+                {
+                  "label": "countryCode",
+                  "value": "AU"
+                }
+              ],
+              "modified": false
+            },
+            "dateOfBirth": "26-12-1977",
+            "placeOfBirth": "SYDNEY (NSW)",
+            "appointedDate": "23-12-2015",
+            "source": "Illion-ASIC"
+          },
+          {
+            "firstName": "NICOLA",
+            "middleName": "",
+            "lastName": "FOX",
+            "nameUnstructured": "NICOLA FOX",
+            "officerRole": "Director",
+            "residentialAddress": {
+              "type": "Physical Address",
+              "lines": [],
+              "unit": null,
+              "number": "15",
+              "street": "Greenway Crescent",
+              "neighbourhood": null,
+              "city": "Windsor",
+              "postalCode": "2756",
+              "state": "NSW",
+              "country": "AU",
+              "countryName": "AUSTRALIA",
+              "pafId": null,
+              "startDate": null,
+              "endDate": null,
+              "coords": null,
+              "careOf": null,
+              "main": true,
+              "formatted": true,
+              "unformattedAddress": "15 GREENWAY CRESCENT, WINDSOR, NSW, 2756, AU",
+              "poBox": null,
+              "level": null,
+              "stairCase": null,
+              "entrance": null,
+              "suburb": null,
+              "cityDistrict": null,
+              "island": null,
+              "house": null,
+              "stateDistrict": null,
+              "countryRegion": null,
+              "sourceApi": "ASIC",
+              "sourceRole": "Director",
+              "raw": [
+                {
+                  "label": "houseNumber",
+                  "value": "15"
+                },
+                {
+                  "label": "street",
+                  "value": "Greenway Crescent"
+                },
+                {
+                  "label": "city",
+                  "value": "Windsor"
+                },
+                {
+                  "label": "state",
+                  "value": "NSW"
+                },
+                {
+                  "label": "postalCode",
+                  "value": "2756"
+                },
+                {
+                  "label": "country",
+                  "value": "AUSTRALIA"
+                },
+                {
+                  "label": "countryCode",
+                  "value": "AU"
+                }
+              ],
+              "modified": false
+            },
+            "dateOfBirth": "21-07-1970",
+            "placeOfBirth": "SYDNEY (NSW)",
+            "appointedDate": "23-12-2015",
+            "source": "Illion-ASIC"
+          }
+        ],
+        "additionalInformation": {
+          "courtActions": 0,
+          "enquiries": 20,
+          "collections": 0,
+          "directors": 2,
+          "directorCourtActions": 0,
+          "directorFailedBusiness": 0,
+          "tradeReferences": 0
+        },
+        "generalEnquiries": [
+          {
+            "name": "COMMONWEALTH BANK OF AUSTRALIA",
+            "type": "",
+            "amountAud": "",
+            "date": "21-02-2023"
+          },
+          {
+            "name": "COMMONWEALTH BANK OF AUSTRALIA",
+            "type": "",
+            "amountAud": "",
+            "date": "20-02-2023"
+          },
+          {
+            "name": "COMMONWEALTH BANK OF AUSTRALIA",
+            "type": "",
+            "amountAud": "",
+            "date": "01-02-2023"
+          },
+          {
+            "name": "COMMONWEALTH BANK OF AUSTRALIA",
+            "type": "",
+            "amountAud": "",
+            "date": "30-01-2023"
+          },
+          {
+            "name": "COMMONWEALTH BANK OF AUSTRALIA",
+            "type": "",
+            "amountAud": "",
+            "date": "08-12-2022"
+          },
+          {
+            "name": "COMMONWEALTH BANK OF AUSTRALIA",
+            "type": "",
+            "amountAud": "",
+            "date": "07-12-2022"
+          },
+          {
+            "name": "COMMONWEALTH BANK OF AUSTRALIA",
+            "type": "",
+            "amountAud": "",
+            "date": "06-12-2022"
+          },
+          {
+            "name": "COMMONWEALTH BANK OF AUSTRALIA",
+            "type": "",
+            "amountAud": "",
+            "date": "01-12-2022"
+          },
+          {
+            "name": "COMMONWEALTH BANK OF AUSTRALIA",
+            "type": "",
+            "amountAud": "",
+            "date": "29-11-2022"
+          },
+          {
+            "name": "COMMONWEALTH BANK OF AUSTRALIA",
+            "type": "",
+            "amountAud": "",
+            "date": "24-11-2022"
+          },
+          {
+            "name": "COMMONWEALTH BANK OF AUSTRALIA",
+            "type": "",
+            "amountAud": "",
+            "date": "18-11-2022"
+          },
+          {
+            "name": "COMMONWEALTH BANK OF AUSTRALIA",
+            "type": "",
+            "amountAud": "",
+            "date": "09-11-2022"
+          },
+          {
+            "name": "COMMONWEALTH BANK OF AUSTRALIA",
+            "type": "",
+            "amountAud": "",
+            "date": "07-11-2022"
+          },
+          {
+            "name": "COMMONWEALTH BANK OF AUSTRALIA",
+            "type": "",
+            "amountAud": "",
+            "date": "01-11-2022"
+          },
+          {
+            "name": "COMMONWEALTH BANK OF AUSTRALIA",
+            "type": "",
+            "amountAud": "",
+            "date": "31-10-2022"
+          },
+          {
+            "name": "COMMONWEALTH BANK OF AUSTRALIA",
+            "type": "",
+            "amountAud": "",
+            "date": "27-10-2022"
+          },
+          {
+            "name": "COMMONWEALTH BANK OF AUSTRALIA",
+            "type": "",
+            "amountAud": "",
+            "date": "24-10-2022"
+          },
+          {
+            "name": "COMMONWEALTH BANK OF AUSTRALIA",
+            "type": "",
+            "amountAud": "",
+            "date": "22-10-2022"
+          },
+          {
+            "name": "COMMONWEALTH BANK OF AUSTRALIA",
+            "type": "",
+            "amountAud": "",
+            "date": "12-10-2022"
+          }
+        ],
+        "documentsLodgedWithAsic": [
+          {
+            "documentNumber": "0EHF67838",
+            "dateReceived": "12-02-2019",
+            "formCode": "484",
+            "description": "CHANGE TO COMPANY DETAILS",
+            "detailDescription": [
+              {
+                "formCode": "484B",
+                "description": "CHANGE OF REGISTERED ADDRESS"
+              },
+              {
+                "formCode": "484C",
+                "description": "CHANGE OF PRINCIPAL PLACE OF BUSINESS"
+              },
+              {
+                "formCode": "484A1",
+                "description": "CHANGE OFFICEHOLDER NAME OR ADDRESS"
+              },
+              {
+                "formCode": "484N",
+                "description": "CHANGES TO (MEMBERS) SHARE HOLDINGS"
+              },
+              {
+                "formCode": "484A2",
+                "description": "CHANGE MEMBER NAME OR ADDRESS"
+              }
+            ]
+          },
+          {
+            "documentNumber": "2E2938916",
+            "dateReceived": "24-12-2015",
+            "formCode": "484",
+            "description": "CHANGE TO COMPANY DETAILS",
+            "detailDescription": [
+              {
+                "formCode": "484E",
+                "description": "APPOINTMENT OR CESSATION OF A COMPANY OFFICEHOLDER"
+              },
+              {
+                "formCode": "484C",
+                "description": "CHANGE OF PRINCIPAL PLACE OF BUSINESS"
+              },
+              {
+                "formCode": "484A1",
+                "description": "CHANGE OFFICEHOLDER NAME OR ADDRESS"
+              },
+              {
+                "formCode": "484N",
+                "description": "CHANGES TO (MEMBERS) SHARE HOLDINGS"
+              },
+              {
+                "formCode": "484A2",
+                "description": "CHANGE MEMBER NAME OR ADDRESS"
+              }
+            ]
+          },
+          {
+            "documentNumber": "2E2938902",
+            "dateReceived": "24-12-2015",
+            "formCode": "484",
+            "description": "CHANGE TO COMPANY DETAILS",
+            "detailDescription": [
+              {
+                "formCode": "484O",
+                "description": "CHANGES TO SHARE STRUCTURE"
+              },
+              {
+                "formCode": "484G",
+                "description": "NOTIFICATION OF SHARE ISSUE"
+              },
+              {
+                "formCode": "484H",
+                "description": "NOTIFICATION OF SHARE CANCELLATION - REDEEMABLE PREFERENCES"
+              },
+              {
+                "formCode": "484N",
+                "description": "CHANGES TO (MEMBERS) SHARE HOLDINGS"
+              },
+              {
+                "formCode": "484A2",
+                "description": "CHANGE MEMBER NAME OR ADDRESS"
+              }
+            ]
+          },
+          {
+            "documentNumber": "2E2938884",
+            "dateReceived": "24-12-2015",
+            "formCode": "484",
+            "description": "CHANGE TO COMPANY DETAILS",
+            "detailDescription": [
+              {
+                "formCode": "484E",
+                "description": "APPOINTMENT OR CESSATION OF A COMPANY OFFICEHOLDER"
+              },
+              {
+                "formCode": "484G",
+                "description": "NOTIFICATION OF SHARE ISSUE"
+              },
+              {
+                "formCode": "484H",
+                "description": "NOTIFICATION OF SHARE CANCELLATION - REDEEMABLE PREFERENCES"
+              },
+              {
+                "formCode": "484N",
+                "description": "CHANGES TO (MEMBERS) SHARE HOLDINGS"
+              },
+              {
+                "formCode": "484A2",
+                "description": "CHANGE MEMBER NAME OR ADDRESS"
+              }
+            ]
+          },
+          {
+            "documentNumber": "2E2938871",
+            "dateReceived": "24-12-2015",
+            "formCode": "484",
+            "description": "CHANGE TO COMPANY DETAILS",
+            "detailDescription": [
+              {
+                "formCode": "484E",
+                "description": "APPOINTMENT OR CESSATION OF A COMPANY OFFICEHOLDER"
+              },
+              {
+                "formCode": "484G",
+                "description": "NOTIFICATION OF SHARE ISSUE"
+              },
+              {
+                "formCode": "484H",
+                "description": "NOTIFICATION OF SHARE CANCELLATION - REDEEMABLE PREFERENCES"
+              },
+              {
+                "formCode": "484N",
+                "description": "CHANGES TO (MEMBERS) SHARE HOLDINGS"
+              },
+              {
+                "formCode": "484A2",
+                "description": "CHANGE MEMBER NAME OR ADDRESS"
+              }
+            ]
+          },
+          {
+            "documentNumber": "2E2936656",
+            "dateReceived": "23-12-2015",
+            "formCode": "201",
+            "description": "APPLICATION FOR INCORPORATION (DIVN 1)",
+            "detailDescription": [
+              {
+                "formCode": "201C",
+                "description": "PROPRIETARY COMPANY"
+              },
+              {
+                "formCode": "484G",
+                "description": "NOTIFICATION OF SHARE ISSUE"
+              },
+              {
+                "formCode": "484H",
+                "description": "NOTIFICATION OF SHARE CANCELLATION - REDEEMABLE PREFERENCES"
+              },
+              {
+                "formCode": "484N",
+                "description": "CHANGES TO (MEMBERS) SHARE HOLDINGS"
+              },
+              {
+                "formCode": "484A2",
+                "description": "CHANGE MEMBER NAME OR ADDRESS"
+              }
+            ]
+          }
+        ],
+        "austrac": {},
+        "fairTrading": {},
+        "trusts": {},
+        "professionalRegisterVerification": []
+      }
+    ],
+    "googleSearchScreenshots": [],
+    "googleNewsScreenshots": [],
+    "weblinks": {
+      "tree": "https:\/\/purple-uat.simplekyc.com\/autologin\/16?expires=2309739687&path=S-QQBF0Ut0EVRBTUVZkQtM1LpBXYtUWZyR3L-S&signature=206d56eed2a6a8351c0d50357c9393b6d2f868c4feb17f0a52b421466392deb7",
+      "report": "https:\/\/purple-uat.simplekyc.com\/autologin\/16?expires=2309739687&path=S-QQBF0Ut0EVRBTUVZkQtM1L0J3bwVmctkGch9SZyVHdjVnc0N3L-S&signature=67e0efc11a30ce53d100e89c9774a26987c950107ffbf6a908b78462bb384e0d"
+    },
+    "settingsApplied": {
+      "countryRiskLevel": "Afghanistan (extreme risk), Bosnia and Herzegovina (extreme risk), Korea, Democratic People´s Republic of (extreme risk), Guyana (extreme risk), Iran (Islamic Republic of) (extreme risk), Iraq (extreme risk), Lao People´s Democratic Republic (extreme risk), Syrian Arab Republic (extreme risk), Uganda (extreme risk), Vanuatu (extreme risk), Yemen (extreme risk)",
+      "beneficialOwnershipControl": "Ultimate Holding Company, other controller, director",
+      "beneficialOwnershipUltimateControl": {
+        "beneficialOwnershipThreshold": ">= 25%",
+        "ownershipCalculationMethod": "Total Outstanding Shares",
+        "calculateBasedOffIssuedSharesOrAllocatedShares": "100 % = Number of Allocated Shares"
+      },
+      "jointOwnershipSettings": "Duplicated over shareholding entities",
+      "visualTreeAutomaticPullSettings": {
+        "stopAtLessThanTwentyFivePercentDefinedAsBeneficialOwnership": "Yes",
+        "stopIfHitMaximumOfRegistryPulls": 6,
+        "stopIfNonBeneficiallyOwned": "No",
+        "stopIfCompanyIsAShareholderOfANonBeneficiallyOwnedCompany": "Yes"
+      }
+    }
+  }
+}

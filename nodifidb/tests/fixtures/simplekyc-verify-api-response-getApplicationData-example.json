@@ -1,0 +1,1959 @@
+{
+  "response": true,
+  "message": "Get App has successfully",
+  "applicationId": "0000-0000-0000-0000",
+  "responseCode": "SKYC-200",
+  "data": {
+    "reportDetails": {
+      "businessNumber": "88114944820",
+      "skycReference": "6266-9198-3957-5160",
+      "customerReference": "ref123",
+      "createdOn": "09-07-2020 at 05:25 PM",
+      "userId": "Mary Smith",
+      "userGroup": "Default group",
+      "primaryCustomer": "Simple Co Pty Ltd"
+    },
+    "businessOverview": {
+      "legalBusinessName": "SIMPLE CO PTY LTD",
+      "entityType": "Company",
+      "companyNumber": "114944820",
+      "companyNumberStatus": "Registered",
+      "businessNumber": "88114944820",
+      "businessNumberStatus": "Active",
+      "arbn": "114944820",
+      "registeredOffice": {
+        "type": "Registered Office",
+        "lines": [
+          "LEVEL 5, 11-17 YORK STREET"
+        ],
+        "unit": "suite 4",
+        "number": "31",
+        "street": "Alfred Street",
+        "neighbourhood": "string",
+        "city": "Sidney",
+        "postalCode": "2000",
+        "state": "NSW",
+        "country": "AU",
+        "countryName": "AUSTRALIA",
+        "pafId": "string",
+        "startDate": "24-10-2021",
+        "endDate": "24-12-2021",
+        "coords": {
+          "lat": "-42.872543",
+          "lng": "147.32268"
+        },
+        "careOf": "string",
+        "main": true,
+        "formatted": true,
+        "unformattedAddress": "LEVEL 3, 31 ALFRED STREET, SYDNEY, NSW, 2000, AU, AU",
+        "poBox": "string",
+        "level": "level 3",
+        "stairCase": "string",
+        "entrance": "string",
+        "suburb": "sydney",
+        "cityDistrict": "string",
+        "island": "string",
+        "house": "string",
+        "stateDistrict": "string",
+        "countryRegion": "string",
+        "sourceApi": "ASIC",
+        "sourceRole": "string",
+        "raw": [
+          {
+            "label": "houseNumber",
+            "value": "31"
+          }
+        ],
+        "modified": true
+      },
+      "principalPlaceOfBusiness": {
+        "type": "Registered Office",
+        "lines": [
+          "LEVEL 5, 11-17 YORK STREET"
+        ],
+        "unit": "suite 4",
+        "number": "2",
+        "street": "Centro Avenue",
+        "neighbourhood": "string",
+        "city": "Madrid",
+        "postalCode": "6008",
+        "state": "WA",
+        "country": "AU",
+        "countryName": "AUSTRALIA",
+        "pafId": "string",
+        "startDate": "24-10-2021",
+        "endDate": "24-12-2021",
+        "coords": {
+          "lat": "-42.872543",
+          "lng": "147.32268"
+        },
+        "careOf": "string",
+        "main": true,
+        "formatted": true,
+        "unformattedAddress": "SUITE 4, 2 CENTRO AVENUE, SUBIACO, WA, 6008, AU, AU",
+        "poBox": "string",
+        "level": "level 5",
+        "stairCase": "string",
+        "entrance": "string",
+        "suburb": "subiaco",
+        "cityDistrict": "string",
+        "island": "string",
+        "house": "string",
+        "stateDistrict": "string",
+        "countryRegion": "string",
+        "sourceApi": "ASIC",
+        "sourceRole": "Director",
+        "raw": [
+          {
+            "label": "unit",
+            "value": "suite 4"
+          }
+        ],
+        "modified": false
+      },
+      "mailingAddress": {
+        "type": "Registered Office",
+        "lines": [
+          "LEVEL 5, 11-17 YORK STREET"
+        ],
+        "unit": "suite 4",
+        "number": "2",
+        "street": "Centro Avenue",
+        "neighbourhood": "string",
+        "city": "Madrid",
+        "postalCode": "6008",
+        "state": "WA",
+        "country": "AU",
+        "countryName": "AUSTRALIA",
+        "pafId": "string",
+        "startDate": "24-10-2021",
+        "endDate": "24-12-2021",
+        "coords": {
+          "lat": "-42.872543",
+          "lng": "147.32268"
+        },
+        "careOf": "string",
+        "main": true,
+        "formatted": true,
+        "unformattedAddress": "SUITE 4, 2 CENTRO AVENUE, SUBIACO, WA, 6008, AU, AU",
+        "poBox": "string",
+        "level": "level 5",
+        "stairCase": "string",
+        "entrance": "string",
+        "suburb": "subiaco",
+        "cityDistrict": "string",
+        "island": "string",
+        "house": "string",
+        "stateDistrict": "string",
+        "countryRegion": "string",
+        "sourceApi": "ASIC",
+        "sourceRole": "Director",
+        "raw": [
+          {
+            "label": "unit",
+            "value": "suite 4"
+          }
+        ],
+        "modified": false
+      },
+      "registeredLocation": {
+        "type": "Registered Office",
+        "lines": [
+          "LEVEL 5, 11-17 YORK STREET"
+        ],
+        "unit": "suite 4",
+        "number": "2",
+        "street": "Centro Avenue",
+        "neighbourhood": "string",
+        "city": "Madrid",
+        "postalCode": "6008",
+        "state": "WA",
+        "country": "AU",
+        "countryName": "AUSTRALIA",
+        "pafId": "string",
+        "startDate": "24-10-2021",
+        "endDate": "24-12-2021",
+        "coords": {
+          "lat": "-42.872543",
+          "lng": "147.32268"
+        },
+        "careOf": "string",
+        "main": true,
+        "formatted": true,
+        "unformattedAddress": "SUITE 4, 2 CENTRO AVENUE, SUBIACO, WA, 6008, AU, AU",
+        "poBox": "string",
+        "level": "level 5",
+        "stairCase": "string",
+        "entrance": "string",
+        "suburb": "subiaco",
+        "cityDistrict": "string",
+        "island": "string",
+        "house": "string",
+        "stateDistrict": "string",
+        "countryRegion": "string",
+        "sourceApi": "ASIC",
+        "sourceRole": "Director",
+        "raw": [
+          {
+            "label": "unit",
+            "value": "suite 4"
+          }
+        ],
+        "modified": false
+      },
+      "abrAddress": "QLD, 4510 Effective from: 11 Nov 2005",
+      "website": "crawco.com",
+      "email": "tim@crawco.com",
+      "previousStateOfNumber": "NSW",
+      "previousStateOfRegistration": "NSW",
+      "duns": 753773097,
+      "dateOfEstablishment": "24-05-2005",
+      "countryOfEstablishment": "Afghanistan",
+      "typeOfCompany": "Australian Proprietary Company",
+      "companyClass": "Limited By Shares",
+      "companySubclass": "Proprietary Company",
+      "typeOfNonProfit": "N/A",
+      "phone": "07 47721455",
+      "parentCompany": "Big Company Pty Ltd",
+      "lineOfBusiness": "COMPUTER AND DATA PROCESSING SERVICES",
+      "sicCode": "7379: Operates computer related services",
+      "gstStatus": "Not currently registered for GST",
+      "abnLastUpdated": "31-11-2005",
+      "nextReviewDate": "24-10-2021",
+      "dateDeRegistered": "30-11-2005",
+      "typeOfTrust": "Not Provided",
+      "typeOfDistribution": "Discretionary",
+      "legalBusinessNameOnAbr": "The Trustee for 2-14 Elsie Street Unit Trust"
+    },
+    "reportSummary": [
+      {
+        "sources": [
+          {
+            "source": "Google Maps Snapshots",
+            "extractDate": "18-07-2020",
+            "status": "Match"
+          }
+        ],
+        "firstName": "Tim",
+        "middleName": "Alan",
+        "lastName": "Tam",
+        "nameUnstructured": "Tim Alan Tam",
+        "dateOfBirth": "11-11-2011",
+        "address": {
+          "type": "Registered Office",
+          "lines": [
+            "LEVEL 5, 11-17 YORK STREET"
+          ],
+          "unit": "suite 4",
+          "number": "2",
+          "street": "Centro Avenue",
+          "neighbourhood": "string",
+          "city": "Madrid",
+          "postalCode": "6008",
+          "state": "WA",
+          "country": "AU",
+          "countryName": "AUSTRALIA",
+          "pafId": "string",
+          "startDate": "24-10-2021",
+          "endDate": "24-12-2021",
+          "coords": {
+            "lat": "-42.872543",
+            "lng": "147.32268"
+          },
+          "careOf": "string",
+          "main": true,
+          "formatted": true,
+          "unformattedAddress": "SUITE 4, 2 CENTRO AVENUE, SUBIACO, WA, 6008, AU, AU",
+          "poBox": "string",
+          "level": "level 5",
+          "stairCase": "string",
+          "entrance": "string",
+          "suburb": "subiaco",
+          "cityDistrict": "string",
+          "island": "string",
+          "house": "string",
+          "stateDistrict": "string",
+          "countryRegion": "string",
+          "sourceApi": "ASIC",
+          "sourceRole": "Director",
+          "raw": [
+            {
+              "label": "unit",
+              "value": "suite 4"
+            }
+          ],
+          "modified": false
+        },
+        "placeOfBirth": "Sydney",
+        "birthStateCountry": "NSW, Australia",
+        "nameScreening": {
+          "screeningsSummary": [
+            {
+              "number": "Screening 1",
+              "automaticManual": "Automatic",
+              "searchCriteriaName": "Mary Smith",
+              "searchCriteriaTerms": "First Name + Last Name",
+              "matchStrength": "Strong",
+              "matches": 20,
+              "additionalSearchDetail": {
+                "includeNameTranspositions": "Yes"
+              },
+              "dateAndTime": "19-03-2021 09:11:47"
+            }
+          ],
+          "result": "No match",
+          "resultsDetail": "0 results found. No Possible World-Check Matches found. ",
+          "resultsSummary": [
+            {
+              "name": "Tom Jones",
+              "wcid": 1111111,
+              "status": "Review",
+              "matchStrength": "Exact",
+              "matchedName": "Tom Jones",
+              "matchedNameSearchCriteria": "First Name + Last Name",
+              "aliases": "Unknown",
+              "dataSetsType": "LE",
+              "gender": "MALE",
+              "datesOfBirth": "06-06-1987, 23-03-1990",
+              "placeOfBirth": "Unknown",
+              "nationality": "British",
+              "countryLocation": "Afghanistan",
+              "category": "CRIME-NARCOTICS"
+            }
+          ]
+        },
+        "mediaCheck": {
+          "mediaCheckReportDetails": {
+            "createdOn": "19-03-2021 at 09:10 PM",
+            "customerReference": "Not provided",
+            "simpleKYCReference": "1111-1111-1111-1111",
+            "userId": "Tim Tam",
+            "userGroup": "ECDD",
+            "decision": "Review"
+          },
+          "resultsFound": "25",
+          "resultsSummary": [
+            {
+              "articleSummary": "Restaurants, gyms taking the extra mile to ensure COVID safety as they prepare for full capacity openings on Friday",
+              "status": "-",
+              "country": "Afghanistan",
+              "articleTopics": "Crime, Organized Crime",
+              "date": "03-02-2021"
+            }
+          ],
+          "matchedDetails": [
+            {
+              "reportDetails": {
+                "createdOn": "20-07-2020 at 06:35 PM",
+                "customerReferenceNumber": "Not provided",
+                "simpleKycReferenceNumber": "1111-1111-1111-1111",
+                "worldCheckId": "j_jd_wdj_7261488",
+                "searchCriteria": "Mary Smith",
+                "userId": "Tom Smith",
+                "userGroup": "ECDD",
+                "decision": "Match PEP 3 (Standard PEP)",
+                "matchStrength": "Strong",
+                "matchedName": "Mary Smith"
+              },
+              "summary": {
+                "category": "DIPLOMAT",
+                "name": "Mary Smith",
+                "entityType": "INDIVIDUAL",
+                "gender": "Female",
+                "dob": "-",
+                "age": "-",
+                "placeOfBirth": "-",
+                "createdDate": "20-07-2020",
+                "updatedDate": "20-07-2020",
+                "flags": "PEP Flag",
+                "active": "True",
+                "ageAsOfDate": "-",
+                "deceasedFlag": "-",
+                "identificationNumber": "-",
+                "nationality": "AUSTRALIAN",
+                "countryLocation": "BANGLADESH, AUSTRALIA",
+                "positions": "Honarary Consul General",
+                "aliases": "-",
+                "previousRoles": "-",
+                "issuerCountry": "-",
+                "type": "PRIMARY"
+              },
+              "flags": [
+                {
+                  "pepFlag": true,
+                  "sanctionFlag": false,
+                  "lawEnforcementFlag": false,
+                  "regulatoryEnforcementFlag": false,
+                  "otherBodiesFlag": false
+                }
+              ],
+              "currentRoles": [
+                {
+                  "title": "Honorary Consul General",
+                  "location": "-",
+                  "start": "-",
+                  "end": "-",
+                  "source": "-",
+                  "type": "Position"
+                }
+              ],
+              "associatedBusiness": [
+                {
+                  "name": "A Company Pty Lt",
+                  "worldCheckId": "e_hr_was_1234567",
+                  "tags": "Sanctions",
+                  "category": "Company",
+                  "entityType": "ORGANISATION",
+                  "connection": "ASSOCIATED"
+                }
+              ],
+              "associatedPeople": [
+                {
+                  "name": "A Company Pty Lt",
+                  "worldCheckId": "e_hr_was_1234567",
+                  "dob": "11-11-1990",
+                  "tags": "Sanctions",
+                  "category": "Company",
+                  "entityType": "INDIVIDUAL",
+                  "connection": "ASSOCIATED"
+                }
+              ],
+              "otherAssociations": [
+                {
+                  "name": "A Company Pty Lt",
+                  "worldCheckId": "e_hr_was_1234567",
+                  "tags": "Sanctions",
+                  "category": "Company",
+                  "entityType": "ORGANISATION",
+                  "connection": "ASSOCIATED"
+                }
+              ],
+              "identifyInformation": [
+                {
+                  "number": "",
+                  "issuer": "",
+                  "type": "",
+                  "location": "",
+                  "issueDate": "",
+                  "expiryDate": ""
+                }
+              ],
+              "weblinks": [
+                {
+                  "websiteUrl": [
+                    "http://protocol.dfat.gov.au/Consulate/view.rails?id=20"
+                  ],
+                  "sources": [
+                    {
+                      "keyword": "PEP N",
+                      "title": "PEP - National Government",
+                      "description": "This gives details of high-ranking government officials in over 200 countries. Although there may be no reason why you should not do business with these individuals, the Basle Committee on Banking supervision has stated that one should check these customers because without this due diligence, banks can become subject to reputational, operational, legal and concentration risks, which can result in significant financial cost.",
+                      "regionOfAuthority": "",
+                      "name": "PEP - National Government",
+                      "creationDate": "22-03-2013"
+                    }
+                  ]
+                }
+              ],
+              "updateDates": {
+                "ageUpdated": "",
+                "aliasesUpdated": "",
+                "alternativeSpellingUpdated": "",
+                "asOfDateUpdated": "",
+                "categoryUpdated": "",
+                "citizenshipsUpdated": "",
+                "companiesUpdated": "",
+                "deceasedUpdated": "",
+                "dobsUpdated": "",
+                "eiUpdated": "",
+                "enteredUpdated": "",
+                "externalSourcesUpdated": "18-08-2019",
+                "firstNameUpdated": "",
+                "foreignAliasUpdated": "",
+                "furtherInformationUpdated": "",
+                "idNumbersUpdated": "",
+                "keywordsUpdated": "",
+                "lastNameUpdated": "",
+                "linkedToUpdated": "",
+                "locationsUpdated": "",
+                "lowQualityAliasesUpdated": "",
+                "passportsUpdated": "",
+                "placeOfBirthUpdated": "",
+                "positionUpdated": "",
+                "ssnUpdated": "",
+                "subCategoryUpdated": "",
+                "titleUpdated": "",
+                "updateCategoryUpdated": "18-08-2019"
+              },
+              "notesAddedBySubmitter": [
+                {
+                  "status": "Match (PEP 1 (Sensitive PEP))",
+                  "userId": "Super Admin (22-04-2021)",
+                  "notes": "This option is match"
+                }
+              ],
+              "settingsApplied": {
+                "screeningSource": "asdasd",
+                "screeningIndividuals": {
+                  "minimumMatchingCriteria": "Full Name",
+                  "screeningRun": "Automated + Manual",
+                  "matchStrength": "Weak"
+                },
+                "screeningOrganisations": {
+                  "minimumMatchingCriteria": "Legal Entity Name",
+                  "screeningRun": "Automated + Manual",
+                  "matchStrength": "Weak"
+                }
+              }
+            }
+          ]
+        }
+      }
+    ],
+    "formerNames": [
+      {
+        "name": "Tim's Company Pty Ltd",
+        "effectiveFrom": "11-11-2005",
+        "effectiveTo": "11-11-2005"
+      }
+    ],
+    "businessNames": [
+      {
+        "name": "Tim's Company Pty Ltd",
+        "effectiveFrom": "11-11-2005",
+        "effectiveTo": "11-11-2005"
+      }
+    ],
+    "tradingNames": [
+      {
+        "name": "Tim's Company Pty Ltd",
+        "effectiveFrom": "11-11-2005",
+        "effectiveTo": "11-11-2005"
+      }
+    ],
+    "abrHistoricalDetails": {
+      "entityName": [
+        {
+          "value": "Simple Co Pty Ltd",
+          "from": "(Current)",
+          "to": "(Current)"
+        }
+      ],
+      "abnStatus": [
+        {
+          "value": "Active",
+          "from": "24-05-2005",
+          "to": "24-05-2005"
+        }
+      ],
+      "entityType": "Australian Private Company",
+      "gst": [
+        {
+          "value": "Registered",
+          "from": "07-10-2015",
+          "to": "(Current)"
+        }
+      ],
+      "mainBusinessLocation": [
+        {
+          "value": "NSW 2000",
+          "from": "07-10-2015",
+          "to": "(Current)"
+        }
+      ],
+      "businessName": [
+        {
+          "value": "Simple KYC",
+          "from": "07-10-2015",
+          "to": "(Current)"
+        }
+      ],
+      "tradingName": [
+        {
+          "name": "Tim's Company Pty Ltd",
+          "effectiveFrom": "11-11-2005",
+          "effectiveTo": "11-11-2005"
+        }
+      ]
+    },
+    "interestedPersons": [
+      {
+        "firstName": "Tim",
+        "middleName": "Alan",
+        "lastName": "Tam",
+        "nameUnstructured": "Tim Alan Tam",
+        "roles": "Shareholder, Director",
+        "ownership": "50%",
+        "dob": "11-11-2000",
+        "address": {
+          "type": "Registered Office",
+          "lines": [
+            "LEVEL 5, 11-17 YORK STREET"
+          ],
+          "unit": "suite 4",
+          "number": "2",
+          "street": "Centro Avenue",
+          "neighbourhood": "string",
+          "city": "Madrid",
+          "postalCode": "6008",
+          "state": "WA",
+          "country": "AU",
+          "countryName": "AUSTRALIA",
+          "pafId": "string",
+          "startDate": "24-10-2021",
+          "endDate": "24-12-2021",
+          "coords": {
+            "lat": "-42.872543",
+            "lng": "147.32268"
+          },
+          "careOf": "string",
+          "main": true,
+          "formatted": true,
+          "unformattedAddress": "SUITE 4, 2 CENTRO AVENUE, SUBIACO, WA, 6008, AU, AU",
+          "poBox": "string",
+          "level": "level 5",
+          "stairCase": "string",
+          "entrance": "string",
+          "suburb": "subiaco",
+          "cityDistrict": "string",
+          "island": "string",
+          "house": "string",
+          "stateDistrict": "string",
+          "countryRegion": "string",
+          "sourceApi": "ASIC",
+          "sourceRole": "Director",
+          "raw": [
+            {
+              "label": "unit",
+              "value": "suite 4"
+            }
+          ],
+          "modified": false
+        },
+        "country": "AU",
+        "signatory": "Unknown",
+        "idVerification": "Unknown",
+        "proofOfAddress": "Unknown",
+        "pepAndSanctions": "No Match",
+        "pcn": "IP-1",
+        "id": 23
+      }
+    ],
+    "nonBeneficialOwnership": [
+      {
+        "name": "J.O.:BRUCE ANDREW MORGAN and ALISON JANE MORGAN",
+        "entityType": "Company",
+        "ownershipPercentage": "100%",
+        "address": {
+          "type": "Registered Office",
+          "lines": [
+            "LEVEL 5, 11-17 YORK STREET"
+          ],
+          "unit": "suite 4",
+          "number": "2",
+          "street": "Centro Avenue",
+          "neighbourhood": "string",
+          "city": "Madrid",
+          "postalCode": "6008",
+          "state": "WA",
+          "country": "AU",
+          "countryName": "AUSTRALIA",
+          "pafId": "string",
+          "startDate": "24-10-2021",
+          "endDate": "24-12-2021",
+          "coords": {
+            "lat": "-42.872543",
+            "lng": "147.32268"
+          },
+          "careOf": "string",
+          "main": true,
+          "formatted": true,
+          "unformattedAddress": "SUITE 4, 2 CENTRO AVENUE, SUBIACO, WA, 6008, AU, AU",
+          "poBox": "string",
+          "level": "level 5",
+          "stairCase": "string",
+          "entrance": "string",
+          "suburb": "subiaco",
+          "cityDistrict": "string",
+          "island": "string",
+          "house": "string",
+          "stateDistrict": "string",
+          "countryRegion": "string",
+          "sourceApi": "ASIC",
+          "sourceRole": "Director",
+          "raw": [
+            {
+              "label": "unit",
+              "value": "suite 4"
+            }
+          ],
+          "modified": false
+        },
+        "country": "AU",
+        "pcn": "IP-2",
+        "id": 24,
+        "abn": 12345678912,
+        "acn": 12345678912,
+        "other": "DHE2482"
+      }
+    ],
+    "unidentified": [
+      {
+        "name": "J.O.:BRUCE ANDREW MORGAN and ALISON JANE MORGAN",
+        "entityType": "Company",
+        "ownershipPercentage": "100%",
+        "address": {
+          "type": "Registered Office",
+          "lines": [
+            "LEVEL 5, 11-17 YORK STREET"
+          ],
+          "unit": "suite 4",
+          "number": "2",
+          "street": "Centro Avenue",
+          "neighbourhood": "string",
+          "city": "Madrid",
+          "postalCode": "6008",
+          "state": "WA",
+          "country": "AU",
+          "countryName": "AUSTRALIA",
+          "pafId": "string",
+          "startDate": "24-10-2021",
+          "endDate": "24-12-2021",
+          "coords": {
+            "lat": "-42.872543",
+            "lng": "147.32268"
+          },
+          "careOf": "string",
+          "main": true,
+          "formatted": true,
+          "unformattedAddress": "SUITE 4, 2 CENTRO AVENUE, SUBIACO, WA, 6008, AU, AU",
+          "poBox": "string",
+          "level": "level 5",
+          "stairCase": "string",
+          "entrance": "string",
+          "suburb": "subiaco",
+          "cityDistrict": "string",
+          "island": "string",
+          "house": "string",
+          "stateDistrict": "string",
+          "countryRegion": "string",
+          "sourceApi": "ASIC",
+          "sourceRole": "Director",
+          "raw": [
+            {
+              "label": "unit",
+              "value": "suite 4"
+            }
+          ],
+          "modified": false
+        },
+        "country": "AU",
+        "pcn": "IP-2",
+        "id": 24,
+        "abn": 12345678912,
+        "acn": 123456789,
+        "other": "DHE2482"
+      }
+    ],
+    "intermediateBeneficialOwnership": [
+      {
+        "name": "J.O.:BRUCE ANDREW MORGAN and ALISON JANE MORGAN",
+        "roles": "Shareholder, Director",
+        "entityType": "Company",
+        "ownershipPercentage": "100%",
+        "address": {
+          "type": "Registered Office",
+          "lines": [
+            "LEVEL 5, 11-17 YORK STREET"
+          ],
+          "unit": "suite 4",
+          "number": "2",
+          "street": "Centro Avenue",
+          "neighbourhood": "string",
+          "city": "Madrid",
+          "postalCode": "6008",
+          "state": "WA",
+          "country": "AU",
+          "countryName": "AUSTRALIA",
+          "pafId": "string",
+          "startDate": "24-10-2021",
+          "endDate": "24-12-2021",
+          "coords": {
+            "lat": "-42.872543",
+            "lng": "147.32268"
+          },
+          "careOf": "string",
+          "main": true,
+          "formatted": true,
+          "unformattedAddress": "SUITE 4, 2 CENTRO AVENUE, SUBIACO, WA, 6008, AU, AU",
+          "poBox": "string",
+          "level": "level 5",
+          "stairCase": "string",
+          "entrance": "string",
+          "suburb": "subiaco",
+          "cityDistrict": "string",
+          "island": "string",
+          "house": "string",
+          "stateDistrict": "string",
+          "countryRegion": "string",
+          "sourceApi": "ASIC",
+          "sourceRole": "Director",
+          "raw": [
+            {
+              "label": "unit",
+              "value": "suite 4"
+            }
+          ],
+          "modified": false
+        },
+        "country": "AU",
+        "pepAndSanctions": "No Match",
+        "statusMediaCheck": "No Adverse Media",
+        "pcn": "IP-2",
+        "id": 24,
+        "abn": 12345678912,
+        "acn": 123456789,
+        "other": "DHE2482",
+        "sources": [
+          {
+            "source": "Google Maps Snapshots",
+            "extractDate": "18-07-2020",
+            "status": "Match"
+          }
+        ],
+        "nameScreening": {
+          "screeningsSummary": [
+            {
+              "number": "Screening 1",
+              "automaticManual": "Automatic",
+              "searchCriteriaName": "Mary Smith",
+              "searchCriteriaTerms": "First Name + Last Name",
+              "matchStrength": "Strong",
+              "matches": 20,
+              "additionalSearchDetail": {
+                "includeNameTranspositions": "Yes"
+              },
+              "dateAndTime": "19-03-2021 09:11:47"
+            }
+          ],
+          "result": "No match",
+          "resultsDetail": "0 results found. No Possible World-Check Matches found. ",
+          "resultsSummary": [
+            {
+              "name": "Tom Jones",
+              "wcid": 1111111,
+              "status": "Review",
+              "matchStrength": "Exact",
+              "matchedName": "Tom Jones",
+              "matchedNameSearchCriteria": "First Name + Last Name",
+              "aliases": "Unknown",
+              "dataSetsType": "LE",
+              "gender": "MALE",
+              "datesOfBirth": "06-06-1987, 23-03-1990",
+              "placeOfBirth": "Unknown",
+              "nationality": "British",
+              "countryLocation": "Afghanistan",
+              "category": "CRIME-NARCOTICS"
+            }
+          ]
+        },
+        "mediaCheck": {
+          "mediaCheckReportDetails": {
+            "createdOn": "19-03-2021 at 09:10 PM",
+            "customerReference": "Not provided",
+            "simpleKYCReference": "1111-1111-1111-1111",
+            "userId": "Tim Tam",
+            "userGroup": "ECDD",
+            "decision": "Review"
+          },
+          "resultsFound": "25",
+          "resultsSummary": [
+            {
+              "articleSummary": "Restaurants, gyms taking the extra mile to ensure COVID safety as they prepare for full capacity openings on Friday",
+              "status": "-",
+              "country": "Afghanistan",
+              "articleTopics": "Crime, Organized Crime",
+              "date": "03-02-2021"
+            }
+          ],
+          "matchedDetails": [
+            {
+              "reportDetails": {
+                "createdOn": "20-07-2020 at 06:35 PM",
+                "customerReferenceNumber": "Not provided",
+                "simpleKycReferenceNumber": "1111-1111-1111-1111",
+                "worldCheckId": "j_jd_wdj_7261488",
+                "searchCriteria": "Mary Smith",
+                "userId": "Tom Smith",
+                "userGroup": "ECDD",
+                "decision": "Match PEP 3 (Standard PEP)",
+                "matchStrength": "Strong",
+                "matchedName": "Mary Smith"
+              },
+              "summary": {
+                "category": "DIPLOMAT",
+                "name": "Mary Smith",
+                "entityType": "INDIVIDUAL",
+                "gender": "Female",
+                "dob": "-",
+                "age": "-",
+                "placeOfBirth": "-",
+                "createdDate": "20-07-2020",
+                "updatedDate": "20-07-2020",
+                "flags": "PEP Flag",
+                "active": "True",
+                "ageAsOfDate": "-",
+                "deceasedFlag": "-",
+                "identificationNumber": "-",
+                "nationality": "AUSTRALIAN",
+                "countryLocation": "BANGLADESH, AUSTRALIA",
+                "positions": "Honarary Consul General",
+                "aliases": "-",
+                "previousRoles": "-",
+                "issuerCountry": "-",
+                "type": "PRIMARY"
+              },
+              "flags": [
+                {
+                  "pepFlag": true,
+                  "sanctionFlag": false,
+                  "lawEnforcementFlag": false,
+                  "regulatoryEnforcementFlag": false,
+                  "otherBodiesFlag": false
+                }
+              ],
+              "currentRoles": [
+                {
+                  "title": "Honorary Consul General",
+                  "location": "-",
+                  "start": "-",
+                  "end": "-",
+                  "source": "-",
+                  "type": "Position"
+                }
+              ],
+              "associatedBusiness": [
+                {
+                  "name": "A Company Pty Lt",
+                  "worldCheckId": "e_hr_was_1234567",
+                  "tags": "Sanctions",
+                  "category": "Company",
+                  "entityType": "ORGANISATION",
+                  "connection": "ASSOCIATED"
+                }
+              ],
+              "associatedPeople": [
+                {
+                  "name": "A Company Pty Lt",
+                  "worldCheckId": "e_hr_was_1234567",
+                  "dob": "11-11-1990",
+                  "tags": "Sanctions",
+                  "category": "Company",
+                  "entityType": "INDIVIDUAL",
+                  "connection": "ASSOCIATED"
+                }
+              ],
+              "otherAssociations": [
+                {
+                  "name": "A Company Pty Lt",
+                  "worldCheckId": "e_hr_was_1234567",
+                  "tags": "Sanctions",
+                  "category": "Company",
+                  "entityType": "ORGANISATION",
+                  "connection": "ASSOCIATED"
+                }
+              ],
+              "identifyInformation": [
+                {
+                  "number": "",
+                  "issuer": "",
+                  "type": "",
+                  "location": "",
+                  "issueDate": "",
+                  "expiryDate": ""
+                }
+              ],
+              "weblinks": [
+                {
+                  "websiteUrl": [
+                    "http://protocol.dfat.gov.au/Consulate/view.rails?id=20"
+                  ],
+                  "sources": [
+                    {
+                      "keyword": "PEP N",
+                      "title": "PEP - National Government",
+                      "description": "This gives details of high-ranking government officials in over 200 countries. Although there may be no reason why you should not do business with these individuals, the Basle Committee on Banking supervision has stated that one should check these customers because without this due diligence, banks can become subject to reputational, operational, legal and concentration risks, which can result in significant financial cost.",
+                      "regionOfAuthority": "",
+                      "name": "PEP - National Government",
+                      "creationDate": "22-03-2013"
+                    }
+                  ]
+                }
+              ],
+              "updateDates": {
+                "ageUpdated": "",
+                "aliasesUpdated": "",
+                "alternativeSpellingUpdated": "",
+                "asOfDateUpdated": "",
+                "categoryUpdated": "",
+                "citizenshipsUpdated": "",
+                "companiesUpdated": "",
+                "deceasedUpdated": "",
+                "dobsUpdated": "",
+                "eiUpdated": "",
+                "enteredUpdated": "",
+                "externalSourcesUpdated": "18-08-2019",
+                "firstNameUpdated": "",
+                "foreignAliasUpdated": "",
+                "furtherInformationUpdated": "",
+                "idNumbersUpdated": "",
+                "keywordsUpdated": "",
+                "lastNameUpdated": "",
+                "linkedToUpdated": "",
+                "locationsUpdated": "",
+                "lowQualityAliasesUpdated": "",
+                "passportsUpdated": "",
+                "placeOfBirthUpdated": "",
+                "positionUpdated": "",
+                "ssnUpdated": "",
+                "subCategoryUpdated": "",
+                "titleUpdated": "",
+                "updateCategoryUpdated": "18-08-2019"
+              },
+              "notesAddedBySubmitter": [
+                {
+                  "status": "Match (PEP 1 (Sensitive PEP))",
+                  "userId": "Super Admin (22-04-2021)",
+                  "notes": "This option is match"
+                }
+              ],
+              "settingsApplied": {
+                "screeningSource": "asdasd",
+                "screeningIndividuals": {
+                  "minimumMatchingCriteria": "Full Name",
+                  "screeningRun": "Automated + Manual",
+                  "matchStrength": "Weak"
+                },
+                "screeningOrganisations": {
+                  "minimumMatchingCriteria": "Legal Entity Name",
+                  "screeningRun": "Automated + Manual",
+                  "matchStrength": "Weak"
+                }
+              }
+            }
+          ]
+        }
+      }
+    ],
+    "ultimateOwnership": {
+      "naturalPeople": [
+        {
+          "firstName": "Tim",
+          "middleName": "Alan",
+          "lastName": "Tam",
+          "nameUnstructured": "Tim Alan Tam",
+          "dob": "11-11-2000",
+          "address": {
+            "type": "Registered Office",
+            "lines": [
+              "LEVEL 5, 11-17 YORK STREET"
+            ],
+            "unit": "suite 4",
+            "number": "2",
+            "street": "Centro Avenue",
+            "neighbourhood": "string",
+            "city": "Madrid",
+            "postalCode": "6008",
+            "state": "WA",
+            "country": "AU",
+            "countryName": "AUSTRALIA",
+            "pafId": "string",
+            "startDate": "24-10-2021",
+            "endDate": "24-12-2021",
+            "coords": {
+              "lat": "-42.872543",
+              "lng": "147.32268"
+            },
+            "careOf": "string",
+            "main": true,
+            "formatted": true,
+            "unformattedAddress": "SUITE 4, 2 CENTRO AVENUE, SUBIACO, WA, 6008, AU, AU",
+            "poBox": "string",
+            "level": "level 5",
+            "stairCase": "string",
+            "entrance": "string",
+            "suburb": "subiaco",
+            "cityDistrict": "string",
+            "island": "string",
+            "house": "string",
+            "stateDistrict": "string",
+            "countryRegion": "string",
+            "sourceApi": "ASIC",
+            "sourceRole": "Director",
+            "raw": [
+              {
+                "label": "unit",
+                "value": "suite 4"
+              }
+            ],
+            "modified": false
+          },
+          "country": "AU",
+          "totalPercentage": "100%",
+          "boPercentage": "0%",
+          "nonBeneficialOwnership": "100%"
+        }
+      ],
+      "holdingEntities": [
+        {
+          "name": "J.O.:BRUCE ANDREW MORGAN and ALISON JANE MORGAN",
+          "entity": "Company",
+          "address": {
+            "type": "Registered Office",
+            "lines": [
+              "LEVEL 5, 11-17 YORK STREET"
+            ],
+            "unit": "suite 4",
+            "number": "2",
+            "street": "Centro Avenue",
+            "neighbourhood": "string",
+            "city": "Madrid",
+            "postalCode": "6008",
+            "state": "WA",
+            "country": "AU",
+            "countryName": "AUSTRALIA",
+            "pafId": "string",
+            "startDate": "24-10-2021",
+            "endDate": "24-12-2021",
+            "coords": {
+              "lat": "-42.872543",
+              "lng": "147.32268"
+            },
+            "careOf": "string",
+            "main": true,
+            "formatted": true,
+            "unformattedAddress": "SUITE 4, 2 CENTRO AVENUE, SUBIACO, WA, 6008, AU, AU",
+            "poBox": "string",
+            "level": "level 5",
+            "stairCase": "string",
+            "entrance": "string",
+            "suburb": "subiaco",
+            "cityDistrict": "string",
+            "island": "string",
+            "house": "string",
+            "stateDistrict": "string",
+            "countryRegion": "string",
+            "sourceApi": "ASIC",
+            "sourceRole": "Director",
+            "raw": [
+              {
+                "label": "unit",
+                "value": "suite 4"
+              }
+            ],
+            "modified": false
+          },
+          "country": "AU",
+          "totalPercentage": "10%",
+          "boPercentage": "10%",
+          "possibleNomineeOwnershipPercentage": "10%",
+          "pcn": "IP-2",
+          "id": 24,
+          "abn": 12345678912,
+          "acn": 123456789,
+          "other": "DHE2482"
+        }
+      ]
+    },
+    "flagsToInvestigate": [
+      {
+        "colour": "Red",
+        "name": "Simple Co Pty Ltd",
+        "flagDetail": "Ownership for investigated entity is NOT fully accounted.",
+        "descriptor": "unaccountedSharesFlag"
+      }
+    ],
+    "entitiesDetail": [
+      {
+        "name": "Simple kyc",
+        "sources": [
+          {
+            "source": "Google Maps Snapshots",
+            "extractDate": "18-07-2020",
+            "status": "Match"
+          }
+        ],
+        "entityDetails": {
+          "legalBusinessName": "SIMPLE CO PTY LTD",
+          "entityType": "Company",
+          "companyNumber": "114944820",
+          "companyNumberStatus": "Registered",
+          "businessNumber": "88114944820",
+          "businessNumberStatus": "Active",
+          "arbn": "114944820",
+          "registeredOffice": {
+            "type": "Registered Office",
+            "lines": [
+              "LEVEL 5, 11-17 YORK STREET"
+            ],
+            "unit": "suite 4",
+            "number": "31",
+            "street": "Alfred Street",
+            "neighbourhood": "string",
+            "city": "Sidney",
+            "postalCode": "2000",
+            "state": "NSW",
+            "country": "AU",
+            "countryName": "AUSTRALIA",
+            "pafId": "string",
+            "startDate": "24-10-2021",
+            "endDate": "24-12-2021",
+            "coords": {
+              "lat": "-42.872543",
+              "lng": "147.32268"
+            },
+            "careOf": "string",
+            "main": true,
+            "formatted": true,
+            "unformattedAddress": "LEVEL 3, 31 ALFRED STREET, SYDNEY, NSW, 2000, AU, AU",
+            "poBox": "string",
+            "level": "level 3",
+            "stairCase": "string",
+            "entrance": "string",
+            "suburb": "sydney",
+            "cityDistrict": "string",
+            "island": "string",
+            "house": "string",
+            "stateDistrict": "string",
+            "countryRegion": "string",
+            "sourceApi": "ASIC",
+            "sourceRole": "string",
+            "raw": [
+              {
+                "label": "houseNumber",
+                "value": "31"
+              }
+            ],
+            "modified": true
+          },
+          "principalPlaceOfBusiness": {
+            "type": "Registered Office",
+            "lines": [
+              "LEVEL 5, 11-17 YORK STREET"
+            ],
+            "unit": "suite 4",
+            "number": "2",
+            "street": "Centro Avenue",
+            "neighbourhood": "string",
+            "city": "Madrid",
+            "postalCode": "6008",
+            "state": "WA",
+            "country": "AU",
+            "countryName": "AUSTRALIA",
+            "pafId": "string",
+            "startDate": "24-10-2021",
+            "endDate": "24-12-2021",
+            "coords": {
+              "lat": "-42.872543",
+              "lng": "147.32268"
+            },
+            "careOf": "string",
+            "main": true,
+            "formatted": true,
+            "unformattedAddress": "SUITE 4, 2 CENTRO AVENUE, SUBIACO, WA, 6008, AU, AU",
+            "poBox": "string",
+            "level": "level 5",
+            "stairCase": "string",
+            "entrance": "string",
+            "suburb": "subiaco",
+            "cityDistrict": "string",
+            "island": "string",
+            "house": "string",
+            "stateDistrict": "string",
+            "countryRegion": "string",
+            "sourceApi": "ASIC",
+            "sourceRole": "Director",
+            "raw": [
+              {
+                "label": "unit",
+                "value": "suite 4"
+              }
+            ],
+            "modified": false
+          },
+          "mailingAddress": {
+            "type": "Registered Office",
+            "lines": [
+              "LEVEL 5, 11-17 YORK STREET"
+            ],
+            "unit": "suite 4",
+            "number": "2",
+            "street": "Centro Avenue",
+            "neighbourhood": "string",
+            "city": "Madrid",
+            "postalCode": "6008",
+            "state": "WA",
+            "country": "AU",
+            "countryName": "AUSTRALIA",
+            "pafId": "string",
+            "startDate": "24-10-2021",
+            "endDate": "24-12-2021",
+            "coords": {
+              "lat": "-42.872543",
+              "lng": "147.32268"
+            },
+            "careOf": "string",
+            "main": true,
+            "formatted": true,
+            "unformattedAddress": "SUITE 4, 2 CENTRO AVENUE, SUBIACO, WA, 6008, AU, AU",
+            "poBox": "string",
+            "level": "level 5",
+            "stairCase": "string",
+            "entrance": "string",
+            "suburb": "subiaco",
+            "cityDistrict": "string",
+            "island": "string",
+            "house": "string",
+            "stateDistrict": "string",
+            "countryRegion": "string",
+            "sourceApi": "ASIC",
+            "sourceRole": "Director",
+            "raw": [
+              {
+                "label": "unit",
+                "value": "suite 4"
+              }
+            ],
+            "modified": false
+          },
+          "registeredLocation": {
+            "type": "Registered Office",
+            "lines": [
+              "LEVEL 5, 11-17 YORK STREET"
+            ],
+            "unit": "suite 4",
+            "number": "2",
+            "street": "Centro Avenue",
+            "neighbourhood": "string",
+            "city": "Madrid",
+            "postalCode": "6008",
+            "state": "WA",
+            "country": "AU",
+            "countryName": "AUSTRALIA",
+            "pafId": "string",
+            "startDate": "24-10-2021",
+            "endDate": "24-12-2021",
+            "coords": {
+              "lat": "-42.872543",
+              "lng": "147.32268"
+            },
+            "careOf": "string",
+            "main": true,
+            "formatted": true,
+            "unformattedAddress": "SUITE 4, 2 CENTRO AVENUE, SUBIACO, WA, 6008, AU, AU",
+            "poBox": "string",
+            "level": "level 5",
+            "stairCase": "string",
+            "entrance": "string",
+            "suburb": "subiaco",
+            "cityDistrict": "string",
+            "island": "string",
+            "house": "string",
+            "stateDistrict": "string",
+            "countryRegion": "string",
+            "sourceApi": "ASIC",
+            "sourceRole": "Director",
+            "raw": [
+              {
+                "label": "unit",
+                "value": "suite 4"
+              }
+            ],
+            "modified": false
+          },
+          "abrAddress": "QLD, 4510 Effective from: 11 Nov 2005",
+          "website": "crawco.com",
+          "email": "tim@crawco.com",
+          "previousStateOfNumber": "NSW",
+          "previousStateOfRegistration": "NSW",
+          "duns": 753773097,
+          "dateOfEstablishment": "24-05-2005",
+          "countryOfEstablishment": "Afghanistan",
+          "typeOfCompany": "Australian Proprietary Company",
+          "companyClass": "Limited By Shares",
+          "companySubclass": "Proprietary Company",
+          "typeOfNonProfit": "N/A",
+          "phone": "07 47721455",
+          "parentCompany": "Big Company Pty Ltd",
+          "lineOfBusiness": "COMPUTER AND DATA PROCESSING SERVICES",
+          "sicCode": "7379: Operates computer related services",
+          "gstStatus": "Not currently registered for GST",
+          "abnLastUpdated": "31-11-2005",
+          "nextReviewDate": "24-10-2021",
+          "dateDeRegistered": "30-11-2005",
+          "typeOfTrust": "Not Provided",
+          "typeOfDistribution": "Discretionary",
+          "legalBusinessNameOnAbr": "The Trustee for 2-14 Elsie Street Unit Trust"
+        },
+        "formerNames": [
+          {
+            "name": "Tim's Company Pty Ltd",
+            "effectiveFrom": "11-11-2005",
+            "effectiveTo": "11-11-2005"
+          }
+        ],
+        "businessNames": [
+          {
+            "name": "Tim's Company Pty Ltd",
+            "effectiveFrom": "11-11-2005",
+            "effectiveTo": "11-11-2005"
+          }
+        ],
+        "tradingName": [
+          {
+            "name": "Tim's Company Pty Ltd",
+            "effectiveFrom": "11-11-2005",
+            "effectiveTo": "11-11-2005"
+          }
+        ],
+        "abrHistoricalDetails": {
+          "entityName": [
+            {
+              "value": "Simple Co Pty Ltd",
+              "from": "(Current)",
+              "to": "(Current)"
+            }
+          ],
+          "abnStatus": [
+            {
+              "value": "Active",
+              "from": "24-05-2005",
+              "to": "24-05-2005"
+            }
+          ],
+          "entityType": "Australian Private Company",
+          "gst": [
+            {
+              "value": "Registered",
+              "from": "07-10-2015",
+              "to": "(Current)"
+            }
+          ],
+          "mainBusinessLocation": [
+            {
+              "value": "NSW 2000",
+              "from": "07-10-2015",
+              "to": "(Current)"
+            }
+          ],
+          "businessName": [
+            {
+              "value": "Simple KYC",
+              "from": "07-10-2015",
+              "to": "(Current)"
+            }
+          ],
+          "tradingName": [
+            {
+              "name": "Tim's Company Pty Ltd",
+              "effectiveFrom": "11-11-2005",
+              "effectiveTo": "11-11-2005"
+            }
+          ]
+        },
+        "primaryCustomerCheckedAsic": [
+          {
+            "dataSet": "ASIC Australian financial services licensees",
+            "result": "No match found"
+          }
+        ],
+        "ultimateBosCheckedAsic": [
+          {
+            "dataSet": "ASIC Australian financial services licensees",
+            "result": "No match found"
+          }
+        ],
+        "acncDetails": {
+          "charityDetails": {
+            "acncRegistration": "Registered as a charity view registration registration External site. From: 03 Dec 2012",
+            "deductibleGiftRecipientStatus": "From: 01-07-2005"
+          },
+          "charityTaxConcessionStatus": {
+            "gstConcession": "Registered as a charity view registration registration External site. From: 03 Dec 2012",
+            "incomeTaxExemption": "From: 01-07-2005",
+            "fbtRebate": "From: 01-07-2005",
+            "fbtExemption": "From: 01-07-2005"
+          },
+          "whoTheCharityHelps": "General community in Australia",
+          "alsoKnownAs": "-",
+          "summaryOfActivities": "Assists government in ratifying and implementing IHL treaties and promote respect for IHL and other international norms amongst armed and security forces, as well as academic circles, the media and civil society. ",
+          "states": "VIC TAS NSW QLD WA SA ACT",
+          "charitySize": "Small",
+          "countries": "Afghanistan Albania Angola Anguilla Argentina Armenia Austria Azerbaijan Bahamas Bahrain Bangladesh Barbados Belarus Belgium Belize Benin Bhutan Botswana Brazil Brunei Darussalam Bulgaria Burkina Faso Burundi Cambodia Cameroon Canada Cape Verde Central African Republic Chad Chile China Colombia Comoros Congo Costa Rica Croatia Cuba Cyprus Czech Republic Denmark Djibouti Dominica Dominican Republic Ecuador Egypt El Salvador Equatorial Guinea Eritrea Estonia Ethiopia Fiji Finland France French Guiana Gabon Gambia Georgia Germany Ghana Greece Grenada Guatemala Guinea Guinea- Bissau Guyana Haiti Honduras Hungary India Indonesia Iraq Italy Jamaica Japan Jordan Kazakhstan Kenya Kuwait Latvia Lebanon Lesotho Liberia Libya Lithuania Malawi Mali Mexico Moldova, Republic Of Montenegro Morocco Mozambique Namibia Nepal New Zealand Nicaragua Niger Nigeria Oman Pakistan Panama Papua New Guinea Paraguay Peru Philippines Poland Puerto Rico Qatar Romania Russian Federation Rwanda Samoa Saudi Arabia Senegal Serbia Sierra Leone Slovenia Solomon Islands Somalia South Africa South Sudan Sri Lanka Sudan Swaziland Switzerland Tajikistan Thailand Tunisia Turkmenistan Uganda Ukraine United Arab Emirates Uruguay Uzbekistan Zambia Zimbabwe American Samoa Bolivia, Plurinational State Of Bosnia And Herzegovina Christmas Island Congo, The Democratic Republic Of The CÃ ́te D'Ivoire Guam Iran, Islamic Republic Of Ireland Israel Kiribati Korea, Democratic People's Republic Of Korea, Republic Of Lao People's Democratic Republic Macao Macedonia, The Former Yugoslav Republic Of Myanmar Nauru Niue Palau Palestine, State Of Slovakia Syrian Arab Republic Tanzania, United Republic Of Timor- Leste Tonga United Kingdom United States Vanuatu Venezuela, Bolivarian Republic Of Viet Nam",
+          "lastReported": "24-06-2020",
+          "nextReportDue": "30-06-2021",
+          "financialYearEnd": "31/12",
+          "charityLeaders": {
+            "name": "Leonard Blazeby",
+            "roles": "Secretary",
+            "townSuburb": "Barton",
+            "stateProvince": "ACT",
+            "postcode": "2600"
+          },
+          "charityHistory": {
+            "purposeHistory": [
+              {
+                "purpose": "Public Benevolent Institution (PBI) ",
+                "stateDate": "10-12-2014",
+                "endDate": "10-12-2016"
+              }
+            ],
+            "registrationStatusHistory": {
+              "effectiveDate": "3-12-2012",
+              "status": "Registered"
+            },
+            "enforcementActionHistory": {
+              "effectiveDate": "3-12-2012",
+              "status": "Registered"
+            }
+          },
+          "financialOverview": {
+            "incomeSummary": {
+              "totalIncome": "913.000,00",
+              "totalGrossIncomeFromGovernmentGrants": "-",
+              "totalGrossIncomeFromOtherRevenues": "-",
+              "totalGrossIncomFromDonationsAndBequests": "-",
+              "totalGrossIncomeFromGoodsOrServices": "-",
+              "totalGrossIncomeFromIncomeInvestments": "-",
+              "totalExpenses": "913.000,00",
+              "totalExpensesFromGrantAndDonationsInAustralia": "-",
+              "totalExpensesFromGrantsAndDonationsOutsideOfAustralia": "-",
+              "totalExpensesFromInterest": "-",
+              "totalExpensesOther": "-",
+              "totalExpensesFromEmployees": "-"
+            },
+            "latestFinancialReportAvailable": "https://www.acnc.gov.au/charity/ais/e8ddb0bbdc0ecd5218eda05407b8d1c9 "
+          }
+        },
+        "ownershipStructure": {
+          "issuedCapital": [
+            {
+              "documentNumber": "1E1063073",
+              "classCode": "ORD",
+              "classTitle": "ORDINARY SHARES ",
+              "sharesIssued": "10",
+              "totalPaidOnShares": "10",
+              "totalAmountDue": "0"
+            }
+          ],
+          "shareholders": [
+            {
+              "firstName": "Tim",
+              "middleName": "Alan",
+              "lastName": "Tam",
+              "nameUnstructured": "Tim Alan Tam",
+              "entityType": "person",
+              "cn": 608580829,
+              "address": {
+                "type": "Registered Office",
+                "lines": [
+                  "LEVEL 5, 11-17 YORK STREET"
+                ],
+                "unit": "suite 4",
+                "number": "2",
+                "street": "Centro Avenue",
+                "neighbourhood": "string",
+                "city": "Madrid",
+                "postalCode": "6008",
+                "state": "WA",
+                "country": "AU",
+                "countryName": "AUSTRALIA",
+                "pafId": "string",
+                "startDate": "24-10-2021",
+                "endDate": "24-12-2021",
+                "coords": {
+                  "lat": "-42.872543",
+                  "lng": "147.32268"
+                },
+                "careOf": "string",
+                "main": true,
+                "formatted": true,
+                "unformattedAddress": "SUITE 4, 2 CENTRO AVENUE, SUBIACO, WA, 6008, AU, AU",
+                "poBox": "string",
+                "level": "level 5",
+                "stairCase": "string",
+                "entrance": "string",
+                "suburb": "subiaco",
+                "cityDistrict": "string",
+                "island": "string",
+                "house": "string",
+                "stateDistrict": "string",
+                "countryRegion": "string",
+                "sourceApi": "ASIC",
+                "sourceRole": "Director",
+                "raw": [
+                  {
+                    "label": "unit",
+                    "value": "suite 4"
+                  }
+                ],
+                "modified": false
+              },
+              "dateOfBirth": "18-10-1976",
+              "classCode": "ORD",
+              "numOfSharesHeld": "100",
+              "percentageInShareClass": "99",
+              "beneficiallyHeld": "No",
+              "paid": "Yes",
+              "docNumber": "2E0756996",
+              "source": "Equifax-ASIC"
+            }
+          ],
+          "partner": [
+            {
+              "firstName": "Tim",
+              "middleName": "Alan",
+              "lastName": "Tam",
+              "nameUnstructured": "Tim Alan Tam",
+              "entityType": "person",
+              "cn": 608580829,
+              "address": {
+                "type": "Registered Office",
+                "lines": [
+                  "LEVEL 5, 11-17 YORK STREET"
+                ],
+                "unit": "suite 4",
+                "number": "2",
+                "street": "Centro Avenue",
+                "neighbourhood": "string",
+                "city": "Madrid",
+                "postalCode": "6008",
+                "state": "WA",
+                "country": "AU",
+                "countryName": "AUSTRALIA",
+                "pafId": "string",
+                "startDate": "24-10-2021",
+                "endDate": "24-12-2021",
+                "coords": {
+                  "lat": "-42.872543",
+                  "lng": "147.32268"
+                },
+                "careOf": "string",
+                "main": true,
+                "formatted": true,
+                "unformattedAddress": "SUITE 4, 2 CENTRO AVENUE, SUBIACO, WA, 6008, AU, AU",
+                "poBox": "string",
+                "level": "level 5",
+                "stairCase": "string",
+                "entrance": "string",
+                "suburb": "subiaco",
+                "cityDistrict": "string",
+                "island": "string",
+                "house": "string",
+                "stateDistrict": "string",
+                "countryRegion": "string",
+                "sourceApi": "ASIC",
+                "sourceRole": "Director",
+                "raw": [
+                  {
+                    "label": "unit",
+                    "value": "suite 4"
+                  }
+                ],
+                "modified": false
+              },
+              "dateOfBirth": "18-10-1976",
+              "classCode": "ORD",
+              "numOfSharesHeld": "100",
+              "percentageInShareClass": "99",
+              "beneficiallyHeld": "No",
+              "paid": "Yes",
+              "docNumber": "2E0756996",
+              "source": "Equifax-ASIC"
+            }
+          ]
+        },
+        "officerRoles": [
+          {
+            "firstName": "Tim",
+            "middleName": "Alan",
+            "lastName": "Tam",
+            "nameUnstructured": "Tim Alan Tam",
+            "officerRole": "Director, Secretary",
+            "residentialAddress": {
+              "type": "Registered Office",
+              "lines": [
+                "LEVEL 5, 11-17 YORK STREET"
+              ],
+              "unit": "suite 4",
+              "number": "2",
+              "street": "Centro Avenue",
+              "neighbourhood": "string",
+              "city": "Madrid",
+              "postalCode": "6008",
+              "state": "WA",
+              "country": "AU",
+              "countryName": "AUSTRALIA",
+              "pafId": "string",
+              "startDate": "24-10-2021",
+              "endDate": "24-12-2021",
+              "coords": {
+                "lat": "-42.872543",
+                "lng": "147.32268"
+              },
+              "careOf": "string",
+              "main": true,
+              "formatted": true,
+              "unformattedAddress": "SUITE 4, 2 CENTRO AVENUE, SUBIACO, WA, 6008, AU, AU",
+              "poBox": "string",
+              "level": "level 5",
+              "stairCase": "string",
+              "entrance": "string",
+              "suburb": "subiaco",
+              "cityDistrict": "string",
+              "island": "string",
+              "house": "string",
+              "stateDistrict": "string",
+              "countryRegion": "string",
+              "sourceApi": "ASIC",
+              "sourceRole": "Director",
+              "raw": [
+                {
+                  "label": "unit",
+                  "value": "suite 4"
+                }
+              ],
+              "modified": false
+            },
+            "dateOfBirth": "07-10-1981",
+            "placeOfBirth": "BRISBANE (QLD)",
+            "appointedDate": "19-03-2010",
+            "source": "illion-ASIC"
+          }
+        ],
+        "additionalInformation": {
+          "courtActions": 0,
+          "enquiries": 20,
+          "collections": 0,
+          "directors": 1,
+          "directorCourtActions": 0,
+          "directorFailedBusiness": 0,
+          "tradeReferences": 0
+        },
+        "generalEnquiries": [
+          {
+            "name": "NAB",
+            "type": "string",
+            "amountAud": "string",
+            "date": "10-07-2020"
+          }
+        ],
+        "documentsLodgedWithAsic": [
+          {
+            "documentNumber": "5EAZ75036",
+            "dateReceived": "05-06-2019",
+            "formCode": "484",
+            "description": "484",
+            "detailDescription": [
+              {
+                "formCode": "484A1",
+                "description": "CHANGE OFFICEHOLDER NAME OR ADDRESS"
+              }
+            ]
+          }
+        ],
+        "austrac": {
+          "legalName": "A Company Pty Ltd",
+          "tradingName": "A Company Pty Ltd",
+          "address": {
+            "type": "Registered Office",
+            "lines": [
+              "LEVEL 5, 11-17 YORK STREET"
+            ],
+            "unit": "suite 4",
+            "number": "2",
+            "street": "Centro Avenue",
+            "neighbourhood": "string",
+            "city": "Madrid",
+            "postalCode": "6008",
+            "state": "WA",
+            "country": "AU",
+            "countryName": "AUSTRALIA",
+            "pafId": "string",
+            "startDate": "24-10-2021",
+            "endDate": "24-12-2021",
+            "coords": {
+              "lat": "-42.872543",
+              "lng": "147.32268"
+            },
+            "careOf": "string",
+            "main": true,
+            "formatted": true,
+            "unformattedAddress": "SUITE 4, 2 CENTRO AVENUE, SUBIACO, WA, 6008, AU, AU",
+            "poBox": "string",
+            "level": "level 5",
+            "stairCase": "string",
+            "entrance": "string",
+            "suburb": "subiaco",
+            "cityDistrict": "string",
+            "island": "string",
+            "house": "string",
+            "stateDistrict": "string",
+            "countryRegion": "string",
+            "sourceApi": "ASIC",
+            "sourceRole": "Director",
+            "raw": [
+              {
+                "label": "unit",
+                "value": "suite 4"
+              }
+            ],
+            "modified": false
+          },
+          "abn": 12345678901,
+          "acn": 123456789,
+          "arbn": "123456789"
+        },
+        "fairTrading": {
+          "associationDetails": {
+            "regid": "CP4002",
+            "name": "RONALD MCDONALD HOUSE CHARITIES TRUST"
+          }
+        },
+        "trusts": {
+          "distributionStructure": {
+            "distributionCalculationMethod": "% of Ownership",
+            "numberOfSharesUnitsIssued": "2",
+            "extensiveShareholding": "NO"
+          },
+          "beneficiaries": [
+            {
+              "firstName": "Tim",
+              "middleName": "Alan",
+              "lastName": "Tam",
+              "nameUnstructured": "Tim Alan Tam",
+              "type": "Individual",
+              "entityType": "Individual",
+              "companyNumber": "123456789",
+              "address": {
+                "type": "Registered Office",
+                "lines": [
+                  "LEVEL 5, 11-17 YORK STREET"
+                ],
+                "unit": "suite 4",
+                "number": "2",
+                "street": "Centro Avenue",
+                "neighbourhood": "string",
+                "city": "Madrid",
+                "postalCode": "6008",
+                "state": "WA",
+                "country": "AU",
+                "countryName": "AUSTRALIA",
+                "pafId": "string",
+                "startDate": "24-10-2021",
+                "endDate": "24-12-2021",
+                "coords": {
+                  "lat": "-42.872543",
+                  "lng": "147.32268"
+                },
+                "careOf": "string",
+                "main": true,
+                "formatted": true,
+                "unformattedAddress": "SUITE 4, 2 CENTRO AVENUE, SUBIACO, WA, 6008, AU, AU",
+                "poBox": "string",
+                "level": "level 5",
+                "stairCase": "string",
+                "entrance": "string",
+                "suburb": "subiaco",
+                "cityDistrict": "string",
+                "island": "string",
+                "house": "string",
+                "stateDistrict": "string",
+                "countryRegion": "string",
+                "sourceApi": "ASIC",
+                "sourceRole": "Director",
+                "raw": [
+                  {
+                    "label": "unit",
+                    "value": "suite 4"
+                  }
+                ],
+                "modified": false
+              },
+              "dateOfBirth": "11-11-1990",
+              "numberofSharesUnitsHeld": "2",
+              "percentageSharesUnits": "10%",
+              "source": "Amendment No.2"
+            }
+          ],
+          "trusteesAndOtherRoles": [
+            {
+              "role": "Trustee",
+              "firstName": "Tim",
+              "middleName": "Alan",
+              "lastName": "Tam",
+              "nameUnstructured": "Tim Alan Tam",
+              "entity": "Individual",
+              "dateOfBirth": "11-11-1990",
+              "abn": 1234567891
+            }
+          ]
+        },
+        "professionalRegisterVerification": [
+          {
+            "dataSet": "ASIC Australian financial services licensees",
+            "result": "No match found"
+          }
+        ]
+      }
+    ],
+    "googleSearchScreenshots": [
+      {
+        "googleSnapshotFor": "Tom Jones",
+        "url": "https://www.google.com/search?q=\"Samantha+Smith\"&num=10",
+        "searchedOn": "19-03-2021",
+        "result": [
+          {
+            "title": "Samantha Smith — Wikipédia",
+            "url": "https://fr.wikipedia.org/wiki/Samantha_Smith",
+            "content": "Samantha Reed Smith, née le 29 juin 1972 et morte le 25 août 1985 , à 13 ans, est une écolière américaine originaire de Manchester, dans l'État du Maine."
+          }
+        ]
+      }
+    ],
+    "googleNewsScreenshots": [
+      {
+        "googleNewsFor": "Tom Jones",
+        "url": "https://www.google.com/search?q=\"Samantha+Smith\"&tbm=nws&num=10",
+        "searchedOn": "19-03-2021",
+        "result": [
+          {
+            "title": "Samantha Smith: oggi ricorre il 35° anniversario della morte",
+            "url": "https://www.sardegnareporter.it/2020/08/samantha-smith-oggi-ricorre-il-35-anniversario-della-morte/343347/",
+            "content": "Samantha Smith con la lettera del leader sovietico Yuri Andropov (AP Photo/Patricia Wellenbach). “Caro Sig. Andropov, Mi chiamo Samantha ..."
+          }
+        ]
+      }
+    ],
+    "weblinks": {
+      "tree": "https://customer.simplekyc.com/autologin/33?expires=2247183148&path=S-BFUQ4STUF0MNtmRCFVUtM1LpBXYtLWZyR3L-S&signature=68a0227931a3e1esefraeb37935699bd64420e41b290f15f3aa57f6e21715ef0",
+      "report": "https://customer.simplekyc.com/autologin/33?expires=2247183148&path=S-BFUQ4STUF0MNtmRCFVUtM1LpBXYtLWZyR3L-S&signature=68a0227931a3e1esefraeb37935699bd64420e41b290f15f3aa57f6e21715ef0"
+    },
+    "settingsApplied": {
+      "countryRiskLevel": "Afghanistan (high risk), Bosnia and Herzegovina (high risk), Korea, Democratic People´s Republic of (high risk), Guyana (high risk), Iran (Islamic Republic of) (high risk), Iraq (high risk), Lao People´s Democratic Republic (high risk), Syrian Arab Republic (high risk), Uganda (high risk), Vanuatu (high risk), Yemen (high risk),",
+      "beneficialOwnershipControl": "Director, Controller, Trustee, Beneficiary",
+      "beneficialOwnershipUltimateControl": {
+        "beneficialOwnershipThreshold": ">= 25%",
+        "ownershipCalculationMethod": "Total Oustanding Shares",
+        "calculateBasedOffIssuedSharesOrAllocatedShares": "100% = Number of Issued Shares"
+      },
+      "jointOwnershipSettings": "Duplicated over shareholding entities",
+      "visualTreeAutomaticPullSettings": {
+        "stopAtLessThanTwentyFivePercentDefinedAsBeneficialOwnership": "YES",
+        "stopIfHitMaximumOfRegistryPulls": 6,
+        "stopIfNonBeneficiallyOwned": "NO",
+        "stopIfCompanyIsAShareholderOfANonBeneficiallyOwnedCompany": "YES"
+      }
+    }
+  }
+}

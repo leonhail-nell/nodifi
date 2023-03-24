@@ -1,0 +1,12 @@
+{
+  "errorId": "ERROR-400",
+  "message": "Invalid Format: The selected search where is invalid.",
+  "informationLink": "",
+  "details": {
+    "errorCode": "SK-400-1",
+    "issue": "Invalid Format: The selected search where is invalid.",
+    "field": "searchWhere",
+    "location": "searchWhere",
+    "value": "\"e\""
+  }
+}

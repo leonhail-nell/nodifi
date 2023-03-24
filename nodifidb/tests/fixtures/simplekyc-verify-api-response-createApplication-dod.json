@@ -1,0 +1,50 @@
+{
+  "response": true,
+  "message": "OK. New application created successfully",
+  "applicationId": "3167-9554-1971-1552",
+  "responseCode": "SKYC-200",
+  "data": {
+    "applicationId": "3167-9554-1971-1552",
+    "treeUrl": "https:\/\/purple-uat.simplekyc.com\/autologin\/16?expires=2310078699&path=S-QQBF0Ut0EVZdXUVZkQtM1LpBXYtUWZyR3L-S&signature=fd18b04eaad984687d2526fddb33fb240365416ec7facd026e544687ca553da8",
+    "reportUrl": "https:\/\/purple-uat.simplekyc.com\/autologin\/16?expires=2310078699&path=S-QQBF0Ut0EVZdXUVZkQtM1L0J3bwVmctkGch9SZyVHdjVnc0N3L-S&signature=a696546dfe2390386b6385853439ed9036c2228b6c7d6895c7a9f027c725b25a",
+    "guestUrl": "https:\/\/purple-uat.simplekyc.com\/autologin\/16?expires=2310078699&path=S-QQBFUes52bkFWZy9zUt0EVZdXUVZkQtM1LpBXYtUWZyR3L-S&signature=fac897a43ccf3b37c338b364ab429650ced9cc4e7bf06f9c09ca109bd2aed954",
+    "pdfUrl": "https:\/\/purple-uat.simplekyc.com\/structure\/preview-report\/download\/L-eyJpdiI6InlReEc4WFhtSFpaN1I1K2RaZzBVQ1E9PSIsInZhbHVlIjoiUlF2K2ozWXN0K2djVUw5Q1NJUUc4UT09IiwibWFjIjoiZmNkMTczMTExZjcxZDQ2YTQ0ZWJhNDc1OTZmYTQ5OTIyMzRmMThhOWRmMTNiNzFhOGI5NTA4YjNjNGI3ZjNmMCJ9-L?token=1155386919",
+    "businessOverview": {
+      "registeredOffice": null,
+      "principalPlaceOfBusiness": null,
+      "mailingAddress": null,
+      "abrAddress": "WA, 6010 Effective from: 08 Jun 2000",
+      "website": "",
+      "email": "",
+      "duns": "",
+      "dateOfEstablishment": "01-11-1999",
+      "countryOfEstablishment": "Australia",
+      "typeOfCompany": "Commonwealth Government Entity",
+      "companyClass": "",
+      "companySubclass": "",
+      "typeOfNonProfit": "N\/A",
+      "phone": "",
+      "parentCompany": "",
+      "lineOfBusiness": "",
+      "sicCode": "",
+      "gstStatus": "",
+      "abnLastUpdated": "08-06-2000",
+      "typeOfTrust": "",
+      "typeOfDistribution": "",
+      "legalBusinessNameOnAbr": "",
+      "legalBusinessName": "",
+      "companyNumber": "",
+      "companyNumberStatus": ""
+    },
+    "persons": [],
+    "nonPersons": [],
+    "flagsToInvestigate": [
+      {
+        "colour": "Orange",
+        "name": "DEPARTMENT OF DEFENCE ",
+        "flagDetail": "No Significant Shareholders",
+        "descriptor": "noSignificantShareholders"
+      }
+    ]
+  }
+}

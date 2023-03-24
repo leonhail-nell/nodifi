@@ -1,0 +1,359 @@
+{
+  "response": true,
+  "message": "OK. New application created successfully",
+  "applicationId": "4395-9982-2017-5645",
+  "responseCode": "SKYC-200",
+  "data": {
+    "applicationId": "4395-9982-2017-5645",
+    "treeUrl": "https:\/\/purple-uat.simplekyc.com\/autologin\/16?expires=2310077523&path=S-QQBF0Ut0EVRVTUVZkQtM1LpBXYtUWZyR3L-S&signature=e0bf7995b55436ba283c69a48d2ef1d49e27c69d70e5c77dda4c28b8a7d1fb4a",
+    "reportUrl": "https:\/\/purple-uat.simplekyc.com\/autologin\/16?expires=2310077523&path=S-QQBF0Ut0EVRVTUVZkQtM1L0J3bwVmctkGch9SZyVHdjVnc0N3L-S&signature=0212f5f3b0c33c29952511283e8d03db6861cde3a16caec34178ffd73437d223",
+    "guestUrl": "https:\/\/purple-uat.simplekyc.com\/autologin\/16?expires=2310077523&path=S-QQBFUes52bkFWZy9zUt0EVRVTUVZkQtM1LpBXYtUWZyR3L-S&signature=1d6337e5e059d5589ee625f01d4dfcb540cccc95f598094357d40c103d406091",
+    "pdfUrl": "https:\/\/purple-uat.simplekyc.com\/structure\/preview-report\/download\/L-eyJpdiI6IlhZZU1ITm9Zd0hURFpabzFNcnZ4TEE9PSIsInZhbHVlIjoiR1YzZlQyVGd5TGx5eXZJOHRyYWRaQT09IiwibWFjIjoiOGNhYzVkNGMzYTgzZjE0NTZjZGNiZjYyNmY3YzRmNWI2ZTMwNzBjYzA2NDViZTZhYzczZWQ5NDFlNjY3ZjEyYyJ9-L?token=382958633",
+    "businessOverview": {
+      "registeredOffice": {
+        "type": "Registered Office",
+        "lines": [],
+        "unit": null,
+        "number": "40",
+        "street": "Station Street",
+        "neighbourhood": null,
+        "city": null,
+        "postalCode": "3153",
+        "state": "VIC",
+        "country": "AU",
+        "countryName": "AUSTRALIA",
+        "pafId": null,
+        "startDate": null,
+        "endDate": null,
+        "coords": null,
+        "careOf": null,
+        "main": false,
+        "formatted": true,
+        "unformattedAddress": "LEWIS PARTNERS ACCOUNTANTS PTY LTD, 'S5', 40 STATION STREET, BAYSWATER, VIC, 3153, AU",
+        "poBox": null,
+        "level": null,
+        "stairCase": null,
+        "entrance": null,
+        "suburb": "Bayswater",
+        "cityDistrict": null,
+        "island": null,
+        "house": "'s5",
+        "stateDistrict": null,
+        "countryRegion": null,
+        "sourceApi": null,
+        "sourceRole": null,
+        "raw": [
+          {
+            "label": "road",
+            "value": " 's5"
+          },
+          {
+            "label": "houseNumber",
+            "value": "40"
+          },
+          {
+            "label": "street",
+            "value": "Station Street"
+          },
+          {
+            "label": "suburb",
+            "value": "Bayswater"
+          },
+          {
+            "label": "state",
+            "value": "VIC"
+          },
+          {
+            "label": "postalCode",
+            "value": "3153"
+          },
+          {
+            "label": "country",
+            "value": "AUSTRALIA"
+          },
+          {
+            "label": "countryCode",
+            "value": "AU"
+          },
+          {
+            "label": "house",
+            "value": "'s5"
+          }
+        ],
+        "modified": false
+      },
+      "principalPlaceOfBusiness": {
+        "type": "Principal Place of Business",
+        "lines": [],
+        "unit": null,
+        "number": "6",
+        "street": "Benambra Drive",
+        "neighbourhood": null,
+        "city": null,
+        "postalCode": "3107",
+        "state": "VIC",
+        "country": "AU",
+        "countryName": "AUSTRALIA",
+        "pafId": null,
+        "startDate": null,
+        "endDate": null,
+        "coords": null,
+        "careOf": null,
+        "main": false,
+        "formatted": true,
+        "unformattedAddress": "6 BENAMBRA DRIVE, TEMPLESTOWE LOWER, VIC, 3107, AU",
+        "poBox": null,
+        "level": null,
+        "stairCase": null,
+        "entrance": null,
+        "suburb": "Templestowe Lower",
+        "cityDistrict": null,
+        "island": null,
+        "house": null,
+        "stateDistrict": null,
+        "countryRegion": null,
+        "sourceApi": null,
+        "sourceRole": null,
+        "raw": [
+          {
+            "label": "houseNumber",
+            "value": "6"
+          },
+          {
+            "label": "street",
+            "value": "Benambra Drive"
+          },
+          {
+            "label": "suburb",
+            "value": "Templestowe Lower"
+          },
+          {
+            "label": "state",
+            "value": "VIC"
+          },
+          {
+            "label": "postalCode",
+            "value": "3107"
+          },
+          {
+            "label": "country",
+            "value": "AUSTRALIA"
+          },
+          {
+            "label": "countryCode",
+            "value": "AU"
+          }
+        ],
+        "modified": false
+      },
+      "mailingAddress": null,
+      "abrAddress": "",
+      "website": "",
+      "email": "",
+      "duns": 744177154,
+      "dateOfEstablishment": "",
+      "countryOfEstablishment": "Australia",
+      "typeOfCompany": "",
+      "companyClass": "Limited By Shares",
+      "companySubclass": "Proprietary  Company",
+      "typeOfNonProfit": "N\/A",
+      "phone": "",
+      "parentCompany": "",
+      "lineOfBusiness": "",
+      "sicCode": "Undetermined ",
+      "gstStatus": "",
+      "abnLastUpdated": "",
+      "typeOfTrust": "",
+      "typeOfDistribution": "",
+      "legalBusinessNameOnAbr": "",
+      "legalBusinessName": "ARTAY PTY LTD",
+      "companyNumber": "610924493",
+      "companyNumberStatus": "Registered"
+    },
+    "persons": [
+      {
+        "skycId": "",
+        "firstName": "CASEY",
+        "middleName": "JADE",
+        "lastName": "TAYLOR",
+        "dob": "09-10-1981",
+        "verificationId": "unknown",
+        "addresses": [
+          {
+            "type": "Physical Address",
+            "lines": [],
+            "unit": null,
+            "number": "6",
+            "street": "Benambra Drive",
+            "neighbourhood": null,
+            "city": null,
+            "postalCode": "3107",
+            "state": "VIC",
+            "country": "AU",
+            "countryName": "AUSTRALIA",
+            "pafId": null,
+            "startDate": null,
+            "endDate": null,
+            "coords": null,
+            "careOf": null,
+            "main": true,
+            "formatted": true,
+            "unformattedAddress": "6 BENAMBRA DRIVE, TEMPLESTOWE LOWER, VIC, 3107, AU",
+            "poBox": null,
+            "level": null,
+            "stairCase": null,
+            "entrance": null,
+            "suburb": "Templestowe Lower",
+            "cityDistrict": null,
+            "island": null,
+            "house": null,
+            "stateDistrict": null,
+            "countryRegion": null,
+            "sourceApi": "ASIC",
+            "sourceRole": "Director",
+            "raw": [
+              {
+                "label": "houseNumber",
+                "value": "6"
+              },
+              {
+                "label": "street",
+                "value": "Benambra Drive"
+              },
+              {
+                "label": "suburb",
+                "value": "Templestowe Lower"
+              },
+              {
+                "label": "state",
+                "value": "VIC"
+              },
+              {
+                "label": "postalCode",
+                "value": "3107"
+              },
+              {
+                "label": "country",
+                "value": "AUSTRALIA"
+              },
+              {
+                "label": "countryCode",
+                "value": "AU"
+              }
+            ],
+            "modified": null
+          }
+        ],
+        "beneficialOwnership": 50,
+        "nonBeneficialOwnership": 0,
+        "ownershipTotal": 50,
+        "roles": [
+          "Shareholder",
+          "Director"
+        ],
+        "openSearch": "",
+        "country": "AU",
+        "signatory": "",
+        "pepAndSanctions": "",
+        "mediaCheck": "",
+        "flags": []
+      },
+      {
+        "skycId": "",
+        "firstName": "JOEL",
+        "middleName": "",
+        "lastName": "ARNOLD",
+        "dob": "06-10-1981",
+        "verificationId": "unknown",
+        "addresses": [
+          {
+            "type": "Physical Address",
+            "lines": [],
+            "unit": null,
+            "number": "6",
+            "street": "Benambra Drive",
+            "neighbourhood": null,
+            "city": null,
+            "postalCode": "3107",
+            "state": "VIC",
+            "country": "AU",
+            "countryName": "AUSTRALIA",
+            "pafId": null,
+            "startDate": null,
+            "endDate": null,
+            "coords": null,
+            "careOf": null,
+            "main": true,
+            "formatted": true,
+            "unformattedAddress": "6 BENAMBRA DRIVE, TEMPLESTOWE LOWER, VIC, 3107, AU",
+            "poBox": null,
+            "level": null,
+            "stairCase": null,
+            "entrance": null,
+            "suburb": "Templestowe Lower",
+            "cityDistrict": null,
+            "island": null,
+            "house": null,
+            "stateDistrict": null,
+            "countryRegion": null,
+            "sourceApi": "ASIC",
+            "sourceRole": "Director",
+            "raw": [
+              {
+                "label": "houseNumber",
+                "value": "6"
+              },
+              {
+                "label": "street",
+                "value": "Benambra Drive"
+              },
+              {
+                "label": "suburb",
+                "value": "Templestowe Lower"
+              },
+              {
+                "label": "state",
+                "value": "VIC"
+              },
+              {
+                "label": "postalCode",
+                "value": "3107"
+              },
+              {
+                "label": "country",
+                "value": "AUSTRALIA"
+              },
+              {
+                "label": "countryCode",
+                "value": "AU"
+              }
+            ],
+            "modified": null
+          }
+        ],
+        "beneficialOwnership": 50,
+        "nonBeneficialOwnership": 0,
+        "ownershipTotal": 50,
+        "roles": [
+          "Shareholder",
+          "Director"
+        ],
+        "openSearch": "",
+        "country": "AU",
+        "signatory": "",
+        "pepAndSanctions": "",
+        "mediaCheck": "",
+        "flags": []
+      }
+    ],
+    "nonPersons": [],
+    "flagsToInvestigate": [
+      {
+        "colour": "Blue",
+        "name": "ARTAY PTY LTD ",
+        "flagDetail": "No GST Registration",
+        "descriptor": "GSTFlag"
+      }
+    ]
+  }
+}

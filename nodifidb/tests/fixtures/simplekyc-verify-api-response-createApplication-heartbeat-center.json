@@ -1,0 +1,50 @@
+{
+  "response": true,
+  "message": "OK. New application created successfully",
+  "applicationId": "8797-1228-2167-9243",
+  "responseCode": "SKYC-200",
+  "data": {
+    "applicationId": "8797-1228-2167-9243",
+    "treeUrl": "https:\/\/purple-uat.simplekyc.com\/autologin\/16?expires=2310078607&path=S-QQBF0Ut0EVVVTUVZkQtM1LpBXYtUWZyR3L-S&signature=04c63919473659423b0501b9cf77a54ac85b5ee029c64468b2585cbcc2af6e9d",
+    "reportUrl": "https:\/\/purple-uat.simplekyc.com\/autologin\/16?expires=2310078607&path=S-QQBF0Ut0EVVVTUVZkQtM1L0J3bwVmctkGch9SZyVHdjVnc0N3L-S&signature=adf09a2a720615a9126659387426184e24e569f73d64f1567c497bdced1780c3",
+    "guestUrl": "https:\/\/purple-uat.simplekyc.com\/autologin\/16?expires=2310078607&path=S-QQBFUes52bkFWZy9zUt0EVVVTUVZkQtM1LpBXYtUWZyR3L-S&signature=0fa0ad5675c3db819d6c33d8cdee625c9b9fe54ba54c41f234c7804db13358a2",
+    "pdfUrl": "https:\/\/purple-uat.simplekyc.com\/structure\/preview-report\/download\/L-eyJpdiI6IlwvbHIzcEF0U2F6VTVtQ0lKc2xRbDJBPT0iLCJ2YWx1ZSI6ImI5ZlNBZ2wzaG5meFlQVnBYRmcrUVE9PSIsIm1hYyI6IjM1YmFkMjY1ZmUwNDdhMmQ1NzVmNmYzZDc1ZGYxMTE0NmE0NTRlMDUyZWRlNjA4Y2M1OGZlYjA5YjZjODMxNDQifQ-L?token=1088103500",
+    "businessOverview": {
+      "registeredOffice": null,
+      "principalPlaceOfBusiness": null,
+      "mailingAddress": null,
+      "abrAddress": "NSW, 2450 Effective from: 09 Oct 2014",
+      "website": "",
+      "email": "",
+      "duns": "",
+      "dateOfEstablishment": "03-12-2012",
+      "countryOfEstablishment": "Australia",
+      "typeOfCompany": "Other Unincorporated Entity",
+      "companyClass": "",
+      "companySubclass": "",
+      "typeOfNonProfit": "N\/A",
+      "phone": "",
+      "parentCompany": "",
+      "lineOfBusiness": "",
+      "sicCode": "",
+      "gstStatus": "",
+      "abnLastUpdated": "09-04-2019",
+      "typeOfTrust": "",
+      "typeOfDistribution": "",
+      "legalBusinessNameOnAbr": "",
+      "legalBusinessName": "",
+      "companyNumber": "",
+      "companyNumberStatus": ""
+    },
+    "persons": [],
+    "nonPersons": [],
+    "flagsToInvestigate": [
+      {
+        "colour": "Orange",
+        "name": "HEARTBEAT CENTRE INCORPORATED AS THE OPERATOR OF A PBI ",
+        "flagDetail": "No Significant Shareholders",
+        "descriptor": "noSignificantShareholders"
+      }
+    ]
+  }
+}

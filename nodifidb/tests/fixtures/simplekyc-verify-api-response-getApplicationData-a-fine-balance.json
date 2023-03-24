@@ -1,0 +1,1581 @@
+{
+  "response": true,
+  "message": "Get App has successfully",
+  "applicationId": "7294-1955-1834-3403",
+  "responseCode": "SKYC-200",
+  "data": {
+    "reportDetails": {
+      "businessNumber": "12142682513",
+      "skycReference": "7294-1955-1834-3403",
+      "customerReference": "",
+      "createdOn": "21-03-2023 at 11:08 AM",
+      "userId": "UAT-Nodifi purple-uat",
+      "userGroup": "Nodifi",
+      "primaryCustomer": "A FINE BALANCE PTY LTD"
+    },
+    "businessOverview": {
+      "legalBusinessName": "A FINE BALANCE PTY LTD",
+      "entityType": "Australian Private Company",
+      "companyNumber": "142682513",
+      "companyNumberStatus": "Registered",
+      "businessNumber": "12142682513",
+      "businessNumberStatus": "Active from 24-03-2010",
+      "arbn": "",
+      "registeredOffice": {
+        "type": "Registered Office",
+        "lines": [],
+        "unit": "suite 4",
+        "number": "2",
+        "street": "Centro Avenue",
+        "neighbourhood": null,
+        "city": null,
+        "postalCode": "6008",
+        "state": "WA",
+        "country": "AU",
+        "countryName": "AUSTRALIA",
+        "pafId": null,
+        "startDate": null,
+        "endDate": null,
+        "coords": null,
+        "careOf": null,
+        "main": false,
+        "formatted": true,
+        "unformattedAddress": "SUITE 4, 2 CENTRO AVENUE, SUBIACO, WA, 6008, AU",
+        "poBox": null,
+        "level": null,
+        "stairCase": null,
+        "entrance": null,
+        "suburb": "Subiaco",
+        "cityDistrict": null,
+        "island": null,
+        "house": null,
+        "stateDistrict": null,
+        "countryRegion": null,
+        "sourceApi": "ASIC",
+        "sourceRole": null,
+        "raw": [
+          {
+            "label": "unit",
+            "value": "suite 4"
+          },
+          {
+            "label": "houseNumber",
+            "value": "2"
+          },
+          {
+            "label": "street",
+            "value": "Centro Avenue"
+          },
+          {
+            "label": "suburb",
+            "value": "Subiaco"
+          },
+          {
+            "label": "state",
+            "value": "WA"
+          },
+          {
+            "label": "postalCode",
+            "value": "6008"
+          },
+          {
+            "label": "country",
+            "value": "AUSTRALIA"
+          },
+          {
+            "label": "countryCode",
+            "value": "AU"
+          }
+        ],
+        "modified": false
+      },
+      "principalPlaceOfBusiness": {
+        "type": "Principal Place of Business",
+        "lines": [],
+        "unit": null,
+        "number": "14",
+        "street": "Green Street",
+        "neighbourhood": null,
+        "city": null,
+        "postalCode": "6060",
+        "state": "WA",
+        "country": "AU",
+        "countryName": "AUSTRALIA",
+        "pafId": null,
+        "startDate": null,
+        "endDate": null,
+        "coords": null,
+        "careOf": null,
+        "main": true,
+        "formatted": true,
+        "unformattedAddress": "14 GREEN STREET, JOONDANNA, WA, 6060, AU",
+        "poBox": null,
+        "level": null,
+        "stairCase": null,
+        "entrance": null,
+        "suburb": "Joondanna",
+        "cityDistrict": null,
+        "island": null,
+        "house": null,
+        "stateDistrict": null,
+        "countryRegion": null,
+        "sourceApi": "ASIC",
+        "sourceRole": null,
+        "raw": [
+          {
+            "label": "houseNumber",
+            "value": "14"
+          },
+          {
+            "label": "street",
+            "value": "Green Street"
+          },
+          {
+            "label": "suburb",
+            "value": "Joondanna"
+          },
+          {
+            "label": "state",
+            "value": "WA"
+          },
+          {
+            "label": "postalCode",
+            "value": "6060"
+          },
+          {
+            "label": "country",
+            "value": "AUSTRALIA"
+          },
+          {
+            "label": "countryCode",
+            "value": "AU"
+          }
+        ],
+        "modified": false
+      },
+      "mailingAddress": {},
+      "registeredLocation": {
+        "type": "Registered Location",
+        "lines": [],
+        "unit": null,
+        "number": null,
+        "street": null,
+        "neighbourhood": null,
+        "city": null,
+        "postalCode": null,
+        "state": null,
+        "country": null,
+        "countryName": null,
+        "pafId": null,
+        "startDate": null,
+        "endDate": null,
+        "coords": null,
+        "careOf": null,
+        "main": false,
+        "formatted": false,
+        "unformattedAddress": "SUBIACO, WA, 6008, AU",
+        "poBox": null,
+        "level": null,
+        "stairCase": null,
+        "entrance": null,
+        "suburb": null,
+        "cityDistrict": null,
+        "island": null,
+        "house": null,
+        "stateDistrict": null,
+        "countryRegion": null,
+        "sourceApi": null,
+        "sourceRole": null,
+        "raw": [],
+        "modified": null
+      },
+      "abrAddress": "WA, 6060 Effective from: 18-10-2019",
+      "website": "afinebalancephysio.com.au",
+      "email": "reception@afinebalancephysio.com.au",
+      "previousStateOfNumber": "",
+      "previousStateOfRegistration": "",
+      "duns": 743574758,
+      "dateOfEstablishment": "19-03-2010",
+      "countryOfEstablishment": "Australia",
+      "typeOfCompany": "Australian Private Company",
+      "companyClass": "Limited By Shares",
+      "companySubclass": "Proprietary  Company",
+      "typeOfNonProfit": "N\/A",
+      "phone": "08 94449663",
+      "parentCompany": "",
+      "lineOfBusiness": "PHYSIOTHERAPHY CLINIC",
+      "sicCode": "8049: Operates  offices of health practitioner ",
+      "gstStatus": "Effective from: 01-04-2010",
+      "abnLastUpdated": "18-10-2019",
+      "nextReviewDate": "19-03-2024",
+      "dateDeRegistered": "",
+      "typeOfTrust": "",
+      "typeOfDistribution": "",
+      "legalBusinessNameOnAbr": ""
+    },
+    "reportSummary": [
+      {
+        "sources": [
+          {
+            "source": "Parliament Members Record",
+            "extractDate": "21-03-2023",
+            "status": "No Results Found"
+          }
+        ],
+        "firstName": "ROSHAN",
+        "middleName": "",
+        "lastName": "SINGH",
+        "nameUnstructured": "ROSHAN SINGH",
+        "dateOfBirth": "07-10-1981",
+        "address": {
+          "type": "Physical Address",
+          "lines": [],
+          "unit": null,
+          "number": "160",
+          "street": "Coogee Street",
+          "neighbourhood": null,
+          "city": null,
+          "postalCode": "6016",
+          "state": "WA",
+          "country": "AU",
+          "countryName": "AUSTRALIA",
+          "pafId": null,
+          "startDate": null,
+          "endDate": null,
+          "coords": null,
+          "careOf": null,
+          "main": true,
+          "formatted": true,
+          "unformattedAddress": "160 COOGEE STREET, MOUNT HAWTHORN, WA, 6016, AU",
+          "poBox": null,
+          "level": null,
+          "stairCase": null,
+          "entrance": null,
+          "suburb": "Mount Hawthorn",
+          "cityDistrict": null,
+          "island": null,
+          "house": null,
+          "stateDistrict": null,
+          "countryRegion": null,
+          "sourceApi": "ASIC",
+          "sourceRole": "Director",
+          "raw": [
+            {
+              "label": "houseNumber",
+              "value": "160"
+            },
+            {
+              "label": "street",
+              "value": "Coogee Street"
+            },
+            {
+              "label": "suburb",
+              "value": "Mount Hawthorn"
+            },
+            {
+              "label": "state",
+              "value": "WA"
+            },
+            {
+              "label": "postalCode",
+              "value": "6016"
+            },
+            {
+              "label": "country",
+              "value": "AUSTRALIA"
+            },
+            {
+              "label": "countryCode",
+              "value": "AU"
+            }
+          ],
+          "modified": null
+        },
+        "placeOfBirth": "",
+        "birthStateCountry": "",
+        "nameScreening": {},
+        "mediaCheck": {}
+      }
+    ],
+    "formerNames": [],
+    "businessNames": [
+      {
+        "name": "A FINE BALANCE PHYSIOTHERAPY",
+        "effectiveFrom": "29-04-2010",
+        "effectiveTo": "(Current)"
+      },
+      {
+        "name": "JOONDANNA PHYSIOTHERAPY",
+        "effectiveFrom": "29-04-2010",
+        "effectiveTo": "(Current)"
+      }
+    ],
+    "tradingNames": [
+      {
+        "name": "A FINE BALANCE PTY LTD",
+        "effectiveFrom": "24-03-2010",
+        "effectiveTo": "(Current)"
+      }
+    ],
+    "abrHistoricalDetails": {
+      "entityName": [
+        {
+          "value": "A FINE BALANCE PTY LTD",
+          "from": "24 Mar 2010",
+          "to": "(Current)"
+        }
+      ],
+      "abnStatus": [
+        {
+          "value": "Active",
+          "from": "24 Mar 2010",
+          "to": "(Current)"
+        }
+      ],
+      "entityType": "Australian Private Company",
+      "gst": [
+        {
+          "value": "Registered",
+          "from": "01 Apr 2010",
+          "to": "(Current)"
+        }
+      ],
+      "mainBusinessLocation": [
+        {
+          "value": "WA 6060",
+          "from": "18 Oct 2019",
+          "to": "(Current)"
+        },
+        {
+          "value": "WA 6052",
+          "from": "22 Sep 2014",
+          "to": "18 Oct 2019"
+        },
+        {
+          "value": "WA 6052",
+          "from": "26 Mar 2010",
+          "to": "22 Sep 2014"
+        },
+        {
+          "value": "WA 6052",
+          "from": "24 Mar 2010",
+          "to": "26 Mar 2010"
+        }
+      ],
+      "businessName": [
+        {
+          "value": "A FINE BALANCE PHYSIOTHERAPY",
+          "from": "29 Apr 2010",
+          "to": "(Current)"
+        },
+        {
+          "value": "JOONDANNA PHYSIOTHERAPY",
+          "from": "29 Apr 2010",
+          "to": "(Current)"
+        }
+      ],
+      "tradingName": [
+        {
+          "name": "A FINE BALANCE PTY LTD",
+          "effectiveFrom": "24 Mar 2010",
+          "effectiveTo": "(Current)"
+        }
+      ]
+    },
+    "interestedPersons": [
+      {
+        "firstName": "ROSHAN",
+        "middleName": "",
+        "lastName": "SINGH",
+        "nameUnstructured": "ROSHAN SINGH",
+        "roles": "Director",
+        "ownership": "",
+        "dob": "07-10-1981",
+        "address": {
+          "type": "Physical Address",
+          "lines": [],
+          "unit": null,
+          "number": "160",
+          "street": "Coogee Street",
+          "neighbourhood": null,
+          "city": null,
+          "postalCode": "6016",
+          "state": "WA",
+          "country": "AU",
+          "countryName": "AUSTRALIA",
+          "pafId": null,
+          "startDate": null,
+          "endDate": null,
+          "coords": null,
+          "careOf": null,
+          "main": true,
+          "formatted": true,
+          "unformattedAddress": "160 COOGEE STREET, MOUNT HAWTHORN, WA, 6016, AU",
+          "poBox": null,
+          "level": null,
+          "stairCase": null,
+          "entrance": null,
+          "suburb": "Mount Hawthorn",
+          "cityDistrict": null,
+          "island": null,
+          "house": null,
+          "stateDistrict": null,
+          "countryRegion": null,
+          "sourceApi": "ASIC",
+          "sourceRole": "Director",
+          "raw": [
+            {
+              "label": "houseNumber",
+              "value": "160"
+            },
+            {
+              "label": "street",
+              "value": "Coogee Street"
+            },
+            {
+              "label": "suburb",
+              "value": "Mount Hawthorn"
+            },
+            {
+              "label": "state",
+              "value": "WA"
+            },
+            {
+              "label": "postalCode",
+              "value": "6016"
+            },
+            {
+              "label": "country",
+              "value": "AUSTRALIA"
+            },
+            {
+              "label": "countryCode",
+              "value": "AU"
+            },
+            {
+              "label": "houseNumber",
+              "value": "160"
+            },
+            {
+              "label": "postalCode",
+              "value": "6016"
+            },
+            {
+              "label": "countryCode",
+              "value": "AU"
+            }
+          ],
+          "modified": null
+        },
+        "country": "AU",
+        "signatory": "Unknown",
+        "idVerification": "Unknown",
+        "proofOfAddress": "Unknown",
+        "pepAndSanctions": "Not Checked",
+        "statusMediaCheck": "Not run",
+        "pcn": "",
+        "id": 693
+      }
+    ],
+    "nonBeneficialOwnership": [
+      {
+        "name": "ROSHAN SINGH",
+        "entityType": "Individual",
+        "ownershipPercentage": "99%",
+        "address": {
+          "type": "Physical Address",
+          "lines": [],
+          "unit": null,
+          "number": "160",
+          "street": "Coogee Street",
+          "neighbourhood": null,
+          "city": null,
+          "postalCode": "6016",
+          "state": "WA",
+          "country": "AU",
+          "countryName": "AUSTRALIA",
+          "pafId": null,
+          "startDate": null,
+          "endDate": null,
+          "coords": null,
+          "careOf": null,
+          "main": true,
+          "formatted": true,
+          "unformattedAddress": "160 COOGEE STREET, MOUNT HAWTHORN, WA, 6016, AU",
+          "poBox": null,
+          "level": null,
+          "stairCase": null,
+          "entrance": null,
+          "suburb": "Mount Hawthorn",
+          "cityDistrict": null,
+          "island": null,
+          "house": null,
+          "stateDistrict": null,
+          "countryRegion": null,
+          "sourceApi": "ASIC",
+          "sourceRole": "Shareholder",
+          "raw": [
+            {
+              "label": "houseNumber",
+              "value": "160"
+            },
+            {
+              "label": "street",
+              "value": "Coogee Street"
+            },
+            {
+              "label": "suburb",
+              "value": "Mount Hawthorn"
+            },
+            {
+              "label": "state",
+              "value": "WA"
+            },
+            {
+              "label": "postalCode",
+              "value": "6016"
+            },
+            {
+              "label": "country",
+              "value": "AUSTRALIA"
+            },
+            {
+              "label": "countryCode",
+              "value": "AU"
+            }
+          ],
+          "modified": null
+        },
+        "country": "",
+        "pcn": "",
+        "id": 0,
+        "abn": 0,
+        "acn": 0,
+        "other": ""
+      }
+    ],
+    "unidentified": [],
+    "intermediateBeneficialOwnership": [
+      {
+        "name": "A FINE BALANCE PTY LTD",
+        "entityType": "Company",
+        "roles": "Primary Customer",
+        "ownershipPercentage": "100%",
+        "address": {
+          "type": "Principal Place of Business",
+          "lines": [],
+          "unit": null,
+          "number": "14",
+          "street": "Green Street",
+          "neighbourhood": null,
+          "city": null,
+          "postalCode": "6060",
+          "state": "WA",
+          "country": "AU",
+          "countryName": "AUSTRALIA",
+          "pafId": null,
+          "startDate": null,
+          "endDate": null,
+          "coords": null,
+          "careOf": null,
+          "main": true,
+          "formatted": true,
+          "unformattedAddress": "14 GREEN STREET, JOONDANNA, WA, 6060, AU",
+          "poBox": null,
+          "level": null,
+          "stairCase": null,
+          "entrance": null,
+          "suburb": "Joondanna",
+          "cityDistrict": null,
+          "island": null,
+          "house": null,
+          "stateDistrict": null,
+          "countryRegion": null,
+          "sourceApi": "ASIC",
+          "sourceRole": null,
+          "raw": [
+            {
+              "label": "houseNumber",
+              "value": "14"
+            },
+            {
+              "label": "street",
+              "value": "Green Street"
+            },
+            {
+              "label": "suburb",
+              "value": "Joondanna"
+            },
+            {
+              "label": "state",
+              "value": "WA"
+            },
+            {
+              "label": "postalCode",
+              "value": "6060"
+            },
+            {
+              "label": "country",
+              "value": "AUSTRALIA"
+            },
+            {
+              "label": "countryCode",
+              "value": "AU"
+            }
+          ],
+          "modified": null
+        },
+        "country": "AU",
+        "pepAndSanctions": "Not Checked",
+        "statusMediaCheck": "Not run",
+        "pcn": "",
+        "id": 694,
+        "abn": 0,
+        "acn": 0,
+        "other": "",
+        "sources": [
+          {
+            "source": "Illion-ASIC",
+            "extractDate": "21-03-2023",
+            "status": "Match Found"
+          },
+          {
+            "source": "Australian Business Register (ABR)",
+            "extractDate": "21-03-2023",
+            "status": "Match Found"
+          },
+          {
+            "source": "AUSTRAC",
+            "extractDate": "21-03-2023",
+            "status": "Not a remitter"
+          },
+          {
+            "source": "ASIC Connect",
+            "extractDate": "21-03-2023",
+            "status": "Match Found"
+          },
+          {
+            "source": "Parliament Members Record",
+            "extractDate": "21-03-2023",
+            "status": "No Match Found"
+          }
+        ],
+        "nameScreening": {},
+        "mediaCheck": {}
+      }
+    ],
+    "ultimateOwnership": {
+      "naturalPeople": [
+        {
+          "firstName": "ROSHAN",
+          "middleName": "",
+          "lastName": "SINGH",
+          "nameUnstructured": "ROSHAN SINGH",
+          "dob": "",
+          "address": {
+            "type": "Physical Address",
+            "lines": [],
+            "unit": null,
+            "number": "160",
+            "street": "Coogee Street",
+            "neighbourhood": null,
+            "city": null,
+            "postalCode": "6016",
+            "state": "WA",
+            "country": "AU",
+            "countryName": "AUSTRALIA",
+            "pafId": null,
+            "startDate": null,
+            "endDate": null,
+            "coords": null,
+            "careOf": null,
+            "main": true,
+            "formatted": true,
+            "unformattedAddress": "160 COOGEE STREET, MOUNT HAWTHORN, WA, 6016, AU",
+            "poBox": null,
+            "level": null,
+            "stairCase": null,
+            "entrance": null,
+            "suburb": "Mount Hawthorn",
+            "cityDistrict": null,
+            "island": null,
+            "house": null,
+            "stateDistrict": null,
+            "countryRegion": null,
+            "sourceApi": "ASIC",
+            "sourceRole": "Shareholder",
+            "raw": [
+              {
+                "label": "houseNumber",
+                "value": "160"
+              },
+              {
+                "label": "street",
+                "value": "Coogee Street"
+              },
+              {
+                "label": "suburb",
+                "value": "Mount Hawthorn"
+              },
+              {
+                "label": "state",
+                "value": "WA"
+              },
+              {
+                "label": "postalCode",
+                "value": "6016"
+              },
+              {
+                "label": "country",
+                "value": "AUSTRALIA"
+              },
+              {
+                "label": "countryCode",
+                "value": "AU"
+              }
+            ],
+            "modified": null
+          },
+          "country": "AU",
+          "totalPercentage": "100%",
+          "boPercentage": "0%",
+          "nonBeneficialOwnership": "100%"
+        }
+      ],
+      "holdingEntities": []
+    },
+    "flagsToInvestigate": [
+      {
+        "colour": "Blue",
+        "name": "ROSHAN SINGH ",
+        "flagDetail": "Non Beneficially Held Shares detected, with ownership identified with less than 10% of the investigated entity.",
+        "descriptor": "nonBeneficiallyHeldSharesFlag"
+      },
+      {
+        "colour": "Red",
+        "name": "ROSHAN SINGH ",
+        "flagDetail": "Non Beneficially Held Shares detected, with ownership greater than 25% of the investigated entity.",
+        "descriptor": "nonBeneficiallyHeldSharesFlag"
+      },
+      {
+        "colour": "Orange",
+        "name": "A FINE BALANCE PTY LTD ",
+        "flagDetail": "No Significant Shareholders",
+        "descriptor": "noSignificantShareholders"
+      }
+    ],
+    "entitiesDetail": [
+      {
+        "name": "A FINE BALANCE PTY LTD",
+        "sources": [
+          {
+            "source": "Illion-ASIC",
+            "extractDate": "21-03-2023",
+            "status": "Match Found"
+          },
+          {
+            "source": "Australian Business Register (ABR)",
+            "extractDate": "21-03-2023",
+            "status": "Match Found"
+          },
+          {
+            "source": "AUSTRAC",
+            "extractDate": "21-03-2023",
+            "status": "Not a remitter"
+          },
+          {
+            "source": "ASIC Connect",
+            "extractDate": "21-03-2023",
+            "status": "Match Found"
+          },
+          {
+            "source": "Parliament Members Record",
+            "extractDate": "21-03-2023",
+            "status": "No Match Found"
+          }
+        ],
+        "entityDetails": {
+          "legalBusinessName": "A FINE BALANCE PTY LTD",
+          "entityType": "Australian Private Company",
+          "companyNumber": "142682513",
+          "companyNumberStatus": "Registered",
+          "businessNumber": "12142682513",
+          "businessNumberStatus": "Active from 24-03-2010",
+          "arbn": "",
+          "registeredOffice": {
+            "type": "Registered Office",
+            "lines": [],
+            "unit": "suite 4",
+            "number": "2",
+            "street": "Centro Avenue",
+            "neighbourhood": null,
+            "city": null,
+            "postalCode": "6008",
+            "state": "WA",
+            "country": "AU",
+            "countryName": "AUSTRALIA",
+            "pafId": null,
+            "startDate": null,
+            "endDate": null,
+            "coords": null,
+            "careOf": null,
+            "main": false,
+            "formatted": true,
+            "unformattedAddress": "SUITE 4, 2 CENTRO AVENUE, SUBIACO, WA, 6008, AU",
+            "poBox": null,
+            "level": null,
+            "stairCase": null,
+            "entrance": null,
+            "suburb": "Subiaco",
+            "cityDistrict": null,
+            "island": null,
+            "house": null,
+            "stateDistrict": null,
+            "countryRegion": null,
+            "sourceApi": "ASIC",
+            "sourceRole": null,
+            "raw": [
+              {
+                "label": "unit",
+                "value": "suite 4"
+              },
+              {
+                "label": "houseNumber",
+                "value": "2"
+              },
+              {
+                "label": "street",
+                "value": "Centro Avenue"
+              },
+              {
+                "label": "suburb",
+                "value": "Subiaco"
+              },
+              {
+                "label": "state",
+                "value": "WA"
+              },
+              {
+                "label": "postalCode",
+                "value": "6008"
+              },
+              {
+                "label": "country",
+                "value": "AUSTRALIA"
+              },
+              {
+                "label": "countryCode",
+                "value": "AU"
+              }
+            ],
+            "modified": false
+          },
+          "principalPlaceOfBusiness": {
+            "type": "Principal Place of Business",
+            "lines": [],
+            "unit": null,
+            "number": "14",
+            "street": "Green Street",
+            "neighbourhood": null,
+            "city": null,
+            "postalCode": "6060",
+            "state": "WA",
+            "country": "AU",
+            "countryName": "AUSTRALIA",
+            "pafId": null,
+            "startDate": null,
+            "endDate": null,
+            "coords": null,
+            "careOf": null,
+            "main": true,
+            "formatted": true,
+            "unformattedAddress": "14 GREEN STREET, JOONDANNA, WA, 6060, AU",
+            "poBox": null,
+            "level": null,
+            "stairCase": null,
+            "entrance": null,
+            "suburb": "Joondanna",
+            "cityDistrict": null,
+            "island": null,
+            "house": null,
+            "stateDistrict": null,
+            "countryRegion": null,
+            "sourceApi": "ASIC",
+            "sourceRole": null,
+            "raw": [
+              {
+                "label": "houseNumber",
+                "value": "14"
+              },
+              {
+                "label": "street",
+                "value": "Green Street"
+              },
+              {
+                "label": "suburb",
+                "value": "Joondanna"
+              },
+              {
+                "label": "state",
+                "value": "WA"
+              },
+              {
+                "label": "postalCode",
+                "value": "6060"
+              },
+              {
+                "label": "country",
+                "value": "AUSTRALIA"
+              },
+              {
+                "label": "countryCode",
+                "value": "AU"
+              }
+            ],
+            "modified": false
+          },
+          "mailingAddress": {},
+          "registeredLocation": {
+            "type": "Registered Location",
+            "lines": [],
+            "unit": null,
+            "number": null,
+            "street": null,
+            "neighbourhood": null,
+            "city": null,
+            "postalCode": null,
+            "state": null,
+            "country": null,
+            "countryName": null,
+            "pafId": null,
+            "startDate": null,
+            "endDate": null,
+            "coords": null,
+            "careOf": null,
+            "main": false,
+            "formatted": false,
+            "unformattedAddress": "SUBIACO, WA, 6008, AU",
+            "poBox": null,
+            "level": null,
+            "stairCase": null,
+            "entrance": null,
+            "suburb": null,
+            "cityDistrict": null,
+            "island": null,
+            "house": null,
+            "stateDistrict": null,
+            "countryRegion": null,
+            "sourceApi": null,
+            "sourceRole": null,
+            "raw": [],
+            "modified": null
+          },
+          "abrAddress": "WA, 6060 Effective from: 18-10-2019",
+          "website": "afinebalancephysio.com.au",
+          "email": "reception@afinebalancephysio.com.au",
+          "previousStateOfNumber": "",
+          "previousStateOfRegistration": "",
+          "duns": 743574758,
+          "dateOfEstablishment": "19-03-2010",
+          "countryOfEstablishment": "Australia",
+          "typeOfCompany": "Australian Private Company",
+          "companyClass": "Limited By Shares",
+          "companySubclass": "Proprietary  Company",
+          "typeOfNonProfit": "N\/A",
+          "phone": "08 94449663",
+          "parentCompany": "",
+          "lineOfBusiness": "PHYSIOTHERAPHY CLINIC",
+          "sicCode": "8049: Operates  offices of health practitioner ",
+          "gstStatus": "Effective from: 01-04-2010",
+          "abnLastUpdated": "18-10-2019",
+          "nextReviewDate": "19-03-2024",
+          "dateDeRegistered": "",
+          "typeOfTrust": "",
+          "typeOfDistribution": "",
+          "legalBusinessNameOnAbr": ""
+        },
+        "formerNames": [],
+        "businessNames": [
+          {
+            "name": "A FINE BALANCE PHYSIOTHERAPY",
+            "effectiveFrom": "29-04-2010",
+            "effectiveTo": "(Current)"
+          },
+          {
+            "name": "JOONDANNA PHYSIOTHERAPY",
+            "effectiveFrom": "29-04-2010",
+            "effectiveTo": "(Current)"
+          }
+        ],
+        "tradingNames": [
+          {
+            "name": "A FINE BALANCE PTY LTD",
+            "effectiveFrom": "24-03-2010",
+            "effectiveTo": "(Current)"
+          }
+        ],
+        "abrHistoricalDetails": {
+          "entityName": [
+            {
+              "value": "A FINE BALANCE PTY LTD",
+              "from": "24 Mar 2010",
+              "to": "(Current)"
+            }
+          ],
+          "abnStatus": [
+            {
+              "value": "Active",
+              "from": "24 Mar 2010",
+              "to": "(Current)"
+            }
+          ],
+          "entityType": "Australian Private Company",
+          "gst": [
+            {
+              "value": "Registered",
+              "from": "01 Apr 2010",
+              "to": "(Current)"
+            }
+          ],
+          "mainBusinessLocation": [
+            {
+              "value": "WA 6060",
+              "from": "18 Oct 2019",
+              "to": "(Current)"
+            },
+            {
+              "value": "WA 6052",
+              "from": "22 Sep 2014",
+              "to": "18 Oct 2019"
+            },
+            {
+              "value": "WA 6052",
+              "from": "26 Mar 2010",
+              "to": "22 Sep 2014"
+            },
+            {
+              "value": "WA 6052",
+              "from": "24 Mar 2010",
+              "to": "26 Mar 2010"
+            }
+          ],
+          "businessName": [
+            {
+              "value": "A FINE BALANCE PHYSIOTHERAPY",
+              "from": "29 Apr 2010",
+              "to": "(Current)"
+            },
+            {
+              "value": "JOONDANNA PHYSIOTHERAPY",
+              "from": "29 Apr 2010",
+              "to": "(Current)"
+            }
+          ],
+          "tradingName": [
+            {
+              "name": "A FINE BALANCE PTY LTD",
+              "effectiveFrom": "24 Mar 2010",
+              "effectiveTo": "(Current)"
+            }
+          ]
+        },
+        "primaryCustomerCheckedAsic": [],
+        "ultimateBosCheckedAsic": [],
+        "acncDetails": [],
+        "ownershipStructure": {
+          "issuedCapital": [
+            {
+              "documentNumber": "",
+              "classCode": "B",
+              "classTitle": "B CLASS",
+              "sharesIssued": "1",
+              "totalPaidOnShares": "1",
+              "totalAmountDue": "0"
+            },
+            {
+              "documentNumber": "",
+              "classCode": "ORD",
+              "classTitle": "ORDINARY SHARES",
+              "sharesIssued": "100",
+              "totalPaidOnShares": "100",
+              "totalAmountDue": "0"
+            }
+          ],
+          "shareholders": [
+            {
+              "firstName": "ROSHAN",
+              "middleName": "",
+              "lastName": "SINGH",
+              "nameUnstructured": "ROSHAN SINGH ",
+              "entityType": "person",
+              "cn": "",
+              "address": {
+                "type": "Physical Address",
+                "lines": [],
+                "unit": null,
+                "number": "160",
+                "street": "Coogee Street",
+                "neighbourhood": null,
+                "city": null,
+                "postalCode": "6016",
+                "state": "WA",
+                "country": "AU",
+                "countryName": "AUSTRALIA",
+                "pafId": null,
+                "startDate": null,
+                "endDate": null,
+                "coords": null,
+                "careOf": null,
+                "main": true,
+                "formatted": true,
+                "unformattedAddress": "160 COOGEE STREET, MOUNT HAWTHORN, WA, 6016, AU",
+                "poBox": null,
+                "level": null,
+                "stairCase": null,
+                "entrance": null,
+                "suburb": "Mount Hawthorn",
+                "cityDistrict": null,
+                "island": null,
+                "house": null,
+                "stateDistrict": null,
+                "countryRegion": null,
+                "sourceApi": "ASIC",
+                "sourceRole": "Shareholder",
+                "raw": [
+                  {
+                    "label": "houseNumber",
+                    "value": "160"
+                  },
+                  {
+                    "label": "street",
+                    "value": "Coogee Street"
+                  },
+                  {
+                    "label": "suburb",
+                    "value": "Mount Hawthorn"
+                  },
+                  {
+                    "label": "state",
+                    "value": "WA"
+                  },
+                  {
+                    "label": "postalCode",
+                    "value": "6016"
+                  },
+                  {
+                    "label": "country",
+                    "value": "AUSTRALIA"
+                  },
+                  {
+                    "label": "countryCode",
+                    "value": "AU"
+                  }
+                ],
+                "modified": false
+              },
+              "dateOfBirth": "",
+              "classCode": "B",
+              "numberOfSharesHeld": 1,
+              "percentageInShareClass": 1,
+              "beneficiallyHeld": "No",
+              "paid": "Yes",
+              "document_num": "2E0756996",
+              "source": "Illion-ASIC"
+            },
+            {
+              "firstName": "ROSHAN",
+              "middleName": "",
+              "lastName": "SINGH",
+              "nameUnstructured": "ROSHAN SINGH ",
+              "entityType": "person",
+              "cn": "",
+              "address": {
+                "type": "Physical Address",
+                "lines": [],
+                "unit": null,
+                "number": "160",
+                "street": "Coogee Street",
+                "neighbourhood": null,
+                "city": null,
+                "postalCode": "6016",
+                "state": "WA",
+                "country": "AU",
+                "countryName": "AUSTRALIA",
+                "pafId": null,
+                "startDate": null,
+                "endDate": null,
+                "coords": null,
+                "careOf": null,
+                "main": true,
+                "formatted": true,
+                "unformattedAddress": "160 COOGEE STREET, MOUNT HAWTHORN, WA, 6016, AU",
+                "poBox": null,
+                "level": null,
+                "stairCase": null,
+                "entrance": null,
+                "suburb": "Mount Hawthorn",
+                "cityDistrict": null,
+                "island": null,
+                "house": null,
+                "stateDistrict": null,
+                "countryRegion": null,
+                "sourceApi": "ASIC",
+                "sourceRole": "Shareholder",
+                "raw": [
+                  {
+                    "label": "houseNumber",
+                    "value": "160"
+                  },
+                  {
+                    "label": "street",
+                    "value": "Coogee Street"
+                  },
+                  {
+                    "label": "suburb",
+                    "value": "Mount Hawthorn"
+                  },
+                  {
+                    "label": "state",
+                    "value": "WA"
+                  },
+                  {
+                    "label": "postalCode",
+                    "value": "6016"
+                  },
+                  {
+                    "label": "country",
+                    "value": "AUSTRALIA"
+                  },
+                  {
+                    "label": "countryCode",
+                    "value": "AU"
+                  }
+                ],
+                "modified": false
+              },
+              "dateOfBirth": "",
+              "classCode": "ORD",
+              "numberOfSharesHeld": 100,
+              "percentageInShareClass": 99,
+              "beneficiallyHeld": "No",
+              "paid": "Yes",
+              "document_num": "2E0756996",
+              "source": "Illion-ASIC"
+            }
+          ],
+          "partner": []
+        },
+        "officerRoles": [
+          {
+            "firstName": "ROSHAN",
+            "middleName": "",
+            "lastName": "SINGH",
+            "nameUnstructured": "ROSHAN SINGH",
+            "officerRole": "Director",
+            "residentialAddress": {
+              "type": "Physical Address",
+              "lines": [],
+              "unit": null,
+              "number": "160",
+              "street": "Coogee Street",
+              "neighbourhood": null,
+              "city": null,
+              "postalCode": "6016",
+              "state": "WA",
+              "country": "AU",
+              "countryName": "AUSTRALIA",
+              "pafId": null,
+              "startDate": null,
+              "endDate": null,
+              "coords": null,
+              "careOf": null,
+              "main": true,
+              "formatted": true,
+              "unformattedAddress": "160 COOGEE STREET, MOUNT HAWTHORN, WA, 6016, AU",
+              "poBox": null,
+              "level": null,
+              "stairCase": null,
+              "entrance": null,
+              "suburb": "Mount Hawthorn",
+              "cityDistrict": null,
+              "island": null,
+              "house": null,
+              "stateDistrict": null,
+              "countryRegion": null,
+              "sourceApi": "ASIC",
+              "sourceRole": "Director",
+              "raw": [
+                {
+                  "label": "houseNumber",
+                  "value": "160"
+                },
+                {
+                  "label": "street",
+                  "value": "Coogee Street"
+                },
+                {
+                  "label": "suburb",
+                  "value": "Mount Hawthorn"
+                },
+                {
+                  "label": "state",
+                  "value": "WA"
+                },
+                {
+                  "label": "postalCode",
+                  "value": "6016"
+                },
+                {
+                  "label": "country",
+                  "value": "AUSTRALIA"
+                },
+                {
+                  "label": "countryCode",
+                  "value": "AU"
+                }
+              ],
+              "modified": false
+            },
+            "dateOfBirth": "07-10-1981",
+            "placeOfBirth": "KALGOORLIE (WA)",
+            "appointedDate": "19-03-2010",
+            "source": "Illion-ASIC"
+          }
+        ],
+        "additionalInformation": {
+          "courtActions": 0,
+          "enquiries": 21,
+          "collections": 0,
+          "directors": 1,
+          "directorCourtActions": 0,
+          "directorFailedBusiness": 0,
+          "tradeReferences": 0
+        },
+        "generalEnquiries": [
+          {
+            "name": "PROCURET OPERATING PTY LTD",
+            "type": "",
+            "amountAud": "",
+            "date": "14-03-2023"
+          },
+          {
+            "name": "HSBC BANK AUSTRALIA LIMITED",
+            "type": "",
+            "amountAud": "",
+            "date": "09-03-2023"
+          },
+          {
+            "name": "BANK OF QUEENSLAND LIMITED",
+            "type": "",
+            "amountAud": "",
+            "date": "09-03-2023"
+          },
+          {
+            "name": "COMMONWEALTH BANK OF AUSTRALIA",
+            "type": "",
+            "amountAud": "",
+            "date": "21-02-2023"
+          },
+          {
+            "name": "COMMONWEALTH BANK OF AUSTRALIA",
+            "type": "",
+            "amountAud": "",
+            "date": "20-02-2023"
+          },
+          {
+            "name": "COMMONWEALTH BANK OF AUSTRALIA",
+            "type": "",
+            "amountAud": "",
+            "date": "02-02-2023"
+          },
+          {
+            "name": "COMMONWEALTH BANK OF AUSTRALIA",
+            "type": "",
+            "amountAud": "",
+            "date": "13-01-2023"
+          },
+          {
+            "name": "PROCURET OPERATING PTY LTD",
+            "type": "",
+            "amountAud": "",
+            "date": "24-11-2022"
+          },
+          {
+            "name": "COMMONWEALTH BANK OF AUSTRALIA",
+            "type": "",
+            "amountAud": "",
+            "date": "10-11-2022"
+          },
+          {
+            "name": "BANK OF QUEENSLAND LIMITED",
+            "type": "",
+            "amountAud": "",
+            "date": "07-11-2022"
+          },
+          {
+            "name": "BANK OF QUEENSLAND LIMITED",
+            "type": "",
+            "amountAud": "",
+            "date": "03-11-2022"
+          },
+          {
+            "name": "Jack",
+            "type": "",
+            "amountAud": "",
+            "date": "01-11-2022"
+          },
+          {
+            "name": "COMMONWEALTH BANK OF AUSTRALIA",
+            "type": "",
+            "amountAud": "",
+            "date": "01-11-2022"
+          },
+          {
+            "name": "COMMONWEALTH BANK OF AUSTRALIA",
+            "type": "",
+            "amountAud": "",
+            "date": "28-10-2022"
+          },
+          {
+            "name": "COMMONWEALTH BANK OF AUSTRALIA",
+            "type": "",
+            "amountAud": "",
+            "date": "27-10-2022"
+          },
+          {
+            "name": "COMMONWEALTH BANK OF AUSTRALIA",
+            "type": "",
+            "amountAud": "",
+            "date": "25-10-2022"
+          },
+          {
+            "name": "COMMONWEALTH BANK OF AUSTRALIA",
+            "type": "",
+            "amountAud": "",
+            "date": "22-10-2022"
+          },
+          {
+            "name": "Hospopay",
+            "type": "",
+            "amountAud": "",
+            "date": "12-10-2022"
+          },
+          {
+            "name": "COMMONWEALTH BANK OF AUSTRALIA",
+            "type": "",
+            "amountAud": "",
+            "date": "12-10-2022"
+          }
+        ],
+        "documentsLodgedWithAsic": [
+          {
+            "documentNumber": "2E0756996",
+            "dateReceived": "11-07-2014",
+            "formCode": "484",
+            "description": "CHANGE TO COMPANY DETAILS",
+            "detailDescription": [
+              {
+                "formCode": "484A1",
+                "description": "CHANGE OFFICEHOLDER NAME OR ADDRESS"
+              },
+              {
+                "formCode": "484N",
+                "description": "CHANGES TO (MEMBERS) SHARE HOLDINGS"
+              },
+              {
+                "formCode": "484A2",
+                "description": "CHANGE MEMBER NAME OR ADDRESS"
+              }
+            ]
+          },
+          {
+            "documentNumber": "1E9334287",
+            "dateReceived": "02-05-2013",
+            "formCode": "484",
+            "description": "CHANGE TO COMPANY DETAILS",
+            "detailDescription": [
+              {
+                "formCode": "484C",
+                "description": "CHANGE OF PRINCIPAL PLACE OF BUSINESS"
+              },
+              {
+                "formCode": "484N",
+                "description": "CHANGES TO (MEMBERS) SHARE HOLDINGS"
+              },
+              {
+                "formCode": "484A2",
+                "description": "CHANGE MEMBER NAME OR ADDRESS"
+              }
+            ]
+          },
+          {
+            "documentNumber": "1E7859692",
+            "dateReceived": "28-10-2011",
+            "formCode": "484",
+            "description": "CHANGE TO COMPANY DETAILS",
+            "detailDescription": [
+              {
+                "formCode": "484B",
+                "description": "CHANGE OF REGISTERED ADDRESS"
+              },
+              {
+                "formCode": "484N",
+                "description": "CHANGES TO (MEMBERS) SHARE HOLDINGS"
+              },
+              {
+                "formCode": "484A2",
+                "description": "CHANGE MEMBER NAME OR ADDRESS"
+              }
+            ]
+          },
+          {
+            "documentNumber": "1E6339137",
+            "dateReceived": "19-03-2010",
+            "formCode": "201",
+            "description": "APPLICATION FOR INCORPORATION (DIVN 1)",
+            "detailDescription": [
+              {
+                "formCode": "201C",
+                "description": "PROPRIETARY COMPANY"
+              },
+              {
+                "formCode": "484N",
+                "description": "CHANGES TO (MEMBERS) SHARE HOLDINGS"
+              },
+              {
+                "formCode": "484A2",
+                "description": "CHANGE MEMBER NAME OR ADDRESS"
+              }
+            ]
+          }
+        ],
+        "austrac": {},
+        "fairTrading": {},
+        "trusts": {},
+        "professionalRegisterVerification": []
+      }
+    ],
+    "googleSearchScreenshots": [],
+    "googleNewsScreenshots": [],
+    "weblinks": {
+      "tree": "https:\/\/purple-uat.simplekyc.com\/autologin\/16?expires=2310077388&path=S-QQBF0Ut0EVRNTUVZkQtM1LpBXYtUWZyR3L-S&signature=1d1fd964925782854cf9bc6a7eda66a37c439e2f4a8ea74f2b2dbb837c015f00",
+      "report": "https:\/\/purple-uat.simplekyc.com\/autologin\/16?expires=2310077388&path=S-QQBF0Ut0EVRNTUVZkQtM1L0J3bwVmctkGch9SZyVHdjVnc0N3L-S&signature=1fd2a81fa21c9db25b24ac4c61c1193cb3aa2407da764f1cfc2ecb1c95468a91"
+    },
+    "settingsApplied": {
+      "countryRiskLevel": "Afghanistan (extreme risk), Bosnia and Herzegovina (extreme risk), Korea, Democratic People´s Republic of (extreme risk), Guyana (extreme risk), Iran (Islamic Republic of) (extreme risk), Iraq (extreme risk), Lao People´s Democratic Republic (extreme risk), Syrian Arab Republic (extreme risk), Uganda (extreme risk), Vanuatu (extreme risk), Yemen (extreme risk)",
+      "beneficialOwnershipControl": "Ultimate Holding Company, other controller, director",
+      "beneficialOwnershipUltimateControl": {
+        "beneficialOwnershipThreshold": ">= 25%",
+        "ownershipCalculationMethod": "Total Outstanding Shares",
+        "calculateBasedOffIssuedSharesOrAllocatedShares": "100 % = Number of Allocated Shares"
+      },
+      "jointOwnershipSettings": "Duplicated over shareholding entities",
+      "visualTreeAutomaticPullSettings": {
+        "stopAtLessThanTwentyFivePercentDefinedAsBeneficialOwnership": "Yes",
+        "stopIfHitMaximumOfRegistryPulls": 6,
+        "stopIfNonBeneficiallyOwned": "No",
+        "stopIfCompanyIsAShareholderOfANonBeneficiallyOwnedCompany": "Yes"
+      }
+    }
+  }
+}

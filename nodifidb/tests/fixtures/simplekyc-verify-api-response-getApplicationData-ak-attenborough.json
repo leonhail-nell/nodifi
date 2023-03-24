@@ -1,0 +1,353 @@
+{
+  "response": true,
+  "message": "Get App has successfully",
+  "applicationId": "2847-4749-6585-3375",
+  "responseCode": "SKYC-200",
+  "data": {
+    "reportDetails": {
+      "businessNumber": "14745904491",
+      "skycReference": "2847-4749-6585-3375",
+      "customerReference": "",
+      "createdOn": "21-03-2023 at 11:33 AM",
+      "userId": "UAT-Nodifi purple-uat",
+      "userGroup": "Nodifi",
+      "primaryCustomer": "A.K ATTENBOROUGH & D.J RICH"
+    },
+    "businessOverview": {
+      "legalBusinessName": "A.K ATTENBOROUGH & D.J RICH",
+      "entityType": "Family Partnership",
+      "companyNumber": "",
+      "companyNumberStatus": "",
+      "businessNumber": "14745904491",
+      "businessNumberStatus": "Active from 01-07-2008",
+      "arbn": "",
+      "registeredOffice": "",
+      "principalPlaceOfBusiness": {},
+      "mailingAddress": "",
+      "registeredLocation": {},
+      "abrAddress": "",
+      "website": "",
+      "email": "",
+      "previousStateOfNumber": "",
+      "previousStateOfRegistration": "",
+      "duns": "",
+      "dateOfEstablishment": "",
+      "countryOfEstablishment": "Australia",
+      "typeOfCompany": "Family Partnership",
+      "companyClass": "",
+      "companySubclass": "",
+      "typeOfNonProfit": "N\/A",
+      "phone": "",
+      "parentCompany": "",
+      "lineOfBusiness": "",
+      "sicCode": "",
+      "gstStatus": "",
+      "abnLastUpdated": "06-12-2016",
+      "nextReviewDate": "",
+      "dateDeRegistered": "",
+      "typeOfTrust": "",
+      "typeOfDistribution": "",
+      "legalBusinessNameOnAbr": ""
+    },
+    "reportSummary": [],
+    "formerNames": [],
+    "businessNames": [],
+    "tradingNames": [
+      {
+        "name": "DJR & AKA Partnership",
+        "effectiveFrom": "01-07-2008",
+        "effectiveTo": "(Current)"
+      }
+    ],
+    "abrHistoricalDetails": {
+      "entityName": [
+        {
+          "value": "A.K ATTENBOROUGH & D.J RICH",
+          "from": "01 Jul 2008",
+          "to": "(Current)"
+        }
+      ],
+      "abnStatus": [
+        {
+          "value": "Active",
+          "from": "01 Jul 2008",
+          "to": "(Current)"
+        }
+      ],
+      "entityType": "Family Partnership",
+      "gst": [
+        {
+          "value": "Registered",
+          "from": "01 Jul 2008",
+          "to": "(Current)"
+        }
+      ],
+      "mainBusinessLocation": [
+        {
+          "value": "NSW 2830",
+          "from": "01 Jul 2008",
+          "to": "(Current)"
+        }
+      ],
+      "businessName": [
+        {
+          "value": "GORILLA WATER COMPANY",
+          "from": "06 May 2015",
+          "to": "15 Sep 2016"
+        }
+      ],
+      "tradingName": [
+        {
+          "name": "DJR & AKA Partnership",
+          "effectiveFrom": "01 Jul 2008",
+          "effectiveTo": "(Current)"
+        }
+      ]
+    },
+    "interestedPersons": [],
+    "nonBeneficialOwnership": [],
+    "unidentified": [],
+    "intermediateBeneficialOwnership": [
+      {
+        "name": "A.K ATTENBOROUGH & D.J RICH",
+        "entityType": "Partnership",
+        "roles": "Primary Customer",
+        "ownershipPercentage": "100%",
+        "address": {
+          "type": null,
+          "lines": [],
+          "unit": null,
+          "number": null,
+          "street": null,
+          "neighbourhood": null,
+          "city": null,
+          "postalCode": null,
+          "state": null,
+          "country": null,
+          "countryName": null,
+          "pafId": null,
+          "startDate": null,
+          "endDate": null,
+          "coords": null,
+          "careOf": null,
+          "main": false,
+          "formatted": true,
+          "unformattedAddress": "",
+          "poBox": null,
+          "level": null,
+          "stairCase": null,
+          "entrance": null,
+          "suburb": null,
+          "cityDistrict": null,
+          "island": null,
+          "house": null,
+          "stateDistrict": null,
+          "countryRegion": null,
+          "sourceApi": null,
+          "sourceRole": null,
+          "raw": [],
+          "modified": null
+        },
+        "country": "AU",
+        "pepAndSanctions": "Not Checked",
+        "statusMediaCheck": "Not run",
+        "pcn": "",
+        "id": 793,
+        "abn": 0,
+        "acn": 0,
+        "other": "",
+        "sources": [
+          {
+            "source": "Australian Business Register (ABR)",
+            "extractDate": "21-03-2023",
+            "status": "Match Found"
+          },
+          {
+            "source": "AUSTRAC",
+            "extractDate": "21-03-2023",
+            "status": "Not a remitter"
+          },
+          {
+            "source": "ASIC Connect",
+            "extractDate": "21-03-2023",
+            "status": "No Match Found"
+          },
+          {
+            "source": "Parliament Members Record",
+            "extractDate": "",
+            "status": "The Service is down"
+          }
+        ],
+        "nameScreening": {},
+        "mediaCheck": {}
+      }
+    ],
+    "ultimateOwnership": {
+      "naturalPeople": [],
+      "holdingEntities": []
+    },
+    "flagsToInvestigate": [
+      {
+        "colour": "Orange",
+        "name": "A.K ATTENBOROUGH & D.J RICH ",
+        "flagDetail": "No Significant Shareholders",
+        "descriptor": "noSignificantShareholders"
+      }
+    ],
+    "entitiesDetail": [
+      {
+        "name": "A.K ATTENBOROUGH & D.J RICH",
+        "sources": [
+          {
+            "source": "Australian Business Register (ABR)",
+            "extractDate": "21-03-2023",
+            "status": "Match Found"
+          },
+          {
+            "source": "AUSTRAC",
+            "extractDate": "21-03-2023",
+            "status": "Not a remitter"
+          },
+          {
+            "source": "ASIC Connect",
+            "extractDate": "21-03-2023",
+            "status": "No Match Found"
+          },
+          {
+            "source": "Parliament Members Record",
+            "extractDate": "",
+            "status": "The Service is down"
+          }
+        ],
+        "entityDetails": {
+          "legalBusinessName": "A.K ATTENBOROUGH & D.J RICH",
+          "entityType": "Family Partnership",
+          "companyNumber": "",
+          "companyNumberStatus": "",
+          "businessNumber": "14745904491",
+          "businessNumberStatus": "Active from 01-07-2008",
+          "arbn": "",
+          "registeredOffice": "",
+          "principalPlaceOfBusiness": {},
+          "mailingAddress": "",
+          "registeredLocation": {},
+          "abrAddress": "",
+          "website": "",
+          "email": "",
+          "previousStateOfNumber": "",
+          "previousStateOfRegistration": "",
+          "duns": "",
+          "dateOfEstablishment": "",
+          "countryOfEstablishment": "Australia",
+          "typeOfCompany": "Family Partnership",
+          "companyClass": "",
+          "companySubclass": "",
+          "typeOfNonProfit": "N\/A",
+          "phone": "",
+          "parentCompany": "",
+          "lineOfBusiness": "",
+          "sicCode": "",
+          "gstStatus": "",
+          "abnLastUpdated": "06-12-2016",
+          "nextReviewDate": "",
+          "dateDeRegistered": "",
+          "typeOfTrust": "",
+          "typeOfDistribution": "",
+          "legalBusinessNameOnAbr": ""
+        },
+        "formerNames": [],
+        "businessNames": [],
+        "tradingNames": [
+          {
+            "name": "DJR & AKA Partnership",
+            "effectiveFrom": "01-07-2008",
+            "effectiveTo": "(Current)"
+          }
+        ],
+        "abrHistoricalDetails": {
+          "entityName": [
+            {
+              "value": "A.K ATTENBOROUGH & D.J RICH",
+              "from": "01 Jul 2008",
+              "to": "(Current)"
+            }
+          ],
+          "abnStatus": [
+            {
+              "value": "Active",
+              "from": "01 Jul 2008",
+              "to": "(Current)"
+            }
+          ],
+          "entityType": "Family Partnership",
+          "gst": [
+            {
+              "value": "Registered",
+              "from": "01 Jul 2008",
+              "to": "(Current)"
+            }
+          ],
+          "mainBusinessLocation": [
+            {
+              "value": "NSW 2830",
+              "from": "01 Jul 2008",
+              "to": "(Current)"
+            }
+          ],
+          "businessName": [
+            {
+              "value": "GORILLA WATER COMPANY",
+              "from": "06 May 2015",
+              "to": "15 Sep 2016"
+            }
+          ],
+          "tradingName": [
+            {
+              "name": "DJR & AKA Partnership",
+              "effectiveFrom": "01 Jul 2008",
+              "effectiveTo": "(Current)"
+            }
+          ]
+        },
+        "primaryCustomerCheckedAsic": [],
+        "ultimateBosCheckedAsic": [],
+        "acncDetails": [],
+        "ownershipStructure": {
+          "issuedCapital": [],
+          "shareholders": [],
+          "partner": []
+        },
+        "officerRoles": [],
+        "additionalInformation": [],
+        "generalEnquiries": [],
+        "documentsLodgedWithAsic": [],
+        "austrac": {},
+        "fairTrading": {},
+        "trusts": {},
+        "professionalRegisterVerification": []
+      }
+    ],
+    "googleSearchScreenshots": [],
+    "googleNewsScreenshots": [],
+    "weblinks": {
+      "tree": "https:\/\/purple-uat.simplekyc.com\/autologin\/16?expires=2310078828&path=S-QQBF0Ut0EVZhXUVZkQtM1LpBXYtUWZyR3L-S&signature=9521af1015da923edf0ca688c59dec688edd96a235a0b2f6771a13d1e83c8ce7",
+      "report": "https:\/\/purple-uat.simplekyc.com\/autologin\/16?expires=2310078828&path=S-QQBF0Ut0EVZhXUVZkQtM1L0J3bwVmctkGch9SZyVHdjVnc0N3L-S&signature=bcd41d0545f00b2975af68530c5acc278d584903033d508e66807feee11addb7"
+    },
+    "settingsApplied": {
+      "countryRiskLevel": "Afghanistan (extreme risk), Bosnia and Herzegovina (extreme risk), Korea, Democratic People´s Republic of (extreme risk), Guyana (extreme risk), Iran (Islamic Republic of) (extreme risk), Iraq (extreme risk), Lao People´s Democratic Republic (extreme risk), Syrian Arab Republic (extreme risk), Uganda (extreme risk), Vanuatu (extreme risk), Yemen (extreme risk)",
+      "beneficialOwnershipControl": "",
+      "beneficialOwnershipUltimateControl": {
+        "beneficialOwnershipThreshold": ">= 25%",
+        "ownershipCalculationMethod": "Total Outstanding Shares",
+        "calculateBasedOffIssuedSharesOrAllocatedShares": "100 % = Number of Allocated Shares"
+      },
+      "jointOwnershipSettings": "Duplicated over shareholding entities",
+      "visualTreeAutomaticPullSettings": {
+        "stopAtLessThanTwentyFivePercentDefinedAsBeneficialOwnership": "Yes",
+        "stopIfHitMaximumOfRegistryPulls": 6,
+        "stopIfNonBeneficiallyOwned": "No",
+        "stopIfCompanyIsAShareholderOfANonBeneficiallyOwnedCompany": "Yes"
+      }
+    }
+  }
+}

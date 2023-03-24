@@ -1,0 +1,50 @@
+{
+  "response": true,
+  "message": "OK. New application created successfully",
+  "applicationId": "2847-4749-6585-3375",
+  "responseCode": "SKYC-200",
+  "data": {
+    "applicationId": "2847-4749-6585-3375",
+    "treeUrl": "https:\/\/purple-uat.simplekyc.com\/autologin\/16?expires=2310078781&path=S-QQBF0Ut0EVZhXUVZkQtM1LpBXYtUWZyR3L-S&signature=e6fae47abb80fbcf6fdc18a72321e2a0c59813e8e90c51773ddd19d1b628f321",
+    "reportUrl": "https:\/\/purple-uat.simplekyc.com\/autologin\/16?expires=2310078781&path=S-QQBF0Ut0EVZhXUVZkQtM1L0J3bwVmctkGch9SZyVHdjVnc0N3L-S&signature=595c00fa2455a2fb4f2ca2b2b36c2749acb9741152b44a2273cd736d21887417",
+    "guestUrl": "https:\/\/purple-uat.simplekyc.com\/autologin\/16?expires=2310078781&path=S-QQBFUes52bkFWZy9zUt0EVZhXUVZkQtM1LpBXYtUWZyR3L-S&signature=ffdbe43c18e778f62326a693d7a4fcf74fa24e7b170a4a52f5551ec1ea3fceb4",
+    "pdfUrl": "https:\/\/purple-uat.simplekyc.com\/structure\/preview-report\/download\/L-eyJpdiI6IkV4MmxHVVZvVFFWeldlSG9NZFlTRUE9PSIsInZhbHVlIjoidWJpXC9xZVZNQWhra0RMc3RvSTg4UFE9PSIsIm1hYyI6ImYwNjRlMzFhOGQzZWJkMmRkOWFhMzFlYzc2OWE5OTgwMGY3OWFkM2E2ZDhmNzlmNDdkYjYyNTA5OGE1MzUzMDkifQ-L?token=524542998",
+    "businessOverview": {
+      "registeredOffice": null,
+      "principalPlaceOfBusiness": null,
+      "mailingAddress": null,
+      "abrAddress": "NSW, 2830 Effective from: 01 Jul 2008",
+      "website": "",
+      "email": "",
+      "duns": "",
+      "dateOfEstablishment": "01-07-2008",
+      "countryOfEstablishment": "Australia",
+      "typeOfCompany": "Family Partnership",
+      "companyClass": "",
+      "companySubclass": "",
+      "typeOfNonProfit": "N\/A",
+      "phone": "",
+      "parentCompany": "",
+      "lineOfBusiness": "",
+      "sicCode": "",
+      "gstStatus": "Effective from: 01 Jul 2008",
+      "abnLastUpdated": "06-12-2016",
+      "typeOfTrust": "",
+      "typeOfDistribution": "",
+      "legalBusinessNameOnAbr": "",
+      "legalBusinessName": "",
+      "companyNumber": "",
+      "companyNumberStatus": ""
+    },
+    "persons": [],
+    "nonPersons": [],
+    "flagsToInvestigate": [
+      {
+        "colour": "Orange",
+        "name": "A.K ATTENBOROUGH & D.J RICH ",
+        "flagDetail": "No Significant Shareholders",
+        "descriptor": "noSignificantShareholders"
+      }
+    ]
+  }
+}

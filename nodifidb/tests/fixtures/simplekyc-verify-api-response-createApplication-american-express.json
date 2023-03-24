@@ -1,0 +1,913 @@
+{
+  "response": true,
+  "message": "OK. New application created successfully",
+  "applicationId": "5708-3215-4254-7430",
+  "responseCode": "SKYC-200",
+  "data": {
+    "applicationId": "5708-3215-4254-7430",
+    "treeUrl": "https:\/\/purple-uat.simplekyc.com\/autologin\/16?expires=2310077404&path=S-QQBF0Ut0EVRRTUVZkQtM1LpBXYtUWZyR3L-S&signature=78da51e6da233c5fd59c4c3436dd528ffae958972525e553cc6d557943f854a1",
+    "reportUrl": "https:\/\/purple-uat.simplekyc.com\/autologin\/16?expires=2310077404&path=S-QQBF0Ut0EVRRTUVZkQtM1L0J3bwVmctkGch9SZyVHdjVnc0N3L-S&signature=72fba27a6392a80683695e30d34e78cec5b7cf52b94d96e0835612b3771bda85",
+    "guestUrl": "https:\/\/purple-uat.simplekyc.com\/autologin\/16?expires=2310077404&path=S-QQBFUes52bkFWZy9zUt0EVRRTUVZkQtM1LpBXYtUWZyR3L-S&signature=d1d295b13bc2ddbc503b2b97d82d519825ada9ce60cae4415ac153fc84fc7f91",
+    "pdfUrl": "https:\/\/purple-uat.simplekyc.com\/structure\/preview-report\/download\/L-eyJpdiI6Imp0MkphclAzcW52V09zazFsNXFBNkE9PSIsInZhbHVlIjoiNmI2MmNvTjNqODB6WXg5TlBPTWxmdz09IiwibWFjIjoiMWE5Mjk3NTQ0MzlmODJkNmJlZTBhNGZlZDEzMDQ2N2VhMDBlYzNlNGI0YjQ1ZWI2MzBmMzBjZTlmYmU3NDkxNiJ9-L?token=1224495472",
+    "businessOverview": {
+      "registeredOffice": {
+        "type": "Registered Office",
+        "lines": [],
+        "unit": null,
+        "number": "12",
+        "street": "Shelley Street",
+        "neighbourhood": null,
+        "city": null,
+        "postalCode": "2000",
+        "state": "NSW",
+        "country": "AU",
+        "countryName": "AUSTRALIA",
+        "pafId": null,
+        "startDate": null,
+        "endDate": null,
+        "coords": null,
+        "careOf": null,
+        "main": false,
+        "formatted": true,
+        "unformattedAddress": "'AMERICAN EXPRESS' HOUSE LEVEL 1, 12 SHELLEY STREET, SYDNEY, NSW, 2000, AU",
+        "poBox": null,
+        "level": "level 1",
+        "stairCase": null,
+        "entrance": null,
+        "suburb": "Sydney",
+        "cityDistrict": null,
+        "island": null,
+        "house": "american express house",
+        "stateDistrict": null,
+        "countryRegion": null,
+        "sourceApi": null,
+        "sourceRole": null,
+        "raw": [
+          {
+            "label": "house",
+            "value": "american express house"
+          },
+          {
+            "label": "level",
+            "value": "level 1"
+          },
+          {
+            "label": "houseNumber",
+            "value": "12"
+          },
+          {
+            "label": "street",
+            "value": "Shelley Street"
+          },
+          {
+            "label": "suburb",
+            "value": "Sydney"
+          },
+          {
+            "label": "state",
+            "value": "NSW"
+          },
+          {
+            "label": "postalCode",
+            "value": "2000"
+          },
+          {
+            "label": "country",
+            "value": "AUSTRALIA"
+          },
+          {
+            "label": "countryCode",
+            "value": "AU"
+          }
+        ],
+        "modified": false
+      },
+      "principalPlaceOfBusiness": {
+        "type": "Principal Place of Business",
+        "lines": [],
+        "unit": null,
+        "number": "12",
+        "street": "Shelley Street",
+        "neighbourhood": null,
+        "city": null,
+        "postalCode": "2000",
+        "state": "NSW",
+        "country": "AU",
+        "countryName": "AUSTRALIA",
+        "pafId": null,
+        "startDate": null,
+        "endDate": null,
+        "coords": null,
+        "careOf": null,
+        "main": false,
+        "formatted": true,
+        "unformattedAddress": "'AMERICAN EXPRESS' HOUSE LEVEL 1, 12 SHELLEY STREET, SYDNEY, NSW, 2000, AU",
+        "poBox": null,
+        "level": "level 1",
+        "stairCase": null,
+        "entrance": null,
+        "suburb": "Sydney",
+        "cityDistrict": null,
+        "island": null,
+        "house": "american express house",
+        "stateDistrict": null,
+        "countryRegion": null,
+        "sourceApi": null,
+        "sourceRole": null,
+        "raw": [
+          {
+            "label": "house",
+            "value": "american express house"
+          },
+          {
+            "label": "level",
+            "value": "level 1"
+          },
+          {
+            "label": "houseNumber",
+            "value": "12"
+          },
+          {
+            "label": "street",
+            "value": "Shelley Street"
+          },
+          {
+            "label": "suburb",
+            "value": "Sydney"
+          },
+          {
+            "label": "state",
+            "value": "NSW"
+          },
+          {
+            "label": "postalCode",
+            "value": "2000"
+          },
+          {
+            "label": "country",
+            "value": "AUSTRALIA"
+          },
+          {
+            "label": "countryCode",
+            "value": "AU"
+          }
+        ],
+        "modified": false
+      },
+      "mailingAddress": null,
+      "abrAddress": "NSW, 2000 Effective from: 01 Aug 2004",
+      "website": "americanexpress.com.au",
+      "email": "enquiries@fftravel.com.au",
+      "duns": 752478276,
+      "dateOfEstablishment": "01-08-2004",
+      "countryOfEstablishment": "Australia",
+      "typeOfCompany": "Australian Public Company",
+      "companyClass": "Limited By Shares",
+      "companySubclass": "Unlisted Public Company",
+      "typeOfNonProfit": "N\/A",
+      "phone": "02 92711111",
+      "parentCompany": "",
+      "lineOfBusiness": "Provides commercial banking and financial services; holding company",
+      "sicCode": "6022: Engaged as state commercial banks 6099: Engaged in  functions related to deposit banking 7389: Provides  business services 6719: Engaged as holding companies ",
+      "gstStatus": "Effective from: 01 Aug 2004",
+      "abnLastUpdated": "01-08-2004",
+      "typeOfTrust": "",
+      "typeOfDistribution": "",
+      "legalBusinessNameOnAbr": "",
+      "legalBusinessName": "AMERICAN EXPRESS AUSTRALIA LIMITED",
+      "companyNumber": "108952085",
+      "companyNumberStatus": "Registered"
+    },
+    "persons": [
+      {
+        "skycId": "",
+        "firstName": "DANAE",
+        "middleName": "RHIANNON",
+        "lastName": "BLUNDELL-WIGNALL",
+        "dob": "24-02-1979",
+        "verificationId": "unknown",
+        "addresses": [
+          {
+            "type": "Physical Address",
+            "lines": [],
+            "unit": "unit 517",
+            "number": "357",
+            "street": "Glenmore Road",
+            "neighbourhood": null,
+            "city": null,
+            "postalCode": "2021",
+            "state": "NSW",
+            "country": "AU",
+            "countryName": "AUSTRALIA",
+            "pafId": null,
+            "startDate": null,
+            "endDate": null,
+            "coords": null,
+            "careOf": null,
+            "main": true,
+            "formatted": true,
+            "unformattedAddress": "UNIT 517, 357 GLENMORE ROAD, PADDINGTON, NSW, 2021, AU",
+            "poBox": null,
+            "level": null,
+            "stairCase": null,
+            "entrance": null,
+            "suburb": "Paddington",
+            "cityDistrict": null,
+            "island": null,
+            "house": null,
+            "stateDistrict": null,
+            "countryRegion": null,
+            "sourceApi": "ASIC",
+            "sourceRole": "Director",
+            "raw": [
+              {
+                "label": "unit",
+                "value": "unit 517"
+              },
+              {
+                "label": "houseNumber",
+                "value": "357"
+              },
+              {
+                "label": "street",
+                "value": "Glenmore Road"
+              },
+              {
+                "label": "suburb",
+                "value": "Paddington"
+              },
+              {
+                "label": "state",
+                "value": "NSW"
+              },
+              {
+                "label": "postalCode",
+                "value": "2021"
+              },
+              {
+                "label": "country",
+                "value": "AUSTRALIA"
+              },
+              {
+                "label": "countryCode",
+                "value": "AU"
+              }
+            ],
+            "modified": null
+          }
+        ],
+        "beneficialOwnership": 0,
+        "nonBeneficialOwnership": 0,
+        "ownershipTotal": 0,
+        "roles": [
+          "Director"
+        ],
+        "openSearch": "",
+        "country": "AU",
+        "signatory": "",
+        "pepAndSanctions": "",
+        "mediaCheck": "",
+        "flags": []
+      },
+      {
+        "skycId": "",
+        "firstName": "JACINTA",
+        "middleName": "",
+        "lastName": "RAVENS",
+        "dob": "25-06-1971",
+        "verificationId": "unknown",
+        "addresses": [
+          {
+            "type": "Physical Address",
+            "lines": [],
+            "unit": null,
+            "number": "370",
+            "street": "Annandale Street",
+            "neighbourhood": null,
+            "city": null,
+            "postalCode": "2038",
+            "state": "NSW",
+            "country": "AU",
+            "countryName": "AUSTRALIA",
+            "pafId": null,
+            "startDate": null,
+            "endDate": null,
+            "coords": null,
+            "careOf": null,
+            "main": true,
+            "formatted": true,
+            "unformattedAddress": "370 ANNANDALE STREET, ANNANDALE, NSW, 2038, AU",
+            "poBox": null,
+            "level": null,
+            "stairCase": null,
+            "entrance": null,
+            "suburb": "Annandale",
+            "cityDistrict": null,
+            "island": null,
+            "house": null,
+            "stateDistrict": null,
+            "countryRegion": null,
+            "sourceApi": "ASIC",
+            "sourceRole": "Director",
+            "raw": [
+              {
+                "label": "houseNumber",
+                "value": "370"
+              },
+              {
+                "label": "street",
+                "value": "Annandale Street"
+              },
+              {
+                "label": "suburb",
+                "value": "Annandale"
+              },
+              {
+                "label": "state",
+                "value": "NSW"
+              },
+              {
+                "label": "postalCode",
+                "value": "2038"
+              },
+              {
+                "label": "country",
+                "value": "AUSTRALIA"
+              },
+              {
+                "label": "countryCode",
+                "value": "AU"
+              }
+            ],
+            "modified": null
+          }
+        ],
+        "beneficialOwnership": 0,
+        "nonBeneficialOwnership": 0,
+        "ownershipTotal": 0,
+        "roles": [
+          "Director"
+        ],
+        "openSearch": "",
+        "country": "AU",
+        "signatory": "",
+        "pepAndSanctions": "",
+        "mediaCheck": "",
+        "flags": []
+      },
+      {
+        "skycId": "",
+        "firstName": "STEPHEN",
+        "middleName": "",
+        "lastName": "PENDERGAST",
+        "dob": "17-09-1970",
+        "verificationId": "unknown",
+        "addresses": [
+          {
+            "type": "Physical Address",
+            "lines": [],
+            "unit": null,
+            "number": "6",
+            "street": "Commercial Road",
+            "neighbourhood": null,
+            "city": null,
+            "postalCode": "2040",
+            "state": "NSW",
+            "country": "AU",
+            "countryName": "AUSTRALIA",
+            "pafId": null,
+            "startDate": null,
+            "endDate": null,
+            "coords": null,
+            "careOf": null,
+            "main": true,
+            "formatted": true,
+            "unformattedAddress": "6 COMMERCIAL ROAD, LILYFIELD, NSW, 2040, AU",
+            "poBox": null,
+            "level": null,
+            "stairCase": null,
+            "entrance": null,
+            "suburb": "Lilyfield",
+            "cityDistrict": null,
+            "island": null,
+            "house": null,
+            "stateDistrict": null,
+            "countryRegion": null,
+            "sourceApi": "ASIC",
+            "sourceRole": "Director",
+            "raw": [
+              {
+                "label": "houseNumber",
+                "value": "6"
+              },
+              {
+                "label": "street",
+                "value": "Commercial Road"
+              },
+              {
+                "label": "suburb",
+                "value": "Lilyfield"
+              },
+              {
+                "label": "state",
+                "value": "NSW"
+              },
+              {
+                "label": "postalCode",
+                "value": "2040"
+              },
+              {
+                "label": "country",
+                "value": "AUSTRALIA"
+              },
+              {
+                "label": "countryCode",
+                "value": "AU"
+              }
+            ],
+            "modified": null
+          }
+        ],
+        "beneficialOwnership": 0,
+        "nonBeneficialOwnership": 0,
+        "ownershipTotal": 0,
+        "roles": [
+          "Director"
+        ],
+        "openSearch": "",
+        "country": "AU",
+        "signatory": "",
+        "pepAndSanctions": "",
+        "mediaCheck": "",
+        "flags": []
+      },
+      {
+        "skycId": "",
+        "firstName": "EMILY",
+        "middleName": "",
+        "lastName": "DOWD",
+        "dob": "02-07-1978",
+        "verificationId": "unknown",
+        "addresses": [
+          {
+            "type": "Physical Address",
+            "lines": [],
+            "unit": null,
+            "number": "15",
+            "street": "Maida Street",
+            "neighbourhood": null,
+            "city": null,
+            "postalCode": "2040",
+            "state": "NSW",
+            "country": "AU",
+            "countryName": "AUSTRALIA",
+            "pafId": null,
+            "startDate": null,
+            "endDate": null,
+            "coords": null,
+            "careOf": null,
+            "main": true,
+            "formatted": true,
+            "unformattedAddress": "15 MAIDA STREET, LILYFIELD, NSW, 2040, AU",
+            "poBox": null,
+            "level": null,
+            "stairCase": null,
+            "entrance": null,
+            "suburb": "Lilyfield",
+            "cityDistrict": null,
+            "island": null,
+            "house": null,
+            "stateDistrict": null,
+            "countryRegion": null,
+            "sourceApi": "ASIC",
+            "sourceRole": "Director",
+            "raw": [
+              {
+                "label": "houseNumber",
+                "value": "15"
+              },
+              {
+                "label": "street",
+                "value": "Maida Street"
+              },
+              {
+                "label": "suburb",
+                "value": "Lilyfield"
+              },
+              {
+                "label": "state",
+                "value": "NSW"
+              },
+              {
+                "label": "postalCode",
+                "value": "2040"
+              },
+              {
+                "label": "country",
+                "value": "AUSTRALIA"
+              },
+              {
+                "label": "countryCode",
+                "value": "AU"
+              }
+            ],
+            "modified": null
+          }
+        ],
+        "beneficialOwnership": 0,
+        "nonBeneficialOwnership": 0,
+        "ownershipTotal": 0,
+        "roles": [
+          "Director"
+        ],
+        "openSearch": "",
+        "country": "AU",
+        "signatory": "",
+        "pepAndSanctions": "",
+        "mediaCheck": "",
+        "flags": []
+      },
+      {
+        "skycId": "",
+        "firstName": "HIMANSHU",
+        "middleName": "",
+        "lastName": "GUPTA",
+        "dob": "11-10-1978",
+        "verificationId": "unknown",
+        "addresses": [
+          {
+            "type": "Physical Address",
+            "lines": [],
+            "unit": null,
+            "number": "51",
+            "street": "Somerset Avenue",
+            "neighbourhood": null,
+            "city": null,
+            "postalCode": "2074",
+            "state": "NSW",
+            "country": "AU",
+            "countryName": "AUSTRALIA",
+            "pafId": null,
+            "startDate": null,
+            "endDate": null,
+            "coords": null,
+            "careOf": null,
+            "main": true,
+            "formatted": true,
+            "unformattedAddress": "51 SOMERSET AVENUE, NORTH TURRAMURRA, NSW, 2074, AU",
+            "poBox": null,
+            "level": null,
+            "stairCase": null,
+            "entrance": null,
+            "suburb": "North Turramurra",
+            "cityDistrict": null,
+            "island": null,
+            "house": null,
+            "stateDistrict": null,
+            "countryRegion": null,
+            "sourceApi": "ASIC",
+            "sourceRole": "Director",
+            "raw": [
+              {
+                "label": "houseNumber",
+                "value": "51"
+              },
+              {
+                "label": "street",
+                "value": "Somerset Avenue"
+              },
+              {
+                "label": "suburb",
+                "value": "North Turramurra"
+              },
+              {
+                "label": "state",
+                "value": "NSW"
+              },
+              {
+                "label": "postalCode",
+                "value": "2074"
+              },
+              {
+                "label": "country",
+                "value": "AUSTRALIA"
+              },
+              {
+                "label": "countryCode",
+                "value": "AU"
+              }
+            ],
+            "modified": null
+          }
+        ],
+        "beneficialOwnership": 0,
+        "nonBeneficialOwnership": 0,
+        "ownershipTotal": 0,
+        "roles": [
+          "Director"
+        ],
+        "openSearch": "",
+        "country": "AU",
+        "signatory": "",
+        "pepAndSanctions": "",
+        "mediaCheck": "",
+        "flags": []
+      },
+      {
+        "skycId": "",
+        "firstName": "MADELAINE",
+        "middleName": "",
+        "lastName": "JURETA",
+        "dob": "03-10-1968",
+        "verificationId": "unknown",
+        "addresses": [
+          {
+            "type": "Physical Address",
+            "lines": [],
+            "unit": null,
+            "number": "3",
+            "street": "Cardinal Street",
+            "neighbourhood": null,
+            "city": null,
+            "postalCode": "2088",
+            "state": "NSW",
+            "country": "AU",
+            "countryName": "AUSTRALIA",
+            "pafId": null,
+            "startDate": null,
+            "endDate": null,
+            "coords": null,
+            "careOf": null,
+            "main": true,
+            "formatted": true,
+            "unformattedAddress": "3 CARDINAL STREET, MOSMAN, NSW, 2088, AU",
+            "poBox": null,
+            "level": null,
+            "stairCase": null,
+            "entrance": null,
+            "suburb": "Mosman",
+            "cityDistrict": null,
+            "island": null,
+            "house": null,
+            "stateDistrict": null,
+            "countryRegion": null,
+            "sourceApi": "ASIC",
+            "sourceRole": "Director",
+            "raw": [
+              {
+                "label": "houseNumber",
+                "value": "3"
+              },
+              {
+                "label": "street",
+                "value": "Cardinal Street"
+              },
+              {
+                "label": "suburb",
+                "value": "Mosman"
+              },
+              {
+                "label": "state",
+                "value": "NSW"
+              },
+              {
+                "label": "postalCode",
+                "value": "2088"
+              },
+              {
+                "label": "country",
+                "value": "AUSTRALIA"
+              },
+              {
+                "label": "countryCode",
+                "value": "AU"
+              }
+            ],
+            "modified": null
+          }
+        ],
+        "beneficialOwnership": 0,
+        "nonBeneficialOwnership": 0,
+        "ownershipTotal": 0,
+        "roles": [
+          "Director"
+        ],
+        "openSearch": "",
+        "country": "AU",
+        "signatory": "",
+        "pepAndSanctions": "",
+        "mediaCheck": "",
+        "flags": []
+      },
+      {
+        "skycId": "",
+        "firstName": "ROBERT",
+        "middleName": "JOSEPH",
+        "lastName": "TEDESCO",
+        "dob": "03-03-1973",
+        "verificationId": "unknown",
+        "addresses": [
+          {
+            "type": "Physical Address",
+            "lines": [],
+            "unit": null,
+            "number": "58",
+            "street": "Yanko Road",
+            "neighbourhood": null,
+            "city": null,
+            "postalCode": "2073",
+            "state": "NSW",
+            "country": "AU",
+            "countryName": "AUSTRALIA",
+            "pafId": null,
+            "startDate": null,
+            "endDate": null,
+            "coords": null,
+            "careOf": null,
+            "main": true,
+            "formatted": true,
+            "unformattedAddress": "58 YANKO ROAD, WEST PYMBLE, NSW, 2073, AU",
+            "poBox": null,
+            "level": null,
+            "stairCase": null,
+            "entrance": null,
+            "suburb": "West Pymble",
+            "cityDistrict": null,
+            "island": null,
+            "house": null,
+            "stateDistrict": null,
+            "countryRegion": null,
+            "sourceApi": "ASIC",
+            "sourceRole": "Director",
+            "raw": [
+              {
+                "label": "houseNumber",
+                "value": "58"
+              },
+              {
+                "label": "street",
+                "value": "Yanko Road"
+              },
+              {
+                "label": "suburb",
+                "value": "West Pymble"
+              },
+              {
+                "label": "state",
+                "value": "NSW"
+              },
+              {
+                "label": "postalCode",
+                "value": "2073"
+              },
+              {
+                "label": "country",
+                "value": "AUSTRALIA"
+              },
+              {
+                "label": "countryCode",
+                "value": "AU"
+              }
+            ],
+            "modified": null
+          }
+        ],
+        "beneficialOwnership": 0,
+        "nonBeneficialOwnership": 0,
+        "ownershipTotal": 0,
+        "roles": [
+          "Director"
+        ],
+        "openSearch": "",
+        "country": "AU",
+        "signatory": "",
+        "pepAndSanctions": "",
+        "mediaCheck": "",
+        "flags": []
+      },
+      {
+        "skycId": "",
+        "firstName": "CORRINA",
+        "middleName": "",
+        "lastName": "DAVISON",
+        "dob": "20-07-1972",
+        "verificationId": "unknown",
+        "addresses": [
+          {
+            "type": "Physical Address",
+            "lines": [],
+            "unit": null,
+            "number": "house g 12-20",
+            "street": "Shelley Street",
+            "neighbourhood": null,
+            "city": null,
+            "postalCode": "2000",
+            "state": "NSW",
+            "country": "AU",
+            "countryName": "AUSTRALIA",
+            "pafId": null,
+            "startDate": null,
+            "endDate": null,
+            "coords": null,
+            "careOf": null,
+            "main": true,
+            "formatted": true,
+            "unformattedAddress": "AMERICAN EXPRESS AUSTRALIA LIMITED, '(CD) AMERICAN EXPRESS' HOUSE G, 12-20 SHELLEY STREET, SYDNEY, NSW, 2000, AU",
+            "poBox": null,
+            "level": null,
+            "stairCase": null,
+            "entrance": null,
+            "suburb": "Sydney",
+            "cityDistrict": null,
+            "island": null,
+            "house": "cd american express",
+            "stateDistrict": null,
+            "countryRegion": null,
+            "sourceApi": "ASIC",
+            "sourceRole": "Director",
+            "raw": [
+              {
+                "label": "house",
+                "value": "cd american express"
+              },
+              {
+                "label": "houseNumber",
+                "value": "house g 12-20"
+              },
+              {
+                "label": "street",
+                "value": "Shelley Street"
+              },
+              {
+                "label": "suburb",
+                "value": "Sydney"
+              },
+              {
+                "label": "state",
+                "value": "NSW"
+              },
+              {
+                "label": "postalCode",
+                "value": "2000"
+              },
+              {
+                "label": "country",
+                "value": "AUSTRALIA"
+              },
+              {
+                "label": "countryCode",
+                "value": "AU"
+              }
+            ],
+            "modified": null
+          }
+        ],
+        "beneficialOwnership": 0,
+        "nonBeneficialOwnership": 0,
+        "ownershipTotal": 0,
+        "roles": [
+          "Director"
+        ],
+        "openSearch": "",
+        "country": "AU",
+        "signatory": "",
+        "pepAndSanctions": "",
+        "mediaCheck": "",
+        "flags": []
+      }
+    ],
+    "nonPersons": [],
+    "flagsToInvestigate": [
+      {
+        "colour": "Blue",
+        "name": "AMERICAN EXPRESS AUSTRALIA LIMITED ",
+        "flagDetail": "This is an Unlisted Public Company.",
+        "descriptor": "unlistedPublicCompanyFlag"
+      },
+      {
+        "colour": "Blue",
+        "name": "AMERICAN EXPRESS COMPANY ",
+        "flagDetail": "Please pull registry information to get entity status.",
+        "descriptor": "statusFlag"
+      },
+      {
+        "colour": "Blue",
+        "name": "AMERICAN EXPRESS COMPANY ",
+        "flagDetail": "Asic pull below config threshold. Please pull manually in tree.",
+        "descriptor": "pulledFailFlag"
+      },
+      {
+        "colour": "Red",
+        "name": "Extensive shareholding ",
+        "flagDetail": "Entity identified as Possible Public Company",
+        "descriptor": "possiblePublicCompanyFlag"
+      },
+      {
+        "colour": "Orange",
+        "name": "AMERICAN EXPRESS AUSTRALIA LIMITED ",
+        "flagDetail": "No Significant Shareholders",
+        "descriptor": "noSignificantShareholders"
+      }
+    ]
+  }
+}

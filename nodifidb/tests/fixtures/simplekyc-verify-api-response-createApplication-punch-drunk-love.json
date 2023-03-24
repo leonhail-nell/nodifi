@@ -1,0 +1,373 @@
+{
+  "response": true,
+  "message": "OK. New application created successfully",
+  "applicationId": "6324-9791-4460-8907",
+  "responseCode": "SKYC-200",
+  "data": {
+    "applicationId": "6324-9791-4460-8907",
+    "treeUrl": "https:\/\/purple-uat.simplekyc.com\/autologin\/16?expires=2310093384&path=S-QQBF0Ut0EVZBTUVZkQtM1LpBXYtUWZyR3L-S&signature=7883159871276d1c4e9a4016a8392eafcbd40fb4cdbe001135a9ab055d440ad2",
+    "reportUrl": "https:\/\/purple-uat.simplekyc.com\/autologin\/16?expires=2310093384&path=S-QQBF0Ut0EVZBTUVZkQtM1L0J3bwVmctkGch9SZyVHdjVnc0N3L-S&signature=b2c41b6a25ee8a9b13951d14098369bd2eb72c724ee8e7e20999f66775b1812f",
+    "guestUrl": "https:\/\/purple-uat.simplekyc.com\/autologin\/16?expires=2310093384&path=S-QQBFUes52bkFWZy9zUt0EVZBTUVZkQtM1LpBXYtUWZyR3L-S&signature=9e22763cbcb198f839eefe0ae637be65dea7b250a79f5af2158f0e4164ced260",
+    "pdfUrl": "https:\/\/purple-uat.simplekyc.com\/structure\/preview-report\/download\/L-eyJpdiI6IkpoNnppSXJkalkycVwvaWNTWHpuZFwvZz09IiwidmFsdWUiOiJWT0FMRWtTMnR6emdGQ1E4SGdrUmRBPT0iLCJtYWMiOiI0NmY2NDZjYjNjYWRjM2M5ZmFmZjVmOGUxMzM1MTU5OWJhYTc4ZTgwZGY3NzkzOGE5NzI3NmYwMjkxYzIyMmNlIn0-L?token=845291579",
+    "businessOverview": {
+      "registeredOffice": {
+        "type": "Registered Office",
+        "lines": [],
+        "unit": null,
+        "number": "14",
+        "street": "Macquarie Street",
+        "neighbourhood": null,
+        "city": null,
+        "postalCode": "2280",
+        "state": "NSW",
+        "country": "AU",
+        "countryName": "AUSTRALIA",
+        "pafId": null,
+        "startDate": null,
+        "endDate": null,
+        "coords": null,
+        "careOf": null,
+        "main": false,
+        "formatted": true,
+        "unformattedAddress": "EMERGE BUSINESS ADVISORY, 14 MACQUARIE STREET, BELMONT, NSW, 2280, AU",
+        "poBox": null,
+        "level": null,
+        "stairCase": null,
+        "entrance": null,
+        "suburb": "Belmont",
+        "cityDistrict": null,
+        "island": null,
+        "house": null,
+        "stateDistrict": null,
+        "countryRegion": null,
+        "sourceApi": null,
+        "sourceRole": null,
+        "raw": [
+          {
+            "label": "houseNumber",
+            "value": "14"
+          },
+          {
+            "label": "street",
+            "value": "Macquarie Street"
+          },
+          {
+            "label": "suburb",
+            "value": "Belmont"
+          },
+          {
+            "label": "state",
+            "value": "NSW"
+          },
+          {
+            "label": "postalCode",
+            "value": "2280"
+          },
+          {
+            "label": "country",
+            "value": "AUSTRALIA"
+          },
+          {
+            "label": "countryCode",
+            "value": "AU"
+          }
+        ],
+        "modified": false
+      },
+      "principalPlaceOfBusiness": {
+        "type": "Principal Place of Business",
+        "lines": [],
+        "unit": null,
+        "number": "15",
+        "street": "Greenway Crescent",
+        "neighbourhood": null,
+        "city": "Windsor",
+        "postalCode": "2756",
+        "state": "NSW",
+        "country": "AU",
+        "countryName": "AUSTRALIA",
+        "pafId": null,
+        "startDate": null,
+        "endDate": null,
+        "coords": null,
+        "careOf": null,
+        "main": false,
+        "formatted": true,
+        "unformattedAddress": "15 GREENWAY CRESCENT, WINDSOR, NSW, 2756, AU",
+        "poBox": null,
+        "level": null,
+        "stairCase": null,
+        "entrance": null,
+        "suburb": null,
+        "cityDistrict": null,
+        "island": null,
+        "house": null,
+        "stateDistrict": null,
+        "countryRegion": null,
+        "sourceApi": null,
+        "sourceRole": null,
+        "raw": [
+          {
+            "label": "houseNumber",
+            "value": "15"
+          },
+          {
+            "label": "street",
+            "value": "Greenway Crescent"
+          },
+          {
+            "label": "city",
+            "value": "Windsor"
+          },
+          {
+            "label": "state",
+            "value": "NSW"
+          },
+          {
+            "label": "postalCode",
+            "value": "2756"
+          },
+          {
+            "label": "country",
+            "value": "AUSTRALIA"
+          },
+          {
+            "label": "countryCode",
+            "value": "AU"
+          }
+        ],
+        "modified": false
+      },
+      "mailingAddress": null,
+      "abrAddress": "NSW, 2756 Effective from: 02 Dec 2014",
+      "website": "punchlove.com.au",
+      "email": "",
+      "duns": 758157510,
+      "dateOfEstablishment": "02-12-2014",
+      "countryOfEstablishment": "Australia",
+      "typeOfCompany": "Australian Private Company",
+      "companyClass": "Limited By Shares",
+      "companySubclass": "Proprietary  Company",
+      "typeOfNonProfit": "N\/A",
+      "phone": "",
+      "parentCompany": "",
+      "lineOfBusiness": "GYMS AND FITNESS CENTERS",
+      "sicCode": "7991: Operates physical fitness facilities ",
+      "gstStatus": "Effective from: 02 Dec 2014",
+      "abnLastUpdated": "14-02-2015",
+      "typeOfTrust": "",
+      "typeOfDistribution": "",
+      "legalBusinessNameOnAbr": "",
+      "legalBusinessName": "PUNCH LOVE PTY LTD",
+      "companyNumber": "603167157",
+      "companyNumberStatus": "Registered"
+    },
+    "persons": [
+      {
+        "skycId": "",
+        "firstName": "NICOLA",
+        "middleName": "",
+        "lastName": "FOX",
+        "dob": "21-07-1970",
+        "verificationId": "unknown",
+        "addresses": [
+          {
+            "type": "Physical Address",
+            "lines": [],
+            "unit": null,
+            "number": "15",
+            "street": "Greenway Crescent",
+            "neighbourhood": null,
+            "city": "Windsor",
+            "postalCode": "2756",
+            "state": "NSW",
+            "country": "AU",
+            "countryName": "AUSTRALIA",
+            "pafId": null,
+            "startDate": null,
+            "endDate": null,
+            "coords": null,
+            "careOf": null,
+            "main": true,
+            "formatted": true,
+            "unformattedAddress": "15 GREENWAY CRESCENT, WINDSOR, NSW, 2756, AU",
+            "poBox": null,
+            "level": null,
+            "stairCase": null,
+            "entrance": null,
+            "suburb": null,
+            "cityDistrict": null,
+            "island": null,
+            "house": null,
+            "stateDistrict": null,
+            "countryRegion": null,
+            "sourceApi": "ASIC",
+            "sourceRole": "Director",
+            "raw": [
+              {
+                "label": "houseNumber",
+                "value": "15"
+              },
+              {
+                "label": "street",
+                "value": "Greenway Crescent"
+              },
+              {
+                "label": "city",
+                "value": "Windsor"
+              },
+              {
+                "label": "state",
+                "value": "NSW"
+              },
+              {
+                "label": "postalCode",
+                "value": "2756"
+              },
+              {
+                "label": "country",
+                "value": "AUSTRALIA"
+              },
+              {
+                "label": "countryCode",
+                "value": "AU"
+              }
+            ],
+            "modified": null
+          }
+        ],
+        "beneficialOwnership": 0,
+        "nonBeneficialOwnership": 25,
+        "ownershipTotal": 25,
+        "roles": [
+          "Director"
+        ],
+        "openSearch": "",
+        "country": "AU",
+        "signatory": "",
+        "pepAndSanctions": "",
+        "mediaCheck": "",
+        "flags": []
+      },
+      {
+        "skycId": "",
+        "firstName": "KARINA",
+        "middleName": "",
+        "lastName": "GROTH",
+        "dob": "04-09-1974",
+        "verificationId": "unknown",
+        "addresses": [
+          {
+            "type": "Physical Address",
+            "lines": [],
+            "unit": null,
+            "number": "50",
+            "street": "Robertson Street",
+            "neighbourhood": null,
+            "city": "Kurrajong",
+            "postalCode": "2758",
+            "state": "NSW",
+            "country": "AU",
+            "countryName": "AUSTRALIA",
+            "pafId": null,
+            "startDate": null,
+            "endDate": null,
+            "coords": null,
+            "careOf": null,
+            "main": true,
+            "formatted": true,
+            "unformattedAddress": "50 ROBERTSON STREET, KURRAJONG, NSW, 2758, AU",
+            "poBox": null,
+            "level": null,
+            "stairCase": null,
+            "entrance": null,
+            "suburb": null,
+            "cityDistrict": null,
+            "island": null,
+            "house": null,
+            "stateDistrict": null,
+            "countryRegion": null,
+            "sourceApi": "ASIC",
+            "sourceRole": "Director",
+            "raw": [
+              {
+                "label": "houseNumber",
+                "value": "50"
+              },
+              {
+                "label": "street",
+                "value": "Robertson Street"
+              },
+              {
+                "label": "city",
+                "value": "Kurrajong"
+              },
+              {
+                "label": "state",
+                "value": "NSW"
+              },
+              {
+                "label": "postalCode",
+                "value": "2758"
+              },
+              {
+                "label": "country",
+                "value": "AUSTRALIA"
+              },
+              {
+                "label": "countryCode",
+                "value": "AU"
+              }
+            ],
+            "modified": null
+          }
+        ],
+        "beneficialOwnership": 0,
+        "nonBeneficialOwnership": 25,
+        "ownershipTotal": 25,
+        "roles": [
+          "Director"
+        ],
+        "openSearch": "",
+        "country": "AU",
+        "signatory": "",
+        "pepAndSanctions": "",
+        "mediaCheck": "",
+        "flags": []
+      }
+    ],
+    "nonPersons": [],
+    "flagsToInvestigate": [
+      {
+        "colour": "Red",
+        "name": "GROTH FAMILY INVESTMENTS PTY. LIMITED ",
+        "flagDetail": "Non Beneficially Held Shares detected, with ownership greater than 25% of the investigated entity.",
+        "descriptor": "nonBeneficiallyHeldSharesFlag"
+      },
+      {
+        "colour": "Blue",
+        "name": "GROTH FAMILY INVESTMENTS PTY. LIMITED ",
+        "flagDetail": "No GST Registration",
+        "descriptor": "GSTFlag"
+      },
+      {
+        "colour": "Red",
+        "name": "FOX BUTTIGIEG FAMILY INVESTMENTS PTY. LIMITED ",
+        "flagDetail": "Non Beneficially Held Shares detected, with ownership greater than 25% of the investigated entity.",
+        "descriptor": "nonBeneficiallyHeldSharesFlag"
+      },
+      {
+        "colour": "Blue",
+        "name": "FOX BUTTIGIEG FAMILY INVESTMENTS PTY. LIMITED ",
+        "flagDetail": "No GST Registration",
+        "descriptor": "GSTFlag"
+      },
+      {
+        "colour": "Orange",
+        "name": "PUNCH LOVE PTY LTD ",
+        "flagDetail": "No Significant Shareholders",
+        "descriptor": "noSignificantShareholders"
+      }
+    ]
+  }
+}

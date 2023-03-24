@@ -1,0 +1,324 @@
+{
+  "response": true,
+  "message": "New application created successfully",
+  "responseCode": "SKYC-200",
+  "applicationId": "0000-0000-0000-0000",
+  "data": {
+    "applicationId": "1223-8677-8398-6368",
+    "treeUrl": "http://www.verify.simplekyc.com/autologin/2?expires=2267972057&path=S-QQBF0Ut0EVJJTUVZkQtM1LpBXYtUWZyR3L-S&signature=a84c1737f95e397e39682f247550b2515ac867ce9639be8bf7433d4699997cc2",
+    "reportUrl": "http://www.verify.simplekyc.com/autologin/2?expires=2267972057&path=S-QQBF0Ut0EVJJTUVZkQtM1L0J3bwVmctkGch9SZyVHdjVnc0N3L-S&signature=16b2a5bdf08507b79f86548fe2781b7aac3fea8e2ab4e31d4eb9db3ba6223b87",
+    "guestUrl": "http://www.verify.simplekyc.com/autologin/2?expires=2267972057&path=S-QQBFUes52bkFWZy9zUt0EVJJTUVZkQtM1LpBXYtUWZyR3L-S&signature=1d60bbe106110a1aef49b9230d8316c07d411871b63b97d1f3dd75cc575a6174",
+    "pdfUrl": "http://www.verify.simplekyc.com/structure/preview-report/download/L-eyJpdiI6IlYyaDVnR1VPeFFIbnFaejVpcFNWQWc9PSIsInZhbHVlIjoiQk1wb3NONFk4TGplZ1VleGF2eURudz09IiwibWFjIjoiM2JmYzc0YWFiNGQ4NzhiYzEwZjcwMmIyYjRhMmM0YzYwZDNlYzcyZDRjZTg1Y2Q1YzhlMTFhN2FhZWMyYzA0OSJ9-L?token=1109109838",
+    "businessOverview": {
+      "registeredOffice": {
+        "type": "Registered Office",
+        "lines": [
+          "LEVEL 5, 11-17 YORK STREET"
+        ],
+        "unit": "suite 4",
+        "number": "2",
+        "street": "Centro Avenue",
+        "neighbourhood": "string",
+        "city": "Madrid",
+        "postalCode": "6008",
+        "state": "WA",
+        "country": "AU",
+        "countryName": "AUSTRALIA",
+        "pafId": "string",
+        "startDate": "24-10-2021",
+        "endDate": "24-12-2021",
+        "coords": {
+          "lat": "-42.872543",
+          "lng": "147.32268"
+        },
+        "careOf": "string",
+        "main": true,
+        "formatted": true,
+        "unformattedAddress": "SUITE 4, 2 CENTRO AVENUE, SUBIACO, WA, 6008, AU, AU",
+        "poBox": "string",
+        "level": "level 5",
+        "stairCase": "string",
+        "entrance": "string",
+        "suburb": "subiaco",
+        "cityDistrict": "string",
+        "island": "string",
+        "house": "string",
+        "stateDistrict": "string",
+        "countryRegion": "string",
+        "sourceApi": "ASIC",
+        "sourceRole": "Director",
+        "raw": [
+          {
+            "label": "unit",
+            "value": "suite 4"
+          }
+        ],
+        "modified": false
+      },
+      "principalPlaceOfBusiness": {
+        "type": "Registered Office",
+        "lines": [
+          "LEVEL 5, 11-17 YORK STREET"
+        ],
+        "unit": "suite 4",
+        "number": "2",
+        "street": "Centro Avenue",
+        "neighbourhood": "string",
+        "city": "Madrid",
+        "postalCode": "6008",
+        "state": "WA",
+        "country": "AU",
+        "countryName": "AUSTRALIA",
+        "pafId": "string",
+        "startDate": "24-10-2021",
+        "endDate": "24-12-2021",
+        "coords": {
+          "lat": "-42.872543",
+          "lng": "147.32268"
+        },
+        "careOf": "string",
+        "main": true,
+        "formatted": true,
+        "unformattedAddress": "SUITE 4, 2 CENTRO AVENUE, SUBIACO, WA, 6008, AU, AU",
+        "poBox": "string",
+        "level": "level 5",
+        "stairCase": "string",
+        "entrance": "string",
+        "suburb": "subiaco",
+        "cityDistrict": "string",
+        "island": "string",
+        "house": "string",
+        "stateDistrict": "string",
+        "countryRegion": "string",
+        "sourceApi": "ASIC",
+        "sourceRole": "Director",
+        "raw": [
+          {
+            "label": "unit",
+            "value": "suite 4"
+          }
+        ],
+        "modified": false
+      },
+      "mailingAddress": {
+        "type": "Registered Office",
+        "lines": [
+          "LEVEL 5, 11-17 YORK STREET"
+        ],
+        "unit": "suite 4",
+        "number": "2",
+        "street": "Centro Avenue",
+        "neighbourhood": "string",
+        "city": "Madrid",
+        "postalCode": "6008",
+        "state": "WA",
+        "country": "AU",
+        "countryName": "AUSTRALIA",
+        "pafId": "string",
+        "startDate": "24-10-2021",
+        "endDate": "24-12-2021",
+        "coords": {
+          "lat": "-42.872543",
+          "lng": "147.32268"
+        },
+        "careOf": "string",
+        "main": true,
+        "formatted": true,
+        "unformattedAddress": "SUITE 4, 2 CENTRO AVENUE, SUBIACO, WA, 6008, AU, AU",
+        "poBox": "string",
+        "level": "level 5",
+        "stairCase": "string",
+        "entrance": "string",
+        "suburb": "subiaco",
+        "cityDistrict": "string",
+        "island": "string",
+        "house": "string",
+        "stateDistrict": "string",
+        "countryRegion": "string",
+        "sourceApi": "ASIC",
+        "sourceRole": "Director",
+        "raw": [
+          {
+            "label": "unit",
+            "value": "suite 4"
+          }
+        ],
+        "modified": false
+      },
+      "abrAddress": "QLD, 4510 Effective from: 11 Nov 2005",
+      "website": "crawco.com",
+      "email": "tim@crawco.com",
+      "duns": 753773097,
+      "dateOfEstablishment": "07-10-2015",
+      "countryOfEstablishment": "Afghanistan",
+      "typeOfCompany": "Australian Proprietary Company",
+      "companyClass": "Limited By Shares",
+      "companySubclass": "Proprietary Company",
+      "typeOfNonProfit": "N/A",
+      "phone": "07 47721455",
+      "parentCompany": "Big Company Pty Ltd",
+      "lineOfBusiness": "COMPUTER AND DATA PROCESSING SERVICES",
+      "sicCode": "7379: Operates computer related services",
+      "gstStatus": "Not currently registered for GST",
+      "abnLastUpdated": "30-11-2005",
+      "typeOfTrust": "Not Provided",
+      "typeOfDistribution": "Discretionary",
+      "legalBusinessNameOnAbr": "The Trustee for 2-14 Elsie Street Unit Trust",
+      "legalBusinessName": "SIMPLE KYC PTY LTD",
+      "companyNumber": "114944820",
+      "companyNumberStatus": "Registered"
+    },
+    "persons": [
+      {
+        "skycId": "string",
+        "firstName": "Tim",
+        "middleName": "Yummy",
+        "lastName": "Tam",
+        "addresses": [
+          {
+            "type": "Registered Office",
+            "lines": [
+              "LEVEL 5, 11-17 YORK STREET"
+            ],
+            "unit": "suite 4",
+            "number": "2",
+            "street": "Centro Avenue",
+            "neighbourhood": "string",
+            "city": "Madrid",
+            "postalCode": "6008",
+            "state": "WA",
+            "country": "AU",
+            "countryName": "AUSTRALIA",
+            "pafId": "string",
+            "startDate": "24-10-2021",
+            "endDate": "24-12-2021",
+            "coords": {
+              "lat": "-42.872543",
+              "lng": "147.32268"
+            },
+            "careOf": "string",
+            "main": true,
+            "formatted": true,
+            "unformattedAddress": "SUITE 4, 2 CENTRO AVENUE, SUBIACO, WA, 6008, AU, AU",
+            "poBox": "string",
+            "level": "level 5",
+            "stairCase": "string",
+            "entrance": "string",
+            "suburb": "subiaco",
+            "cityDistrict": "string",
+            "island": "string",
+            "house": "string",
+            "stateDistrict": "string",
+            "countryRegion": "string",
+            "sourceApi": "ASIC",
+            "sourceRole": "Director",
+            "raw": [
+              {
+                "label": "unit",
+                "value": "suite 4"
+              }
+            ],
+            "modified": false
+          }
+        ],
+        "country": "AU",
+        "ownershipTotal": 61,
+        "beneficialOwnership": 50.5,
+        "nonBeneficialOwnership": 10.5,
+        "roles": [
+          "director"
+        ],
+        "dob": "30-12-1970",
+        "signatory": "unknown",
+        "verificationId": "unknown",
+        "pepAndSanctions": "no-match",
+        "mediaCheck": "no-match",
+        "openSearch": "string",
+        "flags": [
+          "string"
+        ]
+      }
+    ],
+    "nonPersons": [
+      {
+        "skycId": "string",
+        "name": [
+          {
+            "type": "business name",
+            "value": "PERISTASIS PTY LTD"
+          }
+        ],
+        "entityType": "company",
+        "addresses": [
+          {
+            "type": "Registered Office",
+            "lines": [
+              "LEVEL 5, 11-17 YORK STREET"
+            ],
+            "unit": "suite 4",
+            "number": "2",
+            "street": "Centro Avenue",
+            "neighbourhood": "string",
+            "city": "Madrid",
+            "postalCode": "6008",
+            "state": "WA",
+            "country": "AU",
+            "countryName": "AUSTRALIA",
+            "pafId": "string",
+            "startDate": "24-10-2021",
+            "endDate": "24-12-2021",
+            "coords": {
+              "lat": "-42.872543",
+              "lng": "147.32268"
+            },
+            "careOf": "string",
+            "main": true,
+            "formatted": true,
+            "unformattedAddress": "SUITE 4, 2 CENTRO AVENUE, SUBIACO, WA, 6008, AU, AU",
+            "poBox": "string",
+            "level": "level 5",
+            "stairCase": "string",
+            "entrance": "string",
+            "suburb": "subiaco",
+            "cityDistrict": "string",
+            "island": "string",
+            "house": "string",
+            "stateDistrict": "string",
+            "countryRegion": "string",
+            "sourceApi": "ASIC",
+            "sourceRole": "Director",
+            "raw": [
+              {
+                "label": "unit",
+                "value": "suite 4"
+              }
+            ],
+            "modified": false
+          }
+        ],
+        "country": "AU",
+        "ownershipTotal": 61,
+        "beneficialOwnership": 50.5,
+        "nonBeneficialOwnership": 10.5,
+        "roles": [
+          "director"
+        ],
+        "signatory": "unknown",
+        "pepAndSanctions": "no-match",
+        "mediaCheck": "no-match",
+        "openSearch": "string",
+        "flags": [
+          "string"
+        ]
+      }
+    ],
+    "flagsToInvestigate": [
+      {
+        "colour": "Red",
+        "name": "Simple Co Pty Ltd",
+        "flagDetail": "Ownership for investigated entity is NOT fully accounted.",
+        "descriptor": "unaccountedSharesFlag"
+      }
+    ]
+  }
+}
