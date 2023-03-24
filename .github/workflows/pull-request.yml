@@ -70,7 +70,7 @@ jobs:
         php-versions: ['8.0']
         test-group: ['tests/Unit', 'tests/Feature --exclude-group FAM,Slow,Lixi,Serviceability,Lenders', 'tests/Feature --group FAM,Slow', 'tests/Feature --group=Lixi,Serviceability,Lenders']
     runs-on: ubuntu-20.04
-    if: {{ github.ref != 'refs/heads/master' && github.event.pull_request.draft == false }}
+    if: ${{ github.ref != 'refs/heads/master' && github.event.pull_request.draft == false }}
     # Docs: https://docs.github.com/en/actions/using-containerized-services
     services:
       mariadb:
