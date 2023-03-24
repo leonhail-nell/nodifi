@@ -65,7 +65,7 @@ abstract class CalculationEngine
         // or we need to return it relative to the resource that is loaded.
         /** @var \App\Models\Application\Application */
         $record = $resource === 'applications'
-            ? $application
+            ? $application->refresh()
             : Resources::getModel($resource)->with('application')->firstWhere('id', $resourceId)->application;
 
         // Create a calculation record in the database.
