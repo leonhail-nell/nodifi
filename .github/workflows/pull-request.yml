@@ -6,6 +6,8 @@ on:
       - master
   pull_request:
     types: [opened, review_requested, ready_for_review]
+    paths-ignore:
+      - '.github/workflows/**.yml'
 
 jobs:
   php-security:
