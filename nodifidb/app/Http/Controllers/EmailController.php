@@ -59,7 +59,7 @@ class EmailController extends Controller
 
         tap(Arr::get($config, 'mailers.smtp') ?: [], function (array $config) {
             config([
-                'mail.mailers.smtp.transport' => $config['transport'] ?? 'smtp',
+                'mail.mailers.smtp.transport' => $config['transport'] ?? null,
                 'mail.mailers.smtp.host' => $config['host'] ?? null,
                 'mail.mailers.smtp.port' => $config['port'] ?? null,
                 'mail.mailers.smtp.encryption' => $config['encryption'] ?? null,
