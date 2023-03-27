@@ -163,6 +163,11 @@ class Liability extends Model
         return LiabilityKind::tryFrom($this->kind_id)?->equals(LiabilityKind::creditCard()) ?: false;
     }
 
+    public function isUnsecuredPersonalLoan(): bool
+    {
+        return LiabilityKind::tryFrom($this->kind_id)?->equals(LiabilityKind::unsecuredPersonalLoan()) ?: false;
+    }
+
     public function getLiabilityKindAttribute(): ?LiabilityKind
     {
         return $this->getEnum(LiabilityKind::class, $this->kind_id);
