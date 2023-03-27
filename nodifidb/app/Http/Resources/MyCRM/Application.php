@@ -5,6 +5,7 @@ namespace App\Http\Resources\MyCRM;
 use App\Nodifi\Enum\Values\Frequency;
 use App\Nodifi\Support\NormalisePaymentFrequency;
 use Illuminate\Http\Resources\Json\JsonResource;
+use Illuminate\Support\Str;
 
 /**
  * @mixin \App\Models\Application\Application
@@ -34,7 +35,7 @@ class Application extends JsonResource
             'repayment-frequency' => $this->loan->actual_payment_frequency,
             'loan-term' => $this->loan->actual_term_months,
             'referrer-commission' => $this->loan->actual_partner_split,
-            'referral-id' => strtolower(sprintf('%s-%s', tenant()->name, $this->id)),
+            'referral-id' => strtolower(sprintf('%s-%s', Str::of(tenant()->name)->snake('_'), $this->id)),
             'referral-agent' => $this->credit_officer_name,
         ];
     }
