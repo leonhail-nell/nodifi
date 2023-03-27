@@ -74,7 +74,7 @@ Route::middleware([
                     Route::get('/{appendix?}', BrokerBibleController::class)->name('run-broker-bible');
                 });
 
-                Route::prefix('my-crm')->group(function () {
+                Route::prefix('mycrm')->group(function () {
                     Route::get('/{applicationId}', Api\MyCRMController::class)->name('mycrm.application');
                 });
 

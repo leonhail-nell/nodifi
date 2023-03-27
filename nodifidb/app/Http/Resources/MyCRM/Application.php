@@ -14,6 +14,8 @@ class Application extends JsonResource
 {
     public function toArray($request)
     {
+        $this->load(['purchases', 'loan']);
+
         return [
             'id' => $this->id,
             'guid' => $this->guid,
@@ -25,7 +27,7 @@ class Application extends JsonResource
             'settlement-date' => '', // new field on application from salesforce
             'closed-reason' => '', // new field on application from salesforce
             'purpose' => $this->loan->lead_purpose,
-            'security-type' => $this->loan->kind_id == '9-2' ? $this->loan->kind->name : $this->loan->kind->parent->name,
+            'security-type' => $this->loan->kind_id == '9-2' ? $this->loan->kind->name : $this->loan->kind->parent->name, // vehicle is a parent but also a selectable category
             'lender-reference' => $this->loan->actual_lender_reference,
             'lender-submission-reference' => $this->successfulLenderSubmission->external_reference ?? '',
             'loan-amount' => $this->loan->actual_total_amount_financed,
