@@ -1,13 +1,13 @@
 kind_id: 5-2
-business_legal_name: 'ROYAL AUTOMOBILE ASSOCIATION OF SOUTH AUSTRALIA INCORPORATED'
+business_legal_name: 'Royal Automobile Association Of South Australia Incorporated'
 abn_number: ''
 acn_number: '020001807'
 business_phone_number: ''
-registered_business_name: 'ROYAL AUTOMOBILE ASSOCIATION OF SOUTH AUSTRALIA INCORPORATED'
+registered_business_name: 'Royal Automobile Association Of South Australia Incorporated'
 nature_of_business: 'Provides roadside assistance and insurance services; Operates as a club and trav'
-date_registered_abn: null
-date_registered_gst: null
-gst_registered: 'No'
+date_registered_abn: '2000-07-01'
+date_registered_gst: '2000-07-01'
+gst_registered: 'Yes'
 deposit_available: 'No'
 last_tax_return_available: 'No'
 cash_flow_forecast_available: 'No'

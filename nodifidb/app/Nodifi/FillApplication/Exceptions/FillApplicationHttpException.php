@@ -6,6 +6,7 @@ namespace App\Nodifi\FillApplication\Exceptions;
 
 use Illuminate\Http\Response;
 use Symfony\Component\HttpKernel\Exception\HttpException;
+use Throwable;
 
 class FillApplicationHttpException extends HttpException
 {
@@ -27,9 +28,9 @@ class FillApplicationHttpException extends HttpException
         return new static(Response::HTTP_BAD_REQUEST, static::NOT_COMMERCIAL_COMPANY);
     }
 
-    public static function failed(): static
+    public static function failed(Throwable $previous = null): static
     {
-        return new static(Response::HTTP_BAD_REQUEST, static::FAILED);
+        return new static(Response::HTTP_BAD_REQUEST, static::FAILED, $previous);
     }
 
     public static function dataUnavailable(): static

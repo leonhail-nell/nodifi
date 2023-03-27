@@ -16,6 +16,8 @@ class SimpleKycError
 
     public const ERROR_NOT_FOUND = 'SK-400-4';
 
+    public const ERROR_INCOMPLETE = 'SK-400-26';
+
     protected string $code;
 
     protected array $errors = [

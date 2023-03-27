@@ -1,0 +1,821 @@
+{
+  "response": true,
+  "message": "OK. New application created successfully",
+  "applicationId": "1530-3195-4539-1174",
+  "responseCode": "SKYC-200",
+  "data": {
+    "applicationId": "1530-3195-4539-1174",
+    "treeUrl": "https:\/\/purple-uat.simplekyc.com\/autologin\/16?expires=2310595022&path=S-QQBF0Ut0kaRVTUVZkQtM1LpBXYtUWZyR3L-S&signature=b313d184173b7b51161c2d2f326141ac5e9ea826569785130dc2b27ac9a67404",
+    "reportUrl": "https:\/\/purple-uat.simplekyc.com\/autologin\/16?expires=2310595022&path=S-QQBF0Ut0kaRVTUVZkQtM1L0J3bwVmctkGch9SZyVHdjVnc0N3L-S&signature=bb0fabac70631b4c0cef824c3286b8266c4f6a5a7058f9d28aea7cb6732ba770",
+    "guestUrl": "https:\/\/purple-uat.simplekyc.com\/autologin\/16?expires=2310595022&path=S-QQBFUes52bkFWZy9zUt0kaRVTUVZkQtM1LpBXYtUWZyR3L-S&signature=4b432fe05b04d31f6eeb256f50f2a169accd4e6e4ee24da06f6d1d308deb0600",
+    "pdfUrl": "https:\/\/purple-uat.simplekyc.com\/structure\/preview-report\/download\/L-eyJpdiI6IkpTTE13blBBbkhTRXdSYlwvQ0pOcEVBPT0iLCJ2YWx1ZSI6Ik85cHpHc21vbHRlbjdsZ0dXM0Nodmc9PSIsIm1hYyI6IjRiZTRmYzM5YTVjY2JhMmE4ZjA5NjZhZThiYjVmNzdiMzYwMzM3NGY3NDliMDI4MWM0MWMzNTNlYzgyZjgxMTMifQ-L?token=741744311",
+    "businessOverview": {
+      "registeredOffice": null,
+      "principalPlaceOfBusiness": null,
+      "mailingAddress": null,
+      "abrAddress": "SA, 5031 Effective from: 24 Sep 2014",
+      "website": "raa.com.au",
+      "email": "",
+      "duns": 756175121,
+      "dateOfEstablishment": "01-07-2000",
+      "countryOfEstablishment": "Australia",
+      "typeOfCompany": "Other Incorporated Entity",
+      "companyClass": "Does Not Have An Equivalent Australian Liability",
+      "companySubclass": "Registrable Australian Corporation - Association",
+      "typeOfNonProfit": "N\/A",
+      "phone": "08 82024600",
+      "parentCompany": "",
+      "lineOfBusiness": "Provides roadside assistance and insurance services; Operates as a club and travel agency; Holding company",
+      "sicCode": "8699: Operates  membership organizations 7549: Provides  automotive services 4724: Operates travel agencies 6141: Engaged as personal credit institutions 6719: Engaged as holding companies ",
+      "gstStatus": "Effective from: 01 Jul 2000",
+      "abnLastUpdated": "14-08-2022",
+      "typeOfTrust": "",
+      "typeOfDistribution": "",
+      "legalBusinessNameOnAbr": "",
+      "legalBusinessName": "ROYAL AUTOMOBILE ASSOCIATION OF SOUTH AUSTRALIA INCORPORATED",
+      "companyNumber": "020001807",
+      "companyNumberStatus": "Registered"
+    },
+    "persons": [
+      {
+        "skycId": "",
+        "firstName": "ELIZABETH",
+        "middleName": "DIANA",
+        "lastName": "PERRY",
+        "dob": "03-10-1959",
+        "verificationId": "unknown",
+        "addresses": [
+          {
+            "type": "Physical Address",
+            "lines": [],
+            "unit": null,
+            "number": "7",
+            "street": "First Avenue",
+            "neighbourhood": null,
+            "city": null,
+            "postalCode": "5069",
+            "state": "SA",
+            "country": "AU",
+            "countryName": "AUSTRALIA",
+            "pafId": null,
+            "startDate": null,
+            "endDate": null,
+            "coords": null,
+            "careOf": null,
+            "main": true,
+            "formatted": true,
+            "unformattedAddress": "7 FIRST AVENUE, ST PETERS, SA, 5069, AU",
+            "poBox": null,
+            "level": null,
+            "stairCase": null,
+            "entrance": null,
+            "suburb": "St Peters",
+            "cityDistrict": null,
+            "island": null,
+            "house": null,
+            "stateDistrict": null,
+            "countryRegion": null,
+            "sourceApi": "ASIC",
+            "sourceRole": "Director",
+            "raw": [
+              {
+                "label": "houseNumber",
+                "value": "7"
+              },
+              {
+                "label": "street",
+                "value": "First Avenue"
+              },
+              {
+                "label": "suburb",
+                "value": "St Peters"
+              },
+              {
+                "label": "state",
+                "value": "SA"
+              },
+              {
+                "label": "postalCode",
+                "value": "5069"
+              },
+              {
+                "label": "country",
+                "value": "AUSTRALIA"
+              },
+              {
+                "label": "countryCode",
+                "value": "AU"
+              }
+            ],
+            "modified": null
+          }
+        ],
+        "beneficialOwnership": 0,
+        "nonBeneficialOwnership": 0,
+        "ownershipTotal": 0,
+        "roles": [
+          "Director"
+        ],
+        "openSearch": "",
+        "country": "AU",
+        "signatory": "",
+        "pepAndSanctions": "",
+        "mediaCheck": "",
+        "flags": []
+      },
+      {
+        "skycId": "",
+        "firstName": "JACQUELINE",
+        "middleName": "",
+        "lastName": "MCGILL",
+        "dob": "13-02-1968",
+        "verificationId": "unknown",
+        "addresses": [
+          {
+            "type": "Physical Address",
+            "lines": [],
+            "unit": null,
+            "number": "3",
+            "street": "Stuckey Avenue",
+            "neighbourhood": null,
+            "city": null,
+            "postalCode": "5032",
+            "state": "SA",
+            "country": "AU",
+            "countryName": "AUSTRALIA",
+            "pafId": null,
+            "startDate": null,
+            "endDate": null,
+            "coords": null,
+            "careOf": null,
+            "main": true,
+            "formatted": true,
+            "unformattedAddress": "3 STUCKEY AVENUE, UNDERDALE, SA, 5032, AU",
+            "poBox": null,
+            "level": null,
+            "stairCase": null,
+            "entrance": null,
+            "suburb": "Underdale",
+            "cityDistrict": null,
+            "island": null,
+            "house": null,
+            "stateDistrict": null,
+            "countryRegion": null,
+            "sourceApi": "ASIC",
+            "sourceRole": "Director",
+            "raw": [
+              {
+                "label": "houseNumber",
+                "value": "3"
+              },
+              {
+                "label": "street",
+                "value": "Stuckey Avenue"
+              },
+              {
+                "label": "suburb",
+                "value": "Underdale"
+              },
+              {
+                "label": "state",
+                "value": "SA"
+              },
+              {
+                "label": "postalCode",
+                "value": "5032"
+              },
+              {
+                "label": "country",
+                "value": "AUSTRALIA"
+              },
+              {
+                "label": "countryCode",
+                "value": "AU"
+              }
+            ],
+            "modified": null
+          }
+        ],
+        "beneficialOwnership": 0,
+        "nonBeneficialOwnership": 0,
+        "ownershipTotal": 0,
+        "roles": [
+          "Director"
+        ],
+        "openSearch": "",
+        "country": "AU",
+        "signatory": "",
+        "pepAndSanctions": "",
+        "mediaCheck": "",
+        "flags": []
+      },
+      {
+        "skycId": "",
+        "firstName": "SHARON",
+        "middleName": "RUTH",
+        "lastName": "STARICK",
+        "dob": "09-02-1971",
+        "verificationId": "unknown",
+        "addresses": [
+          {
+            "type": "Physical Address",
+            "lines": [],
+            "unit": null,
+            "number": null,
+            "street": "Bormann Road",
+            "neighbourhood": null,
+            "city": "Milendella",
+            "postalCode": "5237",
+            "state": "SA",
+            "country": "AU",
+            "countryName": "AUSTRALIA",
+            "pafId": null,
+            "startDate": null,
+            "endDate": null,
+            "coords": null,
+            "careOf": null,
+            "main": true,
+            "formatted": true,
+            "unformattedAddress": "BORMANN ROAD, MILENDELLA, SA, 5237, AU",
+            "poBox": null,
+            "level": null,
+            "stairCase": null,
+            "entrance": null,
+            "suburb": null,
+            "cityDistrict": null,
+            "island": null,
+            "house": null,
+            "stateDistrict": null,
+            "countryRegion": null,
+            "sourceApi": "ASIC",
+            "sourceRole": "Director",
+            "raw": [
+              {
+                "label": "street",
+                "value": "Bormann Road"
+              },
+              {
+                "label": "city",
+                "value": "Milendella"
+              },
+              {
+                "label": "state",
+                "value": "SA"
+              },
+              {
+                "label": "postalCode",
+                "value": "5237"
+              },
+              {
+                "label": "country",
+                "value": "AUSTRALIA"
+              },
+              {
+                "label": "countryCode",
+                "value": "AU"
+              }
+            ],
+            "modified": null
+          }
+        ],
+        "beneficialOwnership": 0,
+        "nonBeneficialOwnership": 0,
+        "ownershipTotal": 0,
+        "roles": [
+          "Director"
+        ],
+        "openSearch": "",
+        "country": "AU",
+        "signatory": "",
+        "pepAndSanctions": "",
+        "mediaCheck": "",
+        "flags": []
+      },
+      {
+        "skycId": "",
+        "firstName": "PETER",
+        "middleName": "ROBERT",
+        "lastName": "SIEBELS",
+        "dob": "09-08-1964",
+        "verificationId": "unknown",
+        "addresses": [
+          {
+            "type": "Physical Address",
+            "lines": [],
+            "unit": null,
+            "number": "79",
+            "street": "Rowley Road",
+            "neighbourhood": null,
+            "city": "Myponga",
+            "postalCode": "5202",
+            "state": "SA",
+            "country": "AU",
+            "countryName": "AUSTRALIA",
+            "pafId": null,
+            "startDate": null,
+            "endDate": null,
+            "coords": null,
+            "careOf": null,
+            "main": true,
+            "formatted": true,
+            "unformattedAddress": "79 ROWLEY ROAD, MYPONGA, SA, 5202, AU",
+            "poBox": null,
+            "level": null,
+            "stairCase": null,
+            "entrance": null,
+            "suburb": null,
+            "cityDistrict": null,
+            "island": null,
+            "house": null,
+            "stateDistrict": null,
+            "countryRegion": null,
+            "sourceApi": "ASIC",
+            "sourceRole": "Director",
+            "raw": [
+              {
+                "label": "houseNumber",
+                "value": "79"
+              },
+              {
+                "label": "street",
+                "value": "Rowley Road"
+              },
+              {
+                "label": "city",
+                "value": "Myponga"
+              },
+              {
+                "label": "state",
+                "value": "SA"
+              },
+              {
+                "label": "postalCode",
+                "value": "5202"
+              },
+              {
+                "label": "country",
+                "value": "AUSTRALIA"
+              },
+              {
+                "label": "countryCode",
+                "value": "AU"
+              }
+            ],
+            "modified": null
+          }
+        ],
+        "beneficialOwnership": 0,
+        "nonBeneficialOwnership": 0,
+        "ownershipTotal": 0,
+        "roles": [
+          "Director"
+        ],
+        "openSearch": "",
+        "country": "AU",
+        "signatory": "",
+        "pepAndSanctions": "",
+        "mediaCheck": "",
+        "flags": []
+      },
+      {
+        "skycId": "",
+        "firstName": "VICTORIA",
+        "middleName": "MARGARET",
+        "lastName": "ANGOVE",
+        "dob": "04-08-1977",
+        "verificationId": "unknown",
+        "addresses": [
+          {
+            "type": "Physical Address",
+            "lines": [],
+            "unit": null,
+            "number": "27",
+            "street": "Primrose Terrace",
+            "neighbourhood": null,
+            "city": null,
+            "postalCode": "5072",
+            "state": "SA",
+            "country": "AU",
+            "countryName": "AUSTRALIA",
+            "pafId": null,
+            "startDate": null,
+            "endDate": null,
+            "coords": null,
+            "careOf": null,
+            "main": true,
+            "formatted": true,
+            "unformattedAddress": "27 PRIMROSE TERRACE, ROSSLYN PARK, SA, 5072, AU",
+            "poBox": null,
+            "level": null,
+            "stairCase": null,
+            "entrance": null,
+            "suburb": "Rosslyn Park",
+            "cityDistrict": null,
+            "island": null,
+            "house": null,
+            "stateDistrict": null,
+            "countryRegion": null,
+            "sourceApi": "ASIC",
+            "sourceRole": "Director",
+            "raw": [
+              {
+                "label": "houseNumber",
+                "value": "27"
+              },
+              {
+                "label": "street",
+                "value": "Primrose Terrace"
+              },
+              {
+                "label": "suburb",
+                "value": "Rosslyn Park"
+              },
+              {
+                "label": "state",
+                "value": "SA"
+              },
+              {
+                "label": "postalCode",
+                "value": "5072"
+              },
+              {
+                "label": "country",
+                "value": "AUSTRALIA"
+              },
+              {
+                "label": "countryCode",
+                "value": "AU"
+              }
+            ],
+            "modified": null
+          }
+        ],
+        "beneficialOwnership": 0,
+        "nonBeneficialOwnership": 0,
+        "ownershipTotal": 0,
+        "roles": [
+          "Director"
+        ],
+        "openSearch": "",
+        "country": "AU",
+        "signatory": "",
+        "pepAndSanctions": "",
+        "mediaCheck": "",
+        "flags": []
+      },
+      {
+        "skycId": "",
+        "firstName": "KATHRYN",
+        "middleName": "JOY",
+        "lastName": "GRAMP",
+        "dob": "24-05-1959",
+        "verificationId": "unknown",
+        "addresses": [
+          {
+            "type": "Physical Address",
+            "lines": [],
+            "unit": null,
+            "number": "40",
+            "street": "Dutton Terrace",
+            "neighbourhood": null,
+            "city": null,
+            "postalCode": "5081",
+            "state": "SA",
+            "country": "AU",
+            "countryName": "AUSTRALIA",
+            "pafId": null,
+            "startDate": null,
+            "endDate": null,
+            "coords": null,
+            "careOf": null,
+            "main": true,
+            "formatted": true,
+            "unformattedAddress": "40 DUTTON TERRACE, MEDINDIE, SA, 5081, AU",
+            "poBox": null,
+            "level": null,
+            "stairCase": null,
+            "entrance": null,
+            "suburb": "Medindie",
+            "cityDistrict": null,
+            "island": null,
+            "house": null,
+            "stateDistrict": null,
+            "countryRegion": null,
+            "sourceApi": "ASIC",
+            "sourceRole": "Director",
+            "raw": [
+              {
+                "label": "houseNumber",
+                "value": "40"
+              },
+              {
+                "label": "street",
+                "value": "Dutton Terrace"
+              },
+              {
+                "label": "suburb",
+                "value": "Medindie"
+              },
+              {
+                "label": "state",
+                "value": "SA"
+              },
+              {
+                "label": "postalCode",
+                "value": "5081"
+              },
+              {
+                "label": "country",
+                "value": "AUSTRALIA"
+              },
+              {
+                "label": "countryCode",
+                "value": "AU"
+              }
+            ],
+            "modified": null
+          }
+        ],
+        "beneficialOwnership": 0,
+        "nonBeneficialOwnership": 0,
+        "ownershipTotal": 0,
+        "roles": [
+          "Director"
+        ],
+        "openSearch": "",
+        "country": "AU",
+        "signatory": "",
+        "pepAndSanctions": "",
+        "mediaCheck": "",
+        "flags": []
+      },
+      {
+        "skycId": "",
+        "firstName": "MARTIN",
+        "middleName": "WILLIAM",
+        "lastName": "SMALL",
+        "dob": "23-02-1966",
+        "verificationId": "unknown",
+        "addresses": [
+          {
+            "type": "Physical Address",
+            "lines": [],
+            "unit": null,
+            "number": "38b",
+            "street": "Devonshire Street",
+            "neighbourhood": null,
+            "city": null,
+            "postalCode": "5062",
+            "state": "SA",
+            "country": "AU",
+            "countryName": "AUSTRALIA",
+            "pafId": null,
+            "startDate": null,
+            "endDate": null,
+            "coords": null,
+            "careOf": null,
+            "main": true,
+            "formatted": true,
+            "unformattedAddress": "38B DEVONSHIRE STREET, HAWTHORN, SA, 5062, AU",
+            "poBox": null,
+            "level": null,
+            "stairCase": null,
+            "entrance": null,
+            "suburb": "Hawthorn",
+            "cityDistrict": null,
+            "island": null,
+            "house": null,
+            "stateDistrict": null,
+            "countryRegion": null,
+            "sourceApi": "ASIC",
+            "sourceRole": "Director",
+            "raw": [
+              {
+                "label": "houseNumber",
+                "value": "38b"
+              },
+              {
+                "label": "street",
+                "value": "Devonshire Street"
+              },
+              {
+                "label": "suburb",
+                "value": "Hawthorn"
+              },
+              {
+                "label": "state",
+                "value": "SA"
+              },
+              {
+                "label": "postalCode",
+                "value": "5062"
+              },
+              {
+                "label": "country",
+                "value": "AUSTRALIA"
+              },
+              {
+                "label": "countryCode",
+                "value": "AU"
+              }
+            ],
+            "modified": null
+          }
+        ],
+        "beneficialOwnership": 0,
+        "nonBeneficialOwnership": 0,
+        "ownershipTotal": 0,
+        "roles": [
+          "Director"
+        ],
+        "openSearch": "",
+        "country": "AU",
+        "signatory": "",
+        "pepAndSanctions": "",
+        "mediaCheck": "",
+        "flags": []
+      },
+      {
+        "skycId": "",
+        "firstName": "DAVID",
+        "middleName": "JOHN",
+        "lastName": "OSBORN",
+        "dob": "29-01-1968",
+        "verificationId": "unknown",
+        "addresses": [
+          {
+            "type": "Physical Address",
+            "lines": [],
+            "unit": null,
+            "number": "1",
+            "street": "Devonshire Street",
+            "neighbourhood": null,
+            "city": null,
+            "postalCode": "5081",
+            "state": "SA",
+            "country": "AU",
+            "countryName": "AUSTRALIA",
+            "pafId": null,
+            "startDate": null,
+            "endDate": null,
+            "coords": null,
+            "careOf": null,
+            "main": true,
+            "formatted": true,
+            "unformattedAddress": "1 DEVONSHIRE STREET, WALKERVILLE, SA, 5081, AU",
+            "poBox": null,
+            "level": null,
+            "stairCase": null,
+            "entrance": null,
+            "suburb": "Walkerville",
+            "cityDistrict": null,
+            "island": null,
+            "house": null,
+            "stateDistrict": null,
+            "countryRegion": null,
+            "sourceApi": "ASIC",
+            "sourceRole": "Director",
+            "raw": [
+              {
+                "label": "houseNumber",
+                "value": "1"
+              },
+              {
+                "label": "street",
+                "value": "Devonshire Street"
+              },
+              {
+                "label": "suburb",
+                "value": "Walkerville"
+              },
+              {
+                "label": "state",
+                "value": "SA"
+              },
+              {
+                "label": "postalCode",
+                "value": "5081"
+              },
+              {
+                "label": "country",
+                "value": "AUSTRALIA"
+              },
+              {
+                "label": "countryCode",
+                "value": "AU"
+              }
+            ],
+            "modified": null
+          }
+        ],
+        "beneficialOwnership": 0,
+        "nonBeneficialOwnership": 0,
+        "ownershipTotal": 0,
+        "roles": [
+          "Director"
+        ],
+        "openSearch": "",
+        "country": "AU",
+        "signatory": "",
+        "pepAndSanctions": "",
+        "mediaCheck": "",
+        "flags": []
+      },
+      {
+        "skycId": "",
+        "firstName": "STEPHEN",
+        "middleName": "MARK",
+        "lastName": "HOLMES",
+        "dob": "08-05-1955",
+        "verificationId": "unknown",
+        "addresses": [
+          {
+            "type": "Physical Address",
+            "lines": [],
+            "unit": null,
+            "number": "31",
+            "street": "Burtoon Street",
+            "neighbourhood": null,
+            "city": "Clare",
+            "postalCode": "5453",
+            "state": "SA",
+            "country": "AU",
+            "countryName": "AUSTRALIA",
+            "pafId": null,
+            "startDate": null,
+            "endDate": null,
+            "coords": null,
+            "careOf": null,
+            "main": true,
+            "formatted": true,
+            "unformattedAddress": "31 BURTOON STREET, CLARE, SA, 5453, AU",
+            "poBox": null,
+            "level": null,
+            "stairCase": null,
+            "entrance": null,
+            "suburb": null,
+            "cityDistrict": null,
+            "island": null,
+            "house": null,
+            "stateDistrict": null,
+            "countryRegion": null,
+            "sourceApi": "ASIC",
+            "sourceRole": "Director",
+            "raw": [
+              {
+                "label": "houseNumber",
+                "value": "31"
+              },
+              {
+                "label": "street",
+                "value": "Burtoon Street"
+              },
+              {
+                "label": "city",
+                "value": "Clare"
+              },
+              {
+                "label": "state",
+                "value": "SA"
+              },
+              {
+                "label": "postalCode",
+                "value": "5453"
+              },
+              {
+                "label": "country",
+                "value": "AUSTRALIA"
+              },
+              {
+                "label": "countryCode",
+                "value": "AU"
+              }
+            ],
+            "modified": null
+          }
+        ],
+        "beneficialOwnership": 0,
+        "nonBeneficialOwnership": 0,
+        "ownershipTotal": 0,
+        "roles": [
+          "Director"
+        ],
+        "openSearch": "",
+        "country": "AU",
+        "signatory": "",
+        "pepAndSanctions": "",
+        "mediaCheck": "",
+        "flags": []
+      }
+    ],
+    "nonPersons": [],
+    "flagsToInvestigate": [
+      {
+        "colour": "Orange",
+        "name": "ROYAL AUTOMOBILE ASSOCIATION OF SOUTH AUSTRALIA INCORPORATED ",
+        "flagDetail": "No Significant Shareholders",
+        "descriptor": "noSignificantShareholders"
+      }
+    ]
+  }
+}

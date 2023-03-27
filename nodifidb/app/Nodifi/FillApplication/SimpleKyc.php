@@ -13,26 +13,26 @@ use App\Nodifi\Enum\Kinds\Part as KindsPart;
 use App\Nodifi\Enum\Kinds\Person as KindsPerson;
 use App\Nodifi\Enum\Values\ApplicationType;
 use App\Nodifi\FillApplication\Exceptions\FillApplicationHttpException;
-use App\Nodifi\SimpleKyc\Contracts\Client;
 use App\Nodifi\SimpleKyc\Exceptions\SimpleKycClientException;
-use App\Nodifi\SimpleKyc\Resources\Application;
-use App\Nodifi\SimpleKyc\Resources\Response\GetApplicationData\BusinessOverview;
-use App\Nodifi\SimpleKyc\Resources\Response\GetApplicationData\EntitiesDetail;
-use App\Nodifi\SimpleKyc\Resources\Response\GetApplicationData\InterestedPersons;
-use App\Nodifi\SimpleKyc\Resources\Response\GetApplicationDataResponse;
-use App\Nodifi\Support\FullName;
+use App\Nodifi\SimpleKyc\Verify\Contracts\Client;
+use App\Nodifi\SimpleKyc\Verify\Resources\CreateApplicationApiResponse;
+use App\Nodifi\SimpleKyc\Verify\Resources\EntityDetail;
+use App\Nodifi\SimpleKyc\Verify\Resources\EntityDetails;
+use App\Nodifi\SimpleKyc\Verify\Resources\GetApplicationDataApiResponse;
+use App\Nodifi\SimpleKyc\Verify\Resources\OfficerRole;
 use Carbon\CarbonInterface;
 use Exception;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Config;
 use Illuminate\Support\Str;
+use Illuminate\Support\Stringable;
 use Ramsey\Uuid\Uuid;
 
 class SimpleKyc extends FillApplicationStrategy
 {
-    private Application $createApplicationResponse;
+    private CreateApplicationApiResponse $createApplicationResponse;
 
-    private GetApplicationDataResponse $getApplicationDataResponse;
+    private GetApplicationDataApiResponse $getApplicationDataResponse;
 
     private string $referenceId;
 
@@ -93,19 +93,20 @@ class SimpleKyc extends FillApplicationStrategy
 
     private function retrieveData(): self
     {
-        $createApplicationRequest = new Application($this->requestParameters());
-
         try {
-            $this->createApplicationResponse = $this->client->createApplication($createApplicationRequest);
+            $this->createApplicationResponse = $this->client->createApplication(
+                $this->getParameter('abn') ?: '',
+                $this->getParameter('acn') ?: ''
+            );
 
             $this->getApplicationDataResponse = retry(
                 Config::get('services.simplekyc.polling_attempts'),
-                fn () => $this->client->getApplicationData($this->createApplicationResponse),
+                fn () => $this->client->getApplicationData($this->createApplicationResponse->applicationId),
                 Config::get('services.simplekyc.polling_interval'),
-                fn (Exception $ex) => $ex instanceof SimpleKycClientException
+                fn (Exception $ex) => $ex instanceof SimpleKycClientException && $ex->isIncompleteApplication()
             );
         } catch (SimpleKycClientException $ex) {
-            throw FillApplicationHttpException::failed();
+            throw FillApplicationHttpException::failed($ex);
         }
 
         return $this;
@@ -116,11 +117,11 @@ class SimpleKyc extends FillApplicationStrategy
         $businessOverview = $this->businessOverview();
 
         $this->findOrCreateBusiness()->update([
-            'abn_number' => $businessOverview->businessNumber,
-            'acn_number' => $businessOverview->companyNumber,
-            'business_legal_name' => Str::substr($businessOverview->legalBusinessName, 0, 255),
-            'registered_business_name' => Str::substr($this->entitiesDetail()->name, 0, 255),
-            'nature_of_business' => Str::substr($businessOverview->lineOfBusiness, 0, 80),
+            'abn_number' => Str::of($businessOverview->businessNumber)->trim(),
+            'acn_number' => Str::of($businessOverview->companyNumber)->trim(),
+            'business_legal_name' => Str::of($businessOverview->legalBusinessName)->trim()->substr(0, 255)->title(),
+            'registered_business_name' => Str::of($this->entitiesDetail()->name)->trim()->substr(0, 255)->title(),
+            'nature_of_business' => Str::of($businessOverview->lineOfBusiness)->trim()->substr(0, 80),
             'deposit_available' => 'No',
             'last_tax_return_available' => 'No',
             'cash_flow_forecast_available' => 'No',
@@ -135,16 +136,15 @@ class SimpleKyc extends FillApplicationStrategy
 
     private function fillPersonRoles(): self
     {
-        $this->directors()->each(function (InterestedPersons $director) {
+        $this->directors()->each(function (OfficerRole $director) {
             /** @var \App\Models\Application\Person $person */
             $person = $this->application->people()->save(Person::create());
             $person->kind()->associate(KindsPerson::individual()->value);
 
-            $name = FullName::make($director->name);
-            $person->first_name = $name->firstName();
-            $person->middle_name = $name->middleNames();
-            $person->last_name = $name->lastName();
-            $person->date_of_birth = $director->dob;
+            $person->first_name = Str::of($director->firstName)->trim()->substr(0, 40)->title();
+            $person->middle_name = Str::of($director->middleName)->trim()->substr(0, 40)->title();
+            $person->last_name = Str::of($director->lastName)->trim()->substr(0, 40)->title();
+            $person->date_of_birth = $director->dateOfBirth;
             $person->save();
 
             /** @var \App\Models\Application\Part $part */
@@ -191,16 +191,16 @@ class SimpleKyc extends FillApplicationStrategy
         return $business;
     }
 
-    private function businessOverview(): BusinessOverview
+    private function businessOverview(): EntityDetails
     {
         return $this->getApplicationDataResponse->data->businessOverview;
     }
 
-    private function entitiesDetail(): EntitiesDetail
+    private function entitiesDetail(): EntityDetail
     {
         return tap(
             collect($this->getApplicationDataResponse->data->entitiesDetail)
-                ->where('entityDetails.businessNumber', $this->businessOverview()->businessNumber)
+                ->where('entityDetails.legalBusinessName', $this->businessOverview()->legalBusinessName)
                 ->first(),
             function ($entitiesDetail) {
                 throw_if(
@@ -216,7 +216,7 @@ class SimpleKyc extends FillApplicationStrategy
         return collect($this->entitiesDetail()->abrHistoricalDetails->abnStatus)
             ->where('value', 'Active')
             ->first()
-            ?->from;
+            ?->effectiveFrom;
     }
 
     private function dateRegisteredGst(): ?CarbonInterface
@@ -228,12 +228,12 @@ class SimpleKyc extends FillApplicationStrategy
     }
 
     /**
-     * @return \Illuminate\Support\Collection<array-key, \App\Nodifi\SimpleKyc\Resources\Response\GetApplicationData\InterestedPersons>
+     * @return \Illuminate\Support\Collection<array-key, \App\Nodifi\SimpleKyc\Verify\Resources\OfficerRole>
      */
     private function directors(): Collection
     {
-        return collect($this->getApplicationDataResponse->data->interestedPersons)
-            ->filter(fn (InterestedPersons $person) => Str::of($person->roles)->explode(', ')->contains('Director'));
+        return collect($this->entitiesDetail()->officerRoles)
+            ->filter(fn (OfficerRole $officer) => $officer->officerRole->contains('Director'));
     }
 
     private function requestParameters(): array
@@ -243,5 +243,12 @@ class SimpleKyc extends FillApplicationStrategy
             'acn' => $this->getParameter('acn'),
             'referenceId' => $this->referenceId,
         ];
+    }
+
+    private function str(string $str): Stringable
+    {
+        return Str::of($str)
+            ->trim()
+            ->title();
     }
 }

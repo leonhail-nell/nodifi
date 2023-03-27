@@ -16,8 +16,8 @@ class Value extends FlexibleDataTransferObject
     public function __construct(array $parameters)
     {
         parent::__construct([
-            'effectiveFrom' => $this->parseDate(data_get($parameters, 'from'), 'd-m-Y'),
-            'effectiveTo' => $this->parseDate(data_get($parameters, 'to'), 'd-m-Y'),
+            'effectiveFrom' => $this->parseDate(data_get($parameters, 'from'), 'd M Y'),
+            'effectiveTo' => $this->parseDate(data_get($parameters, 'to'), 'd M Y'),
         ] + $parameters);
     }
 }

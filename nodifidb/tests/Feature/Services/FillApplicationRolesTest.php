@@ -14,48 +14,18 @@ use App\Models\Application\Part as ApplicationPart;
 use App\Nodifi\Enum\Kinds\Loan as KindsLoan;
 use App\Nodifi\Enum\Kinds\Part;
 use App\Nodifi\FillApplication\Exceptions\FillApplicationHttpException;
-use App\Nodifi\SimpleKyc\Contracts\Client;
-use App\Nodifi\SimpleKyc\Exceptions\SimpleKycClientException;
-use App\Nodifi\SimpleKyc\FakeSimpleKycClient;
-use App\Nodifi\SimpleKyc\Resources\Application as ResourcesApplication;
-use App\Nodifi\SimpleKyc\Resources\Response\GetApplicationDataResponse;
 use App\User;
 use Illuminate\Http\Response;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\Config;
 use Illuminate\Support\Facades\Date;
 use Ramsey\Uuid\Uuid;
+use Sammyjo20\Saloon\Http\MockResponse;
+use Sammyjo20\SaloonLaravel\Facades\Saloon;
 use Spatie\Snapshots\MatchesSnapshots;
 use Tests\Concerns\AuthenticatesApiUsers;
 use Tests\Concerns\HasPayloads;
 use Tests\TenantedTestCase;
-
-class FailureFakeSimpleKycClient extends FakeSimpleKycClient
-{
-    private $tries = 0;
-
-    public function __construct(private $failOnCreate, private $failOnGet, private $attempts = 1)
-    {
-    }
-
-    public function createApplication(ResourcesApplication $application): ResourcesApplication
-    {
-        if ($this->failOnCreate) {
-            throw new SimpleKycClientException();
-        }
-
-        return parent::createApplication($application);
-    }
-
-    public function getApplicationData(ResourcesApplication $application): GetApplicationDataResponse
-    {
-        if ($this->failOnGet || ++$this->tries === $this->attempts) {
-            throw new SimpleKycClientException();
-        }
-
-        return parent::getApplicationData($application);
-    }
-}
 
 class FillApplicationRolesTest extends TenantedTestCase
 {
@@ -63,7 +33,7 @@ class FillApplicationRolesTest extends TenantedTestCase
     use HasPayloads;
     use MatchesSnapshots;
 
-    protected User $actor;
+    protected ?User $actor;
 
     protected function setUp(): void
     {
@@ -118,9 +88,14 @@ class FillApplicationRolesTest extends TenantedTestCase
      */
     public function it_fills_roles_for_application(string $fixtureName, array $companyIdentifier, bool $hasExistingBusiness)
     {
-        $this->app->singleton(Client::class, fn () => FakeSimpleKycClient::make()->overrideResponse($fixtureName));
         Config::set('services.simplekyc.polling_attempts', 6);
         Config::set('services.simplekyc.polling_interval', 1000 * 20);
+
+        Saloon::fake([
+            new MockResponse($this->fixture('simplekyc-verify-api-response-login-ok'), 200),
+            new MockResponse($this->fixture(sprintf('simplekyc-verify-api-response-createApplication-%s', $fixtureName)), 200),
+            new MockResponse($this->fixture(sprintf('simplekyc-verify-api-response-getApplicationData-%s', $fixtureName)), 200),
+        ]);
 
         $application = $this->makeApplication($hasExistingBusiness);
 
@@ -148,7 +123,14 @@ class FillApplicationRolesTest extends TenantedTestCase
     /** @test */
     public function it_retries_get_data_api_request()
     {
-        $this->app->singleton(Client::class, fn () => FailureFakeSimpleKycClient::make(false, false, 4));
+        Saloon::fake([
+            new MockResponse($this->fixture('simplekyc-verify-api-response-login-ok'), 200),
+            new MockResponse($this->fixture('simplekyc-verify-api-response-createApplication-a-fine-balance'), 200),
+            new MockResponse($this->fixture('simplekyc-verify-api-response-invalid-incomplete'), 400),
+            new MockResponse($this->fixture('simplekyc-verify-api-response-invalid-incomplete'), 400),
+            new MockResponse($this->fixture('simplekyc-verify-api-response-invalid-incomplete'), 400),
+            new MockResponse($this->fixture('simplekyc-verify-api-response-getApplicationData-a-fine-balance'), 200),
+        ]);
 
         $application = $this->makeApplication(false);
 
@@ -178,7 +160,10 @@ class FillApplicationRolesTest extends TenantedTestCase
     /** @test */
     public function it_handles_failed_create_api_request()
     {
-        $this->app->singleton(Client::class, fn () => FailureFakeSimpleKycClient::make(true, false));
+        Saloon::fake([
+            new MockResponse($this->fixture('simplekyc-verify-api-response-login-ok'), 200),
+            new MockResponse($this->fixture('simplekyc-verify-api-response-invalid'), 400),
+        ]);
 
         $application = $this->makeApplication(false);
 
@@ -208,7 +193,11 @@ class FillApplicationRolesTest extends TenantedTestCase
     /** @test */
     public function it_handles_failed_data_api_request()
     {
-        $this->app->singleton(Client::class, fn () => FailureFakeSimpleKycClient::make(false, true));
+        Saloon::fake([
+            new MockResponse($this->fixture('simplekyc-verify-api-response-login-ok'), 200),
+            new MockResponse($this->fixture('simplekyc-verify-api-response-createApplication-a-fine-balance'), 200),
+            new MockResponse($this->fixture('simplekyc-verify-api-response-invalid'), 400),
+        ]);
 
         $application = $this->makeApplication(false);
 
@@ -242,7 +231,7 @@ class FillApplicationRolesTest extends TenantedTestCase
      */
     public function it_fails_with_invalid_request($request, $invalidFields)
     {
-        $this->app->singleton(Client::class, FakeSimpleKycClient::class);
+        Saloon::fake([]);
 
         $this
             ->postJson(
@@ -257,7 +246,7 @@ class FillApplicationRolesTest extends TenantedTestCase
     /** @test */
     public function it_fails_when_unauthenticated()
     {
-        $this->app->singleton(Client::class, FakeSimpleKycClient::class);
+        Saloon::fake([]);
 
         $this
             ->postJson(
@@ -273,7 +262,7 @@ class FillApplicationRolesTest extends TenantedTestCase
     /** @test */
     public function it_fails_when_feature_disabled()
     {
-        $this->app->singleton(Client::class, FakeSimpleKycClient::class);
+        Saloon::fake([]);
 
         Config::set('features.fill_application.enabled', false);
 
@@ -292,7 +281,7 @@ class FillApplicationRolesTest extends TenantedTestCase
     /** @test */
     public function it_only_works_for_commercial_company_applications()
     {
-        $this->app->singleton(Client::class, FakeSimpleKycClient::class);
+        Saloon::fake([]);
 
         $application = $this->makeApplication(false);
         $application->loan->kind_id = KindsLoan::trust()->value;
@@ -326,7 +315,7 @@ class FillApplicationRolesTest extends TenantedTestCase
     /** @test */
     public function it_only_works_for_applications_with_a_loan()
     {
-        $this->app->singleton(Client::class, FakeSimpleKycClient::class);
+        Saloon::fake([]);
 
         $application = $this->makeApplication(false);
         $application->loan->delete();
@@ -360,25 +349,25 @@ class FillApplicationRolesTest extends TenantedTestCase
     public function itFillsRolesForApplicationsDataProvider(): iterable
     {
         yield [
-            'simplekyc-api-response-getApplicationData-a-fine-balance',
+            'a-fine-balance',
             ['acn' => '020001807'],
             true,
         ];
 
         yield [
-            'simplekyc-api-response-getApplicationData-american-express-limited',
+            'american-express',
             ['acn' => '020001807'],
             false,
         ];
 
         yield [
-            'simplekyc-api-response-getApplicationData-raa-of-sa',
-            ['abn' => '17603167157'],
+            'raa',
+            ['abn' => '90020001807'],
             true,
         ];
 
         yield [
-            'simplekyc-api-response-getApplicationData-dept-of-justice',
+            'department-of-justice',
             ['abn' => '17603167157'],
             false,
         ];

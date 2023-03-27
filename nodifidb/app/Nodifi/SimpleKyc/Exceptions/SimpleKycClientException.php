@@ -8,6 +8,16 @@ use InvalidArgumentException;
 
 class SimpleKycClientException extends InvalidArgumentException
 {
+    public function __construct(string $message = '', int $code = 0, private $errorCode = '')
+    {
+        parent::__construct($message, $code);
+    }
+
+    public function isIncompleteApplication(): bool
+    {
+        return $this->errorCode === SimpleKycError::ERROR_INCOMPLETE;
+    }
+
     public static function error(string $code): ?string
     {
         return SimpleKycError::fromCode($code);
@@ -54,7 +64,7 @@ class SimpleKycClientException extends InvalidArgumentException
             $code,
             data_get($error, 'message'),
             data_get($error, 'details.field') ?: 'Unspecified',
-        ]), static::code($error));
+        ]), static::code($error), $code);
     }
 
     protected static function simpleError(array $error): self

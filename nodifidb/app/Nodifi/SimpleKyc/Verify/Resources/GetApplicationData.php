@@ -10,7 +10,7 @@ class GetApplicationData extends FlexibleDataTransferObject
 {
     public ReportDetails $reportDetails;
 
-    public BusinessOverview $businessOverview;
+    public EntityDetails $businessOverview;
 
     /** @var \App\Nodifi\SimpleKyc\Verify\Resources\ReportSummary[] */
     public array $reportSummary;

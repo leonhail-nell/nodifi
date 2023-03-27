@@ -1,0 +1,3633 @@
+{
+  "response": true,
+  "message": "Get App has successfully",
+  "applicationId": "1530-3195-4539-1174",
+  "responseCode": "SKYC-200",
+  "data": {
+    "reportDetails": {
+      "businessNumber": "90020001807",
+      "skycReference": "1530-3195-4539-1174",
+      "customerReference": "",
+      "createdOn": "26-03-2023 at 10:57 AM",
+      "userId": "UAT-Nodifi purple-uat",
+      "userGroup": "Nodifi",
+      "primaryCustomer": "ROYAL AUTOMOBILE ASSOCIATION OF SOUTH AUSTRALIA INCORPORATED"
+    },
+    "businessOverview": {
+      "legalBusinessName": "ROYAL AUTOMOBILE ASSOCIATION OF SOUTH AUSTRALIA INCORPORATED",
+      "entityType": "Other Incorporated Entity",
+      "companyNumber": "020001807",
+      "companyNumberStatus": "Registered",
+      "businessNumber": "",
+      "businessNumberStatus": "Active from 01-07-2000",
+      "arbn": "020001807",
+      "registeredOffice": "",
+      "principalPlaceOfBusiness": {},
+      "mailingAddress": {},
+      "registeredLocation": {},
+      "abrAddress": "SA, 5031 Effective from: 24-09-2014",
+      "website": "raa.com.au",
+      "email": "",
+      "previousStateOfNumber": "",
+      "previousStateOfRegistration": "",
+      "duns": 756175121,
+      "dateOfEstablishment": "04-05-2000",
+      "countryOfEstablishment": "Australia",
+      "typeOfCompany": "Other Incorporated Entity",
+      "companyClass": "Does Not Have An Equivalent Australian Liability",
+      "companySubclass": "Registrable Australian Corporation - Association",
+      "typeOfNonProfit": "N\/A",
+      "phone": "08 82024600",
+      "parentCompany": "",
+      "lineOfBusiness": "Provides roadside assistance and insurance services; Operates as a club and travel agency; Holding company",
+      "sicCode": "8699: Operates  membership organizations 7549: Provides  automotive services 4724: Operates travel agencies 6141: Engaged as personal credit institutions 6719: Engaged as holding companies ",
+      "gstStatus": "Effective from: 01-07-2000",
+      "abnLastUpdated": "14-08-2022",
+      "nextReviewDate": "",
+      "dateDeRegistered": "",
+      "typeOfTrust": "",
+      "typeOfDistribution": "",
+      "legalBusinessNameOnAbr": ""
+    },
+    "reportSummary": [
+      {
+        "sources": [
+          {
+            "source": "Parliament Members Record",
+            "extractDate": "27-03-2023",
+            "status": "No Results Found"
+          }
+        ],
+        "firstName": "ELIZABETH",
+        "middleName": "DIANA",
+        "lastName": "PERRY",
+        "nameUnstructured": "ELIZABETH DIANA PERRY",
+        "dateOfBirth": "03-10-1959",
+        "address": {
+          "type": "Physical Address",
+          "lines": [],
+          "unit": null,
+          "number": "7",
+          "street": "First Avenue",
+          "neighbourhood": null,
+          "city": null,
+          "postalCode": "5069",
+          "state": "SA",
+          "country": "AU",
+          "countryName": "AUSTRALIA",
+          "pafId": null,
+          "startDate": null,
+          "endDate": null,
+          "coords": null,
+          "careOf": null,
+          "main": true,
+          "formatted": true,
+          "unformattedAddress": "7 FIRST AVENUE, ST PETERS, SA, 5069, AU",
+          "poBox": null,
+          "level": null,
+          "stairCase": null,
+          "entrance": null,
+          "suburb": "St Peters",
+          "cityDistrict": null,
+          "island": null,
+          "house": null,
+          "stateDistrict": null,
+          "countryRegion": null,
+          "sourceApi": "ASIC",
+          "sourceRole": "Director",
+          "raw": [
+            {
+              "label": "houseNumber",
+              "value": "7"
+            },
+            {
+              "label": "street",
+              "value": "First Avenue"
+            },
+            {
+              "label": "suburb",
+              "value": "St Peters"
+            },
+            {
+              "label": "state",
+              "value": "SA"
+            },
+            {
+              "label": "postalCode",
+              "value": "5069"
+            },
+            {
+              "label": "country",
+              "value": "AUSTRALIA"
+            },
+            {
+              "label": "countryCode",
+              "value": "AU"
+            }
+          ],
+          "modified": null
+        },
+        "placeOfBirth": "",
+        "birthStateCountry": "",
+        "nameScreening": {},
+        "mediaCheck": {}
+      },
+      {
+        "sources": [
+          {
+            "source": "Parliament Members Record",
+            "extractDate": "27-03-2023",
+            "status": "No Results Found"
+          }
+        ],
+        "firstName": "JACQUELINE",
+        "middleName": "",
+        "lastName": "MCGILL",
+        "nameUnstructured": "JACQUELINE MCGILL",
+        "dateOfBirth": "13-02-1968",
+        "address": {
+          "type": "Physical Address",
+          "lines": [],
+          "unit": null,
+          "number": "3",
+          "street": "Stuckey Avenue",
+          "neighbourhood": null,
+          "city": null,
+          "postalCode": "5032",
+          "state": "SA",
+          "country": "AU",
+          "countryName": "AUSTRALIA",
+          "pafId": null,
+          "startDate": null,
+          "endDate": null,
+          "coords": null,
+          "careOf": null,
+          "main": true,
+          "formatted": true,
+          "unformattedAddress": "3 STUCKEY AVENUE, UNDERDALE, SA, 5032, AU",
+          "poBox": null,
+          "level": null,
+          "stairCase": null,
+          "entrance": null,
+          "suburb": "Underdale",
+          "cityDistrict": null,
+          "island": null,
+          "house": null,
+          "stateDistrict": null,
+          "countryRegion": null,
+          "sourceApi": "ASIC",
+          "sourceRole": "Director",
+          "raw": [
+            {
+              "label": "houseNumber",
+              "value": "3"
+            },
+            {
+              "label": "street",
+              "value": "Stuckey Avenue"
+            },
+            {
+              "label": "suburb",
+              "value": "Underdale"
+            },
+            {
+              "label": "state",
+              "value": "SA"
+            },
+            {
+              "label": "postalCode",
+              "value": "5032"
+            },
+            {
+              "label": "country",
+              "value": "AUSTRALIA"
+            },
+            {
+              "label": "countryCode",
+              "value": "AU"
+            }
+          ],
+          "modified": null
+        },
+        "placeOfBirth": "",
+        "birthStateCountry": "",
+        "nameScreening": {},
+        "mediaCheck": {}
+      },
+      {
+        "sources": [
+          {
+            "source": "Parliament Members Record",
+            "extractDate": "27-03-2023",
+            "status": "No Results Found"
+          }
+        ],
+        "firstName": "SHARON",
+        "middleName": "RUTH",
+        "lastName": "STARICK",
+        "nameUnstructured": "SHARON RUTH STARICK",
+        "dateOfBirth": "09-02-1971",
+        "address": {
+          "type": "Physical Address",
+          "lines": [],
+          "unit": null,
+          "number": null,
+          "street": "Bormann Road",
+          "neighbourhood": null,
+          "city": "Milendella",
+          "postalCode": "5237",
+          "state": "SA",
+          "country": "AU",
+          "countryName": "AUSTRALIA",
+          "pafId": null,
+          "startDate": null,
+          "endDate": null,
+          "coords": null,
+          "careOf": null,
+          "main": true,
+          "formatted": true,
+          "unformattedAddress": "BORMANN ROAD, MILENDELLA, SA, 5237, AU",
+          "poBox": null,
+          "level": null,
+          "stairCase": null,
+          "entrance": null,
+          "suburb": null,
+          "cityDistrict": null,
+          "island": null,
+          "house": null,
+          "stateDistrict": null,
+          "countryRegion": null,
+          "sourceApi": "ASIC",
+          "sourceRole": "Director",
+          "raw": [
+            {
+              "label": "street",
+              "value": "Bormann Road"
+            },
+            {
+              "label": "city",
+              "value": "Milendella"
+            },
+            {
+              "label": "state",
+              "value": "SA"
+            },
+            {
+              "label": "postalCode",
+              "value": "5237"
+            },
+            {
+              "label": "country",
+              "value": "AUSTRALIA"
+            },
+            {
+              "label": "countryCode",
+              "value": "AU"
+            }
+          ],
+          "modified": null
+        },
+        "placeOfBirth": "",
+        "birthStateCountry": "",
+        "nameScreening": {},
+        "mediaCheck": {}
+      },
+      {
+        "sources": [
+          {
+            "source": "Parliament Members Record",
+            "extractDate": "27-03-2023",
+            "status": "No Results Found"
+          }
+        ],
+        "firstName": "PETER",
+        "middleName": "ROBERT",
+        "lastName": "SIEBELS",
+        "nameUnstructured": "PETER ROBERT SIEBELS",
+        "dateOfBirth": "09-08-1964",
+        "address": {
+          "type": "Physical Address",
+          "lines": [],
+          "unit": null,
+          "number": "79",
+          "street": "Rowley Road",
+          "neighbourhood": null,
+          "city": "Myponga",
+          "postalCode": "5202",
+          "state": "SA",
+          "country": "AU",
+          "countryName": "AUSTRALIA",
+          "pafId": null,
+          "startDate": null,
+          "endDate": null,
+          "coords": null,
+          "careOf": null,
+          "main": true,
+          "formatted": true,
+          "unformattedAddress": "79 ROWLEY ROAD, MYPONGA, SA, 5202, AU",
+          "poBox": null,
+          "level": null,
+          "stairCase": null,
+          "entrance": null,
+          "suburb": null,
+          "cityDistrict": null,
+          "island": null,
+          "house": null,
+          "stateDistrict": null,
+          "countryRegion": null,
+          "sourceApi": "ASIC",
+          "sourceRole": "Director",
+          "raw": [
+            {
+              "label": "houseNumber",
+              "value": "79"
+            },
+            {
+              "label": "street",
+              "value": "Rowley Road"
+            },
+            {
+              "label": "city",
+              "value": "Myponga"
+            },
+            {
+              "label": "state",
+              "value": "SA"
+            },
+            {
+              "label": "postalCode",
+              "value": "5202"
+            },
+            {
+              "label": "country",
+              "value": "AUSTRALIA"
+            },
+            {
+              "label": "countryCode",
+              "value": "AU"
+            }
+          ],
+          "modified": null
+        },
+        "placeOfBirth": "",
+        "birthStateCountry": "",
+        "nameScreening": {},
+        "mediaCheck": {}
+      },
+      {
+        "sources": [
+          {
+            "source": "Parliament Members Record",
+            "extractDate": "27-03-2023",
+            "status": "No Results Found"
+          }
+        ],
+        "firstName": "VICTORIA",
+        "middleName": "MARGARET",
+        "lastName": "ANGOVE",
+        "nameUnstructured": "VICTORIA MARGARET ANGOVE",
+        "dateOfBirth": "04-08-1977",
+        "address": {
+          "type": "Physical Address",
+          "lines": [],
+          "unit": null,
+          "number": "27",
+          "street": "Primrose Terrace",
+          "neighbourhood": null,
+          "city": null,
+          "postalCode": "5072",
+          "state": "SA",
+          "country": "AU",
+          "countryName": "AUSTRALIA",
+          "pafId": null,
+          "startDate": null,
+          "endDate": null,
+          "coords": null,
+          "careOf": null,
+          "main": true,
+          "formatted": true,
+          "unformattedAddress": "27 PRIMROSE TERRACE, ROSSLYN PARK, SA, 5072, AU",
+          "poBox": null,
+          "level": null,
+          "stairCase": null,
+          "entrance": null,
+          "suburb": "Rosslyn Park",
+          "cityDistrict": null,
+          "island": null,
+          "house": null,
+          "stateDistrict": null,
+          "countryRegion": null,
+          "sourceApi": "ASIC",
+          "sourceRole": "Director",
+          "raw": [
+            {
+              "label": "houseNumber",
+              "value": "27"
+            },
+            {
+              "label": "street",
+              "value": "Primrose Terrace"
+            },
+            {
+              "label": "suburb",
+              "value": "Rosslyn Park"
+            },
+            {
+              "label": "state",
+              "value": "SA"
+            },
+            {
+              "label": "postalCode",
+              "value": "5072"
+            },
+            {
+              "label": "country",
+              "value": "AUSTRALIA"
+            },
+            {
+              "label": "countryCode",
+              "value": "AU"
+            }
+          ],
+          "modified": null
+        },
+        "placeOfBirth": "",
+        "birthStateCountry": "",
+        "nameScreening": {},
+        "mediaCheck": {}
+      },
+      {
+        "sources": [
+          {
+            "source": "Parliament Members Record",
+            "extractDate": "27-03-2023",
+            "status": "No Results Found"
+          }
+        ],
+        "firstName": "KATHRYN",
+        "middleName": "JOY",
+        "lastName": "GRAMP",
+        "nameUnstructured": "KATHRYN JOY GRAMP",
+        "dateOfBirth": "24-05-1959",
+        "address": {
+          "type": "Physical Address",
+          "lines": [],
+          "unit": null,
+          "number": "40",
+          "street": "Dutton Terrace",
+          "neighbourhood": null,
+          "city": null,
+          "postalCode": "5081",
+          "state": "SA",
+          "country": "AU",
+          "countryName": "AUSTRALIA",
+          "pafId": null,
+          "startDate": null,
+          "endDate": null,
+          "coords": null,
+          "careOf": null,
+          "main": true,
+          "formatted": true,
+          "unformattedAddress": "40 DUTTON TERRACE, MEDINDIE, SA, 5081, AU",
+          "poBox": null,
+          "level": null,
+          "stairCase": null,
+          "entrance": null,
+          "suburb": "Medindie",
+          "cityDistrict": null,
+          "island": null,
+          "house": null,
+          "stateDistrict": null,
+          "countryRegion": null,
+          "sourceApi": "ASIC",
+          "sourceRole": "Director",
+          "raw": [
+            {
+              "label": "houseNumber",
+              "value": "40"
+            },
+            {
+              "label": "street",
+              "value": "Dutton Terrace"
+            },
+            {
+              "label": "suburb",
+              "value": "Medindie"
+            },
+            {
+              "label": "state",
+              "value": "SA"
+            },
+            {
+              "label": "postalCode",
+              "value": "5081"
+            },
+            {
+              "label": "country",
+              "value": "AUSTRALIA"
+            },
+            {
+              "label": "countryCode",
+              "value": "AU"
+            }
+          ],
+          "modified": null
+        },
+        "placeOfBirth": "",
+        "birthStateCountry": "",
+        "nameScreening": {},
+        "mediaCheck": {}
+      },
+      {
+        "sources": [
+          {
+            "source": "Parliament Members Record",
+            "extractDate": "27-03-2023",
+            "status": "No Results Found"
+          }
+        ],
+        "firstName": "MARTIN",
+        "middleName": "WILLIAM",
+        "lastName": "SMALL",
+        "nameUnstructured": "MARTIN WILLIAM SMALL",
+        "dateOfBirth": "23-02-1966",
+        "address": {
+          "type": "Physical Address",
+          "lines": [],
+          "unit": null,
+          "number": "38b",
+          "street": "Devonshire Street",
+          "neighbourhood": null,
+          "city": null,
+          "postalCode": "5062",
+          "state": "SA",
+          "country": "AU",
+          "countryName": "AUSTRALIA",
+          "pafId": null,
+          "startDate": null,
+          "endDate": null,
+          "coords": null,
+          "careOf": null,
+          "main": true,
+          "formatted": true,
+          "unformattedAddress": "38B DEVONSHIRE STREET, HAWTHORN, SA, 5062, AU",
+          "poBox": null,
+          "level": null,
+          "stairCase": null,
+          "entrance": null,
+          "suburb": "Hawthorn",
+          "cityDistrict": null,
+          "island": null,
+          "house": null,
+          "stateDistrict": null,
+          "countryRegion": null,
+          "sourceApi": "ASIC",
+          "sourceRole": "Director",
+          "raw": [
+            {
+              "label": "houseNumber",
+              "value": "38b"
+            },
+            {
+              "label": "street",
+              "value": "Devonshire Street"
+            },
+            {
+              "label": "suburb",
+              "value": "Hawthorn"
+            },
+            {
+              "label": "state",
+              "value": "SA"
+            },
+            {
+              "label": "postalCode",
+              "value": "5062"
+            },
+            {
+              "label": "country",
+              "value": "AUSTRALIA"
+            },
+            {
+              "label": "countryCode",
+              "value": "AU"
+            }
+          ],
+          "modified": null
+        },
+        "placeOfBirth": "",
+        "birthStateCountry": "",
+        "nameScreening": {},
+        "mediaCheck": {}
+      },
+      {
+        "sources": [
+          {
+            "source": "Parliament Members Record",
+            "extractDate": "27-03-2023",
+            "status": "No Results Found"
+          }
+        ],
+        "firstName": "DAVID",
+        "middleName": "JOHN",
+        "lastName": "OSBORN",
+        "nameUnstructured": "DAVID JOHN OSBORN",
+        "dateOfBirth": "29-01-1968",
+        "address": {
+          "type": "Physical Address",
+          "lines": [],
+          "unit": null,
+          "number": "1",
+          "street": "Devonshire Street",
+          "neighbourhood": null,
+          "city": null,
+          "postalCode": "5081",
+          "state": "SA",
+          "country": "AU",
+          "countryName": "AUSTRALIA",
+          "pafId": null,
+          "startDate": null,
+          "endDate": null,
+          "coords": null,
+          "careOf": null,
+          "main": true,
+          "formatted": true,
+          "unformattedAddress": "1 DEVONSHIRE STREET, WALKERVILLE, SA, 5081, AU",
+          "poBox": null,
+          "level": null,
+          "stairCase": null,
+          "entrance": null,
+          "suburb": "Walkerville",
+          "cityDistrict": null,
+          "island": null,
+          "house": null,
+          "stateDistrict": null,
+          "countryRegion": null,
+          "sourceApi": "ASIC",
+          "sourceRole": "Director",
+          "raw": [
+            {
+              "label": "houseNumber",
+              "value": "1"
+            },
+            {
+              "label": "street",
+              "value": "Devonshire Street"
+            },
+            {
+              "label": "suburb",
+              "value": "Walkerville"
+            },
+            {
+              "label": "state",
+              "value": "SA"
+            },
+            {
+              "label": "postalCode",
+              "value": "5081"
+            },
+            {
+              "label": "country",
+              "value": "AUSTRALIA"
+            },
+            {
+              "label": "countryCode",
+              "value": "AU"
+            }
+          ],
+          "modified": null
+        },
+        "placeOfBirth": "",
+        "birthStateCountry": "",
+        "nameScreening": {},
+        "mediaCheck": {}
+      },
+      {
+        "sources": [
+          {
+            "source": "Parliament Members Record",
+            "extractDate": "27-03-2023",
+            "status": "No Results Found"
+          }
+        ],
+        "firstName": "STEPHEN",
+        "middleName": "MARK",
+        "lastName": "HOLMES",
+        "nameUnstructured": "STEPHEN MARK HOLMES",
+        "dateOfBirth": "08-05-1955",
+        "address": {
+          "type": "Physical Address",
+          "lines": [],
+          "unit": null,
+          "number": "31",
+          "street": "Burtoon Street",
+          "neighbourhood": null,
+          "city": "Clare",
+          "postalCode": "5453",
+          "state": "SA",
+          "country": "AU",
+          "countryName": "AUSTRALIA",
+          "pafId": null,
+          "startDate": null,
+          "endDate": null,
+          "coords": null,
+          "careOf": null,
+          "main": true,
+          "formatted": true,
+          "unformattedAddress": "31 BURTOON STREET, CLARE, SA, 5453, AU",
+          "poBox": null,
+          "level": null,
+          "stairCase": null,
+          "entrance": null,
+          "suburb": null,
+          "cityDistrict": null,
+          "island": null,
+          "house": null,
+          "stateDistrict": null,
+          "countryRegion": null,
+          "sourceApi": "ASIC",
+          "sourceRole": "Director",
+          "raw": [
+            {
+              "label": "houseNumber",
+              "value": "31"
+            },
+            {
+              "label": "street",
+              "value": "Burtoon Street"
+            },
+            {
+              "label": "city",
+              "value": "Clare"
+            },
+            {
+              "label": "state",
+              "value": "SA"
+            },
+            {
+              "label": "postalCode",
+              "value": "5453"
+            },
+            {
+              "label": "country",
+              "value": "AUSTRALIA"
+            },
+            {
+              "label": "countryCode",
+              "value": "AU"
+            }
+          ],
+          "modified": null
+        },
+        "placeOfBirth": "",
+        "birthStateCountry": "",
+        "nameScreening": {},
+        "mediaCheck": {}
+      }
+    ],
+    "formerNames": [],
+    "businessNames": [
+      {
+        "name": "RAA Finance",
+        "effectiveFrom": "02-03-2021",
+        "effectiveTo": "(Current)"
+      },
+      {
+        "name": "RAA Group",
+        "effectiveFrom": "06-03-2020",
+        "effectiveTo": "(Current)"
+      },
+      {
+        "name": "RAA Travel",
+        "effectiveFrom": "04-03-2020",
+        "effectiveTo": "(Current)"
+      },
+      {
+        "name": "RAA Tyres",
+        "effectiveFrom": "01-10-2019",
+        "effectiveTo": "(Current)"
+      },
+      {
+        "name": "RAA Trade Assist",
+        "effectiveFrom": "20-06-2017",
+        "effectiveTo": "(Current)"
+      },
+      {
+        "name": "RAA Driver Education",
+        "effectiveFrom": "16-05-2016",
+        "effectiveTo": "(Current)"
+      },
+      {
+        "name": "RAA SECURE SERVICES",
+        "effectiveFrom": "02-07-2010",
+        "effectiveTo": "(Current)"
+      },
+      {
+        "name": "RAA APPROVED VEHICLE DEALER PROGRAM",
+        "effectiveFrom": "02-02-2005",
+        "effectiveTo": "(Current)"
+      }
+    ],
+    "tradingNames": [
+      {
+        "name": "ROYAL AUTOMOBILE ASSOCIATION OF SOUTH AUSTRALIA INC",
+        "effectiveFrom": "01-07-2000",
+        "effectiveTo": "(Current)"
+      }
+    ],
+    "abrHistoricalDetails": {
+      "entityName": [
+        {
+          "value": "ROYAL AUTOMOBILE ASSOCIATION OF SOUTH AUSTRALIA INCORPORATED",
+          "from": "05 Oct 2000",
+          "to": "(Current)"
+        },
+        {
+          "value": "ROYAL AUTOMOBILE ASSOCIATION OF SOUTH AUSTRALIA INC",
+          "from": "01 Jul 2000",
+          "to": "05 Oct 2000"
+        }
+      ],
+      "abnStatus": [
+        {
+          "value": "Active",
+          "from": "01 Jul 2000",
+          "to": "(Current)"
+        }
+      ],
+      "entityType": "Other Incorporated Entity",
+      "gst": [
+        {
+          "value": "Registered",
+          "from": "01 Jul 2000",
+          "to": "(Current)"
+        }
+      ],
+      "mainBusinessLocation": [
+        {
+          "value": "SA 5031",
+          "from": "24 Sep 2014",
+          "to": "(Current)"
+        },
+        {
+          "value": "SA 5031",
+          "from": "28 Mar 2014",
+          "to": "24 Sep 2014"
+        },
+        {
+          "value": "SA 5031",
+          "from": "17 Jan 2014",
+          "to": "27 Mar 2014"
+        },
+        {
+          "value": "SA 5031",
+          "from": "08 Oct 2006",
+          "to": "17 Jan 2014"
+        },
+        {
+          "value": "SA 5031",
+          "from": "21 Nov 2003",
+          "to": "08 Oct 2006"
+        },
+        {
+          "value": "SA 5000",
+          "from": "01 Jul 2000",
+          "to": "21 Nov 2003"
+        }
+      ],
+      "businessName": [
+        {
+          "value": "RAA Finance",
+          "from": "02 Mar 2021",
+          "to": "(Current)"
+        },
+        {
+          "value": "RAA Group",
+          "from": "06 Mar 2020",
+          "to": "(Current)"
+        },
+        {
+          "value": "RAA Travel",
+          "from": "04 Mar 2020",
+          "to": "(Current)"
+        },
+        {
+          "value": "RAA Tyres",
+          "from": "01 Oct 2019",
+          "to": "(Current)"
+        },
+        {
+          "value": "RAA Trade Assist",
+          "from": "20 Jun 2017",
+          "to": "(Current)"
+        },
+        {
+          "value": "RAA Driver Education",
+          "from": "16 May 2016",
+          "to": "(Current)"
+        },
+        {
+          "value": "RAA SECURE SERVICES",
+          "from": "02 Jul 2010",
+          "to": "(Current)"
+        },
+        {
+          "value": "RAA APPROVED VEHICLE DEALER PROGRAM",
+          "from": "02 Feb 2005",
+          "to": "(Current)"
+        },
+        {
+          "value": "RAA Solar and Battery Storage",
+          "from": "08 Oct 2019",
+          "to": "14 Aug 2022"
+        },
+        {
+          "value": "CRUISELAND",
+          "from": "13 Jun 2006",
+          "to": "22 May 2013"
+        }
+      ],
+      "tradingName": [
+        {
+          "name": "ROYAL AUTOMOBILE ASSOCIATION OF SOUTH AUSTRALIA INC",
+          "effectiveFrom": "01 Jul 2000",
+          "effectiveTo": "(Current)"
+        }
+      ]
+    },
+    "interestedPersons": [
+      {
+        "firstName": "ELIZABETH",
+        "middleName": "DIANA",
+        "lastName": "PERRY",
+        "nameUnstructured": "ELIZABETH DIANA PERRY",
+        "roles": "Director",
+        "ownership": "",
+        "dob": "03-10-1959",
+        "address": {
+          "type": "Physical Address",
+          "lines": [],
+          "unit": null,
+          "number": "7",
+          "street": "First Avenue",
+          "neighbourhood": null,
+          "city": null,
+          "postalCode": "5069",
+          "state": "SA",
+          "country": "AU",
+          "countryName": "AUSTRALIA",
+          "pafId": null,
+          "startDate": null,
+          "endDate": null,
+          "coords": null,
+          "careOf": null,
+          "main": true,
+          "formatted": true,
+          "unformattedAddress": "7 FIRST AVENUE, ST PETERS, SA, 5069, AU",
+          "poBox": null,
+          "level": null,
+          "stairCase": null,
+          "entrance": null,
+          "suburb": "St Peters",
+          "cityDistrict": null,
+          "island": null,
+          "house": null,
+          "stateDistrict": null,
+          "countryRegion": null,
+          "sourceApi": "ASIC",
+          "sourceRole": "Director",
+          "raw": [
+            {
+              "label": "houseNumber",
+              "value": "7"
+            },
+            {
+              "label": "street",
+              "value": "First Avenue"
+            },
+            {
+              "label": "suburb",
+              "value": "St Peters"
+            },
+            {
+              "label": "state",
+              "value": "SA"
+            },
+            {
+              "label": "postalCode",
+              "value": "5069"
+            },
+            {
+              "label": "country",
+              "value": "AUSTRALIA"
+            },
+            {
+              "label": "countryCode",
+              "value": "AU"
+            },
+            {
+              "label": "houseNumber",
+              "value": "7"
+            },
+            {
+              "label": "postalCode",
+              "value": "5069"
+            },
+            {
+              "label": "countryCode",
+              "value": "AU"
+            }
+          ],
+          "modified": null
+        },
+        "country": "AU",
+        "signatory": "Unknown",
+        "idVerification": "Unknown",
+        "proofOfAddress": "Unknown",
+        "pepAndSanctions": "Not Checked",
+        "statusMediaCheck": "Not run",
+        "pcn": "",
+        "id": 1187
+      },
+      {
+        "firstName": "JACQUELINE",
+        "middleName": "",
+        "lastName": "MCGILL",
+        "nameUnstructured": "JACQUELINE MCGILL",
+        "roles": "Director",
+        "ownership": "",
+        "dob": "13-02-1968",
+        "address": {
+          "type": "Physical Address",
+          "lines": [],
+          "unit": null,
+          "number": "3",
+          "street": "Stuckey Avenue",
+          "neighbourhood": null,
+          "city": null,
+          "postalCode": "5032",
+          "state": "SA",
+          "country": "AU",
+          "countryName": "AUSTRALIA",
+          "pafId": null,
+          "startDate": null,
+          "endDate": null,
+          "coords": null,
+          "careOf": null,
+          "main": true,
+          "formatted": true,
+          "unformattedAddress": "3 STUCKEY AVENUE, UNDERDALE, SA, 5032, AU",
+          "poBox": null,
+          "level": null,
+          "stairCase": null,
+          "entrance": null,
+          "suburb": "Underdale",
+          "cityDistrict": null,
+          "island": null,
+          "house": null,
+          "stateDistrict": null,
+          "countryRegion": null,
+          "sourceApi": "ASIC",
+          "sourceRole": "Director",
+          "raw": [
+            {
+              "label": "houseNumber",
+              "value": "3"
+            },
+            {
+              "label": "street",
+              "value": "Stuckey Avenue"
+            },
+            {
+              "label": "suburb",
+              "value": "Underdale"
+            },
+            {
+              "label": "state",
+              "value": "SA"
+            },
+            {
+              "label": "postalCode",
+              "value": "5032"
+            },
+            {
+              "label": "country",
+              "value": "AUSTRALIA"
+            },
+            {
+              "label": "countryCode",
+              "value": "AU"
+            },
+            {
+              "label": "houseNumber",
+              "value": "3"
+            },
+            {
+              "label": "postalCode",
+              "value": "5032"
+            },
+            {
+              "label": "countryCode",
+              "value": "AU"
+            }
+          ],
+          "modified": null
+        },
+        "country": "AU",
+        "signatory": "Unknown",
+        "idVerification": "Unknown",
+        "proofOfAddress": "Unknown",
+        "pepAndSanctions": "Not Checked",
+        "statusMediaCheck": "Not run",
+        "pcn": "",
+        "id": 1188
+      },
+      {
+        "firstName": "SHARON",
+        "middleName": "RUTH",
+        "lastName": "STARICK",
+        "nameUnstructured": "SHARON RUTH STARICK",
+        "roles": "Director",
+        "ownership": "",
+        "dob": "09-02-1971",
+        "address": {
+          "type": "Physical Address",
+          "lines": [],
+          "unit": null,
+          "number": null,
+          "street": "Bormann Road",
+          "neighbourhood": null,
+          "city": "Milendella",
+          "postalCode": "5237",
+          "state": "SA",
+          "country": "AU",
+          "countryName": "AUSTRALIA",
+          "pafId": null,
+          "startDate": null,
+          "endDate": null,
+          "coords": null,
+          "careOf": null,
+          "main": true,
+          "formatted": true,
+          "unformattedAddress": "BORMANN ROAD, MILENDELLA, SA, 5237, AU",
+          "poBox": null,
+          "level": null,
+          "stairCase": null,
+          "entrance": null,
+          "suburb": null,
+          "cityDistrict": null,
+          "island": null,
+          "house": null,
+          "stateDistrict": null,
+          "countryRegion": null,
+          "sourceApi": "ASIC",
+          "sourceRole": "Director",
+          "raw": [
+            {
+              "label": "street",
+              "value": "Bormann Road"
+            },
+            {
+              "label": "city",
+              "value": "Milendella"
+            },
+            {
+              "label": "state",
+              "value": "SA"
+            },
+            {
+              "label": "postalCode",
+              "value": "5237"
+            },
+            {
+              "label": "country",
+              "value": "AUSTRALIA"
+            },
+            {
+              "label": "countryCode",
+              "value": "AU"
+            },
+            {
+              "label": "postalCode",
+              "value": "5237"
+            },
+            {
+              "label": "countryCode",
+              "value": "AU"
+            }
+          ],
+          "modified": null
+        },
+        "country": "AU",
+        "signatory": "Unknown",
+        "idVerification": "Unknown",
+        "proofOfAddress": "Unknown",
+        "pepAndSanctions": "Not Checked",
+        "statusMediaCheck": "Not run",
+        "pcn": "",
+        "id": 1189
+      },
+      {
+        "firstName": "PETER",
+        "middleName": "ROBERT",
+        "lastName": "SIEBELS",
+        "nameUnstructured": "PETER ROBERT SIEBELS",
+        "roles": "Director",
+        "ownership": "",
+        "dob": "09-08-1964",
+        "address": {
+          "type": "Physical Address",
+          "lines": [],
+          "unit": null,
+          "number": "79",
+          "street": "Rowley Road",
+          "neighbourhood": null,
+          "city": "Myponga",
+          "postalCode": "5202",
+          "state": "SA",
+          "country": "AU",
+          "countryName": "AUSTRALIA",
+          "pafId": null,
+          "startDate": null,
+          "endDate": null,
+          "coords": null,
+          "careOf": null,
+          "main": true,
+          "formatted": true,
+          "unformattedAddress": "79 ROWLEY ROAD, MYPONGA, SA, 5202, AU",
+          "poBox": null,
+          "level": null,
+          "stairCase": null,
+          "entrance": null,
+          "suburb": null,
+          "cityDistrict": null,
+          "island": null,
+          "house": null,
+          "stateDistrict": null,
+          "countryRegion": null,
+          "sourceApi": "ASIC",
+          "sourceRole": "Director",
+          "raw": [
+            {
+              "label": "houseNumber",
+              "value": "79"
+            },
+            {
+              "label": "street",
+              "value": "Rowley Road"
+            },
+            {
+              "label": "city",
+              "value": "Myponga"
+            },
+            {
+              "label": "state",
+              "value": "SA"
+            },
+            {
+              "label": "postalCode",
+              "value": "5202"
+            },
+            {
+              "label": "country",
+              "value": "AUSTRALIA"
+            },
+            {
+              "label": "countryCode",
+              "value": "AU"
+            },
+            {
+              "label": "houseNumber",
+              "value": "79"
+            },
+            {
+              "label": "postalCode",
+              "value": "5202"
+            },
+            {
+              "label": "countryCode",
+              "value": "AU"
+            }
+          ],
+          "modified": null
+        },
+        "country": "AU",
+        "signatory": "Unknown",
+        "idVerification": "Unknown",
+        "proofOfAddress": "Unknown",
+        "pepAndSanctions": "Not Checked",
+        "statusMediaCheck": "Not run",
+        "pcn": "",
+        "id": 1190
+      },
+      {
+        "firstName": "VICTORIA",
+        "middleName": "MARGARET",
+        "lastName": "ANGOVE",
+        "nameUnstructured": "VICTORIA MARGARET ANGOVE",
+        "roles": "Director",
+        "ownership": "",
+        "dob": "04-08-1977",
+        "address": {
+          "type": "Physical Address",
+          "lines": [],
+          "unit": null,
+          "number": "27",
+          "street": "Primrose Terrace",
+          "neighbourhood": null,
+          "city": null,
+          "postalCode": "5072",
+          "state": "SA",
+          "country": "AU",
+          "countryName": "AUSTRALIA",
+          "pafId": null,
+          "startDate": null,
+          "endDate": null,
+          "coords": null,
+          "careOf": null,
+          "main": true,
+          "formatted": true,
+          "unformattedAddress": "27 PRIMROSE TERRACE, ROSSLYN PARK, SA, 5072, AU",
+          "poBox": null,
+          "level": null,
+          "stairCase": null,
+          "entrance": null,
+          "suburb": "Rosslyn Park",
+          "cityDistrict": null,
+          "island": null,
+          "house": null,
+          "stateDistrict": null,
+          "countryRegion": null,
+          "sourceApi": "ASIC",
+          "sourceRole": "Director",
+          "raw": [
+            {
+              "label": "houseNumber",
+              "value": "27"
+            },
+            {
+              "label": "street",
+              "value": "Primrose Terrace"
+            },
+            {
+              "label": "suburb",
+              "value": "Rosslyn Park"
+            },
+            {
+              "label": "state",
+              "value": "SA"
+            },
+            {
+              "label": "postalCode",
+              "value": "5072"
+            },
+            {
+              "label": "country",
+              "value": "AUSTRALIA"
+            },
+            {
+              "label": "countryCode",
+              "value": "AU"
+            },
+            {
+              "label": "houseNumber",
+              "value": "27"
+            },
+            {
+              "label": "postalCode",
+              "value": "5072"
+            },
+            {
+              "label": "countryCode",
+              "value": "AU"
+            }
+          ],
+          "modified": null
+        },
+        "country": "AU",
+        "signatory": "Unknown",
+        "idVerification": "Unknown",
+        "proofOfAddress": "Unknown",
+        "pepAndSanctions": "Not Checked",
+        "statusMediaCheck": "Not run",
+        "pcn": "",
+        "id": 1191
+      },
+      {
+        "firstName": "KATHRYN",
+        "middleName": "JOY",
+        "lastName": "GRAMP",
+        "nameUnstructured": "KATHRYN JOY GRAMP",
+        "roles": "Director",
+        "ownership": "",
+        "dob": "24-05-1959",
+        "address": {
+          "type": "Physical Address",
+          "lines": [],
+          "unit": null,
+          "number": "40",
+          "street": "Dutton Terrace",
+          "neighbourhood": null,
+          "city": null,
+          "postalCode": "5081",
+          "state": "SA",
+          "country": "AU",
+          "countryName": "AUSTRALIA",
+          "pafId": null,
+          "startDate": null,
+          "endDate": null,
+          "coords": null,
+          "careOf": null,
+          "main": true,
+          "formatted": true,
+          "unformattedAddress": "40 DUTTON TERRACE, MEDINDIE, SA, 5081, AU",
+          "poBox": null,
+          "level": null,
+          "stairCase": null,
+          "entrance": null,
+          "suburb": "Medindie",
+          "cityDistrict": null,
+          "island": null,
+          "house": null,
+          "stateDistrict": null,
+          "countryRegion": null,
+          "sourceApi": "ASIC",
+          "sourceRole": "Director",
+          "raw": [
+            {
+              "label": "houseNumber",
+              "value": "40"
+            },
+            {
+              "label": "street",
+              "value": "Dutton Terrace"
+            },
+            {
+              "label": "suburb",
+              "value": "Medindie"
+            },
+            {
+              "label": "state",
+              "value": "SA"
+            },
+            {
+              "label": "postalCode",
+              "value": "5081"
+            },
+            {
+              "label": "country",
+              "value": "AUSTRALIA"
+            },
+            {
+              "label": "countryCode",
+              "value": "AU"
+            },
+            {
+              "label": "houseNumber",
+              "value": "40"
+            },
+            {
+              "label": "postalCode",
+              "value": "5081"
+            },
+            {
+              "label": "countryCode",
+              "value": "AU"
+            }
+          ],
+          "modified": null
+        },
+        "country": "AU",
+        "signatory": "Unknown",
+        "idVerification": "Unknown",
+        "proofOfAddress": "Unknown",
+        "pepAndSanctions": "Not Checked",
+        "statusMediaCheck": "Not run",
+        "pcn": "",
+        "id": 1192
+      },
+      {
+        "firstName": "MARTIN",
+        "middleName": "WILLIAM",
+        "lastName": "SMALL",
+        "nameUnstructured": "MARTIN WILLIAM SMALL",
+        "roles": "Director",
+        "ownership": "",
+        "dob": "23-02-1966",
+        "address": {
+          "type": "Physical Address",
+          "lines": [],
+          "unit": null,
+          "number": "38b",
+          "street": "Devonshire Street",
+          "neighbourhood": null,
+          "city": null,
+          "postalCode": "5062",
+          "state": "SA",
+          "country": "AU",
+          "countryName": "AUSTRALIA",
+          "pafId": null,
+          "startDate": null,
+          "endDate": null,
+          "coords": null,
+          "careOf": null,
+          "main": true,
+          "formatted": true,
+          "unformattedAddress": "38B DEVONSHIRE STREET, HAWTHORN, SA, 5062, AU",
+          "poBox": null,
+          "level": null,
+          "stairCase": null,
+          "entrance": null,
+          "suburb": "Hawthorn",
+          "cityDistrict": null,
+          "island": null,
+          "house": null,
+          "stateDistrict": null,
+          "countryRegion": null,
+          "sourceApi": "ASIC",
+          "sourceRole": "Director",
+          "raw": [
+            {
+              "label": "houseNumber",
+              "value": "38b"
+            },
+            {
+              "label": "street",
+              "value": "Devonshire Street"
+            },
+            {
+              "label": "suburb",
+              "value": "Hawthorn"
+            },
+            {
+              "label": "state",
+              "value": "SA"
+            },
+            {
+              "label": "postalCode",
+              "value": "5062"
+            },
+            {
+              "label": "country",
+              "value": "AUSTRALIA"
+            },
+            {
+              "label": "countryCode",
+              "value": "AU"
+            },
+            {
+              "label": "houseNumber",
+              "value": "38b"
+            },
+            {
+              "label": "postalCode",
+              "value": "5062"
+            },
+            {
+              "label": "countryCode",
+              "value": "AU"
+            }
+          ],
+          "modified": null
+        },
+        "country": "AU",
+        "signatory": "Unknown",
+        "idVerification": "Unknown",
+        "proofOfAddress": "Unknown",
+        "pepAndSanctions": "Not Checked",
+        "statusMediaCheck": "Not run",
+        "pcn": "",
+        "id": 1193
+      },
+      {
+        "firstName": "DAVID",
+        "middleName": "JOHN",
+        "lastName": "OSBORN",
+        "nameUnstructured": "DAVID JOHN OSBORN",
+        "roles": "Director",
+        "ownership": "",
+        "dob": "29-01-1968",
+        "address": {
+          "type": "Physical Address",
+          "lines": [],
+          "unit": null,
+          "number": "1",
+          "street": "Devonshire Street",
+          "neighbourhood": null,
+          "city": null,
+          "postalCode": "5081",
+          "state": "SA",
+          "country": "AU",
+          "countryName": "AUSTRALIA",
+          "pafId": null,
+          "startDate": null,
+          "endDate": null,
+          "coords": null,
+          "careOf": null,
+          "main": true,
+          "formatted": true,
+          "unformattedAddress": "1 DEVONSHIRE STREET, WALKERVILLE, SA, 5081, AU",
+          "poBox": null,
+          "level": null,
+          "stairCase": null,
+          "entrance": null,
+          "suburb": "Walkerville",
+          "cityDistrict": null,
+          "island": null,
+          "house": null,
+          "stateDistrict": null,
+          "countryRegion": null,
+          "sourceApi": "ASIC",
+          "sourceRole": "Director",
+          "raw": [
+            {
+              "label": "houseNumber",
+              "value": "1"
+            },
+            {
+              "label": "street",
+              "value": "Devonshire Street"
+            },
+            {
+              "label": "suburb",
+              "value": "Walkerville"
+            },
+            {
+              "label": "state",
+              "value": "SA"
+            },
+            {
+              "label": "postalCode",
+              "value": "5081"
+            },
+            {
+              "label": "country",
+              "value": "AUSTRALIA"
+            },
+            {
+              "label": "countryCode",
+              "value": "AU"
+            },
+            {
+              "label": "houseNumber",
+              "value": "1"
+            },
+            {
+              "label": "postalCode",
+              "value": "5081"
+            },
+            {
+              "label": "countryCode",
+              "value": "AU"
+            }
+          ],
+          "modified": null
+        },
+        "country": "AU",
+        "signatory": "Unknown",
+        "idVerification": "Unknown",
+        "proofOfAddress": "Unknown",
+        "pepAndSanctions": "Not Checked",
+        "statusMediaCheck": "Not run",
+        "pcn": "",
+        "id": 1194
+      },
+      {
+        "firstName": "STEPHEN",
+        "middleName": "MARK",
+        "lastName": "HOLMES",
+        "nameUnstructured": "STEPHEN MARK HOLMES",
+        "roles": "Director",
+        "ownership": "",
+        "dob": "08-05-1955",
+        "address": {
+          "type": "Physical Address",
+          "lines": [],
+          "unit": null,
+          "number": "31",
+          "street": "Burtoon Street",
+          "neighbourhood": null,
+          "city": "Clare",
+          "postalCode": "5453",
+          "state": "SA",
+          "country": "AU",
+          "countryName": "AUSTRALIA",
+          "pafId": null,
+          "startDate": null,
+          "endDate": null,
+          "coords": null,
+          "careOf": null,
+          "main": true,
+          "formatted": true,
+          "unformattedAddress": "31 BURTOON STREET, CLARE, SA, 5453, AU",
+          "poBox": null,
+          "level": null,
+          "stairCase": null,
+          "entrance": null,
+          "suburb": null,
+          "cityDistrict": null,
+          "island": null,
+          "house": null,
+          "stateDistrict": null,
+          "countryRegion": null,
+          "sourceApi": "ASIC",
+          "sourceRole": "Director",
+          "raw": [
+            {
+              "label": "houseNumber",
+              "value": "31"
+            },
+            {
+              "label": "street",
+              "value": "Burtoon Street"
+            },
+            {
+              "label": "city",
+              "value": "Clare"
+            },
+            {
+              "label": "state",
+              "value": "SA"
+            },
+            {
+              "label": "postalCode",
+              "value": "5453"
+            },
+            {
+              "label": "country",
+              "value": "AUSTRALIA"
+            },
+            {
+              "label": "countryCode",
+              "value": "AU"
+            },
+            {
+              "label": "houseNumber",
+              "value": "31"
+            },
+            {
+              "label": "postalCode",
+              "value": "5453"
+            },
+            {
+              "label": "countryCode",
+              "value": "AU"
+            }
+          ],
+          "modified": null
+        },
+        "country": "AU",
+        "signatory": "Unknown",
+        "idVerification": "Unknown",
+        "proofOfAddress": "Unknown",
+        "pepAndSanctions": "Not Checked",
+        "statusMediaCheck": "Not run",
+        "pcn": "",
+        "id": 1195
+      }
+    ],
+    "nonBeneficialOwnership": [],
+    "unidentified": [],
+    "intermediateBeneficialOwnership": [
+      {
+        "name": "ROYAL AUTOMOBILE ASSOCIATION OF SOUTH AUSTRALIA INCORPORATED",
+        "entityType": "Company",
+        "roles": "Primary Customer",
+        "ownershipPercentage": "100%",
+        "address": {
+          "type": "Registered Office in Australia",
+          "lines": [],
+          "unit": null,
+          "number": "81-101",
+          "street": "Richmond Road",
+          "neighbourhood": null,
+          "city": null,
+          "postalCode": "5031",
+          "state": "SA",
+          "country": "AU",
+          "countryName": "AUSTRALIA",
+          "pafId": null,
+          "startDate": null,
+          "endDate": null,
+          "coords": null,
+          "careOf": null,
+          "main": true,
+          "formatted": true,
+          "unformattedAddress": "81-101 RICHMOND ROAD, MILE END, SA, 5031, AU",
+          "poBox": null,
+          "level": null,
+          "stairCase": null,
+          "entrance": null,
+          "suburb": "Mile End",
+          "cityDistrict": null,
+          "island": null,
+          "house": null,
+          "stateDistrict": null,
+          "countryRegion": null,
+          "sourceApi": "ASIC",
+          "sourceRole": null,
+          "raw": [
+            {
+              "label": "houseNumber",
+              "value": "81-101"
+            },
+            {
+              "label": "street",
+              "value": "Richmond Road"
+            },
+            {
+              "label": "suburb",
+              "value": "Mile End"
+            },
+            {
+              "label": "state",
+              "value": "SA"
+            },
+            {
+              "label": "postalCode",
+              "value": "5031"
+            },
+            {
+              "label": "country",
+              "value": "AUSTRALIA"
+            },
+            {
+              "label": "countryCode",
+              "value": "AU"
+            }
+          ],
+          "modified": null
+        },
+        "country": "AU",
+        "pepAndSanctions": "Not Checked",
+        "statusMediaCheck": "Not run",
+        "pcn": "",
+        "id": 1196,
+        "abn": 0,
+        "acn": 0,
+        "other": "",
+        "sources": [
+          {
+            "source": "Illion-ASIC",
+            "extractDate": "27-03-2023",
+            "status": "Match Found"
+          },
+          {
+            "source": "Australian Business Register (ABR)",
+            "extractDate": "27-03-2023",
+            "status": "Match Found"
+          },
+          {
+            "source": "AUSTRAC",
+            "extractDate": "27-03-2023",
+            "status": "Not a remitter"
+          },
+          {
+            "source": "ASIC Connect",
+            "extractDate": "27-03-2023",
+            "status": "Match Found"
+          },
+          {
+            "source": "Parliament Members Record",
+            "extractDate": "27-03-2023",
+            "status": "No Match Found"
+          }
+        ],
+        "nameScreening": {},
+        "mediaCheck": {}
+      }
+    ],
+    "ultimateOwnership": {
+      "naturalPeople": [],
+      "holdingEntities": []
+    },
+    "flagsToInvestigate": [
+      {
+        "colour": "Orange",
+        "name": "ROYAL AUTOMOBILE ASSOCIATION OF SOUTH AUSTRALIA INCORPORATED ",
+        "flagDetail": "No Significant Shareholders",
+        "descriptor": "noSignificantShareholders"
+      }
+    ],
+    "entitiesDetail": [
+      {
+        "name": "ROYAL AUTOMOBILE ASSOCIATION OF SOUTH AUSTRALIA INCORPORATED",
+        "sources": [
+          {
+            "source": "Illion-ASIC",
+            "extractDate": "27-03-2023",
+            "status": "Match Found"
+          },
+          {
+            "source": "Australian Business Register (ABR)",
+            "extractDate": "27-03-2023",
+            "status": "Match Found"
+          },
+          {
+            "source": "AUSTRAC",
+            "extractDate": "27-03-2023",
+            "status": "Not a remitter"
+          },
+          {
+            "source": "ASIC Connect",
+            "extractDate": "27-03-2023",
+            "status": "Match Found"
+          },
+          {
+            "source": "Parliament Members Record",
+            "extractDate": "27-03-2023",
+            "status": "No Match Found"
+          }
+        ],
+        "entityDetails": {
+          "legalBusinessName": "ROYAL AUTOMOBILE ASSOCIATION OF SOUTH AUSTRALIA INCORPORATED",
+          "entityType": "Other Incorporated Entity",
+          "companyNumber": "020001807",
+          "companyNumberStatus": "Registered",
+          "businessNumber": "",
+          "businessNumberStatus": "Active from 01-07-2000",
+          "arbn": "020001807",
+          "registeredOffice": "",
+          "principalPlaceOfBusiness": {},
+          "mailingAddress": {},
+          "registeredLocation": {},
+          "abrAddress": "SA, 5031 Effective from: 24-09-2014",
+          "website": "raa.com.au",
+          "email": "",
+          "previousStateOfNumber": "",
+          "previousStateOfRegistration": "",
+          "duns": 756175121,
+          "dateOfEstablishment": "04-05-2000",
+          "countryOfEstablishment": "Australia",
+          "typeOfCompany": "Other Incorporated Entity",
+          "companyClass": "Does Not Have An Equivalent Australian Liability",
+          "companySubclass": "Registrable Australian Corporation - Association",
+          "typeOfNonProfit": "N\/A",
+          "phone": "08 82024600",
+          "parentCompany": "",
+          "lineOfBusiness": "Provides roadside assistance and insurance services; Operates as a club and travel agency; Holding company",
+          "sicCode": "8699: Operates  membership organizations 7549: Provides  automotive services 4724: Operates travel agencies 6141: Engaged as personal credit institutions 6719: Engaged as holding companies ",
+          "gstStatus": "Effective from: 01-07-2000",
+          "abnLastUpdated": "14-08-2022",
+          "nextReviewDate": "",
+          "dateDeRegistered": "",
+          "typeOfTrust": "",
+          "typeOfDistribution": "",
+          "legalBusinessNameOnAbr": ""
+        },
+        "formerNames": [],
+        "businessNames": [
+          {
+            "name": "RAA Finance",
+            "effectiveFrom": "02-03-2021",
+            "effectiveTo": "(Current)"
+          },
+          {
+            "name": "RAA Group",
+            "effectiveFrom": "06-03-2020",
+            "effectiveTo": "(Current)"
+          },
+          {
+            "name": "RAA Travel",
+            "effectiveFrom": "04-03-2020",
+            "effectiveTo": "(Current)"
+          },
+          {
+            "name": "RAA Tyres",
+            "effectiveFrom": "01-10-2019",
+            "effectiveTo": "(Current)"
+          },
+          {
+            "name": "RAA Trade Assist",
+            "effectiveFrom": "20-06-2017",
+            "effectiveTo": "(Current)"
+          },
+          {
+            "name": "RAA Driver Education",
+            "effectiveFrom": "16-05-2016",
+            "effectiveTo": "(Current)"
+          },
+          {
+            "name": "RAA SECURE SERVICES",
+            "effectiveFrom": "02-07-2010",
+            "effectiveTo": "(Current)"
+          },
+          {
+            "name": "RAA APPROVED VEHICLE DEALER PROGRAM",
+            "effectiveFrom": "02-02-2005",
+            "effectiveTo": "(Current)"
+          }
+        ],
+        "tradingNames": [
+          {
+            "name": "ROYAL AUTOMOBILE ASSOCIATION OF SOUTH AUSTRALIA INC",
+            "effectiveFrom": "01-07-2000",
+            "effectiveTo": "(Current)"
+          }
+        ],
+        "abrHistoricalDetails": {
+          "entityName": [
+            {
+              "value": "ROYAL AUTOMOBILE ASSOCIATION OF SOUTH AUSTRALIA INCORPORATED",
+              "from": "05 Oct 2000",
+              "to": "(Current)"
+            },
+            {
+              "value": "ROYAL AUTOMOBILE ASSOCIATION OF SOUTH AUSTRALIA INC",
+              "from": "01 Jul 2000",
+              "to": "05 Oct 2000"
+            }
+          ],
+          "abnStatus": [
+            {
+              "value": "Active",
+              "from": "01 Jul 2000",
+              "to": "(Current)"
+            }
+          ],
+          "entityType": "Other Incorporated Entity",
+          "gst": [
+            {
+              "value": "Registered",
+              "from": "01 Jul 2000",
+              "to": "(Current)"
+            }
+          ],
+          "mainBusinessLocation": [
+            {
+              "value": "SA 5031",
+              "from": "24 Sep 2014",
+              "to": "(Current)"
+            },
+            {
+              "value": "SA 5031",
+              "from": "28 Mar 2014",
+              "to": "24 Sep 2014"
+            },
+            {
+              "value": "SA 5031",
+              "from": "17 Jan 2014",
+              "to": "27 Mar 2014"
+            },
+            {
+              "value": "SA 5031",
+              "from": "08 Oct 2006",
+              "to": "17 Jan 2014"
+            },
+            {
+              "value": "SA 5031",
+              "from": "21 Nov 2003",
+              "to": "08 Oct 2006"
+            },
+            {
+              "value": "SA 5000",
+              "from": "01 Jul 2000",
+              "to": "21 Nov 2003"
+            }
+          ],
+          "businessName": [
+            {
+              "value": "RAA Finance",
+              "from": "02 Mar 2021",
+              "to": "(Current)"
+            },
+            {
+              "value": "RAA Group",
+              "from": "06 Mar 2020",
+              "to": "(Current)"
+            },
+            {
+              "value": "RAA Travel",
+              "from": "04 Mar 2020",
+              "to": "(Current)"
+            },
+            {
+              "value": "RAA Tyres",
+              "from": "01 Oct 2019",
+              "to": "(Current)"
+            },
+            {
+              "value": "RAA Trade Assist",
+              "from": "20 Jun 2017",
+              "to": "(Current)"
+            },
+            {
+              "value": "RAA Driver Education",
+              "from": "16 May 2016",
+              "to": "(Current)"
+            },
+            {
+              "value": "RAA SECURE SERVICES",
+              "from": "02 Jul 2010",
+              "to": "(Current)"
+            },
+            {
+              "value": "RAA APPROVED VEHICLE DEALER PROGRAM",
+              "from": "02 Feb 2005",
+              "to": "(Current)"
+            },
+            {
+              "value": "RAA Solar and Battery Storage",
+              "from": "08 Oct 2019",
+              "to": "14 Aug 2022"
+            },
+            {
+              "value": "CRUISELAND",
+              "from": "13 Jun 2006",
+              "to": "22 May 2013"
+            }
+          ],
+          "tradingName": [
+            {
+              "name": "ROYAL AUTOMOBILE ASSOCIATION OF SOUTH AUSTRALIA INC",
+              "effectiveFrom": "01 Jul 2000",
+              "effectiveTo": "(Current)"
+            }
+          ]
+        },
+        "primaryCustomerCheckedAsic": [],
+        "ultimateBosCheckedAsic": [],
+        "acncDetails": [],
+        "ownershipStructure": {
+          "issuedCapital": [],
+          "shareholders": [],
+          "partner": []
+        },
+        "officerRoles": [
+          {
+            "firstName": "STEPHEN",
+            "middleName": "MARK",
+            "lastName": "HOLMES",
+            "nameUnstructured": "STEPHEN MARK HOLMES",
+            "officerRole": "Director",
+            "residentialAddress": {
+              "type": "Physical Address",
+              "lines": [],
+              "unit": null,
+              "number": "31",
+              "street": "Burtoon Street",
+              "neighbourhood": null,
+              "city": "Clare",
+              "postalCode": "5453",
+              "state": "SA",
+              "country": "AU",
+              "countryName": "AUSTRALIA",
+              "pafId": null,
+              "startDate": null,
+              "endDate": null,
+              "coords": null,
+              "careOf": null,
+              "main": true,
+              "formatted": true,
+              "unformattedAddress": "31 BURTOON STREET, CLARE, SA, 5453, AU",
+              "poBox": null,
+              "level": null,
+              "stairCase": null,
+              "entrance": null,
+              "suburb": null,
+              "cityDistrict": null,
+              "island": null,
+              "house": null,
+              "stateDistrict": null,
+              "countryRegion": null,
+              "sourceApi": "ASIC",
+              "sourceRole": "Director",
+              "raw": [
+                {
+                  "label": "houseNumber",
+                  "value": "31"
+                },
+                {
+                  "label": "street",
+                  "value": "Burtoon Street"
+                },
+                {
+                  "label": "city",
+                  "value": "Clare"
+                },
+                {
+                  "label": "state",
+                  "value": "SA"
+                },
+                {
+                  "label": "postalCode",
+                  "value": "5453"
+                },
+                {
+                  "label": "country",
+                  "value": "AUSTRALIA"
+                },
+                {
+                  "label": "countryCode",
+                  "value": "AU"
+                }
+              ],
+              "modified": false
+            },
+            "dateOfBirth": "08-05-1955",
+            "placeOfBirth": "PINNAROO (SA)",
+            "appointedDate": "17-12-2020",
+            "source": "Illion-ASIC"
+          },
+          {
+            "firstName": "DAVID",
+            "middleName": "JOHN",
+            "lastName": "OSBORN",
+            "nameUnstructured": "DAVID JOHN OSBORN",
+            "officerRole": "Director",
+            "residentialAddress": {
+              "type": "Physical Address",
+              "lines": [],
+              "unit": null,
+              "number": "1",
+              "street": "Devonshire Street",
+              "neighbourhood": null,
+              "city": null,
+              "postalCode": "5081",
+              "state": "SA",
+              "country": "AU",
+              "countryName": "AUSTRALIA",
+              "pafId": null,
+              "startDate": null,
+              "endDate": null,
+              "coords": null,
+              "careOf": null,
+              "main": true,
+              "formatted": true,
+              "unformattedAddress": "1 DEVONSHIRE STREET, WALKERVILLE, SA, 5081, AU",
+              "poBox": null,
+              "level": null,
+              "stairCase": null,
+              "entrance": null,
+              "suburb": "Walkerville",
+              "cityDistrict": null,
+              "island": null,
+              "house": null,
+              "stateDistrict": null,
+              "countryRegion": null,
+              "sourceApi": "ASIC",
+              "sourceRole": "Director",
+              "raw": [
+                {
+                  "label": "houseNumber",
+                  "value": "1"
+                },
+                {
+                  "label": "street",
+                  "value": "Devonshire Street"
+                },
+                {
+                  "label": "suburb",
+                  "value": "Walkerville"
+                },
+                {
+                  "label": "state",
+                  "value": "SA"
+                },
+                {
+                  "label": "postalCode",
+                  "value": "5081"
+                },
+                {
+                  "label": "country",
+                  "value": "AUSTRALIA"
+                },
+                {
+                  "label": "countryCode",
+                  "value": "AU"
+                }
+              ],
+              "modified": false
+            },
+            "dateOfBirth": "29-01-1968",
+            "placeOfBirth": "ADELAIDE (SA)",
+            "appointedDate": "14-10-2020",
+            "source": "Illion-ASIC"
+          },
+          {
+            "firstName": "MARTIN",
+            "middleName": "WILLIAM",
+            "lastName": "SMALL",
+            "nameUnstructured": "MARTIN WILLIAM SMALL",
+            "officerRole": "Director",
+            "residentialAddress": {
+              "type": "Physical Address",
+              "lines": [],
+              "unit": null,
+              "number": "38b",
+              "street": "Devonshire Street",
+              "neighbourhood": null,
+              "city": null,
+              "postalCode": "5062",
+              "state": "SA",
+              "country": "AU",
+              "countryName": "AUSTRALIA",
+              "pafId": null,
+              "startDate": null,
+              "endDate": null,
+              "coords": null,
+              "careOf": null,
+              "main": true,
+              "formatted": true,
+              "unformattedAddress": "38B DEVONSHIRE STREET, HAWTHORN, SA, 5062, AU",
+              "poBox": null,
+              "level": null,
+              "stairCase": null,
+              "entrance": null,
+              "suburb": "Hawthorn",
+              "cityDistrict": null,
+              "island": null,
+              "house": null,
+              "stateDistrict": null,
+              "countryRegion": null,
+              "sourceApi": "ASIC",
+              "sourceRole": "Director",
+              "raw": [
+                {
+                  "label": "houseNumber",
+                  "value": "38b"
+                },
+                {
+                  "label": "street",
+                  "value": "Devonshire Street"
+                },
+                {
+                  "label": "suburb",
+                  "value": "Hawthorn"
+                },
+                {
+                  "label": "state",
+                  "value": "SA"
+                },
+                {
+                  "label": "postalCode",
+                  "value": "5062"
+                },
+                {
+                  "label": "country",
+                  "value": "AUSTRALIA"
+                },
+                {
+                  "label": "countryCode",
+                  "value": "AU"
+                }
+              ],
+              "modified": false
+            },
+            "dateOfBirth": "23-02-1966",
+            "placeOfBirth": "CHRISTCHURCH (NEW ZEALAND)",
+            "appointedDate": "25-11-2019",
+            "source": "Illion-ASIC"
+          },
+          {
+            "firstName": "KATHRYN",
+            "middleName": "JOY",
+            "lastName": "GRAMP",
+            "nameUnstructured": "KATHRYN JOY GRAMP",
+            "officerRole": "Director",
+            "residentialAddress": {
+              "type": "Physical Address",
+              "lines": [],
+              "unit": null,
+              "number": "40",
+              "street": "Dutton Terrace",
+              "neighbourhood": null,
+              "city": null,
+              "postalCode": "5081",
+              "state": "SA",
+              "country": "AU",
+              "countryName": "AUSTRALIA",
+              "pafId": null,
+              "startDate": null,
+              "endDate": null,
+              "coords": null,
+              "careOf": null,
+              "main": true,
+              "formatted": true,
+              "unformattedAddress": "40 DUTTON TERRACE, MEDINDIE, SA, 5081, AU",
+              "poBox": null,
+              "level": null,
+              "stairCase": null,
+              "entrance": null,
+              "suburb": "Medindie",
+              "cityDistrict": null,
+              "island": null,
+              "house": null,
+              "stateDistrict": null,
+              "countryRegion": null,
+              "sourceApi": "ASIC",
+              "sourceRole": "Director",
+              "raw": [
+                {
+                  "label": "houseNumber",
+                  "value": "40"
+                },
+                {
+                  "label": "street",
+                  "value": "Dutton Terrace"
+                },
+                {
+                  "label": "suburb",
+                  "value": "Medindie"
+                },
+                {
+                  "label": "state",
+                  "value": "SA"
+                },
+                {
+                  "label": "postalCode",
+                  "value": "5081"
+                },
+                {
+                  "label": "country",
+                  "value": "AUSTRALIA"
+                },
+                {
+                  "label": "countryCode",
+                  "value": "AU"
+                }
+              ],
+              "modified": false
+            },
+            "dateOfBirth": "24-05-1959",
+            "placeOfBirth": "TANUNDA (SA)",
+            "appointedDate": "01-06-2013",
+            "source": "Illion-ASIC"
+          },
+          {
+            "firstName": "VICTORIA",
+            "middleName": "MARGARET",
+            "lastName": "ANGOVE",
+            "nameUnstructured": "VICTORIA MARGARET ANGOVE",
+            "officerRole": "Director",
+            "residentialAddress": {
+              "type": "Physical Address",
+              "lines": [],
+              "unit": null,
+              "number": "27",
+              "street": "Primrose Terrace",
+              "neighbourhood": null,
+              "city": null,
+              "postalCode": "5072",
+              "state": "SA",
+              "country": "AU",
+              "countryName": "AUSTRALIA",
+              "pafId": null,
+              "startDate": null,
+              "endDate": null,
+              "coords": null,
+              "careOf": null,
+              "main": true,
+              "formatted": true,
+              "unformattedAddress": "27 PRIMROSE TERRACE, ROSSLYN PARK, SA, 5072, AU",
+              "poBox": null,
+              "level": null,
+              "stairCase": null,
+              "entrance": null,
+              "suburb": "Rosslyn Park",
+              "cityDistrict": null,
+              "island": null,
+              "house": null,
+              "stateDistrict": null,
+              "countryRegion": null,
+              "sourceApi": "ASIC",
+              "sourceRole": "Director",
+              "raw": [
+                {
+                  "label": "houseNumber",
+                  "value": "27"
+                },
+                {
+                  "label": "street",
+                  "value": "Primrose Terrace"
+                },
+                {
+                  "label": "suburb",
+                  "value": "Rosslyn Park"
+                },
+                {
+                  "label": "state",
+                  "value": "SA"
+                },
+                {
+                  "label": "postalCode",
+                  "value": "5072"
+                },
+                {
+                  "label": "country",
+                  "value": "AUSTRALIA"
+                },
+                {
+                  "label": "countryCode",
+                  "value": "AU"
+                }
+              ],
+              "modified": false
+            },
+            "dateOfBirth": "04-08-1977",
+            "placeOfBirth": "RENMARK (SA)",
+            "appointedDate": "01-07-2015",
+            "source": "Illion-ASIC"
+          },
+          {
+            "firstName": "PETER",
+            "middleName": "ROBERT",
+            "lastName": "SIEBELS",
+            "nameUnstructured": "PETER ROBERT SIEBELS",
+            "officerRole": "Director",
+            "residentialAddress": {
+              "type": "Physical Address",
+              "lines": [],
+              "unit": null,
+              "number": "79",
+              "street": "Rowley Road",
+              "neighbourhood": null,
+              "city": "Myponga",
+              "postalCode": "5202",
+              "state": "SA",
+              "country": "AU",
+              "countryName": "AUSTRALIA",
+              "pafId": null,
+              "startDate": null,
+              "endDate": null,
+              "coords": null,
+              "careOf": null,
+              "main": true,
+              "formatted": true,
+              "unformattedAddress": "79 ROWLEY ROAD, MYPONGA, SA, 5202, AU",
+              "poBox": null,
+              "level": null,
+              "stairCase": null,
+              "entrance": null,
+              "suburb": null,
+              "cityDistrict": null,
+              "island": null,
+              "house": null,
+              "stateDistrict": null,
+              "countryRegion": null,
+              "sourceApi": "ASIC",
+              "sourceRole": "Director",
+              "raw": [
+                {
+                  "label": "houseNumber",
+                  "value": "79"
+                },
+                {
+                  "label": "street",
+                  "value": "Rowley Road"
+                },
+                {
+                  "label": "city",
+                  "value": "Myponga"
+                },
+                {
+                  "label": "state",
+                  "value": "SA"
+                },
+                {
+                  "label": "postalCode",
+                  "value": "5202"
+                },
+                {
+                  "label": "country",
+                  "value": "AUSTRALIA"
+                },
+                {
+                  "label": "countryCode",
+                  "value": "AU"
+                }
+              ],
+              "modified": false
+            },
+            "dateOfBirth": "09-08-1964",
+            "placeOfBirth": "HORNSBY (NSW)",
+            "appointedDate": "16-05-2008",
+            "source": "Illion-ASIC"
+          },
+          {
+            "firstName": "SHARON",
+            "middleName": "RUTH",
+            "lastName": "STARICK",
+            "nameUnstructured": "SHARON RUTH STARICK",
+            "officerRole": "Director",
+            "residentialAddress": {
+              "type": "Physical Address",
+              "lines": [],
+              "unit": null,
+              "number": null,
+              "street": "Bormann Road",
+              "neighbourhood": null,
+              "city": "Milendella",
+              "postalCode": "5237",
+              "state": "SA",
+              "country": "AU",
+              "countryName": "AUSTRALIA",
+              "pafId": null,
+              "startDate": null,
+              "endDate": null,
+              "coords": null,
+              "careOf": null,
+              "main": true,
+              "formatted": true,
+              "unformattedAddress": "BORMANN ROAD, MILENDELLA, SA, 5237, AU",
+              "poBox": null,
+              "level": null,
+              "stairCase": null,
+              "entrance": null,
+              "suburb": null,
+              "cityDistrict": null,
+              "island": null,
+              "house": null,
+              "stateDistrict": null,
+              "countryRegion": null,
+              "sourceApi": "ASIC",
+              "sourceRole": "Director",
+              "raw": [
+                {
+                  "label": "street",
+                  "value": "Bormann Road"
+                },
+                {
+                  "label": "city",
+                  "value": "Milendella"
+                },
+                {
+                  "label": "state",
+                  "value": "SA"
+                },
+                {
+                  "label": "postalCode",
+                  "value": "5237"
+                },
+                {
+                  "label": "country",
+                  "value": "AUSTRALIA"
+                },
+                {
+                  "label": "countryCode",
+                  "value": "AU"
+                }
+              ],
+              "modified": false
+            },
+            "dateOfBirth": "09-02-1971",
+            "placeOfBirth": "TANUNDA (SA)",
+            "appointedDate": "18-07-2009",
+            "source": "Illion-ASIC"
+          },
+          {
+            "firstName": "JACQUELINE",
+            "middleName": "",
+            "lastName": "MCGILL",
+            "nameUnstructured": "JACQUELINE MCGILL",
+            "officerRole": "Director",
+            "residentialAddress": {
+              "type": "Physical Address",
+              "lines": [],
+              "unit": null,
+              "number": "3",
+              "street": "Stuckey Avenue",
+              "neighbourhood": null,
+              "city": null,
+              "postalCode": "5032",
+              "state": "SA",
+              "country": "AU",
+              "countryName": "AUSTRALIA",
+              "pafId": null,
+              "startDate": null,
+              "endDate": null,
+              "coords": null,
+              "careOf": null,
+              "main": true,
+              "formatted": true,
+              "unformattedAddress": "3 STUCKEY AVENUE, UNDERDALE, SA, 5032, AU",
+              "poBox": null,
+              "level": null,
+              "stairCase": null,
+              "entrance": null,
+              "suburb": "Underdale",
+              "cityDistrict": null,
+              "island": null,
+              "house": null,
+              "stateDistrict": null,
+              "countryRegion": null,
+              "sourceApi": "ASIC",
+              "sourceRole": "Director",
+              "raw": [
+                {
+                  "label": "houseNumber",
+                  "value": "3"
+                },
+                {
+                  "label": "street",
+                  "value": "Stuckey Avenue"
+                },
+                {
+                  "label": "suburb",
+                  "value": "Underdale"
+                },
+                {
+                  "label": "state",
+                  "value": "SA"
+                },
+                {
+                  "label": "postalCode",
+                  "value": "5032"
+                },
+                {
+                  "label": "country",
+                  "value": "AUSTRALIA"
+                },
+                {
+                  "label": "countryCode",
+                  "value": "AU"
+                }
+              ],
+              "modified": false
+            },
+            "dateOfBirth": "13-02-1968",
+            "placeOfBirth": "BRISBANE (QLD)",
+            "appointedDate": "04-02-2020",
+            "source": "Illion-ASIC"
+          },
+          {
+            "firstName": "ELIZABETH",
+            "middleName": "DIANA",
+            "lastName": "PERRY",
+            "nameUnstructured": "ELIZABETH DIANA PERRY",
+            "officerRole": "Director",
+            "residentialAddress": {
+              "type": "Physical Address",
+              "lines": [],
+              "unit": null,
+              "number": "7",
+              "street": "First Avenue",
+              "neighbourhood": null,
+              "city": null,
+              "postalCode": "5069",
+              "state": "SA",
+              "country": "AU",
+              "countryName": "AUSTRALIA",
+              "pafId": null,
+              "startDate": null,
+              "endDate": null,
+              "coords": null,
+              "careOf": null,
+              "main": true,
+              "formatted": true,
+              "unformattedAddress": "7 FIRST AVENUE, ST PETERS, SA, 5069, AU",
+              "poBox": null,
+              "level": null,
+              "stairCase": null,
+              "entrance": null,
+              "suburb": "St Peters",
+              "cityDistrict": null,
+              "island": null,
+              "house": null,
+              "stateDistrict": null,
+              "countryRegion": null,
+              "sourceApi": "ASIC",
+              "sourceRole": "Director",
+              "raw": [
+                {
+                  "label": "houseNumber",
+                  "value": "7"
+                },
+                {
+                  "label": "street",
+                  "value": "First Avenue"
+                },
+                {
+                  "label": "suburb",
+                  "value": "St Peters"
+                },
+                {
+                  "label": "state",
+                  "value": "SA"
+                },
+                {
+                  "label": "postalCode",
+                  "value": "5069"
+                },
+                {
+                  "label": "country",
+                  "value": "AUSTRALIA"
+                },
+                {
+                  "label": "countryCode",
+                  "value": "AU"
+                }
+              ],
+              "modified": false
+            },
+            "dateOfBirth": "03-10-1959",
+            "placeOfBirth": "ADELAIDE (SA)",
+            "appointedDate": "23-03-2009",
+            "source": "Illion-ASIC"
+          }
+        ],
+        "additionalInformation": {
+          "courtActions": 0,
+          "enquiries": 1,
+          "collections": 0,
+          "directors": 9,
+          "directorCourtActions": 0,
+          "directorFailedBusiness": 0,
+          "tradeReferences": 0
+        },
+        "generalEnquiries": [
+          {
+            "name": "COMMONWEALTH BANK OF AUSTRALIA",
+            "type": "",
+            "amountAud": "",
+            "date": "24-02-2023"
+          }
+        ],
+        "documentsLodgedWithAsic": [
+          {
+            "documentNumber": "031738722",
+            "dateReceived": "23-12-2022",
+            "formCode": "490",
+            "description": "CHANGE TO OFFICEHOLDERS OF A REGISTERED BODY",
+            "detailDescription": [
+              {
+                "formCode": "490A",
+                "description": "APPOINT\/CEASE DIRECTORS - REGISTERED BODY"
+              }
+            ]
+          },
+          {
+            "documentNumber": "031255078",
+            "dateReceived": "16-04-2021",
+            "formCode": "412",
+            "description": "CERT COPY CONSTITUTION (RAC)",
+            "detailDescription": [
+              {
+                "formCode": "490A",
+                "description": "APPOINT\/CEASE DIRECTORS - REGISTERED BODY"
+              }
+            ]
+          },
+          {
+            "documentNumber": "031255077",
+            "dateReceived": "16-04-2021",
+            "formCode": "409",
+            "description": "NOTICE OF CHANGE RE FOREIGN COY OR REGISTRABLE AUST BODY",
+            "detailDescription": [
+              {
+                "formCode": "409B",
+                "description": "CHANGE IN CONSTITUTION"
+              }
+            ]
+          },
+          {
+            "documentNumber": "031113630",
+            "dateReceived": "12-01-2021",
+            "formCode": "490",
+            "description": "CHANGE TO OFFICEHOLDERS OF A REGISTERED BODY",
+            "detailDescription": [
+              {
+                "formCode": "490A",
+                "description": "APPOINT\/CEASE DIRECTORS - REGISTERED BODY"
+              }
+            ]
+          },
+          {
+            "documentNumber": "031108644",
+            "dateReceived": "23-12-2020",
+            "formCode": "902",
+            "description": "SUPPLEMENTARY DOCUMENT",
+            "detailDescription": [
+              {
+                "formCode": "490A",
+                "description": "APPOINT\/CEASE DIRECTORS - REGISTERED BODY"
+              }
+            ]
+          },
+          {
+            "documentNumber": "031055401",
+            "dateReceived": "02-11-2020",
+            "formCode": "490",
+            "description": "CHANGE TO OFFICEHOLDERS OF A REGISTERED BODY",
+            "detailDescription": [
+              {
+                "formCode": "490A",
+                "description": "APPOINT\/CEASE DIRECTORS - REGISTERED BODY"
+              }
+            ]
+          },
+          {
+            "documentNumber": "031024079",
+            "dateReceived": "12-10-2020",
+            "formCode": "490",
+            "description": "CHANGE TO OFFICEHOLDERS OF A REGISTERED BODY",
+            "detailDescription": [
+              {
+                "formCode": "490A",
+                "description": "APPOINT\/CEASE DIRECTORS - REGISTERED BODY"
+              }
+            ]
+          },
+          {
+            "documentNumber": "030923555",
+            "dateReceived": "31-08-2020",
+            "formCode": "490",
+            "description": "CHANGE TO OFFICEHOLDERS OF A REGISTERED BODY",
+            "detailDescription": [
+              {
+                "formCode": "490A",
+                "description": "APPOINT\/CEASE DIRECTORS - REGISTERED BODY"
+              }
+            ]
+          },
+          {
+            "documentNumber": "030915404",
+            "dateReceived": "15-05-2020",
+            "formCode": "412",
+            "description": "CERT COPY CONSTITUTION (RAC)",
+            "detailDescription": [
+              {
+                "formCode": "490A",
+                "description": "APPOINT\/CEASE DIRECTORS - REGISTERED BODY"
+              }
+            ]
+          },
+          {
+            "documentNumber": "030915403",
+            "dateReceived": "15-05-2020",
+            "formCode": "409",
+            "description": "NOTICE OF CHANGE RE FOREIGN COY OR REGISTRABLE AUST BODY",
+            "detailDescription": [
+              {
+                "formCode": "409B",
+                "description": "CHANGE IN CONSTITUTION"
+              }
+            ]
+          },
+          {
+            "documentNumber": "030855147",
+            "dateReceived": "10-03-2020",
+            "formCode": "490",
+            "description": "CHANGE TO OFFICEHOLDERS OF A REGISTERED BODY",
+            "detailDescription": [
+              {
+                "formCode": "490A",
+                "description": "APPOINT\/CEASE DIRECTORS - REGISTERED BODY"
+              }
+            ]
+          },
+          {
+            "documentNumber": "030728705",
+            "dateReceived": "02-01-2020",
+            "formCode": "490",
+            "description": "CHANGE TO OFFICEHOLDERS OF A REGISTERED BODY",
+            "detailDescription": [
+              {
+                "formCode": "490A",
+                "description": "APPOINT\/CEASE DIRECTORS - REGISTERED BODY"
+              },
+              {
+                "formCode": "490B",
+                "description": "CHANGE NAME OR ADDRESS OF OFFICEHOLDER - REGISTERED BODY"
+              }
+            ]
+          },
+          {
+            "documentNumber": "030616928",
+            "dateReceived": "25-11-2019",
+            "formCode": "490",
+            "description": "CHANGE TO OFFICEHOLDERS OF A REGISTERED BODY",
+            "detailDescription": [
+              {
+                "formCode": "490A",
+                "description": "APPOINT\/CEASE DIRECTORS - REGISTERED BODY"
+              },
+              {
+                "formCode": "490B",
+                "description": "CHANGE NAME OR ADDRESS OF OFFICEHOLDER - REGISTERED BODY"
+              }
+            ]
+          },
+          {
+            "documentNumber": "030420213",
+            "dateReceived": "01-10-2018",
+            "formCode": "490",
+            "description": "CHANGE TO OFFICEHOLDERS OF A REGISTERED BODY",
+            "detailDescription": [
+              {
+                "formCode": "490A",
+                "description": "APPOINT\/CEASE DIRECTORS - REGISTERED BODY"
+              },
+              {
+                "formCode": "490B",
+                "description": "CHANGE NAME OR ADDRESS OF OFFICEHOLDER - REGISTERED BODY"
+              }
+            ]
+          },
+          {
+            "documentNumber": "030179935",
+            "dateReceived": "18-12-2017",
+            "formCode": "412",
+            "description": "CERT COPY CONSTITUTION (RAC)",
+            "detailDescription": [
+              {
+                "formCode": "490A",
+                "description": "APPOINT\/CEASE DIRECTORS - REGISTERED BODY"
+              },
+              {
+                "formCode": "490B",
+                "description": "CHANGE NAME OR ADDRESS OF OFFICEHOLDER - REGISTERED BODY"
+              }
+            ]
+          },
+          {
+            "documentNumber": "030179696",
+            "dateReceived": "18-12-2017",
+            "formCode": "409",
+            "description": "NOTICE OF CHANGE RE FOREIGN COY OR REGISTRABLE AUST BODY",
+            "detailDescription": [
+              {
+                "formCode": "409B",
+                "description": "CHANGE IN CONSTITUTION"
+              },
+              {
+                "formCode": "490B",
+                "description": "CHANGE NAME OR ADDRESS OF OFFICEHOLDER - REGISTERED BODY"
+              }
+            ]
+          },
+          {
+            "documentNumber": "030081360",
+            "dateReceived": "06-11-2017",
+            "formCode": "902",
+            "description": "SUPPLEMENTARY DOCUMENT",
+            "detailDescription": [
+              {
+                "formCode": "409B",
+                "description": "CHANGE IN CONSTITUTION"
+              },
+              {
+                "formCode": "490B",
+                "description": "CHANGE NAME OR ADDRESS OF OFFICEHOLDER - REGISTERED BODY"
+              }
+            ]
+          },
+          {
+            "documentNumber": "029816308",
+            "dateReceived": "09-10-2017",
+            "formCode": "490",
+            "description": "CHANGE TO OFFICEHOLDERS OF A REGISTERED BODY",
+            "detailDescription": [
+              {
+                "formCode": "490B",
+                "description": "CHANGE NAME OR ADDRESS OF OFFICEHOLDER - REGISTERED BODY"
+              },
+              {
+                "formCode": "490B",
+                "description": "CHANGE NAME OR ADDRESS OF OFFICEHOLDER - REGISTERED BODY"
+              }
+            ]
+          },
+          {
+            "documentNumber": "029815613",
+            "dateReceived": "15-12-2016",
+            "formCode": "902",
+            "description": "SUPPLEMENTARY DOCUMENT",
+            "detailDescription": [
+              {
+                "formCode": "490B",
+                "description": "CHANGE NAME OR ADDRESS OF OFFICEHOLDER - REGISTERED BODY"
+              },
+              {
+                "formCode": "490B",
+                "description": "CHANGE NAME OR ADDRESS OF OFFICEHOLDER - REGISTERED BODY"
+              }
+            ]
+          },
+          {
+            "documentNumber": "029587574",
+            "dateReceived": "05-07-2016",
+            "formCode": "490",
+            "description": "CHANGE TO OFFICEHOLDERS OF A REGISTERED BODY",
+            "detailDescription": [
+              {
+                "formCode": "490B",
+                "description": "CHANGE NAME OR ADDRESS OF OFFICEHOLDER - REGISTERED BODY"
+              },
+              {
+                "formCode": "490B",
+                "description": "CHANGE NAME OR ADDRESS OF OFFICEHOLDER - REGISTERED BODY"
+              }
+            ]
+          },
+          {
+            "documentNumber": "029633225",
+            "dateReceived": "09-06-2016",
+            "formCode": "490",
+            "description": "CHANGE TO OFFICEHOLDERS OF A REGISTERED BODY",
+            "detailDescription": [
+              {
+                "formCode": "490A",
+                "description": "APPOINT\/CEASE DIRECTORS - REGISTERED BODY"
+              },
+              {
+                "formCode": "490B",
+                "description": "CHANGE NAME OR ADDRESS OF OFFICEHOLDER - REGISTERED BODY"
+              }
+            ]
+          },
+          {
+            "documentNumber": "029532296",
+            "dateReceived": "24-02-2016",
+            "formCode": "490",
+            "description": "CHANGE TO OFFICEHOLDERS OF A REGISTERED BODY",
+            "detailDescription": [
+              {
+                "formCode": "490B",
+                "description": "CHANGE NAME OR ADDRESS OF OFFICEHOLDER - REGISTERED BODY"
+              },
+              {
+                "formCode": "490B",
+                "description": "CHANGE NAME OR ADDRESS OF OFFICEHOLDER - REGISTERED BODY"
+              }
+            ]
+          },
+          {
+            "documentNumber": "029421709",
+            "dateReceived": "15-12-2015",
+            "formCode": "409",
+            "description": "NOTICE OF CHANGE RE FOREIGN COY OR REGISTRABLE AUST BODY",
+            "detailDescription": [
+              {
+                "formCode": "409B",
+                "description": "CHANGE IN CONSTITUTION"
+              },
+              {
+                "formCode": "490B",
+                "description": "CHANGE NAME OR ADDRESS OF OFFICEHOLDER - REGISTERED BODY"
+              }
+            ]
+          },
+          {
+            "documentNumber": "029421710",
+            "dateReceived": "14-12-2015",
+            "formCode": "412",
+            "description": "CERT COPY CONSTITUTION (RAC)",
+            "detailDescription": [
+              {
+                "formCode": "409B",
+                "description": "CHANGE IN CONSTITUTION"
+              },
+              {
+                "formCode": "490B",
+                "description": "CHANGE NAME OR ADDRESS OF OFFICEHOLDER - REGISTERED BODY"
+              }
+            ]
+          },
+          {
+            "documentNumber": "029297633",
+            "dateReceived": "10-07-2015",
+            "formCode": "490",
+            "description": "CHANGE TO OFFICEHOLDERS OF A REGISTERED BODY",
+            "detailDescription": [
+              {
+                "formCode": "490A",
+                "description": "APPOINT\/CEASE DIRECTORS - REGISTERED BODY"
+              },
+              {
+                "formCode": "490B",
+                "description": "CHANGE NAME OR ADDRESS OF OFFICEHOLDER - REGISTERED BODY"
+              }
+            ]
+          },
+          {
+            "documentNumber": "029251410",
+            "dateReceived": "24-03-2015",
+            "formCode": "490",
+            "description": "CHANGE TO OFFICEHOLDERS OF A REGISTERED BODY",
+            "detailDescription": [
+              {
+                "formCode": "490A",
+                "description": "APPOINT\/CEASE DIRECTORS - REGISTERED BODY"
+              },
+              {
+                "formCode": "490B",
+                "description": "CHANGE NAME OR ADDRESS OF OFFICEHOLDER - REGISTERED BODY"
+              }
+            ]
+          },
+          {
+            "documentNumber": "028534120",
+            "dateReceived": "12-12-2014",
+            "formCode": "412",
+            "description": "CERT COPY CONSTITUTION (RAC)",
+            "detailDescription": [
+              {
+                "formCode": "490A",
+                "description": "APPOINT\/CEASE DIRECTORS - REGISTERED BODY"
+              },
+              {
+                "formCode": "490B",
+                "description": "CHANGE NAME OR ADDRESS OF OFFICEHOLDER - REGISTERED BODY"
+              }
+            ]
+          },
+          {
+            "documentNumber": "028534119",
+            "dateReceived": "12-12-2014",
+            "formCode": "409",
+            "description": "NOTICE OF CHANGE RE FOREIGN COY OR REGISTRABLE AUST BODY",
+            "detailDescription": [
+              {
+                "formCode": "409B",
+                "description": "CHANGE IN CONSTITUTION"
+              },
+              {
+                "formCode": "490B",
+                "description": "CHANGE NAME OR ADDRESS OF OFFICEHOLDER - REGISTERED BODY"
+              }
+            ]
+          },
+          {
+            "documentNumber": "028792449",
+            "dateReceived": "21-10-2013",
+            "formCode": "490",
+            "description": "CHANGE TO OFFICEHOLDERS OF A REGISTERED BODY",
+            "detailDescription": [
+              {
+                "formCode": "490B",
+                "description": "CHANGE NAME OR ADDRESS OF OFFICEHOLDER - REGISTERED BODY"
+              },
+              {
+                "formCode": "490B",
+                "description": "CHANGE NAME OR ADDRESS OF OFFICEHOLDER - REGISTERED BODY"
+              }
+            ]
+          },
+          {
+            "documentNumber": "028609521",
+            "dateReceived": "20-06-2013",
+            "formCode": "490",
+            "description": "CHANGE TO OFFICEHOLDERS OF A REGISTERED BODY",
+            "detailDescription": [
+              {
+                "formCode": "490A",
+                "description": "APPOINT\/CEASE DIRECTORS - REGISTERED BODY"
+              },
+              {
+                "formCode": "490B",
+                "description": "CHANGE NAME OR ADDRESS OF OFFICEHOLDER - REGISTERED BODY"
+              }
+            ]
+          },
+          {
+            "documentNumber": "028278248",
+            "dateReceived": "30-07-2012",
+            "formCode": "106",
+            "description": "NOTICE OF CANCELLATION OR REVOCATION OF A LODGED DOCUMENT",
+            "detailDescription": [
+              {
+                "formCode": "490A",
+                "description": "APPOINT\/CEASE DIRECTORS - REGISTERED BODY"
+              },
+              {
+                "formCode": "490B",
+                "description": "CHANGE NAME OR ADDRESS OF OFFICEHOLDER - REGISTERED BODY"
+              }
+            ]
+          },
+          {
+            "documentNumber": "028136442",
+            "dateReceived": "15-06-2012",
+            "formCode": "490",
+            "description": "CHANGE TO OFFICEHOLDERS OF A REGISTERED BODY",
+            "detailDescription": [
+              {
+                "formCode": "490A",
+                "description": "APPOINT\/CEASE DIRECTORS - REGISTERED BODY"
+              },
+              {
+                "formCode": "490B",
+                "description": "CHANGE NAME OR ADDRESS OF OFFICEHOLDER - REGISTERED BODY"
+              }
+            ]
+          },
+          {
+            "documentNumber": "028139142",
+            "dateReceived": "12-06-2012",
+            "formCode": "490",
+            "description": "CHANGE TO OFFICEHOLDERS OF A REGISTERED BODY",
+            "detailDescription": [
+              {
+                "formCode": "490A",
+                "description": "APPOINT\/CEASE DIRECTORS - REGISTERED BODY"
+              },
+              {
+                "formCode": "490B",
+                "description": "CHANGE NAME OR ADDRESS OF OFFICEHOLDER - REGISTERED BODY"
+              }
+            ]
+          },
+          {
+            "documentNumber": "027400897",
+            "dateReceived": "22-06-2011",
+            "formCode": "490",
+            "description": "CHANGE TO OFFICEHOLDERS OF A REGISTERED BODY",
+            "detailDescription": [
+              {
+                "formCode": "490A",
+                "description": "APPOINT\/CEASE DIRECTORS - REGISTERED BODY"
+              },
+              {
+                "formCode": "490B",
+                "description": "CHANGE NAME OR ADDRESS OF OFFICEHOLDER - REGISTERED BODY"
+              }
+            ]
+          },
+          {
+            "documentNumber": "027590700",
+            "dateReceived": "02-06-2011",
+            "formCode": "490",
+            "description": "CHANGE TO OFFICEHOLDERS OF A REGISTERED BODY",
+            "detailDescription": [
+              {
+                "formCode": "490A",
+                "description": "APPOINT\/CEASE DIRECTORS - REGISTERED BODY"
+              },
+              {
+                "formCode": "490B",
+                "description": "CHANGE NAME OR ADDRESS OF OFFICEHOLDER - REGISTERED BODY"
+              }
+            ]
+          },
+          {
+            "documentNumber": "027527115",
+            "dateReceived": "06-05-2011",
+            "formCode": "490",
+            "description": "CHANGE TO OFFICEHOLDERS OF A REGISTERED BODY",
+            "detailDescription": [
+              {
+                "formCode": "490B",
+                "description": "CHANGE NAME OR ADDRESS OF OFFICEHOLDER - REGISTERED BODY"
+              },
+              {
+                "formCode": "490B",
+                "description": "CHANGE NAME OR ADDRESS OF OFFICEHOLDER - REGISTERED BODY"
+              }
+            ]
+          },
+          {
+            "documentNumber": "027567471",
+            "dateReceived": "29-04-2011",
+            "formCode": "412",
+            "description": "CERT COPY CONSTITUTION (RAC)",
+            "detailDescription": [
+              {
+                "formCode": "490B",
+                "description": "CHANGE NAME OR ADDRESS OF OFFICEHOLDER - REGISTERED BODY"
+              },
+              {
+                "formCode": "490B",
+                "description": "CHANGE NAME OR ADDRESS OF OFFICEHOLDER - REGISTERED BODY"
+              }
+            ]
+          },
+          {
+            "documentNumber": "027567470",
+            "dateReceived": "29-04-2011",
+            "formCode": "409",
+            "description": "NOTICE OF CHANGE RE FOREIGN COY OR REGISTRABLE AUST BODY",
+            "detailDescription": [
+              {
+                "formCode": "409B",
+                "description": "CHANGE IN CONSTITUTION"
+              },
+              {
+                "formCode": "490B",
+                "description": "CHANGE NAME OR ADDRESS OF OFFICEHOLDER - REGISTERED BODY"
+              }
+            ]
+          },
+          {
+            "documentNumber": "027317796",
+            "dateReceived": "06-12-2010",
+            "formCode": "412",
+            "description": "CERT COPY CONSTITUTION (RAC)",
+            "detailDescription": [
+              {
+                "formCode": "409B",
+                "description": "CHANGE IN CONSTITUTION"
+              },
+              {
+                "formCode": "490B",
+                "description": "CHANGE NAME OR ADDRESS OF OFFICEHOLDER - REGISTERED BODY"
+              }
+            ]
+          },
+          {
+            "documentNumber": "027317795",
+            "dateReceived": "06-12-2010",
+            "formCode": "409",
+            "description": "NOTICE OF CHANGE RE FOREIGN COY OR REGISTRABLE AUST BODY",
+            "detailDescription": [
+              {
+                "formCode": "409B",
+                "description": "CHANGE IN CONSTITUTION"
+              },
+              {
+                "formCode": "490B",
+                "description": "CHANGE NAME OR ADDRESS OF OFFICEHOLDER - REGISTERED BODY"
+              }
+            ]
+          },
+          {
+            "documentNumber": "025879499",
+            "dateReceived": "19-08-2009",
+            "formCode": "490",
+            "description": "CHANGE TO OFFICEHOLDERS OF A REGISTERED BODY",
+            "detailDescription": [
+              {
+                "formCode": "490A",
+                "description": "APPOINT\/CEASE DIRECTORS - REGISTERED BODY"
+              },
+              {
+                "formCode": "490B",
+                "description": "CHANGE NAME OR ADDRESS OF OFFICEHOLDER - REGISTERED BODY"
+              }
+            ]
+          },
+          {
+            "documentNumber": "025851220",
+            "dateReceived": "31-07-2009",
+            "formCode": "490",
+            "description": "CHANGE TO OFFICEHOLDERS OF A REGISTERED BODY",
+            "detailDescription": [
+              {
+                "formCode": "490A",
+                "description": "APPOINT\/CEASE DIRECTORS - REGISTERED BODY"
+              },
+              {
+                "formCode": "490B",
+                "description": "CHANGE NAME OR ADDRESS OF OFFICEHOLDER - REGISTERED BODY"
+              }
+            ]
+          },
+          {
+            "documentNumber": "025823535",
+            "dateReceived": "17-07-2009",
+            "formCode": "490",
+            "description": "CHANGE TO OFFICEHOLDERS OF A REGISTERED BODY",
+            "detailDescription": [
+              {
+                "formCode": "490A",
+                "description": "APPOINT\/CEASE DIRECTORS - REGISTERED BODY"
+              },
+              {
+                "formCode": "490B",
+                "description": "CHANGE NAME OR ADDRESS OF OFFICEHOLDER - REGISTERED BODY"
+              }
+            ]
+          },
+          {
+            "documentNumber": "025504372",
+            "dateReceived": "23-04-2009",
+            "formCode": "490",
+            "description": "CHANGE TO OFFICEHOLDERS OF A REGISTERED BODY",
+            "detailDescription": [
+              {
+                "formCode": "490A",
+                "description": "APPOINT\/CEASE DIRECTORS - REGISTERED BODY"
+              },
+              {
+                "formCode": "490B",
+                "description": "CHANGE NAME OR ADDRESS OF OFFICEHOLDER - REGISTERED BODY"
+              }
+            ]
+          },
+          {
+            "documentNumber": "025485091",
+            "dateReceived": "23-02-2009",
+            "formCode": "490",
+            "description": "CHANGE TO OFFICEHOLDERS OF A REGISTERED BODY",
+            "detailDescription": [
+              {
+                "formCode": "490A",
+                "description": "APPOINT\/CEASE DIRECTORS - REGISTERED BODY"
+              },
+              {
+                "formCode": "490B",
+                "description": "CHANGE NAME OR ADDRESS OF OFFICEHOLDER - REGISTERED BODY"
+              }
+            ]
+          },
+          {
+            "documentNumber": "025187431",
+            "dateReceived": "10-12-2008",
+            "formCode": "412",
+            "description": "CERT COPY CONSTITUTION (RAC)",
+            "detailDescription": [
+              {
+                "formCode": "490A",
+                "description": "APPOINT\/CEASE DIRECTORS - REGISTERED BODY"
+              },
+              {
+                "formCode": "490B",
+                "description": "CHANGE NAME OR ADDRESS OF OFFICEHOLDER - REGISTERED BODY"
+              }
+            ]
+          },
+          {
+            "documentNumber": "025187430",
+            "dateReceived": "10-12-2008",
+            "formCode": "409",
+            "description": "NOTICE OF CHANGE RE FOREIGN COY OR REGISTRABLE AUST BODY",
+            "detailDescription": [
+              {
+                "formCode": "409B",
+                "description": "CHANGE IN CONSTITUTION"
+              },
+              {
+                "formCode": "490B",
+                "description": "CHANGE NAME OR ADDRESS OF OFFICEHOLDER - REGISTERED BODY"
+              }
+            ]
+          },
+          {
+            "documentNumber": "024795269",
+            "dateReceived": "10-06-2008",
+            "formCode": "490",
+            "description": "CHANGE TO OFFICEHOLDERS OF A REGISTERED BODY",
+            "detailDescription": [
+              {
+                "formCode": "490A",
+                "description": "APPOINT\/CEASE DIRECTORS - REGISTERED BODY"
+              },
+              {
+                "formCode": "490B",
+                "description": "CHANGE NAME OR ADDRESS OF OFFICEHOLDER - REGISTERED BODY"
+              }
+            ]
+          },
+          {
+            "documentNumber": "024448030",
+            "dateReceived": "19-05-2008",
+            "formCode": "A104",
+            "description": "SUPPLEMENTARY PAGES TO IMAGED DOCUMENT",
+            "detailDescription": [
+              {
+                "formCode": "490A",
+                "description": "APPOINT\/CEASE DIRECTORS - REGISTERED BODY"
+              },
+              {
+                "formCode": "490B",
+                "description": "CHANGE NAME OR ADDRESS OF OFFICEHOLDER - REGISTERED BODY"
+              }
+            ]
+          },
+          {
+            "documentNumber": "024331669",
+            "dateReceived": "11-03-2008",
+            "formCode": "490",
+            "description": "CHANGE TO OFFICEHOLDERS OF A REGISTERED BODY",
+            "detailDescription": [
+              {
+                "formCode": "490A",
+                "description": "APPOINT\/CEASE DIRECTORS - REGISTERED BODY"
+              },
+              {
+                "formCode": "490B",
+                "description": "CHANGE NAME OR ADDRESS OF OFFICEHOLDER - REGISTERED BODY"
+              }
+            ]
+          }
+        ],
+        "austrac": {},
+        "fairTrading": {},
+        "trusts": {},
+        "professionalRegisterVerification": []
+      }
+    ],
+    "googleSearchScreenshots": [],
+    "googleNewsScreenshots": [],
+    "weblinks": {
+      "tree": "https:\/\/purple-uat.simplekyc.com\/autologin\/16?expires=2310595112&path=S-QQBF0Ut0kaRVTUVZkQtM1LpBXYtUWZyR3L-S&signature=fbdbb782441b71f2167057a2916db24c16c4a06a3cdcfa33c0b2b6884e01c743",
+      "report": "https:\/\/purple-uat.simplekyc.com\/autologin\/16?expires=2310595112&path=S-QQBF0Ut0kaRVTUVZkQtM1L0J3bwVmctkGch9SZyVHdjVnc0N3L-S&signature=483045e8a0e9bde379e01d00269e3d7a807a3168fc69579152e5e78f65183db6"
+    },
+    "settingsApplied": {
+      "countryRiskLevel": "Afghanistan (extreme risk), Bosnia and Herzegovina (extreme risk), Korea, Democratic People´s Republic of (extreme risk), Guyana (extreme risk), Iran (Islamic Republic of) (extreme risk), Iraq (extreme risk), Lao People´s Democratic Republic (extreme risk), Syrian Arab Republic (extreme risk), Uganda (extreme risk), Vanuatu (extreme risk), Yemen (extreme risk)",
+      "beneficialOwnershipControl": "Ultimate Holding Company, other controller, director",
+      "beneficialOwnershipUltimateControl": {
+        "beneficialOwnershipThreshold": ">= 25%",
+        "ownershipCalculationMethod": "Total Outstanding Shares",
+        "calculateBasedOffIssuedSharesOrAllocatedShares": "100 % = Number of Allocated Shares"
+      },
+      "jointOwnershipSettings": "Duplicated over shareholding entities",
+      "visualTreeAutomaticPullSettings": {
+        "stopAtLessThanTwentyFivePercentDefinedAsBeneficialOwnership": "Yes",
+        "stopIfHitMaximumOfRegistryPulls": 6,
+        "stopIfNonBeneficiallyOwned": "No",
+        "stopIfCompanyIsAShareholderOfANonBeneficiallyOwnedCompany": "Yes"
+      }
+    }
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "errorId": "ERROR-400",
+  "message": "Bad Request: The application status is incomplete.",
+  "informationLink": "",
+  "details": {
+    "errorCode": "SK-400-26",
+    "issue": "Bad Request: The application status is incomplete.",
+    "field": "",
+    "location": "",
+    "value": ""
+  }
+}

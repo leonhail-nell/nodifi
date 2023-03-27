@@ -21,7 +21,7 @@ class Person extends FlexibleDataTransferObject
 
     public string $country;
 
-    public int $ownershipTotal;
+    public float $ownershipTotal;
 
     public float $beneficialOwnership;
 
@@ -48,6 +48,7 @@ class Person extends FlexibleDataTransferObject
     public function __construct(array $parameters)
     {
         parent::__construct([
+            'ownershipTotal' => (float) data_get($parameters, 'ownershipTotal'),
             'beneficialOwnership' => (float) data_get($parameters, 'beneficialOwnership'),
             'nonBeneficialOwnership' => (float) data_get($parameters, 'nonBeneficialOwnership'),
         ] + $parameters);
