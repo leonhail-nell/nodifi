@@ -88,6 +88,7 @@ return [
 
     'loanmarket' => [
         'driver' => env('MAIL_LOANMARKET_DRIVER', 'smtp'),
+        'transport' => 'smtp',
         'host' => env('MAIL_LOANMARKET_HOST', 'smtp.mailgun.org'),
         'port' => env('MAIL_LOANMARKET_PORT', 587),
         'username' => env('MAIL_LOANMARKET_USERNAME'),
