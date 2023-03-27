@@ -84,10 +84,10 @@ class PurchaseFactory extends Factory
         ]);
     }
 
-    public function withApplication(Application $application = null)
+    public function withApplication()
     {
         return $this->state(fn () => [
-            'application_id' => $application ?? Application::factory(),
+            'application_id' => Application::factory(),
         ]);
     }
 
