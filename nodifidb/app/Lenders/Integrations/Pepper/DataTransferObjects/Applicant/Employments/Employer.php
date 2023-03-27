@@ -12,11 +12,11 @@ use Illuminate\Support\Stringable;
 
 final class Employer extends DataTransferObject
 {
-    public string $ABN;
+    public ?string $ABN;
 
     public ?Address $address;
 
-    public string $contactName;
+    public ?string $contactName;
 
     public ?IndustryType $industry;
 
