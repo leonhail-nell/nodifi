@@ -445,6 +445,11 @@ class Application extends Model
         return $this->hasMany(LenderSubmission::class);
     }
 
+    public function getSuccessfulLenderSubmissionAttribute(): ?LenderSubmission
+    {
+        return $this->lenderSubmissions()->where('active', 1)->where('status', 'Lender Submission Successful')->first();
+    }
+
     /**
      * Return all members as a Collection (or just those specified in filter).
      *
@@ -1049,5 +1054,23 @@ class Application extends Model
         }
 
         return $this->owner();
+    }
+
+    public function lixiId(): ?string
+    {
+        if (! Str::of($this->source_external_reference)->startsWith('Lixi')) {
+            return null;
+        }
+
+        return substr($this->source_external_reference, 0, 41);
+    }
+
+    public function loanScenario(): ?string
+    {
+        if (! Str::of($this->source_external_reference)->startsWith('Lixi')) {
+            return null;
+        }
+
+        return substr($this->source_external_reference, 56, 7);
     }
 }

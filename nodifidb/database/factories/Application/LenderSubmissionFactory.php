@@ -28,10 +28,10 @@ class LenderSubmissionFactory extends Factory
         ];
     }
 
-    public function withApplication()
+    public function withApplication(Application $application = null)
     {
         return $this->state(fn () => [
-            'application_id' => Application::factory(),
+            'application_id' => $application ?? Application::factory(),
         ]);
     }
 
@@ -53,6 +53,15 @@ class LenderSubmissionFactory extends Factory
     {
         return $this->state(fn () => [
             'lender_id' => Lender::fromQuoteAlgorithmSlug('api-personal-now-finance')->id,
+            'active' => 1,
+            'status' => LenderSubmissionStatus::lenderSubmissionSuccessful(),
+        ]);
+    }
+
+    public function activeLenderAngle()
+    {
+        return $this->state(fn () => [
+            'lender_id' => Lender::fromQuoteAlgorithmSlug('nod-asset-angle')->id,
             'active' => 1,
             'status' => LenderSubmissionStatus::lenderSubmissionSuccessful(),
         ]);
