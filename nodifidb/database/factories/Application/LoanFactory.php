@@ -435,15 +435,14 @@ class LoanFactory extends Factory
             'actual_total_amount_financed' => 39000,
             'requested_balloon' => 5000,
             'lender_pepper_risk_tier' => 'A',
-            'actual_lender_quote_algorithm_slug' => 'nod-asset-angle',
             'actual_lender' => 'angle',
         ]);
     }
 
-    public function withApplication(array $params = [])
+    public function withApplication()
     {
         return $this->state(fn () => [
-            'application_id' => Application::factory($params),
+            'application_id' => Application::factory(),
         ]);
     }
 

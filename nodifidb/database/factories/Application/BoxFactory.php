@@ -22,10 +22,10 @@ class BoxFactory extends Factory
         ];
     }
 
-    public function withApplication($params = [])
+    public function withApplication()
     {
         return $this->state(fn () => [
-            'application_id' => Application::factory($params),
+            'application_id' => Application::factory(),
         ]);
     }
 

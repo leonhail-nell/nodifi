@@ -74,10 +74,6 @@ Route::middleware([
                     Route::get('/{appendix?}', BrokerBibleController::class)->name('run-broker-bible');
                 });
 
-                Route::prefix('my-crm')->group(function () {
-                    Route::get('/{applicationId}', Api\MyCRMController::class)->name('mycrm.application');
-                });
-
                 Route::resource('connector-types', ConnectorTypesController::class)->only('index');
                 Route::resource('connectors', ConnectorsController::class)->only(['index', 'store', 'update', 'destroy']);
 
