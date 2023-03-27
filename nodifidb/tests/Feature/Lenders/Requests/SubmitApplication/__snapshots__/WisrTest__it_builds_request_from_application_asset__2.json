@@ -149,20 +149,12 @@
                 "partnerTotalAnnualIncome": 0,
                 "personalLoans": [
                     {
-                        "balance": 99000,
-                        "financialInstitution": "Afterpay",
-                        "isForConsolidation": true,
-                        "isJointLoan": false,
-                        "repaymentAmount": 1000,
-                        "repaymentFrequency": "monthly"
-                    },
-                    {
-                        "balance": 99000,
+                        "balance": 10000,
                         "financialInstitution": "Resimac",
                         "isForConsolidation": false,
                         "isJointLoan": false,
-                        "repaymentAmount": 8666.67,
-                        "repaymentFrequency": "weekly"
+                        "repaymentAmount": 5860,
+                        "repaymentFrequency": "monthly"
                     }
                 ],
                 "rent": null,
@@ -359,16 +351,7 @@
                 },
                 "otherIncome": [],
                 "partnerTotalAnnualIncome": 0,
-                "personalLoans": [
-                    {
-                        "balance": 99000,
-                        "financialInstitution": "Resimac",
-                        "isForConsolidation": false,
-                        "isJointLoan": false,
-                        "repaymentAmount": 8666.67,
-                        "repaymentFrequency": "weekly"
-                    }
-                ],
+                "personalLoans": [],
                 "rent": null,
                 "taxableIncome": {
                     "income": [
