@@ -40,6 +40,8 @@ class UserFactory extends Factory
     {
         return [
             'username' => $username = Str::random(),
+            'first_name' => $this->faker->firstName,
+            'last_name' => $this->faker->lastName,
             'email' => "{$username}@nodifi.test",
             'email_verified_at' => Date::now(),
             'password' => '$2y$10$FAOee1fvKCMgHXE4PW4qr.XadxCLYOBdZs6say1k36kotgtO4sWFi',

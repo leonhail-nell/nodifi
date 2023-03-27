@@ -22,6 +22,7 @@ use App\Http\Controllers\Api\BrokerBibleController;
 use App\Http\Controllers\Api\ConnectorsController;
 use App\Http\Controllers\Api\ConnectorTypesController;
 use App\Http\Controllers\Api\DashboardController;
+use App\Http\Controllers\Api\MyCrmApplicationController;
 use App\Http\Controllers\Api\NodifiServicesController;
 use App\Http\Controllers\Api\Proxies\Nodifi\AbnController;
 use App\Http\Controllers\Api\Proxies\Nodifi\GlassesGuideController;
@@ -58,6 +59,10 @@ Route::middleware([
         Route::prefix('password')->middleware(['auth.token', 'auth:api'])->group(function () {
             Route::post('forgot-password', [ForgotPasswordController::class, 'forgotPassword']);
             Route::post('reset', [ResetPasswordController::class, 'resetPassword']);
+        });
+
+        Route::prefix('mycrm')->group(function () {
+            Route::get('application/{application}', MyCrmApplicationController::class)->name('mycrm.application');
         });
 
         // Proxies

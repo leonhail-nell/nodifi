@@ -1486,6 +1486,12 @@
                                                             "null"
                                                         ]
                                                     },
+                                                    "closed-reason": {
+                                                        "type": [
+                                                            "string",
+                                                            "null"
+                                                        ]
+                                                    },
                                                     "tnf": {
                                                         "type": [
                                                             "integer",

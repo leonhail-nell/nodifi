@@ -1,0 +1,35 @@
+openapi: 3.0.3
+
+info:
+  title: Nodifi - MyCRM
+  version: 1.0.0
+  description: Nodifi specific endpoints for the MyCRM integration.
+servers:
+  - url: https://nodifi.nodifidata.com/api/v1/mycrm
+  - url: https://plan.nodifidata.com/api/v1/mycrm
+  - url: https://choice.nodifidata.com/api/v1/mycrm
+  - url: https://fast.nodifidata.com/api/v1/mycrm
+  - url: https://loanmarket.nodifidata.com/api/v1/mycrm
+  - url: https://byob.nodifidata.com/api/v1/mycrm
+paths:
+  /application/{applicationId}:
+    get:
+      summary: Find Application by ID
+      description: Returns a single application
+      parameters:
+        - name: applicationId
+          in: path
+          description: ID of Application to return
+          required: true
+          schema:
+            type: integer
+            format: int64
+      responses:
+        '200':
+          description: successful operation
+          content:
+            application/json:
+              schema:
+                $ref: 'application.json'
+        '404':
+          description: Application not found

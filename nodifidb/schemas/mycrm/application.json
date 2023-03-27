@@ -1,0 +1,176 @@
+{
+    "additionalProperties": false,
+    "title": "MyCRM Application",
+    "description": "The MyCRM specific transformation of a Nodifi application.",
+    "properties": {
+        "data": {
+            "$id": "application",
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+                "id": {
+                    "type": "integer",
+                    "example": 1
+                },
+                "guid": {
+                    "type": "string",
+                    "example": "0deda609-09c5-42fe-bdca-24d22635bcd8"
+                },
+                "lixi-id": {
+                    "type": "string",
+                    "example": "Lixi-edcf2e5b-9ddd-4d59-bd90-23413ce82f34"
+                },
+                "mycrm-external-id": {
+                    "type": "string",
+                    "example": "LoanScenario-472630-"
+                },
+                "type": {
+                    "type": "string",
+                    "enum": [
+                        "Unsecured",
+                        "Asset Finance"
+                    ]
+                },
+                "status": {
+                    "type": "string",
+                    "enum": [
+                        "Draft",
+                        "Review",
+                        "Closed - Lost",
+                        "Closed - Won",
+                        "Approved",
+                        "Submitted",
+                        "Committed"
+                    ]
+                },
+                "approval-date": {
+                    "type": ["string", "null"],
+                    "pattern": "\\d{4}-\\d{2}-\\d{2}",
+                    "example": "2023-03-01"
+                },
+                "settlement-date": {
+                    "type": ["string", "null"],
+                    "pattern": "\\d{4}-\\d{2}-\\d{2}",
+                    "example": "2023-03-01"
+                },
+                "closed-reason": {
+                    "type": ["string", "null"],
+                    "enum": [
+                        "Client not happy with Rate/Repayment",
+                        "Closed via SMS Reply",
+                        "Contact Info - Number Not Connected",
+                        "Contact Info - Wrong Number",
+                        "Credit History - 3 or More Pay Day Loans",
+                        "Credit History - Bankrupt",
+                        "Credit History - Unpaid Defaults",
+                        "Deposit Requirements",
+                        "Does not meet minimum lender requirements",
+                        "Duplicate Case",
+                        "Family Emergency",
+                        "Home Loan redraw",
+                        "Loan Amount / Purpose",
+                        "Lost to Bank",
+                        "Lost to Broker",
+                        "Lost to Cash",
+                        "Lost to Dealer",
+                        "Minimum commercial requirements",
+                        "No Response from Client",
+                        "Poor Bank Statement Conduct",
+                        "Poor Payment History",
+                        "Poor References - Employment",
+                        "Poor References - Residential",
+                        "Residency Status",
+                        "Servicing - Centrelink - NewStart",
+                        "Support Documents Not Provided",
+                        "Under age",
+                        "Undisclosed Debts/Liabilities",
+                        null
+                    ]
+                },
+                "purpose": {
+                    "type": "string"
+                },
+                "security-type": {
+                    "type": ["string", "null"],
+                    "enum": [
+                        "Motor Vehicle",
+                        "Lesiure Good",
+                        "Heavy Vehicles",
+                        "Agricultural Machinery",
+                        "Yellow Goods",
+                        "Other Equipment"
+                    ]
+                },
+                "lender-reference": {
+                    "type": "string"
+                },
+                "lender-submission-reference": {
+                    "type": ["string", "null"]
+                },
+                "loan-amount": {
+                    "type": "number"
+                },
+                "lender": {
+                    "type": "string",
+                    "enum": [
+                        "AFS",
+                        "AMMF",
+                        "ANZ",
+                        "Angle",
+                        "Capital",
+                        "Finance One Commercial",
+                        "First Mac",
+                        "Flexi Commercial",
+                        "Grow",
+                        "Latitude",
+                        "Liberty",
+                        "Macquarie",
+                        "Metro",
+                        "Morris",
+                        "NAB",
+                        "Now Finance",
+                        "Other",
+                        "Pepper",
+                        "Plenti",
+                        "Resimac",
+                        "Selfco Leasing",
+                        "Society One",
+                        "Westpac",
+                        "Wisr"
+                    ]
+                },
+                "purchase-price": {
+                    "type": ["number", "null"]
+                },
+                "repayment-amount": {
+                    "type": "number"
+                },
+                "repayment-frequency": {
+                    "type": "string",
+                    "enum": [
+                        "Weekly",
+                        "Fortnightly",
+                        "Monthly"
+                    ]
+                },
+                "loan-term": {
+                    "type": "number",
+                    "example": 12
+                },
+                "referrer-commission": {
+                    "type": "number"
+                },
+                "referral-id": {
+                    "type": "string"
+                },
+                "referral-agent": {
+                    "type": ["string", "null"],
+                    "example": "Johnny Writer"
+                }
+            }
+        }
+    },
+    "required": [
+        "data"
+    ]
+}

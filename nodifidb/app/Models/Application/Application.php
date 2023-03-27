@@ -18,6 +18,7 @@ use App\Nodifi\Enum\Values\ApplicationStatus;
 use App\Nodifi\Enum\Values\ApplicationTarget;
 use App\Nodifi\Enum\Values\ApplicationType;
 use App\Nodifi\Enum\Values\Form;
+use App\Nodifi\Enum\Values\LenderSubmissionStatus;
 use App\User;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -115,6 +116,7 @@ class Application extends Model
         'settlement_docs_req' => 'string',
         'submitted_to_assister_date' => 'date:Y-m-d',
         'submitted_to_lender_date' => 'date:Y-m-d',
+        'closed_reason' => 'string',
         'created_at' => 'datetime',
         'updated_at' => 'datetime',
         'archived_at' => 'datetime',
@@ -443,6 +445,11 @@ class Application extends Model
     public function lenderSubmissions(): HasMany
     {
         return $this->hasMany(LenderSubmission::class);
+    }
+
+    public function successfulLenderSubmission(): ?LenderSubmission
+    {
+        return $this->lenderSubmissions()->firstWhere('status', LenderSubmissionStatus::lenderSubmissionSuccessful());
     }
 
     /**
@@ -1049,5 +1056,23 @@ class Application extends Model
         }
 
         return $this->owner();
+    }
+
+    public function lixiId(): ?string
+    {
+        if (! ($lixiId = Str::of($this->source_external_reference))->startsWith('Lixi-')) {
+            return null;
+        }
+
+        return $lixiId->after('Lixi-')->before(' ')->toString();
+    }
+
+    public function myCrmExternalReference(): ?string
+    {
+        if (! $this->lixiId()) {
+            return null;
+        }
+
+        return Str::of($this->source_external_reference)->between('(', ')')->toString();
     }
 }

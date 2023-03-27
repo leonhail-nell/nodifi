@@ -4,8 +4,10 @@ namespace App\Models\Application;
 
 use App\Models\Model;
 use App\Nodifi\DataTransferObjects\LenderSubmissionFields;
+use App\Nodifi\Enum\Values\Frequency;
 use App\Nodifi\Enum\Values\LoanType;
 use App\Nodifi\Enum\Values\PersonalLoanReason;
+use App\Nodifi\Support\NormalisePaymentFrequency;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\MorphMany;
@@ -292,5 +294,14 @@ class Loan extends Model
         return (string) $this->isUnsecured()
             ? $this->personal_loan_reason
             : PersonalLoanReason::motorOrLeisureVehicle();
+    }
+
+    public function getRepayment(): float
+    {
+        return call_user_func([
+            NormalisePaymentFrequency::make(Frequency::monthly(),
+                $this->actual_monthly_payments),
+            sprintf('to%s', $this->actual_payment_frequency),
+        ]);
     }
 }

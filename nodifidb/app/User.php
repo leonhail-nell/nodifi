@@ -12,6 +12,7 @@ use App\Models\Application\Group;
 use App\Models\Application\QuoteSetting;
 use App\Models\Application\UserSetting;
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
@@ -319,5 +320,12 @@ class User extends Authenticatable
     public function isB2c(): bool
     {
         return ($this->userSetting->b2b ?? 0) === 0;
+    }
+
+    public function name(): Attribute
+    {
+        return Attribute::make(
+            get: fn ($value) => sprintf('%s %s', $this->first_name, $this->last_name)
+        );
     }
 }

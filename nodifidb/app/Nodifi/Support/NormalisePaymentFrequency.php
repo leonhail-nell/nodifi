@@ -37,6 +37,24 @@ class NormalisePaymentFrequency
         return round((float) bcdiv((string) $this->toAnnual(), '12', 3), 2);
     }
 
+    public function toWeekly(): float
+    {
+        if (is_null($this->frequency)) {
+            return 0.00;
+        }
+
+        return round((float) bcdiv((string) $this->toAnnual(), '52', 3), 2);
+    }
+
+    public function toFortnightly(): float
+    {
+        if (is_null($this->frequency)) {
+            return 0.00;
+        }
+
+        return round((float) bcdiv((string) $this->toAnnual(), '26', 3), 2);
+    }
+
     public function toAnnual(): float
     {
         if (is_null($this->frequency)) {
