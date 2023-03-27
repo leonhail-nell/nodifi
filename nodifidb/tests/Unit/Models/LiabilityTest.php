@@ -21,11 +21,30 @@ class LiabilityTest extends TenantedTestCase
         $this->assertSame($assertion, Liability::make(['kind_id' => $kind()])->isCreditCard());
     }
 
+    /**
+     * @test
+     *
+     * @dataProvider personalLoanProvider
+     */
+    public function it_identifies_unsecured_personal_loan(callable $kind, bool $assertion)
+    {
+        $this->assertSame($assertion, Liability::make(['kind_id' => $kind()])->isUnsecuredPersonalLoan());
+    }
+
     public function creditCardProvider(): array
     {
         return [
             'Credit Card' => [fn () => LiabilityKind::creditCard(), true],
             'Fuel Card' => [fn () => LiabilityKind::fuelCard(), false],
+            'Null' => [fn () => null, false],
+        ];
+    }
+
+    public function personalLoanProvider(): array
+    {
+        return [
+            'Unsecured Personal Loan' => [fn () => LiabilityKind::unsecuredPersonalLoan(), true],
+            'Other Loan' => [fn () => LiabilityKind::otherLoan(), false],
             'Null' => [fn () => null, false],
         ];
     }

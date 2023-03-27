@@ -156,7 +156,7 @@ final class FinancialDetailsTest extends ApplicationSubmissionTest
     {
         $this->assertMatchesJsonSnapshot(
             PersonalLoan::fromModel(
-                $this->traveler->getApplication()->getPrimaryPerson()->liabilities->reject->isCreditCard()->first(),
+                $this->traveler->getApplication()->getPrimaryPerson()->liabilities->filter->isUnsecuredPersonalLoan()->first(),
             )->toArray()
         );
     }
@@ -168,7 +168,7 @@ final class FinancialDetailsTest extends ApplicationSubmissionTest
      */
     public function it_normalises_non_monthly_repayment_amount_for_personal_loans(string $frequency, float $amount, float $expected)
     {
-        $liability = $this->traveler->getApplication()->getPrimaryPerson()->liabilities->reject->isCreditCard()->first();
+        $liability = $this->traveler->getApplication()->getPrimaryPerson()->liabilities->filter->isUnsecuredPersonalLoan()->first();
         $liability->expenses->first()->update([
             'payment_amount' => $amount,
             'payment_frequency' => $frequency,

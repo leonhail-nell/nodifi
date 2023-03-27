@@ -1,8 +1,8 @@
 {
-    "balance": 99000,
-    "financialInstitution": "Afterpay",
-    "isForConsolidation": true,
+    "balance": 10000,
+    "financialInstitution": "Resimac",
+    "isForConsolidation": false,
     "isJointLoan": false,
-    "repaymentAmount": 1000,
+    "repaymentAmount": 5860,
     "repaymentFrequency": "monthly"
 }

@@ -16,7 +16,10 @@ use App\Models\Application\Part;
 use App\Models\Application\Person;
 use App\Models\Application\Purchase;
 use App\Nodifi\Enum\Kinds\Business as KindsBusiness;
+use App\Nodifi\Enum\Kinds\Expense as ExpenseKind;
 use App\Nodifi\Enum\Kinds\Income as KindsIncome;
+use App\Nodifi\Enum\Kinds\Liability as LiabilityKind;
+use App\Nodifi\Enum\Values\Frequency;
 use App\Nodifi\Enum\Values\IncomeSituation;
 use App\Nodifi\Enum\Values\LoanType;
 use App\Nodifi\Enum\Values\Lookups\Wisr\Industry;
@@ -379,6 +382,31 @@ class SubmittableApplicationsTestSeeder extends Seeder
         $liability3->expenses()->save($expense5);
 
         $secondary->liabilities()->save($liability3);
+
+        // For wisr Personal Loans
+        if (in_array($lenderSlug, ['nod-personal-wisr', 'nod-asset-wisr-auto'])) {
+            $expense = $primary->expenses()->save(
+                Expense::factory()->create([
+                    'kind_id' => (string) ExpenseKind::unsecuredPersonalLoan(),
+                    'payment_frequency' => (string) Frequency::monthly(),
+                    'payment_amount' => 5860,
+                ])
+            );
+            $application->expenses()->save($expense);
+
+            $liability = $primary->liabilities()->save(
+                Liability::factory()->create([
+                    'kind_id' => (string) LiabilityKind::unsecuredPersonalLoan(),
+                    'amount_owing' => 10000,
+                    'to_be_paid_out' => 'No',
+                    'credit_limit' => 12345,
+                    'amount_financed' => 54321,
+                    'liability_description' => 'This is a test description.',
+                    'financial_institution' => 'Resimac',
+                ])
+            );
+            $liability->expenses()->save($expense);
+        }
 
         // Assets
         $asset1 = $primary->assets()->save(
