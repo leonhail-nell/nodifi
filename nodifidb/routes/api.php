@@ -75,7 +75,7 @@ Route::middleware([
                 });
 
                 Route::prefix('mycrm')->group(function () {
-                    Route::get('/applications/{applicationId}', Api\MyCRMController::class)->name('mycrm.application');
+                    Route::get('/{applicationId}', Api\MyCRMController::class)->name('mycrm.application');
                 });
 
                 Route::resource('connector-types', ConnectorTypesController::class)->only('index');
