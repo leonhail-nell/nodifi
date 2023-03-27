@@ -147,7 +147,7 @@
             "@php artisan vendor:publish --tag=laravel-assets --ansi --force"
         ],
         "stan": [
-            "vendor/bin/phpstan analyse"
+            "php -d memory_limit=-1 vendor/bin/phpstan analyse"
         ]
     }
 }

@@ -55,7 +55,7 @@ class ConnectorsTest extends TenantedTestCase
             ])
             ->assertJsonPath('data.type', $connector->type->slug);
 
-        $this->assertEquals(1, Connector::all()->count());
+        $this->assertEquals(1, Connector::count());
         $this->assertConnector(
             Connector::first(),
             ConnectorType::firstWhere('slug', $connector->type->slug),
@@ -295,7 +295,7 @@ class ConnectorsTest extends TenantedTestCase
             ], $this->authenticateAsActor())
             ->assertNoContent(Response::HTTP_OK);
 
-        $this->assertEquals(1, Connector::all()->count());
+        $this->assertEquals(1, Connector::count());
         $this->assertConnector(
             Connector::first(),
             $connector->type,
@@ -330,7 +330,7 @@ class ConnectorsTest extends TenantedTestCase
                 'fields',
             ]);
 
-        $this->assertEquals(1, Connector::all()->count());
+        $this->assertEquals(1, Connector::count());
         $this->assertConnector(
             Connector::first(),
             $connectorType,
