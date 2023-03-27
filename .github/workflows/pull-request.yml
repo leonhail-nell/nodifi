@@ -2,7 +2,7 @@ name: pull-request
 
 on:
   pull_request:
-    types: [opened, ready_for_review, reopened, changed]
+    types: [opened, ready_for_review, reopened, changed, synchronize]
     paths-ignore:
       - '.github/workflows/**.yml'
 
