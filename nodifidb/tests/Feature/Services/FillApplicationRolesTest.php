@@ -487,5 +487,48 @@ class FillApplicationRolesTest extends TenantedTestCase
             $businessParts->map->child->pluck('id')->toArray(),
             $application->people->pluck('id')->toArray()
         );
+
+        // Addresses exist on the application.
+        $this->assertMatchesSnapshot(
+            $application->addresses->map->only([
+                'street_number',
+                'street_type',
+                'street_name',
+                'suburb',
+                'state',
+                'postcode',
+                'country',
+            ])->toArray()
+        );
+
+        // Occupancies exist on the application.
+        $this->assertMatchesSnapshot(
+            $application->occupancies->map->only([
+                'occupancy_situation',
+            ])->toArray()
+        );
+
+        // Incomes exist on the application.
+        $this->assertMatchesSnapshot(
+            $application->incomes->map->only([
+                'start_date',
+                'business_name',
+                'income_situation',
+                'employment_job_status',
+                'kind_id',
+            ])->toArray()
+        );
+
+        // Addresses have been assigned to the correct occupancies.
+        $this->assertEquals(
+            $application->occupancies->pluck('address_id')->toArray(),
+            $application->addresses->pluck('id')->toArray()
+        );
+
+        // Incomes have been assigned to the correct people.
+        $this->AssertEquals(
+            $application->people->map(fn ($person) => $person->incomes->first()->id)->toArray(),
+            $application->incomes->pluck('id')->toArray()
+        );
     }
 }

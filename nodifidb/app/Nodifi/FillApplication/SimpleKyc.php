@@ -5,13 +5,19 @@ declare(strict_types=1);
 namespace App\Nodifi\FillApplication;
 
 use App\Events\SimpleKycRequestSent;
+use App\Models\Application\Address;
 use App\Models\Application\Business;
+use App\Models\Application\Income;
+use App\Models\Application\Occupancy;
 use App\Models\Application\Part;
 use App\Models\Application\Person;
 use App\Nodifi\Enum\Kinds\Business as KindsBusiness;
+use App\Nodifi\Enum\Kinds\Income as KindsIncome;
 use App\Nodifi\Enum\Kinds\Part as KindsPart;
 use App\Nodifi\Enum\Kinds\Person as KindsPerson;
 use App\Nodifi\Enum\Values\ApplicationType;
+use App\Nodifi\Enum\Values\EmploymentJobStatus;
+use App\Nodifi\Enum\Values\IncomeSituation;
 use App\Nodifi\FillApplication\Exceptions\FillApplicationHttpException;
 use App\Nodifi\SimpleKyc\Exceptions\SimpleKycClientException;
 use App\Nodifi\SimpleKyc\Verify\Contracts\Client;
@@ -25,7 +31,7 @@ use Exception;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Config;
 use Illuminate\Support\Str;
-use Illuminate\Support\Stringable;
+use League\ISO3166\ISO3166;
 use Ramsey\Uuid\Uuid;
 
 class SimpleKyc extends FillApplicationStrategy
@@ -153,6 +159,43 @@ class SimpleKyc extends FillApplicationStrategy
             $part->parent()->associate($this->findOrCreateBusiness());
             $part->child()->associate($person);
             $part->save();
+
+            // Create an address record for each director.
+            if (! is_null($director->residentialAddress)) {
+                /** @var \App\Models\Application\Address $address */
+                $address = $this->application->addresses()->save(Address::create());
+                $address->street_number = Str::of($director->residentialAddress->number)->trim()->substr(0, 40)->upper();
+
+                // Without a smart way of parsing the address, we must assume
+                // the last word of the address is the street type.
+                $address->street_type = Str::of($director->residentialAddress->street)->trim()->afterLast(' ')->substr(0, 50)->title();
+                $address->street_name = Str::of($director->residentialAddress->street)->trim()->beforeLast(' ')->substr(0, 256)->title();
+
+                $address->suburb = Str::of($director->residentialAddress->suburb)->trim()->substr(0, 256)->title();
+                $address->state = Str::of($director->residentialAddress->state)->trim()->substr(0, 256)->upper();
+                $address->postcode = Str::of($director->residentialAddress->postalCode)->trim()->substr(0, 20);
+                $address->country = Str::of($director->residentialAddress->countryName)->toISO3166(ISO3166::KEY_NAME);
+                $address->save();
+
+                // Create occupancy.
+                /** @var \App\Models\Application\Occupancy $occupancy */
+                $occupancy = $this->application->occupancies()->save(Occupancy::create());
+                $occupancy->occupancy_situation = Occupancy::OCCUPANCY_CURRENT;
+                $occupancy->address()->associate($address);
+                $occupancy->person()->associate($person);
+                $occupancy->save();
+            }
+
+            // Create an income record for each director.
+            /** @var \App\Models\Application\Income $income */
+            $income = $this->application->incomes()->save(Income::create());
+            $income->start_date = $director->appointedDate;
+            $income->business_name = Str::of($this->businessOverview()->legalBusinessName)->trim()->substr(0, 256)->title();
+            $income->income_situation = IncomeSituation::current();
+            $income->employment_job_status = EmploymentJobStatus::selfEmployedCompany();
+            $income->kind()->associate(KindsIncome::companyDirector());
+            $income->people()->attach($person);
+            $income->save();
         });
 
         return $this;
@@ -243,12 +286,5 @@ class SimpleKyc extends FillApplicationStrategy
             'acn' => $this->getParameter('acn'),
             'referenceId' => $this->referenceId,
         ];
-    }
-
-    private function str(string $str): Stringable
-    {
-        return Str::of($str)
-            ->trim()
-            ->title();
     }
 }

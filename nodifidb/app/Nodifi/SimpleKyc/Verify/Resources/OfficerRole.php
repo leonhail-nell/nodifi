@@ -31,7 +31,7 @@ class OfficerRole extends FlexibleDataTransferObject
 
     public string $placeOfBirth;
 
-    public string $appointedDate;
+    public ?CarbonInterface $appointedDate;
 
     public string $source;
 
@@ -39,8 +39,9 @@ class OfficerRole extends FlexibleDataTransferObject
     {
         parent::__construct([
             'dateOfBirth' => $this->parseDate(data_get($parameters, 'dateOfBirth')),
+            'appointedDate' => $this->parseDate(data_get($parameters, 'appointedDate')),
             'officerRole' => Str::of(data_get($parameters, 'officerRole', ''))->explode(', '),
-            'residentialAddress' => data_get($parameters, 'address') ?: null,
+            'residentialAddress' => data_get($parameters, 'residentialAddress') ?: null,
         ] + $parameters);
     }
 }

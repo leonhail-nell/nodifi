@@ -1,0 +1,64 @@
+-
+    street_number: 'HOUSE G 12-20'
+    street_type: Street
+    street_name: Shelley
+    suburb: Sydney
+    state: NSW
+    postcode: '2000'
+    country: Australia
+-
+    street_number: '58'
+    street_type: Road
+    street_name: Yanko
+    suburb: 'West Pymble'
+    state: NSW
+    postcode: '2073'
+    country: Australia
+-
+    street_number: '3'
+    street_type: Street
+    street_name: Cardinal
+    suburb: Mosman
+    state: NSW
+    postcode: '2088'
+    country: Australia
+-
+    street_number: '51'
+    street_type: Avenue
+    street_name: Somerset
+    suburb: 'North Turramurra'
+    state: NSW
+    postcode: '2074'
+    country: Australia
+-
+    street_number: '15'
+    street_type: Street
+    street_name: Maida
+    suburb: Lilyfield
+    state: NSW
+    postcode: '2040'
+    country: Australia
+-
+    street_number: '6'
+    street_type: Road
+    street_name: Commercial
+    suburb: Lilyfield
+    state: NSW
+    postcode: '2040'
+    country: Australia
+-
+    street_number: '370'
+    street_type: Street
+    street_name: Annandale
+    suburb: Annandale
+    state: NSW
+    postcode: '2038'
+    country: Australia
+-
+    street_number: '357'
+    street_type: Road
+    street_name: Glenmore
+    suburb: Paddington
+    state: NSW
+    postcode: '2021'
+    country: Australia
