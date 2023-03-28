@@ -87,16 +87,20 @@ return [
     ],
 
     'loanmarket' => [
-        'driver' => env('MAIL_LOANMARKET_DRIVER', 'smtp'),
-        'transport' => 'smtp',
-        'host' => env('MAIL_LOANMARKET_HOST', 'smtp.mailgun.org'),
-        'port' => env('MAIL_LOANMARKET_PORT', 587),
-        'username' => env('MAIL_LOANMARKET_USERNAME'),
-        'password' => env('MAIL_LOANMARKET_PASSWORD'),
-        'encryption' => env('MAIL_LOANMARKET_ENCRYPTION', 'tls'),
-        'from' => [
-            'address' => env('MAIL_LOANMARKET_FROM_ADDRESS', 'loanmarket@nodifi.com'),
-            'name' => env('MAIL_LOANMARKET_FROM_NAME', 'Loan Market'),
+        'mailers' => [
+            'smtp' => [
+                'driver' => env('MAIL_LOANMARKET_DRIVER', 'smtp'),
+                'transport' => 'smtp',
+                'host' => env('MAIL_LOANMARKET_HOST', 'smtp.mailgun.org'),
+                'port' => env('MAIL_LOANMARKET_PORT', 587),
+                'username' => env('MAIL_LOANMARKET_USERNAME'),
+                'password' => env('MAIL_LOANMARKET_PASSWORD'),
+                'encryption' => env('MAIL_LOANMARKET_ENCRYPTION', 'tls'),
+                'from' => [
+                    'address' => env('MAIL_LOANMARKET_FROM_ADDRESS', 'loanmarket@nodifi.com'),
+                    'name' => env('MAIL_LOANMARKET_FROM_NAME', 'Loan Market'),
+                ],
+            ],
         ],
     ],
 
