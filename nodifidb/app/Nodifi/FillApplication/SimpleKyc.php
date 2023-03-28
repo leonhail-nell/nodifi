@@ -18,9 +18,11 @@ use App\Nodifi\Enum\Kinds\Person as KindsPerson;
 use App\Nodifi\Enum\Values\ApplicationType;
 use App\Nodifi\Enum\Values\EmploymentJobStatus;
 use App\Nodifi\Enum\Values\IncomeSituation;
+use App\Nodifi\Enum\Values\OccupancySituation;
 use App\Nodifi\FillApplication\Exceptions\FillApplicationHttpException;
 use App\Nodifi\SimpleKyc\Exceptions\SimpleKycClientException;
 use App\Nodifi\SimpleKyc\Verify\Contracts\Client;
+use App\Nodifi\SimpleKyc\Verify\Resources\Address as ResourcesAddress;
 use App\Nodifi\SimpleKyc\Verify\Resources\CreateApplicationApiResponse;
 use App\Nodifi\SimpleKyc\Verify\Resources\EntityDetail;
 use App\Nodifi\SimpleKyc\Verify\Resources\EntityDetails;
@@ -28,6 +30,7 @@ use App\Nodifi\SimpleKyc\Verify\Resources\GetApplicationDataApiResponse;
 use App\Nodifi\SimpleKyc\Verify\Resources\OfficerRole;
 use Carbon\CarbonInterface;
 use Exception;
+use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Config;
 use Illuminate\Support\Str;
@@ -143,59 +146,11 @@ class SimpleKyc extends FillApplicationStrategy
     private function fillPersonRoles(): self
     {
         $this->directors()->each(function (OfficerRole $director) {
-            /** @var \App\Models\Application\Person $person */
-            $person = $this->application->people()->save(Person::create());
-            $person->kind()->associate(KindsPerson::individual()->value);
+            $person = $this->createDirector($director, $this->findOrCreateBusiness());
 
-            $person->first_name = Str::of($director->firstName)->trim()->substr(0, 40)->title();
-            $person->middle_name = Str::of($director->middleName)->trim()->substr(0, 40)->title();
-            $person->last_name = Str::of($director->lastName)->trim()->substr(0, 40)->title();
-            $person->date_of_birth = $director->dateOfBirth;
-            $person->save();
-
-            /** @var \App\Models\Application\Part $part */
-            $part = $this->application->parts()->save(Part::create());
-            $part->kind()->associate(KindsPart::director()->value);
-            $part->parent()->associate($this->findOrCreateBusiness());
-            $part->child()->associate($person);
-            $part->save();
-
-            // Create an address record for each director.
-            if (! is_null($director->residentialAddress)) {
-                /** @var \App\Models\Application\Address $address */
-                $address = $this->application->addresses()->save(Address::create());
-                $address->street_number = Str::of($director->residentialAddress->number)->trim()->substr(0, 40)->upper();
-
-                // Without a smart way of parsing the address, we must assume
-                // the last word of the address is the street type.
-                $address->street_type = Str::of($director->residentialAddress->street)->trim()->afterLast(' ')->substr(0, 50)->title();
-                $address->street_name = Str::of($director->residentialAddress->street)->trim()->beforeLast(' ')->substr(0, 256)->title();
-
-                $address->suburb = Str::of($director->residentialAddress->suburb)->trim()->substr(0, 256)->title();
-                $address->state = Str::of($director->residentialAddress->state)->trim()->substr(0, 256)->upper();
-                $address->postcode = Str::of($director->residentialAddress->postalCode)->trim()->substr(0, 20);
-                $address->country = Str::of($director->residentialAddress->countryName)->toISO3166(ISO3166::KEY_NAME);
-                $address->save();
-
-                // Create occupancy.
-                /** @var \App\Models\Application\Occupancy $occupancy */
-                $occupancy = $this->application->occupancies()->save(Occupancy::create());
-                $occupancy->occupancy_situation = Occupancy::OCCUPANCY_CURRENT;
-                $occupancy->address()->associate($address);
-                $occupancy->person()->associate($person);
-                $occupancy->save();
+            if (filled($director->residentialAddress)) {
+                $this->createOccupancy($this->createAddress($director->residentialAddress), $person);
             }
-
-            // Create an income record for each director.
-            /** @var \App\Models\Application\Income $income */
-            $income = $this->application->incomes()->save(Income::create());
-            $income->start_date = $director->appointedDate;
-            $income->business_name = Str::of($this->businessOverview()->legalBusinessName)->trim()->substr(0, 256)->title();
-            $income->income_situation = IncomeSituation::current();
-            $income->employment_job_status = EmploymentJobStatus::selfEmployedCompany();
-            $income->kind()->associate(KindsIncome::companyDirector());
-            $income->people()->attach($person);
-            $income->save();
         });
 
         return $this;
@@ -216,22 +171,87 @@ class SimpleKyc extends FillApplicationStrategy
             ->firstWhere('kind_id', KindsPart::applicant()->value)
             ?->child;
 
-        if (is_null($business)) {
-            /** @var \App\Models\Application\Business $business */
-            $business = $this->application->businesses()->save(
-                Business::create()
-            );
-            $business->kind()->associate(KindsBusiness::company()->value);
-
-            /** @var \App\Models\Application\Part $part */
-            $part = $this->application->parts()->save(Part::create());
-            $part->kind()->associate(KindsPart::applicant()->value);
-            $part->parent()->associate($this->application->loan);
-            $part->child()->associate($business);
-            $part->save();
+        if (filled($business)) {
+            return $business;
         }
 
-        return $business;
+        return tap(
+            $this->createBusiness(KindsBusiness::company()),
+            fn ($business) => $this->createPart(KindsPart::applicant(), $this->application->loan, $business)
+        );
+    }
+
+    private function createPart(KindsPart $kind, Model $parent, Model $child): Part
+    {
+        return tap($this->application->parts()->save(Part::make()), function (Part $part) use ($kind, $parent, $child) {
+            $part->kind()->associate($kind->value);
+            $part->parent()->associate($parent);
+            $part->child()->associate($child);
+            $part->save();
+        });
+    }
+
+    private function createBusiness(KindsBusiness $kind): Business
+    {
+        return tap($this->application->businesses()->save(Business::make()), function (Business $business) use ($kind) {
+            $business->kind()->associate($kind->value);
+        });
+    }
+
+    private function createDirector(OfficerRole $officerRole, Business $business): Person
+    {
+        return tap($this->application->people()->save(Person::make()), function (Person $person) use ($officerRole, $business) {
+            $person->kind()->associate(KindsPerson::individual()->value);
+            $this->createPart(KindsPart::director(), $business, $person);
+            $this->createDirectorIncome($person, $business, $officerRole);
+
+            $person->update([
+                'first_name' => Str::of($officerRole->firstName)->trim()->substr(0, 40)->title(),
+                'middle_name' => Str::of($officerRole->middleName)->trim()->substr(0, 40)->title(),
+                'last_name' => Str::of($officerRole->lastName)->trim()->substr(0, 40)->title(),
+                'date_of_birth' => $officerRole->dateOfBirth,
+            ]);
+        });
+    }
+
+    private function createAddress(ResourcesAddress $kycAddress): Address
+    {
+        return tap($this->application->addresses()->save(Address::make()), function (Address $address) use ($kycAddress) {
+            $address->update([
+                'street_number' => Str::of($kycAddress->number)->trim()->substr(0, 40)->upper(),
+                'street_type' => Str::of($kycAddress->street)->trim()->afterLast(' ')->substr(0, 50)->title(),
+                'street_name' => Str::of($kycAddress->street)->trim()->beforeLast(' ')->substr(0, 256)->title(),
+                'suburb' => Str::of($kycAddress->suburb)->trim()->substr(0, 256)->title(),
+                'state' => Str::of($kycAddress->state)->trim()->substr(0, 256)->upper(),
+                'postcode' => Str::of($kycAddress->postalCode)->trim()->substr(0, 20),
+                'country' => Str::of($kycAddress->countryName)->toISO3166(ISO3166::KEY_NAME),
+            ]);
+        });
+    }
+
+    private function createOccupancy(Address $address, Person $person): Occupancy
+    {
+        return tap($this->application->occupancies()->save(Occupancy::make()), function (Occupancy $occupancy) use ($address, $person) {
+            $occupancy->address()->associate($address);
+            $occupancy->person()->associate($person);
+            $occupancy->update([
+                'occupancy_situation' => OccupancySituation::current()->value,
+            ]);
+        });
+    }
+
+    private function createDirectorIncome(Person $person, Business $business, OfficerRole $officerRole): Income
+    {
+        return tap($this->application->incomes()->save(Income::make()), function (Income $income) use ($person, $business, $officerRole) {
+            $income->kind()->associate(KindsIncome::companyDirector());
+            $income->people()->attach($person);
+            $income->update([
+                'start_date' => $officerRole->appointedDate,
+                'business_name' => $business->business_legal_name,
+                'income_situation' => IncomeSituation::current(),
+                'employment_job_status' => EmploymentJobStatus::selfEmployedCompany(),
+            ]);
+        });
     }
 
     private function businessOverview(): EntityDetails
