@@ -53,7 +53,6 @@ class SimpleKyc extends FillApplicationStrategy
             ->validateCommercialCompany()
             ->retrieveData()
             ->fillBusinessRole()
-            ->refreshApplication()
             ->fillPersonRoles();
     }
 
@@ -152,13 +151,6 @@ class SimpleKyc extends FillApplicationStrategy
         return $this;
     }
 
-    private function refreshApplication()
-    {
-        $this->application->refresh();
-
-        return $this;
-    }
-
     private function findOrCreateBusiness(): Business
     {
         $business = $this->application
@@ -173,7 +165,10 @@ class SimpleKyc extends FillApplicationStrategy
 
         return tap(
             $this->createBusiness(KindsBusiness::company()),
-            fn ($business) => $this->createPart(KindsPart::applicant(), $this->application->loan, $business)
+            function ($business) {
+                $this->createPart(KindsPart::applicant(), $this->application->loan, $business);
+                $this->application->refresh();
+            }
         );
     }
 
@@ -287,7 +282,7 @@ class SimpleKyc extends FillApplicationStrategy
     }
 
     /**
-     * @return \Illuminate\Support\Collection<array-key, \App\Nodifi\SimpleKyc\Verify\Resources\OfficerRole>
+     * @return \Illuminate\Support\Collection<int, \App\Nodifi\SimpleKyc\Verify\Resources\OfficerRole>
      */
     private function directors(): Collection
     {
