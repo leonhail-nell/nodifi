@@ -160,5 +160,10 @@ class LenderQuoteAlgorithmBaseData
             'lender_slug' => 'finance-one',
             'lender_submission_connector_type_id' => null,
         ],
+        [
+            'slug' => 'nod-asset-plenti-auto-mortgage',
+            'lender_slug' => 'plenti',
+            'lender_submission_connector_type_id' => 2,
+        ],
     ];
 }
