@@ -5,6 +5,8 @@ declare(strict_types=1);
 namespace App\Nodifi\SimpleKyc\Verify\Resources;
 
 use App\Nodifi\Concerns\Makeable;
+use Carbon\CarbonInterface;
+use Illuminate\Support\Collection;
 use Spatie\DataTransferObject\FlexibleDataTransferObject;
 
 class GetApplicationDataApiResponse extends FlexibleDataTransferObject
@@ -20,4 +22,41 @@ class GetApplicationDataApiResponse extends FlexibleDataTransferObject
     public string $applicationId;
 
     public GetApplicationData $data;
+
+    public function businessOverview(): EntityDetails
+    {
+        return $this->data->businessOverview;
+    }
+
+    public function entitiesDetail(): ?EntityDetail
+    {
+        return collect($this->data->entitiesDetail)
+            ->where('entityDetails.legalBusinessName', $this->businessOverview()->legalBusinessName)
+            ->first();
+    }
+
+    public function abnRegistered(): ?CarbonInterface
+    {
+        return collect($this->entitiesDetail()?->abrHistoricalDetails->abnStatus)
+            ->where('value', 'Active')
+            ->first()
+            ?->effectiveFrom;
+    }
+
+    public function gstRegistered(): ?CarbonInterface
+    {
+        return collect($this->entitiesDetail()?->abrHistoricalDetails->gst)
+            ->where('value', 'Registered')
+            ->first()
+            ?->effectiveFrom;
+    }
+
+    /**
+     * @return \Illuminate\Support\Collection<int, \App\Nodifi\SimpleKyc\Verify\Resources\OfficerRole>
+     */
+    public function directors(): Collection
+    {
+        return collect($this->entitiesDetail()?->officerRoles)
+            ->filter(fn (OfficerRole $officer) => $officer->officerRole->contains('Director'));
+    }
 }

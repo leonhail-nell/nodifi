@@ -24,14 +24,10 @@ use App\Nodifi\SimpleKyc\Exceptions\SimpleKycClientException;
 use App\Nodifi\SimpleKyc\Verify\Contracts\Client;
 use App\Nodifi\SimpleKyc\Verify\Resources\Address as ResourcesAddress;
 use App\Nodifi\SimpleKyc\Verify\Resources\CreateApplicationApiResponse;
-use App\Nodifi\SimpleKyc\Verify\Resources\EntityDetail;
-use App\Nodifi\SimpleKyc\Verify\Resources\EntityDetails;
 use App\Nodifi\SimpleKyc\Verify\Resources\GetApplicationDataApiResponse;
 use App\Nodifi\SimpleKyc\Verify\Resources\OfficerRole;
-use Carbon\CarbonInterface;
 use Exception;
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Config;
 use Illuminate\Support\Str;
 use League\ISO3166\ISO3166;
@@ -118,21 +114,21 @@ class SimpleKyc extends FillApplicationStrategy
 
     private function fillBusinessRole(): self
     {
-        $businessOverview = $this->businessOverview();
+        $businessOverview = $this->getApplicationDataResponse->businessOverview();
 
         $this->findOrCreateBusiness()->update([
             'abn_number' => Str::of($businessOverview->businessNumber)->trim(),
             'acn_number' => Str::of($businessOverview->companyNumber)->trim(),
             'business_legal_name' => Str::of($businessOverview->legalBusinessName)->trim()->substr(0, 255)->title(),
-            'registered_business_name' => Str::of($this->entitiesDetail()->name)->trim()->substr(0, 255)->title(),
+            'registered_business_name' => Str::of($this->getApplicationDataResponse->entitiesDetail()?->name)->trim()->substr(0, 255)->title(),
             'nature_of_business' => Str::of($businessOverview->lineOfBusiness)->trim()->substr(0, 80),
             'deposit_available' => 'No',
             'last_tax_return_available' => 'No',
             'cash_flow_forecast_available' => 'No',
             'business_phone_number' => '',
-            'date_registered_abn' => $this->dateRegisteredAbn(),
-            'gst_registered' => is_null($this->dateRegisteredGst()) ? 'No' : 'Yes',
-            'date_registered_gst' => $this->dateRegisteredGst(),
+            'date_registered_abn' => $this->getApplicationDataResponse->abnRegistered(),
+            'gst_registered' => is_null($this->getApplicationDataResponse->gstRegistered()) ? 'No' : 'Yes',
+            'date_registered_gst' => $this->getApplicationDataResponse->gstRegistered(),
         ]);
 
         return $this;
@@ -140,7 +136,7 @@ class SimpleKyc extends FillApplicationStrategy
 
     private function fillPersonRoles(): self
     {
-        $this->directors()->each(function (OfficerRole $director) {
+        $this->getApplicationDataResponse->directors()->each(function (OfficerRole $director) {
             $person = $this->createDirector($director, $this->findOrCreateBusiness());
 
             if (filled($director->residentialAddress)) {
@@ -186,6 +182,7 @@ class SimpleKyc extends FillApplicationStrategy
     {
         return tap($this->application->businesses()->save(Business::make()), function (Business $business) use ($kind) {
             $business->kind()->associate($kind->value);
+            $business->save();
         });
     }
 
@@ -243,50 +240,5 @@ class SimpleKyc extends FillApplicationStrategy
                 'employment_job_status' => EmploymentJobStatus::selfEmployedCompany(),
             ]);
         });
-    }
-
-    private function businessOverview(): EntityDetails
-    {
-        return $this->getApplicationDataResponse->data->businessOverview;
-    }
-
-    private function entitiesDetail(): EntityDetail
-    {
-        return tap(
-            collect($this->getApplicationDataResponse->data->entitiesDetail)
-                ->where('entityDetails.legalBusinessName', $this->businessOverview()->legalBusinessName)
-                ->first(),
-            function ($entitiesDetail) {
-                throw_if(
-                    is_null($entitiesDetail),
-                    FillApplicationHttpException::dataUnavailable()
-                );
-            }
-        );
-    }
-
-    private function dateRegisteredAbn(): ?CarbonInterface
-    {
-        return collect($this->entitiesDetail()->abrHistoricalDetails->abnStatus)
-            ->where('value', 'Active')
-            ->first()
-            ?->effectiveFrom;
-    }
-
-    private function dateRegisteredGst(): ?CarbonInterface
-    {
-        return collect($this->entitiesDetail()->abrHistoricalDetails->gst)
-            ->where('value', 'Registered')
-            ->first()
-            ?->effectiveFrom;
-    }
-
-    /**
-     * @return \Illuminate\Support\Collection<int, \App\Nodifi\SimpleKyc\Verify\Resources\OfficerRole>
-     */
-    private function directors(): Collection
-    {
-        return collect($this->entitiesDetail()->officerRoles)
-            ->filter(fn (OfficerRole $officer) => $officer->officerRole->contains('Director'));
     }
 }
