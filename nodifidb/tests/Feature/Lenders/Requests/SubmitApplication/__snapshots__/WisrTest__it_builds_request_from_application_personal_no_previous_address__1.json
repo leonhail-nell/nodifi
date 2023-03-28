@@ -56,6 +56,23 @@
                     "streetType": "place",
                     "suburb": "Bonnyrigg",
                     "unit": null
+                },
+                {
+                    "addressType": null,
+                    "endDate": "03\/2020",
+                    "isPrimary": false,
+                    "postcode": "5070",
+                    "propertyContactName": null,
+                    "propertyContactNumber": null,
+                    "propertyName": null,
+                    "residencyStatus": "buyer",
+                    "startDate": "01\/2013",
+                    "state": "sa",
+                    "streetName": "Haydn",
+                    "streetNumber": "111",
+                    "streetType": "road",
+                    "suburb": "Payneham South",
+                    "unit": null
                 }
             ],
             "contact": {

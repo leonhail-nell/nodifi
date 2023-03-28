@@ -604,7 +604,7 @@ class Application extends Model
 
     public function primaryApplicant()
     {
-        return $this->people()->primaryApplicant()->first();
+        return $this->people->first->isPrimaryApplicant();
     }
 
     // the same as the primary applicant, instead of a person, the business is the primary applicant

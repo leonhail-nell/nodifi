@@ -65,7 +65,7 @@ class ConvertAppServiceTest extends TenantedTestCase
                 'message' => 'Successful Service call.',
             ]);
 
-        tap($application->refresh(), function (Application $application) use ($loanType, $convertTo, $data, $nominatedPartOldId) {
+        tap($application->fresh(), function (Application $application) use ($loanType, $convertTo, $data, $nominatedPartOldId) {
             $this->assertNotNull($application->calculation->application_type);
             $this->assertEquals($application->loan->loan_type, $loanType);
             $this->assertEquals($application->calculation->application_type, $convertTo);

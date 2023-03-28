@@ -42,50 +42,27 @@ abstract class CalculationEngine
      */
     public static function calculateValuesInApplication(Application $application): Calculation
     {
-        $calculation = self::calculateValuesInResource($application, 'applications', $application->id);
-
-        $application->setRelation('calculation', $calculation);
-
-        return $calculation;
-    }
-
-    /**
-     * Calculates the supported values/attributes.
-     */
-    public static function calculateValuesInResource(
-        Application $application,
-        string $resource,
-        int $resourceId = 0
-    ): Calculation {
         // Delete existing calculation for this resource/record.
-        self::deleteCalculation($application);
+        $application->calculation()->delete();
 
-        // Given that we are always going to calculatie values for a resource that
-        // belongs to $application, we will either have the application already,
-        // or we need to return it relative to the resource that is loaded.
-        /** @var \App\Models\Application\Application */
-        $record = $resource === 'applications'
-            ? $application->refresh()
-            : Resources::getModel($resource)->with('application')->firstWhere('id', $resourceId)->application;
+        $application = $application->withoutRelations();
+
+        $application->load([
+            'loan',
+            'people.parentParts',
+            'businesses' => fn ($q) => $q->with('childParts', 'parentParts'),
+        ]);
 
         // Create a calculation record in the database.
-        return tap(Calculation::make()->forceFill([
-            'application_id' => $record->getKey(),
-            'application_type' => $record->applicationType(),
-            'loan_amount' => $record->loanAmount(),
-            'primary_applicant_id' => $record->primaryApplicantId(),
-            'primary_applicant_type' => $record->primaryApplicantType(),
-            'app_loan_type' => $record->appLoanType(),
-            'application_name' => $record->applicationName(),
-        ]), fn (Calculation $calculation) => $calculation->save());
-    }
-
-    /**
-     * Deletes calculation related to an application, resource, or record.
-     */
-    private static function deleteCalculation(Application $application)
-    {
-        Calculation::where('application_id', $application->id)->delete();
+        return tap(Calculation::make()->forceCreate([
+            'application_id' => $application->getKey(),
+            'application_type' => $application->applicationType(),
+            'loan_amount' => $application->loanAmount(),
+            'primary_applicant_id' => $application->primaryApplicantId(),
+            'primary_applicant_type' => $application->primaryApplicantType(),
+            'app_loan_type' => $application->appLoanType(),
+            'application_name' => $application->applicationName(),
+        ]), fn (Calculation $calculation) => $application->setRelation('calculation', $calculation));
     }
 
     public static function getCalculableResources()

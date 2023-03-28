@@ -6,8 +6,11 @@ use App\Events\Application\Converted;
 use App\Http\Helpers\Business\TemplateHelpers;
 use App\Models\Application\Application;
 use App\Models\Application\Business;
+use App\Models\Application\Loan;
 use App\Models\Application\Person;
 use App\Nodifi\CalculationEngine;
+use App\Nodifi\Enum\Values\ApplicationType;
+use App\Nodifi\Enum\Values\LoanType;
 use App\Nodifi\Service;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Validation\Rule;
@@ -29,23 +32,9 @@ class AppConvertService extends Service
 
     protected $name = 'convert';
 
-    protected $applicant_1_id;
-
-    protected $applicant_2_id;
-
-    protected $application_id;
-
-    protected $application_type;
-
-    protected $non_borrowing_spouse_1_id;
-
-    protected $trustee_1_id;
-
     public function runService()
     {
         $this->validate();
-
-        $this->setClassVars();
 
         $this->convert();
     }
@@ -70,11 +59,11 @@ class AppConvertService extends Service
             ],
             'non-borrowing-spouse-1-id' => [
                 'required_if:application-type,Consumer - Individual - Non Borrowing Spouse',
-                Rule::exists(Person::class, 'id'),
+                Rule::exists(Person::class, 'id')->where('application_id', $this->data('data.application-id')),
             ],
             'applicant-2-id' => [
                 'required_if:application-type,Consumer - Joint',
-                Rule::exists(Person::class, 'id'),
+                Rule::exists(Person::class, 'id')->where('application_id', $this->data('data.application-id')),
             ],
         ], $this->trusteeRule()));
     }
@@ -85,7 +74,7 @@ class AppConvertService extends Service
             return [
                 'trustee-1-id' => [
                     'required',
-                    Rule::exists(Person::class, 'id'),
+                    Rule::exists(Person::class, 'id')->where('application_id', $this->data('data.application-id')),
                 ],
             ];
         }
@@ -94,7 +83,7 @@ class AppConvertService extends Service
             return [
                 'trustee-1-id' => [
                     'required',
-                    Rule::exists(Business::class, 'id'),
+                    Rule::exists(Business::class, 'id')->where('application_id', $this->data('data.application-id')),
                 ],
             ];
         }
@@ -102,159 +91,168 @@ class AppConvertService extends Service
         return [];
     }
 
-    private function setClassVars()
+    private function convert(): void
     {
-        $data = $this->data();
-        $data = $data['data'] ?? $data;
+        $application = Application::query()
+            ->with('loan', 'people', 'businesses.parentParts', 'parts', 'purchases', 'stepStatuses')
+            ->find($this->data('data.application-id'));
 
-        foreach ($data as $key => $value) {
-            $key = str_replace('-', '_', $key);
-
-            $this->{$key} = $value;
-        }
-    }
-
-    private function convert()
-    {
-        $app = Application::find($this->application_id);
-
-        if (! $app->accessible('update')) {
+        if (! $application->accessible('update')) {
             abort(403, 'You have no access to this application.');
         }
+        $this->dismantle($application);
 
-        $this->dismantle($app);
-        $loan = $app->loan?->first();
-
-        if ($loan) {
-            switch ($this->application_type) {
-                case 'Consumer - Individual':
-                case 'Consumer - Joint':
-                case 'Consumer - Individual - Non Borrowing Spouse':
-                    $loan->kind_id = '2-5'; // Individual
-                    $loan->finance_for_business_purposes = 'No';
-                    $loan->loan_type = $this->data('data.loan-type') ?? null;
-                    break;
-                case 'Commercial - Company':
-                    $loan->kind_id = '2-2'; // Company
-                    $loan->finance_for_business_purposes = 'Yes';
-                    $loan->loan_type = $this->data('data.loan-type') ?? null;
-                    break;
-                case 'Commercial - Partnership':
-                    $loan->kind_id = '2-3'; // Partnership
-                    $loan->finance_for_business_purposes = 'Yes';
-                    $loan->loan_type = $this->data('data.loan-type') ?? null;
-                    break;
-                case 'Commercial - Trust - Individual Trustee':
-                case 'Commercial - Trust - Company Trustee':
-                    $loan->kind_id = '2-4'; // Trust
-                    $loan->finance_for_business_purposes = 'Yes';
-                    $loan->loan_type = $this->data('data.loan-type') ?? null;
-                    break;
-                case 'Commercial - Sole Trader':
-                    $loan->kind_id = '2-6'; // Sole Trader
-                    $loan->finance_for_business_purposes = 'Yes';
-                    $loan->loan_type = $this->data('data.loan-type') ?? null;
-                    break;
-                case 'Commercial - PAYG Chattel Mortgage':
-                    $loan->kind_id = '2-5'; // Individual
-                    $loan->finance_for_business_purposes = 'Yes';
-                    $loan->loan_type = $this->data('data.loan-type') ?? null;
-                    break;
-            }
-            $loan->save();
+        if ($application->loan) {
+            $this->updateApplicationLoan($application->loan);
         }
 
-        switch ($this->application_type) {
-            case 'Consumer - Individual':
-            case 'Commercial - Sole Trader':
-            case 'Commercial - PAYG Chattel Mortgage':
-                $people = $app->people()->get();
-                $person = $people->where('id', $this->applicant_1_id)->first();
-                TemplateHelpers::relateParts($app, self::APPLICANT_PART_KIND_ID, $loan, $person, ['priority' => 1], 'people');
-                break;
-            case 'Consumer - Joint':
-                $people = $app->people()->get();
-                $primary_applicant = $people->where('id', $this->applicant_1_id)->first();
-                TemplateHelpers::relateParts($app, self::APPLICANT_PART_KIND_ID, $loan, $primary_applicant, ['priority' => 1], 'people');
-                $secondary_applicant = $people->where('id', $this->applicant_2_id)->first();
-                TemplateHelpers::relateParts($app, self::APPLICANT_PART_KIND_ID, $loan, $secondary_applicant, ['priority' => 2], 'people');
-                break;
-            case 'Consumer - Individual - Non Borrowing Spouse':
-                $people = $app->people()->get();
-                $primary_applicant = $people->where('id', $this->applicant_1_id)->first();
-                TemplateHelpers::relateParts($app, self::APPLICANT_PART_KIND_ID, $loan, $primary_applicant, ['priority' => 1], 'people');
-                $secondary_applicant = $people->where('id', $this->non_borrowing_spouse_1_id)->first();
-                TemplateHelpers::relateParts($app, self::NON_BORROWING_SPOUSE_PART_KIND_ID, $loan, $secondary_applicant, ['priority' => 2], 'people');
-                break;
-            case 'Commercial - Company':
-                $businesses = $app->businesses()->get();
-                $business = $businesses->where('id', $this->applicant_1_id)->first();
-                TemplateHelpers::relateParts($app, self::APPLICANT_PART_KIND_ID, $loan, $business, ['priority' => 1], 'business');
-                break;
-            case 'Commercial - Partnership':
-                $businesses = $app->businesses()->get();
-                $business = $businesses->where('id', $this->applicant_1_id)->first();
-                TemplateHelpers::relateParts($app, self::APPLICANT_PART_KIND_ID, $loan, $business, ['priority' => 1], 'business');
-                break;
-            case 'Commercial - Trust - Individual Trustee':
-                $businesses = $app->businesses()->get();
-                $people = $app->people()->get();
-                $business = $businesses->where('id', $this->applicant_1_id)->first();
-                TemplateHelpers::relateParts($app, self::APPLICANT_PART_KIND_ID, $loan, $business, ['priority' => 1], 'business');
-                $trustee = $people->where('id', $this->trustee_1_id)->first();
-                TemplateHelpers::relateParts($app, self::TRUSTEE_PART_KIND_ID, $business, $trustee);
-                break;
-            case 'Commercial - Trust - Company Trustee':
-                $businesses = $app->businesses()->get();
-                $business = $businesses->where('id', $this->applicant_1_id)->first();
-                TemplateHelpers::relateParts($app, self::APPLICANT_PART_KIND_ID, $loan, $business, ['priority' => 1], 'business');
-                $trustee = $business->where('id', $this->trustee_1_id)->first();
-                TemplateHelpers::relateParts($app, self::TRUSTEE_PART_KIND_ID, $business, $trustee);
-                break;
-        }
+        $this->updateApplicationApplicants($application, $application->loan);
 
-        $this->calculate($app);
+        $this->calculate($application);
 
-        event(new Converted($app));
+        event(new Converted($application));
     }
 
-    /*
-    Delete all parts that are of the following kinds:
-
-        - Applicant
-        - Non-Borrowing Spouse
-        - Partner
-        - Trustee
-
-    We're basically dismantling any top-level applicant, partnership or trust structures. We don't dismantle companies as the entire company entity can be reassigned to a new role with all its sub structure in tact.
-    */
-    private function dismantle($app)
+    private function dismantle(Application $application)
     {
-        $parts = $app->parts();
+        // Remove all application parts
+        $application->parts()->delete();
 
-        if ($parts->exists()) {
-            foreach ($parts->get() as $part) {
-                $part->delete();
-            }
-        }
+        // Unsecured loans don't have purchases attached
+        if ($this->data('data.loan-type') == LoanType::unsecured()->value) {
+            $application->purchases()->delete();
 
-        if ($this->data('data.loan-type') == 'Unsecured') {
-            if ($app->purchases()->exists()) {
-                foreach ($app->purchases as $key => $purchase) {
-                    $purchase->delete();
-                }
-            }
-
-            if ($app->stepStatuses->isNotEmpty()) {
-                $flowStepStatus = $app->stepStatuses()->first();
-                $flowStepStatus->value = 'pristine';
-                $flowStepStatus->save();
-            }
+            $application->stepStatuses->first()?->update(['value' => 'pristine']);
         }
     }
 
-    private function calculate($app)
+    private function calculate(Application $application): void
     {
-        CalculationEngine::calculateValuesInApplication($app);
+        CalculationEngine::calculateValuesInApplication($application);
+    }
+
+    private function updateApplicationLoan(Loan $loan): void
+    {
+        $loan->loan_type = $this->data('data.loan-type');
+        $type = $this->data('data.application-type');
+
+        switch (true) {
+            case in_array($type, [
+                ApplicationType::consumerIndividual(),
+                ApplicationType::consumerJoint(),
+                ApplicationType::consumerIndividualNonBorrowingSpouse(),
+            ]):
+                $loan->kind_id = '2-5'; // Individual
+                $loan->finance_for_business_purposes = 'No';
+                break;
+
+            case in_array($type, [
+                ApplicationType::commercialCompany(),
+            ]):
+                $loan->kind_id = '2-2'; // Company
+                $loan->finance_for_business_purposes = 'Yes';
+                break;
+
+            case in_array($type, [
+                ApplicationType::commercialPartnership(),
+            ]):
+                $loan->kind_id = '2-3'; // Partnership
+                $loan->finance_for_business_purposes = 'Yes';
+                break;
+
+            case in_array($type, [
+                ApplicationType::commercialTrustIndividualTrustee(),
+                ApplicationType::commercialTrustCompanyTrustee(),
+            ]):
+                $loan->kind_id = '2-4'; // Trust
+                $loan->finance_for_business_purposes = 'Yes';
+                break;
+
+            case in_array($type, [
+                ApplicationType::commercialPAYGChattelMortgage(),
+            ]):
+                $loan->kind_id = '2-5'; // Individual
+                $loan->finance_for_business_purposes = 'Yes';
+                break;
+
+            case in_array($type, [
+                ApplicationType::commercialSoleTrader(),
+            ]):
+                $loan->kind_id = '2-6'; // Sole Trader
+                $loan->finance_for_business_purposes = 'Yes';
+                break;
+        }
+
+        $loan->save();
+    }
+
+    private function updateApplicationApplicants(Application $application, ?Loan $loan)
+    {
+        $type = $this->data('data.application-type');
+
+        switch (true) {
+            case in_array($type, [
+                ApplicationType::consumerIndividual(),
+                ApplicationType::commercialSoleTrader(),
+                ApplicationType::commercialPAYGChattelMortgage(),
+            ]):
+                $person = $application->people->firstWhere('id', $this->data('data.applicant-1-id'));
+                TemplateHelpers::relateParts($application, self::APPLICANT_PART_KIND_ID, $loan, $person, ['priority' => 1], 'people');
+                break;
+
+            case in_array($type, [
+                ApplicationType::consumerJoint(),
+            ]):
+                $primaryApplicant = $application->people->firstWhere('id', $this->data('data.applicant-1-id'));
+                TemplateHelpers::relateParts($application, self::APPLICANT_PART_KIND_ID, $loan, $primaryApplicant, ['priority' => 1], 'people');
+
+                $secondaryApplicant = $application->people->firstWhere('id', $this->data('data.applicant-2-id'));
+                TemplateHelpers::relateParts($application, self::APPLICANT_PART_KIND_ID, $loan, $secondaryApplicant, ['priority' => 2], 'people');
+                break;
+
+            case in_array($type, [
+                ApplicationType::consumerIndividualNonBorrowingSpouse(),
+            ]):
+                $primaryApplicant = $application->people->firstWhere('id', $this->data('data.applicant-1-id'));
+                TemplateHelpers::relateParts($application, self::APPLICANT_PART_KIND_ID, $loan, $primaryApplicant, ['priority' => 1], 'people');
+
+                $secondaryApplicant = $application->people->firstWhere('id', $this->data('data.non-borrowing-spouse-1-id'));
+                TemplateHelpers::relateParts($application, self::NON_BORROWING_SPOUSE_PART_KIND_ID, $loan, $secondaryApplicant, ['priority' => 2], 'people');
+                break;
+
+            case in_array($type, [
+                ApplicationType::commercialCompany(),
+            ]):
+                $business = $application->businesses->firstWhere('id', $this->data('data.applicant-1-id'));
+                TemplateHelpers::relateParts($application, self::APPLICANT_PART_KIND_ID, $loan, $business, ['priority' => 1], 'business');
+                break;
+
+            case in_array($type, [
+                ApplicationType::commercialPartnership(),
+            ]):
+                $business = $application->businesses->firstWhere('id', $this->data('data.applicant-1-id'));
+                TemplateHelpers::relateParts($application, self::APPLICANT_PART_KIND_ID, $loan, $business, ['priority' => 1], 'business');
+                break;
+
+            case in_array($type, [
+                ApplicationType::commercialTrustIndividualTrustee(),
+            ]):
+                $business = $application->businesses->firstWhere('id', $this->data('data.applicant-1-id'));
+                TemplateHelpers::relateParts($application, self::APPLICANT_PART_KIND_ID, $loan, $business, ['priority' => 1], 'business');
+
+                $trustee = $application->people->firstWhere('id', $this->data('data.trustee-1-id'));
+                TemplateHelpers::relateParts($application, self::TRUSTEE_PART_KIND_ID, $business, $trustee);
+                break;
+
+            case in_array($type, [
+                ApplicationType::commercialTrustCompanyTrustee(),
+            ]):
+                $business = $application->businesses->firstWhere('id', $this->data('data.applicant-1-id'));
+                TemplateHelpers::relateParts($application, self::APPLICANT_PART_KIND_ID, $loan, $business, ['priority' => 1], 'business');
+
+                $trustee = $application->businesses->firstWhere('id', $this->data('data.trustee-1-id'));
+                TemplateHelpers::relateParts($application, self::TRUSTEE_PART_KIND_ID, $business, $trustee);
+                break;
+        }
     }
 }
