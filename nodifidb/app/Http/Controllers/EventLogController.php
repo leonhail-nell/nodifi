@@ -95,7 +95,8 @@ class EventLogController extends Controller
                     'user' => Auth::user(),
                     'application' => $event->application,
                     'meta' => [
-                        'parameters' => $event->parameters,
+                        'request' => $event->parameters,
+                        'skycApplicationId' => $event->skycApplicationId,
                         'success' => $event->success,
                     ],
                 ]);

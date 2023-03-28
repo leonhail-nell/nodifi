@@ -35,7 +35,6 @@ use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Config;
 use Illuminate\Support\Str;
 use League\ISO3166\ISO3166;
-use Ramsey\Uuid\Uuid;
 
 class SimpleKyc extends FillApplicationStrategy
 {
@@ -43,12 +42,8 @@ class SimpleKyc extends FillApplicationStrategy
 
     private GetApplicationDataApiResponse $getApplicationDataResponse;
 
-    private string $referenceId;
-
     public function __construct(private Client $client, string $applicationGuid, array $parameters)
     {
-        $this->referenceId = Uuid::uuid4()->toString();
-
         parent::__construct($applicationGuid, $parameters);
     }
 
@@ -66,7 +61,8 @@ class SimpleKyc extends FillApplicationStrategy
     {
         SimpleKycRequestSent::dispatch(
             $this->application,
-            $this->requestParameters(),
+            [$this->getParameter('abn') ?: '', $this->getParameter('acn') ?: ''],
+            isset($this->createApplicationResponse) ? $this->createApplicationResponse->applicationId : '',
             isset($this->getApplicationDataResponse)
         );
     }
@@ -297,14 +293,5 @@ class SimpleKyc extends FillApplicationStrategy
     {
         return collect($this->entitiesDetail()->officerRoles)
             ->filter(fn (OfficerRole $officer) => $officer->officerRole->contains('Director'));
-    }
-
-    private function requestParameters(): array
-    {
-        return [
-            'abn' => $this->getParameter('abn'),
-            'acn' => $this->getParameter('acn'),
-            'referenceId' => $this->referenceId,
-        ];
     }
 }
