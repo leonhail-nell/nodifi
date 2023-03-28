@@ -38,6 +38,7 @@ class Source extends Enum implements Nodifiable
     {
         return [
             Income::privatePension()->value => static::investmentsInterest()->value,
+            Income::otherInvestment()->value => static::investmentsInterest()->value,
             Income::dividends()->value => static::investmentsDividends()->value,
             Income::rentalIncome()->value => static::rentalIncome()->value,
             Income::selfEmployed()->value => static::selfEmployedBusinessIncome()->value,
