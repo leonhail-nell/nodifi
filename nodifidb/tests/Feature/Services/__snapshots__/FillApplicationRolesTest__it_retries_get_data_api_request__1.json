@@ -1,0 +1,160 @@
+[
+    {
+        "kind_id": "3-2",
+        "child_partable_type": "businesses",
+        "child_data": {
+            "first_name": null,
+            "last_name": null,
+            "middle_name": null,
+            "date_of_birth": null,
+            "business_legal_name": "A Fine Balance Pty Ltd",
+            "abn_number": "12142682513",
+            "acn_number": "142682513",
+            "registered_business_name": "A Fine Balance Pty Ltd",
+            "nature_of_business": "PHYSIOTHERAPHY CLINIC",
+            "deposit_available": "No",
+            "last_tax_return_available": "No",
+            "cash_flow_forecast_available": "No",
+            "business_phone_number": "",
+            "date_registered_abn": "2010-03-24T00:00:00.000000Z",
+            "gst_registered": "Yes",
+            "date_gst_registered": null
+        },
+        "child_incomes": [],
+        "child_addresses": [],
+        "child_occupancies": null,
+        "child_parts": [
+            {
+                "kind_id": "3-4",
+                "child_partable_type": "people",
+                "child_data": {
+                    "first_name": "Roshan",
+                    "last_name": "Singh",
+                    "middle_name": "",
+                    "date_of_birth": "1981-10-07T00:00:00.000000Z",
+                    "business_legal_name": null,
+                    "abn_number": null,
+                    "acn_number": null,
+                    "registered_business_name": null,
+                    "nature_of_business": null,
+                    "deposit_available": null,
+                    "last_tax_return_available": null,
+                    "cash_flow_forecast_available": null,
+                    "business_phone_number": null,
+                    "date_registered_abn": null,
+                    "gst_registered": null,
+                    "date_gst_registered": null
+                },
+                "child_incomes": [
+                    {
+                        "start_date": "2010-03-19T00:00:00.000000Z",
+                        "business_name": "A Fine Balance Pty Ltd",
+                        "income_situation": "Current",
+                        "employment_job_status": "Self-Employed - Company",
+                        "kind_id": "12-16"
+                    }
+                ],
+                "child_addresses": null,
+                "child_occupancies": [
+                    {
+                        "data": {
+                            "occupancy_situation": "Current"
+                        },
+                        "address": {
+                            "street_number": "160",
+                            "street_type": "Street",
+                            "street_name": "Coogee",
+                            "suburb": "Mount Hawthorn",
+                            "state": "WA",
+                            "postcode": "6016",
+                            "country": "AU"
+                        }
+                    }
+                ],
+                "child_parts": []
+            },
+            {
+                "kind_id": "3-3",
+                "child_partable_type": "people",
+                "child_data": {
+                    "first_name": "Roshan",
+                    "last_name": "Singh",
+                    "middle_name": "",
+                    "date_of_birth": null,
+                    "business_legal_name": null,
+                    "abn_number": null,
+                    "acn_number": null,
+                    "registered_business_name": null,
+                    "nature_of_business": null,
+                    "deposit_available": null,
+                    "last_tax_return_available": null,
+                    "cash_flow_forecast_available": null,
+                    "business_phone_number": null,
+                    "date_registered_abn": null,
+                    "gst_registered": null,
+                    "date_gst_registered": null
+                },
+                "child_incomes": [],
+                "child_addresses": null,
+                "child_occupancies": [
+                    {
+                        "data": {
+                            "occupancy_situation": "Current"
+                        },
+                        "address": {
+                            "street_number": "160",
+                            "street_type": "Street",
+                            "street_name": "Coogee",
+                            "suburb": "Mount Hawthorn",
+                            "state": "WA",
+                            "postcode": "6016",
+                            "country": "AU"
+                        }
+                    }
+                ],
+                "child_parts": []
+            },
+            {
+                "kind_id": "3-3",
+                "child_partable_type": "people",
+                "child_data": {
+                    "first_name": "Roshan",
+                    "last_name": "Singh",
+                    "middle_name": "",
+                    "date_of_birth": null,
+                    "business_legal_name": null,
+                    "abn_number": null,
+                    "acn_number": null,
+                    "registered_business_name": null,
+                    "nature_of_business": null,
+                    "deposit_available": null,
+                    "last_tax_return_available": null,
+                    "cash_flow_forecast_available": null,
+                    "business_phone_number": null,
+                    "date_registered_abn": null,
+                    "gst_registered": null,
+                    "date_gst_registered": null
+                },
+                "child_incomes": [],
+                "child_addresses": null,
+                "child_occupancies": [
+                    {
+                        "data": {
+                            "occupancy_situation": "Current"
+                        },
+                        "address": {
+                            "street_number": "160",
+                            "street_type": "Street",
+                            "street_name": "Coogee",
+                            "suburb": "Mount Hawthorn",
+                            "state": "WA",
+                            "postcode": "6016",
+                            "country": "AU"
+                        }
+                    }
+                ],
+                "child_parts": []
+            }
+        ]
+    }
+]

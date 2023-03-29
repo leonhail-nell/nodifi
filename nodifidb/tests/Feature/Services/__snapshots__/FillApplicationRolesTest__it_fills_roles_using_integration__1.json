@@ -1,0 +1,412 @@
+[
+    {
+        "kind_id": "3-2",
+        "child_partable_type": "businesses",
+        "child_data": {
+            "first_name": null,
+            "last_name": null,
+            "middle_name": null,
+            "date_of_birth": null,
+            "business_legal_name": "Simple Kyc Pty Ltd",
+            "abn_number": "12608580829",
+            "acn_number": "608580829",
+            "registered_business_name": "Simple Kyc Pty Ltd",
+            "nature_of_business": "PROVIDES DATA PREPARATION AND PROCESSING SERVICES; HOLDING COMPANY",
+            "deposit_available": "No",
+            "last_tax_return_available": "No",
+            "cash_flow_forecast_available": "No",
+            "business_phone_number": "",
+            "date_registered_abn": "2015-10-07T00:00:00.000000Z",
+            "gst_registered": "Yes",
+            "date_gst_registered": null
+        },
+        "child_incomes": [],
+        "child_addresses": [],
+        "child_occupancies": null,
+        "child_parts": [
+            {
+                "kind_id": "3-4",
+                "child_partable_type": "people",
+                "child_data": {
+                    "first_name": "Brandon",
+                    "last_name": "Bates",
+                    "middle_name": "",
+                    "date_of_birth": "1976-10-18T00:00:00.000000Z",
+                    "business_legal_name": null,
+                    "abn_number": null,
+                    "acn_number": null,
+                    "registered_business_name": null,
+                    "nature_of_business": null,
+                    "deposit_available": null,
+                    "last_tax_return_available": null,
+                    "cash_flow_forecast_available": null,
+                    "business_phone_number": null,
+                    "date_registered_abn": null,
+                    "gst_registered": null,
+                    "date_gst_registered": null
+                },
+                "child_incomes": [
+                    {
+                        "start_date": "2016-03-17T00:00:00.000000Z",
+                        "business_name": "Simple Kyc Pty Ltd",
+                        "income_situation": "Current",
+                        "employment_job_status": "Self-Employed - Company",
+                        "kind_id": "12-16"
+                    }
+                ],
+                "child_addresses": null,
+                "child_occupancies": [
+                    {
+                        "data": {
+                            "occupancy_situation": "Current"
+                        },
+                        "address": {
+                            "street_number": "9",
+                            "street_type": "Porlier",
+                            "street_name": "Calle General Diaz",
+                            "suburb": "",
+                            "state": "",
+                            "postcode": "28001",
+                            "country": "ES"
+                        }
+                    }
+                ],
+                "child_parts": []
+            },
+            {
+                "kind_id": "3-4",
+                "child_partable_type": "people",
+                "child_data": {
+                    "first_name": "Eric",
+                    "last_name": "Frost",
+                    "middle_name": "Alan",
+                    "date_of_birth": "1978-03-05T00:00:00.000000Z",
+                    "business_legal_name": null,
+                    "abn_number": null,
+                    "acn_number": null,
+                    "registered_business_name": null,
+                    "nature_of_business": null,
+                    "deposit_available": null,
+                    "last_tax_return_available": null,
+                    "cash_flow_forecast_available": null,
+                    "business_phone_number": null,
+                    "date_registered_abn": null,
+                    "gst_registered": null,
+                    "date_gst_registered": null
+                },
+                "child_incomes": [
+                    {
+                        "start_date": "2015-10-05T00:00:00.000000Z",
+                        "business_name": "Simple Kyc Pty Ltd",
+                        "income_situation": "Current",
+                        "employment_job_status": "Self-Employed - Company",
+                        "kind_id": "12-16"
+                    }
+                ],
+                "child_addresses": null,
+                "child_occupancies": [
+                    {
+                        "data": {
+                            "occupancy_situation": "Current"
+                        },
+                        "address": {
+                            "street_number": "19",
+                            "street_type": "Street",
+                            "street_name": "11-15 Alexander",
+                            "suburb": "Coogee",
+                            "state": "NSW",
+                            "postcode": "2034",
+                            "country": "AU"
+                        }
+                    }
+                ],
+                "child_parts": []
+            },
+            {
+                "kind_id": "3-4",
+                "child_partable_type": "people",
+                "child_data": {
+                    "first_name": "Neil",
+                    "last_name": "Smith",
+                    "middle_name": "",
+                    "date_of_birth": "1970-11-18T00:00:00.000000Z",
+                    "business_legal_name": null,
+                    "abn_number": null,
+                    "acn_number": null,
+                    "registered_business_name": null,
+                    "nature_of_business": null,
+                    "deposit_available": null,
+                    "last_tax_return_available": null,
+                    "cash_flow_forecast_available": null,
+                    "business_phone_number": null,
+                    "date_registered_abn": null,
+                    "gst_registered": null,
+                    "date_gst_registered": null
+                },
+                "child_incomes": [
+                    {
+                        "start_date": "2015-10-05T00:00:00.000000Z",
+                        "business_name": "Simple Kyc Pty Ltd",
+                        "income_situation": "Current",
+                        "employment_job_status": "Self-Employed - Company",
+                        "kind_id": "12-16"
+                    }
+                ],
+                "child_addresses": null,
+                "child_occupancies": [
+                    {
+                        "data": {
+                            "occupancy_situation": "Current"
+                        },
+                        "address": {
+                            "street_number": "17",
+                            "street_type": "Street",
+                            "street_name": "Ralph",
+                            "suburb": "Alexandria",
+                            "state": "NSW",
+                            "postcode": "2015",
+                            "country": "AU"
+                        }
+                    }
+                ],
+                "child_parts": []
+            },
+            {
+                "kind_id": "3-3",
+                "child_partable_type": "people",
+                "child_data": {
+                    "first_name": "Brandon",
+                    "last_name": "Bates",
+                    "middle_name": "",
+                    "date_of_birth": "1976-10-18T00:00:00.000000Z",
+                    "business_legal_name": null,
+                    "abn_number": null,
+                    "acn_number": null,
+                    "registered_business_name": null,
+                    "nature_of_business": null,
+                    "deposit_available": null,
+                    "last_tax_return_available": null,
+                    "cash_flow_forecast_available": null,
+                    "business_phone_number": null,
+                    "date_registered_abn": null,
+                    "gst_registered": null,
+                    "date_gst_registered": null
+                },
+                "child_incomes": [],
+                "child_addresses": null,
+                "child_occupancies": [
+                    {
+                        "data": {
+                            "occupancy_situation": "Current"
+                        },
+                        "address": {
+                            "street_number": "9",
+                            "street_type": "Porlier",
+                            "street_name": "Calle General Diaz",
+                            "suburb": "",
+                            "state": "",
+                            "postcode": "28001",
+                            "country": "ES"
+                        }
+                    }
+                ],
+                "child_parts": []
+            },
+            {
+                "kind_id": "3-3",
+                "child_partable_type": "people",
+                "child_data": {
+                    "first_name": "Eric",
+                    "last_name": "Frost",
+                    "middle_name": "Alan",
+                    "date_of_birth": "1978-03-05T00:00:00.000000Z",
+                    "business_legal_name": null,
+                    "abn_number": null,
+                    "acn_number": null,
+                    "registered_business_name": null,
+                    "nature_of_business": null,
+                    "deposit_available": null,
+                    "last_tax_return_available": null,
+                    "cash_flow_forecast_available": null,
+                    "business_phone_number": null,
+                    "date_registered_abn": null,
+                    "gst_registered": null,
+                    "date_gst_registered": null
+                },
+                "child_incomes": [],
+                "child_addresses": null,
+                "child_occupancies": [
+                    {
+                        "data": {
+                            "occupancy_situation": "Current"
+                        },
+                        "address": {
+                            "street_number": "19",
+                            "street_type": "Street",
+                            "street_name": "11-15 Alexander",
+                            "suburb": "Coogee",
+                            "state": "NSW",
+                            "postcode": "2034",
+                            "country": "AU"
+                        }
+                    }
+                ],
+                "child_parts": []
+            },
+            {
+                "kind_id": "3-3",
+                "child_partable_type": "businesses",
+                "child_data": {
+                    "first_name": null,
+                    "last_name": null,
+                    "middle_name": null,
+                    "date_of_birth": null,
+                    "business_legal_name": "Peristasis Pty Ltd",
+                    "abn_number": null,
+                    "acn_number": null,
+                    "registered_business_name": null,
+                    "nature_of_business": null,
+                    "deposit_available": null,
+                    "last_tax_return_available": null,
+                    "cash_flow_forecast_available": null,
+                    "business_phone_number": null,
+                    "date_registered_abn": null,
+                    "gst_registered": null,
+                    "date_gst_registered": null
+                },
+                "child_incomes": [],
+                "child_addresses": [
+                    {
+                        "street_number": "15",
+                        "street_type": "Street",
+                        "street_name": "Sydney",
+                        "suburb": "Erskineville",
+                        "state": "NSW",
+                        "postcode": "2043",
+                        "country": "AU"
+                    }
+                ],
+                "child_occupancies": null,
+                "child_parts": []
+            },
+            {
+                "kind_id": "3-3",
+                "child_partable_type": "people",
+                "child_data": {
+                    "first_name": "Alan",
+                    "last_name": "Frost",
+                    "middle_name": "",
+                    "date_of_birth": null,
+                    "business_legal_name": null,
+                    "abn_number": null,
+                    "acn_number": null,
+                    "registered_business_name": null,
+                    "nature_of_business": null,
+                    "deposit_available": null,
+                    "last_tax_return_available": null,
+                    "cash_flow_forecast_available": null,
+                    "business_phone_number": null,
+                    "date_registered_abn": null,
+                    "gst_registered": null,
+                    "date_gst_registered": null
+                },
+                "child_incomes": [],
+                "child_addresses": null,
+                "child_occupancies": [
+                    {
+                        "data": {
+                            "occupancy_situation": "Current"
+                        },
+                        "address": {
+                            "street_number": "1719",
+                            "street_type": "Dr",
+                            "street_name": "Bridgewater",
+                            "suburb": "",
+                            "state": "FL",
+                            "postcode": "32746",
+                            "country": "US"
+                        }
+                    }
+                ],
+                "child_parts": []
+            },
+            {
+                "kind_id": "3-3",
+                "child_partable_type": "people",
+                "child_data": {
+                    "first_name": "Yufeng",
+                    "last_name": "Li",
+                    "middle_name": "",
+                    "date_of_birth": null,
+                    "business_legal_name": null,
+                    "abn_number": null,
+                    "acn_number": null,
+                    "registered_business_name": null,
+                    "nature_of_business": null,
+                    "deposit_available": null,
+                    "last_tax_return_available": null,
+                    "cash_flow_forecast_available": null,
+                    "business_phone_number": null,
+                    "date_registered_abn": null,
+                    "gst_registered": null,
+                    "date_gst_registered": null
+                },
+                "child_incomes": [],
+                "child_addresses": null,
+                "child_occupancies": [
+                    {
+                        "data": {
+                            "occupancy_situation": "Current"
+                        },
+                        "address": {
+                            "street_number": "111",
+                            "street_type": "Dr",
+                            "street_name": "West Wacker",
+                            "suburb": "",
+                            "state": "IL",
+                            "postcode": "60601",
+                            "country": "US"
+                        }
+                    }
+                ],
+                "child_parts": []
+            },
+            {
+                "kind_id": "3-3",
+                "child_partable_type": "businesses",
+                "child_data": {
+                    "first_name": null,
+                    "last_name": null,
+                    "middle_name": null,
+                    "date_of_birth": null,
+                    "business_legal_name": "Illion Australia Pty Ltd",
+                    "abn_number": null,
+                    "acn_number": null,
+                    "registered_business_name": null,
+                    "nature_of_business": null,
+                    "deposit_available": null,
+                    "last_tax_return_available": null,
+                    "cash_flow_forecast_available": null,
+                    "business_phone_number": null,
+                    "date_registered_abn": null,
+                    "gst_registered": null,
+                    "date_gst_registered": null
+                },
+                "child_incomes": [],
+                "child_addresses": [
+                    {
+                        "street_number": "479",
+                        "street_type": "Road",
+                        "street_name": "St Kilda",
+                        "suburb": "",
+                        "state": "VIC",
+                        "postcode": "3004",
+                        "country": "AU"
+                    }
+                ],
+                "child_occupancies": null,
+                "child_parts": []
+            }
+        ]
+    }
+]

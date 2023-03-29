@@ -16,7 +16,7 @@ use App\Nodifi\Enum\Kinds\Part;
 use App\Nodifi\FillApplication\Exceptions\FillApplicationHttpException;
 use App\User;
 use Illuminate\Http\Response;
-use Illuminate\Support\Arr;
+use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Config;
 use Illuminate\Support\Facades\Date;
 use Ramsey\Uuid\Uuid;
@@ -371,6 +371,12 @@ class FillApplicationRolesTest extends TenantedTestCase
             ['abn' => '17603167157'],
             false,
         ];
+
+        yield [
+            'punch-drunk-love',
+            ['abn' => '17603167157'],
+            false,
+        ];
     }
 
     public function itFailsWithInvalidRequestDataProvider(): iterable
@@ -459,38 +465,56 @@ class FillApplicationRolesTest extends TenantedTestCase
 
     private function assertApplication(Application $application): void
     {
-        // Business objects exist in part tree.
-        $loanParts = $application->refresh()->loan->childParts;
-        $this->assertMatchesSnapshot(
-            $loanParts->map->only(['kind_id', 'child_partable_type'])->toArray()
-        );
-        $this->assertMatchesSnapshot(
-            Arr::except($loanParts->get(0)->child->toArray(), ['id', 'application_id'])
-        );
+        // Assert that the role tree is as expected.
+        $this->assertMatchesJsonSnapshot($this->roleTreeToArray($application->refresh()->loan->childParts));
 
-        // People objects exist in part tree.
-        $businessParts = $loanParts->get(0)->child->childParts;
-        $this->assertMatchesSnapshot(
-            $businessParts->map->only(['kind_id', 'child_partable_type'])->toArray()
-        );
-        $this->assertMatchesSnapshot(
-            $businessParts->map->child->map->only(['first_name', 'last_name', 'middle_name', 'date_of_birth'])->toArray()
-        );
+        // Assert that the correct amount of each resource has been
+        // attached to the application.
+        $this->assertMatchesSnapshot([
+            'businesses' => $application->businesses->count(),
+            'people' => $application->people->count(),
+            'incomes' => $application->incomes->count(),
+            'occupancies' => $application->occupancies->count(),
+            'addresses' => $application->addresses->count(),
+        ]);
+    }
 
-        // People and businesses have been assigned to the application as well
-        // as the part tree.
-        $this->assertEqualsCanonicalizing(
-            $loanParts->map->child->pluck('id')->toArray(),
-            $application->businesses->pluck('id')->toArray()
-        );
-        $this->assertEqualsCanonicalizing(
-            $businessParts->map->child->pluck('id')->toArray(),
-            $application->people->pluck('id')->toArray()
-        );
-
-        // Addresses exist on the application.
-        $this->assertMatchesSnapshot(
-            $application->addresses->map->only([
+    /**
+     * Generates an associative array of the testable data in the role tree. this
+     * allows us to test the recursive data.
+     */
+    private function roleTreeToArray(Collection $parts): array
+    {
+        return $parts->map(fn (ApplicationPart $part) => [
+            'kind_id' => $part->kind_id,
+            'child_partable_type' => $part->child_partable_type,
+            'child_data' => $part->child?->only([
+                'first_name',
+                'last_name',
+                'middle_name',
+                'date_of_birth',
+                'business_legal_name',
+                'abn_number',
+                'acn_number',
+                'business_legal_name',
+                'registered_business_name',
+                'nature_of_business',
+                'deposit_available',
+                'last_tax_return_available',
+                'cash_flow_forecast_available',
+                'business_phone_number',
+                'date_registered_abn',
+                'gst_registered',
+                'date_gst_registered',
+            ]),
+            'child_incomes' => $part->child?->incomes?->map->only([
+                'start_date',
+                'business_name',
+                'income_situation',
+                'employment_job_status',
+                'kind_id',
+            ])->toArray(),
+            'child_addresses' => $part->child?->addresses?->map->only([
                 'street_number',
                 'street_type',
                 'street_name',
@@ -498,37 +522,22 @@ class FillApplicationRolesTest extends TenantedTestCase
                 'state',
                 'postcode',
                 'country',
-            ])->toArray()
-        );
-
-        // Occupancies exist on the application.
-        $this->assertMatchesSnapshot(
-            $application->occupancies->map->only([
-                'occupancy_situation',
-            ])->toArray()
-        );
-
-        // Incomes exist on the application.
-        $this->assertMatchesSnapshot(
-            $application->incomes->map->only([
-                'start_date',
-                'business_name',
-                'income_situation',
-                'employment_job_status',
-                'kind_id',
-            ])->toArray()
-        );
-
-        // Addresses have been assigned to the correct occupancies.
-        $this->assertEquals(
-            $application->occupancies->pluck('address_id')->toArray(),
-            $application->addresses->pluck('id')->toArray()
-        );
-
-        // Incomes have been assigned to the correct people.
-        $this->AssertEquals(
-            $application->people->map(fn ($person) => $person->incomes->first()->id)->toArray(),
-            $application->incomes->pluck('id')->toArray()
-        );
+            ])->toArray(),
+            'child_occupancies' => $part->child?->occupancies?->map(fn ($occupancy) => [
+                'data' => $occupancy->only([
+                    'occupancy_situation',
+                ]),
+                'address' => $occupancy->address?->only([
+                    'street_number',
+                    'street_type',
+                    'street_name',
+                    'suburb',
+                    'state',
+                    'postcode',
+                    'country',
+                ]),
+            ])->toArray(),
+            'child_parts' => $this->roleTreeToArray($part->child?->childParts ?: collect()),
+        ])->toArray();
     }
 }

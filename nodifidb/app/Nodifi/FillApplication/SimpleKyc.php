@@ -26,11 +26,11 @@ use App\Nodifi\SimpleKyc\Verify\Resources\Address as ResourcesAddress;
 use App\Nodifi\SimpleKyc\Verify\Resources\CreateApplicationApiResponse;
 use App\Nodifi\SimpleKyc\Verify\Resources\GetApplicationDataApiResponse;
 use App\Nodifi\SimpleKyc\Verify\Resources\OfficerRole;
+use App\Nodifi\SimpleKyc\Verify\Resources\Shareholder;
 use Exception;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\Config;
 use Illuminate\Support\Str;
-use League\ISO3166\ISO3166;
 
 class SimpleKyc extends FillApplicationStrategy
 {
@@ -49,7 +49,8 @@ class SimpleKyc extends FillApplicationStrategy
             ->validateCommercialCompany()
             ->retrieveData()
             ->fillBusinessRole()
-            ->fillPersonRoles();
+            ->fillPersonRoles()
+            ->fillBeneficialOwnerRoles();
     }
 
     protected function log(): void
@@ -147,6 +148,15 @@ class SimpleKyc extends FillApplicationStrategy
         return $this;
     }
 
+    private function fillBeneficialOwnerRoles(): self
+    {
+        $this->getApplicationDataResponse->shareholders()->each(function (Shareholder $shareholder) {
+            $this->createBeneficialOwner($shareholder, $this->findOrCreateBusiness());
+        });
+
+        return $this;
+    }
+
     private function findOrCreateBusiness(): Business
     {
         $business = $this->application
@@ -166,6 +176,52 @@ class SimpleKyc extends FillApplicationStrategy
                 $this->application->refresh();
             }
         );
+    }
+
+    private function createBeneficialOwner(Shareholder $shareholder, Business $business): Person|Business|null
+    {
+        if ($shareholder->isPerson()) {
+            return $this->createIndividualBeneficialOwner($shareholder, $business);
+        } elseif ($shareholder->isCompany()) {
+            return $this->createCompanyBeneficialOwner($shareholder, $business);
+        }
+
+        return null;
+    }
+
+    private function createCompanyBeneficialOwner(Shareholder $shareholder, Business $business): Business
+    {
+        return tap($this->application->businesses()->save(Business::make()), function (Business $childBusiness) use ($shareholder, $business) {
+            $childBusiness->kind()->associate(KindsBusiness::company()->value);
+            $this->createPart(KindsPart::beneficialOwner(), $business, $childBusiness);
+
+            $childBusiness->update([
+                'business_legal_name' => Str::of($shareholder->nameUnstructured)->trim()->substr(0, 256)->title(),
+            ]);
+
+            if (filled($shareholder->address)) {
+                $childBusiness->addresses()->save($this->createAddress($shareholder->address));
+            }
+        });
+    }
+
+    private function createIndividualBeneficialOwner(Shareholder $shareholder, Business $business): Person
+    {
+        return tap($this->application->people()->save(Person::make()), function (Person $person) use ($shareholder, $business) {
+            $person->kind()->associate(KindsPerson::individual()->value);
+            $this->createPart(KindsPart::beneficialOwner(), $business, $person);
+
+            $person->update([
+                'first_name' => Str::of($shareholder->firstName)->trim()->substr(0, 40)->title(),
+                'middle_name' => Str::of($shareholder->middleName)->trim()->substr(0, 40)->title(),
+                'last_name' => Str::of($shareholder->lastName)->trim()->substr(0, 40)->title(),
+                'date_of_birth' => $shareholder->dateOfBirth,
+            ]);
+
+            if (filled($shareholder->address)) {
+                $this->createOccupancy($this->createAddress($shareholder->address), $person);
+            }
+        });
     }
 
     private function createPart(KindsPart $kind, Model $parent, Model $child): Part
@@ -212,7 +268,7 @@ class SimpleKyc extends FillApplicationStrategy
                 'suburb' => Str::of($kycAddress->suburb)->trim()->substr(0, 256)->title(),
                 'state' => Str::of($kycAddress->state)->trim()->substr(0, 256)->upper(),
                 'postcode' => Str::of($kycAddress->postalCode)->trim()->substr(0, 20),
-                'country' => Str::of($kycAddress->countryName)->toISO3166(ISO3166::KEY_NAME),
+                'country' => Str::of($kycAddress->countryName),
             ]);
         });
     }

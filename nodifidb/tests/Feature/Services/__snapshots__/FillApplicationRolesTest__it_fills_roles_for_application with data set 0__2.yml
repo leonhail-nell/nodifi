@@ -1,15 +1,5 @@
-kind_id: 5-2
-business_legal_name: 'A Fine Balance Pty Ltd'
-abn_number: '12142682513'
-acn_number: '142682513'
-business_phone_number: ''
-registered_business_name: 'A Fine Balance Pty Ltd'
-nature_of_business: 'PHYSIOTHERAPHY CLINIC'
-date_registered_abn: '2010-03-24'
-date_registered_gst: '2010-04-01'
-gst_registered: 'Yes'
-deposit_available: 'No'
-last_tax_return_available: 'No'
-cash_flow_forecast_available: 'No'
-created_at: '2023-01-01 00:00:00'
-updated_at: '2023-01-01 00:00:00'
+businesses: 1
+people: 3
+incomes: 1
+occupancies: 3
+addresses: 3

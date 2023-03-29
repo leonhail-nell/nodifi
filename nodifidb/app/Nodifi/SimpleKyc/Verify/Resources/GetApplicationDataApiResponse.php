@@ -59,4 +59,12 @@ class GetApplicationDataApiResponse extends FlexibleDataTransferObject
         return collect($this->entitiesDetail()?->officerRoles)
             ->filter(fn (OfficerRole $officer) => $officer->officerRole->contains('Director'));
     }
+
+    /**
+     * @return \Illuminate\Support\Collection<int, \App\Nodifi\SimpleKyc\Verify\Resources\Shareholder>
+     */
+    public function shareholders(): Collection
+    {
+        return collect($this->entitiesDetail()?->ownershipStructure?->shareholders);
+    }
 }

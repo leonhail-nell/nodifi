@@ -1,0 +1,421 @@
+[
+    {
+        "kind_id": "3-2",
+        "child_partable_type": "businesses",
+        "child_data": {
+            "first_name": null,
+            "last_name": null,
+            "middle_name": null,
+            "date_of_birth": null,
+            "business_legal_name": "American Express Australia Limited",
+            "abn_number": "92108952085",
+            "acn_number": "108952085",
+            "registered_business_name": "American Express Australia Limited",
+            "nature_of_business": "Provides commercial banking and financial services; holding company",
+            "deposit_available": "No",
+            "last_tax_return_available": "No",
+            "cash_flow_forecast_available": "No",
+            "business_phone_number": "",
+            "date_registered_abn": "2004-08-01T00:00:00.000000Z",
+            "gst_registered": "Yes",
+            "date_gst_registered": null
+        },
+        "child_incomes": [],
+        "child_addresses": [],
+        "child_occupancies": null,
+        "child_parts": [
+            {
+                "kind_id": "3-4",
+                "child_partable_type": "people",
+                "child_data": {
+                    "first_name": "Corrina",
+                    "last_name": "Davison",
+                    "middle_name": "",
+                    "date_of_birth": "1972-07-20T00:00:00.000000Z",
+                    "business_legal_name": null,
+                    "abn_number": null,
+                    "acn_number": null,
+                    "registered_business_name": null,
+                    "nature_of_business": null,
+                    "deposit_available": null,
+                    "last_tax_return_available": null,
+                    "cash_flow_forecast_available": null,
+                    "business_phone_number": null,
+                    "date_registered_abn": null,
+                    "gst_registered": null,
+                    "date_gst_registered": null
+                },
+                "child_incomes": [
+                    {
+                        "start_date": "2018-11-19T00:00:00.000000Z",
+                        "business_name": "American Express Australia Limited",
+                        "income_situation": "Current",
+                        "employment_job_status": "Self-Employed - Company",
+                        "kind_id": "12-16"
+                    }
+                ],
+                "child_addresses": null,
+                "child_occupancies": [
+                    {
+                        "data": {
+                            "occupancy_situation": "Current"
+                        },
+                        "address": {
+                            "street_number": "HOUSE G 12-20",
+                            "street_type": "Street",
+                            "street_name": "Shelley",
+                            "suburb": "Sydney",
+                            "state": "NSW",
+                            "postcode": "2000",
+                            "country": "AU"
+                        }
+                    }
+                ],
+                "child_parts": []
+            },
+            {
+                "kind_id": "3-4",
+                "child_partable_type": "people",
+                "child_data": {
+                    "first_name": "Robert",
+                    "last_name": "Tedesco",
+                    "middle_name": "Joseph",
+                    "date_of_birth": "1973-03-03T00:00:00.000000Z",
+                    "business_legal_name": null,
+                    "abn_number": null,
+                    "acn_number": null,
+                    "registered_business_name": null,
+                    "nature_of_business": null,
+                    "deposit_available": null,
+                    "last_tax_return_available": null,
+                    "cash_flow_forecast_available": null,
+                    "business_phone_number": null,
+                    "date_registered_abn": null,
+                    "gst_registered": null,
+                    "date_gst_registered": null
+                },
+                "child_incomes": [
+                    {
+                        "start_date": "2019-12-03T00:00:00.000000Z",
+                        "business_name": "American Express Australia Limited",
+                        "income_situation": "Current",
+                        "employment_job_status": "Self-Employed - Company",
+                        "kind_id": "12-16"
+                    }
+                ],
+                "child_addresses": null,
+                "child_occupancies": [
+                    {
+                        "data": {
+                            "occupancy_situation": "Current"
+                        },
+                        "address": {
+                            "street_number": "58",
+                            "street_type": "Road",
+                            "street_name": "Yanko",
+                            "suburb": "West Pymble",
+                            "state": "NSW",
+                            "postcode": "2073",
+                            "country": "AU"
+                        }
+                    }
+                ],
+                "child_parts": []
+            },
+            {
+                "kind_id": "3-4",
+                "child_partable_type": "people",
+                "child_data": {
+                    "first_name": "Madelaine",
+                    "last_name": "Jureta",
+                    "middle_name": "",
+                    "date_of_birth": "1968-10-03T00:00:00.000000Z",
+                    "business_legal_name": null,
+                    "abn_number": null,
+                    "acn_number": null,
+                    "registered_business_name": null,
+                    "nature_of_business": null,
+                    "deposit_available": null,
+                    "last_tax_return_available": null,
+                    "cash_flow_forecast_available": null,
+                    "business_phone_number": null,
+                    "date_registered_abn": null,
+                    "gst_registered": null,
+                    "date_gst_registered": null
+                },
+                "child_incomes": [
+                    {
+                        "start_date": "2020-02-19T00:00:00.000000Z",
+                        "business_name": "American Express Australia Limited",
+                        "income_situation": "Current",
+                        "employment_job_status": "Self-Employed - Company",
+                        "kind_id": "12-16"
+                    }
+                ],
+                "child_addresses": null,
+                "child_occupancies": [
+                    {
+                        "data": {
+                            "occupancy_situation": "Current"
+                        },
+                        "address": {
+                            "street_number": "3",
+                            "street_type": "Street",
+                            "street_name": "Cardinal",
+                            "suburb": "Mosman",
+                            "state": "NSW",
+                            "postcode": "2088",
+                            "country": "AU"
+                        }
+                    }
+                ],
+                "child_parts": []
+            },
+            {
+                "kind_id": "3-4",
+                "child_partable_type": "people",
+                "child_data": {
+                    "first_name": "Himanshu",
+                    "last_name": "Gupta",
+                    "middle_name": "",
+                    "date_of_birth": "1978-10-11T00:00:00.000000Z",
+                    "business_legal_name": null,
+                    "abn_number": null,
+                    "acn_number": null,
+                    "registered_business_name": null,
+                    "nature_of_business": null,
+                    "deposit_available": null,
+                    "last_tax_return_available": null,
+                    "cash_flow_forecast_available": null,
+                    "business_phone_number": null,
+                    "date_registered_abn": null,
+                    "gst_registered": null,
+                    "date_gst_registered": null
+                },
+                "child_incomes": [
+                    {
+                        "start_date": "2020-06-25T00:00:00.000000Z",
+                        "business_name": "American Express Australia Limited",
+                        "income_situation": "Current",
+                        "employment_job_status": "Self-Employed - Company",
+                        "kind_id": "12-16"
+                    }
+                ],
+                "child_addresses": null,
+                "child_occupancies": [
+                    {
+                        "data": {
+                            "occupancy_situation": "Current"
+                        },
+                        "address": {
+                            "street_number": "51",
+                            "street_type": "Avenue",
+                            "street_name": "Somerset",
+                            "suburb": "North Turramurra",
+                            "state": "NSW",
+                            "postcode": "2074",
+                            "country": "AU"
+                        }
+                    }
+                ],
+                "child_parts": []
+            },
+            {
+                "kind_id": "3-4",
+                "child_partable_type": "people",
+                "child_data": {
+                    "first_name": "Emily",
+                    "last_name": "Dowd",
+                    "middle_name": "",
+                    "date_of_birth": "1978-07-02T00:00:00.000000Z",
+                    "business_legal_name": null,
+                    "abn_number": null,
+                    "acn_number": null,
+                    "registered_business_name": null,
+                    "nature_of_business": null,
+                    "deposit_available": null,
+                    "last_tax_return_available": null,
+                    "cash_flow_forecast_available": null,
+                    "business_phone_number": null,
+                    "date_registered_abn": null,
+                    "gst_registered": null,
+                    "date_gst_registered": null
+                },
+                "child_incomes": [
+                    {
+                        "start_date": "2021-11-25T00:00:00.000000Z",
+                        "business_name": "American Express Australia Limited",
+                        "income_situation": "Current",
+                        "employment_job_status": "Self-Employed - Company",
+                        "kind_id": "12-16"
+                    }
+                ],
+                "child_addresses": null,
+                "child_occupancies": [
+                    {
+                        "data": {
+                            "occupancy_situation": "Current"
+                        },
+                        "address": {
+                            "street_number": "15",
+                            "street_type": "Street",
+                            "street_name": "Maida",
+                            "suburb": "Lilyfield",
+                            "state": "NSW",
+                            "postcode": "2040",
+                            "country": "AU"
+                        }
+                    }
+                ],
+                "child_parts": []
+            },
+            {
+                "kind_id": "3-4",
+                "child_partable_type": "people",
+                "child_data": {
+                    "first_name": "Stephen",
+                    "last_name": "Pendergast",
+                    "middle_name": "",
+                    "date_of_birth": "1970-09-17T00:00:00.000000Z",
+                    "business_legal_name": null,
+                    "abn_number": null,
+                    "acn_number": null,
+                    "registered_business_name": null,
+                    "nature_of_business": null,
+                    "deposit_available": null,
+                    "last_tax_return_available": null,
+                    "cash_flow_forecast_available": null,
+                    "business_phone_number": null,
+                    "date_registered_abn": null,
+                    "gst_registered": null,
+                    "date_gst_registered": null
+                },
+                "child_incomes": [
+                    {
+                        "start_date": "2022-01-01T00:00:00.000000Z",
+                        "business_name": "American Express Australia Limited",
+                        "income_situation": "Current",
+                        "employment_job_status": "Self-Employed - Company",
+                        "kind_id": "12-16"
+                    }
+                ],
+                "child_addresses": null,
+                "child_occupancies": [
+                    {
+                        "data": {
+                            "occupancy_situation": "Current"
+                        },
+                        "address": {
+                            "street_number": "6",
+                            "street_type": "Road",
+                            "street_name": "Commercial",
+                            "suburb": "Lilyfield",
+                            "state": "NSW",
+                            "postcode": "2040",
+                            "country": "AU"
+                        }
+                    }
+                ],
+                "child_parts": []
+            },
+            {
+                "kind_id": "3-4",
+                "child_partable_type": "people",
+                "child_data": {
+                    "first_name": "Jacinta",
+                    "last_name": "Ravens",
+                    "middle_name": "",
+                    "date_of_birth": "1971-06-25T00:00:00.000000Z",
+                    "business_legal_name": null,
+                    "abn_number": null,
+                    "acn_number": null,
+                    "registered_business_name": null,
+                    "nature_of_business": null,
+                    "deposit_available": null,
+                    "last_tax_return_available": null,
+                    "cash_flow_forecast_available": null,
+                    "business_phone_number": null,
+                    "date_registered_abn": null,
+                    "gst_registered": null,
+                    "date_gst_registered": null
+                },
+                "child_incomes": [
+                    {
+                        "start_date": "2022-01-01T00:00:00.000000Z",
+                        "business_name": "American Express Australia Limited",
+                        "income_situation": "Current",
+                        "employment_job_status": "Self-Employed - Company",
+                        "kind_id": "12-16"
+                    }
+                ],
+                "child_addresses": null,
+                "child_occupancies": [
+                    {
+                        "data": {
+                            "occupancy_situation": "Current"
+                        },
+                        "address": {
+                            "street_number": "370",
+                            "street_type": "Street",
+                            "street_name": "Annandale",
+                            "suburb": "Annandale",
+                            "state": "NSW",
+                            "postcode": "2038",
+                            "country": "AU"
+                        }
+                    }
+                ],
+                "child_parts": []
+            },
+            {
+                "kind_id": "3-4",
+                "child_partable_type": "people",
+                "child_data": {
+                    "first_name": "Danae",
+                    "last_name": "Blundell-Wignall",
+                    "middle_name": "Rhiannon",
+                    "date_of_birth": "1979-02-24T00:00:00.000000Z",
+                    "business_legal_name": null,
+                    "abn_number": null,
+                    "acn_number": null,
+                    "registered_business_name": null,
+                    "nature_of_business": null,
+                    "deposit_available": null,
+                    "last_tax_return_available": null,
+                    "cash_flow_forecast_available": null,
+                    "business_phone_number": null,
+                    "date_registered_abn": null,
+                    "gst_registered": null,
+                    "date_gst_registered": null
+                },
+                "child_incomes": [
+                    {
+                        "start_date": "2022-11-16T00:00:00.000000Z",
+                        "business_name": "American Express Australia Limited",
+                        "income_situation": "Current",
+                        "employment_job_status": "Self-Employed - Company",
+                        "kind_id": "12-16"
+                    }
+                ],
+                "child_addresses": null,
+                "child_occupancies": [
+                    {
+                        "data": {
+                            "occupancy_situation": "Current"
+                        },
+                        "address": {
+                            "street_number": "357",
+                            "street_type": "Road",
+                            "street_name": "Glenmore",
+                            "suburb": "Paddington",
+                            "state": "NSW",
+                            "postcode": "2021",
+                            "country": "AU"
+                        }
+                    }
+                ],
+                "child_parts": []
+            }
+        ]
+    }
+]

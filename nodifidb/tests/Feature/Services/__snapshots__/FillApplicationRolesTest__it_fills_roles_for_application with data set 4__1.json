@@ -1,0 +1,199 @@
+[
+    {
+        "kind_id": "3-2",
+        "child_partable_type": "businesses",
+        "child_data": {
+            "first_name": null,
+            "last_name": null,
+            "middle_name": null,
+            "date_of_birth": null,
+            "business_legal_name": "Punch Love Pty Ltd",
+            "abn_number": "17603167157",
+            "acn_number": "603167157",
+            "registered_business_name": "Punch Love Pty Ltd",
+            "nature_of_business": "GYMS AND FITNESS CENTERS",
+            "deposit_available": "No",
+            "last_tax_return_available": "No",
+            "cash_flow_forecast_available": "No",
+            "business_phone_number": "",
+            "date_registered_abn": "2014-12-02T00:00:00.000000Z",
+            "gst_registered": "Yes",
+            "date_gst_registered": null
+        },
+        "child_incomes": [],
+        "child_addresses": [],
+        "child_occupancies": null,
+        "child_parts": [
+            {
+                "kind_id": "3-4",
+                "child_partable_type": "people",
+                "child_data": {
+                    "first_name": "Karina",
+                    "last_name": "Groth",
+                    "middle_name": "",
+                    "date_of_birth": "1974-09-04T00:00:00.000000Z",
+                    "business_legal_name": null,
+                    "abn_number": null,
+                    "acn_number": null,
+                    "registered_business_name": null,
+                    "nature_of_business": null,
+                    "deposit_available": null,
+                    "last_tax_return_available": null,
+                    "cash_flow_forecast_available": null,
+                    "business_phone_number": null,
+                    "date_registered_abn": null,
+                    "gst_registered": null,
+                    "date_gst_registered": null
+                },
+                "child_incomes": [
+                    {
+                        "start_date": "2016-01-30T00:00:00.000000Z",
+                        "business_name": "Punch Love Pty Ltd",
+                        "income_situation": "Current",
+                        "employment_job_status": "Self-Employed - Company",
+                        "kind_id": "12-16"
+                    }
+                ],
+                "child_addresses": null,
+                "child_occupancies": [
+                    {
+                        "data": {
+                            "occupancy_situation": "Current"
+                        },
+                        "address": {
+                            "street_number": "50",
+                            "street_type": "Street",
+                            "street_name": "Robertson",
+                            "suburb": "",
+                            "state": "NSW",
+                            "postcode": "2758",
+                            "country": "AU"
+                        }
+                    }
+                ],
+                "child_parts": []
+            },
+            {
+                "kind_id": "3-4",
+                "child_partable_type": "people",
+                "child_data": {
+                    "first_name": "Nicola",
+                    "last_name": "Fox",
+                    "middle_name": "",
+                    "date_of_birth": "1970-07-21T00:00:00.000000Z",
+                    "business_legal_name": null,
+                    "abn_number": null,
+                    "acn_number": null,
+                    "registered_business_name": null,
+                    "nature_of_business": null,
+                    "deposit_available": null,
+                    "last_tax_return_available": null,
+                    "cash_flow_forecast_available": null,
+                    "business_phone_number": null,
+                    "date_registered_abn": null,
+                    "gst_registered": null,
+                    "date_gst_registered": null
+                },
+                "child_incomes": [
+                    {
+                        "start_date": "2014-12-02T00:00:00.000000Z",
+                        "business_name": "Punch Love Pty Ltd",
+                        "income_situation": "Current",
+                        "employment_job_status": "Self-Employed - Company",
+                        "kind_id": "12-16"
+                    }
+                ],
+                "child_addresses": null,
+                "child_occupancies": [
+                    {
+                        "data": {
+                            "occupancy_situation": "Current"
+                        },
+                        "address": {
+                            "street_number": "15",
+                            "street_type": "Crescent",
+                            "street_name": "Greenway",
+                            "suburb": "",
+                            "state": "NSW",
+                            "postcode": "2756",
+                            "country": "AU"
+                        }
+                    }
+                ],
+                "child_parts": []
+            },
+            {
+                "kind_id": "3-3",
+                "child_partable_type": "businesses",
+                "child_data": {
+                    "first_name": null,
+                    "last_name": null,
+                    "middle_name": null,
+                    "date_of_birth": null,
+                    "business_legal_name": "Groth Family Investments Pty. Limited",
+                    "abn_number": null,
+                    "acn_number": null,
+                    "registered_business_name": null,
+                    "nature_of_business": null,
+                    "deposit_available": null,
+                    "last_tax_return_available": null,
+                    "cash_flow_forecast_available": null,
+                    "business_phone_number": null,
+                    "date_registered_abn": null,
+                    "gst_registered": null,
+                    "date_gst_registered": null
+                },
+                "child_incomes": [],
+                "child_addresses": [
+                    {
+                        "street_number": "50",
+                        "street_type": "Street",
+                        "street_name": "Robertson",
+                        "suburb": "",
+                        "state": "NSW",
+                        "postcode": "2758",
+                        "country": "AU"
+                    }
+                ],
+                "child_occupancies": null,
+                "child_parts": []
+            },
+            {
+                "kind_id": "3-3",
+                "child_partable_type": "businesses",
+                "child_data": {
+                    "first_name": null,
+                    "last_name": null,
+                    "middle_name": null,
+                    "date_of_birth": null,
+                    "business_legal_name": "Fox Buttigieg Family Investments Pty. Limited",
+                    "abn_number": null,
+                    "acn_number": null,
+                    "registered_business_name": null,
+                    "nature_of_business": null,
+                    "deposit_available": null,
+                    "last_tax_return_available": null,
+                    "cash_flow_forecast_available": null,
+                    "business_phone_number": null,
+                    "date_registered_abn": null,
+                    "gst_registered": null,
+                    "date_gst_registered": null
+                },
+                "child_incomes": [],
+                "child_addresses": [
+                    {
+                        "street_number": "18",
+                        "street_type": "Road",
+                        "street_name": "Manns",
+                        "suburb": "Wilberforce",
+                        "state": "NSW",
+                        "postcode": "2756",
+                        "country": "AU"
+                    }
+                ],
+                "child_occupancies": null,
+                "child_parts": []
+            }
+        ]
+    }
+]

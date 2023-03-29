@@ -4,10 +4,18 @@ declare(strict_types=1);
 
 namespace App\Nodifi\SimpleKyc\Verify\Resources;
 
+use App\Nodifi\SimpleKyc\Concerns\ParsesDates;
+use Carbon\CarbonInterface;
 use Spatie\DataTransferObject\FlexibleDataTransferObject;
 
 class Shareholder extends FlexibleDataTransferObject
 {
+    use ParsesDates;
+
+    const ENTITY_TYPE_COMPANY = 'COMPANY';
+
+    const ENTITY_TYPE_PERSON = 'PERSON';
+
     public string $firstName;
 
     public string $middleName;
@@ -22,7 +30,7 @@ class Shareholder extends FlexibleDataTransferObject
 
     public ?Address $address;
 
-    public string $dateOfBirth;
+    public ?CarbonInterface $dateOfBirth;
 
     public string $classCode;
 
@@ -44,6 +52,17 @@ class Shareholder extends FlexibleDataTransferObject
             'cn' => (string) data_get($parameters, 'cn'),
             'percentageInShareClass' => (string) data_get($parameters, 'percentageInShareClass'),
             'address' => data_get($parameters, 'address') ?: null,
+            'dateOfBirth' => $this->parseDate(data_get($parameters, 'dateOfBirth'), 'd-m-Y'),
         ] + $parameters);
+    }
+
+    public function isCompany(): bool
+    {
+        return strtoupper($this->entityType) === static::ENTITY_TYPE_COMPANY;
+    }
+
+    public function isPerson(): bool
+    {
+        return strtoupper($this->entityType) === static::ENTITY_TYPE_PERSON;
     }
 }
