@@ -3,9 +3,9 @@
 use App\Providers\BoxApiServiceProvider;
 use App\Providers\CollectionServiceProvider;
 use App\Providers\GoogleDriveServiceProvider;
-use App\Providers\IntegrationsProvider;
 use App\Providers\ModelObserverProvider;
 use App\Providers\MoneyProvider;
+use App\Providers\SimpleKycProvider;
 use App\Providers\StringableServiceProvider;
 use App\Providers\TenancyServiceProvider;
 use App\Providers\TenantEncryptionProvider;
@@ -229,7 +229,7 @@ return [
         BoxApiServiceProvider::class,
         ModelObserverProvider::class,
         StringableServiceProvider::class,
-        IntegrationsProvider::class,
+        SimpleKycProvider::class,
     ],
 
     /*
