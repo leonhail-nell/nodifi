@@ -58,6 +58,7 @@ class ProxyHelpers
                     }
 
                     $inputs['use_defaults'] = 'No';
+                    $inputs['property_owner'] = $inputs['property_owner'] ?? 'No';
 
                     return $inputs;
                     break;
