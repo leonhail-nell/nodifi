@@ -117,7 +117,7 @@ class SimpleKyc extends FillApplicationStrategy
     {
         $businessOverview = $this->getApplicationDataResponse->businessOverview();
 
-        $this->findOrCreateBusiness()->update([
+        $business = tap($this->findOrCreateRootBusiness())->update([
             'abn_number' => Str::of($businessOverview->businessNumber)->trim(),
             'acn_number' => Str::of($businessOverview->companyNumber)->trim(),
             'business_legal_name' => Str::of($businessOverview->legalBusinessName)->trim()->substr(0, 255)->title(),
@@ -132,32 +132,32 @@ class SimpleKyc extends FillApplicationStrategy
             'date_registered_gst' => $this->getApplicationDataResponse->gstRegistered(),
         ]);
 
+        if (filled($businessOverview->registeredOffice)) {
+            $business->addresses()->save($this->createAddress($businessOverview->registeredOffice));
+        }
+
         return $this;
     }
 
     private function fillPersonRoles(): self
     {
-        $this->getApplicationDataResponse->directors()->each(function (OfficerRole $director) {
-            $person = $this->createDirector($director, $this->findOrCreateBusiness());
-
-            if (filled($director->residentialAddress)) {
-                $this->createOccupancy($this->createAddress($director->residentialAddress), $person);
-            }
-        });
+        $this->getApplicationDataResponse->directors()->each(
+            fn (OfficerRole $director) => $this->createDirector($director, $this->findOrCreateRootBusiness())
+        );
 
         return $this;
     }
 
     private function fillBeneficialOwnerRoles(): self
     {
-        $this->getApplicationDataResponse->shareholders()->each(function (Shareholder $shareholder) {
-            $this->createBeneficialOwner($shareholder, $this->findOrCreateBusiness());
-        });
+        $this->getApplicationDataResponse->shareholders()->each(
+            fn (Shareholder $shareholder) => $this->createBeneficialOwner($shareholder, $this->findOrCreateRootBusiness())
+        );
 
         return $this;
     }
 
-    private function findOrCreateBusiness(): Business
+    private function findOrCreateRootBusiness(): Business
     {
         $business = $this->application
             ->loan
@@ -170,8 +170,9 @@ class SimpleKyc extends FillApplicationStrategy
         }
 
         return tap(
-            $this->createBusiness(KindsBusiness::company()),
+            $this->findOrCreateBusiness(),
             function ($business) {
+                $business->kind()->associate(KindsBusiness::company()->value);
                 $this->createPart(KindsPart::applicant(), $this->application->loan, $business);
                 $this->application->refresh();
             }
@@ -191,37 +192,48 @@ class SimpleKyc extends FillApplicationStrategy
 
     private function createCompanyBeneficialOwner(Shareholder $shareholder, Business $business): Business
     {
-        return tap($this->application->businesses()->save(Business::make()), function (Business $childBusiness) use ($shareholder, $business) {
-            $childBusiness->kind()->associate(KindsBusiness::company()->value);
-            $this->createPart(KindsPart::beneficialOwner(), $business, $childBusiness);
+        return tap(
+            $this->findOrCreateBusiness($shareholder->nameUnstructured),
+            function (Business $childBusiness) use ($shareholder, $business) {
+                $childBusiness->kind()->associate(KindsBusiness::company()->value);
+                $this->createPart(KindsPart::beneficialOwner(), $business, $childBusiness);
 
-            $childBusiness->update([
-                'business_legal_name' => Str::of($shareholder->nameUnstructured)->trim()->substr(0, 256)->title(),
-            ]);
+                $childBusiness->update([
+                    'business_legal_name' => Str::of($shareholder->nameUnstructured)->trim()->substr(0, 256)->title(),
+                ]);
 
-            if (filled($shareholder->address)) {
-                $childBusiness->addresses()->save($this->createAddress($shareholder->address));
+                if (filled($shareholder->address)) {
+                    $childBusiness->addresses()->save($this->createAddress($shareholder->address));
+                }
             }
-        });
+        );
     }
 
     private function createIndividualBeneficialOwner(Shareholder $shareholder, Business $business): Person
     {
-        return tap($this->application->people()->save(Person::make()), function (Person $person) use ($shareholder, $business) {
-            $person->kind()->associate(KindsPerson::individual()->value);
-            $this->createPart(KindsPart::beneficialOwner(), $business, $person);
+        return tap(
+            $this->findOrCreatePerson($shareholder->firstName, $shareholder->middleName, $shareholder->lastName),
+            function (Person $person) use ($shareholder, $business) {
+                $person->kind()->associate(KindsPerson::individual()->value);
+                $this->createPart(KindsPart::beneficialOwner(), $business, $person);
 
-            $person->update([
-                'first_name' => Str::of($shareholder->firstName)->trim()->substr(0, 40)->title(),
-                'middle_name' => Str::of($shareholder->middleName)->trim()->substr(0, 40)->title(),
-                'last_name' => Str::of($shareholder->lastName)->trim()->substr(0, 40)->title(),
-                'date_of_birth' => $shareholder->dateOfBirth,
-            ]);
+                $data = [
+                    'first_name' => Str::of($shareholder->firstName)->trim()->substr(0, 40)->title(),
+                    'middle_name' => Str::of($shareholder->middleName)->trim()->substr(0, 40)->title(),
+                    'last_name' => Str::of($shareholder->lastName)->trim()->substr(0, 40)->title(),
+                ];
 
-            if (filled($shareholder->address)) {
-                $this->createOccupancy($this->createAddress($shareholder->address), $person);
+                if (filled($shareholder->dateOfBirth)) {
+                    $data['date_of_birth'] = $shareholder->dateOfBirth;
+                }
+
+                $person->update($data);
+
+                if (filled($shareholder->address)) {
+                    $this->createOccupancy($this->createAddress($shareholder->address), $person);
+                }
             }
-        });
+        );
     }
 
     private function createPart(KindsPart $kind, Model $parent, Model $child): Part
@@ -231,14 +243,6 @@ class SimpleKyc extends FillApplicationStrategy
             $part->parent()->associate($parent);
             $part->child()->associate($child);
             $part->save();
-        });
-    }
-
-    private function createBusiness(KindsBusiness $kind): Business
-    {
-        return tap($this->application->businesses()->save(Business::make()), function (Business $business) use ($kind) {
-            $business->kind()->associate($kind->value);
-            $business->save();
         });
     }
 
@@ -255,13 +259,18 @@ class SimpleKyc extends FillApplicationStrategy
                 'last_name' => Str::of($officerRole->lastName)->trim()->substr(0, 40)->title(),
                 'date_of_birth' => $officerRole->dateOfBirth,
             ]);
+
+            if (filled($officerRole->residentialAddress)) {
+                $this->createOccupancy($this->createAddress($officerRole->residentialAddress), $person);
+            }
         });
     }
 
     private function createAddress(ResourcesAddress $kycAddress): Address
     {
-        return tap($this->application->addresses()->save(Address::make()), function (Address $address) use ($kycAddress) {
-            $address->update([
+        return tap(
+            $this->findOrCreateAddress($kycAddress),
+            fn (Address $address) => tap($address)->update([
                 'street_number' => Str::of($kycAddress->number)->trim()->substr(0, 40)->upper(),
                 'street_type' => Str::of($kycAddress->street)->trim()->afterLast(' ')->substr(0, 50)->title(),
                 'street_name' => Str::of($kycAddress->street)->trim()->beforeLast(' ')->substr(0, 256)->title(),
@@ -269,13 +278,13 @@ class SimpleKyc extends FillApplicationStrategy
                 'state' => Str::of($kycAddress->state)->trim()->substr(0, 256)->upper(),
                 'postcode' => Str::of($kycAddress->postalCode)->trim()->substr(0, 20),
                 'country' => Str::of($kycAddress->countryName),
-            ]);
-        });
+            ])
+        );
     }
 
     private function createOccupancy(Address $address, Person $person): Occupancy
     {
-        return tap($this->application->occupancies()->save(Occupancy::make()), function (Occupancy $occupancy) use ($address, $person) {
+        return tap($this->findOrCreateOccupancy($address, $person), function (Occupancy $occupancy) use ($address, $person) {
             $occupancy->address()->associate($address);
             $occupancy->person()->associate($person);
             $occupancy->update([
@@ -296,5 +305,45 @@ class SimpleKyc extends FillApplicationStrategy
                 'employment_job_status' => EmploymentJobStatus::selfEmployedCompany(),
             ]);
         });
+    }
+
+    private function findOrCreatePerson($firstName, $middleName, $lastName): Person
+    {
+        return $this->application->refresh()->people->first(
+            fn ($person) => strtoupper($person->first_name) === trim(strtoupper($firstName))
+                && strtoupper($person->middle_name) == trim(strtoupper($middleName))
+                && strtoupper($person->last_name) == trim(strtoupper($lastName))
+        ) ?: $this->application->people()->save(Person::make());
+    }
+
+    private function findOrCreateBusiness(string $legalName = ''): Business
+    {
+        $sanitisedName = Str::of($legalName)->trim()->substr(0, 256)->title();
+
+        return $this->application->refresh()->businesses->first(
+            fn ($business) => $business->business_legal_name === $sanitisedName
+        ) ?: $this->application->people()->save(Business::make());
+    }
+
+    private function findOrCreateAddress(ResourcesAddress $kycAddress): Address
+    {
+        return $this->application->refresh()->addresses->first(
+            function ($address) use ($kycAddress) {
+                return Str::of($kycAddress->number)->trim()->substr(0, 40)->upper()->exactly($address->street_number) &&
+                Str::of($kycAddress->street)->trim()->afterLast(' ')->substr(0, 50)->title()->exactly($address->street_type) &&
+                Str::of($kycAddress->street)->trim()->beforeLast(' ')->substr(0, 256)->title()->exactly($address->street_name) &&
+                Str::of($kycAddress->suburb)->trim()->substr(0, 256)->title()->exactly($address->suburb) &&
+                Str::of($kycAddress->state)->trim()->substr(0, 256)->upper()->exactly($address->state) &&
+                Str::of($kycAddress->postalCode)->trim()->substr(0, 20)->exactly($address->postcode) &&
+                Str::of($kycAddress->countryName)->exactly($address->country);
+            }
+        ) ?: $this->application->addresses()->save(Address::make());
+    }
+
+    private function findOrCreateOccupancy(Address $address, Person $person): Occupancy
+    {
+        return $this->application->refresh()->occupancies->first(
+            fn ($occupancy) => $occupancy->address_id === $address->id && $occupancy->person_id === $person->id
+        ) ?: $this->application->occupancies()->save(Occupancy::make());
     }
 }

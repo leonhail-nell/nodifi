@@ -3,6 +3,7 @@
         "kind_id": "3-2",
         "child_partable_type": "businesses",
         "child_data": {
+            "kind_id": "5-2",
             "first_name": null,
             "last_name": null,
             "middle_name": null,
@@ -18,16 +19,27 @@
             "business_phone_number": "",
             "date_registered_abn": "2004-08-01T00:00:00.000000Z",
             "gst_registered": "Yes",
-            "date_gst_registered": null
+            "date_registered_gst": "2004-08-01T00:00:00.000000Z"
         },
         "child_incomes": [],
-        "child_addresses": [],
+        "child_addresses": [
+            {
+                "street_number": "12",
+                "street_type": "Street",
+                "street_name": "Shelley",
+                "suburb": "Sydney",
+                "state": "NSW",
+                "postcode": "2000",
+                "country": "AU"
+            }
+        ],
         "child_occupancies": null,
         "child_parts": [
             {
                 "kind_id": "3-4",
                 "child_partable_type": "people",
                 "child_data": {
+                    "kind_id": "4-2",
                     "first_name": "Corrina",
                     "last_name": "Davison",
                     "middle_name": "",
@@ -43,7 +55,7 @@
                     "business_phone_number": null,
                     "date_registered_abn": null,
                     "gst_registered": null,
-                    "date_gst_registered": null
+                    "date_registered_gst": null
                 },
                 "child_incomes": [
                     {
@@ -77,6 +89,7 @@
                 "kind_id": "3-4",
                 "child_partable_type": "people",
                 "child_data": {
+                    "kind_id": "4-2",
                     "first_name": "Robert",
                     "last_name": "Tedesco",
                     "middle_name": "Joseph",
@@ -92,7 +105,7 @@
                     "business_phone_number": null,
                     "date_registered_abn": null,
                     "gst_registered": null,
-                    "date_gst_registered": null
+                    "date_registered_gst": null
                 },
                 "child_incomes": [
                     {
@@ -126,6 +139,7 @@
                 "kind_id": "3-4",
                 "child_partable_type": "people",
                 "child_data": {
+                    "kind_id": "4-2",
                     "first_name": "Madelaine",
                     "last_name": "Jureta",
                     "middle_name": "",
@@ -141,7 +155,7 @@
                     "business_phone_number": null,
                     "date_registered_abn": null,
                     "gst_registered": null,
-                    "date_gst_registered": null
+                    "date_registered_gst": null
                 },
                 "child_incomes": [
                     {
@@ -175,6 +189,7 @@
                 "kind_id": "3-4",
                 "child_partable_type": "people",
                 "child_data": {
+                    "kind_id": "4-2",
                     "first_name": "Himanshu",
                     "last_name": "Gupta",
                     "middle_name": "",
@@ -190,7 +205,7 @@
                     "business_phone_number": null,
                     "date_registered_abn": null,
                     "gst_registered": null,
-                    "date_gst_registered": null
+                    "date_registered_gst": null
                 },
                 "child_incomes": [
                     {
@@ -224,6 +239,7 @@
                 "kind_id": "3-4",
                 "child_partable_type": "people",
                 "child_data": {
+                    "kind_id": "4-2",
                     "first_name": "Emily",
                     "last_name": "Dowd",
                     "middle_name": "",
@@ -239,7 +255,7 @@
                     "business_phone_number": null,
                     "date_registered_abn": null,
                     "gst_registered": null,
-                    "date_gst_registered": null
+                    "date_registered_gst": null
                 },
                 "child_incomes": [
                     {
@@ -273,6 +289,7 @@
                 "kind_id": "3-4",
                 "child_partable_type": "people",
                 "child_data": {
+                    "kind_id": "4-2",
                     "first_name": "Stephen",
                     "last_name": "Pendergast",
                     "middle_name": "",
@@ -288,7 +305,7 @@
                     "business_phone_number": null,
                     "date_registered_abn": null,
                     "gst_registered": null,
-                    "date_gst_registered": null
+                    "date_registered_gst": null
                 },
                 "child_incomes": [
                     {
@@ -322,6 +339,7 @@
                 "kind_id": "3-4",
                 "child_partable_type": "people",
                 "child_data": {
+                    "kind_id": "4-2",
                     "first_name": "Jacinta",
                     "last_name": "Ravens",
                     "middle_name": "",
@@ -337,7 +355,7 @@
                     "business_phone_number": null,
                     "date_registered_abn": null,
                     "gst_registered": null,
-                    "date_gst_registered": null
+                    "date_registered_gst": null
                 },
                 "child_incomes": [
                     {
@@ -371,6 +389,7 @@
                 "kind_id": "3-4",
                 "child_partable_type": "people",
                 "child_data": {
+                    "kind_id": "4-2",
                     "first_name": "Danae",
                     "last_name": "Blundell-Wignall",
                     "middle_name": "Rhiannon",
@@ -386,7 +405,7 @@
                     "business_phone_number": null,
                     "date_registered_abn": null,
                     "gst_registered": null,
-                    "date_gst_registered": null
+                    "date_registered_gst": null
                 },
                 "child_incomes": [
                     {

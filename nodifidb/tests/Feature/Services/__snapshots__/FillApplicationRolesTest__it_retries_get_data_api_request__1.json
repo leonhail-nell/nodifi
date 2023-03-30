@@ -3,6 +3,7 @@
         "kind_id": "3-2",
         "child_partable_type": "businesses",
         "child_data": {
+            "kind_id": "5-2",
             "first_name": null,
             "last_name": null,
             "middle_name": null,
@@ -18,16 +19,27 @@
             "business_phone_number": "",
             "date_registered_abn": "2010-03-24T00:00:00.000000Z",
             "gst_registered": "Yes",
-            "date_gst_registered": null
+            "date_registered_gst": "2010-04-01T00:00:00.000000Z"
         },
         "child_incomes": [],
-        "child_addresses": [],
+        "child_addresses": [
+            {
+                "street_number": "2",
+                "street_type": "Avenue",
+                "street_name": "Centro",
+                "suburb": "Subiaco",
+                "state": "WA",
+                "postcode": "6008",
+                "country": "AU"
+            }
+        ],
         "child_occupancies": null,
         "child_parts": [
             {
                 "kind_id": "3-4",
                 "child_partable_type": "people",
                 "child_data": {
+                    "kind_id": "4-2",
                     "first_name": "Roshan",
                     "last_name": "Singh",
                     "middle_name": "",
@@ -43,7 +55,7 @@
                     "business_phone_number": null,
                     "date_registered_abn": null,
                     "gst_registered": null,
-                    "date_gst_registered": null
+                    "date_registered_gst": null
                 },
                 "child_incomes": [
                     {
@@ -77,10 +89,11 @@
                 "kind_id": "3-3",
                 "child_partable_type": "people",
                 "child_data": {
+                    "kind_id": "4-2",
                     "first_name": "Roshan",
                     "last_name": "Singh",
                     "middle_name": "",
-                    "date_of_birth": null,
+                    "date_of_birth": "1981-10-07T00:00:00.000000Z",
                     "business_legal_name": null,
                     "abn_number": null,
                     "acn_number": null,
@@ -92,9 +105,17 @@
                     "business_phone_number": null,
                     "date_registered_abn": null,
                     "gst_registered": null,
-                    "date_gst_registered": null
+                    "date_registered_gst": null
                 },
-                "child_incomes": [],
+                "child_incomes": [
+                    {
+                        "start_date": "2010-03-19T00:00:00.000000Z",
+                        "business_name": "A Fine Balance Pty Ltd",
+                        "income_situation": "Current",
+                        "employment_job_status": "Self-Employed - Company",
+                        "kind_id": "12-16"
+                    }
+                ],
                 "child_addresses": null,
                 "child_occupancies": [
                     {
@@ -118,10 +139,11 @@
                 "kind_id": "3-3",
                 "child_partable_type": "people",
                 "child_data": {
+                    "kind_id": "4-2",
                     "first_name": "Roshan",
                     "last_name": "Singh",
                     "middle_name": "",
-                    "date_of_birth": null,
+                    "date_of_birth": "1981-10-07T00:00:00.000000Z",
                     "business_legal_name": null,
                     "abn_number": null,
                     "acn_number": null,
@@ -133,9 +155,17 @@
                     "business_phone_number": null,
                     "date_registered_abn": null,
                     "gst_registered": null,
-                    "date_gst_registered": null
+                    "date_registered_gst": null
                 },
-                "child_incomes": [],
+                "child_incomes": [
+                    {
+                        "start_date": "2010-03-19T00:00:00.000000Z",
+                        "business_name": "A Fine Balance Pty Ltd",
+                        "income_situation": "Current",
+                        "employment_job_status": "Self-Employed - Company",
+                        "kind_id": "12-16"
+                    }
+                ],
                 "child_addresses": null,
                 "child_occupancies": [
                     {

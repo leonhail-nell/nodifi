@@ -28,6 +28,8 @@ abstract class FillApplicationStrategy
             'loan',
             'businesses',
             'people',
+            'occupancies',
+            'incomes',
         ])->where('guid', $this->applicationGuid)->firstOrFail();
     }
 

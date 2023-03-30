@@ -3,6 +3,7 @@
         "kind_id": "3-2",
         "child_partable_type": "businesses",
         "child_data": {
+            "kind_id": "5-2",
             "first_name": null,
             "last_name": null,
             "middle_name": null,
@@ -18,7 +19,7 @@
             "business_phone_number": "",
             "date_registered_abn": "2009-07-01T00:00:00.000000Z",
             "gst_registered": "Yes",
-            "date_gst_registered": null
+            "date_registered_gst": "2009-07-01T00:00:00.000000Z"
         },
         "child_incomes": [],
         "child_addresses": [],

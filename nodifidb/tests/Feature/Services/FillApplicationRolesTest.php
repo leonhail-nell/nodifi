@@ -489,6 +489,7 @@ class FillApplicationRolesTest extends TenantedTestCase
             'kind_id' => $part->kind_id,
             'child_partable_type' => $part->child_partable_type,
             'child_data' => $part->child?->only([
+                'kind_id',
                 'first_name',
                 'last_name',
                 'middle_name',
@@ -505,7 +506,7 @@ class FillApplicationRolesTest extends TenantedTestCase
                 'business_phone_number',
                 'date_registered_abn',
                 'gst_registered',
-                'date_gst_registered',
+                'date_registered_gst',
             ]),
             'child_incomes' => $part->child?->incomes?->map->only([
                 'start_date',

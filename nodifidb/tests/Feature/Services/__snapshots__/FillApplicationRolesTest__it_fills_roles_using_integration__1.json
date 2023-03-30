@@ -3,6 +3,7 @@
         "kind_id": "3-2",
         "child_partable_type": "businesses",
         "child_data": {
+            "kind_id": "5-2",
             "first_name": null,
             "last_name": null,
             "middle_name": null,
@@ -18,16 +19,27 @@
             "business_phone_number": "",
             "date_registered_abn": "2015-10-07T00:00:00.000000Z",
             "gst_registered": "Yes",
-            "date_gst_registered": null
+            "date_registered_gst": "2015-10-07T00:00:00.000000Z"
         },
         "child_incomes": [],
-        "child_addresses": [],
+        "child_addresses": [
+            {
+                "street_number": "383",
+                "street_type": "Street",
+                "street_name": "Kent",
+                "suburb": "Sydney",
+                "state": "NSW",
+                "postcode": "2000",
+                "country": "AU"
+            }
+        ],
         "child_occupancies": null,
         "child_parts": [
             {
                 "kind_id": "3-4",
                 "child_partable_type": "people",
                 "child_data": {
+                    "kind_id": "4-2",
                     "first_name": "Brandon",
                     "last_name": "Bates",
                     "middle_name": "",
@@ -43,7 +55,7 @@
                     "business_phone_number": null,
                     "date_registered_abn": null,
                     "gst_registered": null,
-                    "date_gst_registered": null
+                    "date_registered_gst": null
                 },
                 "child_incomes": [
                     {
@@ -77,6 +89,7 @@
                 "kind_id": "3-4",
                 "child_partable_type": "people",
                 "child_data": {
+                    "kind_id": "4-2",
                     "first_name": "Eric",
                     "last_name": "Frost",
                     "middle_name": "Alan",
@@ -92,7 +105,7 @@
                     "business_phone_number": null,
                     "date_registered_abn": null,
                     "gst_registered": null,
-                    "date_gst_registered": null
+                    "date_registered_gst": null
                 },
                 "child_incomes": [
                     {
@@ -126,6 +139,7 @@
                 "kind_id": "3-4",
                 "child_partable_type": "people",
                 "child_data": {
+                    "kind_id": "4-2",
                     "first_name": "Neil",
                     "last_name": "Smith",
                     "middle_name": "",
@@ -141,7 +155,7 @@
                     "business_phone_number": null,
                     "date_registered_abn": null,
                     "gst_registered": null,
-                    "date_gst_registered": null
+                    "date_registered_gst": null
                 },
                 "child_incomes": [
                     {
@@ -175,6 +189,7 @@
                 "kind_id": "3-3",
                 "child_partable_type": "people",
                 "child_data": {
+                    "kind_id": "4-2",
                     "first_name": "Brandon",
                     "last_name": "Bates",
                     "middle_name": "",
@@ -190,9 +205,17 @@
                     "business_phone_number": null,
                     "date_registered_abn": null,
                     "gst_registered": null,
-                    "date_gst_registered": null
+                    "date_registered_gst": null
                 },
-                "child_incomes": [],
+                "child_incomes": [
+                    {
+                        "start_date": "2016-03-17T00:00:00.000000Z",
+                        "business_name": "Simple Kyc Pty Ltd",
+                        "income_situation": "Current",
+                        "employment_job_status": "Self-Employed - Company",
+                        "kind_id": "12-16"
+                    }
+                ],
                 "child_addresses": null,
                 "child_occupancies": [
                     {
@@ -216,6 +239,7 @@
                 "kind_id": "3-3",
                 "child_partable_type": "people",
                 "child_data": {
+                    "kind_id": "4-2",
                     "first_name": "Eric",
                     "last_name": "Frost",
                     "middle_name": "Alan",
@@ -231,9 +255,17 @@
                     "business_phone_number": null,
                     "date_registered_abn": null,
                     "gst_registered": null,
-                    "date_gst_registered": null
+                    "date_registered_gst": null
                 },
-                "child_incomes": [],
+                "child_incomes": [
+                    {
+                        "start_date": "2015-10-05T00:00:00.000000Z",
+                        "business_name": "Simple Kyc Pty Ltd",
+                        "income_situation": "Current",
+                        "employment_job_status": "Self-Employed - Company",
+                        "kind_id": "12-16"
+                    }
+                ],
                 "child_addresses": null,
                 "child_occupancies": [
                     {
@@ -257,6 +289,7 @@
                 "kind_id": "3-3",
                 "child_partable_type": "businesses",
                 "child_data": {
+                    "kind_id": "5-2",
                     "first_name": null,
                     "last_name": null,
                     "middle_name": null,
@@ -272,7 +305,7 @@
                     "business_phone_number": null,
                     "date_registered_abn": null,
                     "gst_registered": null,
-                    "date_gst_registered": null
+                    "date_registered_gst": null
                 },
                 "child_incomes": [],
                 "child_addresses": [
@@ -293,6 +326,7 @@
                 "kind_id": "3-3",
                 "child_partable_type": "people",
                 "child_data": {
+                    "kind_id": "4-2",
                     "first_name": "Alan",
                     "last_name": "Frost",
                     "middle_name": "",
@@ -308,7 +342,7 @@
                     "business_phone_number": null,
                     "date_registered_abn": null,
                     "gst_registered": null,
-                    "date_gst_registered": null
+                    "date_registered_gst": null
                 },
                 "child_incomes": [],
                 "child_addresses": null,
@@ -334,6 +368,7 @@
                 "kind_id": "3-3",
                 "child_partable_type": "people",
                 "child_data": {
+                    "kind_id": "4-2",
                     "first_name": "Yufeng",
                     "last_name": "Li",
                     "middle_name": "",
@@ -349,7 +384,7 @@
                     "business_phone_number": null,
                     "date_registered_abn": null,
                     "gst_registered": null,
-                    "date_gst_registered": null
+                    "date_registered_gst": null
                 },
                 "child_incomes": [],
                 "child_addresses": null,
@@ -375,6 +410,7 @@
                 "kind_id": "3-3",
                 "child_partable_type": "businesses",
                 "child_data": {
+                    "kind_id": "5-2",
                     "first_name": null,
                     "last_name": null,
                     "middle_name": null,
@@ -390,7 +426,7 @@
                     "business_phone_number": null,
                     "date_registered_abn": null,
                     "gst_registered": null,
-                    "date_gst_registered": null
+                    "date_registered_gst": null
                 },
                 "child_incomes": [],
                 "child_addresses": [

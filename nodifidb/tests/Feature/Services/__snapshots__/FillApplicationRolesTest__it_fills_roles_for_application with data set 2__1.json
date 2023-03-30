@@ -3,6 +3,7 @@
         "kind_id": "3-2",
         "child_partable_type": "businesses",
         "child_data": {
+            "kind_id": "5-2",
             "first_name": null,
             "last_name": null,
             "middle_name": null,
@@ -18,7 +19,7 @@
             "business_phone_number": "",
             "date_registered_abn": "2000-07-01T00:00:00.000000Z",
             "gst_registered": "Yes",
-            "date_gst_registered": null
+            "date_registered_gst": "2000-07-01T00:00:00.000000Z"
         },
         "child_incomes": [],
         "child_addresses": [],
@@ -28,6 +29,7 @@
                 "kind_id": "3-4",
                 "child_partable_type": "people",
                 "child_data": {
+                    "kind_id": "4-2",
                     "first_name": "Stephen",
                     "last_name": "Holmes",
                     "middle_name": "Mark",
@@ -43,7 +45,7 @@
                     "business_phone_number": null,
                     "date_registered_abn": null,
                     "gst_registered": null,
-                    "date_gst_registered": null
+                    "date_registered_gst": null
                 },
                 "child_incomes": [
                     {
@@ -77,6 +79,7 @@
                 "kind_id": "3-4",
                 "child_partable_type": "people",
                 "child_data": {
+                    "kind_id": "4-2",
                     "first_name": "David",
                     "last_name": "Osborn",
                     "middle_name": "John",
@@ -92,7 +95,7 @@
                     "business_phone_number": null,
                     "date_registered_abn": null,
                     "gst_registered": null,
-                    "date_gst_registered": null
+                    "date_registered_gst": null
                 },
                 "child_incomes": [
                     {
@@ -126,6 +129,7 @@
                 "kind_id": "3-4",
                 "child_partable_type": "people",
                 "child_data": {
+                    "kind_id": "4-2",
                     "first_name": "Martin",
                     "last_name": "Small",
                     "middle_name": "William",
@@ -141,7 +145,7 @@
                     "business_phone_number": null,
                     "date_registered_abn": null,
                     "gst_registered": null,
-                    "date_gst_registered": null
+                    "date_registered_gst": null
                 },
                 "child_incomes": [
                     {
@@ -175,6 +179,7 @@
                 "kind_id": "3-4",
                 "child_partable_type": "people",
                 "child_data": {
+                    "kind_id": "4-2",
                     "first_name": "Kathryn",
                     "last_name": "Gramp",
                     "middle_name": "Joy",
@@ -190,7 +195,7 @@
                     "business_phone_number": null,
                     "date_registered_abn": null,
                     "gst_registered": null,
-                    "date_gst_registered": null
+                    "date_registered_gst": null
                 },
                 "child_incomes": [
                     {
@@ -224,6 +229,7 @@
                 "kind_id": "3-4",
                 "child_partable_type": "people",
                 "child_data": {
+                    "kind_id": "4-2",
                     "first_name": "Victoria",
                     "last_name": "Angove",
                     "middle_name": "Margaret",
@@ -239,7 +245,7 @@
                     "business_phone_number": null,
                     "date_registered_abn": null,
                     "gst_registered": null,
-                    "date_gst_registered": null
+                    "date_registered_gst": null
                 },
                 "child_incomes": [
                     {
@@ -273,6 +279,7 @@
                 "kind_id": "3-4",
                 "child_partable_type": "people",
                 "child_data": {
+                    "kind_id": "4-2",
                     "first_name": "Peter",
                     "last_name": "Siebels",
                     "middle_name": "Robert",
@@ -288,7 +295,7 @@
                     "business_phone_number": null,
                     "date_registered_abn": null,
                     "gst_registered": null,
-                    "date_gst_registered": null
+                    "date_registered_gst": null
                 },
                 "child_incomes": [
                     {
@@ -322,6 +329,7 @@
                 "kind_id": "3-4",
                 "child_partable_type": "people",
                 "child_data": {
+                    "kind_id": "4-2",
                     "first_name": "Sharon",
                     "last_name": "Starick",
                     "middle_name": "Ruth",
@@ -337,7 +345,7 @@
                     "business_phone_number": null,
                     "date_registered_abn": null,
                     "gst_registered": null,
-                    "date_gst_registered": null
+                    "date_registered_gst": null
                 },
                 "child_incomes": [
                     {
@@ -371,6 +379,7 @@
                 "kind_id": "3-4",
                 "child_partable_type": "people",
                 "child_data": {
+                    "kind_id": "4-2",
                     "first_name": "Jacqueline",
                     "last_name": "Mcgill",
                     "middle_name": "",
@@ -386,7 +395,7 @@
                     "business_phone_number": null,
                     "date_registered_abn": null,
                     "gst_registered": null,
-                    "date_gst_registered": null
+                    "date_registered_gst": null
                 },
                 "child_incomes": [
                     {
@@ -420,6 +429,7 @@
                 "kind_id": "3-4",
                 "child_partable_type": "people",
                 "child_data": {
+                    "kind_id": "4-2",
                     "first_name": "Elizabeth",
                     "last_name": "Perry",
                     "middle_name": "Diana",
@@ -435,7 +445,7 @@
                     "business_phone_number": null,
                     "date_registered_abn": null,
                     "gst_registered": null,
-                    "date_gst_registered": null
+                    "date_registered_gst": null
                 },
                 "child_incomes": [
                     {
