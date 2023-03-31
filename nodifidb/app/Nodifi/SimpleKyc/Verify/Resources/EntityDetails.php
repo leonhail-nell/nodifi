@@ -105,7 +105,7 @@ class EntityDetails extends FlexibleDataTransferObject
     {
         return Str::of($this->legalBusinessName)
             ->trim()
-            ->substr(0, 255)
+            ->substr(0, 256)
             ->title()
             ->toString();
     }

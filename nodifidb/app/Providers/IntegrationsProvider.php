@@ -9,7 +9,7 @@ use App\Nodifi\SimpleKyc\Verify\SimpleKycVerifyClient;
 use Illuminate\Support\Facades\Config;
 use Illuminate\Support\ServiceProvider;
 
-class SimpleKycProvider extends ServiceProvider
+class IntegrationsProvider extends ServiceProvider
 {
     public function register()
     {

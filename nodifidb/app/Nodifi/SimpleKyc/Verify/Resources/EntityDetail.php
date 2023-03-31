@@ -74,7 +74,7 @@ class EntityDetail extends FlexibleDataTransferObject
     {
         return Str::of($this->name)
             ->trim()
-            ->substr(0, 255)
+            ->substr(0, 256)
             ->title()
             ->toString();
     }
