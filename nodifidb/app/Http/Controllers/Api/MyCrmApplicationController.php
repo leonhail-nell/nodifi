@@ -19,12 +19,6 @@ class MyCrmApplicationController
             'Application integrity check failed.'
         );
 
-        abort_if(
-            is_null($request->user()),
-            Response::HTTP_FORBIDDEN,
-            'You do not have permission to access this resource.'
-        );
-
         abort_unless(
             $application->accessible('read', $request->user()),
             Response::HTTP_FORBIDDEN,
