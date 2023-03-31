@@ -14,6 +14,12 @@ class MyCrmApplicationController
         $application->load(['purchases.kind.parent', 'loan', 'creditOfficer']);
 
         abort_if(
+            is_null($application->loan),
+            Response::HTTP_INTERNAL_SERVER_ERROR,
+            'Application integrity check failed.'
+        );
+
+        abort_if(
             is_null($request->user()),
             Response::HTTP_FORBIDDEN,
             'You do not have permission to access this resource.'

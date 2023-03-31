@@ -14,6 +14,7 @@
                 },
                 "guid": {
                     "type": "string",
+                    "format": "uuid",
                     "example": "0deda609-09c5-42fe-bdca-24d22635bcd8"
                 },
                 "lixi-id": {
@@ -25,10 +26,11 @@
                     "example": "LoanScenario-472630-"
                 },
                 "type": {
-                    "type": "string",
+                    "type": ["string", "null"],
                     "enum": [
                         "Unsecured",
-                        "Asset Finance"
+                        "Asset Finance",
+                        null
                     ]
                 },
                 "status": {
@@ -154,14 +156,14 @@
                     ]
                 },
                 "loan-term": {
-                    "type": "number",
+                    "type": ["number", "null"],
                     "example": 12
                 },
                 "referrer-commission": {
-                    "type": "number"
+                    "type": ["number", "null"]
                 },
                 "referral-id": {
-                    "type": "string"
+                    "type": ["string", "null"]
                 },
                 "referral-agent": {
                     "type": ["string", "null"],

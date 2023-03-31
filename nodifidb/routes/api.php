@@ -61,10 +61,6 @@ Route::middleware([
             Route::post('reset', [ResetPasswordController::class, 'resetPassword']);
         });
 
-        Route::prefix('mycrm')->group(function () {
-            Route::get('application/{application}', MyCrmApplicationController::class)->name('mycrm.application');
-        });
-
         // Proxies
         Route::middleware(['auth.token', 'auth:api', 'nodifi.services', 'request.identify'])->group(function () {
             Route::get('box-token', [BoxController::class, 'token'])->name('box-token');
@@ -94,6 +90,10 @@ Route::middleware([
                     ->name('transfer-application');
 
                 Route::post('{serviceName}', [NodifiServicesController::class, 'run'])->name('run-service');
+            });
+
+            Route::prefix('mycrm')->group(function () {
+                Route::get('application/{application}', MyCrmApplicationController::class)->name('mycrm.application');
             });
 
             Route::get('dashboard', DashboardController::class)->name('dashboard');

@@ -8,7 +8,6 @@ use App\Models\Application\Loan;
 use App\Models\Application\Purchase;
 use App\User;
 use Laravel\Passport\Passport;
-use Ramsey\Uuid\Uuid;
 use Tests\TenantedTestCase;
 
 class ApplicationTransformTest extends TenantedTestCase
@@ -35,11 +34,11 @@ class ApplicationTransformTest extends TenantedTestCase
                 'actual_lender_quote_algorithm_slug' => 'api-personal-now-finance',
             ]);
 
-        $lenderSubmission = LenderSubmission::factory()
+        LenderSubmission::factory()
              ->activeLenderNowFinance()
              ->withApplication($application)
              ->create([
-                 'external_reference' => Uuid::uuid4(),
+                 'external_reference' => 'edcf2e5b-9ddd-4d59-bd90-23413ce82f34',
              ]);
 
         Purchase::factory()
@@ -64,7 +63,7 @@ class ApplicationTransformTest extends TenantedTestCase
         $this->assertEquals('Car Loan', data_get($response, 'data.purpose'));
         $this->assertEquals('Motor Vehicle', data_get($response, 'data.security-type'));
         $this->assertEquals('Sample Reference', data_get($response, 'data.lender-reference'));
-        $this->assertEquals($lenderSubmission->external_reference, data_get($response, 'data.lender-submission-reference'));
+        $this->assertEquals('edcf2e5b-9ddd-4d59-bd90-23413ce82f34', data_get($response, 'data.lender-submission-reference'));
         $this->assertEquals(39000, data_get($response, 'data.loan-amount'));
         $this->assertEquals('Now Finance', data_get($response, 'data.lender'));
         $this->assertEquals(55000, data_get($response, 'data.purchase-price'));
@@ -74,5 +73,55 @@ class ApplicationTransformTest extends TenantedTestCase
         $this->assertEquals(39000, data_get($response, 'data.referrer-commission'));
         $this->assertEquals(sprintf('nodifi_testing_tenant-%s', $loan->application->id), data_get($response, 'data.referral-id'));
         $this->assertEquals($user->name, data_get($response, 'data.referral-agent'));
+    }
+
+    /** @test */
+    public function it_needs_authentication()
+    {
+        $application = Application::factory()->create();
+
+        $this
+            ->getJson(route('mycrm.application', $application))
+            ->assertUnauthorized();
+    }
+
+    /** @test */
+    public function it_needs_permissions_to_read_application()
+    {
+        $application = Application::factory()->owned()->create();
+
+        $this->actingAs($this->resolveActor('user'));
+
+        $this
+            ->getJson(route('mycrm.application', $application))
+            ->assertUnauthorized();
+    }
+
+    /**
+     * @test
+     */
+    public function it_can_read_owned_application()
+    {
+        $application = Application::factory()->owned()->consumerIndividual()->withActiveLenderSubmissionsNowFinance()->create();
+        $application->loan->actual_lender_quote_algorithm_slug = 'nod-asset-angle';
+        $application->loan->save();
+
+        Passport::actingAs($application->owner);
+
+        $this
+            ->getJson(route('mycrm.application', $application))
+            ->assertSuccessful();
+    }
+
+    /** @test */
+    public function it_errors_when_no_loan()
+    {
+        $application = Application::factory()->create();
+
+        Passport::actingAs($this->resolveActor('admin'));
+
+        $this
+            ->getJson(route('mycrm.application', $application))
+            ->assertStatus(500);
     }
 }
