@@ -6,6 +6,7 @@ namespace App\Nodifi\SimpleKyc\Verify\Resources;
 
 use App\Nodifi\SimpleKyc\Concerns\ParsesDates;
 use Carbon\CarbonInterface;
+use Illuminate\Support\Str;
 use Spatie\DataTransferObject\FlexibleDataTransferObject;
 
 class Shareholder extends FlexibleDataTransferObject
@@ -64,5 +65,41 @@ class Shareholder extends FlexibleDataTransferObject
     public function isPerson(): bool
     {
         return strtoupper($this->entityType) === static::ENTITY_TYPE_PERSON;
+    }
+
+    public function sanitisedName(): string
+    {
+        return Str::of($this->nameUnstructured)
+            ->trim()
+            ->substr(0, 256)
+            ->title()
+            ->toString();
+    }
+
+    public function sanitisedFirstName(): string
+    {
+        return Str::of($this->firstName)
+            ->trim()
+            ->substr(0, 40)
+            ->title()
+            ->toString();
+    }
+
+    public function sanitisedMiddleName(): string
+    {
+        return Str::of($this->middleName)
+            ->trim()
+            ->substr(0, 40)
+            ->title()
+            ->toString();
+    }
+
+    public function sanitisedLastName(): string
+    {
+        return Str::of($this->lastName)
+            ->trim()
+            ->substr(0, 40)
+            ->title()
+            ->toString();
     }
 }

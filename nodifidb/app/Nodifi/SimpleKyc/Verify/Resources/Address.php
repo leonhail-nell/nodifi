@@ -90,4 +90,60 @@ class Address extends FlexibleDataTransferObject
             'endDate' => $this->parseDate(data_get($parameters, 'endDate'), 'd-m-Y'),
         ] + $parameters);
     }
+
+    public function sanitisedStreetNumber(): string
+    {
+        return Str::of($this->number)
+            ->trim()
+            ->substr(0, 40)
+            ->upper()
+            ->toString();
+    }
+
+    public function sanitisedStreetName(): string
+    {
+        return Str::of($this->street)
+            ->trim()
+            ->beforeLast(' ')
+            ->substr(0, 256)
+            ->title()
+            ->toString();
+    }
+
+    public function sanitisedStreetType(): string
+    {
+        return Str::of($this->street)
+            ->trim()
+            ->afterLast(' ')
+            ->substr(0, 40)
+            ->title()
+            ->toString();
+    }
+
+    public function sanitisedSuburb(): string
+    {
+        return Str::of($this->suburb)
+            ->trim()
+            ->substr(0, 256)
+            ->title()
+            ->toString();
+    }
+
+    public function sanitisedState(): string
+    {
+        return Str::of($this->state)
+            ->trim()
+            ->substr(0, 256)
+            ->upper()
+            ->toString();
+    }
+
+    public function sanitisedPostcode(): string
+    {
+        return Str::of($this->postalCode)
+            ->trim()
+            ->substr(0, 20)
+            ->upper()
+            ->toString();
+    }
 }

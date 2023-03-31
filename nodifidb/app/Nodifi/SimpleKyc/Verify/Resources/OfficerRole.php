@@ -44,4 +44,31 @@ class OfficerRole extends FlexibleDataTransferObject
             'residentialAddress' => data_get($parameters, 'residentialAddress') ?: null,
         ] + $parameters);
     }
+
+    public function sanitisedFirstName(): string
+    {
+        return Str::of($this->firstName)
+            ->trim()
+            ->substr(0, 40)
+            ->title()
+            ->toString();
+    }
+
+    public function sanitisedMiddleName(): string
+    {
+        return Str::of($this->middleName)
+            ->trim()
+            ->substr(0, 40)
+            ->title()
+            ->toString();
+    }
+
+    public function sanitisedLastName(): string
+    {
+        return Str::of($this->lastName)
+            ->trim()
+            ->substr(0, 40)
+            ->title()
+            ->toString();
+    }
 }

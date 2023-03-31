@@ -30,7 +30,6 @@ use App\Nodifi\SimpleKyc\Verify\Resources\Shareholder;
 use Exception;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\Config;
-use Illuminate\Support\Str;
 
 class SimpleKyc extends FillApplicationStrategy
 {
@@ -118,11 +117,11 @@ class SimpleKyc extends FillApplicationStrategy
         $businessOverview = $this->getApplicationDataResponse->businessOverview();
 
         $business = tap($this->findOrCreateRootBusiness())->update([
-            'abn_number' => Str::of($businessOverview->businessNumber)->trim(),
-            'acn_number' => Str::of($businessOverview->companyNumber)->trim(),
-            'business_legal_name' => Str::of($businessOverview->legalBusinessName)->trim()->substr(0, 255)->title(),
-            'registered_business_name' => Str::of($this->getApplicationDataResponse->entitiesDetail()?->name)->trim()->substr(0, 255)->title(),
-            'nature_of_business' => Str::of($businessOverview->lineOfBusiness)->trim()->substr(0, 80),
+            'abn_number' => $businessOverview->sanitisedAbn(),
+            'acn_number' => $businessOverview->sanitisedAcn(),
+            'business_legal_name' => $businessOverview->sanitisedLegalBusinessName(),
+            'registered_business_name' => $this->getApplicationDataResponse->entitiesDetail()?->sanitisedName(),
+            'nature_of_business' => $businessOverview->sanitisedLineOfBusiness(),
             'deposit_available' => 'No',
             'last_tax_return_available' => 'No',
             'cash_flow_forecast_available' => 'No',
@@ -193,13 +192,13 @@ class SimpleKyc extends FillApplicationStrategy
     private function createCompanyBeneficialOwner(Shareholder $shareholder, Business $business): Business
     {
         return tap(
-            $this->findOrCreateBusiness($shareholder->nameUnstructured),
+            $this->findOrCreateBusiness($shareholder->sanitisedName()),
             function (Business $childBusiness) use ($shareholder, $business) {
                 $childBusiness->kind()->associate(KindsBusiness::company()->value);
                 $this->createPart(KindsPart::beneficialOwner(), $business, $childBusiness);
 
                 $childBusiness->update([
-                    'business_legal_name' => Str::of($shareholder->nameUnstructured)->trim()->substr(0, 256)->title(),
+                    'business_legal_name' => $shareholder->sanitisedName(),
                 ]);
 
                 if (filled($shareholder->address)) {
@@ -212,15 +211,15 @@ class SimpleKyc extends FillApplicationStrategy
     private function createIndividualBeneficialOwner(Shareholder $shareholder, Business $business): Person
     {
         return tap(
-            $this->findOrCreatePerson($shareholder->firstName, $shareholder->middleName, $shareholder->lastName),
+            $this->findOrCreatePerson($shareholder->sanitisedFirstName(), $shareholder->sanitisedMiddleName(), $shareholder->sanitisedLastName()),
             function (Person $person) use ($shareholder, $business) {
                 $person->kind()->associate(KindsPerson::individual()->value);
                 $this->createPart(KindsPart::beneficialOwner(), $business, $person);
 
                 $data = [
-                    'first_name' => Str::of($shareholder->firstName)->trim()->substr(0, 40)->title(),
-                    'middle_name' => Str::of($shareholder->middleName)->trim()->substr(0, 40)->title(),
-                    'last_name' => Str::of($shareholder->lastName)->trim()->substr(0, 40)->title(),
+                    'first_name' => $shareholder->sanitisedFirstName(),
+                    'middle_name' => $shareholder->sanitisedMiddleName(),
+                    'last_name' => $shareholder->sanitisedLastName(),
                 ];
 
                 if (filled($shareholder->dateOfBirth)) {
@@ -248,22 +247,25 @@ class SimpleKyc extends FillApplicationStrategy
 
     private function createDirector(OfficerRole $officerRole, Business $business): Person
     {
-        return tap($this->application->people()->save(Person::make()), function (Person $person) use ($officerRole, $business) {
-            $person->kind()->associate(KindsPerson::individual()->value);
-            $this->createPart(KindsPart::director(), $business, $person);
-            $this->createDirectorIncome($person, $business, $officerRole);
+        return tap(
+            $this->findOrCreatePerson($officerRole->sanitisedFirstName(), $officerRole->sanitisedMiddleName(), $officerRole->sanitisedLastName()),
+            function (Person $person) use ($officerRole, $business) {
+                $person->kind()->associate(KindsPerson::individual()->value);
+                $this->createPart(KindsPart::director(), $business, $person);
+                $this->createDirectorIncome($person, $business, $officerRole);
 
-            $person->update([
-                'first_name' => Str::of($officerRole->firstName)->trim()->substr(0, 40)->title(),
-                'middle_name' => Str::of($officerRole->middleName)->trim()->substr(0, 40)->title(),
-                'last_name' => Str::of($officerRole->lastName)->trim()->substr(0, 40)->title(),
-                'date_of_birth' => $officerRole->dateOfBirth,
-            ]);
+                $person->update([
+                    'first_name' => $officerRole->sanitisedFirstName(),
+                    'middle_name' => $officerRole->sanitisedMiddleName(),
+                    'last_name' => $officerRole->sanitisedLastName(),
+                    'date_of_birth' => $officerRole->dateOfBirth,
+                ]);
 
-            if (filled($officerRole->residentialAddress)) {
-                $this->createOccupancy($this->createAddress($officerRole->residentialAddress), $person);
+                if (filled($officerRole->residentialAddress)) {
+                    $this->createOccupancy($this->createAddress($officerRole->residentialAddress), $person);
+                }
             }
-        });
+        );
     }
 
     private function createAddress(ResourcesAddress $kycAddress): Address
@@ -271,13 +273,13 @@ class SimpleKyc extends FillApplicationStrategy
         return tap(
             $this->findOrCreateAddress($kycAddress),
             fn (Address $address) => tap($address)->update([
-                'street_number' => Str::of($kycAddress->number)->trim()->substr(0, 40)->upper(),
-                'street_type' => Str::of($kycAddress->street)->trim()->afterLast(' ')->substr(0, 50)->title(),
-                'street_name' => Str::of($kycAddress->street)->trim()->beforeLast(' ')->substr(0, 256)->title(),
-                'suburb' => Str::of($kycAddress->suburb)->trim()->substr(0, 256)->title(),
-                'state' => Str::of($kycAddress->state)->trim()->substr(0, 256)->upper(),
-                'postcode' => Str::of($kycAddress->postalCode)->trim()->substr(0, 20),
-                'country' => Str::of($kycAddress->countryName),
+                'street_number' => $kycAddress->sanitisedStreetNumber(),
+                'street_type' => $kycAddress->sanitisedStreetType(),
+                'street_name' => $kycAddress->sanitisedStreetName(),
+                'suburb' => $kycAddress->sanitisedSuburb(),
+                'state' => $kycAddress->sanitisedState(),
+                'postcode' => $kycAddress->sanitisedPostcode(),
+                'country' => $kycAddress->countryName,
             ])
         );
     }
@@ -310,40 +312,37 @@ class SimpleKyc extends FillApplicationStrategy
     private function findOrCreatePerson($firstName, $middleName, $lastName): Person
     {
         return $this->application->refresh()->people->first(
-            fn ($person) => strtoupper($person->first_name) === trim(strtoupper($firstName))
-                && strtoupper($person->middle_name) == trim(strtoupper($middleName))
-                && strtoupper($person->last_name) == trim(strtoupper($lastName))
+            fn ($person) => $person->first_name === $firstName
+                && $person->middle_name == $middleName
+                && $person->last_name == $lastName
         ) ?: $this->application->people()->save(Person::make());
     }
 
     private function findOrCreateBusiness(string $legalName = ''): Business
     {
-        $sanitisedName = Str::of($legalName)->trim()->substr(0, 256)->title();
-
         return $this->application->refresh()->businesses->first(
-            fn ($business) => $business->business_legal_name === $sanitisedName
-        ) ?: $this->application->people()->save(Business::make());
+            fn ($business) => $business->business_legal_name === $legalName
+        ) ?: $this->application->businesses()->save(Business::make());
     }
 
     private function findOrCreateAddress(ResourcesAddress $kycAddress): Address
     {
         return $this->application->refresh()->addresses->first(
-            function ($address) use ($kycAddress) {
-                return Str::of($kycAddress->number)->trim()->substr(0, 40)->upper()->exactly($address->street_number) &&
-                Str::of($kycAddress->street)->trim()->afterLast(' ')->substr(0, 50)->title()->exactly($address->street_type) &&
-                Str::of($kycAddress->street)->trim()->beforeLast(' ')->substr(0, 256)->title()->exactly($address->street_name) &&
-                Str::of($kycAddress->suburb)->trim()->substr(0, 256)->title()->exactly($address->suburb) &&
-                Str::of($kycAddress->state)->trim()->substr(0, 256)->upper()->exactly($address->state) &&
-                Str::of($kycAddress->postalCode)->trim()->substr(0, 20)->exactly($address->postcode) &&
-                Str::of($kycAddress->countryName)->exactly($address->country);
-            }
+            fn ($address) => $kycAddress->sanitisedStreetNumber() === $address->street_number &&
+                $kycAddress->sanitisedStreetType() === $address->street_type &&
+                $kycAddress->sanitisedStreetName() === $address->street_name &&
+                $kycAddress->sanitisedSuburb() === $address->suburb &&
+                $kycAddress->sanitisedState() === $address->state &&
+                $kycAddress->sanitisedPostcode() === $address->postcode &&
+                $kycAddress->countryName === $address->country
         ) ?: $this->application->addresses()->save(Address::make());
     }
 
     private function findOrCreateOccupancy(Address $address, Person $person): Occupancy
     {
         return $this->application->refresh()->occupancies->first(
-            fn ($occupancy) => $occupancy->address_id === $address->id && $occupancy->person_id === $person->id
+            fn ($occupancy) => $occupancy->address_id === $address->id
+                && $occupancy->person_id === $person->id
         ) ?: $this->application->occupancies()->save(Occupancy::make());
     }
 }

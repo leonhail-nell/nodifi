@@ -90,4 +90,31 @@ class EntityDetails extends FlexibleDataTransferObject
             'duns' => (string) data_get($parameters, 'duns', ''),
         ] + $parameters);
     }
+
+    public function sanitisedAbn(): string
+    {
+        return Str::of($this->businessNumber)->trim()->toString();
+    }
+
+    public function sanitisedAcn(): string
+    {
+        return Str::of($this->companyNumber)->trim()->toString();
+    }
+
+    public function sanitisedLegalBusinessName(): string
+    {
+        return Str::of($this->legalBusinessName)
+            ->trim()
+            ->substr(0, 255)
+            ->title()
+            ->toString();
+    }
+
+    public function sanitisedLineOfBusiness(): string
+    {
+        return Str::of($this->lineOfBusiness)
+            ->trim()
+            ->substr(0, 80)
+            ->toString();
+    }
 }

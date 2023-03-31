@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Nodifi\SimpleKyc\Verify\Resources;
 
+use Illuminate\Support\Str;
 use Spatie\DataTransferObject\FlexibleDataTransferObject;
 
 class EntityDetail extends FlexibleDataTransferObject
@@ -67,5 +68,14 @@ class EntityDetail extends FlexibleDataTransferObject
             'fairTrading' => data_get($parameters, 'fairTrading') ?: null,
             'trusts' => data_get($parameters, 'trusts') ?: null,
         ] + $parameters);
+    }
+
+    public function sanitisedName(): string
+    {
+        return Str::of($this->name)
+            ->trim()
+            ->substr(0, 255)
+            ->title()
+            ->toString();
     }
 }
