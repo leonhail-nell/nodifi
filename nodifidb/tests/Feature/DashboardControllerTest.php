@@ -3,6 +3,7 @@
 namespace Tests\Feature;
 
 use App\Models\Application\Application;
+use App\Nodifi\Enum\Values\ApplicationStatus;
 use App\User;
 use Illuminate\Support\Facades\Date;
 use Illuminate\Testing\TestResponse;
@@ -197,6 +198,44 @@ class DashboardControllerTest extends TenantedTestCase
             ->assertOk()
             ->tap(function (TestResponse $response) {
                 $this->assertEquals(2, $response->json('data.metrics.applications.label'));
+            });
+    }
+
+    /**
+     * @test
+     */
+    public function it_returns_settled_applications_based_on_settlement_date()
+    {
+        $user = User::firstWhere('username', 'testing.user');
+
+        $user->ownedApplications()->saveMany([
+            Application::factory()->settled()->make()->forceCreate([
+                'created_at' => Date::now()->subYear(),
+                'settlement_date' => Date::now()->subDays(31),
+            ]),
+            Application::factory()->settled()->make()->forceCreate([
+                'created_at' => Date::now()->subYear(),
+                'settlement_date' => Date::now(),
+            ]),
+            Application::factory()->settled()->make()->forceCreate([
+                'created_at' => Date::now()->subYear(),
+                'settlement_date' => Date::now()->subYear(),
+            ]),
+        ]);
+
+        // There is behaviour that assumes applications are *always* created as DRAFT, in this instance we need to override it.
+        $user->ownedApplications->map(fn (Application $a) => $a->update(['status' => ApplicationStatus::closedWon()]));
+
+        $this
+            ->getJson(route('dashboard', [
+                'data' => [
+                    'unit' => 'days',
+                    'interval' => 60,
+                ],
+            ]), $this->authenticateAs($user))
+            ->assertOk()
+            ->tap(function (TestResponse $response) {
+                $this->assertEquals(2, $response->json('data.metrics.settlements.label'));
             });
     }
 }

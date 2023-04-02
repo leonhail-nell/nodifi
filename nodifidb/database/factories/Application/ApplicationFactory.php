@@ -166,7 +166,9 @@ class ApplicationFactory extends Factory
         return $this->afterCreating(function (Application $application) {
             $application->sub()->save(Sub::factory()->settled()->make());
             $application->users()->attach($application->owner_user_id);
-        });
+        })->state(fn () => [
+            'status' => ApplicationStatus::closedWon(),
+        ]);
     }
 
     public function lost()
