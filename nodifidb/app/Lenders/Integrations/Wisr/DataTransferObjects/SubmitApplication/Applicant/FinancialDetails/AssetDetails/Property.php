@@ -28,8 +28,8 @@ final class Property extends DataTransferObject
     public static function fromModel(Asset $asset): self
     {
         return new static([
-            'isMortgaged' => $asset->liabilities->isNotEmpty(),
-            'mortgageDetails' => MortgageDetails::fromModel($asset->liabilities->first()),
+            'isMortgaged' => $isMortgaged = $asset->liabilities->isNotEmpty(),
+            'mortgageDetails' => $isMortgaged ? MortgageDetails::fromModel($asset->liabilities->first()) : null,
             'value' => $asset->asset_value,
         ]);
     }

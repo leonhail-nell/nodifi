@@ -40,4 +40,13 @@ final class AssetDetailsTest extends ApplicationSubmissionTest
         $this->assertSame(1000.00, $property['mortgageDetails']['balance']);
         $this->assertTrue($property['mortgageDetails']['isInvestmentProperty']);
     }
+
+    /** @test */
+    public function it_handles_a_property_without_liability()
+    {
+        $asset = $this->traveler->getApplication()->getPrimaryPerson()->assets->first->isProperty();
+        $asset->liabilities->each->delete();
+
+        $this->assertNull(Property::fromModel($asset->refresh())->toArray()['mortgageDetails']);
+    }
 }
