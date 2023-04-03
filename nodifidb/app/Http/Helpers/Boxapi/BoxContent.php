@@ -24,7 +24,7 @@ trait BoxContent
     {
         $url = $this->api_url."/folders/$folder_id/items?limit=".config('boxapi.folder_limit');
 
-        return $this->get($url);
+        return $this->get($url) ?: [];
     }
 
     /* Create folder */
