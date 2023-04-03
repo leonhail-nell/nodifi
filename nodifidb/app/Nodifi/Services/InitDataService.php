@@ -10,6 +10,7 @@ use App\Models\Application\Group;
 use App\Models\Application\Lender;
 use App\Models\Flex\Flow;
 use App\Models\Flex\FlowStatus;
+use App\Nodifi\CalculationEngine;
 use App\Nodifi\Enum\Values\ApplicationType;
 use App\Nodifi\Service;
 use App\Nodifi\Services\EvaluateStepStatesService as EvaluateService;
@@ -366,7 +367,10 @@ class InitDataService extends Service
 
     private function runCalculate(): void
     {
-        (new CalculateService(['data' => ['application-id' => $this->application]]))->runService();
+        $this->application->setRelation(
+            'calculation',
+            CalculationEngine::calculateValuesInApplication($this->application),
+        );
     }
 
     private function getUrlFlowSlug(string $slug): string

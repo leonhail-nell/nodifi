@@ -54,15 +54,14 @@ abstract class CalculationEngine
         ]);
 
         // Create a calculation record in the database.
-        return tap(Calculation::make()->forceCreate([
-            'application_id' => $application->getKey(),
+        return $application->calculation()->forceCreate([
             'application_type' => $application->applicationType(),
             'loan_amount' => $application->loanAmount(),
             'primary_applicant_id' => $application->primaryApplicantId(),
             'primary_applicant_type' => $application->primaryApplicantType(),
             'app_loan_type' => $application->appLoanType(),
             'application_name' => $application->applicationName(),
-        ]), fn (Calculation $calculation) => $application->setRelation('calculation', $calculation));
+        ]);
     }
 
     public static function getCalculableResources()
