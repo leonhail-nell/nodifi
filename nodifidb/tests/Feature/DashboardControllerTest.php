@@ -161,6 +161,9 @@ class DashboardControllerTest extends TenantedTestCase
             ]),
         ]);
 
+        // There is behaviour that assumes applications are *always* created as DRAFT, in this instance we need to override it.
+        $user->ownedApplications->map(fn (Application $a) => $a->update(['status' => ApplicationStatus::submitted()]));
+
         $this
             ->getJson(route('dashboard', [
                 'data' => [
@@ -188,6 +191,9 @@ class DashboardControllerTest extends TenantedTestCase
             ]),
         ]);
 
+        // There is behaviour that assumes applications are *always* created as DRAFT, in this instance we need to override it.
+        $user->ownedApplications->map(fn (Application $a) => $a->update(['status' => ApplicationStatus::submitted()]));
+
         $this
             ->getJson(route('dashboard', [
                 'data' => [
@@ -210,15 +216,15 @@ class DashboardControllerTest extends TenantedTestCase
 
         $user->ownedApplications()->saveMany([
             Application::factory()->settled()->make()->forceCreate([
-                'created_at' => Date::now()->subYear(),
+                'created_at' => Date::now(),
                 'settlement_date' => Date::now()->subDays(31),
             ]),
             Application::factory()->settled()->make()->forceCreate([
-                'created_at' => Date::now()->subYear(),
+                'created_at' => Date::now(),
                 'settlement_date' => Date::now(),
             ]),
             Application::factory()->settled()->make()->forceCreate([
-                'created_at' => Date::now()->subYear(),
+                'created_at' => Date::now(),
                 'settlement_date' => Date::now()->subYear(),
             ]),
         ]);
@@ -236,6 +242,38 @@ class DashboardControllerTest extends TenantedTestCase
             ->assertOk()
             ->tap(function (TestResponse $response) {
                 $this->assertEquals(2, $response->json('data.metrics.settlements.label'));
+            });
+    }
+
+    /**
+     * @test
+     */
+    public function it_ignores_drafts_in_application_count()
+    {
+        $user = User::firstWhere('username', 'testing.user');
+
+        $user->ownedApplications()->saveMany([
+            Application::factory()->settled()->make([
+                'created_at' => Date::now(),
+            ]),
+            Application::factory()->make([
+                'created_at' => Date::now(),
+            ]),
+        ]);
+
+        // There is behaviour that assumes applications are *always* created as DRAFT, in this instance we need to override it.
+        $user->ownedApplications->first()->update(['status' => ApplicationStatus::approved()]);
+
+        $this
+            ->getJson(route('dashboard', [
+                'data' => [
+                    'unit' => 'days',
+                    'interval' => 60,
+                ],
+            ]), $this->authenticateAs($user))
+            ->assertOk()
+            ->tap(function (TestResponse $response) {
+                $this->assertEquals(1, $response->json('data.metrics.applications.label'));
             });
     }
 }

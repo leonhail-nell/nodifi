@@ -50,15 +50,13 @@ class DashboardMetrics implements Responsable
             function (): array {
                 $daysCondition = Date::today()->sub(sprintf('%d %s', $this->interval, $this->unit));
 
-                ray($this->request->user()->ownedApplications->pluck('status'));
-
                 $calculations = $this->request->user()->ownedApplications()
-                    ->selectRaw('count(case when created_at >= ? and archived_at IS NULL then 1 end) as applications', [$daysCondition])
+                    ->selectRaw("count(case when created_at >= ? and archived_at IS NULL and status != 'Draft' then 1 end) as applications", [$daysCondition])
                     ->selectRaw("count(case when settlement_date >= ? and status = 'Closed - Won' then 1 end) as settlements", [$daysCondition])
-                    ->selectRaw("count(case when created_at >= ? and status = 'Review' then 1 end) as review", [$daysCondition])
-                    ->selectRaw("count(case when created_at >= ? and status = 'Submitted' then 1 end) as submitted", [$daysCondition])
-                    ->selectRaw("count(case when created_at >= ? and status = 'Approved' then 1 end) as approved", [$daysCondition])
-                    ->selectRaw("count(case when created_at >= ? and status = 'Committed' then 1 end) as committed", [$daysCondition])
+                    ->selectRaw("count(case when created_at >= ? and status = 'Review' and archived_at IS NULL then 1 end) as review", [$daysCondition])
+                    ->selectRaw("count(case when created_at >= ? and status = 'Submitted' and archived_at IS NULL then 1 end) as submitted", [$daysCondition])
+                    ->selectRaw("count(case when created_at >= ? and status = 'Approved' and archived_at IS NULL then 1 end) as approved", [$daysCondition])
+                    ->selectRaw("count(case when created_at >= ? and status = 'Committed' and archived_at IS NULL then 1 end) as committed", [$daysCondition])
                     ->first()
                     ->toArray() ?: $this->defaults();
 
