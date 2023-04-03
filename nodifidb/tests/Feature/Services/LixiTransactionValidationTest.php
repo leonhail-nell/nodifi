@@ -406,6 +406,132 @@ class LixiTransactionValidationTest extends TenantedTestCase
             ->assertStatus(422);
     }
 
+    /** @test */
+    public function it_requires_an_active_introducer()
+    {
+        Passport::actingAs($this->resolveActor('admin'));
+
+        User::factory()->inactive()->create([
+            'email' => 'tnf.test@nodifi.test',
+        ]);
+
+        $this
+            ->postJson(route('run-service', 'lixi-transaction'), [
+                'lixi' => [
+                    'Package' => [
+                        'Content' => [
+                            'Application' => [
+                                'SalesChannel' => [
+                                    'Introducer' => [
+                                        '@IntroducerID' => 'tnf.test@nodifi.test',
+                                    ],
+                                ],
+                            ],
+                        ],
+                    ],
+                ],
+            ])
+            ->assertJsonValidationErrors('lixi.Package.Content.Application.SalesChannel.Introducer.@IntroducerID')
+            ->assertStatus(422);
+    }
+
+    /** @test */
+    public function it_allows_empty_introducer_if_loanwriter_is_present()
+    {
+        Passport::actingAs($actor = $this->resolveActor('admin'));
+
+        User::factory()->active()->create([
+            'email' => 'hybrid.test@nodifi.test',
+        ]);
+
+        $this
+            ->postJson(route('run-service', 'lixi-transaction'), [
+                'lixi' => [
+                    'Package' => [
+                        'Content' => [
+                            'Application' => [
+                                'PersonApplicant' => [
+                                    [
+                                        '@UniqueID' => 'ABC123',
+                                        '@PrimaryApplicant' => 'Yes',
+                                        'Contact' => [
+                                            'EmailAddress' => [
+                                                ['email' => 'applicant@nodifi.test'],
+                                            ],
+                                        ],
+                                    ],
+                                ],
+                                'SalesChannel' => [
+                                    'Introducer' => [
+                                        '@IntroducerID' => null,
+                                    ],
+                                    'LoanWriter' => [
+                                        'Contact' => [
+                                            '@Email' => 'hybrid.test@nodifi.test',
+                                        ],
+                                    ],
+                                ],
+                            ],
+                        ],
+                    ],
+                ],
+                'users' => [
+                    'id' => $actor->id,
+                ],
+                'groups' => [
+                    'id' => $actor->groups->first()->id,
+                ],
+            ])
+            ->assertCreated();
+    }
+
+    /** @test */
+    public function it_allows_missing_introducer_if_loanwriter_is_present()
+    {
+        Passport::actingAs($actor = $this->resolveActor('admin'));
+
+        User::factory()->active()->create([
+            'email' => 'hybrid.test@nodifi.test',
+        ]);
+
+        $this
+            ->postJson(route('run-service', 'lixi-transaction'), [
+                'lixi' => [
+                    'Package' => [
+                        'Content' => [
+                            'Application' => [
+                                'PersonApplicant' => [
+                                    [
+                                        '@UniqueID' => 'ABC123',
+                                        '@PrimaryApplicant' => 'Yes',
+                                        'Contact' => [
+                                            'EmailAddress' => [
+                                                ['email' => 'applicant@nodifi.test'],
+                                            ],
+                                        ],
+                                    ],
+                                ],
+                                'SalesChannel' => [
+                                    'LoanWriter' => [
+                                        'Contact' => [
+                                            '@Email' => 'hybrid.test@nodifi.test',
+                                        ],
+                                    ],
+                                ],
+                            ],
+                        ],
+                    ],
+                ],
+                'users' => [
+                    'id' => $actor->id,
+                ],
+                'groups' => [
+                    'id' => $actor->groups->first()->id,
+                ],
+            ])
+            ->assertCreated();
+    }
+
     public function invalidPackageProvider(): iterable
     {
         yield 'Empty' => [[]];

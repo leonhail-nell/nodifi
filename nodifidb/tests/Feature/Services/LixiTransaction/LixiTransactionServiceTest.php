@@ -5,9 +5,11 @@ namespace Tests\Feature\Services\LixiTransaction;
 use App\Events\Services\TriggeredService;
 use App\Models\Application\Application;
 use App\Models\Application\Group;
+use App\Models\Application\Lead;
 use App\Models\Application\Person;
 use App\Nodifi\Enum\Kinds\Loan as LoanKind;
 use App\Nodifi\Enum\Values\ApplicationType;
+use App\Nodifi\Enum\Values\Form;
 use App\Nodifi\Enum\Values\LoanType;
 use App\User;
 use Illuminate\Support\Arr;
@@ -329,7 +331,200 @@ class LixiTransactionServiceTest extends TenantedTestCase
         $this->assertSame(1, $application->expenses->count());
         $this->assertSame(1, $application->occupancies->count());
         $this->assertSame(2, $application->users->count());
+        $this->assertNull($application->hybrid_tnf);
+
+        $this->assertTrue($application->leads()->doesntExist());
 
         Storage::assertExists("lixi-request-{$response->headers->get('X-Request-ID')}");
+    }
+
+    /** @test */
+    public function it_identfies_a_hybrid_tick_n_flick_application()
+    {
+        Storage::fake();
+        Event::fake(TriggeredService::class);
+
+        $actor = tap($this->resolveActor('admin'), function (User $actor) {
+            Passport::actingAs($actor);
+
+            $actor->groups()->create([
+                'name' => 'My Group',
+                'can_own_applications' => 1,
+            ]);
+
+            $actor->load('groups');
+        });
+
+        $owner = tap(User::factory()->active()->create([
+            'email' => 'chris.sims@introducer.test',
+        ]), fn (User $user) => $user->groups()->attach($actor->groups->firstWhere('name', 'My Group')));
+
+        $response = $this
+            ->postJson(route('run-service', 'lixi-transaction'), [
+                'lixi' => $this->fixture('lixi/package/mycrm-2521440-tnf'),
+                'loans' => [
+                    'application_type' => 'Consumer - Individual - Non Borrowing Spouse',
+                ],
+                'groups' => [
+                    'id' => $actor->groups->firstWhere('name', 'My Group')->getKey(),
+                ],
+                'users' => [
+                    'id' => $actor->getKey(),
+                ],
+            ])
+            ->assertCreated();
+
+        /** @var \App\Models\Application\Application $application */
+        $application = Application::query()
+            ->with('owner', 'users', 'group', 'loan', 'calculation', 'addresses', 'people', 'businesses', 'liabilities', 'assets', 'incomes', 'expenses', 'occupancies')
+            ->firstWhere('guid', $response->json('application.guid'));
+
+        $this->assertNotNull($application);
+
+        $this->assertTrue($application->owner->is($owner));
+        $this->assertTrue($application->group->is($owner->groups->firstWhere('name', 'My Group')));
+
+        $this->assertTrue($application->users->contains('id', $actor->getKey()));
+
+        $this->assertNull($application->loan);
+
+        $this->assertNull($application->calculation);
+
+        $this->assertSame(10, $application->addresses->count());
+        $this->assertSame(1, $application->people->count());
+        $this->assertSame(0, $application->businesses->count());
+        $this->assertSame(0, $application->liabilities->count());
+        $this->assertSame(14, $application->assets->count());
+        $this->assertSame(3, $application->incomes->count());
+        $this->assertSame(1, $application->expenses->count());
+        $this->assertSame(1, $application->occupancies->count());
+        $this->assertSame(2, $application->users->count());
+        $this->assertNull($application->hybrid_tnf);
+
+        $this->assertDatabaseHas(Lead::class, [
+            'application_id' => $application->id,
+            'form' => Form::tickNFlick(),
+            'form_version' => 1,
+            'application_type' => 'Consumer - Individual - Non Borrowing Spouse',
+            'loan_type' => 'Asset Finance',
+            'finance_for_business_purposes' => 'No',
+            'person_1_first_name' => 'Kick',
+            'person_1_middle_name' => null,
+            'person_1_last_name' => 'Butt',
+            'person_1_email' => 'elliot.bloem+2@nodifi.com.au',
+            'person_1_mobile' => '0419845874',
+            'person_1_other_phone' => null,
+        ]);
+
+        Storage::assertExists("lixi-request-{$response->headers->get('X-Request-ID')}");
+    }
+
+    /** @test */
+    public function it_preferences_tick_n_flick_when_introducer_and_loan_writer_are_present()
+    {
+        Storage::fake();
+        Event::fake(TriggeredService::class);
+
+        $actor = tap($this->resolveActor('admin'), function (User $actor) {
+            Passport::actingAs($actor);
+
+            $actor->groups()->create([
+                'name' => 'My Group',
+                'can_own_applications' => 1,
+            ]);
+
+            $actor->load('groups');
+        });
+
+        $owner = tap(User::factory()->active()->create([
+            'email' => 'chris.sims@introducer.test',
+        ]), fn (User $user) => $user->groups()->attach($actor->groups->firstWhere('name', 'My Group')));
+
+        tap(User::factory()->active()->create([
+            'email' => 'chris.sims@nodifi.test',
+        ]), fn (User $user) => $user->groups()->attach($actor->groups->firstWhere('name', 'My Group')));
+
+        $lixi = $this->fixture('lixi/package/mycrm-2521440-tnf');
+
+        Arr::set($lixi, 'Package.Content.Application.SalesChannel.LoanWriter', [
+            'Contact' => [
+                '@Email' => 'chris.sims@nodifi.test',
+            ],
+        ]);
+
+        $response = $this
+            ->postJson(route('run-service', 'lixi-transaction'), [
+                'lixi' => $lixi,
+                'loans' => [
+                ],
+                'groups' => [
+                    'id' => $actor->groups->firstWhere('name', 'My Group')->getKey(),
+                ],
+                'users' => [
+                    'id' => $actor->getKey(),
+                ],
+            ])
+            ->assertCreated();
+
+        /** @var \App\Models\Application\Application $application */
+        $application = Application::query()
+            ->with('owner', 'users', 'group', 'loan', 'calculation', 'addresses', 'people', 'businesses', 'liabilities', 'assets', 'incomes', 'expenses', 'occupancies')
+            ->firstWhere('guid', $response->json('application.guid'));
+
+        $this->assertNotNull($application);
+
+        $this->assertTrue($application->owner->is($owner));
+        $this->assertNull($application->hybrid_tnf);
+    }
+
+    /** @test */
+    public function it_requires_one_of_loan_writer_or_introducer()
+    {
+        Storage::fake();
+        Event::fake(TriggeredService::class);
+
+        $actor = tap($this->resolveActor('admin'), function (User $actor) {
+            Passport::actingAs($actor);
+
+            $actor->groups()->create([
+                'name' => 'My Group',
+                'can_own_applications' => 1,
+            ]);
+
+            $actor->load('groups');
+        });
+
+        tap(User::factory()->active()->create([
+            'email' => 'chris.sims@introducer.test',
+        ]), fn (User $user) => $user->groups()->attach($actor->groups->firstWhere('name', 'My Group')));
+
+        tap(User::factory()->active()->create([
+            'email' => 'chris.sims@nodifi.test',
+        ]), fn (User $user) => $user->groups()->attach($actor->groups->firstWhere('name', 'My Group')));
+
+        $lixi = $this->fixture('lixi/package/mycrm-2521440-tnf');
+
+        Arr::forget($lixi, 'Package.Content.Application.SalesChannel.Introducer');
+
+        $this
+            ->postJson(route('run-service', 'lixi-transaction'), [
+                'lixi' => $lixi,
+                'loans' => [
+                ],
+                'groups' => [
+                    'id' => $actor->groups->firstWhere('name', 'My Group')->getKey(),
+                ],
+                'users' => [
+                    'id' => $actor->getKey(),
+                ],
+            ])
+        ->assertJsonValidationErrors([
+            'lixi.Package.Content.Application.SalesChannel.LoanWriter',
+            'lixi.Package.Content.Application.SalesChannel.LoanWriter.Contact.@Email',
+            'lixi.Package.Content.Application.SalesChannel.Introducer',
+            'lixi.Package.Content.Application.SalesChannel.Introducer.@IntroducerID',
+        ]);
+
+        $this->assertDatabaseCount(Application::class, 0);
     }
 }

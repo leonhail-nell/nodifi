@@ -9,6 +9,10 @@ class AssociatesCalculation extends LixiAction
 {
     public function execute(): void
     {
+        if ($this->getApplication()->leads()->exists()) {
+            return;
+        }
+
         $this->getApplication()->calculation()->save(
             Calculation::make()->forceFill([
                 'application_type' => ApplicationType::consumerIndividual()->value,

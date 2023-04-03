@@ -5,6 +5,7 @@ namespace App\Nodifi\Lixi;
 use App\Nodifi\Concerns\Makeable;
 use App\Nodifi\Lixi\Resources\Package;
 use App\Nodifi\Lixi\Resources\Package\Content\Application;
+use App\Nodifi\Lixi\Resources\Package\Content\Application\SalesChannel\Introducer;
 use RecursiveArrayIterator;
 use RecursiveIteratorIterator;
 
@@ -115,5 +116,20 @@ class LixiPackage
         }
 
         return $references;
+    }
+
+    public function isTickNFlick(): bool
+    {
+        return $this->package->content->application->salesChannel?->introducer instanceof Introducer;
+    }
+
+    public function getBroker(): PackageBroker
+    {
+        return new PackageBroker([
+            'email' => match (true) {
+                $this->isTickNFlick() => $this->package->content->application->salesChannel->introducer->introducerID,
+                default => $this->package->content->application->salesChannel->loanWriter->contact->email,
+            },
+        ]);
     }
 }

@@ -3,6 +3,7 @@
 namespace App\Http\Requests;
 
 use App\Nodifi\Enum\Kinds\Loan;
+use App\Nodifi\Enum\Values\ApplicationType;
 use App\Nodifi\Enum\Values\LoanProduct;
 use App\Nodifi\Enum\Values\LoanType;
 use App\Nodifi\Lixi\Enum\SupportedTransactionType;
@@ -38,10 +39,19 @@ class LixiTransactionRequest extends FormRequest
                 },
             ],
             'lixi.Package.Content.Application.SalesChannel.LoanWriter' => [
-                'required',
+                'required_without:lixi.Package.Content.Application.SalesChannel.Introducer',
             ],
             'lixi.Package.Content.Application.SalesChannel.LoanWriter.Contact.@Email' => [
-                'required',
+                'required_without:lixi.Package.Content.Application.SalesChannel.Introducer.@IntroducerID',
+                'email',
+                Rule::exists('users', 'email')->where('active', 1),
+            ],
+            'lixi.Package.Content.Application.SalesChannel.Introducer' => [
+                'required_without:lixi.Package.Content.Application.SalesChannel.LoanWriter',
+            ],
+            'lixi.Package.Content.Application.SalesChannel.Introducer.@IntroducerID' => [
+                'nullable',
+                'required_without:lixi.Package.Content.Application.SalesChannel.LoanWriter.Contact.@Email',
                 'email',
                 Rule::exists('users', 'email')->where('active', 1),
             ],
@@ -67,6 +77,10 @@ class LixiTransactionRequest extends FormRequest
                 'nullable',
                 Rule::in(LoanProduct::toArray()),
             ],
+            'loans.application_type' => [
+                'nullable',
+                Rule::in(ApplicationType::toArray()),
+            ],
         ];
     }
 
@@ -74,8 +88,12 @@ class LixiTransactionRequest extends FormRequest
     {
         return [
             'lixi.Package.SchemaVersion.@LIXITransactionType.in' => 'Supported LIXI transaction types are: '.implode(', ', SupportedTransactionType::cases()),
-            'lixi.Package.Content.Application.SalesChannel.LoanWriter.required' => 'The LoanWriter must be specified.',
+            'lixi.Package.Content.Application.SalesChannel.LoanWriter.required_without' => 'The LoanWriter must be specified when Introducer is not set.',
+            'lixi.Package.Content.Application.SalesChannel.LoanWriter.Contact.@Email.required_without' => 'The LoanWriter email must be specified when Introducer is not set.',
             'lixi.Package.Content.Application.SalesChannel.LoanWriter.Contact.@Email.exists' => 'The LoanWriter must exist in the Nodifi platform.',
+            'lixi.Package.Content.Application.SalesChannel.Introducer.required_without' => 'The Introducer must be specified when LoanWriter is not set.',
+            'lixi.Package.Content.Application.SalesChannel.Introducer.@IntroducerID.required_without' => 'The Introducer email must be specified when LoanWriter is not set.',
+            'lixi.Package.Content.Application.SalesChannel.Introducer.@IntroducerID.exists' => 'The Introducer must exist in the Nodifi platform.',
             'loans.kind.in' => 'Supported loan kinds are: '.implode(', ', array_keys(Loan::toArray())),
             'loans.type.in' => 'Supported loan types are: '.implode(', ', LoanType::toArray()),
             'loans.product.in' => 'Supported loan products are: '.implode(', ', LoanProduct::toArray()),

@@ -10,6 +10,10 @@ class AssociateLoan extends LixiAction
 {
     public function execute(): void
     {
+        if ($this->getApplication()->leads()->exists()) {
+            return;
+        }
+
         $this->getApplication()->loan()->save(ApplicationLoan::make()->forceFill([
             'kind_id' => $this->request->input('loans.kind') ?: Loan::individual()->value,
             'loan_type' => $this->request->input('loans.type') ?: LoanType::assetFinance()->value,

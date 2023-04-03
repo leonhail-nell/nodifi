@@ -11,6 +11,8 @@ use Laravel\Nova\Http\Requests\NovaRequest;
 
 class Refresh extends DestructiveAction
 {
+    public $withoutActionEvents = true;
+
     /**
      * Perform the action on the given models.
      */

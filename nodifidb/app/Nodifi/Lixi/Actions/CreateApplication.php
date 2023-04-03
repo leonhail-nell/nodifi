@@ -45,7 +45,7 @@ class CreateApplication extends LixiAction
         $application->owner()->associate(
             User::query()
                 ->active()
-                ->firstWhere('email', $this->getPackage()->application()->salesChannel->loanWriter->contact->email)
+                ->firstWhere('email', $this->getPackage()->getBroker()->email)
         );
     }
 }
