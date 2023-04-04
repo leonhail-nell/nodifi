@@ -40,11 +40,6 @@ class AssetCategory extends BaseEnum implements Nodifiable
         ];
     }
 
-    public static function lenderDefault(): ?BaseEnum
-    {
-        return static::otherGoods();
-    }
-
     public function nodifiEnum(): string
     {
         return Purchase::class;
