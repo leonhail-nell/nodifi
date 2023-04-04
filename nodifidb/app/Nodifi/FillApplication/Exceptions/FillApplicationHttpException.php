@@ -18,6 +18,8 @@ class FillApplicationHttpException extends HttpException
 
     public const DATA_UNAVAILABLE = 'Cannot fill application as the requested data is unavailable.';
 
+    public const LOGIN_FAILED = 'Failed to log in to external provider. Your credentials may be incorrect';
+
     public static function applicationMissingLoan(): static
     {
         return new static(Response::HTTP_BAD_REQUEST, static::LOAN_MISSING);
@@ -36,5 +38,10 @@ class FillApplicationHttpException extends HttpException
     public static function dataUnavailable(): static
     {
         return new static(Response::HTTP_BAD_REQUEST, static::DATA_UNAVAILABLE);
+    }
+
+    public static function failedLogin(Throwable $previous = null): static
+    {
+        return new static(Response::HTTP_BAD_REQUEST, static::LOGIN_FAILED, $previous);
     }
 }

@@ -11,13 +11,9 @@ trait HasPayloads
     {
         $path = base_path("tests/fixtures/{$fixture}.json");
 
-        dump($path);
-
         if (! file_exists($path)) {
             Assert::markTestIncomplete("Please check that the `{$fixture}` fixture exists at `{$path}`.");
         }
-
-        dump('found fixture.');
 
         $fixture = file_get_contents($path);
 

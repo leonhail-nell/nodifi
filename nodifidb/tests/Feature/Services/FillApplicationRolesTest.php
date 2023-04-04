@@ -158,6 +158,27 @@ class FillApplicationRolesTest extends TenantedTestCase
     }
 
     /** @test */
+    public function it_fails_login_api_request()
+    {
+        Saloon::fake([
+            new MockResponse($this->fixture('simplekyc-verify-api-response-login-invalid-credentials'), 200),
+        ]);
+
+        $application = $this->makeApplication(false);
+
+        $this
+            ->postJson(
+                route('fill-application-roles'),
+                [
+                    'application-guid' => $application->guid,
+                    'acn' => '020001807',
+                ],
+                $this->authenticateAsActor()
+            )
+        ->assertStatus(Response::HTTP_BAD_REQUEST);
+    }
+
+    /** @test */
     public function it_handles_failed_create_api_request()
     {
         Saloon::fake([

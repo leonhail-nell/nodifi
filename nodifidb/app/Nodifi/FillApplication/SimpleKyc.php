@@ -20,6 +20,7 @@ use App\Nodifi\Enum\Values\EmploymentJobStatus;
 use App\Nodifi\Enum\Values\IncomeSituation;
 use App\Nodifi\Enum\Values\OccupancySituation;
 use App\Nodifi\FillApplication\Exceptions\FillApplicationHttpException;
+use App\Nodifi\SimpleKyc\Exceptions\LoginFailedException;
 use App\Nodifi\SimpleKyc\Exceptions\SimpleKycClientException;
 use App\Nodifi\SimpleKyc\Verify\Contracts\Client;
 use App\Nodifi\SimpleKyc\Verify\Resources\Address as ResourcesAddress;
@@ -107,6 +108,8 @@ class SimpleKyc extends FillApplicationStrategy
             );
         } catch (SimpleKycClientException $ex) {
             throw FillApplicationHttpException::failed($ex);
+        } catch (LoginFailedException $ex) {
+            throw FillApplicationHttpException::failedLogin($ex);
         }
 
         return $this;
