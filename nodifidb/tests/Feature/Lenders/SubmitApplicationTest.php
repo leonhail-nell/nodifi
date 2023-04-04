@@ -139,17 +139,17 @@ class SubmitApplicationTest extends TenantedTestCase
 
     public function lenderProvider(): iterable
     {
-        // yield 'Wisr Secured' => [
-        //     SubmittableApplicationsTestSeeder::APPLICATION_SECURED_WISR,
-        // ];
+        yield 'Wisr Secured' => [
+            SubmittableApplicationsTestSeeder::APPLICATION_SECURED_WISR,
+        ];
 
-        // yield 'Wisr Unsecured' => [
-        //     SubmittableApplicationsTestSeeder::APPLICATION_UNSECURED_WISR,
-        // ];
+        yield 'Wisr Unsecured' => [
+            SubmittableApplicationsTestSeeder::APPLICATION_UNSECURED_WISR,
+        ];
 
-        // yield 'Pepper Consumer Secured' => [
-        //     SubmittableApplicationsTestSeeder::APPLICATION_SECURED_PEPPER,
-        // ];
+        yield 'Pepper Consumer Secured' => [
+            SubmittableApplicationsTestSeeder::APPLICATION_SECURED_PEPPER,
+        ];
 
         yield 'Plenti Unsecured' => [
             SubmittableApplicationsTestSeeder::APPLICATION_UNSECURED_PLENTI,
