@@ -70,4 +70,14 @@ final class AddressTest extends ApplicationSubmissionTest
         $this->assertSame('03/2020', $addressList[1]->toArray()['startDate']);
         $this->assertSame('01/2013', $addressList[2]->toArray()['startDate']);
     }
+
+    /** @test */
+    public function it_omits_address_that_is_not_from_australia()
+    {
+        $occupancy = Occupancy::factory()->previous()->create([
+            'address_id' => ApplicationAddress::factory()->newZealand(),
+        ]);
+
+        $this->assertNull(Address::fromModel($occupancy));
+    }
 }

@@ -34,6 +34,22 @@ class AddressFactory extends Factory
         ]);
     }
 
+    /**
+     * @link https://www.nzpost.co.nz/sites/nz/files/2021-10/adv356-address-and-layout-guide-aug-2021.pdf
+     */
+    public function newZealand()
+    {
+        return $this->state(fn () => [
+            'street_number' => '137',
+            'street_name' => 'Becroft',
+            'street_type' => 'Drive',
+            'suburb' => 'Forrest Hill',
+            'state' => 'Auckland',
+            'postcode' => '0620',
+            'country' => (string) Country::newZealand(),
+        ]);
+    }
+
     public function null()
     {
         return $this->afterMaking(function (Address $address) {

@@ -6,9 +6,11 @@ namespace App\Lenders\Integrations\Wisr\DataTransferObjects;
 
 use App\Models\Application\Occupancy;
 use App\Models\Application\Person;
+use App\Nodifi\Enum\Values\Country;
 use App\Nodifi\Enum\Values\Lookups\Wisr\ResidencyStatus;
 use App\Nodifi\Enum\Values\Lookups\Wisr\State;
 use App\Nodifi\Enum\Values\Lookups\Wisr\StreetType;
+use Illuminate\Support\Str;
 use Spatie\DataTransferObject\DataTransferObject;
 
 final class Address extends DataTransferObject
@@ -58,6 +60,13 @@ final class Address extends DataTransferObject
             return null;
         }
 
+        // Wisr does not accept non-Australian addresses, so we omit those. This
+        // is most relevant for previous address history. Wisr will determine
+        // residential stability during standard credit assessment process.
+        if (Str::of($occupancy->address->country)->is(Country::australia()->value) === false) {
+            return null;
+        }
+
         return new static([
             'endDate' => $occupancy->end_date?->format('m/Y') ?? null,
             'isPrimary' => $occupancy->isCurrent(),
@@ -79,6 +88,7 @@ final class Address extends DataTransferObject
         return $person->occupancies
             ->sortByDesc('start_date')
             ->map(fn (Occupancy $occupancy) => static::fromModel($occupancy))
+            ->filter()
             ->values()
             ->toArray();
     }

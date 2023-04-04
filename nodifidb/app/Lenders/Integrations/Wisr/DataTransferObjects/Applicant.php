@@ -8,7 +8,6 @@ use App\Lenders\Integrations\Wisr\DataTransferObjects\Applicant\Contact;
 use App\Lenders\Integrations\Wisr\DataTransferObjects\Applicant\HouseholdDetails;
 use App\Lenders\Integrations\Wisr\DataTransferObjects\Applicant\Identities;
 use App\Lenders\Integrations\Wisr\DataTransferObjects\Applicant\InvestmentProperty;
-use App\Models\Application\Occupancy;
 use App\Models\Application\Person;
 use App\Nodifi\Enum\Values\Lookups\Wisr\Title;
 use App\Nodifi\Money\Money;
@@ -59,15 +58,6 @@ abstract class Applicant extends DataTransferObject
             'title' => (string) $this->title,
             'totalIncomeBeforeTax' => $this->totalIncomeBeforeTax->toFloat(),
         ]);
-    }
-
-    protected static function mapAddresses(Person $person): array
-    {
-        return $person->occupancies
-            ->sortByDesc('start_date')
-            ->map(fn (Occupancy $occupancy) => Address::fromModel($occupancy))
-            ->values()
-            ->toArray();
     }
 
     protected static function rules(): array
