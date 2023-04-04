@@ -16,7 +16,7 @@ use App\Nodifi\SimpleKyc\Verify\Requests\Search as SearchRequest;
 use App\Nodifi\SimpleKyc\Verify\Resources\CreateApplicationApiResponse;
 use App\Nodifi\SimpleKyc\Verify\Resources\GetApplicationDataApiResponse;
 use App\Nodifi\SimpleKyc\Verify\Resources\SearchApiResponse;
-use Illuminate\Cache\Repository;
+use Illuminate\Contracts\Cache\Repository;
 use Illuminate\Http\Response;
 use Sammyjo20\Saloon\Http\SaloonResponse;
 
@@ -94,13 +94,9 @@ class SimpleKycVerifyClient implements Client
 
     private function request(Request $request, bool $retryRequest = true): SaloonResponse
     {
-        dump($request->defineEndpoint());
-
         $response = $request
             ->setConnector($this->connector)
             ->send();
-
-        dump($response->json());
 
         if ($response->serverError()) {
             throw SimpleKycClientException::serverError($response->json(), $response->status());
