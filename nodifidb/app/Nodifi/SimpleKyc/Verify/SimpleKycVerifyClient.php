@@ -100,6 +100,8 @@ class SimpleKycVerifyClient implements Client
             ->setConnector($this->connector)
             ->send();
 
+        dump($response->json());
+
         if ($response->serverError()) {
             throw SimpleKycClientException::serverError($response->json(), $response->status());
         }
