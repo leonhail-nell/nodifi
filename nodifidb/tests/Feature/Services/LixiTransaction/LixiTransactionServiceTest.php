@@ -527,4 +527,105 @@ class LixiTransactionServiceTest extends TenantedTestCase
 
         $this->assertDatabaseCount(Application::class, 0);
     }
+
+    /**
+     * @test
+     *
+     * @dataProvider missingLeadDetailsProvider
+     */
+    public function it_requires_a_valid_person_applicant_is_specified(
+        callable $destructor
+    ) {
+        Storage::fake();
+        Event::fake(TriggeredService::class);
+
+        $actor = tap($this->resolveActor('admin'), function (User $actor) {
+            Passport::actingAs($actor);
+
+            $actor->groups()->create([
+                'name' => 'My Group',
+                'can_own_applications' => 1,
+            ]);
+
+            $actor->load('groups');
+        });
+
+        tap(User::factory()->active()->create([
+            'email' => 'chris.sims@introducer.test',
+        ]), fn (User $user) => $user->groups()->attach($actor->groups->firstWhere('name', 'My Group')));
+
+        $lixi = $destructor($this->fixture('lixi/package/mycrm-2521440-tnf'));
+
+        $this
+            ->postJson(route('run-service', 'lixi-transaction'), [
+                'lixi' => $lixi,
+                'loans' => [
+                ],
+                'groups' => [
+                    'id' => $actor->groups->firstWhere('name', 'My Group')->getKey(),
+                ],
+                'users' => [
+                    'id' => $actor->getKey(),
+                ],
+            ])
+        ->assertJsonValidationErrors([
+            'lixi.Package.Content.Application.PersonApplicant',
+        ]);
+
+        $this->assertDatabaseCount('application_user', 0);
+        $this->assertDatabaseCount(Application::class, 0);
+    }
+
+    public function missingLeadDetailsProvider(): iterable
+    {
+        yield 'No person applicant' => [
+            fn ($lixi) => tap($lixi, function (&$lixi) {
+                Arr::set($lixi, 'Package.Content.Application.PersonApplicant', []);
+            }),
+        ];
+
+        yield 'No person name' => [
+            fn ($lixi) => tap($lixi, function (&$lixi) {
+                Arr::set($lixi, 'Package.Content.Application.PersonApplicant.0.PersonName', null);
+            }),
+        ];
+
+        yield 'No person contact' => [
+            fn ($lixi) => tap($lixi, function (&$lixi) {
+                Arr::set($lixi, 'Package.Content.Application.PersonApplicant.0.Contact', null);
+            }),
+        ];
+
+        yield 'No person contact details' => [
+            fn ($lixi) => tap($lixi, function (&$lixi) {
+                Arr::set($lixi, 'Package.Content.Application.PersonApplicant.0.Contact.EmailAddress', []);
+                Arr::set($lixi, 'Package.Content.Application.PersonApplicant.0.Contact.Mobile', null);
+                Arr::set($lixi, 'Package.Content.Application.PersonApplicant.0.Contact.HomePhone', null);
+            }),
+        ];
+
+        yield 'Invalid person contact details' => [
+            fn ($lixi) => tap($lixi, function (&$lixi) {
+                Arr::set($lixi, 'Package.Content.Application.PersonApplicant.0.Contact.EmailAddress', [
+                    [
+                        '@Email' => 'notanemail',
+                    ],
+                ]);
+                Arr::set($lixi, 'Package.Content.Application.PersonApplicant.0.Contact.Mobile', [
+                    '@Number' => '088123456',
+                ]);
+                Arr::set($lixi, 'Package.Content.Application.PersonApplicant.0.Contact.HomePhone', [
+                    '@Number' => '0498765432',
+                ]);
+            }),
+        ];
+
+        // 🌶️ but first and last name should each be at least two non-space characters
+        yield 'Invalid person name' => [
+            fn ($lixi) => tap($lixi, function (&$lixi) {
+                Arr::set($lixi, 'Package.Content.Application.PersonApplicant.0.PersonName.@FirstName', ' A ');
+                Arr::set($lixi, 'Package.Content.Application.PersonApplicant.0.PersonName.@Surname', ' B ');
+            }),
+        ];
+    }
 }
