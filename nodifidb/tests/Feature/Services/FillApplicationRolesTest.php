@@ -17,6 +17,7 @@ use App\Nodifi\FillApplication\Exceptions\FillApplicationHttpException;
 use App\User;
 use Illuminate\Http\Response;
 use Illuminate\Support\Collection;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Config;
 use Illuminate\Support\Facades\Date;
 use Ramsey\Uuid\Uuid;
@@ -40,6 +41,7 @@ class FillApplicationRolesTest extends TenantedTestCase
         parent::setUp();
 
         Date::setTestNow(Date::make('2023-01-01'));
+        Cache::clear();
         Config::set('services.simplekyc.polling_attempts', 4);
         Config::set('services.simplekyc.polling_interval', 100);
         Config::set('features.fill_application.enabled', true);
@@ -88,9 +90,6 @@ class FillApplicationRolesTest extends TenantedTestCase
      */
     public function it_fills_roles_for_application(string $fixtureName, array $companyIdentifier, bool $hasExistingBusiness)
     {
-        Config::set('services.simplekyc.polling_attempts', 6);
-        Config::set('services.simplekyc.polling_interval', 1000 * 20);
-
         Saloon::fake([
             new MockResponse($this->fixture('simplekyc-verify-api-response-login-ok'), 200),
             new MockResponse($this->fixture(sprintf('simplekyc-verify-api-response-createApplication-%s', $fixtureName)), 200),
