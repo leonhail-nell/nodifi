@@ -94,6 +94,8 @@ class SimpleKycVerifyClient implements Client
 
     private function request(Request $request, bool $retryRequest = true): SaloonResponse
     {
+        dump($this->cache);
+
         $response = $request
             ->setConnector($this->connector)
             ->send();
