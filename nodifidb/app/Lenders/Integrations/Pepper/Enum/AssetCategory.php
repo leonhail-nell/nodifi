@@ -19,7 +19,6 @@ use Spatie\Enum\Enum as BaseEnum;
  * @method static bool isCaravan(int|string $value = null)
  * @method static bool isMotorbike(int|string $value = null)
  * @method static bool isMarine(int|string $value = null)
- * @method static bool isOtherGoods(int|string $value = null)
  */
 class AssetCategory extends BaseEnum implements Nodifiable
 {
@@ -52,7 +51,6 @@ class AssetCategory extends BaseEnum implements Nodifiable
             'caravan' => 'CARAVAN',
             'motorbike' => 'MOTORBIKE',
             'marine' => 'MARINE',
-            'otherGoods' => 'OTHER GOODS',
         ];
     }
 }
