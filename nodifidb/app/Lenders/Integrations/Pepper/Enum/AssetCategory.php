@@ -35,6 +35,7 @@ class AssetCategory extends BaseEnum implements Nodifiable
             Purchase::boatMoared()->value => static::marine()->value,
             Purchase::boatTrailered()->value => static::marine()->value,
             Purchase::camperTrailer()->value => static::caravan()->value,
+            Purchase::caravan()->value => static::caravan()->value,
             Purchase::jetski()->value => static::marine()->value,
         ];
     }
