@@ -316,7 +316,7 @@ class SimpleKyc extends FillApplicationStrategy
     private function findOrCreatePerson($firstName, $middleName, $lastName): Person
     {
         return $this->application->refresh()->people->first(
-            fn ($person) => $person->first_name === $firstName
+            fn (Person $person) => $person->first_name === $firstName
                 && $person->middle_name == $middleName
                 && $person->last_name == $lastName
         ) ?: $this->application->people()->save(Person::make());
@@ -325,14 +325,14 @@ class SimpleKyc extends FillApplicationStrategy
     private function findOrCreateBusiness(string $legalName = ''): Business
     {
         return $this->application->refresh()->businesses->first(
-            fn ($business) => $business->business_legal_name === $legalName
+            fn (Business $business) => $business->business_legal_name === $legalName
         ) ?: $this->application->businesses()->save(Business::make());
     }
 
     private function findOrCreateAddress(ResourcesAddress $kycAddress): Address
     {
         return $this->application->refresh()->addresses->first(
-            fn ($address) => $kycAddress->sanitisedStreetNumber() === $address->street_number &&
+            fn (Address $address) => $kycAddress->sanitisedStreetNumber() === $address->street_number &&
                 $kycAddress->sanitisedStreetType() === $address->street_type &&
                 $kycAddress->sanitisedStreetName() === $address->street_name &&
                 $kycAddress->sanitisedSuburb() === $address->suburb &&
@@ -345,7 +345,7 @@ class SimpleKyc extends FillApplicationStrategy
     private function findOrCreateOccupancy(Address $address, Person $person): Occupancy
     {
         return $this->application->refresh()->occupancies->first(
-            fn ($occupancy) => $occupancy->address_id === $address->id
+            fn (Occupancy $occupancy) => $occupancy->address_id === $address->id
                 && $occupancy->person_id === $person->id
         ) ?: $this->application->occupancies()->save(Occupancy::make());
     }
