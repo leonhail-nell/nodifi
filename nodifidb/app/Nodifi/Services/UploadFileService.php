@@ -12,7 +12,7 @@ use Illuminate\Validation\Rule;
 class UploadFileService extends Service
 {
     /** Max Size of Storage in Bytes - 4MB */
-    public const MAX_SIZE = 4194304;
+    public const MAX_SIZE = 48000000;
 
     protected $name = 'upload';
 
@@ -53,7 +53,7 @@ class UploadFileService extends Service
             ],
             'files.*' => [
                 'required',
-                'mimetypes:image/jpeg,application/pdf,image/png',
+                'mimetypes:image/jpeg,application/pdf,image/png,application/zip',
             ],
         ]);
 

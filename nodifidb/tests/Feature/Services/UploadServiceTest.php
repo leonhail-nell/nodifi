@@ -117,7 +117,7 @@ class UploadServiceTest extends TenantedTestCase
                     'application' => $application->guid,
                     'prefix' => 'morris',
                     'files' => [
-                        UploadedFile::fake()->create('sample.pdf', 5096),
+                        UploadedFile::fake()->create('sample.pdf', 48000),
                     ],
                 ],
                 $this->authenticateAs($this->resolveActor('user'))
@@ -181,6 +181,7 @@ class UploadServiceTest extends TenantedTestCase
         yield 'image/png' => [fn () => UploadedFile::fake()->image('image.png')];
         yield 'image/jpeg jpeg' => [fn () => UploadedFile::fake()->image('image.jpeg')];
         yield 'image/jpeg jpg' => [fn () => UploadedFile::fake()->image('image.jpg')];
+        yield 'application/zip' => [fn () => UploadedFile::fake()->create('sample.zip')];
     }
 
     public function invalidFileCustomMimeTypeDataProvider(): iterable
