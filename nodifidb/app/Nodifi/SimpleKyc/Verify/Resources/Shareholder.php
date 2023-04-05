@@ -59,18 +59,18 @@ class Shareholder extends FlexibleDataTransferObject
 
     public function isCompany(): bool
     {
-        return strtoupper($this->entityType) === static::ENTITY_TYPE_COMPANY;
+        return Str::of($this->entityType)->upper()->is(static::ENTITY_TYPE_COMPANY);
     }
 
     public function isPerson(): bool
     {
-        return strtoupper($this->entityType) === static::ENTITY_TYPE_PERSON;
+        return Str::of($this->entityType)->upper()->is(static::ENTITY_TYPE_PERSON);
     }
 
     public function sanitisedName(): string
     {
         return Str::of($this->nameUnstructured)
-            ->trim()
+            ->squish()
             ->substr(0, 256)
             ->title()
             ->toString();
@@ -79,7 +79,7 @@ class Shareholder extends FlexibleDataTransferObject
     public function sanitisedFirstName(): string
     {
         return Str::of($this->firstName)
-            ->trim()
+            ->squish()
             ->substr(0, 40)
             ->title()
             ->toString();
@@ -88,7 +88,7 @@ class Shareholder extends FlexibleDataTransferObject
     public function sanitisedMiddleName(): string
     {
         return Str::of($this->middleName)
-            ->trim()
+            ->squish()
             ->substr(0, 40)
             ->title()
             ->toString();
@@ -97,7 +97,7 @@ class Shareholder extends FlexibleDataTransferObject
     public function sanitisedLastName(): string
     {
         return Str::of($this->lastName)
-            ->trim()
+            ->squish()
             ->substr(0, 40)
             ->title()
             ->toString();

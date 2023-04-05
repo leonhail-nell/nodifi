@@ -39,8 +39,11 @@ abstract class FillApplicationStrategy
 
     abstract protected function rules(): array;
 
-    public static function fromStrategy(string $fillStrategy, string $applicationGuid, array $parameters): FillApplicationStrategy
-    {
+    public static function fromStrategy(
+        string $fillStrategy,
+        string $applicationGuid,
+        array $parameters
+    ): FillApplicationStrategy {
         return match ($fillStrategy) {
             static::SIMPLE_KYC => App::make(SimpleKyc::class, [
                 'applicationGuid' => $applicationGuid,

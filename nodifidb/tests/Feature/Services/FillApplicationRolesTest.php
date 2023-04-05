@@ -62,15 +62,11 @@ class FillApplicationRolesTest extends TenantedTestCase
         $application = $this->makeApplication(false);
 
         $this
-            ->postJson(
-                route('fill-application-roles'),
-                [
-                    'application-guid' => $application->guid,
-                    'abn' => '12608580829',
-                ],
-                $this->authenticateAsActor()
-            )
-        ->assertOk();
+            ->postJson(route('fill-application-roles'), [
+                'application-guid' => $application->guid,
+                'abn' => '12608580829',
+            ], $this->authenticateAsActor())
+            ->assertOk();
 
         $this->assertApplication($application->refresh());
 
@@ -99,13 +95,9 @@ class FillApplicationRolesTest extends TenantedTestCase
         $application = $this->makeApplication($hasExistingBusiness);
 
         $this
-            ->postJson(
-                route('fill-application-roles'),
-                [
-                    'application-guid' => $application->guid,
-                ] + $companyIdentifier,
-                $this->authenticateAsActor()
-            )
+            ->postJson(route('fill-application-roles'), [
+                'application-guid' => $application->guid,
+            ] + $companyIdentifier, $this->authenticateAsActor())
         ->assertOk();
 
         $this->assertApplication($application->refresh());
@@ -134,15 +126,11 @@ class FillApplicationRolesTest extends TenantedTestCase
         $application = $this->makeApplication(false);
 
         $this
-            ->postJson(
-                route('fill-application-roles'),
-                [
-                    'application-guid' => $application->guid,
-                    'acn' => '020001807',
-                ],
-                $this->authenticateAsActor()
-            )
-        ->assertOk();
+            ->postJson(route('fill-application-roles'), [
+                'application-guid' => $application->guid,
+                'acn' => '020001807',
+            ], $this->authenticateAsActor())
+            ->assertOk();
 
         // Application is populated.
         $this->assertApplication($application->refresh());
@@ -166,15 +154,11 @@ class FillApplicationRolesTest extends TenantedTestCase
         $application = $this->makeApplication(false);
 
         $this
-            ->postJson(
-                route('fill-application-roles'),
-                [
-                    'application-guid' => $application->guid,
-                    'acn' => '020001807',
-                ],
-                $this->authenticateAsActor()
-            )
-        ->assertStatus(Response::HTTP_BAD_REQUEST);
+            ->postJson(route('fill-application-roles'), [
+                'application-guid' => $application->guid,
+                'acn' => '020001807',
+            ], $this->authenticateAsActor())
+            ->assertStatus(Response::HTTP_BAD_REQUEST);
     }
 
     /** @test */
@@ -188,14 +172,10 @@ class FillApplicationRolesTest extends TenantedTestCase
         $application = $this->makeApplication(false);
 
         $this
-            ->postJson(
-                route('fill-application-roles'),
-                [
-                    'application-guid' => $application->guid,
-                    'acn' => '020001807',
-                ],
-                $this->authenticateAsActor()
-            )
+            ->postJson(route('fill-application-roles'), [
+                'application-guid' => $application->guid,
+                'acn' => '020001807',
+            ], $this->authenticateAsActor())
             ->assertStatus(Response::HTTP_BAD_REQUEST);
 
         // Application has not changed.
@@ -222,14 +202,10 @@ class FillApplicationRolesTest extends TenantedTestCase
         $application = $this->makeApplication(false);
 
         $this
-            ->postJson(
-                route('fill-application-roles'),
-                [
-                    'application-guid' => $application->guid,
-                    'acn' => '020001807',
-                ],
-                $this->authenticateAsActor()
-            )
+            ->postJson(route('fill-application-roles'), [
+                'application-guid' => $application->guid,
+                'acn' => '020001807',
+            ], $this->authenticateAsActor())
             ->assertStatus(Response::HTTP_BAD_REQUEST);
 
         // Application has not changed.
@@ -269,13 +245,10 @@ class FillApplicationRolesTest extends TenantedTestCase
         Saloon::fake([]);
 
         $this
-            ->postJson(
-                route('fill-application-roles'),
-                [
-                    'application-guid' => '',
-                    'abn' => '',
-                ]
-            )
+            ->postJson(route('fill-application-roles'), [
+                'application-guid' => '',
+                'abn' => '',
+            ])
             ->assertUnauthorized();
     }
 
@@ -287,14 +260,10 @@ class FillApplicationRolesTest extends TenantedTestCase
         Config::set('features.fill_application.enabled', false);
 
         $this
-            ->postJson(
-                route('fill-application-roles'),
-                [
-                    'application-guid' => '',
-                    'abn' => '',
-                ],
-                $this->authenticateAsActor()
-            )
+            ->postJson(route('fill-application-roles'), [
+                'application-guid' => '',
+                'abn' => '',
+            ], $this->authenticateAsActor())
             ->assertNotFound();
     }
 
@@ -307,29 +276,31 @@ class FillApplicationRolesTest extends TenantedTestCase
         $application->loan->kind_id = KindsLoan::trust()->value;
         $application->loan->save();
 
-        $response = $this
-            ->postJson(
-                route('fill-application-roles'),
-                [
-                    'application-guid' => $application->guid,
-                    'acn' => '020001807',
-                ],
-                $this->authenticateAsActor()
-            )
+        // Assert response status.
+        $this
+            ->postJson(route('fill-application-roles'), [
+                'application-guid' => $application->guid,
+                'acn' => '020001807',
+            ], $this->authenticateAsActor())
             ->assertStatus(Response::HTTP_BAD_REQUEST);
 
-        $this->assertEquals(
-            FillApplicationHttpException::NOT_COMMERCIAL_COMPANY,
-            $response->json()['message']
-        );
-
-        // Event is logged.
+        // Assert failure event is logged.
         $event = EventLog::whereHas('event', fn ($query) => $query->where('name', SimpleKycRequestSent::NAME))->first();
         $this->assertNotNull($event);
         $this->assertFalse($event->meta['success']);
         $this->assertEquals($application->id, $event->application_id);
         $this->assertEquals($this->actor->id, $event->user_id);
         $this->assertEquals($application->group_id, $event->group_id);
+
+        // Assert correct exception is thrown.
+        $this->expectException(FillApplicationHttpException::class);
+        $this->expectExceptionCode(FillApplicationHttpException::NOT_COMMERCIAL_COMPANY);
+        $this
+            ->withoutExceptionHandling()
+            ->postJson(route('fill-application-roles'), [
+                'application-guid' => $application->guid,
+                'acn' => '020001807',
+            ], $this->authenticateAsActor());
     }
 
     /** @test */
@@ -341,29 +312,31 @@ class FillApplicationRolesTest extends TenantedTestCase
         $application->loan->delete();
         $application->save();
 
-        $response = $this
-            ->postJson(
-                route('fill-application-roles'),
-                [
-                    'application-guid' => $application->guid,
-                    'acn' => '020001807',
-                ],
-                $this->authenticateAsActor()
-            )
+        // Assert status.
+        $this
+            ->postJson(route('fill-application-roles'), [
+                'application-guid' => $application->guid,
+                'acn' => '020001807',
+            ], $this->authenticateAsActor())
             ->assertStatus(Response::HTTP_BAD_REQUEST);
 
-        $this->assertEquals(
-            FillApplicationHttpException::LOAN_MISSING,
-            $response->json()['message']
-        );
-
-        // Event is logged.
+        // Assert failure event is logged.
         $event = EventLog::whereHas('event', fn ($query) => $query->where('name', SimpleKycRequestSent::NAME))->first();
         $this->assertNotNull($event);
         $this->assertFalse($event->meta['success']);
         $this->assertEquals($application->id, $event->application_id);
         $this->assertEquals($this->actor->id, $event->user_id);
         $this->assertEquals($application->group_id, $event->group_id);
+
+        // Assert correct exception is thrown.
+        $this->expectException(FillApplicationHttpException::class);
+        $this->expectExceptionCode(FillApplicationHttpException::MISSING_LOAN);
+        $this
+            ->withoutExceptionHandling()
+            ->postJson(route('fill-application-roles'), [
+                'application-guid' => $application->guid,
+                'acn' => '020001807',
+            ], $this->authenticateAsActor());
     }
 
     public function itFillsRolesForApplicationsDataProvider(): iterable

@@ -73,7 +73,7 @@ class EntityDetail extends FlexibleDataTransferObject
     public function sanitisedName(): string
     {
         return Str::of($this->name)
-            ->trim()
+            ->squish()
             ->substr(0, 256)
             ->title()
             ->toString();

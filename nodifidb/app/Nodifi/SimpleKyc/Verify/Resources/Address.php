@@ -94,7 +94,7 @@ class Address extends FlexibleDataTransferObject
     public function sanitisedStreetNumber(): string
     {
         return Str::of($this->number)
-            ->trim()
+            ->squish()
             ->substr(0, 40)
             ->upper()
             ->toString();
@@ -103,7 +103,7 @@ class Address extends FlexibleDataTransferObject
     public function sanitisedStreetName(): string
     {
         return Str::of($this->street)
-            ->trim()
+            ->squish()
             ->beforeLast(' ')
             ->substr(0, 256)
             ->title()
@@ -113,7 +113,7 @@ class Address extends FlexibleDataTransferObject
     public function sanitisedStreetType(): string
     {
         return Str::of($this->street)
-            ->trim()
+            ->squish()
             ->afterLast(' ')
             ->substr(0, 40)
             ->title()
@@ -123,7 +123,7 @@ class Address extends FlexibleDataTransferObject
     public function sanitisedSuburb(): string
     {
         return Str::of($this->suburb)
-            ->trim()
+            ->squish()
             ->substr(0, 256)
             ->title()
             ->toString();
@@ -132,7 +132,7 @@ class Address extends FlexibleDataTransferObject
     public function sanitisedState(): string
     {
         return Str::of($this->state)
-            ->trim()
+            ->squish()
             ->substr(0, 256)
             ->upper()
             ->toString();
@@ -141,7 +141,7 @@ class Address extends FlexibleDataTransferObject
     public function sanitisedPostcode(): string
     {
         return Str::of($this->postalCode)
-            ->trim()
+            ->squish()
             ->substr(0, 20)
             ->upper()
             ->toString();

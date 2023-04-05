@@ -93,18 +93,18 @@ class EntityDetails extends FlexibleDataTransferObject
 
     public function sanitisedAbn(): string
     {
-        return Str::of($this->businessNumber)->trim()->toString();
+        return Str::of($this->businessNumber)->squish()->toString();
     }
 
     public function sanitisedAcn(): string
     {
-        return Str::of($this->companyNumber)->trim()->toString();
+        return Str::of($this->companyNumber)->squish()->toString();
     }
 
     public function sanitisedLegalBusinessName(): string
     {
         return Str::of($this->legalBusinessName)
-            ->trim()
+            ->squish()
             ->substr(0, 256)
             ->title()
             ->toString();
@@ -113,7 +113,7 @@ class EntityDetails extends FlexibleDataTransferObject
     public function sanitisedLineOfBusiness(): string
     {
         return Str::of($this->lineOfBusiness)
-            ->trim()
+            ->squish()
             ->substr(0, 80)
             ->toString();
     }

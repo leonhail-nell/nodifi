@@ -38,8 +38,11 @@ class SimpleKyc extends FillApplicationStrategy
 
     private GetApplicationDataApiResponse $getApplicationDataResponse;
 
-    public function __construct(private Client $client, string $applicationGuid, array $parameters)
-    {
+    public function __construct(
+        private Client $client,
+        string $applicationGuid,
+        array $parameters
+    ) {
         parent::__construct($applicationGuid, $parameters);
     }
 
@@ -173,7 +176,7 @@ class SimpleKyc extends FillApplicationStrategy
 
         return tap(
             $this->findOrCreateBusiness(),
-            function ($business) {
+            function (Business $business) {
                 $business->kind()->associate(KindsBusiness::company()->value);
                 $this->createPart(KindsPart::applicant(), $this->application->loan, $business);
                 $this->application->refresh();
@@ -183,13 +186,11 @@ class SimpleKyc extends FillApplicationStrategy
 
     private function createBeneficialOwner(Shareholder $shareholder, Business $business): Person|Business|null
     {
-        if ($shareholder->isPerson()) {
-            return $this->createIndividualBeneficialOwner($shareholder, $business);
-        } elseif ($shareholder->isCompany()) {
-            return $this->createCompanyBeneficialOwner($shareholder, $business);
-        }
-
-        return null;
+        return match (true) {
+            $shareholder->isPerson() => $this->createIndividualBeneficialOwner($shareholder, $business),
+            $shareholder->isCompany() => $this->createCompanyBeneficialOwner($shareholder, $business),
+            default => null
+        };
     }
 
     private function createCompanyBeneficialOwner(Shareholder $shareholder, Business $business): Business

@@ -48,7 +48,7 @@ class OfficerRole extends FlexibleDataTransferObject
     public function sanitisedFirstName(): string
     {
         return Str::of($this->firstName)
-            ->trim()
+            ->squish()
             ->substr(0, 40)
             ->title()
             ->toString();
@@ -57,7 +57,7 @@ class OfficerRole extends FlexibleDataTransferObject
     public function sanitisedMiddleName(): string
     {
         return Str::of($this->middleName)
-            ->trim()
+            ->squish()
             ->substr(0, 40)
             ->title()
             ->toString();
@@ -66,7 +66,7 @@ class OfficerRole extends FlexibleDataTransferObject
     public function sanitisedLastName(): string
     {
         return Str::of($this->lastName)
-            ->trim()
+            ->squish()
             ->substr(0, 40)
             ->title()
             ->toString();
