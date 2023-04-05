@@ -10,13 +10,13 @@ use App\Lenders\Integrations\Pepper\Credentials\Secured as PepperSecured;
 use App\Lenders\Integrations\Plenti\Credentials\Plenti;
 use App\Lenders\Integrations\Plenti\Credentials\Secured as PlentiSecured;
 use App\Lenders\Integrations\Plenti\Credentials\Unsecured as PlentiUnsecured;
+use App\Lenders\Integrations\SimpleKyc\Credentials\SimpleKyc;
 use App\Lenders\Integrations\SocietyOne\Credentials\Unsecured as SocietyOneUnsecured;
 use App\Lenders\Integrations\Wisr\Credentials\Secured as WisrSecured;
 use App\Lenders\Integrations\Wisr\Credentials\Unsecured as WisrUnsecured;
 use App\Models\Application\Connector;
 use App\Models\Application\ConnectorType;
 use App\Nodifi\Encryption\Encrypter;
-use App\Nodifi\Lenders\Credentials\SimpleKYC\SimpleKYC;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
 use RuntimeException;
@@ -246,7 +246,7 @@ class CredentialsTest extends TenantedTestCase
 
         $this->assertSame(
             'Required credential values are: `username`, `password`, `subscription-key`',
-            SimpleKYC::describe()
+            SimpleKyc::describe()
         );
     }
 
@@ -293,12 +293,10 @@ class CredentialsTest extends TenantedTestCase
     /** @test */
     public function it_resolves_default_simple_kyc_credentials()
     {
-        config(['services.simple-kyc' => [
-            'ocp_apim_subscription_key' => 'the-subscription-key',
-            'api' => [
-                'username' => 'keanu reeves',
-                'password' => 'notkeanu123!',
-            ],
+        config(['services.simplekyc.verify_api' => [
+            'username' => 'keanu reeves',
+            'password' => 'notkeanu123!',
+            'subscription-key' => 'the-subscription-key',
         ]]);
 
         $this->assertEqualsCanonicalizing([

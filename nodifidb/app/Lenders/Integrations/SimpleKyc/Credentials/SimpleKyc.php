@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace App\Nodifi\Lenders\Credentials\SimpleKYC;
+namespace App\Lenders\Integrations\SimpleKyc\Credentials;
 
-use App\Nodifi\Lenders\Credentials\Credentials;
+use App\Lenders\Credentials\Credentials;
 use Illuminate\Support\Arr;
 
-class SimpleKYC extends Credentials
+class SimpleKyc extends Credentials
 {
     protected string $username;
 
@@ -35,12 +35,12 @@ class SimpleKYC extends Credentials
 
     public static function default(): Credentials
     {
-        $credentials = config('services.simple-kyc');
+        $credentials = config('services.simplekyc');
 
         return static::make([
-            'username' => Arr::get($credentials, 'api.username'),
-            'password' => Arr::get($credentials, 'api.password'),
-            'subscription-key' => Arr::get($credentials, 'ocp_apim_subscription_key'),
+            'username' => Arr::get($credentials, 'verify_api.username'),
+            'password' => Arr::get($credentials, 'verify_api.password'),
+            'subscription-key' => Arr::get($credentials, 'verify_api.subscription-key'),
         ]);
     }
 }
