@@ -14,6 +14,7 @@ abstract class Requirement implements Arrayable
 
     public function __construct(
         protected Person $person,
+        protected Person $primaryPerson,
         protected ?Collection $documents = null
     ) {
         $this->documents ??= collect();

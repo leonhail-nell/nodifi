@@ -28,7 +28,7 @@ class RequirementTest extends TenantedTestCase
             ->for(Application::factory()->has(Loan::factory()))
             ->create();
 
-        $this->assertSame($category, $requirement::make($person)->category());
+        $this->assertSame($category, $requirement::make($person, Person::make())->category());
     }
 
     /**
@@ -43,7 +43,7 @@ class RequirementTest extends TenantedTestCase
         callable $person,
         string $languageKey
     ) {
-        tap($requirement::make($person()), function (Requirement $requirement) use ($languageKey) {
+        tap($requirement::make($person = $person(), $person), function (Requirement $requirement) use ($languageKey) {
             $label = __("supportingDocuments.label.{$languageKey}");
 
             $this->assertTrue($requirement->requirements()->has($label));
@@ -69,7 +69,7 @@ class RequirementTest extends TenantedTestCase
     ) {
         $label = __("supportingDocuments.label.{$languageKey}");
 
-        tap($requirement::make($person()), function (Requirement $requirement) use ($label) {
+        tap($requirement::make($person = $person(), $person), function (Requirement $requirement) use ($label) {
             $this->assertFalse($requirement->requirements()->has($label));
 
             $this->assertArrayNotHasKey($label, $requirement->toArray()['requirements']);

@@ -3,6 +3,7 @@
 namespace App\Http\Responses;
 
 use App\Models\Application\Application;
+use App\Models\Application\Person;
 use App\Models\Application\Person as PersonModel;
 use App\SupportingDocuments\Requirement;
 use App\SupportingDocuments\Requirements\BankStatements;
@@ -10,12 +11,21 @@ use App\SupportingDocuments\Requirements\ProofOfIdentity;
 use Illuminate\Contracts\Support\Responsable;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Support\Collection;
+use Illuminate\Support\Facades\Storage;
 
 class SupportingDocuments implements Responsable
 {
+    protected Collection $documents;
+
+    protected Person $primaryPerson;
+
     public function __construct(
         protected Application $application,
     ) {
+
+        $this->documents = collect(Storage::allFiles("application/{$this->application->guid}"));
+
+        $this->primaryPerson = $this->application->getPrimaryPerson();
     }
 
     public function toResponse($request): JsonResponse
@@ -25,9 +35,9 @@ class SupportingDocuments implements Responsable
                 "person_{$person->id}" => [
                     'name' => $person->name(),
                     'requirements' => collect([
-                        'bank_statements' => BankStatements::make($person),
-                        'proof_of_identity' => ProofOfIdentity::make($person),
                         'proof_of_income' => new class($person) extends Requirement
+                        'bank_statements' => BankStatements::make($person, $this->documents, $this->primaryPerson),
+                        'proof_of_identity' => ProofOfIdentity::make($person, $this->documents, $this->primaryPerson),
                         {
                             public function name(): string
                             {
