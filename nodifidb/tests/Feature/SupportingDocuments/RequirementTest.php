@@ -34,16 +34,23 @@ class RequirementTest extends TenantedTestCase
      * @test
      *
      * @dataProvider requiredProvider
+     *
+     * @param  class-string<\App\SupportingDocuments\Requirement>  $requirement
      */
     public function it_returns_keys_when_documents_are_required(
+        string $requirement,
         callable $person,
-        string $responseKey,
         string $languageKey
     ) {
-        tap(BankStatements::make($person()), function (Requirement $requirement) use ($responseKey, $languageKey) {
-            $this->assertTrue($requirement->requirements()->has($responseKey));
+        tap($requirement::make($person()), function (Requirement $requirement) use ($languageKey) {
+            $label = __("supportingDocuments.label.{$languageKey}");
 
-            $this->assertSame(__($languageKey), $requirement->toArray()['requirements'][$responseKey]);
+            $this->assertTrue($requirement->requirements()->has($label));
+
+            $this->assertSame(
+                __("supportingDocuments.description.{$languageKey}"),
+                $requirement->toArray()['requirements'][$label]
+            );
         });
     }
 
@@ -51,51 +58,62 @@ class RequirementTest extends TenantedTestCase
      *  @test
      *
      *  @dataProvider omissionProvider
+     *
+     * @param  class-string<\App\SupportingDocuments\Requirement>  $requirement
      */
     public function it_omits_keys_when_documents_are_not_required(
+        string $requirement,
         callable $person,
-        string $responseKey
+        string $languageKey
     ) {
-        tap(BankStatements::make($person()), function (Requirement $requirement) use ($responseKey) {
-            $this->assertFalse($requirement->requirements()->has($responseKey));
+        $label = __("supportingDocuments.label.{$languageKey}");
 
-            $this->assertArrayNotHasKey($responseKey, $requirement->toArray()['requirements']);
+        tap($requirement::make($person()), function (Requirement $requirement) use ($label) {
+            $this->assertFalse($requirement->requirements()->has($label));
+
+            $this->assertArrayNotHasKey($label, $requirement->toArray()['requirements']);
         });
     }
 
     public function requiredProvider(): iterable
     {
+        // Bank statements
         yield 'Centrelink' => [
+            BankStatements::class,
             fn () => Person::factory()->withCentrelinkIncome()
                 ->for(Application::factory()->has(Loan::factory()))
                 ->create(),
-            'Centrelink Statements',
-            'supportingDocuments.description.statement.centrelink',
+            'bank_statement.centrelink',
         ];
 
         yield 'Unsecured loan' => [
+            BankStatements::class,
             fn () => Person::factory()
                 ->for(Application::factory()->has(Loan::factory()->unsecured()))
                 ->create(),
-            'unsecured',
-            'supportingDocuments.description.statement.unsecuredLoan',
+            'bank_statement.unsecuredLoan',
         ];
     }
 
     public function omissionProvider(): iterable
     {
+        // Bank statements
         yield 'Centrelink' => [
+            BankStatements::class,
             fn () => Person::factory()->has(Income::factory()->currentPaygEmployment())
                 ->for(Application::factory()->has(Loan::factory()))
                 ->create(),
-            'Centrelink Statements',
+            'bank_statement.centrelink',
         ];
 
         yield 'Unsecured loan' => [
+            BankStatements::class,
             fn () => Person::factory()
                 ->for(Application::factory()->has(Loan::factory()))
                 ->create(),
-            'unsecured',
+            'bank_statement.unsecured',
+        ];
+    }
 
     public function requirementCategoryProvider(): array
     {

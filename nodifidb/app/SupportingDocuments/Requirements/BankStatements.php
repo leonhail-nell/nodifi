@@ -18,13 +18,13 @@ class BankStatements extends Requirement
             ->when(
                 $this->person->incomes->filter->isCentrelink()->isNotEmpty(),
                 fn (Collection $requirements) => $requirements->merge([
-                    'Centrelink Statements' => __('supportingDocuments.description.statement.centrelink'),
+                    $this->label('centrelink') => $this->description('centrelink'),
                 ])
             )
             ->when(
                 $this->person->application->loan->isUnsecured(),
                 fn (Collection $requirements) => $requirements->merge([
-                    'unsecured' => __('supportingDocuments.description.statement.unsecuredLoan'),
+                    $this->label('unsecuredLoan') => $this->description('unsecuredLoan'),
                 ])
             );
     }

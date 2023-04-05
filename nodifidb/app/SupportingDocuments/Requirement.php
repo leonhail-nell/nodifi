@@ -37,6 +37,16 @@ abstract class Requirement implements Arrayable
         ];
     }
 
+    protected function label(string $key): string
+    {
+        return __("supportingDocuments.label.{$this->category()}.{$key}");
+    }
+
+    protected function description(string $key): string
+    {
+        return __("supportingDocuments.description.{$this->category()}.{$key}");
+    }
+
     protected function existingFiles(): array
     {
         return $this
