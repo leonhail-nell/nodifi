@@ -11,6 +11,7 @@ use App\SupportingDocuments\Requirement;
 use App\SupportingDocuments\Requirements\BankStatements;
 use App\SupportingDocuments\Requirements\ProofOfIdentity;
 use App\SupportingDocuments\Requirements\ProofOfIncome;
+use App\SupportingDocuments\Requirements\ProofOfProperty;
 use Illuminate\Contracts\Support\Responsable;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Support\Collection;
@@ -42,25 +43,7 @@ class SupportingDocuments implements Responsable
                         'bank_statements' => BankStatements::make($person, $this->documents, $this->primaryPerson),
                         'proof_of_identity' => ProofOfIdentity::make($person, $this->documents, $this->primaryPerson),
                         'proof_of_income' => ProofOfIncome::make($person, $this->documents, $this->primaryPerson),
-                        'proof_of_property' => new class($person, $this->documents, $this->primaryPerson) extends Requirement
-                        {
-                            public function name(): string
-                            {
-                                return 'Testing';
-                            }
-
-                            public function category(): string
-                            {
-                                return 'testing';
-                            }
-
-                            public function requirements(): Collection
-                            {
-                                return collect([
-                                    'is not' => 'empty',
-                                ]);
-                            }
-                        },
+                        'proof_of_property' => ProofOfProperty::make($person, $this->documents),
                     ])
                         ->filter(fn (Requirement $requirement) => $requirement->requirements()->isNotEmpty())
                         ->map->toArray()

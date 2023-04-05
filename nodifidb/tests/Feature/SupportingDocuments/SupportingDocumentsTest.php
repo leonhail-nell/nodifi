@@ -54,4 +54,19 @@ class SupportingDocumentsTest extends TenantedTestCase
             $documents->toResponse(request())->getData(assoc: true)['data']["person_{$person->id}"]['requirements']
         );
     }
+
+    /** @test */
+    public function it_omits_proof_of_property_when_not_required()
+    {
+        $person = Person::factory()
+            ->for(Application::factory()->has(Loan::factory()))
+            ->create();
+
+        $documents = new SupportingDocuments($person->application);
+
+        $this->assertArrayNotHasKey(
+            'proof_of_property',
+            $documents->toResponse(request())->getData(assoc: true)['data']["person_{$person->id}"]['requirements']
+        );
+    }
 }

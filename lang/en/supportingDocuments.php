@@ -23,6 +23,10 @@ return [
             'certifiedTrustDeed' => "Most recent Family/Discretionary Trust Deed\nTrust Deed amendments and variation pages.",
             'partnerPayslip' => 'TBC',
         ],
+
+        'proof_of_property' => [
+            'ratesNotice' => 'TBC',
+        ],
     ],
 
     'label' => [
@@ -46,6 +50,10 @@ return [
             'noticeOfAssessment' => 'Notice of Assessment',
             'certifiedTrustDeed' => 'Certified Trust Deed',
             'partnerPayslip' => 'Partner Payslip',
+        ],
+
+        'proof_of_property' => [
+            'ratesNotice' => 'Council Rates Notice',
         ],
     ],
 ];

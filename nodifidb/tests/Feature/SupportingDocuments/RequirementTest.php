@@ -3,6 +3,7 @@
 namespace Tests\Feature\SupportingDocuments;
 
 use App\Models\Application\Application;
+use App\Models\Application\Asset;
 use App\Models\Application\Calculation;
 use App\Models\Application\Income;
 use App\Models\Application\Loan;
@@ -11,6 +12,7 @@ use App\SupportingDocuments\Requirement;
 use App\SupportingDocuments\Requirements\BankStatements;
 use App\SupportingDocuments\Requirements\ProofOfIdentity;
 use App\SupportingDocuments\Requirements\ProofOfIncome;
+use App\SupportingDocuments\Requirements\ProofOfProperty;
 use Tests\TenantedTestCase;
 
 class RequirementTest extends TenantedTestCase
@@ -206,6 +208,25 @@ class RequirementTest extends TenantedTestCase
                 ->create(),
             'proof_of_income.partnerPayslip',
         ];
+
+        // Proof of property
+        yield 'Owner Occupied' => [
+            ProofOfProperty::class,
+            fn () => Person::factory()
+                ->for(Application::factory()->has(Loan::factory()))
+                ->has(Asset::factory()->ownerOccupied())
+                ->create(),
+            'proof_of_property.ratesNotice',
+        ];
+
+        yield 'Investment property' => [
+            ProofOfProperty::class,
+            fn () => Person::factory()
+                ->for(Application::factory()->has(Loan::factory()))
+                ->has(Asset::factory()->investmentProperty())
+                ->create(),
+            'proof_of_property.ratesNotice',
+        ];
     }
 
     public function omissionProvider(): iterable
@@ -332,6 +353,15 @@ class RequirementTest extends TenantedTestCase
                 ->create(),
             'proof_of_income.partnerPayslip',
         ];
+
+        // Proof of property
+        yield 'Owner occupied' => [
+            ProofOfProperty::class,
+            fn () => Person::factory()
+                ->for(Application::factory()->has(Loan::factory()))
+                ->create(),
+            'proof_of_property.ratesNotice',
+        ];
     }
 
     public function requirementCategoryProvider(): array
@@ -340,6 +370,7 @@ class RequirementTest extends TenantedTestCase
             'Bank Statements' => [BankStatements::class, 'Bank statements', 'bank_statement'],
             'Proof of Identity' => [ProofOfIdentity::class, 'Proof of identity', 'proof_of_identity'],
             'Proof of Income' => [ProofOfIncome::class, 'Proof of income', 'proof_of_income'],
+            'Proof of Property' => [ProofOfProperty::class, 'Proof of property', 'proof_of_property'],
         ];
     }
 }
