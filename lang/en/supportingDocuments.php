@@ -9,7 +9,7 @@ return [
 
         'proof_of_identity' => [
             'citizenship' => 'TBC',
-            'driversLicence' => "Please upload:\nFront of driver's licence\n Back of driver's licence.",
+            'driversLicence' => "Please upload:\nFront of driver's licence\nBack of driver's licence.",
             'medicare' => "Front of Medicare Card\nEnsure your ID is clear and readable, free of glare and all 4 corners of the ID is visible.",
             'passport' => 'Passport image and details page of passport.',
         ],
