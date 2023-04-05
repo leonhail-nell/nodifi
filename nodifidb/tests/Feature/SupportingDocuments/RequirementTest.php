@@ -102,7 +102,7 @@ class RequirementTest extends TenantedTestCase
         // Proof of identity
         yield 'Drivers licence' => [
             ProofOfIdentity::class,
-            fn () => Person::factory()->withDriversLicence()
+            fn () => Person::factory()->withDriversLicence()->withoutPassport()->withoutMedicare()
                 ->for(Application::factory()->has(Loan::factory()))
                 ->create(),
             'proof_of_identity.driversLicence',
@@ -110,7 +110,7 @@ class RequirementTest extends TenantedTestCase
 
         yield 'Passport' => [
             ProofOfIdentity::class,
-            fn () => Person::factory()->withPassport()
+            fn () => Person::factory()->withPassport()->withoutDriversLicence()->withoutMedicare()
                 ->for(Application::factory()->has(Loan::factory()))
                 ->create(),
             'proof_of_identity.passport',
@@ -118,7 +118,7 @@ class RequirementTest extends TenantedTestCase
 
         yield 'Medicare' => [
             ProofOfIdentity::class,
-            fn () => Person::factory()->withMedicare()
+            fn () => Person::factory()->withMedicare()->withoutDriversLicence()->withoutPassport()
                 ->for(Application::factory()->has(Loan::factory()))
                 ->create(),
             'proof_of_identity.medicare',
@@ -126,7 +126,7 @@ class RequirementTest extends TenantedTestCase
 
         yield 'Citizenship' => [
             ProofOfIdentity::class,
-            fn () => Person::factory()->otherCitizenship()
+            fn () => Person::factory()->otherCitizenship()->withoutDriversLicence()->withoutMedicare()->withoutPassport()
                 ->for(Application::factory()->has(Loan::factory()))
                 ->create(),
             'proof_of_identity.citizenship',
