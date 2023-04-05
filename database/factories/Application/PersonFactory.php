@@ -3,6 +3,7 @@
 namespace Database\Factories\Application;
 
 use App\Models\Application\Application;
+use App\Models\Application\Income;
 use App\Models\Application\Part;
 use App\Models\Application\Person;
 use App\Nodifi\Enum\Kinds\Person as PersonKind;
@@ -243,6 +244,20 @@ class PersonFactory extends Factory
             'passport_issue_date' => null,
             'passport_country_of_issue' => null,
         ]);
+    }
+
+    public function withCentrelinkIncome()
+    {
+        return $this->afterCreating(function (Person $person) {
+            $person->incomes()->save(Income::factory()->centrelink()->make());
+        });
+    }
+
+    public function withPaygIncome()
+    {
+        return $this->afterCreating(function (Person $person) {
+            $person->incomes()->save(Income::factory()->currentPaygEmployment()->make());
+        });
     }
 
     public function null()

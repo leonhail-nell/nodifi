@@ -1,0 +1,46 @@
+<?php
+
+namespace App\SupportingDocuments;
+
+use App\Models\Application\Person;
+use App\Nodifi\Concerns\Makeable;
+use Illuminate\Contracts\Support\Arrayable;
+use Illuminate\Support\Collection;
+use Illuminate\Support\Str;
+
+abstract class Requirement implements Arrayable
+{
+    use Makeable;
+
+    public function __construct(
+        protected Person $person,
+        protected ?Collection $documents = null
+    ) {
+        $this->documents ??= collect();
+    }
+
+    abstract public function name(): string;
+
+    abstract public function category(): string;
+
+    abstract public function requirements(): Collection;
+
+    public function toArray()
+    {
+        return [
+            'name' => $this->name(),
+            'requirements' => $this->requirements()->toArray(),
+            'paths' => $this->existingFiles(),
+        ];
+    }
+
+    protected function existingFiles(): array
+    {
+        return $this
+            ->documents
+            ->map(fn (string $path) => basename($path))
+            ->filter(fn (string $path) => Str::startsWith($path, "person_{$this->person->id}_{$this->category()}"))
+            ->values()
+            ->toArray();
+    }
+}

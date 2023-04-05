@@ -42,6 +42,7 @@ use App\Http\Controllers\LeadsController;
 use App\Http\Controllers\QuoteSettingsController;
 use App\Http\Controllers\SimpleKycPdfReport;
 use App\Http\Controllers\SimpleKycTreeReport;
+use App\Http\Controllers\SupportingDocumentsController;
 use App\Http\Controllers\UsersController;
 use CloudCreativity\LaravelJsonApi\Facades\JsonApi;
 use Illuminate\Support\Facades\Route;
@@ -122,6 +123,8 @@ Route::middleware([
             Route::post('/kyc/{lookup}/applications', KycApplicationController::class)->name('kyc.lookups.applications.store');
             Route::get('/kyc/{lookup}', [KycLookupController::class, 'show'])->name('kyc.lookups.show');
             Route::post('/kyc', [KycLookupController::class, 'store'])->name('kyc.lookups.store');
+
+            Route::get('applications/{application}/supporting-documents', SupportingDocumentsController::class)->name('applications.supporting-documents');
         });
     });
 

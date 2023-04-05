@@ -197,6 +197,26 @@ class IncomeFactory extends Factory
         ]);
     }
 
+    public function centrelink()
+    {
+        return $this->state(fn () => [
+            'kind_id' => (string) $this->faker->randomElement([
+                IncomeKind::agePension(),
+                IncomeKind::carerAllowance(),
+                IncomeKind::childCareBenefit(),
+                IncomeKind::defenceServicePension(),
+                IncomeKind::disabilitySupportPension(),
+                IncomeKind::familyAllowance(),
+                IncomeKind::familyTaxBenefit(),
+                IncomeKind::newstart(),
+                IncomeKind::otherBenefits(),
+                IncomeKind::parentingPayments(),
+                IncomeKind::widowsAllowance(),
+                IncomeKind::youthAllowance(),
+            ]),
+        ]);
+    }
+
     public function null()
     {
         return $this->afterMaking(function (Income $income) {

@@ -449,6 +449,13 @@ class LoanFactory extends Factory
         ]);
     }
 
+    public function unsecured()
+    {
+        return $this->state(fn () => [
+            'loan_type' => (string) LoanType::unsecured(),
+        ]);
+    }
+
     public function null()
     {
         return $this->afterMaking(function (Loan $loan) {
