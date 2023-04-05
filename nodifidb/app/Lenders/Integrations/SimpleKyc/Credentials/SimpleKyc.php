@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Lenders\Integrations\SimpleKyc\Credentials;
 
 use App\Lenders\Credentials\Credentials;
+use App\Lenders\Credentials\Testers\CredentialsTester;
 use Illuminate\Support\Arr;
 
 class SimpleKyc extends Credentials
@@ -42,5 +43,10 @@ class SimpleKyc extends Credentials
             'password' => Arr::get($credentials, 'verify_api.password'),
             'subscription-key' => Arr::get($credentials, 'verify_api.subscription-key'),
         ]);
+    }
+
+    public function makeTester(): CredentialsTester
+    {
+        return new SimpleKycCredentialsTester($this);
     }
 }

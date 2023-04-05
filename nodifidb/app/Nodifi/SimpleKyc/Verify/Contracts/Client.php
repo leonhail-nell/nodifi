@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Nodifi\SimpleKyc\Verify\Contracts;
 
+use App\Lenders\Integrations\SimpleKyc\Credentials\SimpleKyc;
 use App\Nodifi\SimpleKyc\Verify\Resources\CreateApplicationApiResponse;
 use App\Nodifi\SimpleKyc\Verify\Resources\GetApplicationDataApiResponse;
 use App\Nodifi\SimpleKyc\Verify\Resources\SearchApiResponse;
@@ -13,6 +14,14 @@ use App\Nodifi\SimpleKyc\Verify\Resources\SearchApiResponse;
  */
 interface Client
 {
+    /**
+     * Set the credentials used to make the request to Simple KYC. The owner
+     * of the credentials will be billed for the request.
+     *
+     * @param  \App\Lenders\Integrations\SimpleKyc\Credentials\SimpleKyc  $credentials The credentials object, likely obtained from a `Connector` in the Nodifi platform.
+     */
+    public function setCredentials(SimpleKyc $credentials): self;
+
     /**
      * Searches the Simple KYC business database and returns relevant matches.
      *
@@ -43,4 +52,12 @@ interface Client
      * @throws \App\Nodifi\SimpleKyc\Exceptions\SimpleKycClientException When the request fails.
      */
     public function getApplicationData(string $applicationId): GetApplicationDataApiResponse;
+
+    /**
+     * Checks if the client can log in to the API using the current
+     * credentials.
+     *
+     * @return bool If the client can log in to the API using the current credentials.
+     */
+    public function test(): bool;
 }

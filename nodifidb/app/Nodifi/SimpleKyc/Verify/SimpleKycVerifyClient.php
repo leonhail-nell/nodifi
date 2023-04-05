@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Nodifi\SimpleKyc\Verify;
 
+use App\Lenders\Integrations\SimpleKyc\Credentials\SimpleKyc;
 use App\Nodifi\SimpleKyc\Exceptions\SimpleKycClientException;
 use App\Nodifi\SimpleKyc\Verify\Contracts\Client;
 use App\Nodifi\SimpleKyc\Verify\Requests\Connector;
@@ -17,12 +18,11 @@ use App\Nodifi\SimpleKyc\Verify\Resources\GetApplicationDataApiResponse;
 use App\Nodifi\SimpleKyc\Verify\Resources\SearchApiResponse;
 use Illuminate\Cache\Repository;
 use Illuminate\Http\Response;
-use Sammyjo20\Saloon\Http\SaloonConnector;
 use Sammyjo20\Saloon\Http\SaloonResponse;
 
 class SimpleKycVerifyClient implements Client
 {
-    private SaloonConnector $connector;
+    private Connector $connector;
 
     public function __construct(
         private Repository $cache,
@@ -36,6 +36,15 @@ class SimpleKycVerifyClient implements Client
             $baseUrl,
             $subscriptionKey
         );
+    }
+
+    public function setCredentials(SimpleKyc $credentials): self
+    {
+        $this->username = $credentials->username;
+        $this->password = $credentials->password;
+        $this->connector->setSubscriptionKey($credentials->subscriptionKey);
+
+        return $this;
     }
 
     public function search(string $searchTerm): SearchApiResponse
@@ -57,6 +66,16 @@ class SimpleKycVerifyClient implements Client
         return $this->request(
             GetApplicationData::make($applicationId)->setToken($this->token())
         )->dto();
+    }
+
+    public function test(): bool
+    {
+        $response = LoginRequest::make($this->username, $this->password)
+            ->setConnector($this->connector)
+            ->send();
+
+        return $response->successful()
+            && ! $this->responseIsClientError(data_get($response->json(), 'response'));
     }
 
     private function token(): string

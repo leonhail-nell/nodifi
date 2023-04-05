@@ -19,6 +19,13 @@ class Connector extends SaloonConnector
     ) {
     }
 
+    public function setSubscriptionKey(string $subscriptionKey): self
+    {
+        $this->subscriptionKey = $subscriptionKey;
+
+        return $this;
+    }
+
     public function defineBaseUrl(): string
     {
         return $this->baseUrl;

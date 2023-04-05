@@ -90,10 +90,10 @@ class ConnectorsTest extends TenantedTestCase
      *
      * @dataProvider createConnectorDataProvider
      */
-    public function it_creates_a_connector($connectorTypeSlug, $settings, $expectedSettings)
+    public function it_creates_a_connector($connectorTypeSlug, $settings, $expectedSettings, $testerResponse = [])
     {
         Saloon::fake([
-            MockResponse::make([], 200),
+            MockResponse::make($testerResponse, 200),
         ]);
 
         $this
@@ -343,10 +343,15 @@ class ConnectorsTest extends TenantedTestCase
      *
      * @dataProvider updateConnectorDataProvider
      */
-    public function it_updates_a_connector($connectorTypeSlug, $settings, $updatedSettings, $expectedSettings)
-    {
+    public function it_updates_a_connector(
+        $connectorTypeSlug,
+        $settings,
+        $updatedSettings,
+        $expectedSettings,
+        $testerResponse = []
+    ) {
         Saloon::fake([
-            MockResponse::make([], 200),
+            MockResponse::make($testerResponse, 200),
         ]);
 
         $connectorType = ConnectorType::firstWhere('slug', $connectorTypeSlug);
@@ -780,6 +785,7 @@ class ConnectorsTest extends TenantedTestCase
             'connector-simple-kyc',
             ['username' => 'the-username', 'password' => 'the-password', 'subscription-key' => 'the-subscription-key'],
             ['username' => 'the-username', 'password' => 'the-password', 'subscription_key' => 'the-subscription-key'],
+            ['response' => 200, 'message' => '', 'token' => ''],
         ];
     }
 
@@ -974,6 +980,7 @@ class ConnectorsTest extends TenantedTestCase
             ['username' => 'foo', 'password' => 'bar', 'subscription-key' => 'baz'],
             ['username' => 'foo_updated', 'password' => 'bar_updated', 'subscription-key' => 'baz_updated'],
             ['username' => 'foo_updated', 'password' => 'bar_updated', 'subscription_key' => 'baz_updated'],
+            ['response' => 200, 'message' => '', 'token' => ''],
         ];
     }
 
