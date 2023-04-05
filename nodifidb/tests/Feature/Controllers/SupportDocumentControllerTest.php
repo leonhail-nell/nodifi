@@ -6,6 +6,9 @@ use App\Models\Application\Application;
 use Laravel\Passport\Passport;
 use Tests\TenantedTestCase;
 
+/**
+ * @group SupportingDocuments
+ */
 class SupportDocumentControllerTest extends TenantedTestCase
 {
     /** @test */

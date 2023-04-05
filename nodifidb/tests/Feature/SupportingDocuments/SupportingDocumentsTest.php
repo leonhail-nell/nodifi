@@ -8,6 +8,9 @@ use App\Models\Application\Loan;
 use App\Models\Application\Person;
 use Tests\TenantedTestCase;
 
+/**
+ * @group SupportingDocuments
+ */
 class SupportingDocumentsTest extends TenantedTestCase
 {
     /** @test */

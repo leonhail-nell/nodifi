@@ -15,6 +15,9 @@ use App\SupportingDocuments\Requirements\ProofOfIncome;
 use App\SupportingDocuments\Requirements\ProofOfProperty;
 use Tests\TenantedTestCase;
 
+/**
+ * @group SupportingDocuments
+ */
 class RequirementTest extends TenantedTestCase
 {
     /**
