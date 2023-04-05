@@ -521,16 +521,12 @@ class SalesforceDataController extends Controller
         try {
             $result = SalesforceFacade::query(sprintf($query_string));
             if (! empty(data_get($result, 'records'))) {
-                Log::info('Complete Fetch Data From Salesforce: '.$query_string);
-
                 return data_get($result, 'records');
             } else {
-                Log::info('Failed to Fetch Data From Salesforce: '.$query_string);
-
                 return false;
             }
         } catch (Exception $e) {
-            Log::info('Exception Error: Fetch Salesforce Data Error (QUERY: '.$query_string.')'.$e->getMessage());
+            Log::info('Exception Error: Fetch Salesforce Data Error'.$e->getMessage());
 
             return false;
         }
