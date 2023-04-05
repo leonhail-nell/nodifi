@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Tests\Unit\SimpleKyc\Verify;
 
+use App\Lenders\Integrations\SimpleKyc\Credentials\SimpleKyc;
 use App\Nodifi\SimpleKyc\Exceptions\LoginFailedException;
 use App\Nodifi\SimpleKyc\Exceptions\SimpleKycClientException;
 use App\Nodifi\SimpleKyc\Verify\Contracts\Client;
@@ -159,6 +160,22 @@ class VerifyClientTest extends TestCase
         $response = $this->client->search('Simple KYC');
 
         $this->assertInstanceOf(SearchApiResponse::class, $response);
+    }
+
+    /** @test */
+    public function it_uses_user_credentials()
+    {
+        $this->client->setCredentials(SimpleKyc::make([
+            'username' => 'i-dont-work',
+            'password' => 'hunter2',
+            'subscription-key' => 'the-subscription-key',
+        ]));
+
+        $this->assertFalse($this->client->test());
+
+        $this->client->setCredentials(SimpleKyc::default());
+
+        $this->assertTrue($this->client->test());
     }
 
     public function itCanTransformGetDataRequestProvider(): iterable

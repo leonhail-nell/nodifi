@@ -41,7 +41,7 @@ class SimpleKyc extends Credentials
         return static::make([
             'username' => Arr::get($credentials, 'verify_api.username'),
             'password' => Arr::get($credentials, 'verify_api.password'),
-            'subscription-key' => Arr::get($credentials, 'verify_api.subscription-key'),
+            'subscription-key' => Arr::get($credentials, 'verify_api.subscription_key'),
         ]);
     }
 
