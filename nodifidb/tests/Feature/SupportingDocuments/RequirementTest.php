@@ -8,6 +8,7 @@ use App\Models\Application\Loan;
 use App\Models\Application\Person;
 use App\SupportingDocuments\Requirement;
 use App\SupportingDocuments\Requirements\BankStatements;
+use App\SupportingDocuments\Requirements\ProofOfIdentity;
 use Tests\TenantedTestCase;
 
 class RequirementTest extends TenantedTestCase
@@ -93,6 +94,39 @@ class RequirementTest extends TenantedTestCase
                 ->create(),
             'bank_statement.unsecuredLoan',
         ];
+
+        // Proof of identity
+        yield 'Drivers licence' => [
+            ProofOfIdentity::class,
+            fn () => Person::factory()->withDriversLicence()
+                ->for(Application::factory()->has(Loan::factory()))
+                ->create(),
+            'proof_of_identity.driversLicence',
+        ];
+
+        yield 'Passport' => [
+            ProofOfIdentity::class,
+            fn () => Person::factory()->withPassport()
+                ->for(Application::factory()->has(Loan::factory()))
+                ->create(),
+            'proof_of_identity.passport',
+        ];
+
+        yield 'Medicare' => [
+            ProofOfIdentity::class,
+            fn () => Person::factory()->withMedicare()
+                ->for(Application::factory()->has(Loan::factory()))
+                ->create(),
+            'proof_of_identity.medicare',
+        ];
+
+        yield 'Citizenship' => [
+            ProofOfIdentity::class,
+            fn () => Person::factory()->otherCitizenship()
+                ->for(Application::factory()->has(Loan::factory()))
+                ->create(),
+            'proof_of_identity.citizenship',
+        ];
     }
 
     public function omissionProvider(): iterable
@@ -112,6 +146,39 @@ class RequirementTest extends TenantedTestCase
                 ->for(Application::factory()->has(Loan::factory()))
                 ->create(),
             'bank_statement.unsecured',
+        ];
+
+        // Proof of identity
+        yield 'Drivers licence' => [
+            ProofOfIdentity::class,
+            fn () => Person::factory()->withoutDriversLicence()
+                ->for(Application::factory()->has(Loan::factory()))
+                ->create(),
+            'proof_of_identity.driversLicence',
+        ];
+
+        yield 'Passport' => [
+            ProofOfIdentity::class,
+            fn () => Person::factory()->withoutPassport()
+                ->for(Application::factory()->has(Loan::factory()))
+                ->create(),
+            'proof_of_identity.passport',
+        ];
+
+        yield 'Medicare' => [
+            ProofOfIdentity::class,
+            fn () => Person::factory()->withoutMedicare()
+                ->for(Application::factory()->has(Loan::factory()))
+                ->create(),
+            'proof_of_identity.medicare',
+        ];
+
+        yield 'Citizenship' => [
+            ProofOfIdentity::class,
+            fn () => Person::factory()
+                ->for(Application::factory()->has(Loan::factory()))
+                ->create(),
+            'proof_of_identity.citizenship',
         ];
     }
 

@@ -6,6 +6,7 @@ use App\Models\Application\Application;
 use App\Models\Application\Person as PersonModel;
 use App\SupportingDocuments\Requirement;
 use App\SupportingDocuments\Requirements\BankStatements;
+use App\SupportingDocuments\Requirements\ProofOfIdentity;
 use Illuminate\Contracts\Support\Responsable;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Support\Collection;
@@ -25,7 +26,8 @@ class SupportingDocuments implements Responsable
                     'name' => $person->name(),
                     'requirements' => collect([
                         'bank_statements' => BankStatements::make($person),
-                        'proof_of_identity' => new class($person) extends Requirement
+                        'proof_of_identity' => ProofOfIdentity::make($person),
+                        'proof_of_income' => new class($person) extends Requirement
                         {
                             public function name(): string
                             {
