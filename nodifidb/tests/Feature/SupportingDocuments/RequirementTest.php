@@ -20,15 +20,19 @@ class RequirementTest extends TenantedTestCase
      *
      * @param  class-string<\App\SupportingDocuments\Requirement>  $requirement
      */
-    public function it_sets_correct_requirement_category(
+    public function it_correctly_resolves_requirement_name_and_category(
         string $requirement,
+        string $name,
         string $category
     ) {
         $person = Person::factory()
             ->for(Application::factory()->has(Loan::factory()))
             ->create();
 
-        $this->assertSame($category, $requirement::make($person, Person::make())->category());
+        tap($requirement::make($person), function (Requirement $requirement) use ($name, $category) {
+            $this->assertSame($name, $requirement->name());
+            $this->assertSame($category, $requirement->category());
+        });
     }
 
     /**
@@ -185,8 +189,9 @@ class RequirementTest extends TenantedTestCase
     public function requirementCategoryProvider(): array
     {
         return [
-            'Bank Statements' => [BankStatements::class, 'bank_statement'],
-            'Proof of Identity' => [ProofOfIdentity::class, 'proof_of_identity'],
+            'Bank Statements' => [BankStatements::class, 'Bank statements', 'bank_statement'],
+            'Proof of Identity' => [ProofOfIdentity::class, 'Proof of identity', 'proof_of_identity'],
+            'Proof of Income' => [ProofOfIncome::class, 'Proof of income', 'proof_of_income'],
         ];
     }
 }
