@@ -6,10 +6,11 @@ use App\Models\Application\Application;
 use App\Models\Application\Income;
 use App\Models\Application\Loan;
 use App\Models\Application\Person;
+use App\SupportingDocuments\Requirement;
 use App\SupportingDocuments\Requirements\BankStatements;
 use Tests\TenantedTestCase;
 
-class BankStatementTest extends TenantedTestCase
+class RequirementTest extends TenantedTestCase
 {
     /**
      * @test
@@ -21,7 +22,7 @@ class BankStatementTest extends TenantedTestCase
         string $responseKey,
         string $languageKey
     ) {
-        tap(BankStatements::make($person()), function (BankStatements $requirement) use ($responseKey, $languageKey) {
+        tap(BankStatements::make($person()), function (Requirement $requirement) use ($responseKey, $languageKey) {
             $this->assertTrue($requirement->requirements()->has($responseKey));
 
             $this->assertSame(__($languageKey), $requirement->toArray()['requirements'][$responseKey]);
@@ -37,7 +38,7 @@ class BankStatementTest extends TenantedTestCase
         callable $person,
         string $responseKey
     ) {
-        tap(BankStatements::make($person()), function (BankStatements $requirement) use ($responseKey) {
+        tap(BankStatements::make($person()), function (Requirement $requirement) use ($responseKey) {
             $this->assertFalse($requirement->requirements()->has($responseKey));
 
             $this->assertArrayNotHasKey($responseKey, $requirement->toArray()['requirements']);
