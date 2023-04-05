@@ -19,9 +19,12 @@ abstract class Requirement implements Arrayable
         $this->documents ??= collect();
     }
 
-    abstract public function name(): string;
-
     abstract public function requirements(): Collection;
+
+    public function name(): string
+    {
+        return Str::of(class_basename(static::class))->kebab()->replace('-', ' ')->toString();
+    }
 
     public function category(): string
     {
@@ -45,6 +48,14 @@ abstract class Requirement implements Arrayable
     protected function description(string $key): string
     {
         return __("supportingDocuments.description.{$this->category()}.{$key}");
+    }
+
+    /**
+     * @return array<string, string>
+     */
+    protected function require(string $key): array
+    {
+        return [$this->label($key) => $this->description($key)];
     }
 
     protected function existingFiles(): array
