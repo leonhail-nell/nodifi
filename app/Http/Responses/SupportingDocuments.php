@@ -3,6 +3,8 @@
 namespace App\Http\Responses;
 
 use App\Models\Application\Application;
+use App\Models\Application\Asset;
+use App\Models\Application\Income;
 use App\Models\Application\Person;
 use App\Models\Application\Person as PersonModel;
 use App\SupportingDocuments\Requirement;
@@ -22,6 +24,7 @@ class SupportingDocuments implements Responsable
     public function __construct(
         protected Application $application,
     ) {
+        $this->loadApplication();
 
         $this->documents = collect(Storage::allFiles("application/{$this->application->guid}"));
 
@@ -63,5 +66,25 @@ class SupportingDocuments implements Responsable
                 ],
             ])->toArray(),
         ]);
+    }
+
+    protected function loadApplication(): void
+    {
+        $this->application->load([
+            'assets',
+            'calculation',
+            'loan',
+            'people' => fn ($query) => $query->with('parentParts', 'incomes'),
+        ]);
+
+        $this->application->loan->setRelation('application', $this->application);
+
+        $this->application->people->each(function (Person $person) {
+            $person->setRelation('application', $this->application);
+
+            $person->incomes->each(fn (Income $income) => $income->setRelation('application', $this->application));
+        });
+
+        $this->application->assets->each(fn (Asset $asset) => $asset->setRelation('application', $this->application));
     }
 }
