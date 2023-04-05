@@ -260,6 +260,27 @@ class PersonFactory extends Factory
         });
     }
 
+    public function withRentalIncome()
+    {
+        return $this->afterCreating(function (Person $person) {
+            $person->incomes()->save(Income::factory()->rental()->make());
+        });
+    }
+
+    public function withSelfEmployedCompanyIncome()
+    {
+        return $this->afterCreating(function (Person $person) {
+            $person->incomes()->save(Income::factory()->selfEmployed()->company()->make());
+        });
+    }
+
+    public function withSelfEmployedSoleTraderIncome()
+    {
+        return $this->afterCreating(function (Person $person) {
+            $person->incomes()->save(Income::factory()->selfEmployed()->soleTrader()->make());
+        });
+    }
+
     public function otherCitizenship()
     {
         return $this->state(fn () => [

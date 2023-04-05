@@ -3,12 +3,14 @@
 namespace Tests\Feature\SupportingDocuments;
 
 use App\Models\Application\Application;
+use App\Models\Application\Calculation;
 use App\Models\Application\Income;
 use App\Models\Application\Loan;
 use App\Models\Application\Person;
 use App\SupportingDocuments\Requirement;
 use App\SupportingDocuments\Requirements\BankStatements;
 use App\SupportingDocuments\Requirements\ProofOfIdentity;
+use App\SupportingDocuments\Requirements\ProofOfIncome;
 use Tests\TenantedTestCase;
 
 class RequirementTest extends TenantedTestCase
@@ -47,7 +49,7 @@ class RequirementTest extends TenantedTestCase
         callable $person,
         string $languageKey
     ) {
-        tap($requirement::make($person = $person(), $person), function (Requirement $requirement) use ($languageKey) {
+        tap($requirement::make($person = $person(), primaryPerson: $person), function (Requirement $requirement) use ($languageKey) {
             $label = __("supportingDocuments.label.{$languageKey}");
 
             $this->assertTrue($requirement->requirements()->has($label));
@@ -73,7 +75,7 @@ class RequirementTest extends TenantedTestCase
     ) {
         $label = __("supportingDocuments.label.{$languageKey}");
 
-        tap($requirement::make($person = $person(), $person), function (Requirement $requirement) use ($label) {
+        tap($requirement::make($person = $person(), primaryPerson: $person), function (Requirement $requirement) use ($label) {
             $this->assertFalse($requirement->requirements()->has($label));
 
             $this->assertArrayNotHasKey($label, $requirement->toArray()['requirements']);
@@ -131,6 +133,79 @@ class RequirementTest extends TenantedTestCase
                 ->create(),
             'proof_of_identity.citizenship',
         ];
+
+        // Proof of income
+        yield 'PAYG income' => [
+            ProofOfIncome::class,
+            fn () => Person::factory()->withPaygIncome()
+                ->for(Application::factory()->has(Loan::factory()))
+                ->create(),
+            'proof_of_income.payg',
+        ];
+
+        yield 'Rental income' => [
+            ProofOfIncome::class,
+            fn () => Person::factory()->withRentalIncome()
+                ->for(Application::factory()->has(Loan::factory()))
+                ->create(),
+            'proof_of_income.rental',
+        ];
+
+        yield 'Company tax return' => [
+            ProofOfIncome::class,
+            fn () => Person::factory()->withSelfEmployedCompanyIncome()
+                ->for(Application::factory()->has(Loan::factory()->consumerCompany()))
+                ->create(),
+            'proof_of_income.companyTaxReturn',
+        ];
+
+        yield 'Individual tax return' => [
+            ProofOfIncome::class,
+            fn () => Person::factory()->withSelfEmployedSoleTraderIncome()
+                ->for(Application::factory()->has(Loan::factory()->consumerCompany()))
+                ->create(),
+            'proof_of_income.individualTaxReturn',
+        ];
+
+        yield 'Notice of assessment' => [
+            ProofOfIncome::class,
+            fn () => Person::factory()->withSelfEmployedSoleTraderIncome()
+                ->for(Application::factory()->has(Loan::factory()->consumerCompany()))
+                ->create(),
+            'proof_of_income.noticeOfAssessment',
+        ];
+
+        yield 'Certified trust deed - primary person - individual trustee' => [
+            ProofOfIncome::class,
+            fn () => Person::factory()
+                ->for(
+                    Application::factory()
+                        ->has(Loan::factory()->consumerCompany())
+                        ->has(Calculation::factory()->commercialTrustIndividualTrustee())
+                )
+                ->create(),
+            'proof_of_income.certifiedTrustDeed',
+        ];
+
+        yield 'Certified trust deed - primary person - company trustee' => [
+            ProofOfIncome::class,
+            fn () => Person::factory()
+                ->for(
+                    Application::factory()
+                        ->has(Loan::factory()->consumerCompany())
+                        ->has(Calculation::factory()->commercialTrustCompanyTrustee())
+                )
+                ->create(),
+            'proof_of_income.certifiedTrustDeed',
+        ];
+
+        yield 'Partner payslip' => [
+            ProofOfIncome::class,
+            fn () => Person::factory()->nonBorrowingSpouse()
+                ->for(Application::factory()->has(Loan::factory()))
+                ->create(),
+            'proof_of_income.partnerPayslip',
+        ];
     }
 
     public function omissionProvider(): iterable
@@ -183,6 +258,79 @@ class RequirementTest extends TenantedTestCase
                 ->for(Application::factory()->has(Loan::factory()))
                 ->create(),
             'proof_of_identity.citizenship',
+        ];
+
+        // Proof of income
+        yield 'PAYG income' => [
+            ProofOfIncome::class,
+            fn () => Person::factory()->withCentrelinkIncome()
+                ->for(Application::factory()->has(Loan::factory()))
+                ->create(),
+            'proof_of_income.payg',
+        ];
+
+        yield 'Rental income' => [
+            ProofOfIncome::class,
+            fn () => Person::factory()
+                ->for(Application::factory()->has(Loan::factory()))
+                ->create(),
+            'proof_of_income.rental',
+        ];
+
+        yield 'Company tax return' => [
+            ProofOfIncome::class,
+            fn () => Person::factory()->withSelfEmployedCompanyIncome()
+                ->for(Application::factory()->has(Loan::factory()->commercialTrust()))
+                ->create(),
+            'proof_of_income.companyTaxReturn',
+        ];
+
+        yield 'Individual tax return' => [
+            ProofOfIncome::class,
+            fn () => Person::factory()->withSelfEmployedSoleTraderIncome()
+                ->for(Application::factory()->has(Loan::factory()->commercialEntity()))
+                ->create(),
+            'proof_of_income.individualTaxReturn',
+        ];
+
+        yield 'Notice of assessment' => [
+            ProofOfIncome::class,
+            fn () => Person::factory()->withSelfEmployedSoleTraderIncome()
+                ->for(Application::factory()->has(Loan::factory()->commercialEntity()))
+                ->create(),
+            'proof_of_income.noticeOfAssessment',
+        ];
+
+        yield 'Certified trust deed - primary person - individual trustee' => [
+            ProofOfIncome::class,
+            fn () => Person::factory()->primaryPerson()
+                ->for(
+                    Application::factory()
+                        ->has(Loan::factory()->consumerCompany())
+                        ->has(Calculation::factory())
+                )
+                ->create(),
+            'proof_of_income.certifiedTrustDeed',
+        ];
+
+        yield 'Certified trust deed - primary person - company trustee' => [
+            ProofOfIncome::class,
+            fn () => Person::factory()->primaryPerson()
+                ->for(
+                    Application::factory()
+                        ->has(Loan::factory()->consumerCompany())
+                        ->has(Calculation::factory())
+                )
+                ->create(),
+            'proof_of_income.certifiedTrustDeed',
+        ];
+
+        yield 'Partner payslip' => [
+            ProofOfIncome::class,
+            fn () => Person::factory()->primaryPerson()
+                ->for(Application::factory()->has(Loan::factory()))
+                ->create(),
+            'proof_of_income.partnerPayslip',
         ];
     }
 

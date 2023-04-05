@@ -13,6 +13,16 @@ return [
             'medicare' => "Front of Medicare Card\nEnsure your ID is clear and readable, free of glare and all 4 corners of the ID is visible.",
             'passport' => 'Passport image and details page of passport.',
         ],
+
+        'proof_of_income' => [
+            'payg' => 'Two most recent payslips for all employment income.',
+            'rental' => 'TBC',
+            'companyTaxReturn' => 'TBC',
+            'individualTaxReturn' => 'TBC',
+            'noticeOfAssessment' => 'TBC',
+            'certifiedTrustDeed' => "Most recent Family/Discretionary Trust Deed\nTrust Deed amendments and variation pages.",
+            'partnerPayslip' => 'TBC',
+        ],
     ],
 
     'label' => [
@@ -26,6 +36,16 @@ return [
             'medicare' => 'Medicare Card',
             'passport' => 'Passport',
             'citizenship' => 'Vevo Visa Documentation',
+        ],
+
+        'proof_of_income' => [
+            'payg' => 'Payslip',
+            'rental' => 'Rental Income Statement',
+            'companyTaxReturn' => 'Company Tax Return',
+            'individualTaxReturn' => 'Individual Tax Return',
+            'noticeOfAssessment' => 'Notice of Assessment',
+            'certifiedTrustDeed' => 'Certified Trust Deed',
+            'partnerPayslip' => 'Partner Payslip',
         ],
     ],
 ];

@@ -159,6 +159,50 @@ class LoanFactory extends Factory
         ]);
     }
 
+    public function consumerCompany()
+    {
+        return $this->state(fn () => [
+            'kind_id' => (string) LoanKind::company(),
+            'requested_required_loan_amount' => 32000,
+            'loan_type' => (string) LoanType::assetFinance(),
+            'requested_payment_frequency' => (string) Frequency::monthly(),
+            'quoted_lender_selected' => 'nod-asset-angle',
+            'quoted_term_months' => 36,
+            'quoted_monthly_payments' => 191800.41,
+            'quoted_broker_commission_inc_gst' => 500,
+            'quoted_broker_fee' => 452.2,
+            'requested_term_months' => 36,
+            'quoted_payment_terms' => (string) PaymentTerm::inArrears(),
+            'quoted_balloon' => 100,
+            'submission_comments' => 'Factory consumer joint application',
+            'sale_type' => (string) SaleType::dealer(),
+            'actual_monthly_payments' => 29000,
+            'finance_for_business_purposes' => 'No',
+            'personal_loan_reason' => (string) PersonalLoanReason::motorOrLeisureVehicle(),
+            'budgeted_payment_amount' => 100,
+            'actual_required_loan_amount' => 35000,
+            'actual_payment_frequency' => (string) Frequency::monthly(),
+            'actual_term_months' => 60,
+            'actual_payment_terms' => (string) PaymentTerm::inArrears(),
+            'actual_balloon' => 2000,
+            'actual_base_rate' => 6.53,
+            'actual_customer_rate' => 9.359999999999999,
+            'actual_broker_commission_inc_gst' => 1654,
+            'actual_bank_fees' => 123,
+            'actual_broker_fee' => 990,
+            'actual_lender_reference' => 'Sample Reference',
+            'other_lender_name' => 'Sample PGATest',
+            'actual_partner_split' => 39000,
+            'actual_total_amount_financed' => 39000,
+            'actual_lender_quote_algorithm_slug' => 'nod-asset-angle',
+            'requested_balloon' => 5000,
+            'requested_broker_fee' => 990,
+            'customer_discount_rate' => 13,
+            'lender_pepper_risk_tier' => 'A',
+            'actual_lender' => 'angle',
+        ]);
+    }
+
     public function commercialEntity()
     {
         return $this->state(fn () => [

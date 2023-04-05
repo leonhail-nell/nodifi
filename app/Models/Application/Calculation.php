@@ -6,11 +6,13 @@ use App\Models\Concerns\CastsEnums;
 use App\Models\Model;
 use App\Nodifi\Enum\Values\ApplicationType;
 use App\Nodifi\Enum\Values\AppLoanType;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class Calculation extends Model
 {
     use CastsEnums;
+    use HasFactory;
 
     // foreign key name
     protected const FOREIGN_KEY_NAME = 'calculation_id';

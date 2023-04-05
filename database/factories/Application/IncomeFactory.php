@@ -5,6 +5,7 @@ namespace Database\Factories\Application;
 use App\Models\Application\Application;
 use App\Models\Application\Income;
 use App\Nodifi\Enum\Kinds\Income as IncomeKind;
+use App\Nodifi\Enum\Values\EmploymentJobStatus;
 use App\Nodifi\Enum\Values\Frequency;
 use App\Nodifi\Enum\Values\IncomeSituation;
 use Illuminate\Database\Eloquent\Factories\Factory;
@@ -214,6 +215,27 @@ class IncomeFactory extends Factory
                 IncomeKind::widowsAllowance(),
                 IncomeKind::youthAllowance(),
             ]),
+        ]);
+    }
+
+    public function rental()
+    {
+        return $this->state(fn () => [
+            'kind_id' => (string) IncomeKind::rentalIncome(),
+        ]);
+    }
+
+    public function company()
+    {
+        return $this->state(fn () => [
+            'employment_job_status' => (string) EmploymentJobStatus::selfEmployedCompany(),
+        ]);
+    }
+
+    public function soleTrader()
+    {
+        return $this->state(fn () => [
+            'employment_job_status' => (string) EmploymentJobStatus::selfEmployedSoleTrader(),
         ]);
     }
 
