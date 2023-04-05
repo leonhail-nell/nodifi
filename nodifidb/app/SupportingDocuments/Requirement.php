@@ -21,9 +21,12 @@ abstract class Requirement implements Arrayable
 
     abstract public function name(): string;
 
-    abstract public function category(): string;
-
     abstract public function requirements(): Collection;
+
+    public function category(): string
+    {
+        return Str::of($this->name())->singular()->snake()->toString();
+    }
 
     public function toArray()
     {

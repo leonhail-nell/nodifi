@@ -15,6 +15,24 @@ class RequirementTest extends TenantedTestCase
     /**
      * @test
      *
+     * @dataProvider requirementCategoryProvider
+     *
+     * @param  class-string<\App\SupportingDocuments\Requirement>  $requirement
+     */
+    public function it_sets_correct_requirement_category(
+        string $requirement,
+        string $category
+    ) {
+        $person = Person::factory()
+            ->for(Application::factory()->has(Loan::factory()))
+            ->create();
+
+        $this->assertSame($category, $requirement::make($person)->category());
+    }
+
+    /**
+     * @test
+     *
      * @dataProvider requiredProvider
      */
     public function it_returns_keys_when_documents_are_required(
@@ -78,6 +96,12 @@ class RequirementTest extends TenantedTestCase
                 ->for(Application::factory()->has(Loan::factory()))
                 ->create(),
             'unsecured',
+
+    public function requirementCategoryProvider(): array
+    {
+        return [
+            'Bank Statements' => [BankStatements::class, 'bank_statement'],
+            'Proof of Identity' => [ProofOfIdentity::class, 'proof_of_identity'],
         ];
     }
 }

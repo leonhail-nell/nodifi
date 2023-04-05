@@ -12,11 +12,6 @@ class BankStatements extends Requirement
         return 'Bank Statements';
     }
 
-    public function category(): string
-    {
-        return 'bank_statement';
-    }
-
     public function requirements(): Collection
     {
         return collect()
