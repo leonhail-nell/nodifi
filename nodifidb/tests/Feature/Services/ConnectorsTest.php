@@ -716,6 +716,15 @@ class ConnectorsTest extends TenantedTestCase
                 'broker-email' => $credentials->brokerEmail,
             ],
         ];
+
+        yield [
+            'simple-kyc',
+            fn ($credentials) => [
+                'username' => $credentials->username,
+                'password' => $credentials->password,
+                'subscription-key' => $credentials->subscriptionKey,
+            ],
+        ];
     }
 
     public function failsToCreateConnectorThatDoesntWorkDataProvider(): iterable
@@ -733,6 +742,11 @@ class ConnectorsTest extends TenantedTestCase
         yield [
             'connector-submission-asset-plenti',
             ['partner-id' => 'foo', 'broker-email' => 'bar@baz'],
+        ];
+
+        yield [
+            'connector-simple-kyc',
+            ['username' => 'fake user', 'password' => 'fakepassword', 'subscription-key' => 'fake-subscription-key'],
         ];
     }
 
@@ -760,6 +774,12 @@ class ConnectorsTest extends TenantedTestCase
             'connector-submission-personal-society-one',
             ['aggregator-id' => 'test_aggregator', 'broker-id' => 'test_broker', 'api-key' => 'test_api_key'],
             ['aggregator_id' => 'test_aggregator', 'broker_id' => 'test_broker', 'api_key' => 'test_api_key'],
+        ];
+
+        yield [
+            'connector-simple-kyc',
+            ['username' => 'the-username', 'password' => 'the-password', 'subscription-key' => 'the-subscription-key'],
+            ['username' => 'the-username', 'password' => 'the-password', 'subscription_key' => 'the-subscription-key'],
         ];
     }
 
@@ -836,6 +856,15 @@ class ConnectorsTest extends TenantedTestCase
             ],
             ['connector-type'],
         ];
+
+        yield [
+            [
+                'connector-type' => 'connector-simple-kyc',
+                'settings' => ['username' => '', 'password' => '', 'subscription-key' => ''],
+                'users' => [static::ACTOR_ID],
+            ],
+            ['username', 'password', 'subscription-key'],
+        ];
     }
 
     public function updatesWorkingConnectorDataProvider(): iterable
@@ -867,6 +896,16 @@ class ConnectorsTest extends TenantedTestCase
                 'broker-email' => $credentials->brokerEmail,
             ],
         ];
+
+        yield [
+            'simple-kyc',
+            ['username' => 'foo', 'password' => 'bar', 'subscription-key' => 'baz'],
+            fn ($credentials) => [
+                'username' => $credentials->username,
+                'password' => $credentials->password,
+                'subscription-key' => $credentials->subscriptionKey,
+            ],
+        ];
     }
 
     public function failsToUpdateConnectorThatDoesntWorkDataProvider(): iterable
@@ -890,6 +929,13 @@ class ConnectorsTest extends TenantedTestCase
             ['partner-id' => 'foo', 'broker-email' => 'bar@baz'],
             ['partner-id' => 'foo_updated', 'broker-email' => 'bar_updated@baz'],
             ['partner_id' => 'foo', 'experience' => 'Standard', 'broker_email' => 'bar@baz'],
+        ];
+
+        yield [
+            'connector-simple-kyc',
+            ['username' => 'foo', 'password' => 'bar', 'subscription-key' => 'baz'],
+            ['username' => 'foo_updated', 'password' => 'bar_updated', 'subscription-key' => 'baz_updated'],
+            ['username' => 'foo', 'password' => 'bar', 'subscription_key' => 'baz'],
         ];
     }
 
@@ -922,6 +968,13 @@ class ConnectorsTest extends TenantedTestCase
             ['aggregator-id' => 'updated_test_aggregator', 'broker-id' => 'updated_test_broker', 'api-key' => 'updated_test_api_key'],
             ['aggregator_id' => 'updated_test_aggregator', 'broker_id' => 'updated_test_broker', 'api_key' => 'updated_test_api_key'],
         ];
+
+        yield [
+            'connector-simple-kyc',
+            ['username' => 'foo', 'password' => 'bar', 'subscription-key' => 'baz'],
+            ['username' => 'foo_updated', 'password' => 'bar_updated', 'subscription-key' => 'baz_updated'],
+            ['username' => 'foo_updated', 'password' => 'bar_updated', 'subscription_key' => 'baz_updated'],
+        ];
     }
 
     public function deleteConnectorDataProvider(): iterable
@@ -944,6 +997,11 @@ class ConnectorsTest extends TenantedTestCase
         yield [
             'connector-submission-personal-society-one',
             ['aggregator-id' => 'test_aggregator', 'broker-id' => 'test_broker', 'api-key' => 'test_api_key'],
+        ];
+
+        yield [
+            'connector-simple-kyc',
+            ['username' => 'foo', 'password' => 'bar', 'subscription-key' => 'baz'],
         ];
     }
 
@@ -971,6 +1029,14 @@ class ConnectorsTest extends TenantedTestCase
             ['aggregator-id' => 'updated_test_aggregator', 'broker-ids' => 'updated_test_broker', 'api-key' => 'updated_test_api_key'],
             ['aggregator_id' => 'test_aggregator', 'broker_id' => 'test_broker', 'api_key' => 'test_api_key'],
             ['broker-id'],
+        ];
+
+        yield [
+            'connector-simple-kyc',
+            ['username' => 'foo', 'password' => 'bar', 'subscription-key' => 'baz'],
+            ['username' => 'foo_updated', 'password' => 'bar_updated', 'subscription-key' => ''],
+            ['username' => 'foo', 'password' => 'bar', 'subscription_key' => 'baz'],
+            ['subscription-key'],
         ];
     }
 

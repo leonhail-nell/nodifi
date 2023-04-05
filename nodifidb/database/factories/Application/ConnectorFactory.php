@@ -7,6 +7,7 @@ use App\Lenders\Integrations\NowFinance\Credentials\Unsecured as NowFinanceUnsec
 use App\Lenders\Integrations\Pepper\Credentials\Secured as PepperSecured;
 use App\Lenders\Integrations\Plenti\Credentials\Secured as PlentiSecured;
 use App\Lenders\Integrations\Plenti\Credentials\Unsecured as PlentiUnsecured;
+use App\Lenders\Integrations\SimpleKyc\Credentials\SimpleKyc;
 use App\Lenders\Integrations\SocietyOne\Credentials\Unsecured as SocietyOneUnsecured;
 use App\Lenders\Integrations\Wisr\Credentials\Secured as WisrSecured;
 use App\Lenders\Integrations\Wisr\Credentials\Unsecured as WisrUnsecured;
@@ -67,6 +68,18 @@ class ConnectorFactory extends Factory
                 'aggregator-id' => Config::get('services.society-one.aggregator-id'),
                 'broker-id' => Config::get('services.society-one.broker-id'),
                 'api-key' => Config::get('services.society-one.api-key'),
+            ]),
+        ]);
+    }
+
+    public function simpleKyc()
+    {
+        return $this->state(fn () => [
+            'connector_type_id' => ConnectorType::where('slug', ConnectorType::SIMPLE_KYC)->value('id'),
+            'settings' => SimpleKyc::make([
+                'username' => Config::get('services.simplekyc.verify_api.username'),
+                'password' => Config::get('services.simplekyc.verify_api.password'),
+                'subscription-key' => Config::get('services.simplekyc.verify_api.subscription_key'),
             ]),
         ]);
     }

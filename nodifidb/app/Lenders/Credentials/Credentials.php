@@ -13,6 +13,7 @@ use App\Lenders\Integrations\NowFinance\Credentials\Unsecured as NowFinanceUnsec
 use App\Lenders\Integrations\Pepper\Credentials\Secured as PepperSecured;
 use App\Lenders\Integrations\Plenti\Credentials\Secured as PlentiSecured;
 use App\Lenders\Integrations\Plenti\Credentials\Unsecured as PlentiUnsecured;
+use App\Lenders\Integrations\SimpleKyc\Credentials\SimpleKyc;
 use App\Lenders\Integrations\SocietyOne\Credentials\Unsecured as SocietyOneUnsecured;
 use App\Lenders\Integrations\Wisr\Credentials\Secured as WisrSecured;
 use App\Lenders\Integrations\Wisr\Credentials\Unsecured as WisrUnsecured;
@@ -124,6 +125,7 @@ abstract class Credentials implements Arrayable, Jsonable, Stringable
             ConnectorType::SOCIETY_ONE_UNSECURED => SocietyOneUnsecured::class,
             ConnectorType::WISR_SECURED => WisrSecured::class,
             ConnectorType::WISR_UNSECURED => WisrUnsecured::class,
+            ConnectorType::SIMPLE_KYC => SimpleKyc::class,
             default => throw CredentialsException::unhandledConnectorType($connectorType)
         };
     }
