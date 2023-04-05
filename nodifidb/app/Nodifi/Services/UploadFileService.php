@@ -53,7 +53,7 @@ class UploadFileService extends Service
             ],
             'files.*' => [
                 'required',
-                'mimetypes:image/jpeg,application/pdf,image/png,application/zip',
+                'mimetypes:image/jpeg,application/pdf,image/png',
             ],
         ]);
 
