@@ -422,4 +422,16 @@ class Person extends Model
             && Str::of($this->passport_number)->isNotEmpty()
             && Str::of((string) $this->passport_country_of_issue)->isNotEmpty();
     }
+
+    public function hasOtherCitizenship(): bool
+    {
+        if (Str::of($this->primary_country_of_citizenship)->trim()->isEmpty()) {
+            return false;
+        }
+
+        return ! in_array($this->primary_country_of_citizenship, [
+            Country::australia(),
+            Country::newZealand(),
+        ]);
+    }
 }

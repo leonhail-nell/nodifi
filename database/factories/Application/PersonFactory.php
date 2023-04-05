@@ -260,6 +260,13 @@ class PersonFactory extends Factory
         });
     }
 
+    public function otherCitizenship()
+    {
+        return $this->state(fn () => [
+            'primary_country_of_citizenship' => (string) Country::france(),
+        ]);
+    }
+
     public function null()
     {
         return $this->afterMaking(function (Person $person) {

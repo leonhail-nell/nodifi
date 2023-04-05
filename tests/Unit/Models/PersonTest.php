@@ -214,9 +214,23 @@ class PersonTest extends TenantedTestCase
     public function it_identifies_person_name(?string $firstName, ?string $lastName, ?string $name)
     {
         $this->assertSame(
-            $name,
+           $name,
             Person::make(['first_name' => $firstName, 'last_name' => $lastName])->name()
         );
+    }
+
+    /** @test */
+    public function it_identifies_person_with_other_citizenship()
+    {
+        $this->assertFalse(Person::factory()->make()->hasOtherCitizenship());
+        $this->assertFalse(Person::factory()->make([
+            'primary_country_of_citizenship' => null,
+        ])->hasOtherCitizenship());
+        $this->assertFalse(Person::factory()->make([
+            'primary_country_of_citizenship' => '    ',
+        ])->hasOtherCitizenship());
+
+        $this->assertTrue(Person::factory()->otherCitizenship()->make()->hasOtherCitizenship());
     }
 
     public function applicantTypeProvider(): array
