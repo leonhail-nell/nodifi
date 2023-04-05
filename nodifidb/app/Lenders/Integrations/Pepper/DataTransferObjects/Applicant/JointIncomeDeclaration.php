@@ -44,6 +44,7 @@ final class JointIncomeDeclaration extends DataTransferObject
             'partnerIncome' => floor(
                 $person->incomes->reject->isPrevious()->sum('net_monthly_amount'),
             ),
+            'partnerIncomeFrequency' => Frequency::monthly(),
         ]);
     }
 
