@@ -12,10 +12,7 @@ class ProofOfProperty extends Requirement
     public function requirements(): Collection
     {
         return collect()
-            ->when(
-                $this->requiresRatesNotice(),
-                fn (Collection $requirements) => $requirements->merge($this->require('ratesNotice'))
-            );
+            ->mergeWhen($this->requiresRatesNotice(), $this->require('ratesNotice'));
     }
 
     protected function requiresRatesNotice(): bool

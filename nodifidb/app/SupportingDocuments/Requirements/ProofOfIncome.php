@@ -14,34 +14,13 @@ class ProofOfIncome extends Requirement
     public function requirements(): Collection
     {
         return collect()
-            ->when(
-                $this->requiresPaygProof(),
-                fn (Collection $requirements) => $requirements->merge($this->require('payg'))
-            )
-            ->when(
-                $this->requiresRentalIncomeProof(),
-                fn (Collection $requirements) => $requirements->merge($this->require('rental'))
-            )
-            ->when(
-                $this->requiresCompanyTaxReturn(),
-                fn (Collection $requirements) => $requirements->merge($this->require('companyTaxReturn'))
-            )
-            ->when(
-                $this->requiresIndividualTaxReturn(),
-                fn (Collection $requirements) => $requirements->merge($this->require('individualTaxReturn'))
-            )
-            ->when(
-                $this->requiresNoticeOfAssessment(),
-                fn (Collection $requirements) => $requirements->merge($this->require('noticeOfAssessment'))
-            )
-            ->when(
-                $this->requiresCertifiedTrustDeed(),
-                fn (Collection $requirements) => $requirements->merge($this->require('certifiedTrustDeed'))
-            )
-            ->when(
-                $this->requiresPartnerPayslip(),
-                fn (Collection $requirements) => $requirements->merge($this->require('partnerPayslip'))
-            );
+            ->mergeWhen($this->requiresPaygProof(), $this->require('payg'))
+            ->mergeWhen($this->requiresRentalIncomeProof(), $this->require('rental'))
+            ->mergeWhen($this->requiresCompanyTaxReturn(), $this->require('companyTaxReturn'))
+            ->mergeWhen($this->requiresIndividualTaxReturn(), $this->require('individualTaxReturn'))
+            ->mergeWhen($this->requiresNoticeOfAssessment(), $this->require('noticeOfAssessment'))
+            ->mergeWhen($this->requiresCertifiedTrustDeed(), $this->require('certifiedTrustDeed'))
+            ->mergeWhen($this->requiresPartnerPayslip(), $this->require('partnerPayslip'));
     }
 
     protected function requiresPaygProof(): bool

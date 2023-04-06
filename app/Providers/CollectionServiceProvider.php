@@ -77,5 +77,10 @@ class CollectionServiceProvider extends ServiceProvider
                 })
                 ->mapWithKeys(fn ($value, $key) => [str_replace('_', '-', $key) => $value]);
         });
+
+        Collection::macro('mergeWhen', function ($value, $items): Collection {
+            /** @var \Illuminate\Support\Collection $this */
+            return $this->when($value, fn (Collection $collection) => $collection->merge($items));
+        });
     }
 }
