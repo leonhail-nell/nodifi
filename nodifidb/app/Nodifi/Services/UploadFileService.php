@@ -11,8 +11,8 @@ use Illuminate\Validation\Rule;
 
 class UploadFileService extends Service
 {
-    /** Max Size of Storage in Bytes - 4MB */
-    public const MAX_SIZE = 48000000;
+    /** Max Size of Storage in Bytes */
+    public const MAX_SIZE = 48 * 1024 * 1024;
 
     protected $name = 'upload';
 

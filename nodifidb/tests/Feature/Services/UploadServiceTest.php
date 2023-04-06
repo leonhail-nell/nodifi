@@ -117,7 +117,7 @@ class UploadServiceTest extends TenantedTestCase
                     'application' => $application->guid,
                     'prefix' => 'morris',
                     'files' => [
-                        UploadedFile::fake()->create('sample.pdf', 48000),
+                        UploadedFile::fake()->create('sample.pdf', 48 * 1024 * 1024),
                     ],
                 ],
                 $this->authenticateAs($this->resolveActor('user'))
