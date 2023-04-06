@@ -79,7 +79,7 @@ class SupportingDocuments implements Responsable
     protected function loadApplication(): void
     {
         $this->application->load([
-            'assets',
+            'assets.address',
             'calculation',
             'loan',
             'people' => fn ($query) => $query->with('parentParts', 'incomes'),
