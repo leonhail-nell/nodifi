@@ -4,7 +4,7 @@ namespace Database\Factories\Application;
 
 use App\Models\Application\Application;
 use App\Models\Application\Asset;
-use App\Nodifi\Enum\Kinds\Asset as AssetEnum;
+use App\Nodifi\Enum\Kinds\Asset as AssetKind;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 class AssetFactory extends Factory
@@ -42,7 +42,7 @@ class AssetFactory extends Factory
     public function investmentProperty()
     {
         return $this->state(fn () => [
-            'kind_id' => (string) AssetEnum::investmentProperty(),
+            'kind_id' => (string) AssetKind::investmentProperty(),
             'asset_value' => 123456,
         ]);
     }
@@ -50,7 +50,7 @@ class AssetFactory extends Factory
     public function personalAccount()
     {
         return $this->state(fn () => [
-            'kind_id' => (string) AssetEnum::personalAccount(),
+            'kind_id' => (string) AssetKind::personalAccount(),
             'asset_value' => 54321,
         ]);
     }
@@ -58,8 +58,16 @@ class AssetFactory extends Factory
     public function ownerOccupied()
     {
         return $this->state(fn () => [
-            'kind_id' => (string) AssetEnum::ownerOccupied(),
+            'kind_id' => (string) AssetKind::ownerOccupied(),
             'asset_value' => 4321,
+        ]);
+    }
+
+    public function bus()
+    {
+        return $this->state(fn () => [
+            'kind_id' => (string) AssetKind::bus(),
+            'asset_value' => 50000,
         ]);
     }
 

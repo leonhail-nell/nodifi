@@ -23,11 +23,11 @@ class RequirementTest extends TenantedTestCase
     /**
      * @test
      *
-     * @dataProvider requirementCategoryProvider
+     * @dataProvider personRequirementCategoryProvider
      *
      * @param  class-string<\App\SupportingDocuments\Requirement>  $requirement
      */
-    public function it_correctly_resolves_requirement_name_and_category(
+    public function it_correctly_resolves_person_requirement_name_and_category(
         string $requirement,
         string $name,
         string $category
@@ -45,11 +45,29 @@ class RequirementTest extends TenantedTestCase
     /**
      * @test
      *
-     * @dataProvider requiredProvider
+     * @dataProvider assetRequirementCategoryProvider
      *
      * @param  class-string<\App\SupportingDocuments\Requirement>  $requirement
      */
-    public function it_returns_keys_when_documents_are_required(
+    public function it_correctly_resolves_asset_requirement_name_and_category(
+        string $requirement,
+        string $name,
+        string $category
+    ) {
+        tap($requirement::make(Asset::factory()->create()), function (Requirement $requirement) use ($name, $category) {
+            $this->assertSame($name, $requirement->name());
+            $this->assertSame($category, $requirement->category());
+        });
+    }
+
+    /**
+     * @test
+     *
+     * @dataProvider requiredPersonProvider
+     *
+     * @param  class-string<\App\SupportingDocuments\Requirement>  $requirement
+     */
+    public function it_returns_keys_when_person_documents_are_required(
         string $requirement,
         callable $person,
         string $languageKey
@@ -67,13 +85,37 @@ class RequirementTest extends TenantedTestCase
     }
 
     /**
-     *  @test
+     * @test
      *
-     *  @dataProvider omissionProvider
+     * @dataProvider requiredAssetProvider
      *
      * @param  class-string<\App\SupportingDocuments\Requirement>  $requirement
      */
-    public function it_omits_keys_when_documents_are_not_required(
+    public function it_returns_keys_when_asset_documents_are_required(
+        string $requirement,
+        callable $asset,
+        string $languageKey
+    ) {
+        tap($requirement::make($asset = $asset()), function (Requirement $requirement) use ($languageKey) {
+            $label = __("supportingDocuments.label.{$languageKey}");
+
+            $this->assertTrue($requirement->requirements()->has($label));
+
+            $this->assertSame(
+                __("supportingDocuments.description.{$languageKey}"),
+                $requirement->toArray()['requirements'][$label]
+            );
+        });
+    }
+
+    /**
+     *  @test
+     *
+     *  @dataProvider omissionPersonProvider
+     *
+     * @param  class-string<\App\SupportingDocuments\Requirement>  $requirement
+     */
+    public function it_omits_keys_when_person_documents_are_not_required(
         string $requirement,
         callable $person,
         string $languageKey
@@ -87,7 +129,28 @@ class RequirementTest extends TenantedTestCase
         });
     }
 
-    public function requiredProvider(): iterable
+    /**
+     *  @test
+     *
+     *  @dataProvider omissionAssetProvider
+     *
+     * @param  class-string<\App\SupportingDocuments\Requirement>  $requirement
+     */
+    public function it_omits_keys_when_asset_documents_are_not_required(
+        string $requirement,
+        callable $asset,
+        string $languageKey
+    ) {
+        $label = __("supportingDocuments.label.{$languageKey}");
+
+        tap($requirement::make($asset = $asset()), function (Requirement $requirement) use ($label) {
+            $this->assertFalse($requirement->requirements()->has($label));
+
+            $this->assertArrayNotHasKey($label, $requirement->toArray()['requirements']);
+        });
+    }
+
+    public function requiredPersonProvider(): iterable
     {
         // Bank statements
         yield 'Centrelink' => [
@@ -227,28 +290,25 @@ class RequirementTest extends TenantedTestCase
                 ->create(),
             'proof_of_income.certifiedTrustDeed',
         ];
+    }
 
+    public function requiredAssetProvider(): iterable
+    {
         // Proof of property
         yield 'Owner Occupied' => [
             ProofOfProperty::class,
-            fn () => Person::factory()
-                ->for(Application::factory()->has(Loan::factory()))
-                ->has(Asset::factory()->ownerOccupied())
-                ->create(),
+            fn () => Asset::factory()->ownerOccupied()->create(),
             'proof_of_property.ratesNotice',
         ];
 
         yield 'Investment property' => [
             ProofOfProperty::class,
-            fn () => Person::factory()
-                ->for(Application::factory()->has(Loan::factory()))
-                ->has(Asset::factory()->investmentProperty())
-                ->create(),
+            fn () => Asset::factory()->investmentProperty()->create(),
             'proof_of_property.ratesNotice',
         ];
     }
 
-    public function omissionProvider(): iterable
+    public function omissionPersonProvider(): iterable
     {
         // Bank statements
         yield 'Centrelink' => [
@@ -388,23 +448,29 @@ class RequirementTest extends TenantedTestCase
                 ->create(),
             'proof_of_income.certifiedTrustDeed',
         ];
+    }
 
-        // Proof of property
+    public function omissionAssetProvider(): iterable
+    {
         yield 'Owner occupied' => [
             ProofOfProperty::class,
-            fn () => Person::factory()
-                ->for(Application::factory()->has(Loan::factory()))
-                ->create(),
+            fn () => Asset::factory()->bus()->create(),
             'proof_of_property.ratesNotice',
         ];
     }
 
-    public function requirementCategoryProvider(): array
+    public function personRequirementCategoryProvider(): array
     {
         return [
             'Bank Statements' => [BankStatements::class, 'Bank statements', 'bank_statement'],
             'Proof of Identity' => [ProofOfIdentity::class, 'Proof of identity', 'proof_of_identity'],
             'Proof of Income' => [ProofOfIncome::class, 'Proof of income', 'proof_of_income'],
+        ];
+    }
+
+    public function assetRequirementCategoryProvider(): array
+    {
+        return [
             'Proof of Property' => [ProofOfProperty::class, 'Proof of property', 'proof_of_property'],
         ];
     }

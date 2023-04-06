@@ -19,9 +19,9 @@ class SupportingDocumentsTest extends TenantedTestCase
     /**
      * @test
      *
-     * @dataProvider documentTypeProvider
+     * @dataProvider personDocumentTypeProvider
      */
-    public function it_omits_requirement_types_when_not_required(
+    public function it_omits_person_requirement_types_when_not_required(
         string $documentType
     ) {
         $person = Person::factory()->withoutDriversLicence()->withoutMedicare()->withoutPassport()
@@ -39,9 +39,34 @@ class SupportingDocumentsTest extends TenantedTestCase
     /**
      * @test
      *
-     * @dataProvider documentTypeProvider
+     * @dataProvider assetDocumentTypeProvider
      */
-    public function it_returns_existing_paths_when_present(
+    public function it_omits_asset_requirement_types_when_not_required(
+        string $documentType
+    ) {
+        $person = Person::factory()->withoutDriversLicence()->withoutMedicare()->withoutPassport()
+            ->for(
+                Application::factory()
+                    ->has(Loan::factory())
+                    ->has(Asset::factory()->bus())
+            )
+            ->create();
+
+        $documents = new SupportingDocuments($person->application);
+        $asset = $person->application->assets->first();
+
+        $this->assertArrayNotHasKey(
+            $documentType,
+            $documents->toResponse(request())->getData(assoc: true)['data']["asset_{$asset->id}"]['requirements']
+        );
+    }
+
+    /**
+     * @test
+     *
+     * @dataProvider personDocumentTypeProvider
+     */
+    public function it_returns_existing_person_paths_when_present(
         string $documentType
     ) {
         Storage::fake();
@@ -69,13 +94,49 @@ class SupportingDocumentsTest extends TenantedTestCase
         ));
     }
 
-    public function documentTypeProvider(): array
+    /**
+     * @test
+     *
+     * @dataProvider assetDocumentTypeProvider
+     */
+    public function it_returns_existing_asset_paths_when_present(
+        string $documentType
+    ) {
+        Storage::fake();
+
+        $person = Person::factory()
+            ->for(Application::factory()->has(Loan::factory()->unsecured())->has(Asset::factory()->ownerOccupied()))
+            ->create();
+
+        $asset = $person->application->assets->first();
+
+        Storage::putFileAs(
+            "application/{$person->application->guid}",
+            UploadedFile::fake()->create('applicant_Original file.pdf'),
+            $uploaded = "asset_{$asset->id}_{$documentType}_applicant_original_file.pdf"
+        );
+
+        $documents = new SupportingDocuments($person->application);
+
+        $this->assertTrue(in_array(
+            $uploaded,
+            $documents->toResponse(request())->getData(assoc: true)['data']["asset_{$asset->id}"]['requirements'][$documentType]['paths']
+        ));
+    }
+
+    public function personDocumentTypeProvider(): array
     {
         return [
             'Bank statements' => ['bank_statements'],
             'Proof of identity' => ['proof_of_identity'],
             'Proof of income' => ['proof_of_income'],
-            'Proof of property' => ['proof_of_property'],
         ];
     }
+
+        public function assetDocumentTypeProvider(): array
+        {
+            return [
+                'Proof of property' => ['proof_of_property'],
+            ];
+        }
 }

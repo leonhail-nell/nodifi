@@ -33,6 +33,11 @@ abstract class Requirement implements Arrayable
         return Str::of($this->name())->singular()->snake()->toString();
     }
 
+    public function prefix(): string
+    {
+        return "person_{$this->person->id}";
+    }
+
     public function toArray()
     {
         return [
@@ -65,7 +70,7 @@ abstract class Requirement implements Arrayable
         return $this
             ->documents
             ->map(fn (string $path) => basename($path))
-            ->filter(fn (string $path) => Str::startsWith($path, "person_{$this->person->id}_{$this->category()}"))
+            ->filter(fn (string $path) => Str::startsWith($path, "{$this->prefix()}_{$this->category()}"))
             ->values()
             ->toArray();
     }

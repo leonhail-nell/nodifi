@@ -9,6 +9,18 @@ use Illuminate\Support\Collection;
 
 class ProofOfProperty extends Requirement
 {
+    public function __construct(
+        protected Asset $asset,
+        protected ?Collection $documents = null
+    ) {
+        $this->documents ??= collect();
+    }
+
+    public function prefix(): string
+    {
+        return "asset_{$this->asset->id}";
+    }
+
     public function requirements(): Collection
     {
         return collect()
@@ -17,9 +29,9 @@ class ProofOfProperty extends Requirement
 
     protected function requiresRatesNotice(): bool
     {
-        return $this->person->assets->where(fn (Asset $asset) => in_array($asset->kind_id, [
+        return in_array($this->asset->asset_kind, [
             AssetKind::ownerOccupied(),
             AssetKind::investmentProperty(),
-        ]))->isNotEmpty();
+        ]);
     }
 }

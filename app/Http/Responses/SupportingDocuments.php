@@ -36,20 +36,43 @@ class SupportingDocuments implements Responsable
     public function toResponse($request): JsonResponse
     {
         return response()->json([
-            'data' => $this->application->people->mapWithKeys(fn (PersonModel $person) => [
+            'data' => $this
+                ->peopleRequirements()
+                ->merge($this->assetRequirements()),
+        ]);
+    }
+
+    protected function peopleRequirements(): Collection
+    {
+        return $this->application->people
+            ->mapWithKeys(fn (PersonModel $person) => [
                 "person_{$person->id}" => [
                     'name' => $person->name(),
                     'requirements' => collect([
                         'bank_statements' => BankStatements::make($person, $this->documents),
                         'proof_of_identity' => ProofOfIdentity::make($person, $this->documents, $this->primaryPerson),
                         'proof_of_income' => ProofOfIncome::make($person, $this->documents),
-                        'proof_of_property' => ProofOfProperty::make($person, $this->documents),
                     ])
-                        ->filter(fn (Requirement $requirement) => $requirement->requirements()->isNotEmpty())
-                        ->map->toArray()
-                        ->toArray(),
+                    ->filter(fn (Requirement $requirement) => $requirement->requirements()->isNotEmpty())
+                    ->map->toArray()
+                    ->toArray(),
                 ],
-            ])->toArray(),
+            ]);
+    }
+
+    protected function assetRequirements(): Collection
+    {
+        return $this->application->assets
+        ->mapWithKeys(fn (Asset $asset) => [
+            "asset_{$asset->id}" => [
+                'name' => $asset->name(),
+                'requirements' => collect([
+                    'proof_of_property' => ProofOfProperty::make($asset, $this->documents),
+                ])
+                ->filter(fn (Requirement $requirement) => $requirement->requirements()->isNotEmpty())
+                ->map->toArray()
+                ->toArray(),
+            ],
         ]);
     }
 
