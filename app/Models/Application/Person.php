@@ -403,17 +403,16 @@ class Person extends Model
     {
         return Str::of($this->drivers_licence_state)->isNotEmpty()
             && Str::of($this->drivers_licence_expiry)->isNotEmpty()
-            && Str::of($this->drivers_licence_number)->isNotEmpty();
+            && Str::of($this->drivers_licence_number)->isNotEmpty()
+            && Str::of($this->drivers_licence_card_number)->isNotEmpty();
     }
 
     public function hasMedicare(): bool
     {
-        return Str::of(implode('', [
-            $this->medicare_number,
-            $this->medicare_expiry,
-            $this->medicare_colour_of_card,
-            $this->medicare_position_on_card,
-        ]))->isNotEmpty();
+        return Str::of($this->medicare_number)->isNotEmpty()
+            && Str::of($this->medicare_expiry)->isNotEmpty()
+            && Str::of($this->medicare_colour_of_card)->isNotEmpty()
+            && Str::of($this->medicare_position_on_card)->isNotEmpty();
     }
 
     public function hasPassport(): bool
