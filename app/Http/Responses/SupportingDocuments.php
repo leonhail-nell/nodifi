@@ -55,9 +55,9 @@ class SupportingDocuments implements Responsable
                         'proof_of_identity' => ProofOfIdentity::make($person, $this->documents, $this->primaryPerson),
                         'proof_of_income' => ProofOfIncome::make($person, $this->documents),
                     ])
-                    ->filter(fn (Requirement $requirement) => $requirement->requirements()->isNotEmpty())
-                    ->map->toArray()
-                    ->toArray(),
+                        ->filter(fn (Requirement $requirement) => $requirement->requirements()->isNotEmpty())
+                        ->map(fn (Requirement $requirement) => $requirement->toArray())
+                        ->toArray(),
                 ],
             ]);
     }
@@ -65,17 +65,17 @@ class SupportingDocuments implements Responsable
     protected function assetRequirements(): Collection
     {
         return $this->application->assets
-        ->mapWithKeys(fn (Asset $asset) => [
-            "asset_{$asset->id}" => [
-                'name' => $asset->name(),
-                'requirements' => collect([
-                    'proof_of_property' => ProofOfProperty::make($asset, $this->documents),
-                ])
-                ->filter(fn (Requirement $requirement) => $requirement->requirements()->isNotEmpty())
-                ->map->toArray()
-                ->toArray(),
-            ],
-        ]);
+            ->mapWithKeys(fn (Asset $asset) => [
+                "asset_{$asset->id}" => [
+                    'name' => $asset->name(),
+                    'requirements' => collect([
+                        'proof_of_property' => ProofOfProperty::make($asset, $this->documents),
+                    ])
+                        ->filter(fn (Requirement $requirement) => $requirement->requirements()->isNotEmpty())
+                        ->map(fn (Requirement $requirement) => $requirement->toArray())
+                        ->toArray(),
+                ],
+            ]);
     }
 
     protected function loadApplication(): void
