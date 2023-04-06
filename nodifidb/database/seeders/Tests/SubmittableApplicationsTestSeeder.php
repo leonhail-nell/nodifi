@@ -120,7 +120,7 @@ class SubmittableApplicationsTestSeeder extends Seeder
         ]);
 
         if (in_array($lenderSlug, ['nod-personal-wisr', 'nod-asset-wisr-auto'])) {
-            $firstNames = ['Diamond', 'Platinum', 'Gold', 'Silver', 'Bronze'];
+            $firstNames = ['Diamond', 'Platinum', 'Gold', 'Silver'];
 
             $loanReason = 'Motor or Leisure Vehicle';
             $streetType = 'Place';
