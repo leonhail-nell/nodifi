@@ -296,7 +296,7 @@ class CredentialsTest extends TenantedTestCase
         config(['services.simplekyc.verify_api' => [
             'username' => 'keanu reeves',
             'password' => 'notkeanu123!',
-            'subscription-key' => 'the-subscription-key',
+            'subscription_key' => 'the-subscription-key',
         ]]);
 
         $this->assertEqualsCanonicalizing([
