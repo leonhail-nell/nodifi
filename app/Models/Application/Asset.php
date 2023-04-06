@@ -241,4 +241,12 @@ class Asset extends Model
             && ! $this->isHomeContents()
             && ! $this->isProperty();
     }
+
+    public function name(): string
+    {
+        return vsprintf('%s%s', [
+            $this->asset_kind->label,
+            $this->address ? sprintf(' - %s', $this->address->address_line1) : null,
+        ]);
+    }
 }

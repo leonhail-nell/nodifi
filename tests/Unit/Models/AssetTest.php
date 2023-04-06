@@ -2,6 +2,7 @@
 
 namespace Tests\Unit\Models;
 
+use App\Models\Application\Address;
 use App\Models\Application\Asset;
 use App\Nodifi\Enum\Kinds\Asset as AssetKind;
 use Tests\TenantedTestCase;
@@ -66,6 +67,20 @@ class AssetTest extends TenantedTestCase
     public function it_identifies_property_assets(callable $kind, bool $assertion): void
     {
         $this->assertSame($assertion, Asset::make(['kind_id' => $kind()])->isProperty());
+    }
+
+    /** @test */
+    public function it_identifies_the_asset_name()
+    {
+        $this->assertSame('Bus', Asset::factory()->bus()->make()->name());
+
+        $asset = Asset::factory()->ownerOccupied()->for(Address::factory()->new([
+            'street_number' => 262,
+            'street_name' => 'Marion',
+            'street_type' => 'Road',
+        ]))->create();
+
+        $this->assertSame('Owner Occupied - 262 Marion Road', $asset->name());
     }
 
     public function savingsAssetProvider(): array
