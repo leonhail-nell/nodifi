@@ -156,9 +156,9 @@ class SimpleKycControllerTest extends TenantedTestCase
     {
         Saloon::fake([
             new MockResponse($this->fixture('simplekyc-verify-api-response-login-ok'), 200),
-            new MockResponse($this->fixture('simplekyc-verify-api-response-error'), 401),
+            new MockResponse($this->fixture('simplekyc-verify-api-response-error'), 500),
             new MockResponse($this->fixture('simplekyc-verify-api-response-login-ok'), 200),
-            new MockResponse($this->fixture('simplekyc-verify-api-response-error'), 401),
+            new MockResponse($this->fixture('simplekyc-verify-api-response-error'), 500),
         ]);
 
         $this
