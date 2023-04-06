@@ -270,14 +270,21 @@ class PersonFactory extends Factory
     public function withSelfEmployedCompanyIncome()
     {
         return $this->afterCreating(function (Person $person) {
-            $person->incomes()->save(Income::factory()->selfEmployed()->company()->make());
+            $person->incomes()->save(Income::factory()->selfEmployed()->selfEmployedCompany()->make());
         });
     }
 
     public function withSelfEmployedSoleTraderIncome()
     {
         return $this->afterCreating(function (Person $person) {
-            $person->incomes()->save(Income::factory()->selfEmployed()->soleTrader()->make());
+            $person->incomes()->save(Income::factory()->selfEmployed()->selfEmployedSoleTrader()->make());
+        });
+    }
+
+    public function withSelfEmployedOtherIncome()
+    {
+        return $this->afterCreating(function (Person $person) {
+            $person->incomes()->save(Income::factory()->selfEmployed()->selfEmployedOther()->make());
         });
     }
 

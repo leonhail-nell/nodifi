@@ -3,7 +3,6 @@
 namespace App\SupportingDocuments\Requirements;
 
 use App\Nodifi\Enum\Kinds\Income as IncomeKind;
-use App\Nodifi\Enum\Kinds\Loan;
 use App\Nodifi\Enum\Values\ApplicationType;
 use App\Nodifi\Enum\Values\EmploymentJobStatus;
 use App\SupportingDocuments\Requirement;
@@ -37,14 +36,11 @@ class ProofOfIncome extends Requirement
             return false;
         }
 
-        if (! Loan::tryFrom($this->person->application->loan->kind_id)?->equals(Loan::company())) {
-            return false;
-        }
-
-        return $this->person->incomes->contains(
-            'employment_job_status',
-            EmploymentJobStatus::selfEmployedSoleTrader()
-        );
+        return $this->person->incomes->whereIn('employment_job_status', [
+            EmploymentJobStatus::selfEmployedSoleTrader(),
+            EmploymentJobStatus::selfEmployedCompany(),
+            EmploymentJobStatus::selfEmployedOther(),
+        ])->isNotEmpty();
     }
 
     protected function requiresNoticeOfAssessment(): bool

@@ -156,13 +156,7 @@ class RequirementTest extends TenantedTestCase
             'proof_of_income.rental',
         ];
 
-            ProofOfIncome::class,
-            fn () => Person::factory()->withSelfEmployedCompanyIncome()
-                ->for(Application::factory()->has(Loan::factory()->consumerCompany()))
-                ->create(),
-        ];
-
-        yield 'Individual tax return' => [
+        yield 'Individual tax return - Self-Employed Sole Trader' => [
             ProofOfIncome::class,
             fn () => Person::factory()->withSelfEmployedSoleTraderIncome()
                 ->for(Application::factory()->has(Loan::factory()->consumerCompany()))
@@ -170,9 +164,41 @@ class RequirementTest extends TenantedTestCase
             'proof_of_income.individualTaxReturn',
         ];
 
-        yield 'Notice of assessment' => [
+        yield 'Individual tax return - Self-Employed Company' => [
+            ProofOfIncome::class,
+            fn () => Person::factory()->withSelfEmployedCompanyIncome()
+                ->for(Application::factory()->has(Loan::factory()->consumerCompany()))
+                ->create(),
+            'proof_of_income.individualTaxReturn',
+        ];
+
+        yield 'Individual tax return - Self-Employed Other' => [
+            ProofOfIncome::class,
+            fn () => Person::factory()->withSelfEmployedOtherIncome()
+                ->for(Application::factory()->has(Loan::factory()->consumerCompany()))
+                ->create(),
+            'proof_of_income.individualTaxReturn',
+        ];
+
+        yield 'Notice of assessment - Self-Employed Sole Trader' => [
             ProofOfIncome::class,
             fn () => Person::factory()->withSelfEmployedSoleTraderIncome()
+                ->for(Application::factory()->has(Loan::factory()->consumerCompany()))
+                ->create(),
+            'proof_of_income.noticeOfAssessment',
+        ];
+
+        yield 'Notice of assessment - Self-Employed Company' => [
+            ProofOfIncome::class,
+            fn () => Person::factory()->withSelfEmployedCompanyIncome()
+                ->for(Application::factory()->has(Loan::factory()->consumerCompany()))
+                ->create(),
+            'proof_of_income.noticeOfAssessment',
+        ];
+
+        yield 'Notice of assessment - Self-Employed Other' => [
+            ProofOfIncome::class,
+            fn () => Person::factory()->withSelfEmployedOtherIncome()
                 ->for(Application::factory()->has(Loan::factory()->consumerCompany()))
                 ->create(),
             'proof_of_income.noticeOfAssessment',
@@ -291,7 +317,7 @@ class RequirementTest extends TenantedTestCase
             'proof_of_income.rental',
         ];
 
-        yield 'Individual tax return' => [
+        yield 'Individual tax return - Self-Employed Sole Trader' => [
             ProofOfIncome::class,
             fn () => Person::factory()->withSelfEmployedSoleTraderIncome()
                 ->for(Application::factory()->has(Loan::factory()->commercialEntity()))
@@ -299,9 +325,41 @@ class RequirementTest extends TenantedTestCase
             'proof_of_income.individualTaxReturn',
         ];
 
-        yield 'Notice of assessment' => [
+        yield 'Individual tax return - Self-Employed Company' => [
+            ProofOfIncome::class,
+            fn () => Person::factory()->withSelfEmployedCompanyIncome()
+                ->for(Application::factory()->has(Loan::factory()->commercialEntity()))
+                ->create(),
+            'proof_of_income.individualTaxReturn',
+        ];
+
+        yield 'Individual tax return - Self-Employed Other' => [
+            ProofOfIncome::class,
+            fn () => Person::factory()->withSelfEmployedOtherIncome()
+                ->for(Application::factory()->has(Loan::factory()->commercialEntity()))
+                ->create(),
+            'proof_of_income.individualTaxReturn',
+        ];
+
+        yield 'Notice of assessment - Self-Employed Sole Trader' => [
             ProofOfIncome::class,
             fn () => Person::factory()->withSelfEmployedSoleTraderIncome()
+                ->for(Application::factory()->has(Loan::factory()->commercialEntity()))
+                ->create(),
+            'proof_of_income.noticeOfAssessment',
+        ];
+
+        yield 'Notice of assessment - Self-Employed Company' => [
+            ProofOfIncome::class,
+            fn () => Person::factory()->withSelfEmployedCompanyIncome()
+                ->for(Application::factory()->has(Loan::factory()->commercialEntity()))
+                ->create(),
+            'proof_of_income.noticeOfAssessment',
+        ];
+
+        yield 'Notice of assessment - Self-Employed Other' => [
+            ProofOfIncome::class,
+            fn () => Person::factory()->withSelfEmployedOtherIncome()
                 ->for(Application::factory()->has(Loan::factory()->commercialEntity()))
                 ->create(),
             'proof_of_income.noticeOfAssessment',

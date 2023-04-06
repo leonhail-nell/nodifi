@@ -225,17 +225,24 @@ class IncomeFactory extends Factory
         ]);
     }
 
-    public function company()
+    public function selfEmployedCompany()
     {
         return $this->state(fn () => [
             'employment_job_status' => (string) EmploymentJobStatus::selfEmployedCompany(),
         ]);
     }
 
-    public function soleTrader()
+    public function selfEmployedSoleTrader()
     {
         return $this->state(fn () => [
             'employment_job_status' => (string) EmploymentJobStatus::selfEmployedSoleTrader(),
+        ]);
+    }
+
+    public function selfEmployedOther()
+    {
+        return $this->state(fn () => [
+            'employment_job_status' => (string) EmploymentJobStatus::selfEmployedOther(),
         ]);
     }
 
