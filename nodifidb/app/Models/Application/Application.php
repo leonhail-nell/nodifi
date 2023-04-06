@@ -2,6 +2,7 @@
 
 namespace App\Models\Application;
 
+use App\Events\Application\UpdatedWebhook;
 use App\Http\Helpers\JsonApi\Resources;
 use App\Models\Concerns\CastsEnums;
 use App\Models\Flex\FlowStatus;
@@ -122,9 +123,14 @@ class Application extends Model
         'archived_at' => 'datetime',
     ];
 
+    protected $dispatchesEvents = [
+        'updated' => UpdatedWebhook::class,
+    ];
+
     public static function boot()
     {
         parent::boot();
+
         self::creating(function ($model) {
             // Only generate a guid if one has not already been set
             $model->guid = blank($model->guid) ? (string) Str::uuid() : $model->guid;

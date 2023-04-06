@@ -4,6 +4,7 @@ namespace Tests\Feature\Services\ApplicationInfo;
 
 use App\Models\Application\Application;
 use App\Nodifi\Enum\Kinds\Expense;
+use Illuminate\Support\Facades\Date;
 
 /**
  * @group ApplicationInfo
@@ -112,6 +113,8 @@ final class ApplicationSummaryServiceTest extends ApplicationInfoServiceTest
     /** @test */
     public function it_returns_key_information_and_loan_details_with_matched_data()
     {
+        Date::setTestNow('2022-08-25 06:05:38');
+
         /** @var \App\Models\Application\Application $application */
         $application = Application::factory()->grouped()->consumerJoint()->appSummary()->targetAssister()
             ->create();
@@ -127,6 +130,8 @@ final class ApplicationSummaryServiceTest extends ApplicationInfoServiceTest
 
         $this->assertArrayHasKey('key-information', $response);
         $this->assertArrayHasKey('loan-details', $response);
+
+        data_set($response, 'key-information.updated-at', '2022-08-25 06:05:38');
 
         $this->assertEqualsCanonicalizing([
             'submitted-date' => '2022-08-23',

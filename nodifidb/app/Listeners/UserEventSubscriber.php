@@ -88,7 +88,6 @@ class UserEventSubscriber
         $events->listen(Registered::class, self::class.'@addDefaultRole');
         $events->listen(Registered::class, self::class.'@addDefaultSetting');
         $events->listen(Registered::class, self::class.'@attachCreator');
-        //$events->listen( Registered::class, self::class . '@addDefaultPreference' );
 
         $events->listen(Invited::class, self::class.'@addDefaultRole');
         $events->listen(Invited::class, self::class.'@addDefaultSetting');

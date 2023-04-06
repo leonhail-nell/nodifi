@@ -29,7 +29,6 @@ class Adapter extends BaseAdapter
 
     protected function owner()
     {
-        //return $this->belongsTo('user');
         return $this->belongsTo();
     }
 

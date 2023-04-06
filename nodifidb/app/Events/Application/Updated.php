@@ -2,23 +2,19 @@
 
 namespace App\Events\Application;
 
+use App\Models\Application\Application;
+use Illuminate\Queue\SerializesModels;
+
 class Updated
 {
-    public $application;
-
-    public $data;
+    use SerializesModels;
 
     public ?string $eventName;
 
-    /**
-     * Create a new event instance.
-     *
-     * @return void
-     */
-    public function __construct($application, $data = null)
-    {
-        $this->application = $application;
+    public function __construct(
+        public Application $application,
+        public ?array $data = null
+    ) {
         $this->eventName = $application::EVENTS['updated'] ?? null;
-        $this->data = $data;
     }
 }

@@ -51,6 +51,8 @@
         "socialiteproviders/okta": "^4.2.1",
         "spatie/data-transfer-object": "^2.8.4",
         "spatie/enum": "^3.13",
+        "spatie/laravel-webhook-client": "^3.1",
+        "spatie/laravel-webhook-server": "^3.4",
         "stancl/tenancy": "^3.7",
         "stepanenko3/nova-json": "^3.1",
         "symfony/process": "^6.0.19",

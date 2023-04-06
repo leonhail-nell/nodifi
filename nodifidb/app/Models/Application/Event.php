@@ -4,7 +4,9 @@ namespace App\Models\Application;
 
 use App\Models\Flex\Listener;
 use App\Models\Model;
+use App\Models\Webhooks\WebhookSubscription;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Event extends Model
@@ -60,6 +62,11 @@ class Event extends Model
     public function getCasts()
     {
         return $this->casts;
+    }
+
+    public function webhooks(): BelongsToMany
+    {
+        return $this->belongsToMany(WebhookSubscription::class);
     }
 
     public static function foreignKeyName()

@@ -25,6 +25,8 @@ class Loan extends Model
     // base `route`
     public $baseRoute = 'loans';
 
+    protected $touches = ['application'];
+
     protected $fillable = [
         'loan_type',
         'lead_purpose',

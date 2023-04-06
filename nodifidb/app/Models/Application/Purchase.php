@@ -20,6 +20,8 @@ class Purchase extends Model
     // base `route`
     public $baseRoute = 'purchases';
 
+    protected $touches = ['application'];
+
     protected $fillable = [
         'kind_id',
         'purchase_known',

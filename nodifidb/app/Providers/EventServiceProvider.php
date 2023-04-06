@@ -17,6 +17,7 @@ use App\Listeners\Tenant\Group\LeadifyEventSubscriber;
 use App\Listeners\Tenant\Group\PriceMyCarEventSubscriber;
 use App\Listeners\UserEventSubscriber;
 use App\Listeners\UserLoggedIn;
+use App\Listeners\WebhookEventSubscriber;
 use Illuminate\Foundation\Support\Providers\EventServiceProvider as ServiceProvider;
 use Illuminate\Support\Facades\Event;
 use Laravel\Passport\Events\AccessTokenCreated;
@@ -62,6 +63,7 @@ class EventServiceProvider extends ServiceProvider
         CarBuyersEventSubscriber::class,
         LeadifyEventSubscriber::class,
         BidSubscriber::class,
+        WebhookEventSubscriber::class,
     ];
 
     /**
