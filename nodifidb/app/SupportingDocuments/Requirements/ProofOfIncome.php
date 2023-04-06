@@ -16,7 +16,6 @@ class ProofOfIncome extends Requirement
         return collect()
             ->mergeWhen($this->requiresPaygProof(), $this->require('payg'))
             ->mergeWhen($this->requiresRentalIncomeProof(), $this->require('rental'))
-            ->mergeWhen($this->requiresCompanyTaxReturn(), $this->require('companyTaxReturn'))
             ->mergeWhen($this->requiresIndividualTaxReturn(), $this->require('individualTaxReturn'))
             ->mergeWhen($this->requiresNoticeOfAssessment(), $this->require('noticeOfAssessment'))
             ->mergeWhen($this->requiresCertifiedTrustDeed(), $this->require('certifiedTrustDeed'));
@@ -30,22 +29,6 @@ class ProofOfIncome extends Requirement
     protected function requiresRentalIncomeProof(): bool
     {
         return $this->person->incomes->contains('kind_id', IncomeKind::rentalIncome()->value);
-    }
-
-    protected function requiresCompanyTaxReturn(): bool
-    {
-        if (! $this->person->application->loan->isConsumer()) {
-            return false;
-        }
-
-        if (! Loan::tryFrom($this->person->application->loan->kind_id)?->equals(Loan::company())) {
-            return false;
-        }
-
-        return $this->person->incomes->contains(
-            'employment_job_status',
-            EmploymentJobStatus::selfEmployedCompany()->value
-        );
     }
 
     protected function requiresIndividualTaxReturn(): bool

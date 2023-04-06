@@ -156,12 +156,10 @@ class RequirementTest extends TenantedTestCase
             'proof_of_income.rental',
         ];
 
-        yield 'Company tax return' => [
             ProofOfIncome::class,
             fn () => Person::factory()->withSelfEmployedCompanyIncome()
                 ->for(Application::factory()->has(Loan::factory()->consumerCompany()))
                 ->create(),
-            'proof_of_income.companyTaxReturn',
         ];
 
         yield 'Individual tax return' => [
@@ -291,14 +289,6 @@ class RequirementTest extends TenantedTestCase
                 ->for(Application::factory()->has(Loan::factory()))
                 ->create(),
             'proof_of_income.rental',
-        ];
-
-        yield 'Company tax return' => [
-            ProofOfIncome::class,
-            fn () => Person::factory()->withSelfEmployedCompanyIncome()
-                ->for(Application::factory()->has(Loan::factory()->commercialTrust()))
-                ->create(),
-            'proof_of_income.companyTaxReturn',
         ];
 
         yield 'Individual tax return' => [

@@ -17,7 +17,6 @@ return [
         'proof_of_income' => [
             'payg' => 'Two most recent payslips for all employment income.',
             'rental' => 'TBC',
-            'companyTaxReturn' => 'TBC',
             'individualTaxReturn' => 'TBC',
             'noticeOfAssessment' => 'TBC',
             'certifiedTrustDeed' => "Most recent Family/Discretionary Trust Deed\nTrust Deed amendments and variation pages.",
@@ -44,7 +43,6 @@ return [
         'proof_of_income' => [
             'payg' => 'Payslip',
             'rental' => 'Rental Income Statement',
-            'companyTaxReturn' => 'Company Tax Return',
             'individualTaxReturn' => 'Individual Tax Return',
             'noticeOfAssessment' => 'Notice of Assessment',
             'certifiedTrustDeed' => 'Certified Trust Deed',
