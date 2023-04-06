@@ -29,6 +29,7 @@ use App\Http\Controllers\Api\Proxies\Nodifi\AbnController;
 use App\Http\Controllers\Api\Proxies\Nodifi\GlassesGuideController;
 use App\Http\Controllers\Api\Proxies\Nodifi\QuoteController;
 use App\Http\Controllers\Api\ServiceabilityCalculatorController;
+use App\Http\Controllers\Api\SimpleKycController;
 use App\Http\Controllers\Api\TransferApplicationController;
 use App\Http\Controllers\ApiDocsController;
 use App\Http\Controllers\ApplicationsController;
@@ -102,6 +103,10 @@ Route::middleware([
             });
 
             Route::get('dashboard', DashboardController::class)->name('dashboard');
+
+            // Simple KYC Tool.
+            Route::post('search', [SimpleKycController::class, 'search'])
+                ->name('simplekyc.search');
         });
     });
 

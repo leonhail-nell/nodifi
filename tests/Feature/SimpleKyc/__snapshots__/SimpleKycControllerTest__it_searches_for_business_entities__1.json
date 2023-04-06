@@ -1,0 +1,74 @@
+[
+    {
+        "matchRank": 0.91,
+        "entityName": "NODIFI PTY LTD",
+        "entityType": "Australian Private Company",
+        "bn": "19619419028",
+        "cn": "619419028",
+        "searchId": "d7c11e6a-f1dc-16eb-9a25-0163ac131633",
+        "status": {
+            "type": "ABR",
+            "value": "Active"
+        }
+    },
+    {
+        "matchRank": 0.53,
+        "entityName": "NODIFI PTY LTD",
+        "entityType": "Australian proprietary company",
+        "bn": "19619419028",
+        "cn": "619419028",
+        "searchId": "d2c61e6a-f5dc-11eb-9a29-0184ac131843",
+        "status": {
+            "type": "ASIC",
+            "value": "Registered"
+        }
+    },
+    {
+        "matchRank": 0.53,
+        "entityName": "NODIFF PTY LTD",
+        "entityType": "Australian proprietary company",
+        "bn": "",
+        "cn": "151178782",
+        "searchId": "d8c31e6a-f4dc-19eb-9a24-0162ac131623",
+        "status": {
+            "type": "ASIC",
+            "value": "Registered"
+        }
+    },
+    {
+        "matchRank": 0.43,
+        "entityName": "The trustee for Nothdurft Family Trust",
+        "entityType": "Discretionary Trading Trust",
+        "bn": "98863373801",
+        "cn": "",
+        "searchId": "d1c71e6a-f5dc-16eb-9a24-0195ac131953",
+        "status": {
+            "type": "ABR",
+            "value": "Active"
+        }
+    },
+    {
+        "matchRank": 0.4,
+        "entityName": "NODIFF GROUP PTY LTD",
+        "entityType": "Australian Private Company",
+        "bn": "70605304596",
+        "cn": "605304596",
+        "searchId": "d8c11e6a-f5dc-20eb-9a20-0146ac131463",
+        "status": {
+            "type": "ABR",
+            "value": "Active"
+        }
+    },
+    {
+        "matchRank": 0.4,
+        "entityName": "NODIFF GROUP PTY LTD",
+        "entityType": "Australian proprietary company",
+        "bn": "70605304596",
+        "cn": "605304596",
+        "searchId": "d7c11e6a-f6dc-10eb-9a22-0127ac131273",
+        "status": {
+            "type": "ASIC",
+            "value": "Registered"
+        }
+    }
+]
