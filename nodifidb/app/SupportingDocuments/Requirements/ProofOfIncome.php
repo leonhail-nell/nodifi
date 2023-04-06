@@ -19,16 +19,11 @@ class ProofOfIncome extends Requirement
             ->mergeWhen($this->requiresCompanyTaxReturn(), $this->require('companyTaxReturn'))
             ->mergeWhen($this->requiresIndividualTaxReturn(), $this->require('individualTaxReturn'))
             ->mergeWhen($this->requiresNoticeOfAssessment(), $this->require('noticeOfAssessment'))
-            ->mergeWhen($this->requiresCertifiedTrustDeed(), $this->require('certifiedTrustDeed'))
-            ->mergeWhen($this->requiresPartnerPayslip(), $this->require('partnerPayslip'));
+            ->mergeWhen($this->requiresCertifiedTrustDeed(), $this->require('certifiedTrustDeed'));
     }
 
     protected function requiresPaygProof(): bool
     {
-        if (! $this->person->isBorrower()) {
-            return false;
-        }
-
         return $this->person->incomes->contains('kind_id', IncomeKind::PAYGEmployment()->value);
     }
 
@@ -84,10 +79,5 @@ class ProofOfIncome extends Requirement
             ApplicationType::commercialTrustIndividualTrustee(),
             ApplicationType::commercialTrustCompanyTrustee(),
         ]);
-    }
-
-    protected function requiresPartnerPayslip(): bool
-    {
-        return $this->person->isNonBorrower();
     }
 }

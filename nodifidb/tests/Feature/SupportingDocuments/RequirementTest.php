@@ -204,14 +204,6 @@ class RequirementTest extends TenantedTestCase
             'proof_of_income.certifiedTrustDeed',
         ];
 
-        yield 'Partner payslip' => [
-            ProofOfIncome::class,
-            fn () => Person::factory()->nonBorrowingSpouse()
-                ->for(Application::factory()->has(Loan::factory()))
-                ->create(),
-            'proof_of_income.partnerPayslip',
-        ];
-
         // Proof of property
         yield 'Owner Occupied' => [
             ProofOfProperty::class,
@@ -347,14 +339,6 @@ class RequirementTest extends TenantedTestCase
                 )
                 ->create(),
             'proof_of_income.certifiedTrustDeed',
-        ];
-
-        yield 'Partner payslip' => [
-            ProofOfIncome::class,
-            fn () => Person::factory()->primaryPerson()
-                ->for(Application::factory()->has(Loan::factory()))
-                ->create(),
-            'proof_of_income.partnerPayslip',
         ];
 
         // Proof of property

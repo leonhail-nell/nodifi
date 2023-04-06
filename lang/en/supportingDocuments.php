@@ -21,7 +21,6 @@ return [
             'individualTaxReturn' => 'TBC',
             'noticeOfAssessment' => 'TBC',
             'certifiedTrustDeed' => "Most recent Family/Discretionary Trust Deed\nTrust Deed amendments and variation pages.",
-            'partnerPayslip' => 'TBC',
         ],
 
         'proof_of_property' => [
@@ -49,7 +48,6 @@ return [
             'individualTaxReturn' => 'Individual Tax Return',
             'noticeOfAssessment' => 'Notice of Assessment',
             'certifiedTrustDeed' => 'Certified Trust Deed',
-            'partnerPayslip' => 'Partner Payslip',
         ],
 
         'proof_of_property' => [
