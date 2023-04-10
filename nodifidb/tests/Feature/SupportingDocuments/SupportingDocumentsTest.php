@@ -81,7 +81,7 @@ class SupportingDocumentsTest extends TenantedTestCase
             ->create();
 
         Storage::putFileAs(
-            "application/{$person->application->guid}",
+            "files/{$person->application->guid}",
             UploadedFile::fake()->create('applicant_Original file.pdf'),
             $uploaded = "person_{$person->id}_{$documentType}_applicant_original_file.pdf"
         );
@@ -111,7 +111,7 @@ class SupportingDocumentsTest extends TenantedTestCase
         $asset = $person->application->assets->first();
 
         Storage::putFileAs(
-            "application/{$person->application->guid}",
+            "files/{$person->application->guid}",
             UploadedFile::fake()->create('applicant_Original file.pdf'),
             $uploaded = "asset_{$asset->id}_{$documentType}_applicant_original_file.pdf"
         );

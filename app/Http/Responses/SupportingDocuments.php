@@ -30,7 +30,7 @@ class SupportingDocuments implements Responsable
     ) {
         $this->loadApplication();
 
-        $this->documents = collect(Storage::allFiles("application/{$this->application->guid}"));
+        $this->documents = collect(Storage::allFiles("files/{$this->application->guid}"));
 
         $this->primaryPerson = $this->application->getPrimaryPerson();
     }
