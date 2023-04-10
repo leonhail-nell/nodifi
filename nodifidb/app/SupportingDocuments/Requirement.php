@@ -40,11 +40,17 @@ abstract class Requirement implements Arrayable
         return "person_{$this->person->id}";
     }
 
+    public function documentPrefix(): string
+    {
+        return "{$this->prefix()}_{$this->category()}";
+    }
+
     public function toArray()
     {
         return [
             'name' => $this->name(),
             'requirements' => $this->requirements()->toArray(),
+            'document_prefix' => $this->documentPrefix(),
             'paths' => $this->existingFiles(),
         ];
     }
@@ -72,7 +78,7 @@ abstract class Requirement implements Arrayable
         return $this
             ->documents
             ->map(fn (string $path) => basename($path))
-            ->filter(fn (string $path) => Str::startsWith($path, "{$this->prefix()}_{$this->category()}"))
+            ->filter(fn (string $path) => Str::startsWith($path, $this->documentPrefix()))
             ->values()
             ->toArray();
     }

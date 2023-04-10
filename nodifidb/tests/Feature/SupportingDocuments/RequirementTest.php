@@ -27,18 +27,22 @@ class RequirementTest extends TenantedTestCase
      *
      * @param  class-string<\App\SupportingDocuments\Requirement>  $requirement
      */
-    public function it_correctly_resolves_person_requirement_name_and_category(
+    public function it_correctly_resolves_person_requirement_name_category_and_prefix(
         string $requirement,
         string $name,
-        string $category
+        string $category,
+        string $documentPrefix
     ) {
         $person = Person::factory()
             ->for(Application::factory()->has(Loan::factory()))
             ->create();
 
-        tap($requirement::make($person), function (Requirement $requirement) use ($name, $category) {
+        tap($requirement::make($person), function (Requirement $requirement) use ($person, $name, $category, $documentPrefix) {
             $this->assertSame($name, $requirement->name());
             $this->assertSame($category, $requirement->category());
+            $this->assertSame(__($documentPrefix, [
+                'person' => $person->id,
+            ]), $requirement->documentPrefix());
         });
     }
 
@@ -52,11 +56,17 @@ class RequirementTest extends TenantedTestCase
     public function it_correctly_resolves_asset_requirement_name_and_category(
         string $requirement,
         string $name,
-        string $category
+        string $category,
+        string $documentPrefix
     ) {
-        tap($requirement::make(Asset::factory()->create()), function (Requirement $requirement) use ($name, $category) {
+        $asset = Asset::factory()->create();
+
+        tap($requirement::make($asset), function (Requirement $requirement) use ($asset, $name, $category, $documentPrefix) {
             $this->assertSame($name, $requirement->name());
             $this->assertSame($category, $requirement->category());
+            $this->assertSame(__($documentPrefix, [
+                'asset' => $asset->id,
+            ]), $requirement->documentPrefix());
         });
     }
 
@@ -70,9 +80,12 @@ class RequirementTest extends TenantedTestCase
     public function it_returns_keys_when_person_documents_are_required(
         string $requirement,
         callable $person,
-        string $languageKey
+        string $languageKey,
+        string $documentPrefix
     ) {
-        tap($requirement::make($person = $person(), primaryPerson: $person), function (Requirement $requirement) use ($languageKey) {
+        $person = $person();
+
+        tap($requirement::make($person, primaryPerson: $person), function (Requirement $requirement) use ($person, $languageKey, $documentPrefix) {
             $label = __("supportingDocuments.label.{$languageKey}");
 
             $this->assertTrue($requirement->requirements()->has($label));
@@ -81,6 +94,10 @@ class RequirementTest extends TenantedTestCase
                 __("supportingDocuments.description.{$languageKey}"),
                 $requirement->toArray()['requirements'][$label]
             );
+
+            $this->assertSame(__($documentPrefix, [
+                'person' => $person->id,
+            ]), $requirement->toArray()['document_prefix']);
         });
     }
 
@@ -94,9 +111,12 @@ class RequirementTest extends TenantedTestCase
     public function it_returns_keys_when_asset_documents_are_required(
         string $requirement,
         callable $asset,
-        string $languageKey
+        string $languageKey,
+        string $documentPrefix
     ) {
-        tap($requirement::make($asset = $asset()), function (Requirement $requirement) use ($languageKey) {
+        $asset = $asset();
+
+        tap($requirement::make($asset), function (Requirement $requirement) use ($asset, $languageKey, $documentPrefix) {
             $label = __("supportingDocuments.label.{$languageKey}");
 
             $this->assertTrue($requirement->requirements()->has($label));
@@ -105,6 +125,10 @@ class RequirementTest extends TenantedTestCase
                 __("supportingDocuments.description.{$languageKey}"),
                 $requirement->toArray()['requirements'][$label]
             );
+
+            $this->assertSame(__($documentPrefix, [
+                'asset' => $asset->id,
+            ]), $requirement->toArray()['document_prefix']);
         });
     }
 
@@ -159,6 +183,7 @@ class RequirementTest extends TenantedTestCase
                 ->for(Application::factory()->has(Loan::factory()))
                 ->create(),
             'bank_statement.centrelink',
+            'person_:person_bank_statement',
         ];
 
         yield 'Unsecured loan' => [
@@ -167,6 +192,7 @@ class RequirementTest extends TenantedTestCase
                 ->for(Application::factory()->has(Loan::factory()->unsecured()))
                 ->create(),
             'bank_statement.unsecuredLoan',
+            'person_:person_bank_statement',
         ];
 
         // Proof of identity
@@ -176,6 +202,7 @@ class RequirementTest extends TenantedTestCase
                 ->for(Application::factory()->has(Loan::factory()))
                 ->create(),
             'proof_of_identity.driversLicence',
+            'person_:person_proof_of_identity',
         ];
 
         yield 'Passport' => [
@@ -184,6 +211,7 @@ class RequirementTest extends TenantedTestCase
                 ->for(Application::factory()->has(Loan::factory()))
                 ->create(),
             'proof_of_identity.passport',
+            'person_:person_proof_of_identity',
         ];
 
         yield 'Medicare' => [
@@ -192,6 +220,7 @@ class RequirementTest extends TenantedTestCase
                 ->for(Application::factory()->has(Loan::factory()))
                 ->create(),
             'proof_of_identity.medicare',
+            'person_:person_proof_of_identity',
         ];
 
         yield 'Citizenship' => [
@@ -200,6 +229,7 @@ class RequirementTest extends TenantedTestCase
                 ->for(Application::factory()->has(Loan::factory()))
                 ->create(),
             'proof_of_identity.citizenship',
+            'person_:person_proof_of_identity',
         ];
 
         // Proof of income
@@ -209,6 +239,7 @@ class RequirementTest extends TenantedTestCase
                 ->for(Application::factory()->has(Loan::factory()))
                 ->create(),
             'proof_of_income.payg',
+            'person_:person_proof_of_income',
         ];
 
         yield 'Rental income' => [
@@ -217,6 +248,7 @@ class RequirementTest extends TenantedTestCase
                 ->for(Application::factory()->has(Loan::factory()))
                 ->create(),
             'proof_of_income.rental',
+            'person_:person_proof_of_income',
         ];
 
         yield 'Individual tax return - Self-Employed Sole Trader' => [
@@ -225,6 +257,7 @@ class RequirementTest extends TenantedTestCase
                 ->for(Application::factory()->has(Loan::factory()->consumerCompany()))
                 ->create(),
             'proof_of_income.individualTaxReturn',
+            'person_:person_proof_of_income',
         ];
 
         yield 'Individual tax return - Self-Employed Company' => [
@@ -233,6 +266,7 @@ class RequirementTest extends TenantedTestCase
                 ->for(Application::factory()->has(Loan::factory()->consumerCompany()))
                 ->create(),
             'proof_of_income.individualTaxReturn',
+            'person_:person_proof_of_income',
         ];
 
         yield 'Individual tax return - Self-Employed Other' => [
@@ -241,6 +275,7 @@ class RequirementTest extends TenantedTestCase
                 ->for(Application::factory()->has(Loan::factory()->consumerCompany()))
                 ->create(),
             'proof_of_income.individualTaxReturn',
+            'person_:person_proof_of_income',
         ];
 
         yield 'Notice of assessment - Self-Employed Sole Trader' => [
@@ -249,6 +284,7 @@ class RequirementTest extends TenantedTestCase
                 ->for(Application::factory()->has(Loan::factory()->consumerCompany()))
                 ->create(),
             'proof_of_income.noticeOfAssessment',
+            'person_:person_proof_of_income',
         ];
 
         yield 'Notice of assessment - Self-Employed Company' => [
@@ -257,6 +293,7 @@ class RequirementTest extends TenantedTestCase
                 ->for(Application::factory()->has(Loan::factory()->consumerCompany()))
                 ->create(),
             'proof_of_income.noticeOfAssessment',
+            'person_:person_proof_of_income',
         ];
 
         yield 'Notice of assessment - Self-Employed Other' => [
@@ -265,6 +302,7 @@ class RequirementTest extends TenantedTestCase
                 ->for(Application::factory()->has(Loan::factory()->consumerCompany()))
                 ->create(),
             'proof_of_income.noticeOfAssessment',
+            'person_:person_proof_of_income',
         ];
 
         yield 'Certified trust deed - primary person - individual trustee' => [
@@ -277,6 +315,7 @@ class RequirementTest extends TenantedTestCase
                 )
                 ->create(),
             'proof_of_income.certifiedTrustDeed',
+            'person_:person_proof_of_income',
         ];
 
         yield 'Certified trust deed - primary person - company trustee' => [
@@ -289,6 +328,7 @@ class RequirementTest extends TenantedTestCase
                 )
                 ->create(),
             'proof_of_income.certifiedTrustDeed',
+            'person_:person_proof_of_income',
         ];
     }
 
@@ -299,12 +339,14 @@ class RequirementTest extends TenantedTestCase
             ProofOfProperty::class,
             fn () => Asset::factory()->ownerOccupied()->create(),
             'proof_of_property.ratesNotice',
+            'asset_:asset_proof_of_property',
         ];
 
         yield 'Investment property' => [
             ProofOfProperty::class,
             fn () => Asset::factory()->investmentProperty()->create(),
             'proof_of_property.ratesNotice',
+            'asset_:asset_proof_of_property',
         ];
     }
 
@@ -462,16 +504,36 @@ class RequirementTest extends TenantedTestCase
     public function personRequirementCategoryProvider(): array
     {
         return [
-            'Bank Statements' => [BankStatements::class, 'Bank statements', 'bank_statement'],
-            'Proof of Identity' => [ProofOfIdentity::class, 'Proof of identity', 'proof_of_identity'],
-            'Proof of Income' => [ProofOfIncome::class, 'Proof of income', 'proof_of_income'],
+            'Bank Statements' => [
+                BankStatements::class,
+                'Bank statements',
+                'bank_statement',
+                'person_:person_bank_statement',
+            ],
+            'Proof of Identity' => [
+                ProofOfIdentity::class,
+                'Proof of identity',
+                'proof_of_identity',
+                'person_:person_proof_of_identity',
+            ],
+            'Proof of Income' => [
+                ProofOfIncome::class,
+                'Proof of income',
+                'proof_of_income',
+                'person_:person_proof_of_income',
+            ],
         ];
     }
 
     public function assetRequirementCategoryProvider(): array
     {
         return [
-            'Proof of Property' => [ProofOfProperty::class, 'Proof of property', 'proof_of_property'],
+            'Proof of Property' => [
+                ProofOfProperty::class,
+                'Proof of property',
+                'proof_of_property',
+                'asset_:asset_proof_of_property',
+            ],
         ];
     }
 }
