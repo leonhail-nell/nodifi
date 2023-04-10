@@ -124,7 +124,7 @@ Route::middleware([
             Route::get('/kyc/{lookup}', [KycLookupController::class, 'show'])->name('kyc.lookups.show');
             Route::post('/kyc', [KycLookupController::class, 'store'])->name('kyc.lookups.store');
 
-            Route::get('applications/{application}/supporting-documents', SupportingDocumentsController::class)->name('applications.supporting-documents');
+            Route::get('applications/{application:guid}/supporting-documents', SupportingDocumentsController::class)->name('applications.supporting-documents');
         });
     });
 
