@@ -6,8 +6,6 @@ use App\Models\Application\Application;
 use App\SupportingDocuments\Actions\UploadSupportingDocuments;
 use App\User;
 use Illuminate\Http\UploadedFile;
-use Illuminate\Support\Facades\App;
-use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Storage;
 use Symfony\Component\HttpKernel\Exception\HttpException;
 use Tests\TenantedTestCase;
@@ -28,18 +26,14 @@ class UploadSupportingDocumentsTest extends TenantedTestCase
     /** @test */
     public function it_will_not_upload_documents_for_an_unauthorised_user()
     {
-        Auth::login(User::factory()->create());
-
         $this->expectException(HttpException::class);
 
-        App::make(UploadSupportingDocuments::class)($this->application);
+        (new UploadSupportingDocuments(User::factory()->create()))($this->application);
     }
 
     /** @test */
     public function it_will_upload_documents_for_an_authorised_user()
     {
-        Auth::login($this->application->owner);
-
         $person = $this->application->people->first();
 
         //'Jane Smith - Proof of Identity - drivers_licence.jpg'
@@ -68,7 +62,7 @@ class UploadSupportingDocumentsTest extends TenantedTestCase
             "person_{$person->id}_proof_of_income_payslips.jpg",
         );
 
-        App::make(UploadSupportingDocuments::class)($this->application);
+        (new UploadSupportingDocuments($this->application->owner))($this->application);
 
         Storage::assertMissing("{$this->application->file_path}/person_{$person->id}_proof_of_identity_drivers_licence.jpg");
         Storage::assertMissing("{$this->application->file_path}/person_{$person->id}_proof_of_identity_medicare.jpg");
