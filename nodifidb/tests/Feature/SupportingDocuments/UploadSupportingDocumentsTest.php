@@ -5,11 +5,14 @@ namespace Tests\Feature\SupportingDocuments;
 use App\Models\Application\Application;
 use App\SupportingDocuments\Actions\UploadSupportingDocuments;
 use App\User;
+use Illuminate\Auth\Access\AuthorizationException;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Storage;
-use Symfony\Component\HttpKernel\Exception\HttpException;
 use Tests\TenantedTestCase;
 
+/**
+ * @group SupportingDocuments
+ */
 class UploadSupportingDocumentsTest extends TenantedTestCase
 {
     protected Application $application;
@@ -26,7 +29,7 @@ class UploadSupportingDocumentsTest extends TenantedTestCase
     /** @test */
     public function it_will_not_upload_documents_for_an_unauthorised_user()
     {
-        $this->expectException(HttpException::class);
+        $this->expectException(AuthorizationException::class);
 
         (new UploadSupportingDocuments(User::factory()->create()))($this->application);
     }

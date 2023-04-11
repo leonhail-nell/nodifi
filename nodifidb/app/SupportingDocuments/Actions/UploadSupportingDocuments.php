@@ -8,8 +8,8 @@ use App\SupportingDocuments\Requirements\BankStatements;
 use App\SupportingDocuments\Requirements\ProofOfIdentity;
 use App\SupportingDocuments\Requirements\ProofOfIncome;
 use App\SupportingDocuments\Requirements\ProofOfProperty;
+use Illuminate\Auth\Access\AuthorizationException;
 use Illuminate\Contracts\Auth\Authenticatable;
-use Illuminate\Http\Response;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
@@ -28,10 +28,9 @@ class UploadSupportingDocuments
 
     public function __invoke(Application $application)
     {
-        abort_unless(
+        throw_unless(
             $application->accessible('update', $this->user),
-            Response::HTTP_FORBIDDEN,
-            "You do not have permission to upload this application's documents."
+            new AuthorizationException('You are not authorised to upload supporting documents for this application.')
         );
 
         $this->loadApplication($application);
