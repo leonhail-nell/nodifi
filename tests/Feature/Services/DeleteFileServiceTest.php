@@ -59,7 +59,7 @@ class DeleteFileServiceTest extends TenantedTestCase
     {
         $application = Application::factory()->create();
 
-        Storage::putFileAs("files/{$application->guid}", UploadedFile::fake()->create('morris_sample.txt'), 'morris_sample.txt');
+        Storage::putFileAs($application->file_path, UploadedFile::fake()->create('morris_sample.txt'), 'morris_sample.txt');
 
         $this
             ->postJson(
@@ -72,7 +72,7 @@ class DeleteFileServiceTest extends TenantedTestCase
             )
             ->assertOk();
 
-        Storage::assertMissing("files/{$application->guid}/morris_sample.txt");
+        Storage::assertMissing("{$application->file_path}/morris_sample.txt");
     }
 
     /** @test */
@@ -80,7 +80,7 @@ class DeleteFileServiceTest extends TenantedTestCase
     {
         $application = Application::factory()->create();
 
-        Storage::putFileAs("files/{$application->guid}", UploadedFile::fake()->create('morris_sample.txt'), 'morris_sample_existing.txt');
+        Storage::putFileAs($application->file_path, UploadedFile::fake()->create('morris_sample.txt'), 'morris_sample_existing.txt');
 
         $this
             ->postJson(
@@ -93,6 +93,6 @@ class DeleteFileServiceTest extends TenantedTestCase
             )
             ->assertOk();
 
-        Storage::assertExists("files/{$application->guid}/morris_sample_existing.txt");
+        Storage::assertExists("{$application->file_path}/morris_sample_existing.txt");
     }
 }

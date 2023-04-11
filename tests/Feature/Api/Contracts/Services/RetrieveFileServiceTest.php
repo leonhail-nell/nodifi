@@ -24,13 +24,13 @@ class RetrieveFileServiceTest extends TenantedTestCase
         /** @var \App\Models\Application\Application */
         $application = Application::factory()->create();
 
-        Storage::putFileAs("files/{$application->guid}", UploadedFile::fake()->create('sample.txt'), 'sample.txt');
-        Storage::putFileAs("files/{$application->guid}", UploadedFile::fake()->create('sample.json'), 'sample.json');
-        Storage::putFileAs("files/{$application->guid}", UploadedFile::fake()->create('sample.docx'), 'sample.docx');
-        Storage::putFileAs("files/{$application->guid}", UploadedFile::fake()->create('sample.pdf'), 'sample.pdf');
-        Storage::putFileAs("files/{$application->guid}", UploadedFile::fake()->image('sample.png'), 'sample.png');
-        Storage::putFileAs("files/{$application->guid}", UploadedFile::fake()->image('sample.jpeg'), 'sample.jpeg');
-        Storage::putFileAs("files/{$application->guid}", UploadedFile::fake()->image('sample.jpg'), 'sample.jpg');
+        Storage::putFileAs($application->file_path, UploadedFile::fake()->create('sample.txt'), 'sample.txt');
+        Storage::putFileAs($application->file_path, UploadedFile::fake()->create('sample.json'), 'sample.json');
+        Storage::putFileAs($application->file_path, UploadedFile::fake()->create('sample.docx'), 'sample.docx');
+        Storage::putFileAs($application->file_path, UploadedFile::fake()->create('sample.pdf'), 'sample.pdf');
+        Storage::putFileAs($application->file_path, UploadedFile::fake()->image('sample.png'), 'sample.png');
+        Storage::putFileAs($application->file_path, UploadedFile::fake()->image('sample.jpeg'), 'sample.jpeg');
+        Storage::putFileAs($application->file_path, UploadedFile::fake()->image('sample.jpg'), 'sample.jpg');
 
         $this
             ->postJson(

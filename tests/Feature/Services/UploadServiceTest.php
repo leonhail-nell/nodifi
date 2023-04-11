@@ -71,10 +71,10 @@ class UploadServiceTest extends TenantedTestCase
             ])
             ->assertOk();
 
-        Storage::assertExists("files/{$application->guid}/morris_sample.pdf");
-        Storage::assertExists("files/{$application->guid}/morris_sample.png");
-        Storage::assertExists("files/{$application->guid}/morris_sample.jpeg");
-        Storage::assertExists("files/{$application->guid}/morris_sample.jpg");
+        Storage::assertExists("{$application->file_path}/morris_sample.pdf");
+        Storage::assertExists("{$application->file_path}/morris_sample.png");
+        Storage::assertExists("{$application->file_path}/morris_sample.jpeg");
+        Storage::assertExists("{$application->file_path}/morris_sample.jpg");
     }
 
     /** @test */

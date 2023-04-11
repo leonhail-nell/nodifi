@@ -16,8 +16,10 @@ class DeleteFileService extends Service
     {
         $this->validate();
 
-        if (Storage::exists("files/{$this->data('application')}/{$this->data('file')}")) {
-            Storage::delete("files/{$this->data('application')}/{$this->data('file')}");
+        $application = Application::firstWhere('guid', $this->data('application'));
+
+        if (Storage::exists("{$application->file_path}/{$this->data('file')}")) {
+            Storage::delete("{$application->file_path}/{$this->data('file')}");
         }
 
         $this->responseData = [

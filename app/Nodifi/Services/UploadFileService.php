@@ -20,7 +20,7 @@ class UploadFileService extends Service
     {
         $this->validate();
 
-        $application = $this->data('application');
+        $application = Application::make(['guid' => $this->data('application')]);
         $prefix = $this->data('prefix');
         $files = $this->data('files');
 
@@ -28,7 +28,7 @@ class UploadFileService extends Service
             'message' => 'Successfully uploaded the files.',
             'files' => collect($files)
                 ->map(function (UploadedFile $file) use ($prefix, $application) {
-                    return Storage::putFileAs("files/{$application}", $file, "{$prefix}_{$file->getClientOriginalName()}");
+                    return Storage::putFileAs($application->file_path, $file, "{$prefix}_{$file->getClientOriginalName()}");
                 })
                 ->map(fn ($path) => basename($path))
                 ->values()
@@ -74,7 +74,7 @@ class UploadFileService extends Service
 
     protected function getApplicationUploadCurrentStorageSize(string $application): int
     {
-        return collect(Storage::allFiles("files/{$application}"))->sum(function ($filePath) {
+        return collect(Storage::allFiles(Application::make(['guid' => $application])->file_path))->sum(function ($filePath) {
             return Storage::size($filePath);
         });
     }

@@ -45,13 +45,13 @@ class RetrieveServiceTest extends TenantedTestCase
         /** @var \App\Models\Application\Application */
         $application = Application::factory()->create();
 
-        Storage::putFileAs("files/{$application->guid}", UploadedFile::fake()->create('morris_sample.txt'), 'morris_sample.txt');
-        Storage::putFileAs("files/{$application->guid}", UploadedFile::fake()->create('morris_sample.json'), 'morris_sample.json');
-        Storage::putFileAs("files/{$application->guid}", UploadedFile::fake()->create('morris_sample.docx'), 'morris_sample.docx');
-        Storage::putFileAs("files/{$application->guid}", UploadedFile::fake()->create('morris_sample.pdf'), 'morris_sample.pdf');
-        Storage::putFileAs("files/{$application->guid}", UploadedFile::fake()->image('morris_sample.png'), 'morris_sample.png');
-        Storage::putFileAs("files/{$application->guid}", UploadedFile::fake()->image('morris_sample.jpeg'), 'morris_sample.jpeg');
-        Storage::putFileAs("files/{$application->guid}", UploadedFile::fake()->image('morris_sample.jpg'), 'morris_sample.jpg');
+        Storage::putFileAs($application->file_path, UploadedFile::fake()->create('morris_sample.txt'), 'morris_sample.txt');
+        Storage::putFileAs($application->file_path, UploadedFile::fake()->create('morris_sample.json'), 'morris_sample.json');
+        Storage::putFileAs($application->file_path, UploadedFile::fake()->create('morris_sample.docx'), 'morris_sample.docx');
+        Storage::putFileAs($application->file_path, UploadedFile::fake()->create('morris_sample.pdf'), 'morris_sample.pdf');
+        Storage::putFileAs($application->file_path, UploadedFile::fake()->image('morris_sample.png'), 'morris_sample.png');
+        Storage::putFileAs($application->file_path, UploadedFile::fake()->image('morris_sample.jpeg'), 'morris_sample.jpeg');
+        Storage::putFileAs($application->file_path, UploadedFile::fake()->image('morris_sample.jpg'), 'morris_sample.jpg');
 
         $this
             ->postJson(
@@ -82,8 +82,8 @@ class RetrieveServiceTest extends TenantedTestCase
         /** @var \App\Models\Application\Application */
         $application = Application::factory()->create();
 
-        Storage::putFileAs("files/{$application->guid}", UploadedFile::fake()->create('morris_sample.txt'), 'morris_sample.txt');
-        Storage::putFileAs("files/{$application->guid}/PDF", UploadedFile::fake()->create('morris_sample_generated_pdf.pdf'), 'morris_sample_generated_pdf.pdf');
+        Storage::putFileAs($application->file_path, UploadedFile::fake()->create('morris_sample.txt'), 'morris_sample.txt');
+        Storage::putFileAs("{$application->file_path}/PDF", UploadedFile::fake()->create('morris_sample_generated_pdf.pdf'), 'morris_sample_generated_pdf.pdf');
 
         $this
             ->postJson(

@@ -17,9 +17,11 @@ class RetrieveFileService extends Service
     {
         $this->validate();
 
+        $application = Application::make(['guid' => $this->data('application')]);
+
         $this->responseData = [
             'message' => 'Successfully retrieved the files.',
-            'files' => collect(Storage::files("files/{$this->data('application')}"))
+            'files' => collect(Storage::files($application->file_path))
                 ->map(fn ($path) => basename($path))
                 ->filter(fn ($path) => Str::startsWith(basename($path), $this->data('prefix')))
                 ->values()

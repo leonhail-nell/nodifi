@@ -24,7 +24,7 @@ class DeleteFileServiceTest extends TenantedTestCase
         /** @var \App\Models\Application\Application */
         $application = Application::factory()->create();
 
-        Storage::putFileAs("files/{$application->guid}", UploadedFile::fake()->create('sample.txt'), 'sample.txt');
+        Storage::putFileAs($application->file_path, UploadedFile::fake()->create('sample.txt'), 'sample.txt');
 
         $this
             ->postJson(

@@ -55,13 +55,13 @@ class SubmitApplicationTest extends TenantedTestCase
             'selected_lender_quote_algorithm_slug' => 'nod-asset-morris',
         ]);
 
-        Storage::putFileAs("files/{$application->guid}", UploadedFile::fake()->create('morris_sample.txt'), 'morris_sample.txt');
-        Storage::putFileAs("files/{$application->guid}", UploadedFile::fake()->create('morris_sample.json'), 'morris_sample.json');
-        Storage::putFileAs("files/{$application->guid}", UploadedFile::fake()->create('morris_sample.docx'), 'morris_sample.docx');
-        Storage::putFileAs("files/{$application->guid}", UploadedFile::fake()->create('morris_sample.pdf'), 'morris_sample.pdf');
-        Storage::putFileAs("files/{$application->guid}", UploadedFile::fake()->image('morris_sample.png'), 'morris_sample.png');
-        Storage::putFileAs("files/{$application->guid}", UploadedFile::fake()->image('morris_sample.jpeg'), 'morris_sample.jpeg');
-        Storage::putFileAs("files/{$application->guid}", UploadedFile::fake()->image('morris_sample.jpg'), 'morris_sample.jpg');
+        Storage::putFileAs($application->file_path, UploadedFile::fake()->create('morris_sample.txt'), 'morris_sample.txt');
+        Storage::putFileAs($application->file_path, UploadedFile::fake()->create('morris_sample.json'), 'morris_sample.json');
+        Storage::putFileAs($application->file_path, UploadedFile::fake()->create('morris_sample.docx'), 'morris_sample.docx');
+        Storage::putFileAs($application->file_path, UploadedFile::fake()->create('morris_sample.pdf'), 'morris_sample.pdf');
+        Storage::putFileAs($application->file_path, UploadedFile::fake()->image('morris_sample.png'), 'morris_sample.png');
+        Storage::putFileAs($application->file_path, UploadedFile::fake()->image('morris_sample.jpeg'), 'morris_sample.jpeg');
+        Storage::putFileAs($application->file_path, UploadedFile::fake()->image('morris_sample.jpg'), 'morris_sample.jpg');
 
         $this
             ->postJson(
@@ -162,13 +162,13 @@ class SubmitApplicationTest extends TenantedTestCase
             'selected_lender_quote_algorithm_slug' => 'nod-asset-morris',
         ]);
 
-        Storage::putFileAs("files/{$application->guid}", UploadedFile::fake()->create('morris_sample.txt'), 'morris_sample.txt');
-        Storage::putFileAs("files/{$application->guid}", UploadedFile::fake()->create('smorris_ample.json'), 'morris_sample.json');
-        Storage::putFileAs("files/{$application->guid}", UploadedFile::fake()->create('smorris_ample.docx'), 'morris_sample.docx');
-        Storage::putFileAs("files/{$application->guid}", UploadedFile::fake()->create('morris_sample.pdf'), 'morris_sample.pdf');
-        Storage::putFileAs("files/{$application->guid}", UploadedFile::fake()->image('morris_sample.png'), 'morris_sample.png');
-        Storage::putFileAs("files/{$application->guid}", UploadedFile::fake()->image('morris_sample.jpeg'), 'morris_sample.jpeg');
-        Storage::putFileAs("files/{$application->guid}", UploadedFile::fake()->image('morris_sample.jpg'), 'morris_sample.jpg');
+        Storage::putFileAs($application->file_path, UploadedFile::fake()->create('morris_sample.txt'), 'morris_sample.txt');
+        Storage::putFileAs($application->file_path, UploadedFile::fake()->create('smorris_ample.json'), 'morris_sample.json');
+        Storage::putFileAs($application->file_path, UploadedFile::fake()->create('smorris_ample.docx'), 'morris_sample.docx');
+        Storage::putFileAs($application->file_path, UploadedFile::fake()->create('morris_sample.pdf'), 'morris_sample.pdf');
+        Storage::putFileAs($application->file_path, UploadedFile::fake()->image('morris_sample.png'), 'morris_sample.png');
+        Storage::putFileAs($application->file_path, UploadedFile::fake()->image('morris_sample.jpeg'), 'morris_sample.jpeg');
+        Storage::putFileAs($application->file_path, UploadedFile::fake()->image('morris_sample.jpg'), 'morris_sample.jpg');
 
         $this->partialMock(Box::class, function (MockInterface $mock) {
             $mock->shouldReceive('uploadFromStorage')->andReturn(true);
@@ -186,14 +186,14 @@ class SubmitApplicationTest extends TenantedTestCase
             )
             ->assertOk();
 
-        Storage::assertMissing("files/{$application->guid}/morris_sample.txt");
-        Storage::assertMissing("files/{$application->guid}/morris_sample.json");
-        Storage::assertMissing("files/{$application->guid}/morris_sample.docx");
-        Storage::assertMissing("files/{$application->guid}/morris_sample.pdf");
-        Storage::assertMissing("files/{$application->guid}/morris_sample.png");
-        Storage::assertMissing("files/{$application->guid}/morris_sample.jpeg");
-        Storage::assertMissing("files/{$application->guid}/morris_sample.jpg");
-        Storage::assertMissing("files/{$application->guid}/morris_application_jane_smith_20221202.pdf");
+        Storage::assertMissing("{$application->file_path}/morris_sample.txt");
+        Storage::assertMissing("{$application->file_path}/morris_sample.json");
+        Storage::assertMissing("{$application->file_path}/morris_sample.docx");
+        Storage::assertMissing("{$application->file_path}/morris_sample.pdf");
+        Storage::assertMissing("{$application->file_path}/morris_sample.png");
+        Storage::assertMissing("{$application->file_path}/morris_sample.jpeg");
+        Storage::assertMissing("{$application->file_path}/morris_sample.jpg");
+        Storage::assertMissing("{$application->file_path}/morris_application_jane_smith_20221202.pdf");
         Storage::assertMissing("application-pdf/{$application->guid}/application-pdf.pdf");
     }
 
@@ -209,13 +209,13 @@ class SubmitApplicationTest extends TenantedTestCase
             'selected_lender_quote_algorithm_slug' => 'nod-asset-morris',
         ]);
 
-        Storage::putFileAs("files/{$application->guid}", UploadedFile::fake()->create('morris_sample.txt'), 'morris_sample.txt');
-        Storage::putFileAs("files/{$application->guid}", UploadedFile::fake()->create('morris_sample.json'), 'morris_sample.json');
-        Storage::putFileAs("files/{$application->guid}", UploadedFile::fake()->create('morris_sample.docx'), 'morris_sample.docx');
-        Storage::putFileAs("files/{$application->guid}", UploadedFile::fake()->create('morris_sample.pdf'), 'morris_sample.pdf');
-        Storage::putFileAs("files/{$application->guid}", UploadedFile::fake()->image('morris_sample.png'), 'morris_sample.png');
-        Storage::putFileAs("files/{$application->guid}", UploadedFile::fake()->image('morris_sample.jpeg'), 'morris_sample.jpeg');
-        Storage::putFileAs("files/{$application->guid}", UploadedFile::fake()->image('morris_sample.jpg'), 'morris_sample.jpg');
+        Storage::putFileAs($application->file_path, UploadedFile::fake()->create('morris_sample.txt'), 'morris_sample.txt');
+        Storage::putFileAs($application->file_path, UploadedFile::fake()->create('morris_sample.json'), 'morris_sample.json');
+        Storage::putFileAs($application->file_path, UploadedFile::fake()->create('morris_sample.docx'), 'morris_sample.docx');
+        Storage::putFileAs($application->file_path, UploadedFile::fake()->create('morris_sample.pdf'), 'morris_sample.pdf');
+        Storage::putFileAs($application->file_path, UploadedFile::fake()->image('morris_sample.png'), 'morris_sample.png');
+        Storage::putFileAs($application->file_path, UploadedFile::fake()->image('morris_sample.jpeg'), 'morris_sample.jpeg');
+        Storage::putFileAs($application->file_path, UploadedFile::fake()->image('morris_sample.jpg'), 'morris_sample.jpg');
 
         $this->partialMock(Box::class, function (MockInterface $mock) {
             $mock->shouldReceive('uploadfFromStorage')->with(['name' => 'morris_sample.txt'])->andReturn(true);
@@ -233,14 +233,14 @@ class SubmitApplicationTest extends TenantedTestCase
             )
             ->assertOk();
 
-        Storage::assertExists("files/{$application->guid}/morris_sample.txt");
-        Storage::assertExists("files/{$application->guid}/morris_sample.json");
-        Storage::assertExists("files/{$application->guid}/morris_sample.docx");
-        Storage::assertExists("files/{$application->guid}/morris_sample.pdf");
-        Storage::assertExists("files/{$application->guid}/morris_sample.png");
-        Storage::assertExists("files/{$application->guid}/morris_sample.jpeg");
-        Storage::assertExists("files/{$application->guid}/morris_sample.jpg");
-        Storage::assertExists("files/{$application->guid}/morris_application_jane_smith_20221202.pdf");
+        Storage::assertExists("{$application->file_path}/morris_sample.txt");
+        Storage::assertExists("{$application->file_path}/morris_sample.json");
+        Storage::assertExists("{$application->file_path}/morris_sample.docx");
+        Storage::assertExists("{$application->file_path}/morris_sample.pdf");
+        Storage::assertExists("{$application->file_path}/morris_sample.png");
+        Storage::assertExists("{$application->file_path}/morris_sample.jpeg");
+        Storage::assertExists("{$application->file_path}/morris_sample.jpg");
+        Storage::assertExists("{$application->file_path}/morris_application_jane_smith_20221202.pdf");
         Storage::assertExists("application-pdf/{$application->guid}/application-pdf.pdf");
     }
 
@@ -298,7 +298,7 @@ class SubmitApplicationTest extends TenantedTestCase
                 });
         });
 
-        Storage::assertMissing("files/{$application->guid}/morris_application_jane_smith_20221202.pdf");
+        Storage::assertMissing("{$application->file_path}/morris_application_jane_smith_20221202.pdf");
         Storage::assertMissing("application-pdf/{$application->guid}/application-pdf.pdf");
     }
 
@@ -316,13 +316,13 @@ class SubmitApplicationTest extends TenantedTestCase
 
         $application->box()->update(['folder' => null]);
 
-        Storage::putFileAs("files/{$application->guid}", UploadedFile::fake()->create('morris_sample.txt'), 'morris_sample.txt');
-        Storage::putFileAs("files/{$application->guid}", UploadedFile::fake()->create('morris_sample.json'), 'morris_sample.json');
-        Storage::putFileAs("files/{$application->guid}", UploadedFile::fake()->create('morris_sample.docx'), 'morris_sample.docx');
-        Storage::putFileAs("files/{$application->guid}", UploadedFile::fake()->create('morris_sample.pdf'), 'morris_sample.pdf');
-        Storage::putFileAs("files/{$application->guid}", UploadedFile::fake()->image('morris_sample.png'), 'morris_sample.png');
-        Storage::putFileAs("files/{$application->guid}", UploadedFile::fake()->image('morris_sample.jpeg'), 'morris_sample.jpeg');
-        Storage::putFileAs("files/{$application->guid}", UploadedFile::fake()->image('morris_sample.jpg'), 'morris_sample.jpg');
+        Storage::putFileAs($application->file_path, UploadedFile::fake()->create('morris_sample.txt'), 'morris_sample.txt');
+        Storage::putFileAs($application->file_path, UploadedFile::fake()->create('morris_sample.json'), 'morris_sample.json');
+        Storage::putFileAs($application->file_path, UploadedFile::fake()->create('morris_sample.docx'), 'morris_sample.docx');
+        Storage::putFileAs($application->file_path, UploadedFile::fake()->create('morris_sample.pdf'), 'morris_sample.pdf');
+        Storage::putFileAs($application->file_path, UploadedFile::fake()->image('morris_sample.png'), 'morris_sample.png');
+        Storage::putFileAs($application->file_path, UploadedFile::fake()->image('morris_sample.jpeg'), 'morris_sample.jpeg');
+        Storage::putFileAs($application->file_path, UploadedFile::fake()->image('morris_sample.jpg'), 'morris_sample.jpg');
 
         $this->partialMock(Box::class, function (MockInterface $mock) {
             $mock->shouldNotReceive('upload');
@@ -341,14 +341,14 @@ class SubmitApplicationTest extends TenantedTestCase
             )
             ->assertOk();
 
-        Storage::assertExists("files/{$application->guid}/morris_sample.txt");
-        Storage::assertExists("files/{$application->guid}/morris_sample.json");
-        Storage::assertExists("files/{$application->guid}/morris_sample.docx");
-        Storage::assertExists("files/{$application->guid}/morris_sample.pdf");
-        Storage::assertExists("files/{$application->guid}/morris_sample.png");
-        Storage::assertExists("files/{$application->guid}/morris_sample.jpeg");
-        Storage::assertExists("files/{$application->guid}/morris_sample.jpg");
-        Storage::assertExists("files/{$application->guid}/morris_application_jane_smith_20221202.pdf");
+        Storage::assertExists("{$application->file_path}/morris_sample.txt");
+        Storage::assertExists("{$application->file_path}/morris_sample.json");
+        Storage::assertExists("{$application->file_path}/morris_sample.docx");
+        Storage::assertExists("{$application->file_path}/morris_sample.pdf");
+        Storage::assertExists("{$application->file_path}/morris_sample.png");
+        Storage::assertExists("{$application->file_path}/morris_sample.jpeg");
+        Storage::assertExists("{$application->file_path}/morris_sample.jpg");
+        Storage::assertExists("{$application->file_path}/morris_application_jane_smith_20221202.pdf");
         Storage::assertExists("application-pdf/{$application->guid}/application-pdf.pdf");
     }
 
