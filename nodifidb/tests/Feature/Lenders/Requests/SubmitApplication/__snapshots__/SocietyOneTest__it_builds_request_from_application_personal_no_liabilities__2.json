@@ -1,23 +1,23 @@
 {
     "applicant": {
-        "dateOfBirth": "11\/10\/1983",
+        "dateOfBirth": "22\/03\/1945",
         "dependants": "0",
-        "driverLicenseNumber": "4444DL",
+        "driverLicenseNumber": "DT5566889",
         "email": "johnsmith@emailaddress.com",
-        "firstName": "Frank",
-        "lastName": "Thorn",
+        "firstName": "Kenneth",
+        "lastName": "Change",
         "mobileNumber": "0413688492",
         "relationshipStatus": "Single",
         "visaStatus": "Australian Citizen"
     },
     "currentAddress": {
-        "city": "Bonnyrigg",
-        "postCode": "2177",
+        "city": "Balcatta",
+        "postCode": "6021",
         "residenceType": "Own home with mortgage",
-        "state": "NSW",
-        "streetName": "Henty",
-        "streetNumber": "18",
-        "streetType": "Pl",
+        "state": "WA",
+        "streetName": "Halton",
+        "streetNumber": "6",
+        "streetType": "St",
         "timeAtAddressMonths": 10,
         "timeAtAddressYears": 0,
         "unitNumber": ""

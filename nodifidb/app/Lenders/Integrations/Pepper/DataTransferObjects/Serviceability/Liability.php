@@ -46,7 +46,7 @@ final class Liability extends DataTransferObject
 
     public static function fromModel(NodifiLiability $liability): self
     {
-        return new static([
+        return new self([
             'description' => $liability->liability_description,
             'expenseAmount' => $liability->expenses->bcsum(
                 fn (NodifiExpense $expense) => NormalisePaymentFrequency::make(

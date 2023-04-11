@@ -29,7 +29,7 @@ final class Passport extends DataTransferObject
 
     public static function fromModel(Person $person): self
     {
-        return new static([
+        return new self([
             'number' => $person->passport_number,
             'country' => $person->primary_country_of_citizenship,
             'expiry' => $person->passport_expiry,

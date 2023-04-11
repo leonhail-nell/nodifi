@@ -27,7 +27,7 @@ final class HowTheApplicantProposeToRepayTheLoan extends DataTransferObject
             return null;
         }
 
-        return new static([
+        return new self([
             'response' => LoanRepaymentMethod::tryFrom($person->lender_pepper_response),
             'details' => $person->lender_pepper_details,
         ]);

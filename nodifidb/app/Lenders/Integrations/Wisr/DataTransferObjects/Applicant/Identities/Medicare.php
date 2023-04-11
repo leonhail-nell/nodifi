@@ -28,7 +28,7 @@ final class Medicare extends DataTransferObject
             return null;
         }
 
-        return new static([
+        return new self([
             'cardColour' => $person->medicare_colour_of_card,
             'expiryDate' => $person->medicare_expiry,
             'middleNameInitial' => Str::of($person->middle_name)->substr(0, 1)->upper()->__toString(),

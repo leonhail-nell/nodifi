@@ -3,22 +3,22 @@
     "Application": {
         "address": {
             "residentialAddress": {
-                "postCode": "2177",
-                "state": "NSW",
-                "street": "Henty Pl",
-                "streetNumber": "18",
-                "suburb": "Bonnyrigg",
+                "postCode": "6021",
+                "state": "WA",
+                "street": "Halton St",
+                "streetNumber": "6",
+                "suburb": "Balcatta",
                 "unitNumber": "",
                 "yearsAtAddress": "0",
-                "street_number": "18"
+                "street_number": "6"
             }
         },
         "applicant": {
             "dateOfBirth": {
-                "isoString": "1983-10-11T00:00:00"
+                "isoString": "1945-03-22T00:00:00"
             },
-            "firstName": "Frank",
-            "lastName": "Thorn",
+            "firstName": "Kenneth",
+            "lastName": "Change",
             "maritalStatus": "Single",
             "middleName": "FFFPPPFFFPFP RSONE",
             "residency": "auPermanentResident"

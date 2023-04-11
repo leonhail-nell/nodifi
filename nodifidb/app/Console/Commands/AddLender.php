@@ -221,7 +221,7 @@ class AddLender extends Command
     {
         $path = CommonHelpers::isWindows() ? 'Console\Commands\Stubs\lenders\create-'.Str::kebab($type).'.stub' : 'Console/Commands/Stubs/lenders/create-'.Str::kebab($type).'.stub';
 
-        return  app_path($path);
+        return app_path($path);
     }
 
     /**

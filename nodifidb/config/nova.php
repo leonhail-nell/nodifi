@@ -188,7 +188,7 @@ return [
     */
 
     'actions' => [
-        'resource' => ActionResource::class,
+        //'resource' => ActionResource::class,
     ],
 
     /*

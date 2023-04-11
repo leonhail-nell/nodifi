@@ -27,7 +27,7 @@ final class Applicant extends BaseApplicant
 
     public static function fromModel(Person $person): self
     {
-        return new static([
+        return new self([
             'addresses' => Address::fromPerson($person),
             'contact' => Contact::fromModel($person),
             'doB' => $person->date_of_birth->format('d/m/Y'),

@@ -24,7 +24,7 @@ final class TradeIn extends DataTransferObject
 
     public static function fromModel(Purchase $purchase): self
     {
-        return new static([
+        return new self([
             'paymentAmount' => $purchase->payout_amount,
             'value' => $purchase->trade_in_amount,
         ]);

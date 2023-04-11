@@ -37,7 +37,7 @@ class PersonName extends LixiDataTransferObject implements Stringable
             $this->middleNames,
             $this->surname,
         ])
-            ->map(fn ($value) => trim($value))
+            ->map(fn ($value) => trim($value ?: ''))
             ->filter()
             ->implode(' ');
     }

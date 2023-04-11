@@ -202,17 +202,17 @@
                     "addressType": null,
                     "endDate": null,
                     "isPrimary": true,
-                    "postcode": "2177",
+                    "postcode": "6021",
                     "propertyContactName": null,
                     "propertyContactNumber": null,
                     "propertyName": null,
                     "residencyStatus": "buyer",
                     "startDate": "01\/2022",
-                    "state": "nsw",
-                    "streetName": "Henty",
-                    "streetNumber": "18",
+                    "state": "wa",
+                    "streetName": "Halton",
+                    "streetNumber": "6",
                     "streetType": "place",
-                    "suburb": "Bonnyrigg",
+                    "suburb": "Balcatta",
                     "unit": null
                 },
                 {
@@ -246,7 +246,7 @@
                 "workExtension": null,
                 "workPhone": null
             },
-            "doB": "11\/10\/1983",
+            "doB": "22\/03\/1945",
             "firstName": "Platinum",
             "householdDetails": {
                 "dependents": 12,
@@ -256,7 +256,7 @@
                 "driverLicence": {
                     "cardNumber": "7410515",
                     "expiryDate": "01\/11\/2025",
-                    "number": "4444DL",
+                    "number": "DT5566889",
                     "state": "tas"
                 },
                 "medicare": {
@@ -383,17 +383,17 @@
                     "addressType": null,
                     "endDate": null,
                     "isPrimary": true,
-                    "postcode": "2177",
+                    "postcode": "6021",
                     "propertyContactName": null,
                     "propertyContactNumber": null,
                     "propertyName": null,
                     "residencyStatus": "buyer",
                     "startDate": "01\/2022",
-                    "state": "nsw",
-                    "streetName": "Henty",
-                    "streetNumber": "18",
+                    "state": "wa",
+                    "streetName": "Halton",
+                    "streetNumber": "6",
                     "streetType": "place",
-                    "suburb": "Bonnyrigg",
+                    "suburb": "Balcatta",
                     "unit": null
                 },
                 {

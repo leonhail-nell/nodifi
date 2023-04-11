@@ -21,6 +21,6 @@ trait includeIndicativeQuoteForB2BCommercialMethod
             HybridOptionTenant::byob()->value,
         ]);
 
-        return  $hasHybridOptions ? $application->hybrid_tnf !== 1 : true;
+        return $hasHybridOptions ? $application->hybrid_tnf !== 1 : true;
     }
 }

@@ -252,7 +252,7 @@ trait AppPDF
         }
         $expensesSum = ! empty($expensesArr) ? array_sum($expensesArr) : 0;
 
-        return  $expensesSum;
+        return $expensesSum;
     }
 
     public static function getPayment($amount, $frequency)

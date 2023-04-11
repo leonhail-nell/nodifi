@@ -30,7 +30,7 @@ final class CreditCard extends DataTransferObject
 
     public static function fromModel(Liability $liability): self
     {
-        return new static([
+        return new self([
             'balance' => $liability->amount_owing,
             'closeAccount' => boolval($liability->lender_wisr_close_account),
             'financialInstitution' => $liability->financial_institution,

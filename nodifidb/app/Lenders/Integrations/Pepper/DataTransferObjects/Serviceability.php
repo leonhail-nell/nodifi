@@ -35,12 +35,12 @@ final class Serviceability extends DataTransferObject
 
     public static function fromModel(Application $application): self
     {
-        return new static([
-            'applicantAssets' => static::getApplicantAssets($application),
-            'basicExpenses' => static::basicExpenses($application),
-            'income' => static::getIncomes($application),
-            'liabilities' => static::getLiabilities($application),
-            'otherExpenses' => static::otherExpenses($application),
+        return new self([
+            'applicantAssets' => self::getApplicantAssets($application),
+            'basicExpenses' => self::basicExpenses($application),
+            'income' => self::getIncomes($application),
+            'liabilities' => self::getLiabilities($application),
+            'otherExpenses' => self::otherExpenses($application),
         ]);
     }
 

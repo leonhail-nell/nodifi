@@ -16,7 +16,7 @@ final class NonTaxableIncome extends DataTransferObject
 
     public static function fromModel(Person $person): self
     {
-        return new static([
+        return new self([
             'income' => $person->incomes
                 ->filter->isCentrelink()
                 ->map(fn (Income $income) => WisrIncome::fromModel($income))

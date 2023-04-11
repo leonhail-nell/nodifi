@@ -35,7 +35,7 @@ final class JointIncomeDeclaration extends DataTransferObject
 
     public static function fromModel(Person $person): self
     {
-        return new static([
+        return new self([
             'partnerEmailAddress' => $person->email,
             'partnerFirstName' => $person->first_name,
             'partnerMiddleName' => $person->middle_name,

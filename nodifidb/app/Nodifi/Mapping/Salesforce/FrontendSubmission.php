@@ -35,7 +35,7 @@ class FrontendSubmission
 
     public function mapData()
     {
-        return  [
+        return [
             'Channel__c' => $this->application->getChannel(),
             'FE_Integration_Error__c' => blank($this->assisterSub->external_reference),
             'GUID__c' => $this->application->guid,

@@ -33,7 +33,7 @@ final class FinancialDetails extends DataTransferObject
 
     public static function fromModel(Loan $loan): self
     {
-        return new static([
+        return new self([
             'interestRate' => $loan->customer_discount_rate,
             'loanTermInMonths' => (string) $loan->lender_submission_fields->termMonths,
             'originationFee' => $loan->requested_broker_fee,

@@ -28,7 +28,7 @@ final class Passport extends DataTransferObject
             return null;
         }
 
-        return new static([
+        return new self([
             'country' => $person->primary_country_of_citizenship,
             'number' => $person->passport_number,
         ]);

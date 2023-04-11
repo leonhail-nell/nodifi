@@ -583,7 +583,9 @@ class ApplicationFactory extends Factory
 
             /** @var \App\Models\Application\Occupancy $occupancy */
             $occupancy = $application->occupancies()->save(
-                Occupancy::factory()->current()->make()
+                Occupancy::factory()->current()->make([
+                    'start_date' => Date::now()->subDays(30),
+                ])
             );
 
             $occupancy->address()->associate($address);
@@ -597,7 +599,10 @@ class ApplicationFactory extends Factory
 
             /** @var \App\Models\Application\Occupancy $occupancy2 */
             $occupancy2 = $application->occupancies()->save(
-                Occupancy::factory()->previous()->make()
+                Occupancy::factory()->previous()->make([
+                    'start_date' => Date::now()->subDays(31)->subYears(3),
+                    'end_date' => Date::now()->subDays(31),
+                ])
             );
 
             $occupancy2->address()->associate($address2);

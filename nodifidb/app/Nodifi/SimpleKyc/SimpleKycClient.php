@@ -104,7 +104,7 @@ class SimpleKycClient implements Client
 
     public function getApplicationStatus(Application $application): GetApplicationStatusResponse
     {
-        return  new GetApplicationStatusResponse(
+        return new GetApplicationStatusResponse(
             $this->post('/get-status/get-status', [
                 'applicationId' => $application->applicationId,
             ])->json()

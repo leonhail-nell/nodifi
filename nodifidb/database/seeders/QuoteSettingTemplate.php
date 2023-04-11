@@ -39,6 +39,6 @@ class QuoteSettingTemplate extends Seeder
             $query->where('template', 1)->groupBy('user_id');
         })->get();
 
-        return  Resources::getClass('users')::whereNotIn('id', $usersWithTemplate->pluck('id'))->get();
+        return Resources::getClass('users')::whereNotIn('id', $usersWithTemplate->pluck('id'))->get();
     }
 }

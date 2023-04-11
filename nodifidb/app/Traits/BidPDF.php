@@ -367,7 +367,7 @@ trait BidPDF
 
         // dd($borrower);
 
-        return  $borrower;
+        return $borrower;
     }
 
     private static function getBrokerId($application)

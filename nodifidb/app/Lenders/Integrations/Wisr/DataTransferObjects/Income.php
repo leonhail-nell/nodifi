@@ -35,7 +35,7 @@ final class Income extends DataTransferObject
         /** @var \App\Models\Application\Person */
         $person = $income->people->first();
 
-        return new static([
+        return new self([
             'incomeAmount' => $income->gross_annual_income,
             'incomeDescription' => $income->income_kind->label,
             'incomeFrequency' => Frequency::monthly(),

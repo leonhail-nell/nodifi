@@ -21,8 +21,8 @@ final class Declarations extends DataTransferObject
 
     public static function fromModel(Application $application): self
     {
-        return new static(LenderHelpers::getCommitmentTerms(
-            $application->getCommittedTermsFromGroupSlug(static::getTermGroup($application->loan)), [
+        return new self(LenderHelpers::getCommitmentTerms(
+            $application->getCommittedTermsFromGroupSlug(self::getTermGroup($application->loan)), [
                 'accessSeekerCreditReportConsent' => 'wisr-access-seeker-001',
                 'electronicCommunicationConsent' => 'wisr-electronic-communication-001',
                 'meetsEligibility' => 'wisr-meets-eligibility-001',

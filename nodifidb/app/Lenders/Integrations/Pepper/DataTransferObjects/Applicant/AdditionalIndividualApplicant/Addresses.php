@@ -13,9 +13,9 @@ final class Addresses extends BaseAddresses
 
     public static function fromModel(Person $person): self
     {
-        return new static([
+        return new self([
             'currentAddress' => CurrentAddress::fromModel($person->current_occupancy),
-            'previousAddress' => static::previousAddresses($person),
+            'previousAddress' => self::previousAddresses($person),
         ]);
     }
 }

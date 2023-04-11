@@ -69,12 +69,12 @@ final class SubmitApplication extends DataTransferObject
 
     public static function fromModel(Application $application): self
     {
-        return new static([
+        return new self([
             'additionalIndividualApplicant' => ($secondary = $application->people->first->isNonPrimaryApplicant())
                 ? AdditionalIndividualApplicant::fromModel($secondary)
                 : null,
-            'applicationNo' => static::getApplicationNo($application),
-            'assets' => static::getAssets($application),
+            'applicationNo' => self::getApplicationNo($application),
+            'assets' => self::getAssets($application),
             'brokerDeclaration' => TermsAndConditions::fromModel($application)->brokerDeclaration,
             'brokersReference' => $application->guid,
             'financialDetails' => FinancialDetails::fromModel($application->loan),

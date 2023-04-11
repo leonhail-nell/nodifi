@@ -47,7 +47,7 @@ trait SecuresCredentials
     {
         try {
             $credentials = @unserialize(App::make(Encrypter::class)->decrypt($credentials));
-        } catch(CredentialsException) {
+        } catch (CredentialsException) {
             $credentials = @unserialize(App::make(Encrypter::class)->decrypt($credentials), ['allowed_classes' => false]);
         }
 

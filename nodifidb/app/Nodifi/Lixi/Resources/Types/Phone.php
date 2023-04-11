@@ -54,6 +54,6 @@ class Phone extends LixiDataTransferObject
         ], [
             '',
             '0$1',
-        ], $this->number);
+        ], $this->number ?: '');
     }
 }

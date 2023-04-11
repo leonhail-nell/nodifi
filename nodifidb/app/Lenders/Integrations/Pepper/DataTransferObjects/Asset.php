@@ -90,7 +90,7 @@ final class Asset extends DataTransferObject
         $type = AssetType::fromNodifi($purchase->kind_id);
         $category = AssetCategory::fromNodifi($purchase->kind_id);
 
-        return new static([
+        return new self([
             'assetCost' => $purchase->purchase_price,
             'balloonAmount' => $purchase->application->loan->requested_balloon,
             'bikeType' => BikeType::tryFrom($purchase->kind_id),
@@ -113,7 +113,7 @@ final class Asset extends DataTransferObject
 
     public function toArray(): array
     {
-        return array_merge(array_of_strings(parent::toArray(), except:[
+        return array_merge(array_of_strings(parent::toArray(), except: [
             'additionalAssetDetails',
             'assetCost',
             'balloonAmount',

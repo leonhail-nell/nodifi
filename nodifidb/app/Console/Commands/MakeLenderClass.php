@@ -112,11 +112,11 @@ class MakeLenderClass extends GeneratorCommand
         if (isset($this->prefixArray[$classNameRun])) {
             $path = CommonHelpers::isWindows() ? 'Console\Commands\Stubs\lenders\create-'.$this->prefixArray[$classNameRun].'.stub' : 'Console/Commands/Stubs/lenders/create-'.$this->prefixArray[$classNameRun].'.stub';
 
-            return  app_path($path);
+            return app_path($path);
         } elseif (isset($this->prefixArray[$classNameSubmit])) {
             $path = CommonHelpers::isWindows() ? 'Console\Commands\Stubs\lenders\create-'.$this->prefixArray[$classNameSubmit].'.stub' : 'Console/Commands/Stubs/lenders/create-'.$this->prefixArray[$classNameSubmit].'.stub';
 
-            return  app_path($path);
+            return app_path($path);
         } else {
             throw new InvalidArgumentException('Class name should have prefixes like Run or Submit.');
         }

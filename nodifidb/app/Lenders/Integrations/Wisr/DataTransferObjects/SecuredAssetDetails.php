@@ -42,8 +42,8 @@ final class SecuredAssetDetails extends DataTransferObject
 
     public static function fromModel(Purchase $purchase): ?self
     {
-        return new static([
-            'approximateAge' => static::approximateAge($purchase->year_of_manufacture),
+        return new self([
+            'approximateAge' => self::approximateAge($purchase->year_of_manufacture),
             'condition' => VehicleCondition::from($purchase->condition),
             'isKnown' => filter_var($purchase->vendor_known, FILTER_VALIDATE_BOOLEAN),
             'odometerReading' => $purchase->odometer,

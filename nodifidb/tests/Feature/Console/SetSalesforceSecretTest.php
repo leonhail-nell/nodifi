@@ -107,4 +107,43 @@ class SetSalesforceSecretTest extends TestCase
             );
         });
     }
+
+    /** @test */
+    public function it_can_have_multiple_organisation_secrets()
+    {
+        $this->tenant->run(fn (Tenant $tenant) => $tenant->update([
+            'salesforce' => [
+                'canvas' => [
+                    'secret' => [
+                        'organisation-id' => App::make(Encrypter::class)->encrypt('existing-secret'),
+                    ],
+                ],
+            ],
+        ]));
+
+        $originalSecret = Arr::get($this->tenant, 'salesforce.canvas.secret.organisation-id');
+
+        $this
+            ->artisan('tenants:set-salesforce-secret')
+            ->expectsQuestion('Which tenant are you setting the SalesForce signing secret for?', $this->tenant->id)
+            ->expectsQuestion('What is the organisation ID?', 'another-organisation-id')
+            ->expectsQuestion('What is the signing secret?', 'super-secret-secret')
+            ->assertExitCode(0);
+
+        tap(tenancy()->find($this->tenant->id), function (Tenant $tenant) use ($originalSecret) {
+            $secret = Arr::get($tenant, 'salesforce.canvas.secret.organisation-id');
+            $newSecret = Arr::get($tenant, 'salesforce.canvas.secret.another-organisation-id');
+
+            // Ensure the existing encrypted secret hasn't changed
+            $this->assertSame($secret, $originalSecret);
+
+            $this->assertNotSame('existing-secret', $secret);
+            $this->assertNotSame('super-secret-secret', $newSecret);
+
+            $tenant->run(function () use ($tenant, $secret) {
+                $this->assertSame('existing-secret', App::make(Encrypter::class)->decrypt($secret));
+                $this->assertSame('super-secret-secret', App::make(Encrypter::class)->decrypt(Arr::get($tenant, 'salesforce.canvas.secret.another-organisation-id')));
+            });
+        });
+    }
 }

@@ -55,16 +55,16 @@ final class FinancialDetails extends DataTransferObject
     {
         $rentExpense = $person->current_occupancy->address?->expenses?->first->isRental();
 
-        return new static([
+        return new self([
             'assetDetails' => AssetDetails::fromModel($person),
-            'creditCards' => static::mapCreditCards($person),
+            'creditCards' => self::mapCreditCards($person),
             'livingExpensesMonthly' => LivingExpensesMonthly::fromModel(
                 $person->expenses->first->isLivingExpenses(),
             ),
             'nonTaxableIncome' => NonTaxableIncome::fromModel($person),
-            'otherIncome' => static::mapOtherIncome($person),
+            'otherIncome' => self::mapOtherIncome($person),
             'partnerTotalAnnualIncome' => 0,
-            'personalLoans' => static::mapPersonalLoans($person),
+            'personalLoans' => self::mapPersonalLoans($person),
             'rent' => $rentExpense ? Rent::fromModel($rentExpense) : null,
             'taxableIncome' => TaxableIncome::fromModel($person),
             'totalLiabilities' => 0,

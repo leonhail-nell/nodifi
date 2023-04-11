@@ -1,6 +1,6 @@
 <?php
 
-namespace Tests\Feature;
+namespace Tests\Feature\Controllers;
 
 use App\Http\Controllers\BoxController;
 use App\Models\Application\Application;

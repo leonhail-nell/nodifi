@@ -18,7 +18,7 @@ jobs:
   pint:
     strategy:
       matrix:
-        php-versions: ['8.0']
+        php-versions: ['8.1']
     runs-on: ubuntu-20.04
     steps:
       - name: Checkout
@@ -41,7 +41,7 @@ jobs:
   static-analysis:
     strategy:
       matrix:
-        php-versions: ['8.0']
+        php-versions: ['8.1']
     runs-on: ubuntu-20.04
     steps:
       - name: Checkout
@@ -64,7 +64,7 @@ jobs:
   phpunit:
     strategy:
       matrix:
-        php-versions: ['8.0']
+        php-versions: ['8.1']
         test-group: ['tests/Unit', 'tests/Feature --exclude-group FAM,Slow,Lixi,Serviceability,Lenders', 'tests/Feature --group FAM,Slow', 'tests/Feature --group=Lixi,Serviceability,Lenders']
     runs-on: ubuntu-20.04
     if: ${{ github.ref != 'refs/heads/master' && github.event.pull_request.draft == false }}

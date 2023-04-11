@@ -38,7 +38,7 @@ final class MortgageDetails extends DataTransferObject
 
     public static function fromModel(Liability $liability): self
     {
-        return new static([
+        return new self([
             'balance' => $liability->amount_owing,
             'financialInstitution' => $liability->financial_institution,
             'isInvestmentProperty' => $liability->assets->contains('kind_id', Asset::investmentProperty()),

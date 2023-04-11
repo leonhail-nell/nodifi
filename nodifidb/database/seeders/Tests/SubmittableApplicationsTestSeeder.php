@@ -103,10 +103,10 @@ class SubmittableApplicationsTestSeeder extends Seeder
         $loanType ??= LoanType::unsecured();
 
         $loanReason = 'Travel';
-        $streetType = 'Pl';
+        $streetType = 'St';
         $loanAmount = 20000;
-        $firstName = 'Frank';
-        $lastName = 'Thorn';
+        $firstName = 'Kenneth';
+        $lastName = 'Change';
         $email = 'johnsmith@emailaddress.com';
         $otherIncomeState = 'secondaryPaygEmployment';
         $otherPhone = '0413688492';
@@ -171,12 +171,12 @@ class SubmittableApplicationsTestSeeder extends Seeder
         // People
         $primary = $application->people()->save(
             Person::factory()->consumerIndividual()->primaryPerson()->create([
-                'first_name' => $firstName, //  Used for credit checks in Society One uat API
-                'last_name' => $lastName, //  Used for credit checks in Society One uat API
-                'date_of_birth' => Date::parse('1983-10-11'), //  Used for credit checks in Society One uat API
-                'drivers_licence_number' => '4444DL', //  Used for credit checks in Society One uat API
+                'first_name' => $firstName,
+                'last_name' => $lastName,
+                'date_of_birth' => Date::parse('1945-03-22'), //  Used for credit checks in Society One UAT API
+                'drivers_licence_number' => 'DT5566889', //  Used for credit checks in Society One UAT API
                 'middle_name' => 'FFFPPPFFFPFP RSONE', // Used for credit checks in the Plenti uat API.
-                'email' => $email, // Used for credit checks in the Wisr uat API.
+                'email' => $email,
                 'lender_plenti_residency' => 'auPermanentResident',
                 'drivers_licence_card_number' => '7410515',
                 'medicare_colour_of_card' => MedicareColourOfCard::green(),
@@ -248,12 +248,12 @@ class SubmittableApplicationsTestSeeder extends Seeder
         // Addresses
         $currentAddress = $application->addresses()->save(
             Address::factory()->create([
-                'street_number' => '18', //  Used for credit checks in Society One uat API
-                'street_name' => 'Henty', //  Used for credit checks in Society One uat API
-                'street_type' => $streetType, //  Used for credit checks in Society One uat API
-                'suburb' => 'Bonnyrigg', //  Used for credit checks in Society One uat API
-                'state' => 'New South Wales', //  Used for credit checks in Society One uat API
-                'postcode' => '2177',
+                'street_number' => '6', //  Used for credit checks in Society One uat API
+                'street_name' => 'Halton', //  Used for credit checks in Society One uat API
+                'street_type' => $streetType,
+                'suburb' => 'Balcatta', //  Used for credit checks in Society One uat API
+                'state' => 'Western Australia', //  Used for credit checks in Society One uat API
+                'postcode' => '6021',
                 'country' => 'Australia',
             ])
         );

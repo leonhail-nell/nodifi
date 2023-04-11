@@ -34,7 +34,7 @@ final class Rent extends DataTransferObject
 
     public static function fromModel(Expense $expense): self
     {
-        return new static([
+        return new self([
             'isRentShared' => $expense->isShared(),
             'rentDeclared' => $expense->expense_kind->label,
             'rentFrequency' => Frequency::fromNodifi($expense->payment_frequency),

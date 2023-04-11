@@ -262,6 +262,6 @@ class NodifiDBHelperCommand
      */
     public function getError()
     {
-        return  $this->errorMessage;
+        return $this->errorMessage;
     }
 }

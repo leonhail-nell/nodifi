@@ -43,7 +43,7 @@ class UserSeeder extends Seeder
         $groupIds = [];
 
         foreach ($slugs as $slug) {
-            $groupId = Group::firstWhere('slug', $slug)->id;
+            $groupId = Group::where('slug', $slug)->value('id');
 
             if (is_null($groupId)) {
                 throw new \ErrorException("Error. Group dependency '$slug' not found");

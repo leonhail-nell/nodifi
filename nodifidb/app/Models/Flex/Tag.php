@@ -23,7 +23,7 @@ class Tag extends FlexModel
      *
      * @var array
      */
-    protected $fillable = [/* 'step_id', 'omponent_id', 'space_id',  */'name', 'order'];
+    protected $fillable = [/* 'step_id', 'omponent_id', 'space_id',  */ 'name', 'order'];
 
     protected $casts = [
         'id' => 'integer',

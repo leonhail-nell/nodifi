@@ -21,7 +21,7 @@ final class SignificantPlannedChanges extends DataTransferObject
 
     public static function fromModel(Person $person): self
     {
-        return new static([
+        return new self([
             'expenseIncreaseLongTerm' => $person->lender_wisr_expense_increase_long_term,
             'expenseIncreaseShortTerm' => $person->lender_wisr_expense_increase_short_term,
             'hasSignificantPlannedChanges' => $person->lender_wisr_has_significant_plan,

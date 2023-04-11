@@ -40,7 +40,7 @@ final class AssetDetails extends DataTransferObject
 
     public static function fromModel(Person $person): self
     {
-        return new static([
+        return new self([
             'homeContents' => $person->assets->filter->isHomeContents()->sum('asset_value'),
             'otherAssets' => $person->assets->filter->isOther()->sum('asset_value'),
             'properties' => Property::fromPerson($person),

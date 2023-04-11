@@ -139,6 +139,10 @@ class SubmitApplicationTest extends TenantedTestCase
 
     public function lenderProvider(): iterable
     {
+        yield 'Society One Unsecured' => [
+            SubmittableApplicationsTestSeeder::APPLICATION_UNSECURED_SOCIETY_ONE,
+        ];
+
         yield 'Wisr Secured' => [
             SubmittableApplicationsTestSeeder::APPLICATION_SECURED_WISR,
         ];
@@ -162,6 +166,11 @@ class SubmitApplicationTest extends TenantedTestCase
 
     public function invalidLenderProvider(): iterable
     {
+        yield 'Society One Unsecured' => [
+            SubmittableApplicationsTestSeeder::APPLICATION_UNSECURED_SOCIETY_ONE,
+            'firstName',
+        ];
+
         yield 'Wisr Secured' => [
             SubmittableApplicationsTestSeeder::APPLICATION_SECURED_WISR,
             'firstName',

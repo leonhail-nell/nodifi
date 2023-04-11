@@ -241,7 +241,7 @@ class LeadDataList
         $commitments = $this->app->commitments()->get();
         $terms = $this->formatTermsAndCommitments($commitments);
 
-        return  [
+        return [
 
             'Finance_For_Business_Purposes__c' => $attributes['finance-for-business-purposes'],
             'Loan_Type__c' => $loan_type,

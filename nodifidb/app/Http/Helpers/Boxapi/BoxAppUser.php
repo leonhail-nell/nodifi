@@ -146,7 +146,7 @@ class BoxAppUser
 
     public function get_token()
     {
-        return  $this->access_token;
+        return $this->access_token;
     }
 
     public function createAppUser($name, $json = false)

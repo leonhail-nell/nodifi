@@ -344,7 +344,7 @@ class FlowSeeder extends Seeder
             $this->handleError($flow, $error);
         }
 
-        return  $listenerIds;
+        return $listenerIds;
     }
 
     /**
@@ -417,7 +417,7 @@ class FlowSeeder extends Seeder
 
     protected function errorRecordNotFoundInData($record, $name, $data)
     {
-        return  "Error: $record with name '$name' not found in database.";
+        return "Error: $record with name '$name' not found in database.";
 
         //$jsonData = json_encode($data, JSON_PRETTY_PRINT);
 

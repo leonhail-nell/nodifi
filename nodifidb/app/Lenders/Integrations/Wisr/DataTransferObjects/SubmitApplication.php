@@ -48,11 +48,11 @@ final class SubmitApplication extends DataTransferObject
     public static function forRateEstimateOffer(string $offerId, Application $application): self
     {
         $loanPurpose = LoanPurpose::fromNodifi(
-            static::getLoanPurpose($application->loan)
+            self::getLoanPurpose($application->loan)
         );
 
-        return new static([
-            'applicants' => static::mapApplicants($application),
+        return new self([
+            'applicants' => self::mapApplicants($application),
             'directDebitBankAccount' => DirectDebitBankAccount::fromModel($application->loan),
             'loanAmount' => $application->loan->lender_submission_fields->requiredLoanAmount->toDecimal(),
             'loanPurpose' => $loanPurpose,

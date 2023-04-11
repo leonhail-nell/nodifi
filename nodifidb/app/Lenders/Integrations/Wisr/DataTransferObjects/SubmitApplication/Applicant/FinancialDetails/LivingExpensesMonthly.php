@@ -63,7 +63,7 @@ final class LivingExpensesMonthly extends DataTransferObject
 
     public static function fromModel(Expense $expense): self
     {
-        return new static([
+        return new self([
             'additionalExpensesOther' => $expense->living_other_living_expenses,
             'carHomeInsurance' => $expense->lender_wisr_living_car_home_insurance,
             'carMotorbikeRegistration' => $expense->lender_wisr_living_car_motorbike_registration,

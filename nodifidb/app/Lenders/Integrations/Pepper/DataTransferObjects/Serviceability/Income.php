@@ -38,7 +38,7 @@ final class Income extends DataTransferObject
     {
         $type = IncomeType::fromNodifi($income->income_kind);
 
-        return new static([
+        return new self([
             'incomeId' => $income->id,
             'type' => $type,
             'owner' => $income->people->first->isPrimaryApplicant()

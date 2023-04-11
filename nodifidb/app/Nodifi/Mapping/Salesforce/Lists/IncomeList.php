@@ -100,13 +100,13 @@ class IncomeList
     {
         switch ($asset_type) {
             case 'PAYG Employment':
-                return  ['Employer_Address__c' => $sf_address_id];
+                return ['Employer_Address__c' => $sf_address_id];
                 break;
             case 'Rental Income':
-                return  ['Investment_Property_Address__c' => $sf_address_id];
+                return ['Investment_Property_Address__c' => $sf_address_id];
                 break;
             default:
-                return  ['Address__c' => $sf_address_id];
+                return ['Address__c' => $sf_address_id];
                 break;
         }
     }

@@ -42,7 +42,7 @@ class MakeRenameColMigration extends GeneratorCommand
      */
     protected function getStub()
     {
-        return  app_path().'/Console/Commands/Stubs/migrations/rename-columns.stub';
+        return app_path().'/Console/Commands/Stubs/migrations/rename-columns.stub';
     }
 
     /**

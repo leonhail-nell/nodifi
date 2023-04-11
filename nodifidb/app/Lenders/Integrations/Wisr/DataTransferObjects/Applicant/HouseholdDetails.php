@@ -23,7 +23,7 @@ final class HouseholdDetails extends DataTransferObject
 
     public static function fromModel(Person $person): self
     {
-        return new static([
+        return new self([
             'dependents' => $person->number_of_dependants,
             'maritalStatus' => MaritalStatus::fromNodifi($person->marital_status),
         ]);

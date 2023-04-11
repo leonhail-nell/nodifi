@@ -35,7 +35,7 @@ class MakeTenancyTest extends GeneratorCommand
      */
     protected function getStub()
     {
-        return  app_path().'/Console/Commands/Stubs/make-tenancy-test.stub';
+        return app_path().'/Console/Commands/Stubs/make-tenancy-test.stub';
     }
 
     /**

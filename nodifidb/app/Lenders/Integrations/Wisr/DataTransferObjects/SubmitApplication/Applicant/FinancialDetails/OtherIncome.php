@@ -31,7 +31,7 @@ final class OtherIncome extends DataTransferObject
 
     public static function fromModel(Income $income): self
     {
-        return new static([
+        return new self([
             'amount' => NormalisePaymentFrequency::make(
                 NodifiFrequency::annual(),
                 $income->gross_annual_income ?: 0

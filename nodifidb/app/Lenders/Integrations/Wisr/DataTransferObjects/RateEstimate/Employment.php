@@ -26,7 +26,7 @@ final class Employment extends BaseEmployment
 
     public static function fromModel(Income $income): self
     {
-        return new static([
+        return new self([
             'employerName' => $income->entityName(),
             'employerPhone' => $income->employment_contact_phone,
             'employmentStatus' => EmploymentStatus::fromNodifi($income->employment_job_status),

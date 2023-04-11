@@ -1,13 +1,13 @@
 {
     "currentAddress": {
         "mailingAsResidential": true,
-        "addressLine1": "18 Henty Place",
+        "residentialStatus": "Buyer",
+        "addressLine1": "6 Halton Place",
         "countryCode": "AUS",
         "format": "Non Standard",
-        "postcode": "2177",
-        "residentialStatus": "Buyer",
-        "state": "NSW",
-        "suburb": "Bonnyrigg",
+        "postcode": "6021",
+        "state": "WA",
+        "suburb": "Balcatta",
         "timeAtAddressInMonths": 10
     },
     "previousAddress": [

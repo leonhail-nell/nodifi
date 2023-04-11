@@ -32,7 +32,7 @@ final class DriverLicence extends DataTransferObject
             return null;
         }
 
-        return new static([
+        return new self([
             'cardNumber' => $person->drivers_licence_card_number,
             'expiryDate' => $person->drivers_licence_expiry,
             'number' => $person->drivers_licence_number,

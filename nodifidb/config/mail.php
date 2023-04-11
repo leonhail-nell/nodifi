@@ -215,7 +215,7 @@ return [
             ],
         ],
         'sales_support' => [
-            'address' => explode(',', env('MAIL_SALES_SUPPORT_ADDRESS')),
+            'address' => explode(',', (string) env('MAIL_SALES_SUPPORT_ADDRESS')),
             'name' => 'Sales Support',
         ],
         'web_support' => [
@@ -263,7 +263,7 @@ return [
         ],
 
         'product_owner' => [
-            'address' => explode(',', env('MAIL_PRODUCT_OWNER_ADDRESS')),
+            'address' => explode(',', (string) env('MAIL_PRODUCT_OWNER_ADDRESS')),
             'name' => 'Product Owner',
         ],
     ],

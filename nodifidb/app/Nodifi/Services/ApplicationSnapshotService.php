@@ -46,7 +46,7 @@ class ApplicationSnapshotService extends ApplicationInfoService
 
     private function otherDetails(): array
     {
-        return[
+        return [
             'primary-applicant' => $this->application->applicationName(),
             'partner-name' => data_get($this->application, 'group.name'),
             'application-type' => data_get($this->application, 'calculation.application_type'),

@@ -199,7 +199,7 @@ class LeadCompleted extends SalesforcePush implements ShouldQueue
             return 'Lead';
         }
 
-        return  ($this->partition == 'Nodifi' && is_null($this->getLeadSource($this->lead->form))) ? Helpers::setSubmissionType($this->application) : null;
+        return ($this->partition == 'Nodifi' && is_null($this->getLeadSource($this->lead->form))) ? Helpers::setSubmissionType($this->application) : null;
     }
 
     public function getAgilityReferralFilenoteData()

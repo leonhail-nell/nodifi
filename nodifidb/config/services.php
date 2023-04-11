@@ -130,7 +130,7 @@ return [
         'broker-name' => env('MORRIS_BROKER_NAME'),
         'broker-email' => env('MORRIS_BROKER_EMAIL'),
         'broker-phone' => env('MORRIS_BROKER_PHONE'),
-        'morris-submission-email' => explode(',', env('MORRIS_SUBMISSION_EMAIL')) ?? [],
+        'morris-submission-email' => explode(',', (string) env('MORRIS_SUBMISSION_EMAIL')) ?? [],
     ],
 
     'wisr' => [

@@ -60,7 +60,7 @@ final class Address extends DataTransferObject
 
     public static function fromModel(NodifiAddress $address): self
     {
-        return new static([
+        return new self([
             'addressId' => $address->id,
             'format' => Format::nonStandard(),
             'addressLine1' => $address->address_line1,

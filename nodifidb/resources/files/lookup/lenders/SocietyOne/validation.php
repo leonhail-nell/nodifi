@@ -1,6 +1,6 @@
 <?php
 
-return[
+return [
     'amount' => [
         'rules' => 'required|gte:5000|lte:50000',
     ],

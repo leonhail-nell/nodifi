@@ -37,7 +37,7 @@ final class PersonalLoan extends DataTransferObject
 
     public static function fromModel(Liability $liability): self
     {
-        return new static([
+        return new self([
             'financialInstitution' => $liability->financial_institution,
             'balance' => $liability->amount_owing,
             'repaymentAmount' => $liability->expenses->sum(

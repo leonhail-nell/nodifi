@@ -20,7 +20,7 @@ final class Identities extends DataTransferObject
 
     public static function fromModel(Person $person): self
     {
-        return new static([
+        return new self([
             'driverLicence' => DriverLicence::fromModel($person),
             'medicare' => Medicare::fromModel($person),
             'passport' => Passport::fromModel($person),

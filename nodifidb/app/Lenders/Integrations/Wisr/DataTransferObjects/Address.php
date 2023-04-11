@@ -67,7 +67,7 @@ final class Address extends DataTransferObject
             return null;
         }
 
-        return new static([
+        return new self([
             'endDate' => $occupancy->end_date?->format('m/Y') ?? null,
             'isPrimary' => $occupancy->isCurrent(),
             'postcode' => $occupancy->address->postcode,

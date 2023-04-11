@@ -19,7 +19,7 @@ final class AdditionalIndividualApplicant extends Applicant
 
     public static function fromModel(Person $person): self
     {
-        return new static([
+        return new self([
             'addresses' => Addresses::fromModel($person),
             'applicantId' => $person->id,
             'applicantNCCP' => ApplicantNccp::fromModel($person),
@@ -27,7 +27,7 @@ final class AdditionalIndividualApplicant extends Applicant
             'dateOfBirth' => $person->date_of_birth,
             'driversLicence' => $person->hasDriversLicence() ? DriversLicence::fromModel($person) : null,
             'email' => $person->email,
-            'employments' => static::getEmployments($person),
+            'employments' => self::getEmployments($person),
             'firstName' => $person->first_name,
             'gender' => $person->gender,
             'homePhone' => $person->other_phone,

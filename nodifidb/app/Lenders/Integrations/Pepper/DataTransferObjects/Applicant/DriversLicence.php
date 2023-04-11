@@ -28,7 +28,7 @@ final class DriversLicence extends DataTransferObject
 
     public static function fromModel(Person $person): self
     {
-        return new static([
+        return new self([
             'number' => $person->drivers_licence_number,
             'state' => State::fromNodifi($person->drivers_licence_state),
             'expiry' => $person->drivers_licence_expiry,

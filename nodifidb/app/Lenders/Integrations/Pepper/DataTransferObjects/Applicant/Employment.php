@@ -36,7 +36,7 @@ final class Employment extends DataTransferObject
 
     public static function fromModel(Income $income): self
     {
-        return new static([
+        return new self([
             'employmentId' => $income->id,
             'type' => $income->employment_job_status,
             'status' => $income->income_situation,

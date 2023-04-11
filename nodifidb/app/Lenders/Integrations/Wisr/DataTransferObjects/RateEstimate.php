@@ -48,10 +48,10 @@ final class RateEstimate extends DataTransferObject
     public static function fromModel(ApplicationModel $application): self
     {
         $loanPurpose = LoanPurpose::fromNodifi(
-            static::getLoanPurpose($application->loan)
+            self::getLoanPurpose($application->loan)
         );
 
-        return new static([
+        return new self([
             // A rate estimate must include an array of applicants,
             // but may only contain a single applicant resource.
             'applicants' => [
@@ -62,7 +62,7 @@ final class RateEstimate extends DataTransferObject
             'loanAmount' => $application->loan->lender_submission_fields->requiredLoanAmount->toDecimal(),
             'loanPurpose' => $loanPurpose,
             'otherDetail' => $loanPurpose->equals(LoanPurpose::other()) ? $application->loan->personal_loan_reason : null,
-            'rateDiscount' => static::getRateDiscount((float) $application->loan->customer_discount_rate),
+            'rateDiscount' => self::getRateDiscount((float) $application->loan->customer_discount_rate),
             'requestSecuredRate' => $application->loan->isSecured(),
             'securedAssetDetails' => $application->loan->isSecured()
                 ? SecuredAssetDetails::fromModel($application->purchases->first())

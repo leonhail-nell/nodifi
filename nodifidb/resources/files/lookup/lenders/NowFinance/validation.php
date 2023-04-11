@@ -1,6 +1,6 @@
 <?php
 
-return[
+return [
     'score' => [
         'rules' => 'required',
     ],

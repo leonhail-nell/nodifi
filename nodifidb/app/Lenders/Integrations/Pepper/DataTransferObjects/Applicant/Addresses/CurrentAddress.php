@@ -18,7 +18,7 @@ final class CurrentAddress extends Address
 
     public static function fromModel(Occupancy $occupancy): self
     {
-        return new static([
+        return new self([
             'addressId' => $occupancy->address->id,
             'mailingAsResidential' => boolval($occupancy->lender_pepper_is_mailing_residential),
             'format' => Format::nonStandard(),

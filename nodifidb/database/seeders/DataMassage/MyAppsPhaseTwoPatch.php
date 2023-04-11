@@ -179,7 +179,7 @@ class MyAppsPhaseTwoPatch extends Seeder
             'stage' => 'Active',
         ];
 
-        return  '(CASE 
+        return '(CASE 
                 WHEN s.status = "Closed" AND s.stage = "Lost" THEN "'.$closedLost[$field].'"
                 WHEN s.status = "Closed" AND s.stage = "Won" THEN "'.$closedWon[$field].'"
                 WHEN s.status = "NEW" OR s.stage = "Open" THEN "'.$newOpen[$field].'"

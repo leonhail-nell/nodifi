@@ -17,7 +17,7 @@ final class InvestmentProperty extends DataTransferObject
 
     public static function fromModel(Person $person): self
     {
-        return new static([
+        return new self([
             'investmentPropertyMortgaged' => $person->liabilities
                 ->filter(fn (Liability $liability) => $liability->liability_kind->isMortgageInvestment())
                 ->isNotEmpty(),

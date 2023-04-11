@@ -77,7 +77,7 @@ class CredentialsTest extends TenantedTestCase
 
             public static function default(): Credentials
             {
-                return static::make();
+                return self::make();
             }
         };
 
@@ -105,7 +105,7 @@ class CredentialsTest extends TenantedTestCase
 
             public static function default(): Credentials
             {
-                return static::make();
+                return self::make();
             }
         };
 
@@ -128,7 +128,7 @@ class CredentialsTest extends TenantedTestCase
 
             public static function default(): Credentials
             {
-                return static::make();
+                return self::make();
             }
         };
 

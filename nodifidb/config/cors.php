@@ -43,7 +43,7 @@ return [
         'medezi.2nodificloud.com',
         'medezi.3nodificloud.com',
         'medezi.dev-nodifi.com.au',
-        ...explode(',', env('NC_ALLOWED_ORIGINS')),
+        ...explode(',', (string) env('NC_ALLOWED_ORIGINS')) ?? [],
     ]))->filter()->toArray(),
 
     'allowed_origins_patterns' => [],

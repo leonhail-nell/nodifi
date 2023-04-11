@@ -69,8 +69,8 @@ class AppCloneServiceTest extends TenantedTestCase
                 'residential_situation' => 'Mortgage - Owner Occupied',
             ],
             'Previous' => [
-                'start_date' => '2020-07-17',
-                'end_date' => '2020-08-15',
+                'start_date' => '2017-07-16',
+                'end_date' => '2020-07-16',
                 'residential_situation' => 'Mortgage - Owner Occupied',
             ],
         ], $actualAddresses);

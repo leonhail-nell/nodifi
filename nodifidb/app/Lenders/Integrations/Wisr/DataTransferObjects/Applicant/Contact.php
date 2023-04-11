@@ -33,7 +33,7 @@ final class Contact extends DataTransferObject
 
     public static function fromModel(Person $person): self
     {
-        return new static([
+        return new self([
             'email' => $person->email,
             'mobile' => $person->mobile_phone,
         ]);

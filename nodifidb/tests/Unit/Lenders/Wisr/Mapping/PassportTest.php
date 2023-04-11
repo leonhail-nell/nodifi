@@ -1,6 +1,6 @@
 <?php
 
-namespace Tests\Lenders\Wisr\Mapping;
+namespace Tests\Unit\Lenders\Wisr\Mapping;
 
 use App\Lenders\Integrations\Wisr\DataTransferObjects\Applicant\Identities\Passport;
 use Tests\TestCase;

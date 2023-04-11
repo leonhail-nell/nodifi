@@ -126,12 +126,12 @@
             "currentAddress": {
                 "mailingAsResidential": true,
                 "residentialStatus": "Buyer",
-                "addressLine1": "18 Henty Place",
+                "addressLine1": "6 Halton Place",
                 "countryCode": "AUS",
                 "format": "Non Standard",
-                "postcode": "2177",
-                "state": "NSW",
-                "suburb": "Bonnyrigg",
+                "postcode": "6021",
+                "state": "WA",
+                "suburb": "Balcatta",
                 "timeAtAddressInMonths": 10
             },
             "previousAddress": [
@@ -169,11 +169,11 @@
                 "details": "Repayment details after retirement"
             }
         },
-        "dateOfBirth": "1983-10-11",
+        "dateOfBirth": "1945-03-22",
         "driversLicence": {
             "cardNumber": "7410515",
             "expiry": "2025-11-01",
-            "number": "4444DL",
+            "number": "DT5566889",
             "state": "TAS"
         },
         "email": "johnsmith@emailaddress.com",
@@ -218,10 +218,10 @@
                 "type": "Full Time"
             }
         ],
-        "firstName": "Frank",
+        "firstName": "Kenneth",
         "gender": "M",
         "homePhone": "0233688492",
-        "lastName": "Thorn",
+        "lastName": "Change",
         "maritalStatus": "Single",
         "middleName": "FFFPPPFFFPFP RSONE",
         "mobile": "0413688492",

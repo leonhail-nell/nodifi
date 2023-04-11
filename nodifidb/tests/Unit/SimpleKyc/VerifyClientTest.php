@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Tests\Unit\SimpleKyc\Verify;
+namespace Tests\Unit\SimpleKyc;
 
 use App\Lenders\Integrations\SimpleKyc\Credentials\SimpleKyc;
 use App\Nodifi\SimpleKyc\Exceptions\LoginFailedException;

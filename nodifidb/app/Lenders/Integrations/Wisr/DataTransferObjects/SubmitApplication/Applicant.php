@@ -41,7 +41,7 @@ final class Applicant extends BaseApplicant
 
     public static function fromModel(Person $person): self
     {
-        return new static([
+        return new self([
             'addresses' => Address::fromPerson($person),
             'bankStatementPreference' => BankStatementPreference::from(
                 $person->lender_wisr_bank_statement_preference,

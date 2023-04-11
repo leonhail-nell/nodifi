@@ -32,7 +32,7 @@ final class ApplicantAsset extends DataTransferObject
     {
         $type = ApplicantAssetType::fromNodifi($asset->asset_kind);
 
-        return new static([
+        return new self([
             'applicantAssetId' => $asset->id,
             'type' => $type,
             'value' => $asset->value,
