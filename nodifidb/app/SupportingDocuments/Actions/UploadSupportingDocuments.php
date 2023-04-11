@@ -1,0 +1,87 @@
+<?php
+
+namespace App\SupportingDocuments\Actions;
+
+use App\Contracts\Nameable;
+use App\Models\Application\Application;
+use App\SupportingDocuments\Requirements\BankStatements;
+use App\SupportingDocuments\Requirements\ProofOfIdentity;
+use App\SupportingDocuments\Requirements\ProofOfIncome;
+use App\SupportingDocuments\Requirements\ProofOfProperty;
+use Illuminate\Contracts\Auth\Authenticatable;
+use Illuminate\Http\Response;
+use Illuminate\Support\Collection;
+use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Str;
+
+class UploadSupportingDocuments
+{
+    protected Application $application;
+
+    /** @var \Illuminate\Support\Collection<string, string> */
+    protected Collection $supportingDocuments;
+
+    public function __construct(
+        protected Authenticatable $user
+    ) {
+    }
+
+    public function __invoke(Application $application)
+    {
+        abort_unless(
+            $application->accessible('update', $this->user),
+            Response::HTTP_FORBIDDEN,
+            "You do not have permission to upload this application's documents."
+        );
+
+        $this->loadApplication($application);
+
+        $this->gatherSupportingDocuments()->each(function (string $boxPath, string $storagePath) use ($application) {
+            // We need to do the actual upload here (pending Sam's Box rewrite)
+
+            // Once the file is uploaded, we need to delete it from storage
+            Storage::delete("{$application->file_path}/{$storagePath}");
+        });
+    }
+
+    protected function loadApplication(Application $application): void
+    {
+        $this->application = $application->load([
+            'people:id,application_id,first_name,last_name',
+            'assets' => fn ($query) => $query
+                ->select('id', 'kind_id', 'application_id', 'address_id')
+                ->with('address:id,street_number,street_name,street_type'),
+        ]);
+    }
+
+    protected function gatherSupportingDocuments(): Collection
+    {
+        $documents = collect(Storage::allFiles($this->application->file_path));
+
+        return collect([
+            BankStatements::class => $this->application->people,
+            ProofOfIdentity::class => $this->application->people,
+            ProofOfIncome::class => $this->application->people,
+            ProofOfProperty::class => $this->application->assets,
+        ])->map(function (Collection $resources, string $requirement) use ($documents) {
+            return $resources
+                ->map(function (Nameable $resource) use ($requirement, $documents) {
+                    /** @var \App\SupportingDocuments\Requirement */
+                    $requirement = $requirement::make($resource, $documents);
+
+                    return collect($requirement->existingFiles())
+                        ->mapWithKeys(fn ($path) => [
+                            $path => vsprintf('%s - %s - %s', [
+                                $resource->name(),
+                                $requirement->name(),
+                                Str::of($path)->after($requirement->documentPrefix())->trim('_'),
+                            ]),
+                        ])
+                        ->filter()
+                        ->all();
+                })
+                ->filter()
+                ->collapse();
+        })->collapse();
+    }
+}
