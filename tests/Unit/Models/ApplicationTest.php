@@ -574,6 +574,15 @@ class ApplicationTest extends TenantedTestCase
         $this->assertEquals($securityType, $purchase->application->securityType());
     }
 
+    /** @test */
+    public function it_identifies_storage_path_for_application_files()
+    {
+        /** @var \App\Models\Application\Application */
+        $application = Application::factory()->make(['guid' => 'testing-app']);
+
+        $this->assertSame('files/testing-app', $application->file_path);
+    }
+
     public function commercialApplicationTypeProvider(): array
     {
         return [

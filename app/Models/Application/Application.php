@@ -22,6 +22,7 @@ use App\Nodifi\Enum\Values\ApplicationType;
 use App\Nodifi\Enum\Values\Form;
 use App\Nodifi\Enum\Values\LenderSubmissionStatus;
 use App\User;
+use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
@@ -1082,5 +1083,12 @@ class Application extends Model
         }
 
         return $this->purchases->first()?->kind->parent?->name;
+    }
+
+    public function filePath(): Attribute
+    {
+        return Attribute::make(
+            get: fn () => "files/{$this->guid}"
+        );
     }
 }
