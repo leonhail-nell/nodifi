@@ -14,8 +14,9 @@ class DeleteFileServiceTest extends TenantedTestCase
     {
         parent::setUp();
 
-        Storage::fake();
         Passport::actingAs($this->resolveActor('admin'));
+
+        Storage::fake();
     }
 
     /** @test */
@@ -37,5 +38,31 @@ class DeleteFileServiceTest extends TenantedTestCase
             )
             ->assertOk()
             ->assertJsonSchema('schemas/services/delete-file.json');
+
+        Storage::assertMissing("{$application->file_path}/sample.txt");
+    }
+
+    /** @test */
+    public function it_cannot_delete_files_for_an_inaccessible_application()
+    {
+        Passport::actingAs($this->resolveActor('user'));
+
+        /** @var \App\Models\Application\Application */
+        $application = Application::factory()->owned()->create();
+
+        Storage::putFileAs($application->file_path, UploadedFile::fake()->create('sample.txt'), 'sample.txt');
+
+        $this
+            ->postJson(
+                route('run-service', 'delete-file'),
+                [
+                    'application' => $application->guid,
+                    'file' => 'sample.txt',
+                ],
+                $this->authenticateAs($this->resolveActor('user'))
+            )
+            ->assertForbidden();
+
+        Storage::assertExists("{$application->file_path}/sample.txt");
     }
 }

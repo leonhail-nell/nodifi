@@ -4,6 +4,7 @@ namespace App\Nodifi\Services;
 
 use App\Models\Application\Application;
 use App\Nodifi\Service;
+use Illuminate\Http\Response;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Str;
@@ -17,7 +18,9 @@ class RetrieveFileService extends Service
     {
         $this->validate();
 
-        $application = Application::make(['guid' => $this->data('application')]);
+        $application = Application::firstWhere('guid', $this->data('application'));
+
+        abort_unless($application->accessible('read', static::$request->user()), Response::HTTP_FORBIDDEN);
 
         $this->responseData = [
             'message' => 'Successfully retrieved the files.',

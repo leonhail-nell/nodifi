@@ -15,6 +15,7 @@ class RetrieveFileServiceTest extends TenantedTestCase
         parent::setUp();
 
         Storage::fake();
+
         Passport::actingAs($this->resolveActor('admin'));
     }
 
@@ -43,5 +44,21 @@ class RetrieveFileServiceTest extends TenantedTestCase
             )
             ->assertOk()
             ->assertJsonSchema('schemas/services/retrieve-file.json');
+    }
+
+    /** @test */
+    public function it_prevents_access_to_files_for_an_application_the_user_cannot_access()
+    {
+        Passport::actingAs($this->resolveActor('user'));
+
+        /** @var \App\Models\Application\Application */
+        $application = Application::factory()->owned()->create();
+
+        $this
+            ->postJson(route('run-service', 'retrieve'), [
+                'application' => $application->guid,
+                'prefix' => 'morris',
+            ])
+            ->assertForbidden();
     }
 }

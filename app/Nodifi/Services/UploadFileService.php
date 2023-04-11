@@ -4,6 +4,7 @@ namespace App\Nodifi\Services;
 
 use App\Models\Application\Application;
 use App\Nodifi\Service;
+use Illuminate\Http\Response;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Facades\Validator;
@@ -20,9 +21,11 @@ class UploadFileService extends Service
     {
         $this->validate();
 
-        $application = Application::make(['guid' => $this->data('application')]);
+        $application = Application::firstWhere('guid', $this->data('application'));
         $prefix = $this->data('prefix');
         $files = $this->data('files');
+
+        abort_unless($application->accessible('update', static::$request->user()), Response::HTTP_FORBIDDEN);
 
         $this->responseData = [
             'message' => 'Successfully uploaded the files.',

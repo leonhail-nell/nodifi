@@ -4,6 +4,7 @@ namespace Tests\Feature\Api\Contracts\Services;
 
 use App\Models\Application\Application;
 use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\Storage;
 use Laravel\Passport\Passport;
 use Tests\TenantedTestCase;
 
@@ -14,6 +15,8 @@ class UploadFileServiceTest extends TenantedTestCase
         parent::setUp();
 
         Passport::actingAs($this->resolveActor('admin'));
+
+        Storage::fake();
     }
 
     /** @test */
@@ -35,5 +38,37 @@ class UploadFileServiceTest extends TenantedTestCase
             ])
             ->assertOk()
             ->assertJsonSchema('schemas/services/upload-file.json');
+
+        Storage::assertExists("{$application->file_path}/morris_sample.pdf");
+        Storage::assertExists("{$application->file_path}/morris_sample.png");
+        Storage::assertExists("{$application->file_path}/morris_sample.jpeg");
+        Storage::assertExists("{$application->file_path}/morris_sample.jpg");
+    }
+
+    /** @test */
+    public function it_prevents_uploading_files_that_user_cannot_access()
+    {
+        Passport::actingAs($this->resolveActor('user'));
+
+        /** @var \App\Models\Application\Application */
+        $application = Application::factory()->owned()->create();
+
+        $this
+            ->postJson(route('run-service', 'upload'), [
+                'application' => $application->guid,
+                'prefix' => 'morris',
+                'files' => [
+                    UploadedFile::fake()->create('sample.pdf'),
+                    UploadedFile::fake()->image('sample.png'),
+                    UploadedFile::fake()->image('sample.jpeg'),
+                    UploadedFile::fake()->image('sample.jpg'),
+                ],
+            ])
+            ->assertForbidden();
+
+        Storage::assertMissing("{$application->file_path}/morris_sample.pdf");
+        Storage::assertMissing("{$application->file_path}/morris_sample.png");
+        Storage::assertMissing("{$application->file_path}/morris_sample.jpeg");
+        Storage::assertMissing("{$application->file_path}/morris_sample.jpg");
     }
 }
