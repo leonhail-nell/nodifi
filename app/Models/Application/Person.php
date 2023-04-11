@@ -2,6 +2,7 @@
 
 namespace App\Models\Application;
 
+use App\Contracts\Nameable;
 use App\Models\Concerns\CastsEnums;
 use App\Models\Flex\FlowStatus;
 use App\Models\Model;
@@ -17,10 +18,10 @@ use Illuminate\Database\Eloquent\Relations\MorphMany;
 use Illuminate\Database\Eloquent\Relations\MorphToMany;
 use Illuminate\Support\Str;
 
-class Person extends Model
+class Person extends Model implements Nameable
 {
-    use HasFactory;
     use CastsEnums;
+    use HasFactory;
 
     // foreign key name
     protected const FOREIGN_KEY_NAME = 'people_id';

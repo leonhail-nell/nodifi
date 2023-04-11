@@ -2,6 +2,7 @@
 
 namespace App\Models\Application;
 
+use App\Contracts\Nameable;
 use App\Models\Concerns\CastsEnums;
 use App\Models\Model;
 use App\Nodifi\Enum\Kinds\Asset as AssetKind;
@@ -10,7 +11,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\MorphMany;
 use Illuminate\Database\Eloquent\Relations\MorphToMany;
 
-class Asset extends Model
+class Asset extends Model implements Nameable
 {
     use CastsEnums;
     use HasFactory;
@@ -242,7 +243,7 @@ class Asset extends Model
             && ! $this->isProperty();
     }
 
-    public function name(): string
+    public function name(): ?string
     {
         return vsprintf('%s%s', [
             $this->asset_kind->label,
