@@ -36,11 +36,6 @@ class UploadSupportingDocumentsTest extends TenantedTestCase
     {
         $person = $this->application->people->first();
 
-        //'Jane Smith - Proof of Identity - drivers_licence.jpg'
-        //'Jane Smith - Proof of Identity - medicare.jpg'
-        //'Jane Smith - Proof of Identity - passport.jpg'
-        //'Jane Smith - Proof of Income - payslips.jpg'
-
         Storage::putFileAs(
             $this->application->file_path,
             UploadedFile::fake()->create('drivers_licence.jpg'),
