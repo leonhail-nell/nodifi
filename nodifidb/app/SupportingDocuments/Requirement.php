@@ -45,6 +45,16 @@ abstract class Requirement implements Arrayable
         return "{$this->prefix()}_{$this->category()}";
     }
 
+    public function existingFiles(): array
+    {
+        return $this
+            ->documents
+            ->map(fn (string $path) => basename($path))
+            ->filter(fn (string $path) => Str::startsWith($path, $this->documentPrefix()))
+            ->values()
+            ->toArray();
+    }
+
     public function toArray()
     {
         return [
@@ -71,15 +81,5 @@ abstract class Requirement implements Arrayable
     protected function require(string $key): array
     {
         return [$this->label($key) => $this->description($key)];
-    }
-
-    protected function existingFiles(): array
-    {
-        return $this
-            ->documents
-            ->map(fn (string $path) => basename($path))
-            ->filter(fn (string $path) => Str::startsWith($path, $this->documentPrefix()))
-            ->values()
-            ->toArray();
     }
 }
