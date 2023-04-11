@@ -18,9 +18,6 @@ class UploadSupportingDocuments
 {
     protected Application $application;
 
-    /** @var \Illuminate\Support\Collection<string, string> */
-    protected Collection $supportingDocuments;
-
     public function __construct(
         protected Authenticatable $user
     ) {
