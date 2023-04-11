@@ -35,12 +35,14 @@ class UploadSupportingDocuments
 
         $this->loadApplication($application);
 
-        $this->gatherSupportingDocuments()->each(function (string $boxPath, string $storagePath) use ($application) {
-            // We need to do the actual upload here (pending Sam's Box rewrite)
+        $this
+            ->gatherSupportingDocuments()
+            ->each(function (string $boxPath, string $storagePath) use ($application) {
+                // We need to do the actual upload here (pending Sam's Box rewrite)
 
-            // Once the file is uploaded, we need to delete it from storage
-            Storage::delete("{$application->file_path}/{$storagePath}");
-        });
+                // Once the file is uploaded, we need to delete it from storage
+                Storage::delete("{$application->file_path}/{$storagePath}");
+            });
     }
 
     protected function loadApplication(Application $application): void
@@ -57,30 +59,41 @@ class UploadSupportingDocuments
     {
         $documents = collect(Storage::allFiles($this->application->file_path));
 
+        /**
+         * Map supporting document objects to their corresponding resource collections, which
+         * allows us to resolve the original storage paths, then using the original upload
+         * context enabling us to set the human-readable filename to upload them to Box.
+         */
         return collect([
+            // Individual requirements
             BankStatements::class => $this->application->people,
             ProofOfIdentity::class => $this->application->people,
             ProofOfIncome::class => $this->application->people,
+
+            // Asset requirements
             ProofOfProperty::class => $this->application->assets,
-        ])->map(function (Collection $resources, string $requirement) use ($documents) {
-            return $resources
-                ->map(function (Nameable $resource) use ($requirement, $documents) {
+        ])
+            ->map(function (Collection $resources, string $requirement) use ($documents) {
+                return $resources->map(function (Nameable $resource) use ($requirement, $documents) {
                     /** @var \App\SupportingDocuments\Requirement */
                     $requirement = $requirement::make($resource, $documents);
 
-                    return collect($requirement->existingFiles())
-                        ->mapWithKeys(fn ($path) => [
-                            $path => vsprintf('%s - %s - %s', [
-                                $resource->name(),
-                                $requirement->name(),
-                                Str::of($path)->after($requirement->documentPrefix())->trim('_'),
-                            ]),
-                        ])
-                        ->filter()
-                        ->all();
-                })
-                ->filter()
-                ->collapse();
-        })->collapse();
+                    /**
+                     * We want to transform the original (temporary) file paths into something more human
+                     * readable i.e. resource name (person, address), document type, original filename.
+                     *
+                     * @return array<string, string>
+                     */
+                    return collect($requirement->existingFiles())->mapWithKeys(fn ($path): array => [
+                        $path => vsprintf('%s - %s - %s', [
+                            $resource->name(),
+                            $requirement->name(),
+                            Str::of($path)->after($requirement->documentPrefix())->trim('_'),
+                        ]),
+                    ])->filter();
+                    // Collapse the resource-grouped paths into a flat collection, removing any empty values
+                })->filter()->collapse();
+                // Collapse the requirement type-grouped paths into a flat collection of original/target paths
+            })->collapse();
     }
 }
