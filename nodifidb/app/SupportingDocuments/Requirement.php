@@ -66,15 +66,4 @@ abstract class Requirement implements Arrayable
     {
         return __("supportingDocuments.prefix.{$this->category()}.{$key}");
     }
-
-    /**
-     * @return array<string, array{'document_prefix': string, 'description': string}>
-     */
-    protected function require(string $key): array
-    {
-        return [$this->label($key) => [
-            'document_prefix' => "{$this->documentPrefix()}_{$this->requirementPrefix($key)}",
-            'description' => $this->description($key),
-        ]];
-    }
 }
