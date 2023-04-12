@@ -384,6 +384,7 @@ function logMessage($message) {
     composer.lock
     composer_master.lock
     package.json
+    package-lock.json
     phpunit.example.xml
     readme.md
     server.php

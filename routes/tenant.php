@@ -15,4 +15,7 @@ Route::middleware(['universal', InitializeTenancyByDomain::class])->group(functi
     Route::get('login/{provider}/callback', [Auth\ProviderLoginController::class, 'handleProviderCallback'])->name('sso-callback');
 
     Route::post('salesforce/authorise', Auth\AuthoriseSalesForceCanvas::class)->name('authorise-salesforce-canvas');
+
+    // Inertia front end routes.
+    Route::inertia('/', 'Index');
 });
