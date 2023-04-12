@@ -16,9 +16,9 @@ class ProofOfIdentity extends Requirement
     public function requirements(): Collection
     {
         return collect()
-            ->mergeWhen(($document = DriversLicence::fromRequirement($this))->isRequired(), $document)
-            ->mergeWhen(($document = MedicareCard::fromRequirement($this))->isRequired(), $document)
-            ->mergeWhen(($document = Passport::fromRequirement($this))->isRequired(), $document)
-            ->mergeWhen(($document = VevoVisaDocumentation::fromRequirement($this))->isRequired(), $document);
+            ->pushWhen(($document = DriversLicence::fromRequirement($this))->isRequired(), $document)
+            ->pushWhen(($document = MedicareCard::fromRequirement($this))->isRequired(), $document)
+            ->pushWhen(($document = Passport::fromRequirement($this))->isRequired(), $document)
+            ->pushWhen(($document = VevoVisaDocumentation::fromRequirement($this))->isRequired(), $document);
     }
 }

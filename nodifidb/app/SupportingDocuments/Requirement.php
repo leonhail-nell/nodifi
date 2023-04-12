@@ -7,6 +7,7 @@ namespace App\SupportingDocuments;
 use App\Models\Application\Asset;
 use App\Models\Application\Person;
 use App\Nodifi\Concerns\Makeable;
+use App\SupportingDocuments\RequiredDocument\RequiredDocument;
 use Illuminate\Contracts\Support\Arrayable;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Str;
@@ -48,7 +49,11 @@ abstract class Requirement implements Arrayable
     {
         return [
             'name' => $this->name(),
-            'requirements' => $this->requirements(),
+            'requirements' => $this
+                ->requirements()
+                ->map(fn (RequiredDocument $document) => $document->toArray())
+                ->collapse()
+                ->toArray(),
         ];
     }
 

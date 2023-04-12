@@ -13,6 +13,6 @@ class ProofOfProperty extends Requirement
     public function requirements(): Collection
     {
         return collect()
-            ->mergeWhen(($document = RatesNotice::fromRequirement($this))->isRequired(), $document);
+            ->pushWhen(($document = RatesNotice::fromRequirement($this))->isRequired(), $document);
     }
 }

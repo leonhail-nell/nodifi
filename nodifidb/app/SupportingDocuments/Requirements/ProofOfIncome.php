@@ -17,10 +17,10 @@ class ProofOfIncome extends Requirement
     public function requirements(): Collection
     {
         return collect()
-            ->mergeWhen(($document = PaygPayslip::fromRequirement($this))->isRequired(), $document)
-            ->mergeWhen(($document = RentalIncome::fromRequirement($this))->isRequired(), $document)
-            ->mergeWhen(($document = IndividualTaxReturn::fromRequirement($this))->isRequired(), $document)
-            ->mergeWhen(($document = NoticeOfAssessment::fromRequirement($this))->isRequired(), $document)
-            ->mergeWhen(($document = CertifiedTrustDeed::fromRequirement($this))->isRequired(), $document);
+            ->pushWhen(($document = PaygPayslip::fromRequirement($this))->isRequired(), $document)
+            ->pushWhen(($document = RentalIncome::fromRequirement($this))->isRequired(), $document)
+            ->pushWhen(($document = IndividualTaxReturn::fromRequirement($this))->isRequired(), $document)
+            ->pushWhen(($document = NoticeOfAssessment::fromRequirement($this))->isRequired(), $document)
+            ->pushWhen(($document = CertifiedTrustDeed::fromRequirement($this))->isRequired(), $document);
     }
 }
