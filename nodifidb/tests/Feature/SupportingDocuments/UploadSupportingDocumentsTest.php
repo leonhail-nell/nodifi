@@ -3,6 +3,10 @@
 namespace Tests\Feature\SupportingDocuments;
 
 use App\Models\Application\Application;
+use App\Models\Application\Asset;
+use App\Models\Application\Calculation;
+use App\Models\Application\Loan;
+use App\Models\Application\Person;
 use App\SupportingDocuments\Actions\UploadSupportingDocuments;
 use App\User;
 use Illuminate\Auth\Access\AuthorizationException;
@@ -21,7 +25,25 @@ class UploadSupportingDocumentsTest extends TenantedTestCase
     {
         parent::setUp();
 
-        $this->application = Application::factory()->owned()->consumerIndividual()->create();
+        $this->application = Application::factory()
+            ->owned()
+            ->has(Loan::factory()->consumerIndividual()->unsecured())
+            ->has(Calculation::factory()->commercialTrustIndividualTrustee())
+            ->has(
+                Person::factory()
+                    ->withDriversLicence()
+                    ->withMedicare()
+                    ->withPassport()
+                    ->withPaygIncome()
+                    ->withCentrelinkIncome()
+                    ->withRentalIncome()
+                    ->withSelfEmployedOtherIncome()
+                    ->otherCitizenship()
+                    ->primaryPerson()
+                    ->applicant()
+                    ->has(Asset::factory()->ownerOccupied())
+            )
+            ->create();
 
         Storage::fake();
     }
@@ -42,30 +64,30 @@ class UploadSupportingDocumentsTest extends TenantedTestCase
         Storage::putFileAs(
             $this->application->file_path,
             UploadedFile::fake()->create('drivers_licence.jpg'),
-            "person_{$person->id}_proof_of_identity_drivers_licence.jpg",
+            "person_{$person->id}_proof_of_identity_drivers_licence_Uploaded drivers licence.jpg",
         );
         Storage::putFileAs(
             $this->application->file_path,
             UploadedFile::fake()->create('medicare.jpg'),
-            "person_{$person->id}_proof_of_identity_medicare.jpg",
+            "person_{$person->id}_proof_of_identity_medicare_card_Uploaded medicare card.jpg",
         );
         Storage::putFileAs(
             $this->application->file_path,
             UploadedFile::fake()->create('passport.jpg'),
-            "person_{$person->id}_proof_of_identity_passport.jpg",
+            "person_{$person->id}_proof_of_identity_passport_Uploaded passport.jpg",
         );
         Storage::putFileAs(
             $this->application->file_path,
             UploadedFile::fake()->create('payslips.jpg'),
-            "person_{$person->id}_proof_of_income_payslips.jpg",
+            "person_{$person->id}_proof_of_income_payg_payslip_Uploaded payslip.jpg",
         );
 
         (new UploadSupportingDocuments($this->application->owner))($this->application);
 
-        Storage::assertMissing("{$this->application->file_path}/person_{$person->id}_proof_of_identity_drivers_licence.jpg");
-        Storage::assertMissing("{$this->application->file_path}/person_{$person->id}_proof_of_identity_medicare.jpg");
-        Storage::assertMissing("{$this->application->file_path}/person_{$person->id}_proof_of_identity_passport.jpg");
-        Storage::assertMissing("{$this->application->file_path}/person_{$person->id}_proof_of_income_payslips.jpg");
+        Storage::assertMissing("{$this->application->file_path}/person_{$person->id}_proof_of_identity_drivers_licence_Uploaded drivers licence.jpg");
+        Storage::assertMissing("{$this->application->file_path}/person_{$person->id}_proof_of_identity_medicare_card_Uploaded medicare card.jpg");
+        Storage::assertMissing("{$this->application->file_path}/person_{$person->id}_proof_of_identity_passport_Uploaded passport.jpg");
+        Storage::assertMissing("{$this->application->file_path}/person_{$person->id}_proof_of_income_payg_payslip_Uploaded payslip.jpg");
 
         Storage::assertDirectoryEmpty($this->application->file_path);
     }
