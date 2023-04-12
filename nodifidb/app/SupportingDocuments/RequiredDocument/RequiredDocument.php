@@ -5,6 +5,7 @@ namespace App\SupportingDocuments\RequiredDocument;
 use App\Models\Application\Asset;
 use App\Models\Application\Person;
 use App\Nodifi\Concerns\Makeable;
+use App\SupportingDocuments\Requirement;
 use Illuminate\Contracts\Support\Arrayable;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Str;
@@ -25,6 +26,15 @@ abstract class RequiredDocument implements Arrayable
     abstract public function isRequired(): bool;
 
     abstract public function key(): string;
+
+    public static function fromRequirement(Requirement $requirement): self
+    {
+        return new static(
+            $requirement->owner,
+            $requirement->documents,
+            $requirement->primaryPerson,
+        );
+    }
 
     public function description(): string
     {
