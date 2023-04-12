@@ -34,17 +34,14 @@ abstract class Requirement implements Arrayable
         return Str::of($this->name())->singular()->snake()->toString();
     }
 
+    public function owner(): string
+    {
+        return Str::of($this->owner::class)->classBasename()->lower()->toString();
+    }
+
     public function prefix(): string
     {
-        return "person_{$this->person->id}";
-    }
-
-    public function documentPrefix(): string
-    {
-        return "{$this->prefix()}_{$this->category()}";
-    }
-
-    {
+        return "{$this->owner()}_{$this->owner->id}";
     }
 
     public function toArray()
