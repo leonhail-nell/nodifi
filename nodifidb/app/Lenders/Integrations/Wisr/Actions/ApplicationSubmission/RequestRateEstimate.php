@@ -7,6 +7,7 @@ namespace App\Lenders\Integrations\Wisr\Actions\ApplicationSubmission;
 use App\Lenders\Integrations\Wisr\Actions\ApplicationSubmission;
 use App\Lenders\Integrations\Wisr\Exceptions\RateEstimateException;
 use App\Lenders\Integrations\Wisr\Requests\RequestRateEstimateRequest;
+use Illuminate\Support\Facades\Log;
 
 final class RequestRateEstimate extends ApplicationSubmission
 {
@@ -20,7 +21,14 @@ final class RequestRateEstimate extends ApplicationSubmission
             RequestRateEstimateRequest::make($this->traveler->getApplication())
         );
 
-        if ($this->traveler->getLastResponse()->failed()) {
+        if (($error = $this->traveler->getLastResponse())->failed()) {
+
+            Log::error('Validation errors encountered when starting rate estimate with Wisr', [
+                'reference' => $error->json('traceId'), // Not to be confused with our internal trace ID
+                'message' => $error->json('title'),
+                'errors' => $error->json('errors'),
+            ]);
+
             throw RateEstimateException::unableToStart($this->traveler->getLastResponse());
         }
 
