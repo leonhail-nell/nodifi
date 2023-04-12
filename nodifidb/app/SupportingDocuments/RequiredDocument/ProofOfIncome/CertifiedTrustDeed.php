@@ -2,19 +2,11 @@
 
 namespace App\SupportingDocuments\RequiredDocument\ProofOfIncome;
 
-use App\Models\Application\Asset;
-use App\Models\Application\Person;
 use App\Nodifi\Enum\Values\ApplicationType;
 use App\SupportingDocuments\RequiredDocument\ProofOfIncome;
 
 class CertifiedTrustDeed extends ProofOfIncome
 {
-    public function __construct(
-        protected Asset|Person $owner,
-        protected ?Person $primaryPerson = null
-    ) {
-    }
-
     public function isRequired(): bool
     {
         if (! $this->owner->is($this->primaryPerson)) {
