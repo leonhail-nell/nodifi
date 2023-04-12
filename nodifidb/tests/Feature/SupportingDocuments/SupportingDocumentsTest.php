@@ -5,6 +5,7 @@ namespace Tests\Feature\SupportingDocuments;
 use App\Http\Responses\SupportingDocuments;
 use App\Models\Application\Application;
 use App\Models\Application\Asset;
+use App\Models\Application\Calculation;
 use App\Models\Application\Loan;
 use App\Models\Application\Person;
 use Illuminate\Http\UploadedFile;
@@ -67,6 +68,9 @@ class SupportingDocumentsTest extends TenantedTestCase
      * @dataProvider personDocumentTypeProvider
      */
     public function it_returns_existing_person_paths_when_present(
+        string $documentGroup,
+        string $documentPrefix,
+        string $documentCategory,
         string $documentType
     ) {
         Storage::fake();
@@ -76,21 +80,31 @@ class SupportingDocumentsTest extends TenantedTestCase
             ->withMedicare()
             ->withPassport()
             ->withPaygIncome()
+            ->withCentrelinkIncome()
+            ->withRentalIncome()
+            ->withSelfEmployedOtherIncome()
+            ->otherCitizenship()
+            ->primaryPerson()
+            ->applicant()
             ->has(Asset::factory()->ownerOccupied())
-            ->for(Application::factory()->has(Loan::factory()->unsecured()))
+            ->for(
+                Application::factory()
+                    ->has(Loan::factory()->consumerIndividual()->unsecured())
+                    ->has(Calculation::factory()->commercialTrustIndividualTrustee())
+            )
             ->create();
 
         Storage::putFileAs(
             "files/{$person->application->guid}",
             UploadedFile::fake()->create('applicant_Original file.pdf'),
-            $uploaded = "person_{$person->id}_{$documentType}_applicant_original_file.pdf"
+            $uploaded = "person_{$person->id}_{$documentPrefix}_{$documentType}_applicant_original_file.pdf"
         );
 
         $documents = new SupportingDocuments($person->application);
 
         $this->assertTrue(in_array(
             $uploaded,
-            $documents->toResponse(request())->getData(assoc: true)['data']["person_{$person->id}"]['requirements'][$documentType]['paths']
+            $documents->toResponse(request())->getData(assoc: true)['data']["person_{$person->id}"]['requirements'][$documentGroup]['requirements'][$documentCategory]['paths']
         ));
     }
 
@@ -100,6 +114,9 @@ class SupportingDocumentsTest extends TenantedTestCase
      * @dataProvider assetDocumentTypeProvider
      */
     public function it_returns_existing_asset_paths_when_present(
+        string $documentGroup,
+        string $documentPrefix,
+        string $documentCategory,
         string $documentType
     ) {
         Storage::fake();
@@ -113,30 +130,38 @@ class SupportingDocumentsTest extends TenantedTestCase
         Storage::putFileAs(
             "files/{$person->application->guid}",
             UploadedFile::fake()->create('applicant_Original file.pdf'),
-            $uploaded = "asset_{$asset->id}_{$documentType}_applicant_original_file.pdf"
+            $uploaded = "asset_{$asset->id}_{$documentPrefix}_{$documentType}_applicant_original_file.pdf"
         );
 
         $documents = new SupportingDocuments($person->application);
 
         $this->assertTrue(in_array(
             $uploaded,
-            $documents->toResponse(request())->getData(assoc: true)['data']["asset_{$asset->id}"]['requirements'][$documentType]['paths']
+            $documents->toResponse(request())->getData(assoc: true)['data']["asset_{$asset->id}"]['requirements'][$documentGroup]['requirements'][$documentCategory]['paths']
         ));
     }
 
     public function personDocumentTypeProvider(): array
     {
         return [
-            'Bank statements' => ['bank_statements'],
-            'Proof of identity' => ['proof_of_identity'],
-            'Proof of income' => ['proof_of_income'],
+            'Centrelink Statement' => ['bank_statements', 'bank_statement', 'Centrelink Statements', 'centrelink_statement'],
+            'Bank Statement' => ['bank_statements', 'bank_statement', 'Bank Statements', 'bank_statement'],
+            'Drivers Licence' => ['proof_of_identity', 'proof_of_identity', 'Drivers Licence', 'drivers_licence'],
+            'Medicare Card' => ['proof_of_identity', 'proof_of_identity', 'Medicare Card', 'medicare_card'],
+            'Passport' => ['proof_of_identity', 'proof_of_identity', 'Passport', 'passport'],
+            'Vevo Visa Documentation' => ['proof_of_identity', 'proof_of_identity', 'Vevo Visa Documentation', 'vevo_visa_documentation'],
+            'PAYG Payslip' => ['proof_of_income', 'proof_of_income', 'Payslip', 'payg_payslip'],
+            'Rental Income' => ['proof_of_income', 'proof_of_income', 'Rental Income Statement', 'rental_income_statement'],
+            'Individual Tax Return' => ['proof_of_income', 'proof_of_income', 'Individual Tax Return', 'individual_tax_return'],
+            'Notice Of Assessment' => ['proof_of_income', 'proof_of_income', 'Notice of Assessment', 'notice_of_assessment'],
+            'Certified Trust Deed' => ['proof_of_income', 'proof_of_income', 'Certified Trust Deed', 'certified_trust_deed'],
         ];
     }
 
         public function assetDocumentTypeProvider(): array
         {
             return [
-                'Proof of property' => ['proof_of_property'],
+                'Rates notice' => ['proof_of_property', 'proof_of_property', 'Council Rates Notice', 'council_rates_notice'],
             ];
         }
 }

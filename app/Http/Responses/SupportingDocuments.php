@@ -53,7 +53,7 @@ class SupportingDocuments implements Responsable
                     'requirements' => collect([
                         'bank_statements' => BankStatements::make($person, $this->documents),
                         'proof_of_identity' => ProofOfIdentity::make($person, $this->documents, $this->primaryPerson),
-                        'proof_of_income' => ProofOfIncome::make($person, $this->documents),
+                        'proof_of_income' => ProofOfIncome::make($person, $this->documents, $this->primaryPerson),
                     ])
                         ->filter(fn (Requirement $requirement) => $requirement->requirements()->isNotEmpty())
                         ->map(fn (Requirement $requirement) => $requirement->toArray())
