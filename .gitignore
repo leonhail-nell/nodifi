@@ -4,6 +4,8 @@
 /public/release
 /public/storage
 /public/vendor/xhprof
+/public/mix-manifest.json
+/public/assets/css
 /storage/*.key
 /storage/tenant*
 /vendor
