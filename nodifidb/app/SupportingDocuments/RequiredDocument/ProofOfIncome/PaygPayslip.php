@@ -17,7 +17,7 @@ class PaygPayslip extends ProofOfIncome
         return 'proof_of_income.payg';
     }
 
-    public function name(): string
+    public function type(): string
     {
         return 'PAYG Payslip';
     }

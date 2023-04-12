@@ -56,7 +56,7 @@ abstract class RequiredDocument implements Arrayable
         return __("supportingDocuments.label.{$this->key()}");
     }
 
-    public function name(): string
+    public function type(): string
     {
         return Str::of(class_basename(static::class))
             ->snake()
