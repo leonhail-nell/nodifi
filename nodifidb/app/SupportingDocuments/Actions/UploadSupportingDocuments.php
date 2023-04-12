@@ -2,8 +2,11 @@
 
 namespace App\SupportingDocuments\Actions;
 
-use App\Contracts\Nameable;
 use App\Models\Application\Application;
+use App\Models\Application\Asset;
+use App\Models\Application\Person;
+use App\SupportingDocuments\RequiredDocument\RequiredDocument;
+use App\SupportingDocuments\Requirement;
 use App\SupportingDocuments\Requirements\BankStatements;
 use App\SupportingDocuments\Requirements\ProofOfIdentity;
 use App\SupportingDocuments\Requirements\ProofOfIncome;
@@ -17,6 +20,8 @@ use Illuminate\Support\Str;
 class UploadSupportingDocuments
 {
     protected Application $application;
+
+    protected ?Person $primaryPerson;
 
     public function __construct(
         protected Authenticatable $user
@@ -45,11 +50,11 @@ class UploadSupportingDocuments
     protected function loadApplication(Application $application): void
     {
         $this->application = $application->load([
-            'people:id,application_id,first_name,last_name',
-            'assets' => fn ($query) => $query
-                ->select('id', 'kind_id', 'application_id', 'address_id')
-                ->with('address:id,street_number,street_name,street_type'),
+            'people',
+            'assets.address',
         ]);
+
+        $this->primaryPerson = $application->getPrimaryPerson() ?: Person::make();
     }
 
     protected function gatherSupportingDocuments(): Collection
@@ -71,26 +76,17 @@ class UploadSupportingDocuments
             ProofOfProperty::class => $this->application->assets,
         ])
             ->map(function (Collection $resources, string $requirement) use ($documents) {
-                return $resources->map(function (Nameable $resource) use ($requirement, $documents) {
-                    /** @var \App\SupportingDocuments\Requirement */
-                    $requirement = $requirement::make($resource, $documents);
-
-                    /**
-                     * We want to transform the original (temporary) file paths into something more human
-                     * readable i.e. resource name (person, address), document type, original filename.
-                     *
-                     * @return array<string, string>
-                     */
-                    return collect($requirement->existingFiles())->mapWithKeys(fn ($path): array => [
-                        $path => vsprintf('%s - %s - %s', [
-                            $resource->name(),
-                            $requirement->name(),
-                            Str::of($path)->after($requirement->documentPrefix())->trim('_'),
-                        ]),
-                    ])->filter();
-                    // Collapse the resource-grouped paths into a flat collection, removing any empty values
-                })->filter()->collapse();
-                // Collapse the requirement type-grouped paths into a flat collection of original/target paths
-            })->collapse();
+                return $resources->map(fn (Asset|Person $resource) => $requirement::make($resource, $documents, $this->primaryPerson));
+            })
+            ->collapse()
+            ->map(fn (Requirement $requirement) => $requirement->requirements()->map(function (RequiredDocument $document) {
+                return collect($document->existingFiles())->mapWithKeys(fn (string $path) => [
+                    $path => vsprintf('%s - %s - %s', [
+                        $document->type(),
+                        $document->owner->name(),
+                        Str::of($path)->after($document->uploadPrefix())->trim('_')->toString(),
+                    ]),
+                ]);
+            }))->collapse()->reject->isEmpty()->collapse()->dump();
     }
 }
