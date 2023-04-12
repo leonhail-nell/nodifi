@@ -8,6 +8,7 @@ use App\Models\Application\Calculation;
 use App\Models\Application\Income;
 use App\Models\Application\Loan;
 use App\Models\Application\Person;
+use App\SupportingDocuments\RequiredDocument\RequiredDocument;
 use App\SupportingDocuments\Requirement;
 use App\SupportingDocuments\Requirements\BankStatements;
 use App\SupportingDocuments\Requirements\ProofOfIdentity;
@@ -80,7 +81,9 @@ class RequirementTest extends TenantedTestCase
         tap($requirement::make($person, primaryPerson: $person), function (Requirement $requirement) use ($languageKey, $prefix) {
             $label = __("supportingDocuments.label.{$languageKey}");
 
-            $this->assertTrue($requirement->requirements()->has($label));
+            $this->assertTrue(
+                $requirement->requirements()->where(fn (RequiredDocument $document) => $document->label() === $label)->isNotEmpty()
+            );
 
             $this->assertEqualsCanonicalizing([
                 'upload_prefix' => __($prefix, [
@@ -110,7 +113,9 @@ class RequirementTest extends TenantedTestCase
         tap($requirement::make($asset), function (Requirement $requirement) use ($languageKey, $prefix) {
             $label = __("supportingDocuments.label.{$languageKey}");
 
-            $this->assertTrue($requirement->requirements()->has($label));
+            $this->assertTrue(
+                $requirement->requirements()->where(fn (RequiredDocument $document) => $document->label() === $label)->isNotEmpty()
+            );
 
             $this->assertEqualsCanonicalizing([
                 'upload_prefix' => __($prefix, [
