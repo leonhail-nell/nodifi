@@ -41,6 +41,16 @@ abstract class RequiredDocument implements Arrayable
         return __("supportingDocuments.description.{$this->key()}");
     }
 
+    public function existingFiles(): array
+    {
+        return $this
+            ->documents
+            ->map(fn (string $path) => basename($path))
+            ->filter(fn (string $path) => Str::startsWith($path, $this->uploadPrefix()))
+            ->values()
+            ->toArray();
+    }
+
     public function label(): string
     {
         return __("supportingDocuments.label.{$this->key()}");
@@ -75,6 +85,7 @@ abstract class RequiredDocument implements Arrayable
         return [$this->label() => [
             'upload_prefix' => $this->uploadPrefix(),
             'description' => $this->description(),
+            'paths' => $this->existingFiles(),
         ]];
     }
 }
