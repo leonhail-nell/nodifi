@@ -14,7 +14,7 @@ class BankStatements extends Requirement
     public function requirements(): Collection
     {
         return collect()
-            ->mergeWhen(($document = CentrelinkStatement::make($this->person))->isRequired(), $document)
-            ->mergeWhen(($document = BankStatement::make($this->person))->isRequired(), $document);
+            ->mergeWhen(($document = CentrelinkStatement::fromRequirement($this))->isRequired(), $document)
+            ->mergeWhen(($document = BankStatement::fromRequirement($this))->isRequired(), $document);
     }
 }
