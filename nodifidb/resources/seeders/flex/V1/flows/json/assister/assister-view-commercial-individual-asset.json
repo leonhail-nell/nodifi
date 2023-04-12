@@ -74,7 +74,7 @@
 								},
 								{
 									"component": {
-										"name": "LoanEditor2"
+										"name": "AssetLoanEditor1"
 									},
 									"subscriptions": [
 										"Stepable"
