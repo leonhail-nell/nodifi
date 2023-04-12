@@ -57,6 +57,7 @@ class SupportingDocuments implements Responsable
                     ])
                         ->filter(fn (Requirement $requirement) => $requirement->requirements()->isNotEmpty())
                         ->map(fn (Requirement $requirement) => $requirement->toArray())
+                        ->collapse()
                         ->toArray(),
                 ],
             ]);
@@ -73,6 +74,7 @@ class SupportingDocuments implements Responsable
                     ])
                         ->filter(fn (Requirement $requirement) => $requirement->requirements()->isNotEmpty())
                         ->map(fn (Requirement $requirement) => $requirement->toArray())
+                        ->collapse()
                         ->toArray(),
                 ],
             ]);

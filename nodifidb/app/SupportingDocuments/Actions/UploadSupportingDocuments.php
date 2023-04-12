@@ -87,6 +87,6 @@ class UploadSupportingDocuments
                         Str::of($path)->after($document->uploadPrefix())->trim('_')->toString(),
                     ]),
                 ]);
-            }))->collapse()->reject->isEmpty()->collapse()->dump();
+            }))->collapse()->reject->isEmpty()->collapse();
     }
 }

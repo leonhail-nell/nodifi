@@ -104,7 +104,7 @@ class SupportingDocumentsTest extends TenantedTestCase
 
         $this->assertTrue(in_array(
             $uploaded,
-            $documents->toResponse(request())->getData(assoc: true)['data']["person_{$person->id}"]['requirements'][$documentGroup]['requirements'][$documentCategory]['paths']
+            $documents->toResponse(request())->getData(assoc: true)['data']["person_{$person->id}"]['requirements'][$documentCategory]['paths']
         ));
     }
 
@@ -137,7 +137,7 @@ class SupportingDocumentsTest extends TenantedTestCase
 
         $this->assertTrue(in_array(
             $uploaded,
-            $documents->toResponse(request())->getData(assoc: true)['data']["asset_{$asset->id}"]['requirements'][$documentGroup]['requirements'][$documentCategory]['paths']
+            $documents->toResponse(request())->getData(assoc: true)['data']["asset_{$asset->id}"]['requirements'][$documentCategory]['paths']
         ));
     }
 
@@ -150,7 +150,7 @@ class SupportingDocumentsTest extends TenantedTestCase
             'Medicare Card' => ['proof_of_identity', 'proof_of_identity', 'Medicare Card', 'medicare_card'],
             'Passport' => ['proof_of_identity', 'proof_of_identity', 'Passport', 'passport'],
             'Vevo Visa Documentation' => ['proof_of_identity', 'proof_of_identity', 'Vevo Visa Documentation', 'vevo_visa_documentation'],
-            'PAYG Payslip' => ['proof_of_income', 'proof_of_income', 'Payslip', 'payg_payslip'],
+            'PAYG Payslip' => ['proof_of_income', 'proof_of_income', 'PAYG Payslip', 'payg_payslip'],
             'Rental Income' => ['proof_of_income', 'proof_of_income', 'Rental Income Statement', 'rental_income_statement'],
             'Individual Tax Return' => ['proof_of_income', 'proof_of_income', 'Individual Tax Return', 'individual_tax_return'],
             'Notice Of Assessment' => ['proof_of_income', 'proof_of_income', 'Notice of Assessment', 'notice_of_assessment'],

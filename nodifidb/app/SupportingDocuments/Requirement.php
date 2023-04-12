@@ -47,14 +47,11 @@ abstract class Requirement implements Arrayable
 
     public function toArray()
     {
-        return [
-            'name' => $this->name(),
-            'requirements' => $this
-                ->requirements()
-                ->map(fn (RequiredDocument $document) => $document->toArray())
-                ->collapse()
-                ->toArray(),
-        ];
+        return $this
+            ->requirements()
+            ->map(fn (RequiredDocument $document) => $document->toArray())
+            ->collapse()
+            ->toArray();
     }
 
     protected function description(string $key): string

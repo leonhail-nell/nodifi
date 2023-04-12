@@ -91,7 +91,7 @@ class RequirementTest extends TenantedTestCase
                 ]),
                 'description' => __("supportingDocuments.description.{$languageKey}"),
                 'paths' => [],
-            ], $requirement->toArray()['requirements'][$label]);
+            ], $requirement->toArray()[$label]);
         });
     }
 
@@ -123,7 +123,7 @@ class RequirementTest extends TenantedTestCase
                 ]),
                 'description' => __("supportingDocuments.description.{$languageKey}"),
                 'paths' => [],
-            ], $requirement->toArray()['requirements'][$label]);
+            ], $requirement->toArray()[$label]);
         });
     }
 
@@ -144,7 +144,7 @@ class RequirementTest extends TenantedTestCase
         tap($requirement::make($person = $person(), primaryPerson: $person), function (Requirement $requirement) use ($label) {
             $this->assertFalse($requirement->requirements()->has($label));
 
-            $this->assertArrayNotHasKey($label, $requirement->toArray()['requirements']);
+            $this->assertArrayNotHasKey($label, $requirement->toArray());
         });
     }
 
@@ -165,7 +165,7 @@ class RequirementTest extends TenantedTestCase
         tap($requirement::make($asset = $asset()), function (Requirement $requirement) use ($label) {
             $this->assertFalse($requirement->requirements()->has($label));
 
-            $this->assertArrayNotHasKey($label, $requirement->toArray()['requirements']);
+            $this->assertArrayNotHasKey($label, $requirement->toArray());
         });
     }
 
