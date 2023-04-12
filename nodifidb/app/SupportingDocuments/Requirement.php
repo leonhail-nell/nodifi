@@ -59,15 +59,9 @@ abstract class Requirement implements Arrayable
     {
         return [
             'name' => $this->name(),
-            'requirements' => $this->requirements()->toArray(),
-            'document_prefix' => $this->documentPrefix(),
+            'requirements' => $this->requirements(),
             'paths' => $this->existingFiles(),
         ];
-    }
-
-    protected function label(string $key): string
-    {
-        return __("supportingDocuments.label.{$this->category()}.{$key}");
     }
 
     protected function description(string $key): string
@@ -75,11 +69,24 @@ abstract class Requirement implements Arrayable
         return __("supportingDocuments.description.{$this->category()}.{$key}");
     }
 
+    protected function label(string $key): string
+    {
+        return __("supportingDocuments.label.{$this->category()}.{$key}");
+    }
+
+    protected function requirementPrefix(string $key): string
+    {
+        return __("supportingDocuments.prefix.{$this->category()}.{$key}");
+    }
+
     /**
-     * @return array<string, string>
+     * @return array<string, array{'document_prefix': string, 'description': string}>
      */
     protected function require(string $key): array
     {
-        return [$this->label($key) => $this->description($key)];
+        return [$this->label($key) => [
+            'document_prefix' => "{$this->documentPrefix()}_{$this->requirementPrefix($key)}",
+            'description' => $this->description($key),
+        ]];
     }
 }

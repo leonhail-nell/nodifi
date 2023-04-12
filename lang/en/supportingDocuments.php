@@ -52,4 +52,30 @@ return [
             'ratesNotice' => 'Council Rates Notice',
         ],
     ],
+
+    'prefix' => [
+        'bank_statement' => [
+            'centrelink' => 'centrelink_statement',
+            'unsecuredLoan' => 'bank_statement',
+        ],
+
+        'proof_of_identity' => [
+            'driversLicence' => 'drivers_licence',
+            'medicare' => 'medicare_card',
+            'passport' => 'passport',
+            'citizenship' => 'vevo_visa_documentation',
+        ],
+
+        'proof_of_income' => [
+            'payg' => 'payg_payslip',
+            'rental' => 'rental_income_statement',
+            'individualTaxReturn' => 'individual_tax_return',
+            'noticeOfAssessment' => 'notice_of_assessment',
+            'certifiedTrustDeed' => 'certified_trust_deed',
+        ],
+
+        'proof_of_property' => [
+            'ratesNotice' => 'council_rates_notice',
+        ],
+    ],
 ];

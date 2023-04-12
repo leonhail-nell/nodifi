@@ -4,9 +4,11 @@ declare(strict_types=1);
 
 namespace App\SupportingDocuments\Requirements;
 
-use App\Nodifi\Enum\Kinds\Income as IncomeKind;
-use App\Nodifi\Enum\Values\ApplicationType;
-use App\Nodifi\Enum\Values\EmploymentJobStatus;
+use App\SupportingDocuments\RequiredDocument\ProofOfIncome\CertifiedTrustDeed;
+use App\SupportingDocuments\RequiredDocument\ProofOfIncome\IndividualTaxReturn;
+use App\SupportingDocuments\RequiredDocument\ProofOfIncome\NoticeOfAssessment;
+use App\SupportingDocuments\RequiredDocument\ProofOfIncome\PaygPayslip;
+use App\SupportingDocuments\RequiredDocument\ProofOfIncome\RentalIncome;
 use App\SupportingDocuments\Requirement;
 use Illuminate\Support\Collection;
 
@@ -15,50 +17,10 @@ class ProofOfIncome extends Requirement
     public function requirements(): Collection
     {
         return collect()
-            ->mergeWhen($this->requiresPaygProof(), $this->require('payg'))
-            ->mergeWhen($this->requiresRentalIncomeProof(), $this->require('rental'))
-            ->mergeWhen($this->requiresIndividualTaxReturn(), $this->require('individualTaxReturn'))
-            ->mergeWhen($this->requiresNoticeOfAssessment(), $this->require('noticeOfAssessment'))
-            ->mergeWhen($this->requiresCertifiedTrustDeed(), $this->require('certifiedTrustDeed'));
-    }
-
-    protected function requiresPaygProof(): bool
-    {
-        return $this->person->incomes->contains('kind_id', IncomeKind::PAYGEmployment()->value);
-    }
-
-    protected function requiresRentalIncomeProof(): bool
-    {
-        return $this->person->incomes->contains('kind_id', IncomeKind::rentalIncome()->value);
-    }
-
-    protected function requiresIndividualTaxReturn(): bool
-    {
-        if (! $this->person->application->loan->isConsumer()) {
-            return false;
-        }
-
-        return $this->person->incomes->whereIn('employment_job_status', [
-            EmploymentJobStatus::selfEmployedSoleTrader(),
-            EmploymentJobStatus::selfEmployedCompany(),
-            EmploymentJobStatus::selfEmployedOther(),
-        ])->isNotEmpty();
-    }
-
-    protected function requiresNoticeOfAssessment(): bool
-    {
-        return $this->requiresIndividualTaxReturn();
-    }
-
-    protected function requiresCertifiedTrustDeed(): bool
-    {
-        if (! $this->person->is($this->primaryPerson)) {
-            return false;
-        }
-
-        return in_array($this->person->application->calculation?->application_type, [
-            ApplicationType::commercialTrustIndividualTrustee(),
-            ApplicationType::commercialTrustCompanyTrustee(),
-        ]);
+            ->mergeWhen(($document = PaygPayslip::make($this->person))->isRequired(), $document)
+            ->mergeWhen(($document = RentalIncome::make($this->person))->isRequired(), $document)
+            ->mergeWhen(($document = IndividualTaxReturn::make($this->person))->isRequired(), $document)
+            ->mergeWhen(($document = NoticeOfAssessment::make($this->person))->isRequired(), $document)
+            ->mergeWhen(($document = CertifiedTrustDeed::make($this->person, $this->primaryPerson))->isRequired(), $document);
     }
 }
