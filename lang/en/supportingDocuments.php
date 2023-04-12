@@ -3,27 +3,27 @@
 return [
     'description' => [
         'bank_statement' => [
-            'centrelink' => '3 Months of Bank Statements - Transaction',
-            'unsecuredLoan' => 'TBC',
+            'centrelink' => 'Most recent Centrelink statement noting the most recent payment and the next expected payment.',
+            'unsecuredLoan' => "3 months most recent transaction Bank Statements noting salary credits\n- Bank statements must be official statement and transaction listing\n- Bank statements cannot be CSV file.",
         ],
 
         'proof_of_identity' => [
-            'citizenship' => 'TBC',
-            'driversLicence' => "Please upload:\nFront of driver's licence\nBack of driver's licence.",
-            'medicare' => "Front of Medicare Card\nEnsure your ID is clear and readable, free of glare and all 4 corners of the ID is visible.",
-            'passport' => 'Passport image and details page of passport.',
+            'citizenship' => "Visa Grant / VEVO documentation downloaded from the Departart of Home Affairs (ImmiAccount)\n- VISA Approval Date\n- VISA Expiry Date\n- VISA Conditions",
+            'driversLicence' => "Colour scan or photograph of the front and back of valid driver's licence.",
+            'medicare' => 'Colour scan or photograph of valid Medicare Card.',
+            'passport' => 'Colour scan or photograph of passport image and details page of passport.',
         ],
 
         'proof_of_income' => [
-            'payg' => 'Two most recent payslips for all employment income.',
-            'rental' => 'TBC',
-            'individualTaxReturn' => 'TBC',
-            'noticeOfAssessment' => 'TBC',
+            'payg' => 'Two most recent, consecutive payslips for all current employment income.',
+            'rental' => 'Most recent monthly real estate agent prepared rental income statement.',
+            'individualTaxReturn' => 'Two years most recent accountant prepared individual tax returns.',
+            'noticeOfAssessment' => 'Most recent Notice of Assessment (NOA) generated from the Australian Taxation Office.',
             'certifiedTrustDeed' => "Most recent Family/Discretionary Trust Deed\nTrust Deed amendments and variation pages.",
         ],
 
         'proof_of_property' => [
-            'ratesNotice' => 'TBC',
+            'ratesNotice' => 'Most recent council rates notice noting applicant ownership of property.',
         ],
     ],
 
@@ -41,7 +41,7 @@ return [
         ],
 
         'proof_of_income' => [
-            'payg' => 'Payslip',
+            'payg' => 'PAYG Payslip',
             'rental' => 'Rental Income Statement',
             'individualTaxReturn' => 'Individual Tax Return',
             'noticeOfAssessment' => 'Notice of Assessment',
