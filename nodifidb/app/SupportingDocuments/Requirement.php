@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\SupportingDocuments;
 
+use App\Models\Application\Asset;
 use App\Models\Application\Person;
 use App\Nodifi\Concerns\Makeable;
 use Illuminate\Contracts\Support\Arrayable;
@@ -15,12 +16,10 @@ abstract class Requirement implements Arrayable
     use Makeable;
 
     public function __construct(
-        protected Person $person,
-        protected ?Collection $documents = null,
-        protected ?Person $primaryPerson = null
+        public readonly Asset|Person $owner,
+        public readonly ?Collection $documents = new Collection,
+        public readonly ?Person $primaryPerson = new Person
     ) {
-        $this->primaryPerson ??= Person::make();
-        $this->documents ??= collect();
     }
 
     abstract public function requirements(): Collection;

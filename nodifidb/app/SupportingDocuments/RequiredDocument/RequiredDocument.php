@@ -6,14 +6,18 @@ use App\Models\Application\Asset;
 use App\Models\Application\Person;
 use App\Nodifi\Concerns\Makeable;
 use Illuminate\Contracts\Support\Arrayable;
+use Illuminate\Support\Collection;
 use Illuminate\Support\Str;
 
 abstract class RequiredDocument implements Arrayable
 {
     use Makeable;
 
-    public function __construct(protected Asset|Person $owner)
-    {
+    public function __construct(
+        public readonly Asset|Person $owner,
+        public readonly ?Collection $documents = new Collection,
+        public readonly ?Person $primaryPerson = new Person
+    ) {
     }
 
     abstract public function category(): string;
