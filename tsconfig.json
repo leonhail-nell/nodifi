@@ -23,17 +23,17 @@
     "noEmit": true,
     "types": ["vite/client", "@types/node", "@types/ziggy-js"],
     "paths": {
-      "@/*": ["./resources/ts/*"]
+      "@/*": ["./resources/js/*"]
     },
     "baseUrl": ".",
-    "rootDir": "./resources/ts/*",
+    "rootDir": "./resources/js/*",
     "outDir": "./public/js"
   },
   "typeRoots": ["./node_modules/@types", "resources/ts/types"],
   "include": [
-    "resources/ts/**/*.ts",
-    "resources/ts/**/*.d.ts",
-    "resources/ts/**/*.vue"
+    "resources/js/**/*.ts",
+    "resources/js/**/*.d.ts",
+    "resources/js/**/*.vue"
   ],
   "exclude": ["node_modules", "public"]
 }

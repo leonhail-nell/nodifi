@@ -17,5 +17,5 @@ Route::middleware(['universal', InitializeTenancyByDomain::class])->group(functi
     Route::post('salesforce/authorise', Auth\AuthoriseSalesForceCanvas::class)->name('authorise-salesforce-canvas');
 
     // Inertia front end routes.
-    Route::inertia('/', 'Index');
+    Route::inertia('/', 'IndexPage');
 });
