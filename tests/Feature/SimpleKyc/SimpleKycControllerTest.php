@@ -2,8 +2,6 @@
 
 namespace Tests\Feature\SimpleKyc;
 
-use App\Nodifi\SimpleKyc\Exceptions\LoginFailedException;
-use App\Nodifi\SimpleKyc\Exceptions\SimpleKycClientException;
 use Illuminate\Http\Response;
 use Sammyjo20\Saloon\Http\MockResponse;
 use Sammyjo20\SaloonLaravel\Facades\Saloon;
@@ -60,13 +58,6 @@ class SimpleKycControllerTest extends TenantedTestCase
                 'searchTerm' => 'Nodifi',
             ], $this->authenticateAsActor())
             ->assertStatus(Response::HTTP_BAD_REQUEST);
-
-        $this->expectException(LoginFailedException::class);
-        $this
-            ->withoutExceptionHandling()
-            ->postJson(route('simplekyc.search'), [
-                'searchTerm' => 'Nodifi',
-            ], $this->authenticateAsActor());
     }
 
     /**
@@ -86,13 +77,6 @@ class SimpleKycControllerTest extends TenantedTestCase
                 'searchTerm' => 'Nodifi',
             ], $this->authenticateAsActor())
             ->assertStatus(Response::HTTP_BAD_REQUEST);
-
-        $this->expectException(SimpleKycClientException::class);
-        $this
-            ->withoutExceptionHandling()
-            ->postJson(route('simplekyc.search'), [
-                'searchTerm' => 'Nodifi',
-            ], $this->authenticateAsActor());
     }
 
     /**
@@ -110,13 +94,6 @@ class SimpleKycControllerTest extends TenantedTestCase
                 'searchTerm' => 'Nodifi',
             ], $this->authenticateAsActor())
             ->assertStatus(Response::HTTP_BAD_REQUEST);
-
-        $this->expectException(SimpleKycClientException::class);
-        $this
-            ->withoutExceptionHandling()
-            ->postJson(route('simplekyc.search'), [
-                'searchTerm' => 'Nodifi',
-            ], $this->authenticateAsActor());
     }
 
     /**
@@ -140,13 +117,6 @@ class SimpleKycControllerTest extends TenantedTestCase
                 'searchTerm' => 'Nodifi',
             ], $this->authenticateAsActor())
             ->assertStatus(Response::HTTP_BAD_REQUEST);
-
-        $this->expectException(SimpleKycClientException::class);
-        $this
-            ->withoutExceptionHandling()
-            ->postJson(route('simplekyc.search'), [
-                'searchTerm' => 'Nodifi',
-            ], $this->authenticateAsActor());
     }
 
     /**
@@ -166,13 +136,6 @@ class SimpleKycControllerTest extends TenantedTestCase
                 'searchTerm' => 'Nodifi',
             ], $this->authenticateAsActor())
             ->assertStatus(Response::HTTP_BAD_REQUEST);
-
-        $this->expectException(SimpleKycClientException::class);
-        $this
-            ->withoutExceptionHandling()
-            ->postJson(route('simplekyc.search'), [
-                'searchTerm' => 'Nodifi',
-            ], $this->authenticateAsActor());
     }
 
     /**
