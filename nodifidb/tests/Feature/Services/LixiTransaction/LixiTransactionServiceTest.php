@@ -2,6 +2,7 @@
 
 namespace Tests\Feature\Services\LixiTransaction;
 
+use App\Events\Lead\Created;
 use App\Events\Services\TriggeredService;
 use App\Models\Application\Application;
 use App\Models\Application\Group;
@@ -339,10 +340,13 @@ class LixiTransactionServiceTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_identfies_a_hybrid_tick_n_flick_application()
+    public function it_identfies_a_tick_n_flick_application()
     {
         Storage::fake();
-        Event::fake(TriggeredService::class);
+        Event::fake([
+            TriggeredService::class,
+            Created::class,
+        ]);
 
         $actor = tap($this->resolveActor('admin'), function (User $actor) {
             Passport::actingAs($actor);
@@ -417,13 +421,18 @@ class LixiTransactionServiceTest extends TenantedTestCase
         ]);
 
         Storage::assertExists("lixi-request-{$response->headers->get('X-Request-ID')}");
+
+        Event::assertDispatched(Created::class, fn (Created $event) => $event->application->is($application));
     }
 
     /** @test */
     public function it_preferences_tick_n_flick_when_introducer_and_loan_writer_are_present()
     {
         Storage::fake();
-        Event::fake(TriggeredService::class);
+        Event::fake([
+            TriggeredService::class,
+            Created::class,
+        ]);
 
         $actor = tap($this->resolveActor('admin'), function (User $actor) {
             Passport::actingAs($actor);
@@ -475,13 +484,18 @@ class LixiTransactionServiceTest extends TenantedTestCase
 
         $this->assertTrue($application->owner->is($owner));
         $this->assertNull($application->hybrid_tnf);
+
+        Event::assertDispatched(Created::class, fn (Created $event) => $event->application->is($application));
     }
 
     /** @test */
     public function it_requires_one_of_loan_writer_or_introducer()
     {
         Storage::fake();
-        Event::fake(TriggeredService::class);
+        Event::fake([
+            TriggeredService::class,
+            Created::class,
+        ]);
 
         $actor = tap($this->resolveActor('admin'), function (User $actor) {
             Passport::actingAs($actor);
@@ -526,6 +540,8 @@ class LixiTransactionServiceTest extends TenantedTestCase
         ]);
 
         $this->assertDatabaseCount(Application::class, 0);
+
+        Event::assertNotDispatched(Created::class);
     }
 
     /**

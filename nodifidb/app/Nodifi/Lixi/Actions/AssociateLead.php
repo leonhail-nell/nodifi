@@ -2,6 +2,8 @@
 
 namespace App\Nodifi\Lixi\Actions;
 
+use App\Events\Lead\Created;
+use App\Models\Application\Lead;
 use App\Nodifi\Enum\Values\ApplicationType;
 use App\Nodifi\Enum\Values\Form;
 use App\Nodifi\Enum\Values\LoanType;
@@ -35,7 +37,7 @@ class AssociateLead extends LixiAction
             ]);
         }
 
-        $this->traveler->getApplication()->leads()->create([
+        tap($this->traveler->getApplication()->leads()->create([
             'application_type' => $this->request->input('loans.application_type') ?: ApplicationType::consumerIndividual()->value,
             'loan_type' => $this->request->input('loans.type') ?: LoanType::assetFinance()->value,
             'form' => (string) Form::tickNFlick(),
@@ -47,7 +49,7 @@ class AssociateLead extends LixiAction
             'person_1_email' => collect($applicant?->contact?->emailAddress)->first()?->email,
             'person_1_mobile' => $applicant?->contact?->mobile?->number,
             'person_1_other_phone' => $applicant?->contact?->homePhone?->number,
-        ]);
+        ]), fn (Lead $lead) => Created::dispatch($lead));
     }
 
     protected function leadDetailsMissing(?PersonApplicant $applicant): bool
