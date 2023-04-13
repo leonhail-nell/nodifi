@@ -3,7 +3,8 @@
   "scripts": {
     "pdf": "npx mix",
     "dev": "vite",
-    "build": "vite build"
+    "build": "vite build",
+    "lint": "eslint resources/js --ext .ts,.vue"
   },
   "dependencies": {
     "@inertiajs/vue3": "^1.0.2",
@@ -19,9 +20,21 @@
     "vite": "^4.2.1"
   },
   "devDependencies": {
+    "@typescript-eslint/parser": "^5.58.0",
+    "@vue/eslint-config-typescript": "^11.0.2",
     "autoprefixer": "^10.4.14",
+    "eslint": "^8.38.0",
+    "eslint-config-prettier": "^8.8.0",
+    "eslint-plugin-functional": "^5.0.7",
+    "eslint-plugin-prettier": "^4.2.1",
+    "eslint-plugin-vue": "^9.10.0",
+    "prettier": "^2.8.7",
+    "prettier-plugin-organize-imports": "^3.2.2",
+    "prettier-plugin-tailwindcss": "^0.2.7",
     "resolve-url-loader": "^5.0.0",
     "sass": "^1.62.0",
-    "sass-loader": "^12.6.0"
+    "sass-loader": "^12.6.0",
+    "vue-eslint-parser": "^9.1.1",
+    "vue-tsc": "^1.2.0"
   }
 }
