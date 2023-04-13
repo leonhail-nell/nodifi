@@ -7,7 +7,7 @@ export default defineConfig({
         laravel({
             publicDirectory: './public',
             hotFile: './public/hot',
-            input: './resources/ts/app.ts',
+            input: './resources/js/app.ts',
             refresh: true,
         }),
         vue({

@@ -1,5 +1,6 @@
 <?php
 
+use App\Providers\BladeDirectivesProvider;
 use App\Providers\BoxApiServiceProvider;
 use App\Providers\CollectionServiceProvider;
 use App\Providers\GoogleDriveServiceProvider;
@@ -248,6 +249,7 @@ return [
         ModelObserverProvider::class,
         StringableServiceProvider::class,
         IntegrationsProvider::class,
+        BladeDirectivesProvider::class,
     ],
 
     /*
