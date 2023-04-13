@@ -1,4 +1,5 @@
 import './bootstrap';
+import '@positivegroup/nodifi-component-library/dist/style.css';
 import { createApp, h } from 'vue'
 import { createInertiaApp } from '@inertiajs/vue3'
 

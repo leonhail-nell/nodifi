@@ -12,6 +12,8 @@ class BladeDirectivesProvider extends ServiceProvider
 {
     public function boot(): void
     {
+        // Accesses vite resources while maintaining compatability with
+        // tenancy.
         Blade::directive('tenantVite', function ($expression) {
             $class = Vite::class;
 
