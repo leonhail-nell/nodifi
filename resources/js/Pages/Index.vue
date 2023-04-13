@@ -3,7 +3,7 @@ import { NodButton, NodMiniPage, NodMiniPageHeader, NodText } from '@positivegro
 </script>
 
 <template>
-         <NodMiniPage>
+         <NodMiniPage class="nod-m-6">
         <template v-slot:header>
           <NodMiniPageHeader title="Hello There!"/>
         </template>
