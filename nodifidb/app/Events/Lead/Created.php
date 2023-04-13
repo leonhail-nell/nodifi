@@ -6,10 +6,13 @@ use App\Models\Application\Application;
 use App\Models\Application\Lead;
 use App\Nodifi\Enum\Values\Assister;
 use App\User;
+use Illuminate\Foundation\Events\Dispatchable;
 use Illuminate\Support\Facades\Auth;
 
 class Created
 {
+    use Dispatchable;
+
     public ?Application $application;
 
     public ?Assister $assister;
