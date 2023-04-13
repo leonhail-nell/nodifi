@@ -13,7 +13,7 @@ jobs:
       - uses: actions/checkout@v2
       - uses: symfonycorp/security-checker-action@v4
         with:
-          lock: nodifidb/composer.lock
+          lock: composer.lock
           disable-exit-code: 1
   pint:
     strategy:
@@ -30,13 +30,11 @@ jobs:
           php-version: ${{ matrix.php-versions }}
       - name: Install dependencies
         run: |
-          cd nodifidb
           cp .env.example .env
           composer config http-basic.nova.laravel.com ${{secrets.NOVA_USERNAME}} ${{secrets.NOVA_LICENSE_KEY}}
           composer install --no-progress --prefer-dist --optimize-autoloader
       - name: Run Pint
         run: |
-          cd nodifidb
           composer check-style
   static-analysis:
     strategy:
@@ -53,13 +51,11 @@ jobs:
           php-version: ${{ matrix.php-versions }}
       - name: Install dependencies
         run: |
-          cd nodifidb
           cp .env.example .env
           composer config http-basic.nova.laravel.com ${{secrets.NOVA_USERNAME}} ${{secrets.NOVA_LICENSE_KEY}}
           composer install --no-progress --prefer-dist --optimize-autoloader
       - name: Static analysis
         run: |
-          cd nodifidb
           composer stan
   phpunit:
     strategy:
@@ -87,24 +83,21 @@ jobs:
           php-version: ${{ matrix.php-versions }}
       - name: Install dependencies
         run: |
-          cd nodifidb
           cp .env.example .env
           composer config http-basic.nova.laravel.com ${{secrets.NOVA_USERNAME}} ${{secrets.NOVA_LICENSE_KEY}}
           composer install --no-progress --prefer-dist --optimize-autoloader
       - name: Get composer cache directory
         id: composer-cache
         run: |
-          cd nodifidb
           echo "dir=$(composer config cache-files-dir)" >> $GITHUB_OUTPUT
       - name: Cache composer dependencies
         uses: actions/cache@v3
         with:
           path: ${{ steps.composer-cache.outputs.dir }}
-          key: ${{ runner.os }}-composer-${{ hashFiles('**/nodifidb/composer.lock') }}
+          key: ${{ runner.os }}-composer-${{ hashFiles('**/composer.lock') }}
           restore-keys: ${{ runner.os }}-composer-
       - name: Generate keys
         run: |
-          cd nodifidb
           php artisan key:generate
           php artisan passport:key
       - name: Test with phpunit
@@ -143,7 +136,6 @@ jobs:
           SIMPLEKYC_VERIFY_API_PASSWORD: ${{secrets.SIMPLEKYC_VERIFY_API_PASSWORD}}
           SIMPLEKYC_VERIFY_API_SUBSCRIPTION_KEY: ${{secrets.SIMPLEKYC_VERIFY_API_SUBSCRIPTION_KEY}}
         run: |
-          cd nodifidb
           sudo apt-get update
           sudo apt-get install wkhtmltopdf -y
           composer test -- ${{ matrix.test-group }}

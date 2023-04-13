@@ -254,7 +254,7 @@ function logMessage($message) {
   if [[ ! -d storage ]]; then
     {{ logMessage("Creating persistent storage structure in {$persistence}...") }}
 
-    cp -R {{ $releaseDir }}/nodifidb/storage .
+    cp -R {{ $releaseDir }}/storage .
 
     # We won't need the testing directory in production
     rm -rf storage/framework/testing
@@ -264,7 +264,7 @@ function logMessage($message) {
 @task('run composer', ['on' => 'remote', 'parallel' => true])
   {{ logMessage('Installing project dependencies...') }}
 
-  cd {{ $releaseDir }}/nodifidb
+  cd {{ $releaseDir }}
 
   if [[ -d vendor ]]; then
     echo "Composer dependencies already exist. Skipping."
@@ -287,7 +287,7 @@ function logMessage($message) {
   # was at the time of the release, within the given retention window.
   cp {{ $canonicalEnvPath }} {{ $environmentPath }}
 
-  cd {{ $releaseDir }}/nodifidb
+  cd {{ $releaseDir }}
 
   ln -sfn {{ $environmentPath }} .env
   ln -sfn {{ $persistence }}/box_private_key.pem box_private_key.pem
@@ -300,7 +300,7 @@ function logMessage($message) {
 @task('migrate central database', ['on' => 'primary'])
   {{ logMessage('Migrating central database...') }}
 
-  cd {{ $releaseDir }}/nodifidb
+  cd {{ $releaseDir }}
 
   {{ $PHP }} artisan migrate --force --database=central
   {{ $PHP }} artisan db:seed --force --database=central --class="Database\Seeders\Central\CentralUserSeeder"
@@ -309,7 +309,7 @@ function logMessage($message) {
 @task('passport keys', ['on' => 'primary'])
   {{ logMessage('Ensuring passport keys exist...') }}
 
-  cd {{ $releaseDir }}/nodifidb
+  cd {{ $releaseDir }}
 
   if [[ ! -f "storage/oauth-public.key" && ! -f "storage/oauth-private.key" ]]; then
     {{ logMessage('Creating passport keys on primary server...') }}
@@ -327,7 +327,7 @@ function logMessage($message) {
 
   cd {{ $releaseDir }}
 
-  if [ -f nodifidb/public/release.txt ]; then
+  if [ -f public/release.txt ]; then
     echo 'Release already exists. Skipping.'
     exit 0
   fi
@@ -337,7 +337,7 @@ function logMessage($message) {
 
   echo "Release is $release"
 
-  echo "$release" > nodifidb/public/release.txt
+  echo "$release" > public/release.txt
 @endtask
 
 @task('tag release', ['on' => 'local'])
@@ -355,7 +355,7 @@ function logMessage($message) {
 @task('bless release', ['on' => 'remote', 'parallel' => true])
   {{ logMessage('Blessing release...') }}
 
-  cd {{ $releaseDir }}/nodifidb
+  cd {{ $releaseDir }}
 
   if [ -f bootstrap/cache/config.php ]; then
     echo "Application already blessed. Skipping."
@@ -392,7 +392,7 @@ function logMessage($message) {
   )
 
   for i in "${files[@]}"; do
-    rm -rf "{{ $releaseDir }}/nodifidb/$i"
+    rm -rf "{{ $releaseDir }}/$i"
   done
 
   # No need to track git history in the release
@@ -409,7 +409,7 @@ function logMessage($message) {
     mv {{ $docRoot }} {{ $docRoot }}.bak
   fi
 
-  ln -sfn {{ $releaseDir }}/nodifidb {{ $docRoot }}
+  ln -sfn {{ $releaseDir }} {{ $docRoot }}
 @endtask
 
 @task('reload fpm', ['on' => 'remote', 'parallel' => true])
@@ -479,7 +479,7 @@ function logMessage($message) {
 
   {{ logMessage('Rolling back to previous release...') }}
 
-  ln -sfn {{ $releasesDir }}/{{ $release }}/nodifidb {{ $docRoot }}
+  ln -sfn {{ $releasesDir }}/{{ $release }} {{ $docRoot }}
 @endtask
 
 @task('list-releases', ['on' => 'primary'])
@@ -505,7 +505,7 @@ function logMessage($message) {
   for release in "${releases[@]}"; do
     name=""
     release=`basename $release`
-    releaseFile="{{ $releasesDir }}/$release/nodifidb/public/release.txt"
+    releaseFile="{{ $releasesDir }}/$release/public/release.txt"
 
     if [[ -f "$releaseFile" ]]; then
       name=`cat $releaseFile | tr -d '\n'`
@@ -549,16 +549,16 @@ function logMessage($message) {
 
   cd {{ $releaseDir }}
 
-  if [ -f nodifidb/datadog.env ]; then
+  if [ -f datadog.env ]; then
     echo 'Datdog env already exists. Skipping.'
     exit 0
   fi
 
   release="{{ $releaseName }}"
 
-  echo "DD_ENV=prod" >> nodifidb/datadog.env
-  echo "DD_VERSION=$release" >> nodifidb/datadog.env
-  echo "DD_SERVICE=nodifi_data" >> nodifidb/datadog.env
+  echo "DD_ENV=prod" >> datadog.env
+  echo "DD_VERSION=$release" >> datadog.env
+  echo "DD_SERVICE=nodifi_data" >> datadog.env
 @endtask
 
 @import('deploy/tenants.blade.php')

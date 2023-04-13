@@ -118,11 +118,11 @@
         "fix-style": "./vendor/bin/pint",
         "test-fast": [
             "Composer\\Config::disableProcessTimeout",
-            "php -d memory_limit=-1 vendor/bin/phpunit -c phpunit.example.xml --exclude-group FAM,Slow"
+            "php -d memory_limit=-1 vendor/bin/phpunit --exclude-group FAM,Slow"
         ],
         "test": [
             "Composer\\Config::disableProcessTimeout",
-            "php -d memory_limit=-1 vendor/bin/phpunit -c phpunit.example.xml"
+            "php -d memory_limit=-1 vendor/bin/phpunit"
         ],
         "test-chunk": [
             "Composer\\Config::disableProcessTimeout",

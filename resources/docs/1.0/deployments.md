@@ -30,13 +30,13 @@
 ## Digital Pacific
 
 Current deployments steps are:
-1. SSH into the server and `cd ~/dat/nodifidb`
+1. SSH into the server and `cd ~/dat`
 2. Backup the master branch e.g. `git branch master-backup-{YYYY}-{MM}-{DD}`
 3. Backup the central database, for now, at least on production you can run:
 ```bash
-sh ~/dat/nodifidb/db/export-central-database.sh
+sh ~/dat/db/export-central-database.sh
 ```
-This will create a `mysqldump` at `~/dat/nodifidb/db/prod/{timestamp}/nodifidata_central.sql`.
+This will create a `mysqldump` at `~/dat/db/prod/{timestamp}/nodifidata_central.sql`.
 4. Backup the tenant databases - see "Importing and Exporting Tenant Databases" in [Console Commands](/{{route}}/{{version}}/commands).
 5. Pull master branch (assuming you have already merged the update to master branch and pushed to the repo)
 6. Run Deploy script - A `deploy.sh` script that has been configured for the specific environment.
@@ -55,9 +55,9 @@ This will create a `mysqldump` at `~/dat/nodifidb/db/prod/{timestamp}/nodifidata
 
 ## Creation and running of the deploy script
 
-Deploy scripts are specific to the environment, so they are not tracked by git. This means you have to create the file on your environment. Create the file at `~/dat/nodifidb/deploy.sh`
+Deploy scripts are specific to the environment, so they are not tracked by git. This means you have to create the file on your environment. Create the file at `~/dat/deploy.sh`
 
-When you want to run the script you can do so by running `sh ~/dat/nodifidb/deploy.sh`
+When you want to run the script you can do so by running `sh ~/dat/deploy.sh`
 
 ## Configuring the Deploy script
 
@@ -143,8 +143,8 @@ By deploying releases into discrete folders, and using symlinks to point at a sp
 This folder structure also enables us to deploy different versions of the same - or different - applications to the same host. On the staging environment, for example, we can deploy `3nodifidata` and `2nodifidata` with different versions and their own persistence, without interfering with each other.
 
 ```shell
-|-- 2nodifidata -> /home/deploy/releases/2nodifidata/20220612011848/nodifidb/
-|-- 3nodifidata -> /home/deploy/releases/3nodifidata/20220621011848/nodifidb/
+|-- 2nodifidata -> /home/deploy/releases/2nodifidata/20220612011848/
+|-- 3nodifidata -> /home/deploy/releases/3nodifidata/20220621011848/
 |-- persistent
 |   `-- 3nodifidata
 |       |-- environment
@@ -163,11 +163,8 @@ This folder structure also enables us to deploy different versions of the same -
 `-- releases
 `-- 3nodifidata
 |-- 20220621011744
-|   `-- nodifidb
 |-- 20220621011822
-|   `-- nodifidb
 `-- 20220621011848
-`-- nodifidb
 ```
 
 From the above, we can see that `2nodifidata` and `3nodifidata` are pointing at different releases, though they both reside on the same physical host.
