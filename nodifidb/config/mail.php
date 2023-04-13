@@ -98,7 +98,7 @@ return [
                 'password' => env('MAIL_LOANMARKET_PASSWORD'),
                 'encryption' => env('MAIL_LOANMARKET_ENCRYPTION', 'tls'),
                 'from' => [
-                    'address' => env('MAIL_LOANMARKET_FROM_ADDRESS', 'loanmarket@nodifi.com'),
+                    'address' => env('MAIL_LOANMARKET_FROM_ADDRESS', 'loanmarket@nodifi.com.au'),
                     'name' => env('MAIL_LOANMARKET_FROM_NAME', 'Loan Market'),
                 ],
             ],
@@ -118,72 +118,72 @@ return [
 
     'from' => [
         'anchor' => [
-            'address' => env('MAIL_FROM_ADDRESS', 'anchor@nodifi.com'),
+            'address' => env('MAIL_FROM_ADDRESS', 'anchor@nodifi.com.au'),
             'name' => env('MAIL_FROM_NAME', 'Anchor Nodifi'),
         ],
 
         'choice' => [
-            'address' => env('MAIL_FROM_CHOICE_ADDRESS', 'choice@nodifi.com'),
+            'address' => env('MAIL_FROM_CHOICE_ADDRESS', 'choice@nodifi.com.au'),
             'name' => env('MAIL_FROM_CHOICE_NAME', 'Choice'),
         ],
 
         'fast' => [
-            'address' => env('MAIL_FROM_FAST_ADDRESS', 'fast@nodifi.com'),
+            'address' => env('MAIL_FROM_FAST_ADDRESS', 'fast@nodifi.com.au'),
             'name' => env('MAIL_FROM_FAST_NAME', 'Fast'),
         ],
 
         'iselect1' => [
-            'address' => env('MAIL_FROM_IS1_ADDRESS', 'iselect1@nodifi.com'),
+            'address' => env('MAIL_FROM_IS1_ADDRESS', 'iselect1@nodifi.com.au'),
             'name' => env('MAIL_FROM_IS1_NAME', 'iSelect1'),
         ],
 
         'loanmarket' => [
-            'address' => env('MAIL_FROM_LM_ADDRESS', 'loanmarket@nodifi.com'),
+            'address' => env('MAIL_FROM_LM_ADDRESS', 'loanmarket@nodifi.com.au'),
             'name' => env('MAIL_FROM_LM_NAME', 'Loan Market'),
         ],
 
         'byob' => [
-            'address' => env('MAIL_FROM_BYOB_ADDRESS', 'byob@nodifi.com'),
+            'address' => env('MAIL_FROM_BYOB_ADDRESS', 'byob@nodifi.com.au'),
             'name' => env('MAIL_FROM_BYOB_NAME', 'BYOB'),
         ],
 
         'loanmarket1' => [
-            'address' => env('MAIL_FROM_LM1_ADDRESS', 'loanmarket@nodifi.com'),
+            'address' => env('MAIL_FROM_LM1_ADDRESS', 'loanmarket@nodifi.com.au'),
             'name' => env('MAIL_FROM_LM1_NAME', 'Loan Market'),
         ],
 
         'medezi' => [
-            'address' => env('MAIL_FROM_ADDRESS', 'medezi@nodifi.com'),
+            'address' => env('MAIL_FROM_ADDRESS', 'medezi@nodifi.com.au'),
             'name' => env('MAIL_FROM_NAME', 'Medezi'),
         ],
 
         'money3' => [
-            'address' => env('MAIL_FROM_M3_ADDRESS', 'money3@nodifi.com'),
+            'address' => env('MAIL_FROM_M3_ADDRESS', 'money3@nodifi.com.au'),
             'name' => env('MAIL_FROM_M3_NAME', 'Money3'),
         ],
 
         'nectar' => [
-            'address' => env('MAIL_FROM_ADDRESS', 'nectar@nodifi.com'),
+            'address' => env('MAIL_FROM_ADDRESS', 'nectar@nodifi.com.au'),
             'name' => env('MAIL_FROM_NAME', 'Nectar'),
         ],
 
         'nodifi' => [
-            'address' => env('MAIL_FROM_ADDRESS', 'nodifi@nodifi.com'),
+            'address' => env('MAIL_FROM_ADDRESS', 'nodifi@nodifi.com.au'),
             'name' => env('MAIL_FROM_NAME', 'Nodifi'),
         ],
 
         'onlineloans' => [
-            'address' => env('MAIL_FROM_OL_ADDRESS', 'onlineloans@nodifi.com'),
+            'address' => env('MAIL_FROM_OL_ADDRESS', 'onlineloans@nodifi.com.au'),
             'name' => env('MAIL_FROM_OL_NAME', 'Online Loans'),
         ],
 
         'plan' => [
-            'address' => env('MAIL_FROM_PLAN_ADDRESS', 'plan@nodifi.com'),
+            'address' => env('MAIL_FROM_PLAN_ADDRESS', 'plan@nodifi.com.au'),
             'name' => env('MAIL_FROM_PLAN_NAME', 'Plan'),
         ],
 
         'pls' => [
-            'address' => env('MAIL_FROM_ADDRESS', 'positivelendingsolutions@nodifi.com'),
+            'address' => env('MAIL_FROM_ADDRESS', 'positivelendingsolutions@nodifi.com.au'),
             'name' => env('MAIL_FROM_NAME', 'Positive Lending Solutions'),
         ],
 
