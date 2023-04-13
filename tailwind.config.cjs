@@ -1,5 +1,3 @@
-const defaultTheme = require('tailwindcss/defaultTheme');
-
 const spacing = {
   0: '0px',
   1: '2px',
@@ -26,13 +24,13 @@ const spacing = {
 
 /** @type {import('tailwindcss').Config} */
 module.exports = {
-    prefix: 'nod-', // Avoids conflicts with component library.
-    content: [
-        './storage/framework/views/*.php',
-        './resources/views/**/*.blade.php',
-        './resources/js/**/*.vue',
-    ],
-    theme: {
-            spacing
-    },
+  prefix: 'nod-', // Avoids conflicts with component library.
+  content: [
+    './storage/framework/views/*.php',
+    './resources/views/**/*.blade.php',
+    './resources/js/**/*.vue',
+  ],
+  theme: {
+    spacing
+  },
 };
