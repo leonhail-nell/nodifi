@@ -105,8 +105,7 @@ Route::middleware([
             Route::get('dashboard', DashboardController::class)->name('dashboard');
 
             // Simple KYC Tool.
-            Route::post('search', [SimpleKycController::class, 'search'])
-                ->name('simplekyc.search');
+            Route::post('search', SimpleKycController::class)->name('simplekyc.search');
         });
     });
 
