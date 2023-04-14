@@ -49,6 +49,7 @@ class Source extends Enum implements Nodifiable
             Income::newstart()->value => static::governmentBenefits()->value,
             Income::parentingPayments()->value => static::governmentBenefits()->value,
             Income::youthAllowance()->value => static::governmentBenefits()->value,
+            Income::carerAllowance()->value => static::governmentBenefits()->value,
         ];
     }
 
