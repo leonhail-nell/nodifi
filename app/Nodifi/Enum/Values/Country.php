@@ -546,4 +546,18 @@ namespace App\Nodifi\Enum\Values;
  */
 class Country extends Value
 {
+    public static function outsideAustralia(Country|string|null $country): bool
+    {
+        // null is typically the default country value used, so we assume this to be Australia
+        if (is_null($country)) {
+            return false;
+        }
+
+        // Guard against any typos
+        if (is_null(static::tryFrom($country))) {
+            return true;
+        }
+
+        return static::from($country)->equals(static::australia()) === false;
+    }
 }

@@ -80,4 +80,52 @@ final class AddressTest extends ApplicationSubmissionTest
 
         $this->assertNull(Address::fromModel($occupancy));
     }
+
+    /**
+     * @test
+     *
+     * @dataProvider countryProvider
+     */
+    public function it_assumes_empty_country_is_australia(?string $country)
+    {
+        $occupancy = Occupancy::factory()->previous()->create([
+            'address_id' => ApplicationAddress::factory()->create([
+                'country' => $country,
+            ]),
+        ]);
+
+        $this->assertNotNull(Address::fromModel($occupancy));
+    }
+
+    /**
+     * @test
+     *
+     * @dataProvider internationalProvider
+     */
+    public function it_does_not_permit_a_non_australian_address(string $country)
+    {
+        $occupancy = Occupancy::factory()->previous()->create([
+            'address_id' => ApplicationAddress::factory()->create([
+                'country' => $country,
+            ]),
+        ]);
+
+        $this->assertNull(Address::fromModel($occupancy));
+    }
+
+    public function countryProvider(): array
+    {
+        return [
+            'Australia' => ['Australia'],
+            'Null' => [null],
+        ];
+    }
+
+    public function internationalProvider(): array
+    {
+        return [
+            'Philippines' => ['Philippines'],
+            'New Zealand' => ['New Zealand'],
+        ];
+    }
 }
