@@ -1,17 +1,17 @@
 <script setup lang="ts">
-import { NodButton, NodMiniPage, NodMiniPageHeader, NodText } from '@positivegroup/nodifi-component-library';
+import useSharedData from '@/Composables/useSharedData';
+import { NodMiniPage, NodMiniPageHeader, NodText } from '@positivegroup/nodifi-component-library';
+
+const { tenant } = useSharedData();
 </script>
 
 <template>
     <NodMiniPage class="nod-m-6">
         <template #header>
-            <NodMiniPageHeader title="Hello There!" />
+            <NodMiniPageHeader :title="`Proof of concept for tenant: ${tenant.name}`" />
         </template>
         <template #main>
-            <NodText class="text-neutral-light-2" type="display3">Lorem Ipsum</NodText>
-        </template>
-        <template #footer>
-            <NodButton text="Activate!" size="large" />
+            <NodText class="text-neutral-light-2" type="display3">{{ tenant.domain }}</NodText>
         </template>
     </NodMiniPage>
 </template>
