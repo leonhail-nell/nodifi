@@ -6,12 +6,12 @@ const { tenant } = useSharedData();
 </script>
 
 <template>
-    <NodMiniPage class="nod-m-6">
-        <template #header>
-            <NodMiniPageHeader :title="`Proof of concept for tenant: ${tenant.name}`" />
-        </template>
-        <template #main>
-            <NodText class="text-neutral-light-2" type="display3">{{ tenant.domain }}</NodText>
-        </template>
-    </NodMiniPage>
+  <NodMiniPage class="nod-m-6">
+    <template #header>
+      <NodMiniPageHeader :title="`Proof of concept for tenant: ${tenant.name}`" />
+    </template>
+    <template #main>
+      <NodText class="text-neutral-light-2" type="display3">{{ tenant.domain }}</NodText>
+    </template>
+  </NodMiniPage>
 </template>

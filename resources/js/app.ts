@@ -5,14 +5,14 @@ import { createApp, h } from 'vue';
 import './bootstrap';
 
 createInertiaApp({
-    title: (title) => `${title} - Nodifi`,
-    resolve: (name) => {
-        const pages = import.meta.glob('./Pages/**/*.vue', { eager: true });
-        return pages[`./Pages/${name}.vue`];
-    },
-    setup({ el, App, props, plugin }) {
-        createApp({ render: () => h(App, props) })
-            .use(plugin)
-            .mount(el);
-    },
+  title: (title) => `${title} - Nodifi`,
+  resolve: (name) =>
+    import(`./Pages/${name}.vue`).then((module) => {
+      return module.default;
+    }),
+  setup({ el, App, props, plugin }) {
+    createApp({ render: () => h(App, props) })
+      .use(plugin)
+      .mount(el);
+  },
 });
