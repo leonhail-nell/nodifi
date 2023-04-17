@@ -171,3 +171,21 @@ jobs:
           sudo apt-get update
           sudo apt-get install wkhtmltopdf -y
           php artisan test --verbose ${{ matrix.test-group }}
+  typecheck:
+    runs-on: ubuntu-20.04
+    steps:
+      - uses: actions/setup-node@v3
+      - uses: actions/checkout@v3
+        with:
+          node-version: 18
+      - run: npm ci
+      - run: npm run typecheck
+  lint:
+    runs-on: ubuntu-20.04
+    steps:
+      - uses: actions/setup-node@v3
+      - uses: actions/checkout@v3
+        with:
+          node-version: 18
+      - run: npm ci
+      - run: npm run lint
