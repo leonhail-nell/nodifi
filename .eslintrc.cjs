@@ -19,5 +19,6 @@ module.exports = {
     eqeqeq: ['error', 'always'],
     'vue/eqeqeq': ['error', 'always'],
     'vue/no-required-prop-with-default': ['error'],
+    'vue/no-multiple-template-root': 'off' // Not compatible with Inertia.
   },
 };
