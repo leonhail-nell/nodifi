@@ -1,11 +1,14 @@
 <script setup lang="ts">
 import useSharedData from '@/Composables/useSharedData';
+import { Head } from '@inertiajs/vue3';
 import { NodMiniPage, NodMiniPageHeader, NodText } from '@positivegroup/nodifi-component-library';
 
 const { tenant } = useSharedData();
 </script>
 
 <template>
+  <Head title="Index" />
+
   <NodMiniPage class="nod-m-6">
     <template #header>
       <NodMiniPageHeader :title="`Proof of concept for tenant: ${tenant.name}`" />
