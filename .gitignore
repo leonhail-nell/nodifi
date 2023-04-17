@@ -1,3 +1,12 @@
+/nodifidb/coverage
+/nodifidb/clover.xml
+*.code-workspace
+.env.*
+!.env.example
+.idea/
+.DS_Store
+box_private_key.pem
+
 /coverage
 /node_modules
 /public/hot

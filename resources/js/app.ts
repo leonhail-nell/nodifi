@@ -2,7 +2,6 @@ import '@/../css/app.css';
 import { createInertiaApp } from '@inertiajs/vue3';
 import '@positivegroup/nodifi-component-library/dist/style.css';
 import { createApp, h } from 'vue';
-import './bootstrap';
 
 createInertiaApp({
   title: (title) => `${title} - Nodifi`,
