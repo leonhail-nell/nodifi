@@ -50,6 +50,12 @@ class Source extends Enum implements Nodifiable
             Income::parentingPayments()->value => static::governmentBenefits()->value,
             Income::youthAllowance()->value => static::governmentBenefits()->value,
             Income::carerAllowance()->value => static::governmentBenefits()->value,
+            Income::superannuation()->value => static::investmentsDividends()->value,
+            Income::childSupport()->value => static::governmentBenefits()->value,
+            Income::childCareBenefit()->value => static::governmentBenefits()->value,
+            Income::disabilitySupportPension()->value => static::governmentBenefits()->value,
+            Income::defenceServicePension()->value => static::governmentBenefits()->value,
+            Income::familyAllowance()->value => static::governmentBenefits()->value,
         ];
     }
 
