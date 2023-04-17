@@ -21,7 +21,7 @@ final class Liability extends DataTransferObject
 
     public Frequency $expenseFrequency;
 
-    public string $financier;
+    public ?string $financier;
 
     public string $liabilityId;
 
