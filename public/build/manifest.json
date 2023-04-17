@@ -1,0 +1,25 @@
+{
+  "resources/js/Pages/IndexPage.vue": {
+    "file": "assets/IndexPage-29db4685.js",
+    "imports": [
+      "resources/js/app.ts"
+    ],
+    "isDynamicEntry": true,
+    "src": "resources/js/Pages/IndexPage.vue"
+  },
+  "resources/js/app.css": {
+    "file": "assets/app-56afad25.css",
+    "src": "resources/js/app.css"
+  },
+  "resources/js/app.ts": {
+    "css": [
+      "assets/app-56afad25.css"
+    ],
+    "dynamicImports": [
+      "resources/js/Pages/IndexPage.vue"
+    ],
+    "file": "assets/app-ee1a3cf2.js",
+    "isEntry": true,
+    "src": "resources/js/app.ts"
+  }
+}
