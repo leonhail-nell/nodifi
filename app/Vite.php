@@ -13,6 +13,6 @@ class Vite extends BaseVite
         // Vite assets should be accessed globally as we do not compile them
         // per-tenant.
         // https://tenancyforlaravel.com/docs/v3/tenancy-bootstrappers/#assets
-        return global_asset($path, $secure);
+        return global_asset($path);
     }
 }
