@@ -35,7 +35,7 @@ final class ApplicantAsset extends DataTransferObject
         return new self([
             'applicantAssetId' => $asset->id,
             'type' => $type,
-            'value' => $asset->value,
+            'value' => $asset->asset_value,
             'description' => $type?->isOther() ? $asset->asset_kind->label : null,
         ]);
     }
