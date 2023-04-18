@@ -63,6 +63,7 @@
         "spatie/enum": "^3.13",
         "spatie/laravel-webhook-client": "^3.1.8",
         "spatie/laravel-webhook-server": "^3.4.3",
+        "spatie/url": "^2.2",
         "stancl/tenancy": "^3.7",
         "stepanenko3/nova-json": "^3.1",
         "symfony/process": "^6.2.10",
