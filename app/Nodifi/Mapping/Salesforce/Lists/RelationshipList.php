@@ -3,6 +3,7 @@
 namespace App\Nodifi\Mapping\Salesforce\Lists;
 
 use App\Http\Helpers\LeadRelatedDataHelpers as Helpers;
+use App\Models\Application\Part;
 use App\Nodifi\Mapping\Salesforce\ApplicationData;
 use Illuminate\Support\Facades\Log;
 
@@ -26,6 +27,7 @@ class RelationshipList
 
     public function getList($role_list)
     {
+        Log::info($role_list);
         $channel = Helpers::getChannel();
         $partition = Helpers::getPartition($channel);
         $this->levin = ApplicationData::$levin;
@@ -52,11 +54,18 @@ class RelationshipList
                 while ($y <= count($relationships['child-parts']['data'])) {
                     $child_parts = $relationships['child-parts']['data'][$part_key]['id'];
 
+                    $childPart = Part::find($child_parts);
+
+                    if (is_null($childPart?->child_partable_id)) {
+                        $part_key++;
+                        $y++;
+                        continue;
+                    }
+
                     // get related kind
                     $related_kind = $this->getRoleType($child_parts);
 
                     Log::info('child_parts '.$child_parts, ['attributes ' => $attributes]);
-
                     //Master_Account__c
 
                     //get the related parent
@@ -79,7 +88,6 @@ class RelationshipList
                     $role_type = Helpers::getKindName('Part', $related_kind);
 
                     $relationship_list[] = $this->getRelationshipMapping($related_parent_account['Account__c'], $related_child_account['Account__c'], $role_record_type_id, $role_type, $rel_count);
-
                     $rel_count++;
                     $part_key++;
                     $y++;
