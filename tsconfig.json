@@ -21,7 +21,7 @@
     "lib": ["ESNext", "DOM"],
     "skipLibCheck": true,
     "noEmit": true,
-    "types": ["vite/client", "@types/node", "@types/ziggy-js"],
+    "types": ["unplugin-vue-define-options/macros-global", "vite/client", "@types/node", "@types/ziggy-js"],
     "paths": {
       "@/*": ["./resources/js/*"]
     },

@@ -54,8 +54,6 @@ Route::middleware([
     PreventAccessFromCentralDomains::class,
     'throttle:tenant',
 ])->group(function () {
-    Route::get('password/reset', [Api\Auth\ResetPasswordController::class, 'showForm'])->name('password.reset');
-
     Route::middleware(['internal.only'])->group(function () {
         Route::get('/api/docs/v1/', [ApiDocsController::class, 'index']);
         Route::get('/api/docs/v1/{page}', [ApiDocsController::class, 'page']);

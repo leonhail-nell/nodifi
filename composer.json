@@ -45,6 +45,7 @@
         "inertiajs/inertia-laravel": "^0.6.9",
         "laravel/envoy": "^2.8.6",
         "laravel/framework": "^10.11",
+        "laravel/fortify": "^1.17",
         "laravel/nova": "^4.24.4",
         "laravel/passport": "^11.8.7",
         "laravel/tinker": "^2.8.1",

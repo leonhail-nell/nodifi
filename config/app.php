@@ -3,6 +3,7 @@
 use App\Providers\BladeDirectivesProvider;
 use App\Providers\BoxApiServiceProvider;
 use App\Providers\CollectionServiceProvider;
+use App\Providers\FortifyServiceProvider;
 use App\Providers\GoogleDriveServiceProvider;
 use App\Providers\IntegrationsProvider;
 use App\Providers\ModelObserverProvider;
@@ -250,6 +251,7 @@ return [
         StringableServiceProvider::class,
         IntegrationsProvider::class,
         BladeDirectivesProvider::class,
+        FortifyServiceProvider::class,
     ],
 
     /*

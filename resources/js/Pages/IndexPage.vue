@@ -1,9 +1,14 @@
 <script setup lang="ts">
 import useSharedData from '@/Composables/useSharedData';
-import { Head } from '@inertiajs/vue3';
-import { NodMiniPage, NodMiniPageHeader, NodText } from '@positivegroup/nodifi-component-library';
+import { Head, router } from '@inertiajs/vue3';
+import { NodButton, NodMiniPage, NodMiniPageHeader, NodText } from '@positivegroup/nodifi-component-library';
+import route from 'ziggy-js';
 
 const { tenant } = useSharedData();
+
+const logout = () => {
+  router.post(route('logout'));
+};
 </script>
 
 <template>
@@ -15,6 +20,11 @@ const { tenant } = useSharedData();
     </template>
     <template #main>
       <NodText class="text-neutral-light-2" type="display3">{{ tenant.domain }}</NodText>
+    </template>
+    <template #footer>
+      <form @submit.prevent="logout">
+        <NodButton text="Log out" />
+      </form>
     </template>
   </NodMiniPage>
 </template>
