@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import PlainLayout from '@/Layouts/PlainLayout.vue';
 import { Head, Link, useForm } from '@inertiajs/vue3';
-import { NodButton, NodInput, NodLogo, NodText } from '@positivegroup/nodifi-component-library';
+import { NodButton, NodInput, NodLogo, NodPassword, NodText } from '@positivegroup/nodifi-component-library';
 import route from 'ziggy-js';
 
 defineProps<{
@@ -43,12 +43,11 @@ const submit = () => {
 
     <form @submit.prevent="submit">
       <NodInput class="nod-mb-6" :error="form.errors.email" styles="filled" label="Email" v-model="form.email" />
-      <NodInput
+      <NodPassword
         class="nod-mb-6"
         :error="form.errors.password"
         styles="filled"
         label="Password"
-        type="password"
         v-model="form.password"
       />
 
