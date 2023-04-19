@@ -193,7 +193,7 @@ class LeadRelatedDataHelpers
     {
         $key = array_search($array_search, array_column($resource, 'id'));
 
-        return $resource[$key]['relationships'][$relationship]['data']['id'];
+        return isset($resource[$key]['relationships'][$relationship]['data']) ? $resource[$key]['relationships'][$relationship]['data']['id'] : false;
     }
 
     public static function getRoleBelongsToFO($accounts, $resource)

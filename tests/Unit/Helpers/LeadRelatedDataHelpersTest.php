@@ -90,4 +90,51 @@ class LeadRelatedDataHelpersTest extends TenantedTestCase
         yield 'Lead TnF' => ['Lead', 'Tick n Flick', ['hybrid-tnf' => 0, 'tnf' => 1]];
         yield 'Full Application' => ['Full Application', null, ['hybrid-tnf' => 0, 'tnf' => 0]];
     }
+
+    /**
+     * @test
+     *
+     * @dataProvider childProvider
+     */
+    public function it_should_return_related_relationship_id(
+        int $partID,
+        array $resource,
+        $response
+    ) {
+        $this->assertSame($response, LeadRelatedDataHelpers::getRelatedRelationshipId($partID, 'child', $resource));
+    }
+
+    public function childProvider(): array
+    {
+        return [
+            'ChildExists' => [
+                123,
+                [
+                    [
+                        'id' => 123,
+                        'relationships' => [
+                            'child' => [
+                                'data' => [
+                                    'id' => 321,
+                                ],
+                            ],
+                        ],
+                    ],
+                ],
+                321,
+            ],
+            'ChildEmpty' => [
+                345,
+                [
+                    [
+                        'id' => 345,
+                        'relationships' => [
+                            'child' => null,
+                        ],
+                    ],
+                ],
+                false,
+            ],
+        ];
+    }
 }

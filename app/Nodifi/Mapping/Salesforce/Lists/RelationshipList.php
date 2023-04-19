@@ -3,7 +3,6 @@
 namespace App\Nodifi\Mapping\Salesforce\Lists;
 
 use App\Http\Helpers\LeadRelatedDataHelpers as Helpers;
-use App\Models\Application\Part;
 use App\Nodifi\Mapping\Salesforce\ApplicationData;
 use Illuminate\Support\Facades\Log;
 
@@ -53,14 +52,6 @@ class RelationshipList
             if (array_key_exists('child-parts', $relationships) && ! empty($relationships['child-parts']['data'])) {
                 while ($y <= count($relationships['child-parts']['data'])) {
                     $child_parts = $relationships['child-parts']['data'][$part_key]['id'];
-
-                    $childPart = Part::find($child_parts);
-
-                    if (is_null($childPart?->child_partable_id)) {
-                        $part_key++;
-                        $y++;
-                        continue;
-                    }
 
                     // get related kind
                     $related_kind = $this->getRoleType($child_parts);
