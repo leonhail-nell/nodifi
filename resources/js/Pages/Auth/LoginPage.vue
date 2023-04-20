@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import useQuery from '@/Composables/useQuery';
 import PlainLayout from '@/Layouts/PlainLayout.vue';
 import { Head, Link, useForm } from '@inertiajs/vue3';
 import { NodButton, NodInput, NodLogo, NodPassword, NodText } from '@positivegroup/nodifi-component-library';
@@ -15,6 +16,8 @@ const form = useForm({
   email: '',
   password: '',
   remember: false,
+  type: useQuery('type'),
+  redirect: useQuery('redirect'),
 });
 
 const submit = () => {
