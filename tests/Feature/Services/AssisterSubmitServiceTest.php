@@ -10,6 +10,7 @@ use App\Mail\SendMail;
 use App\Models\Application\Application;
 use App\Models\Application\Assister;
 use App\Models\Application\AssisterSubmission;
+use App\Models\Application\Calculation;
 use App\Models\Application\Lead;
 use App\Nodifi\Enum\Values\ApplicationStage;
 use App\Nodifi\Enum\Values\ApplicationStatus;
@@ -57,11 +58,11 @@ class AssisterSubmitServiceTest extends TenantedTestCase
         });
 
         tap($application->assisterSubmissions()->active()->first(), function (AssisterSubmission $assisterSubmission) {
-            $this->assertSame('fake-sf-Lead-id', $assisterSubmission->external_reference);
+            $this->assertSame('fake-sf-Lead-id-'.$assisterSubmission->application->id, $assisterSubmission->external_reference);
             $this->assertEqualsCanonicalizing([
-                'sf-lead' => 'fake-sf-Lead-id',
+                'sf-lead' => 'fake-sf-Lead-id-'.$assisterSubmission->application->id,
                 'sf-application-number' => 'fake-enquiry-number',
-                'sf-frontend-submission' => 'fake-sf-Frontend_Submission__c-id',
+                'sf-frontend-submission' => 'fake-sf-Frontend_Submission__c-id-'.$assisterSubmission->application->id,
             ], $assisterSubmission->external_data);
         });
 
@@ -419,8 +420,8 @@ class AssisterSubmitServiceTest extends TenantedTestCase
         $this->assertEquals(1, $application->assisterSubmissions()->active()->count());
 
         tap($application->assisterSubmissions()->active()->first(), function (AssisterSubmission $assisterSubmission) {
-            $this->assertSame('fake-sf-Lead-id', $assisterSubmission->external_reference);
-            $this->assertSame('fake-sf-File_Note__c-id', data_get($assisterSubmission->external_data, 'sf-file-note'));
+            $this->assertSame('fake-sf-Lead-id-'.$assisterSubmission->application->id, $assisterSubmission->external_reference);
+            $this->assertSame('fake-sf-File_Note__c-id-'.$assisterSubmission->application->id, data_get($assisterSubmission->external_data, 'sf-file-note'));
         });
 
         tap($application->fresh(), function (Application $application) {
@@ -458,8 +459,8 @@ class AssisterSubmitServiceTest extends TenantedTestCase
         $this->assertEquals(1, $application->assisterSubmissions()->active()->count());
 
         tap($application->assisterSubmissions()->active()->first(), function (AssisterSubmission $assisterSubmission) {
-            $this->assertSame('fake-sf-Lead-id', $assisterSubmission->external_reference);
-            $this->assertSame('fake-sf-Frontend_Submission__c-id', data_get($assisterSubmission->external_data, 'sf-frontend-submission'));
+            $this->assertSame('fake-sf-Lead-id-'.$assisterSubmission->application->id, $assisterSubmission->external_reference);
+            $this->assertSame('fake-sf-Frontend_Submission__c-id-'.$assisterSubmission->application->id, data_get($assisterSubmission->external_data, 'sf-frontend-submission'));
         });
 
         tap($application->fresh(), function (Application $application) {
@@ -540,8 +541,8 @@ class AssisterSubmitServiceTest extends TenantedTestCase
         });
 
         tap($application->assisterSubmissions()->active()->first(), function (AssisterSubmission $assisterSubmission) {
-            $this->assertSame('fake-sf-Lead-id', $assisterSubmission->external_reference);
-            $this->assertSame('fake-sf-Lead-id', data_get($assisterSubmission->external_data, 'sf-lead'));
+            $this->assertSame('fake-sf-Lead-id-'.$assisterSubmission->application->id, $assisterSubmission->external_reference);
+            $this->assertSame('fake-sf-Lead-id-'.$assisterSubmission->application->id, data_get($assisterSubmission->external_data, 'sf-lead'));
             $this->assertSame('fake-enquiry-number', data_get($assisterSubmission->external_data, 'sf-application-number'));
         });
 
@@ -655,12 +656,12 @@ class AssisterSubmitServiceTest extends TenantedTestCase
         });
 
         tap($application->assisterSubmissions()->active()->first(), function (AssisterSubmission $assisterSubmission) {
-            $this->assertSame('fake-sf-Lead-id', $assisterSubmission->external_reference);
+            $this->assertSame('fake-sf-Lead-id-'.$assisterSubmission->application->id, $assisterSubmission->external_reference);
             $this->assertEqualsCanonicalizing([
                 'sf-case' => 'test-case-id',
-                'sf-lead' => 'fake-sf-Lead-id',
+                'sf-lead' => 'fake-sf-Lead-id-'.$assisterSubmission->application->id,
                 'sf-application-number' => 'fake-enquiry-number',
-                'sf-frontend-submission' => 'fake-sf-Frontend_Submission__c-id',
+                'sf-frontend-submission' => 'fake-sf-Frontend_Submission__c-id-'.$assisterSubmission->application->id,
             ], $assisterSubmission->external_data);
         });
 
@@ -745,11 +746,11 @@ class AssisterSubmitServiceTest extends TenantedTestCase
         });
 
         tap($application->assisterSubmissions()->active()->first(), function (AssisterSubmission $assisterSubmission) {
-            $this->assertSame('fake-sf-Lead-id', $assisterSubmission->external_reference);
+            $this->assertSame('fake-sf-Lead-id-'.$assisterSubmission->application->id, $assisterSubmission->external_reference);
             $this->assertEqualsCanonicalizing([
-                'sf-lead' => 'fake-sf-Lead-id',
+                'sf-lead' => 'fake-sf-Lead-id-'.$assisterSubmission->application->id,
                 'sf-application-number' => 'fake-enquiry-number',
-                'sf-frontend-submission' => 'fake-sf-Frontend_Submission__c-id',
+                'sf-frontend-submission' => 'fake-sf-Frontend_Submission__c-id-'.$assisterSubmission->application->id,
             ], $assisterSubmission->external_data);
         });
 
@@ -817,11 +818,11 @@ class AssisterSubmitServiceTest extends TenantedTestCase
         });
 
         tap($application->assisterSubmissions()->active()->first(), function (AssisterSubmission $assisterSubmission) {
-            $this->assertSame('fake-sf-Lead-id', $assisterSubmission->external_reference);
+            $this->assertSame('fake-sf-Lead-id-'.$assisterSubmission->application->id, $assisterSubmission->external_reference);
             $this->assertEqualsCanonicalizing([
-                'sf-lead' => 'fake-sf-Lead-id',
+                'sf-lead' => 'fake-sf-Lead-id-'.$assisterSubmission->application->id,
                 'sf-application-number' => 'fake-enquiry-number',
-                'sf-frontend-submission' => 'fake-sf-Frontend_Submission__c-id',
+                'sf-frontend-submission' => 'fake-sf-Frontend_Submission__c-id-'.$assisterSubmission->application->id,
             ], $assisterSubmission->external_data);
         });
 
@@ -980,5 +981,45 @@ class AssisterSubmitServiceTest extends TenantedTestCase
 
         Event::assertDispatched(TriggeredService::class);
         Mail::assertSent(SendMail::class);
+    }
+
+    /** @test */
+    public function it_will_create_two_different_lead_for_same_applicant()
+    {
+        $this->app->bind(MappingService::class, fn ($app, $data) => new FakeMappingService($data));
+        $this->app->bind(SalesforceDataController::class, fn () => new FakeSalesforceController(true));
+
+        $application = Application::factory()->withFlowStatuses()->consumerIndividual()->create();
+
+        $this
+            ->postJson(route('run-service', 'assister-submit'), [
+                'data' => [
+                    'application' => $application->guid,
+                    'flow' => $application->flowStatuses->first()->flow->slug,
+                ],
+            ], $this->authenticateAs($this->resolveActor('admin')))
+            ->assertOk();
+
+        $this->assertEquals(1, $application->assisterSubmissions()->active()->count());
+
+        $application2 = Application::factory()->withFlowStatuses()->consumerIndividual()->create();
+        $application2->loan->update(['requested_required_loan_amount' => 45000]);
+
+        $this->app->bind(MappingService::class, fn ($app, $data) => new FakeMappingService($data));
+        $this->app->bind(SalesforceDataController::class, fn () => new FakeSalesforceController(true, false, $application2->loan->requested_required_loan_amount));
+
+        $this
+            ->postJson(route('run-service', 'assister-submit'), [
+                'data' => [
+                    'application' => $application2->guid,
+                    'flow' => $application2->flowStatuses->first()->flow->slug,
+                ],
+            ], $this->authenticateAs($this->resolveActor('admin')))
+            ->assertOk();
+
+        $this->assertEquals(1, $application2->assisterSubmissions()->active()->count());
+
+        $this->assertEquals(2, Calculation::where('application_name', $application->calculation->application_name)->count());
+        $this->assertNotEquals($application->assisterSubmissions()->active()->first()->external_reference, $application2->assisterSubmissions()->active()->first()->external_reference);
     }
 }

@@ -83,12 +83,12 @@ class LeadCompletedTest extends TenantedTestCase
         $this->assertEquals(1, $application->assisterSubmissions()->active()->count());
 
         tap($application->assisterSubmissions()->active()->first(), function (AssisterSubmission $assisterSubmission) {
-            $this->assertSame('fake-sf-Lead-id', $assisterSubmission->external_reference);
+            $this->assertSame('fake-sf-Lead-id-'.$assisterSubmission->application->id, $assisterSubmission->external_reference);
 
             $this->assertEqualsCanonicalizing([
-                'sf-lead' => 'fake-sf-Lead-id',
+                'sf-lead' => 'fake-sf-Lead-id-'.$assisterSubmission->application->id,
                 'sf-application-number' => 'fake-enquiry-number',
-                'sf-frontend-submission' => 'fake-sf-Frontend_Submission__c-id',
+                'sf-frontend-submission' => 'fake-sf-Frontend_Submission__c-id-'.$assisterSubmission->application->id,
             ], $assisterSubmission->external_data);
         });
 
@@ -137,12 +137,12 @@ class LeadCompletedTest extends TenantedTestCase
         $this->assertEquals(1, $application->assisterSubmissions()->active()->count());
 
         tap($application->assisterSubmissions()->active()->first(), function (AssisterSubmission $assisterSubmission) {
-            $this->assertSame('fake-sf-Case-id', $assisterSubmission->external_reference);
+            $this->assertSame('fake-sf-Case-id-'.$assisterSubmission->application->id, $assisterSubmission->external_reference);
 
             $this->assertEqualsCanonicalizing([
-                'sf-case' => 'fake-sf-Case-id',
+                'sf-case' => 'fake-sf-Case-id-'.$assisterSubmission->application->id,
                 'sf-application-number' => 'fake-case-number',
-                'sf-frontend-submission' => 'fake-sf-Frontend_Submission__c-id',
+                'sf-frontend-submission' => 'fake-sf-Frontend_Submission__c-id-'.$assisterSubmission->application->id,
             ], $assisterSubmission->external_data);
         });
 
@@ -509,10 +509,10 @@ class LeadCompletedTest extends TenantedTestCase
 
         tap($application->assisterSubmissions()->active()->first(), function (AssisterSubmission $assisterSubmission) {
             $this->assertEqualsCanonicalizing([
-                'sf-lead' => 'fake-sf-Lead-id',
+                'sf-lead' => 'fake-sf-Lead-id-'.$assisterSubmission->application->id,
                 'sf-file-note' => 'Your Name: John Doe<br />Your Email: johndoe@test.com.au<br />Your Number: 0484371494<br />State: VIC<br />Aggregator: other',
                 'sf-application-number' => 'fake-enquiry-number',
-                'sf-frontend-submission' => 'fake-sf-Frontend_Submission__c-id',
+                'sf-frontend-submission' => 'fake-sf-Frontend_Submission__c-id-'.$assisterSubmission->application->id,
             ], $assisterSubmission->external_data);
         });
     }

@@ -11,9 +11,15 @@ class FakeSalesforceController extends SalesforcePush
 {
     public static bool $success;
 
-    public function __construct($success)
+    public static bool $newApp;
+
+    public static int $leadLoanAmount;
+
+    public function __construct($success, $newApp = true, $leadLoanAmount = 32000)
     {
         self::$success = $success;
+        self::$newApp = $newApp;
+        self::$leadLoanAmount = $leadLoanAmount;
     }
 
     public static function insertSalesforceObj(string $sf_object, array $lead_data, ?Application $application = null)
@@ -26,7 +32,7 @@ class FakeSalesforceController extends SalesforcePush
             return $lead_data['Body__c'];
         }
 
-        return "fake-sf-{$sf_object}-id";
+        return "fake-sf-{$sf_object}-id-{$application->id}";
     }
 
     public static function updateSalesforceObj(string $sf_object, array $lead_data, ?Application $application = null)
@@ -55,6 +61,11 @@ class FakeSalesforceController extends SalesforcePush
 
     public static function fetchLead($data)
     {
+        if (($data['Lead_Loan_Amount__c'] != self::$leadLoanAmount) || self::$newApp) {
+            return null;
+        }
+
+        return 'fake-lead-number';
     }
 
     public static function fetchOpportunity($data)

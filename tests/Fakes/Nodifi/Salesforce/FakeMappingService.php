@@ -18,6 +18,7 @@ class FakeMappingService extends MappingService
                     'LastName' => 'PGATEST',
                     'MobilePhone' => '0484371494',
                     'Email' => 'joy.tapar@test.com',
+                    'Lead_Loan_Amount__c' => 32000,
                 ]));
             });
     }
