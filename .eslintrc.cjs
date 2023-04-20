@@ -11,11 +11,11 @@ module.exports = {
     node: true,
   },
   globals: {
-    defineProps: "readonly",
-    defineEmits: "readonly",
-    defineOptions: "readonly",
+    defineProps: 'readonly',
+    defineEmits: 'readonly',
+    defineOptions: 'readonly',
   },
-  extends: ['plugin:vue/strongly-recommended', 'eslint:recommended', '@vue/typescript/recommended', 'prettier'],
+  extends: ['plugin:vue/vue3-strongly-recommended', 'eslint:recommended', '@vue/typescript/recommended', 'prettier'],
   plugins: ['@typescript-eslint', 'functional', 'prettier'],
   rules: {
     '@typescript-eslint/await-thenable': 'error',
@@ -28,6 +28,6 @@ module.exports = {
     eqeqeq: ['error', 'always'],
     'vue/eqeqeq': ['error', 'always'],
     'vue/no-required-prop-with-default': ['error'],
-    'vue/no-multiple-template-root': 'off' // Not compatible with Inertia.
+    'vue/no-multiple-template-root': 'off', // Not compatible with Inertia.
   },
 };
