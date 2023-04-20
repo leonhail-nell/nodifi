@@ -183,6 +183,10 @@ class AppConvertService extends Service
                 break;
         }
 
+        if (! LoanType::tryFrom($loan->loan_type)?->equals(LoanType::unsecured())) {
+            $loan->personal_loan_reason = null;
+        }
+
         $loan->save();
     }
 

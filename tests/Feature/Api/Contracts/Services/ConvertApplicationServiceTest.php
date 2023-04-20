@@ -23,26 +23,26 @@ class ConvertApplicationServiceTest extends TenantedTestCase
     {
         $application = Application::factory()->commercialEntity()->create();
 
-        /** @var \App\Models\Application\Person $person1 */
-        $person1 = $application->people()->save(
+        /** @var \App\Models\Application\Person $person */
+        $person = $application->people()->save(
             Person::factory()->make()
         );
 
-        $part2 = $application->parts()->save(
+        $part = $application->parts()->save(
             Part::factory()->director()->make()
         );
 
-        $part2->parent()->associate($application->loan);
-        $part2->child()->associate($person1);
-        $part2->save();
+        $part->parent()->associate($application->loan);
+        $part->child()->associate($person);
+        $part->save();
 
-        $child1 = $application->parts()->whereIn('priority', [0, null])->skip(0)->first();
+        $child = $application->parts()->whereIn('priority', [0, null])->skip(0)->first();
 
         $data = [
             'application-type' => 'Consumer - Individual',
             'loan-type' => LoanType::unsecured(),
             'application-id' => $application->id,
-            'applicant-1-id' => $child1->child_partable_id,
+            'applicant-1-id' => $child->child_partable_id,
         ];
 
         $this
@@ -51,5 +51,44 @@ class ConvertApplicationServiceTest extends TenantedTestCase
             ])
             ->assertOk()
             ->assertJsonSchema('schemas/services/convert-application.json');
+    }
+
+    /** @test */
+    public function it_resets_personal_loan_reason_for_applications_converted_to_secured()
+    {
+        $application = Application::factory()->consumerIndividual()->create();
+
+        $application->loan->update(['loan_type' => 'Unsecured']);
+
+        /** @var \App\Models\Application\Person $person */
+        $person = $application->people()->save(
+            Person::factory()->make()
+        );
+
+        $part = $application->parts()->save(
+            Part::factory()->director()->make()
+        );
+
+        $part->parent()->associate($application->loan);
+        $part->child()->associate($person);
+        $part->save();
+
+        $child = $application->parts()->whereIn('priority', [0, null])->skip(0)->first();
+
+        $data = [
+            'application-type' => 'Consumer - Individual',
+            'loan-type' => LoanType::assetFinance(),
+            'application-id' => $application->id,
+            'applicant-1-id' => $child->child_partable_id,
+        ];
+
+        $this
+            ->postJson(route('run-service', 'convert'), [
+                'data' => $data,
+            ])
+            ->assertOk()
+            ->assertJsonSchema('schemas/services/convert-application.json');
+
+        $this->assertNull($application->refresh()->loan->personal_loan_reason);
     }
 }
