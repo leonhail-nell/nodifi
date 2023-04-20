@@ -2,7 +2,7 @@
 
 use App\Http\Controllers\Auth;
 use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\GlassesGuideController;
+use App\Http\Controllers\GlassesGuidePageController;
 use Stancl\Tenancy\Middleware\InitializeTenancyByDomain;
 
 /*
@@ -20,7 +20,7 @@ Route::middleware(['universal', InitializeTenancyByDomain::class])->group(functi
     // Inertia front end routes.
     Route::middleware('auth')->group(function () {
         Route::inertia('/', 'IndexPage');
-        Route::get('/glasses-guide', [GlassesGuideController::class, 'index']);
+        Route::get('/glasses-guide', [GlassesGuidePageController::class, 'index']);
         Route::inertia('/home', 'HomePage');
         Route::inertia('/contacts', 'ContactPage');
     });

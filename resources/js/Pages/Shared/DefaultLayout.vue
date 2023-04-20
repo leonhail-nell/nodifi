@@ -18,10 +18,10 @@ const navCollapsed = ref(false);
     <NodNavigationHeader logo="nodifi" @nav-clicked="navCollapsed = !navCollapsed" />
   </div>
   <div class="nod-flex">
-    <div class="py-5 pl-5 nod-h-[94vh]">
+    <div class="nod-h-[94vh] nod-py-5 nod-pl-5">
       <NodNavigation :data="navTreeConfig" @node-clicked="onClick($event)" :is-collapsed="navCollapsed" />
     </div>
-    <div class="p-5">
+    <div class="nod-grow nod-p-5">
       <slot />
     </div>
   </div>
