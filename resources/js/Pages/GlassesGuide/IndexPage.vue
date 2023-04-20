@@ -3,7 +3,22 @@ import { Head, router } from '@inertiajs/vue3';
 import { GlassesGuide, NodText } from '@positivegroup/nodifi-component-library';
 import { computed, ref, watch } from 'vue';
 
-type autoDetail = {
+type Manufacturer = { id: string; name: string };
+type Model = { id: string; name: string };
+type Variant = { id: string; name: string };
+type KmAdjustment = { ['adjusted-actual-km']: string; ['adjustment-amount']: string };
+type Option = { id: string; value: string };
+type VehicleDetails = {
+  imageUrl: string;
+  model: string;
+  nvic: string;
+  newPrice: string;
+};
+type TableData = {
+  headers: string[];
+  rows: string[][];
+};
+type AutoDetail = {
   averagekm: string;
   averagekmfor: string;
   averagekmthen: string;
@@ -22,31 +37,28 @@ type autoDetail = {
 
 const props = defineProps<{
   years: string[];
-  manufacturers?: { id: string; name: string }[];
-  models?: { id: string; name: string }[];
-  variants?: { id: string; name: string }[];
-  autoDetails?: autoDetail[];
-  kmAdjustment?: any;
+  manufacturers?: Manufacturer[];
+  models?: Model[];
+  variants?: Variant[];
+  autoDetails?: AutoDetail[];
+  kmAdjustment?: KmAdjustment;
 }>();
 
-const selectedVehicle = ref<autoDetail | undefined>();
-const vehicleDetails = ref<
-  | {
-      imageUrl: string;
-      model: string;
-      nvic: string;
-      newPrice: string;
-    }
-  | undefined
->();
-const tradeValues = ref({
+const selectedVehicle = ref<AutoDetail | undefined>();
+const vehicleDetails = ref<VehicleDetails | undefined>();
+const tradeValues = ref<TableData>({
   headers: ['TRADE LOW', 'TRADE', 'RETAIL VALUE'],
-  rows: [
-    ['1', '2', '3'],
-    ['1', '2', '3'],
-    ['1', '2', '3'],
-  ],
+  rows: [],
 });
+const selectedYear = ref<Option | undefined>();
+const selectedManufacturer = ref<Option | undefined>();
+const selectedModel = ref<Option | undefined>();
+const selectedVariant = ref<Option | undefined>();
+const kilometers = ref('');
+const manufacturerOptions = ref<Option[] | undefined>(undefined);
+const modelOptions = ref<Option[] | undefined>(undefined);
+const variantOptions = ref<Option[] | undefined>(undefined);
+const autoDetailOptions = ref<Option[] | undefined>(undefined);
 
 function onChangeYear() {
   selectedManufacturer.value =
@@ -57,11 +69,12 @@ function onChangeYear() {
     modelOptions.value =
     variantOptions.value =
     autoDetailOptions.value =
+    vehicleDetails.value =
       undefined;
   router.visit(window.location.origin + window.location.pathname, {
     only: ['manufacturers'],
     data: {
-      year: selectedYear.value.value,
+      year: selectedYear.value?.value,
     },
     preserveState: true,
   });
@@ -74,25 +87,31 @@ function onChangeManufacturer() {
     modelOptions.value =
     variantOptions.value =
     autoDetailOptions.value =
+    vehicleDetails.value =
       undefined;
   router.visit(window.location.origin + window.location.pathname, {
     only: ['models'],
     data: {
-      year: selectedYear.value.value,
-      manufacturer: selectedManufacturer.value.id,
+      year: selectedYear.value?.value,
+      manufacturer: selectedManufacturer.value?.id,
     },
     preserveState: true,
   });
 }
 
 function onChangeModel() {
-  selectedVariant.value = selectedVehicle.value = variantOptions.value = autoDetailOptions.value = undefined;
+  selectedVariant.value =
+    selectedVehicle.value =
+    variantOptions.value =
+    autoDetailOptions.value =
+    vehicleDetails.value =
+      undefined;
   router.visit(window.location.origin + window.location.pathname, {
     only: ['variants', 'autoDetails'],
     data: {
-      year: selectedYear.value.value,
-      manufacturer: selectedManufacturer.value.id,
-      model: selectedModel.value.id,
+      year: selectedYear.value?.value,
+      manufacturer: selectedManufacturer.value?.id,
+      model: selectedModel.value?.id,
     },
     preserveState: true,
   });
@@ -102,10 +121,10 @@ function onChangeVariant() {
   router.visit(window.location.origin + window.location.pathname, {
     only: ['variants', 'autoDetails'],
     data: {
-      year: selectedYear.value.value,
-      manufacturer: selectedManufacturer.value.id,
-      model: selectedModel.value.id,
-      variantName: selectedVariant.value.value,
+      year: selectedYear.value?.value,
+      manufacturer: selectedManufacturer.value?.id,
+      model: selectedModel.value?.id,
+      variantName: selectedVariant.value?.value,
     },
     preserveState: true,
   });
@@ -117,7 +136,7 @@ function onChangeVariantSelection(event) {
     selectedVehicle.value = vehicle;
     vehicleDetails.value = {
       imageUrl: `https://autoedgenet.com.au/Pictures/Auto/${vehicle['nvic-cur']}.jpg`,
-      model: selectedManufacturer.value.value,
+      model: selectedManufacturer.value?.value ?? '',
       nvic: vehicle['nvic-cur'],
       newPrice: vehicle['rrp'].slice(0, -2),
     };
@@ -130,11 +149,14 @@ function onChangeVariantSelection(event) {
   }
 }
 
-function onUpdateKilometers(event) {
-  console.log('update kilometers', event);
+function onUpdateKilometers() {
   router.visit(window.location.origin + window.location.pathname, {
     only: ['kmAdjustment'],
     data: {
+      year: selectedYear.value?.value,
+      manufacturer: selectedManufacturer.value?.id,
+      model: selectedModel.value?.id,
+      variantName: selectedVariant.value?.value,
       ['average-km']: selectedVehicle.value?.averagekm ?? 0,
       ['actual-km']: kilometers.value ?? 0,
       nvic: selectedVehicle.value?.['nvic-cur'] ?? '',
@@ -143,20 +165,9 @@ function onUpdateKilometers(event) {
   });
 }
 
-const selectedYear = ref();
-const selectedManufacturer = ref();
-const selectedModel = ref();
-const selectedVariant = ref();
-const kilometers = ref();
-
 const yearOptions = computed(() => {
   return props.years.map((value, idx) => ({ id: idx, value: value }));
 });
-
-const manufacturerOptions = ref<{ id: string; value: string }[] | undefined>(undefined);
-const modelOptions = ref<{ id: string; value: string }[] | undefined>(undefined);
-const variantOptions = ref<{ id: string; value: string }[] | undefined>(undefined);
-const autoDetailOptions = ref<{ id: string; value: string }[] | undefined>(undefined);
 
 watch(
   () => props.manufacturers,
@@ -187,7 +198,6 @@ watch(
   () => {
     const vehicle = props?.autoDetails?.find((vehicle) => vehicle['nvic-cur'] === selectedVehicle.value?.['nvic-cur']);
     if (vehicle) {
-      console.log('km adjustment', props.kmAdjustment);
       tradeValues.value.rows = [
         [
           `$ ${parseInt(vehicle['trade-low'].slice(0, -2))}`,
@@ -195,14 +205,16 @@ watch(
           `$ ${parseInt(vehicle.retail.slice(0, -2))}`,
         ],
         [
-          `$ ${parseInt(props.kmAdjustment['adjustment-amount']) / 3}`,
-          `$ ${parseInt(props.kmAdjustment['adjustment-amount']) / 2}`,
-          `$ ${parseInt(props.kmAdjustment['adjustment-amount'])}`,
+          `$ ${parseInt(props.kmAdjustment?.['adjustment-amount'] ?? '0') / 3}`,
+          `$ ${parseInt(props.kmAdjustment?.['adjustment-amount'] ?? '0') / 2}`,
+          `$ ${parseInt(props.kmAdjustment?.['adjustment-amount'] ?? '0')}`,
         ],
         [
-          `$ ${parseInt(vehicle['trade-low'].slice(0, -2)) + parseInt(props.kmAdjustment['adjustment-amount']) / 3}`,
-          `$ ${parseInt(vehicle.trade.slice(0, -2)) + parseInt(props.kmAdjustment['adjustment-amount']) / 2}`,
-          `$ ${parseInt(vehicle.retail.slice(0, -2)) + parseInt(props.kmAdjustment['adjustment-amount'])}`,
+          `$ ${
+            parseInt(vehicle['trade-low'].slice(0, -2)) + parseInt(props.kmAdjustment?.['adjustment-amount'] ?? '0') / 3
+          }`,
+          `$ ${parseInt(vehicle.trade.slice(0, -2)) + parseInt(props.kmAdjustment?.['adjustment-amount'] ?? '0') / 2}`,
+          `$ ${parseInt(vehicle.retail.slice(0, -2)) + parseInt(props.kmAdjustment?.['adjustment-amount'] ?? '0')}`,
         ],
       ];
     }
@@ -234,7 +246,7 @@ watch(
           @update:model="onChangeModel()"
           @update:variant="onChangeVariant()"
           @changed-variant-selection="onChangeVariantSelection($event)"
-          @update-kilometers="onUpdateKilometers($event)"
+          @clicked-update-kilometers="onUpdateKilometers()"
         />
       </div>
     </div>
