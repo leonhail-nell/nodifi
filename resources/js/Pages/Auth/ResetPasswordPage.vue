@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import PlainLayout from '@/Layouts/PlainLayout.vue';
 import { Head, useForm } from '@inertiajs/vue3';
-import { NodButton, NodInput, NodLogo, NodPassword } from '@positivegroup/nodifi-component-library';
+import { NodResetPassword } from '@positivegroup/nodifi-component-library';
 import route from 'ziggy-js';
 
 const props = defineProps<{
@@ -18,39 +18,32 @@ const form = useForm({
   password_confirmation: '',
 });
 
-const submit = () => {
-  form.post(route('password.update'), {
-    onFinish: () => form.reset('password', 'password_confirmation'),
-  });
+const submit = (email: string, password: string, password_confirmation: string) => {
+  form
+    .transform((data) => ({
+      ...data,
+      email,
+      password,
+      password_confirmation,
+    }))
+    .post(route('password.update'), {
+      onFinish: () => form.reset('password', 'password_confirmation'),
+    });
 };
 </script>
 
 <template>
   <Head title="Forgot Password" />
 
-  <div class="bg-white nod-w-80 nod-max-w-full nod-rounded-lg nod-p-6 nod-shadow-lg">
-    <div class="nod-mb-6 nod-flex nod-h-8 nod-justify-center">
-      <NodLogo logo="nodifi" />
-    </div>
-
-    <form @submit.prevent="submit">
-      <NodInput class="nod-mb-6" :error="form.errors.email" styles="filled" label="Email" v-model="form.email" />
-      <NodPassword
-        class="nod-mb-6"
-        :error="form.errors.password"
-        styles="filled"
-        label="New Password"
-        v-model="form.password"
-      />
-      <NodPassword
-        class="nod-mb-6"
-        :error="form.errors.password_confirmation"
-        styles="filled"
-        label="Confirm New Password"
-        v-model="form.password_confirmation"
-      />
-
-      <NodButton :disabled="form.processing" text="Reset Password" size="large" />
-    </form>
-  </div>
+  <NodResetPassword
+    :email="form.email"
+    :password="form.password"
+    :confirm-password="form.password_confirmation"
+    :email-error="form.errors.email ?? ''"
+    :password-error="form.errors.password ?? ''"
+    :confirm-password-error="form.errors.password_confirmation ?? ''"
+    body=""
+    :disabled="form.processing"
+    @submitted="submit"
+  />
 </template>
