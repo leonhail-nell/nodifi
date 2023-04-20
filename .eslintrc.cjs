@@ -6,6 +6,15 @@ module.exports = {
     project: './tsconfig.json',
     tsconfigRootDir: __dirname,
   },
+  env: {
+    'vue/setup-compiler-macros': true,
+    node: true,
+  },
+  globals: {
+    defineProps: "readonly",
+    defineEmits: "readonly",
+    defineOptions: "readonly",
+  },
   extends: ['plugin:vue/strongly-recommended', 'eslint:recommended', '@vue/typescript/recommended', 'prettier'],
   plugins: ['@typescript-eslint', 'functional', 'prettier'],
   rules: {

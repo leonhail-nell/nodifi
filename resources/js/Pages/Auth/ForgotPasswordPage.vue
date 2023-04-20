@@ -4,9 +4,14 @@ import { Head, useForm } from '@inertiajs/vue3';
 import { NodForgotPassword } from '@positivegroup/nodifi-component-library';
 import route from 'ziggy-js';
 
-defineProps({
-  status: String,
-});
+withDefaults(
+  defineProps<{
+    status?: string;
+  }>(),
+  {
+    status: '',
+  }
+);
 
 defineOptions({ layout: PlainLayout });
 
