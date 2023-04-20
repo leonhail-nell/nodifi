@@ -103,6 +103,8 @@ class InitPageService extends Service
                     'created_at',
                     'updated_at',
                     'remember_token',
+                    'two_factor_secret',
+                    'two_factor_recovery_codes',
                 ],
             ],
             [
