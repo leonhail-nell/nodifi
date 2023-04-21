@@ -2,37 +2,23 @@
 
 namespace App\Actions\Fortify;
 
+use App\Http\Middleware\Concerns\HandlesTokenRedirects;
 use Inertia\Inertia;
 use Laravel\Fortify\Actions\PrepareAuthenticatedSession;
-use Laravel\Passport\PersonalAccessTokenResult;
-use Spatie\Url\Url;
 
 class PrepareTokenOrAuthenticatedSession extends PrepareAuthenticatedSession
 {
+    use HandlesTokenRedirects;
+
     public function handle($request, $next)
     {
-        if ($request->input('type') === 'token' && $redirect = $this->getRedirectUrl($request)) {
+        if ($this->canRedirectWithToken($request)) {
             return Inertia::location($this->buildRedirectUrl(
-                $redirect,
+                $request,
                 $request->user()->createToken(''),
             ));
         }
 
         return parent::handle($request, $next);
-    }
-
-    private function getRedirectUrl($request): string
-    {
-        return $request->validate([
-            'redirect' => 'url',
-        ])['redirect'];
-    }
-
-    private function buildRedirectUrl(string $url, PersonalAccessTokenResult $token): string
-    {
-        return Url::fromString($url)
-            ->withQueryParameter('access_token', $token->accessToken)
-            ->withQueryParameter('exires_at', $token->token->expires_at->timestamp)
-            ->__toString();
     }
 }

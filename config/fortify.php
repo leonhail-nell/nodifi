@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Middleware\RedirectWithTokenIfAuthenticated;
 use App\Providers\RouteServiceProvider;
 use Laravel\Fortify\Features;
 use Stancl\Tenancy\Middleware\InitializeTenancyByDomain;
@@ -90,7 +91,11 @@ return [
     |
     */
 
-    'middleware' => ['universal', InitializeTenancyByDomain::class],
+    'middleware' => [
+        'universal',
+        InitializeTenancyByDomain::class,
+        RedirectWithTokenIfAuthenticated::class,
+    ],
 
     /*
     |--------------------------------------------------------------------------
