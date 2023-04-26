@@ -9,7 +9,6 @@ function onClick(event) {
     router.visit(event.url);
   }
 }
-
 const navCollapsed = ref(false);
 </script>
 
@@ -29,6 +28,6 @@ const navCollapsed = ref(false);
 
 <style>
 body {
-  background-color: rgb(224 242 254);
+  background-color: rgb(229 245 251);
 }
 </style>

@@ -28,6 +28,9 @@ class GlassesGuidePageController extends Controller {
             'kmAdjustment' => Inertia::lazy(function () use ($controller, $request) {
                 return $this->getKmAdjustment($request, $controller);
             }),
+            'vehicleSpecification' => Inertia::lazy(function () use ($controller, $request) {
+                return $this->getAutoDetailsSpecification($request, $controller);
+            }),
         ]);
     }
 
@@ -42,7 +45,17 @@ class GlassesGuidePageController extends Controller {
             ]
         ]);
         $res = $controller->run($req);
-        return $res['data']['attributes']['output'];
+
+        if (!isset($res['data']['attributes']['output'])) {
+            return [];
+        }
+
+        return collect($res['data']['attributes']['output'])->map(function ($item, $index) {
+            return [
+                'id' => $index,
+                'value' => $item
+            ];
+        })->toArray();
     }
 
     private function getManufacturers(Request $request, GlassesGuideController $controller)
@@ -63,8 +76,17 @@ class GlassesGuidePageController extends Controller {
             ]
         ]);
         $res = $controller->run($req);
-        $manufacturers = $res['data']['attributes']['output'];
-        return $manufacturers;
+
+        if (!isset($res['data']['attributes']['output'])) {
+            return [];
+        }
+
+        return collect($res['data']['attributes']['output'])->map(function ($item) {
+            return [
+                'id' => $item['id'],
+                'value' => $item['name']
+            ];
+        })->toArray();
     }
 
     private function getModels(Request $request, GlassesGuideController $controller)
@@ -86,8 +108,17 @@ class GlassesGuidePageController extends Controller {
             ]
         ]);
         $res = $controller->run($req);
-        $models = $res['data']['attributes']['output'];
-        return $models;
+
+        if (!isset($res['data']['attributes']['output'])) {
+            return [];
+        }
+
+        return collect($res['data']['attributes']['output'])->map(function ($item) {
+            return [
+                'id' => $item['id'],
+                'value' => $item['name']
+            ];
+        })->toArray();
     }
 
     private function getVariants(Request $request, GlassesGuideController $controller)
@@ -111,8 +142,17 @@ class GlassesGuidePageController extends Controller {
             ]
         ]);
         $res = $controller->run($req);
-        $variants = $res['data']['attributes']['output'];
-        return $variants;
+
+        if (!isset($res['data']['attributes']['output'])) {
+            return [];
+        }
+
+        return collect($res['data']['attributes']['output'])->map(function ($item) {
+            return [
+                'id' => $item['id'],
+                'value' => $item['name']
+            ];
+        })->toArray();
     }
 
     private function getAutoDetails(Request $request, GlassesGuideController $controller)
@@ -160,5 +200,25 @@ class GlassesGuidePageController extends Controller {
         $res = $controller->run($req);
         $kmAdjustment = $res['data']['attributes']['output'];
         return $kmAdjustment;
+    }
+
+    private function getAutoDetailsSpecification(Request $request, GlassesGuideController $controller)
+    {
+        $req = Request::create('', '', [
+            'data' => [
+                'attributes' => [
+                    'input' => [
+                        'end-point' => 'GetAutoDetailsSpecification',
+                        'params' => [
+                            'nvic' => $request->input('nvic'),
+                        ],
+                    ],
+                ],
+                'type' => 'glasses-guides',
+            ]
+        ]);
+        $res = $controller->run($req);
+        $specification = $res['data']['attributes']['output'];
+        return $specification;
     }
 }
