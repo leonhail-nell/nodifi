@@ -71,7 +71,7 @@ class ApplicationTransformTest extends TenantedTestCase
         $this->assertEquals('Monthly', data_get($response, 'data.repayment-frequency'));
         $this->assertEquals(60, data_get($response, 'data.loan-term'));
         $this->assertEquals(39000, data_get($response, 'data.referrer-commission'));
-        $this->assertEquals(sprintf('nodifi_testing_tenant-%s', $loan->application->id), data_get($response, 'data.referral-id'));
+        $this->assertEquals(sprintf('nodifitestingtenant-%s', $loan->application->id), data_get($response, 'data.referral-id'));
         $this->assertEquals($user->name, data_get($response, 'data.referral-agent'));
     }
 
@@ -123,5 +123,133 @@ class ApplicationTransformTest extends TenantedTestCase
         $this
             ->getJson(route('mycrm.application', $application))
             ->assertStatus(500);
+    }
+
+    /** @test */
+    public function it_doesnt_error_with_no_purchase()
+    {
+        /** @var Application $application */
+        $application = Application::factory()->create();
+        $application->purchases()->delete();
+
+        Loan::factory()
+            ->consumerIndividual()
+            ->withApplication($application)
+            ->create([
+                'actual_lender_quote_algorithm_slug' => 'api-personal-now-finance',
+            ]);
+
+        Passport::actingAs($this->resolveActor('admin'));
+
+        $this
+            ->getJson(route('mycrm.application', $application))
+            ->assertStatus(200);
+    }
+
+    /** @test */
+    public function it_doesnt_error_with_no_lender()
+    {
+        /** @var Application $application */
+        $application = Application::factory()->create();
+
+        Loan::factory()
+            ->consumerIndividual()
+            ->withApplication($application)
+            ->create();
+
+        Passport::actingAs($this->resolveActor('admin'));
+
+        $this
+            ->getJson(route('mycrm.application', $application))
+            ->assertStatus(200);
+    }
+
+    /** @test */
+    public function it_doesnt_error_with_no_repayment_information()
+    {
+        /** @var Application $application */
+        $application = Application::factory()->create();
+
+        Loan::factory()
+            ->consumerIndividual()
+            ->withApplication($application)
+            ->create(['actual_monthly_payments' => null, 'actual_payment_frequency' => null]);
+
+        Passport::actingAs($this->resolveActor('admin'));
+
+        $this
+            ->getJson(route('mycrm.application', $application))
+            ->assertStatus(200);
+    }
+
+    /** @test */
+    public function it_doesnt_resolve_parent_kind_if_motor_vehicle()
+    {
+        Passport::actingAs($this->resolveActor('admin'));
+
+        $user = User::factory()->create();
+
+        $application = Application::factory()->create([
+            'credit_officer_name' => $user->name,
+            'credit_officer_user_id' => $user->id,
+            'source_external_reference' => 'Lixi-edcf2e5b-9ddd-4d59-bd90-23413ce82f34 (LoanScenario-4726320-)',
+        ]);
+
+        Loan::factory()
+            ->consumerIndividual()
+            ->withApplication($application)
+            ->create([
+                'actual_lender_quote_algorithm_slug' => 'api-personal-now-finance',
+            ]);
+
+        Purchase::factory()
+            ->motorVehicle()
+            ->withApplication($application)
+            ->create([
+                'kind_id' => '9-2',
+            ]);
+
+        $response = $this
+            ->getJson(route('mycrm.application', [$application->id]))
+            ->assertSuccessful();
+
+        $this->assertEquals('Motor Vehicle', $response->json('data.security-type'));
+
+    }
+
+    /** @test */
+    public function it_uses_parent_kind_for_not_motor_vehicle()
+    {
+        $this->withoutExceptionHandling();
+
+        Passport::actingAs($this->resolveActor('admin'));
+
+        $user = User::factory()->create();
+
+        $application = Application::factory()->create([
+            'credit_officer_name' => $user->name,
+            'credit_officer_user_id' => $user->id,
+            'source_external_reference' => 'Lixi-edcf2e5b-9ddd-4d59-bd90-23413ce82f34 (LoanScenario-4726320-)',
+        ]);
+
+        Loan::factory()
+            ->consumerIndividual()
+            ->withApplication($application)
+            ->create([
+                'actual_lender_quote_algorithm_slug' => 'api-personal-now-finance',
+            ]);
+
+        Purchase::factory()
+            ->motorVehicle()
+            ->withApplication($application)
+            ->create([
+                'kind_id' => '9-38',
+            ]);
+
+        $response = $this
+            ->getJson(route('mycrm.application', [$application->id]))
+            ->assertSuccessful();
+
+        $this->assertEquals('Real Estate - Established', $response->json('data.security-type'));
     }
 }

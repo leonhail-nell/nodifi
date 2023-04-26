@@ -9,6 +9,7 @@ use App\Models\Application\Lead;
 use App\Models\Application\LenderQuoteAlgorithm;
 use App\Models\Application\Loan;
 use App\Models\Application\Person;
+use App\Models\Application\Purchase;
 use App\Nodifi\Enum\Values\ApplicationType;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Str;
@@ -561,6 +562,18 @@ class ApplicationTest extends TenantedTestCase
         $this->assertFalse($application->isCommercial());
     }
 
+    /**
+     * @test
+     *
+     * @dataProvider purchaseKindProvider
+     */
+    public function it_uses_correct_security_type(string $kindId, string $securityType)
+    {
+        $purchase = Purchase::factory(['kind_id' => $kindId])->withApplication()->create();
+
+        $this->assertEquals($securityType, $purchase->application->securityType());
+    }
+
     public function commercialApplicationTypeProvider(): array
     {
         return [
@@ -611,6 +624,14 @@ class ApplicationTest extends TenantedTestCase
             'Assister with no lender' => [null, 'Assister', 'nod-asset-pepper'],
             'Lender' => ['nod-asset-angle', 'Lender', 'nod-asset-pepper'],
             'Null' => ['nod-asset-angle', null, 'nod-asset-pepper'],
+        ];
+    }
+
+    public function purchaseKindProvider(): array
+    {
+        return [
+            'Motor Vehicle' => ['9-2', 'Motor Vehicle'],
+            'Marine Engine' => ['9-11', 'Leisure Goods'],
         ];
     }
 }

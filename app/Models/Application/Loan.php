@@ -300,10 +300,10 @@ class Loan extends Model
 
     public function getRepayment(): float
     {
-        return call_user_func([
+        return $this->actual_monthly_payments ? call_user_func([
             NormalisePaymentFrequency::make(Frequency::monthly(),
                 $this->actual_monthly_payments),
-            sprintf('to%s', $this->actual_payment_frequency),
-        ]);
+            sprintf('to%s', $this->actual_payment_frequency ?? 'Monthly'),
+        ]) : 0;
     }
 }

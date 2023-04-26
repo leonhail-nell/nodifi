@@ -16,7 +16,7 @@ class MyCrmApplicationController
         abort_if(
             is_null($application->loan),
             Response::HTTP_INTERNAL_SERVER_ERROR,
-            'Application integrity check failed.'
+            'Application integrity check failed (Missing Loan)'
         );
 
         abort_unless(

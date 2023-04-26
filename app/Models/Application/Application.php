@@ -14,6 +14,7 @@ use App\Nodifi\Enum\Kinds\Business as BusinessKind;
 use App\Nodifi\Enum\Kinds\Loan as LoanKind;
 use App\Nodifi\Enum\Kinds\Part as PartKind;
 use App\Nodifi\Enum\Kinds\Person as PersonKind;
+use App\Nodifi\Enum\Kinds\Purchase as PurchaseEnum;
 use App\Nodifi\Enum\Values\ApplicationStage;
 use App\Nodifi\Enum\Values\ApplicationStatus;
 use App\Nodifi\Enum\Values\ApplicationTarget;
@@ -1080,5 +1081,14 @@ class Application extends Model
         }
 
         return Str::of($this->source_external_reference)->between('(', ')')->toString();
+    }
+
+    public function securityType(): ?string
+    {
+        if ($this->purchases->first()?->kind_id == PurchaseEnum::motorVehicle()->value) {
+            return PurchaseEnum::motorVehicle()->label;
+        }
+
+        return $this->purchases->first()?->kind->parent?->name;
     }
 }
