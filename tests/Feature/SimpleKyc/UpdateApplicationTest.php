@@ -7,6 +7,9 @@ use App\Nodifi\SimpleKyc\Resources\Application;
 use BadMethodCallException;
 use Illuminate\Support\Facades\App;
 
+/**
+ * @group SimpleKyc
+ */
 class UpdateApplicationTest extends SimpleKycTest
 {
     /**

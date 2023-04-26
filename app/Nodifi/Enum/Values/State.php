@@ -29,8 +29,12 @@ class State extends Value
     /**
      * @throws \InvalidArgumentException
      */
-    public static function fromAbbreviation(string $state): self
+    public static function fromAbbreviation(?string $state): ?self
     {
+        if (blank($state)) {
+            return null;
+        }
+
         switch ($state) {
             case 'ACT': return self::australianCapitalTerritory();
             case 'NSW': return self::newSouthWales();

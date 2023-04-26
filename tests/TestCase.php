@@ -6,6 +6,7 @@ use App\Nodifi\Facades\NodifiData;
 use App\User;
 use Exception;
 use Illuminate\Foundation\Testing\TestCase as BaseTestCase;
+use Illuminate\Http\Request;
 use Illuminate\Support\Str;
 use Illuminate\Testing\Assert;
 use Illuminate\Testing\TestResponse;
@@ -91,6 +92,23 @@ abstract class TestCase extends BaseTestCase
 
             $user->save();
         });
+    }
+
+    public function assertSignedRoute(string $actual, string $name = null, array $parameters = []): self
+    {
+        $request = Request::create($actual);
+
+        $this->assertTrue($request->hasValidSignature(), 'The URL is not a valid signed route.');
+
+        $this->assertSame(
+            app('url')->to(route($name, $parameters)),
+            $request->fullUrlWithoutQuery([
+                'signature',
+                'expires',
+            ])
+        );
+
+        return $this;
     }
 
     public function simulateProduction(): void

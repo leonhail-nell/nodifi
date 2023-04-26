@@ -11,6 +11,9 @@ use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\Date;
 use Tests\TestCase;
 
+/**
+ * @group SimpleKyc
+ */
 class GetApplicationStatusTest extends TestCase
 {
     protected FakeSimpleKycClient $client;

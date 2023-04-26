@@ -1,21 +1,27 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Http\Controllers\Api;
 
+use App\DataTransferObjects\Kyc\SearchResult;
 use App\Nodifi\SimpleKyc\Exceptions\LoginFailedException;
 use App\Nodifi\SimpleKyc\Exceptions\SimpleKycClientException;
 use App\Nodifi\SimpleKyc\Verify\Contracts\Client;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 
-class SimpleKycController
+class KycSearchController
 {
     public function __invoke(Request $request, Client $simpleKycClient)
     {
         try {
             return collect(
-                $simpleKycClient->search($request->input('searchTerm'))->data->matches
-            )->map->toArray();
+                collect($simpleKycClient->search($request->input('searchTerm'))->data->matches)
+            )
+            ->flatten(1)
+            ->map(fn ($result) => SearchResult::fromProvider($result))
+            ->map->toArray();
         } catch (SimpleKycClientException|LoginFailedException $e) {
             return response()->json([
                 'error' => $e->getMessage(),

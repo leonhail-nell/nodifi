@@ -1,6 +1,6 @@
 <?php
 
-namespace Tests\Feature\SimpleKyc;
+namespace Tests\Feature\Controllers;
 
 use Illuminate\Http\Response;
 use Sammyjo20\Saloon\Http\MockResponse;
@@ -12,7 +12,7 @@ use Tests\TenantedTestCase;
 /**
  * @group SimpleKyc
  */
-class SimpleKycControllerTest extends TenantedTestCase
+class KycSearchControllerTest extends TenantedTestCase
 {
     use MatchesSnapshots;
     use HasPayloads;
@@ -35,7 +35,7 @@ class SimpleKycControllerTest extends TenantedTestCase
         ]);
 
         $response = $this
-            ->postJson(route('simplekyc.search'), [
+            ->postJson(route('kyc.search'), [
                 'searchTerm' => 'Nodifi',
             ], $this->authenticateAsActor())
             ->assertOk();
@@ -54,7 +54,7 @@ class SimpleKycControllerTest extends TenantedTestCase
         ]);
 
         $this
-            ->postJson(route('simplekyc.search'), [
+            ->postJson(route('kyc.search'), [
                 'searchTerm' => 'Nodifi',
             ], $this->authenticateAsActor())
             ->assertStatus(Response::HTTP_BAD_REQUEST);
@@ -73,7 +73,7 @@ class SimpleKycControllerTest extends TenantedTestCase
         ]);
 
         $this
-            ->postJson(route('simplekyc.search'), [
+            ->postJson(route('kyc.search'), [
                 'searchTerm' => 'Nodifi',
             ], $this->authenticateAsActor())
             ->assertStatus(Response::HTTP_BAD_REQUEST);
@@ -90,7 +90,7 @@ class SimpleKycControllerTest extends TenantedTestCase
         ]);
 
         $this
-            ->postJson(route('simplekyc.search'), [
+            ->postJson(route('kyc.search'), [
                 'searchTerm' => 'Nodifi',
             ], $this->authenticateAsActor())
             ->assertStatus(Response::HTTP_BAD_REQUEST);
@@ -113,7 +113,7 @@ class SimpleKycControllerTest extends TenantedTestCase
         ]);
 
         $this
-            ->postJson(route('simplekyc.search'), [
+            ->postJson(route('kyc.search'), [
                 'searchTerm' => 'Nodifi',
             ], $this->authenticateAsActor())
             ->assertStatus(Response::HTTP_BAD_REQUEST);
@@ -132,7 +132,7 @@ class SimpleKycControllerTest extends TenantedTestCase
         ]);
 
         $this
-            ->postJson(route('simplekyc.search'), [
+            ->postJson(route('kyc.search'), [
                 'searchTerm' => 'Nodifi',
             ], $this->authenticateAsActor())
             ->assertStatus(Response::HTTP_BAD_REQUEST);
@@ -144,7 +144,7 @@ class SimpleKycControllerTest extends TenantedTestCase
     public function it_authorises_user()
     {
         $this
-            ->postJson(route('simplekyc.search'), [
+            ->postJson(route('kyc.search'), [
                 'searchTerm' => 'Nodifi',
             ])
             ->assertUnauthorized();

@@ -375,11 +375,9 @@ class Person extends Model
         });
     }
 
-    public function name()
+    public function name(): ?string
     {
-        $name = trim("$this->first_name $this->last_name");
-
-        return strlen($name) ? $name : null;
+        return Str::of("{$this->first_name} {$this->last_name}")->squish()->toString() ?: null;
     }
 
     public function getCurrentOccupancyAttribute(): Occupancy

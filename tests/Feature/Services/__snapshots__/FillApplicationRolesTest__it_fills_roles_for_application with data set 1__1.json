@@ -28,7 +28,7 @@
                 "street_type": "Street",
                 "street_name": "Shelley",
                 "suburb": "Sydney",
-                "state": "NSW",
+                "state": "New South Wales",
                 "postcode": "2000",
                 "country": "AU"
             }
@@ -77,7 +77,7 @@
                             "street_type": "Street",
                             "street_name": "Shelley",
                             "suburb": "Sydney",
-                            "state": "NSW",
+                            "state": "New South Wales",
                             "postcode": "2000",
                             "country": "AU"
                         }
@@ -127,7 +127,7 @@
                             "street_type": "Road",
                             "street_name": "Yanko",
                             "suburb": "West Pymble",
-                            "state": "NSW",
+                            "state": "New South Wales",
                             "postcode": "2073",
                             "country": "AU"
                         }
@@ -177,7 +177,7 @@
                             "street_type": "Street",
                             "street_name": "Cardinal",
                             "suburb": "Mosman",
-                            "state": "NSW",
+                            "state": "New South Wales",
                             "postcode": "2088",
                             "country": "AU"
                         }
@@ -227,7 +227,7 @@
                             "street_type": "Avenue",
                             "street_name": "Somerset",
                             "suburb": "North Turramurra",
-                            "state": "NSW",
+                            "state": "New South Wales",
                             "postcode": "2074",
                             "country": "AU"
                         }
@@ -277,7 +277,7 @@
                             "street_type": "Street",
                             "street_name": "Maida",
                             "suburb": "Lilyfield",
-                            "state": "NSW",
+                            "state": "New South Wales",
                             "postcode": "2040",
                             "country": "AU"
                         }
@@ -327,7 +327,7 @@
                             "street_type": "Road",
                             "street_name": "Commercial",
                             "suburb": "Lilyfield",
-                            "state": "NSW",
+                            "state": "New South Wales",
                             "postcode": "2040",
                             "country": "AU"
                         }
@@ -377,7 +377,7 @@
                             "street_type": "Street",
                             "street_name": "Annandale",
                             "suburb": "Annandale",
-                            "state": "NSW",
+                            "state": "New South Wales",
                             "postcode": "2038",
                             "country": "AU"
                         }
@@ -427,7 +427,7 @@
                             "street_type": "Road",
                             "street_name": "Glenmore",
                             "suburb": "Paddington",
-                            "state": "NSW",
+                            "state": "New South Wales",
                             "postcode": "2021",
                             "country": "AU"
                         }

@@ -1,6 +1,6 @@
 <?php
 
-namespace Tests\Feature\Services;
+namespace Tests\Feature\Webhooks;
 
 use App\Events\Application\UpdatedWebhook;
 use App\Models\Application\Application;

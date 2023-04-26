@@ -5,16 +5,22 @@ declare(strict_types=1);
 namespace App\Nodifi\SimpleKyc\Verify;
 
 use App\Lenders\Integrations\SimpleKyc\Credentials\SimpleKyc;
+use App\Nodifi\Enum\Kyc\SimpleKyc\ApplicationResponseType;
+use App\Nodifi\Enum\Kyc\SimpleKyc\ReportType;
 use App\Nodifi\SimpleKyc\Exceptions\SimpleKycClientException;
 use App\Nodifi\SimpleKyc\Verify\Contracts\Client;
 use App\Nodifi\SimpleKyc\Verify\Requests\Connector;
 use App\Nodifi\SimpleKyc\Verify\Requests\CreateApplication as CreateApplicationRequest;
+use App\Nodifi\SimpleKyc\Verify\Requests\GetAllReports;
 use App\Nodifi\SimpleKyc\Verify\Requests\GetApplicationData;
+use App\Nodifi\SimpleKyc\Verify\Requests\GetReport;
 use App\Nodifi\SimpleKyc\Verify\Requests\Login as LoginRequest;
 use App\Nodifi\SimpleKyc\Verify\Requests\Request;
 use App\Nodifi\SimpleKyc\Verify\Requests\Search as SearchRequest;
 use App\Nodifi\SimpleKyc\Verify\Resources\CreateApplicationApiResponse;
+use App\Nodifi\SimpleKyc\Verify\Resources\GetAllReportsResponse;
 use App\Nodifi\SimpleKyc\Verify\Resources\GetApplicationDataApiResponse;
+use App\Nodifi\SimpleKyc\Verify\Resources\GetReportResponse;
 use App\Nodifi\SimpleKyc\Verify\Resources\SearchApiResponse;
 use Illuminate\Contracts\Cache\Repository;
 use Illuminate\Http\Response;
@@ -54,10 +60,14 @@ class SimpleKycVerifyClient implements Client
         )->dto();
     }
 
-    public function createApplication(string $abn, string $acn): CreateApplicationApiResponse
-    {
+    public function createApplication(
+        string $abn,
+        string $acn,
+        ApplicationResponseType $type = ApplicationResponseType::Simple,
+        ?string $pcn = null
+    ): CreateApplicationApiResponse {
         return $this->request(
-            CreateApplicationRequest::make($abn, $acn)->setToken($this->token())
+            CreateApplicationRequest::make($abn, $acn, $type, $pcn)->setToken($this->token())
         )->dto();
     }
 
@@ -65,6 +75,20 @@ class SimpleKycVerifyClient implements Client
     {
         return $this->request(
             GetApplicationData::make($applicationId)->setToken($this->token())
+        )->dto();
+    }
+
+    public function getAllReports(string $applicationId): GetAllReportsResponse
+    {
+        return $this->request(
+            GetAllReports::make($applicationId)->setToken($this->token())
+        )->dto();
+    }
+
+    public function getReport(string $applicationId, string $hash, ReportType $type): GetReportResponse
+    {
+        return $this->request(
+            GetReport::make($applicationId, $hash, $type)->setToken($this->token())
         )->dto();
     }
 

@@ -12,6 +12,9 @@ use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Config;
 use Illuminate\Support\Facades\Date;
 
+/**
+ * @group SimpleKyc
+ */
 class SimpleKycClientTest extends SimpleKycTest
 {
     /**

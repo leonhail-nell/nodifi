@@ -28,7 +28,7 @@
                 "street_type": "Avenue",
                 "street_name": "Centro",
                 "suburb": "Subiaco",
-                "state": "WA",
+                "state": "Western Australia",
                 "postcode": "6008",
                 "country": "AU"
             }
@@ -77,7 +77,35 @@
                             "street_type": "Street",
                             "street_name": "Coogee",
                             "suburb": "Mount Hawthorn",
-                            "state": "WA",
+                            "state": "Western Australia",
+                            "postcode": "6016",
+                            "country": "AU"
+                        }
+                    },
+                    {
+                        "data": {
+                            "occupancy_situation": "Current"
+                        },
+                        "address": {
+                            "street_number": "160",
+                            "street_type": "Street",
+                            "street_name": "Coogee",
+                            "suburb": "Mount Hawthorn",
+                            "state": "Western Australia",
+                            "postcode": "6016",
+                            "country": "AU"
+                        }
+                    },
+                    {
+                        "data": {
+                            "occupancy_situation": "Current"
+                        },
+                        "address": {
+                            "street_number": "160",
+                            "street_type": "Street",
+                            "street_name": "Coogee",
+                            "suburb": "Mount Hawthorn",
+                            "state": "Western Australia",
                             "postcode": "6016",
                             "country": "AU"
                         }
@@ -127,7 +155,35 @@
                             "street_type": "Street",
                             "street_name": "Coogee",
                             "suburb": "Mount Hawthorn",
-                            "state": "WA",
+                            "state": "Western Australia",
+                            "postcode": "6016",
+                            "country": "AU"
+                        }
+                    },
+                    {
+                        "data": {
+                            "occupancy_situation": "Current"
+                        },
+                        "address": {
+                            "street_number": "160",
+                            "street_type": "Street",
+                            "street_name": "Coogee",
+                            "suburb": "Mount Hawthorn",
+                            "state": "Western Australia",
+                            "postcode": "6016",
+                            "country": "AU"
+                        }
+                    },
+                    {
+                        "data": {
+                            "occupancy_situation": "Current"
+                        },
+                        "address": {
+                            "street_number": "160",
+                            "street_type": "Street",
+                            "street_name": "Coogee",
+                            "suburb": "Mount Hawthorn",
+                            "state": "Western Australia",
                             "postcode": "6016",
                             "country": "AU"
                         }
@@ -177,7 +233,35 @@
                             "street_type": "Street",
                             "street_name": "Coogee",
                             "suburb": "Mount Hawthorn",
-                            "state": "WA",
+                            "state": "Western Australia",
+                            "postcode": "6016",
+                            "country": "AU"
+                        }
+                    },
+                    {
+                        "data": {
+                            "occupancy_situation": "Current"
+                        },
+                        "address": {
+                            "street_number": "160",
+                            "street_type": "Street",
+                            "street_name": "Coogee",
+                            "suburb": "Mount Hawthorn",
+                            "state": "Western Australia",
+                            "postcode": "6016",
+                            "country": "AU"
+                        }
+                    },
+                    {
+                        "data": {
+                            "occupancy_situation": "Current"
+                        },
+                        "address": {
+                            "street_number": "160",
+                            "street_type": "Street",
+                            "street_name": "Coogee",
+                            "suburb": "Mount Hawthorn",
+                            "state": "Western Australia",
                             "postcode": "6016",
                             "country": "AU"
                         }

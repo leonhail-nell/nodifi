@@ -15,6 +15,7 @@ use Illuminate\Database\Eloquent\Relations\Relation;
 use Illuminate\Foundation\Application;
 use Illuminate\Queue\Events\JobFailed;
 use Illuminate\Support\Facades\Date;
+use Illuminate\Support\Facades\URL;
 use Illuminate\Support\ServiceProvider;
 use Laravel\Passport\Passport;
 use Queue;
@@ -56,6 +57,28 @@ class AppServiceProvider extends ServiceProvider
                 return array_reduce($states, fn ($factory, $state) => $factory->{$state}(), $this);
             });
         }
+
+        URL::macro('tenantTemporarySignedRoute', function ($name, $expiration, $parameters = [], $absolute = true) {
+            /** @var \Illuminate\Routing\UrlGenerator $this */
+            return $this->tenantSignedRoute($name, $parameters, $expiration, $absolute);
+        });
+
+        URL::macro('tenantSignedRoute', function ($name, $parameters = [], $expiration = null, $absolute = true) {
+            /** @var \Illuminate\Routing\UrlGenerator $this */
+            if ($domain = tenant()->domains?->first()?->domain) {
+                $original = $this->formatHostUsing; // @phpstan-ignore-line
+
+                $url = $this
+                    ->formatHostUsing(fn () => sprintf('%s://%s', $this->request->getScheme(), $domain)) // @phpstan-ignore-line
+                    ->signedRoute($name, $parameters, $expiration, $absolute);
+
+                $this->formatHostUsing = $original ?: null; // @phpstan-ignore-line
+
+                return $url;
+            }
+
+            return URL::signedRoute($name, $parameters, $expiration, $absolute);
+        });
     }
 
     /**

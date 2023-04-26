@@ -8,6 +8,9 @@ use App\Nodifi\SimpleKyc\SimpleKycError;
 use Tests\Concerns\HasPayloads;
 use Tests\TestCase;
 
+/**
+ * @group SimpleKyc
+ */
 class ApiErrorTest extends TestCase
 {
     use HasPayloads;

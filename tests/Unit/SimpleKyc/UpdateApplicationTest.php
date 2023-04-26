@@ -9,6 +9,9 @@ use BadMethodCallException;
 use Illuminate\Support\Facades\App;
 use Tests\TestCase;
 
+/**
+ * @group SimpleKyc
+ */
 class UpdateApplicationTest extends TestCase
 {
     /**

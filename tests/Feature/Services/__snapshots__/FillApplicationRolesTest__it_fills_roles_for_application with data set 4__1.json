@@ -28,7 +28,7 @@
                 "street_type": "Street",
                 "street_name": "Macquarie",
                 "suburb": "Belmont",
-                "state": "NSW",
+                "state": "New South Wales",
                 "postcode": "2280",
                 "country": "AU"
             }
@@ -76,8 +76,8 @@
                             "street_number": "50",
                             "street_type": "Street",
                             "street_name": "Robertson",
-                            "suburb": "",
-                            "state": "NSW",
+                            "suburb": "Kurrajong",
+                            "state": "New South Wales",
                             "postcode": "2758",
                             "country": "AU"
                         }
@@ -126,8 +126,8 @@
                             "street_number": "15",
                             "street_type": "Crescent",
                             "street_name": "Greenway",
-                            "suburb": "",
-                            "state": "NSW",
+                            "suburb": "Windsor",
+                            "state": "New South Wales",
                             "postcode": "2756",
                             "country": "AU"
                         }
@@ -163,8 +163,8 @@
                         "street_number": "50",
                         "street_type": "Street",
                         "street_name": "Robertson",
-                        "suburb": "",
-                        "state": "NSW",
+                        "suburb": "Kurrajong",
+                        "state": "New South Wales",
                         "postcode": "2758",
                         "country": "AU"
                     }
@@ -201,7 +201,7 @@
                         "street_type": "Road",
                         "street_name": "Manns",
                         "suburb": "Wilberforce",
-                        "state": "NSW",
+                        "state": "New South Wales",
                         "postcode": "2756",
                         "country": "AU"
                     }

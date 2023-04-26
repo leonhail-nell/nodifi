@@ -5,7 +5,10 @@ namespace Tests\Unit\Models;
 use App\Lenders\Integrations\NowFinance\Credentials\Unsecured as NowFinanceUnsecured;
 use App\Models\Application\Connector;
 use App\Models\Application\ConnectorType;
+use App\Nodifi\Enum\RoleName;
+use App\Role;
 use App\User;
+use Illuminate\Database\Eloquent\Model;
 use Tests\TenantedTestCase;
 
 class UserTest extends TenantedTestCase
@@ -90,5 +93,47 @@ class UserTest extends TenantedTestCase
 
             $this->assertTrue($connector->owner->is($user));
         });
+    }
+
+    /** @test */
+    public function it_determines_user_has_single_role()
+    {
+        Model::preventLazyLoading();
+
+        /** @var \App\User */
+        $user = User::factory()->admin()->create();
+
+        $this->assertTrue($user->hasRole(RoleName::Admin->value));
+        $this->assertTrue($user->hasRole([
+            RoleName::Admin->value,
+        ]));
+
+        $this->assertFalse($user->hasRole(RoleName::GroupAppManager->value));
+        $this->assertFalse($user->hasRole([
+            RoleName::GroupAppManager->value,
+        ]));
+
+        $this->assertTrue($user->hasRole(RoleName::Admin));
+        $this->assertTrue($user->hasRole([
+            RoleName::Admin,
+        ]));
+
+        $this->assertFalse($user->hasRole(RoleName::GroupAppManager));
+        $this->assertFalse($user->hasRole([
+            RoleName::GroupAppManager,
+        ]));
+    }
+
+    /** @test */
+    public function it_ignores_inactive_roles()
+    {
+        $user = User::factory()->create();
+        $user->roles()->save(
+            Role::factory()->inactive()->make([
+                'name' => 'inactive',
+            ])
+        );
+
+        $this->assertFalse($user->hasRole('inactive'));
     }
 }

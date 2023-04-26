@@ -7,6 +7,9 @@ use App\Nodifi\SimpleKyc\Exceptions\LoginFailedException;
 use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\Config;
 
+/**
+ * @group SimpleKyc
+ */
 class LoginTest extends SimpleKycTest
 {
     /**

@@ -11,6 +11,9 @@ use App\Nodifi\SimpleKyc\Resources\Response\GetApplicationTreeServiceResponse;
 use Illuminate\Support\Facades\App;
 use Spatie\Snapshots\MatchesSnapshots;
 
+/**
+ * @group SimpleKyc
+ */
 class ApplicationTreeServicesTest extends SimpleKycTest
 {
     use MatchesSnapshots;

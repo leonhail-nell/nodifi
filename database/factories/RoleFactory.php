@@ -18,4 +18,18 @@ class RoleFactory extends Factory
             'name' => $this->faker->name(),
         ];
     }
+
+    public function active()
+    {
+        return $this->state(fn () => [
+            'active' => 1,
+        ]);
+    }
+
+    public function inactive()
+    {
+        return $this->state(fn () => [
+            'active' => 0,
+        ]);
+    }
 }

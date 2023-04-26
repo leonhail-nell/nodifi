@@ -1,0 +1,14 @@
+{
+    "id": "1111-4444-2222-3333",
+    "entity": {
+        "name": "Loan Market Asset Finance",
+        "type": "Australian Private Company"
+    },
+    "abn": "89105230019",
+    "acn": "105230019",
+    "source": "SimpleKYC",
+    "status": {
+        "source": "ABR",
+        "value": "Active"
+    }
+}

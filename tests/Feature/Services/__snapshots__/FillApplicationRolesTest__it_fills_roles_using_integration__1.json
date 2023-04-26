@@ -28,7 +28,7 @@
                 "street_type": "Street",
                 "street_name": "Kent",
                 "suburb": "Sydney",
-                "state": "NSW",
+                "state": "New South Wales",
                 "postcode": "2000",
                 "country": "AU"
             }
@@ -76,8 +76,22 @@
                             "street_number": "9",
                             "street_type": "Porlier",
                             "street_name": "Calle General Diaz",
-                            "suburb": "",
-                            "state": "",
+                            "suburb": "Madrid",
+                            "state": null,
+                            "postcode": "28001",
+                            "country": "ES"
+                        }
+                    },
+                    {
+                        "data": {
+                            "occupancy_situation": "Current"
+                        },
+                        "address": {
+                            "street_number": "9",
+                            "street_type": "Porlier",
+                            "street_name": "Calle General Diaz",
+                            "suburb": "Madrid",
+                            "state": null,
                             "postcode": "28001",
                             "country": "ES"
                         }
@@ -127,7 +141,21 @@
                             "street_type": "Street",
                             "street_name": "11-15 Alexander",
                             "suburb": "Coogee",
-                            "state": "NSW",
+                            "state": "New South Wales",
+                            "postcode": "2034",
+                            "country": "AU"
+                        }
+                    },
+                    {
+                        "data": {
+                            "occupancy_situation": "Current"
+                        },
+                        "address": {
+                            "street_number": "19",
+                            "street_type": "Street",
+                            "street_name": "11-15 Alexander",
+                            "suburb": "Coogee",
+                            "state": "New South Wales",
                             "postcode": "2034",
                             "country": "AU"
                         }
@@ -177,7 +205,7 @@
                             "street_type": "Street",
                             "street_name": "Ralph",
                             "suburb": "Alexandria",
-                            "state": "NSW",
+                            "state": "New South Wales",
                             "postcode": "2015",
                             "country": "AU"
                         }
@@ -226,8 +254,22 @@
                             "street_number": "9",
                             "street_type": "Porlier",
                             "street_name": "Calle General Diaz",
-                            "suburb": "",
-                            "state": "",
+                            "suburb": "Madrid",
+                            "state": null,
+                            "postcode": "28001",
+                            "country": "ES"
+                        }
+                    },
+                    {
+                        "data": {
+                            "occupancy_situation": "Current"
+                        },
+                        "address": {
+                            "street_number": "9",
+                            "street_type": "Porlier",
+                            "street_name": "Calle General Diaz",
+                            "suburb": "Madrid",
+                            "state": null,
                             "postcode": "28001",
                             "country": "ES"
                         }
@@ -277,7 +319,21 @@
                             "street_type": "Street",
                             "street_name": "11-15 Alexander",
                             "suburb": "Coogee",
-                            "state": "NSW",
+                            "state": "New South Wales",
+                            "postcode": "2034",
+                            "country": "AU"
+                        }
+                    },
+                    {
+                        "data": {
+                            "occupancy_situation": "Current"
+                        },
+                        "address": {
+                            "street_number": "19",
+                            "street_type": "Street",
+                            "street_name": "11-15 Alexander",
+                            "suburb": "Coogee",
+                            "state": "New South Wales",
                             "postcode": "2034",
                             "country": "AU"
                         }
@@ -314,7 +370,7 @@
                         "street_type": "Street",
                         "street_name": "Sydney",
                         "suburb": "Erskineville",
-                        "state": "NSW",
+                        "state": "New South Wales",
                         "postcode": "2043",
                         "country": "AU"
                     }
@@ -355,7 +411,7 @@
                             "street_number": "1719",
                             "street_type": "Dr",
                             "street_name": "Bridgewater",
-                            "suburb": "",
+                            "suburb": "Heathrow",
                             "state": "FL",
                             "postcode": "32746",
                             "country": "US"
@@ -397,7 +453,7 @@
                             "street_number": "111",
                             "street_type": "Dr",
                             "street_name": "West Wacker",
-                            "suburb": "",
+                            "suburb": "Chicago",
                             "state": "IL",
                             "postcode": "60601",
                             "country": "US"
@@ -434,8 +490,8 @@
                         "street_number": "479",
                         "street_type": "Road",
                         "street_name": "St Kilda",
-                        "suburb": "",
-                        "state": "VIC",
+                        "suburb": "Melbourne",
+                        "state": "Victoria",
                         "postcode": "3004",
                         "country": "AU"
                     }

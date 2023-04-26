@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Nodifi\SimpleKyc\Verify\Resources;
 
 use App\Nodifi\Concerns\Makeable;
+use App\Nodifi\Enum\Kyc\SimpleKyc\ResponseCode;
 use Carbon\CarbonInterface;
 use Illuminate\Support\Collection;
 use Spatie\DataTransferObject\FlexibleDataTransferObject;
@@ -66,5 +67,10 @@ class GetApplicationDataApiResponse extends FlexibleDataTransferObject
     public function shareholders(): Collection
     {
         return collect($this->entitiesDetail()?->ownershipStructure?->shareholders);
+    }
+
+    public function isComplete(): bool
+    {
+        return ResponseCode::fromResponseCode($this->responseCode) === ResponseCode::SKYC_200;
     }
 }

@@ -23,21 +23,25 @@ use App\Http\Controllers\Api\ConnectorsController;
 use App\Http\Controllers\Api\ConnectorTypesController;
 use App\Http\Controllers\Api\DashboardController;
 use App\Http\Controllers\Api\FillApplicationRolesController;
+use App\Http\Controllers\Api\KycSearchController;
 use App\Http\Controllers\Api\MyCrmApplicationController;
 use App\Http\Controllers\Api\NodifiServicesController;
 use App\Http\Controllers\Api\Proxies\Nodifi\AbnController;
 use App\Http\Controllers\Api\Proxies\Nodifi\GlassesGuideController;
 use App\Http\Controllers\Api\Proxies\Nodifi\QuoteController;
 use App\Http\Controllers\Api\ServiceabilityCalculatorController;
-use App\Http\Controllers\Api\SimpleKycController;
 use App\Http\Controllers\Api\TransferApplicationController;
 use App\Http\Controllers\ApiDocsController;
 use App\Http\Controllers\ApplicationsController;
 use App\Http\Controllers\BoxController;
 use App\Http\Controllers\FlowStatusController;
 use App\Http\Controllers\JsonApiController;
+use App\Http\Controllers\KycApplicationController;
+use App\Http\Controllers\KycLookupController;
 use App\Http\Controllers\LeadsController;
 use App\Http\Controllers\QuoteSettingsController;
+use App\Http\Controllers\SimpleKycPdfReport;
+use App\Http\Controllers\SimpleKycTreeReport;
 use App\Http\Controllers\UsersController;
 use CloudCreativity\LaravelJsonApi\Facades\JsonApi;
 use Illuminate\Support\Facades\Route;
@@ -55,6 +59,13 @@ Route::middleware([
         Route::get('/api/docs/v1/', [ApiDocsController::class, 'index']);
         Route::get('/api/docs/v1/{page}', [ApiDocsController::class, 'page']);
     });
+
+    // Signed routes
+    Route::get('/kyc/{lookup}/reports/pdf', SimpleKycPdfReport::class)
+        ->name('kyc.reports.pdf.show');
+
+    Route::get('/kyc/{lookup}/reports/tree', SimpleKycTreeReport::class)
+        ->name('kyc.reports.tree.show');
 
     Route::prefix('api/v1')->group(function () {
         // Auth : Forgot Password
@@ -105,7 +116,12 @@ Route::middleware([
             Route::get('dashboard', DashboardController::class)->name('dashboard');
 
             // Simple KYC Tool.
-            Route::post('search', SimpleKycController::class)->name('simplekyc.search');
+            Route::post('/kyc/search', KycSearchController::class)->name('kyc.search');
+
+            Route::get('/kyc', [KycLookupController::class, 'index'])->name('kyc.lookups.index');
+            Route::post('/kyc/{lookup}/applications', KycApplicationController::class)->name('kyc.lookups.applications.store');
+            Route::get('/kyc/{lookup}', [KycLookupController::class, 'show'])->name('kyc.lookups.show');
+            Route::post('/kyc', [KycLookupController::class, 'store'])->name('kyc.lookups.store');
         });
     });
 

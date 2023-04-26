@@ -9,6 +9,9 @@ use App\Nodifi\SimpleKyc\Resources\Response\GetApplicationResponse;
 use Illuminate\Support\Facades\App;
 use Tests\TestCase;
 
+/**
+ * @group SimpleKyc
+ */
 class GetApplicationTest extends TestCase
 {
     protected FakeSimpleKycClient $client;

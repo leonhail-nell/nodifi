@@ -66,8 +66,8 @@
                             "street_number": "31",
                             "street_type": "Street",
                             "street_name": "Burtoon",
-                            "suburb": "",
-                            "state": "SA",
+                            "suburb": "Clare",
+                            "state": "South Australia",
                             "postcode": "5453",
                             "country": "AU"
                         }
@@ -117,7 +117,7 @@
                             "street_type": "Street",
                             "street_name": "Devonshire",
                             "suburb": "Walkerville",
-                            "state": "SA",
+                            "state": "South Australia",
                             "postcode": "5081",
                             "country": "AU"
                         }
@@ -167,7 +167,7 @@
                             "street_type": "Street",
                             "street_name": "Devonshire",
                             "suburb": "Hawthorn",
-                            "state": "SA",
+                            "state": "South Australia",
                             "postcode": "5062",
                             "country": "AU"
                         }
@@ -217,7 +217,7 @@
                             "street_type": "Terrace",
                             "street_name": "Dutton",
                             "suburb": "Medindie",
-                            "state": "SA",
+                            "state": "South Australia",
                             "postcode": "5081",
                             "country": "AU"
                         }
@@ -267,7 +267,7 @@
                             "street_type": "Terrace",
                             "street_name": "Primrose",
                             "suburb": "Rosslyn Park",
-                            "state": "SA",
+                            "state": "South Australia",
                             "postcode": "5072",
                             "country": "AU"
                         }
@@ -316,8 +316,8 @@
                             "street_number": "79",
                             "street_type": "Road",
                             "street_name": "Rowley",
-                            "suburb": "",
-                            "state": "SA",
+                            "suburb": "Myponga",
+                            "state": "South Australia",
                             "postcode": "5202",
                             "country": "AU"
                         }
@@ -366,8 +366,8 @@
                             "street_number": "",
                             "street_type": "Road",
                             "street_name": "Bormann",
-                            "suburb": "",
-                            "state": "SA",
+                            "suburb": "Milendella",
+                            "state": "South Australia",
                             "postcode": "5237",
                             "country": "AU"
                         }
@@ -417,7 +417,7 @@
                             "street_type": "Avenue",
                             "street_name": "Stuckey",
                             "suburb": "Underdale",
-                            "state": "SA",
+                            "state": "South Australia",
                             "postcode": "5032",
                             "country": "AU"
                         }
@@ -467,7 +467,7 @@
                             "street_type": "Avenue",
                             "street_name": "First",
                             "suburb": "St Peters",
-                            "state": "SA",
+                            "state": "South Australia",
                             "postcode": "5069",
                             "country": "AU"
                         }

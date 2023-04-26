@@ -18,14 +18,14 @@ class CreateApplicationData extends FlexibleDataTransferObject
 
     public string $pdfUrl;
 
-    public BusinessOverview $businessOverview;
+    public ?BusinessOverview $businessOverview;
 
-    /** @var \App\Nodifi\SimpleKyc\Verify\Resources\Person[] */
-    public array $persons;
+    /** @var \App\Nodifi\SimpleKyc\Verify\Resources\Person[]|null */
+    public ?array $persons;
 
-    /** @var \App\Nodifi\SimpleKyc\Verify\Resources\NonPerson[] */
-    public array $nonPersons;
+    /** @var \App\Nodifi\SimpleKyc\Verify\Resources\NonPerson[]|null */
+    public ?array $nonPersons;
 
-    /** @var \App\Nodifi\SimpleKyc\Verify\Resources\FlagToInvestigate[] */
-    public array $flagsToInvestigate;
+    /** @var \App\Nodifi\SimpleKyc\Verify\Resources\FlagToInvestigate[]|null */
+    public ?array $flagsToInvestigate;
 }

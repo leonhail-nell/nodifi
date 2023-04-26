@@ -8,6 +8,9 @@ use Illuminate\Contracts\Support\MessageBag;
 use Illuminate\Support\Facades\App;
 use Illuminate\Validation\ValidationException;
 
+/**
+ * @group SimpleKyc
+ */
 class CreateApplicationTest extends SimpleKycTest
 {
     protected Client $client;

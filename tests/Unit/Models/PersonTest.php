@@ -206,12 +206,37 @@ class PersonTest extends TenantedTestCase
         $this->assertFalse($person->{$assertion}());
     }
 
+    /**
+     * @test
+     *
+     * @dataProvider personNameProvider
+     */
+    public function it_identifies_person_name(?string $firstName, ?string $lastName, ?string $name)
+    {
+        $this->assertSame(
+            $name,
+            Person::make(['first_name' => $firstName, 'last_name' => $lastName])->name()
+        );
+    }
+
     public function applicantTypeProvider(): array
     {
         return [
             'Primary Applicant' => ['isPrimaryApplicant'],
             'Non Primary Applicant' => ['isNonPrimaryApplicant'],
             'Non Borrower' => ['isNonBorrower'],
+        ];
+    }
+
+    public function personNameProvider(): array
+    {
+        return [
+            'No name' => ['', '', null],
+            'Null name' => [null, null, null],
+            'No last name' => ['Michael', '', 'Michael'],
+            'No first name' => ['', 'Dyrynda', 'Dyrynda'],
+            'Empty name' => ['  ', '  ', null],
+            'Extra spaces' => [' Michael    ', '   Dyrynda ', 'Michael Dyrynda'],
         ];
     }
 }

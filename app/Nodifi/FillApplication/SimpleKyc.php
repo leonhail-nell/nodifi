@@ -19,6 +19,7 @@ use App\Nodifi\Enum\Values\ApplicationType;
 use App\Nodifi\Enum\Values\EmploymentJobStatus;
 use App\Nodifi\Enum\Values\IncomeSituation;
 use App\Nodifi\Enum\Values\OccupancySituation;
+use App\Nodifi\Enum\Values\State;
 use App\Nodifi\FillApplication\Exceptions\FillApplicationHttpException;
 use App\Nodifi\SimpleKyc\Exceptions\LoginFailedException;
 use App\Nodifi\SimpleKyc\Exceptions\SimpleKycClientException;
@@ -36,10 +37,10 @@ class SimpleKyc extends FillApplicationStrategy
 {
     private CreateApplicationApiResponse $createApplicationResponse;
 
-    private GetApplicationDataApiResponse $getApplicationDataResponse;
+    protected GetApplicationDataApiResponse $getApplicationDataResponse;
 
     public function __construct(
-        private Client $client,
+        protected Client $client,
         string $applicationGuid,
         array $parameters
     ) {
@@ -95,7 +96,7 @@ class SimpleKyc extends FillApplicationStrategy
         return $this;
     }
 
-    private function retrieveData(): self
+    protected function retrieveData(): self
     {
         try {
             $this->createApplicationResponse = $this->client->createApplication(
@@ -178,7 +179,7 @@ class SimpleKyc extends FillApplicationStrategy
             $this->findOrCreateBusiness(),
             function (Business $business) {
                 $business->kind()->associate(KindsBusiness::company()->value);
-                $this->createPart(KindsPart::applicant(), $this->application->loan, $business);
+                $this->createPart(KindsPart::applicant(), $this->application->loan, $business, primary: true);
                 $this->application->refresh();
             }
         );
@@ -239,9 +240,11 @@ class SimpleKyc extends FillApplicationStrategy
         );
     }
 
-    private function createPart(KindsPart $kind, Model $parent, Model $child): Part
+    private function createPart(KindsPart $kind, Model $parent, Model $child, bool $primary = false): Part
     {
-        return tap($this->application->parts()->save(Part::make()), function (Part $part) use ($kind, $parent, $child) {
+        return tap($this->application->parts()->save(Part::make([
+            'priority' => $primary ? 1 : null,
+        ])), function (Part $part) use ($kind, $parent, $child) {
             $part->kind()->associate($kind->value);
             $part->parent()->associate($parent);
             $part->child()->associate($child);
@@ -274,6 +277,14 @@ class SimpleKyc extends FillApplicationStrategy
 
     private function createAddress(ResourcesAddress $kycAddress): Address
     {
+        // If we have a valid Australian state, it will be returned by the closure.
+        // Otherwise, we will have either an empty state, or international state.
+        $state = rescue(
+            fn (): ?string => State::fromAbbreviation($kycAddress->sanitisedState())?->__toString(),
+            $kycAddress->sanitisedState() ?: null,
+            report: false,
+        );
+
         return tap(
             $this->findOrCreateAddress($kycAddress),
             fn (Address $address) => tap($address)->update([
@@ -281,7 +292,7 @@ class SimpleKyc extends FillApplicationStrategy
                 'street_type' => $kycAddress->sanitisedStreetType(),
                 'street_name' => $kycAddress->sanitisedStreetName(),
                 'suburb' => $kycAddress->sanitisedSuburb(),
-                'state' => $kycAddress->sanitisedState(),
+                'state' => $state,
                 'postcode' => $kycAddress->sanitisedPostcode(),
                 'country' => $kycAddress->countryName,
             ])

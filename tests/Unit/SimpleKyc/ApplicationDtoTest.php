@@ -5,6 +5,9 @@ namespace Tests\Unit\SimpleKyc;
 use App\Nodifi\SimpleKyc\Resources\Application;
 use Tests\TestCase;
 
+/**
+ * @group SimpleKyc
+ */
 class ApplicationDtoTest extends TestCase
 {
     /**

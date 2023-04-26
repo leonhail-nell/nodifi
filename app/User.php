@@ -9,6 +9,7 @@ use App\Models\Application\Commitment;
 use App\Models\Application\Connector;
 use App\Models\Application\EventLog;
 use App\Models\Application\Group;
+use App\Models\Application\KycLookup;
 use App\Models\Application\QuoteSetting;
 use App\Models\Application\UserSetting;
 use Illuminate\Database\Eloquent\Builder;
@@ -21,12 +22,16 @@ use Illuminate\Database\Eloquent\Relations\MorphOne;
 use Illuminate\Database\Eloquent\Relations\MorphToMany;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
+use Illuminate\Support\Arr;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Date;
 use Laravel\Passport\HasApiTokens;
 use Visanduma\NovaTwoFactor\ProtectWith2FA;
 
+/**
+ * @property string|null $name
+ */
 class User extends Authenticatable
 {
     use HasFactory;
@@ -181,6 +186,11 @@ class User extends Authenticatable
         return $this->hasMany(Commitment::class, 'committer_user_id', 'id');
     }
 
+    public function kycLookups(): HasMany
+    {
+        return $this->hasMany(KycLookup::class);
+    }
+
     public static function foreignKeyName()
     {
         return User::FOREIGN_KEY_NAME;
@@ -201,16 +211,25 @@ class User extends Authenticatable
         return 'users.forgotPassword';
     }
 
-    public function hasRole($names)
+    /**
+     * @param  \App\Nodifi\Enum\RoleName|\App\Nodifi\Enum\RoleName[]|string[]|string  $names
+     */
+    public function hasRole($names): bool
     {
-        $names = is_array($names) ? $names : [$names];
-
-        return $this->roles()->where('active', 1)->whereIn('name', $names)->exists();
+        return $this
+            ->roles()
+            ->active()
+            ->whereIn('name', Arr::wrap($names))
+            ->exists();
     }
 
     public function hasRoles(array $roles)
     {
-        return $this->roles()->where('active', 1)->whereIn('id', $roles)->exists();
+        return $this
+            ->roles()
+            ->where('active', 1)
+            ->whereIn('id', $roles)
+            ->exists();
     }
 
     public function hasPermission($actions, $resources, $levels = null)

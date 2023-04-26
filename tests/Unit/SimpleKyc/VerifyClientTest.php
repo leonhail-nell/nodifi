@@ -5,11 +5,15 @@ declare(strict_types=1);
 namespace Tests\Unit\SimpleKyc;
 
 use App\Lenders\Integrations\SimpleKyc\Credentials\SimpleKyc;
+use App\Nodifi\Enum\Kyc\SimpleKyc\ApplicationResponseType;
+use App\Nodifi\Enum\Kyc\SimpleKyc\ReportType;
 use App\Nodifi\SimpleKyc\Exceptions\LoginFailedException;
 use App\Nodifi\SimpleKyc\Exceptions\SimpleKycClientException;
 use App\Nodifi\SimpleKyc\Verify\Contracts\Client;
 use App\Nodifi\SimpleKyc\Verify\Resources\CreateApplicationApiResponse;
+use App\Nodifi\SimpleKyc\Verify\Resources\GetAllReportsResponse;
 use App\Nodifi\SimpleKyc\Verify\Resources\GetApplicationDataApiResponse;
+use App\Nodifi\SimpleKyc\Verify\Resources\GetReportResponse;
 use App\Nodifi\SimpleKyc\Verify\Resources\SearchApiResponse;
 use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\Cache;
@@ -20,6 +24,7 @@ use Tests\Concerns\HasPayloads;
 use Tests\TestCase;
 
 /**
+ * @group SimpleKyc
  * @group SimpleKyc-Integration
  */
 class VerifyClientTest extends TestCase
@@ -56,11 +61,60 @@ class VerifyClientTest extends TestCase
     }
 
     /** @test */
+    public function it_can_hit_the_create_application_endpoint_for_simple_responses()
+    {
+        // This ABN is for the test business entity "Punch Drunk Love PTY LTD".
+        $response = $this->client->createApplication('17603167157', '', ApplicationResponseType::Simple);
+
+        $this->assertInstanceOf(CreateApplicationApiResponse::class, $response);
+
+        // These fields won't be returned for a simple lookup
+        $this->assertNull($response->data->businessOverview);
+        $this->assertNull($response->data->persons);
+        $this->assertNull($response->data->nonPersons);
+        $this->assertNull($response->data->flagsToInvestigate);
+    }
+
+    /** @test */
     public function it_can_hit_the_get_application_endpoint()
     {
         $response = $this->client->getApplicationData('2979-1302-9443-3692');
 
         $this->assertInstanceOf(GetApplicationDataApiResponse::class, $response);
+    }
+
+    /** @test */
+    public function it_can_hit_the_get_all_reports_endpoint()
+    {
+        $response = $this->client->getAllReports('2979-1302-9443-3692');
+
+        $this->assertInstanceOf(GetAllReportsResponse::class, $response);
+    }
+
+    /** @test */
+    public function it_can_hit_the_get_report_endpoint_for_url()
+    {
+        $response = $this->client->getReport(
+            '2979-1302-9443-3692',
+            'd150e465af85bac997b6df62e4abaa0e321ab0ed',
+            ReportType::Url,
+        );
+
+        $this->assertInstanceOf(GetReportResponse::class, $response);
+        $this->assertTrue(filter_var($response->file, FILTER_VALIDATE_URL) !== false);
+    }
+
+    /** @test */
+    public function it_can_hit_the_get_report_endpoint_for_base64()
+    {
+        $response = $this->client->getReport(
+            '2979-1302-9443-3692',
+            'd150e465af85bac997b6df62e4abaa0e321ab0ed',
+            ReportType::Base64,
+        );
+
+        $this->assertInstanceOf(GetReportResponse::class, $response);
+        $this->assertTrue(filter_var($response->file, FILTER_VALIDATE_URL) === false);
     }
 
     /**

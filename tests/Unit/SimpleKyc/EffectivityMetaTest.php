@@ -7,6 +7,9 @@ use Carbon\CarbonInterface;
 use Illuminate\Support\Facades\Date;
 use Tests\TestCase;
 
+/**
+ * @group SimpleKyc
+ */
 class EffectivityMetaTest extends TestCase
 {
     /**

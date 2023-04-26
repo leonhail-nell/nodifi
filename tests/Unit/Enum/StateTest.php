@@ -21,6 +21,16 @@ class StateTest extends TestCase
         );
     }
 
+    /**
+     * @test
+     *
+     * @dataProvider emptyStateAbbreviationProvider
+     */
+    public function it_handles_empty_state(?string $abbreviation)
+    {
+        $this->assertNull(State::fromAbbreviation($abbreviation));
+    }
+
     public function stateAbbreviationProvider(): iterable
     {
         yield 'ACT' => ['ACT',  'Australian Capital Territory'];
@@ -31,5 +41,12 @@ class StateTest extends TestCase
         yield 'TAS' => ['TAS',  'Tasmania'];
         yield 'VIC' => ['VIC',  'Victoria'];
         yield 'WA' => ['WA',  'Western Australia'];
+    }
+
+    public function emptyStateAbbreviationProvider(): iterable
+    {
+        yield 'Null' => [null];
+        yield 'Empty' => [' '];
+        yield 'Spaces' => ['    '];
     }
 }

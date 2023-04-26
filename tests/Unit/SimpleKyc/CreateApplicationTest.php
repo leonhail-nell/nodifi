@@ -8,6 +8,9 @@ use App\Nodifi\SimpleKyc\Resources\Application;
 use Illuminate\Support\Facades\App;
 use Tests\TestCase;
 
+/**
+ * @group SimpleKyc
+ */
 class CreateApplicationTest extends TestCase
 {
     protected FakeSimpleKycClient $client;

@@ -18,19 +18,26 @@ abstract class FillApplicationStrategy
 
     public const SIMPLE_KYC = 'fill-application-strategy-simple-kyc';
 
+    public const EXISTING_SIMPLE_KYC = 'fill-application-strategy-existing-simple-kyc';
+
     protected Application $application;
+
+    protected array $relationships = [
+        'loan',
+        'businesses',
+        'people',
+        'occupancies',
+        'incomes',
+    ];
 
     public function __construct(protected string $applicationGuid, protected array $parameters)
     {
         Validator::validate($parameters, $this->rules());
 
-        $this->application = Application::with([
-            'loan',
-            'businesses',
-            'people',
-            'occupancies',
-            'incomes',
-        ])->where('guid', $this->applicationGuid)->firstOrFail();
+        // If the application is already loaded, don't load it again
+        $this->application ??= Application::with($this->relationships)
+            ->where('guid', $this->applicationGuid)
+            ->firstOrFail();
     }
 
     abstract protected function strategy(): void;
@@ -49,6 +56,10 @@ abstract class FillApplicationStrategy
                 'applicationGuid' => $applicationGuid,
                 'parameters' => $parameters,
             ]),
+            static::EXISTING_SIMPLE_KYC => App::make(ExistingSimpleKyc::class, [
+                'applicationGuid' => $applicationGuid,
+                'parameters' => $parameters,
+            ]),
             default => throw FillApplicationException::missingStrategy($fillStrategy),
         };
     }
@@ -64,6 +75,11 @@ abstract class FillApplicationStrategy
         } finally {
             $this->log();
         }
+    }
+
+    public function getApplication(): Application
+    {
+        return $this->application;
     }
 
     protected function getParameter(string $name): mixed

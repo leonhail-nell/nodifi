@@ -123,6 +123,8 @@ class Address extends FlexibleDataTransferObject
     public function sanitisedSuburb(): string
     {
         return Str::of($this->suburb)
+            ->trim()
+            ->whenEmpty(fn () => Str::of($this->city))
             ->squish()
             ->substr(0, 256)
             ->title()

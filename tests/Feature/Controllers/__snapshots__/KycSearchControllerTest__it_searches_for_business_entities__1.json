@@ -1,0 +1,86 @@
+[
+    {
+        "id": "d7c11e6a-f1dc-16eb-9a25-0163ac131633",
+        "entity": {
+            "name": "NODIFI PTY LTD",
+            "type": "Australian Private Company"
+        },
+        "abn": "19619419028",
+        "acn": "619419028",
+        "source": "SimpleKYC",
+        "status": {
+            "source": "ABR",
+            "value": "Active"
+        }
+    },
+    {
+        "id": "d2c61e6a-f5dc-11eb-9a29-0184ac131843",
+        "entity": {
+            "name": "NODIFI PTY LTD",
+            "type": "Australian proprietary company"
+        },
+        "abn": "19619419028",
+        "acn": "619419028",
+        "source": "SimpleKYC",
+        "status": {
+            "source": "ASIC",
+            "value": "Registered"
+        }
+    },
+    {
+        "id": "d8c31e6a-f4dc-19eb-9a24-0162ac131623",
+        "entity": {
+            "name": "NODIFF PTY LTD",
+            "type": "Australian proprietary company"
+        },
+        "abn": "",
+        "acn": "151178782",
+        "source": "SimpleKYC",
+        "status": {
+            "source": "ASIC",
+            "value": "Registered"
+        }
+    },
+    {
+        "id": "d1c71e6a-f5dc-16eb-9a24-0195ac131953",
+        "entity": {
+            "name": "The trustee for Nothdurft Family Trust",
+            "type": "Discretionary Trading Trust"
+        },
+        "abn": "98863373801",
+        "acn": "",
+        "source": "SimpleKYC",
+        "status": {
+            "source": "ABR",
+            "value": "Active"
+        }
+    },
+    {
+        "id": "d8c11e6a-f5dc-20eb-9a20-0146ac131463",
+        "entity": {
+            "name": "NODIFF GROUP PTY LTD",
+            "type": "Australian Private Company"
+        },
+        "abn": "70605304596",
+        "acn": "605304596",
+        "source": "SimpleKYC",
+        "status": {
+            "source": "ABR",
+            "value": "Active"
+        }
+    },
+    {
+        "id": "d7c11e6a-f6dc-10eb-9a22-0127ac131273",
+        "entity": {
+            "name": "NODIFF GROUP PTY LTD",
+            "type": "Australian proprietary company"
+        },
+        "abn": "70605304596",
+        "acn": "605304596",
+        "source": "SimpleKYC",
+        "status": {
+            "source": "ASIC",
+            "value": "Registered"
+        }
+    }
+]

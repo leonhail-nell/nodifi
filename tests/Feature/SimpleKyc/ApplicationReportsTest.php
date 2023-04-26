@@ -13,6 +13,9 @@ use App\Nodifi\SimpleKyc\SimpleKycError;
 use Illuminate\Support\Facades\App;
 use Spatie\Snapshots\MatchesSnapshots;
 
+/**
+ * @group SimpleKyc
+ */
 class ApplicationReportsTest extends SimpleKycTest
 {
     use MatchesSnapshots;

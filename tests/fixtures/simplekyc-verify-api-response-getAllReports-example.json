@@ -1,0 +1,14 @@
+{
+    "response": true,
+    "message": "OK. report list sucessfully",
+    "applicationId": "8445-3775-2528-3595",
+    "responseCode": "SKYC-200",
+    "data": [
+        {
+            "name": "SKYC_MainReport__20230420_0941.pdf",
+            "hash": "9e85d3a516c5cb19c903bf79aac574f421376240",
+            "documentType": "Main Report",
+            "url": "https://purple-uat.simplekyc.com/autologin/16?expires=1682057471&path=S-BFUQT1STUVEeNVkRCFVUtM1L0J3bwVmctkGch9SZyVHdjVnc0N3L-S&signature=9fc2d314eb115ef5c3c9ce402547da25f0724748407790541d0fe8ef3cf900ec"
+        }
+    ]
+}

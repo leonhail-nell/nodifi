@@ -6,6 +6,9 @@ use App\Nodifi\SimpleKyc\Concerns\ParsesDates;
 use Carbon\CarbonInterface;
 use Tests\TestCase;
 
+/**
+ * @group SimpleKyc
+ */
 class ParsesDatesTest extends TestCase
 {
     /**

@@ -21,7 +21,7 @@ class ReportSummary extends FlexibleDataTransferObject
 
     public string $nameUnstructured;
 
-    public CarbonInterface $dateOfBirth;
+    public ?CarbonInterface $dateOfBirth;
 
     public Address $address;
 
