@@ -9,7 +9,9 @@ use App\Nodifi\Enum\Values\Form;
 use App\Nodifi\Enum\Values\LoanType;
 use App\Nodifi\Lixi\Resources\Contracts\Applicant;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\CompanyApplicant;
+use App\Nodifi\Lixi\Resources\Package\Content\Application\DetailedComment;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\PersonApplicant;
+use Illuminate\Support\Collection;
 use Illuminate\Support\Str;
 use Illuminate\Validation\ValidationException;
 
@@ -63,7 +65,7 @@ class AssociateLead extends LixiAction
             'person_1_email' => $this->applicant->contactEmail(),
             'person_1_mobile' => $this->applicant->contactMobile(),
             'person_1_other_phone' => $this->applicant->contactOther(),
-            'notes' => $this->leadNotes(),
+            'notes' => $this->leadNotes() ?: null,
         ]), fn (Lead $lead) => Created::dispatch($lead));
     }
 
@@ -146,13 +148,14 @@ class AssociateLead extends LixiAction
         return ApplicationType::consumerIndividual()->value;
     }
 
-    protected function leadNotes(): ?string
+    protected function leadNotes(): string
     {
-        if (! $this->applicant->isBusiness()) {
-            return null;
-        }
-
-        return "Business Application: {$this->applicant->businessName}";
+        return collect($this->traveler->getPackage()->application()->detailedComment)
+            ->map(fn (DetailedComment $comment) => "{$comment->contextDescription}: {$comment->comment}")
+            ->when($this->applicant->isBusiness(), fn (Collection $notes) => $notes->push(
+                "Business Application: {$this->applicant->businessName}"
+            ))
+            ->implode("\n");
     }
 
     private function individualContactDetailsMissing(): bool

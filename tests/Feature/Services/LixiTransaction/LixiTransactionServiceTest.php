@@ -405,7 +405,7 @@ class LixiTransactionServiceTest extends TenantedTestCase
         $this->assertSame(2, $application->users->count());
         $this->assertNull($application->hybrid_tnf);
 
-        $this->assertDatabaseHas(Lead::class, [
+        $this->assertTrue(Lead::where([
             'application_id' => $application->id,
             'form' => Form::tickNFlick(),
             'form_version' => 1,
@@ -418,8 +418,7 @@ class LixiTransactionServiceTest extends TenantedTestCase
             'person_1_email' => 'elliot.bloem+2@nodifi.com.au',
             'person_1_mobile' => '0419845874',
             'person_1_other_phone' => null,
-            'notes' => null,
-        ]);
+        ])->whereNotNull('notes')->exists());
 
         Storage::assertExists("lixi-request-{$response->headers->get('X-Request-ID')}");
 
