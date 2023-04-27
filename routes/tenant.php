@@ -1,8 +1,8 @@
 <?php
 
 use App\Http\Controllers\Auth;
-use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\GlassesGuidePageController;
+use Illuminate\Support\Facades\Route;
 use Stancl\Tenancy\Middleware\InitializeTenancyByDomain;
 
 /*

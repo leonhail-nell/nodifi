@@ -4,7 +4,7 @@ import { NodNavigation, NodNavigationHeader } from '@positivegroup/nodifi-compon
 import { ref } from 'vue';
 import navTreeConfig from './navigationTreeConfig';
 
-function onClick(event) {
+function onClick(event: any) {
   if (event.url) {
     router.visit(event.url);
   }
