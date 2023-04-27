@@ -340,7 +340,7 @@ class LixiTransactionServiceTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_identfies_a_tick_n_flick_application()
+    public function it_identifies_a_tick_n_flick_individual_application()
     {
         Storage::fake();
         Event::fake([
@@ -418,6 +418,91 @@ class LixiTransactionServiceTest extends TenantedTestCase
             'person_1_email' => 'elliot.bloem+2@nodifi.com.au',
             'person_1_mobile' => '0419845874',
             'person_1_other_phone' => null,
+            'notes' => null,
+        ]);
+
+        Storage::assertExists("lixi-request-{$response->headers->get('X-Request-ID')}");
+
+        Event::assertDispatched(Created::class, fn (Created $event) => $event->application->is($application));
+    }
+
+    /** @test */
+    public function it_identifies_a_tick_n_flick_company_application()
+    {
+        Storage::fake();
+        Event::fake([
+            TriggeredService::class,
+            Created::class,
+        ]);
+
+        $actor = tap($this->resolveActor('admin'), function (User $actor) {
+            Passport::actingAs($actor);
+
+            $actor->groups()->create([
+                'name' => 'My Group',
+                'can_own_applications' => 1,
+            ]);
+
+            $actor->load('groups');
+        });
+
+        $owner = tap(User::factory()->active()->create([
+            'email' => 'chris.sims@introducer.test',
+        ]), fn (User $user) => $user->groups()->attach($actor->groups->firstWhere('name', 'My Group')));
+
+        $response = $this
+            ->postJson(route('run-service', 'lixi-transaction'), [
+                'lixi' => $this->fixture('lixi/package/mycrm-2521439-tnf-company'),
+                'groups' => [
+                    'id' => $actor->groups->firstWhere('name', 'My Group')->getKey(),
+                ],
+                'users' => [
+                    'id' => $actor->getKey(),
+                ],
+            ])
+            ->assertCreated();
+
+        /** @var \App\Models\Application\Application $application */
+        $application = Application::query()
+            ->with('owner', 'users', 'group', 'loan', 'calculation', 'addresses', 'people', 'businesses', 'liabilities', 'assets', 'incomes', 'expenses', 'occupancies')
+            ->firstWhere('guid', $response->json('application.guid'));
+
+        $this->assertNotNull($application);
+
+        $this->assertTrue($application->owner->is($owner));
+        $this->assertTrue($application->group->is($owner->groups->firstWhere('name', 'My Group')));
+
+        $this->assertTrue($application->users->contains('id', $actor->getKey()));
+
+        $this->assertNull($application->loan);
+
+        $this->assertNull($application->calculation);
+
+        $this->assertSame(5, $application->addresses->count());
+        $this->assertSame(1, $application->people->count());
+        $this->assertSame(1, $application->businesses->count());
+        $this->assertSame(6, $application->liabilities->count());
+        $this->assertSame(11, $application->assets->count());
+        $this->assertSame(2, $application->incomes->count());
+        $this->assertSame(6, $application->expenses->count());
+        $this->assertSame(0, $application->occupancies->count());
+        $this->assertSame(2, $application->users->count());
+        $this->assertNull($application->hybrid_tnf);
+
+        $this->assertDatabaseHas(Lead::class, [
+            'application_id' => $application->id,
+            'form' => Form::tickNFlick(),
+            'form_version' => 1,
+            'application_type' => 'Commercial - Company',
+            'loan_type' => 'Asset Finance',
+            'finance_for_business_purposes' => 'Yes',
+            'person_1_first_name' => 'Froid',
+            'person_1_middle_name' => null,
+            'person_1_last_name' => 'Miayo',
+            'person_1_email' => 'company.1@nodifi.com.au',
+            'person_1_mobile' => null,
+            'person_1_other_phone' => '0400000000',
+            'notes' => 'Business Application: Company 1',
         ]);
 
         Storage::assertExists("lixi-request-{$response->headers->get('X-Request-ID')}");
@@ -547,7 +632,7 @@ class LixiTransactionServiceTest extends TenantedTestCase
     /**
      * @test
      *
-     * @dataProvider missingLeadDetailsProvider
+     * @dataProvider missingPersonApplicantLeadDetailsProvider
      */
     public function it_requires_a_valid_person_applicant_is_specified(
         callable $destructor
@@ -592,7 +677,59 @@ class LixiTransactionServiceTest extends TenantedTestCase
         $this->assertDatabaseCount(Application::class, 0);
     }
 
-    public function missingLeadDetailsProvider(): iterable
+    /**
+     * @test
+     *
+     * @dataProvider missingCompanyApplicantLeadDetailsProvider
+     */
+    public function it_requires_a_valid_company_applicant_is_specified(
+        callable $destructor
+    ) {
+        Storage::fake();
+        Event::fake(TriggeredService::class);
+
+        $actor = tap($this->resolveActor('admin'), function (User $actor) {
+            Passport::actingAs($actor);
+
+            $actor->groups()->create([
+                'name' => 'My Group',
+                'can_own_applications' => 1,
+            ]);
+
+            $actor->load('groups');
+        });
+
+        tap(User::factory()->active()->create([
+            'email' => 'chris.sims@introducer.test',
+        ]), fn (User $user) => $user->groups()->attach($actor->groups->firstWhere('name', 'My Group')));
+
+        $lixi = $destructor($this->fixture('lixi/package/mycrm-2521439-tnf-company'));
+
+        // No person applicant for company applications
+        Arr::set($lixi, 'Package.Content.Application.PersonApplicant', []);
+
+        $this
+            ->postJson(route('run-service', 'lixi-transaction'), [
+                'lixi' => $lixi,
+                'loans' => [
+                ],
+                'groups' => [
+                    'id' => $actor->groups->firstWhere('name', 'My Group')->getKey(),
+                ],
+                'users' => [
+                    'id' => $actor->getKey(),
+                ],
+            ])
+            ->tap(fn ($r) => ray($r->json()))
+            ->assertJsonValidationErrors([
+                'lixi.Package.Content.Application.CompanyApplicant',
+            ]);
+
+        $this->assertDatabaseCount('application_user', 0);
+        $this->assertDatabaseCount(Application::class, 0);
+    }
+
+    public function missingPersonApplicantLeadDetailsProvider(): iterable
     {
         yield 'No person applicant' => [
             fn ($lixi) => tap($lixi, function (&$lixi) {
@@ -641,6 +778,55 @@ class LixiTransactionServiceTest extends TenantedTestCase
             fn ($lixi) => tap($lixi, function (&$lixi) {
                 Arr::set($lixi, 'Package.Content.Application.PersonApplicant.0.PersonName.@FirstName', ' A ');
                 Arr::set($lixi, 'Package.Content.Application.PersonApplicant.0.PersonName.@Surname', ' B ');
+            }),
+        ];
+    }
+
+    public function missingCompanyApplicantLeadDetailsProvider(): iterable
+    {
+        yield 'No applicants' => [
+            fn ($lixi) => tap($lixi, function (&$lixi) {
+                Arr::set($lixi, 'Package.Content.Application.CompanyApplicant', []);
+            }),
+        ];
+
+        yield 'No company contact' => [
+            fn ($lixi) => tap($lixi, function (&$lixi) {
+                Arr::set($lixi, 'Package.Content.Application.CompanyApplicant.0.Contact', null);
+            }),
+        ];
+
+        yield 'No company contact person' => [
+            fn ($lixi) => tap($lixi, function (&$lixi) {
+                Arr::set($lixi, 'Package.Content.Application.CompanyApplicant.0.Contact.ContactPerson', null);
+            }),
+        ];
+
+        yield 'No contact details' => [
+            fn ($lixi) => tap($lixi, function (&$lixi) {
+                Arr::set($lixi, 'Package.Content.Application.CompanyApplicant.0.Contact.Email', null);
+                Arr::set($lixi, 'Package.Content.Application.CompanyApplicant.0.Contact.OfficeMobile', null);
+                Arr::set($lixi, 'Package.Content.Application.CompanyApplicant.0.Contact.OfficePhone', null);
+            }),
+        ];
+
+        yield 'Invalid person contact details' => [
+            fn ($lixi) => tap($lixi, function (&$lixi) {
+                Arr::set($lixi, 'Package.Content.Application.CompanyApplicant.0.Contact.Email', 'notanemail');
+                Arr::set($lixi, 'Package.Content.Application.CompanyApplicant.0.Contact.OfficeMobile', [
+                    '@Number' => '088123456',
+                ]);
+                Arr::set($lixi, 'Package.Content.Application.CompanyApplicant.0.Contact.OfficePhone', [
+                    '@Number' => '0498765432',
+                ]);
+            }),
+        ];
+
+        // 🌶️ but first and last name should each be at least two non-space characters
+        yield 'Invalid person name' => [
+            fn ($lixi) => tap($lixi, function (&$lixi) {
+                Arr::set($lixi, 'Package.Content.Application.CompanyApplicant.0.Contact.ContactPerson.@FirstName', ' A ');
+                Arr::set($lixi, 'Package.Content.Application.CompanyApplicant.0.Contact.ContactPerson.@Surname', ' A ');
             }),
         ];
     }

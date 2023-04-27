@@ -39,6 +39,7 @@ use App\Nodifi\Lixi\Resources\Types\ResponsibleLending;
 use App\Nodifi\Lixi\Resources\Types\TaxDeclarationDetails;
 use Carbon\CarbonInterface;
 use Illuminate\Support\Collection;
+use Illuminate\Support\Str;
 
 class PersonApplicant extends LixiDataTransferObject implements Applicant
 {
@@ -294,6 +295,46 @@ class PersonApplicant extends LixiDataTransferObject implements Applicant
     public function applicantType(): ApplicantType
     {
         return $this->applicantType;
+    }
+
+    public function isBusiness(): bool
+    {
+        return false;
+    }
+
+    public function contactFirstName(): ?string
+    {
+        return $this->personName?->firstName;
+    }
+
+    public function contactLastName(): ?string
+    {
+        return $this->personName?->surname;
+    }
+
+    public function contactEmail(): ?string
+    {
+        return collect($this->contact?->emailAddress ?: [])->first()?->email ?: null;
+    }
+
+    public function contactMobile(): ?string
+    {
+        return Str::of($this->contact?->mobile ?: '')->toMobileNumber()->toString();
+    }
+
+    public function contactHome(): ?string
+    {
+        return $this->contact?->homePhone ?: null;
+    }
+
+    public function contactOffice(): ?string
+    {
+        return $this->contact?->workPhone ?: null;
+    }
+
+    public function contactOther(): ?string
+    {
+        return $this->contactHome();
     }
 
     public function toNodifi(): array

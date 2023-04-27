@@ -8,5 +8,21 @@ interface Applicant
 {
     public function isPrimaryApplicant(): bool;
 
+    public function isBusiness(): bool;
+
     public function applicantType(): ApplicantType;
+
+    public function contactFirstName(): ?string;
+
+    public function contactLastName(): ?string;
+
+    public function contactEmail(): ?string;
+
+    public function contactMobile(): ?string;
+
+    public function contactHome(): ?string;
+
+    public function contactOffice(): ?string;
+
+    public function contactOther(): ?string;
 }

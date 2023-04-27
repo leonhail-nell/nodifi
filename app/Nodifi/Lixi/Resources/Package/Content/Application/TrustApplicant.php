@@ -26,6 +26,7 @@ use App\Nodifi\Lixi\Resources\Package\Content\Application\TrustApplicant\IncomeY
 use App\Nodifi\Lixi\Resources\Types\ForeignTaxAssociation;
 use App\Nodifi\Lixi\Resources\Types\TaxDeclarationDetails;
 use Carbon\CarbonInterface;
+use Illuminate\Support\Str;
 
 class TrustApplicant extends LixiDataTransferObject implements Applicant
 {
@@ -163,9 +164,49 @@ class TrustApplicant extends LixiDataTransferObject implements Applicant
         return $this->primaryApplicant?->equals(YesNo::yes()) ?: false;
     }
 
+    public function isBusiness(): bool
+    {
+        return true;
+    }
+
     public function applicantType(): ApplicantType
     {
         return $this->applicantType;
+    }
+
+    public function contactFirstName(): ?string
+    {
+        return $this->contact?->contactPerson?->firstName ?: null;
+    }
+
+    public function contactLastName(): ?string
+    {
+        return $this->contact?->contactPerson?->surname ?: null;
+    }
+
+    public function contactEmail(): ?string
+    {
+        return $this->contact?->email ?: null;
+    }
+
+    public function contactMobile(): ?string
+    {
+        return Str::of($this->contact?->officeMobile ?: '')->toMobileNumber()->toString() ?: null;
+    }
+
+    public function contactHome(): ?string
+    {
+        return null;
+    }
+
+    public function contactOffice(): ?string
+    {
+        return $this->contact?->officePhone ?: null;
+    }
+
+    public function contactOther(): ?string
+    {
+        return $this->contactOffice();
     }
 
     public function references(): array

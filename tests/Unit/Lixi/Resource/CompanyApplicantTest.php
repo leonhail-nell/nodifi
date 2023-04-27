@@ -90,4 +90,100 @@ class CompanyApplicantTest extends TestCase
             ],
         ], $applicant->income()->values()->all());
     }
+
+    /** @test */
+    public function it_identifies_company_applicant_contact_first_name()
+    {
+        $applicant = new CompanyApplicant([
+            'Contact' => [
+                'ContactPerson' => [
+                    '@FirstName' => 'Testy',
+                ],
+            ],
+        ]);
+
+        $this->assertSame('Testy', $applicant->contactFirstName());
+    }
+
+    /** @test */
+    public function it_identifies_company_applicant_contact_last_name()
+    {
+        $applicant = new CompanyApplicant([
+            'Contact' => [
+                'ContactPerson' => [
+                    '@Surname' => 'Test',
+                ],
+            ],
+        ]);
+
+        $this->assertSame('Test', $applicant->contactLastName());
+    }
+
+    /** @test */
+    public function it_identifies_company_applicant_contact_email()
+    {
+        $applicant = new CompanyApplicant([
+            'Contact' => [
+                '@Email' => 'company.applicant@nodifi.test',
+            ],
+        ]);
+
+        $this->assertSame('company.applicant@nodifi.test', $applicant->contactEmail());
+    }
+
+    /** @test */
+    public function it_identifies_company_applicant_contact_mobile()
+    {
+        $applicant = new CompanyApplicant([
+            'Contact' => [
+                'OfficeMobile' => [
+                    '@Number' => '0498 765 432',
+                ],
+            ],
+        ]);
+
+        $this->assertSame('0498765432', $applicant->contactMobile());
+    }
+
+    /** @test */
+    public function it_identifies_company_applicant_contact_office()
+    {
+        $applicant = new CompanyApplicant([
+            'Contact' => [
+                'OfficePhone' => [
+                    '@Number' => '08 8123 4567',
+                ],
+            ],
+        ]);
+
+        $this->assertSame('0881234567', $applicant->contactOffice());
+    }
+
+    /** @test */
+    public function it_identifies_company_applicant_contact_other()
+    {
+        $applicant = new CompanyApplicant([
+            'Contact' => [
+                'OfficePhone' => [
+                    '@Number' => '08 8123 4567',
+                ],
+            ],
+        ]);
+
+        $this->assertSame('0881234567', $applicant->contactOther());
+    }
+
+    /** @test */
+    public function it_identifies_company_applicant_contact_home()
+    {
+        $applicant = new CompanyApplicant();
+
+        $this->assertNull($applicant->contactHome());
+    }
+
+    /** @test */
+    public function it_identifies_as_business_applicant()
+    {
+        $this->assertTrue((new CompanyApplicant)->isBusiness());
+    }
 }

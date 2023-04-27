@@ -7,12 +7,16 @@ use App\Models\Application\Lead;
 use App\Nodifi\Enum\Values\ApplicationType;
 use App\Nodifi\Enum\Values\Form;
 use App\Nodifi\Enum\Values\LoanType;
+use App\Nodifi\Lixi\Resources\Contracts\Applicant;
+use App\Nodifi\Lixi\Resources\Package\Content\Application\CompanyApplicant;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\PersonApplicant;
 use Illuminate\Support\Str;
 use Illuminate\Validation\ValidationException;
 
 class AssociateLead extends LixiAction
 {
+    private PersonApplicant|CompanyApplicant|null $applicant;
+
     public function execute(): void
     {
         if (is_null(($application = $this->traveler->getPackage()->application())->salesChannel?->introducer)) {
@@ -25,94 +29,144 @@ class AssociateLead extends LixiAction
             return;
         }
 
-        /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\PersonApplicant|null */
-        $applicant = collect($application->personApplicant ?: [])->first();
+        /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\PersonApplicant|\App\Nodifi\Lixi\Resources\Package\Content\Application\CompanyApplicant|null */
+        $this->applicant = collect($application->personApplicant ?: [])
+            ->merge($application->companyApplicant ?: [])
+            ->first();
 
-        if ($this->leadDetailsMissing($applicant)) {
+        if ($this->leadDetailsMissing()) {
             // Given this is a Tick and Flick, if there is no applicant, there is nothing to store.
             $this->traveler->getApplication()->delete();
 
+            if (is_null($this->applicant)) {
+                throw ValidationException::withMessages([
+                    'lixi.Package.Content.Application.PersonApplicant' => 'The lixi.Package.Content.Application.PersonApplicant is required when lixi.Package.Content.Application.CompanyApplicant is missing.',
+                    'lixi.Package.Content.Application.CompanyApplicant' => 'The lixi.Package.Content.Application.CompanyApplicant is required when lixi.Package.Content.Application.PersonApplicant is missing.',
+                ]);
+            }
+
+            $key = sprintf('lixi.Package.Content.Application.%s', class_basename($this->applicant));
+
             throw ValidationException::withMessages([
-                'lixi.Package.Content.Application.PersonApplicant' => 'The lixi.Package.Content.Application.PersonApplicant is required.',
+                $key => "The {$key} is required.",
             ]);
         }
 
         tap($this->traveler->getApplication()->leads()->create([
-            'application_type' => $this->request->input('loans.application_type') ?: ApplicationType::consumerIndividual()->value,
+            'application_type' => $this->leadApplicationType(),
             'loan_type' => $this->request->input('loans.type') ?: LoanType::assetFinance()->value,
             'form' => (string) Form::tickNFlick(),
             'form_version' => 1,
-            'finance_for_business_purposes' => 'No',
-            'person_1_first_name' => $applicant->personName->firstName,
-            'person_1_middle_name' => $applicant->personName->middleNames,
-            'person_1_last_name' => $applicant->personName->surname,
-            'person_1_email' => collect($applicant?->contact?->emailAddress)->first()?->email,
-            'person_1_mobile' => $applicant?->contact?->mobile?->number,
-            'person_1_other_phone' => $applicant?->contact?->homePhone?->number,
+            'finance_for_business_purposes' => $this->applicant->isBusiness() ? 'Yes' : 'No',
+            'person_1_first_name' => $this->applicant->contactFirstName(),
+            'person_1_last_name' => $this->applicant->contactLastName(),
+            'person_1_email' => $this->applicant->contactEmail(),
+            'person_1_mobile' => $this->applicant->contactMobile(),
+            'person_1_other_phone' => $this->applicant->contactOther(),
+            'notes' => $this->leadNotes(),
         ]), fn (Lead $lead) => Created::dispatch($lead));
     }
 
-    protected function leadDetailsMissing(?PersonApplicant $applicant): bool
+    protected function leadDetailsMissing(): bool
     {
-        if (is_null($applicant)) {
+        return match (true) {
+            is_null($this->applicant) => true,
+            $this->contactDetailsMissing() => true,
+            default => false
+        };
+    }
+
+    protected function contactEmailMissing(): bool
+    {
+        if (is_null($this->applicant->contactEmail())) {
             return true;
         }
 
-        if ($this->isApplicantNameMissing($applicant)) {
+        return filter_var($this->applicant->contactEmail(), FILTER_VALIDATE_EMAIL) === false;
+    }
+
+    protected function contactMobileMissing(): bool
+    {
+        if (is_null($this->applicant->contactMobile())) {
             return true;
         }
 
-        if (is_null($applicant->contact)) {
+        return Str::of($this->applicant->contactMobile())->toMobileNumber()->length() !== 10;
+    }
+
+    protected function phoneMissing(?string $phone): bool
+    {
+        if (is_null($phone)) {
             return true;
         }
 
-        if ($this->isEmailMissing($applicant)
-            && $this->isMobileMissing($applicant)
-            && $this->isHomePhoneMissing($applicant)
-        ) {
+        return Str::of($phone)->toAustralianPhoneNumber()->length() !== 10;
+    }
+
+    protected function contactNameMissing(): bool
+    {
+        if (blank($this->applicant->contactFirstName()) && blank($this->applicant->contactLastName())) {
+            return true;
+        }
+
+        if ($this->applicantContactNameMissing()) {
             return true;
         }
 
         return false;
     }
 
-    protected function isEmailMissing(PersonApplicant $applicant): bool
+    protected function contactDetailsMissing()
     {
-        if (is_null($applicant->contact->emailAddress)) {
-            return true;
-        }
-
-        return filter_var($applicant->contact->emailAddress[0]->email ?? null, FILTER_VALIDATE_EMAIL) === false;
+        return match (true) {
+            $this->contactNameMissing() => true,
+            $this->applicant instanceof PersonApplicant => $this->individualContactDetailsMissing(),
+            $this->applicant instanceof CompanyApplicant => $this->companyContactDetailsMissing(),
+            default => false
+        };
     }
 
-    protected function isMobileMissing(PersonApplicant $applicant): bool
+    protected function applicantContactNameMissing(): bool
     {
-        if (is_null($applicant->contact->mobile)) {
-            return true;
-        }
-
-        return Str::of($applicant->contact->mobile->number)->toMobileNumber()->length() !== 10;
+        return Str::of($this->applicant->contactFirstName())->squish()->append(
+            Str::of($this->applicant->contactLastName())->squish()
+        )->length() < 4;
     }
 
-    protected function isHomePhoneMissing(PersonApplicant $applicant): bool
+    protected function leadApplicationType(): string
     {
-        if (is_null($applicant->contact->homePhone)) {
-            return true;
+        if ($this->request->filled('loans.application_type')) {
+            return $this->request->input('loans.application_type');
         }
 
-        return Str::of($applicant->contact->homePhone->number)->toAustralianPhoneNumber()->length() !== 10;
+        if ($this->applicant->isBusiness()) {
+            return ApplicationType::commercialCompany()->value;
+        }
+
+        return ApplicationType::consumerIndividual()->value;
     }
 
-    protected function isApplicantNameMissing(PersonApplicant $applicant): bool
+    protected function leadNotes(): ?string
     {
-        if (is_null($applicant->personName)) {
-            return true;
+        if (! $this->applicant->isBusiness()) {
+            return null;
         }
 
-        if (Str::of($applicant->personName->firstName)->squish()->append(Str::of($applicant->personName->surname)->squish())->length() < 4) {
-            return true;
-        }
+        return "Business Application: {$this->applicant->businessName}";
+    }
 
-        return false;
+    private function individualContactDetailsMissing(): bool
+    {
+        return $this->contactEmailMissing()
+            && $this->contactMobileMissing()
+            && $this->phoneMissing($this->applicant->contactHome());
+    }
+
+    private function companyContactDetailsMissing(): bool
+    {
+        return $this->contactEmailMissing()
+            && $this->contactMobileMissing()
+            && $this->phoneMissing($this->applicant->contactOffice())
+            && $this->phoneMissing($this->applicant->contactOther());
     }
 }
