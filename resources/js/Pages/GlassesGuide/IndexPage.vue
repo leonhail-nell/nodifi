@@ -61,7 +61,7 @@ const vehicleInfoModalOpen = ref(false);
 
 const i18 = new Intl.NumberFormat('en-AU', { style: 'currency', currency: 'AUD' });
 
-function onChangeYear(event: any) {
+function onChangeYear(event: Option) {
   router.visit('/glasses-guide', {
     data: {
       year: event.value,
@@ -70,7 +70,7 @@ function onChangeYear(event: any) {
   });
 }
 
-function onChangeManufacturer(event: any) {
+function onChangeManufacturer(event: Option) {
   router.visit('/glasses-guide', {
     data: {
       year: props.selectedYear?.value,
@@ -80,7 +80,7 @@ function onChangeManufacturer(event: any) {
   });
 }
 
-function onChangeModel(event: any) {
+function onChangeModel(event: Option) {
   router.visit('/glasses-guide', {
     data: {
       year: props.selectedYear?.value,
@@ -91,7 +91,7 @@ function onChangeModel(event: any) {
   });
 }
 
-function onChangeVariant(event: any) {
+function onChangeVariant(event: Option) {
   router.visit('/glasses-guide', {
     data: {
       year: props.selectedYear?.value,
@@ -103,7 +103,7 @@ function onChangeVariant(event: any) {
   });
 }
 
-function onChangeVariantSelection(event: any) {
+function onChangeVariantSelection(event: Option) {
   const vehicle = props?.autoDetails?.find((vehicle) => vehicle['nvic-cur'] === event.id);
   if (vehicle) {
     router.visit('/glasses-guide', {
