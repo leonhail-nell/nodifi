@@ -1,3 +1,5 @@
+import route from 'ziggy-js';
+
 const config = [
   {
     label: '',
@@ -6,14 +8,14 @@ const config = [
         key: '0',
         label: 'Home',
         icon: 'home',
-        url: 'home',
+        url: route('home'),
         children: [],
       },
       {
         key: '1',
         label: 'Contacts',
         icon: 'contact',
-        url: 'contacts',
+        url: route('contacts'),
         children: [],
       },
     ],
@@ -110,7 +112,7 @@ const config = [
         key: '2-0',
         label: 'Glasses Guide',
         icon: 'glass_guide',
-        url: 'glasses-guide',
+        url: route('glasses-guide'),
         children: [],
       },
       {

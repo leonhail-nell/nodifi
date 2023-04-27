@@ -20,8 +20,8 @@ Route::middleware(['universal', InitializeTenancyByDomain::class])->group(functi
     // Inertia front end routes.
     Route::middleware('auth')->group(function () {
         Route::inertia('/', 'IndexPage');
-        Route::get('/glasses-guide', [GlassesGuidePageController::class, 'index']);
-        Route::inertia('/home', 'HomePage');
-        Route::inertia('/contacts', 'ContactPage');
+        Route::get('/glasses-guide', [GlassesGuidePageController::class, 'index'])->name('glasses-guide');
+        Route::inertia('/home', 'HomePage')->name('home');
+        Route::inertia('/contacts', 'ContactPage')->name('contacts');
     });
 });
