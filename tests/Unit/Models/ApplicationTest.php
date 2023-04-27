@@ -596,7 +596,7 @@ class ApplicationTest extends TenantedTestCase
             ],
             'PAYG chattel mortgage' => [
                 'commercialChattelMortgage',
-                fn () => ApplicationType::commercialPaygChattelMortgage(),
+                fn () => ApplicationType::commercialPAYGChattelMortgage(),
             ],
             'Sole trader' => [
                 'commercialSoleTrader',
