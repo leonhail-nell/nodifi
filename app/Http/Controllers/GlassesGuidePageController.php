@@ -26,7 +26,7 @@ class GlassesGuidePageController extends Controller
             'variant' => 'sometimes',
             'nvic' => 'sometimes',
             'actual-km' => 'sometimes',
-            'average-km' => 'sometimes'
+            'average-km' => 'sometimes',
         ]);
 
         $years = Cache::store('file')->remember('glasses-guide.years', 8600, fn () => $this->getYears());
