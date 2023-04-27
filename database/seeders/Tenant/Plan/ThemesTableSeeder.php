@@ -35,6 +35,12 @@ class ThemesTableSeeder extends ThemeSeeder
                 'slug' => 'plan-a',
                 'organisation_id' => Organisation::slug('plan'),
             ],
+            [
+                'id' => 4,
+                'name' => 'LMG A',
+                'slug' => 'lmg-a',
+                'organisation_id' => Organisation::slug('plan'),
+            ],
         ];
     }
 }

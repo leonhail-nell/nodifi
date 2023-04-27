@@ -35,6 +35,12 @@ class ThemesTableSeeder extends ThemeSeeder
                 'slug' => 'fast-a',
                 'organisation_id' => Organisation::slug('fast'),
             ],
+            [
+                'id' => 4,
+                'name' => 'LMG A',
+                'slug' => 'lmg-a',
+                'organisation_id' => Organisation::slug('fast'),
+            ],
         ];
     }
 }

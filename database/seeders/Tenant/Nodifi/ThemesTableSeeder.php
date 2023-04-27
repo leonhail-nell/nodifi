@@ -65,6 +65,12 @@ class ThemesTableSeeder extends ThemeSeeder
                 'slug' => 'psp-a',
                 'organisation_id' => Organisation::slug('nodifi'),
             ],
+            [
+                'id' => 9,
+                'name' => 'LMG A',
+                'slug' => 'lmg-a',
+                'organisation_id' => Organisation::slug('nodifi'),
+            ],
         ];
     }
 }

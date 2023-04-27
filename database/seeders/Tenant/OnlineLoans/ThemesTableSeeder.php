@@ -59,6 +59,12 @@ class ThemesTableSeeder extends ThemeSeeder
                 'slug' => 'online-loans-2022-a',
                 'organisation_id' => Organisation::slug('onlineloans'),
             ],
+            [
+                'id' => 8,
+                'name' => 'LMG A',
+                'slug' => 'lmg-a',
+                'organisation_id' => Organisation::slug('onlineloans'),
+            ],
         ];
     }
 }

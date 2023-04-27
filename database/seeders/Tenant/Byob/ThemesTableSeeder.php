@@ -29,6 +29,12 @@ class ThemesTableSeeder extends ThemeSeeder
                 'slug' => 'nodifi-default',
                 'organisation_id' => Organisation::slug('byob'),
             ],
+            [
+                'id' => 2,
+                'name' => 'LMG A',
+                'slug' => 'lmg-a',
+                'organisation_id' => Organisation::slug('byob'),
+            ],
         ];
     }
 }
