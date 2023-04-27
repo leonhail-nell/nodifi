@@ -34,13 +34,18 @@ type AutoDetail = {
 };
 
 const props = defineProps<{
+  selectedYear: Option | null;
+  selectedManufacturer: Option | null;
+  selectedModel: Option | null;
+  selectedVariant: Option | null;
+  selectedVehicle: AutoDetail | null;
   years: Option[];
-  manufacturers?: Option[];
-  models?: Option[];
-  variants?: Option[];
-  autoDetails?: AutoDetail[];
+  manufacturers: Option[];
+  models: Option[];
+  variants: Option[];
+  autoDetails: AutoDetail[];
   kmAdjustment?: KmAdjustment;
-  vehicleSpecification?: any;
+  vehicleSpecification?: Record<string | number, string>;
 }>();
 
 const selectedVehicle = ref<AutoDetail | undefined>();
@@ -49,87 +54,50 @@ const tradeValues = ref<TableData>({
   headers: ['TRADE LOW', 'TRADE', 'RETAIL VALUE'],
   rows: [],
 });
-const selectedYear = ref<Option | undefined>();
-const selectedManufacturer = ref<Option | undefined>();
-const selectedModel = ref<Option | undefined>();
-const selectedVariant = ref<Option | undefined>();
-const manufacturerOptions = ref<Option[] | undefined>(undefined);
-const modelOptions = ref<Option[] | undefined>(undefined);
-const variantOptions = ref<Option[] | undefined>(undefined);
 const autoDetailOptions = ref<Option[] | undefined>(undefined);
 const kilometers = ref('');
 const formattedVehicleSpecification = ref();
 const vehicleInfoModalOpen = ref(false);
 
-// use i18n? https://vue-i18n.intlify.dev/
-// use toastification? https://github.com/Maronato/vue-toastification
-const _ = new Intl.NumberFormat('en-AU', { style: 'currency', currency: 'AUD' });
+const i18 = new Intl.NumberFormat('en-AU', { style: 'currency', currency: 'AUD' });
 
-function onChangeYear() {
-  selectedManufacturer.value =
-    selectedModel.value =
-    selectedVariant.value =
-    selectedVehicle.value =
-    manufacturerOptions.value =
-    modelOptions.value =
-    variantOptions.value =
-    autoDetailOptions.value =
-    vehicleDetails.value =
-      undefined;
+function onChangeYear(event) {
   router.visit('/glasses-guide', {
-    only: ['manufacturers'],
     data: {
-      year: selectedYear.value?.value,
+      year: event.value,
     },
     preserveState: true,
   });
 }
 
-function onChangeManufacturer() {
-  selectedModel.value =
-    selectedVariant.value =
-    selectedVehicle.value =
-    modelOptions.value =
-    variantOptions.value =
-    autoDetailOptions.value =
-    vehicleDetails.value =
-      undefined;
+function onChangeManufacturer(event) {
   router.visit('/glasses-guide', {
-    only: ['models'],
     data: {
-      year: selectedYear.value?.value,
-      manufacturer: selectedManufacturer.value?.id,
+      year: props.selectedYear?.value,
+      manufacturer: event.id,
     },
     preserveState: true,
   });
 }
 
-function onChangeModel() {
-  selectedVariant.value =
-    selectedVehicle.value =
-    variantOptions.value =
-    autoDetailOptions.value =
-    vehicleDetails.value =
-      undefined;
+function onChangeModel(event) {
   router.visit('/glasses-guide', {
-    only: ['variants', 'autoDetails'],
     data: {
-      year: selectedYear.value?.value,
-      manufacturer: selectedManufacturer.value?.id,
-      model: selectedModel.value?.id,
+      year: props.selectedYear?.value,
+      manufacturer: props.selectedManufacturer?.id,
+      model: event.id,
     },
     preserveState: true,
   });
 }
 
-function onChangeVariant() {
+function onChangeVariant(event) {
   router.visit('/glasses-guide', {
-    only: ['variants', 'autoDetails'],
     data: {
-      year: selectedYear.value?.value,
-      manufacturer: selectedManufacturer.value?.id,
-      model: selectedModel.value?.id,
-      variantName: selectedVariant.value?.value,
+      year: props.selectedYear?.value,
+      manufacturer: props.selectedManufacturer?.id,
+      model: props.selectedModel?.id,
+      variant: event.value,
     },
     preserveState: true,
   });
@@ -138,35 +106,14 @@ function onChangeVariant() {
 function onChangeVariantSelection(event) {
   const vehicle = props?.autoDetails?.find((vehicle) => vehicle['nvic-cur'] === event.id);
   if (vehicle) {
-    selectedVehicle.value = vehicle;
-    vehicleDetails.value = {
-      imageUrl: `https://autoedgenet.com.au/Pictures/Auto/${vehicle['nvic-cur']}.jpg`,
-      model: selectedManufacturer.value?.value ?? '',
-      nvic: vehicle['nvic-cur'],
-      newPrice: vehicle['rrp'].slice(0, -2),
-    };
-    tradeValues.value.rows = [
-      [
-        `${_.format(Number(vehicle['trade-low']))}`,
-        `${_.format(Number(vehicle.trade))}`,
-        `${_.format(Number(vehicle.retail))}`,
-      ],
-      [`${_.format(0)}`, `${_.format(0)}`, `${_.format(0)}`],
-      [
-        `${_.format(Number(vehicle['trade-low']))}`,
-        `${_.format(Number(vehicle.trade))}`,
-        `${_.format(Number(vehicle.retail))}`,
-      ],
-    ];
-    kilometers.value = vehicle.averagekm;
     router.visit('/glasses-guide', {
-      only: ['vehicleSpecification'],
+      only: ['vehicleSpecification', 'selectedVehicle'],
       data: {
-        year: selectedYear.value?.value,
-        manufacturer: selectedManufacturer.value?.id,
-        model: selectedModel.value?.id,
-        variantName: selectedVariant.value?.value,
-        nvic: selectedVehicle.value?.['nvic-cur'] ?? '',
+        year: props.selectedYear?.value,
+        manufacturer: props.selectedManufacturer?.id,
+        model: props.selectedModel?.id,
+        variant: props.selectedVariant?.value,
+        nvic: vehicle['nvic-cur'],
       },
       preserveState: true,
     });
@@ -180,70 +127,106 @@ function onUpdateKilometers() {
   router.visit('/glasses-guide', {
     only: ['kmAdjustment'],
     data: {
-      year: selectedYear.value?.value,
-      manufacturer: selectedManufacturer.value?.id,
-      model: selectedModel.value?.id,
-      variantName: selectedVariant.value?.value,
+      year: props.selectedYear?.value,
+      manufacturer: props.selectedManufacturer?.id,
+      model: props.selectedModel?.id,
+      variant: props.selectedVariant?.value,
       ['average-km']: selectedVehicle.value?.averagekm || 0,
       ['actual-km']: kilometers.value,
-      nvic: selectedVehicle.value?.['nvic-cur'] ?? '',
+      nvic: props.selectedVehicle?.['nvic-cur'],
     },
     preserveState: true,
   });
 }
 
 watch(
-  () => props.manufacturers,
-  () => (manufacturerOptions.value = props.manufacturers)
-);
-
-watch(
-  () => props.models,
-  () => (modelOptions.value = props.models)
-);
-
-watch(
-  () => props.variants,
-  () => (variantOptions.value = props.variants)
-);
-
-watch(
   () => props.autoDetails,
-  () =>
-    (autoDetailOptions.value = props?.autoDetails?.map((value) => ({
+  () => {
+    // TODO: glasses guide should check for length as empty error is truthy
+    if (props.autoDetails.length < 1) {
+      autoDetailOptions.value = undefined;
+      return;
+    }
+    return (autoDetailOptions.value = props?.autoDetails?.map((value) => ({
       id: value['nvic-cur'],
       value: value['model-name'],
-    })))
+    })));
+  },
+  {
+    immediate: true,
+  }
 );
 
 watch(
   () => props.vehicleSpecification,
-  () => (formattedVehicleSpecification.value = toPairs(props.vehicleSpecification).map(([key, value]) => [key, value]))
+  () => {
+    if (!props.vehicleSpecification) {
+      return;
+    }
+    formattedVehicleSpecification.value = toPairs(props.vehicleSpecification).map(([key, value]) => [key, value]);
+  }
+);
+
+watch(
+  () => props.selectedVehicle,
+  () => {
+    if (!props.selectedVehicle) {
+      vehicleDetails.value = undefined;
+      return;
+    }
+    vehicleDetails.value = {
+      imageUrl: `https://autoedgenet.com.au/Pictures/Auto/${props.selectedVehicle['nvic-cur']}.jpg`,
+      model: props.selectedModel?.value ?? '',
+      nvic: props.selectedVehicle['nvic-cur'],
+      newPrice: props.selectedVehicle['rrp'].slice(0, -2),
+    };
+    tradeValues.value.rows = [
+      [
+        `${i18.format(Number(props.selectedVehicle['trade-low']))}`,
+        `${i18.format(Number(props.selectedVehicle.trade))}`,
+        `${i18.format(Number(props.selectedVehicle.retail))}`,
+      ],
+      [`${i18.format(0)}`, `${i18.format(0)}`, `${i18.format(0)}`],
+      [
+        `${i18.format(Number(props.selectedVehicle['trade-low']))}`,
+        `${i18.format(Number(props.selectedVehicle.trade))}`,
+        `${i18.format(Number(props.selectedVehicle.retail))}`,
+      ],
+    ];
+    kilometers.value = props.selectedVehicle.averagekm;
+  },
+  {
+    immediate: true,
+  }
 );
 
 watch(
   () => props.kmAdjustment,
   () => {
-    const vehicle = props?.autoDetails?.find((vehicle) => vehicle['nvic-cur'] === selectedVehicle.value?.['nvic-cur']);
-    if (vehicle) {
-      tradeValues.value.rows = [
-        [
-          `${_.format(Number(vehicle['trade-low']))}`,
-          `${_.format(Number(vehicle.trade))}`,
-          `${_.format(Number(vehicle.retail))}`,
-        ],
-        [
-          `${_.format(Number(props.kmAdjustment?.['adjustment-amount'] ?? 0) / 3)}`,
-          `${_.format(Number(props.kmAdjustment?.['adjustment-amount'] ?? 0) / 2)}`,
-          `${_.format(Number(props.kmAdjustment?.['adjustment-amount']) ?? 0)}`,
-        ],
-        [
-          `${_.format(Number(vehicle['trade-low']) + Number(props.kmAdjustment?.['adjustment-amount'] ?? 0) / 3)}`,
-          `${_.format(Number(vehicle.trade) + Number(props.kmAdjustment?.['adjustment-amount'] ?? 0) / 2)}`,
-          `${_.format(Number(vehicle.retail) + Number(props.kmAdjustment?.['adjustment-amount'] ?? 0))}`,
-        ],
-      ];
+    if (!props.kmAdjustment || !props.selectedVehicle) {
+      return;
     }
+    tradeValues.value.rows = [
+      [
+        `${i18.format(Number(props.selectedVehicle['trade-low']))}`,
+        `${i18.format(Number(props.selectedVehicle.trade))}`,
+        `${i18.format(Number(props.selectedVehicle.retail))}`,
+      ],
+      [
+        `${i18.format(Number(props.kmAdjustment?.['adjustment-amount'] ?? 0) / 3)}`,
+        `${i18.format(Number(props.kmAdjustment?.['adjustment-amount'] ?? 0) / 2)}`,
+        `${i18.format(Number(props.kmAdjustment?.['adjustment-amount']) ?? 0)}`,
+      ],
+      [
+        `${i18.format(
+          Number(props.selectedVehicle['trade-low']) + Number(props.kmAdjustment?.['adjustment-amount'] ?? 0) / 3
+        )}`,
+        `${i18.format(
+          Number(props.selectedVehicle.trade) + Number(props.kmAdjustment?.['adjustment-amount'] ?? 0) / 2
+        )}`,
+        `${i18.format(Number(props.selectedVehicle.retail) + Number(props.kmAdjustment?.['adjustment-amount'] ?? 0))}`,
+      ],
+    ];
   }
 );
 </script>
@@ -265,22 +248,23 @@ watch(
       <NodText type="display2 text-center mb-6">Glasses Guide</NodText>
       <div class="bg-primary-6 p-6 rounded-xl nod-flex-1">
         <GlassesGuide
-          v-model:year="selectedYear"
-          v-model:manufacturer="selectedManufacturer"
-          v-model:model="selectedModel"
-          v-model:variant="selectedVariant"
+          :year="props.selectedYear"
+          :manufacturer="props.selectedManufacturer"
+          :model="props.selectedModel"
+          :variant="props.selectedVariant"
           v-model:kilometers="kilometers"
           :year-options="props.years"
-          :manufacturer-options="manufacturerOptions"
-          :model-options="modelOptions"
-          :variant-options="variantOptions"
+          :manufacturer-options="props.manufacturers"
+          :model-options="props.models"
+          :variant-options="props.variants"
           :auto-detail-options="autoDetailOptions"
+          :auto-detail-selection="props.selectedVehicle"
           :vehicle-details="vehicleDetails"
           :trade-values="tradeValues"
-          @update:year="onChangeYear()"
-          @update:manufacturer="onChangeManufacturer()"
-          @update:model="onChangeModel()"
-          @update:variant="onChangeVariant()"
+          @update:year="onChangeYear"
+          @update:manufacturer="onChangeManufacturer"
+          @update:model="onChangeModel"
+          @update:variant="onChangeVariant"
           @changed-variant-selection="onChangeVariantSelection($event)"
           @clicked-update-kilometers="onUpdateKilometers()"
           @clicked-info-icon="vehicleInfoModalOpen = !vehicleInfoModalOpen"
