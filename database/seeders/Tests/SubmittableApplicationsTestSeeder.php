@@ -129,6 +129,7 @@ class SubmittableApplicationsTestSeeder extends Seeder
             $lastName = 'Accept'; //  Used for credit checks in Wisr uat API
             $email = 'api.test@wisr.com.au'; //  Used for credit checks in Wisr uat API
             $otherIncomeState = 'secondarySelfEmployed';
+            $saleType = 'Dealer';
         }
 
         if ($lenderSlug == 'nod-asset-pepper-consumer') {
