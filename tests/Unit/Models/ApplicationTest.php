@@ -586,24 +586,22 @@ class ApplicationTest extends TenantedTestCase
     public function commercialApplicationTypeProvider(): array
     {
         return [
-            /*
-             *'Company' => [
-             *    'commercialEntity',
-             *    fn () => ApplicationType::commercialCompany(),
-             *],
-             *'Partnership' => [
-             *    'commercialPartnership',
-             *    fn () => ApplicationType::commercialPartnership(),
-             *],
-             *'PAYG chattel mortgage' => [
-             *    'commercialChattelMortgage',
-             *    fn () => ApplicationType::commercialPaygChattelMortgage(),
-             *],
-             *'Sole trader' => [
-             *    'commercialSoleTrader',
-             *    fn () => ApplicationType::commercialSoleTrader(),
-             *],
-             */
+            'Company' => [
+                'commercialEntity',
+                fn () => ApplicationType::commercialCompany(),
+            ],
+            'Partnership' => [
+                'commercialPartnership',
+                fn () => ApplicationType::commercialPartnership(),
+            ],
+            'PAYG chattel mortgage' => [
+                'commercialChattelMortgage',
+                fn () => ApplicationType::commercialPaygChattelMortgage(),
+            ],
+            'Sole trader' => [
+                'commercialSoleTrader',
+                fn () => ApplicationType::commercialSoleTrader(),
+            ],
             'Company trustee' => [
                 'commercialTrust',
                 fn () => ApplicationType::commercialTrustCompanyTrustee(),
