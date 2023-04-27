@@ -2,8 +2,7 @@
 
 namespace Database\Seeders;
 
-use App\Http\Controllers\BoxController;
-use App\Models\Application\Box;
+use App\Box\Jobs\CreateFoldersForApplication;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\DB;
 
@@ -24,15 +23,7 @@ class PatchBoxTableSeeder extends Seeder
         ->get()->toArray();
 
         foreach ($applications as $key => $application) {
-            $boxProcess = new BoxController();
-            $boxData = $boxProcess->createFolder($application->id);
-
-            $box = new Box;
-            foreach ($boxData as $key => $value) {
-                $box->{$key} = $value;
-            }
-
-            $box->save();
+            CreateFoldersForApplication::dispatchSync($application);
         }
     }
 }

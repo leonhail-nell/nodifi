@@ -2,7 +2,7 @@
 
 namespace App\Lenders\Integrations\Morris;
 
-use App\Http\Controllers\BoxController;
+use App\Box\Box;
 use App\Http\Controllers\EmailController;
 use App\Http\Controllers\GeneratePDFController;
 use App\Http\Helpers\DataHelpers;
@@ -14,7 +14,6 @@ use App\Lenders\SubmitsApplications;
 use App\Nodifi\Enum\ApplicantType;
 use App\Nodifi\MakeFile\pdf\ApplicationPdf;
 use Exception;
-use Illuminate\Http\Request;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\Storage;
@@ -126,20 +125,12 @@ class SubmitApplication extends BaseApi implements SubmitsApplications
 
     protected function uploadToBox(Collection $files): void
     {
-        /** @var \App\Http\Controllers\BoxController */
-        $box = tap(App::make(BoxController::class), fn (BoxController $box) => $box->upload(new Request([
-            'upload_files' => $files->map(fn ($file) => Storage::path($file))->toArray(),
-            'folder_id' => $this->application->box->folder,
-        ])));
+        /** @var \App\Box\Box $box */
+        $box = App::make(Box::class);
 
-        // Check that the files in Box are the same as our source files. If there are
-        // no differences this means that each file we expected to be uploaded was
-        // was uploaded, therefore we should remove the temp files from storage.
-        $files->map(fn ($path) => basename($path))->diff(
-            collect(data_get($box->getFilesInFolder($this->application->box->folder), 'entries'))->pluck('name')
-        )->tap(function (Collection $uploaded) use ($files) {
-            if ($uploaded->isEmpty()) {
-                $files->each(fn ($file) => Storage::delete($file));
+        $files->each(function (string $path) use ($box) {
+            if ($box->uploadFromStorage($path, $this->application->box->folder)) {
+                Storage::delete($path);
             }
         });
     }

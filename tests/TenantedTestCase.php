@@ -2,8 +2,6 @@
 
 namespace Tests;
 
-use App\Http\Helpers\Boxapi\BoxAppUser;
-use App\Http\Helpers\Boxapi\FakeBoxAppUser;
 use App\Tenant;
 use Database\Seeders\DatabaseSeeder;
 use Database\Seeders\Tests\TestingSeeder;
@@ -56,8 +54,6 @@ abstract class TenantedTestCase extends TestCase
         Config::set([
             'tenancy.database.prefix' => config('tenancy.database.prefix') ?: 'test_dat_',
         ]);
-
-        App::bind(BoxAppUser::class, FakeBoxAppUser::class);
 
         $this->beforeInitialisingUniversalTenant();
 

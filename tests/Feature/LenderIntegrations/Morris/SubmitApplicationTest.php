@@ -2,7 +2,7 @@
 
 namespace Tests\Feature\LenderIntegrations\Morris;
 
-use App\Http\Controllers\BoxController;
+use App\Box\Box;
 use App\Mail\SendMail;
 use App\Models\Application\Application;
 use App\Models\Application\Connector;
@@ -170,39 +170,8 @@ class SubmitApplicationTest extends TenantedTestCase
         Storage::putFileAs("files/{$application->guid}", UploadedFile::fake()->image('morris_sample.jpeg'), 'morris_sample.jpeg');
         Storage::putFileAs("files/{$application->guid}", UploadedFile::fake()->image('morris_sample.jpg'), 'morris_sample.jpg');
 
-        $this->partialMock(BoxController::class, function (MockInterface $mock) {
-            $mock->shouldReceive('getFilesInFolder')
-                ->andReturn([
-                    'entries' => [
-                        [
-                            'name' => 'morris_sample.txt',
-                        ],
-                        [
-                            'name' => 'morris_sample.json',
-                        ],
-                        [
-                            'name' => 'morris_sample.docx',
-                        ],
-                        [
-                            'name' => 'morris_sample.pdf',
-                        ],
-                        [
-                            'name' => 'morris_sample.png',
-                        ],
-                        [
-                            'name' => 'morris_sample.jpeg',
-                        ],
-                        [
-                            'name' => 'morris_sample.jpg',
-                        ],
-                        [
-                            'name' => 'morris_application_jane_smith_20221202.pdf',
-                        ],
-                        [
-                            'name' => 'application-pdf.pdf',
-                        ],
-                    ],
-                ]);
+        $this->partialMock(Box::class, function (MockInterface $mock) {
+            $mock->shouldReceive('uploadFromStorage')->andReturn(true);
         });
 
         $this
@@ -248,15 +217,8 @@ class SubmitApplicationTest extends TenantedTestCase
         Storage::putFileAs("files/{$application->guid}", UploadedFile::fake()->image('morris_sample.jpeg'), 'morris_sample.jpeg');
         Storage::putFileAs("files/{$application->guid}", UploadedFile::fake()->image('morris_sample.jpg'), 'morris_sample.jpg');
 
-        $this->partialMock(BoxController::class, function (MockInterface $mock) {
-            $mock->shouldReceive('getFilesInFolder')
-                ->andReturn([
-                    'entries' => [
-                        [
-                            'name' => 'morris_sample.txt',
-                        ],
-                    ],
-                ]);
+        $this->partialMock(Box::class, function (MockInterface $mock) {
+            $mock->shouldReceive('uploadfFromStorage')->with(['name' => 'morris_sample.txt'])->andReturn(true);
         });
 
         $this
@@ -297,18 +259,8 @@ class SubmitApplicationTest extends TenantedTestCase
         /** @var \App\Models\Application\Application */
         $application = $prepareApplication();
 
-        $this->partialMock(BoxController::class, function (MockInterface $mock) {
-            $mock->shouldReceive('getFilesInFolder')
-                ->andReturn([
-                    'entries' => [
-                        [
-                            'name' => 'morris_application_jane_smith_20221202.pdf',
-                        ],
-                        [
-                            'name' => 'application-pdf.pdf',
-                        ],
-                    ],
-                ]);
+        $this->partialMock(Box::class, function (MockInterface $mock) {
+            $mock->shouldReceive('uploadFromStorage')->andReturn(true);
         });
 
         $this
@@ -372,7 +324,7 @@ class SubmitApplicationTest extends TenantedTestCase
         Storage::putFileAs("files/{$application->guid}", UploadedFile::fake()->image('morris_sample.jpeg'), 'morris_sample.jpeg');
         Storage::putFileAs("files/{$application->guid}", UploadedFile::fake()->image('morris_sample.jpg'), 'morris_sample.jpg');
 
-        $this->partialMock(BoxController::class, function (MockInterface $mock) {
+        $this->partialMock(Box::class, function (MockInterface $mock) {
             $mock->shouldNotReceive('upload');
             $mock->shouldNotReceive('getFolderItems');
         });

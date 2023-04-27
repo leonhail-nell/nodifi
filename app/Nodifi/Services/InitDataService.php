@@ -2,9 +2,9 @@
 
 namespace App\Nodifi\Services;
 
+use App\Box\Jobs\CreateFoldersForApplication;
 use App\Http\Helpers\JsonApi\Filters\RelationshipAuthFilter;
 use App\Http\Helpers\JsonApi\Resources;
-use App\Jobs\CreateBox as BoxJob;
 use App\Models\Application\Application;
 use App\Models\Application\Group;
 use App\Models\Application\Lender;
@@ -243,9 +243,7 @@ class InitDataService extends Service
         ];
 
         if (blank(data_get($boxInfo = $this->application->box, 'folder'))) {
-            if (config('services.box.enabled')) {
-                dispatch(new BoxJob($this->application->id, getCurrentTenantDomain()));
-            }
+            CreateFoldersForApplication::dispatchIf(config('services.box.enabled'), $this->application);
 
             return $result;
         }

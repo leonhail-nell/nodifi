@@ -2,7 +2,9 @@
 
 namespace App\Models\Application;
 
+use App\Box\Box as BoxApi;
 use App\Models\Model;
+use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\MorphMany;
@@ -23,10 +25,8 @@ class Box extends Model
     protected $fillable = [
         'folder',
         'iframe_url',
-        'token',
+        'folder',
         'b2c_folder',
-        'b2c_iframe_url',
-        'b2c_token',
     ];
 
     /**
@@ -45,11 +45,7 @@ class Box extends Model
         'id' => 'integer',
         'application_id' => 'string',
         'folder' => 'integer',
-        'iframe_url' => 'string',
-        'token' => 'string',
         'b2c_folder' => 'integer',
-        'b2c_iframe_url' => 'string',
-        'b2c_token' => 'string',
         'created_at' => 'datetime',
         'updated_at' => 'datetime',
     ];
@@ -89,5 +85,12 @@ class Box extends Model
     public static function foreignKeyName()
     {
         return Box::FOREIGN_KEY_NAME;
+    }
+
+    public function token(): Attribute
+    {
+        return Attribute::make(
+            get: fn ($value, $attributes) => app(BoxApi::class)->token()
+        );
     }
 }

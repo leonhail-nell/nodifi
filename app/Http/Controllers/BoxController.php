@@ -2,71 +2,17 @@
 
 namespace App\Http\Controllers;
 
-use App\Http\Helpers\Boxapi\BoxAppUser;
-use App\Http\Helpers\BoxHelpers;
-use App\Models\Application\Application;
-use Illuminate\Http\Request;
-use Illuminate\Support\Facades\App;
+use App\Box\Box;
 
 class BoxController extends Controller
 {
-    public function index($folder, $token)
+    public function __construct(private Box $box)
     {
-        view()->share('folder', $folder);
 
-        view()->share('token', $token);
-
-        return view('box.index');
     }
 
     public function token()
     {
-        return response()->json(['token' => app(BoxAppUser::class)->get_token()]);
-    }
-
-    public function createFolder($application_id, $domain = null)
-    {
-        $boxAPI = App::make(BoxAppUser::class);
-        $parentFolderId = config('boxapi.folder_id');
-
-        $domain = blank($domain) ? getCurrentTenantDomain() : $domain;
-
-        $app = Application::find($application_id);
-
-        $guid = $app->guid;
-
-        $box_path = "nodifi-cloud/$domain/applications/PARTNER FOLDER - $guid";
-        $box_folders = explode('/', $box_path);
-        // $parent_folder_items = $boxAPI->getFolderItems($parentFolderId);
-        [$b2b_folder_id, $b2c_folder_id] = BoxHelpers::createFolderHierarchy($boxAPI, $box_folders, $parentFolderId, $guid);
-
-        $b2b_box_token = $boxAPI->get_token();
-        $b2b_iframe_url = config('app.url').'/box/'.$b2b_folder_id.'/'.$b2b_box_token;
-
-        $b2c_box_token = $boxAPI->get_token();
-        $b2c_iframe_url = config('app.url').'/box/'.$b2c_folder_id.'/'.$b2c_box_token;
-
-        return [
-            'folder' => $b2b_folder_id,
-            'token' => $b2b_box_token,
-            'iframe_url' => $b2b_iframe_url,
-            'b2c_folder' => $b2c_folder_id,
-            'b2c_token' => $b2c_box_token,
-            'b2c_iframe_url' => $b2c_iframe_url,
-        ];
-    }
-
-    public function upload(Request $request)
-    {
-        $boxAPI = App::make(BoxAppUser::class);
-        $upload_files = $request->upload_files;
-        $box_id = $request->folder_id;
-
-        $boxAPI->uploadMultipleFile($upload_files, $box_id);
-    }
-
-    public function getFilesInFolder($folderId): array
-    {
-        return App::make(BoxAppUser::class)->getFolderItems($folderId);
+        return response()->json(['token' => $this->box->token()]);
     }
 }

@@ -2,7 +2,7 @@
 
 namespace Tests\Feature\Services;
 
-use App\Jobs\CreateBox;
+use App\Box\Jobs\CreateFoldersForApplication;
 use App\Models\Application\Application;
 use App\Models\Application\Commitment;
 use App\Models\Application\Loan;
@@ -399,7 +399,7 @@ class InitDataServiceTest extends TenantedTestCase
             'data' => [],
         ], $response->json('data.0.output.application.data.relationships.box'));
 
-        Bus::assertDispatched(CreateBox::class);
+        Bus::assertDispatched(CreateFoldersForApplication::class);
     }
 
     /** @test */

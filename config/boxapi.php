@@ -103,4 +103,8 @@ return [
     */
 
     'enabled' => env('BOX_ENABLED', 1),
+
+    'url' => env('BOX_API_URL', 'https://api.box.com/2.0'),
+    'auth_url' => env('BOX_API_AUTH_URL', 'https://www.box.com/api/oauth2/token'),
+    'upload_url' => env('BOX_API_UPLOAD_URL', 'https://upload.box.com/api/2.0'),
 ];

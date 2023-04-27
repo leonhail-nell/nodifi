@@ -2,6 +2,8 @@
 
 namespace Tests\Feature\Api;
 
+use App\Box\Box;
+use App\Box\DataTransferObjects\Folder;
 use App\Http\Helpers\JsonApi\Resources;
 use App\Models\Application\Application;
 use App\Models\Application\Assister;
@@ -27,6 +29,12 @@ class NullFieldsTest extends TenantedTestCase
         $this->withoutEvents();
 
         Passport::actingAs($this->resolveActor('admin'));
+
+        $this->mock(Box::class)
+            ->shouldReceive('createFolder')
+            ->andReturn(new Folder(['id' => 1, 'name' => 'Folder']))
+            ->shouldReceive('token')
+            ->andReturn('abc123');
     }
 
     /**
