@@ -5,7 +5,6 @@ namespace App\Nodifi\Lixi\Actions;
 use App\Models\Application\Part;
 use App\Models\Application\Person;
 use App\Nodifi\Enum\Kinds\Part as PartKind;
-use App\Nodifi\Enum\Kinds\Person as PersonKind;
 use App\Nodifi\Lixi\Resources\Contracts\UniquelyIdentifiable;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\PersonApplicant;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\PersonApplicant\ProofOfIdentity;
@@ -14,13 +13,23 @@ class AssociatePersonApplicants extends LixiAction
 {
     public function execute(): void
     {
-        if ($this->shouldCreateDefaultPerson()) {
-            $this->createDefaultPerson();
+        collect(data_get($this->getPackage()->application(), 'personApplicant'))
+            ->reject(fn (UniquelyIdentifiable $r) => blank($r->identifier()))
+            ->reject(fn (UniquelyIdentifiable $r) => $this->hasFamResource($r->identifier()))
+            ->sortByDesc(fn (PersonApplicant $applicant) => $applicant->isPrimaryApplicant())
+            ->values()
+            ->each(function (PersonApplicant $applicant, $key) {
+                $this->setFamResource(
+                    $applicant->identifier(),
+                    ($person = $this->createPerson(
+                        Person::make()->forceFill($this->prepareApplicant($applicant))->toArray()
+                    ))->getKey()
+                );
 
-            return;
-        }
-
-        $this->createPeopleFromApplicants();
+                $this->associatePersonParts($person, [
+                    'priority' => $key + 1,
+                ], $this->applicantKind($key));
+            });
     }
 
     private function prepareApplicant(PersonApplicant $applicant): array
@@ -44,41 +53,6 @@ class AssociatePersonApplicants extends LixiAction
         return $proof->isAustralianDriversLicence()
             || $proof->isPassport()
             || $proof->isMedicare();
-    }
-
-    private function createPeopleFromApplicants(): void
-    {
-        collect(data_get($this->getPackage()->application(), 'personApplicant'))
-            ->reject(fn (UniquelyIdentifiable $r) => blank($r->identifier()))
-            ->reject(fn (UniquelyIdentifiable $r) => $this->hasFamResource($r->identifier()))
-            ->sortByDesc(fn (PersonApplicant $applicant) => $applicant->isPrimaryApplicant())
-            ->values()
-            ->each(function (PersonApplicant $applicant, $key) {
-                $this->setFamResource(
-                    $applicant->identifier(),
-                    ($person = $this->createPerson(
-                        Person::make()->forceFill($this->prepareApplicant($applicant))->toArray()
-                    ))->getKey()
-                );
-
-                $this->associatePersonParts($person, [
-                    'priority' => $key + 1,
-                ], $this->applicantKind($key));
-            });
-    }
-
-    private function shouldCreateDefaultPerson(): bool
-    {
-        return ! $this->getPackage()->has('content.application.personApplicant');
-    }
-
-    private function createDefaultPerson(): void
-    {
-        $this->associatePersonParts($this->createPerson([
-            'kind_id' => PersonKind::individual()->value,
-        ]), [
-            'priority' => 1,
-        ], PartKind::applicant());
     }
 
     private function createPerson(?array $attributes = []): Person

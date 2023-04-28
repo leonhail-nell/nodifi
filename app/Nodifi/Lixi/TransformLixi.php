@@ -7,6 +7,7 @@ use App\Nodifi\Concerns\Makeable;
 use App\Nodifi\Lixi\Actions\AssociateAddresses;
 use App\Nodifi\Lixi\Actions\AssociateCompanyApplicantIncome;
 use App\Nodifi\Lixi\Actions\AssociateCompanyApplicants;
+use App\Nodifi\Lixi\Actions\AssociateDefaultPerson;
 use App\Nodifi\Lixi\Actions\AssociateLead;
 use App\Nodifi\Lixi\Actions\AssociateLiabilities;
 use App\Nodifi\Lixi\Actions\AssociateLivingExpenses;
@@ -47,6 +48,7 @@ class TransformLixi
                 AssociateAddresses::class,
                 AssociatePersonApplicants::class,
                 AssociateCompanyApplicants::class,
+                AssociateDefaultPerson::class,
                 AssociateTrustApplicants::class,
                 AssociateNonRealEstateAssets::class,
                 AssociateRealEstateAssets::class,

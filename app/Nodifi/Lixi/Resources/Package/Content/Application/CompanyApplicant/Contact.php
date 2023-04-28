@@ -2,6 +2,7 @@
 
 namespace App\Nodifi\Lixi\Resources\Package\Content\Application\CompanyApplicant;
 
+use App\Nodifi\Enum\Kinds\Person;
 use App\Nodifi\Lixi\Concerns\ParsesDates;
 use App\Nodifi\Lixi\Enum\PreferredContactCompany;
 use App\Nodifi\Lixi\LixiDataTransferObject;
@@ -61,6 +62,18 @@ class Contact extends LixiDataTransferObject
             'principalTradingAddressStartDate' => $this->parseDate(data_get($parameters, 'principalTradingAddressStartDate')),
             'registeredAddressStartDate' => $this->parseDate(data_get($parameters, 'registeredAddressStartDate')),
         ]));
+    }
+
+    public function toNodifi(): array
+    {
+        return [
+            'kind_id' => Person::individual()->value,
+            'first_name' => $this->contactPerson?->firstName,
+            'last_name' => $this->contactPerson?->surname,
+            'mobile_phone' => $this->officeMobile,
+            'other_phone' => $this->officePhone,
+            'email' => $this->email,
+        ];
     }
 
     public function references(): array

@@ -3,6 +3,7 @@
 namespace App\Nodifi\Lixi\Actions;
 
 use App\Models\Application\Business;
+use App\Models\Application\Person;
 use App\Nodifi\Lixi\Resources\Contracts\UniquelyIdentifiable;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\CompanyApplicant;
 
@@ -23,6 +24,7 @@ class AssociateCompanyApplicants extends LixiAction
                 );
 
                 $this->associateAddresses($applicant, $business);
+                $this->associatePerson($applicant);
             });
     }
 
@@ -36,5 +38,16 @@ class AssociateCompanyApplicants extends LixiAction
             ->filter()
             ->filter(fn (string $address) => $this->hasFamResource($address))
             ->each(fn (string $address) => $business->addresses()->attach($this->getFamResource($address)));
+    }
+
+    private function associatePerson(CompanyApplicant $applicant): void
+    {
+        if (! $applicant->contact) {
+            return;
+        }
+
+        $this->getApplication()->people()->create(
+            Person::make($applicant->contact->toNodifi())->toArray()
+        );
     }
 }

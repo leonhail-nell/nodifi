@@ -2,6 +2,7 @@
 
 namespace Tests\Unit\Lixi\Resource\Mapping;
 
+use App\Nodifi\Enum\Kinds\Person;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\CompanyApplicant;
 use Illuminate\Support\Arr;
 use Illuminate\Testing\Assert;
@@ -40,5 +41,26 @@ class CompanyApplicantTest extends MappingTest
             'registered_business_name' => 'Company 1',
             'business_legal_name' => 'Company 1',
         ], $applicant->toNodifi());
+    }
+
+    /** @test */
+    public function it_maps_the_company_applicant_contact()
+    {
+        $fixture = tap($this->fixture('company-applicant'), function (&$fixture) {
+            Arr::set($fixture, 'Contact.ContactPerson.@FirstName', 'Michael');
+            Arr::set($fixture, 'Contact.ContactPerson.@Surname', 'Dyrynda');
+            Arr::set($fixture, 'Contact.OfficeMobile.@Number', '61498765432');
+        });
+
+        $applicant = new CompanyApplicant($fixture);
+
+        $this->assertEqualsCanonicalizing([
+            'kind_id' => Person::individual()->value,
+            'first_name' => 'Michael',
+            'last_name' => 'Dyrynda',
+            'mobile_phone' => '0498765432',
+            'other_phone' => '0400000000',
+            'email' => 'company.1@nodifi.com.au',
+        ], $applicant->contact->toNodifi());
     }
 }
