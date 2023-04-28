@@ -209,6 +209,14 @@
                         "Comment": "Nil"
                     }
                 ],
+                "LoanDetails": [
+                    {
+                        "@AmountRequested": 10000
+                    },
+                    {
+                        "@AmountRequested": 5000
+                    }
+                ],
                 "Household": [
                     {
                         "@NumberOfAdults": 3,

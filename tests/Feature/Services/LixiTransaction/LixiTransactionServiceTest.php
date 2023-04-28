@@ -418,6 +418,7 @@ class LixiTransactionServiceTest extends TenantedTestCase
             'person_1_email' => 'elliot.bloem+2@nodifi.com.au',
             'person_1_mobile' => '0419845874',
             'person_1_other_phone' => null,
+            'purchase_1_purchase_price' => 15000,
         ])->whereNotNull('notes')->exists());
 
         Storage::assertExists("lixi-request-{$response->headers->get('X-Request-ID')}");
@@ -501,6 +502,7 @@ class LixiTransactionServiceTest extends TenantedTestCase
             'person_1_email' => 'company.1@nodifi.com.au',
             'person_1_mobile' => null,
             'person_1_other_phone' => '0400000000',
+            'purchase_1_purchase_price' => null,
             'notes' => 'Business Application: Company 1',
         ]);
 

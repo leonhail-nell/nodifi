@@ -65,6 +65,9 @@ class AssociateLead extends LixiAction
             'person_1_email' => $this->applicant->contactEmail(),
             'person_1_mobile' => $this->applicant->contactMobile(),
             'person_1_other_phone' => $this->applicant->contactOther(),
+            'purchase_1_purchase_price' => collect(
+                $this->getPackage()->application()->loanDetails
+            )->sum('amountRequested') ?: null,
             'notes' => $this->leadNotes() ?: null,
         ]), fn (Lead $lead) => Created::dispatch($lead));
     }
@@ -151,7 +154,10 @@ class AssociateLead extends LixiAction
     protected function leadNotes(): string
     {
         return collect($this->traveler->getPackage()->application()->detailedComment)
-            ->map(fn (DetailedComment $comment) => "{$comment->contextDescription}: {$comment->comment}")
+            ->map(fn (DetailedComment $comment) => $comment->contextDescription
+                ? "{$comment->contextDescription}: {$comment->comment}"
+                : $comment->comment
+            )
             ->when($this->applicant->isBusiness(), fn (Collection $notes) => $notes->push(
                 "Business Application: {$this->applicant->businessName}"
             ))
