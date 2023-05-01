@@ -126,6 +126,37 @@ class UploadSupportingDocumentsTest extends TenantedTestCase
     }
 
     /** @test */
+    public function it_will_not_delete_from_storage_if_document_upload_fails()
+    {
+        $person = $this->application->people->first();
+
+        $this->application->box()->save(
+            BoxModel::factory()->make([
+                'b2c_folder' => 123,
+            ])
+        );
+
+        Storage::putFileAs(
+            $this->application->file_path,
+            UploadedFile::fake()->create('drivers_licence.jpg'),
+            "person_{$person->id}_proof_of_identity_drivers_licence_Uploaded drivers licence.jpg",
+        );
+
+        $this->mock(Box::class, function (MockInterface $mock) use ($person) {
+            $mock->shouldReceive('uploadFromStorage')->with(
+                "person_{$person->id}_proof_of_identity_drivers_licence_Uploaded drivers licence.jpg",
+                123,
+                null,
+                'Drivers Licence - Jane Smith - Uploaded drivers licence.jpg',
+            )->andReturnFalse();
+        });
+
+        UploadSupportingDocuments::dispatch($this->application);
+
+        Storage::assertExists("{$this->application->file_path}/person_{$person->id}_proof_of_identity_drivers_licence_Uploaded drivers licence.jpg");
+    }
+
+    /** @test */
     public function it_uploads_documents_on_flow_completion()
     {
         Bus::fake(UploadSupportingDocuments::class);
