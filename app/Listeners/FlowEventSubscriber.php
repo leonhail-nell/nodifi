@@ -4,6 +4,7 @@ namespace App\Listeners;
 
 use App\Events\FlowStatus\Completed as FlowCompleted;
 use App\Http\Controllers\EmailController;
+use App\SupportingDocuments\Jobs\UploadSupportingDocuments;
 use App\Traits\EmailData;
 use Illuminate\Events\Dispatcher;
 use Illuminate\Support\Facades\Log;
@@ -59,6 +60,11 @@ class FlowEventSubscriber
         }
     }
 
+    public function uploadSupportingDocumentsToBox(FlowCompleted $event): void
+    {
+        UploadSupportingDocuments::dispatch($event->flowStatus->application);
+    }
+
     /**
      * Register the listeners for the subscriber.
      */
@@ -66,7 +72,12 @@ class FlowEventSubscriber
     {
         $events->listen(
             FlowCompleted::class,
-            self::class.'@sendFlowCompletedByApplicantEmail'
+            [static::class, 'sendFlowCompletedByApplicantEmail'],
+        );
+
+        $events->listen(
+            FlowCompleted::class,
+            [static::class, 'uploadSupportingDocumentsToBox'],
         );
     }
 }

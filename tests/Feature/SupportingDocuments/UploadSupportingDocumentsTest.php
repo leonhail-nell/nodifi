@@ -3,14 +3,18 @@
 namespace Tests\Feature\SupportingDocuments;
 
 use App\Box\Box;
+use App\Events\FlowStatus\Completed;
 use App\Models\Application\Application;
 use App\Models\Application\Asset;
 use App\Models\Application\Box as BoxModel;
 use App\Models\Application\Calculation;
 use App\Models\Application\Loan;
 use App\Models\Application\Person;
+use App\Models\Flex\FlowStatus;
 use App\SupportingDocuments\Jobs\UploadSupportingDocuments;
 use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\Bus;
+use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\Storage;
 use Mockery\MockInterface;
 use Tests\TenantedTestCase;
@@ -119,5 +123,28 @@ class UploadSupportingDocumentsTest extends TenantedTestCase
         Storage::assertMissing("{$this->application->file_path}/person_{$person->id}_proof_of_income_payg_payslip_Uploaded payslip.jpg");
 
         Storage::assertDirectoryEmpty($this->application->file_path);
+    }
+
+    /** @test */
+    public function it_uploads_documents_on_flow_completion()
+    {
+        Bus::fake(UploadSupportingDocuments::class);
+
+        $flowStatus = $this->application->flowStatuses()->save(
+            FlowStatus::factory()->make([
+                'current_step' => 5,
+                'highest_step' => 5,
+                'completed' => 1,
+            ])
+        );
+
+        Event::dispatch(new Completed($flowStatus, [
+            'eventName' => FlowStatus::completedEvent(),
+            'ip' => '127.0.0.1',
+        ]));
+
+        Bus::assertDispatched(function (UploadSupportingDocuments $job) {
+            return $job->application->is($this->application);
+        });
     }
 }
