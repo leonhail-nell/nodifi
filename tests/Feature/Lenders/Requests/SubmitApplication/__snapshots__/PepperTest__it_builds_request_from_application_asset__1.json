@@ -342,6 +342,11 @@
                 "description": "Test description",
                 "amount": 100,
                 "frequency": "Monthly"
+            },
+            {
+                "type": "Housing",
+                "amount": 1733.33,
+                "frequency": "Monthly"
             }
         ]
     },

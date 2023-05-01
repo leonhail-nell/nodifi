@@ -27,6 +27,7 @@ use App\Models\Application\Sub;
 use App\Models\Application\Term;
 use App\Models\Flex\Flow;
 use App\Models\Flex\FlowStatus;
+use App\Nodifi\CalculationEngine;
 use App\Nodifi\Enum\Values\ApplicationStage;
 use App\Nodifi\Enum\Values\ApplicationStatus;
 use App\Nodifi\Enum\Values\ApplicationTarget;
@@ -968,20 +969,16 @@ class ApplicationFactory extends Factory
 
             /** @var \App\Models\Application\Part $partPriorityTwo */
             $partPriorityTwo = $application->parts()->save(
-                Part::factory()->individualPriority2()->make()
+                Part::factory()->nonBorrowingSpouse()->make([
+                    'priority' => 2,
+                ])
             );
 
             $partPriorityTwo->parent()->associate($loan);
             $partPriorityTwo->child()->associate($secondaryPerson);
             $partPriorityTwo->save();
 
-            Service::$routeName = 'calculate';
-
-            (new CalculateService([
-                'data' => [
-                    'application-id' => $application->id,
-                ],
-            ], false))->run();
+            CalculationEngine::calculateValuesInApplication($application);
         });
     }
 

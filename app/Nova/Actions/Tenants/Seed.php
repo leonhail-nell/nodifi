@@ -59,7 +59,6 @@ class Seed extends Action
 
     private function getTenant($id): ?Tenant
     {
-        /** @psalm-var \App\Tenant|null */
         return tenancy()->model()->with('domains')->find($id);
     }
 

@@ -12,8 +12,13 @@ use App\Lenders\Integrations\Pepper\Enum\Frequency;
 use App\Lenders\Integrations\Pepper\Enum\OtherExpenseType;
 use App\Models\Application\Application;
 use App\Models\Application\Asset;
+use App\Models\Application\Expense;
 use App\Models\Application\Income;
 use App\Models\Application\Liability;
+use App\Nodifi\Enum\Kinds\Expense as ExpenseKind;
+use App\Nodifi\Enum\Values\ApplicationType;
+use App\Nodifi\Enum\Values\Frequency as NodifiFrequency;
+use App\Nodifi\Support\NormalisePaymentFrequency;
 use Illuminate\Support\Collection;
 
 final class Serviceability extends DataTransferObject
@@ -51,7 +56,7 @@ final class Serviceability extends DataTransferObject
     {
         $expense = $application->expenses->first->isLivingExpenses();
 
-        return collect($expense->only([
+        return collect($expense?->only([
             'lender_pepper_living_basic',
             'lender_pepper_living_clothing',
             'lender_pepper_living_home_insurance',
@@ -81,7 +86,7 @@ final class Serviceability extends DataTransferObject
     {
         $expense = $application->expenses->first->isLivingExpenses();
 
-        return collect($expense->only([
+        return collect($expense?->only([
             'lender_pepper_living_additional_vehicle',
             'lender_pepper_living_household',
             'lender_pepper_living_investment',
@@ -92,6 +97,7 @@ final class Serviceability extends DataTransferObject
             'living_other_living_expenses',
         ]))
             ->groupBy(fn ($_, $field) => OtherExpenseType::fromFieldNamed($field)->value)
+            ->merge(self::housingExpenses($application))
             ->map(fn (Collection $amounts, string $type) => [
                 'type' => $type,
                 'amount' => $amounts->filter()->bcsum(),
@@ -104,6 +110,28 @@ final class Serviceability extends DataTransferObject
             ->toArray();
     }
 
+    private static function housingExpenses(Application $application): array
+    {
+        return [
+            OtherExpenseType::housing()->value => collect($application->expenses)
+                ->filter(fn (Expense $expense) => in_array($expense->kind_id, [
+                    ExpenseKind::boarder(),
+                    ExpenseKind::employerProvided(),
+                    ExpenseKind::livingWithParents(),
+                    ExpenseKind::ownOutright(),
+                    ExpenseKind::renterAgent(),
+                    ExpenseKind::renterPrivate(),
+                ]))
+                ->pluck('payment_amount', 'payment_frequency')
+            ->map(fn ($amount, $frequency) => NormalisePaymentFrequency::make(
+                    NodifiFrequency::from($frequency),
+                    $amount
+                )->toMonthly()
+            )
+            ->values(),
+        ];
+    }
+
     /**
      * @return \App\Lenders\Integrations\Pepper\DataTransferObjects\Serviceability\Income[]
      */
@@ -112,6 +140,12 @@ final class Serviceability extends DataTransferObject
         return $application
             ->incomes
             ->reject->isPrevious()
+            ->when(
+                $application->calculation->application_type->equals(ApplicationType::consumerIndividualNonBorrowingSpouse()),
+                fn (Collection $incomes) => $incomes->filter(function (Income $income) {
+                    return $income->people->first()->isPrimaryApplicant();
+                })
+            )
             ->map(fn (Income $income) => PepperIncome::fromModel($income))
             ->values()
             ->toArray();
