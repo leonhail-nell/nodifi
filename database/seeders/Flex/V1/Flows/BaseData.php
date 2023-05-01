@@ -757,6 +757,40 @@ class BaseData
             'config' => 'b2c/b2c-consumer-asset-5-finances-1.json',
         ],
 
+        // version 6 flows
+        [
+            'slug' => 'b2c-consumer-asset-6',
+            'description' => 'B2C full application for consumer asset loans.',
+            'config' => 'b2c/b2c-consumer-asset-6.json',
+        ],
+        [
+            'slug' => 'b2c-consumer-asset-6-people-1',
+            'description' => 'B2C full application for consumer asset loans people sub flow.',
+            'config' => 'b2c/b2c-consumer-asset-6-people-1.json',
+        ],
+        [
+            'slug' => 'b2c-consumer-asset-6-finances-1',
+            'description' => 'B2C full application for consumer asset loans finances sub flow.',
+            'config' => 'b2c/b2c-consumer-asset-6-finances-1.json',
+        ],
+        [
+            'slug' => 'b2c-consumer-personal-6',
+            'description' => 'B2C full application for consumer asset loans finances sub flow.',
+            'config' => 'b2c/b2c-consumer-personal-6.json',
+        ],
+
+        [
+            'slug' => 'b2c-consumer-personal-6-finances-1',
+            'description' => 'B2C full application for consumer asset loans finances sub flow.',
+            'config' => 'b2c/b2c-consumer-personal-6-finances-1.json',
+        ],
+
+        [
+            'slug' => 'b2c-consumer-personal-6-people-1',
+            'description' => 'B2C full application for consumer asset loans finances sub flow.',
+            'config' => 'b2c/b2c-consumer-personal-6-people-1.json',
+        ],
+
         // test
 
         [

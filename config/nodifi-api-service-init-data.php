@@ -60,8 +60,45 @@ return [
             'medezi' => 'b2c-consumer-asset-5-people-1',
         ],
 
+        'b2c-consumer-asset-5-people-1' => [
+            'medezi' => 'b2c-consumer-asset-5-people-1',
+        ],
+
+        'b2c-consumer-asset-5' => [
+            'medezi' => 'b2c-consumer-asset-5',
+        ],
+
+        'b2c-consumer-asset-6' => [
+            'default' => 'b2c-consumer-asset-6',
+        ],
+
+        'b2c-consumer-asset-6-people-1' => [
+            'default' => 'b2c-consumer-asset-6-people-1',
+        ],
+
         'b2c-consumer-asset-finances' => [
             'medezi' => 'b2c-consumer-asset-5-finances-1',
+            'default' => 'b2c-consumer-asset-5-finances-1',
+        ],
+
+        'b2c-consumer-asset-5-finances-1' => [
+            'medezi' => 'b2c-consumer-asset-5-finances-1',
+        ],
+
+        'b2c-consumer-asset-6-finances-1' => [
+            'default' => 'b2c-consumer-asset-6-finances-1',
+        ],
+
+        'b2c-consumer-personal-6' => [
+            'default' => 'b2c-consumer-personal-6',
+        ],
+
+        'b2c-consumer-personal-6-people-1' => [
+            'default' => 'b2c-consumer-personal-6-people-1',
+        ],
+
+        'b2c-consumer-personal-6-finances-1' => [
+            'default' => 'b2c-consumer-personal-6-finances-1',
         ],
 
         // B2B COMMERCIAL

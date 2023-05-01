@@ -1,0 +1,427 @@
+{
+  "flow": {
+    "tags": [
+      "b2c"
+    ],
+    "parent-flow": {
+      "slug": "b2c-consumer-asset-6"
+    },
+    "redirect": {
+      "on-complete-flow": "/{route.group-slug}/completed-flows/b2c/on-complete/{route.flow-slug}/{route.application-guid}",
+      "on-request-completed-flow": "/{route.group-slug}/completed-flows/b2c/completed/{route.flow-slug}/{route.application-guid}"
+    },
+    "steps": [
+      {
+        "name": "Assets",
+        "icon": "mdi-account",
+        "can-bypass": 0,
+        "layout": {
+          "name": "FullWidth1",
+          "spaces": [
+            {
+              "name": "Header",
+              "blocks": [
+                {
+                  "component": {
+                    "name": "Header3"
+                  },
+                  "subscriptions": [],
+                  "settings": [
+                    {
+                      "name": "stepSelectorFlowSlug",
+                      "value": "{config.flow.parent-flow.slug}",
+                      "context": "component"
+                    },
+                    {
+                      "name": "subComponents",
+                      "value": [
+                        {
+                          "name": "ReturnToPeopleButton1",
+                          "label": "Return to People",
+                          "listeners": [
+                            {
+                              "event": {
+                                "name": "components.click"
+                              },
+                              "method": {
+                                "side": "client",
+                                "name": "flexRedirect",
+                                "arguments": {
+                                  "url": "/{route.group-slug}/flows/{config.flow.parent-flow.slug}/1/{route.application-guid}"
+                                }
+                              }
+                            }
+                          ]
+                        },
+                        {
+                          "name": "SaveButton1",
+                          "label": "Save and Exit",
+                          "listeners": [
+                            {
+                              "event": {
+                                "name": "components.click"
+                              },
+                              "method": {
+                                "side": "client",
+                                "name": "flexSave",
+                                "arguments": null
+                              }
+                            }
+                          ]
+                        }
+                      ],
+                      "context": "component"
+                    },
+                    {
+                      "name": "flexLogoTheme",
+                      "value": "light",
+                      "context": "component"
+                    }
+                  ]
+                },
+                {
+                  "component": {
+                    "name": "SubNavigation1"
+                  },
+                  "subscriptions": [],
+                  "settings": [
+                    {
+                      "name": "showRecordSelector",
+                      "value": 0,
+                      "context": "component"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "Page",
+              "blocks": [
+                {
+                  "component": {
+                    "name": "AssetEditor1"
+                  },
+                  "subscriptions": [
+                    "Stepable"
+                  ],
+                  "settings": []
+                },
+                {
+                  "component": {
+                    "name": "StepIncrementer1"
+                  },
+                  "subscriptions": [
+                    "Navable"
+                  ],
+                  "settings": [
+                    {
+                      "name": "subComponents",
+                      "value": [
+                        {
+                          "name": "PrevStepButton",
+                          "label": "Back",
+                          "listeners": [
+                            {
+                              "event": {
+                                "name": "components.click"
+                              },
+                              "method": {
+                                "side": "client",
+                                "name": "flexRedirect",
+                                "arguments": {
+                                  "url": "/{route.group-slug}/flows/{config.flow.parent-flow.slug}/1/{route.application-guid}"
+                                }
+                              }
+                            }
+                          ]
+                        }
+                      ],
+                      "context": "component"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "Footer",
+              "blocks": [
+                {
+                  "component": {
+                    "name": "Footer1"
+                  },
+                  "subscriptions": []
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "name": "Liabilities",
+        "icon": "mdi-account",
+        "can-bypass": 0,
+        "layout": {
+          "name": "FullWidth1",
+          "spaces": [
+            {
+              "name": "Header",
+              "blocks": [
+                {
+                  "component": {
+                    "name": "Header3"
+                  },
+                  "subscriptions": [],
+                  "settings": [
+                    {
+                      "name": "stepSelectorFlowSlug",
+                      "value": "{config.flow.parent-flow.slug}",
+                      "context": "component"
+                    },
+                    {
+                      "name": "subComponents",
+                      "value": [
+                        {
+                          "name": "ReturnToPeopleButton1",
+                          "label": "Return to People",
+                          "listeners": [
+                            {
+                              "event": {
+                                "name": "components.click"
+                              },
+                              "method": {
+                                "side": "client",
+                                "name": "flexRedirect",
+                                "arguments": {
+                                  "url": "/{route.group-slug}/flows/{config.flow.parent-flow.slug}/1/{route.application-guid}"
+                                }
+                              }
+                            }
+                          ]
+                        },
+                        {
+                          "name": "SaveButton1",
+                          "label": "Save and Exit",
+                          "listeners": [
+                            {
+                              "event": {
+                                "name": "components.click"
+                              },
+                              "method": {
+                                "side": "client",
+                                "name": "flexSave",
+                                "arguments": null
+                              }
+                            }
+                          ]
+                        }
+                      ],
+                      "context": "component"
+                    },
+                    {
+                      "name": "flexLogoTheme",
+                      "value": "light",
+                      "context": "component"
+                    }
+                  ]
+                },
+                {
+                  "component": {
+                    "name": "SubNavigation1"
+                  },
+                  "subscriptions": [],
+                  "settings": [
+                    {
+                      "name": "showRecordSelector",
+                      "value": 0,
+                      "context": "component"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "Page",
+              "blocks": [
+                {
+                  "component": {
+                    "name": "LiabilityEditor1"
+                  },
+                  "subscriptions": [
+                    "Stepable"
+                  ],
+                  "settings": []
+                },
+                {
+                  "component": {
+                    "name": "StepIncrementer1"
+                  },
+                  "subscriptions": [
+                    "Navable"
+                  ],
+                  "settings": []
+                }
+              ]
+            },
+            {
+              "name": "Footer",
+              "blocks": [
+                {
+                  "component": {
+                    "name": "Footer1"
+                  },
+                  "subscriptions": []
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "name": "Expenses",
+        "icon": "mdi-account",
+        "can-bypass": 0,
+        "layout": {
+          "name": "FullWidth1",
+          "spaces": [
+            {
+              "name": "Header",
+              "blocks": [
+                {
+                  "component": {
+                    "name": "Header3"
+                  },
+                  "subscriptions": [],
+                  "settings": [
+                    {
+                      "name": "stepSelectorFlowSlug",
+                      "value": "{config.flow.parent-flow.slug}",
+                      "context": "component"
+                    },
+                    {
+                      "name": "subComponents",
+                      "value": [
+                        {
+                          "name": "ReturnToPeopleButton1",
+                          "label": "Return to People",
+                          "listeners": [
+                            {
+                              "event": {
+                                "name": "components.click"
+                              },
+                              "method": {
+                                "side": "client",
+                                "name": "flexRedirect",
+                                "arguments": {
+                                  "url": "/{route.group-slug}/flows/{config.flow.parent-flow.slug}/1/{route.application-guid}"
+                                }
+                              }
+                            }
+                          ]
+                        },
+                        {
+                          "name": "SaveButton1",
+                          "label": "Save and Exit",
+                          "listeners": [
+                            {
+                              "event": {
+                                "name": "components.click"
+                              },
+                              "method": {
+                                "side": "client",
+                                "name": "flexSave",
+                                "arguments": null
+                              }
+                            }
+                          ]
+                        }
+                      ],
+                      "context": "component"
+                    },
+                    {
+                      "name": "flexLogoTheme",
+                      "value": "light",
+                      "context": "component"
+                    }
+                  ]
+                },
+                {
+                  "component": {
+                    "name": "SubNavigation1"
+                  },
+                  "subscriptions": [],
+                  "settings": [
+                    {
+                      "name": "showRecordSelector",
+                      "value": 0,
+                      "context": "component"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "Page",
+              "blocks": [
+                {
+                  "component": {
+                    "name": "ExpenseEditor1"
+                  },
+                  "subscriptions": [
+                    "Stepable"
+                  ],
+                  "settings": []
+                },
+                {
+                  "component": {
+                    "name": "StepIncrementer1"
+                  },
+                  "subscriptions": [
+                    "Navable"
+                  ],
+                  "settings": [
+                    {
+                      "name": "subComponents",
+                      "value": [
+                        {
+                          "name": "NextStepButton",
+                          "label": "Next",
+                          "listeners": [
+                            {
+                              "event": {
+                                "name": "components.click"
+                              },
+                              "method": {
+                                "side": "client",
+                                "name": "flexSaveAndRedirectAndUpdateParentStepStatus",
+                                "arguments": {
+                                  "url": "/{route.group-slug}/flows/{config.flow.parent-flow.slug}/3/{route.application-guid}",
+                                  "parent-step": 2
+                                }
+                              }
+                            }
+                          ]
+                        }
+                      ],
+                      "context": "component"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "Footer",
+              "blocks": [
+                {
+                  "component": {
+                    "name": "Footer1"
+                  },
+                  "subscriptions": []
+                }
+              ]
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

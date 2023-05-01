@@ -110,6 +110,17 @@ class InitDataService extends Service
                 return $status->entity_type === $entityType
                     && $status->entity_id == $entityId;
             });
+
+            //get the parent flow of sub flow
+            $flowStatusParentFlow = $flowStatusData->map(function ($status) {
+
+                if (! is_null($flowId = $status->flow->parent_flow_id)) {
+                    return $this->application->flowStatuses->where('flow_id', $flowId)->first();
+                }
+            });
+
+            $flowStatusData = $flowStatusData->toBase()->merge($flowStatusParentFlow);
+
         } else {
             $flowStatusData = $this->application->flowStatuses;
         }
