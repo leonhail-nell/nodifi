@@ -1,11 +1,16 @@
 <script setup lang="ts">
 import useNavigationConfig from '@/Composables/useNavigationConfig';
+import useSharedData from '@/Composables/useSharedData';
+import initBranding from '@/initBranding';
 import { router } from '@inertiajs/vue3';
 import { NodNavigation, NodNavigationHeader } from '@positivegroup/nodifi-component-library';
 import { ref } from 'vue';
 
+const { tenant } = useSharedData();
 const navConfig = useNavigationConfig();
 const navCollapsed = ref(false);
+
+initBranding(tenant);
 
 function onClick(event: { data?: string }) {
   if (event.data) {
@@ -16,7 +21,7 @@ function onClick(event: { data?: string }) {
 
 <template>
   <div>
-    <NodNavigationHeader logo="nodifi" @nav-clicked="navCollapsed = !navCollapsed" />
+    <NodNavigationHeader :logo="tenant.theme.logo" @nav-clicked="navCollapsed = !navCollapsed" />
   </div>
   <div class="nod-flex">
     <div class="nod-h-[94vh] nod-py-5 nod-pl-5">

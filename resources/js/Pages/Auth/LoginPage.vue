@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import useQuery from '@/Composables/useQuery';
+import useSharedData from '@/Composables/useSharedData';
 import PlainLayout from '@/Layouts/PlainLayout.vue';
 import { Head, router, useForm } from '@inertiajs/vue3';
 import { NodLogin } from '@positivegroup/nodifi-component-library';
@@ -11,6 +12,8 @@ defineProps<{
 }>();
 
 defineOptions({ layout: PlainLayout });
+
+const { tenant } = useSharedData();
 
 const form = useForm({
   email: '',
@@ -38,6 +41,7 @@ const submit = (email: string, password: string) => {
   <Head title="Login" />
 
   <NodLogin
+    :logo="tenant.theme.logo"
     :email="form.email"
     :password="form.password"
     :email-error="form.errors.email ?? ''"
