@@ -75,7 +75,7 @@ class Adapter extends FamAdapter
             parent::updated($flowStatus); // trigger FamUpdated
             $data = [
                 'eventName' => $flowStatus->completedEvent(),
-                'ip' => request()->server('REMOTE_ADDR'),
+                'ip' => request()->ip(),
             ];
             event(new Completed($flowStatus, $data));
         }
