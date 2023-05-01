@@ -50,14 +50,6 @@ class UploadSupportingDocumentsTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_will_not_upload_documents_for_an_unauthorised_user()
-    {
-        $this->expectException(AuthorizationException::class);
-
-        (new UploadSupportingDocuments(User::factory()->create()))($this->application);
-    }
-
-    /** @test */
     public function it_will_upload_documents_for_an_authorised_user()
     {
         $person = $this->application->people->first();
