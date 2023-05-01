@@ -6,6 +6,7 @@ use App\Models\Application\EventLog;
 use App\Models\Application\Field;
 use App\Models\Application\ValidationRule;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasManyThrough;
@@ -75,9 +76,9 @@ class Flow extends FlexModel
         ];
     }
 
-    public function parentFlow(): HasOne
+    public function parentFlow(): BelongsTo
     {
-        return $this->hasOne(Flow::class, 'parent_flow_id');
+        return $this->belongsTo(Flow::class, 'parent_flow_id');
     }
 
     public function steps(): HasMany
