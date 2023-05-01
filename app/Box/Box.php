@@ -38,11 +38,15 @@ class Box
         );
     }
 
-    public function uploadFromStorage(string $path, int $destinationFolderId, string $disk = null): bool
-    {
+    public function uploadFromStorage(
+        string $path,
+        int $destinationFolderId,
+        string $disk = null,
+        ?string $destinationFilename = null
+    ): bool {
         return rescue(
             fn () => UploadFile::make(
-                basename($path),
+                $destinationFilename ?: basename($path),
                 Storage::disk($disk)->get($path),
                 $destinationFolderId
             )->send()->successful(),
