@@ -1,6 +1,6 @@
 <?php
 
-namespace App\SupportingDocuments\Actions;
+namespace App\SupportingDocuments\Jobs;
 
 use App\Models\Application\Application;
 use App\Models\Application\Asset;
@@ -11,31 +11,28 @@ use App\SupportingDocuments\Requirements\BankStatements;
 use App\SupportingDocuments\Requirements\ProofOfIdentity;
 use App\SupportingDocuments\Requirements\ProofOfIncome;
 use App\SupportingDocuments\Requirements\ProofOfProperty;
-use Illuminate\Auth\Access\AuthorizationException;
-use Illuminate\Contracts\Auth\Authenticatable;
+use Illuminate\Bus\Queueable;
+use Illuminate\Contracts\Queue\ShouldQueue;
+use Illuminate\Foundation\Bus\Dispatchable;
+use Illuminate\Queue\InteractsWithQueue;
+use Illuminate\Queue\SerializesModels;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 
-class UploadSupportingDocuments
+class UploadSupportingDocuments implements ShouldQueue
 {
-    protected Application $application;
+    use Dispatchable, InteractsWithQueue, Queueable, SerializesModels;
 
     protected ?Person $primaryPerson;
 
     public function __construct(
-        protected Authenticatable $user
+        public Application $application
     ) {
     }
 
-    public function __invoke(Application $application)
     {
-        throw_unless(
-            $application->accessible('update', $this->user),
-            new AuthorizationException('You are not authorised to upload supporting documents for this application.')
-        );
-
-        $this->loadApplication($application);
+        $this->loadApplication();
 
         $this
             ->gatherSupportingDocuments()
@@ -47,14 +44,14 @@ class UploadSupportingDocuments
             });
     }
 
-    protected function loadApplication(Application $application): void
+    protected function loadApplication(): void
     {
-        $this->application = $application->load([
+        $this->application = $this->application->load([
             'people',
             'assets.address',
         ]);
 
-        $this->primaryPerson = $application->getPrimaryPerson() ?: Person::make();
+        $this->primaryPerson = $this->application->getPrimaryPerson() ?: Person::make();
     }
 
     protected function gatherSupportingDocuments(): Collection
