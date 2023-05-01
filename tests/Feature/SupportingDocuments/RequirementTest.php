@@ -34,12 +34,14 @@ class RequirementTest extends TenantedTestCase
         string $category
     ) {
         $person = Person::factory()
+            ->withoutIdentification()
             ->for(Application::factory()->has(Loan::factory()))
             ->create();
 
         tap($requirement::make($person), function (Requirement $requirement) use ($name, $category) {
             $this->assertSame($name, $requirement->name());
             $this->assertSame($category, $requirement->category());
+            $this->assertFalse($requirement->requiresDocuments());
         });
     }
 
@@ -60,6 +62,7 @@ class RequirementTest extends TenantedTestCase
         tap($requirement::make($asset), function (Requirement $requirement) use ($name, $category) {
             $this->assertSame($name, $requirement->name());
             $this->assertSame($category, $requirement->category());
+            $this->assertFalse($requirement->requiresDocuments());
         });
     }
 
@@ -84,6 +87,8 @@ class RequirementTest extends TenantedTestCase
             $this->assertTrue(
                 $requirement->requirements()->where(fn (RequiredDocument $document) => $document->label() === $label)->isNotEmpty()
             );
+
+            $this->assertTrue($requirement->requiresDocuments());
 
             $this->assertEqualsCanonicalizing([
                 'upload_prefix' => __($prefix, [

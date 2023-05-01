@@ -25,14 +25,19 @@ abstract class Requirement implements Arrayable
 
     abstract public function requirements(): Collection;
 
-    public function name(): string
-    {
-        return Str::of(class_basename(static::class))->kebab()->replace('-', ' ')->ucwords()->toString();
-    }
-
     public function category(): string
     {
         return Str::of($this->name())->singular()->snake()->toString();
+    }
+
+    public function requiresDocuments(): bool
+    {
+        return $this->requirements()->isNotEmpty();
+    }
+
+    public function name(): string
+    {
+        return Str::of(class_basename(static::class))->kebab()->replace('-', ' ')->ucwords()->toString();
     }
 
     public function owner(): string

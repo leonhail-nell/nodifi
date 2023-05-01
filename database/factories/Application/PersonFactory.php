@@ -295,6 +295,24 @@ class PersonFactory extends Factory
         ]);
     }
 
+    public function withoutIdentification()
+    {
+        return $this->state(fn () => [
+            'drivers_licence_state' => null,
+            'drivers_licence_expiry' => null,
+            'drivers_licence_number' => null,
+            'drivers_licence_card_number' => null,
+            'medicare_number' => null,
+            'medicare_expiry' => null,
+            'medicare_colour_of_card' => null,
+            'medicare_position_on_card' => null,
+            'passport_expiry' => null,
+            'passport_number' => null,
+            'passport_issue_date' => null,
+            'passport_country_of_issue' => null,
+        ]);
+    }
+
     public function null()
     {
         return $this->afterMaking(function (Person $person) {

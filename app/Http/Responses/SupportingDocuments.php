@@ -55,8 +55,8 @@ class SupportingDocuments implements Responsable
                         'proof_of_identity' => ProofOfIdentity::make($person, $this->documents, $this->primaryPerson),
                         'proof_of_income' => ProofOfIncome::make($person, $this->documents, $this->primaryPerson),
                     ])
-                        ->filter(fn (Requirement $requirement) => $requirement->requirements()->isNotEmpty())
-                        ->map(fn (Requirement $requirement) => $requirement->toArray())
+                        ->filter->requiresDocuments()
+                        ->map->toArray()
                         ->collapse()
                         ->toArray(),
                 ],
