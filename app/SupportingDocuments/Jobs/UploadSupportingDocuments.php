@@ -2,6 +2,7 @@
 
 namespace App\SupportingDocuments\Jobs;
 
+use App\Box\Box;
 use App\Models\Application\Application;
 use App\Models\Application\Asset;
 use App\Models\Application\Person;
@@ -31,16 +32,22 @@ class UploadSupportingDocuments implements ShouldQueue
     ) {
     }
 
+    public function __invoke(Box $box)
     {
         $this->loadApplication();
 
         $this
             ->gatherSupportingDocuments()
-            ->each(function (string $boxPath, string $storagePath) use ($application) {
+            ->each(function (string $boxPath, string $storagePath) use ($box) {
                 // We need to do the actual upload here (pending Sam's Box rewrite)
-
-                // Once the file is uploaded, we need to delete it from storage
-                Storage::delete("{$application->file_path}/{$storagePath}");
+                if ($box->uploadFromStorage(
+                    $storagePath,
+                    $this->application->box->b2c_folder,
+                    destinationFilename: $boxPath
+                )) {
+                    // Once the file is uploaded, we need to delete it from storage
+                    Storage::delete("{$this->application->file_path}/{$storagePath}");
+                }
             });
     }
 

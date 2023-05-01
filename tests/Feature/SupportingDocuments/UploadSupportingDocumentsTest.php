@@ -2,16 +2,17 @@
 
 namespace Tests\Feature\SupportingDocuments;
 
+use App\Box\Box;
 use App\Models\Application\Application;
 use App\Models\Application\Asset;
+use App\Models\Application\Box as BoxModel;
 use App\Models\Application\Calculation;
 use App\Models\Application\Loan;
 use App\Models\Application\Person;
-use App\SupportingDocuments\Actions\UploadSupportingDocuments;
-use App\User;
-use Illuminate\Auth\Access\AuthorizationException;
+use App\SupportingDocuments\Jobs\UploadSupportingDocuments;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Storage;
+use Mockery\MockInterface;
 use Tests\TenantedTestCase;
 
 /**
@@ -61,6 +62,12 @@ class UploadSupportingDocumentsTest extends TenantedTestCase
     {
         $person = $this->application->people->first();
 
+        $this->application->box()->save(
+            BoxModel::factory()->make([
+                'b2c_folder' => 123,
+            ])
+        );
+
         Storage::putFileAs(
             $this->application->file_path,
             UploadedFile::fake()->create('drivers_licence.jpg'),
@@ -82,7 +89,37 @@ class UploadSupportingDocumentsTest extends TenantedTestCase
             "person_{$person->id}_proof_of_income_payg_payslip_Uploaded payslip.jpg",
         );
 
-        (new UploadSupportingDocuments($this->application->owner))($this->application);
+        $this->mock(Box::class, function (MockInterface $mock) use ($person) {
+            $mock->shouldReceive('uploadFromStorage')->with(
+                "person_{$person->id}_proof_of_identity_drivers_licence_Uploaded drivers licence.jpg",
+                123,
+                null,
+                'Drivers Licence - Jane Smith - Uploaded drivers licence.jpg',
+            )->andReturnTrue();
+
+            $mock->expects('uploadFromStorage')->with(
+                "person_{$person->id}_proof_of_identity_medicare_card_Uploaded medicare card.jpg",
+                123,
+                null,
+                'Medicare Card - Jane Smith - Uploaded medicare card.jpg',
+            )->andReturnTrue();
+
+            $mock->expects('uploadFromStorage')->with(
+                "person_{$person->id}_proof_of_identity_passport_Uploaded passport.jpg",
+                123,
+                null,
+                'Passport - Jane Smith - Uploaded passport.jpg',
+            )->andReturnTrue();
+
+            $mock->expects('uploadFromStorage')->with(
+                "person_{$person->id}_proof_of_income_payg_payslip_Uploaded payslip.jpg",
+                123,
+                null,
+                'PAYG Payslip - Jane Smith - Uploaded payslip.jpg',
+            )->andReturnTrue();
+        });
+
+        UploadSupportingDocuments::dispatch($this->application);
 
         Storage::assertMissing("{$this->application->file_path}/person_{$person->id}_proof_of_identity_drivers_licence_Uploaded drivers licence.jpg");
         Storage::assertMissing("{$this->application->file_path}/person_{$person->id}_proof_of_identity_medicare_card_Uploaded medicare card.jpg");
