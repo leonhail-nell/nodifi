@@ -1,1 +1,0 @@
-import{o as l,c as t,a as e}from"./app-9bc6dcac.js";const n={xmlns:"http://www.w3.org/2000/svg",width:"24",height:"24",fill:"none"},o=e("path",{fill:"#fff",d:"m2 21 21-9L2 3v7l15 2-15 2v7Z"},null,-1),r=e("path",{fill:"#000",d:"m2 21 21-9L2 3v7l15 2-15 2v7Z"},null,-1),a=[o,r];function s(c,f){return l(),t("svg",n,a)}const h={render:s};export{h as default,s as render};
