@@ -7,9 +7,9 @@ import { ref } from 'vue';
 const navConfig = useNavigationConfig();
 const navCollapsed = ref(false);
 
-function onClick(event: { url: string }) {
-  if (event.url) {
-    router.visit(event.url);
+function onClick(event: { data?: string }) {
+  if (event.data) {
+    router.visit(event.data);
   }
 }
 </script>

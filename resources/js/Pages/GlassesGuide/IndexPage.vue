@@ -6,7 +6,7 @@ import { toPairs } from 'rambda';
 import { ref, watch } from 'vue';
 
 type KmAdjustment = { ['adjusted-actual-km']: string; ['adjustment-amount']: string };
-type Option = { id: string; value: string };
+type Option = { id: string | number; value: string };
 type VehicleDetails = {
   imageUrl: string;
   model: string;
@@ -17,7 +17,7 @@ type TableData = {
   headers: string[];
   rows: string[][];
 };
-type AutoDetail = {
+type AutoDetail = Option & {
   averagekm: string;
   averagekmfor: string;
   averagekmthen: string;
@@ -35,11 +35,11 @@ type AutoDetail = {
 };
 
 const props = defineProps<{
-  selectedYear: Option | null;
-  selectedManufacturer: Option | null;
-  selectedModel: Option | null;
-  selectedVariant: Option | null;
-  selectedVehicle: AutoDetail | null;
+  selectedYear?: Option;
+  selectedManufacturer?: Option;
+  selectedModel?: Option;
+  selectedVariant?: Option;
+  selectedVehicle?: AutoDetail;
   years: Option[];
   manufacturers: Option[];
   models: Option[];
@@ -62,7 +62,9 @@ const vehicleInfoModalOpen = ref(false);
 
 const i18 = new Intl.NumberFormat('en-AU', { style: 'currency', currency: 'AUD' });
 
-function onChangeYear(event: Option) {
+function onChangeYear(event: Option | Option[]) {
+  event = Array.isArray(event) ? event[0] ?? { id: '', value: '' } : event;
+
   router.visit(route('inertia.glasses-guide'), {
     data: {
       year: event.value,
@@ -71,7 +73,9 @@ function onChangeYear(event: Option) {
   });
 }
 
-function onChangeManufacturer(event: Option) {
+function onChangeManufacturer(event: Option | Option[]) {
+  event = Array.isArray(event) ? event[0] ?? { id: '', value: '' } : event;
+
   router.visit(route('inertia.glasses-guide'), {
     data: {
       year: props.selectedYear?.value,
@@ -81,7 +85,9 @@ function onChangeManufacturer(event: Option) {
   });
 }
 
-function onChangeModel(event: Option) {
+function onChangeModel(event: Option | Option[]) {
+  event = Array.isArray(event) ? event[0] ?? { id: '', value: '' } : event;
+
   router.visit(route('inertia.glasses-guide'), {
     data: {
       year: props.selectedYear?.value,
@@ -92,7 +98,9 @@ function onChangeModel(event: Option) {
   });
 }
 
-function onChangeVariant(event: Option) {
+function onChangeVariant(event: Option | Option[]) {
+  event = Array.isArray(event) ? event[0] ?? { id: '', value: '' } : event;
+
   router.visit(route('inertia.glasses-guide'), {
     data: {
       year: props.selectedYear?.value,
@@ -246,7 +254,7 @@ watch(
       </template>
     </NodModalCard>
     <div class="nod-flex nod-h-full nod-flex-col">
-      <NodText type="display2 text-center mb-6">Glasses Guide</NodText>
+      <NodText type="display2" class="text-center mb-6">Glasses Guide</NodText>
       <div class="bg-primary-6 p-6 rounded-xl nod-flex-1">
         <GlassesGuide
           :year="props.selectedYear"

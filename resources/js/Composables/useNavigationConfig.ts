@@ -1,6 +1,7 @@
+import { Tree } from '@positivegroup/nodifi-component-library/dist/components/organisms/types';
 import { route } from 'momentum-trail';
 
-export default function useNavigationConfig() {
+export default function useNavigationConfig(): Tree {
   return [
     {
       label: '',
@@ -9,14 +10,14 @@ export default function useNavigationConfig() {
           key: '0',
           label: 'Home',
           icon: 'home',
-          url: route('inertia.home'),
+          data: route('inertia.home'),
           children: [],
         },
         {
           key: '1',
           label: 'Contacts',
           icon: 'contact',
-          url: route('inertia.contacts'),
+          data: route('inertia.contacts'),
           children: [],
         },
       ],
@@ -113,7 +114,7 @@ export default function useNavigationConfig() {
           key: '2-0',
           label: 'Glasses Guide',
           icon: 'glass_guide',
-          url: route('inertia.glasses-guide'),
+          data: route('inertia.glasses-guide'),
           children: [],
         },
         {

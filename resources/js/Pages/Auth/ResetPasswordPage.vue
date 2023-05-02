@@ -37,8 +37,6 @@ const submit = (email: string, password: string, password_confirmation: string) 
 
   <NodResetPassword
     :email="form.email"
-    :password="form.password"
-    :confirm-password="form.password_confirmation"
     :email-error="form.errors.email ?? ''"
     :password-error="form.errors.password ?? ''"
     :confirm-password-error="form.errors.password_confirmation ?? ''"
