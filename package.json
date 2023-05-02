@@ -3,9 +3,10 @@
   "scripts": {
     "pdf": "npx mix",
     "dev": "vite",
-    "build": "php artisan trail:generate && vite build",
+    "build": "vite build",
     "lint": "eslint resources/js --ext .ts,.vue",
-    "typecheck": "vue-tsc"
+    "typecheck": "vue-tsc",
+    "generate": "php artisan typescript:transform && php artisan trail:generate && npm run lint -- --fix"
   },
   "dependencies": {
     "@inertiajs/vue3": "^1.0.2",
