@@ -1,10 +1,9 @@
 <script setup lang="ts">
 import useNavigationConfig from '@/Composables/useNavigationConfig';
 import useSharedData from '@/Composables/useSharedData';
-import { isLogo } from '@/Types/guards';
 import initBranding from '@/initBranding';
 import { router } from '@inertiajs/vue3';
-import { NodNavigation, NodNavigationHeader } from '@positivegroup/nodifi-component-library';
+import { isLogo, NodNavigation, NodNavigationHeader } from '@positivegroup/nodifi-component-library';
 import { ref } from 'vue';
 
 const { tenant } = useSharedData();

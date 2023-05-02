@@ -1,9 +1,8 @@
 <script setup lang="ts">
 import useSharedData from '@/Composables/useSharedData';
 import PlainLayout from '@/Layouts/PlainLayout.vue';
-import { isLogo } from '@/Types/guards';
 import { Head, useForm } from '@inertiajs/vue3';
-import { NodForgotPassword } from '@positivegroup/nodifi-component-library';
+import { NodForgotPassword, isLogo } from '@positivegroup/nodifi-component-library';
 import { route } from 'momentum-trail';
 
 withDefaults(

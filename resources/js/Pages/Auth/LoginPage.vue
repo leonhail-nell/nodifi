@@ -2,9 +2,8 @@
 import useQuery from '@/Composables/useQuery';
 import useSharedData from '@/Composables/useSharedData';
 import PlainLayout from '@/Layouts/PlainLayout.vue';
-import { isLogo } from '@/Types/guards';
 import { Head, router, useForm } from '@inertiajs/vue3';
-import { NodLogin } from '@positivegroup/nodifi-component-library';
+import { NodLogin, isLogo } from '@positivegroup/nodifi-component-library';
 import { route } from 'momentum-trail';
 
 defineProps<{
