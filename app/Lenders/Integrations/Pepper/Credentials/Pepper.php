@@ -35,7 +35,7 @@ abstract class Pepper extends Credentials
 
     public static function default(): self
     {
-        return static::make(Arr::only(config('services.pepper'), [
+        return static::make(Arr::only(config('services.pepper.consumer'), [
             'loan-writer',
             'merchant',
         ]));

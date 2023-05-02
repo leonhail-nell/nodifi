@@ -138,13 +138,13 @@ class ConnectorFactory extends Factory
         ]);
     }
 
-    public function pepperSecured()
+    public function pepperConsumerSecured()
     {
         return $this->state(fn () => [
             'connector_type_id' => ConnectorType::where('slug', ConnectorType::PEPPER_SECURED)->value('id'),
             'settings' => PepperSecured::make([
-                'loan-writer' => Config::get('services.pepper.loan-writer'),
-                'merchant' => Config::get('services.pepper.merchant'),
+                'loan-writer' => Config::get('services.pepper.consumer.loan-writer'),
+                'merchant' => Config::get('services.pepper.consumer.merchant'),
             ]),
         ]);
     }

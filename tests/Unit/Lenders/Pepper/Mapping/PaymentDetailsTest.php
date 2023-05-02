@@ -2,7 +2,7 @@
 
 namespace Tests\Unit\Lenders\Pepper\Mapping;
 
-use App\Lenders\Integrations\Pepper\DataTransferObjects\PaymentDetails;
+use App\Lenders\Integrations\Pepper\DataTransferObjects\Consumer\PaymentDetails;
 use App\Models\Application\Application;
 use Database\Seeders\Tests\SubmittableApplicationsTestSeeder;
 use Spatie\Snapshots\MatchesSnapshots;

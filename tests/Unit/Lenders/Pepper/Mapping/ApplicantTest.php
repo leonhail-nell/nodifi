@@ -2,8 +2,8 @@
 
 namespace Tests\Unit\Lenders\Pepper\Mapping;
 
-use App\Lenders\Integrations\Pepper\DataTransferObjects\AdditionalIndividualApplicant;
-use App\Lenders\Integrations\Pepper\DataTransferObjects\PrimaryIndividualApplicant;
+use App\Lenders\Integrations\Pepper\DataTransferObjects\Consumer\AdditionalIndividualApplicant;
+use App\Lenders\Integrations\Pepper\DataTransferObjects\Consumer\PrimaryIndividualApplicant;
 use App\Models\Application\Application;
 use Database\Seeders\Tests\SubmittableApplicationsTestSeeder;
 use Spatie\Snapshots\MatchesSnapshots;

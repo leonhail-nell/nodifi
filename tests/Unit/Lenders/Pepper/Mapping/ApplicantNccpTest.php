@@ -2,7 +2,7 @@
 
 namespace Tests\Unit\Lenders\Pepper\Mapping;
 
-use App\Lenders\Integrations\Pepper\DataTransferObjects\Applicant\ApplicantNccp;
+use App\Lenders\Integrations\Pepper\DataTransferObjects\Consumer\Applicant\ApplicantNccp;
 use Spatie\Snapshots\MatchesSnapshots;
 use Tests\Unit\Lenders\Pepper\ApplicationSubmissionTest;
 

@@ -122,11 +122,11 @@ jobs:
           WISR_SUBSCRIPTION_KEY: ${{secrets.WISR_SUBSCRIPTION_KEY}}
           WISR_PARTNER_COMPANY_ID: ${{secrets.WISR_PARTNER_COMPANY_ID}}
           WISR_PARTNER_ID: ${{secrets.WISR_PARTNER_ID}}
-          PEPPER_URL: https://api-test.pepper.com.au/uat/v3
-          PEPPER_CLIENT_ID: ${{secrets.PEPPER_CLIENT_ID}}
-          PEPPER_CLIENT_SECRET: ${{secrets.PEPPER_CLIENT_SECRET}}
-          PEPPER_LOAN_WRITER: ${{secrets.PEPPER_LOAN_WRITER}}
-          PEPPER_MERCHANT: ${{secrets.PEPPER_MERCHANT}}
+          PEPPER_BASE_URL: https://api-test.pepper.com.au/uat/v3
+          PEPPER_CONSUMER_CLIENT_ID: ${{secrets.PEPPER_CONSUMER_CLIENT_ID}}
+          PEPPER_CONSUMER_CLIENT_SECRET: ${{secrets.PEPPER_CONSUMER_CLIENT_SECRET}}
+          PEPPER_CONSUMER_LOAN_WRITER: ${{secrets.PEPPER_CONSUMER_LOAN_WRITER}}
+          PEPPER_CONSUMER_MERCHANT: ${{secrets.PEPPER_CONSUMER_MERCHANT}}
           SIMPLEKYC_API_BASE_URL: https://sandbox-aus-api.simplekyc.com
           SIMPLEKYC_OCP_APIM_SUBSCRIPTION_KEY: ${{secrets.SIMPLEKYC_OCP_APIM_SUBSCRIPTION_KEY}}
           SIMPLEKYC_API_USERNAME: "${{secrets.SIMPLEKYC_API_USERNAME}}"

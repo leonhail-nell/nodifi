@@ -697,7 +697,7 @@ class ConnectorsTest extends TenantedTestCase
 
     public function createWorkingConnectorDataProvider(): iterable
     {
-        yield [
+        yield 'Society One - Unsecured' => [
             'society-one-unsecured',
             fn ($credentials) => [
                 'aggregator-id' => $credentials->aggregatorId,
@@ -706,7 +706,7 @@ class ConnectorsTest extends TenantedTestCase
             ],
         ];
 
-        yield [
+        yield 'Plenti - Unsecured' => [
             'plenti-unsecured',
             fn ($credentials) => [
                 'partner-id' => $credentials->partnerId,
@@ -714,7 +714,7 @@ class ConnectorsTest extends TenantedTestCase
             ],
         ];
 
-        yield [
+        yield 'Plenti - Secured' => [
             'plenti-secured',
             fn ($credentials) => [
                 'partner-id' => $credentials->partnerId,
@@ -722,7 +722,7 @@ class ConnectorsTest extends TenantedTestCase
             ],
         ];
 
-        yield [
+        yield 'SimpleKYC' => [
             'simple-kyc',
             fn ($credentials) => [
                 'username' => $credentials->username,
@@ -734,22 +734,22 @@ class ConnectorsTest extends TenantedTestCase
 
     public function failsToCreateConnectorThatDoesntWorkDataProvider(): iterable
     {
-        yield [
+        yield 'Society One - Unsecured' => [
             'connector-submission-personal-society-one',
             ['aggregator-id' => 'test_aggregator', 'broker-id' => 'test_broker', 'api-key' => 'test_api_key'],
         ];
 
-        yield [
+        yield 'Plenti - Unsecured' => [
             'connector-submission-personal-plenti',
             ['partner-id' => 'foo', 'broker-email' => 'bar@baz'],
         ];
 
-        yield [
+        yield 'Plenti - Secured' => [
             'connector-submission-asset-plenti',
             ['partner-id' => 'foo', 'broker-email' => 'bar@baz'],
         ];
 
-        yield [
+        yield 'SimpleKYC' => [
             'connector-simple-kyc',
             ['username' => 'fake user', 'password' => 'fakepassword', 'subscription-key' => 'fake-subscription-key'],
         ];
@@ -757,31 +757,31 @@ class ConnectorsTest extends TenantedTestCase
 
     public function createConnectorDataProvider(): iterable
     {
-        yield [
+        yield 'Plenti - Secured' => [
             'connector-submission-asset-plenti',
             ['partner-id' => 'test_id', 'broker-email' => 'test@nodifi.com.au'],
             ['partner_id' => 'test_id', 'experience' => 'Standard', 'broker_email' => 'test@nodifi.com.au'],
         ];
 
-        yield [
+        yield 'Plenti - Unsecured' => [
             'connector-submission-personal-plenti',
             ['partner-id' => 'test_id', 'broker-email' => 'test@nodifi.com.au'],
             ['partner_id' => 'test_id', 'experience' => 'PersonalLoanBroker', 'broker_email' => 'test@nodifi.com.au'],
         ];
 
-        yield [
+        yield 'Now Finance - Unsecured' => [
             'connector-submission-personal-now-finance',
             ['token-key' => 'test_id'],
             ['token_key' => 'test_id'],
         ];
 
-        yield [
+        yield 'Society One - Unsecured' => [
             'connector-submission-personal-society-one',
             ['aggregator-id' => 'test_aggregator', 'broker-id' => 'test_broker', 'api-key' => 'test_api_key'],
             ['aggregator_id' => 'test_aggregator', 'broker_id' => 'test_broker', 'api_key' => 'test_api_key'],
         ];
 
-        yield [
+        yield 'SimpleKYC' => [
             'connector-simple-kyc',
             ['username' => 'the-username', 'password' => 'the-password', 'subscription-key' => 'the-subscription-key'],
             ['username' => 'the-username', 'password' => 'the-password', 'subscription_key' => 'the-subscription-key'],
@@ -791,7 +791,7 @@ class ConnectorsTest extends TenantedTestCase
 
     public function createInvalidConnectorDataProvider(): iterable
     {
-        yield [
+        yield 'Plenti - Secured - Invalid connector type' => [
             [
                 'connector-types' => 'connector-submission-asset-plenti',
                 'settings' => ['partner-id' => 'test_id'],
@@ -800,7 +800,7 @@ class ConnectorsTest extends TenantedTestCase
             ['connector-type'],
         ];
 
-        yield [
+        yield 'Society One - Unsecured - Invalid settings' => [
             [
                 'connector-type' => 'connector-submission-personal-society-one',
                 'settings' => ['invalid-setting' => 'invalid'],
@@ -809,7 +809,7 @@ class ConnectorsTest extends TenantedTestCase
             ['aggregator-id', 'broker-id', 'api-key'],
         ];
 
-        yield [
+        yield 'Plenti - Secured - Missing partner' => [
             [
                 'connector-type' => 'connector-submission-asset-plenti',
                 'settings' => ['invalid-setting' => 'invalid', 'broker-email' => 'test@nodifi.com.au'],
@@ -818,7 +818,7 @@ class ConnectorsTest extends TenantedTestCase
             ['partner-id'],
         ];
 
-        yield [
+        yield 'Plenti - Secured - Invalid settings' => [
             [
                 'connector-type' => 'connector-submission-asset-plenti',
                 'setting' => ['invalid-setting' => 'invalid'],
@@ -827,7 +827,7 @@ class ConnectorsTest extends TenantedTestCase
             ['settings'],
         ];
 
-        yield [
+        yield 'Plenti - Secured - Invalid User' => [
             [
                 'connector-type' => 'connector-submission-asset-plenti',
                 'settings' => ['invalid-setting' => 'invalid'],
@@ -836,7 +836,7 @@ class ConnectorsTest extends TenantedTestCase
             ['users'],
         ];
 
-        yield [
+        yield 'Plenti - Secured - Missing user' => [
             [
                 'connector-type' => 'connector-submission-asset-plenti',
                 'settings' => ['invalid-setting' => 'invalid'],
@@ -845,7 +845,7 @@ class ConnectorsTest extends TenantedTestCase
             ['users'],
         ];
 
-        yield [
+        yield 'Plenti - Secured - Invalid users' => [
             [
                 'connector-type' => 'connector-submission-asset-plenti',
                 'settings' => ['invalid-setting' => 'invalid'],
@@ -854,7 +854,7 @@ class ConnectorsTest extends TenantedTestCase
             ['users'],
         ];
 
-        yield [
+        yield 'Invalid connector type' => [
             [
                 'connector-type' => 'not-a-connector-type',
                 'settings' => ['partner-id' => 'test_id', 'broker-email' => 'test@nodifi.com.au'],
@@ -863,7 +863,7 @@ class ConnectorsTest extends TenantedTestCase
             ['connector-type'],
         ];
 
-        yield [
+        yield 'SimpleKYC - Invalid settings' => [
             [
                 'connector-type' => 'connector-simple-kyc',
                 'settings' => ['username' => '', 'password' => '', 'subscription-key' => ''],
@@ -875,7 +875,7 @@ class ConnectorsTest extends TenantedTestCase
 
     public function updatesWorkingConnectorDataProvider(): iterable
     {
-        yield [
+        yield 'Society One - Unsecured' => [
             'society-one-unsecured',
             ['aggregator-id' => 'test_aggregator', 'broker-id' => 'test_broker', 'api-key' => 'test_api_key'],
             fn ($credentials) => [
@@ -885,7 +885,7 @@ class ConnectorsTest extends TenantedTestCase
             ],
         ];
 
-        yield [
+        yield 'Plenti - Unsecured' => [
             'plenti-unsecured',
             ['partner-id' => 'foo', 'broker-email' => 'bar@baz'],
             fn ($credentials) => [
@@ -894,7 +894,7 @@ class ConnectorsTest extends TenantedTestCase
             ],
         ];
 
-        yield [
+        yield 'Plenti - Secured' => [
             'plenti-secured',
             ['partner-id' => 'foo', 'broker-email' => 'bar@baz'],
             fn ($credentials) => [
@@ -903,7 +903,7 @@ class ConnectorsTest extends TenantedTestCase
             ],
         ];
 
-        yield [
+        yield 'SimpleKYC' => [
             'simple-kyc',
             ['username' => 'foo', 'password' => 'bar', 'subscription-key' => 'baz'],
             fn ($credentials) => [
@@ -916,28 +916,28 @@ class ConnectorsTest extends TenantedTestCase
 
     public function failsToUpdateConnectorThatDoesntWorkDataProvider(): iterable
     {
-        yield [
+        yield 'Society One - Unsecured' => [
             'connector-submission-personal-society-one',
             ['aggregator-id' => 'test_aggregator', 'broker-id' => 'test_broker', 'api-key' => 'test_api_key'],
             ['aggregator-id' => 'test_aggregator_updated', 'broker-id' => 'test_broker_updated', 'api-key' => 'test_api_key_updated'],
             ['aggregator_id' => 'test_aggregator', 'broker_id' => 'test_broker', 'api_key' => 'test_api_key'],
         ];
 
-        yield [
+        yield 'Plenti - Unsecured' => [
             'connector-submission-personal-plenti',
             ['partner-id' => 'foo', 'broker-email' => 'bar@baz'],
             ['partner-id' => 'foo_updated', 'broker-email' => 'bar_updated@baz'],
             ['partner_id' => 'foo', 'experience' => 'PersonalLoanBroker', 'broker_email' => 'bar@baz'],
         ];
 
-        yield [
+        yield 'Plenti - Secured' => [
             'connector-submission-asset-plenti',
             ['partner-id' => 'foo', 'broker-email' => 'bar@baz'],
             ['partner-id' => 'foo_updated', 'broker-email' => 'bar_updated@baz'],
             ['partner_id' => 'foo', 'experience' => 'Standard', 'broker_email' => 'bar@baz'],
         ];
 
-        yield [
+        yield 'SimpleKYC' => [
             'connector-simple-kyc',
             ['username' => 'foo', 'password' => 'bar', 'subscription-key' => 'baz'],
             ['username' => 'foo_updated', 'password' => 'bar_updated', 'subscription-key' => 'baz_updated'],
@@ -947,35 +947,35 @@ class ConnectorsTest extends TenantedTestCase
 
     public function updateConnectorDataProvider(): iterable
     {
-        yield [
+        yield 'Plenti - Secured' => [
             'connector-submission-asset-plenti',
             ['partner-id' => 'test_id', 'broker-email' => 'test@nodifi.com.au'],
             ['partner-id' => 'updated_test_id', 'broker-email' => 'test_updated@nodifi.com.au'],
             ['partner_id' => 'updated_test_id', 'experience' => 'Standard', 'broker_email' => 'test_updated@nodifi.com.au'],
         ];
 
-        yield [
+        yield 'Plenti - Unsecured' => [
             'connector-submission-personal-plenti',
             ['partner-id' => 'test_id', 'broker-email' => 'test@nodifi.com.au'],
             ['partner-id' => 'updated_test_id', 'broker-email' => 'test_updated@nodifi.com.au'],
             ['partner_id' => 'updated_test_id', 'experience' => 'PersonalLoanBroker', 'broker_email' => 'test_updated@nodifi.com.au'],
         ];
 
-        yield [
+        yield 'Now Finance - Unsecured' => [
             'connector-submission-personal-now-finance',
             ['token-key' => 'test_key'],
             ['token-key' => 'updated_test_key'],
             ['token_key' => 'updated_test_key'],
         ];
 
-        yield [
+        yield 'Society One - Unsecured' => [
             'connector-submission-personal-society-one',
             ['aggregator-id' => 'test_aggregator', 'broker-id' => 'test_broker', 'api-key' => 'test_api_key'],
             ['aggregator-id' => 'updated_test_aggregator', 'broker-id' => 'updated_test_broker', 'api-key' => 'updated_test_api_key'],
             ['aggregator_id' => 'updated_test_aggregator', 'broker_id' => 'updated_test_broker', 'api_key' => 'updated_test_api_key'],
         ];
 
-        yield [
+        yield 'SimpleKYC' => [
             'connector-simple-kyc',
             ['username' => 'foo', 'password' => 'bar', 'subscription-key' => 'baz'],
             ['username' => 'foo_updated', 'password' => 'bar_updated', 'subscription-key' => 'baz_updated'],
@@ -986,27 +986,27 @@ class ConnectorsTest extends TenantedTestCase
 
     public function deleteConnectorDataProvider(): iterable
     {
-        yield [
+        yield 'Plenti - Secured' => [
             'connector-submission-asset-plenti',
             ['partner-id' => 'test_id', 'broker-email' => 'test@nodifi.com.au'],
         ];
 
-        yield [
+        yield 'Plenti - Unsecured' => [
             'connector-submission-personal-plenti',
             ['partner-id' => 'test_id', 'broker-email' => 'test@nodifi.com.au'],
         ];
 
-        yield [
+        yield 'Now Finance - Unsecured' => [
             'connector-submission-personal-now-finance',
             ['token-key' => 'test_key'],
         ];
 
-        yield [
+        yield 'Society One - Unsecured' => [
             'connector-submission-personal-society-one',
             ['aggregator-id' => 'test_aggregator', 'broker-id' => 'test_broker', 'api-key' => 'test_api_key'],
         ];
 
-        yield [
+        yield 'SimpleKYC' => [
             'connector-simple-kyc',
             ['username' => 'foo', 'password' => 'bar', 'subscription-key' => 'baz'],
         ];
@@ -1014,7 +1014,7 @@ class ConnectorsTest extends TenantedTestCase
 
     public function updateInvalidConnectorDataProvider(): iterable
     {
-        yield [
+        yield 'Plenti - Secured' => [
             'connector-submission-asset-plenti',
             ['partner-id' => 'test_id', 'broker-email' => 'test@nodifi.com.au'],
             ['partner-ids' => 'updated_test_id', 'broker-email' => 'test@nodifi.com.au'],
@@ -1022,7 +1022,7 @@ class ConnectorsTest extends TenantedTestCase
             ['partner-id'],
         ];
 
-        yield [
+        yield 'Now Finance - Unsecured' => [
             'connector-submission-personal-now-finance',
             ['token-key' => 'test_key'],
             ['token-keys' => 'updated_test_key'],
@@ -1030,7 +1030,7 @@ class ConnectorsTest extends TenantedTestCase
             ['token-key'],
         ];
 
-        yield [
+        yield 'Society One - Unsecured' => [
             'connector-submission-personal-society-one',
             ['aggregator-id' => 'test_aggregator', 'broker-id' => 'test_broker', 'api-key' => 'test_api_key'],
             ['aggregator-id' => 'updated_test_aggregator', 'broker-ids' => 'updated_test_broker', 'api-key' => 'updated_test_api_key'],
@@ -1038,7 +1038,7 @@ class ConnectorsTest extends TenantedTestCase
             ['broker-id'],
         ];
 
-        yield [
+        yield 'SimpleKYC' => [
             'connector-simple-kyc',
             ['username' => 'foo', 'password' => 'bar', 'subscription-key' => 'baz'],
             ['username' => 'foo_updated', 'password' => 'bar_updated', 'subscription-key' => ''],
@@ -1049,32 +1049,32 @@ class ConnectorsTest extends TenantedTestCase
 
     public function displayConnectorsInvalidRequestProvider(): iterable
     {
-        yield [
+        yield 'Only one user allowed' => [
             ['users' => [1, 2]],
             ['users'],
         ];
 
-        yield [
+        yield 'Non-existent user' => [
             ['users' => [10]],
             ['users'],
         ];
 
-        yield [
+        yield 'No user provided' => [
             ['users' => []],
             ['users'],
         ];
 
-        yield [
+        yield 'Nothing provided' => [
             [],
             ['users'],
         ];
 
-        yield [
+        yield 'Non-numeric user provided' => [
             ['users' => ['foo']],
             ['users', 'users.0'],
         ];
 
-        yield [
+        yield 'Missing user field' => [
             ['foo'],
             ['users'],
         ];
@@ -1082,22 +1082,17 @@ class ConnectorsTest extends TenantedTestCase
 
     public function unauthorisedUserProvider(): iterable
     {
-        yield ['user', 'admin'];
-
-        yield ['user', 'tenant_app_manager'];
+        yield 'User cannot access admin' => ['user', 'admin'];
+        yield 'User cannot access tenant app manager' => ['user', 'tenant_app_manager'];
     }
 
     public function authorisedUserProvider(): iterable
     {
-        yield ['user', 'user'];
-
-        yield ['admin', 'user'];
-
-        yield ['tenant_app_manager', 'admin'];
-
-        yield ['tenant_app_manager', 'user'];
-
-        yield ['admin', 'admin'];
+        yield 'User can access self' => ['user', 'user'];
+        yield 'Admin can access user' => ['admin', 'user'];
+        yield 'Tenant app manager can access admin' => ['tenant_app_manager', 'admin'];
+        yield 'Tenant app manager can access user' => ['tenant_app_manager', 'user'];
+        yield 'Admin can access admin' => ['admin', 'admin'];
     }
 
     private function assertConnector(Connector $connector, ConnectorType $connectorType, array $settings, $ownerId = ConnectorsTest::ACTOR_ID)

@@ -5,7 +5,7 @@ namespace Tests\Feature\Services;
 use App\Events\Services\TriggeredService;
 use App\Jobs\LenderSubmitApplication;
 use App\Lenders\Integrations\NowFinance\SubmitApplication;
-use App\Lenders\Integrations\Pepper\SubmitApplication as PepperSubmitApp;
+use App\Lenders\Integrations\Pepper\Consumer\SubmitApplication as PepperSubmitApp;
 use App\Lenders\Integrations\Plenti\SubmitApplication as PlentiSubmitApp;
 use App\Lenders\Integrations\SocietyOne\SubmitApplicationFactory as SocietyOneSubmitApplication;
 use App\Mail\SendMail;

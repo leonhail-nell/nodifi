@@ -2,10 +2,10 @@
 
 namespace Tests\Unit\Lenders\Pepper\Mapping;
 
-use App\Lenders\Integrations\Pepper\DataTransferObjects\Serviceability;
-use App\Lenders\Integrations\Pepper\DataTransferObjects\Serviceability\OtherExpense;
+use App\Lenders\Integrations\Pepper\DataTransferObjects\Consumer\Serviceability;
+use App\Lenders\Integrations\Pepper\DataTransferObjects\Consumer\Serviceability\OtherExpense;
+use App\Lenders\Integrations\Pepper\Enum\Consumer\OtherExpenseType;
 use App\Lenders\Integrations\Pepper\Enum\Frequency;
-use App\Lenders\Integrations\Pepper\Enum\OtherExpenseType;
 use App\Models\Application\Application;
 use App\Models\Application\Expense;
 use App\Models\Application\Income;

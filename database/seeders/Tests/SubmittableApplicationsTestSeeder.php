@@ -80,7 +80,7 @@ class SubmittableApplicationsTestSeeder extends Seeder
             'owner_user_id' => $user->id,
         ]);
 
-        Connector::factory()->active()->pepperSecured()->create([
+        Connector::factory()->active()->pepperConsumerSecured()->create([
             'owner_user_id' => $user->id,
         ]);
 

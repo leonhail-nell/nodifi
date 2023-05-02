@@ -2,8 +2,8 @@
 
 namespace Tests\Unit\Enum\Lender;
 
-use App\Lenders\Integrations\Pepper\Enum\BasicExpenseType;
-use App\Lenders\Integrations\Pepper\Enum\OtherExpenseType;
+use App\Lenders\Integrations\Pepper\Enum\Consumer\BasicExpenseType;
+use App\Lenders\Integrations\Pepper\Enum\Consumer\OtherExpenseType;
 use Spatie\Enum\Phpunit\EnumAssertions;
 use Tests\TestCase;
 

@@ -2,7 +2,7 @@
 
 namespace Tests\Unit\Lenders\Pepper\Mapping;
 
-use App\Lenders\Integrations\Pepper\DataTransferObjects\Applicant\DriversLicence;
+use App\Lenders\Integrations\Pepper\DataTransferObjects\Consumer\Applicant\DriversLicence;
 use Spatie\Snapshots\MatchesSnapshots;
 use Tests\Unit\Lenders\Pepper\ApplicationSubmissionTest;
 

@@ -2,7 +2,7 @@
 
 namespace Tests\Feature\Lenders\Requests\SubmitApplication;
 
-use App\Lenders\Integrations\Pepper\Requests\SubmitApplicationRequest;
+use App\Lenders\Integrations\Pepper\Requests\Consumer\SubmitApplicationRequest;
 use App\Models\Application\Application;
 use Database\Seeders\Tests\SubmittableApplicationsTestSeeder;
 use Illuminate\Support\Arr;

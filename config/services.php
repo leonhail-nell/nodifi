@@ -113,11 +113,21 @@ return [
     ],
 
     'pepper' => [
-        'url' => env('PEPPER_URL'),
-        'client-id' => env('PEPPER_CLIENT_ID'),
-        'client-secret' => env('PEPPER_CLIENT_SECRET'),
-        'loan-writer' => env('PEPPER_LOAN_WRITER', 'joe@nodifi.com.au'),
-        'merchant' => env('PEPPER_MERCHANT', 1234),
+        'url' => env('PEPPER_BASE_URL'),
+
+        'commercial' => [
+            'client-id' => env('PEPPER_COMMERCIAL_CLIENT_ID'),
+            'client-secret' => env('PEPPER_COMMERCIAL_CLIENT_SECRET'),
+            'loan-writer' => env('PEPPER_COMMERCIAL_LOAN_WRITER', 'joe@nodifi.com.au'),
+            'merchant' => env('PEPPER_COMMERCIAL_MERCHANT', 1234),
+        ],
+
+        'consumer' => [
+            'client-id' => env('PEPPER_CONSUMER_CLIENT_ID'),
+            'client-secret' => env('PEPPER_CONSUMER_CLIENT_SECRET'),
+            'loan-writer' => env('PEPPER_CONSUMER_LOAN_WRITER', 'joe@nodifi.com.au'),
+            'merchant' => env('PEPPER_CONSUMER_MERCHANT', 1234),
+        ],
     ],
 
     'google' => [

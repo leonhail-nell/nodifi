@@ -7,14 +7,18 @@ namespace App\Lenders\Integrations\Plenti\Requests;
 use App\Lenders\Requests\TestCredentialsRequest as BaseTestCredentialsRequest;
 use Sammyjo20\Saloon\Constants\Saloon;
 use Sammyjo20\Saloon\Traits\Plugins\HasJsonBody;
+use Sammyjo20\Saloon\Traits\Plugins\HasTimeout;
 
 class TestPersonalCredentialsRequest extends BaseTestCredentialsRequest
 {
     use HasJsonBody;
+    use HasTimeout;
 
     protected ?string $connector = PlentiConnector::class;
 
     protected ?string $method = Saloon::POST;
+
+    protected int $requestTimeout = 120;
 
     public function defineEndpoint(): string
     {

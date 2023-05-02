@@ -6,7 +6,7 @@ use App\Jobs\LenderSubmitApplication as LenderSubmitApplicationJob;
 use App\Lenders\Exceptions\LenderSubmissionException;
 use App\Lenders\Integrations\Morris\SubmitApplication as MorrisSubmitApplication;
 use App\Lenders\Integrations\NowFinance\SubmitApplication as NowFinanceSubmitApplication;
-use App\Lenders\Integrations\Pepper\SubmitApplication as PepperSubmitApplication;
+use App\Lenders\Integrations\Pepper\Consumer\SubmitApplication as PepperSubmitApplication;
 use App\Lenders\Integrations\Plenti\SubmitApplication as PlentiSubmitApplication;
 use App\Lenders\Integrations\SocietyOne\SubmitApplicationFactory as SocietyOneSubmitApplicationFactory;
 use App\Lenders\Integrations\Wisr\SubmitApplication as WisrSubmitApplication;

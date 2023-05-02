@@ -2,8 +2,8 @@
 
 namespace Tests\Unit\Lenders\Pepper\Mapping;
 
-use App\Lenders\Integrations\Pepper\DataTransferObjects\Applicant\AdditionalIndividualApplicant\Addresses as AdditionaIndvidualAddresses;
-use App\Lenders\Integrations\Pepper\DataTransferObjects\Applicant\PrimaryIndividualApplicant\Addresses as PrimaryIndividualAddresses;
+use App\Lenders\Integrations\Pepper\DataTransferObjects\Consumer\Applicant\AdditionalIndividualApplicant\Addresses as AdditionaIndvidualAddresses;
+use App\Lenders\Integrations\Pepper\DataTransferObjects\Consumer\Applicant\PrimaryIndividualApplicant\Addresses as PrimaryIndividualAddresses;
 use Illuminate\Support\Arr;
 use Spatie\Snapshots\MatchesSnapshots;
 use Tests\Unit\Lenders\Pepper\ApplicationSubmissionTest;
