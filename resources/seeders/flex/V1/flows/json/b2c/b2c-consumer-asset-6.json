@@ -11,6 +11,7 @@
       {
         "name": "People",
         "icon": "mdi-account-group",
+        "css-class": "b2c-consumer-parent-sub-flow-a",
         "can-bypass": 0,
         "layout": {
           "name": "FullWidth1",
@@ -114,6 +115,7 @@
       {
         "name": "Finances",
         "icon": "mdi-home",
+        "css-class": "b2c-consumer-parent-sub-flow-a",
         "can-bypass": 0,
         "states": {
           "enabled": {
@@ -204,6 +206,7 @@
       {
         "name": "Purchases",
         "icon": "mdi-handshake",
+        "css-class": "b2c-consumer-parent-sub-flow-a",
         "can-bypass": 0,
         "states": {
           "enabled": {
@@ -297,6 +300,7 @@
       {
         "name": "References",
         "icon": "mdi-file-document-edit-outline",
+        "css-class": "b2c-consumer-parent-sub-flow-a",
         "can-bypass": 0,
         "states": {
           "enabled": {
@@ -390,6 +394,7 @@
       {
         "name": "Summary",
         "icon": "mdi-account",
+        "css-class": "b2c-consumer-parent-sub-flow-a",
         "can-bypass": 0,
         "states": {
           "enabled": {

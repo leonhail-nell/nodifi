@@ -14,6 +14,7 @@
       {
         "name": "Assets",
         "icon": "mdi-account",
+        "css-class": "b2c-consumer-parent-sub-flow-a",
         "can-bypass": 0,
         "layout": {
           "name": "FullWidth1",
@@ -159,6 +160,7 @@
       {
         "name": "Liabilities",
         "icon": "mdi-account",
+        "css-class": "b2c-consumer-parent-sub-flow-a",
         "can-bypass": 0,
         "layout": {
           "name": "FullWidth1",
@@ -279,6 +281,7 @@
       {
         "name": "Expenses",
         "icon": "mdi-account",
+        "css-class": "b2c-consumer-parent-sub-flow-a",
         "can-bypass": 0,
         "layout": {
           "name": "FullWidth1",
