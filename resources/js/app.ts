@@ -1,5 +1,5 @@
 import '@/../css/app.css';
-import DefaultLayout from '@/Pages/Shared/DefaultLayout.vue';
+import DefaultLayout from '@/Layout/DefaultLayout.vue';
 import routes from '@/routes.json';
 import { createInertiaApp } from '@inertiajs/vue3';
 import '@positivegroup/nodifi-component-library/dist/style.css';

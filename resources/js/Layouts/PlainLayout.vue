@@ -4,7 +4,7 @@ import initBranding from '@/initBranding';
 
 const { tenant } = useSharedData();
 
-initBranding(tenant);
+initBranding(tenant.theme);
 </script>
 
 <template>

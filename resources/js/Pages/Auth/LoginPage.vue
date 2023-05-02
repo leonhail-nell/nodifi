@@ -2,6 +2,7 @@
 import useQuery from '@/Composables/useQuery';
 import useSharedData from '@/Composables/useSharedData';
 import PlainLayout from '@/Layouts/PlainLayout.vue';
+import { isLogo } from '@/Types/guards';
 import { Head, router, useForm } from '@inertiajs/vue3';
 import { NodLogin } from '@positivegroup/nodifi-component-library';
 import { route } from 'momentum-trail';
@@ -41,7 +42,7 @@ const submit = (email: string, password: string) => {
   <Head title="Login" />
 
   <NodLogin
-    :logo="tenant.theme.logo"
+    :logo="isLogo(tenant.theme.logo) ? tenant.theme.logo : 'nodifi'"
     :email="form.email"
     :password="form.password"
     :email-error="form.errors.email ?? ''"

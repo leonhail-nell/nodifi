@@ -1,5 +1,7 @@
 <script setup lang="ts">
+import useSharedData from '@/Composables/useSharedData';
 import PlainLayout from '@/Layouts/PlainLayout.vue';
+import { isLogo } from '@/Types/guards';
 import { Head, useForm } from '@inertiajs/vue3';
 import { NodResetPassword } from '@positivegroup/nodifi-component-library';
 import { route } from 'momentum-trail';
@@ -10,6 +12,8 @@ const props = defineProps<{
 }>();
 
 defineOptions({ layout: PlainLayout });
+
+const { tenant } = useSharedData();
 
 const form = useForm({
   token: props.token,
@@ -36,6 +40,7 @@ const submit = (email: string, password: string, password_confirmation: string) 
   <Head title="Forgot Password" />
 
   <NodResetPassword
+    :logo="isLogo(tenant.theme.logo) ? tenant.theme.logo : 'nodifi'"
     :email="form.email"
     :email-error="form.errors.email ?? ''"
     :password-error="form.errors.password ?? ''"
