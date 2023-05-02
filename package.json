@@ -3,7 +3,7 @@
   "scripts": {
     "pdf": "npx mix",
     "dev": "vite",
-    "build": "vite build",
+    "build": "php artisan trail:generate && vite build",
     "lint": "eslint resources/js --ext .ts,.vue",
     "typecheck": "vue-tsc"
   },
