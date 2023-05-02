@@ -1,4 +1,4 @@
-import route from 'ziggy-js';
+import { route } from 'momentum-trail';
 
 const config = [
   {
@@ -8,14 +8,14 @@ const config = [
         key: '0',
         label: 'Home',
         icon: 'home',
-        url: route('home'),
+        url: route('inertia.home'),
         children: [],
       },
       {
         key: '1',
         label: 'Contacts',
         icon: 'contact',
-        url: route('contacts'),
+        url: route('inertia.contacts'),
         children: [],
       },
     ],
@@ -112,7 +112,7 @@ const config = [
         key: '2-0',
         label: 'Glasses Guide',
         icon: 'glass_guide',
-        url: route('glasses-guide'),
+        url: route('inertia.glasses-guide'),
         children: [],
       },
       {

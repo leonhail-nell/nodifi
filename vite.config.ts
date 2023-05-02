@@ -2,8 +2,15 @@ import { defineConfig } from 'vite';
 import laravel from 'laravel-vite-plugin';
 import vue from '@vitejs/plugin-vue';
 import DefineOptions from 'unplugin-vue-define-options/vite'
+import { watch } from "vite-plugin-watch"
 
 export default defineConfig({
+  resolve: {
+    alias: {
+      "@": "/resources/js",
+      "~": "/node_modules",
+    },
+  },
   plugins: [
     DefineOptions(),
     laravel({
@@ -19,6 +26,16 @@ export default defineConfig({
           includeAbsolute: false,
         },
       },
+    }),
+    watch({
+      pattern: "app/{Data,Enums}/**/*.php",
+      command: "php artisan typescript:transform",
+      onInit: true,
+    }),
+    watch({
+      pattern: "routes/*.php",
+      command: "php artisan trail:generate",
+      onInit: true,
     }),
   ],
 });

@@ -2,7 +2,7 @@
 import useSharedData from '@/Composables/useSharedData';
 import { Head, router } from '@inertiajs/vue3';
 import { NodButton, NodMiniPage, NodMiniPageHeader, NodText } from '@positivegroup/nodifi-component-library';
-import route from 'ziggy-js';
+import { route } from 'momentum-trail';
 
 const { tenant } = useSharedData();
 

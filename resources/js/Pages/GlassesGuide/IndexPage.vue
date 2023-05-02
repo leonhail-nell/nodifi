@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { Head, router } from '@inertiajs/vue3';
 import { GlassesGuide, NodKeyValueTable, NodModalCard, NodText } from '@positivegroup/nodifi-component-library';
+import { route } from 'momentum-trail';
 import { toPairs } from 'rambda';
 import { ref, watch } from 'vue';
 
@@ -62,7 +63,7 @@ const vehicleInfoModalOpen = ref(false);
 const i18 = new Intl.NumberFormat('en-AU', { style: 'currency', currency: 'AUD' });
 
 function onChangeYear(event: Option) {
-  router.visit('/glasses-guide', {
+  router.visit(route('inertia.glasses-guide'), {
     data: {
       year: event.value,
     },
@@ -71,7 +72,7 @@ function onChangeYear(event: Option) {
 }
 
 function onChangeManufacturer(event: Option) {
-  router.visit('/glasses-guide', {
+  router.visit(route('inertia.glasses-guide'), {
     data: {
       year: props.selectedYear?.value,
       manufacturer: event.id,
@@ -81,7 +82,7 @@ function onChangeManufacturer(event: Option) {
 }
 
 function onChangeModel(event: Option) {
-  router.visit('/glasses-guide', {
+  router.visit(route('inertia.glasses-guide'), {
     data: {
       year: props.selectedYear?.value,
       manufacturer: props.selectedManufacturer?.id,
@@ -92,7 +93,7 @@ function onChangeModel(event: Option) {
 }
 
 function onChangeVariant(event: Option) {
-  router.visit('/glasses-guide', {
+  router.visit(route('inertia.glasses-guide'), {
     data: {
       year: props.selectedYear?.value,
       manufacturer: props.selectedManufacturer?.id,
@@ -106,7 +107,7 @@ function onChangeVariant(event: Option) {
 function onChangeVariantSelection(event: Option) {
   const vehicle = props?.autoDetails?.find((vehicle) => vehicle['nvic-cur'] === event.id);
   if (vehicle) {
-    router.visit('/glasses-guide', {
+    router.visit(route('inertia.glasses-guide'), {
       only: ['vehicleSpecification', 'selectedVehicle'],
       data: {
         year: props.selectedYear?.value,
@@ -124,7 +125,7 @@ function onUpdateKilometers() {
   if (!kilometers.value) {
     return;
   }
-  router.visit('/glasses-guide', {
+  router.visit(route('inertia.glasses-guide'), {
     only: ['kmAdjustment'],
     data: {
       year: props.selectedYear?.value,

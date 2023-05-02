@@ -25,8 +25,6 @@ class User extends JsonResource
             'links' => [
                 'self' => route('api:v1:users.read', $this->resource),
             ],
-            'username' => $this->username,
-            'email' => $this->email,
         ];
     }
 }

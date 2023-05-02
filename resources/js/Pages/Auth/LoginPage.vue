@@ -3,7 +3,7 @@ import useQuery from '@/Composables/useQuery';
 import PlainLayout from '@/Layouts/PlainLayout.vue';
 import { Head, router, useForm } from '@inertiajs/vue3';
 import { NodLogin } from '@positivegroup/nodifi-component-library';
-import route from 'ziggy-js';
+import { route } from 'momentum-trail';
 
 defineProps<{
   canResetPassword: boolean;

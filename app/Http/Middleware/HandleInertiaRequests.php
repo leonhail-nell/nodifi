@@ -2,8 +2,8 @@
 
 namespace App\Http\Middleware;
 
-use App\Http\Resources\Tenant;
-use App\Http\Resources\User;
+use App\Data\TenantData;
+use App\Data\UserData;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Inertia\Middleware;
@@ -14,10 +14,9 @@ class HandleInertiaRequests extends Middleware
     {
         return collect(parent::share($request))
             ->merge([
-                'tenant' => Tenant::make(tenant()),
-                'user' => (Auth::check()) ? User::make(Auth::user()) : null,
+                'tenant' => TenantData::fromTenant(tenant()),
+                'user' => (Auth::check()) ? UserData::fromUser(Auth::user()) : UserData::empty(),
             ])
-            ->reject(fn ($value) => is_null($value))
             ->toArray();
     }
 }

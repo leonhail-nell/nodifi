@@ -1,8 +1,8 @@
 import '@/../css/app.css';
+import DefaultLayout from '@/Pages/Shared/DefaultLayout.vue';
 import { createInertiaApp } from '@inertiajs/vue3';
 import '@positivegroup/nodifi-component-library/dist/style.css';
 import { DefineComponent, createApp, h } from 'vue';
-import DefaultLayout from './Pages/Shared/DefaultLayout.vue';
 
 createInertiaApp({
   title: (title: string) => (title ? `${title} - Nodifi` : `Nodifi`),
