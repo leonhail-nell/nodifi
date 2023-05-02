@@ -21,13 +21,6 @@ abstract class BoxRequest extends SaloonRequest
         return new TokenAuthenticator($this->getToken());
     }
 
-    public function defaultHeaders(): array
-    {
-        return [
-            'as-user' => config('boxapi.app_user_id'),
-        ];
-    }
-
     private function getToken(): string
     {
         return Cache::remember('box_token', 30, function () {
