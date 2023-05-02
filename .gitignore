@@ -31,6 +31,8 @@ error_log
 /public/css/app.css
 /public/mix-manifext.json
 /public/tenant
+resources/js/Types/generated.d.ts
+resources/js/Types/routes.d.ts
 phpunit.xml
 /.vscode
 /db/*

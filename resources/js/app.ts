@@ -1,8 +1,13 @@
 import '@/../css/app.css';
 import DefaultLayout from '@/Pages/Shared/DefaultLayout.vue';
+import routes from '@/routes.json';
 import { createInertiaApp } from '@inertiajs/vue3';
 import '@positivegroup/nodifi-component-library/dist/style.css';
+import { trail } from 'momentum-trail';
 import { DefineComponent, createApp, h } from 'vue';
+
+// Use relative paths due to tenancy.
+routes.url = '';
 
 createInertiaApp({
   title: (title: string) => (title ? `${title} - Nodifi` : `Nodifi`),
@@ -15,6 +20,7 @@ createInertiaApp({
   setup({ el, App, props, plugin }) {
     createApp({ render: () => h(App, props) })
       .use(plugin)
+      .use(trail, { routes })
       .mount(el);
   },
 });
