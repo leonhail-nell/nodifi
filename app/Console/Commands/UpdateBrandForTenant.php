@@ -1,10 +1,14 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Console\Commands;
 
+use App\Actions\Tenant\UpdateBrandConfig;
 use App\Console\Commands\Concerns\InteractsWithTenants;
 use App\Tenant;
 use Illuminate\Console\Command;
+use InvalidArgumentException;
 
 class UpdateBrandForTenant extends Command
 {
@@ -20,44 +24,26 @@ class UpdateBrandForTenant extends Command
 
     protected Tenant $tenant;
 
-    public function handle()
+    public function handle(UpdateBrandConfig $updateBrandConfig)
     {
-        if (! $this->validate()) {
+        $this->tenant = $this->askForTenant('For which tenant do you need to update the brand?');
+
+        try {
+            $updateBrandConfig->handle(
+                $this->tenant,
+                $this->argument('logo'),
+                $this->argument('primary'),
+                $this->argument('secondary'),
+                $this->argument('tertiary'),
+            );
+        } catch (InvalidArgumentException $ex) {
+            $this->error($ex->getMessage());
+
             return 1;
         }
-
-        $this->tenant = $this->askForTenant('For which tenant do you need to update the brand?');
-        $this->tenant->update([
-            'theme' => [
-                'logo' => $this->argument('logo'),
-                'primary_colour' => $this->argument('primary'),
-                'secondary_colour' => $this->argument('secondary'),
-                'tertiary_colour' => $this->argument('tertiary'),
-            ],
-        ]);
 
         $this->info('Successfully updated brand.');
 
         return 0;
-    }
-
-    private function validate(): bool
-    {
-        if (
-            ! $this->validHex($this->argument('primary'))
-            || ! $this->validHex($this->argument('secondary'))
-            || ! $this->validHex($this->argument('tertiary'))
-        ) {
-            $this->error('primary, secondary, and tertiary colours must be valid hex codes.');
-
-            return false;
-        }
-
-        return true;
-    }
-
-    private function validHex(string $code): bool
-    {
-        return boolval(preg_match('/^#(\d|[a-f]|[A-F]){6}$/', $code));
     }
 }
