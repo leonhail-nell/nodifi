@@ -26,7 +26,7 @@ class UpdateBrandConfig
     ): void {
         throw_unless(
             $this->validateColours($primaryColour, $secondaryColour, $tertiaryColour),
-            new InvalidArgumentException('primary, secondary, and tertiary colours must be valid hex codes.')
+            new InvalidArgumentException('Primary, secondary, and tertiary colours must be valid hex codes.')
         );
 
         $tenant->update([
