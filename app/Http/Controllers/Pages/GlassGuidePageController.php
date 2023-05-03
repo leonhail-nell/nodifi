@@ -2,77 +2,31 @@
 
 declare(strict_types=1);
 
-namespace App\Http\Controllers;
+namespace App\Http\Controllers\Pages;
 
 use App\Http\Controllers\Api\Proxies\Nodifi\GlassesGuideController;
+use App\Http\Requests\Pages\GlassGuidePageRequest;
 use Illuminate\Http\Request;
 use Illuminate\Support\Collection as SupportCollection;
-use Illuminate\Support\Facades\Cache;
 use Inertia\Inertia;
 
-class GlassesGuidePageController extends Controller
+class GlassGuidePageController
 {
     public function __construct(private GlassesGuideController $controller)
     {
         $this->controller = $controller;
      }
 
-    public function index(Request $request, GlassesGuideController $controller)
+    public function __invoke(GlassGuidePageRequest $request)
     {
-        $data = $request->validate([
-            'year' => 'sometimes',
-            'manufacturer' => 'sometimes',
-            'model' => 'sometimes',
-            'variant' => 'sometimes',
-            'nvic' => 'sometimes',
-            'actual-km' => 'sometimes',
-            'average-km' => 'sometimes',
-        ]);
-
-        $years = Cache::store('file')->remember('glasses-guide.years', 8600, fn () => $this->getYears());
-        $selectedYear = $years->first(fn ($item) => $item['value'] === data_get($data, 'year'));
-
-        $manufacturers = Cache::store('file')->remember(vsprintf('glasses-guide.manufacturers.%s', [data_get($data, 'year')]), 8600, function () use ($data) {
-            return $this->getManufacturers(data_get($data, 'year'));
-        });
-
-        $selectedManufacturer = $manufacturers->first(fn ($item) => $item['id'] === data_get($data, 'manufacturer'));
-
-        $models = Cache::store('file')->remember(vsprintf('glasses-guide.models.%s.%s', [data_get($data, 'year'), data_get($data, 'manufacturer')]), 8600, function () use ($data) {
-            return $this->getModels(data_get($data, 'year'), data_get($data, 'manufacturer'));
-        });
-
-        $selectedModel = $models->first(fn ($item) => $item['id'] === data_get($data, 'model'));
-
-        $variants = Cache::store('file')->remember(vsprintf('glasses-guide.variants.%s.%s.%s', [data_get($data, 'year'), data_get($data, 'manufacturer'), data_get($data, 'model')]), 8600, function () use ($data) {
-            return $this->getVariants(data_get($data, 'year'), data_get($data, 'manufacturer'), data_get($data, 'model'));
-        });
-
-        $selectedVariant = $variants->first(fn ($item) => $item['value'] === data_get($data, 'variant'));
-
-        $autoDetails = Cache::store('file')->remember(vsprintf('glasses-guide.autoDetails.%s.%s.%s.%s', [data_get($data, 'year'), data_get($data, 'manufacturer'), data_get($data, 'model'), data_get($data, 'variant')]), 8600, function () use ($data) {
-            return $this->getAutoDetails(data_get($data, 'year'), data_get($data, 'manufacturer'), data_get($data, 'model'), data_get($data, 'variant'));
-        });
-
-        $selectedVehicle = $autoDetails->first(fn ($item) => $item['nvic-cur'] === data_get($data, 'nvic'));
-
-        return Inertia::render('GlassesGuide/IndexPage', [
-            'selectedYear' => $selectedYear,
-            'selectedManufacturer' => $selectedManufacturer,
-            'selectedModel' => $selectedModel,
-            'selectedVariant' => $selectedVariant,
-            'selectedVehicle' => $selectedVehicle,
+        return Inertia::render('GlassGuidePage', [
             'years' => $this->getYears(),
-            'manufacturers' => $manufacturers,
-            'models' => $models,
-            'variants' => $variants,
-            'autoDetails' => $autoDetails,
-            'kmAdjustment' => Inertia::lazy(function () use ($data) {
-                return $this->getKmAdjustment(data_get($data, 'actual-km'), data_get($data, 'average-km'), data_get($data, 'nvic'));
-            }),
-            'vehicleSpecification' => Inertia::lazy(function () use ($data) {
-                return $this->getAutoDetailsSpecification(data_get($data, 'nvic'));
-            }),
+            'manufacturers' => Inertia::lazy(fn () => $this->getManufacturers($request->year)),
+            'models' => Inertia::lazy(fn () => $this->getModels($request->year, $request->manufacturer)),
+            'variants' => Inertia::lazy(fn () => $this->getVariants($request->year, $request->manufacturer, $request->model)),
+            'autoDetails' => Inertia::lazy(fn () => $this->getAutoDetails($request->year, $request->manufacturer, $request->model, $request->variant)),
+            'kmAdjustment' => Inertia::lazy(fn () => $this->getKmAdjustment($request->actualkm, $request->averagekm, $request->nvic)),
+            'vehicleSpecification' => Inertia::lazy(fn () => $this->getAutoDetailsSpecification($request->nvic)),
         ]);
     }
 

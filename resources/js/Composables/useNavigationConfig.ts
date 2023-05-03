@@ -112,9 +112,9 @@ export default function useNavigationConfig(): Tree {
       nodes: [
         {
           key: '2-0',
-          label: 'Glasses Guide',
+          label: "Glass's Guide",
           icon: 'glass_guide',
-          data: route('inertia.glasses-guide'),
+          data: route('inertia.glass-guide'),
           children: [],
         },
         {
