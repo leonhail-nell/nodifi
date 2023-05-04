@@ -5,7 +5,9 @@ namespace Tests\Unit\Lenders\Pepper\Mapping;
 use App\Lenders\Integrations\Pepper\DataTransferObjects\Consumer\AdditionalIndividualApplicant;
 use App\Lenders\Integrations\Pepper\DataTransferObjects\Consumer\PrimaryIndividualApplicant;
 use App\Models\Application\Application;
+use App\Nodifi\Enum\Values\Lenders\Pepper\Relationship;
 use Database\Seeders\Tests\SubmittableApplicationsTestSeeder;
+use Spatie\Enum\Phpunit\EnumAssertions;
 use Spatie\Snapshots\MatchesSnapshots;
 use Tests\Unit\Lenders\Pepper\ApplicationSubmissionTest;
 
@@ -126,5 +128,38 @@ final class ApplicantTest extends ApplicationSubmissionTest
         ]);
 
         $this->assertNull(AdditionalIndividualApplicant::fromModel($applicant)->driversLicence);
+    }
+
+    /**
+     * @test
+     *
+     * @dataProvider relationshipProvider
+     */
+    public function it_correctly_maps_relationship_with_primary_applicant_for_additional_applicant(
+        callable $relationshipEnum,
+        string $relationship
+    ) {
+        $applicant = $this->application->people->first->isNonPrimaryApplicant();
+        $applicant->update([
+            'lender_pepper_relationship' => $relationship,
+        ]);
+
+        EnumAssertions::assertSameEnum(
+            $relationshipEnum(),
+            AdditionalIndividualApplicant::fromModel($applicant)->relationshipWithprimaryIndividualApplicant
+        );
+    }
+
+    public function relationshipProvider(): iterable
+    {
+        yield 'De Facto' => [
+            fn () => Relationship::deFacto(),
+            'Defacto',
+        ];
+
+        yield 'Spouse' => [
+            fn () => Relationship::spouse(),
+            'Spouse',
+        ];
     }
 }

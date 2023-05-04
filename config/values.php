@@ -930,7 +930,7 @@ return [
                 'Other',
             ],
             'relationship' => [
-                'De Facto',
+                'Defacto',
                 'Spouse',
             ],
         ],
