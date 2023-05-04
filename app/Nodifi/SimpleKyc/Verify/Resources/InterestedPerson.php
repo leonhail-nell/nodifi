@@ -27,7 +27,7 @@ class InterestedPerson extends FlexibleDataTransferObject
 
     public string $ownership;
 
-    public CarbonImmutable $dob;
+    public ?CarbonImmutable $dob;
 
     public Address $address;
 
