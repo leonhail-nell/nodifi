@@ -1,0 +1,18 @@
+<?php
+
+namespace App\Data\GlassGuide;
+
+use Spatie\LaravelData\Data;
+use Spatie\LaravelData\Optional;
+
+class GlassGuidePageRequestData extends Data
+{
+    public function __construct(
+        public Optional|string $year,
+        public Optional|string $manufacturer,
+        public Optional|string $model,
+        public Optional|string $variant,
+        public Optional|string $nvic
+    ) {
+    }
+}

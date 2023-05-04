@@ -18,3 +18,12 @@ username: string;
 email: string;
 };
 }
+declare namespace App.Data.GlassGuide {
+export type GlassGuidePageRequestData = {
+year?: string;
+manufacturer?: string;
+model?: string;
+variant?: string;
+nvic?: string;
+};
+}
