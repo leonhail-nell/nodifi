@@ -10,14 +10,14 @@ use App\Nodifi\Money\Money;
 
 final class TradeIn extends DataTransferObject
 {
-    public Money $paymentAmount;
+    public Money $payoutAmount;
 
     public Money $value;
 
     public function __construct(array $parameters = [])
     {
         parent::__construct([
-            'paymentAmount' => Money::make($parameters['paymentAmount'] ?? null),
+            'payoutAmount' => Money::make($parameters['payoutAmount'] ?? null),
             'value' => Money::make($parameters['value'] ?? null),
         ]);
     }
@@ -25,7 +25,7 @@ final class TradeIn extends DataTransferObject
     public static function fromModel(Purchase $purchase): self
     {
         return new self([
-            'paymentAmount' => $purchase->payout_amount,
+            'payoutAmount' => $purchase->payout_amount,
             'value' => $purchase->trade_in_amount,
         ]);
     }
@@ -33,7 +33,7 @@ final class TradeIn extends DataTransferObject
     public function toArray(): array
     {
         return [
-            'paymentAmount' => $this->paymentAmount->toFloat(),
+            'payoutAmount' => $this->payoutAmount->toFloat(),
             'value' => $this->value->toFloat(),
         ];
     }
