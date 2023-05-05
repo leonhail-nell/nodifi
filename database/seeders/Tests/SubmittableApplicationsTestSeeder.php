@@ -166,7 +166,10 @@ class SubmittableApplicationsTestSeeder extends Seeder
 
         // Purchases
         $application->purchases()->save(
-            Purchase::factory()->motorVehicle()->make()
+            Purchase::factory()->motorVehicle()->make([
+                'trade_in_description' => 'trade in description',
+                'description' => 'purchase description',
+            ])
         );
 
         // People

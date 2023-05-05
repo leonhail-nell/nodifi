@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace App\Lenders\Integrations\Pepper\Enum;
+namespace App\Lenders\Integrations\Pepper\Enum\Consumer;
 
 use App\Nodifi\Enum\Concerns\MapsToLender;
 use App\Nodifi\Enum\Contracts\Nodifiable;

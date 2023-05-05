@@ -120,7 +120,7 @@ final class SubmitApplication extends DataTransferObject
     }
 
     /**
-     * @return \App\Lenders\Integrations\Pepper\DataTransferObjects\Asset[]
+     * @return \App\Lenders\Integrations\Pepper\DataTransferObjects\Consumer\Asset[]
      */
     private static function getAssets(Application $application): array
     {

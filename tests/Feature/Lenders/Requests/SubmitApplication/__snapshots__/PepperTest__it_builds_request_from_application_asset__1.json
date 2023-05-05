@@ -84,22 +84,23 @@
     },
     "assets": [
         {
+            "category": "MOTORVEHICLE",
+            "type": "MOTORVEHICLE",
             "assetCost": 55000,
             "balloonAmount": 3000,
-            "category": "MOTORVEHICLE",
             "class": "New",
             "colour": "red",
             "complianceDate": "2022-02-20",
             "deposit": 10000,
+            "description": "purchase description",
             "engineNumber": "19192376",
             "nvic": "07T421",
             "odometer": 45000,
             "registrationNumber": "25679724",
             "tradeIn": {
-                "paymentAmount": 2000,
+                "payoutAmount": 2000,
                 "value": 5000
             },
-            "type": "MOTORVEHICLE",
             "vin": "LRWYHCEK4MCR00103",
             "yearOfManufacture": 2021
         }
