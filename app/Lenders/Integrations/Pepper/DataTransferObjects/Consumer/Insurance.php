@@ -4,36 +4,17 @@ declare(strict_types=1);
 
 namespace App\Lenders\Integrations\Pepper\DataTransferObjects\Consumer;
 
-use App\Lenders\Integrations\Pepper\DataTransferObjects\DataTransferObject;
+use App\Lenders\Integrations\Pepper\DataTransferObjects\Insurance as BaseInsurance;
 use App\Lenders\Integrations\Pepper\Enum\Consumer\InsuranceType;
-use App\Nodifi\Money\Money;
-use Carbon\Carbon;
 
-final class Insurance extends DataTransferObject
+final class Insurance extends BaseInsurance
 {
-    public ?string $description;
-
-    public ?int $insurerId;
-
-    public ?string $policyNumber;
-
-    public ?Money $premiumAmount;
-
-    public ?Carbon $startDate;
-
-    public ?int $termInMonths;
-
     public ?InsuranceType $type;
 
-    public function toArray(): array
+    public function __construct(array $parameters = [])
     {
-        return array_merge(array_of_strings(parent::toArray(), except: [
-            'insurerId',
-            'premiumAmount',
-        ]), [
-            'insurerId' => $this->insurerId ?: 0,
-            'premiumAmount' => $this->premiumAmount->toFloat(),
-            'startDate' => $this->startDate?->toDateString() ?: '',
-        ]);
+        parent::__construct(array_merge($parameters, [
+            'type' => InsuranceType::tryFrom($parameters['type'] ?? null),
+        ]));
     }
 }
