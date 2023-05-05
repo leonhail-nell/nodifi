@@ -27,3 +27,13 @@ variant?: string;
 nvic?: string;
 };
 }
+declare namespace App.Data.GlassGuide.Client {
+export type ManufacturerData = {
+code: string;
+name: string;
+};
+export type ModelData = {
+};
+export type VariantData = {
+};
+}

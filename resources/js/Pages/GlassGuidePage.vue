@@ -16,8 +16,8 @@ import { computed, ref } from 'vue';
 
 const props = withDefaults(
   defineProps<{
-    years: Option[];
-    manufacturers?: Option[];
+    years: string[];
+    manufacturers?: App.Data.GlassGuide.Client.ManufacturerData[];
     models?: Option[];
     variants?: Option[];
     autoDetails?: AutoDetail[];
@@ -147,8 +147,8 @@ function onUpdateKilometers() {
           :model="selectedModel"
           :variant="selectedVariant"
           v-model:kilometers="kilometers"
-          :year-options="props.years"
-          :manufacturer-options="props.manufacturers"
+          :year-options="props.years.map((value, key) => ({ id: key, value }))"
+          :manufacturer-options="props.manufacturers.map((value) => ({ id: value.code, value: value.name }))"
           :model-options="props.models"
           :variant-options="props.variants"
           :auto-detail-options="autoDetailsToOptions(props.autoDetails)"

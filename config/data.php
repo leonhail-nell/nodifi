@@ -1,5 +1,8 @@
 <?php
 
+use App\Data\Casts\MoneyCast;
+use App\Nodifi\Money\Money;
+
 return [
     /*
      * The package will use this format when working with dates. If this option
@@ -23,6 +26,7 @@ return [
      * object from simple types.
      */
     'casts' => [
+        Money::class => MoneyCast::class,
         DateTimeInterface::class => Spatie\LaravelData\Casts\DateTimeInterfaceCast::class,
         BackedEnum::class => Spatie\LaravelData\Casts\EnumCast::class,
     ],

@@ -1,0 +1,11 @@
+partialTrees:
+    lazyIncluded: { fields: {  } }
+    lazyExcluded: { fields: {  } }
+    only: { fields: {  } }
+    except: { fields: {  } }
+additionalData: {  }
+wrap:
+    key: null
+    type: { name: UseGlobal }
+adjustmentAmount: 0
+adjustedActual: 15

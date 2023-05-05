@@ -170,4 +170,10 @@ return [
         'broker-code' => env('MONEY_PLACE_BROKER_CODE'),
     ],
 
+    'glassguide' => [
+        'base_url' => env('GLASS_GUIDE_API_URL'),
+        'username' => env('GLASS_GUIDE_API_USERNAME'),
+        'password' => env('GLASS_GUIDE_API_PASSWORD'),
+        'data_ttl' => env('GLASS_GUIDE_DATA_TTL', 86400), // seconds
+    ],
 ];

@@ -1,0 +1,15 @@
+<?php
+
+namespace App\Data\Casts;
+
+use App\Nodifi\Money\Money;
+use Spatie\LaravelData\Casts\Cast;
+use Spatie\LaravelData\Support\DataProperty;
+
+class MoneyCast implements Cast
+{
+    public function cast(DataProperty $property, mixed $value, array $context): mixed
+    {
+        return Money::make($value);
+    }
+}

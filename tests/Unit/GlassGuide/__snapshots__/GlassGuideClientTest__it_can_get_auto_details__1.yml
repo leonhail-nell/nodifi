@@ -1,0 +1,105 @@
+-
+    nvic: 08XI22
+    model: 08XI
+    name: 'TOYOTA CAMRY ASCENT AXVA70R 4D SEDAN INLINE 4 2487 cc MPFI 8 SP AUTOMATIC'
+    rrp: { money: { amount: '3099000', currency: { code: AUD }, zero: false, positive: true, negative: false } }
+    year: '2022'
+    tradeLow: { money: { amount: '2540000', currency: { code: AUD }, zero: false, positive: true, negative: false } }
+    trade: { money: { amount: '2970000', currency: { code: AUD }, zero: false, positive: true, negative: false } }
+    retail: { money: { amount: '3530000', currency: { code: AUD }, zero: false, positive: true, negative: false } }
+    classCode: PAS
+    className: 'PASSENGER VEHICLE'
+    releaseDate: '2021-02-01T00:00:00+11:00'
+    averageKilometers: 15
+    averageKilometersFor: 3
+    averageKilometersThen: 14
+-
+    nvic: 08XJ22
+    model: 08XJ
+    name: 'TOYOTA CAMRY ASCENT + SAT NAV AXVA70R 4D SEDAN INLINE 4 2487 cc MPFI 8 SP AUTOMATIC'
+    rrp: { money: { amount: '3199000', currency: { code: AUD }, zero: false, positive: true, negative: false } }
+    year: '2022'
+    tradeLow: { money: { amount: '2620000', currency: { code: AUD }, zero: false, positive: true, negative: false } }
+    trade: { money: { amount: '3060000', currency: { code: AUD }, zero: false, positive: true, negative: false } }
+    retail: { money: { amount: '3640000', currency: { code: AUD }, zero: false, positive: true, negative: false } }
+    classCode: PAS
+    className: 'PASSENGER VEHICLE'
+    releaseDate: '2021-02-01T00:00:00+11:00'
+    averageKilometers: 15
+    averageKilometersFor: 3
+    averageKilometersThen: 14
+-
+    nvic: 08XK22
+    model: 08XK
+    name: 'TOYOTA CAMRY ASCENT HYBRID AXHV70R 4D SEDAN INLINE 4 2487 cc MPFI CONTINUOUS VARIABLE'
+    rrp: { money: { amount: '3349000', currency: { code: AUD }, zero: false, positive: true, negative: false } }
+    year: '2022'
+    tradeLow: { money: { amount: '2880000', currency: { code: AUD }, zero: false, positive: true, negative: false } }
+    trade: { money: { amount: '3410000', currency: { code: AUD }, zero: false, positive: true, negative: false } }
+    retail: { money: { amount: '4010000', currency: { code: AUD }, zero: false, positive: true, negative: false } }
+    classCode: PAS
+    className: 'PASSENGER VEHICLE'
+    releaseDate: '2021-02-01T00:00:00+11:00'
+    averageKilometers: 15
+    averageKilometersFor: 3
+    averageKilometersThen: 14
+-
+    nvic: 08XL22
+    model: 08XL
+    name: 'TOYOTA CAMRY ASCENT + SAT NAV HYBRID AXVH70R 4D SEDAN INLINE 4 2487 cc MPFI CONTINUOUS VARIABLE'
+    rrp: { money: { amount: '3449000', currency: { code: AUD }, zero: false, positive: true, negative: false } }
+    year: '2022'
+    tradeLow: { money: { amount: '2900000', currency: { code: AUD }, zero: false, positive: true, negative: false } }
+    trade: { money: { amount: '3430000', currency: { code: AUD }, zero: false, positive: true, negative: false } }
+    retail: { money: { amount: '4030000', currency: { code: AUD }, zero: false, positive: true, negative: false } }
+    classCode: PAS
+    className: 'PASSENGER VEHICLE'
+    releaseDate: '2021-02-01T00:00:00+11:00'
+    averageKilometers: 15
+    averageKilometersFor: 3
+    averageKilometersThen: 14
+-
+    nvic: 08XM22
+    model: 08XM
+    name: 'TOYOTA CAMRY ASCENT SPORT HYBRID AXVH70R 4D SEDAN INLINE 4 2487 cc MPFI CONTINUOUS VARIABLE'
+    rrp: { money: { amount: '3629000', currency: { code: AUD }, zero: false, positive: true, negative: false } }
+    year: '2022'
+    tradeLow: { money: { amount: '3040000', currency: { code: AUD }, zero: false, positive: true, negative: false } }
+    trade: { money: { amount: '3600000', currency: { code: AUD }, zero: false, positive: true, negative: false } }
+    retail: { money: { amount: '4240000', currency: { code: AUD }, zero: false, positive: true, negative: false } }
+    classCode: PAS
+    className: 'PASSENGER VEHICLE'
+    releaseDate: '2021-02-01T00:00:00+11:00'
+    averageKilometers: 15
+    averageKilometersFor: 3
+    averageKilometersThen: 14
+-
+    nvic: 08XN22
+    model: 08XN
+    name: 'TOYOTA CAMRY SL HYBRID AXVH70R 4D SEDAN INLINE 4 2487 cc MPFI CONTINUOUS VARIABLE'
+    rrp: { money: { amount: '4699000', currency: { code: AUD }, zero: false, positive: true, negative: false } }
+    year: '2022'
+    tradeLow: { money: { amount: '4040000', currency: { code: AUD }, zero: false, positive: true, negative: false } }
+    trade: { money: { amount: '4780000', currency: { code: AUD }, zero: false, positive: true, negative: false } }
+    retail: { money: { amount: '5490000', currency: { code: AUD }, zero: false, positive: true, negative: false } }
+    classCode: PAS
+    className: 'PASSENGER VEHICLE'
+    releaseDate: '2021-02-01T00:00:00+11:00'
+    averageKilometers: 15
+    averageKilometersFor: 3
+    averageKilometersThen: 14
+-
+    nvic: 08XO22
+    model: 08XO
+    name: 'TOYOTA CAMRY SX HYBRID AXVH70R 4D SEDAN INLINE 4 2487 cc MPFI CONTINUOUS VARIABLE'
+    rrp: { money: { amount: '3919000', currency: { code: AUD }, zero: false, positive: true, negative: false } }
+    year: '2022'
+    tradeLow: { money: { amount: '3330000', currency: { code: AUD }, zero: false, positive: true, negative: false } }
+    trade: { money: { amount: '3940000', currency: { code: AUD }, zero: false, positive: true, negative: false } }
+    retail: { money: { amount: '4580000', currency: { code: AUD }, zero: false, positive: true, negative: false } }
+    classCode: PAS
+    className: 'PASSENGER VEHICLE'
+    releaseDate: '2021-02-01T00:00:00+11:00'
+    averageKilometers: 15
+    averageKilometersFor: 3
+    averageKilometersThen: 14

@@ -1,0 +1,204 @@
+-
+    code: ABA
+    name: ABARTH
+-
+    code: ALF
+    name: 'ALFA ROMEO'
+-
+    code: ALP
+    name: ALPINE
+-
+    code: AST
+    name: 'ASTON MARTIN'
+-
+    code: AUD
+    name: AUDI
+-
+    code: BEN
+    name: BENTLEY
+-
+    code: BMA
+    name: 'BMW ALPINA'
+-
+    code: BMW
+    name: BMW
+-
+    code: BYD
+    name: BYD
+-
+    code: CAT
+    name: CATERHAM
+-
+    code: CHE
+    name: CHEVROLET
+-
+    code: CHR
+    name: CHRYSLER
+-
+    code: CHY
+    name: CHERY
+-
+    code: CIT
+    name: CITROEN
+-
+    code: CUP
+    name: CUPRA
+-
+    code: DAF
+    name: DAF
+-
+    code: DAI
+    name: DAIHATSU
+-
+    code: FER
+    name: FERRARI
+-
+    code: FIA
+    name: FIAT
+-
+    code: FOR
+    name: FORD
+-
+    code: FOT
+    name: FOTON
+-
+    code: FUS
+    name: FUSO
+-
+    code: GEN
+    name: GENESIS
+-
+    code: GWA
+    name: GWM
+-
+    code: HAV
+    name: HAVAL
+-
+    code: HIN
+    name: HINO
+-
+    code: HON
+    name: HONDA
+-
+    code: HYT
+    name: 'HYUNDAI TRUCKS'
+-
+    code: HYU
+    name: HYUNDAI
+-
+    code: INE
+    name: INEOS
+-
+    code: INT
+    name: INTERNATIONAL
+-
+    code: ISU
+    name: ISUZU
+-
+    code: IVE
+    name: IVECO
+-
+    code: JAG
+    name: JAGUAR
+-
+    code: JEE
+    name: JEEP
+-
+    code: JOL
+    name: JOYLONG
+-
+    code: KIA
+    name: KIA
+-
+    code: LAM
+    name: LAMBORGHINI
+-
+    code: LDV
+    name: LDV
+-
+    code: LEX
+    name: LEXUS
+-
+    code: LOT
+    name: LOTUS
+-
+    code: LRO
+    name: 'LAND ROVER'
+-
+    code: MAH
+    name: MAHINDRA
+-
+    code: MAS
+    name: MASERATI
+-
+    code: MAZ
+    name: MAZDA
+-
+    code: MCL
+    name: McLAREN
+-
+    code: MEA
+    name: MERCEDES-AMG
+-
+    code: MEM
+    name: MERCEDES-MAYBACH
+-
+    code: MER
+    name: MERCEDES-BENZ
+-
+    code: MG-
+    name: MG
+-
+    code: MIN
+    name: MINI
+-
+    code: MIT
+    name: MITSUBISHI
+-
+    code: NIS
+    name: NISSAN
+-
+    code: PEU
+    name: PEUGEOT
+-
+    code: POL
+    name: POLESTAR
+-
+    code: POR
+    name: PORSCHE
+-
+    code: RAT
+    name: RAM
+-
+    code: REN
+    name: RENAULT
+-
+    code: ROL
+    name: ROLLS-ROYCE
+-
+    code: SKO
+    name: SKODA
+-
+    code: SKY
+    name: SKYWELL
+-
+    code: SSA
+    name: SSANGYONG
+-
+    code: SUB
+    name: SUBARU
+-
+    code: SUZ
+    name: SUZUKI
+-
+    code: TES
+    name: TESLA
+-
+    code: TOY
+    name: TOYOTA
+-
+    code: VOL
+    name: VOLVO
+-
+    code: VWN
+    name: VOLKSWAGEN
