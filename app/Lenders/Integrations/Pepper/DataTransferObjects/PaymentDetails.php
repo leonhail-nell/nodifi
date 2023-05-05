@@ -2,9 +2,8 @@
 
 declare(strict_types=1);
 
-namespace App\Lenders\Integrations\Pepper\DataTransferObjects\Consumer;
+namespace App\Lenders\Integrations\Pepper\DataTransferObjects;
 
-use App\Lenders\Integrations\Pepper\DataTransferObjects\DataTransferObject;
 use App\Models\Application\Loan;
 use Illuminate\Support\Str;
 use Illuminate\Support\Stringable;
