@@ -390,7 +390,7 @@ class LixiTransactionServiceTest extends TenantedTestCase
 
         $this->assertTrue($application->users->contains('id', $actor->getKey()));
 
-        $this->assertNull($application->loan);
+        $this->assertNotNull($application->loan);
 
         $this->assertNull($application->calculation);
 
@@ -474,7 +474,7 @@ class LixiTransactionServiceTest extends TenantedTestCase
 
         $this->assertTrue($application->users->contains('id', $actor->getKey()));
 
-        $this->assertNull($application->loan);
+        $this->assertNotNull($application->loan);
 
         $this->assertNull($application->calculation);
 
