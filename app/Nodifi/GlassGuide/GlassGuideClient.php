@@ -63,7 +63,7 @@ class GlassGuideClient implements Client
             ->readXml(fn ($manufacturer) => ManufacturerData::from([
                 'code' => (string) $manufacturer->code,
                 'name' => (string) $manufacturer->name,
-            ]));
+            ]), 'name');
     }
 
     public function getModels(string $year, string $manufacturerCode): array
@@ -79,7 +79,7 @@ class GlassGuideClient implements Client
             ->readXml(fn ($model) => ModelData::from([
                 'code' => (string) $model->Code,
                 'name' => (string) (isset($model->Name)) ? $model->Name : $model->NAME,
-            ]));
+            ]), 'name');
     }
 
     public function getVariants(string $year, string $manufacturerCode, string $modelCode): array
@@ -96,7 +96,7 @@ class GlassGuideClient implements Client
             ->send()
             ->readXml(fn ($variant) => VariantData::from([
                 'name' => (string) $variant->Name,
-            ]));
+            ]), 'name');
     }
 
     public function getAutoDetails(string $year, string $manufacturerCode, string $modelCode, string $variantName): array
@@ -125,7 +125,7 @@ class GlassGuideClient implements Client
                 'averageKilometers' => (string) $autoDetail->AVERAGEKM,
                 'averageKilometersFor' => (string) $autoDetail->AVERAGEKMFOR,
                 'averageKilometersThen' => (string) $autoDetail->AVERAGEKMTHEN,
-            ]));
+            ]), 'name');
     }
 
     public function getKilometersAdjustment(string $nvic, int $averageKilometers, int $actualKilometers): KilometersAdjustmentData
@@ -236,7 +236,7 @@ class GlassGuideClient implements Client
                 'greenhouse' => (string) $spec->GreenHouse,
                 'airPollution' => (string) $spec->AirPollution,
                 'mth' => (string) $spec->MTH,
-            ]));
+            ]), 'name');
     }
 
     private function name($functionName): self
@@ -280,7 +280,7 @@ class GlassGuideClient implements Client
             ]);
     }
 
-    private function readXml(callable $mapFn): mixed
+    private function readXml(callable $mapFn, string $sortByKey = ''): mixed
     {
         $simpleXml = new SimpleXMLElement($this->response->{sprintf('%sResult', $this->functionName)}->any);
         $data = $simpleXml->xpath('//NewDataSet/Table');
@@ -290,7 +290,7 @@ class GlassGuideClient implements Client
             new Exception('Failed to fetch Glass\'s Guide Response')
         );
 
-         $result = collect($data)->map($mapFn);
+        $result = collect($data)->map($mapFn)->sortBy($sortByKey);
 
          return tap(
              ($this->unwrapPayload) ? $result->first() : $result->toArray(),

@@ -2,6 +2,7 @@
 
 namespace App\Actions\GlassGuide;
 
+use App\Actions\GlassGuide\Concerns\CalculatesActualKilometers;
 use App\Data\GlassGuide\AutoDetailsSpecificationData;
 use App\Http\Requests\Pages\GlassGuidePageRequest;
 use App\Nodifi\GlassGuide\Contracts\Client;
@@ -10,6 +11,8 @@ use Illuminate\Contracts\Cache\Factory;
 
 class GetAutoDetailSpecification
 {
+    use CalculatesActualKilometers;
+
     public function __construct(
         private Client $client,
         private Factory $cache,
@@ -29,11 +32,27 @@ class GetAutoDetailSpecification
         return $this->cache->store('file')->remember(
             sprintf('glassguide.getAutoDetailsSpecification.%s', $request->input('nvic')),
             $this->config->get('services.glassguide.data_ttl'),
-            fn () => $this->client->getAutoDetailsSpecification($request->input('nvic')));
+            fn () => $this->retrieveData($request)
+        );
     }
 
     private function valid(GlassGuidePageRequest $request): bool
     {
         return $request->has('nvic');
+    }
+
+    private function retrieveData(GlassGuidePageRequest $request)
+    {
+        return tap(
+            $this->client->getAutoDetailsSpecification($request->input('nvic')),
+            function ($autoDetails) {
+                $autoDetails->actualKilometers = $this->calculateActualKilometers(
+                    $autoDetails->releaseDate,
+                    $autoDetails->averageKilometers,
+                    $autoDetails->averageKilometersFor,
+                    $autoDetails->averageKilometersThen
+                );
+            }
+        );
     }
 }

@@ -2,6 +2,8 @@
 
 namespace App\Actions\GlassGuide;
 
+use App\Actions\GlassGuide\Concerns\CalculatesActualKilometers;
+use App\Data\GlassGuide\AutoDetailsData;
 use App\Http\Requests\Pages\GlassGuidePageRequest;
 use App\Nodifi\GlassGuide\Contracts\Client;
 use Illuminate\Cache\Repository;
@@ -9,6 +11,8 @@ use Illuminate\Contracts\Cache\Factory;
 
 class GetAutoDetails
 {
+    use CalculatesActualKilometers;
+
     public function __construct(
         private Client $client,
         private Factory $cache,
@@ -28,7 +32,7 @@ class GetAutoDetails
         return $this->cache->store('file')->remember(
             sprintf('glassguide.getAutoDetails.%s.%s.%s.%s', $request->input('year'), $request->input('manufacturer'), $request->input('model'), $request->input('variant')),
             $this->config->get('services.glassguide.data_ttl'),
-            fn () => $this->client->getAutoDetails($request->input('year'), $request->input('manufacturer'), $request->input('model'), $request->input('variant'))
+            fn () => $this->retrieveData($request)
         );
     }
 
@@ -37,5 +41,23 @@ class GetAutoDetails
         return $request->has('year')
             && $request->has('manufacturer')
             && $request->input('model');
+    }
+
+    private function retrieveData(GlassGuidePageRequest $request)
+    {
+        return collect($this->client->getAutoDetails(
+            $request->input('year'),
+            $request->input('manufacturer'),
+            $request->input('model'),
+            $request->input('variant'))
+        )
+        ->map(fn (AutoDetailsData $autoDetail) => $autoDetail->actualKilometers = $this->calculateActualKilometers(
+            $autoDetail->releaseDate,
+            $autoDetail->averageKilometers,
+            $autoDetail->averageKilometersFor,
+            $autoDetail->averageKilometersThen
+        ))
+        ->sortBy('name')
+        ->toArray();
     }
 }

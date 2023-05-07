@@ -1,204 +1,204 @@
--
+0:
     code: ABA
     name: ABARTH
--
+1:
     code: ALF
     name: 'ALFA ROMEO'
--
+2:
     code: ALP
     name: ALPINE
--
+3:
     code: AST
     name: 'ASTON MARTIN'
--
+4:
     code: AUD
     name: AUDI
--
+5:
     code: BEN
     name: BENTLEY
--
-    code: BMA
-    name: 'BMW ALPINA'
--
+7:
     code: BMW
     name: BMW
--
+6:
+    code: BMA
+    name: 'BMW ALPINA'
+8:
     code: BYD
     name: BYD
--
+9:
     code: CAT
     name: CATERHAM
--
-    code: CHE
-    name: CHEVROLET
--
-    code: CHR
-    name: CHRYSLER
--
+12:
     code: CHY
     name: CHERY
--
+10:
+    code: CHE
+    name: CHEVROLET
+11:
+    code: CHR
+    name: CHRYSLER
+13:
     code: CIT
     name: CITROEN
--
+14:
     code: CUP
     name: CUPRA
--
+15:
     code: DAF
     name: DAF
--
+16:
     code: DAI
     name: DAIHATSU
--
+17:
     code: FER
     name: FERRARI
--
+18:
     code: FIA
     name: FIAT
--
+19:
     code: FOR
     name: FORD
--
+20:
     code: FOT
     name: FOTON
--
+21:
     code: FUS
     name: FUSO
--
+22:
     code: GEN
     name: GENESIS
--
+23:
     code: GWA
     name: GWM
--
+24:
     code: HAV
     name: HAVAL
--
+25:
     code: HIN
     name: HINO
--
+26:
     code: HON
     name: HONDA
--
-    code: HYT
-    name: 'HYUNDAI TRUCKS'
--
+28:
     code: HYU
     name: HYUNDAI
--
+27:
+    code: HYT
+    name: 'HYUNDAI TRUCKS'
+29:
     code: INE
     name: INEOS
--
+30:
     code: INT
     name: INTERNATIONAL
--
+31:
     code: ISU
     name: ISUZU
--
+32:
     code: IVE
     name: IVECO
--
+33:
     code: JAG
     name: JAGUAR
--
+34:
     code: JEE
     name: JEEP
--
+35:
     code: JOL
     name: JOYLONG
--
+36:
     code: KIA
     name: KIA
--
+37:
     code: LAM
     name: LAMBORGHINI
--
-    code: LDV
-    name: LDV
--
-    code: LEX
-    name: LEXUS
--
-    code: LOT
-    name: LOTUS
--
+41:
     code: LRO
     name: 'LAND ROVER'
--
+38:
+    code: LDV
+    name: LDV
+39:
+    code: LEX
+    name: LEXUS
+40:
+    code: LOT
+    name: LOTUS
+42:
     code: MAH
     name: MAHINDRA
--
+43:
     code: MAS
     name: MASERATI
--
+44:
     code: MAZ
     name: MAZDA
--
-    code: MCL
-    name: McLAREN
--
+46:
     code: MEA
     name: MERCEDES-AMG
--
-    code: MEM
-    name: MERCEDES-MAYBACH
--
+48:
     code: MER
     name: MERCEDES-BENZ
--
+47:
+    code: MEM
+    name: MERCEDES-MAYBACH
+49:
     code: MG-
     name: MG
--
+50:
     code: MIN
     name: MINI
--
+51:
     code: MIT
     name: MITSUBISHI
--
+45:
+    code: MCL
+    name: McLAREN
+52:
     code: NIS
     name: NISSAN
--
+53:
     code: PEU
     name: PEUGEOT
--
+54:
     code: POL
     name: POLESTAR
--
+55:
     code: POR
     name: PORSCHE
--
+56:
     code: RAT
     name: RAM
--
+57:
     code: REN
     name: RENAULT
--
+58:
     code: ROL
     name: ROLLS-ROYCE
--
+59:
     code: SKO
     name: SKODA
--
+60:
     code: SKY
     name: SKYWELL
--
+61:
     code: SSA
     name: SSANGYONG
--
+62:
     code: SUB
     name: SUBARU
--
+63:
     code: SUZ
     name: SUZUKI
--
+64:
     code: TES
     name: TESLA
--
+65:
     code: TOY
     name: TOYOTA
--
-    code: VOL
-    name: VOLVO
--
+67:
     code: VWN
     name: VOLKSWAGEN
+66:
+    code: VOL
+    name: VOLVO
