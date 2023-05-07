@@ -8,7 +8,7 @@ use App\Nodifi\GlassGuide\Contracts\Client;
 use Illuminate\Cache\Repository;
 use Illuminate\Contracts\Cache\Factory;
 
-class GetAutoDetailKilometersAdjustment
+class GetKilometersAdjustment
 {
     public function __construct(
         private Client $client,

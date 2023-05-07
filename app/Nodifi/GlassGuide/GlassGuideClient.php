@@ -4,12 +4,12 @@ declare(strict_types=1);
 
 namespace App\Nodifi\GlassGuide;
 
-use App\Data\GlassGuide\AutoDetailData;
+use App\Data\GlassGuide\AutoDetailsData;
 use App\Data\GlassGuide\AutoDetailsSpecificationData;
-use App\Data\GlassGuide\Client\ManufacturerData;
-use App\Data\GlassGuide\Client\ModelData;
-use App\Data\GlassGuide\Client\VariantData;
 use App\Data\GlassGuide\KilometersAdjustmentData;
+use App\Data\GlassGuide\ManufacturerData;
+use App\Data\GlassGuide\ModelData;
+use App\Data\GlassGuide\VariantData;
 use App\Nodifi\GlassGuide\Contracts\Client;
 use Exception;
 use RicorocksDigitalAgency\Soap\Facades\Soap;
@@ -110,7 +110,7 @@ class GlassGuideClient implements Client
                 'variantName' => '',
             ])
             ->send()
-            ->readXml(fn ($autoDetail) => AutoDetailData::from([
+            ->readXml(fn ($autoDetail) => AutoDetailsData::from([
                 'nvic' => (string) $autoDetail->NVIC_CUR,
                 'model' => (string) $autoDetail->NVIC_MODEL,
                 'name' => (string) $autoDetail->ModelName,

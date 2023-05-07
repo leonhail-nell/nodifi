@@ -6,7 +6,7 @@ use App\Nodifi\Money\Money;
 use Carbon\CarbonImmutable;
 use Spatie\LaravelData\Data;
 
-class AutoDetailData extends Data
+class AutoDetailsData extends Data
 {
     public function __construct(
         public string $nvic,

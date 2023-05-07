@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 namespace App\Http\Controllers\Pages;
 
-use App\Actions\GlassGuide\GetAutoDetailKilometersAdjustment;
 use App\Actions\GlassGuide\GetAutoDetails;
 use App\Actions\GlassGuide\GetAutoDetailSpecification;
+use App\Actions\GlassGuide\GetKilometersAdjustment;
 use App\Actions\GlassGuide\GetManufacturers;
 use App\Actions\GlassGuide\GetModels;
 use App\Actions\GlassGuide\GetVariants;
@@ -23,7 +23,7 @@ class GlassGuidePageController
         GetModels $getModels,
         GetVariants $getVariants,
         GetAutoDetails $getAutoDetails,
-        GetAutoDetailKilometersAdjustment $getKilometersAdjustment,
+        GetKilometersAdjustment $getKilometersAdjustment,
         GetAutoDetailSpecification $getAutoDetailsSpecification,
     ) {
         return Inertia::render('GlassGuidePage', [

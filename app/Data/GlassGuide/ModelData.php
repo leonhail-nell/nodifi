@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Data\GlassGuide\Client;
+namespace App\Data\GlassGuide;
 
 use Spatie\LaravelData\Data;
 

@@ -17,7 +17,7 @@ class GetModels
     }
 
     /**
-     * @return \App\Data\GlassGuide\Client\ModelData[] Car models from Glass's Guide.
+     * @return \App\Data\GlassGuide\ModelData[] Car models from Glass's Guide.
      */
     public function __invoke(GlassGuidePageRequest $request)
     {

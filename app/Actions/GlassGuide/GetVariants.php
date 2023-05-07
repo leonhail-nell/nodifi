@@ -17,7 +17,7 @@ class GetVariants
     }
 
     /**
-     * @return \App\Data\GlassGuide\Client\VariantData[] Car variants from Glass's Guide.
+     * @return \App\Data\GlassGuide\VariantData[] Car variants from Glass's Guide.
      */
     public function __invoke(GlassGuidePageRequest $request)
     {

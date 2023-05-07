@@ -19,7 +19,7 @@ class GetManufacturers
     }
 
     /**
-     * @return \App\Data\GlassGuide\Client\ManufacturerData[] Car manufacturers from Glass's Guide.
+     * @return \App\Data\GlassGuide\ManufacturerData[] Car manufacturers from Glass's Guide.
      */
     public function __invoke(GlassGuidePageRequest $request): array
     {

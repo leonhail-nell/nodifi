@@ -1,13 +1,12 @@
 <?php
 
-namespace App\Data\GlassGuide\Client;
+namespace App\Data\GlassGuide;
 
 use Spatie\LaravelData\Data;
 
-class ManufacturerData extends Data
+class VariantData extends Data
 {
     public function __construct(
-        public string $code,
         public string $name
     ) {
     }
