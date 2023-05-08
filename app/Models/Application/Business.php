@@ -53,21 +53,21 @@ class Business extends Model
      * @var array
      */
     protected $casts = [
-        'id' => 'integer',
-        'kind_id' => 'string',
-        'business_legal_name' => 'string',
         'abn_number' => 'string',
         'acn_number' => 'string',
+        'business_legal_name' => 'string',
         'business_phone_number' => 'string',
-        'registered_business_name' => 'string',
-        'nature_of_business' => 'string',
-        'date_registered_abn' => 'datetime:Y-m-d',
-        'date_registered_gst' => 'datetime:Y-m-d',
-        'gst_registered' => 'string',
-        'deposit_available' => 'string',
-        'last_tax_return_available' => 'string',
         'cash_flow_forecast_available' => 'string',
         'created_at' => 'datetime',
+        'date_registered_abn' => 'datetime:Y-m-d',
+        'date_registered_gst' => 'datetime:Y-m-d',
+        'deposit_available' => 'string',
+        'gst_registered' => 'string',
+        'id' => 'integer',
+        'kind_id' => 'string',
+        'last_tax_return_available' => 'string',
+        'nature_of_business' => 'string',
+        'registered_business_name' => 'string',
         'updated_at' => 'datetime',
     ];
 
