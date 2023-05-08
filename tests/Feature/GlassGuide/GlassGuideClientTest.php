@@ -7,6 +7,9 @@ use App\Nodifi\GlassGuide\Exceptions\ClientException;
 use Spatie\Snapshots\MatchesSnapshots;
 use Tests\TestCase;
 
+/**
+ * @group GlassGuide
+ */
 class GlassGuideClientTest extends TestCase
 {
     use MatchesSnapshots;
@@ -33,7 +36,7 @@ class GlassGuideClientTest extends TestCase
     {
         $response = $this->client->getManufacturers('2022');
 
-        $this->assertMatchesSnapshot($response);
+        $this->assertMatchesSnapshot(collect($response)->toArray());
     }
 
     /**
@@ -54,7 +57,7 @@ class GlassGuideClientTest extends TestCase
     {
         $response = $this->client->getModels('2022', 'TOY');
 
-        $this->assertMatchesSnapshot($response);
+        $this->assertMatchesSnapshot(collect($response)->toArray());
     }
 
     /**
@@ -75,7 +78,7 @@ class GlassGuideClientTest extends TestCase
     {
         $response = $this->client->getVariants('2022', 'TOY', 'CAM');
 
-        $this->assertMatchesSnapshot($response);
+        $this->assertMatchesSnapshot(collect($response)->toArray());
     }
 
     /**
@@ -96,7 +99,7 @@ class GlassGuideClientTest extends TestCase
     {
         $response = $this->client->getAutoDetails('2022', 'TOY', 'CAM', 'ASCENT + SAT NAV HYBRID');
 
-        $this->assertMatchesSnapshot($response);
+        $this->assertMatchesSnapshot(collect($response)->toArray());
     }
 
     /** @test */
@@ -104,7 +107,7 @@ class GlassGuideClientTest extends TestCase
     {
         $response = $this->client->getAutoDetails('2022', 'TOY', 'CAM');
 
-        $this->assertMatchesSnapshot($response);
+        $this->assertMatchesSnapshot(collect($response)->toArray());
     }
 
     /**
@@ -125,7 +128,7 @@ class GlassGuideClientTest extends TestCase
     {
         $response = $this->client->getAutoDetailsSpecification('08XK22');
 
-        $this->assertMatchesSnapshot($response);
+        $this->assertMatchesSnapshot($response->toArray());
     }
 
     /**
@@ -146,7 +149,7 @@ class GlassGuideClientTest extends TestCase
     {
         $response = $this->client->getKilometersAdjustment('08XI22', 12, 15);
 
-        $this->assertMatchesSnapshot($response);
+        $this->assertMatchesSnapshot($response->toArray());
     }
 
     public function invalidManufacturersProvider(): iterable

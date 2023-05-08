@@ -9,7 +9,7 @@ use App\Nodifi\GlassGuide\Contracts\Client;
 use Illuminate\Cache\Repository;
 use Illuminate\Contracts\Cache\Factory;
 
-class GetAutoDetailSpecification
+class GetAutoDetailsSpecification
 {
     use CalculatesActualKilometers;
 
@@ -21,12 +21,12 @@ class GetAutoDetailSpecification
     }
 
     /**
-     * @return \App\Data\GlassGuide\AutoDetailSpecificationData Car data.
+     * @return \App\Data\GlassGuide\AutoDetailsSpecificationData|null Car data.
      */
-    public function __invoke(GlassGuidePageRequest $request)
+    public function __invoke(GlassGuidePageRequest $request): ?AutoDetailsSpecificationData
     {
         if (! $this->valid($request)) {
-            return AutoDetailsSpecificationData::empty();
+            return null;
         }
 
         return $this->cache->store('file')->remember(

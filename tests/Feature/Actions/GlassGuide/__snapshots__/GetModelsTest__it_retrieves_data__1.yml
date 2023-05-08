@@ -1,0 +1,75 @@
+0:
+    code: '-86'
+    name: '86'
+1:
+    code: ALP
+    name: ALPHARD
+3:
+    code: CHR
+    name: C-HR
+2:
+    code: CAM
+    name: CAMRY
+4:
+    code: COA
+    name: COASTER
+5:
+    code: COL
+    name: COROLLA
+6:
+    code: CRC
+    name: 'COROLLA CROSS'
+7:
+    code: FOR
+    name: FORTUNER
+10:
+    code: GRC
+    name: 'GR COROLLA'
+11:
+    code: GSU
+    name: 'GR SUPRA'
+24:
+    code: YGR
+    name: 'GR YARIS'
+8:
+    code: G86
+    name: GR86
+9:
+    code: GRA
+    name: GRANVIA
+12:
+    code: HIA
+    name: HIACE
+13:
+    code: HIL
+    name: HILUX
+14:
+    code: KLU
+    name: KLUGER
+15:
+    code: LAN
+    name: LANDCRUISER
+16:
+    code: LC7
+    name: 'LANDCRUISER 70 SERIES'
+17:
+    code: LCP
+    name: 'LANDCRUISER PRADO'
+18:
+    code: MIR
+    name: MIRAI
+19:
+    code: PRI
+    name: PRIUS
+20:
+    code: RAV
+    name: RAV4
+21:
+    code: SUP
+    name: SUPRA
+22:
+    code: YAR
+    name: YARIS
+23:
+    code: YCR
+    name: 'YARIS CROSS'

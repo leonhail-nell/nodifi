@@ -49,14 +49,18 @@ class GetAutoDetails
             $request->input('year'),
             $request->input('manufacturer'),
             $request->input('model'),
-            $request->input('variant'))
+            $request->input('variant', ''))
         )
-        ->map(fn (AutoDetailsData $autoDetail) => $autoDetail->actualKilometers = $this->calculateActualKilometers(
-            $autoDetail->releaseDate,
-            $autoDetail->averageKilometers,
-            $autoDetail->averageKilometersFor,
-            $autoDetail->averageKilometersThen
-        ))
+        ->map(function (AutoDetailsData $autoDetail) {
+            $autoDetail->actualKilometers = $this->calculateActualKilometers(
+                $autoDetail->releaseDate,
+                $autoDetail->averageKilometers,
+                $autoDetail->averageKilometersFor,
+                $autoDetail->averageKilometersThen
+            );
+
+            return $autoDetail;
+        })
         ->sortBy('name')
         ->toArray();
     }

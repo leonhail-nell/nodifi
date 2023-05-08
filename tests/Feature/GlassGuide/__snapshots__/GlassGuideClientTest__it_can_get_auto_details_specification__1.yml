@@ -1,12 +1,3 @@
-partialTrees:
-    lazyIncluded: { fields: {  } }
-    lazyExcluded: { fields: {  } }
-    only: { fields: {  } }
-    except: { fields: {  } }
-additionalData: {  }
-wrap:
-    key: null
-    type: { name: UseGlobal }
 modelTypeCode: A
 nvicModel: 08XK
 manufacturerCode: TOY

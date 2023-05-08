@@ -19,21 +19,21 @@ interface Client
     /**
      * Get car manufacturers for the given year.
      *
-     * @return \App\Data\GlassGuide\Client\ManufacturerData[] The manufacturers.
+     * @return \App\Data\GlassGuide\ManufacturerData[] The manufacturers.
      */
     public function getManufacturers(string $year): array;
 
     /**
      * Get car models for the given year and manufacturer.
      *
-     * @return \App\Data\GlassGuide\Client\ModelData[] The models.
+     * @return \App\Data\GlassGuide\ModelData[] The models.
      */
     public function getModels(string $year, string $manufacturerCode): array;
 
     /**
      * Get car variants for the given year, manufacturer, and model.
      *
-     * @return \App\Data\GlassGuide\Client\VariantData[] The variants.
+     * @return \App\Data\GlassGuide\VariantData[] The variants.
      */
     public function getVariants(string $year, string $manufacturerCode, string $modelCode): array;
 

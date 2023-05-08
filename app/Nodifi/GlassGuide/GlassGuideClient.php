@@ -298,7 +298,7 @@ class GlassGuideClient implements Client
         $result = collect($data)->map($mapFn)->sortBy($sortByKey);
 
          return tap(
-             ($this->unwrapPayload) ? $result->first() : $result->toArray(),
+             ($this->unwrapPayload) ? $result->first() : $result->all(),
              fn () => $this->unwrapPayload = false
          );
     }

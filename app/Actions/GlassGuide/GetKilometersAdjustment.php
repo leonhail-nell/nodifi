@@ -18,12 +18,12 @@ class GetKilometersAdjustment
     }
 
     /**
-     * @return \App\Data\GlassGuide\KilometersAdjustmentData Kilometers adjustment data.
+     * @return \App\Data\GlassGuide\KilometersAdjustmentData|null Kilometers adjustment data.
      */
-    public function __invoke(GlassGuidePageRequest $request)
+    public function __invoke(GlassGuidePageRequest $request): ?KilometersAdjustmentData
     {
         if (! $this->valid($request)) {
-            return KilometersAdjustmentData::empty();
+            return null;
         }
 
         return $this->cache->store('file')->remember(

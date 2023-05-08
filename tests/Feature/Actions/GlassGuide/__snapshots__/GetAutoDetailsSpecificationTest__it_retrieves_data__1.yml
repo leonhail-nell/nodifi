@@ -1,0 +1,88 @@
+modelTypeCode: A
+nvicModel: 08XK
+manufacturerCode: TOY
+familyCode: CAM
+variantCode: AB
+seriesCode: '21'
+segmentCode: MED-60
+classCode: PAS
+countryCode: JPN
+releaseDate: '2021-02-01T00:00:00+11:00'
+marketingModelCode: 'AXVH70R-AEXDBQ 2Z76740 A0 60 01'
+manufacturerName: TOYOTA
+className: 'PASSENGER VEHICLE'
+segmentName: 'MEDIUM UP TO 60K'
+familyName: CAMRY
+variantName: 'ASCENT HYBRID'
+seriesName: AXHV70R
+countryName: JAPAN
+bodyName: '4D SEDAN'
+engineConfigName: ''
+ccName: '2487 cc'
+engineName: 'MULTI POINT F/INJ'
+transmissionName: 'CONTINUOUS VARIABLE'
+modelName: 'TOYOTA CAMRY ASCENT HYBRID AXHV70R 4D SEDAN INLINE 4 2487 cc MPFI CONTINUOUS VARIABLE'
+averageKilometers: 15
+averageKilometersFor: 3
+averageKilometersThen: 14
+nvic: 08XK22
+rrp:
+    money: { amount: '3349000', currency: { code: AUD }, zero: false, positive: true, negative: false }
+year: '2022'
+tradeLow:
+    money: { amount: '2880000', currency: { code: AUD }, zero: false, positive: true, negative: false }
+trade:
+    money: { amount: '3410000', currency: { code: AUD }, zero: false, positive: true, negative: false }
+retail:
+    money: { amount: '4010000', currency: { code: AUD }, zero: false, positive: true, negative: false }
+valveGearName: 'VARIABLE DOUBLE OVERHEAD CAM'
+numberOfValves: 16
+compressionRatio: '104'
+bore: '87.5'
+stroke: '103.48'
+kilowatts: '131'
+kilowattsRpm: '5700'
+torque: '221'
+torqueRpm: '3600'
+fuelName: 'PREMIUM UNLEADED/ELECTRIC'
+capacity: '50.00'
+cityConsumption: '4.50'
+highwayConsumption: '0.00'
+drivenWheelsName: 'FRONT WHEEL DRIVE'
+gearFinalRatio: '3.3890'
+wheelRimsFront: 7.5Jx17
+wheelRimsRear: 7.5Jx17
+tyresFront: '215/55 R17'
+tyresRear: '215/55 R17'
+vinLocationName: 'Driver Side Front Floor       '
+vinNumber: JTNBA3HKX03123456
+vinCompPlateCode: 'Upper Pass Side C-Pillar      '
+numberOfDoors: 4
+height: '1445.0000'
+length: '4885.0000'
+width: '1840.0000'
+groundClearance: '145.0000'
+wheelBase: '2825.0000'
+gcm: '0.0000'
+gvm: '2100.0000'
+kerbWeight: '1580.0000'
+turningCircle: '0.0000'
+trackFront: '1590.0000'
+trackRear: '1610.0000'
+towCapacityBraked: '400.0000'
+towCapacityUnbraked: '400.0000'
+numberOfSeats: 0
+payload: '0.0000'
+steeringName: 'ELECTRIC POWER STEERING'
+frontBrakes: 'DISC - VENTILATED'
+rearBrakes: DISC
+frontSuspension: McSt;
+rearSuspension: Ind;D;
+serviceMonths: 12
+serviceKilometers: '15.00'
+co2Emission: '103'
+ancapSafetyRating: '5.0'
+overallRating: '0.00'
+greenhouse: '0.00'
+airPollution: '0.00'
+mth: '2'
