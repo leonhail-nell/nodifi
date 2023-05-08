@@ -1,6 +1,6 @@
 <?php
 
-namespace Tests\Unit\GlassGuide;
+namespace Tests\Feature\GlassGuide;
 
 use App\Nodifi\GlassGuide\Contracts\Client;
 use App\Nodifi\GlassGuide\Exceptions\ClientException;
