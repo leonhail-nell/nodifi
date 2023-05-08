@@ -48,6 +48,19 @@ class AddressFactory extends Factory
         ]);
     }
 
+    public function business()
+    {
+        return $this->state(fn () => [
+            'street_number' => 262,
+            'street_name' => 'Marion',
+            'street_type' => 'Road',
+            'suburb' => 'Netley',
+            'state' => 'South Australia',
+            'postcode' => '5037',
+            'country' => (string) Country::australia(),
+        ]);
+    }
+
     public function null()
     {
         return $this->afterMaking(function (Address $address) {
