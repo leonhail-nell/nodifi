@@ -17,7 +17,6 @@ use Illuminate\Queue\Events\JobFailed;
 use Illuminate\Support\Facades\Date;
 use Illuminate\Support\Facades\URL;
 use Illuminate\Support\ServiceProvider;
-use Laravel\Passport\Passport;
 use Queue;
 
 class AppServiceProvider extends ServiceProvider
@@ -27,8 +26,6 @@ class AppServiceProvider extends ServiceProvider
      */
     public function register(): void
     {
-        Passport::ignoreMigrations();
-
         $this->app->singleton(Client::class, function (Application $app) {
             $config = $app['config']->get('services.simplekyc');
 

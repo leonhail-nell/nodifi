@@ -7,7 +7,10 @@ use App\Policies\UserPolicy;
 use App\Tenant;
 use App\User;
 use Illuminate\Foundation\Support\Providers\AuthServiceProvider as ServiceProvider;
+use Illuminate\Support\Facades\Route;
 use Laravel\Passport\Passport;
+use Stancl\Tenancy\Middleware\InitializeTenancyByDomain;
+use Stancl\Tenancy\Middleware\PreventAccessFromCentralDomains;
 
 class AuthServiceProvider extends ServiceProvider
 {
@@ -21,6 +24,12 @@ class AuthServiceProvider extends ServiceProvider
         Tenant::class => TenantPolicy::class,
     ];
 
+    public function register(): void
+    {
+        Passport::ignoreMigrations();
+        Passport::ignoreRoutes();
+    }
+
     /**
      * Register any authentication / authorization services.
      */
@@ -31,5 +40,17 @@ class AuthServiceProvider extends ServiceProvider
 
         // expiry
         Passport::tokensExpireIn(now()->addDay());
+
+        Route::group([
+            'as' => 'passport.',
+            'middleware' => [
+                InitializeTenancyByDomain::class,
+                PreventAccessFromCentralDomains::class,
+            ],
+            'prefix' => config('passport.path', 'oauth'),
+            'namespace' => 'Laravel\Passport\Http\Controllers',
+        ], function () {
+            $this->loadRoutesFrom(base_path('vendor/laravel/passport/routes/web.php'));
+        });
     }
 }
