@@ -9,7 +9,7 @@ use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Date;
 use Sammyjo20\Saloon\Http\MockResponse;
 use Sammyjo20\SaloonLaravel\Facades\Saloon;
-use Tests\Unit\Lenders\Wisr\ApplicationSubmissionTest;
+use Tests\Unit\Lenders\Wisr\ApplicationSubmission;
 
 /**
  * @group Lenders
@@ -17,10 +17,10 @@ use Tests\Unit\Lenders\Wisr\ApplicationSubmissionTest;
  * @group Lenders-Wisr
  * @group Lenders-Wisr-Actions
  */
-final class CheckRateEstimateTest extends ApplicationSubmissionTest
+final class CheckRateEstimateTest extends ApplicationSubmission
 {
     /** @test */
-    public function it_handles_a_successful_rate_estimate_status_check()
+    public function it_handles_a_successful_rate_estimate_status_check(): void
     {
         Saloon::fake([
             MockResponse::make(
@@ -37,7 +37,7 @@ final class CheckRateEstimateTest extends ApplicationSubmissionTest
     }
 
     /** @test */
-    public function it_handles_a_pending_rate_estimate_reaching_timeout()
+    public function it_handles_a_pending_rate_estimate_reaching_timeout(): void
     {
         Carbon::setTestNow('2023-02-10 12:36:00');
 
@@ -60,7 +60,7 @@ final class CheckRateEstimateTest extends ApplicationSubmissionTest
     }
 
     /** @test */
-    public function it_handles_no_record_rate_estimate()
+    public function it_handles_no_record_rate_estimate(): void
     {
         Saloon::fake([
             MockResponse::make(
@@ -77,7 +77,7 @@ final class CheckRateEstimateTest extends ApplicationSubmissionTest
     }
 
     /** @test */
-    public function it_handles_declined_rate_estimate()
+    public function it_handles_declined_rate_estimate(): void
     {
         Saloon::fake([
             MockResponse::make(
@@ -95,7 +95,7 @@ final class CheckRateEstimateTest extends ApplicationSubmissionTest
     }
 
     /** @test */
-    public function it_handles_missing_wisr_application_id()
+    public function it_handles_missing_wisr_application_id(): void
     {
         $this->expectException(RateEstimateException::class);
         $this->expectExceptionMessageMatches('/`wisrApplicationId` is blank/');
@@ -106,7 +106,7 @@ final class CheckRateEstimateTest extends ApplicationSubmissionTest
     }
 
     /** @test */
-    public function it_handles_not_found_for_check_rate_estimate_status()
+    public function it_handles_not_found_for_check_rate_estimate_status(): void
     {
         Saloon::fake([
             MockResponse::make(status: Response::HTTP_NOT_FOUND),
@@ -117,13 +117,13 @@ final class CheckRateEstimateTest extends ApplicationSubmissionTest
         $this->traveler->setWisrApplicationId('wisr-application-not-found');
 
         $this->expectException(RateEstimateException::class);
-        $this->expectErrorMessageMatches('/Wisr application not yet ready/');
+        $this->expectExceptionMessageMatches('/Wisr application not yet ready/');
 
         $this->invokeAction(CheckRateEstimateStatus::class);
     }
 
     /** @test */
-    public function it_handles_not_found_for_check_rate_estimate_status_then_success()
+    public function it_handles_not_found_for_check_rate_estimate_status_then_success(): void
     {
         Saloon::fake([
             // Initial request to rate estimate status returns not found

@@ -18,7 +18,7 @@ class RegisterUserTest extends TenantedTestCase
     use AuthenticatesApiUsers;
 
     /** @test */
-    public function it_can_register_a_new_user()
+    public function it_can_register_a_new_user(): void
     {
         Event::fake([TriggeredService::class, Registered::class]);
 
@@ -70,7 +70,7 @@ class RegisterUserTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_requires_first_name_to_register_a_user()
+    public function it_requires_first_name_to_register_a_user(): void
     {
         Event::fake(TriggeredService::class);
 
@@ -88,7 +88,7 @@ class RegisterUserTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_requires_last_name_to_register_a_user()
+    public function it_requires_last_name_to_register_a_user(): void
     {
         Event::fake(TriggeredService::class);
 
@@ -106,7 +106,7 @@ class RegisterUserTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_requires_an_email_to_register_a_user()
+    public function it_requires_an_email_to_register_a_user(): void
     {
         Event::fake(TriggeredService::class);
 
@@ -124,7 +124,7 @@ class RegisterUserTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_requires_a_valid_email_to_register_a_user()
+    public function it_requires_a_valid_email_to_register_a_user(): void
     {
         Event::fake(TriggeredService::class);
 
@@ -143,7 +143,7 @@ class RegisterUserTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_requires_a_unique_email_to_register_a_user()
+    public function it_requires_a_unique_email_to_register_a_user(): void
     {
         Event::fake(TriggeredService::class);
 
@@ -166,7 +166,7 @@ class RegisterUserTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_can_reuse_an_email_address_if_the_account_is_inactive()
+    public function it_can_reuse_an_email_address_if_the_account_is_inactive(): void
     {
         Event::fake(TriggeredService::class);
 
@@ -191,7 +191,7 @@ class RegisterUserTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_requires_a_password_to_register_a_user()
+    public function it_requires_a_password_to_register_a_user(): void
     {
         Event::fake(TriggeredService::class);
 
@@ -213,7 +213,7 @@ class RegisterUserTest extends TenantedTestCase
      *
      * @dataProvider invalidPasswordProvider
      */
-    public function it_validates_password_complexity_to_register_a_user(string $password, string $error)
+    public function it_validates_password_complexity_to_register_a_user(string $password, string $error): void
     {
         Event::fake(TriggeredService::class);
 

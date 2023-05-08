@@ -6,7 +6,7 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
-    public function up()
+    public function up(): void
     {
         Schema::table('loans', function (Blueprint $table) {
             $table->string('lender_morris_business_description')->nullable()->after('actual_lender_quote_algorithm_slug');

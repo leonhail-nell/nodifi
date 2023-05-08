@@ -21,6 +21,6 @@ abstract class Value extends BaseValue
         $lender = Str::snake($path[count($path) - 2]);
 
         return collect(config("values.lenders.{$lender}.{$source}"))
-        ->mapWithKeys(fn ($value) => [$value => $value]);
+            ->mapWithKeys(fn ($value) => [$value => $value]);
     }
 }

@@ -19,7 +19,7 @@ class LenderSubmissionTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_returns_the_paginated_list_of_lender_submissions()
+    public function it_returns_the_paginated_list_of_lender_submissions(): void
     {
         /** @var \App\Models\Application\LenderSubmission $lenderSubmission */
         $lenderSubmission = LenderSubmission::factory()->times(2)->create();
@@ -37,7 +37,7 @@ class LenderSubmissionTest extends TenantedTestCase
      *
      * @dataProvider statusDataProvider
      */
-    public function it_sets_valid_status_enum_values_for_lender_submission(?string $status)
+    public function it_sets_valid_status_enum_values_for_lender_submission(?string $status): void
     {
         /** @var \App\Models\Application\LenderSubmission $lead */
         $lead = LenderSubmission::factory()->create([
@@ -57,7 +57,7 @@ class LenderSubmissionTest extends TenantedTestCase
      *
      * @dataProvider activeDataProvider
      */
-    public function it_sets_valid_active_enum_values_for_lender_submission(?string $active)
+    public function it_sets_valid_active_enum_values_for_lender_submission(?string $active): void
     {
         /** @var \App\Models\Application\LenderSubmission $lead */
         $lead = LenderSubmission::factory()->create([

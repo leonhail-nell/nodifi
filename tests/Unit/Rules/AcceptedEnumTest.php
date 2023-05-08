@@ -16,7 +16,7 @@ class AcceptedEnumTest extends TenantedTestCase
      *
      * @dataProvider validatorRuleProviders
      */
-    public function it_has_valid_field_within_country_list(string $rule)
+    public function it_has_valid_field_within_country_list(string $rule): void
     {
         $this->assertTrue(
             Validator::make(
@@ -27,7 +27,7 @@ class AcceptedEnumTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_works_with_valid_country_with_comma()
+    public function it_works_with_valid_country_with_comma(): void
     {
         $this->assertTrue(
             Validator::make(
@@ -42,7 +42,7 @@ class AcceptedEnumTest extends TenantedTestCase
      *
      * @dataProvider validatorRuleProviders
      */
-    public function it_has_invalid_field_within_country_list(string $rule)
+    public function it_has_invalid_field_within_country_list(string $rule): void
     {
         $this->assertFalse(
             Validator::make(
@@ -53,7 +53,7 @@ class AcceptedEnumTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_throws_exception_with_enum_class_that_does_not_exist()
+    public function it_throws_exception_with_enum_class_that_does_not_exist(): void
     {
         $this->expectException(InvalidArgumentException::class);
 
@@ -64,7 +64,7 @@ class AcceptedEnumTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_throws_exception_with_invalid_enum_class()
+    public function it_throws_exception_with_invalid_enum_class(): void
     {
         $this->expectException(InvalidArgumentException::class);
 
@@ -79,7 +79,7 @@ class AcceptedEnumTest extends TenantedTestCase
      *
      * @dataProvider blankRuleProvider
      */
-    public function it_handles_nothing_passed_as_rule(?string $rule)
+    public function it_handles_nothing_passed_as_rule(?string $rule): void
     {
         $this->expectException(InvalidArgumentException::class);
 
@@ -90,7 +90,7 @@ class AcceptedEnumTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_handles_typo_in_config_definition()
+    public function it_handles_typo_in_config_definition(): void
     {
         $this->expectException(InvalidArgumentException::class);
 
@@ -105,7 +105,7 @@ class AcceptedEnumTest extends TenantedTestCase
      *
      * @dataProvider otherEnumValuesProvider
      */
-    public function it_works_with_other_enum_config_values(string $rule, string $value, bool $expected)
+    public function it_works_with_other_enum_config_values(string $rule, string $value, bool $expected): void
     {
         $this->assertSame(
             $expected,

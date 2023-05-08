@@ -8,10 +8,8 @@ return new class extends Migration
 {
     /**
      * Run the migrations.
-     *
-     * @return void
      */
-    public function up()
+    public function up(): void
     {
         Schema::table('loans', function (Blueprint $table) {
             $table->string('actual_lender_quote_algorithm_slug')->after('actual_total_amount_financed')->nullable();

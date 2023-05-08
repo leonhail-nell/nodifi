@@ -19,7 +19,7 @@ class KindTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_returns_the_paginated_list_of_kinds()
+    public function it_returns_the_paginated_list_of_kinds(): void
     {
         $this
             ->withResourceType('kinds')
@@ -29,7 +29,7 @@ class KindTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_checks_the_schema_format_of_a_single_kind()
+    public function it_checks_the_schema_format_of_a_single_kind(): void
     {
         /** @var \App\Models\Application\Kind $kind */
         $kind = Kind::factory()->create();

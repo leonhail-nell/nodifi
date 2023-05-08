@@ -19,7 +19,7 @@ class CalculationTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_can_list_calculation_resource()
+    public function it_can_list_calculation_resource(): void
     {
         /** @var \Illumiante\Support\Collection<array-key, App\Models\Application\Application> */
         Application::factory()->times(20)
@@ -34,7 +34,7 @@ class CalculationTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_can_show_calculation_resource()
+    public function it_can_show_calculation_resource(): void
     {
         /** @var \App\Models\Application\Application */
         $application = Application::factory()
@@ -54,7 +54,7 @@ class CalculationTest extends TenantedTestCase
      *
      * @dataProvider applicationTypeProvider
      */
-    public function it_sets_valid_application_type_enum_values(?string $applicationType)
+    public function it_sets_valid_application_type_enum_values(?string $applicationType): void
     {
         /** @var \App\Models\Application\Application */
         $application = Application::factory()
@@ -76,7 +76,7 @@ class CalculationTest extends TenantedTestCase
      *
      * @dataProvider appLoanTypeProvider
      */
-    public function it_sets_valid_app_loan_type_enum_values(?string $appLoanType)
+    public function it_sets_valid_app_loan_type_enum_values(?string $appLoanType): void
     {
         /** @var \App\Models\Application\Application */
         $application = Application::factory()

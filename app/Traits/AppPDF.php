@@ -705,7 +705,7 @@ trait AppPDF
 
         if ($role instanceof \App\Models\Application\Person) {
             $occupancies = $role->occupancies()
-                                ->orderBy('start_date', 'desc')->get();
+                ->orderBy('start_date', 'desc')->get();
 
             foreach ($occupancies as $occupancy) {
                 $address = $occupancy->address()->first();
@@ -720,7 +720,7 @@ trait AppPDF
             }
         } else { // * is business
             $addresses = $role->addresses()
-                                ->orderBy('created_at', 'desc')->get();
+                ->orderBy('created_at', 'desc')->get();
 
             foreach ($addresses as $address) {
                 $addressArr[] =

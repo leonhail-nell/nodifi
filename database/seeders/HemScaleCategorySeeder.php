@@ -11,7 +11,7 @@ use Illuminate\Support\Facades\Date;
 
 class HemScaleCategorySeeder extends Seeder
 {
-    public function run()
+    public function run(): void
     {
         HemScaleCategory::insert([
             ['id' => 1, 'type' => Scaling::class, 'created_at' => Date::now(), 'updated_at' => Date::now()],

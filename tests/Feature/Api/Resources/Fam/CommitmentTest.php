@@ -30,7 +30,7 @@ class CommitmentTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_can_create_commitment_without_specific_committed_data()
+    public function it_can_create_commitment_without_specific_committed_data(): void
     {
         /** @var \App\Models\Application\Application $application */
         $application = Application::factory()->create();
@@ -99,7 +99,7 @@ class CommitmentTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_can_create_commitments_without_committed_people()
+    public function it_can_create_commitments_without_committed_people(): void
     {
         /** @var \App\Models\Application\Application $application */
         $application = Application::factory()->create();
@@ -153,7 +153,7 @@ class CommitmentTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_can_create_commitments_without_committed_businesses()
+    public function it_can_create_commitments_without_committed_businesses(): void
     {
         /** @var \App\Models\Application\Application $application */
         $application = Application::factory()->create();
@@ -207,7 +207,7 @@ class CommitmentTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_can_create_commitments_without_committed_users()
+    public function it_can_create_commitments_without_committed_users(): void
     {
         /** @var \App\Models\Application\Application $application */
         $application = Application::factory()->create();
@@ -261,7 +261,7 @@ class CommitmentTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_should_be_able_to_create_commitment_for_one_application_with_one_people_entity()
+    public function it_should_be_able_to_create_commitment_for_one_application_with_one_people_entity(): void
     {
         /** @var \App\Models\Application\Application $application */
         $application = Application::factory()->create();
@@ -338,7 +338,7 @@ class CommitmentTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_should_be_able_to_create_commitment_for_one_application_with_more_than_one_people_entity()
+    public function it_should_be_able_to_create_commitment_for_one_application_with_more_than_one_people_entity(): void
     {
         /** @var \App\Models\Application\Application $application */
         $application = Application::factory()->create();
@@ -431,7 +431,7 @@ class CommitmentTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_should_be_able_to_create_commitment_for_business_entity()
+    public function it_should_be_able_to_create_commitment_for_business_entity(): void
     {
         /** @var \App\Models\Application\Application $application */
         $application = Application::factory()->create();
@@ -509,7 +509,7 @@ class CommitmentTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_should_be_able_to_create_commitment_for_multilpe_entity_types()
+    public function it_should_be_able_to_create_commitment_for_multilpe_entity_types(): void
     {
         /** @var \App\Models\Application\Application $application */
         $application = Application::factory()->create();
@@ -687,7 +687,7 @@ class CommitmentTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_will_not_create_commitment_with_invalid_application()
+    public function it_will_not_create_commitment_with_invalid_application(): void
     {
         /** @var \App\Models\Application\Term $term */
         $term = Term::factory()->create();
@@ -721,7 +721,7 @@ class CommitmentTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_will_not_create_commitment_with_invalid_terms()
+    public function it_will_not_create_commitment_with_invalid_terms(): void
     {
         /** @var \App\Models\Application\Application $application */
         $application = Application::factory()->create();
@@ -755,7 +755,7 @@ class CommitmentTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_will_not_create_commitment_with_invalid_people_entity()
+    public function it_will_not_create_commitment_with_invalid_people_entity(): void
     {
         /** @var \App\Models\Application\Application $application */
         $application = Application::factory()->create();
@@ -800,7 +800,7 @@ class CommitmentTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_will_not_create_commitment_with_invalid_business_entity()
+    public function it_will_not_create_commitment_with_invalid_business_entity(): void
     {
         /** @var \App\Models\Application\Application $application */
         $application = Application::factory()->create();
@@ -845,7 +845,7 @@ class CommitmentTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_will_not_create_commitment_with_invalid_users_entity()
+    public function it_will_not_create_commitment_with_invalid_users_entity(): void
     {
         /** @var \App\Models\Application\Application $application */
         $application = Application::factory()->create();
@@ -890,7 +890,7 @@ class CommitmentTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_should_not_be_able_to_update_any_commitment()
+    public function it_should_not_be_able_to_update_any_commitment(): void
     {
         /** @var \App\Models\Application\Commitment $commitment */
         $commitment = Commitment::factory()->withTerms()->create();
@@ -908,7 +908,7 @@ class CommitmentTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_should_not_be_able_to_delete_any_commitment()
+    public function it_should_not_be_able_to_delete_any_commitment(): void
     {
         /** @var \App\Models\Application\Commitment $commitment */
         $commitment = Commitment::factory()->withTerms()->create();
@@ -927,7 +927,7 @@ class CommitmentTest extends TenantedTestCase
     public function it_should_be_able_to_get_the_correct_committed_terms_of_the_user_in_the_application_using_term_group(
         string $selectedLenderQuoteAlgorithmSlug,
         string $termSlug
-    ) {
+    ): void {
         $this->seed(TermSeeder::class);
 
         /** @var \App\Models\Application\Application $application */

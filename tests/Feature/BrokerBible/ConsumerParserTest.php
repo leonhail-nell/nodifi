@@ -33,7 +33,7 @@ class ConsumerParserTest extends TestCase
         array $categories,
         array $assetTypes,
         string $logo
-    ) {
+    ): void {
         App::make(ParseProductBible::class, [
             'path' => base_path('tests/fixtures/broker-bible/consumer-secured.csv'),
             'type' => Parser::CONSUMER_SECURED,
@@ -68,7 +68,7 @@ class ConsumerParserTest extends TestCase
         string $name,
         array $categories,
         string $logo
-    ) {
+    ): void {
         App::make(ParseProductBible::class, [
             'path' => base_path('tests/fixtures/broker-bible/consumer-unsecured.csv'),
             'type' => Parser::CONSUMER_UNSECURED,
@@ -89,7 +89,7 @@ class ConsumerParserTest extends TestCase
     }
 
     /** @test */
-    public function it_creates_facets_from_the_consumer_secured_sheet()
+    public function it_creates_facets_from_the_consumer_secured_sheet(): void
     {
         App::make(ParseProductBible::class, [
             'path' => base_path('tests/fixtures/broker-bible/consumer-secured.csv'),
@@ -115,7 +115,7 @@ class ConsumerParserTest extends TestCase
     }
 
     /** @test */
-    public function it_creates_facets_from_the_consumer_unsecured_sheet()
+    public function it_creates_facets_from_the_consumer_unsecured_sheet(): void
     {
         App::make(ParseProductBible::class, [
             'path' => base_path('tests/fixtures/broker-bible/consumer-unsecured.csv'),

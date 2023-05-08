@@ -19,7 +19,7 @@ class DeleteFileServiceTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_can_delete_a_file_from_application()
+    public function it_can_delete_a_file_from_application(): void
     {
         /** @var \App\Models\Application\Application */
         $application = Application::factory()->create();

@@ -19,7 +19,7 @@ class UserTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_returns_the_paginated_list_of_users()
+    public function it_returns_the_paginated_list_of_users(): void
     {
         $this
             ->withResourceType('users')
@@ -29,7 +29,7 @@ class UserTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_checks_the_schema_format_of_a_single_user()
+    public function it_checks_the_schema_format_of_a_single_user(): void
     {
         /** @var \App\User $user */
         $user = User::factory()->create();
@@ -47,7 +47,7 @@ class UserTest extends TenantedTestCase
      *
      * @dataProvider activeDataProvider
      */
-    public function it_sets_valid_active_enum_values(?int $active)
+    public function it_sets_valid_active_enum_values(?int $active): void
     {
         /** @var \App\User $user */
         $user = User::factory()->create([

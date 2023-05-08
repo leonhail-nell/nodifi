@@ -24,7 +24,7 @@ class RetrieveServiceTest extends TenantedTestCase
     }
 
     /** @test */
-    public function should_require_authorization_when_running_retrieve_service()
+    public function should_require_authorization_when_running_retrieve_service(): void
     {
         $this
             ->postJson(route('run-service', 'upload'), [])
@@ -32,7 +32,7 @@ class RetrieveServiceTest extends TenantedTestCase
     }
 
     /** @test */
-    public function should_require_data_payload_when_running_retrieve_service()
+    public function should_require_data_payload_when_running_retrieve_service(): void
     {
         $this
             ->postJson(route('run-service', 'retrieve'), [], $this->authenticateAs($this->resolveActor('user')))
@@ -40,7 +40,7 @@ class RetrieveServiceTest extends TenantedTestCase
     }
 
     /** @test */
-    public function should_be_able_to_retrieve_files_from_application_guid()
+    public function should_be_able_to_retrieve_files_from_application_guid(): void
     {
         /** @var \App\Models\Application\Application */
         $application = Application::factory()->create();
@@ -77,7 +77,7 @@ class RetrieveServiceTest extends TenantedTestCase
     }
 
     /** @test */
-    public function should_not_be_able_to_include_files_inside_a_folder_when_retriving_files_from_application_guid()
+    public function should_not_be_able_to_include_files_inside_a_folder_when_retriving_files_from_application_guid(): void
     {
         /** @var \App\Models\Application\Application */
         $application = Application::factory()->create();
@@ -108,7 +108,7 @@ class RetrieveServiceTest extends TenantedTestCase
     }
 
     /** @test */
-    public function should_require_valid_application_when_running_retrieve_service()
+    public function should_require_valid_application_when_running_retrieve_service(): void
     {
         $this
             ->postJson(route('run-service', 'retrieve'), ['application' => 'a-random-invalid-application'], $this->authenticateAs($this->resolveActor('user')))
@@ -117,7 +117,7 @@ class RetrieveServiceTest extends TenantedTestCase
     }
 
     /** @test */
-    public function should_require_valid_prefix_when_running_retrieve_service()
+    public function should_require_valid_prefix_when_running_retrieve_service(): void
     {
         $this
             ->postJson(route('run-service', 'retrieve'), ['prefix' => null], $this->authenticateAs($this->resolveActor('user')))

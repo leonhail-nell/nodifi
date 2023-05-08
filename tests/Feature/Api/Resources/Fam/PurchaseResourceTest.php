@@ -20,7 +20,7 @@ class PurchaseResourceTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_can_create_a_purchase_resource()
+    public function it_can_create_a_purchase_resource(): void
     {
         /** @var \App\Models\Application\Application $application */
         $application = Application::factory()->create();
@@ -86,7 +86,7 @@ class PurchaseResourceTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_can_update_purchase_resource()
+    public function it_can_update_purchase_resource(): void
     {
         $purchase = Purchase::factory()->withApplication()->create();
 
@@ -146,7 +146,7 @@ class PurchaseResourceTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_can_delete_any_purchase()
+    public function it_can_delete_any_purchase(): void
     {
         $purchase = Purchase::factory()->withApplication()->create();
 
@@ -161,7 +161,7 @@ class PurchaseResourceTest extends TenantedTestCase
      *
      * @dataProvider purchaseKnownDataProvider
      */
-    public function it_will_check_the_valid_purchase_known_enum_values(?string $purchaseKnown, int $status)
+    public function it_will_check_the_valid_purchase_known_enum_values(?string $purchaseKnown, int $status): void
     {
         /** @var \App\Models\Application\Application $application */
         $application = Application::factory()->create();
@@ -189,7 +189,7 @@ class PurchaseResourceTest extends TenantedTestCase
      *
      * @dataProvider conditionDataProvider
      */
-    public function it_will_check_the_valid_condition_enum_values(?string $condition, int $status)
+    public function it_will_check_the_valid_condition_enum_values(?string $condition, int $status): void
     {
         /** @var \App\Models\Application\Application $application */
         $application = Application::factory()->create();
@@ -218,7 +218,7 @@ class PurchaseResourceTest extends TenantedTestCase
      *
      * @dataProvider registrationStateDataProvider
      */
-    public function it_will_check_the_valid_registration_state_enum_values(?string $registrationState, int $status)
+    public function it_will_check_the_valid_registration_state_enum_values(?string $registrationState, int $status): void
     {
         /** @var \App\Models\Application\Application $application */
         $application = Application::factory()->create();

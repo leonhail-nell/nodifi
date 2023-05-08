@@ -18,7 +18,7 @@ class QuoteServiceTest extends TenantedTestCase
     use MocksGuzzle;
 
     /** @test */
-    public function it_can_run_the_quote_service()
+    public function it_can_run_the_quote_service(): void
     {
         Event::fake(TriggeredService::class);
 

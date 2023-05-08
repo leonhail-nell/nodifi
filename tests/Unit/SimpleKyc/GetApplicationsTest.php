@@ -31,7 +31,7 @@ class GetApplicationsTest extends TestCase
      *
      * @group SimpleKyc-Unit
      */
-    public function it_transforms_get_applications_responses()
+    public function it_transforms_get_applications_responses(): void
     {
         $response = $this->client->getApplications(Date::now()->subDay(), Date::now());
 
@@ -58,7 +58,7 @@ class GetApplicationsTest extends TestCase
      *
      * @group SimpleKyc-Unit
      */
-    public function it_handles_no_applications_found()
+    public function it_handles_no_applications_found(): void
     {
         $response = $this
             ->client

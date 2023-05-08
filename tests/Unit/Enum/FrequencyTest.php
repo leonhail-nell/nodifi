@@ -12,7 +12,7 @@ class FrequencyTest extends TestCase
      *
      * @dataProvider frequencyProvider
      */
-    public function it_annualises_frequency_values(string $frequency, int $multiplier)
+    public function it_annualises_frequency_values(string $frequency, int $multiplier): void
     {
         $this->assertSame($multiplier, Frequency::from($frequency)->annualMultiplier());
     }
@@ -22,7 +22,7 @@ class FrequencyTest extends TestCase
      *
      * @dataProvider monthlyFrequencyProvider
      */
-    public function it_gets_monthly_frequency_values(string $frequency, float $multiplier)
+    public function it_gets_monthly_frequency_values(string $frequency, float $multiplier): void
     {
         $this->assertSame($multiplier, Frequency::from($frequency)->monthlyDividend());
     }

@@ -15,7 +15,7 @@ class AddressTest extends TestCase
      *
      * @dataProvider itReturnsStreetProvider
      */
-    public function it_returns_street(Address $address, string $expected)
+    public function it_returns_street(Address $address, string $expected): void
     {
         $this->assertEquals($expected, $address->street);
     }

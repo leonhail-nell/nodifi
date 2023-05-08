@@ -14,10 +14,8 @@ class ValidationRulesTableSeeder extends Seeder
 
     /**
      * Run the database seeds.
-     *
-     * @return void
      */
-    public function run()
+    public function run(): void
     {
         // truncate the fields table
         DB::statement('SET FOREIGN_KEY_CHECKS=0;');

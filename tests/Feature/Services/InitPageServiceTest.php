@@ -14,7 +14,7 @@ class InitPageServiceTest extends TenantedTestCase
     use AuthenticatesApiUsers;
 
     /** @test */
-    public function should_require_authorization_when_running_init_page_service()
+    public function should_require_authorization_when_running_init_page_service(): void
     {
         $this
             ->postJson(route('run-service', 'init-page'), [
@@ -26,7 +26,7 @@ class InitPageServiceTest extends TenantedTestCase
     }
 
     /** @test */
-    public function should_require_data_payload_when_running_init_page_service()
+    public function should_require_data_payload_when_running_init_page_service(): void
     {
         $this
             ->postJson(route('run-service', 'init-page'), [], $this->authenticateAs($this->resolveActor('user')))
@@ -34,7 +34,7 @@ class InitPageServiceTest extends TenantedTestCase
     }
 
     /** @test */
-    public function should_be_able_to_list_authenticated_users_settings()
+    public function should_be_able_to_list_authenticated_users_settings(): void
     {
         /** @var \App\User */
         $user = $this->resolveActor('user');
@@ -79,7 +79,7 @@ class InitPageServiceTest extends TenantedTestCase
     }
 
     /** @test */
-    public function should_be_able_to_list_authenticated_users_roles()
+    public function should_be_able_to_list_authenticated_users_roles(): void
     {
         /** @var \App\User */
         $user = $this->resolveActor('user');
@@ -117,7 +117,7 @@ class InitPageServiceTest extends TenantedTestCase
     }
 
     /** @test */
-    public function should_be_able_to_list_authenticated_users_groups()
+    public function should_be_able_to_list_authenticated_users_groups(): void
     {
         /** @var \App\User */
         $user = $this->resolveActor('user');
@@ -162,7 +162,7 @@ class InitPageServiceTest extends TenantedTestCase
     }
 
     /** @test */
-    public function should_be_able_to_list_all_groups()
+    public function should_be_able_to_list_all_groups(): void
     {
         /** @var \App\User */
         $user = $this->resolveActor('user');
@@ -218,7 +218,7 @@ class InitPageServiceTest extends TenantedTestCase
     }
 
     /** @test */
-    public function should_be_able_to_show_active_theme()
+    public function should_be_able_to_show_active_theme(): void
     {
         /** @var \App\User */
         $user = $this->resolveActor('user');

@@ -11,7 +11,7 @@ class QuoteServiceTest extends TenantedTestCase
     use MocksGuzzle;
 
     /** @test */
-    public function it_runs_a_quote()
+    public function it_runs_a_quote(): void
     {
         $this->mockGuzzle([
             new Response(200, [], json_encode(['data' => ['token' => 'thisisthetoken']])),
@@ -137,8 +137,8 @@ class QuoteServiceTest extends TenantedTestCase
         ]);
 
         $this
-          ->postJson(route('run-quote'), [], $this->authenticateAs($this->resolveActor('admin')))
-          ->assertOk()
-          ->assertJsonSchema('schemas/services/quote.json');
+            ->postJson(route('run-quote'), [], $this->authenticateAs($this->resolveActor('admin')))
+            ->assertOk()
+            ->assertJsonSchema('schemas/services/quote.json');
     }
 }

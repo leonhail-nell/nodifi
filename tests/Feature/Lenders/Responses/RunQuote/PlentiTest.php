@@ -23,7 +23,7 @@ class PlentiTest extends TestCase
      *
      * @dataProvider transformsRunQuoteRequestFromPlentiProvider
      */
-    public function it_transforms_run_quote_request_from_plenti($fixture, $term, $expected)
+    public function it_transforms_run_quote_request_from_plenti($fixture, $term, $expected): void
     {
         $dto = RunQuoteResponse::fromPlenti($this->fixture($fixture), [
             'term' => $term,
@@ -61,7 +61,7 @@ class PlentiTest extends TestCase
     /**
      * @test
      */
-    public function it_transforms_run_quote_request_from_plenti_with_bad_term()
+    public function it_transforms_run_quote_request_from_plenti_with_bad_term(): void
     {
         $dto = RunQuoteResponse::fromPlenti(
             $this->fixture('payloads/lender-integrations/requests/run-quote-request-response-plenti'), [
@@ -78,7 +78,7 @@ class PlentiTest extends TestCase
     /**
      * @test
      */
-    public function it_transforms_run_quote_request_from_plenti_with_missing_term()
+    public function it_transforms_run_quote_request_from_plenti_with_missing_term(): void
     {
         $dto = RunQuoteResponse::fromPlenti(
             $this->fixture('payloads/lender-integrations/requests/run-quote-request-response-plenti')

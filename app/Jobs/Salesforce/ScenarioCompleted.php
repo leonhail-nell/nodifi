@@ -29,10 +29,8 @@ class ScenarioCompleted extends SalesforcePush implements ShouldQueue
 
     /**
      * Execute the job.
-     *
-     * @return void
      */
-    public function handle()
+    public function handle(): void
     {
         if (blank($this->lead)) {
             return;

@@ -20,14 +20,14 @@ class CalculatesAgeTest extends TestCase
      *
      * @dataProvider itReturnsDateDiffProvider
      */
-    public function it_returns_date_diff(CarbonInterface $start, CarbonInterface $end, int $expectedYears, int $expectedMonths)
+    public function it_returns_date_diff(CarbonInterface $start, CarbonInterface $end, int $expectedYears, int $expectedMonths): void
     {
         $this->assertEquals($expectedYears, $this->diffDates($start, $end));
         $this->assertEquals($expectedMonths, $this->diffDates($start, $end, true));
     }
 
     /** @test */
-    public function it_handles_null_inputs()
+    public function it_handles_null_inputs(): void
     {
         Carbon::setTestNow('2022-11-28');
 

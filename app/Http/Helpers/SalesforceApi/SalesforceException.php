@@ -37,20 +37,15 @@ class SalesforceException extends Exception
         $this->errorMessage = $errorMessage;
     }
 
-    /**
-     * @return int
-     */
-    public function getHttpCode()
+    public function getHttpCode(): int
     {
         return $this->httpCode;
     }
 
     /**
      * Prepare Salesforce exception.
-     *
-     * @return HttpException
      */
-    public function prepareSalesforceException(SalesforceException $e)
+    public function prepareSalesforceException(SalesforceException $e): HttpException
     {
         return new HttpException($this->getHttpCode(), $this->errorMessage, $e);
     }

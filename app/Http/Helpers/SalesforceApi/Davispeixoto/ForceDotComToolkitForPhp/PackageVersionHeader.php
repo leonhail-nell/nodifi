@@ -38,10 +38,9 @@ class PackageVersionHeader
     /**
      * Class constructor.
      *
-     * @param  array  $packageVersions
      * @return void
      */
-    public function __construct($packageVersions)
+    public function __construct(array $packageVersions)
     {
         $this->packageVersions = $packageVersions;
     }

@@ -44,7 +44,7 @@ class VerifyClientTest extends TestCase
     }
 
     /** @test */
-    public function it_can_hit_the_search_endpoint()
+    public function it_can_hit_the_search_endpoint(): void
     {
         $response = $this->client->search('Simple KYC');
 
@@ -52,7 +52,7 @@ class VerifyClientTest extends TestCase
     }
 
     /** @test */
-    public function it_can_hit_the_create_application_endpoint()
+    public function it_can_hit_the_create_application_endpoint(): void
     {
         // This ABN is for the test business entity "Punch Drunk Love PTY LTD".
         $response = $this->client->createApplication('17603167157', '');
@@ -122,7 +122,7 @@ class VerifyClientTest extends TestCase
      *
      * @dataProvider itCanTransformGetDataRequestProvider
      */
-    public function it_can_transform_create_application_endpoint_dto($fixture)
+    public function it_can_transform_create_application_endpoint_dto($fixture): void
     {
         Saloon::fake([
             new MockResponse($this->fixture('simplekyc-verify-api-response-login-ok'), 200),
@@ -139,7 +139,7 @@ class VerifyClientTest extends TestCase
      *
      * @dataProvider itCanTransformGetDataRequestProvider
      */
-    public function it_can_transform_get_application_request(string $fixture)
+    public function it_can_transform_get_application_request(string $fixture): void
     {
         Saloon::fake([
             new MockResponse($this->fixture('simplekyc-verify-api-response-login-ok'), 200),
@@ -152,7 +152,7 @@ class VerifyClientTest extends TestCase
     }
 
     /** @test */
-    public function it_can_transform_search_endpoint_dto()
+    public function it_can_transform_search_endpoint_dto(): void
     {
         Saloon::fake([
             new MockResponse($this->fixture('simplekyc-verify-api-response-login-ok'), 200),
@@ -165,7 +165,7 @@ class VerifyClientTest extends TestCase
     }
 
     /** @test */
-    public function it_handles_invalid_credentials()
+    public function it_handles_invalid_credentials(): void
     {
         $this->expectException(LoginFailedException::class);
 
@@ -177,7 +177,7 @@ class VerifyClientTest extends TestCase
     }
 
     /** @test */
-    public function it_handles_invalid_subscription_key()
+    public function it_handles_invalid_subscription_key(): void
     {
         $this->expectException(LoginFailedException::class);
 
@@ -189,7 +189,7 @@ class VerifyClientTest extends TestCase
     }
 
     /** @test */
-    public function it_handles_server_errors()
+    public function it_handles_server_errors(): void
     {
         $this->expectException(SimpleKycClientException::class);
 
@@ -202,7 +202,7 @@ class VerifyClientTest extends TestCase
     }
 
     /** @test */
-    public function it_retries_on_unauthorised_response()
+    public function it_retries_on_unauthorised_response(): void
     {
         Saloon::fake([
             new MockResponse($this->fixture('simplekyc-verify-api-response-login-ok'), 200),
@@ -217,7 +217,7 @@ class VerifyClientTest extends TestCase
     }
 
     /** @test */
-    public function it_uses_user_credentials()
+    public function it_uses_user_credentials(): void
     {
         $this->client->setCredentials(SimpleKyc::make([
             'username' => 'i-dont-work',

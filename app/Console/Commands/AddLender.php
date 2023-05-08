@@ -68,11 +68,10 @@ class AddLender extends Command
     /**
      * Execute the console command.
      *
-     * @return bool|null
      *
      * @throws \Illuminate\Contracts\Filesystem\FileNotFoundException
      */
-    public function handle()
+    public function handle(): int
     {
         /*
          *
@@ -95,17 +94,16 @@ class AddLender extends Command
         // $this->buildTrait($name);
         // $this->buildEnum($name);
         // $this->appendConfig();
+        return static::INVALID;
     }
 
     /**
      * Build the class.
      *
-     * @param  string  $className
-     * @param  string  $name
      *
      * @throws \Illuminate\Contracts\Filesystem\FileNotFoundException
      */
-    private function buildClass($className, $name): void
+    private function buildClass(string $className, string $name): void
     {
         $stub = $this->files->get($this->getStub($className));
 
@@ -130,11 +128,10 @@ class AddLender extends Command
     /**
      * Build the trait with the given name.
      *
-     * @param  string  $name
      *
      * @throws \Illuminate\Contracts\Filesystem\FileNotFoundException
      */
-    private function buildTrait($name): void
+    private function buildTrait(string $name): void
     {
         $slash = CommonHelpers::isWindows() ? '\\' : '/';
         $stub = $this->files->get($this->getStub());
@@ -213,11 +210,8 @@ class AddLender extends Command
 
     /**
      * Get the stub file for the generator.
-     *
-     * @param  string  $type
-     * @return string
      */
-    private function getStub($type = 'trait')
+    private function getStub(string $type = 'trait'): string
     {
         $path = CommonHelpers::isWindows() ? 'Console\Commands\Stubs\lenders\create-'.Str::kebab($type).'.stub' : 'Console/Commands/Stubs/lenders/create-'.Str::kebab($type).'.stub';
 
@@ -226,12 +220,8 @@ class AddLender extends Command
 
     /**
      * Replace the namespace for the given stub.
-     *
-     * @param  string  $stub
-     * @param  string  $name
-     * @return $this
      */
-    protected function replaceNamespace(&$stub, $name)
+    protected function replaceNamespace(string &$stub, string $name): static
     {
         if (CommonHelpers::isWindows()) {
             $namespace = $this->getNamespace($name);
@@ -246,12 +236,8 @@ class AddLender extends Command
 
     /**
      * Replace the class name for the given stub.
-     *
-     * @param  string  $stub
-     * @param  string  $className
-     * @return $this
      */
-    protected function replaceClass(&$stub, $className)
+    protected function replaceClass(string &$stub, string $className): static
     {
         $stub = str_replace('DummyClass', $className, $stub);
 
@@ -260,21 +246,16 @@ class AddLender extends Command
 
     /**
      * Replace the trait name for the given stub.
-     *
-     * @param  string  $stub
-     * @return string
      */
-    protected function replaceTrait($stub)
+    protected function replaceTrait(string $stub): string
     {
         return str_replace('DummyTrait', $this->getNameInput(), $stub);
     }
 
     /**
      * Get the default namespace for the class.
-     *
-     * @return string
      */
-    private function getDefaultNamespace()
+    private function getDefaultNamespace(): string
     {
         $path = CommonHelpers::isWindows() ? self::CONFIG_PATH_WINDOWS : self::CONFIG_PATH_LINUX;
 
@@ -283,21 +264,16 @@ class AddLender extends Command
 
     /**
      * Get the desired class name from the input.
-     *
-     * @return string
      */
-    private function getNameInput()
+    private function getNameInput(): string
     {
         return str_replace(' ', '', $this->option('name'));
     }
 
     /**
      * Get the full namespace for a given class, without the class name.
-     *
-     * @param  string  $name
-     * @return string
      */
-    private function getNamespace($name)
+    private function getNamespace(string $name): string
     {
         $slash = CommonHelpers::isWindows() ? '\\' : '/';
 
@@ -306,11 +282,8 @@ class AddLender extends Command
 
     /**
      * Build the directory for the class if necessary.
-     *
-     * @param  string  $path
-     * @return string
      */
-    private function makeDirectory($path)
+    private function makeDirectory(string $path): string
     {
         if (! $this->files->isDirectory(dirname($path))) {
             $this->files->makeDirectory(dirname($path), 0777, true, true);

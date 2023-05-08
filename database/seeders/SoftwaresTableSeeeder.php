@@ -10,10 +10,8 @@ class SoftwaresTableSeeeder extends Seeder
 {
     /**
      * Run the database seeds.
-     *
-     * @return void
      */
-    public function run()
+    public function run(): void
     {
         // truncate the softwares table
         DB::statement('SET FOREIGN_KEY_CHECKS=0;');

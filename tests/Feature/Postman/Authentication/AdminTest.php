@@ -13,7 +13,7 @@ class AdminTest extends TenantedTestCase
     use MakesJsonApiRequests;
 
     /** @test */
-    public function it_can_authenticate_as_an_admin_user()
+    public function it_can_authenticate_as_an_admin_user(): void
     {
         $client = $this->createClient(
             $user = User::factory()->active()->admin()->create([

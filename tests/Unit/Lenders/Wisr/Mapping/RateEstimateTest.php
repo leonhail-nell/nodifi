@@ -3,7 +3,7 @@
 namespace Tests\Unit\Lenders\Wisr\Mapping;
 
 use App\Lenders\Integrations\Wisr\DataTransferObjects\RateEstimate;
-use Tests\Unit\Lenders\Wisr\ApplicationSubmissionTest;
+use Tests\Unit\Lenders\Wisr\ApplicationSubmission;
 
 /**
  * @group Lenders
@@ -11,7 +11,7 @@ use Tests\Unit\Lenders\Wisr\ApplicationSubmissionTest;
  * @group Lenders-Wisr
  * @group Lenders-Wisr-Mapping
  */
-final class RateEstimateTest extends ApplicationSubmissionTest
+final class RateEstimateTest extends ApplicationSubmission
 {
     /**
      * @test
@@ -22,7 +22,7 @@ final class RateEstimateTest extends ApplicationSubmissionTest
         string $loanType,
         string $purpose,
         string $expected
-    ) {
+    ): void {
         $application = $this->traveler->getApplication();
         $application->loan->update([
             'loan_type' => $loanType,
@@ -36,7 +36,7 @@ final class RateEstimateTest extends ApplicationSubmissionTest
     }
 
     /** @test */
-    public function it_returns_null_secured_asset_details_when_app_is_unsecured()
+    public function it_returns_null_secured_asset_details_when_app_is_unsecured(): void
     {
         $application = $this->traveler->getApplication();
         $application->loan->update([

@@ -8,10 +8,8 @@ return new class extends Migration
 {
     /**
      * Run the migrations.
-     *
-     * @return void
      */
-    public function up()
+    public function up(): void
     {
         Schema::table('user_settings', function (Blueprint $table) {
             $table->tinyInteger('assister')->after('b2b')->default(0)->nullable();

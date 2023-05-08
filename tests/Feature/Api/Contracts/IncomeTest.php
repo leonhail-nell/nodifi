@@ -19,7 +19,7 @@ class IncomeTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_can_list_income_resource()
+    public function it_can_list_income_resource(): void
     {
         Income::factory()->times(20)->create();
 
@@ -31,7 +31,7 @@ class IncomeTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_can_show_income_resource()
+    public function it_can_show_income_resource(): void
     {
         /** @var \App\Models\Application\Income */
         $income = Income::factory()->create();
@@ -49,7 +49,7 @@ class IncomeTest extends TenantedTestCase
      *
      * @dataProvider employmentJobStatusDataProvider
      */
-    public function it_sets_valid_employment_job_status_enum_values(?string $employmentJobStatus)
+    public function it_sets_valid_employment_job_status_enum_values(?string $employmentJobStatus): void
     {
         /** @var \App\Models\Application\Income */
         $income = Income::factory()->withApplication()->create([
@@ -69,7 +69,7 @@ class IncomeTest extends TenantedTestCase
      *
      * @dataProvider employmentOnProbationDataProvider
      */
-    public function it_sets_valid_employment_on_probation_enum_values(?string $employmentOnProbation)
+    public function it_sets_valid_employment_on_probation_enum_values(?string $employmentOnProbation): void
     {
         /** @var \App\Models\Application\Income */
         $income = Income::factory()->withApplication()->create([
@@ -89,7 +89,7 @@ class IncomeTest extends TenantedTestCase
      *
      * @dataProvider incomePeriodDataProvider
      */
-    public function it_sets_valid_income_period_enum_values(?string $incomePeriod)
+    public function it_sets_valid_income_period_enum_values(?string $incomePeriod): void
     {
         /** @var \App\Models\Application\Income */
         $income = Income::factory()->withApplication()->create([
@@ -109,7 +109,7 @@ class IncomeTest extends TenantedTestCase
      *
      * @dataProvider incomeSituationProvider
      */
-    public function it_sets_valid_income_situation_enum_values(?string $incomeSituation)
+    public function it_sets_valid_income_situation_enum_values(?string $incomeSituation): void
     {
         /** @var \App\Models\Application\Income */
         $income = Income::factory()->withApplication()->create([
@@ -129,7 +129,7 @@ class IncomeTest extends TenantedTestCase
      *
      * @dataProvider noIncomeReasonDataProvider
      */
-    public function it_sets_valid_no_income_reason_enum_values(?string $noIncomeReason)
+    public function it_sets_valid_no_income_reason_enum_values(?string $noIncomeReason): void
     {
         /** @var \App\Models\Application\Income */
         $income = Income::factory()->withApplication()->create([
@@ -149,7 +149,7 @@ class IncomeTest extends TenantedTestCase
      *
      * @dataProvider reportingPeriodDataProvider
      */
-    public function it_sets_valid_reporting_period_enum_values(?string $reportingPeriod)
+    public function it_sets_valid_reporting_period_enum_values(?string $reportingPeriod): void
     {
         /** @var \App\Models\Application\Income */
         $income = Income::factory()->withApplication()->create([
@@ -169,7 +169,7 @@ class IncomeTest extends TenantedTestCase
      *
      * @dataProvider sameIndustryDataProvider
      */
-    public function it_sets_valid_same_industry_enum_values(?string $sameIndustry)
+    public function it_sets_valid_same_industry_enum_values(?string $sameIndustry): void
     {
         /** @var \App\Models\Application\Income */
         $income = Income::factory()->withApplication()->create([

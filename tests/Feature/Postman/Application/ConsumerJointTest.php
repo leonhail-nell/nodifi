@@ -15,7 +15,7 @@ use Tests\Feature\Postman\Application\Resources\Savings;
  * @group Consumer
  * @group Consumer-Joint
  */
-class ConsumerJointTest extends ApplicationTest
+class ConsumerJointTest extends Application
 {
     protected CreditCard $creditCard;
 

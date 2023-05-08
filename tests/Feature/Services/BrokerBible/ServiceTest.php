@@ -32,7 +32,7 @@ class ServiceTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_can_load_the_broker_bible_service()
+    public function it_can_load_the_broker_bible_service(): void
     {
         Passport::actingAs($this->resolveActor('admin'));
 
@@ -42,7 +42,7 @@ class ServiceTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_disallows_unauthenticated_users()
+    public function it_disallows_unauthenticated_users(): void
     {
         $this
             ->getJson(route('run-broker-bible'))
@@ -50,7 +50,7 @@ class ServiceTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_disallows_guest_users()
+    public function it_disallows_guest_users(): void
     {
         $this
             ->getJson(route('run-broker-bible'), $this->authenticateAsGuest())
@@ -58,7 +58,7 @@ class ServiceTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_returns_lenders()
+    public function it_returns_lenders(): void
     {
         $this->seed(PrimeLenderTestSeeder::class);
 
@@ -79,7 +79,7 @@ class ServiceTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_does_not_return_inactive_lenders()
+    public function it_does_not_return_inactive_lenders(): void
     {
         $this->seed(PrimeLenderTestSeeder::class);
 
@@ -100,7 +100,7 @@ class ServiceTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_ensures_consistent_array_output()
+    public function it_ensures_consistent_array_output(): void
     {
         Lender::factory()->active()->create([
             'name' => 'Not very detailed',
@@ -129,7 +129,7 @@ class ServiceTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_always_sorts_asset_types_alphabetically()
+    public function it_always_sorts_asset_types_alphabetically(): void
     {
         Lender::factory()->active()
             ->create()
@@ -175,7 +175,7 @@ class ServiceTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_returns_unique_asset_types_only()
+    public function it_returns_unique_asset_types_only(): void
     {
         Lender::factory()->active()
             ->create()
@@ -223,7 +223,7 @@ class ServiceTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_returns_correct_categories_only()
+    public function it_returns_correct_categories_only(): void
     {
         Lender::factory()->active()->create([
             'name' => 'Test lender',
@@ -246,7 +246,7 @@ class ServiceTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_returns_applicant_types_alphabetically()
+    public function it_returns_applicant_types_alphabetically(): void
     {
         Lender::factory()->active()->create([
             'applicant_types' => ['Zebra', 'Apple'],
@@ -270,7 +270,7 @@ class ServiceTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_returns_loan_types_alphabetically()
+    public function it_returns_loan_types_alphabetically(): void
     {
         Lender::factory()->active()->create([
             'loan_types' => ['Xenarthra', 'Apple'],
@@ -294,7 +294,7 @@ class ServiceTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_returns_facets_alphabetically()
+    public function it_returns_facets_alphabetically(): void
     {
         /** @var \App\Models\Central\Lender $lender */
         $lender = Lender::factory()->active()->create();
@@ -325,7 +325,7 @@ class ServiceTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_returns_lenders_by_category_then_name()
+    public function it_returns_lenders_by_category_then_name(): void
     {
         Lender::factory()->active()->createMany([
             ['name' => 'Virtucon'],
@@ -364,7 +364,7 @@ class ServiceTest extends TenantedTestCase
      *
      * @dataProvider featureFlagProvider
      */
-    public function it_respects_feature_flags(bool $enabled, int $status)
+    public function it_respects_feature_flags(bool $enabled, int $status): void
     {
         config(['features.broker_bible.enabled' => $enabled]);
 
@@ -374,7 +374,7 @@ class ServiceTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_should_return_facet_with_different_applicant_types_and_with_type_keys()
+    public function it_should_return_facet_with_different_applicant_types_and_with_type_keys(): void
     {
         $lender = Lender::factory()->active()->create([
             'applicant_types' => ['Commercial', 'Consumer'],
@@ -447,7 +447,7 @@ class ServiceTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_returns_correct_contact_types()
+    public function it_returns_correct_contact_types(): void
     {
         $this->seed(PrimeLenderTestSeeder::class);
 
@@ -472,7 +472,7 @@ class ServiceTest extends TenantedTestCase
     }
 
     /** @test */
-    public function individual_contact_can_appear_on_multiple_states()
+    public function individual_contact_can_appear_on_multiple_states(): void
     {
         $lender = Lender::factory()->active()->create(['name' => 'Virtucon']);
 

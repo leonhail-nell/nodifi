@@ -124,12 +124,12 @@ final class Serviceability extends DataTransferObject
                     ExpenseKind::renterPrivate(),
                 ]))
                 ->pluck('payment_amount', 'payment_frequency')
-            ->map(fn ($amount, $frequency) => NormalisePaymentFrequency::make(
+                ->map(fn ($amount, $frequency) => NormalisePaymentFrequency::make(
                     NodifiFrequency::from($frequency),
                     $amount
                 )->toMonthly()
-            )
-            ->values(),
+                )
+                ->values(),
         ];
     }
 

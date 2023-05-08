@@ -5,7 +5,7 @@ namespace Tests\Unit\Enum\Lender;
 use Illuminate\Support\Str;
 use Tests\TestCase;
 
-abstract class LookupTest extends TestCase
+abstract class Lookup extends TestCase
 {
     protected function lookup(string $key): array
     {

@@ -19,7 +19,7 @@ class OrganisationTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_returns_the_paginated_list_of_organisations()
+    public function it_returns_the_paginated_list_of_organisations(): void
     {
         $this
             ->withResourceType('organisations')
@@ -29,7 +29,7 @@ class OrganisationTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_checks_the_schema_format_of_a_single_organisation()
+    public function it_checks_the_schema_format_of_a_single_organisation(): void
     {
         /** @var \App\Models\Application\Organisation $organisation */
         $organisation = Organisation::factory()->create([

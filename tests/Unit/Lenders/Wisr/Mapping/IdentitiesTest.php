@@ -28,7 +28,7 @@ class IdentitiesTest extends TestCase
     }
 
     /** @test */
-    public function it_handles_applicant_with_drivers_licence_details()
+    public function it_handles_applicant_with_drivers_licence_details(): void
     {
         /** @var \App\Models\Application\Person */
         $person = Person::factory()->withDriversLicence()->make();
@@ -42,7 +42,7 @@ class IdentitiesTest extends TestCase
     }
 
     /** @test */
-    public function it_handles_applicant_without_drivers_licence_details()
+    public function it_handles_applicant_without_drivers_licence_details(): void
     {
         $this->assertNull(DriverLicence::fromModel(
             /** @var \App\Models\Application\Person */
@@ -51,7 +51,7 @@ class IdentitiesTest extends TestCase
     }
 
     /** @test */
-    public function it_handles_applicant_with_medicare_details()
+    public function it_handles_applicant_with_medicare_details(): void
     {
         /** @var \App\Models\Application\Person */
         $person = Person::factory()->withMedicare()->make([
@@ -68,7 +68,7 @@ class IdentitiesTest extends TestCase
     }
 
     /** @test */
-    public function it_handles_without_medicare_details()
+    public function it_handles_without_medicare_details(): void
     {
         $this->assertNull(Medicare::fromModel(
             /** @var \App\Models\Application\Person */
@@ -81,7 +81,7 @@ class IdentitiesTest extends TestCase
      *
      * @dataProvider middleNameProvider
      */
-    public function it_handles_applicant_middle_name_for_medicare(?string $middleName, ?string $expected)
+    public function it_handles_applicant_middle_name_for_medicare(?string $middleName, ?string $expected): void
     {
         /** @var \App\Models\Application\Person */
         $person = Person::factory()->withMedicare()->make([
@@ -98,7 +98,7 @@ class IdentitiesTest extends TestCase
     }
 
     /** @test */
-    public function it_handles_applicant_with_passport_details()
+    public function it_handles_applicant_with_passport_details(): void
     {
         /** @var \App\Models\Application\Person */
         $person = Person::factory()->withPassport()->make();
@@ -111,7 +111,7 @@ class IdentitiesTest extends TestCase
     }
 
     /** @test */
-    public function it_handles_without_passport_details()
+    public function it_handles_without_passport_details(): void
     {
         $this->assertNull(Passport::fromModel(
             /** @var \App\Models\Application\Person */

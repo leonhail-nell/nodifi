@@ -10,7 +10,7 @@ use Tests\TestCase;
 class JsonValidationExceptionHandlerTest extends TestCase
 {
     /** @test */
-    public function it_returns_erroneous_fields_in_response_payload()
+    public function it_returns_erroneous_fields_in_response_payload(): void
     {
         Route::post('test-json-validation-message', function (Request $request) {
             Validator::validate($request->all(), [

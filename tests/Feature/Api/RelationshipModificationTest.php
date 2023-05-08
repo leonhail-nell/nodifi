@@ -61,7 +61,7 @@ class RelationshipModificationTest extends TenantedTestCase
      *
      * @dataProvider famResourceProvider
      */
-    public function it_requires_one_and_only_one_related_resource(string $resource)
+    public function it_requires_one_and_only_one_related_resource(string $resource): void
     {
         $this->createValidationRule($resource);
 
@@ -86,7 +86,7 @@ class RelationshipModificationTest extends TenantedTestCase
         string $method,
         string $relationship,
         string $model
-    ) {
+    ): void {
         $this->createValidationRule($resource);
 
         /** @var \App\Models\Application\Application $application */
@@ -124,7 +124,7 @@ class RelationshipModificationTest extends TenantedTestCase
         string $relationshipMethod,
         string $relationshipName,
         string $model
-    ) {
+    ): void {
         $application = Application::factory()->create();
         $related = $this->attachRelationship($resource, $relationshipMethod, $application, $model);
 
@@ -151,7 +151,7 @@ class RelationshipModificationTest extends TenantedTestCase
         string $resource,
         string $relationshipMethod,
         string $relationshipName
-    ) {
+    ): void {
         $this->createValidationRule($resource);
 
         /** @var \App\Models\Application\Application $application */
@@ -179,7 +179,7 @@ class RelationshipModificationTest extends TenantedTestCase
         string $resource,
         string $relationshipMethod,
         string $relationshipName
-    ) {
+    ): void {
         $this->createValidationRule($resource);
 
         /** @var \App\Models\Application\Application $application */

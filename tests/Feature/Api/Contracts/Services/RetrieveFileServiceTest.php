@@ -19,7 +19,7 @@ class RetrieveFileServiceTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_can_retrieve_files_from_application()
+    public function it_can_retrieve_files_from_application(): void
     {
         /** @var \App\Models\Application\Application */
         $application = Application::factory()->create();

@@ -73,7 +73,7 @@ trait SecuresCredentials
                 ->all();
 
             $credentials = match ($old) {
-                'App\Lenders\Integrations\Pepper\Credentials\Secured' => PepperSecured::make($credentials),
+                \App\Lenders\Integrations\Pepper\Credentials\Secured::class => PepperSecured::make($credentials),
                 'App\Lenders\SocietyOne\Credentials\Unsecured' => SocietyOneUnsecured::make($credentials),
                 'App\Lenders\Wisr\Credentials\Secured' => WisrSecured::make($credentials),
                 'App\Lenders\Wisr\Credentials\Unsecured' => WisrUnsecured::make($credentials),

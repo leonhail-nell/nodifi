@@ -53,10 +53,8 @@ class InitDataService extends Service
 
     /**
      * This will process the step initializeation.
-     *
-     * @param  array  $payload
      */
-    private function initProcessInitFlow($payload): array
+    private function initProcessInitFlow(array $payload): array
     {
         // get application based on guid in the request payload
         $this->getApp($payload['input']['guid']);
@@ -113,14 +111,12 @@ class InitDataService extends Service
 
             //get the parent flow of sub flow
             $flowStatusParentFlow = $flowStatusData->map(function ($status) {
-
                 if (! is_null($flowId = $status->flow->parent_flow_id)) {
                     return $this->application->flowStatuses->where('flow_id', $flowId)->first();
                 }
             });
 
-            $flowStatusData = $flowStatusData->toBase()->merge($flowStatusParentFlow);
-
+            $flowStatusData = $flowStatusData->toBase()->merge($flowStatusParentFlow)->filter();
         } else {
             $flowStatusData = $this->application->flowStatuses;
         }
@@ -212,10 +208,8 @@ class InitDataService extends Service
 
     /**
      * This will format the included data array in the response.
-     *
-     * @param  array  $inc_data_arr
      */
-    private function formatIncludedArr($inc_data_arr): array
+    private function formatIncludedArr(array $inc_data_arr): array
     {
         $updated_inc_arr = [];
 
@@ -243,10 +237,8 @@ class InitDataService extends Service
     /**
      * This will return box data depending on the application id.
      * It always expects for application applicationId.
-     *
-     * @return array
      */
-    private function getBox()
+    private function getBox(): array
     {
         $result = [
             'folder-status' => 'new',
@@ -414,12 +406,10 @@ class InitDataService extends Service
     }
 
     /**
-     * @param  string  $flowSlug
      * @param  string  $entityType
      * @param  string|int  $entityId
-     * @return void
      */
-    private function runInitStatuses($flowSlug, $entityType = null, $entityId = null)
+    private function runInitStatuses(string $flowSlug, string $entityType = null, $entityId = null): void
     {
         $initStatuses = new InitStatusesService([]);
         $initStatuses->setParams($flowSlug, $this->application, $entityType, $entityId);
@@ -428,12 +418,8 @@ class InitDataService extends Service
 
     /**
      * This will just prepare the data to needed format.
-     *
-     * @param  object  $resourceData
-     * @param  array  $exceptFields
-     * @return array
      */
-    private function attributesToFields($resourceData, $exceptFields = [], $resourceType = '')
+    private function attributesToFields(object $resourceData, array $exceptFields = [], $resourceType = ''): array
     {
         if (! $resourceData) {
             return [];

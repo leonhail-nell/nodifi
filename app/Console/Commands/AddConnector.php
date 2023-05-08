@@ -20,7 +20,7 @@ class AddConnector extends Command
 
     protected Tenant $tenant;
 
-    public function handle()
+    public function handle(): int
     {
         $this->tenant = $this->askForTenant('Which tenant do you need to add a connector for?');
 

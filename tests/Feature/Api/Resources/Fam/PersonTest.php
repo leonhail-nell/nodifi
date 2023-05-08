@@ -24,7 +24,7 @@ class PersonTest extends TenantedTestCase
      *
      * @dataProvider invalidCreditScoreDataProvider
      */
-    public function it_cannot_create_a_people_resource_with_invalid_credit_score($comprehensiveCreditScore)
+    public function it_cannot_create_a_people_resource_with_invalid_credit_score($comprehensiveCreditScore): void
     {
         $this
             ->withResourceType('people')
@@ -44,7 +44,7 @@ class PersonTest extends TenantedTestCase
      *
      * @dataProvider invalidCreditScoreDataProvider
      */
-    public function it_cannot_update_a_people_resource_with_invalid_credit_score($comprehensiveCreditScore)
+    public function it_cannot_update_a_people_resource_with_invalid_credit_score($comprehensiveCreditScore): void
     {
         /** @var \App\Models\Application\Person $person */
         $person = Person::factory()->create([
@@ -70,7 +70,7 @@ class PersonTest extends TenantedTestCase
      *
      * @dataProvider validCreditScoreDataProvider
      */
-    public function it_can_create_a_people_resource_with_valid_credit_score(?int $comprehensiveCreditScore)
+    public function it_can_create_a_people_resource_with_valid_credit_score(?int $comprehensiveCreditScore): void
     {
         /** @var \App\Models\Application\Application $application */
         $application = Application::factory()->create();
@@ -111,7 +111,7 @@ class PersonTest extends TenantedTestCase
      *
      * @dataProvider validCreditScoreDataProvider
      */
-    public function it_can_update_a_people_resource_with_valid_credit_score(?int $comprehensiveCreditScore)
+    public function it_can_update_a_people_resource_with_valid_credit_score(?int $comprehensiveCreditScore): void
     {
         /** @var \App\Models\Application\Application $application */
         $application = Application::factory()->create();
@@ -141,7 +141,7 @@ class PersonTest extends TenantedTestCase
      *
      * @dataProvider medicareColourOfCardProvider
      */
-    public function it_will_check_the_valid_medicare_colour_of_card_enum_values(?string $colour)
+    public function it_will_check_the_valid_medicare_colour_of_card_enum_values(?string $colour): void
     {
         /** @var \App\Models\Application\Person $people */
         $people = Person::factory()->create([
@@ -166,7 +166,7 @@ class PersonTest extends TenantedTestCase
      *
      * @dataProvider validCountriesDataProvider
      */
-    public function it_will_check_the_valid_country_enum_values(?string $country, int $status)
+    public function it_will_check_the_valid_country_enum_values(?string $country, int $status): void
     {
         /** @var \App\Models\Application\Application $application */
         $application = Application::factory()->create();
@@ -193,7 +193,7 @@ class PersonTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_can_create_a_people_resource_with_first_name_and_last_name_only()
+    public function it_can_create_a_people_resource_with_first_name_and_last_name_only(): void
     {
         /** @var \App\Models\Application\Application $application */
         $application = Application::factory()->create();
@@ -249,7 +249,7 @@ class PersonTest extends TenantedTestCase
         yield 'Null' => [null];
     }
 
-    public function validCountriesDataProvider()
+    public function validCountriesDataProvider(): array
     {
         return [
             'Australia' => ['Australia', 201],

@@ -6,7 +6,7 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
-    public function up()
+    public function up(): void
     {
         Schema::table('incomes', function (Blueprint $table) {
             $table->integer('primary_income_split')->default(100)->after('lender_pepper_occupation');

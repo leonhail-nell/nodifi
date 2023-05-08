@@ -8,7 +8,7 @@ on:
 
 jobs:
   php-security:
-    runs-on: ubuntu-20.04
+    runs-on: ubuntu-latest-4-cores
     steps:
       - uses: actions/checkout@v2
       - uses: symfonycorp/security-checker-action@v4
@@ -19,7 +19,7 @@ jobs:
     strategy:
       matrix:
         php-versions: ['8.1']
-    runs-on: ubuntu-20.04
+    runs-on: ubuntu-latest-4-cores
     steps:
       - name: Checkout
         uses: actions/checkout@v3
@@ -28,6 +28,15 @@ jobs:
         uses: shivammathur/setup-php@v2
         with:
           php-version: ${{ matrix.php-versions }}
+      - name: Get composer cache directory
+        id: composer-cache
+        run: echo "dir=$(composer config cache-files-dir)" >> $GITHUB_OUTPUT
+      - name: Cache composer dependencies
+        uses: actions/cache@v3
+        with:
+          path: ${{ steps.composer-cache.outputs.dir }}
+          key: ${{ runner.os }}-composer-${{ hashFiles('**/composer.lock') }}
+          restore-keys: ${{ runner.os }}-composer-
       - name: Install dependencies
         run: |
           cp .env.example .env
@@ -40,7 +49,12 @@ jobs:
     strategy:
       matrix:
         php-versions: ['8.1']
-    runs-on: ubuntu-20.04
+        experimental: [false]
+        include:
+          - php-versions: '8.2'
+            experimental: true
+    runs-on: ubuntu-latest-4-cores
+    continue-on-error: ${{ matrix.experimental }}
     steps:
       - name: Checkout
         uses: actions/checkout@v3
@@ -49,6 +63,15 @@ jobs:
         uses: shivammathur/setup-php@v2
         with:
           php-version: ${{ matrix.php-versions }}
+      - name: Get composer cache directory
+        id: composer-cache
+        run: echo "dir=$(composer config cache-files-dir)" >> $GITHUB_OUTPUT
+      - name: Cache composer dependencies
+        uses: actions/cache@v3
+        with:
+          path: ${{ steps.composer-cache.outputs.dir }}
+          key: ${{ runner.os }}-composer-${{ hashFiles('**/composer.lock') }}
+          restore-keys: ${{ runner.os }}-composer-
       - name: Install dependencies
         run: |
           cp .env.example .env
@@ -61,15 +84,30 @@ jobs:
     strategy:
       matrix:
         php-versions: ['8.1']
-        test-group: ['tests/Unit', 'tests/Feature --exclude-group FAM,Slow,Lixi,Serviceability,Lenders', 'tests/Feature --group FAM,Slow', 'tests/Feature --group=Lixi,Serviceability,Lenders']
-    runs-on: ubuntu-20.04
+        experimental: [false]
+        test-group: ['--parallel tests/Unit', '--parallel tests/Feature --group FAM,Slow --exclude-group ExcludeParallel', '--parallel tests/Feature --group Lixi,Serviceability,Lenders --exclude-group ExcludeParallel', 'tests/Feature --group=ExcludeParallel']
+        include:
+          - php-versions: '8.2'
+            experimental: true
+            test-group: '--parallel tests/Unit'
+          - php-versions: '8.2'
+            experimental: true
+            test-group: '--parallel tests/Feature --group FAM,Slow --exclude-group ExcludeParallel'
+          - php-versions: '8.2'
+            experimental: true
+            test-group: '--parallel tests/Feature --group Lixi,Serviceability,Lenders --exclude-group ExcludeParallel'
+          - php-versions: '8.2'
+            experimental: true
+            test-group: 'tests/Feature --group=ExcludeParallel'
+    runs-on: ubuntu-latest-4-cores
+    continue-on-error: ${{ matrix.experimental }}
     if: ${{ github.ref != 'refs/heads/master' && github.event.pull_request.draft == false }}
     # Docs: https://docs.github.com/en/actions/using-containerized-services
     services:
       mariadb:
         image: mariadb:10.6
         env:
-          MYSQL_DATABASE: test_dat_central
+          MYSQL_DATABASE: test_central
           MYSQL_ALLOW_EMPTY_PASSWORD: true
         options: --health-cmd="mysqladmin ping" --health-interval=10s --health-timeout=5s --health-retries=3
         ports: ['3306:3306']
@@ -83,7 +121,7 @@ jobs:
           php-version: ${{ matrix.php-versions }}
       - name: Get composer cache directory
         id: composer-cache
-        run: echo "::set-output name=dir::$(composer config cache-files-dir)"
+        run: echo "dir=$(composer config cache-files-dir)" >> $GITHUB_OUTPUT
       - name: Cache composer dependencies
         uses: actions/cache@v3
         with:
@@ -135,6 +173,5 @@ jobs:
           SIMPLEKYC_VERIFY_API_PASSWORD: ${{secrets.SIMPLEKYC_VERIFY_API_PASSWORD}}
           SIMPLEKYC_VERIFY_API_SUBSCRIPTION_KEY: ${{secrets.SIMPLEKYC_VERIFY_API_SUBSCRIPTION_KEY}}
         run: |
-          sudo apt-get update
           sudo apt-get install wkhtmltopdf -y
-          composer test -- ${{ matrix.test-group }}
+          php artisan test ${{ matrix.test-group }}

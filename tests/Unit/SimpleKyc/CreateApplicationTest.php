@@ -29,7 +29,7 @@ class CreateApplicationTest extends TestCase
      *
      * @group SimpleKyc-Unit
      */
-    public function it_transforms_create_application_responses()
+    public function it_transforms_create_application_responses(): void
     {
         $application = $this->client->createApplication(Application::forBusiness('92108952085'));
 

@@ -4,15 +4,16 @@ namespace App\Http\Middleware;
 
 use App\Http\Helpers\JsonApi\Resources;
 use Closure;
+use Illuminate\Http\Request;
 use Illuminate\Support\Str;
+use Symfony\Component\HttpFoundation\Response;
 
 class WildcardInclude
 {
     /**
-     * @param  \Illuminate\Http\Request  $request
      * @return mixed
      */
-    public function handle($request, Closure $next)
+    public function handle(Request $request, Closure $next): Response
     {
         [$resourceType, $id, $fullUrl] = parseUrl($request);
 

@@ -19,7 +19,7 @@ class GroupTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_returns_the_paginated_list_of_groups()
+    public function it_returns_the_paginated_list_of_groups(): void
     {
         /** @var \App\Models\Application\Group $group */
         $group = Group::factory()->times(2)->create();
@@ -36,7 +36,7 @@ class GroupTest extends TenantedTestCase
      *
      * @dataProvider groupTypeProvider
      */
-    public function it_sets_valid_group_type_enum_values(?string $groupType)
+    public function it_sets_valid_group_type_enum_values(?string $groupType): void
     {
         /** @var \App\Models\Application\Group $group */
         $group = Group::factory()->create([

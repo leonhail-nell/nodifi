@@ -5,7 +5,7 @@ namespace Tests\Unit\Lenders\Wisr\Mapping\SubmitApplication;
 use App\Lenders\Integrations\Wisr\DataTransferObjects\SubmitApplication\Employment;
 use Illuminate\Support\Carbon;
 use Spatie\Snapshots\MatchesSnapshots;
-use Tests\Unit\Lenders\Wisr\ApplicationSubmissionTest;
+use Tests\Unit\Lenders\Wisr\ApplicationSubmission;
 
 /**
  * @group Lenders
@@ -13,12 +13,12 @@ use Tests\Unit\Lenders\Wisr\ApplicationSubmissionTest;
  * @group Lenders-Wisr
  * @group Lenders-Wisr-Mapping
  */
-final class EmploymentTest extends ApplicationSubmissionTest
+final class EmploymentTest extends ApplicationSubmission
 {
     use MatchesSnapshots;
 
     /** @test */
-    public function it_correctly_maps_employment_object()
+    public function it_correctly_maps_employment_object(): void
     {
         Carbon::setTestNow('2023-02-28');
 
@@ -30,7 +30,7 @@ final class EmploymentTest extends ApplicationSubmissionTest
     }
 
     /** @test */
-    public function it_handles_null_industry_in_previous_employment()
+    public function it_handles_null_industry_in_previous_employment(): void
     {
         $income = $this->traveler->getApplication()->getPrimaryPerson()->incomes->first->isPrevious();
         $income->update([

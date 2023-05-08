@@ -33,7 +33,7 @@ abstract class PassportClientSeeder extends Seeder
         $this->clientRepository = $clientRepository;
     }
 
-    public function run()
+    public function run(): void
     {
         $clientRepository = new ClientRepository();
 

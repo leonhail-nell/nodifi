@@ -14,7 +14,7 @@ class UserTest extends TenantedTestCase
     use MakesJsonApiRequests;
 
     /** @test */
-    public function it_can_authenticate_as_a_regular_user()
+    public function it_can_authenticate_as_a_regular_user(): void
     {
         $client = $this->createClient(
             $user = User::factory()->active()->registered()->create([

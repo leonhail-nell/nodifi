@@ -22,7 +22,7 @@ class StatusRelationshipTest extends TenantedTestCase
     ];
 
     /** @test */
-    public function it_loads_flow_and_step_statuses_through_the_application()
+    public function it_loads_flow_and_step_statuses_through_the_application(): void
     {
         $application = Application::latest()->first();
 

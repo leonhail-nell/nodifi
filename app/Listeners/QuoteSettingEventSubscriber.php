@@ -7,6 +7,7 @@ use App\Events\UserSetting\Updated;
 use App\Http\Helpers\Console;
 use App\Http\Helpers\JsonApi\Resources;
 use App\Models\Application\QuoteSetting;
+use Illuminate\Events\Dispatcher;
 
 class QuoteSettingEventSubscriber
 {
@@ -88,10 +89,8 @@ class QuoteSettingEventSubscriber
 
     /**
      * Register the listeners for the subscriber.
-     *
-     * @param  \Illuminate\Events\Dispatcher  $events
      */
-    public function subscribe($events)
+    public function subscribe(Dispatcher $events)
     {
         $events->listen(Registered::class, self::class.'@createDefaultTemplate');
         $events->listen(Updated::class, self::class.'@updatesFromUserSetting');

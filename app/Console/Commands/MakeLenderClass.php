@@ -53,12 +53,10 @@ class MakeLenderClass extends GeneratorCommand
     /**
      * Build the class with the given name.
      *
-     * @param  string  $name
-     * @return string
      *
      * @throws \Illuminate\Contracts\Filesystem\FileNotFoundException
      */
-    protected function buildClass($name)
+    protected function buildClass($name): string
     {
         $this->setLenderName();
 
@@ -70,22 +68,16 @@ class MakeLenderClass extends GeneratorCommand
 
     /**
      * Set lender name.
-     *
-     * @return  void
      */
-    private function setLenderName()
+    private function setLenderName(): void
     {
         $this->lenderName = ucwords(strtolower($this->option('lender')));
     }
 
     /**
      * Replace the class name for the given stub.
-     *
-     * @param  string  $stub
-     * @param  string  $name
-     * @return string
      */
-    protected function replaceClass($stub, $name)
+    protected function replaceClass($stub, $name): string
     {
         if (! $this->argument('name')) {
             throw new InvalidArgumentException('Missing required argument model name');
@@ -99,10 +91,8 @@ class MakeLenderClass extends GeneratorCommand
 
     /**
      * Get the stub file for the generator.
-     *
-     * @return string
      */
-    protected function getStub()
+    protected function getStub(): string
     {
         $classNameRun = substr($this->getNameInput(), 0, 3);
         $classNameSubmit = substr($this->getNameInput(), 0, 6);
@@ -124,11 +114,8 @@ class MakeLenderClass extends GeneratorCommand
 
     /**
      * Get the default namespace for the class.
-     *
-     * @param  string  $rootNamespace
-     * @return string
      */
-    protected function getDefaultNamespace($rootNamespace)
+    protected function getDefaultNamespace($rootNamespace): string
     {
         $this->setLenderName();
 
@@ -144,11 +131,8 @@ class MakeLenderClass extends GeneratorCommand
 
     /**
      * Build the directory for the class if necessary.
-     *
-     * @param  string  $path
-     * @return string
      */
-    protected function makeDirectory($path)
+    protected function makeDirectory($path): string
     {
         if (! $this->files->isDirectory(dirname($path))) {
             throw new InvalidArgumentException("Lender does not exist. Kindly add the lender by calling the below command.\r\n   add:lender");

@@ -50,7 +50,7 @@ class SubmittableApplicationsTestSeeder extends Seeder
 
     public const APPLICATION_SECURED_PEPPER = '88d67be1-f4d8-4ae5-bd79-164516520a71';
 
-    public function run()
+    public function run(): void
     {
         $this->call(TermSeeder::class);
 

@@ -3,6 +3,7 @@
 namespace App\Listeners;
 
 use App\Events\Group\Created;
+use Illuminate\Events\Dispatcher;
 
 class GroupEventSubscriber
 {
@@ -15,10 +16,8 @@ class GroupEventSubscriber
 
     /**
      * Register the listeners for the subscriber.
-     *
-     * @param  \Illuminate\Events\Dispatcher  $events
      */
-    public function subscribe($events)
+    public function subscribe(Dispatcher $events)
     {
         $events->listen(Created::class, self::class.'@addAutoSlug');
     }

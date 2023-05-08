@@ -9,7 +9,7 @@ use App\User;
  * @group FAM
  * @group FAM-Resource
  */
-final class AdminTest extends FamResourceTest
+final class AdminTest extends FamResource
 {
     public function actor(): User
     {
@@ -23,7 +23,7 @@ final class AdminTest extends FamResourceTest
      *
      * @dataProvider famResourceProvider
      **/
-    public function can_create_a_resource(string $resource, string $relationship)
+    public function can_create_a_resource(string $resource, string $relationship): void
     {
         parent::can_create_a_resource(...func_get_args());
     }
@@ -40,7 +40,7 @@ final class AdminTest extends FamResourceTest
         string $method,
         string $relationship,
         string $model
-    ) {
+    ): void {
         parent::can_read_a_resource(...func_get_args());
     }
 
@@ -56,7 +56,7 @@ final class AdminTest extends FamResourceTest
         string $method,
         string $relationship,
         string $model
-    ) {
+    ): void {
         parent::can_update_a_resource(...func_get_args());
     }
 
@@ -72,7 +72,7 @@ final class AdminTest extends FamResourceTest
         string $method,
         string $relationship,
         string $model
-    ) {
+    ): void {
         parent::can_delete_a_resource(...func_get_args());
     }
 }

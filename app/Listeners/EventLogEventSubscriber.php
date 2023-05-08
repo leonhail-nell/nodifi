@@ -19,6 +19,7 @@ use App\Events\Services\TriggeredService as TriggeredService;
 use App\Events\SimpleKycRequestSent;
 use App\Events\User\Registered;
 use App\Http\Controllers\EventLogController;
+use Illuminate\Events\Dispatcher;
 
 class EventLogEventSubscriber
 {
@@ -30,10 +31,8 @@ class EventLogEventSubscriber
 
     /**
      * Register the listeners for the subscriber.
-     *
-     * @param  \Illuminate\Events\Dispatcher  $events
      */
-    public function subscribe($events)
+    public function subscribe(Dispatcher $events)
     {
         $logFunction = 'App\Listeners\EventLogEventSubscriber@log';
 

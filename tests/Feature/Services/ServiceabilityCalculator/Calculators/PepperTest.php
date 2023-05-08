@@ -5,7 +5,7 @@ namespace Tests\Feature\Services\ServiceabilityCalculator\Calculators;
 use App\Nodifi\Serviceability\Calculator\Calculator;
 use App\Nodifi\Serviceability\Calculator\Pepper;
 use App\Nodifi\Serviceability\DataTransferObjects\ServiceabilityInput;
-use Tests\Feature\Services\ServiceabilityCalculator\Calculators\Hems\PepperTest as PepperHems;
+use Tests\Feature\Services\ServiceabilityCalculator\Calculators\Hems\Pepper as PepperHems;
 
 /**
  * @group Serviceability
@@ -21,7 +21,7 @@ class PepperTest extends PepperHems
     }
 
     /** @test */
-    public function it_identifies_calculator_defaults()
+    public function it_identifies_calculator_defaults(): void
     {
         $calculator = $this->calculator($this->serviceabilityInput());
 

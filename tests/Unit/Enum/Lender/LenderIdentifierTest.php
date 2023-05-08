@@ -14,7 +14,7 @@ class LenderIdentifierTest extends TestCase
      *
      * @dataProvider lenderIdentifierProvider
      */
-    public function it_identifies_lenders(string $name, string $logo, ?int $hemsLender)
+    public function it_identifies_lenders(string $name, string $logo, ?int $hemsLender): void
     {
         $identifier = LenderIdentifier::from(Str::camel($name));
 

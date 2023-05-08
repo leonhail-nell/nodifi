@@ -19,7 +19,7 @@ class EventTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_returns_the_paginated_list_of_events()
+    public function it_returns_the_paginated_list_of_events(): void
     {
         $this
             ->withResourceType('events')
@@ -29,7 +29,7 @@ class EventTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_checks_the_schema_format_of_a_single_event()
+    public function it_checks_the_schema_format_of_a_single_event(): void
     {
         /** @var \App\Models\Application\Event $event */
         $event = Event::factory()->create();

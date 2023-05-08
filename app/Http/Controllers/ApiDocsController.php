@@ -9,7 +9,9 @@ use App\Models\Application\Lender;
 use App\Models\Application\LenderQuoteAlgorithm;
 use App\Nodifi\Enum\Values\ApplicationStage;
 use App\Nodifi\Enum\Values\ApplicationStatus;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Facades\URL;
+use Illuminate\View\View;
 
 class ApiDocsController extends Controller
 {
@@ -44,14 +46,14 @@ class ApiDocsController extends Controller
      *
      * @return Response
      */
-    public function index()
+    public function index(): RedirectResponse
     {
         //return view('api-docs.index');
 
         return redirect('/api/docs/v1/introduction');
     }
 
-    public function page($page)
+    public function page($page): View
     {
         $data = [
             'menu' => $this->getMenuWithClass(self::$MENU, $page),

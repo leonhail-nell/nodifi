@@ -8,10 +8,8 @@ return new class extends Migration
 {
     /**
      * Run the migrations.
-     *
-     * @return void
      */
-    public function up()
+    public function up(): void
     {
         Schema::table('loans', function (Blueprint $table) {
             $table->double('requested_broker_fee', 10)->after('personal_loan_reason')->nullable();
@@ -23,10 +21,8 @@ return new class extends Migration
 
     /**
      * Reverse the migrations.
-     *
-     * @return void
      */
-    public function down()
+    public function down(): void
     {
         Schema::table('loans', function (Blueprint $table) {
             $table->dropColumn(['requested_broker_fee', 'requested_writing_rate', 'customer_discount_rate', 'quoted_results']);

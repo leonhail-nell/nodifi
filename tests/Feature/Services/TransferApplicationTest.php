@@ -95,7 +95,7 @@ class TransferApplicationTest extends TenantedTestCase
      *
      * @dataProvider itGetsApplicableUsersProvider
      */
-    public function it_gets_applicable_users(string $username)
+    public function it_gets_applicable_users(string $username): void
     {
         $response = $this
             ->getJson(
@@ -116,7 +116,7 @@ class TransferApplicationTest extends TenantedTestCase
      *
      * @dataProvider itGetsApplicableGroupsProvider
      */
-    public function it_gets_applicable_groups(string $username, string $forUser)
+    public function it_gets_applicable_groups(string $username, string $forUser): void
     {
         $response = $this
             ->getJson(
@@ -145,7 +145,7 @@ class TransferApplicationTest extends TenantedTestCase
         string $fromGroupSlug,
         string $toUsername,
         string $toGroupSlug
-    ) {
+    ): void {
         $fromUser = $this->resolveActor($fromUsername);
         $fromGroup = Group::where('slug', $fromGroupSlug)->first();
         $toUser = $this->resolveActor($toUsername);
@@ -189,7 +189,7 @@ class TransferApplicationTest extends TenantedTestCase
         string $fromGroupSlug,
         string $toUsername,
         string $toGroupSlug
-    ) {
+    ): void {
         $fromUser = $this->resolveActor($fromUsername);
         $fromGroup = Group::firstWhere('slug', $fromGroupSlug);
         $toUser = $this->resolveActor($toUsername);
@@ -226,7 +226,7 @@ class TransferApplicationTest extends TenantedTestCase
         $ownerId,
         $groupId,
         array $invalidFields
-    ) {
+    ): void {
         Application::factory()
             ->consumerIndividual()
             ->create([
@@ -250,7 +250,7 @@ class TransferApplicationTest extends TenantedTestCase
      *
      * @dataProvider itValidatesApplicableGroups
      */
-    public function it_validates_applicable_groups($ownerId, array $invalidFields)
+    public function it_validates_applicable_groups($ownerId, array $invalidFields): void
     {
         $this
             ->getJson(
@@ -268,7 +268,7 @@ class TransferApplicationTest extends TenantedTestCase
      *
      * @dataProvider itAuthenticatesProvider
      */
-    public function it_authenticates(string $routeMethod, string $routeName)
+    public function it_authenticates(string $routeMethod, string $routeName): void
     {
         $this
             ->json($routeMethod, route($routeName))

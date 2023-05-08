@@ -25,7 +25,7 @@ class MyAppsTest extends TenantedTestCase
      *
      * @dataProvider filterProvider
      */
-    public function it_returns_my_applications(array $states, string $filter, array $otherApps)
+    public function it_returns_my_applications(array $states, string $filter, array $otherApps): void
     {
         $application = Application::factory()->states($states)->create([
             'owner_user_id' => $this->actor->id,

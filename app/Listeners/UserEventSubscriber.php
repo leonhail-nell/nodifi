@@ -5,6 +5,7 @@ namespace App\Listeners;
 use App\Events\Application\Invited;
 use App\Events\User\Registered;
 use App\Http\Controllers\EventLogController;
+use Illuminate\Events\Dispatcher;
 use Illuminate\Support\Facades\Auth;
 
 class UserEventSubscriber
@@ -80,10 +81,8 @@ class UserEventSubscriber
 
     /**
      * Register the listeners for the subscriber.
-     *
-     * @param  \Illuminate\Events\Dispatcher  $events
      */
-    public function subscribe($events)
+    public function subscribe(Dispatcher $events)
     {
         $events->listen(Registered::class, self::class.'@addDefaultRole');
         $events->listen(Registered::class, self::class.'@addDefaultSetting');

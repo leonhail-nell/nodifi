@@ -26,37 +26,37 @@ abstract class BasePolicy
         //
     }
 
-    public function viewAny(User $user)
+    public function viewAny(User $user): bool
     {
         return in_array($user->email, $this->superUsers);
     }
 
-    public function view(User $user)
+    public function view(User $user): bool
     {
         return in_array($user->email, $this->superUsers);
     }
 
-    public function create(User $user)
+    public function create(User $user): bool
     {
         return in_array($user->email, $this->superUsers);
     }
 
-    public function update(User $user)
+    public function update(User $user): bool
     {
         return in_array($user->email, $this->superUsers);
     }
 
-    public function delete(User $user)
+    public function delete(User $user): bool
     {
         return in_array($user->email, $this->superUsers);
     }
 
-    public function restore(User $user)
+    public function restore(User $user): bool
     {
         return in_array($user->email, $this->superUsers);
     }
 
-    public function forceDelete(User $user)
+    public function forceDelete(User $user): bool
     {
         return in_array($user->email, $this->superUsers);
     }

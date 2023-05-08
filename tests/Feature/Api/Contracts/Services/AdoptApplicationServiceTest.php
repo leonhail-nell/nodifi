@@ -16,7 +16,7 @@ class AdoptApplicationServiceTest extends TenantedTestCase
     use MocksGuzzle;
 
     /** @test */
-    public function it_can_run_adopt_application_service_with_schema_assertion()
+    public function it_can_run_adopt_application_service_with_schema_assertion(): void
     {
         Event::fake([TriggeredService::class, Adopted::class]);
 

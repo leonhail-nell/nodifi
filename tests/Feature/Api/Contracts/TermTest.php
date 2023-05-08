@@ -20,7 +20,7 @@ class TermTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_returns_the_paginated_list_of_terms()
+    public function it_returns_the_paginated_list_of_terms(): void
     {
         $this->seed(TermSeeder::class);
 
@@ -32,7 +32,7 @@ class TermTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_checks_the_schema_format_of_a_single_term()
+    public function it_checks_the_schema_format_of_a_single_term(): void
     {
         /** @var \App\Models\Application\Term $term */
         $term = Term::factory()->create();

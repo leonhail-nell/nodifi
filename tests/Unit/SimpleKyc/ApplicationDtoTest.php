@@ -15,7 +15,7 @@ class ApplicationDtoTest extends TestCase
      *
      * @group SimpleKyc-Unit
      */
-    public function it_generates_a_reference_id_when_not_explicitly_passed_one()
+    public function it_generates_a_reference_id_when_not_explicitly_passed_one(): void
     {
         tap(new Application(['abn' => '12345678901']), function ($application) {
             $this->assertNotNull($application->referenceId);
@@ -31,7 +31,7 @@ class ApplicationDtoTest extends TestCase
      *
      * @group SimpleKyc-Unit
      */
-    public function it_overrides_the_reference_id_when_explicitly_passed()
+    public function it_overrides_the_reference_id_when_explicitly_passed(): void
     {
         tap(new Application(['referenceId' => 'this-is-the-reference']), function ($application) {
             $this->assertEquals('this-is-the-reference', $application->referenceId);
@@ -43,7 +43,7 @@ class ApplicationDtoTest extends TestCase
      *
      * @group SimpleKyc-Unit
      */
-    public function it_returns_a_new_application_instance_when_setting_the_id()
+    public function it_returns_a_new_application_instance_when_setting_the_id(): void
     {
         $original = new Application();
 
@@ -63,7 +63,7 @@ class ApplicationDtoTest extends TestCase
      *
      * @group SimpleKyc-Unit
      */
-    public function it_can_instantiate_an_application_from_an_id()
+    public function it_can_instantiate_an_application_from_an_id(): void
     {
         $application = Application::forId('this-is-the-id');
 
@@ -76,7 +76,7 @@ class ApplicationDtoTest extends TestCase
      *
      * @group SimpleKyc-Unit
      */
-    public function it_can_instantiate_an_application_from_a_business()
+    public function it_can_instantiate_an_application_from_a_business(): void
     {
         $application = Application::forBusiness('12142682513');
 
@@ -89,7 +89,7 @@ class ApplicationDtoTest extends TestCase
      *
      * @group SimpleKyc-Unit
      */
-    public function it_can_instantiate_an_application_from_a_company()
+    public function it_can_instantiate_an_application_from_a_company(): void
     {
         $application = Application::forCompany('142682513');
 

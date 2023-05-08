@@ -8,7 +8,7 @@ use Tests\TenantedTestCase;
 class ApplicationSummaryServiceTest extends TenantedTestCase
 {
     /** @test */
-    public function it_can_summarise_with_finance_position_for_a_consumer_loan_app()
+    public function it_can_summarise_with_finance_position_for_a_consumer_loan_app(): void
     {
         /** @var \App\Models\Application\Application $application */
         $application = Application::factory()->grouped()->consumerJoint()->appSummary()->targetAssister()
@@ -25,7 +25,7 @@ class ApplicationSummaryServiceTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_can_summarise_without_finance_position_for_a_commercial_loan_app()
+    public function it_can_summarise_without_finance_position_for_a_commercial_loan_app(): void
     {
         /** @var \App\Models\Application\Application $application */
         $application = Application::factory()->grouped()->commercialEntity()->appSummary()->targetAssister()

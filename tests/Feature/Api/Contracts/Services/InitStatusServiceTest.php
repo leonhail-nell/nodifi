@@ -28,7 +28,7 @@ class InitStatusServiceTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_can_run_init_status_service_with_schema_assertion()
+    public function it_can_run_init_status_service_with_schema_assertion(): void
     {
         $application = Application::latest()->first();
         $application->group()->associate(Group::factory()->create())->save();

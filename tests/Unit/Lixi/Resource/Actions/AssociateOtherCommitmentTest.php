@@ -19,7 +19,7 @@ class AssociateOtherCommitmentTest extends TenantedTestCase
     use InvokesActions;
 
     /** @test */
-    public function it_associates_other_commitments_with_an_application()
+    public function it_associates_other_commitments_with_an_application(): void
     {
         $traveler = LixiTraveler::make()->setApplication(
             Application::factory()->create()
@@ -44,7 +44,7 @@ class AssociateOtherCommitmentTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_associates_other_commitments_with_an_applicant()
+    public function it_associates_other_commitments_with_an_applicant(): void
     {
         $traveler = LixiTraveler::make()->setApplication(
             $application = Application::factory()->create()
@@ -65,7 +65,7 @@ class AssociateOtherCommitmentTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_associates_rent_and_board_correctly()
+    public function it_associates_rent_and_board_correctly(): void
     {
         $traveler = LixiTraveler::make()->setApplication(
             $application = Application::factory()->create()

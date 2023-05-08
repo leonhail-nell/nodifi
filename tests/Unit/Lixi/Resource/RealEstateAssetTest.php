@@ -12,7 +12,7 @@ use Tests\TestCase;
 class RealEstateAssetTest extends TestCase
 {
     /** @test */
-    public function it_identifies_the_net_monthly_rental_income()
+    public function it_identifies_the_net_monthly_rental_income(): void
     {
         $asset = new RealEstateAsset([
             'RentalIncome' => [
@@ -31,7 +31,7 @@ class RealEstateAssetTest extends TestCase
     }
 
     /** @test */
-    public function it_ignores_non_controlling_owners()
+    public function it_ignores_non_controlling_owners(): void
     {
         $asset = new RealEstateAsset([
             'PercentOwned' => [

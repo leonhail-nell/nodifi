@@ -9,7 +9,7 @@ use Illuminate\Support\Facades\Date;
 
 class PepperServiceabilitySeeder extends Seeder
 {
-    public function run()
+    public function run(): void
     {
         $this->command->info('Seeding Pepper serviceability data.');
 

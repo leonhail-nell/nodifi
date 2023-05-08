@@ -7,7 +7,7 @@ use App\Models\Application\Address as ApplicationAddress;
 use App\Models\Application\Occupancy;
 use Illuminate\Support\Facades\Date;
 use Spatie\Snapshots\MatchesSnapshots;
-use Tests\Unit\Lenders\Wisr\ApplicationSubmissionTest;
+use Tests\Unit\Lenders\Wisr\ApplicationSubmission;
 
 /**
  * @group Lenders
@@ -15,12 +15,12 @@ use Tests\Unit\Lenders\Wisr\ApplicationSubmissionTest;
  * @group Lenders-Wisr
  * @group Lenders-Wisr-Mapping
  */
-final class AddressTest extends ApplicationSubmissionTest
+final class AddressTest extends ApplicationSubmission
 {
     use MatchesSnapshots;
 
     /** @test */
-    public function it_correctly_maps_an_address_object()
+    public function it_correctly_maps_an_address_object(): void
     {
         $this->assertMatchesJsonSnapshot(
             Address::fromModel($this->traveler->getApplication()->getPrimaryPerson()->current_occupancy)->toArray()
@@ -28,7 +28,7 @@ final class AddressTest extends ApplicationSubmissionTest
     }
 
     /** @test */
-    public function it_handles_occupancy_with_missing_address()
+    public function it_handles_occupancy_with_missing_address(): void
     {
         $occupancy = $this->traveler->getApplication()->getPrimaryPerson()->current_occupancy;
         $occupancy->address()->delete();
@@ -39,7 +39,7 @@ final class AddressTest extends ApplicationSubmissionTest
     }
 
     /** @test */
-    public function it_sorts_occupancy_correct_order()
+    public function it_sorts_occupancy_correct_order(): void
     {
         $person = $this->traveler->getApplication()->getPrimaryPerson();
         $person->current_occupancy->update([
@@ -72,7 +72,7 @@ final class AddressTest extends ApplicationSubmissionTest
     }
 
     /** @test */
-    public function it_omits_address_that_is_not_from_australia()
+    public function it_omits_address_that_is_not_from_australia(): void
     {
         $occupancy = Occupancy::factory()->previous()->create([
             'address_id' => ApplicationAddress::factory()->newZealand(),
@@ -86,7 +86,7 @@ final class AddressTest extends ApplicationSubmissionTest
      *
      * @dataProvider countryProvider
      */
-    public function it_assumes_empty_country_is_australia(?string $country)
+    public function it_assumes_empty_country_is_australia(?string $country): void
     {
         $occupancy = Occupancy::factory()->previous()->create([
             'address_id' => ApplicationAddress::factory()->create([
@@ -102,7 +102,7 @@ final class AddressTest extends ApplicationSubmissionTest
      *
      * @dataProvider internationalProvider
      */
-    public function it_does_not_permit_a_non_australian_address(string $country)
+    public function it_does_not_permit_a_non_australian_address(string $country): void
     {
         $occupancy = Occupancy::factory()->previous()->create([
             'address_id' => ApplicationAddress::factory()->create([

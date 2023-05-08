@@ -70,11 +70,9 @@ class InitPageService extends Service
 
     /**
      * This will just prepare the data to needed format.
-     *
-     * @param  \Illuminate\Database\Eloquent\Model  $resource
      */
     private function attributesToFields(
-        $resource,
+        Model $resource,
         array $exceptFields = [],
         ?string $resourceType = null,
         ?string $customType = null

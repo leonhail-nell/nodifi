@@ -19,7 +19,7 @@ class LenderContactTest extends TestCase
     ];
 
     /** @test */
-    public function a_lender_has_contacts()
+    public function a_lender_has_contacts(): void
     {
         $lender = Lender::factory()->create();
 

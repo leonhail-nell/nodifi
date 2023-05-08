@@ -10,10 +10,10 @@ use Illuminate\Testing\Assert;
  * @group Lixi
  * @group Lixi-Resource
  */
-class LiabilityTest extends MappingTest
+class LiabilityTest extends Mapping
 {
     /** @test */
-    public function it_calculates_the_monthly_repayment_amount()
+    public function it_calculates_the_monthly_repayment_amount(): void
     {
         $liability = new Liability([
             'Repayment' => [
@@ -40,7 +40,7 @@ class LiabilityTest extends MappingTest
     }
 
     /** @test */
-    public function it_ignores_non_controlling_owners()
+    public function it_ignores_non_controlling_owners(): void
     {
         $liability = new Liability([
             'PercentOwned' => [
@@ -72,7 +72,7 @@ class LiabilityTest extends MappingTest
      *
      * @dataProvider liabilityTypeProvider
      */
-    public function it_correctly_identifies_the_liability_amount(LiabilityType $type, string $field)
+    public function it_correctly_identifies_the_liability_amount(LiabilityType $type, string $field): void
     {
         $liability = new Liability([
             '@Type' => $type->value,
@@ -85,7 +85,7 @@ class LiabilityTest extends MappingTest
     }
 
     /** @test */
-    public function it_identifies_a_secured_mortgage_liability()
+    public function it_identifies_a_secured_mortgage_liability(): void
     {
         $liability = new Liability($this->fixture('secured-liability'));
 

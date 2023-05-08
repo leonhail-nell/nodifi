@@ -8,7 +8,7 @@ use Illuminate\Support\Str;
 
 class Contacts extends JsonResource
 {
-    public function toArray($request)
+    public function toArray($request): array
     {
         return [
             'Broker Support' => LenderContact::collection(

@@ -8,10 +8,8 @@ return new class extends Migration
 {
     /**
      * Run the migrations.
-     *
-     * @return void
      */
-    public function up()
+    public function up(): void
     {
         Schema::table('purchases', function (Blueprint $table) {
             $table->string('make_code', 128)->after('make')->nullable();
@@ -22,10 +20,8 @@ return new class extends Migration
 
     /**
      * Reverse the migrations.
-     *
-     * @return void
      */
-    public function down()
+    public function down(): void
     {
         Schema::table('purchases', function (Blueprint $table) {
             $table->dropColumn(['make_code', 'model_code', 'variant_code']);

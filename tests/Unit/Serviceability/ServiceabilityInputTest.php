@@ -16,7 +16,7 @@ class ServiceabilityInputTest extends TestCase
      *
      * @dataProvider totalMonthlyIncomeProvider
      */
-    public function it_calculates_total_net_monthly_income(array $incomes, Money $total)
+    public function it_calculates_total_net_monthly_income(array $incomes, Money $total): void
     {
         $inputs = $this->serviceabilityInput($incomes);
 
@@ -24,7 +24,7 @@ class ServiceabilityInputTest extends TestCase
     }
 
     /** @test */
-    public function it_calculates_credit_card_expense()
+    public function it_calculates_credit_card_expense(): void
     {
         $inputs = $this->serviceabilityInput();
 
@@ -32,7 +32,7 @@ class ServiceabilityInputTest extends TestCase
     }
 
     /** @test */
-    public function it_calculates_non_borrowing_spouse_income_split()
+    public function it_calculates_non_borrowing_spouse_income_split(): void
     {
         $inputs = $this->serviceabilityInput([
             'netMonthlyTotalIncomePrimaryApplicant' => 10_000,
@@ -47,7 +47,7 @@ class ServiceabilityInputTest extends TestCase
      *
      * @dataProvider hemsProportionateIncomeProvider
      */
-    public function it_calculates_hems_proportionate_income_split(array $inputs, float $split)
+    public function it_calculates_hems_proportionate_income_split(array $inputs, float $split): void
     {
         $inputs = $this->serviceabilityInput($inputs);
 
@@ -59,7 +59,7 @@ class ServiceabilityInputTest extends TestCase
      *
      * @dataProvider usedIncomeProvider
      */
-    public function it_calculates_used_income(array $inputs, Money $usedIncome)
+    public function it_calculates_used_income(array $inputs, Money $usedIncome): void
     {
         $inputs = $this->serviceabilityInput($inputs);
 
@@ -71,7 +71,7 @@ class ServiceabilityInputTest extends TestCase
      *
      * @dataProvider hasNonBorrowingSpouseProvider
      */
-    public function it_determines_if_applicant_has_non_borrowing_spouse(array $inputs, bool $hasNonBorrowingSpouse)
+    public function it_determines_if_applicant_has_non_borrowing_spouse(array $inputs, bool $hasNonBorrowingSpouse): void
     {
         $inputs = $this->serviceabilityInput($inputs);
 
@@ -83,7 +83,7 @@ class ServiceabilityInputTest extends TestCase
      *
      * @dataProvider hemsReferenceProvider
      */
-    public function it_determines_hems_reference(array $inputs, string $hemsReference)
+    public function it_determines_hems_reference(array $inputs, string $hemsReference): void
     {
         $inputs = $this->serviceabilityInput($inputs);
 
@@ -98,7 +98,7 @@ class ServiceabilityInputTest extends TestCase
     public function it_determines_if_non_borrowing_spouse_income_is_entered(
         array $inputs,
         ?bool $nonBorrowingSpouseIncomeEntered
-    ) {
+    ): void {
         $inputs = $this->serviceabilityInput($inputs);
 
         $this->assertSame($nonBorrowingSpouseIncomeEntered, $inputs->nonBorrowingSpouseIncomeEntered());

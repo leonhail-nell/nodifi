@@ -262,7 +262,7 @@ class Person extends Model
     public function incomes(): MorphToMany
     {
         return $this->morphToMany(Income::class, 'incomeable');
-//            ->withPivot('start_date', 'end_date', 'situation'); TODO: Notifi Dave that `situation` field does not exist in `incomeables` table
+        //            ->withPivot('start_date', 'end_date', 'situation'); TODO: Notifi Dave that `situation` field does not exist in `incomeables` table
     }
 
     /**

@@ -32,7 +32,7 @@ class OtherIncomeParserTest extends TestCase
         string $name,
         array $categories,
         string $logo
-    ) {
+    ): void {
         App::make(ParseProductBible::class, [
             'path' => base_path('tests/fixtures/broker-bible/consumer-other-income.csv'),
             'type' => Parser::CONSUMER_OTHER_INCOME,
@@ -56,7 +56,7 @@ class OtherIncomeParserTest extends TestCase
     }
 
     /** @test */
-    public function it_creates_facets_from_the_consumer_other_income_sheet()
+    public function it_creates_facets_from_the_consumer_other_income_sheet(): void
     {
         App::make(ParseProductBible::class, [
             'path' => base_path('tests/fixtures/broker-bible/consumer-other-income.csv'),

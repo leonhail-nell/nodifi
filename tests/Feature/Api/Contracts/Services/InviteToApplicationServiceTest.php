@@ -15,7 +15,7 @@ use Tests\TenantedTestCase;
 class InviteToApplicationServiceTest extends TenantedTestCase
 {
     /** @test */
-    public function it_can_invite_an_applicant_to_an_application_with_schema_assertion()
+    public function it_can_invite_an_applicant_to_an_application_with_schema_assertion(): void
     {
         Mail::fake();
         SmsSender::fake();

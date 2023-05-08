@@ -19,7 +19,7 @@ class LenderTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_returns_the_paginated_list_of_lenders()
+    public function it_returns_the_paginated_list_of_lenders(): void
     {
         $this
             ->withResourceType('lenders')
@@ -29,7 +29,7 @@ class LenderTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_checks_the_schema_format_of_a_single_lender()
+    public function it_checks_the_schema_format_of_a_single_lender(): void
     {
         /** @var \App\Models\Application\Lender $lender */
         $lender = Lender::factory()->create();

@@ -9,6 +9,7 @@ use App\Nodifi\Initialisers\ConsumerIndividual;
 use App\Tenant;
 use App\User;
 use CloudCreativity\LaravelJsonApi\Auth\AuthorizesRequests;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Support\Arr;
@@ -45,7 +46,7 @@ class AuthoriseSalesForceCanvas extends Controller
     ) {
     }
 
-    public function __invoke()
+    public function __invoke(): RedirectResponse
     {
         $this->tenant = $this->tenancy->tenant;
 

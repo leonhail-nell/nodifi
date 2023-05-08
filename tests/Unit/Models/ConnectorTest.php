@@ -14,7 +14,7 @@ use Tests\TenantedTestCase;
 class ConnectorTest extends TenantedTestCase
 {
     /** @test */
-    public function it_encrypts_the_connector_credentials()
+    public function it_encrypts_the_connector_credentials(): void
     {
         /** @var \App\Models\Application\Connector $connector */
         $connector = Connector::factory()->nowFinanceUnsecured()->create([
@@ -27,7 +27,7 @@ class ConnectorTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_decrypts_the_connector_credentials()
+    public function it_decrypts_the_connector_credentials(): void
     {
         /** @var \App\Models\Application\Connector $connector */
         $connector = Connector::factory()->create([
@@ -44,7 +44,7 @@ class ConnectorTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_resolves_credentials_from_a_connector()
+    public function it_resolves_credentials_from_a_connector(): void
     {
         /** @var \App\Models\Application\Connector $connector */
         $connector = Connector::factory()->create([

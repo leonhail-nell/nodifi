@@ -11,7 +11,7 @@ use Illuminate\Support\Facades\Date;
 use Sammyjo20\Saloon\Http\MockResponse;
 use Sammyjo20\SaloonLaravel\Facades\Saloon;
 use Spatie\Enum\Phpunit\EnumAssertions;
-use Tests\Unit\Lenders\Wisr\ApplicationSubmissionTest;
+use Tests\Unit\Lenders\Wisr\ApplicationSubmission;
 
 /**
  * @group Lenders
@@ -19,10 +19,10 @@ use Tests\Unit\Lenders\Wisr\ApplicationSubmissionTest;
  * @group Lenders-Wisr
  * @group Lenders-Wisr-Actions
  */
-final class CheckApplicationStatusTest extends ApplicationSubmissionTest
+final class CheckApplicationStatusTest extends ApplicationSubmission
 {
     /** @test */
-    public function it_handles_a_successful_application_status_check()
+    public function it_handles_a_successful_application_status_check(): void
     {
         $this->app->config->set('services.wisr.settings.check_loan_application.timeout', 60);
 
@@ -45,7 +45,7 @@ final class CheckApplicationStatusTest extends ApplicationSubmissionTest
     }
 
     /** @test */
-    public function it_handles_a_failed_application_status()
+    public function it_handles_a_failed_application_status(): void
     {
         Saloon::fake([
             MockResponse::make(
@@ -57,13 +57,13 @@ final class CheckApplicationStatusTest extends ApplicationSubmissionTest
         $this->traveler->setWisrApplicationId('declined-wisr-application-id');
 
         $this->expectException(LoanApplicationException::class);
-        $this->expectErrorMessageMatches('/^Wisr loan application was unsuccessful/');
+        $this->expectExceptionMessageMatches('/^Wisr loan application was unsuccessful/');
 
         $this->invokeAction(CheckLoanApplicationStatus::class);
     }
 
     /** @test */
-    public function it_handles_a_saving_application_reaching_timeout()
+    public function it_handles_a_saving_application_reaching_timeout(): void
     {
         $this->app->config->set('services.wisr.settings.check_loan_application.timeout', 60);
 

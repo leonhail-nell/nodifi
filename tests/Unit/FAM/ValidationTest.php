@@ -22,7 +22,7 @@ class ValidationTest extends TenantedTestCase
      *
      * @dataProvider validationRelationshipProvider
      */
-    public function it_validates_field_validation_rule_relationships(array $parentData, array $childData)
+    public function it_validates_field_validation_rule_relationships(array $parentData, array $childData): void
     {
         [$parent, , $relationshipToChild] = $parentData;
         [$child, $childRelationshipType, $relationshipToParent] = $childData;

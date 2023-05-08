@@ -9,7 +9,7 @@ use Tests\TenantedTestCase;
 class LenderTest extends TenantedTestCase
 {
     /** @test */
-    public function it_identifies_a_lender_by_quote_algorithm_slug()
+    public function it_identifies_a_lender_by_quote_algorithm_slug(): void
     {
         /** @var \App\Models\Application\Lender $lender */
         $lender = Lender::factory()->create();
@@ -24,7 +24,7 @@ class LenderTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_handles_non_existent_algorighm_slug()
+    public function it_handles_non_existent_algorighm_slug(): void
     {
         $this->assertNull(Lender::fromQuoteAlgorithmSlug('non-existent'));
     }

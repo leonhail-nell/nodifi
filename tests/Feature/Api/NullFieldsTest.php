@@ -42,7 +42,7 @@ class NullFieldsTest extends TenantedTestCase
      *
      * @dataProvider famResourceProvider
      */
-    public function can_create_a_resource_with_all_fields_set_to_null(string $resource)
+    public function can_create_a_resource_with_all_fields_set_to_null(string $resource): void
     {
         if ($resource === 'bid-lenders') {
             $attributes = $this->createBidLender($resource);
@@ -80,7 +80,7 @@ class NullFieldsTest extends TenantedTestCase
         string $method,
         string $relationship,
         string $model
-    ) {
+    ): void {
         $resource = $model::factory()->withApplication()->create();
         $attributes = collect($resource->getAttributes())
             ->except('id', 'created_at', 'updated_at')

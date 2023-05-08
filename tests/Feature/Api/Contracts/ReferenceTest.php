@@ -19,7 +19,7 @@ class ReferenceTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_returns_the_paginated_list_of_references()
+    public function it_returns_the_paginated_list_of_references(): void
     {
         /** @var \App\Models\Application\Reference $reference */
         $reference = Reference::factory()->times(2)->create();
@@ -37,7 +37,7 @@ class ReferenceTest extends TenantedTestCase
      *
      * @dataProvider relationshipDataProvider
      */
-    public function it_sets_valid_relationship_enum_values(?string $relationship)
+    public function it_sets_valid_relationship_enum_values(?string $relationship): void
     {
         /** @var \App\Models\Application\Reference $reference */
         $reference = Reference::factory()->create([
@@ -57,7 +57,7 @@ class ReferenceTest extends TenantedTestCase
      *
      * @dataProvider isBusinessDataProvider
      */
-    public function it_sets_valid_is_business_enum_values(?string $isBusiness)
+    public function it_sets_valid_is_business_enum_values(?string $isBusiness): void
     {
         /** @var \App\Models\Application\Reference $reference */
         $reference = Reference::factory()->create([

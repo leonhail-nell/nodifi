@@ -3,16 +3,16 @@
 namespace Tests\Unit\Lixi\Resource\Mapping;
 
 use App\Nodifi\Lixi\Resources\Package\Content\Application\PersonApplicant\Contact\CurrentAddress;
-use Tests\Unit\Lixi\Resource\MappingTest;
+use Tests\Unit\Lixi\Resource\Mapping;
 
 /**
  * @group Lixi
  * @group Lixi-Mapping
  */
-class CurrentAddressTest extends MappingTest
+class CurrentAddressTest extends Mapping
 {
     /** @test */
-    public function it_correctly_maps_a_current_address()
+    public function it_correctly_maps_a_current_address(): void
     {
         $address = new CurrentAddress($this->fixture('current-address'));
 
@@ -24,7 +24,7 @@ class CurrentAddressTest extends MappingTest
     }
 
     /** @test */
-    public function it_fingerprints_a_address()
+    public function it_fingerprints_a_address(): void
     {
         $address = new CurrentAddress([
             '@HousingStatus' => 'Boarding',

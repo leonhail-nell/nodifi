@@ -18,7 +18,7 @@ class SocietyOneTest extends TestCase
     use HasPayloads;
 
     /** @test */
-    public function it_transforms_run_quote_request_from_society_one()
+    public function it_transforms_run_quote_request_from_society_one(): void
     {
         $dto = SocietyOneRunQuoteResponse::fromSocietyOne(
             $this->fixture('payloads/lender-integrations/requests/run-quote-request-response-society-one')

@@ -13,7 +13,7 @@ use Tests\TenantedTestCase;
 class PersonTest extends TenantedTestCase
 {
     /** @test */
-    public function it_identifies_the_primary_applicant()
+    public function it_identifies_the_primary_applicant(): void
     {
         /** @var \App\Models\Application\Application $application */
         $application = Application::factory()->create();
@@ -39,7 +39,7 @@ class PersonTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_identifies_the_current_occupancy()
+    public function it_identifies_the_current_occupancy(): void
     {
         /** @var \App\Models\Application\Person */
         $person = Person::factory()->create();
@@ -53,7 +53,7 @@ class PersonTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_identifies_the_previous_occupancy()
+    public function it_identifies_the_previous_occupancy(): void
     {
         /** @var \App\Models\Application\Person */
         $person = Person::factory()->create();
@@ -69,7 +69,7 @@ class PersonTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_identifies_the_correct_previous_occupancy()
+    public function it_identifies_the_correct_previous_occupancy(): void
     {
         /** @var \App\Models\Application\Person */
         $person = Person::factory()->create();
@@ -95,7 +95,7 @@ class PersonTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_identifies_a_primary_person_as_an_applicant()
+    public function it_identifies_a_primary_person_as_an_applicant(): void
     {
         $this->assertTrue(
             Person::factory()->primaryPerson()->applicant()->create()->isApplicant()
@@ -111,7 +111,7 @@ class PersonTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_determines_a_person_has_a_drivers_licence()
+    public function it_determines_a_person_has_a_drivers_licence(): void
     {
         $this->assertTrue(
             Person::factory()->withDriversLicence()->create()->hasDriversLicence()
@@ -123,7 +123,7 @@ class PersonTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_determines_a_person_has_a_medicare_card()
+    public function it_determines_a_person_has_a_medicare_card(): void
     {
         $this->assertTrue(
             Person::factory()->withMedicare()->create()->hasMedicare()
@@ -135,7 +135,7 @@ class PersonTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_determines_a_person_has_a_passport()
+    public function it_determines_a_person_has_a_passport(): void
     {
         $this->assertTrue(
             Person::factory()->withPassport()->create()->hasPassport()
@@ -147,7 +147,7 @@ class PersonTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_identifies_if_its_primary_applicant()
+    public function it_identifies_if_its_primary_applicant(): void
     {
         $this->assertTrue(
             Person::factory()->applicant()->create()->isPrimaryApplicant()
@@ -159,7 +159,7 @@ class PersonTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_identifies_if_its_non_primary_applicant()
+    public function it_identifies_if_its_non_primary_applicant(): void
     {
         $this->assertTrue(
             Person::factory()->nonPrimaryApplicant()->create()->isNonPrimaryApplicant()
@@ -175,7 +175,7 @@ class PersonTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_identifies_if_its_non_borrower()
+    public function it_identifies_if_its_non_borrower(): void
     {
         $this->assertTrue(
             Person::factory()->nonBorrowingSpouse()->create()->isNonBorrower()
@@ -191,7 +191,7 @@ class PersonTest extends TenantedTestCase
      *
      * @dataProvider applicantTypeProvider
      */
-    public function it_identifies_applicant_type_false_when_part_kind_is_null(string $assertion)
+    public function it_identifies_applicant_type_false_when_part_kind_is_null(string $assertion): void
     {
         /** @var \App\Models\Application\Person */
         $person = Person::factory()->create();

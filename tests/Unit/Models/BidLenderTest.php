@@ -10,7 +10,7 @@ use Tests\TenantedTestCase;
 class BidLenderTest extends TenantedTestCase
 {
     /** @test */
-    public function it_identifies_the_application_for_a_bid_lender()
+    public function it_identifies_the_application_for_a_bid_lender(): void
     {
         /** @var \App\Models\Application\Application $application */
         $application = Application::factory()->create();

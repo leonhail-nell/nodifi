@@ -22,7 +22,7 @@ class SendEmailTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_can_send_an_email()
+    public function it_can_send_an_email(): void
     {
         $data = (object) [
             'subject' => 'This is the subject',
@@ -44,7 +44,7 @@ class SendEmailTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_can_send_an_email_without_cc()
+    public function it_can_send_an_email_without_cc(): void
     {
         $data = (object) [
             'subject' => 'This is the subject',
@@ -63,7 +63,7 @@ class SendEmailTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_can_send_an_email_without_bcc()
+    public function it_can_send_an_email_without_bcc(): void
     {
         $data = (object) [
             'subject' => 'This is the subject',
@@ -82,7 +82,7 @@ class SendEmailTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_sends_correct_welcome_email()
+    public function it_sends_correct_welcome_email(): void
     {
         config([
             'app.nodifi_cloud_protocol' => 'https',
@@ -103,7 +103,7 @@ class SendEmailTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_sends_correct_error_file_note_email()
+    public function it_sends_correct_error_file_note_email(): void
     {
         $data = (object) [
             'to' => ['salessupport@nodifi.com.au', 'salesforcesupport@nodifi.com.au'],
@@ -132,7 +132,7 @@ class SendEmailTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_sends_correct_forgot_password_user_email()
+    public function it_sends_correct_forgot_password_user_email(): void
     {
         $user = User::factory()->make();
 
@@ -161,7 +161,7 @@ class SendEmailTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_sends_correct_applicant_invite_email()
+    public function it_sends_correct_applicant_invite_email(): void
     {
         /** @var \App\User $user */
         $user = User::factory()->make();
@@ -194,7 +194,7 @@ class SendEmailTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_sends_correct_flow_completed_by_applicant_email()
+    public function it_sends_correct_flow_completed_by_applicant_email(): void
     {
         /** @var \App\User $applicant */
         $applicant = User::factory()->make();
@@ -225,7 +225,7 @@ class SendEmailTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_sends_correct_flow_completed_by_guest_applicant_email()
+    public function it_sends_correct_flow_completed_by_guest_applicant_email(): void
     {
         /** @var \App\Models\Application\Application $application */
         $application = Application::factory()->make();
@@ -250,7 +250,7 @@ class SendEmailTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_sends_correct_sf_error_email()
+    public function it_sends_correct_sf_error_email(): void
     {
         $data = (object) [
             'to' => ['salessupport@nodifi.com.au', 'salesforcesupport@nodifi.com.au'],

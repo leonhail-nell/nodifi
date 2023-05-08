@@ -20,7 +20,7 @@ class AssociateRealEstateIncomeTest extends TenantedTestCase
     use InvokesActions;
 
     /** @test */
-    public function it_associates_real_estate_income()
+    public function it_associates_real_estate_income(): void
     {
         Carbon::setTestNow('2022-06-28');
 

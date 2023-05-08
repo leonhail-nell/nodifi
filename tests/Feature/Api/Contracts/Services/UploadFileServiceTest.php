@@ -17,7 +17,7 @@ class UploadFileServiceTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_can_upload_files_to_application()
+    public function it_can_upload_files_to_application(): void
     {
         /** @var \App\Models\Application\Application */
         $application = Application::factory()->create();

@@ -4,7 +4,7 @@ namespace App\Http\Requests\Api\TransferApplication;
 
 class ApplicableUsersRequest extends ApplicabilityRequest
 {
-    public function rules()
+    public function rules(): array
     {
         return [];
     }

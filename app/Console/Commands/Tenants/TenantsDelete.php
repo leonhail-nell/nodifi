@@ -41,7 +41,7 @@ class TenantsDelete extends Command
      *
      * @return mixed
      */
-    public function handle()
+    public function handle(): void
     {
         $databaseOpt = $this->option('database');
         $forceOpt = $this->option('force');

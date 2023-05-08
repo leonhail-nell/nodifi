@@ -17,7 +17,7 @@ use Tests\TenantedTestCase;
  * @group Regression
  * @group FLEX-6477
  */
-abstract class BaseTest extends TenantedTestCase
+abstract class Base extends TenantedTestCase
 {
     use FiltersJsonApiRequests;
     use MakesJsonApiRequests;
@@ -57,7 +57,7 @@ abstract class BaseTest extends TenantedTestCase
      *
      * @dataProvider userProvider
      */
-    public function it_can_initiate_an_application_flow_for_a_single_applicant_consumer_asset(string $username, int $owningGroup, bool $validGroupOwner)
+    public function it_can_initiate_an_application_flow_for_a_single_applicant_consumer_asset(string $username, int $owningGroup, bool $validGroupOwner): void
     {
         $owner = User::firstWhere('username', $username);
         $group = Group::firstWhere('name', $this->groupName($owningGroup));

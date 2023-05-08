@@ -19,7 +19,7 @@ class AdoptApplicationServiceTest extends TenantedTestCase
     use MocksGuzzle;
 
     /** @test */
-    public function it_can_adopt_an_ownerless_application()
+    public function it_can_adopt_an_ownerless_application(): void
     {
         Event::fake([TriggeredService::class, Adopted::class]);
 
@@ -54,7 +54,7 @@ class AdoptApplicationServiceTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_disallows_b2b_users_from_adopting_application_services()
+    public function it_disallows_b2b_users_from_adopting_application_services(): void
     {
         Event::fake(TriggeredService::class);
 
@@ -78,7 +78,7 @@ class AdoptApplicationServiceTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_cannot_adopt_an_owned_application()
+    public function it_cannot_adopt_an_owned_application(): void
     {
         Event::fake(TriggeredService::class);
 
@@ -109,7 +109,7 @@ class AdoptApplicationServiceTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_requires_a_valid_application_guid()
+    public function it_requires_a_valid_application_guid(): void
     {
         Event::fake(TriggeredService::class);
 
@@ -125,7 +125,7 @@ class AdoptApplicationServiceTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_disallows_guest_access_to_adopt_applications()
+    public function it_disallows_guest_access_to_adopt_applications(): void
     {
         Event::fake(TriggeredService::class);
 

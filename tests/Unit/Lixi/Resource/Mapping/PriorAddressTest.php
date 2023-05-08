@@ -3,16 +3,16 @@
 namespace Tests\Unit\Lixi\Resource\Mapping;
 
 use App\Nodifi\Lixi\Resources\Package\Content\Application\PersonApplicant\Contact\PriorAddress;
-use Tests\Unit\Lixi\Resource\MappingTest;
+use Tests\Unit\Lixi\Resource\Mapping;
 
 /**
  * @group Lixi
  * @group Lixi-Mapping
  */
-class PriorAddressTest extends MappingTest
+class PriorAddressTest extends Mapping
 {
     /** @test */
-    public function it_correctly_maps_prior_address()
+    public function it_correctly_maps_prior_address(): void
     {
         $address = new PriorAddress($this->fixture('prior-address'));
 
@@ -25,7 +25,7 @@ class PriorAddressTest extends MappingTest
     }
 
     /** @test */
-    public function it_fingerprints_a_address()
+    public function it_fingerprints_a_address(): void
     {
         $address = new PriorAddress([
             '@EndDate' => '2018-06-01',

@@ -19,7 +19,7 @@ class AssisterSubmissionTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_returns_the_paginated_list_of_assister_submission()
+    public function it_returns_the_paginated_list_of_assister_submission(): void
     {
         /** @var \App\Models\Application\AssisterSubmission $assister_submission */
         $assister_submission = AssisterSubmission::factory()->times(2)->setSfOpportunityId()->create();
@@ -33,7 +33,7 @@ class AssisterSubmissionTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_checks_the_schema_format_of_a_single_assister_submission()
+    public function it_checks_the_schema_format_of_a_single_assister_submission(): void
     {
         /** @var \App\Models\Application\AssisterSubmission $assister_submission */
         $assister_submission = AssisterSubmission::factory()->setSfOpportunityId()->create();
@@ -51,7 +51,7 @@ class AssisterSubmissionTest extends TenantedTestCase
      *
      * @dataProvider activeProvider
      */
-    public function it_sets_valid_active_enum_values(?string $active)
+    public function it_sets_valid_active_enum_values(?string $active): void
     {
         /** @var \App\Models\Application\AssisterSubmission $assister_submission */
         $assister_submission = AssisterSubmission::factory()->setSfOpportunityId()->create([

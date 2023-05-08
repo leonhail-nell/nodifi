@@ -8,6 +8,7 @@ use App\Http\Helpers\DataHelpers;
 use App\User;
 use Exception;
 use Illuminate\Foundation\Auth\ResetsPasswords;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Password;
@@ -52,7 +53,7 @@ class ResetPasswordController extends Controller
         ];
     }
 
-    public function resetPassword(Request $request)
+    public function resetPassword(Request $request): JsonResponse
     {
         $data = DataHelpers::sanitiseConfirmPasswordPayload($request->input());
         $input = data_get($data, 'data.attributes');

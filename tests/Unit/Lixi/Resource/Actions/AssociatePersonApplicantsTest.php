@@ -20,7 +20,7 @@ class AssociatePersonApplicantsTest extends TenantedTestCase
     use InvokesActions;
 
     /** @test */
-    public function it_associates_person_applicants()
+    public function it_associates_person_applicants(): void
     {
         $traveler = LixiTraveler::make()->setApplication(
             $application = Application::factory()->withLoan()->create()
@@ -48,7 +48,7 @@ class AssociatePersonApplicantsTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_associates_proof_of_identity()
+    public function it_associates_proof_of_identity(): void
     {
         $traveler = LixiTraveler::make()->setApplication(
             $application = Application::factory()->withLoan()->create()
@@ -74,7 +74,7 @@ class AssociatePersonApplicantsTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_correctly_sets_applicant_parts()
+    public function it_correctly_sets_applicant_parts(): void
     {
         $traveler = LixiTraveler::make()->setApplication(
             $application = Application::factory()->withLoan()->create()
@@ -116,7 +116,7 @@ class AssociatePersonApplicantsTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_correctly_sorts_applicants_by_primary_when_out_of_order()
+    public function it_correctly_sorts_applicants_by_primary_when_out_of_order(): void
     {
         $package = $this->fixture('lixi/package/mycrm-trust-applicants');
 
@@ -163,7 +163,7 @@ class AssociatePersonApplicantsTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_picks_the_first_applicant_when_nobody_is_primary()
+    public function it_picks_the_first_applicant_when_nobody_is_primary(): void
     {
         $package = $this->fixture('lixi/package/mycrm-trust-applicants');
 

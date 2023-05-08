@@ -20,7 +20,7 @@ class GeddaTest extends CalculatorTestCase
     }
 
     /** @test */
-    public function it_identifies_calculator_defaults()
+    public function it_identifies_calculator_defaults(): void
     {
         $calculator = $this->calculator($this->serviceabilityInput());
 
@@ -35,7 +35,7 @@ class GeddaTest extends CalculatorTestCase
     }
 
     /** @test */
-    public function it_services_a_single_applicant_with_no_dependants()
+    public function it_services_a_single_applicant_with_no_dependants(): void
     {
         $calculator = $this->calculator($this->singleApplicantInput());
 
@@ -61,7 +61,7 @@ class GeddaTest extends CalculatorTestCase
     }
 
     /** @test */
-    public function it_services_a_joint_applicant_with_no_dependants()
+    public function it_services_a_joint_applicant_with_no_dependants(): void
     {
         $calculator = $this->calculator($this->jointApplicantInput());
 
@@ -87,7 +87,7 @@ class GeddaTest extends CalculatorTestCase
     }
 
     /** @test */
-    public function it_services_a_single_applicant_with_dependants()
+    public function it_services_a_single_applicant_with_dependants(): void
     {
         $calculator = $this->calculator($this->singleApplicantInput(1));
 
@@ -113,7 +113,7 @@ class GeddaTest extends CalculatorTestCase
     }
 
     /** @test */
-    public function it_services_a_joint_applicant_with_dependants()
+    public function it_services_a_joint_applicant_with_dependants(): void
     {
         $calculator = $this->calculator($this->jointApplicantInput(1));
 
@@ -139,7 +139,7 @@ class GeddaTest extends CalculatorTestCase
     }
 
     /** @test */
-    public function it_services_a_single_applicant_with_nbs_with_dependants()
+    public function it_services_a_single_applicant_with_nbs_with_dependants(): void
     {
         $calculator = $this->calculator($this->nonBorrowingSpouseInput(2));
 
@@ -165,7 +165,7 @@ class GeddaTest extends CalculatorTestCase
     }
 
     /** @test */
-    public function it_services_a_single_applicant_with_nbs_with_no_dependants()
+    public function it_services_a_single_applicant_with_nbs_with_no_dependants(): void
     {
         $calculator = $this->calculator($this->nonBorrowingSpouseInput());
 

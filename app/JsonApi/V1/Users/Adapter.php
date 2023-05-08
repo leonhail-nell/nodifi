@@ -25,7 +25,7 @@ class Adapter extends BaseAdapter
         $this->meService = new MeService(Auth::user());
     }
 
-    protected function filter($query, $filters)
+    protected function filter($query, $filters): void
     {
         parent::filter($query, $filters);
 
@@ -76,13 +76,14 @@ class Adapter extends BaseAdapter
             return;
         }
 
+        /** @var \App\User */
         $authUser = Auth::user();
 
         // * CHECKS IF AN AUTH USER CAN ASSIGN A ROLE TO A USER
 
         $roles = Resources::getClass('roles');
 
-        $assigners = $authUser ? $authUser->roles()->where('active', 1)->pluck('id')->toArray() : [];
+        $assigners = $authUser?->roles()->where('active', 1)->pluck('id')->toArray() ?: [];
         $assigners[] = '6-1'; //  add base assignables
 
         foreach ($assignees as $data) {

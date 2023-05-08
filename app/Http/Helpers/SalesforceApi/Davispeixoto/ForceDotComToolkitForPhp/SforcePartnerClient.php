@@ -50,9 +50,8 @@ class SforcePartnerClient extends SforceBaseClient
      * Adds one or more new individual objects to your organization's data.
      *
      * @param  array  $sObjects Array of one or more sObjects (up to 200) to create.
-     * @return SaveResult
      */
-    public function create($sObjects)
+    public function create(array $sObjects): SaveResult
     {
         $arg = new stdClass;
         foreach ($sObjects as $sObject) {
@@ -68,11 +67,10 @@ class SforcePartnerClient extends SforceBaseClient
     /**
      * Merge records.
      *
-     * @param  stdclass  $mergeRequest
      * @param  string  $type
      * @return mixed
      */
-    public function merge($mergeRequest)
+    public function merge(stdclass $mergeRequest)
     {
         if (isset($mergeRequest->masterRecord)) {
             if (isset($mergeRequest->masterRecord->fields)) {
@@ -85,10 +83,7 @@ class SforcePartnerClient extends SforceBaseClient
         }
     }
 
-    /**
-     * @param  array  $request
-     */
-    public function sendSingleEmail($request)
+    public function sendSingleEmail(array $request)
     {
         if (is_array($request)) {
             $messages = [];
@@ -107,10 +102,7 @@ class SforcePartnerClient extends SforceBaseClient
         }
     }
 
-    /**
-     * @param  array  $request
-     */
-    public function sendMassEmail($request)
+    public function sendMassEmail(array $request)
     {
         $arg = new stdClass();
         if (is_array($request)) {
@@ -134,9 +126,8 @@ class SforcePartnerClient extends SforceBaseClient
      * Updates one or more new individual objects to your organization's data.
      *
      * @param array sObjects    Array of sObjects
-     * @return UpdateResult
      */
-    public function update($sObjects)
+    public function update($sObjects): UpdateResult
     {
         $arg = new stdClass;
         foreach ($sObjects as $sObject) {
@@ -157,9 +148,8 @@ class SforcePartnerClient extends SforceBaseClient
      *
      * @param  string  $ext_Id External Id
      * @param  array  $sObjects Array of sObjects
-     * @return UpsertResult
      */
-    public function upsert($ext_Id, $sObjects)
+    public function upsert(string $ext_Id, array $sObjects): UpsertResult
     {
         $arg = new stdClass;
         $arg->externalIDFieldName = new \SoapVar($ext_Id, XSD_STRING, 'string', 'http://www.w3.org/2001/XMLSchema');
@@ -173,22 +163,15 @@ class SforcePartnerClient extends SforceBaseClient
         return parent::_upsert($arg);
     }
 
-    /**
-     * @param  string  $fieldList
-     * @param  string  $sObjectType
-     * @param  array  $ids
-     * @return string
-     */
-    public function retrieve($fieldList, $sObjectType, $ids)
+    public function retrieve(string $fieldList, string $sObjectType, array $ids): string
     {
         return $this->_retrieveResult(parent::retrieve($fieldList, $sObjectType, $ids));
     }
 
     /**
      * @param  mixed  $response
-     * @return array
      */
-    private function _retrieveResult($response)
+    private function _retrieveResult($response): array
     {
         $arr = [];
         if (is_array($response)) {

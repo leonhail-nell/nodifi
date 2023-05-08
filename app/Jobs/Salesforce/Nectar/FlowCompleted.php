@@ -21,7 +21,7 @@ class FlowCompleted extends SalesforcePush implements ShouldQueue
 
     protected SalesforceOpportunity $opportunity;
 
-    public function handle()
+    public function handle(): void
     {
         $this->opportunity = SalesforceOpportunity::fromOpportunity(
             $this->application,

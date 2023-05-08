@@ -21,7 +21,7 @@ use Tests\Concerns\FactoryHelpers;
 use Tests\Concerns\YieldsResources;
 use Tests\TenantedTestCase;
 
-abstract class FamResourceTest extends TenantedTestCase
+abstract class FamResource extends TenantedTestCase
 {
     use AttachesRelatedResources;
     use AuthenticatesApiUsers;
@@ -77,7 +77,7 @@ abstract class FamResourceTest extends TenantedTestCase
      *
      * @dataProvider famResourceProvider
      **/
-    public function can_create_a_resource(string $resource, string $relationship)
+    public function can_create_a_resource(string $resource, string $relationship): void
     {
         if ($resource === 'bid-lenders') {
             $this->canCreateBidLender();
@@ -119,7 +119,7 @@ abstract class FamResourceTest extends TenantedTestCase
         string $method,
         string $relationship,
         string $model
-    ) {
+    ): void {
         $related = $this->attachRelationship($resource, $method, application: null, model: $model);
 
         $this
@@ -138,7 +138,7 @@ abstract class FamResourceTest extends TenantedTestCase
         string $method,
         string $relationship,
         string $model
-    ) {
+    ): void {
         $related = $this->attachRelationship($resource, $method, application: null, model: $model);
 
         $payload = $this->payload("fam/update-{$resource}", [
@@ -172,7 +172,7 @@ abstract class FamResourceTest extends TenantedTestCase
         string $method,
         string $relationship,
         string $model
-    ) {
+    ): void {
         $related = $this->attachRelationship($resource, $method, application: null, model: $model);
 
         $this

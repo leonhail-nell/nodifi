@@ -13,7 +13,7 @@ class ExpandServiceTest extends TenantedTestCase
     use WithFaker;
 
     /** @test */
-    public function it_can_run_the_lead_expand_service_with_schema_assertion()
+    public function it_can_run_the_lead_expand_service_with_schema_assertion(): void
     {
         /** @var \App\Models\Application\Lead $lead */
         $lead = Lead::factory()->create();

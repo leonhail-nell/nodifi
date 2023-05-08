@@ -4,16 +4,16 @@ namespace Tests\Unit\Lixi\Resource\Mapping;
 
 use App\Nodifi\Lixi\Resources\Package\Content\Application\PersonApplicant\Employment\SelfEmployed\BusinessIncome;
 use Illuminate\Testing\Assert;
-use Tests\Unit\Lixi\Resource\MappingTest;
+use Tests\Unit\Lixi\Resource\Mapping;
 
 /**
  * @group Lixi
  * @group Lixi-Mapping
  */
-class SelfEmployedIncomeTest extends MappingTest
+class SelfEmployedIncomeTest extends Mapping
 {
     /** @test */
-    public function it_correctly_maps_self_employed_income()
+    public function it_correctly_maps_self_employed_income(): void
     {
         $income = new BusinessIncome($this->fixture('self-employed-income'));
 

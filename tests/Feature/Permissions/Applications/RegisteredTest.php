@@ -27,7 +27,7 @@ class RegisteredTest extends TenantedTestCase
     }
 
     /** @test */
-    public function can_create_a_new_application()
+    public function can_create_a_new_application(): void
     {
         $this
             ->withResourceType('applications')
@@ -41,7 +41,7 @@ class RegisteredTest extends TenantedTestCase
     }
 
     /** @test */
-    public function can_read_an_application()
+    public function can_read_an_application(): void
     {
         /** @var \App\Models\Application $application */
         $application = $this->actor->applications()->save(
@@ -57,7 +57,7 @@ class RegisteredTest extends TenantedTestCase
     }
 
     /** @test */
-    public function can_update_an_application()
+    public function can_update_an_application(): void
     {
         /** @var \App\Models\Application\Person $person */
         $person = Person::factory()->create();
@@ -85,7 +85,7 @@ class RegisteredTest extends TenantedTestCase
     }
 
     /** @test */
-    public function cannot_delete_an_application()
+    public function cannot_delete_an_application(): void
     {
         /** @var \App\Models\Application $application */
         $application = $this->actor->applications()->save(
@@ -105,7 +105,7 @@ class RegisteredTest extends TenantedTestCase
     }
 
     /** @test */
-    public function cannot_read_an_application_belonging_to_somebody_else()
+    public function cannot_read_an_application_belonging_to_somebody_else(): void
     {
         /** @var \App\Models\Application $application */
         $application = Application::factory()->owned()->create();
@@ -117,7 +117,7 @@ class RegisteredTest extends TenantedTestCase
     }
 
     /** @test */
-    public function cannot_update_an_application_belonging_to_somebody_else()
+    public function cannot_update_an_application_belonging_to_somebody_else(): void
     {
         /** @var \App\Models\Application\Person $person */
         $person = Person::factory()->create();
@@ -139,7 +139,7 @@ class RegisteredTest extends TenantedTestCase
     }
 
     /** @test */
-    public function cannot_delete_an_application_belonging_to_somebody_else()
+    public function cannot_delete_an_application_belonging_to_somebody_else(): void
     {
         /** @var \App\Models\Application $application */
         $application = Application::factory()->owned()->create();

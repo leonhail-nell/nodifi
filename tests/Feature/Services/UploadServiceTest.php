@@ -25,7 +25,7 @@ class UploadServiceTest extends TenantedTestCase
     }
 
     /** @test */
-    public function should_require_authorization_when_running_upload_service()
+    public function should_require_authorization_when_running_upload_service(): void
     {
         $this
             ->postJson(route('run-service', 'upload'), [])
@@ -33,7 +33,7 @@ class UploadServiceTest extends TenantedTestCase
     }
 
     /** @test */
-    public function should_require_data_payload_when_running_upload_service()
+    public function should_require_data_payload_when_running_upload_service(): void
     {
         $this
             ->postJson(route('run-service', 'upload'), [], $this->authenticateAs($this->resolveActor('user')))
@@ -41,7 +41,7 @@ class UploadServiceTest extends TenantedTestCase
     }
 
     /** @test */
-    public function should_be_able_to_upload_files_to_application_guid()
+    public function should_be_able_to_upload_files_to_application_guid(): void
     {
         /** @var \App\Models\Application\Application */
         $application = Application::factory()->create();
@@ -78,7 +78,7 @@ class UploadServiceTest extends TenantedTestCase
     }
 
     /** @test */
-    public function should_require_valid_application_when_running_upload_service()
+    public function should_require_valid_application_when_running_upload_service(): void
     {
         $this
             ->postJson(route('run-service', 'upload'), ['application' => 'a-random-invalid-application'], $this->authenticateAs($this->resolveActor('user')))
@@ -87,7 +87,7 @@ class UploadServiceTest extends TenantedTestCase
     }
 
     /** @test */
-    public function should_require_valid_files_when_running_upload_service()
+    public function should_require_valid_files_when_running_upload_service(): void
     {
         $this
             ->postJson(route('run-service', 'upload'), ['files' => ['a-random-invalid-file']], $this->authenticateAs($this->resolveActor('user')))
@@ -96,7 +96,7 @@ class UploadServiceTest extends TenantedTestCase
     }
 
     /** @test */
-    public function should_require_valid_prefix_when_running_upload_service()
+    public function should_require_valid_prefix_when_running_upload_service(): void
     {
         $this
             ->postJson(route('run-service', 'upload'), ['prefix' => null], $this->authenticateAs($this->resolveActor('user')))
@@ -105,7 +105,7 @@ class UploadServiceTest extends TenantedTestCase
     }
 
     /** @test */
-    public function should_validate_max_file_size_when_running_upload_service()
+    public function should_validate_max_file_size_when_running_upload_service(): void
     {
         /** @var \App\Models\Application\Application */
         $application = Application::factory()->create();
@@ -130,7 +130,7 @@ class UploadServiceTest extends TenantedTestCase
      *
      * @dataProvider validFileCustomMimeTypeDataProvider
      */
-    public function should_allow_valid_mimetype_when_running_upload_service(Closure $createFile)
+    public function should_allow_valid_mimetype_when_running_upload_service(Closure $createFile): void
     {
         /** @var \App\Models\Application\Application */
         $application = Application::factory()->create();
@@ -155,7 +155,7 @@ class UploadServiceTest extends TenantedTestCase
      *
      * @dataProvider invalidFileCustomMimeTypeDataProvider
      */
-    public function should_not_allow_invalid_mimetype_when_running_upload_service(Closure $createFile)
+    public function should_not_allow_invalid_mimetype_when_running_upload_service(Closure $createFile): void
     {
         /** @var \App\Models\Application\Application */
         $application = Application::factory()->create();

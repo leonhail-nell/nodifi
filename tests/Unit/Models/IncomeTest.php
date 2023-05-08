@@ -9,7 +9,7 @@ use Tests\TenantedTestCase;
 class IncomeTest extends TenantedTestCase
 {
     /** @test */
-    public function it_identifies_current_income()
+    public function it_identifies_current_income(): void
     {
         $this->assertTrue(
             Income::factory()->currentPaygEmployment()->create()->isCurrent()
@@ -17,7 +17,7 @@ class IncomeTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_identifies_secondary_income()
+    public function it_identifies_secondary_income(): void
     {
         $this->assertTrue(
             Income::factory()->secondaryPaygEmployment()->create()->isSecondary()
@@ -25,7 +25,7 @@ class IncomeTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_identifies_previous_income()
+    public function it_identifies_previous_income(): void
     {
         $this->assertTrue(
             Income::factory()->previousPaygEmployment()->create()->isPrevious()
@@ -33,7 +33,7 @@ class IncomeTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_handles_null_income_situation()
+    public function it_handles_null_income_situation(): void
     {
         $this->assertFalse(Income::factory()->create(['income_situation' => null])->isCurrent());
         $this->assertFalse(Income::factory()->create(['income_situation' => null])->isSecondary());
@@ -45,13 +45,13 @@ class IncomeTest extends TenantedTestCase
      *
      * @dataProvider centreLinksProvider
      */
-    public function it_identifies_centre_link(callable $kind, bool $assertion)
+    public function it_identifies_centre_link(callable $kind, bool $assertion): void
     {
         $this->assertSame($assertion, Income::make(['kind_id' => $kind()])->isCentreLink());
     }
 
     /** @test */
-    public function it_identifies_income_entity_when_kind_not_set()
+    public function it_identifies_income_entity_when_kind_not_set(): void
     {
         $income = Income::factory()->make([
             'kind_id' => null,
@@ -62,7 +62,7 @@ class IncomeTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_identifies_self_employed_entity_name()
+    public function it_identifies_self_employed_entity_name(): void
     {
         $income = Income::factory()->selfEmployed()->make([
             'employer_name' => 'Kramerica Industries',
@@ -73,7 +73,7 @@ class IncomeTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_identifies_payg_entity_name()
+    public function it_identifies_payg_entity_name(): void
     {
         $income = Income::factory()->currentPaygEmployment()->make([
             'employer_name' => 'Kramerica Industries',
@@ -83,7 +83,7 @@ class IncomeTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_identifies_payg_entity_when_employer_is_null()
+    public function it_identifies_payg_entity_when_employer_is_null(): void
     {
         $income = Income::factory()->currentPaygEmployment()->make([
             'employer_name' => null,
@@ -97,7 +97,7 @@ class IncomeTest extends TenantedTestCase
      *
      * @dataProvider paygEmploymentProvider
      */
-    public function it_identifies_payg_employment(callable $kind, bool $assertion)
+    public function it_identifies_payg_employment(callable $kind, bool $assertion): void
     {
         $this->assertSame($assertion, Income::make(['kind_id' => $kind()])->isPAYGEmployment());
     }

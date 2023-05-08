@@ -32,7 +32,7 @@ class ConnectorsController
         );
     }
 
-    public function update(UpdateConnectorRequest $request, Connector $connector)
+    public function update(UpdateConnectorRequest $request, Connector $connector): Response
     {
         $connector->update([
             'settings' => $connector->type->makeCredentials($request->input('settings')),
@@ -41,7 +41,7 @@ class ConnectorsController
         return response()->noContent(Response::HTTP_OK);
     }
 
-    public function destroy(DeleteConnectorRequest $request, Connector $connector)
+    public function destroy(DeleteConnectorRequest $request, Connector $connector): Response
     {
         $connector->delete();
 

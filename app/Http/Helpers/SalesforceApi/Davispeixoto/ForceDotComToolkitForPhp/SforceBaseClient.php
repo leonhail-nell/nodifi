@@ -123,7 +123,7 @@ class SforceBaseClient
      *                       SoapClient constructor. @see
      *                       http://php.net/manual/en/soapclient.soapclient.php
      */
-    public function createConnection($wsdl, $proxy = null, $soap_options = [])
+    public function createConnection(string $wsdl, object $proxy = null, array $soap_options = [])
     {
         // use correct version comparison
         if (version_compare(PHP_VERSION, '5.3', '<')) {
@@ -169,9 +169,8 @@ class SforceBaseClient
      *
      * @param  string  $username Username
      * @param  string  $password Password
-     * @return LoginResult
      */
-    public function login($username, $password)
+    public function login(string $username, string $password): LoginResult
     {
         $this->sforce->__setSoapHeaders(null);
         if ($this->callOptions != null) {
@@ -192,10 +191,8 @@ class SforceBaseClient
 
     /**
      * log outs from the salseforce system`.
-     *
-     * @return LogoutResult
      */
-    public function logout()
+    public function logout(): LogoutResult
     {
         $this->setHeaders('logout');
         $arg = new stdClass();
@@ -205,10 +202,8 @@ class SforceBaseClient
 
     /**
      *invalidate Sessions from the salseforce system`.
-     *
-     * @return invalidateSessionsResult
      */
-    public function invalidateSessions()
+    public function invalidateSessions(): invalidateSessionsResult
     {
         $this->setHeaders('invalidateSessions');
         $arg = new stdClass();
@@ -234,7 +229,7 @@ class SforceBaseClient
      *
      * @param  string  $location Location
      */
-    public function setEndpoint($location)
+    public function setEndpoint(string $location)
     {
         $this->location = $location;
         $this->sforce->__setLocation($location);
@@ -638,9 +633,8 @@ class SforceBaseClient
      * Converts a Lead into an Account, Contact, or (optionally) an Opportunity.
      *
      * @param  array  $leadConverts Array of LeadConvert
-     * @return LeadConvertResult
      */
-    public function convertLead($leadConverts)
+    public function convertLead(array $leadConverts): LeadConvertResult
     {
         $this->setHeaders('convertLead');
         $arg = new stdClass();
@@ -670,9 +664,8 @@ class SforceBaseClient
      * Deletes one or more new individual objects to your organization's data.
      *
      * @param  array  $ids Array of fields
-     * @return DeleteResult
      */
-    public function delete($ids)
+    public function delete(array $ids): DeleteResult
     {
         $this->setHeaders('delete');
         $arg = new stdClass();
@@ -685,9 +678,8 @@ class SforceBaseClient
      * Deletes one or more new individual objects to your organization's data.
      *
      * @param  array  $ids Array of fields
-     * @return DeleteResult
      */
-    public function undelete($ids)
+    public function undelete(array $ids): DeleteResult
     {
         $this->setHeaders('undelete');
         $arg = new stdClass();
@@ -700,9 +692,8 @@ class SforceBaseClient
      * Deletes one or more new individual objects to your organization's data.
      *
      * @param  array  $ids Array of fields
-     * @return DeleteResult
      */
-    public function emptyRecycleBin($ids)
+    public function emptyRecycleBin(array $ids): DeleteResult
     {
         $this->setHeaders();
         $arg = new stdClass();
@@ -713,11 +704,8 @@ class SforceBaseClient
 
     /**
      * Process Submit Request for Approval.
-     *
-     * @param  array  $processRequestArray
-     * @return ProcessResult
      */
-    public function processSubmitRequest($processRequestArray)
+    public function processSubmitRequest(array $processRequestArray): ProcessResult
     {
         if (is_array($processRequestArray)) {
             foreach ($processRequestArray as &$process) {
@@ -737,11 +725,8 @@ class SforceBaseClient
 
     /**
      * Process Work Item Request for Approval.
-     *
-     * @param  array  $processRequestArray
-     * @return ProcessResult
      */
-    public function processWorkitemRequest($processRequestArray)
+    public function processWorkitemRequest(array $processRequestArray): ProcessResult
     {
         if (is_array($processRequestArray)) {
             foreach ($processRequestArray as &$process) {
@@ -761,10 +746,8 @@ class SforceBaseClient
 
     /**
      * Retrieves a list of available objects for your organization's data.
-     *
-     * @return DescribeGlobalResult
      */
-    public function describeGlobal()
+    public function describeGlobal(): DescribeGlobalResult
     {
         $this->setHeaders('describeGlobal');
 
@@ -779,9 +762,8 @@ class SforceBaseClient
      * and layout editability affects which fields appear in a layout.
      *
      * @param string Type   Object Type
-     * @return DescribeLayoutResult
      */
-    public function describeLayout($type, array $recordTypeIds = null)
+    public function describeLayout($type, array $recordTypeIds = null): DescribeLayoutResult
     {
         $this->setHeaders('describeLayout');
         $arg = new stdClass();
@@ -798,9 +780,8 @@ class SforceBaseClient
      * object.
      *
      * @param  string  $type Object type
-     * @return DescribsSObjectResult
      */
-    public function describeSObject($type)
+    public function describeSObject(string $type): DescribsSObjectResult
     {
         $this->setHeaders('describeSObject');
         $arg = new stdClass();
@@ -814,9 +795,8 @@ class SforceBaseClient
      * and object properties) for the specified object or array of objects.
      *
      * @param  array  $arrayOfTypes Array of object types.
-     * @return DescribsSObjectResult
      */
-    public function describeSObjects($arrayOfTypes)
+    public function describeSObjects(array $arrayOfTypes): DescribsSObjectResult
     {
         $this->setHeaders('describeSObjects');
 
@@ -827,10 +807,8 @@ class SforceBaseClient
      * The describeTabs call returns information about the standard apps and
      * custom apps, if any, available for the user who sends the call, including
      * the list of tabs defined for each app.
-     *
-     * @return DescribeTabSetResult
      */
-    public function describeTabs()
+    public function describeTabs(): DescribeTabSetResult
     {
         $this->setHeaders('describeTabs');
 
@@ -842,9 +820,8 @@ class SforceBaseClient
      * admin panel, after adding category group and assign it to Answers or Knowledge Articles.
      *
      * @param  string  $sObjectType sObject Type
-     * @return DescribeDataCategoryGroupResult
      */
-    public function describeDataCategoryGroups($sObjectType)
+    public function describeDataCategoryGroups(string $sObjectType): DescribeDataCategoryGroupResult
     {
         $this->setHeaders('describeDataCategoryGroups');
         $arg = new stdClass();
@@ -858,9 +835,8 @@ class SforceBaseClient
      *
      * @param  DataCategoryGroupSobjectTypePair  $pairs
      * @param  bool  $topCategoriesOnly Object Type
-     * @return DescribeLayoutResult
      */
-    public function describeDataCategoryGroupStructures(array $pairs, $topCategoriesOnly)
+    public function describeDataCategoryGroupStructures(array $pairs, bool $topCategoriesOnly): DescribeLayoutResult
     {
         $this->setHeaders('describeDataCategoryGroupStructures');
         $arg = new stdClass();
@@ -878,9 +854,8 @@ class SforceBaseClient
      * @param  string  $type Ojbect type
      * @param  string  $startDate Start date
      * @param  string  $endDate End Date
-     * @return GetDeletedResult
      */
-    public function getDeleted($type, $startDate, $endDate)
+    public function getDeleted(string $type, string $startDate, string $endDate): GetDeletedResult
     {
         $this->setHeaders('getDeleted');
         $arg = new stdClass();
@@ -898,9 +873,8 @@ class SforceBaseClient
      * @param  string  $type Ojbect type
      * @param  string  $startDate Start date
      * @param  string  $endDate End Date
-     * @return GetUpdatedResult
      */
-    public function getUpdated($type, $startDate, $endDate)
+    public function getUpdated(string $type, string $startDate, string $endDate): GetUpdatedResult
     {
         $this->setHeaders('getUpdated');
         $arg = new stdClass();
@@ -917,9 +891,8 @@ class SforceBaseClient
      *
      * @param  string  $query Query String
      * @param  QueryOptions  $queryOptions Batch size limit.  OPTIONAL
-     * @return QueryResult
      */
-    public function query($query)
+    public function query(string $query): QueryResult
     {
         $this->setHeaders('query');
         $raw = $this->sforce->query([
@@ -936,9 +909,8 @@ class SforceBaseClient
      *
      * @param  string  $queryLocator Represents the server-side cursor that tracks the current processing location in the query result set.
      * @param  QueryOptions  $queryOptions Batch size limit.  OPTIONAL
-     * @return QueryResult
      */
-    public function queryMore($queryLocator)
+    public function queryMore(string $queryLocator): QueryResult
     {
         $this->setHeaders('queryMore');
         $arg = new stdClass();
@@ -955,9 +927,8 @@ class SforceBaseClient
      *
      * @param  string  $query Query String
      * @param  QueryOptions  $queryOptions Batch size limit.  OPTIONAL
-     * @return QueryResult
      */
-    public function queryAll($query, $queryOptions = null)
+    public function queryAll(string $query, QueryOptions $queryOptions = null): QueryResult
     {
         $this->setHeaders('queryAll');
         $raw = $this->sforce->queryAll([
@@ -977,7 +948,7 @@ class SforceBaseClient
      * @param  array  $ids Array of one or more IDs of the objects to retrieve.
      * @return sObject[]
      */
-    public function retrieve($fieldList, $sObjectType, $ids)
+    public function retrieve(string $fieldList, string $sObjectType, array $ids): array
     {
         $this->setHeaders('retrieve');
         $arg = new stdClass();
@@ -992,9 +963,8 @@ class SforceBaseClient
      * Executes a text search in your organization's data.
      *
      * @param  string  $searchString Search string that specifies the text expression to search for.
-     * @return SearchResult
      */
-    public function search($searchString)
+    public function search(string $searchString): SearchResult
     {
         $this->setHeaders('search');
         $arg = new stdClass();
@@ -1005,10 +975,8 @@ class SforceBaseClient
 
     /**
      * Retrieves the current system timestamp (GMT) from the Web service.
-     *
-     * @return timestamp
      */
-    public function getServerTimestamp()
+    public function getServerTimestamp(): timestamp
     {
         $this->setHeaders('getServerTimestamp');
 
@@ -1028,7 +996,7 @@ class SforceBaseClient
      * @param  string  $userId ID of the User.
      * @param  string  $password New password
      */
-    public function setPassword($userId, $password)
+    public function setPassword(string $userId, string $password)
     {
         $this->setHeaders('setPassword');
         $arg = new stdClass();
@@ -1042,9 +1010,8 @@ class SforceBaseClient
      * Changes a user's password to a system-generated value.
      *
      * @param  string  $userId Id of the User
-     * @return password
      */
-    public function resetPassword($userId)
+    public function resetPassword(string $userId): password
     {
         $this->setHeaders('resetPassword');
         $arg = new stdClass();

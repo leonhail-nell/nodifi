@@ -13,7 +13,7 @@ use Illuminate\Support\Facades\Date;
 
 class FLX8952ExpandLeads extends Seeder
 {
-    public function run()
+    public function run(): void
     {
         $this->getBuilder()->each(function (Application $application) {
             $lead = $application->leads->first();

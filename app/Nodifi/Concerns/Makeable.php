@@ -6,10 +6,8 @@ trait Makeable
 {
     /**
      * Make a new instance of the using class.
-     *
-     * @return static
      */
-    public static function make(...$arguments)
+    public static function make(...$arguments): static
     {
         return new static(...$arguments);
     }

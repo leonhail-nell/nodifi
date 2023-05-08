@@ -27,10 +27,8 @@ class Email implements ShouldQueue
 
     /**
      * Execute the job.
-     *
-     * @return void
      */
-    public function handle()
+    public function handle(): void
     {
         $email = new EmailController((object) $this->data);
         $email->sendMail();

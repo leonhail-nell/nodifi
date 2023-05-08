@@ -9,7 +9,7 @@ use League\ISO3166\ISO3166;
 
 class StringableServiceProvider extends ServiceProvider
 {
-    public function boot()
+    public function boot(): void
     {
         Stringable::macro('ucwords', function (?string $separators = null): Stringable {
             /** @var \Illuminate\Support\Stringable $this */

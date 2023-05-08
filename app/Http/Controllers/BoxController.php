@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Box\Box;
+use Illuminate\Http\JsonResponse;
 
 class BoxController extends Controller
 {
@@ -11,7 +12,7 @@ class BoxController extends Controller
 
     }
 
-    public function token()
+    public function token(): JsonResponse
     {
         return response()->json(['token' => $this->box->token()]);
     }

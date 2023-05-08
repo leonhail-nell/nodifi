@@ -10,10 +10,8 @@ trait ApplicationTargetMethod
     /**
      * Accept any case for passed value for `target` key.
      * Log the application if passed argument `target` is empty.
-     *
-     * @param  array  $args
      */
-    protected function applicationTarget($args): bool
+    protected function applicationTarget(array $args): bool
     {
         /** @var \App\Models\Application\Application */
         $application = $this->app;

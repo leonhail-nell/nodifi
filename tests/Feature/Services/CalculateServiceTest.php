@@ -35,7 +35,7 @@ class CalculateServiceTest extends TenantedTestCase
     }
 
     /** @test */
-    public function should_be_able_to_accept_application_instance_on_application_id_field()
+    public function should_be_able_to_accept_application_instance_on_application_id_field(): void
     {
         $service = (new CalculateService([
             'data' => [
@@ -47,7 +47,7 @@ class CalculateServiceTest extends TenantedTestCase
     }
 
     /** @test */
-    public function should_be_able_to_accept_id_on_application_id_field()
+    public function should_be_able_to_accept_id_on_application_id_field(): void
     {
         $service = (new CalculateService([
             'data' => [
@@ -59,7 +59,7 @@ class CalculateServiceTest extends TenantedTestCase
     }
 
     /** @test */
-    public function should_be_able_to_dispatch_calculate_event_when_calculate_service_is_ran()
+    public function should_be_able_to_dispatch_calculate_event_when_calculate_service_is_ran(): void
     {
         Event::fake();
 
@@ -77,7 +77,7 @@ class CalculateServiceTest extends TenantedTestCase
     }
 
     /** @test */
-    public function should_validate_data_attribute_in_payload()
+    public function should_validate_data_attribute_in_payload(): void
     {
         $this
             ->postJson(route('run-service', 'calculate'), [], $this->authenticateAs($this->resolveActor('admin')))
@@ -88,7 +88,7 @@ class CalculateServiceTest extends TenantedTestCase
     }
 
     /** @test */
-    public function should_validate_data_application_id_in_payload()
+    public function should_validate_data_application_id_in_payload(): void
     {
         $this
             ->postJson(route('run-service', 'calculate'), [
@@ -103,7 +103,7 @@ class CalculateServiceTest extends TenantedTestCase
     }
 
     /** @test */
-    public function should_validate_existing_application()
+    public function should_validate_existing_application(): void
     {
         $this
             ->postJson(route('run-service', 'calculate'), [
@@ -118,7 +118,7 @@ class CalculateServiceTest extends TenantedTestCase
     }
 
     /** @test */
-    public function should_able_to_delete_existing_calculation()
+    public function should_able_to_delete_existing_calculation(): void
     {
         $calculationId = null;
 
@@ -149,7 +149,7 @@ class CalculateServiceTest extends TenantedTestCase
     public function should_able_to_create_calculation_with_related_application_type(
         Closure $arrange,
         string $applicationType
-    ) {
+    ): void {
         $application = $arrange();
 
         $this
@@ -173,7 +173,7 @@ class CalculateServiceTest extends TenantedTestCase
     public function should_able_to_create_calculation_with_related_commercial_application_loan_type(
         string $loanType,
         string $expectedCommercialAppLoanType
-    ) {
+    ): void {
         $application = Application::factory()->commercialEntity()->withLoan()->create();
         $application->loan()->update(['loan_type' => $loanType]);
 
@@ -199,7 +199,7 @@ class CalculateServiceTest extends TenantedTestCase
         string $loanType,
         string $expectedCommercialAppLoanType,
         string $expectedConsumerAppLoanType
-    ) {
+    ): void {
         $application = Application::factory()->consumerIndividual()->withLoan()->create();
         $application->loan()->update(['loan_type' => $loanType]);
 

@@ -25,7 +25,7 @@ class IdentifyRequestTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_identifies_a_request()
+    public function it_identifies_a_request(): void
     {
         Str::createUuidsUsing(fn () => 'totally-random-string');
 
@@ -36,7 +36,7 @@ class IdentifyRequestTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_only_identifies_a_request_when_requested()
+    public function it_only_identifies_a_request_when_requested(): void
     {
         $this->withoutMiddleware(IdentifyRequest::class);
 
@@ -47,7 +47,7 @@ class IdentifyRequestTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_does_not_override_a_request_id_if_already_set()
+    public function it_does_not_override_a_request_id_if_already_set(): void
     {
         $this
             ->withHeader('X-Request-ID', 'this is the request id')
@@ -57,7 +57,7 @@ class IdentifyRequestTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_set_the_request_id_on_the_request()
+    public function it_set_the_request_id_on_the_request(): void
     {
         Str::createUuidsUsing(fn () => 'totally-random-id');
 

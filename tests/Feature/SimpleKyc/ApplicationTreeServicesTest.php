@@ -14,7 +14,7 @@ use Spatie\Snapshots\MatchesSnapshots;
 /**
  * @group SimpleKyc
  */
-class ApplicationTreeServicesTest extends SimpleKycTest
+class ApplicationTreeServicesTest extends SimpleKyc
 {
     use MatchesSnapshots;
 
@@ -32,7 +32,7 @@ class ApplicationTreeServicesTest extends SimpleKycTest
      *
      * @group SimpleKyc-Integration
      */
-    public function it_can_fetch_the_tree_services_for_an_application()
+    public function it_can_fetch_the_tree_services_for_an_application(): void
     {
         $response = $this->client->getApplicationTreeServices(
             Application::forId('3929-1272-4948-3539')
@@ -50,7 +50,7 @@ class ApplicationTreeServicesTest extends SimpleKycTest
      *
      * @group SimpleKyc-Integration
      */
-    public function it_handles_a_missing_application()
+    public function it_handles_a_missing_application(): void
     {
         $this->expectException(SimpleKycClientException::class);
         $this->expectExceptionCode(400);
@@ -67,7 +67,7 @@ class ApplicationTreeServicesTest extends SimpleKycTest
      *
      * @group SimpleKyc-Integration
      */
-    public function it_can_fetch_a_specific_tree_service_for_an_application()
+    public function it_can_fetch_a_specific_tree_service_for_an_application(): void
     {
         $response = $this->client->getApplicationTreeService(Application::forId('8200-2396-7882-4078'), 'ubos');
 
@@ -93,7 +93,7 @@ class ApplicationTreeServicesTest extends SimpleKycTest
      *
      * @group SimpleKyc-Integration
      */
-    public function it_can_fetch_a_specific_tree_service_for_an_application_with_no_data()
+    public function it_can_fetch_a_specific_tree_service_for_an_application_with_no_data(): void
     {
         $response = $this->client->getApplicationTreeService(Application::forId('8200-2396-7882-4078'), 'nominee');
 

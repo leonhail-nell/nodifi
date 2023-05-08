@@ -17,10 +17,8 @@ class UpdateUserSettingsTnFPermission extends Seeder
 {
     /**
      * Run the database seeds.
-     *
-     * @return void
      */
-    public function run()
+    public function run(): void
     {
         DB::table('user_settings')->update([
             'can_select_application' => 1,

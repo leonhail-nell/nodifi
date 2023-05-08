@@ -8,7 +8,7 @@ use Database\Seeders\Tests\ValidationRulesTestSeeder;
 use Laravel\Passport\Passport;
 use Tests\TenantedTestCase;
 
-abstract class SubmissionResourcesTest extends TenantedTestCase
+abstract class SubmissionResources extends TenantedTestCase
 {
     use MakesJsonApiRequests;
 
@@ -40,7 +40,7 @@ abstract class SubmissionResourcesTest extends TenantedTestCase
     );
 
     /** @test */
-    public function it_can_update_a_single_property_in_nested_object_in_external_data()
+    public function it_can_update_a_single_property_in_nested_object_in_external_data(): void
     {
         $submission = $this->submissionModel::factory()->create([
             'external_data' => [
@@ -85,7 +85,7 @@ abstract class SubmissionResourcesTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_can_return_a_json_object_from_external_data()
+    public function it_can_return_a_json_object_from_external_data(): void
     {
         $submission = $this->submissionModel::factory()->create([
             'external_data' => ['test' => '123'],
@@ -106,7 +106,7 @@ abstract class SubmissionResourcesTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_identifies_active_submissions()
+    public function it_identifies_active_submissions(): void
     {
         $active = $this->submissionModel::factory()->active()->create();
         $inactive = $this->submissionModel::factory()->inactive()->create();

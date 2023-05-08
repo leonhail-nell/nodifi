@@ -5,7 +5,7 @@ namespace Tests\Feature\Services\ServiceabilityCalculator\Calculators;
 use App\Nodifi\Serviceability\Calculator\Calculator;
 use App\Nodifi\Serviceability\Calculator\Wisr;
 use App\Nodifi\Serviceability\DataTransferObjects\ServiceabilityInput;
-use Tests\Feature\Services\ServiceabilityCalculator\Calculators\Hems\WisrTest as WisrHems;
+use Tests\Feature\Services\ServiceabilityCalculator\Calculators\Hems\Wisr as WisrHems;
 
 /**
  * @group Serviceability
@@ -21,7 +21,7 @@ class WisrTest extends WisrHems
     }
 
     /** @test */
-    public function it_identifies_calculator_defaults()
+    public function it_identifies_calculator_defaults(): void
     {
         $calculator = $this->calculator($this->serviceabilityInput());
 

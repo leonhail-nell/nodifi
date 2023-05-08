@@ -11,7 +11,7 @@ use Tests\Feature\Postman\Application\Resources\Purchase;
  * @group Commercial
  * @group Commercial-Company
  */
-class CommercialCompanyTest extends ApplicationTest
+class CommercialCompanyTest extends Application
 {
     public function arrange(): void
     {

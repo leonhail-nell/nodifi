@@ -8,7 +8,7 @@ use Illuminate\Support\Facades\Date;
 
 class HemFamilySituationSeeder extends Seeder
 {
-    public function run()
+    public function run(): void
     {
         HemFamilySituation::insert([
             // Single

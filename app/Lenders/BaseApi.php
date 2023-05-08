@@ -329,13 +329,13 @@ abstract class BaseApi
             collect([
                 'submitted_to_lender_date' => Date::now(),
             ])
-            ->when(
-                $this->application->target?->equals(ApplicationTarget::lender()) ?: false,
-                fn (Collection $fields) => $fields->merge([
-                    'status' => ApplicationStatus::submitted(),
-                    'stage' => ApplicationStage::submittedToLender(),
-                ])
-            )->toArray()
+                ->when(
+                    $this->application->target?->equals(ApplicationTarget::lender()) ?: false,
+                    fn (Collection $fields) => $fields->merge([
+                        'status' => ApplicationStatus::submitted(),
+                        'stage' => ApplicationStage::submittedToLender(),
+                    ])
+                )->toArray()
         );
     }
 

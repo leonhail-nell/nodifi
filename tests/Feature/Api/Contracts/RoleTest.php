@@ -23,7 +23,7 @@ class RoleTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_can_list_role_resource()
+    public function it_can_list_role_resource(): void
     {
         Role::factory()->times(20)->create();
 
@@ -35,7 +35,7 @@ class RoleTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_can_show_role_resource()
+    public function it_can_show_role_resource(): void
     {
         /** @var \App\Models\Application\Role */
         $role = Role::factory()->create();
@@ -53,7 +53,7 @@ class RoleTest extends TenantedTestCase
      *
      * @dataProvider activeDataProvider
      */
-    public function it_sets_valid_active_enum_values(int $active)
+    public function it_sets_valid_active_enum_values(int $active): void
     {
         /** @var \App\Models\Application\Role */
         $role = Role::factory()->create([

@@ -19,7 +19,7 @@ class FileNoteTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_returns_the_paginated_list_of_file_notes()
+    public function it_returns_the_paginated_list_of_file_notes(): void
     {
         /** @var \App\Models\Application\FileNote $fileNote */
         $fileNote = FileNote::factory()->times(2)->create();
@@ -33,7 +33,7 @@ class FileNoteTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_checks_the_schema_format_of_a_single_file_note()
+    public function it_checks_the_schema_format_of_a_single_file_note(): void
     {
         /** @var \App\Models\Application\FileNote $fileNote */
         $fileNote = FileNote::factory()->create();
@@ -51,7 +51,7 @@ class FileNoteTest extends TenantedTestCase
      *
      * @dataProvider sfIsPublisedDataProvider
      */
-    public function it_sets_valid_sf_is_published_enum_Values(?int $sfIsPublished)
+    public function it_sets_valid_sf_is_published_enum_Values(?int $sfIsPublished): void
     {
         /** @var \App\Models\Application\FileNote $fileNote */
         $fileNote = FileNote::factory()->create([

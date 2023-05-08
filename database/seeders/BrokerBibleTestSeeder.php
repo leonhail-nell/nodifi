@@ -106,7 +106,7 @@ class BrokerBibleTestSeeder extends Seeder
         'full-doc',
     ];
 
-    public function run()
+    public function run(): void
     {
         Lender::factory()->count(5)->active()->consumer()->secured()
             ->create()

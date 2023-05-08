@@ -10,7 +10,7 @@ use Illuminate\Support\Facades\DB;
  */
 class FLX8893CalculationLoanTypePatch extends Seeder
 {
-    public function run()
+    public function run(): void
     {
         //  set the calculations.app_loan_type = 'Personal Loan'
         DB::table('calculations as c')

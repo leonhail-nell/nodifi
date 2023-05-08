@@ -8,7 +8,7 @@ use Monolog\Handler\FormattableHandlerInterface;
 
 class DataDogProvider extends ServiceProvider
 {
-    public function register()
+    public function register(): void
     {
         // When in production, we need to format logfiles as JSON so they are sent to Datadog correctly
         if ($this->app->environment('production', 'staging')) {

@@ -2,18 +2,16 @@
 
 namespace App\Rules;
 
-use Illuminate\Contracts\Validation\Rule;
+use Closure;
+use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Support\Str;
 
-class NodifiCloudDomain implements Rule
+class NodifiCloudDomain implements ValidationRule
 {
-    public function passes($attribute, $value)
+    public function validate(string $attribute, mixed $value, Closure $fail): void
     {
-        return Str::is(parse_url($value, PHP_URL_HOST), getNodifiCloudDomain());
-    }
-
-    public function message()
-    {
-        return 'The :attribute is not a valid Nodifi Cloud domain for the '.getCurrentTenantSubDomain().' tenant.';
+        if (! Str::is(parse_url($value, PHP_URL_HOST), getNodifiCloudDomain())) {
+            $fail('The :attribute is not a valid Nodifi Cloud domain for the '.getCurrentTenantSubDomain().' tenant.');
+        }
     }
 }

@@ -8,10 +8,8 @@ return new class extends Migration
 {
     /**
      * Run the migrations.
-     *
-     * @return void
      */
-    public function up()
+    public function up(): void
     {
         Schema::table('subs', function (Blueprint $table) {
             $table->date('closed_date')->after('approval_date')->nullable();
@@ -45,10 +43,8 @@ return new class extends Migration
 
     /**
      * Reverse the migrations.
-     *
-     * @return void
      */
-    public function down()
+    public function down(): void
     {
         Schema::table('subs', function (Blueprint $table) {
             $table->dropColumn(['closed_date', 'sf_opportunity_id', 'payment_terms', 'unsecured_loan_reason', 'total_bank_fees', 'purchase_condition', 'year_of_manufacture', 'make', 'model', 'variant', 'nvic', 'purchase_price', 'deposit', 'trade_in_value']);

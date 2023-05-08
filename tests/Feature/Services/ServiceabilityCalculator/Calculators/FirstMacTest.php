@@ -5,7 +5,7 @@ namespace Tests\Feature\Services\ServiceabilityCalculator\Calculators;
 use App\Nodifi\Serviceability\Calculator\Calculator;
 use App\Nodifi\Serviceability\Calculator\FirstMac;
 use App\Nodifi\Serviceability\DataTransferObjects\ServiceabilityInput;
-use Tests\Feature\Services\ServiceabilityCalculator\Calculators\Hems\MacquarieTest as MacquarieHems;
+use Tests\Feature\Services\ServiceabilityCalculator\Calculators\Hems\Macquarie as MacquarieHems;
 
 /**
  * @group Serviceability
@@ -21,7 +21,7 @@ class FirstMacTest extends MacquarieHems
     }
 
     /** @test */
-    public function it_identifies_calculator_defaults()
+    public function it_identifies_calculator_defaults(): void
     {
         $calculator = $this->calculator($this->serviceabilityInput());
 

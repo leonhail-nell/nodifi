@@ -38,7 +38,7 @@ class SubmitApplicationTest extends TenantedTestCase
      *
      * @dataProvider lenderProvider
      */
-    public function it_submits_an_application(string $applicationGuid)
+    public function it_submits_an_application(string $applicationGuid): void
     {
         $application = Application::firstWhere('guid', $applicationGuid);
 
@@ -70,7 +70,7 @@ class SubmitApplicationTest extends TenantedTestCase
      *
      * @dataProvider invalidLenderProvider
      */
-    public function it_fails_with_invalid_request(string $applicationGuid, string $validationError)
+    public function it_fails_with_invalid_request(string $applicationGuid, string $validationError): void
     {
         $application = Application::firstWhere('guid', $applicationGuid);
         $application->getPrimaryPerson()->update([
@@ -104,7 +104,7 @@ class SubmitApplicationTest extends TenantedTestCase
      *
      * @dataProvider lenderProvider
      */
-    public function it_fails_when_sent_with_invalid_request(string $applicationGuid)
+    public function it_fails_when_sent_with_invalid_request(string $applicationGuid): void
     {
         $application = Application::firstWhere('guid', $applicationGuid);
         Saloon::fake([
@@ -137,7 +137,7 @@ class SubmitApplicationTest extends TenantedTestCase
     public function lenderProvider(): iterable
     {
         //yield 'Society One Unsecured' => [
-            //SubmittableApplicationsTestSeeder::APPLICATION_UNSECURED_SOCIETY_ONE,
+        //SubmittableApplicationsTestSeeder::APPLICATION_UNSECURED_SOCIETY_ONE,
         //];
 
         yield 'Wisr Secured' => [

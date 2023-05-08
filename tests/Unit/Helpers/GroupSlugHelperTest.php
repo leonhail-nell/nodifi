@@ -40,7 +40,7 @@ class GroupSlugHelperTest extends TenantedTestCase
     }
 
     /** @test */
-    public function should_return_a_valid_active_theme_slug_from_application()
+    public function should_return_a_valid_active_theme_slug_from_application(): void
     {
         /** @var \App\Models\Application\Theme */
         $emailTheme = Theme::factory()->create();
@@ -56,7 +56,7 @@ class GroupSlugHelperTest extends TenantedTestCase
     }
 
     /** @test */
-    public function should_return_null_when_no_active_theme_slug_is_found_from_application()
+    public function should_return_null_when_no_active_theme_slug_is_found_from_application(): void
     {
         /** @var \App\Models\Application\Application */
         $application = Application::factory()->grouped()->create();
@@ -67,7 +67,7 @@ class GroupSlugHelperTest extends TenantedTestCase
     }
 
     /** @test */
-    public function should_return_authenticated_users_group_active_email_theme_slug_when_application_is_not_present()
+    public function should_return_authenticated_users_group_active_email_theme_slug_when_application_is_not_present(): void
     {
         /** @var \App\Models\Application\Group */
         $group = Group::factory()->withEmailTheme()->create();
@@ -83,7 +83,7 @@ class GroupSlugHelperTest extends TenantedTestCase
     }
 
     /** @test */
-    public function should_return_null_when_group_is_not_set_to_authenticated_user()
+    public function should_return_null_when_group_is_not_set_to_authenticated_user(): void
     {
         /** @var \App\User */
         $user = $this->resolveActor('admin');
@@ -94,7 +94,7 @@ class GroupSlugHelperTest extends TenantedTestCase
     }
 
     /** @test */
-    public function should_return_null_when_no_active_email_theme_found_from_authenticated_user()
+    public function should_return_null_when_no_active_email_theme_found_from_authenticated_user(): void
     {
         $group = Group::factory()->create();
 
@@ -109,13 +109,13 @@ class GroupSlugHelperTest extends TenantedTestCase
     }
 
     /** @test */
-    public function should_return_null_when_no_authenticated_user_or_application_is_set()
+    public function should_return_null_when_no_authenticated_user_or_application_is_set(): void
     {
         $this->assertNull(getGroupSlug());
     }
 
     /** @test */
-    public function should_prioritise_application_group_slug_when_authenticated_user_and_application_are_present()
+    public function should_prioritise_application_group_slug_when_authenticated_user_and_application_are_present(): void
     {
         /** @var \App\Models\Application\Theme */
         $appEmailTheme = Theme::factory()->create([
@@ -143,7 +143,7 @@ class GroupSlugHelperTest extends TenantedTestCase
     }
 
     /** @test */
-    public function should_return_authenticated_users_first_group_active_email_theme_slug_when_application_is_not_present()
+    public function should_return_authenticated_users_first_group_active_email_theme_slug_when_application_is_not_present(): void
     {
         /** @var \App\Models\Application\Group */
         $group = Group::factory()->withEmailTheme()->create();
@@ -162,7 +162,7 @@ class GroupSlugHelperTest extends TenantedTestCase
     }
 
     /** @test */
-    public function should_have_mail_config_based_on_group_slug()
+    public function should_have_mail_config_based_on_group_slug(): void
     {
         /** @var \App\Models\Application\Theme */
         $emailTheme = Theme::factory()->create([
@@ -181,7 +181,7 @@ class GroupSlugHelperTest extends TenantedTestCase
     }
 
     /** @test */
-    public function should_have_empty_mail_config_based_on_group_slug_when_mail_config_string_is_not_yet_configured()
+    public function should_have_empty_mail_config_based_on_group_slug_when_mail_config_string_is_not_yet_configured(): void
     {
         /** @var \App\Models\Application\Theme */
         $emailTheme = Theme::factory()->create([
@@ -200,7 +200,7 @@ class GroupSlugHelperTest extends TenantedTestCase
     }
 
     /** @test */
-    public function should_have_mail_config_from_prioritised_application_group_slug_when_authenticated_user_and_application_are_present()
+    public function should_have_mail_config_from_prioritised_application_group_slug_when_authenticated_user_and_application_are_present(): void
     {
         /** @var \App\Models\Application\Theme */
         $appEmailTheme = Theme::factory()->create([
@@ -230,7 +230,7 @@ class GroupSlugHelperTest extends TenantedTestCase
     }
 
     /** @test */
-    public function should_have_mail_config_from_authenticated_users_first_group_active_email_theme_slug_when_application_is_not_present()
+    public function should_have_mail_config_from_authenticated_users_first_group_active_email_theme_slug_when_application_is_not_present(): void
     {
         /** @var \App\Models\Application\Theme */
         $theme = Theme::factory()->create([
@@ -259,7 +259,7 @@ class GroupSlugHelperTest extends TenantedTestCase
     }
 
     /** @test */
-    public function should_use_mail_config_from_authenticated_users_first_group_active_email_theme_slug_when_application_is_not_present()
+    public function should_use_mail_config_from_authenticated_users_first_group_active_email_theme_slug_when_application_is_not_present(): void
     {
         Mail::fake();
 
@@ -304,7 +304,7 @@ class GroupSlugHelperTest extends TenantedTestCase
     }
 
     /** @test */
-    public function should_use_mail_config_from_prioritised_application_group_slug_when_authenticated_user_and_application_are_present()
+    public function should_use_mail_config_from_prioritised_application_group_slug_when_authenticated_user_and_application_are_present(): void
     {
         Mail::fake();
 
@@ -351,7 +351,7 @@ class GroupSlugHelperTest extends TenantedTestCase
     }
 
     /** @test */
-    public function should_use_default_mail_config_when_application_does_not_have_email_theme_in_group()
+    public function should_use_default_mail_config_when_application_does_not_have_email_theme_in_group(): void
     {
         Mail::fake();
 
@@ -395,7 +395,7 @@ class GroupSlugHelperTest extends TenantedTestCase
     }
 
     /** @test */
-    public function should_use_default_mail_config_when_authenticated_user_does_not_have_active_email_theme_slug_in_first_group()
+    public function should_use_default_mail_config_when_authenticated_user_does_not_have_active_email_theme_slug_in_first_group(): void
     {
         Mail::fake();
 

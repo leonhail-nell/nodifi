@@ -34,7 +34,7 @@ class LenderFlowServiceTest extends TenantedTestCase
         string $lender,
         string $connectorType,
         string $flow
-    ) {
+    ): void {
         Event::fake(TriggeredService::class);
 
         /** @var \App\Models\Application\Application $application */
@@ -69,7 +69,7 @@ class LenderFlowServiceTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_handles_inactive_credentials()
+    public function it_handles_inactive_credentials(): void
     {
         Event::fake(TriggeredService::class);
 
@@ -105,7 +105,7 @@ class LenderFlowServiceTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_requires_an_application()
+    public function it_requires_an_application(): void
     {
         Event::fake(TriggeredService::class);
 
@@ -122,7 +122,7 @@ class LenderFlowServiceTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_handles_missing_credentials()
+    public function it_handles_missing_credentials(): void
     {
         Event::fake(TriggeredService::class);
 
@@ -149,7 +149,7 @@ class LenderFlowServiceTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_handles_no_selected_lender_quote_algorithm()
+    public function it_handles_no_selected_lender_quote_algorithm(): void
     {
         Event::fake(TriggeredService::class);
 
@@ -176,7 +176,7 @@ class LenderFlowServiceTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_handles_no_associated_connector_type()
+    public function it_handles_no_associated_connector_type(): void
     {
         Event::fake(TriggeredService::class);
 
@@ -214,7 +214,7 @@ class LenderFlowServiceTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_handles_disallowed_access()
+    public function it_handles_disallowed_access(): void
     {
         Event::fake(TriggeredService::class);
 

@@ -30,7 +30,7 @@ class LenderQuoteTest extends TenantedTestCase
      *
      * @dataProvider lenderProvider
      */
-    public function it_runs_a_quote(string $lender, string $response, array $assertions)
+    public function it_runs_a_quote(string $lender, string $response, array $assertions): void
     {
         Saloon::fake([
             MockResponse::make($this->fixture($response), 200),
@@ -135,7 +135,7 @@ class LenderQuoteTest extends TenantedTestCase
     /**
      * @test
      */
-    public function it_returns_complete_quotable_results()
+    public function it_returns_complete_quotable_results(): void
     {
         Saloon::fake([
             MockResponse::make($this->fixture('plenti-response-consumer-individual'), 200),

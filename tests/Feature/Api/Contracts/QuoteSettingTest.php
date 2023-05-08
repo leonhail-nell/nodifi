@@ -19,7 +19,7 @@ class QuoteSettingTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_returns_the_paginated_list_of_quote_settings()
+    public function it_returns_the_paginated_list_of_quote_settings(): void
     {
         /** @var \App\Models\Application\QuoteSetting $quoteSetting */
         $quoteSetting = QuoteSetting::factory()->times(2)->create();
@@ -37,7 +37,7 @@ class QuoteSettingTest extends TenantedTestCase
      *
      * @dataProvider loanProductProvider
      */
-    public function it_sets_valid_loan_product_enum_values(?string $loanProduct)
+    public function it_sets_valid_loan_product_enum_values(?string $loanProduct): void
     {
         /** @var \App\Models\Application\QuoteSetting $quoteSetting */
         $quoteSetting = QuoteSetting::factory()->create([
@@ -57,7 +57,7 @@ class QuoteSettingTest extends TenantedTestCase
      *
      * @dataProvider termRequestedProvider
      */
-    public function it_sets_valid_term_requested_enum_values(?string $termRequested)
+    public function it_sets_valid_term_requested_enum_values(?string $termRequested): void
     {
         /** @var \App\Models\Application\QuoteSetting $quoteSetting */
         $quoteSetting = QuoteSetting::factory()->create([
@@ -77,7 +77,7 @@ class QuoteSettingTest extends TenantedTestCase
      *
      * @dataProvider paymentTermsProvider
      */
-    public function it_sets_valid_payment_terms_enum_values(?string $paymentTerms)
+    public function it_sets_valid_payment_terms_enum_values(?string $paymentTerms): void
     {
         /** @var \App\Models\Application\QuoteSetting $quoteSetting */
         $quoteSetting = QuoteSetting::factory()->create([
@@ -97,7 +97,7 @@ class QuoteSettingTest extends TenantedTestCase
      *
      * @dataProvider residentialStatusProvider
      */
-    public function it_sets_valid_residential_status_enum_values(?string $residentialStatus)
+    public function it_sets_valid_residential_status_enum_values(?string $residentialStatus): void
     {
         /** @var \App\Models\Application\QuoteSetting $quoteSetting */
         $quoteSetting = QuoteSetting::factory()->create([
@@ -117,7 +117,7 @@ class QuoteSettingTest extends TenantedTestCase
      *
      * @dataProvider employmentTypeProvider
      */
-    public function it_sets_valid_employment_type_enum_values(?string $employmentType)
+    public function it_sets_valid_employment_type_enum_values(?string $employmentType): void
     {
         /** @var \App\Models\Application\QuoteSetting $quoteSetting */
         $quoteSetting = QuoteSetting::factory()->create([
@@ -137,7 +137,7 @@ class QuoteSettingTest extends TenantedTestCase
      *
      * @dataProvider creditHistoryProvider
      */
-    public function it_sets_valid_credit_history_enum_values(?string $creditHistory)
+    public function it_sets_valid_credit_history_enum_values(?string $creditHistory): void
     {
         /** @var \App\Models\Application\QuoteSetting $quoteSetting */
         $quoteSetting = QuoteSetting::factory()->create([
@@ -157,7 +157,7 @@ class QuoteSettingTest extends TenantedTestCase
      *
      * @dataProvider businessIncomeVerificationMethodProvider
      */
-    public function it_sets_valid_business_income_verification_method_enum_values(?string $businessIncomeVerificationMethod)
+    public function it_sets_valid_business_income_verification_method_enum_values(?string $businessIncomeVerificationMethod): void
     {
         /** @var \App\Models\Application\QuoteSetting $quoteSetting */
         $quoteSetting = QuoteSetting::factory()->create([
@@ -177,7 +177,7 @@ class QuoteSettingTest extends TenantedTestCase
      *
      * @dataProvider assetTypeProvider
      */
-    public function it_sets_valid_asset_type_enum_values(?string $assetType)
+    public function it_sets_valid_asset_type_enum_values(?string $assetType): void
     {
         /** @var \App\Models\Application\QuoteSetting $quoteSetting */
         $quoteSetting = QuoteSetting::factory()->create([
@@ -197,7 +197,7 @@ class QuoteSettingTest extends TenantedTestCase
      *
      * @dataProvider vendorTypeProvider
      */
-    public function it_sets_valid_vendor_type_enum_values(?string $vendorType)
+    public function it_sets_valid_vendor_type_enum_values(?string $vendorType): void
     {
         /** @var \App\Models\Application\QuoteSetting $quoteSetting */
         $quoteSetting = QuoteSetting::factory()->create([
@@ -217,7 +217,7 @@ class QuoteSettingTest extends TenantedTestCase
      *
      * @dataProvider vehicleConditionProvider
      */
-    public function it_sets_valid_vehicle_condition_enum_values(?string $vehicleCondition)
+    public function it_sets_valid_vehicle_condition_enum_values(?string $vehicleCondition): void
     {
         /** @var \App\Models\Application\QuoteSetting $quoteSetting */
         $quoteSetting = QuoteSetting::factory()->create([
@@ -237,7 +237,7 @@ class QuoteSettingTest extends TenantedTestCase
      *
      * @dataProvider booleanDataProvider
      */
-    public function it_sets_valid_previous_bankrupt_enum_values(?string $boolean)
+    public function it_sets_valid_previous_bankrupt_enum_values(?string $boolean): void
     {
         /** @var \App\Models\Application\QuoteSetting $quoteSetting */
         $quoteSetting = QuoteSetting::factory()->create([

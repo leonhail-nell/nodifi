@@ -32,7 +32,7 @@ use Tests\TenantedTestCase;
 class AssisterSubmitServiceTest extends TenantedTestCase
 {
     /** @test */
-    public function it_can_submit_an_application_to_an_assister()
+    public function it_can_submit_an_application_to_an_assister(): void
     {
         $this->app->bind(MappingService::class, fn ($app, $data) => new FakeMappingService($data));
         $this->app->bind(SalesforceDataController::class, fn () => new FakeSalesforceController(true));
@@ -75,7 +75,7 @@ class AssisterSubmitServiceTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_disallows_submitting_to_assister_with_non_existing_assister_slug()
+    public function it_disallows_submitting_to_assister_with_non_existing_assister_slug(): void
     {
         Bus::fake(FlowCompleted::class);
         Event::fake([TriggeredService::class]);
@@ -97,7 +97,7 @@ class AssisterSubmitServiceTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_disallows_submitting_to_assister_with_non_existing_application()
+    public function it_disallows_submitting_to_assister_with_non_existing_application(): void
     {
         Bus::fake(FlowCompleted::class);
         Event::fake(TriggeredService::class);
@@ -116,7 +116,7 @@ class AssisterSubmitServiceTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_disallows_submitting_to_assister_with_existing_active_assister_submission()
+    public function it_disallows_submitting_to_assister_with_existing_active_assister_submission(): void
     {
         Bus::fake(FlowCompleted::class);
         Event::fake(TriggeredService::class);
@@ -143,7 +143,7 @@ class AssisterSubmitServiceTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_disallows_submitting_to_assister_for_b2c_invite_flows_when_not_from_tick_n_flick()
+    public function it_disallows_submitting_to_assister_for_b2c_invite_flows_when_not_from_tick_n_flick(): void
     {
         Bus::fake(FlowCompleted::class);
         Event::fake(TriggeredService::class);
@@ -167,7 +167,7 @@ class AssisterSubmitServiceTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_allows_submitting_to_assister_for_b2c_invite_flows_when_is_from_tick_n_flick()
+    public function it_allows_submitting_to_assister_for_b2c_invite_flows_when_is_from_tick_n_flick(): void
     {
         Bus::fake(FlowCompleted::class);
         Event::fake(TriggeredService::class);
@@ -191,7 +191,7 @@ class AssisterSubmitServiceTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_does_create_a_new_assister_submission()
+    public function it_does_create_a_new_assister_submission(): void
     {
         Bus::fake(FlowCompleted::class);
         Event::fake(TriggeredService::class);
@@ -222,7 +222,7 @@ class AssisterSubmitServiceTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_will_update_status_and_stage_while_service_is_running()
+    public function it_will_update_status_and_stage_while_service_is_running(): void
     {
         Bus::fake(FlowCompleted::class);
         Event::fake(TriggeredService::class);
@@ -253,7 +253,7 @@ class AssisterSubmitServiceTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_disallows_submitting_to_assister_if_guest_user()
+    public function it_disallows_submitting_to_assister_if_guest_user(): void
     {
         Bus::fake(FlowCompleted::class);
         Event::fake(TriggeredService::class);
@@ -274,7 +274,7 @@ class AssisterSubmitServiceTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_will_not_update_status_and_stage_if_applications_target_is_not_set()
+    public function it_will_not_update_status_and_stage_if_applications_target_is_not_set(): void
     {
         Bus::fake(FlowCompleted::class);
         Event::fake(TriggeredService::class);
@@ -300,7 +300,7 @@ class AssisterSubmitServiceTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_disallows_submitting_to_assister_with_non_related_flow()
+    public function it_disallows_submitting_to_assister_with_non_related_flow(): void
     {
         Bus::fake(FlowCompleted::class);
         Event::fake(TriggeredService::class);
@@ -322,7 +322,7 @@ class AssisterSubmitServiceTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_requires_a_flow_to_submit_the_assister()
+    public function it_requires_a_flow_to_submit_the_assister(): void
     {
         Bus::fake(FlowCompleted::class);
         Event::fake(TriggeredService::class);
@@ -342,7 +342,7 @@ class AssisterSubmitServiceTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_requires_an_application_to_submit_the_assister()
+    public function it_requires_an_application_to_submit_the_assister(): void
     {
         Bus::fake(FlowCompleted::class);
         Event::fake(TriggeredService::class);
@@ -362,7 +362,7 @@ class AssisterSubmitServiceTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_will_update_the_status_and_stage_if_submission_is_failed()
+    public function it_will_update_the_status_and_stage_if_submission_is_failed(): void
     {
         $this->app->bind(MappingService::class, fn ($app, $data) => new FakeMappingService($data));
         $this->app->bind(SalesforceDataController::class, fn () => new FakeSalesforceController(false));
@@ -394,7 +394,7 @@ class AssisterSubmitServiceTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_will_create_file_note_if_marketing_flow()
+    public function it_will_create_file_note_if_marketing_flow(): void
     {
         $this->app->bind(MappingService::class, fn ($app, $data) => new FakeMappingService($data));
         $this->app->bind(SalesforceDataController::class, fn () => new FakeSalesforceController(true));
@@ -433,7 +433,7 @@ class AssisterSubmitServiceTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_will_create_frontend_submission_if_lead_is_created()
+    public function it_will_create_frontend_submission_if_lead_is_created(): void
     {
         $this->app->bind(MappingService::class, fn ($app, $data) => new FakeMappingService($data));
         $this->app->bind(SalesforceDataController::class, fn () => new FakeSalesforceController(true));
@@ -472,7 +472,7 @@ class AssisterSubmitServiceTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_will_update_target_to_assister()
+    public function it_will_update_target_to_assister(): void
     {
         Bus::fake(FlowCompleted::class);
         Event::fake(TriggeredService::class);
@@ -507,7 +507,7 @@ class AssisterSubmitServiceTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_will_push_to_sf_if_application_is_b2c_and_has_related_tick_n_flick()
+    public function it_will_push_to_sf_if_application_is_b2c_and_has_related_tick_n_flick(): void
     {
         $this->app->bind(MappingService::class, fn ($app, $data) => new FakeMappingService($data));
         $this->app->bind(SalesforceDataController::class, fn () => new FakeSalesforceController(true));
@@ -555,7 +555,7 @@ class AssisterSubmitServiceTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_will_not_push_to_sf_if_application_is_b2c_and_has_related_scenario()
+    public function it_will_not_push_to_sf_if_application_is_b2c_and_has_related_scenario(): void
     {
         Bus::fake(FlowCompleted::class);
         Event::fake(TriggeredService::class);
@@ -591,7 +591,7 @@ class AssisterSubmitServiceTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_will_not_push_to_sf_if_application_is_b2c_and_no_related_lead()
+    public function it_will_not_push_to_sf_if_application_is_b2c_and_no_related_lead(): void
     {
         Bus::fake(FlowCompleted::class);
         Event::fake(TriggeredService::class);
@@ -619,7 +619,7 @@ class AssisterSubmitServiceTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_will_push_to_sf_if_application_is_b2b_and_expanded_scenario()
+    public function it_will_push_to_sf_if_application_is_b2b_and_expanded_scenario(): void
     {
         $this->app->bind(MappingService::class, fn ($app, $data) => new FakeMappingService($data));
         $this->app->bind(SalesforceDataController::class, fn () => new FakeSalesforceController(true));
@@ -674,7 +674,7 @@ class AssisterSubmitServiceTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_will_return_200_status_if_the_payload_has_set_target_only_equals_to_1()
+    public function it_will_return_200_status_if_the_payload_has_set_target_only_equals_to_1(): void
     {
         Bus::fake(FlowCompleted::class);
         Event::fake([TriggeredService::class]);
@@ -698,7 +698,7 @@ class AssisterSubmitServiceTest extends TenantedTestCase
      *
      * @dataProvider invalidSetTargetOnlyProvider
      */
-    public function it_will_return_422_status_if_the_payload_has_set_target_only_but_the_value_is_not_equals_to_1($setTargetOnly)
+    public function it_will_return_422_status_if_the_payload_has_set_target_only_but_the_value_is_not_equals_to_1($setTargetOnly): void
     {
         Bus::fake(FlowCompleted::class);
         Event::fake([TriggeredService::class]);
@@ -718,7 +718,7 @@ class AssisterSubmitServiceTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_can_submit_an_application_to_an_assister_and_ignore_the_set_target_only_value()
+    public function it_can_submit_an_application_to_an_assister_and_ignore_the_set_target_only_value(): void
     {
         $this->app->bind(MappingService::class, fn ($app, $data) => new FakeMappingService($data));
         $this->app->bind(SalesforceDataController::class, fn () => new FakeSalesforceController(true));
@@ -763,7 +763,7 @@ class AssisterSubmitServiceTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_cannot_set_application_target_via_set_target_only_argument_without_authorisation()
+    public function it_cannot_set_application_target_via_set_target_only_argument_without_authorisation(): void
     {
         /** @var \App\Models\Application\Application $application */
         $application = Application::factory()->owned()->targetLender()->withFlowStatuses()->consumerIndividual()->create();
@@ -791,7 +791,7 @@ class AssisterSubmitServiceTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_can_submit_an_application_with_flow_group()
+    public function it_can_submit_an_application_with_flow_group(): void
     {
         $this->app->bind(MappingService::class, fn ($app, $data) => new FakeMappingService($data));
         $this->app->bind(SalesforceDataController::class, fn () => new FakeSalesforceController(true));
@@ -835,7 +835,7 @@ class AssisterSubmitServiceTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_disallows_submitting_to_assister_with_a_non_default_assister_hub()
+    public function it_disallows_submitting_to_assister_with_a_non_default_assister_hub(): void
     {
         config(['tenants.nodifitestingtenant.assisters.default' => 'nodifi-referral-hub']);
 
@@ -857,7 +857,7 @@ class AssisterSubmitServiceTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_allows_submitting_to_assister_with_a_default_assister_hub()
+    public function it_allows_submitting_to_assister_with_a_default_assister_hub(): void
     {
         config(['tenants.nodifitestingtenant.assisters.default' => 'nectar-referral-hub']);
 
@@ -887,7 +887,7 @@ class AssisterSubmitServiceTest extends TenantedTestCase
     public function it_dispatches_the_correct_job_of_assister(
         string $config,
         $jobClass
-    ) {
+    ): void {
         config(['tenants.nodifitestingtenant.assisters.default' => $config]);
 
         Bus::fake($jobClass);
@@ -917,7 +917,7 @@ class AssisterSubmitServiceTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_can_create_opportunity_record_in_salesforce_if_assister_is_nectar()
+    public function it_can_create_opportunity_record_in_salesforce_if_assister_is_nectar(): void
     {
         config(['tenants.nodifitestingtenant.assisters.default' => 'nectar-referral-hub']);
 
@@ -960,7 +960,7 @@ class AssisterSubmitServiceTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_will_catch_error_and_send_email_before_sending_data_to_salesforce()
+    public function it_will_catch_error_and_send_email_before_sending_data_to_salesforce(): void
     {
         $this->app->bind(MappingService::class, fn ($app, $data) => new FakeMappingService(false));
         $this->app->bind(SalesforceDataController::class, fn () => new FakeSalesforceController(true));

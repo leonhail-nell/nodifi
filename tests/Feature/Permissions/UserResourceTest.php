@@ -18,7 +18,7 @@ class UserResourceTest extends TenantedTestCase
      *
      * @dataProvider userTypeProvider
      */
-    public function it_shows_only_permitted_user_resources(string $actor, array $visible)
+    public function it_shows_only_permitted_user_resources(string $actor, array $visible): void
     {
         Passport::actingAs($this->resolveActor($actor));
 

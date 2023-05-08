@@ -13,10 +13,8 @@ class GroupSeeder extends Seeder
 
     /**
      * Run the database seeds.
-     *
-     * @return void
      */
-    public function run()
+    public function run(): void
     {
         // set initial created by user id to 1 (main user)
         $this->insert($this->data());

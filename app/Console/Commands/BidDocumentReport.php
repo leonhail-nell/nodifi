@@ -29,7 +29,7 @@ class BidDocumentReport extends Command
         parent::__construct();
     }
 
-    public function handle()
+    public function handle(): int
     {
         [$tenants, $start, $end] = $this->prepare();
 

@@ -17,7 +17,7 @@ use Tests\TestCase;
 class SelfEmployedTest extends TestCase
 {
     /** @test */
-    public function it_identifies_current_business_income()
+    public function it_identifies_current_business_income(): void
     {
         $employment = new SelfEmployed([
             'BusinessIncome' => [
@@ -39,7 +39,7 @@ class SelfEmployedTest extends TestCase
     }
 
     /** @test */
-    public function it_identifies_previous_business_income()
+    public function it_identifies_previous_business_income(): void
     {
         $employment = new SelfEmployed([
             'BusinessIncome' => [
@@ -63,7 +63,7 @@ class SelfEmployedTest extends TestCase
     }
 
     /** @test */
-    public function it_sorts_previous_business_income_by_start_date()
+    public function it_sorts_previous_business_income_by_start_date(): void
     {
         Carbon::setTestNow('2022-05-25');
 
@@ -125,7 +125,7 @@ class SelfEmployedTest extends TestCase
         string $status,
         string $start,
         string $end
-    ) {
+    ): void {
         Carbon::setTestNow('2022-05-25');
 
         $employment = new SelfEmployed([
@@ -145,7 +145,7 @@ class SelfEmployedTest extends TestCase
     }
 
     /** @test */
-    public function it_falls_back_to_correct_business_income()
+    public function it_falls_back_to_correct_business_income(): void
     {
         $employment = new SelfEmployed([
             '@Status' => 'Previous',
@@ -171,7 +171,7 @@ class SelfEmployedTest extends TestCase
     }
 
     /** @test */
-    public function it_normalises_business_income()
+    public function it_normalises_business_income(): void
     {
         Carbon::setTestNow('2022-05-25');
 
@@ -215,7 +215,7 @@ class SelfEmployedTest extends TestCase
     }
 
     /** @test */
-    public function it_dedupes_business_income()
+    public function it_dedupes_business_income(): void
     {
         $employment = new SelfEmployed([
             'BusinessIncome' => [

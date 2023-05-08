@@ -10,10 +10,8 @@ class MoveMobileToContactSeeder extends Seeder
 {
     /**
      * Run the database seeds.
-     *
-     * @return void
      */
-    public function run()
+    public function run(): void
     {
         $incomes = Resources::getClass('incomes')::whereNotNull('contact_person_direct_mobile')->get();
 

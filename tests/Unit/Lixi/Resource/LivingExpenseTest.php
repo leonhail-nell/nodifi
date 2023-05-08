@@ -9,7 +9,7 @@ use App\Nodifi\Lixi\Resources\Package\Content\Application\Household\ExpenseDetai
  * @group Lixi
  * @group Lixi-Resource
  */
-class LivingExpenseTest extends MappingTest
+class LivingExpenseTest extends Mapping
 {
     /**
      * @test
@@ -22,7 +22,7 @@ class LivingExpenseTest extends MappingTest
         float $amount,
         string $expectedColumn,
         float $expectedValue
-    ) {
+    ): void {
         $livingExpense = new LivingExpense([
             '@Amount' => $amount,
             '@Category' => $category,
@@ -41,7 +41,7 @@ class LivingExpenseTest extends MappingTest
      *
      * @dataProvider myCrmLivingExpenseProvider
      */
-    public function it_correctly_maps_mycrm_lixi_living_expenses(string $description)
+    public function it_correctly_maps_mycrm_lixi_living_expenses(string $description): void
     {
         $livingExpense = new LivingExpense([
             '@Description' => $description,

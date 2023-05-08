@@ -19,7 +19,7 @@ class ExpenseTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_returns_the_paginated_list_of_expenses()
+    public function it_returns_the_paginated_list_of_expenses(): void
     {
         /** @var \App\Models\Application\Expense $expense */
         $expense = Expense::factory()->times(2)->create();
@@ -37,7 +37,7 @@ class ExpenseTest extends TenantedTestCase
      *
      * @dataProvider expenseGroupDataProvider
      */
-    public function it_sets_valid_expense_group_enum_values(?string $expenseGroup)
+    public function it_sets_valid_expense_group_enum_values(?string $expenseGroup): void
     {
         /** @var \App\Models\Application\Expense $expense */
         $expense = Expense::factory()->create([
@@ -57,7 +57,7 @@ class ExpenseTest extends TenantedTestCase
      *
      * @dataProvider paymentFrequencyDataProvider
      */
-    public function it_sets_valid_payment_frequency_enum_values(?string $paymentFrequency)
+    public function it_sets_valid_payment_frequency_enum_values(?string $paymentFrequency): void
     {
         /** @var \App\Models\Application\Expense $expense */
         $expense = Expense::factory()->create([
@@ -77,7 +77,7 @@ class ExpenseTest extends TenantedTestCase
      *
      * @dataProvider financialInstitutionDataProvider
      */
-    public function it_sets_valid_financial_institution_enum_values(?string $financialInstitution)
+    public function it_sets_valid_financial_institution_enum_values(?string $financialInstitution): void
     {
         /** @var \App\Models\Application\Expense $expense */
         $expense = Expense::factory()->create([
@@ -97,7 +97,7 @@ class ExpenseTest extends TenantedTestCase
      *
      * @dataProvider toBePaidOutDataProvider
      */
-    public function it_sets_valid_to_be_paid_out_enum_values(?string $toBePaidOut)
+    public function it_sets_valid_to_be_paid_out_enum_values(?string $toBePaidOut): void
     {
         /** @var \App\Models\Application\Expense $expense */
         $expense = Expense::factory()->create([

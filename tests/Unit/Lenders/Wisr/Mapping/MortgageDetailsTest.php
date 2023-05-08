@@ -4,7 +4,7 @@ namespace Tests\Unit\Lenders\Wisr\Mapping;
 
 use App\Lenders\Integrations\Wisr\DataTransferObjects\SubmitApplication\Applicant\FinancialDetails\AssetDetails\Property\MortgageDetails;
 use Spatie\Snapshots\MatchesSnapshots;
-use Tests\Unit\Lenders\Wisr\ApplicationSubmissionTest;
+use Tests\Unit\Lenders\Wisr\ApplicationSubmission;
 
 /**
  * @group Lenders
@@ -12,12 +12,12 @@ use Tests\Unit\Lenders\Wisr\ApplicationSubmissionTest;
  * @group Lenders-Wisr
  * @group Lenders-Wisr-Mapping
  */
-final class MortgageDetailsTest extends ApplicationSubmissionTest
+final class MortgageDetailsTest extends ApplicationSubmission
 {
     use MatchesSnapshots;
 
     /** @test */
-    public function it_correctly_maps_a_mortgage_detail_object()
+    public function it_correctly_maps_a_mortgage_detail_object(): void
     {
         $this->assertMatchesJsonSnapshot(
             MortgageDetails::fromModel(
@@ -38,7 +38,7 @@ final class MortgageDetailsTest extends ApplicationSubmissionTest
         float $expectedAmount,
         string $actualFrequency,
         string $expectedFrequency
-    ) {
+    ): void {
         $liability = $this->traveler->getApplication()->getPrimaryPerson()
             ->assets->first->isProperty()
             ->liabilities->first();

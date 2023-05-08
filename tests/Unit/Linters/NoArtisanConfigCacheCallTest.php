@@ -9,7 +9,7 @@ use Tighten\TLint\TLint;
 class NoArtisanConfigCacheCallTest extends TestCase
 {
     /** @test */
-    public function catches_direct_usage_of_artisan_call_with_config_clear_function()
+    public function catches_direct_usage_of_artisan_call_with_config_clear_function(): void
     {
         $file = <<<'file'
         <?php
@@ -24,7 +24,7 @@ class NoArtisanConfigCacheCallTest extends TestCase
     }
 
     /** @test */
-    public function catch_multiple_direct_usage_of_artisan_call_config_clear_function()
+    public function catch_multiple_direct_usage_of_artisan_call_config_clear_function(): void
     {
         $file = <<<'file'
         <?php
@@ -51,7 +51,7 @@ class NoArtisanConfigCacheCallTest extends TestCase
      *
      * @dataProvider artisanCommandsProvider
      */
-    public function only_catch_direct_usage_of_artisan_call_config_clear_function(string $command, bool $shouldPrompt)
+    public function only_catch_direct_usage_of_artisan_call_config_clear_function(string $command, bool $shouldPrompt): void
     {
         $file = <<<file
         <?php

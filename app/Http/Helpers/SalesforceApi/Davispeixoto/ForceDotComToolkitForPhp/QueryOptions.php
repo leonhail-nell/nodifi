@@ -41,7 +41,7 @@ class QueryOptions
      *
      * @param  int  $limit Batch size
      */
-    public function __construct($limit)
+    public function __construct(int $limit)
     {
         $this->batchSize = $limit;
     }

@@ -12,7 +12,7 @@ use Laravel\Passport\Passport;
  * @group FAM
  * @group FAM-Related
  */
-final class UserManagerTest extends IncludeRelatedResourceTest
+final class UserManagerTest extends IncludeRelatedResource
 {
     public function actor(): User
     {
@@ -28,7 +28,7 @@ final class UserManagerTest extends IncludeRelatedResourceTest
         string $resource,
         string $relationship,
         string $relationshipName
-    ) {
+    ): void {
         $state = sprintf('with%s', Str::ucfirst($relationship));
 
         $application = Application::factory()->{$state}()

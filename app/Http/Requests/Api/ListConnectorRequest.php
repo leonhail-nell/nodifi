@@ -18,7 +18,7 @@ class ListConnectorRequest extends FormRequest
             || $this->user()->hasPermission('read', 'users', 'all');
     }
 
-    public function rules()
+    public function rules(): array
     {
         return [
             'users' => [

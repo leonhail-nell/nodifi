@@ -3,7 +3,7 @@
 namespace Tests\Feature\Services\ServiceabilityCalculator\Calculators\Hems\Lookup;
 
 use App\Nodifi\Serviceability\Calculator\Latitude;
-use Tests\Feature\Services\ServiceabilityCalculator\Calculators\Hems\HemsLookupTest;
+use Tests\Feature\Services\ServiceabilityCalculator\Calculators\Hems\HemsLookup;
 
 /**
  * @group Serviceability
@@ -11,7 +11,7 @@ use Tests\Feature\Services\ServiceabilityCalculator\Calculators\Hems\HemsLookupT
  * @group HemsServiceabilityCalculator
  * @group HemsLookup
  */
-class LatitudeLookupTest extends HemsLookupTest
+class LatitudeLookupTest extends HemsLookup
 {
     protected function calculator(): string
     {

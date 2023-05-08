@@ -29,10 +29,8 @@ class QueueJobTest implements ShouldQueue
 
     /**
      * Execute the job.
-     *
-     * @return void
      */
-    public function handle()
+    public function handle(): void
     {
         $class = '\\App\\Models\Data\Fields\Application\\'.$this->resourceName;
         $resource = new $class();

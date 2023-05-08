@@ -21,7 +21,7 @@ class DashboardControllerTest extends TenantedTestCase
     use MatchesSnapshots;
 
     /** @test */
-    public function it_can_request_in_new_endpoint()
+    public function it_can_request_in_new_endpoint(): void
     {
         $this
             ->getJson(
@@ -37,7 +37,7 @@ class DashboardControllerTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_returns_dashboard_metrics_correctly()
+    public function it_returns_dashboard_metrics_correctly(): void
     {
         /** @var \App\User */
         $user = User::factory()->registered()->active()->create([
@@ -63,25 +63,25 @@ class DashboardControllerTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_fallsback_to_defaults_when_no_applications_exist()
+    public function it_fallsback_to_defaults_when_no_applications_exist(): void
     {
         $this
-        ->getJson(route('dashboard'), $this->authenticateAs(User::firstWhere('username', 'testing.admin')))
-        ->assertOk()
-        ->tap(function (TestResponse $r) {
-            $this->assertSame('0', $r->json('data.metrics.applications.label'));
-            $this->assertSame('0', $r->json('data.metrics.settlements.label'));
-            $this->assertSame('0%', $r->json('data.metrics.conversions.label'));
+            ->getJson(route('dashboard'), $this->authenticateAs(User::firstWhere('username', 'testing.admin')))
+            ->assertOk()
+            ->tap(function (TestResponse $r) {
+                $this->assertSame('0', $r->json('data.metrics.applications.label'));
+                $this->assertSame('0', $r->json('data.metrics.settlements.label'));
+                $this->assertSame('0%', $r->json('data.metrics.conversions.label'));
 
-            $this->assertSame('0', $r->json('data.pipeline.review.label'));
-            $this->assertSame('0', $r->json('data.pipeline.submitted.label'));
-            $this->assertSame('0', $r->json('data.pipeline.approved.label'));
-            $this->assertSame('0', $r->json('data.pipeline.committed.label'));
-        });
+                $this->assertSame('0', $r->json('data.pipeline.review.label'));
+                $this->assertSame('0', $r->json('data.pipeline.submitted.label'));
+                $this->assertSame('0', $r->json('data.pipeline.approved.label'));
+                $this->assertSame('0', $r->json('data.pipeline.committed.label'));
+            });
     }
 
     /** @test */
-    public function it_accepts_unit_and_interval_via_route()
+    public function it_accepts_unit_and_interval_via_route(): void
     {
         $this
             ->getJson(route('dashboard', [
@@ -102,7 +102,7 @@ class DashboardControllerTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_handles_preferred_name_in_greeting()
+    public function it_handles_preferred_name_in_greeting(): void
     {
         User::factory()->registered()->active()->create([
             'username' => 'testing.transfer.registered',
@@ -120,12 +120,12 @@ class DashboardControllerTest extends TenantedTestCase
                 ]),
                 $this->authenticateAs($this->resolveActor('transfer.registered'))
             )
-        ->assertOk()
-        ->tap(fn (TestResponse $r) => $this->assertSame('Welcome Drake!', $r->json('data.greeting')));
+            ->assertOk()
+            ->tap(fn (TestResponse $r) => $this->assertSame('Welcome Drake!', $r->json('data.greeting')));
     }
 
     /** @test */
-    public function it_falls_back_to_first_name_in_greeting()
+    public function it_falls_back_to_first_name_in_greeting(): void
     {
         User::factory()->registered()->active()->create([
             'username' => 'testing.transfer.registered',
@@ -143,12 +143,12 @@ class DashboardControllerTest extends TenantedTestCase
                 ]),
                 $this->authenticateAs($this->resolveActor('transfer.registered'))
             )
-        ->assertOk()
-        ->tap(fn (TestResponse $r) => $this->assertSame('Welcome Aubrey!', $r->json('data.greeting')));
+            ->assertOk()
+            ->tap(fn (TestResponse $r) => $this->assertSame('Welcome Aubrey!', $r->json('data.greeting')));
     }
 
     /** @test */
-    public function it_does_not_return_applications_that_are_out_of_filter_bounds()
+    public function it_does_not_return_applications_that_are_out_of_filter_bounds(): void
     {
         $user = User::firstWhere('username', 'testing.user');
 
@@ -178,7 +178,7 @@ class DashboardControllerTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_returns_applications_within_filter_bounds()
+    public function it_returns_applications_within_filter_bounds(): void
     {
         $user = User::firstWhere('username', 'testing.user');
 
@@ -210,7 +210,7 @@ class DashboardControllerTest extends TenantedTestCase
     /**
      * @test
      */
-    public function it_returns_settled_applications_based_on_settlement_date()
+    public function it_returns_settled_applications_based_on_settlement_date(): void
     {
         $user = User::firstWhere('username', 'testing.user');
 
@@ -248,7 +248,7 @@ class DashboardControllerTest extends TenantedTestCase
     /**
      * @test
      */
-    public function it_ignores_drafts_in_application_count()
+    public function it_ignores_drafts_in_application_count(): void
     {
         $user = User::firstWhere('username', 'testing.user');
 

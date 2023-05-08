@@ -16,7 +16,7 @@ class GuestTokenAuthenticationTest extends TenantedTestCase
     use MakesJsonApiRequests;
 
     /** @test */
-    public function it_allows_a_guest_to_create_an_application()
+    public function it_allows_a_guest_to_create_an_application(): void
     {
         $this
             ->withResourceType('applications')
@@ -27,7 +27,7 @@ class GuestTokenAuthenticationTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_allows_a_guest_to_access_their_guest_application_with_a_guid_key()
+    public function it_allows_a_guest_to_access_their_guest_application_with_a_guid_key(): void
     {
         $application = Application::factory()->guest()->create();
 
@@ -42,7 +42,7 @@ class GuestTokenAuthenticationTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_disallows_a_guest_to_access_a_guest_application_with_an_invalid_guid_key()
+    public function it_disallows_a_guest_to_access_a_guest_application_with_an_invalid_guid_key(): void
     {
         $application = Application::factory()->guest()->create();
 
@@ -57,7 +57,7 @@ class GuestTokenAuthenticationTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_disallows_a_guest_to_access_a_guest_application_without_a_guid_key()
+    public function it_disallows_a_guest_to_access_a_guest_application_without_a_guid_key(): void
     {
         /** @var \App\Models\Application\Application $application */
         $application = Application::factory()->guest()->create();
@@ -69,7 +69,7 @@ class GuestTokenAuthenticationTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_disallows_guest_access_to_an_application_that_is_owned_by_a_user()
+    public function it_disallows_guest_access_to_an_application_that_is_owned_by_a_user(): void
     {
         /** @var \App\Models\Application\Application $application */
         $application = Application::factory()->owned()->create();
@@ -85,7 +85,7 @@ class GuestTokenAuthenticationTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_requires_a_valid_guest_token_in_order_to_create_a_guest_application()
+    public function it_requires_a_valid_guest_token_in_order_to_create_a_guest_application(): void
     {
         // No bearer token
         $this

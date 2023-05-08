@@ -13,7 +13,7 @@ use Tests\TestCase;
 class CompanyApplicantTest extends TestCase
 {
     /** @test */
-    public function it_identifies_net_monthly_income()
+    public function it_identifies_net_monthly_income(): void
     {
         $applicant = new CompanyApplicant([
             'IncomePrior' => [
@@ -55,7 +55,7 @@ class CompanyApplicantTest extends TestCase
     }
 
     /** @test */
-    public function it_dedupes_company_applicant_income()
+    public function it_dedupes_company_applicant_income(): void
     {
         $applicant = new CompanyApplicant([
             'BusinessIncome' => [

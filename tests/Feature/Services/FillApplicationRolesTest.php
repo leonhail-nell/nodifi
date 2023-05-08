@@ -54,7 +54,7 @@ class FillApplicationRolesTest extends TenantedTestCase
      *
      * @group Slow
      */
-    public function it_fills_roles_using_integration()
+    public function it_fills_roles_using_integration(): void
     {
         Config::set('services.simplekyc.polling_attempts', 6);
         Config::set('services.simplekyc.polling_interval', 1000 * 20);
@@ -84,7 +84,7 @@ class FillApplicationRolesTest extends TenantedTestCase
      *
      * @dataProvider itFillsRolesForApplicationsDataProvider
      */
-    public function it_fills_roles_for_application(string $fixtureName, array $companyIdentifier, bool $hasExistingBusiness)
+    public function it_fills_roles_for_application(string $fixtureName, array $companyIdentifier, bool $hasExistingBusiness): void
     {
         Saloon::fake([
             new MockResponse($this->fixture('simplekyc-verify-api-response-login-ok'), 200),
@@ -98,7 +98,7 @@ class FillApplicationRolesTest extends TenantedTestCase
             ->postJson(route('fill-application-roles'), [
                 'application-guid' => $application->guid,
             ] + $companyIdentifier, $this->authenticateAsActor())
-        ->assertOk();
+            ->assertOk();
 
         $this->assertApplication($application->refresh());
 
@@ -112,7 +112,7 @@ class FillApplicationRolesTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_retries_get_data_api_request()
+    public function it_retries_get_data_api_request(): void
     {
         Saloon::fake([
             new MockResponse($this->fixture('simplekyc-verify-api-response-login-ok'), 200),
@@ -145,7 +145,7 @@ class FillApplicationRolesTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_fails_login_api_request()
+    public function it_fails_login_api_request(): void
     {
         Saloon::fake([
             new MockResponse($this->fixture('simplekyc-verify-api-response-login-invalid-credentials'), 200),
@@ -162,7 +162,7 @@ class FillApplicationRolesTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_handles_failed_create_api_request()
+    public function it_handles_failed_create_api_request(): void
     {
         Saloon::fake([
             new MockResponse($this->fixture('simplekyc-verify-api-response-login-ok'), 200),
@@ -191,7 +191,7 @@ class FillApplicationRolesTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_handles_failed_data_api_request()
+    public function it_handles_failed_data_api_request(): void
     {
         Saloon::fake([
             new MockResponse($this->fixture('simplekyc-verify-api-response-login-ok'), 200),
@@ -225,7 +225,7 @@ class FillApplicationRolesTest extends TenantedTestCase
      *
      * @dataProvider itFailsWithInvalidRequestDataProvider
      */
-    public function it_fails_with_invalid_request($request, $invalidFields)
+    public function it_fails_with_invalid_request($request, $invalidFields): void
     {
         Saloon::fake([]);
 
@@ -240,7 +240,7 @@ class FillApplicationRolesTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_fails_when_unauthenticated()
+    public function it_fails_when_unauthenticated(): void
     {
         Saloon::fake([]);
 
@@ -253,7 +253,7 @@ class FillApplicationRolesTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_fails_when_feature_disabled()
+    public function it_fails_when_feature_disabled(): void
     {
         Saloon::fake([]);
 
@@ -268,7 +268,7 @@ class FillApplicationRolesTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_only_works_for_commercial_company_applications()
+    public function it_only_works_for_commercial_company_applications(): void
     {
         Saloon::fake([]);
 
@@ -304,7 +304,7 @@ class FillApplicationRolesTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_only_works_for_applications_with_a_loan()
+    public function it_only_works_for_applications_with_a_loan(): void
     {
         Saloon::fake([]);
 

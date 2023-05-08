@@ -5,6 +5,7 @@ namespace App\Listeners\Tenant\Group;
 use App\Events\Lead\Created;
 use App\Nodifi\Facades\SmsSender;
 use Illuminate\Contracts\Queue\ShouldQueue;
+use Illuminate\Events\Dispatcher;
 
 class CarBuyersEventSubscriber implements ShouldQueue
 {
@@ -52,10 +53,8 @@ class CarBuyersEventSubscriber implements ShouldQueue
 
     /**
      * Register the listeners for the subscriber.
-     *
-     * @param  \Illuminate\Events\Dispatcher  $events
      */
-    public function subscribe($events)
+    public function subscribe(Dispatcher $events)
     {
         $events->listen(Created::class, self::class.'@sendSMS');
     }

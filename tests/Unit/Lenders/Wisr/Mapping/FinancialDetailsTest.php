@@ -17,7 +17,7 @@ use App\Models\Application\Person;
 use App\Nodifi\Enum\Kinds\Asset as AssetKind;
 use Illuminate\Support\Arr;
 use Spatie\Snapshots\MatchesSnapshots;
-use Tests\Unit\Lenders\Wisr\ApplicationSubmissionTest;
+use Tests\Unit\Lenders\Wisr\ApplicationSubmission;
 
 /**
  * @group Lenders
@@ -25,12 +25,12 @@ use Tests\Unit\Lenders\Wisr\ApplicationSubmissionTest;
  * @group Lenders-Wisr
  * @group Lenders-Wisr-Mapping
  */
-final class FinancialDetailsTest extends ApplicationSubmissionTest
+final class FinancialDetailsTest extends ApplicationSubmission
 {
     use MatchesSnapshots;
 
     /** @test */
-    public function it_handles_taxable_income_details()
+    public function it_handles_taxable_income_details(): void
     {
         $this->assertMatchesJsonSnapshot(
             TaxableIncome::fromModel($this->traveler->getApplication()->getPrimaryPerson())->toArray()
@@ -38,7 +38,7 @@ final class FinancialDetailsTest extends ApplicationSubmissionTest
     }
 
     /** @test */
-    public function it_excludes_centrelink_for_taxable_income()
+    public function it_excludes_centrelink_for_taxable_income(): void
     {
         $person = Application::factory()->create()->people()->save(
             Person::factory()->primaryPerson()->make()
@@ -62,7 +62,7 @@ final class FinancialDetailsTest extends ApplicationSubmissionTest
     }
 
     /** @test */
-    public function it_handles_non_taxable_income_details()
+    public function it_handles_non_taxable_income_details(): void
     {
         $person = $this->traveler->getApplication()->getPrimaryPerson();
         $person->incomes()->save(
@@ -77,7 +77,7 @@ final class FinancialDetailsTest extends ApplicationSubmissionTest
     }
 
     /** @test */
-    public function it_includes_centrelink_for_non_taxable_income()
+    public function it_includes_centrelink_for_non_taxable_income(): void
     {
         $person = Application::factory()->create()->people()->save(
             Person::factory()->primaryPerson()->make()
@@ -101,7 +101,7 @@ final class FinancialDetailsTest extends ApplicationSubmissionTest
     }
 
     /** @test */
-    public function it_handles_credit_card_details()
+    public function it_handles_credit_card_details(): void
     {
         $this->assertMatchesJsonSnapshot(
             CreditCard::fromModel(
@@ -111,7 +111,7 @@ final class FinancialDetailsTest extends ApplicationSubmissionTest
     }
 
     /** @test */
-    public function it_handles_asset_details()
+    public function it_handles_asset_details(): void
     {
         $this->assertMatchesJsonSnapshot(
             AssetDetails::fromModel($this->traveler->getApplication()->getPrimaryPerson())->toArray()
@@ -123,7 +123,7 @@ final class FinancialDetailsTest extends ApplicationSubmissionTest
      *
      * @dataProvider assetGroupProvider
      */
-    public function it_correctly_computes_sum_value(callable $kind, int $value, string $assetGroup, string $assertion)
+    public function it_correctly_computes_sum_value(callable $kind, int $value, string $assetGroup, string $assertion): void
     {
         $person = Application::factory()->create()->people()->save(
             Person::factory()->primaryPerson()->make()
@@ -142,7 +142,7 @@ final class FinancialDetailsTest extends ApplicationSubmissionTest
     }
 
     /** @test */
-    public function it_handles_living_expenses_monthly_details()
+    public function it_handles_living_expenses_monthly_details(): void
     {
         $this->assertMatchesJsonSnapshot(
             LivingExpensesMonthly::fromModel(
@@ -152,7 +152,7 @@ final class FinancialDetailsTest extends ApplicationSubmissionTest
     }
 
     /** @test */
-    public function it_handles_personal_loans_details()
+    public function it_handles_personal_loans_details(): void
     {
         $this->assertMatchesJsonSnapshot(
             PersonalLoan::fromModel(
@@ -166,7 +166,7 @@ final class FinancialDetailsTest extends ApplicationSubmissionTest
      *
      * @dataProvider nonMonthlyFrequencyProvider
      */
-    public function it_normalises_non_monthly_repayment_amount_for_personal_loans(string $frequency, float $amount, float $expected)
+    public function it_normalises_non_monthly_repayment_amount_for_personal_loans(string $frequency, float $amount, float $expected): void
     {
         $liability = $this->traveler->getApplication()->getPrimaryPerson()->liabilities->filter->isUnsecuredPersonalLoan()->first();
         $liability->expenses->first()->update([
@@ -180,7 +180,7 @@ final class FinancialDetailsTest extends ApplicationSubmissionTest
     }
 
     /** @test */
-    public function it_handles_rent_details()
+    public function it_handles_rent_details(): void
     {
         $this->assertMatchesJsonSnapshot(
             Rent::fromModel(
@@ -190,7 +190,7 @@ final class FinancialDetailsTest extends ApplicationSubmissionTest
     }
 
     /** @test */
-    public function it_handles_other_income_details()
+    public function it_handles_other_income_details(): void
     {
         $this->assertMatchesJsonSnapshot(
             OtherIncome::fromModel(
@@ -200,7 +200,7 @@ final class FinancialDetailsTest extends ApplicationSubmissionTest
     }
 
     /** @test */
-    public function it_normalises_non_monthly_repayment_amount_for_other_income()
+    public function it_normalises_non_monthly_repayment_amount_for_other_income(): void
     {
         $income = $this->traveler->getApplication()->getPrimaryPerson()->incomes->first->isSecondary();
         $income->update([

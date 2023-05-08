@@ -16,7 +16,7 @@ use Tests\TenantedTestCase;
 class ResetPasswordTest extends TenantedTestCase
 {
     /** @test */
-    public function an_applicant_can_reset_their_password()
+    public function an_applicant_can_reset_their_password(): void
     {
         /** @var \Illuminate\Auth\Passwords\TokenRepositoryInterface $repository */
         $repository = Password::broker()->getRepository();
@@ -53,7 +53,7 @@ class ResetPasswordTest extends TenantedTestCase
     }
 
     /** @test */
-    public function an_applicant_must_provide_their_password()
+    public function an_applicant_must_provide_their_password(): void
     {
         /** @var \App\User $user */
         $user = User::factory()->active()->create();
@@ -76,7 +76,7 @@ class ResetPasswordTest extends TenantedTestCase
     }
 
     /** @test */
-    public function an_applicant_must_confirm_their_password()
+    public function an_applicant_must_confirm_their_password(): void
     {
         /** @var \Illuminate\Auth\Passwords\TokenRepositoryInterface $repository */
         $repository = Password::broker()->getRepository();
@@ -113,7 +113,7 @@ class ResetPasswordTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_requires_a_valid_password_reset_token()
+    public function it_requires_a_valid_password_reset_token(): void
     {
         /** @var \App\Models\Application\Application $application */
         $application = Application::factory()->guest()->consumerIndividual()->create();
@@ -142,7 +142,7 @@ class ResetPasswordTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_requires_a_password_reset_token()
+    public function it_requires_a_password_reset_token(): void
     {
         /** @var \App\Models\Application\Application $application */
         $application = Application::factory()->guest()->consumerIndividual()->create();
@@ -174,7 +174,7 @@ class ResetPasswordTest extends TenantedTestCase
      *
      * @dataProvider resetTokenProvider
      */
-    public function it_requires_a_non_empty_password_reset_token(?string $token)
+    public function it_requires_a_non_empty_password_reset_token(?string $token): void
     {
         /** @var \App\Models\Application\Application $application */
         $application = Application::factory()->guest()->consumerIndividual()->create();
@@ -211,7 +211,7 @@ class ResetPasswordTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_requires_an_active_password_reset_token()
+    public function it_requires_an_active_password_reset_token(): void
     {
         // Increase token expiration, as these are generated using PHP's native
         // DateTimeInterval values, so aren't affected by Date::setTestNow().
@@ -259,7 +259,7 @@ class ResetPasswordTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_requires_an_active_user_to_reset_password()
+    public function it_requires_an_active_user_to_reset_password(): void
     {
         /** @var \App\User $user */
         $user = User::factory()->inactive()->create();
@@ -284,7 +284,7 @@ class ResetPasswordTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_requires_a_user_that_exists()
+    public function it_requires_a_user_that_exists(): void
     {
         $this
             ->postJson('api/v1/password/reset', [
@@ -306,7 +306,7 @@ class ResetPasswordTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_requires_a_valid_email_address()
+    public function it_requires_a_valid_email_address(): void
     {
         $this
             ->postJson('api/v1/password/reset', [

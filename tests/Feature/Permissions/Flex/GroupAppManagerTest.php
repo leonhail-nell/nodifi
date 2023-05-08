@@ -4,7 +4,7 @@ namespace Tests\Feature\Permissions\Flex;
 
 use App\User;
 
-final class GroupAppManagerTest extends FlexResourceTest
+final class GroupAppManagerTest extends FlexResource
 {
     public function actor(): User
     {

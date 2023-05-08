@@ -20,7 +20,7 @@ class TermGroupTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_returns_the_paginated_list_of_term_groups()
+    public function it_returns_the_paginated_list_of_term_groups(): void
     {
         $this->seed(TermSeeder::class);
 
@@ -32,7 +32,7 @@ class TermGroupTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_checks_the_schema_format_of_a_single_term_group()
+    public function it_checks_the_schema_format_of_a_single_term_group(): void
     {
         /** @var \App\Models\Application\TermGroup $termGroup */
         $termGroup = TermGroup::factory()->create([
@@ -52,7 +52,7 @@ class TermGroupTest extends TenantedTestCase
      *
      * @dataProvider termGroupSourceProvider
      */
-    public function it_sets_valid_source_enum_values(?string $source)
+    public function it_sets_valid_source_enum_values(?string $source): void
     {
         /** @var \App\Models\Application\TermGroup $termGroup */
         $termGroup = TermGroup::factory()->create([
@@ -68,7 +68,7 @@ class TermGroupTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_identifies_invalid_source_enum_value()
+    public function it_identifies_invalid_source_enum_value(): void
     {
         $this
             ->withResourceType('term-groups')

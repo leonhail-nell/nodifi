@@ -12,10 +12,8 @@ class ValidationRulesTestSeeder extends Seeder
 {
     /**
      * Run the database seeds.
-     *
-     * @return void
      */
-    public function run()
+    public function run(): void
     {
         DB::table('validation_rules')->insert([
             [

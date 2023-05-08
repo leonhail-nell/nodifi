@@ -19,7 +19,7 @@ class PersonTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_returns_the_paginated_list_of_people()
+    public function it_returns_the_paginated_list_of_people(): void
     {
         /** @var \App\Models\Application\Person $people */
         $people = Person::factory()->times(2)->create();
@@ -37,7 +37,7 @@ class PersonTest extends TenantedTestCase
      *
      * @dataProvider medicareColourOfCardProvider
      */
-    public function it_sets_valid_medicare_colour_of_card_enum_values(?string $colour)
+    public function it_sets_valid_medicare_colour_of_card_enum_values(?string $colour): void
     {
         /** @var \App\Models\Application\Person $people */
         $people = Person::factory()->create([
@@ -57,7 +57,7 @@ class PersonTest extends TenantedTestCase
      *
      * @dataProvider validCountriesDataProvider
      */
-    public function it_sets_valid_passport_country_of_issue_enum_values(?string $country)
+    public function it_sets_valid_passport_country_of_issue_enum_values(?string $country): void
     {
         /** @var \App\Models\Application\Person $people */
         $people = Person::factory()->create([
@@ -77,7 +77,7 @@ class PersonTest extends TenantedTestCase
      *
      * @dataProvider lenderPepperResidencyDataProvider
      */
-    public function it_sets_valid_lender_pepper_residency_enum_values(?string $lenderPepperResidency)
+    public function it_sets_valid_lender_pepper_residency_enum_values(?string $lenderPepperResidency): void
     {
         /** @var \App\Models\Application\Person $people */
         $people = Person::factory()->create([
@@ -97,7 +97,7 @@ class PersonTest extends TenantedTestCase
      *
      * @dataProvider lenderPepperPurposeDataProvider
      */
-    public function it_sets_valid_lender_pepper_purpose_enum_values(?string $lenderPepperPurpose)
+    public function it_sets_valid_lender_pepper_purpose_enum_values(?string $lenderPepperPurpose): void
     {
         /** @var \App\Models\Application\Person $people */
         $people = Person::factory()->create([
@@ -117,7 +117,7 @@ class PersonTest extends TenantedTestCase
      *
      * @dataProvider lenderPepperTermSuitDataProvider
      */
-    public function it_sets_valid_lender_pepper_term_suit_enum_values(?string $lenderPepperTermSuit)
+    public function it_sets_valid_lender_pepper_term_suit_enum_values(?string $lenderPepperTermSuit): void
     {
         /** @var \App\Models\Application\Person $people */
         $people = Person::factory()->create([
@@ -137,7 +137,7 @@ class PersonTest extends TenantedTestCase
      *
      * @dataProvider lenderPepperChangeExpectedDataProvider
      */
-    public function it_sets_valid_lender_pepper_change_expected_enum_values(?string $lenderPepperChangeExpected)
+    public function it_sets_valid_lender_pepper_change_expected_enum_values(?string $lenderPepperChangeExpected): void
     {
         /** @var \App\Models\Application\Person $people */
         $people = Person::factory()->create([
@@ -157,7 +157,7 @@ class PersonTest extends TenantedTestCase
      *
      * @dataProvider lenderPepperBalloonPaymentDataProvider
      */
-    public function it_sets_valid_lender_pepper_balloon_payment_enum_values(?string $lenderPepperBalloonPayment)
+    public function it_sets_valid_lender_pepper_balloon_payment_enum_values(?string $lenderPepperBalloonPayment): void
     {
         /** @var \App\Models\Application\Person $people */
         $people = Person::factory()->create([
@@ -177,7 +177,7 @@ class PersonTest extends TenantedTestCase
      *
      * @dataProvider lenderPepperReducedPaymentDataProvider
      */
-    public function it_sets_valid_lender_pepper_reduced_payment_enum_values(?string $lenderPepperReducedPayment)
+    public function it_sets_valid_lender_pepper_reduced_payment_enum_values(?string $lenderPepperReducedPayment): void
     {
         /** @var \App\Models\Application\Person $people */
         $people = Person::factory()->create([
@@ -197,7 +197,7 @@ class PersonTest extends TenantedTestCase
      *
      * @dataProvider lenderPepperResponseDataProvider
      */
-    public function it_sets_valid_lender_pepper_response_payment_enum_values(?string $lenderPepperResponse)
+    public function it_sets_valid_lender_pepper_response_payment_enum_values(?string $lenderPepperResponse): void
     {
         /** @var \App\Models\Application\Person $people */
         $people = Person::factory()->create([
@@ -217,7 +217,7 @@ class PersonTest extends TenantedTestCase
      *
      * @dataProvider lenderPepperRelationshipDataProvider
      */
-    public function it_sets_valid_lender_pepper_relationship_payment_enum_values(?string $lenderPepperRelationship)
+    public function it_sets_valid_lender_pepper_relationship_payment_enum_values(?string $lenderPepperRelationship): void
     {
         /** @var \App\Models\Application\Person $people */
         $people = Person::factory()->create([

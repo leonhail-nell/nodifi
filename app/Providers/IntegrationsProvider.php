@@ -11,7 +11,7 @@ use Illuminate\Support\ServiceProvider;
 
 class IntegrationsProvider extends ServiceProvider
 {
-    public function register()
+    public function register(): void
     {
         $this->bindSimpleKycVerifyClient();
     }

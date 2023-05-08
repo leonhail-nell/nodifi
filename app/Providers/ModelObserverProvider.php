@@ -8,7 +8,7 @@ use Illuminate\Support\ServiceProvider;
 
 class ModelObserverProvider extends ServiceProvider
 {
-    public function boot()
+    public function boot(): void
     {
         Loan::observe(LoanObserver::class);
     }

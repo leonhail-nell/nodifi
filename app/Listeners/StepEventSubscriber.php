@@ -4,6 +4,7 @@ namespace App\Listeners;
 
 use App\Events\StepStatus\Updated as StepStatusUpdated;
 use App\Nodifi\Services\EvaluateStepStatesService as EvaluateService;
+use Illuminate\Events\Dispatcher;
 
 class StepEventSubscriber
 {
@@ -14,10 +15,8 @@ class StepEventSubscriber
 
     /**
      * Register the listeners for the subscriber.
-     *
-     * @param  \Illuminate\Events\Dispatcher  $events
      */
-    public function subscribe($events)
+    public function subscribe(Dispatcher $events)
     {
         $events->listen(
             StepStatusUpdated::class,

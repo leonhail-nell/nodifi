@@ -10,10 +10,8 @@ return new class extends Migration
 
     /**
      * Run the migrations.
-     *
-     * @return void
      */
-    public function up()
+    public function up(): void
     {
         Schema::create("{$this->prefix}tags", function (Blueprint $table) {
             $table->bigIncrements('id');
@@ -32,10 +30,8 @@ return new class extends Migration
 
     /**
      * Reverse the migrations.
-     *
-     * @return void
      */
-    public function down()
+    public function down(): void
     {
         Schema::table("{$this->prefix}flow_{$this->prefix}tag", function (Blueprint $table) {
             $table->dropColumn(['flow_id', 'tag_id']);

@@ -19,23 +19,15 @@ use Illuminate\Support\Facades\URL;
 use Illuminate\Support\ServiceProvider;
 use Laravel\Passport\Passport;
 use Queue;
-use Stancl\Tenancy\Middleware\InitializeTenancyByDomain;
-use Stancl\Tenancy\Middleware\PreventAccessFromCentralDomains;
 
 class AppServiceProvider extends ServiceProvider
 {
     /**
      * Register any application services.
-     *
-     * @return void
      */
-    public function register()
+    public function register(): void
     {
         Passport::ignoreMigrations();
-        Passport::routes(null, ['middleware' => [
-            InitializeTenancyByDomain::class,
-            PreventAccessFromCentralDomains::class,
-        ]]);
 
         $this->app->singleton(Client::class, function (Application $app) {
             $config = $app['config']->get('services.simplekyc');
@@ -79,14 +71,14 @@ class AppServiceProvider extends ServiceProvider
 
             return URL::signedRoute($name, $parameters, $expiration, $absolute);
         });
+
+        $this->app->register(ParallelTestingProvider::class);
     }
 
     /**
      * Bootstrap any application services.
-     *
-     * @return void
      */
-    public function boot()
+    public function boot(): void
     {
         Date::use(CarbonImmutable::class);
 

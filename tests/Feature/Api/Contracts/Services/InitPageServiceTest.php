@@ -17,7 +17,7 @@ class InitPageServiceTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_can_get_init_page_service_details()
+    public function it_can_get_init_page_service_details(): void
     {
         $this
             ->postJson(route('run-service', 'init-page'), [

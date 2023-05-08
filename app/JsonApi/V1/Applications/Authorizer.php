@@ -15,7 +15,7 @@ class Authorizer extends FamAuthorizer
         }
     }
 
-    public function delete($record, $request)
+    public function delete($record, $request): void
     {
         parent::delete($record, $request);
 

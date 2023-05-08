@@ -4,16 +4,16 @@ namespace Tests\Unit\Lixi\Resource\Mapping;
 
 use App\Nodifi\Lixi\Resources\Package\Content\Application\Liability;
 use Illuminate\Testing\Assert;
-use Tests\Unit\Lixi\Resource\MappingTest;
+use Tests\Unit\Lixi\Resource\Mapping;
 
 /**
  * @group Lixi
  * @group Lixi-Mapping
  */
-class LiabilityTest extends MappingTest
+class LiabilityTest extends Mapping
 {
     /** @test */
-    public function it_correctly_maps_a_liability()
+    public function it_correctly_maps_a_liability(): void
     {
         $liability = new Liability($this->fixture('liability'));
 

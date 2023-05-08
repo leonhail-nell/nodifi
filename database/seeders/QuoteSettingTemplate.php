@@ -10,10 +10,8 @@ class QuoteSettingTemplate extends Seeder
 {
     /**
      * Run the database seeds.
-     *
-     * @return void
      */
-    public function run()
+    public function run(): void
     {
         // lets pull the default values in config
         $defaultValues = config('quotesetting.templates');

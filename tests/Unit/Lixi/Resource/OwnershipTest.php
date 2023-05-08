@@ -9,7 +9,7 @@ use Tests\TestCase;
 class OwnershipTest extends TestCase
 {
     /** @test */
-    public function it_identifies_owners()
+    public function it_identifies_owners(): void
     {
         tap(new Ownership, function (Ownership $ownership) {
             $this->assertSame([

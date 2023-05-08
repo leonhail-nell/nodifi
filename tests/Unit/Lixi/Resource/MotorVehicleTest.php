@@ -12,7 +12,7 @@ use PHPUnit\Framework\TestCase;
 class MotorVehicleTest extends TestCase
 {
     /** @test */
-    public function it_identifies_motor_vehicle_details()
+    public function it_identifies_motor_vehicle_details(): void
     {
         $vehicle = new MotorVehicle([
             '@Make' => 'Tesla',
@@ -29,7 +29,7 @@ class MotorVehicleTest extends TestCase
     }
 
     /** @test */
-    public function it_identifies_a_motor_bike()
+    public function it_identifies_a_motor_bike(): void
     {
         $vehicle = new MotorVehicle([
             '@Description' => '2022 Harley',
@@ -40,7 +40,7 @@ class MotorVehicleTest extends TestCase
     }
 
     /** @test */
-    public function it_identifies_a_motor_bike_by_description()
+    public function it_identifies_a_motor_bike_by_description(): void
     {
         $vehicle = new MotorVehicle([
             '@Description' => '2022 Harley (Bike)',

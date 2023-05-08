@@ -92,7 +92,6 @@ return [
     'society-one' => [
         'url' => env('SOCIETYONE_URL'),
         'mode' => env('SOCIETYONE_MODE', 'development'),
-        'url' => env('SOCIETYONE_URL'),
         'aggregator-id' => env('SOCIETYONE_AGGREGATOR_ID'),
         'broker-id' => env('SOCIETYONE_BROKER_ID'),
         'api-key' => env('SOCIETYONE_API_KEY'),

@@ -29,7 +29,7 @@ use Illuminate\Support\Facades\Log;
  */
 class FLX8418RefreshMarketingFlowsSeeder extends Seeder
 {
-    public function run()
+    public function run(): void
     {
         Console::log('Running FLX8418RefreshMarketingFlowsSeeder...');
 

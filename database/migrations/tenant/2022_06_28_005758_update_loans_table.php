@@ -8,10 +8,8 @@ return new class extends Migration
 {
     /**
      * Run the migrations.
-     *
-     * @return void
      */
-    public function up()
+    public function up(): void
     {
         Schema::table('loans', function (Blueprint $table) {
             $table->double('actual_writing_rate')->after('lender_plenti_customer_paid_method_when_loan_due')->nullable();

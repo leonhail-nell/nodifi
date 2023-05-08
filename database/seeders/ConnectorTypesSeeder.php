@@ -9,7 +9,7 @@ use Illuminate\Support\Collection;
 
 class ConnectorTypesSeeder extends Seeder
 {
-    public function run()
+    public function run(): void
     {
         $this->data()->each(function (array $record) {
             ConnectorType::updateOrCreate(Arr::only($record, [

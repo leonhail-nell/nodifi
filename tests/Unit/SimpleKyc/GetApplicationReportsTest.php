@@ -31,7 +31,7 @@ class GetApplicationReportsTest extends TestCase
      *
      * @group SimpleKyc-Unit
      */
-    public function it_transforms_get_application_reports_responses()
+    public function it_transforms_get_application_reports_responses(): void
     {
         $response = $this->client->getApplicationReports(
             Application::forId('8200-2396-7882-4078')

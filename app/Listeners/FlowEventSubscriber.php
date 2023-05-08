@@ -5,6 +5,7 @@ namespace App\Listeners;
 use App\Events\FlowStatus\Completed as FlowCompleted;
 use App\Http\Controllers\EmailController;
 use App\Traits\EmailData;
+use Illuminate\Events\Dispatcher;
 use Illuminate\Support\Facades\Log;
 
 class FlowEventSubscriber
@@ -60,10 +61,8 @@ class FlowEventSubscriber
 
     /**
      * Register the listeners for the subscriber.
-     *
-     * @param  \Illuminate\Events\Dispatcher  $events
      */
-    public function subscribe($events)
+    public function subscribe(Dispatcher $events)
     {
         $events->listen(
             FlowCompleted::class,

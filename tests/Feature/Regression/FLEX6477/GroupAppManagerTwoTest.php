@@ -9,7 +9,7 @@ use App\User;
  * @group FLEX-6477
  * @group GroupAppManager
  */
-final class GroupAppManagerTwoTest extends BaseTest
+final class GroupAppManagerTwoTest extends Base
 {
     protected function actor(): User
     {
@@ -17,7 +17,7 @@ final class GroupAppManagerTwoTest extends BaseTest
     }
 
     /** @test */
-    public function it_returns_correct_application_owner_options()
+    public function it_returns_correct_application_owner_options(): void
     {
         $this
             ->withResourceType('users')
@@ -33,7 +33,7 @@ final class GroupAppManagerTwoTest extends BaseTest
     }
 
     /** @test */
-    public function it_returns_correct_application_group_options()
+    public function it_returns_correct_application_group_options(): void
     {
         $this
             ->withResourceType('groups')
@@ -55,7 +55,7 @@ final class GroupAppManagerTwoTest extends BaseTest
      *
      * @dataProvider userProvider
      */
-    public function it_can_initiate_an_application_flow_for_a_single_applicant_consumer_asset(string $username, int $owningGroup, bool $validGroupOwner)
+    public function it_can_initiate_an_application_flow_for_a_single_applicant_consumer_asset(string $username, int $owningGroup, bool $validGroupOwner): void
     {
         parent::it_can_initiate_an_application_flow_for_a_single_applicant_consumer_asset(...func_get_args());
     }

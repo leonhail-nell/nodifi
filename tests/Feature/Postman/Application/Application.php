@@ -12,11 +12,11 @@ use Tests\Concerns\AuthenticatesApiUsers;
 use Tests\Concerns\FlushesJsonApiRequests;
 use Tests\Concerns\HasPayloads;
 use Tests\Feature\Postman\Application\Contracts\Applicant;
-use Tests\Feature\Postman\Application\Resources\Application;
+use Tests\Feature\Postman\Application\Resources\Application as PostmanApplication;
 use Tests\Feature\Postman\Application\Resources\Loan;
 use Tests\TenantedTestCase;
 
-abstract class ApplicationTest extends TenantedTestCase
+abstract class Application extends TenantedTestCase
 {
     use AuthenticatesApiUsers;
     use FlushesJsonApiRequests;
@@ -28,7 +28,7 @@ abstract class ApplicationTest extends TenantedTestCase
     /** @var Collection<int, Applicant> */
     protected Collection $applicants;
 
-    protected Application $application;
+    protected PostmanApplication $application;
 
     protected Loan $loan;
 
@@ -63,7 +63,7 @@ abstract class ApplicationTest extends TenantedTestCase
         });
 
         $this->applicants = new Collection;
-        $this->application = new Application;
+        $this->application = new PostmanApplication;
         $this->loan = new Loan;
         $this->purchases = new Collection;
     }
@@ -75,7 +75,7 @@ abstract class ApplicationTest extends TenantedTestCase
      *
      * @test
      */
-    public function it_can_create_a_complete_application()
+    public function it_can_create_a_complete_application(): void
     {
         // Initialise the application, and set the resource instance on the test case
         $this->scaffoldApplication();

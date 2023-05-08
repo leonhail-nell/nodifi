@@ -7,7 +7,7 @@ use App\Lenders\Integrations\Wisr\Exceptions\RateEstimateException;
 use Illuminate\Http\Response;
 use Sammyjo20\Saloon\Http\MockResponse;
 use Sammyjo20\SaloonLaravel\Facades\Saloon;
-use Tests\Unit\Lenders\Wisr\ApplicationSubmissionTest;
+use Tests\Unit\Lenders\Wisr\ApplicationSubmission;
 
 /**
  * @group Lenders
@@ -15,10 +15,10 @@ use Tests\Unit\Lenders\Wisr\ApplicationSubmissionTest;
  * @group Lenders-Wisr
  * @group Lenders-Wisr-Actions
  */
-final class RequestRateEstimateTest extends ApplicationSubmissionTest
+final class RequestRateEstimateTest extends ApplicationSubmission
 {
     /** @test */
-    public function it_handles_successful_rate_estimate_request()
+    public function it_handles_successful_rate_estimate_request(): void
     {
         Saloon::fake([
             MockResponse::make([
@@ -32,7 +32,7 @@ final class RequestRateEstimateTest extends ApplicationSubmissionTest
     }
 
     /** @test */
-    public function it_handles_rate_estimate_request_failure()
+    public function it_handles_rate_estimate_request_failure(): void
     {
         Saloon::fake([
             MockResponse::make([], Response::HTTP_BAD_REQUEST),

@@ -11,7 +11,7 @@ use Illuminate\Validation\ValidationException;
 /**
  * @group SimpleKyc
  */
-class CreateApplicationTest extends SimpleKycTest
+class CreateApplicationTest extends SimpleKyc
 {
     protected Client $client;
 
@@ -27,7 +27,7 @@ class CreateApplicationTest extends SimpleKycTest
      *
      * @group SimpleKyc-Integration
      */
-    public function it_requires_a_business_number_or_company_number_to_create_an_application()
+    public function it_requires_a_business_number_or_company_number_to_create_an_application(): void
     {
         $this->expectException(ValidationException::class);
 
@@ -46,7 +46,7 @@ class CreateApplicationTest extends SimpleKycTest
      *
      * @group SimpleKyc-Integration
      */
-    public function it_can_create_a_new_application_with_an_abn()
+    public function it_can_create_a_new_application_with_an_abn(): void
     {
         tap($this->client->createApplication(
             Application::forBusiness('12142682513')
@@ -64,7 +64,7 @@ class CreateApplicationTest extends SimpleKycTest
      *
      * @group SimpleKyc-Integration
      */
-    public function it_can_create_a_new_application_with_an_acn()
+    public function it_can_create_a_new_application_with_an_acn(): void
     {
         tap($this->client->createApplication(
             Application::forCompany('142682513')
@@ -82,7 +82,7 @@ class CreateApplicationTest extends SimpleKycTest
      *
      * @group SimpleKyc-Integration
      */
-    public function it_handles_an_invalid_abn_being_sent()
+    public function it_handles_an_invalid_abn_being_sent(): void
     {
         $this->expectException(ValidationException::class);
 
@@ -96,7 +96,7 @@ class CreateApplicationTest extends SimpleKycTest
      *
      * @group SimpleKyc-Integration
      */
-    public function it_handles_an_invalid_acn_being_sent()
+    public function it_handles_an_invalid_acn_being_sent(): void
     {
         $this->expectException(ValidationException::class);
 

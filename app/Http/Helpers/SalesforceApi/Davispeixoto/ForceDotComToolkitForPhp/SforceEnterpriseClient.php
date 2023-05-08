@@ -54,9 +54,8 @@ class SforceEnterpriseClient extends SforceBaseClient
      * @param  array  $sObjects Array of one or more sObjects (up to 200) to create.
      * @param  AssignmentRuleHeader  $assignment_header is optional.  Defaults to NULL
      * @param  MruHeader  $mru_header is optional.  Defaults to NULL
-     * @return SaveResult
      */
-    public function create($sObjects, $type)
+    public function create(array $sObjects, $type): SaveResult
     {
         $arg = [];
         foreach ($sObjects as $sObject) {
@@ -86,9 +85,8 @@ class SforceEnterpriseClient extends SforceBaseClient
      * @param array sObjects    Array of sObjects
      * @param  AssignmentRuleHeader  $assignment_header is optional.  Defaults to NULL
      * @param  MruHeader  $mru_header is optional.  Defaults to NULL
-     * @return UpdateResult
      */
-    public function update($sObjects, $type, $assignment_header = null, $mru_header = null)
+    public function update($sObjects, $type, AssignmentRuleHeader $assignment_header = null, MruHeader $mru_header = null): UpdateResult
     {
         $arg = new stdClass;
         $arg->sObjects = [];
@@ -122,9 +120,8 @@ class SforceEnterpriseClient extends SforceBaseClient
      * @param  string  $ext_Id External Id
      * @param  array  $sObjects Array of sObjects
      * @param  string  $type The type of objects being upserted.
-     * @return UpsertResult
      */
-    public function upsert($ext_Id, $sObjects, $type = 'Contact')
+    public function upsert(string $ext_Id, array $sObjects, string $type = 'Contact'): UpsertResult
     {
         $arg = new stdClass;
         $arg->sObjects = [];
@@ -153,12 +150,8 @@ class SforceEnterpriseClient extends SforceBaseClient
 
     /**
      * Merge records.
-     *
-     * @param  stdclass  $mergeRequest
-     * @param  string  $type
-     * @return unknown
      */
-    public function merge($mergeRequest, $type)
+    public function merge(stdclass $mergeRequest, string $type): unknown
     {
         $mergeRequest->masterRecord = new SoapVar($mergeRequest->masterRecord, SOAP_ENC_OBJECT, $type,
             $this->namespace);

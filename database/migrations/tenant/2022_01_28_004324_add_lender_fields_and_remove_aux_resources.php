@@ -8,10 +8,8 @@ return new class extends Migration
 {
     /**
      * Run the migrations.
-     *
-     * @return void
      */
-    public function up()
+    public function up(): void
     {
         Schema::drop('aux_plenti_people');
         Schema::drop('aux_plenti_incomes');
@@ -35,10 +33,8 @@ return new class extends Migration
 
     /**
      * Reverse the migrations.
-     *
-     * @return void
      */
-    public function down()
+    public function down(): void
     {
         Schema::table('incomes', function (Blueprint $table) {
             $table->dropColumn(['lender_plenti_industry', 'lender_plenti_occupation']);

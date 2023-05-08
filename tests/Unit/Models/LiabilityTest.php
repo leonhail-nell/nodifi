@@ -16,7 +16,7 @@ class LiabilityTest extends TenantedTestCase
      *
      * @dataProvider creditCardProvider
      */
-    public function it_identifies_credit_card(callable $kind, bool $assertion)
+    public function it_identifies_credit_card(callable $kind, bool $assertion): void
     {
         $this->assertSame($assertion, Liability::make(['kind_id' => $kind()])->isCreditCard());
     }
@@ -26,7 +26,7 @@ class LiabilityTest extends TenantedTestCase
      *
      * @dataProvider personalLoanProvider
      */
-    public function it_identifies_unsecured_personal_loan(callable $kind, bool $assertion)
+    public function it_identifies_unsecured_personal_loan(callable $kind, bool $assertion): void
     {
         $this->assertSame($assertion, Liability::make(['kind_id' => $kind()])->isUnsecuredPersonalLoan());
     }

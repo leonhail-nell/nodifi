@@ -20,7 +20,7 @@ class AssociatePersonApplicantIncomeTest extends TenantedTestCase
     use InvokesActions;
 
     /** @test */
-    public function it_associates_the_payg_employer_details()
+    public function it_associates_the_payg_employer_details(): void
     {
         $traveler = LixiTraveler::make()->setApplication(
             $application = Application::factory()->create()
@@ -44,7 +44,7 @@ class AssociatePersonApplicantIncomeTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_associates_the_self_employed_address()
+    public function it_associates_the_self_employed_address(): void
     {
         $traveler = LixiTraveler::make()->setApplication(
             $application = Application::factory()->create()
@@ -70,7 +70,7 @@ class AssociatePersonApplicantIncomeTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_does_not_associate_income_with_no_kind()
+    public function it_does_not_associate_income_with_no_kind(): void
     {
         $traveler = LixiTraveler::make()->setApplication(
             $application = Application::factory()->create()

@@ -44,8 +44,8 @@ trait FinancialObjectsTotalCalculation
     public function getTotalCommission(Loan $loan, array $fieldsToSum): float
     {
         return collect($loan->toArray())
-                ->when(! empty($fieldsToSum), fn (Collection $fields) => $fields->only($fieldsToSum))
-                ->sum();
+            ->when(! empty($fieldsToSum), fn (Collection $fields) => $fields->only($fieldsToSum))
+            ->sum();
     }
 
     public function getMonthlyValue(float $amount, string $frequency): float

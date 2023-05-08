@@ -8,10 +8,8 @@ return new class extends Migration
 {
     /**
      * Run the migrations.
-     *
-     * @return void
      */
-    public function up()
+    public function up(): void
     {
         Schema::table('user_settings', function (Blueprint $table) {
             $table->boolean('can_select_application')->default(0)->after('attach_to_users_on_applications_updated');
@@ -27,10 +25,8 @@ return new class extends Migration
 
     /**
      * Reverse the migrations.
-     *
-     * @return void
      */
-    public function down()
+    public function down(): void
     {
         Schema::table('user_settings', function (Blueprint $table) {
             $table->dropColumn([

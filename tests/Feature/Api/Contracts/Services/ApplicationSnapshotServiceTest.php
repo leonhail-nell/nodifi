@@ -8,7 +8,7 @@ use Tests\TenantedTestCase;
 class ApplicationSnapshotServiceTest extends TenantedTestCase
 {
     /** @test */
-    public function it_can_get_the_snapshot_info_with_finance_position_for_a_consumer_loan_app()
+    public function it_can_get_the_snapshot_info_with_finance_position_for_a_consumer_loan_app(): void
     {
         /** @var \App\Models\Application\Application $application */
         $application = Application::factory()->grouped()->consumerJoint()->appSummary()
@@ -25,7 +25,7 @@ class ApplicationSnapshotServiceTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_can_get_the_snapshot_info_with_role_tree_for_a_commercial_loan_app()
+    public function it_can_get_the_snapshot_info_with_role_tree_for_a_commercial_loan_app(): void
     {
         /** @var \App\Models\Application\Application $application */
         $application = Application::factory()->grouped()->commercialEntity()->appSummary()
@@ -44,7 +44,7 @@ class ApplicationSnapshotServiceTest extends TenantedTestCase
     /** @test
      *  @dataProvider commercialAppTypeProvider
      */
-    public function it_can_get_the_snapshot_info_without_role_tree_and_with_finance_position_when(?string $kind)
+    public function it_can_get_the_snapshot_info_without_role_tree_and_with_finance_position_when(?string $kind): void
     {
         /** @var \App\Models\Application\Application $application */
         $application = Application::factory()->grouped()->commercialIndividual()->appSummary()
@@ -64,7 +64,7 @@ class ApplicationSnapshotServiceTest extends TenantedTestCase
             ->assertJsonSchema('schemas/services/application-snapshot-commercial-individual-sole-trader.json');
     }
 
-    public function commercialAppTypeProvider()
+    public function commercialAppTypeProvider(): array
     {
         return [
             'PAYG Chattel Mortgage' => ['2-5'],

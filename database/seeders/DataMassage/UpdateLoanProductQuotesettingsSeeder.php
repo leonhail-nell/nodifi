@@ -19,7 +19,7 @@ class UpdateLoanProductQuotesettingsSeeder extends Seeder
         'Commercial Secured' => 'Commercial Asset',
     ];
 
-    public function run()
+    public function run(): void
     {
         foreach ($this->replaceRecords  as $from => $to) {
             // lets get all the records affected

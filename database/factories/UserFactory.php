@@ -16,7 +16,7 @@ class UserFactory extends Factory
      *
      * @return $this
      */
-    public function configure()
+    public function configure(): static
     {
         return $this->afterCreating(function (User $user) {
             if (! $user->userSetting) {
@@ -33,15 +33,13 @@ class UserFactory extends Factory
 
     /**
      * Define the model's default state.
-     *
-     * @return array
      */
-    public function definition()
+    public function definition(): array
     {
         return [
             'username' => $username = Str::random(),
-            'first_name' => $this->faker->firstName,
-            'last_name' => $this->faker->lastName,
+            'first_name' => $this->faker->firstName(),
+            'last_name' => $this->faker->lastName(),
             'email' => "{$username}@nodifi.test",
             'email_verified_at' => Date::now(),
             'password' => '$2y$10$FAOee1fvKCMgHXE4PW4qr.XadxCLYOBdZs6say1k36kotgtO4sWFi',

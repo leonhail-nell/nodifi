@@ -11,10 +11,8 @@ class KindsTableSeeder extends Seeder
 {
     /**
      * Run the database seeds.
-     *
-     * @return void
      */
-    public function run()
+    public function run(): void
     {
         // Truncate validation tables.
         DB::statement('SET FOREIGN_KEY_CHECKS=0;');

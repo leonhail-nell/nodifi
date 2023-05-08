@@ -19,7 +19,7 @@ class EventLogTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_returns_the_paginated_list_of_event_logs()
+    public function it_returns_the_paginated_list_of_event_logs(): void
     {
         /** @var \App\Models\Application\EventLog $eventLog */
         $eventLog = EventLog::factory()->times(2)->create();
@@ -33,7 +33,7 @@ class EventLogTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_checks_the_schema_format_of_a_single_event_log()
+    public function it_checks_the_schema_format_of_a_single_event_log(): void
     {
         /** @var \App\Models\Application\EventLog $eventLog */
         $eventLog = EventLog::factory()->create();

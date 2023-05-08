@@ -9,13 +9,13 @@ use Tests\TestCase;
 class MoneyTest extends TestCase
 {
     /** @test */
-    public function it_always_uses_aud()
+    public function it_always_uses_aud(): void
     {
         $this->assertTrue(Money::make(10000)->getCurrency()->equals(new Currency('AUD')));
     }
 
     /** @test */
-    public function it_can_convert_money_to_decimal()
+    public function it_can_convert_money_to_decimal(): void
     {
         $this->assertSame('10000.00', Money::make(10000)->toDecimal());
         $this->assertSame('5000.10', Money::make(5000.10)->toDecimal());
@@ -24,7 +24,7 @@ class MoneyTest extends TestCase
     }
 
     /** @test */
-    public function it_can_convert_money_to_dollars()
+    public function it_can_convert_money_to_dollars(): void
     {
         $this->assertSame('$10,000.00', Money::make(10000)->toDollars());
         $this->assertSame('$5,000.10', Money::make(5000.10)->toDollars());
@@ -33,7 +33,7 @@ class MoneyTest extends TestCase
     }
 
     /** @test */
-    public function it_can_convert_money_to_float()
+    public function it_can_convert_money_to_float(): void
     {
         $this->assertSame(10000.00, Money::make(10000)->toFloat());
         $this->assertSame(5000.10, Money::make(5000.10)->toFloat());
@@ -42,7 +42,7 @@ class MoneyTest extends TestCase
     }
 
     /** @test */
-    public function it_can_convert_money_to_integer()
+    public function it_can_convert_money_to_integer(): void
     {
         $this->assertSame(10000, Money::make(10000)->toInteger());
         $this->assertSame(5000, Money::make(5000.10)->toInteger());

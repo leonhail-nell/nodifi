@@ -20,7 +20,7 @@ class OtherCommitmentTest extends TestCase
         string $frequency,
         float $amount,
         float $monthly
-    ) {
+    ): void {
         $repayment = new OtherCommitment([
             '@Frequency' => $frequency,
             '@Amount' => $amount,
@@ -34,7 +34,7 @@ class OtherCommitmentTest extends TestCase
      *
      * @dataProvider accommodationExpenseProvider
      */
-    public function it_identifies_accommodation_expenses(string $category, bool $isAccommodation)
+    public function it_identifies_accommodation_expenses(string $category, bool $isAccommodation): void
     {
         $repayment = new OtherCommitment([
             '@Category' => $category,

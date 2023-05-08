@@ -16,7 +16,7 @@ use Spatie\Snapshots\MatchesSnapshots;
 /**
  * @group SimpleKyc
  */
-class ApplicationReportsTest extends SimpleKycTest
+class ApplicationReportsTest extends SimpleKyc
 {
     use MatchesSnapshots;
 
@@ -34,7 +34,7 @@ class ApplicationReportsTest extends SimpleKycTest
      *
      * @group SimpleKyc-Integration
      */
-    public function it_can_fetch_all_reports_for_an_application()
+    public function it_can_fetch_all_reports_for_an_application(): void
     {
         $report = $this->client->getApplicationReports(
             $application = Application::forId('3929-1272-4948-3539')
@@ -56,7 +56,7 @@ class ApplicationReportsTest extends SimpleKycTest
      *
      * @group SimpleKyc-Integration
      */
-    public function it_handles_fetching_a_report_for_an_application_that_does_not_exist()
+    public function it_handles_fetching_a_report_for_an_application_that_does_not_exist(): void
     {
         $this->expectException(SimpleKycClientException::class);
         $this->expectExceptionCode(SimpleKycError::CODE_NOT_FOUND);
@@ -73,7 +73,7 @@ class ApplicationReportsTest extends SimpleKycTest
      *
      * @group SimpleKyc-Integration
      */
-    public function it_can_fetch_an_individual_application_report()
+    public function it_can_fetch_an_individual_application_report(): void
     {
         $response = $this->client->getApplicationReport(
             $application = Application::forId('3929-1272-4948-3539'),

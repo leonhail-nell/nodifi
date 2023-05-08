@@ -4,16 +4,16 @@ namespace Tests\Unit\Lixi\Resource\Mapping;
 
 use App\Nodifi\Lixi\Resources\Package\Content\Application\PersonApplicant\Employment\PAYG\Income;
 use Illuminate\Testing\Assert;
-use Tests\Unit\Lixi\Resource\MappingTest;
+use Tests\Unit\Lixi\Resource\Mapping;
 
 /**
  * @group Lixi
  * @group Lixi-Mapping
  */
-class PaygIncomeTest extends MappingTest
+class PaygIncomeTest extends Mapping
 {
     /** @test */
-    public function it_correctly_maps_income()
+    public function it_correctly_maps_income(): void
     {
         $income = new Income($this->fixture('payg-income'));
 

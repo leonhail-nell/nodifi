@@ -8,13 +8,12 @@ use App\Models\Application\ConnectorType;
 use App\Nodifi\Enum\RoleName;
 use App\Role;
 use App\User;
-use Illuminate\Database\Eloquent\Model;
 use Tests\TenantedTestCase;
 
 class UserTest extends TenantedTestCase
 {
     /** @test */
-    public function it_fetches_the_next_id()
+    public function it_fetches_the_next_id(): void
     {
         // Get the current maximum ID value
         $latest = User::max('id');
@@ -24,7 +23,7 @@ class UserTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_identifies_b2b_users()
+    public function it_identifies_b2b_users(): void
     {
         tap(User::factory()->b2b()->create(), function (User $user) {
             $this->assertTrue($user->isB2b());
@@ -36,7 +35,7 @@ class UserTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_identifies_b2c_users()
+    public function it_identifies_b2c_users(): void
     {
         tap(User::factory()->b2c()->create(), function (User $user) {
             $this->assertTrue($user->isB2c());
@@ -44,7 +43,7 @@ class UserTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_identifies_active_users()
+    public function it_identifies_active_users(): void
     {
         User::factory()->active()->create([
             'email' => 'michael.dyrynda@nodifi.test',
@@ -55,7 +54,7 @@ class UserTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_identifies_inactive_users()
+    public function it_identifies_inactive_users(): void
     {
         User::factory()->inactive()->create([
             'email' => 'michael.dyrynda@nodifi.test',
@@ -66,7 +65,7 @@ class UserTest extends TenantedTestCase
     }
 
     /** @test */
-    public function a_user_has_many_connectors()
+    public function a_user_has_many_connectors(): void
     {
         /** @var \App\User $user */
         $user = User::factory()->create();
@@ -98,8 +97,6 @@ class UserTest extends TenantedTestCase
     /** @test */
     public function it_determines_user_has_single_role()
     {
-        Model::preventLazyLoading();
-
         /** @var \App\User */
         $user = User::factory()->admin()->create();
 

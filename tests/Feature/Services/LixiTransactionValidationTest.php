@@ -17,7 +17,7 @@ use Tests\TenantedTestCase;
 class LixiTransactionValidationTest extends TenantedTestCase
 {
     /** @test */
-    public function it_requires_the_lixi_package()
+    public function it_requires_the_lixi_package(): void
     {
         Storage::fake();
         Event::fake(TriggeredService::class);
@@ -40,7 +40,7 @@ class LixiTransactionValidationTest extends TenantedTestCase
      *
      * @dataProvider invalidPackageProvider
      */
-    public function it_requires_a_valid_lixi_package(array $package)
+    public function it_requires_a_valid_lixi_package(array $package): void
     {
         Storage::fake();
         Event::fake(TriggeredService::class);
@@ -61,7 +61,7 @@ class LixiTransactionValidationTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_requires_a_valid_transaction_type()
+    public function it_requires_a_valid_transaction_type(): void
     {
         Storage::fake();
 
@@ -88,7 +88,7 @@ class LixiTransactionValidationTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_requires_a_valid_transaction_version()
+    public function it_requires_a_valid_transaction_version(): void
     {
         Storage::fake();
 
@@ -115,7 +115,7 @@ class LixiTransactionValidationTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_requires_the_loan_writer_to_be_present()
+    public function it_requires_the_loan_writer_to_be_present(): void
     {
         Storage::fake();
 
@@ -142,7 +142,7 @@ class LixiTransactionValidationTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_requires_the_loan_writer_must_exist()
+    public function it_requires_the_loan_writer_must_exist(): void
     {
         Storage::fake();
 
@@ -173,7 +173,7 @@ class LixiTransactionValidationTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_requires_the_loan_writer_must_be_active()
+    public function it_requires_the_loan_writer_must_be_active(): void
     {
         Storage::fake();
 
@@ -208,7 +208,7 @@ class LixiTransactionValidationTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_requires_a_group_be_present()
+    public function it_requires_a_group_be_present(): void
     {
         Passport::actingAs($this->resolveActor('admin'));
 
@@ -221,7 +221,7 @@ class LixiTransactionValidationTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_requires_a_user_be_present()
+    public function it_requires_a_user_be_present(): void
     {
         Passport::actingAs($actor = $this->resolveActor('admin'));
 
@@ -237,7 +237,7 @@ class LixiTransactionValidationTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_requires_a_valid_group_that_can_own_applications_is_present()
+    public function it_requires_a_valid_group_that_can_own_applications_is_present(): void
     {
         /** @var \App\User $actor */
         Passport::actingAs($actor = $this->resolveActor('admin'));
@@ -258,7 +258,7 @@ class LixiTransactionValidationTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_requires_that_the_group_id_is_an_integer()
+    public function it_requires_that_the_group_id_is_an_integer(): void
     {
         /** @var \App\User $actor */
         Passport::actingAs($actor = $this->resolveActor('admin'));
@@ -278,7 +278,7 @@ class LixiTransactionValidationTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_requires_a_group_that_can_own_applications()
+    public function it_requires_a_group_that_can_own_applications(): void
     {
         /** @var \App\Models\Application\Group $group */
         $group = Group::factory()->cannotOwnApplications()->create();
@@ -303,7 +303,7 @@ class LixiTransactionValidationTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_disallows_a_group_the_request_user_cannot_access()
+    public function it_disallows_a_group_the_request_user_cannot_access(): void
     {
         /** @var \App\Models\Application\Group $group */
         $group = Group::factory()->canOwnApplications()->create();
@@ -325,7 +325,7 @@ class LixiTransactionValidationTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_allows_a_group_the_request_user_can_access()
+    public function it_allows_a_group_the_request_user_can_access(): void
     {
         /** @var \App\Models\Application\Group $group */
         $group = Group::factory()->canOwnApplications()->create();
@@ -353,7 +353,7 @@ class LixiTransactionValidationTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_requires_a_valid_loan_type_when_present()
+    public function it_requires_a_valid_loan_type_when_present(): void
     {
         Storage::fake();
 
@@ -371,7 +371,7 @@ class LixiTransactionValidationTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_requires_a_valid_loan_product_when_present()
+    public function it_requires_a_valid_loan_product_when_present(): void
     {
         Storage::fake();
 
@@ -389,7 +389,7 @@ class LixiTransactionValidationTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_requires_a_valid_loan_kind_when_present()
+    public function it_requires_a_valid_loan_kind_when_present(): void
     {
         Storage::fake();
 
@@ -407,7 +407,7 @@ class LixiTransactionValidationTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_requires_an_active_introducer()
+    public function it_requires_an_active_introducer(): void
     {
         Passport::actingAs($this->resolveActor('admin'));
 
@@ -436,7 +436,7 @@ class LixiTransactionValidationTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_allows_empty_introducer_if_loanwriter_is_present()
+    public function it_allows_empty_introducer_if_loanwriter_is_present(): void
     {
         Passport::actingAs($actor = $this->resolveActor('admin'));
 
@@ -486,7 +486,7 @@ class LixiTransactionValidationTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_allows_missing_introducer_if_loanwriter_is_present()
+    public function it_allows_missing_introducer_if_loanwriter_is_present(): void
     {
         Passport::actingAs($actor = $this->resolveActor('admin'));
 

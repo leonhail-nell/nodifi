@@ -9,10 +9,10 @@ use Illuminate\Support\Carbon;
  * @group Lixi
  * @group Lixi-Resource
  */
-class RealEstateIncomeTest extends MappingTest
+class RealEstateIncomeTest extends Mapping
 {
     /** @test */
-    public function it_identifies_the_monthly_rental_income_amount()
+    public function it_identifies_the_monthly_rental_income_amount(): void
     {
         Carbon::setTestNow('2022-06-28');
 
@@ -45,7 +45,7 @@ class RealEstateIncomeTest extends MappingTest
     }
 
     /** @test */
-    public function it_handles_no_rental_income_set()
+    public function it_handles_no_rental_income_set(): void
     {
         Carbon::setTestNow('2022-06-28');
 
@@ -65,7 +65,7 @@ class RealEstateIncomeTest extends MappingTest
     }
 
     /** @test */
-    public function it_handles_rental_income()
+    public function it_handles_rental_income(): void
     {
         Carbon::setTestNow('2022-06-27');
 

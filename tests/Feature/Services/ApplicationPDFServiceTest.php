@@ -11,7 +11,7 @@ class ApplicationPDFServiceTest extends TenantedTestCase
     use AppPDF;
 
     /** @test */
-    public function it_should_only_include_fields_starts_with_living()
+    public function it_should_only_include_fields_starts_with_living(): void
     {
         /** @var \App\Models\Application\Application */
         $application = Application::factory()->consumerIndividual()->create();

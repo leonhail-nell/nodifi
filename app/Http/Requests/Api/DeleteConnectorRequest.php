@@ -6,7 +6,7 @@ use Illuminate\Foundation\Http\FormRequest;
 
 class DeleteConnectorRequest extends FormRequest
 {
-    public function authorize()
+    public function authorize(): bool
     {
         // Authorize if the connector is owned by user, or the user
         // has the read all users permission.
@@ -14,7 +14,7 @@ class DeleteConnectorRequest extends FormRequest
             || $this->user()->hasPermission('read', 'users', 'all');
     }
 
-    public function rules()
+    public function rules(): array
     {
         return [];
     }

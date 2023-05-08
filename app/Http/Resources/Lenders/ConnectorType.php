@@ -9,7 +9,7 @@ use Illuminate\Http\Resources\Json\JsonResource;
  */
 class ConnectorType extends JsonResource
 {
-    public function toArray($request)
+    public function toArray($request): array
     {
         return [
             'id' => (string) $this->id,

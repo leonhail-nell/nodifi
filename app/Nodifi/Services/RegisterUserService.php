@@ -5,13 +5,13 @@ namespace App\Nodifi\Services;
 use App\Events\User\Registered;
 use App\Http\Helpers\TenantUserHelpers;
 use App\Nodifi\Service;
-use App\Rules\Password;
 use App\User;
 use Illuminate\Http\Response;
 use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Validation\Rule;
+use Illuminate\Validation\Rules\Password;
 
 /**
  * RegisterUserService Authorisation.
@@ -54,7 +54,13 @@ class RegisterUserService extends Service
                 'email:rfc',
                 Rule::unique(User::class)->where('active', 1),
             ],
-            'password' => ['required', new Password],
+            'password' => [
+                'required',
+                Password::min(8)
+                    ->mixedCase()
+                    ->numbers()
+                    ->symbols(),
+            ],
         ])->validate();
 
         return $this;

@@ -10,7 +10,7 @@ use Tests\TestCase;
 class NormalisePaymentFrequencyTest extends TestCase
 {
     /** @test */
-    public function it_handles_no_input()
+    public function it_handles_no_input(): void
     {
         // @phpstan-ignore-next-line
         tap(NormalisePaymentFrequency::make(), function (NormalisePaymentFrequency $payment) {
@@ -20,7 +20,7 @@ class NormalisePaymentFrequencyTest extends TestCase
     }
 
     /** @test */
-    public function it_handles_explicit_null_input()
+    public function it_handles_explicit_null_input(): void
     {
         tap(NormalisePaymentFrequency::make(null, null), function (NormalisePaymentFrequency $payment) {
             $this->assertSame(0.00, $payment->toMonthly());
@@ -29,7 +29,7 @@ class NormalisePaymentFrequencyTest extends TestCase
     }
 
     /** @test */
-    public function it_handles_integers_passed_as_amount()
+    public function it_handles_integers_passed_as_amount(): void
     {
         $this->assertSame(5.00, NormalisePaymentFrequency::make(Frequency::monthly(), 5)->toMonthly());
         $this->assertSame(60.00, NormalisePaymentFrequency::make(Frequency::monthly(), 5)->toAnnual());
@@ -40,7 +40,7 @@ class NormalisePaymentFrequencyTest extends TestCase
      *
      * @dataProvider monthlyFrequencyProvider
      */
-    public function it_normalises_to_monthly(string $frequency, Money $amount, Money $monthlyAmount)
+    public function it_normalises_to_monthly(string $frequency, Money $amount, Money $monthlyAmount): void
     {
         $this->assertSame(
             $monthlyAmount->toFloat(),
@@ -53,7 +53,7 @@ class NormalisePaymentFrequencyTest extends TestCase
      *
      * @dataProvider annualFrequencyProvider
      */
-    public function it_normalises_to_annual(string $frequency, Money $amount, Money $annualAmount)
+    public function it_normalises_to_annual(string $frequency, Money $amount, Money $annualAmount): void
     {
         $this->assertSame(
             $annualAmount->toFloat(),

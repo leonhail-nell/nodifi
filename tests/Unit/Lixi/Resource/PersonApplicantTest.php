@@ -18,7 +18,7 @@ class PersonApplicantTest extends TestCase
     use HasPayloads;
 
     /** @test */
-    public function it_can_identify_income_for_a_person_applicant()
+    public function it_can_identify_income_for_a_person_applicant(): void
     {
         $person = new PersonApplicant($this->fixture('lixi/employed-person-applicant'));
 
@@ -47,7 +47,7 @@ class PersonApplicantTest extends TestCase
     }
 
     /** @test */
-    public function it_identifies_self_employed_employment_with_no_income()
+    public function it_identifies_self_employed_employment_with_no_income(): void
     {
         $person = new PersonApplicant($this->fixture('lixi/employed-person-no-self-employed-income'));
 
@@ -71,7 +71,7 @@ class PersonApplicantTest extends TestCase
     }
 
     /** @test */
-    public function it_supports_single_previous_name()
+    public function it_supports_single_previous_name(): void
     {
         $personApplicant = new PersonApplicant([
             '@HasPreviousName' => 'Yes',
@@ -85,7 +85,7 @@ class PersonApplicantTest extends TestCase
     }
 
     /** @test */
-    public function it_supports_multiple_previous_name()
+    public function it_supports_multiple_previous_name(): void
     {
         $personApplicant = new PersonApplicant([
             '@HasPreviousName' => 'Yes',
@@ -104,7 +104,7 @@ class PersonApplicantTest extends TestCase
     }
 
     /** @test */
-    public function it_supports_no_previous_name()
+    public function it_supports_no_previous_name(): void
     {
         $personApplicant = new PersonApplicant([
             '@HasPreviousName' => 'No',

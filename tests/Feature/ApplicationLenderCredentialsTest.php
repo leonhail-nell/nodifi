@@ -31,7 +31,7 @@ class ApplicationLenderCredentialsTest extends TenantedTestCase
         string $applicationState,
         string $credentialsClass,
         array $resolved
-    ) {
+    ): void {
         config(["services.{$lender}" => $defaults]);
 
         /** @var \App\Models\Application\Application $application */
@@ -60,7 +60,7 @@ class ApplicationLenderCredentialsTest extends TenantedTestCase
         string $credentialsClass,
         array $resolved,
         string $connectorSlug
-    ) {
+    ): void {
         /** @var \App\User $owner */
         $owner = User::factory()->create();
 
@@ -102,7 +102,7 @@ class ApplicationLenderCredentialsTest extends TenantedTestCase
         string $credentialsClass,
         array $resolved,
         string $connectorSlug
-    ) {
+    ): void {
         /** @var \App\User $owner */
         $owner = User::factory()->create();
 
@@ -125,7 +125,7 @@ class ApplicationLenderCredentialsTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_errors_when_there_is_no_selected_lender_quote_algorithm()
+    public function it_errors_when_there_is_no_selected_lender_quote_algorithm(): void
     {
         /** @var \App\Models\Application\Application $application */
         $application = Application::factory()->targetLender()
@@ -144,7 +144,7 @@ class ApplicationLenderCredentialsTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_errors_when_the_selected_lender_quote_algorithm_has_no_connector_type()
+    public function it_errors_when_the_selected_lender_quote_algorithm_has_no_connector_type(): void
     {
         /** @var \App\Models\Application\Application $application */
         $application = Application::factory()->targetLender()

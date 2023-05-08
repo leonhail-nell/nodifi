@@ -4,6 +4,7 @@ namespace App\Listeners;
 
 use App\Events\Application\Created;
 use App\Events\Application\Updated;
+use Illuminate\Events\Dispatcher;
 use Illuminate\Support\Facades\Auth;
 
 class ApplicationEventSubscriber
@@ -53,10 +54,8 @@ class ApplicationEventSubscriber
 
     /**
      * Register the listeners for the subscriber.
-     *
-     * @param  \Illuminate\Events\Dispatcher  $events
      */
-    public function subscribe($events)
+    public function subscribe(Dispatcher $events)
     {
         $events->listen(Created::class, self::class.'@attachOwner');
         $events->listen(Created::class, self::class.'@attachOwnerToUser');

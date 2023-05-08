@@ -6,7 +6,7 @@ use App\Lenders\Integrations\Wisr\DataTransferObjects\RateEstimate\Applicant;
 use App\Models\Application\Address;
 use App\Models\Application\Occupancy;
 use Spatie\Snapshots\MatchesSnapshots;
-use Tests\Unit\Lenders\Wisr\ApplicationSubmissionTest;
+use Tests\Unit\Lenders\Wisr\ApplicationSubmission;
 
 /**
  * @group Lenders
@@ -14,12 +14,12 @@ use Tests\Unit\Lenders\Wisr\ApplicationSubmissionTest;
  * @group Lenders-Wisr
  * @group Lenders-Wisr-Mapping
  */
-final class ApplicantTest extends ApplicationSubmissionTest
+final class ApplicantTest extends ApplicationSubmission
 {
     use MatchesSnapshots;
 
     /** @test */
-    public function it_omits_previous_international_occupancy_history()
+    public function it_omits_previous_international_occupancy_history(): void
     {
         ($applicant = $this->traveler->getApplication()->primaryApplicant())->occupancies()->save(
             Occupancy::factory()->previous()->create([

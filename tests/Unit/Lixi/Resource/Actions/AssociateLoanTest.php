@@ -18,7 +18,7 @@ class AssociateLoanTest extends TenantedTestCase
     use InvokesActions;
 
     /** @test */
-    public function it_associates_a_loan_with_an_application()
+    public function it_associates_a_loan_with_an_application(): void
     {
         $traveler = LixiTraveler::make()->setApplication(
             Application::factory()->create()

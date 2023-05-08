@@ -26,7 +26,7 @@ class StrictRulesTest extends TenantedTestCase
      *
      * @dataProvider assetDescriptionProvider
      */
-    public function it_requires_an_asset_description_be_provided_when_creating(?string $description, int $status)
+    public function it_requires_an_asset_description_be_provided_when_creating(?string $description, int $status): void
     {
         $this
             ->withResourceType('assets')
@@ -44,7 +44,7 @@ class StrictRulesTest extends TenantedTestCase
      *
      * @dataProvider assetDescriptionProvider
      */
-    public function it_requires_an_asset_description_be_provided_when_updating(?string $description, int $status)
+    public function it_requires_an_asset_description_be_provided_when_updating(?string $description, int $status): void
     {
         /** @var \App\Models\Application\Asset $asset */
         $asset = Asset::factory()->create();
@@ -66,7 +66,7 @@ class StrictRulesTest extends TenantedTestCase
      *
      * @dataProvider bankAccountNameProvider
      */
-    public function it_requires_valid_bank_account_name_when_creating_an_asset(?string $name, int $status)
+    public function it_requires_valid_bank_account_name_when_creating_an_asset(?string $name, int $status): void
     {
         $this->seed(ValidationRulesTestSeeder::class);
 
@@ -94,7 +94,7 @@ class StrictRulesTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_does_not_run_non_strict_validations_when_reading_an_asset()
+    public function it_does_not_run_non_strict_validations_when_reading_an_asset(): void
     {
         /** @var \App\Models\Application\Asset $asset */
         $asset = Asset::factory()->create([
@@ -110,7 +110,7 @@ class StrictRulesTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_does_not_run_non_strict_validations_when_updating_an_asset()
+    public function it_does_not_run_non_strict_validations_when_updating_an_asset(): void
     {
         /** @var \App\Models\Application\Asset $asset */
         $asset = Asset::factory()->create([
@@ -136,7 +136,7 @@ class StrictRulesTest extends TenantedTestCase
      *
      * @dataProvider applicationCreateStatusProvider
      */
-    public function it_requires_valid_status_when_creating_an_application(?string $statusName, int $status)
+    public function it_requires_valid_status_when_creating_an_application(?string $statusName, int $status): void
     {
         /** @var \App\Models\Application\Group $group */
         $group = Group::factory()->canOwnApplications()->create();
@@ -165,7 +165,7 @@ class StrictRulesTest extends TenantedTestCase
      *
      * @dataProvider applicationUpdateStatusProvider
      */
-    public function it_requires_valid_status_when_updating_an_application(?string $statusName, int $status)
+    public function it_requires_valid_status_when_updating_an_application(?string $statusName, int $status): void
     {
         /** @var \App\Models\Application\Application $application */
         $application = Application::factory()->create();
@@ -187,7 +187,7 @@ class StrictRulesTest extends TenantedTestCase
      *
      * @dataProvider applicationCreateStageProvider
      */
-    public function it_requires_valid_stage_when_creating_an_application(?string $stage, int $status)
+    public function it_requires_valid_stage_when_creating_an_application(?string $stage, int $status): void
     {
         /** @var \App\Models\Application\Group $group */
         $group = Group::factory()->canOwnApplications()->create();
@@ -216,7 +216,7 @@ class StrictRulesTest extends TenantedTestCase
      *
      * @dataProvider applicationUpdateStageProvider
      */
-    public function it_requires_valid_stage_when_updating_an_application(?string $stage, int $status)
+    public function it_requires_valid_stage_when_updating_an_application(?string $stage, int $status): void
     {
         /** @var \App\Models\Application\Application $application */
         $application = Application::factory()->create();
@@ -238,7 +238,7 @@ class StrictRulesTest extends TenantedTestCase
      *
      * @dataProvider applicationTargetProvider
      */
-    public function it_requires_valid_target_when_updating_an_application(?string $target, int $status)
+    public function it_requires_valid_target_when_updating_an_application(?string $target, int $status): void
     {
         /** @var \App\Models\Application\Application $application */
         $application = Application::factory()->create();
@@ -260,7 +260,7 @@ class StrictRulesTest extends TenantedTestCase
      *
      * @dataProvider primaryCountryOfCitizenshipProvider
      */
-    public function it_validates_primary_country_of_citizenship_should_exists_in_country_enum(?string $name, int $statusCode)
+    public function it_validates_primary_country_of_citizenship_should_exists_in_country_enum(?string $name, int $statusCode): void
     {
         /** @var \App\Models\Application\Application $application */
         $application = Application::factory()->create();
@@ -284,7 +284,7 @@ class StrictRulesTest extends TenantedTestCase
             ->assertStatus($statusCode);
     }
 
-    public function assetDescriptionProvider()
+    public function assetDescriptionProvider(): array
     {
         return [
             'Empty string' => ['', 422],
@@ -294,7 +294,7 @@ class StrictRulesTest extends TenantedTestCase
         ];
     }
 
-    public function bankAccountNameProvider()
+    public function bankAccountNameProvider(): array
     {
         return [
             'Banco De Oro' => ['Banco De Oro', 201],
@@ -304,7 +304,7 @@ class StrictRulesTest extends TenantedTestCase
         ];
     }
 
-    public function applicationCreateStatusProvider()
+    public function applicationCreateStatusProvider(): array
     {
         return [
             'Draft' => ['Draft', 201],
@@ -313,7 +313,7 @@ class StrictRulesTest extends TenantedTestCase
         ];
     }
 
-    public function applicationUpdateStatusProvider()
+    public function applicationUpdateStatusProvider(): array
     {
         return [
             'Submitted' => ['Submitted', 200],
@@ -322,7 +322,7 @@ class StrictRulesTest extends TenantedTestCase
         ];
     }
 
-    public function applicationCreateStageProvider()
+    public function applicationCreateStageProvider(): array
     {
         return [
             'Active' => ['Active', 201],
@@ -331,7 +331,7 @@ class StrictRulesTest extends TenantedTestCase
         ];
     }
 
-    public function applicationUpdateStageProvider()
+    public function applicationUpdateStageProvider(): array
     {
         return [
             'Submitting to Target' => ['Submitting to Target', 200],
@@ -340,7 +340,7 @@ class StrictRulesTest extends TenantedTestCase
         ];
     }
 
-    public function applicationTargetProvider()
+    public function applicationTargetProvider(): array
     {
         return [
             'Assister' => ['Assister', 200],
@@ -349,7 +349,7 @@ class StrictRulesTest extends TenantedTestCase
         ];
     }
 
-    public function primaryCountryOfCitizenshipProvider()
+    public function primaryCountryOfCitizenshipProvider(): array
     {
         return [
             'Korea, North' => ['Korea, North', 201],

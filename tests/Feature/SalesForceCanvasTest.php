@@ -11,6 +11,7 @@ use App\User;
 use Database\Seeders\Tests\TestingSeeder;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\App;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\URL;
 use Illuminate\Support\Str;
 use Illuminate\Testing\TestResponse;
@@ -18,6 +19,7 @@ use Tests\Concerns\AuthenticatesApiUsers;
 use Tests\TenantedTestCase;
 
 /**
+ * @group ExcludeParallel
  * @group Slow
  * @group SalesforceCanvas
  */
@@ -26,7 +28,7 @@ class SalesForceCanvasTest extends TenantedTestCase
     use AuthenticatesApiUsers;
 
     /** @test */
-    public function it_requires_the_consumer_secret_to_be_set()
+    public function it_requires_the_consumer_secret_to_be_set(): void
     {
         $payload = $this->payload('salesforce-canvas-context', [
             'organisation' => 'the-organisation',
@@ -40,7 +42,7 @@ class SalesForceCanvasTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_requires_the_signed_request_be_present_in_the_payload()
+    public function it_requires_the_signed_request_be_present_in_the_payload(): void
     {
         $this
             ->withSalesforceSecret('super-secret')
@@ -51,7 +53,7 @@ class SalesForceCanvasTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_does_not_authorise_an_invalid_signed_request()
+    public function it_does_not_authorise_an_invalid_signed_request(): void
     {
         $payload = base64_encode(json_encode($this->payload('salesforce-canvas-context', [
             'organisation' => 'the-organisation',
@@ -66,7 +68,7 @@ class SalesForceCanvasTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_requires_a_valid_request_context()
+    public function it_requires_a_valid_request_context(): void
     {
         $this
             ->withSalesforceSecret('super-secret')
@@ -91,7 +93,7 @@ class SalesForceCanvasTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_authorises_a_validly_signed_request()
+    public function it_authorises_a_validly_signed_request(): void
     {
         $this->createClient(null, true);
 
@@ -120,7 +122,7 @@ class SalesForceCanvasTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_only_authorises_an_active_user()
+    public function it_only_authorises_an_active_user(): void
     {
         $payload = $this->payload('salesforce-canvas-context', [
             'tenant' => 'some tenant',
@@ -138,7 +140,7 @@ class SalesForceCanvasTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_only_authorises_an_active_user_flagged_by_salesforce()
+    public function it_only_authorises_an_active_user_flagged_by_salesforce(): void
     {
         $payload = $this->payload('salesforce-canvas-context', [
             'tenant' => 'some tenant',
@@ -156,7 +158,7 @@ class SalesForceCanvasTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_requires_a_valid_opportunity_guid()
+    public function it_requires_a_valid_opportunity_guid(): void
     {
         $payload = $this->payload('salesforce-canvas-context', [
             'tenant' => 'some tenant',
@@ -174,7 +176,7 @@ class SalesForceCanvasTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_disallows_access_to_an_application_if_the_request_user_does_not_have_permission_to_it()
+    public function it_disallows_access_to_an_application_if_the_request_user_does_not_have_permission_to_it(): void
     {
         $this->createClient(null, true);
 
@@ -204,7 +206,7 @@ class SalesForceCanvasTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_creates_an_application_record_if_a_non_existent_guid_is_provided()
+    public function it_creates_an_application_record_if_a_non_existent_guid_is_provided(): void
     {
         $this->createClient(null, true);
 
@@ -240,7 +242,7 @@ class SalesForceCanvasTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_sets_the_primary_applicant_details_if_present()
+    public function it_sets_the_primary_applicant_details_if_present(): void
     {
         $this->createClient(null, true);
 
@@ -277,7 +279,7 @@ class SalesForceCanvasTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_sets_the_current_address_if_present()
+    public function it_sets_the_current_address_if_present(): void
     {
         $this->createClient(null, true);
 
@@ -322,7 +324,7 @@ class SalesForceCanvasTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_sets_the_salesforce_opportunity_id_if_present()
+    public function it_sets_the_salesforce_opportunity_id_if_present(): void
     {
         $this->createClient(null, true);
 
@@ -349,7 +351,7 @@ class SalesForceCanvasTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_does_not_override_the_opportunity_id_if_it_is_already_set()
+    public function it_does_not_override_the_opportunity_id_if_it_is_already_set(): void
     {
         $this->createClient(null, true);
 
@@ -383,13 +385,13 @@ class SalesForceCanvasTest extends TenantedTestCase
      *
      * @group Slow
      */
-    public function it_resolves_the_correct_redirect_target_for_the_experience_salesforce_organisation()
+    public function it_resolves_the_correct_redirect_target_for_the_experience_salesforce_organisation(): void
     {
         config([
             'salesforce.organisations.psp' => $organisation = Str::random(),
         ]);
 
-        $tenant = $this->createTenant(['name' => 'Nodifi Experience'], 'nodifi.experience.test', createDatabase: true);
+        $tenant = $this->createTenant(['id' => 'nodifi_experience'], 'nodifi.experience.test', createDatabase: true);
 
         $tenant->run(function (Tenant $tenant) use ($organisation) {
             URL::forceRootUrl('http://nodifi.experience.test');
@@ -425,13 +427,13 @@ class SalesForceCanvasTest extends TenantedTestCase
     public function it_resolves_the_correct_redirect_target_for_the_main_salesforce_organisation(
         string $subdomain,
         string $target
-    ) {
+    ): void {
         config([
             'salesforce.organisations.levin' => $organisation = Str::random(),
         ]);
 
         $tenant = $this->createTenant([
-            'name' => "{$subdomain} Experience",
+            'id' => "{$subdomain}_experience",
         ], "{$subdomain}.experience.test", createDatabase: true);
 
         $tenant->run(function (Tenant $tenant) use ($organisation, $target, $subdomain) {
@@ -442,6 +444,8 @@ class SalesForceCanvasTest extends TenantedTestCase
             $this->createClient(null, true);
 
             $this->prepareTenantDatabase($tenant);
+
+            DB::beginTransaction();
 
             $payload = $this->payload('salesforce-canvas-context', [
                 'organisation' => $organisation,
@@ -457,6 +461,8 @@ class SalesForceCanvasTest extends TenantedTestCase
                     'signed_request' => $this->signedContext($payload, $organisation),
                 ]))
                 ->assertRedirectContains("&target={$target}");
+
+            DB::rollBack();
         });
 
         $tenant->delete();

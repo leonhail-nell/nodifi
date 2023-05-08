@@ -5,10 +5,10 @@ namespace Tests\Feature\Services\ServiceabilityCalculator\Calculators\Hems;
 use App\Nodifi\Serviceability\Enum\ApplicableCalculation;
 use Spatie\Enum\Phpunit\EnumAssertions;
 
-abstract class MacquarieTest extends HemsTest
+abstract class Macquarie extends Hems
 {
     /** @test */
-    public function it_services_a_single_applicant_with_no_dependants()
+    public function it_services_a_single_applicant_with_no_dependants(): void
     {
         $calculator = $this->calculator($this->singleApplicantInput());
 
@@ -34,7 +34,7 @@ abstract class MacquarieTest extends HemsTest
     }
 
     /** @test */
-    public function it_services_a_joint_applicant_with_no_dependants()
+    public function it_services_a_joint_applicant_with_no_dependants(): void
     {
         $calculator = $this->calculator($this->jointApplicantInput());
 
@@ -60,7 +60,7 @@ abstract class MacquarieTest extends HemsTest
     }
 
     /** @test */
-    public function it_services_a_single_applicant_with_dependants()
+    public function it_services_a_single_applicant_with_dependants(): void
     {
         $calculator = $this->calculator($this->singleApplicantInput(1));
 
@@ -86,7 +86,7 @@ abstract class MacquarieTest extends HemsTest
     }
 
     /** @test */
-    public function it_services_a_joint_applicant_with_dependants()
+    public function it_services_a_joint_applicant_with_dependants(): void
     {
         $calculator = $this->calculator($this->jointApplicantInput(1));
 
@@ -112,7 +112,7 @@ abstract class MacquarieTest extends HemsTest
     }
 
     /** @test */
-    public function it_services_a_single_applicant_with_nbs_with_no_dependants()
+    public function it_services_a_single_applicant_with_nbs_with_no_dependants(): void
     {
         $calculator = $this->calculator($this->nonBorrowingSpouseInput());
 
@@ -138,7 +138,7 @@ abstract class MacquarieTest extends HemsTest
     }
 
     /** @test */
-    public function it_services_a_single_applicant_with_nbs_with_dependants()
+    public function it_services_a_single_applicant_with_nbs_with_dependants(): void
     {
         $calculator = $this->calculator($this->nonBorrowingSpouseInput(1));
 

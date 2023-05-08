@@ -67,7 +67,7 @@ class LenderSubmitServiceTest extends TenantedTestCase
     }
 
     /** @test */
-    public function submit_is_sync_when_target_is_assister()
+    public function submit_is_sync_when_target_is_assister(): void
     {
         $this->mockGuzzle([
             new Response(200),
@@ -121,7 +121,7 @@ class LenderSubmitServiceTest extends TenantedTestCase
     }
 
     /** @test */
-    public function submit_is_async_when_target_is_lender()
+    public function submit_is_async_when_target_is_lender(): void
     {
         Event::fake(TriggeredService::class);
         Bus::fake(LenderSubmitApplication::class);
@@ -167,7 +167,7 @@ class LenderSubmitServiceTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_can_submit_lender_application_when_selected_lender_is_inactive_in_lender_submissions()
+    public function it_can_submit_lender_application_when_selected_lender_is_inactive_in_lender_submissions(): void
     {
         Event::fake(TriggeredService::class);
         Bus::fake(LenderSubmitApplication::class);
@@ -209,7 +209,7 @@ class LenderSubmitServiceTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_cannot_submit_lender_application_when_selected_lender_is_active_in_lender_submissions()
+    public function it_cannot_submit_lender_application_when_selected_lender_is_active_in_lender_submissions(): void
     {
         Event::fake(TriggeredService::class);
         Bus::fake(LenderSubmitApplication::class);
@@ -242,7 +242,7 @@ class LenderSubmitServiceTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_cannot_submit_lender_application_when_application_guid_is_incorrect()
+    public function it_cannot_submit_lender_application_when_application_guid_is_incorrect(): void
     {
         Event::fake(TriggeredService::class);
         Bus::fake(LenderSubmitApplication::class);
@@ -269,7 +269,7 @@ class LenderSubmitServiceTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_requires_application_when_submitting_a_lender_application()
+    public function it_requires_application_when_submitting_a_lender_application(): void
     {
         Event::fake(TriggeredService::class);
         Bus::fake(LenderSubmitApplication::class);
@@ -294,7 +294,7 @@ class LenderSubmitServiceTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_does_create_a_new_lender_submission()
+    public function it_does_create_a_new_lender_submission(): void
     {
         Event::fake(TriggeredService::class);
         Bus::fake(LenderSubmitApplication::class);
@@ -333,7 +333,7 @@ class LenderSubmitServiceTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_does_update_stage_of_the_application_upon_submission_when_target_is_lender()
+    public function it_does_update_stage_of_the_application_upon_submission_when_target_is_lender(): void
     {
         Event::fake(TriggeredService::class);
         Bus::fake(LenderSubmitApplication::class);
@@ -371,7 +371,7 @@ class LenderSubmitServiceTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_will_update_external_reference_when_lender_submission_succeeded()
+    public function it_will_update_external_reference_when_lender_submission_succeeded(): void
     {
         $this->mockGuzzle([
             new Response(200),
@@ -412,7 +412,7 @@ class LenderSubmitServiceTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_will_update_application_target_to_lender_when_target_is_null()
+    public function it_will_update_application_target_to_lender_when_target_is_null(): void
     {
         Event::fake(TriggeredService::class);
         Bus::fake(LenderSubmitApplication::class);
@@ -453,7 +453,7 @@ class LenderSubmitServiceTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_disallows_submitting_a_lender_application_when_the_user_cannot_access()
+    public function it_disallows_submitting_a_lender_application_when_the_user_cannot_access(): void
     {
         Event::fake(TriggeredService::class);
         Bus::fake(LenderSubmitApplication::class);
@@ -480,7 +480,7 @@ class LenderSubmitServiceTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_disallows_submitting_a_lender_application_when_the_user_is_guest()
+    public function it_disallows_submitting_a_lender_application_when_the_user_is_guest(): void
     {
         Event::fake(TriggeredService::class);
         Bus::fake(LenderSubmitApplication::class);
@@ -509,7 +509,7 @@ class LenderSubmitServiceTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_restores_application_on_failed_submission()
+    public function it_restores_application_on_failed_submission(): void
     {
         $this->mockGuzzle([
             new Response(200),
@@ -552,7 +552,7 @@ class LenderSubmitServiceTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_marks_active_lender_submission_into_inactive_when_submitting_to_different_lender()
+    public function it_marks_active_lender_submission_into_inactive_when_submitting_to_different_lender(): void
     {
         Event::fake(TriggeredService::class);
         Bus::fake(LenderSubmitApplication::class);
@@ -596,7 +596,7 @@ class LenderSubmitServiceTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_does_not_update_application_target_status_stage_when_target_is_assister()
+    public function it_does_not_update_application_target_status_stage_when_target_is_assister(): void
     {
         $this->mockGuzzle([
             new Response(200),
@@ -642,7 +642,7 @@ class LenderSubmitServiceTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_restore_lender_submission_state_on_successful_and_return_data_when_submission_is_sync()
+    public function it_restore_lender_submission_state_on_successful_and_return_data_when_submission_is_sync(): void
     {
         $this->mockGuzzle([
             new Response(200),
@@ -696,7 +696,7 @@ class LenderSubmitServiceTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_restore_lender_submission_state_and_return_message_on_failed_when_submission_is_sync()
+    public function it_restore_lender_submission_state_and_return_message_on_failed_when_submission_is_sync(): void
     {
         $this->mockGuzzle([
             new Response(200),
@@ -738,7 +738,7 @@ class LenderSubmitServiceTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_restore_lender_submission_state_on_dispatched_when_submission_is_async()
+    public function it_restore_lender_submission_state_on_dispatched_when_submission_is_async(): void
     {
         Event::fake(TriggeredService::class);
         Bus::fake(LenderSubmitApplication::class);
@@ -783,7 +783,7 @@ class LenderSubmitServiceTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_does_not_reset_active_to_zero_on_failed_submission()
+    public function it_does_not_reset_active_to_zero_on_failed_submission(): void
     {
         $this->mockGuzzle([
             new Response(200),
@@ -825,7 +825,7 @@ class LenderSubmitServiceTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_allows_to_resubmit_same_lender_when_the_previous_lender_submission_is_failed()
+    public function it_allows_to_resubmit_same_lender_when_the_previous_lender_submission_is_failed(): void
     {
         $this->mockGuzzle([
             new Response(200),
@@ -892,7 +892,7 @@ class LenderSubmitServiceTest extends TenantedTestCase
         string $withLender,
         string $applicationType,
         $lenderClass
-    ) {
+    ): void {
         $this->mockGuzzle([
             new Response(200),
         ]);
@@ -950,7 +950,7 @@ class LenderSubmitServiceTest extends TenantedTestCase
     /**
      * @test
      */
-    public function it_should_display_external_message_when_error_encountered_using_society_one()
+    public function it_should_display_external_message_when_error_encountered_using_society_one(): void
     {
         $this->mockGuzzle([
             new Response(200),

@@ -41,7 +41,7 @@ class SubmitApplicationTest extends TenantedTestCase
     }
 
     /** @test */
-    public function should_be_able_to_send_email_with_correct_contents_when_submitting_morris_lender()
+    public function should_be_able_to_send_email_with_correct_contents_when_submitting_morris_lender(): void
     {
         Carbon::setTestNow('2022-12-02 10:00:00');
 
@@ -100,7 +100,7 @@ class SubmitApplicationTest extends TenantedTestCase
     }
 
     /** @test */
-    public function should_have_correct_lender_submission_external_reference_after_successful_submission_morris_lender()
+    public function should_have_correct_lender_submission_external_reference_after_successful_submission_morris_lender(): void
     {
         Carbon::setTestNow('2022-12-02 10:00:00');
 
@@ -126,7 +126,7 @@ class SubmitApplicationTest extends TenantedTestCase
     }
 
     /** @test */
-    public function should_be_able_to_have_external_data_after_successful_submission_morris_lender()
+    public function should_be_able_to_have_external_data_after_successful_submission_morris_lender(): void
     {
         /** @var \App\Models\Application\Application */
         $application = Application::factory()->targetAssister()->withFlowStatuses()->consumerIndividual()->create();
@@ -151,7 +151,7 @@ class SubmitApplicationTest extends TenantedTestCase
     }
 
     /** @test */
-    public function should_be_able_to_delete_uploaded_files_to_box_when_submitting_morris_lender()
+    public function should_be_able_to_delete_uploaded_files_to_box_when_submitting_morris_lender(): void
     {
         Carbon::setTestNow('2022-12-02 10:00:00');
 
@@ -198,7 +198,7 @@ class SubmitApplicationTest extends TenantedTestCase
     }
 
     /** @test */
-    public function should_not_delete_uploaded_files_when_uploading_is_incomplete_when_submitting_morris_lender()
+    public function should_not_delete_uploaded_files_when_uploading_is_incomplete_when_submitting_morris_lender(): void
     {
         Carbon::setTestNow('2022-12-02 10:00:00');
 
@@ -249,7 +249,7 @@ class SubmitApplicationTest extends TenantedTestCase
      *
      * @dataProvider applicationDataProvider
      */
-    public function should_be_able_to_submit_morris_lender_with_application_target(Closure $prepareApplication, bool $requiresConnector)
+    public function should_be_able_to_submit_morris_lender_with_application_target(Closure $prepareApplication, bool $requiresConnector): void
     {
         Carbon::setTestNow('2022-12-02 10:00:00');
 
@@ -303,7 +303,7 @@ class SubmitApplicationTest extends TenantedTestCase
     }
 
     /** @test */
-    public function should_not_request_from_box_when_box_folder_is_blank_upon_submitting_morris_lender()
+    public function should_not_request_from_box_when_box_folder_is_blank_upon_submitting_morris_lender(): void
     {
         Carbon::setTestNow('2022-12-02 10:00:00');
 

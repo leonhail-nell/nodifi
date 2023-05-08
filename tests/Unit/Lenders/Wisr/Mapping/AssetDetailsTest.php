@@ -4,7 +4,7 @@ namespace Tests\Unit\Lenders\Wisr\Mapping;
 
 use App\Lenders\Integrations\Wisr\DataTransferObjects\SubmitApplication\Applicant\FinancialDetails\AssetDetails\Property;
 use Spatie\Snapshots\MatchesSnapshots;
-use Tests\Unit\Lenders\Wisr\ApplicationSubmissionTest;
+use Tests\Unit\Lenders\Wisr\ApplicationSubmission;
 
 /**
  * @group Lenders
@@ -12,12 +12,12 @@ use Tests\Unit\Lenders\Wisr\ApplicationSubmissionTest;
  * @group Lenders-Wisr
  * @group Lenders-Wisr-Mapping
  */
-final class AssetDetailsTest extends ApplicationSubmissionTest
+final class AssetDetailsTest extends ApplicationSubmission
 {
     use MatchesSnapshots;
 
     /** @test */
-    public function it_handles_property_details()
+    public function it_handles_property_details(): void
     {
         $this->assertMatchesJsonSnapshot(
             Property::fromModel(
@@ -27,7 +27,7 @@ final class AssetDetailsTest extends ApplicationSubmissionTest
     }
 
     /** @test */
-    public function it_handles_mortgage_details_correctly()
+    public function it_handles_mortgage_details_correctly(): void
     {
         $asset = $this->traveler->getApplication()->getPrimaryPerson()->assets->first->isProperty();
         $asset->liabilities->first()->update([
@@ -42,7 +42,7 @@ final class AssetDetailsTest extends ApplicationSubmissionTest
     }
 
     /** @test */
-    public function it_handles_a_property_without_liability()
+    public function it_handles_a_property_without_liability(): void
     {
         $asset = $this->traveler->getApplication()->getPrimaryPerson()->assets->first->isProperty();
         $asset->liabilities->each->delete();

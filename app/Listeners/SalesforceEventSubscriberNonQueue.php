@@ -4,6 +4,7 @@ namespace App\Listeners;
 
 use App\Events\FileNote\Created as FileNoteCreated;
 use App\Http\Controllers\SalesforceDataController;
+use Illuminate\Events\Dispatcher;
 use Illuminate\Support\Facades\Log;
 
 class SalesforceEventSubscriberNonQueue
@@ -69,10 +70,8 @@ class SalesforceEventSubscriberNonQueue
 
     /**
      * Register the listeners for the subscriber.
-     *
-     * @param  \Illuminate\Events\Dispatcher  $events
      */
-    public function subscribe($events)
+    public function subscribe(Dispatcher $events)
     {
         $events->listen(
             FileNoteCreated::class,

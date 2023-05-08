@@ -21,7 +21,7 @@ class TermResourceTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_should_be_able_to_read_all_terms()
+    public function it_should_be_able_to_read_all_terms(): void
     {
         $this->seed(TermSeeder::class);
 
@@ -45,7 +45,7 @@ class TermResourceTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_should_be_able_to_create_term_group_when_creating_a_term()
+    public function it_should_be_able_to_create_term_group_when_creating_a_term(): void
     {
         $termResource = $this
             ->withResourceType('terms')
@@ -60,7 +60,7 @@ class TermResourceTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_should_be_able_to_read_specific_terms_using_id()
+    public function it_should_be_able_to_read_specific_terms_using_id(): void
     {
         /** @var \App\Models\Application\Term $term */
         $term = Term::factory()->create();
@@ -78,7 +78,7 @@ class TermResourceTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_should_be_able_to_read_specific_terms_using_group_term_slug()
+    public function it_should_be_able_to_read_specific_terms_using_group_term_slug(): void
     {
         /** @var \App\Models\Application\Term $term */
         $term = Term::factory()->create();
@@ -94,7 +94,7 @@ class TermResourceTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_should_not_be_able_to_update_terms()
+    public function it_should_not_be_able_to_update_terms(): void
     {
         /** @var \App\Models\Application\Term $term */
         $term = Term::factory()->create();
@@ -112,7 +112,7 @@ class TermResourceTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_should_not_be_able_to_delete_terms()
+    public function it_should_not_be_able_to_delete_terms(): void
     {
         /** @var \App\Models\Application\Term $term */
         $term = Term::factory()->create();
@@ -124,7 +124,7 @@ class TermResourceTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_should_be_able_to_read_all_term_groups()
+    public function it_should_be_able_to_read_all_term_groups(): void
     {
         $termGroups = $this
             ->withResourceType('term-groups')
@@ -146,7 +146,7 @@ class TermResourceTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_should_be_able_to_create_term_group()
+    public function it_should_be_able_to_create_term_group(): void
     {
         $this
             ->withResourceType('term-groups')
@@ -164,7 +164,7 @@ class TermResourceTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_should_not_be_able_to_create_term_group_with_existing_slug()
+    public function it_should_not_be_able_to_create_term_group_with_existing_slug(): void
     {
         $this
             ->withResourceType('term-groups')
@@ -178,7 +178,7 @@ class TermResourceTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_should_not_be_able_to_update_term_group_with_existing_slug()
+    public function it_should_not_be_able_to_update_term_group_with_existing_slug(): void
     {
         /** @var \App\Models\Application\TermGroup $termGroup */
         $termGroup = TermGroup::factory()->withoutSource()->create();
@@ -197,7 +197,7 @@ class TermResourceTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_should_not_be_able_to_update_term_group_source_equals_to_seed()
+    public function it_should_not_be_able_to_update_term_group_source_equals_to_seed(): void
     {
         /** @var \App\Models\Application\TermGroup $termGroup */
         $termGroup = TermGroup::factory()->create([
@@ -218,7 +218,7 @@ class TermResourceTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_should_not_be_able_to_delete_term_group_source_equals_to_seed()
+    public function it_should_not_be_able_to_delete_term_group_source_equals_to_seed(): void
     {
         /** @var \App\Models\Application\TermGroup $termGroup */
         $termGroup = TermGroup::factory()->create([
@@ -232,7 +232,7 @@ class TermResourceTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_should_be_able_associate_terms_to_the_term_group()
+    public function it_should_be_able_associate_terms_to_the_term_group(): void
     {
         $this->seed(TermSeeder::class);
 
@@ -272,7 +272,7 @@ class TermResourceTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_should_not_duplicate_terms_when_running_the_seeder_multiple_times()
+    public function it_should_not_duplicate_terms_when_running_the_seeder_multiple_times(): void
     {
         $this->seed(TermSeeder::class);
         $term = Term::where('slug', 'b2c-summary-equifax-002')->get();
@@ -286,7 +286,7 @@ class TermResourceTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_should_not_duplicate_term_group_when_running_the_seeder_multiple_times()
+    public function it_should_not_duplicate_term_group_when_running_the_seeder_multiple_times(): void
     {
         $this->seed(TermSeeder::class);
 
@@ -301,7 +301,7 @@ class TermResourceTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_should_not_duplicate_term_group_relationship_to_terms_when_running_the_seeder_multiple_times()
+    public function it_should_not_duplicate_term_group_relationship_to_terms_when_running_the_seeder_multiple_times(): void
     {
         $this->seed(TermSeeder::class);
 
@@ -317,7 +317,7 @@ class TermResourceTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_should_be_able_remove_terms_to_the_term_group()
+    public function it_should_be_able_remove_terms_to_the_term_group(): void
     {
         /** @var \App\Models\Application\TermGroup $termGroup */
         $termGroup = TermGroup::factory()->withoutSource()->create();
@@ -354,7 +354,7 @@ class TermResourceTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_should_be_able_to_add_new_terms_to_the_term_group()
+    public function it_should_be_able_to_add_new_terms_to_the_term_group(): void
     {
         /** @var \App\Models\Application\TermGroup $termGroup */
         $termGroup = TermGroup::factory()->withoutSource()->create();
@@ -394,7 +394,7 @@ class TermResourceTest extends TenantedTestCase
      *
      * @dataProvider termGroupProvider
      */
-    public function seeded_term_group_should_have_seed_value_for_source_field(string $slug)
+    public function seeded_term_group_should_have_seed_value_for_source_field(string $slug): void
     {
         $this->seed(TermSeeder::class);
 

@@ -17,7 +17,7 @@ class QuotePdfServiceTest extends TenantedTestCase
     use MocksGuzzle;
 
     /** @test */
-    public function it_will_always_set_the_abn_gst_to_null_if_application_is_consumer()
+    public function it_will_always_set_the_abn_gst_to_null_if_application_is_consumer(): void
     {
         $quoteSetting = QuoteSetting::factory()->consumerAsset()
             ->create([
@@ -43,7 +43,7 @@ class QuotePdfServiceTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_will_return_correct_values_for_abn_and_gst_if_application_is_commercial()
+    public function it_will_return_correct_values_for_abn_and_gst_if_application_is_commercial(): void
     {
         Carbon::setTestNow('2022-09-06');
 
@@ -71,7 +71,7 @@ class QuotePdfServiceTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_will_set_the_correct_date_format_for_abn()
+    public function it_will_set_the_correct_date_format_for_abn(): void
     {
         Carbon::setTestNow('2022-09-06');
 
@@ -97,14 +97,14 @@ class QuotePdfServiceTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_will_set_the_correct_date_format_for_gst()
+    public function it_will_set_the_correct_date_format_for_gst(): void
     {
         Carbon::setTestNow('2022-09-06');
 
         $quoteSetting = QuoteSetting::factory()->commercialAsset()
-        ->create([
-            'gst_registered_term' => Date::now(),
-        ]);
+            ->create([
+                'gst_registered_term' => Date::now(),
+            ]);
 
         $quoteSetting->quote()->save(Quote::factory()->make());
 
@@ -123,7 +123,7 @@ class QuotePdfServiceTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_will_always_return_abn_and_gst_keys_regardless_of_loan_type()
+    public function it_will_always_return_abn_and_gst_keys_regardless_of_loan_type(): void
     {
         $quoteSetting = QuoteSetting::factory()->create();
 

@@ -6,7 +6,7 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
-    public function up()
+    public function up(): void
     {
         Schema::table('purchases', function (Blueprint $table) {
             $table->date('build_date')->nullable()->after('vendor_phone');

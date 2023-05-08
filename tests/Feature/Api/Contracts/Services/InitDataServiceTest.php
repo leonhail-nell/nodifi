@@ -21,7 +21,7 @@ class InitDataServiceTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_can_get_init_data_service_details()
+    public function it_can_get_init_data_service_details(): void
     {
         /** @var \App\Models\Application\Application $application */
         $application = Application::factory()->consumerIndividual()->create();
@@ -51,15 +51,15 @@ class InitDataServiceTest extends TenantedTestCase
 
         $layout = Layout::factory()->create();
         collect(['First', 'Second', 'Third', 'Fourth', 'Fifth'])
-             ->map(fn ($name, $key): Step => Step::make([
-                 'name' => $name,
-                 'index' => $key + 1,
-             ]))
-             ->each(function (Step $step) use ($layout, $flow) {
-                 $step->flow()->associate($flow);
-                 $step->layout()->associate($layout);
-                 $step->save();
-             });
+            ->map(fn ($name, $key): Step => Step::make([
+                'name' => $name,
+                'index' => $key + 1,
+            ]))
+            ->each(function (Step $step) use ($layout, $flow) {
+                $step->flow()->associate($flow);
+                $step->layout()->associate($layout);
+                $step->save();
+            });
         $flow->update([
             'config' => Flow::configuration($flow->id),
         ]);

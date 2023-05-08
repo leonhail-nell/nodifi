@@ -21,7 +21,7 @@ class DeleteFileServiceTest extends TenantedTestCase
     }
 
     /** @test */
-    public function should_require_authorization_when_running_delete_file_service()
+    public function should_require_authorization_when_running_delete_file_service(): void
     {
         $this
             ->postJson(route('run-service', 'delete-file'), [])
@@ -29,7 +29,7 @@ class DeleteFileServiceTest extends TenantedTestCase
     }
 
     /** @test */
-    public function should_require_data_payload_when_running_delete_file_service()
+    public function should_require_data_payload_when_running_delete_file_service(): void
     {
         $this
             ->postJson(route('run-service', 'delete-file'), [], $this->authenticateAs($this->resolveActor('user')))
@@ -37,7 +37,7 @@ class DeleteFileServiceTest extends TenantedTestCase
     }
 
     /** @test */
-    public function should_require_valid_application_when_running_delete_file_service()
+    public function should_require_valid_application_when_running_delete_file_service(): void
     {
         $this
             ->postJson(route('run-service', 'delete-file'), ['application' => 'a-random-invalid-application'], $this->authenticateAs($this->resolveActor('user')))
@@ -46,7 +46,7 @@ class DeleteFileServiceTest extends TenantedTestCase
     }
 
     /** @test */
-    public function should_require_valid_file_when_running_delete_file_service()
+    public function should_require_valid_file_when_running_delete_file_service(): void
     {
         $this
             ->postJson(route('run-service', 'delete-file'), ['file' => null], $this->authenticateAs($this->resolveActor('user')))
@@ -55,7 +55,7 @@ class DeleteFileServiceTest extends TenantedTestCase
     }
 
     /** @test */
-    public function should_be_able_to_delete_file_from_application()
+    public function should_be_able_to_delete_file_from_application(): void
     {
         $application = Application::factory()->create();
 
@@ -76,7 +76,7 @@ class DeleteFileServiceTest extends TenantedTestCase
     }
 
     /** @test */
-    public function should_not_be_able_to_delete_non_existing_file_from_application()
+    public function should_not_be_able_to_delete_non_existing_file_from_application(): void
     {
         $application = Application::factory()->create();
 

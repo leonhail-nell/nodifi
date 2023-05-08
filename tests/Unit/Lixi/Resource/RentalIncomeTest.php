@@ -12,7 +12,7 @@ use Tests\TestCase;
 class RentalIncomeTest extends TestCase
 {
     /** @test */
-    public function it_calculates_monthly_rental_income()
+    public function it_calculates_monthly_rental_income(): void
     {
         $income = new RentalIncome([
             '@RentalAmount' => 500.00,

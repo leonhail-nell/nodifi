@@ -13,20 +13,20 @@ class StringableTest extends TestCase
      *
      * @dataProvider phoneNumberProvider
      */
-    public function it_handles_australian_phone_numbers(?string $number, string $expected)
+    public function it_handles_australian_phone_numbers(?string $number, string $expected): void
     {
         $this->assertSame($expected, Str::of($number)->toPhoneNumber()->__toString());
     }
 
     /** @test */
-    public function it_optionally_handles_australian_mobile_numbers()
+    public function it_optionally_handles_australian_mobile_numbers(): void
     {
         $this->assertSame('', Str::of('0498 765 432')->toAustralianPhoneNumber()->__toString());
         $this->assertSame('0498765432', Str::of('0498 765 432')->toAustralianPhoneNumber(disallowMobile: false)->__toString());
     }
 
     /** @test */
-    public function it_truncates_australian_phone_numbers()
+    public function it_truncates_australian_phone_numbers(): void
     {
         $this->assertSame('132233', Str::of('1322332223333')->toAustralianPhoneNumber()->__toString());
         $this->assertSame('1300123456', Str::of('1300123456777777')->toAustralianPhoneNumber()->__toString());
@@ -43,7 +43,7 @@ class StringableTest extends TestCase
     }
 
     /** @test */
-    public function it_handles_mobile_numbers()
+    public function it_handles_mobile_numbers(): void
     {
         $this->assertSame('0498765432', Str::of('0498 765 432')->toMobileNumber()->__toString());
 
@@ -56,7 +56,7 @@ class StringableTest extends TestCase
     }
 
     /** @test */
-    public function it_converts_country_name_to_iso_alpha3()
+    public function it_converts_country_name_to_iso_alpha3(): void
     {
         $this->assertSame('AUS', Str::of('Australia')->toISO3166()->__toString());
         $this->assertSame('AUS', Str::of('Australia')->toCountryCode()->__toString());
@@ -73,7 +73,7 @@ class StringableTest extends TestCase
     }
 
     /** @test */
-    public function it_supports_different_key_names()
+    public function it_supports_different_key_names(): void
     {
         $string = Str::of('Australia');
 

@@ -8,7 +8,7 @@ use Tests\TestCase;
 class LivingExpenseCategoryTest extends TestCase
 {
     /** @test */
-    public function it_can_handle_expense_categories_by_category()
+    public function it_can_handle_expense_categories_by_category(): void
     {
         $this->assertSame(
             'clothingAndPersonalCare',

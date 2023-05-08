@@ -13,7 +13,7 @@ use Tests\TenantedTestCase;
 class ForgotPasswordTest extends TenantedTestCase
 {
     /** @test */
-    public function it_can_request_a_forgot_password_flow()
+    public function it_can_request_a_forgot_password_flow(): void
     {
         Mail::fake();
 
@@ -51,7 +51,7 @@ class ForgotPasswordTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_can_request_a_forgot_password_flow_with_a_path()
+    public function it_can_request_a_forgot_password_flow_with_a_path(): void
     {
         Mail::fake();
 
@@ -82,7 +82,7 @@ class ForgotPasswordTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_can_request_a_forgot_password_flow_with_a_query_string()
+    public function it_can_request_a_forgot_password_flow_with_a_query_string(): void
     {
         Mail::fake();
 
@@ -115,7 +115,7 @@ class ForgotPasswordTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_can_request_a_forgot_password_flow_with_a_path_and_query_string()
+    public function it_can_request_a_forgot_password_flow_with_a_path_and_query_string(): void
     {
         Mail::fake();
 
@@ -148,7 +148,7 @@ class ForgotPasswordTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_requires_an_email_address()
+    public function it_requires_an_email_address(): void
     {
         $this
             ->postJson('api/v1/password/forgot-password', [], $this->authenticateAsGuest())
@@ -160,7 +160,7 @@ class ForgotPasswordTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_requires_a_valid_email_address()
+    public function it_requires_a_valid_email_address(): void
     {
         $this
             ->postJson('api/v1/password/forgot-password', [
@@ -176,7 +176,7 @@ class ForgotPasswordTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_requires_a_valid_email_address_for_the_current_tenant()
+    public function it_requires_a_valid_email_address_for_the_current_tenant(): void
     {
         $this
             ->postJson('api/v1/password/forgot-password', [
@@ -192,7 +192,7 @@ class ForgotPasswordTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_requires_an_active_email_address_for_the_current_tenant()
+    public function it_requires_an_active_email_address_for_the_current_tenant(): void
     {
         User::factory()->inactive()->create([
             'email' => 'michael.dyrynda@nodifi.com.au',
@@ -212,7 +212,7 @@ class ForgotPasswordTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_disallows_poisoning_of_the_reset_url()
+    public function it_disallows_poisoning_of_the_reset_url(): void
     {
         Mail::fake();
 

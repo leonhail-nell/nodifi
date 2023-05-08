@@ -19,7 +19,7 @@ class LenderQuoteAlgorithmTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_returns_the_paginated_list_of_lender_quote_algorithms()
+    public function it_returns_the_paginated_list_of_lender_quote_algorithms(): void
     {
         $this
             ->withResourceType('lender-quote-algorithms')
@@ -29,7 +29,7 @@ class LenderQuoteAlgorithmTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_checks_the_schema_format_of_a_single_lender_quote_algorithm()
+    public function it_checks_the_schema_format_of_a_single_lender_quote_algorithm(): void
     {
         /** @var \App\Models\LenderQuoteAlgorithm\Term $lenderQuoteAlgorithm */
         $lenderQuoteAlgorithm = LenderQuoteAlgorithm::factory()->create();

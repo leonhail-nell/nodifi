@@ -15,7 +15,7 @@ use Tests\TestCase;
 class NonRealEstateAssetTest extends TestCase
 {
     /** @test */
-    public function it_can_identify_asset_ownership()
+    public function it_can_identify_asset_ownership(): void
     {
         $asset = new NonRealEstateAsset([
             'PercentOwned' => [
@@ -49,7 +49,7 @@ class NonRealEstateAssetTest extends TestCase
     }
 
     /** @test */
-    public function it_ignores_non_controlling_owners()
+    public function it_ignores_non_controlling_owners(): void
     {
         $asset = new NonRealEstateAsset([
             'PercentOwned' => [
@@ -77,7 +77,7 @@ class NonRealEstateAssetTest extends TestCase
     }
 
     /** @test */
-    public function it_correctly_identifies_the_financial_institution()
+    public function it_correctly_identifies_the_financial_institution(): void
     {
         $asset = new NonRealEstateAsset([
             '@Type' => 'Financial Asset',
@@ -98,7 +98,7 @@ class NonRealEstateAssetTest extends TestCase
     }
 
     /** @test */
-    public function it_correctly_identifies_the_other_financial_institution()
+    public function it_correctly_identifies_the_other_financial_institution(): void
     {
         $asset = new NonRealEstateAsset([
             '@Type' => 'Financial Asset',
@@ -119,7 +119,7 @@ class NonRealEstateAssetTest extends TestCase
     }
 
     /** @test */
-    public function it_correctly_identifies_bank_account_details()
+    public function it_correctly_identifies_bank_account_details(): void
     {
         $asset = new NonRealEstateAsset([
             '@Type' => 'Financial Asset',
@@ -146,7 +146,7 @@ class NonRealEstateAssetTest extends TestCase
     }
 
     /** @test */
-    public function it_correctly_identifies_motor_vehicle_details()
+    public function it_correctly_identifies_motor_vehicle_details(): void
     {
         $asset = new NonRealEstateAsset([
             '@Type' => 'Motor Vehicle and Transport',
@@ -168,7 +168,7 @@ class NonRealEstateAssetTest extends TestCase
     }
 
     /** @test */
-    public function it_correctly_identifies_tools_of_trade_details()
+    public function it_correctly_identifies_tools_of_trade_details(): void
     {
         $asset = new NonRealEstateAsset([
             '@Type' => 'Tools of Trade',
@@ -187,7 +187,7 @@ class NonRealEstateAssetTest extends TestCase
     }
 
     /** @test */
-    public function it_correctly_identifies_other_asset_details()
+    public function it_correctly_identifies_other_asset_details(): void
     {
         $asset = new NonRealEstateAsset([
             '@Type' => 'Other',
@@ -209,7 +209,7 @@ class NonRealEstateAssetTest extends TestCase
      *
      * @dataProvider assetTypeProvider
      */
-    public function it_can_identify_the_correct_asset_element(string $type)
+    public function it_can_identify_the_correct_asset_element(string $type): void
     {
         $type = NonRealEstateAssetType::from($type);
 
@@ -222,7 +222,7 @@ class NonRealEstateAssetTest extends TestCase
     }
 
     /** @test */
-    public function it_handles_asset_type_not_set()
+    public function it_handles_asset_type_not_set(): void
     {
         $asset = new NonRealEstateAsset();
 
@@ -230,7 +230,7 @@ class NonRealEstateAssetTest extends TestCase
     }
 
     /** @test */
-    public function it_handles_asset_value()
+    public function it_handles_asset_value(): void
     {
         $asset = new NonRealEstateAsset([
             'EstimatedValue' => [
@@ -242,7 +242,7 @@ class NonRealEstateAssetTest extends TestCase
     }
 
     /** @test */
-    public function it_handles_asset_value_not_set()
+    public function it_handles_asset_value_not_set(): void
     {
         $asset = new NonRealEstateAsset();
 
@@ -258,7 +258,7 @@ class NonRealEstateAssetTest extends TestCase
     }
 
     /** @test */
-    public function it_correctly_identifies_a_bike_asset()
+    public function it_correctly_identifies_a_bike_asset(): void
     {
         $asset = new NonRealEstateAsset([
             '@Type' => 'Motor Vehicle and Transport',
@@ -276,7 +276,7 @@ class NonRealEstateAssetTest extends TestCase
     }
 
     /** @test */
-    public function it_correctly_resolves_the_kind_for_motorcycle()
+    public function it_correctly_resolves_the_kind_for_motorcycle(): void
     {
         $asset = new NonRealEstateAsset([
             '@Type' => 'Motor Vehicle and Transport',
@@ -289,7 +289,7 @@ class NonRealEstateAssetTest extends TestCase
     }
 
     /** @test */
-    public function it_correctly_resolves_the_kind_for_lixi_motorcycle()
+    public function it_correctly_resolves_the_kind_for_lixi_motorcycle(): void
     {
         $asset = new NonRealEstateAsset([
             '@Type' => 'Motor Vehicle and Transport',
@@ -303,7 +303,7 @@ class NonRealEstateAssetTest extends TestCase
     }
 
     /** @test */
-    public function it_correctly_resolves_a_car()
+    public function it_correctly_resolves_a_car(): void
     {
         $asset = new NonRealEstateAsset([
             '@Type' => 'Motor Vehicle and Transport',
@@ -317,7 +317,7 @@ class NonRealEstateAssetTest extends TestCase
     }
 
     /** @test */
-    public function it_resolve_kind_when_not_set()
+    public function it_resolve_kind_when_not_set(): void
     {
         $asset = new NonRealEstateAsset([
             '@Type' => 'Motor Vehicle and Transport',

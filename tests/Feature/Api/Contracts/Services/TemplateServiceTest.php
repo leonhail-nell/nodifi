@@ -17,7 +17,7 @@ class TemplateServiceTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_can_run_template_service_with_schema_assertion()
+    public function it_can_run_template_service_with_schema_assertion(): void
     {
         $this
             ->postJson('api/v1/applications?run-template=consumer-individual&include=loan',

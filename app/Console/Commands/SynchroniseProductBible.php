@@ -45,7 +45,7 @@ class SynchroniseProductBible extends Command
                 return $sheets;
             })
             ->each(function (string $path, string $type) {
-                ParseProductBible::dispatchNow(Storage::disk('local')->path($path), $type);
+                ParseProductBible::dispatchSync(Storage::disk('local')->path($path), $type);
 
                 Storage::disk('local')->delete($path);
             });

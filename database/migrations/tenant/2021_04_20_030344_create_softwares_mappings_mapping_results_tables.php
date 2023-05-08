@@ -8,10 +8,8 @@ return new class extends Migration
 {
     /**
      * Run the migrations.
-     *
-     * @return void
      */
-    public function up()
+    public function up(): void
     {
         Schema::create('softwares', function (Blueprint $table) {
             $table->unsignedInteger('id')->primary();
@@ -44,10 +42,8 @@ return new class extends Migration
 
     /**
      * Reverse the migrations.
-     *
-     * @return void
      */
-    public function down()
+    public function down(): void
     {
         Schema::table('mappings', function (Blueprint $table) {
             $table->dropForeign(['software_id']);

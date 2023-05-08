@@ -16,7 +16,7 @@ class FLEX5775_5497Seeder extends Seeder
 {
     private $flows;
 
-    public function run()
+    public function run(): void
     {
         $this->flows = Resources::getClass('flows');
 

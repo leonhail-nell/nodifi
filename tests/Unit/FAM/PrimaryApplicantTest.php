@@ -14,7 +14,7 @@ use Tests\TenantedTestCase;
 class PrimaryApplicantTest extends TenantedTestCase
 {
     /** @test */
-    public function it_identifies_the_primary_applicant_of_a_consumer_application()
+    public function it_identifies_the_primary_applicant_of_a_consumer_application(): void
     {
         /** @var \App\Models\Application\Application $application */
         $application = Application::factory()->create();

@@ -9,7 +9,7 @@ use App\User;
  * @group FAM
  * @group FAM-Related
  */
-final class AdminTest extends IncludeRelatedResourceTest
+final class AdminTest extends IncludeRelatedResource
 {
     public function actor(): User
     {

@@ -13,10 +13,8 @@ class InitStatusesSeeder extends Seeder
 
     /**
      * Run the database seeds.
-     *
-     * @return void
      */
-    public function run()
+    public function run(): void
     {
         $flows = [
             'b2b-consumer-personal-bid-2',

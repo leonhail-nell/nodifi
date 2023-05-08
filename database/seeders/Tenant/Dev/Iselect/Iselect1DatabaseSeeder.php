@@ -8,10 +8,8 @@ class Iselect1DatabaseSeeder extends Seeder
 {
     /**
      * Seed the application's database.
-     *
-     * @return void
      */
-    public function run()
+    public function run(): void
     {
         $this->call(ClientSeeder::class);
         $this->call(ThemesTableSeeder::class);

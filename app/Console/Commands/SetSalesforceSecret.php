@@ -17,7 +17,7 @@ class SetSalesforceSecret extends Command
 
     protected $description = "Set or update the tenant's SalesForce signing secret, used for the SalesForce Canvas app.";
 
-    public function handle()
+    public function handle(): int
     {
         $tenant = $this->askForTenant('Which tenant are you setting the SalesForce signing secret for?');
 

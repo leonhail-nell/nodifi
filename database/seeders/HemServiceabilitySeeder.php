@@ -12,7 +12,7 @@ use Illuminate\Database\Seeder;
 
 class HemServiceabilitySeeder extends Seeder
 {
-    public function run()
+    public function run(): void
     {
         HemServiceability::query()->delete();
 

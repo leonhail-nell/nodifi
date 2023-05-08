@@ -38,10 +38,8 @@ class LenderSubmitApplication implements ShouldQueue
 
     /**
      * Execute the job.
-     *
-     * @return void
      */
-    public function handle()
+    public function handle(): void
     {
         App::make($this->lenderClass, [
             'application' => $this->application,

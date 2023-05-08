@@ -32,7 +32,7 @@ class GetApplicationTreeServiceTest extends TestCase
      *
      * @group SimpleKyc-Unit
      */
-    public function it_can_transform_a_get_application_tree_service_response_with_no_data()
+    public function it_can_transform_a_get_application_tree_service_response_with_no_data(): void
     {
         $response = $this
             ->client
@@ -51,7 +51,7 @@ class GetApplicationTreeServiceTest extends TestCase
      *
      * @group SimpleKyc-Unit
      */
-    public function it_can_transform_a_get_application_tree_service_response()
+    public function it_can_transform_a_get_application_tree_service_response(): void
     {
         $response = $this->client->getApplicationTreeService(Application::forId('8200-2396-7882-4078'), 'ubos');
 

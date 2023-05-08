@@ -32,7 +32,7 @@ class LowDocParserTest extends TestCase
         string $name,
         string $docType,
         string $logo
-    ) {
+    ): void {
         App::make(ParseProductBible::class, [
             'path' => base_path('tests/fixtures/broker-bible/commercial-low-doc.csv'),
             'type' => Parser::COMMERCIAL_LOW_DOC,
@@ -50,7 +50,7 @@ class LowDocParserTest extends TestCase
     }
 
     /** @test */
-    public function it_creates_facets_from_the_consumer_other_income_sheet()
+    public function it_creates_facets_from_the_consumer_other_income_sheet(): void
     {
         App::make(ParseProductBible::class, [
             'path' => base_path('tests/fixtures/broker-bible/commercial-low-doc.csv'),
@@ -80,7 +80,7 @@ class LowDocParserTest extends TestCase
     }
 
     /** @test */
-    public function it_handles_the_same_lender_with_different_low_doc_requirements()
+    public function it_handles_the_same_lender_with_different_low_doc_requirements(): void
     {
         App::make(ParseProductBible::class, [
             'path' => base_path('tests/fixtures/broker-bible/commercial-low-doc-duplicates.csv'),

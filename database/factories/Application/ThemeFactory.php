@@ -8,13 +8,11 @@ class ThemeFactory extends Factory
 {
     /**
      * Define the model's default state.
-     *
-     * @return array
      */
-    public function definition()
+    public function definition(): array
     {
         return [
-            'id' => time(),
+            'id' => $this->faker->randomNumber(),
             'name' => $this->faker->name(),
             'slug' => $this->faker->name(),
         ];

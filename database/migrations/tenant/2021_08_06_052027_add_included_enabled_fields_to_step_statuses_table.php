@@ -8,10 +8,8 @@ return new class extends Migration
 {
     /**
      * Run the migrations.
-     *
-     * @return void
      */
-    public function up()
+    public function up(): void
     {
         Schema::table('flx1_step_statuses', function (Blueprint $table) {
             $table->tinyInteger('included')->after('value');
@@ -21,10 +19,8 @@ return new class extends Migration
 
     /**
      * Reverse the migrations.
-     *
-     * @return void
      */
-    public function down()
+    public function down(): void
     {
         Schema::table('flx1_step_statuses', function (Blueprint $table) {
             $table->dropColumn(['included', 'enabled']);

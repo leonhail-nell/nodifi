@@ -8,7 +8,7 @@ use Illuminate\Support\Facades\Date;
 
 class HemsLendersSeeder extends Seeder
 {
-    public function run()
+    public function run(): void
     {
         Lender::insert([
             ['id' => 4, 'name' => 'Pepper', 'created_at' => Date::now(), 'updated_at' => Date::now()],

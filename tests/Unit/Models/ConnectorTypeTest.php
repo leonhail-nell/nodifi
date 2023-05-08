@@ -13,7 +13,7 @@ use Tests\TenantedTestCase;
 class ConnectorTypeTest extends TenantedTestCase
 {
     /** @test */
-    public function it_returns_only_active_connector_types()
+    public function it_returns_only_active_connector_types(): void
     {
         ConnectorType::factory()->active()->create([
             'name' => 'The active one',
@@ -33,7 +33,7 @@ class ConnectorTypeTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_identifies_a_connector_type_from_a_lender_quote_algorithm()
+    public function it_identifies_a_connector_type_from_a_lender_quote_algorithm(): void
     {
         /** @var \App\Models\Application\ConnectorType $connectorType */
         $connectorType = ConnectorType::factory()->active()->create([
@@ -52,7 +52,7 @@ class ConnectorTypeTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_identifies_a_connector_type_from_a_lender_quote_algorithm_slug_string()
+    public function it_identifies_a_connector_type_from_a_lender_quote_algorithm_slug_string(): void
     {
         /** @var \App\Models\Application\ConnectorType $connectorType */
         $connectorType = ConnectorType::factory()->active()->create([
@@ -70,7 +70,7 @@ class ConnectorTypeTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_makes_credentials()
+    public function it_makes_credentials(): void
     {
         $connectorType = ConnectorType::firstWhere('slug', ConnectorType::PLENTI_SECURED);
         $credentials = $connectorType->makeCredentials([

@@ -5,16 +5,16 @@ namespace Tests\Unit\Lixi\Resource\Mapping;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\TrustApplicant;
 use Illuminate\Support\Arr;
 use Illuminate\Testing\Assert;
-use Tests\Unit\Lixi\Resource\MappingTest;
+use Tests\Unit\Lixi\Resource\Mapping;
 
 /**
  * @group Lixi
  * @group Lixi-Mapping
  */
-class TrustApplicantTest extends MappingTest
+class TrustApplicantTest extends Mapping
 {
     /** @test */
-    public function it_correctly_maps_a_trust_applicant()
+    public function it_correctly_maps_a_trust_applicant(): void
     {
         $applicant = new TrustApplicant($this->fixture('trust-applicant'));
 
@@ -28,7 +28,7 @@ class TrustApplicantTest extends MappingTest
     }
 
     /** @test */
-    public function it_maps_business_name_to_legal_name_if_trust_name_is_missing()
+    public function it_maps_business_name_to_legal_name_if_trust_name_is_missing(): void
     {
         $fixture = tap($this->fixture('trust-applicant'), function (&$fixture) {
             Arr::forget($fixture, '@TrustName');

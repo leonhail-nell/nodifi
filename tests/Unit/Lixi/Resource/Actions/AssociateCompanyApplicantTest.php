@@ -19,7 +19,7 @@ class AssociateCompanyApplicantTest extends TenantedTestCase
     use InvokesActions;
 
     /** @test */
-    public function it_associates_company_applicants()
+    public function it_associates_company_applicants(): void
     {
         $traveler = LixiTraveler::make()->setApplication(
             $application = Application::factory()->withLoan()->create()

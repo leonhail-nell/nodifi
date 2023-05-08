@@ -12,7 +12,7 @@ use Tests\TestCase;
 class MappingTest extends TestCase
 {
     /** @test */
-    public function it_maps_a_string_to_the_correct_lender_value()
+    public function it_maps_a_string_to_the_correct_lender_value(): void
     {
         EnumAssertions::assertSameEnum(
             Mappable::firstValue(),
@@ -21,7 +21,7 @@ class MappingTest extends TestCase
     }
 
     /** @test */
-    public function it_maps_an_enum_to_the_correct_lender_value()
+    public function it_maps_an_enum_to_the_correct_lender_value(): void
     {
         EnumAssertions::assertSameEnum(
             Mappable::secondValue(),
@@ -30,7 +30,7 @@ class MappingTest extends TestCase
     }
 
     /** @test */
-    public function it_maps_a_blank_value_to_the_lender_default()
+    public function it_maps_a_blank_value_to_the_lender_default(): void
     {
         EnumAssertions::assertSameEnum(
             Mappable::thirdValue(),
@@ -48,7 +48,7 @@ class MappingTest extends TestCase
      *
      * @dataProvider reverseLenderMappingProvider
      */
-    public function it_maps_a_lender_value_to_the_correct_nodifi_value(string $lender, string $nodifi)
+    public function it_maps_a_lender_value_to_the_correct_nodifi_value(string $lender, string $nodifi): void
     {
         EnumAssertions::assertSameEnum(
             Frequency::from($nodifi),
@@ -61,7 +61,7 @@ class MappingTest extends TestCase
      *
      * @dataProvider lenderMappingProvider
      */
-    public function it_maps_an_enum_to_the_correct_lender_value_with_kebab_case(string $expected, string $nodifi)
+    public function it_maps_an_enum_to_the_correct_lender_value_with_kebab_case(string $expected, string $nodifi): void
     {
         $this->assertSame($expected, Mappable::fromNodifi(Frequency::{$nodifi}())->value);
     }

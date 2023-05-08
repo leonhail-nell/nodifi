@@ -21,7 +21,7 @@ class WebhookTest extends TenantedTestCase
     /**
      * @test
      */
-    public function it_sends_and_stores_a_webhook_on_application_updated()
+    public function it_sends_and_stores_a_webhook_on_application_updated(): void
     {
         $this->mockGuzzle([
             new Response(),
@@ -44,7 +44,7 @@ class WebhookTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_triggers_updated_when_an_application_is_updated()
+    public function it_triggers_updated_when_an_application_is_updated(): void
     {
         $this->mockGuzzle([
             new Response(),

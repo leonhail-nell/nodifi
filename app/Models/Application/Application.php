@@ -100,7 +100,7 @@ class Application extends Model
         'owner_user_id' => 'integer',
         'clone' => 'integer',
         'source_application_id' => 'integer',
-        'meta_data' => 'string',
+        'meta_data' => 'json',
         'tnf' => 'integer',
         'hybrid_tnf' => 'integer',
         'target' => 'string',
@@ -186,17 +186,6 @@ class Application extends Model
     public function getCasts()
     {
         return $this->casts;
-    }
-
-    /**
-     * Set the application's meta data.
-     *
-     * @param  string  $value
-     * @return void
-     */
-    public function setMetaDataAttribute($value)
-    {
-        $this->attributes['meta_data'] = json_encode(json_encode($value));
     }
 
     /**
@@ -1016,7 +1005,7 @@ class Application extends Model
     public function getCommittedTermsFromGroupSlug(string $termGroupSlug): ?Collection
     {
         return $this->commitments()->termsForGroup($termGroupSlug)
-                    ->terms->pluck('slug');
+            ->terms->pluck('slug');
     }
 
     public function selectionLenderQuoteAlgorithm(): ?LenderQuoteAlgorithm

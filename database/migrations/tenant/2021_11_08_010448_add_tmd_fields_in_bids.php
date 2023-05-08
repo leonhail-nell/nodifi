@@ -8,10 +8,8 @@ return new class extends Migration
 {
     /**
      * Run the migrations.
-     *
-     * @return void
      */
-    public function up()
+    public function up(): void
     {
         Schema::table('bids', function (Blueprint $table) {
             $table->string('tmd_client_fit')->after('file_url')->nullable();
@@ -22,10 +20,8 @@ return new class extends Migration
 
     /**
      * Reverse the migrations.
-     *
-     * @return void
      */
-    public function down()
+    public function down(): void
     {
         Schema::table('bids', function (Blueprint $table) {
             $table->dropColumn(['tmd_client_fit', 'tmd_client_recommendation_reason', 'tmd_client_recommendation_reason_other']);

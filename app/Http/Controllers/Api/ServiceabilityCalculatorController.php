@@ -21,6 +21,7 @@ use App\Nodifi\Serviceability\Calculator\Plenti;
 use App\Nodifi\Serviceability\Calculator\SocietyOne;
 use App\Nodifi\Serviceability\Calculator\Wisr;
 use App\Nodifi\Serviceability\DataTransferObjects\ServiceabilityInput;
+use Illuminate\Http\JsonResponse;
 
 class ServiceabilityCalculatorController
 {
@@ -45,7 +46,7 @@ class ServiceabilityCalculatorController
         Wisr::class,
     ];
 
-    public function __invoke(LoanServiceabilityRequest $request)
+    public function __invoke(LoanServiceabilityRequest $request): JsonResponse
     {
         $input = ServiceabilityInput::fromRequest($request);
 

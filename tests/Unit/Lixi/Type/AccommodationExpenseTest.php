@@ -18,7 +18,7 @@ class AccommodationExpenseTest extends TestCase
      *
      * @dataProvider accommodationExpenseProvider
      */
-    public function it_identifies_an_accommodation_expense(ExpenseIdentifier $type, bool $expectation)
+    public function it_identifies_an_accommodation_expense(ExpenseIdentifier $type, bool $expectation): void
     {
         $this->assertSame($expectation, $type->isAccommodationExpense());
     }

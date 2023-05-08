@@ -20,7 +20,7 @@ class ApiErrorTest extends TestCase
      *
      * @group SimpleKyc-Unit
      */
-    public function it_can_parse_a_simple_client_error()
+    public function it_can_parse_a_simple_client_error(): void
     {
         tap(SimpleKycClientException::fromResponse(
             $this->fixture('simplekyc-api-error-simple')
@@ -35,7 +35,7 @@ class ApiErrorTest extends TestCase
      *
      * @group SimpleKyc-Unit
      */
-    public function it_can_parse_a_simple_client_error_with_an_error_stack()
+    public function it_can_parse_a_simple_client_error_with_an_error_stack(): void
     {
         tap(SimpleKycClientException::fromResponse(
             $this->fixture('simplekyc-api-error-simple-error-stack')
@@ -50,7 +50,7 @@ class ApiErrorTest extends TestCase
      *
      * @group SimpleKyc-Unit
      */
-    public function it_can_parse_a_detailed_client_error()
+    public function it_can_parse_a_detailed_client_error(): void
     {
         tap(SimpleKycClientException::fromResponse(
             $this->fixture('simplekyc-api-error-detailed-client-400')
@@ -70,7 +70,7 @@ class ApiErrorTest extends TestCase
      *
      * @dataProvider errorCodeProvider
      */
-    public function it_can_resolve_an_error_from_a_client_exception(string $code)
+    public function it_can_resolve_an_error_from_a_client_exception(string $code): void
     {
         $error = SimpleKycError::fromCode($code);
 
@@ -86,7 +86,7 @@ class ApiErrorTest extends TestCase
      *
      * @dataProvider errorCodeProvider
      */
-    public function it_returns_the_known_error_messages(string $code)
+    public function it_returns_the_known_error_messages(string $code): void
     {
         $error = SimpleKycError::fromCode($code);
 
@@ -101,7 +101,7 @@ class ApiErrorTest extends TestCase
      *
      * @dataProvider authorisationErrorProvider
      */
-    public function it_handles_authorisation_errors(string $fixture)
+    public function it_handles_authorisation_errors(string $fixture): void
     {
         $this->expectException(LoginFailedException::class);
         $this->expectExceptionCode(SimpleKycError::CODE_UNAUTHORISED);
@@ -114,7 +114,7 @@ class ApiErrorTest extends TestCase
      *
      * @group SimpleKyc-Unit
      */
-    public function it_accounts_for_unhandled_error_codes()
+    public function it_accounts_for_unhandled_error_codes(): void
     {
         tap(SimpleKycClientException::fromResponse(
             $this->fixture('simplekyc-api-error-detailed-unknown-code')
@@ -128,7 +128,7 @@ class ApiErrorTest extends TestCase
      *
      * @group SimpleKyc-Unit
      */
-    public function it_accounts_for_unhandled_error_codes_with_no_details()
+    public function it_accounts_for_unhandled_error_codes_with_no_details(): void
     {
         tap(SimpleKycClientException::fromResponse(
             $this->fixture('simplekyc-api-error-detailed-unknown-code-no-details')
@@ -142,7 +142,7 @@ class ApiErrorTest extends TestCase
      *
      * @group SimpleKyc-Unit
      */
-    public function it_handles_exception_codes()
+    public function it_handles_exception_codes(): void
     {
         foreach (['response', 'statusCode'] as $key) {
             $error = [$key => SimpleKycError::CODE_UNAUTHORISED];
@@ -160,7 +160,7 @@ class ApiErrorTest extends TestCase
      *
      * @group SimpleKyc-Unit
      */
-    public function it_handles_converting_error_identifiers()
+    public function it_handles_converting_error_identifiers(): void
     {
         foreach (['ERROR-400' => 400, 'ERROR-500' => 500] as $error => $code) {
             $this->assertSame($code, SimpleKycClientException::code(['errorId' => $error]));
@@ -172,7 +172,7 @@ class ApiErrorTest extends TestCase
      *
      * @group SimpleKyc-Unit
      */
-    public function it_handles_not_found_errors()
+    public function it_handles_not_found_errors(): void
     {
         $this->assertTrue(
             SimpleKycError::isNotFound($this->fixture('simplekyc-api-error-detailed-not-found'))
@@ -184,7 +184,7 @@ class ApiErrorTest extends TestCase
      *
      * @group SimpleKyc-Unit
      */
-    public function it_handles_server_errors()
+    public function it_handles_server_errors(): void
     {
         tap(SimpleKycClientException::serverError(
             $this->fixture('simplekyc-api-error-server')
@@ -199,7 +199,7 @@ class ApiErrorTest extends TestCase
      *
      * @group SimpleKyc-Unit
      */
-    public function it_handles_detailed_server_errors()
+    public function it_handles_detailed_server_errors(): void
     {
         tap(SimpleKycClientException::serverError(
             $this->fixture('simplekyc-api-error-detailed-server')
@@ -214,7 +214,7 @@ class ApiErrorTest extends TestCase
      *
      * @group SimpleKyc-Unit
      */
-    public function it_handles_errors_with_no_info()
+    public function it_handles_errors_with_no_info(): void
     {
         tap(SimpleKycClientException::fromResponse(
             $this->fixture('simplekyc-api-error-no-info')

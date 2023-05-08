@@ -19,10 +19,8 @@ class FLEX6790IntroducerPatch extends Seeder
      * "can-select-app-owner-others": 0,
      * "attach-to-users-on-applications-created": 0,
      * "attach-to-users-on-applications-updated": 0
-     *
-     * @return void
      */
-    public function run()
+    public function run(): void
     {
         $users = User::whereHas('userSetting', function ($q) {
             $q->where('b2b', 1);

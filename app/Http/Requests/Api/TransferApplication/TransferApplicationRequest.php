@@ -35,7 +35,7 @@ class TransferApplicationRequest extends FormRequest
             $this->permission('read', 'applications')->check($this->newGroup, $this->newOwner, $this->newOwner);
     }
 
-    public function rules()
+    public function rules(): array
     {
         return [
             'application-guid' => [

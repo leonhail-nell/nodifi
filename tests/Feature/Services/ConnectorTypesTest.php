@@ -15,7 +15,7 @@ class ConnectorTypesTest extends TenantedTestCase
     use AuthenticatesApiUsers;
 
     /** @test */
-    public function it_returns_active_connector_types()
+    public function it_returns_active_connector_types(): void
     {
         Passport::actingAs($this->resolveActor('admin'));
 
@@ -44,7 +44,7 @@ class ConnectorTypesTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_fails_to_return_connector_types_for_unauthenticated_user()
+    public function it_fails_to_return_connector_types_for_unauthenticated_user(): void
     {
         ConnectorType::factory()->inactive()->count(3)->create();
 

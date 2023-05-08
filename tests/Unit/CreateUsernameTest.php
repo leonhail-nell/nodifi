@@ -13,7 +13,7 @@ class CreateUsernameTest extends TenantedTestCase
      *
      * @dataProvider usernameProvider
      */
-    public function it_generates_usernames_as_expected(string $firstName, string $lastName, string $expected)
+    public function it_generates_usernames_as_expected(string $firstName, string $lastName, string $expected): void
     {
         $next = User::make()->nextId();
 
@@ -24,7 +24,7 @@ class CreateUsernameTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_uses_a_random_string_if_first_name_is_missing()
+    public function it_uses_a_random_string_if_first_name_is_missing(): void
     {
         $next = User::make()->nextId();
 
@@ -33,7 +33,7 @@ class CreateUsernameTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_uses_a_random_string_if_first_name_is_null()
+    public function it_uses_a_random_string_if_first_name_is_null(): void
     {
         $next = User::make()->nextId();
 
@@ -42,7 +42,7 @@ class CreateUsernameTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_uses_a_random_string_if_last_name_is_missing()
+    public function it_uses_a_random_string_if_last_name_is_missing(): void
     {
         $next = User::make()->nextId();
 
@@ -51,7 +51,7 @@ class CreateUsernameTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_uses_a_random_string_if_last_name_is_null()
+    public function it_uses_a_random_string_if_last_name_is_null(): void
     {
         $next = User::make()->nextId();
 
@@ -60,7 +60,7 @@ class CreateUsernameTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_uses_a_random_string_if_both_names_missing()
+    public function it_uses_a_random_string_if_both_names_missing(): void
     {
         $next = User::make()->nextId();
 
@@ -69,7 +69,7 @@ class CreateUsernameTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_uses_a_random_string_if_both_names_null()
+    public function it_uses_a_random_string_if_both_names_null(): void
     {
         $next = User::make()->nextId();
 
@@ -78,7 +78,7 @@ class CreateUsernameTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_uses_a_random_string_if_names_omitted()
+    public function it_uses_a_random_string_if_names_omitted(): void
     {
         $next = User::make()->nextId();
 

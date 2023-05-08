@@ -19,7 +19,7 @@ final class SignificantPlannedChangesTest extends TenantedTestCase
     use MatchesSnapshots;
 
     /** @test */
-    public function it_correctly_sets_significant_planned_changes_object()
+    public function it_correctly_sets_significant_planned_changes_object(): void
     {
         $application = Application::factory()->create();
         $person = $application->people()->save(

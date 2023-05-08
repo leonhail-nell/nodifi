@@ -43,11 +43,10 @@ class Array2XML
      * @param  string  $node_name  name of the root node to be converted
      * @param  array  $arr  array to be converted
      * @param  array  $docType  optional docType
-     * @return DomDocument
      *
      * @throws Exception
      */
-    public static function createXML($node_name, $arr = [], $docType = [])
+    public static function createXML(string $node_name, array $arr = [], array $docType = []): DomDocument
     {
         $xml = self::getXMLRoot();
 
@@ -71,13 +70,8 @@ class Array2XML
 
     /**
      * Initialize the root XML node [optional].
-     *
-     * @param  string  $version
-     * @param  string  $encoding
-     * @param  bool  $standalone
-     * @param  bool  $format_output
      */
-    public static function init($version = '1.0', $encoding = 'utf-8', $standalone = false, $format_output = true)
+    public static function init(string $version = '1.0', string $encoding = 'utf-8', bool $standalone = false, bool $format_output = true)
     {
         self::$xml = new DomDocument();
         // self::$xml->xmlStandalone = $standalone;
@@ -89,9 +83,8 @@ class Array2XML
      * Get string representation of boolean value.
      *
      * @param  mixed  $v
-     * @return string
      */
-    private static function bool2str($v)
+    private static function bool2str($v): string
     {
         //convert boolean to text value.
         $v = $v === true ? 'true' : $v;
@@ -105,11 +98,10 @@ class Array2XML
      *
      * @param  string  $node_name  name of the root node to be converted
      * @param  array  $arr  array to be converted
-     * @return DOMNode
      *
      * @throws Exception
      */
-    private static function convert($node_name, $arr = [])
+    private static function convert(string $node_name, array $arr = []): DOMNode
     {
         //print_arr($node_name);
         $xml = self::getXMLRoot();
@@ -198,10 +190,8 @@ class Array2XML
 
     /**
      * Get the root XML node, if there isn't one, create it.
-     *
-     * @return DomDocument|null
      */
-    private static function getXMLRoot()
+    private static function getXMLRoot(): ?DomDocument
     {
         if (empty(self::$xml)) {
             self::init();
@@ -213,11 +203,8 @@ class Array2XML
     /**
      * Check if the tag name or attribute name contains illegal characters
      * Ref: http://www.w3.org/TR/xml/#sec-common-syn.
-     *
-     * @param  string  $tag
-     * @return bool
      */
-    private static function isValidTagName($tag)
+    private static function isValidTagName(string $tag): bool
     {
         $pattern = '/^[a-z_]+[a-z0-9\:\-\.\_]*[^:]*$/i';
 

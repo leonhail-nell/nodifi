@@ -19,7 +19,7 @@ class AssisterTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_returns_the_paginated_list_of_assiter()
+    public function it_returns_the_paginated_list_of_assiter(): void
     {
         $this
             ->withResourceType('assisters')
@@ -33,7 +33,7 @@ class AssisterTest extends TenantedTestCase
      *
      * @dataProvider assisterSlugProvider
      */
-    public function it_sets_valid_assister_slug_enum_values(?string $assisterSlug)
+    public function it_sets_valid_assister_slug_enum_values(?string $assisterSlug): void
     {
         $assiter = Assister::firstWhere('slug', $assisterSlug);
 

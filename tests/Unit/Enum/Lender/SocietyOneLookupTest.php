@@ -16,14 +16,14 @@ use Spatie\Enum\Phpunit\EnumAssertions;
 /**
  * @group Lenders
  */
-class SocietyOneLookupTest extends LookupTest
+class SocietyOneLookupTest extends Lookup
 {
     /**
      * @test
      *
      * @dataProvider lenderLookupProvider
      */
-    public function it_maps_ownership_status(string $key, string $enum)
+    public function it_maps_ownership_status(string $key, string $enum): void
     {
         foreach ($this->lookup($key) as $nodifi => $plenti) {
             EnumAssertions::assertSameEnum($enum::from($plenti), $enum::fromNodifi($nodifi));
@@ -31,7 +31,7 @@ class SocietyOneLookupTest extends LookupTest
     }
 
     /** @test */
-    public function it_uses_correct_fallback_values()
+    public function it_uses_correct_fallback_values(): void
     {
         EnumAssertions::assertSameEnumValue(Frequency::fromNodifi('does not exist'), 'Monthly');
         EnumAssertions::assertSameEnumValue(IncomeType::fromNodifi('does not exist'), 'Other');

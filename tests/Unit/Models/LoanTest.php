@@ -24,7 +24,7 @@ class LoanTest extends TenantedTestCase
      *
      * @dataProvider loanTypeProvider
      */
-    public function it_identifies_secured_loans(string $loanType)
+    public function it_identifies_secured_loans(string $loanType): void
     {
         $loan = Loan::make([
             'loan_type' => $loanType,
@@ -35,7 +35,7 @@ class LoanTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_identifies_unsecured_loans()
+    public function it_identifies_unsecured_loans(): void
     {
         $loan = Loan::make([
             'loan_type' => 'Unsecured',
@@ -46,7 +46,7 @@ class LoanTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_identifies_commercial_loans()
+    public function it_identifies_commercial_loans(): void
     {
         tap(Loan::factory()->commercialEntity()->make(), function (Loan $loan) {
             $this->assertTrue($loan->isCommercial());
@@ -55,7 +55,7 @@ class LoanTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_identifies_consumer_loans()
+    public function it_identifies_consumer_loans(): void
     {
         tap(Loan::factory()->consumerIndividual()->make(), function (Loan $loan) {
             $this->assertTrue($loan->isConsumer());
@@ -64,7 +64,7 @@ class LoanTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_correctly_identifies_quote_fields_for_assister_submission()
+    public function it_correctly_identifies_quote_fields_for_assister_submission(): void
     {
         /** @var \App\Models\Application\Application */
         $application = Application::factory()->targetAssister()->consumerIndividual()->create();
@@ -87,7 +87,7 @@ class LoanTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_correctly_identifies_quote_fields_for_direct_submission()
+    public function it_correctly_identifies_quote_fields_for_direct_submission(): void
     {
         /** @var \App\Models\Application\Application */
         $application = Application::factory()->targetLender()->consumerIndividual()->create();
@@ -110,7 +110,7 @@ class LoanTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_sets_default_value_for_payment_terms()
+    public function it_sets_default_value_for_payment_terms(): void
     {
         /** @var \App\Models\Application\Application */
         $application = Application::factory()->targetLender()->consumerIndividual()->create();
@@ -131,7 +131,7 @@ class LoanTest extends TenantedTestCase
      *
      * @dataProvider totalAmountFinancedProvider
      */
-    public function it_handles_fallback_of_total_amount_financed(?int $actualTotalAmountFinanced, int $expected)
+    public function it_handles_fallback_of_total_amount_financed(?int $actualTotalAmountFinanced, int $expected): void
     {
         /** @var \App\Models\Application\Loan */
         $loan = Loan::factory()->withApplication()->create([
@@ -143,7 +143,7 @@ class LoanTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_identifies_a_commercial_loan()
+    public function it_identifies_a_commercial_loan(): void
     {
         $this->assertTrue(
             Loan::factory()->make([
@@ -165,7 +165,7 @@ class LoanTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_identifies_a_consumer_loan()
+    public function it_identifies_a_consumer_loan(): void
     {
         $this->assertTrue(
             Loan::factory()->make([
@@ -210,7 +210,7 @@ class LoanTest extends TenantedTestCase
         string $lender,
         string $lenderSlug,
         string $applicationType
-    ) {
+    ): void {
         $loan = Loan::factory()->withApplication()->{$applicationType}()->create([
             'loan_type' => $loanType,
         ]);
@@ -229,7 +229,7 @@ class LoanTest extends TenantedTestCase
         callable $loanType,
         callable $personalLoanReason,
         ?string $expected
-    ) {
+    ): void {
         $loan = Loan::make([
             'loan_type' => (string) $loanType(),
             'personal_loan_reason' => (string) $personalLoanReason(),

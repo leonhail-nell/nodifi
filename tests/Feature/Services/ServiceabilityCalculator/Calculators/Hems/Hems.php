@@ -4,7 +4,7 @@ namespace Tests\Feature\Services\ServiceabilityCalculator\Calculators\Hems;
 
 use Database\Seeders\HemsLendersSeeder;
 use Database\Seeders\HemsTableSeeder;
-use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Foundation\Testing\DatabaseTransactions;
 use Tests\Feature\Services\ServiceabilityCalculator\Calculators\CalculatorTestCase;
 
 /**
@@ -12,11 +12,9 @@ use Tests\Feature\Services\ServiceabilityCalculator\Calculators\CalculatorTestCa
  * @group ServiceabilityCalculator
  * @group HemsServiceabilityCalculator
  */
-abstract class HemsTest extends CalculatorTestCase
+abstract class Hems extends CalculatorTestCase
 {
-    use RefreshDatabase;
-
-    protected $connectionsToRefresh = ['central'];
+    use DatabaseTransactions;
 
     protected $connectionsToTransact = ['central'];
 

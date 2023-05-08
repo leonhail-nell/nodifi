@@ -125,12 +125,11 @@ class BaseAuthorizer extends AbstractAuthorizer
      *      the domain record type.
      * @param  Request  $request
      *      the inbound request.
-     * @return void
      *
      * @throws AuthenticationException|AuthorizationException
      *      if the request is not authorized.
      */
-    public function index($type, $request)
+    public function index($type, $request): void
     {
         $this->authUser();
 
@@ -144,12 +143,11 @@ class BaseAuthorizer extends AbstractAuthorizer
      *      the domain record type.
      * @param  Request  $request
      *      the inbound request.
-     * @return void
      *
      * @throws AuthenticationException|AuthorizationException
      *      if the request is not authorized.
      */
-    public function create($type, $request)
+    public function create($type, $request): void
     {
         $this->authUser();
 
@@ -163,12 +161,11 @@ class BaseAuthorizer extends AbstractAuthorizer
      *      the domain record.
      * @param  Request  $request
      *      the inbound request.
-     * @return void
      *
      * @throws AuthenticationException|AuthorizationException
      *      if the request is not authorized.
      */
-    public function read($record, $request)
+    public function read($record, $request): void
     {
         $this->authUser();
 
@@ -182,12 +179,11 @@ class BaseAuthorizer extends AbstractAuthorizer
      *      the domain record.
      * @param  Request  $request
      *      the inbound request.
-     * @return void
      *
      * @throws AuthenticationException|AuthorizationException
      *      if the request is not authorized.
      */
-    public function update($record, $request)
+    public function update($record, $request): void
     {
         $this->authUser();
 
@@ -201,24 +197,18 @@ class BaseAuthorizer extends AbstractAuthorizer
      *      the domain record.
      * @param  Request  $request
      *      the inbound request.
-     * @return void
      *
      * @throws AuthenticationException|AuthorizationException
      *      if the request is not authorized.
      */
-    public function delete($record, $request)
+    public function delete($record, $request): void
     {
         $this->authUser();
 
         $this->hasPermission('delete', $this->resourceType, $record);
     }
 
-    /**
-     * @param  object  $record
-     * @param  string  $field
-     * @param  \Illuminate\Http\Request  $request
-     */
-    public function readRelationship($record, $field, $request)
+    public function readRelationship($record, $field, $request): void
     {
         $this->authUser();
 
@@ -249,12 +239,7 @@ class BaseAuthorizer extends AbstractAuthorizer
         }
     }
 
-    /**
-     * @param  object  $record
-     * @param  string  $field
-     * @param  \Illuminate\Http\Request  $request
-     */
-    public function modifyRelationship($record, $field, $request)
+    public function modifyRelationship($record, $field, $request): void
     {
         $this->forbidden();
     }

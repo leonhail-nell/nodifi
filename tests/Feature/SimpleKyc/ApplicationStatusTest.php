@@ -13,7 +13,7 @@ use Spatie\Snapshots\MatchesSnapshots;
 /**
  * @group SimpleKyc
  */
-class ApplicationStatusTest extends SimpleKycTest
+class ApplicationStatusTest extends SimpleKyc
 {
     use MatchesSnapshots;
 
@@ -31,7 +31,7 @@ class ApplicationStatusTest extends SimpleKycTest
      *
      * @group SimpleKyc-Integration
      */
-    public function it_can_retrieve_an_application_status()
+    public function it_can_retrieve_an_application_status(): void
     {
         $response = $this->client->getApplicationStatus(
             Application::forId('3929-1272-4948-3539')
@@ -55,7 +55,7 @@ class ApplicationStatusTest extends SimpleKycTest
      *
      * @group SimpleKyc-Integration
      */
-    public function it_handles_a_missing_application()
+    public function it_handles_a_missing_application(): void
     {
         $this->expectException(SimpleKycClientException::class);
         $this->expectExceptionCode(SimpleKycError::CODE_NOT_FOUND);

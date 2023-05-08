@@ -10,14 +10,14 @@ use Illuminate\Support\Facades\Config;
 /**
  * @group SimpleKyc
  */
-class LoginTest extends SimpleKycTest
+class LoginTest extends SimpleKyc
 {
     /**
      * @test
      *
      * @group SimpleKyc-Integration
      */
-    public function it_can_login_to_the_simplekyc_api()
+    public function it_can_login_to_the_simplekyc_api(): void
     {
         $this->assertNotNull(App::make(Client::class)->token());
     }
@@ -27,7 +27,7 @@ class LoginTest extends SimpleKycTest
      *
      * @group SimpleKyc-Integration
      */
-    public function it_does_not_login_multiple_times()
+    public function it_does_not_login_multiple_times(): void
     {
         $token = App::make(Client::class)->token();
 
@@ -39,7 +39,7 @@ class LoginTest extends SimpleKycTest
      *
      * @group SimpleKyc-Integration
      */
-    public function it_handles_invalid_login_credentials()
+    public function it_handles_invalid_login_credentials(): void
     {
         Config::set(['services.simplekyc.api.username' => '']);
 
@@ -54,7 +54,7 @@ class LoginTest extends SimpleKycTest
      *
      * @group SimpleKyc-Integration
      */
-    public function it_handles_missing_missing_subscription_key()
+    public function it_handles_missing_missing_subscription_key(): void
     {
         Config::set(['services.simplekyc.ocp_apim_subscription_key' => '']);
 

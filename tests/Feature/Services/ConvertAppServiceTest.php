@@ -29,7 +29,7 @@ class ConvertAppServiceTest extends TenantedTestCase
         string $applicationType,
         string $convertTo,
         string $loanType
-    ) {
+    ): void {
         $application = Application::factory()->{$applicationType}()->create();
 
         /** @var \App\Models\Application\Person $person1 */
@@ -85,7 +85,7 @@ class ConvertAppServiceTest extends TenantedTestCase
         string $applicationType,
         string $convertTo,
         string $loanType
-    ) {
+    ): void {
         $application = Application::factory()->{$applicationType}()->create();
 
         /** @var \App\Models\Application\Business $company */
@@ -145,7 +145,7 @@ class ConvertAppServiceTest extends TenantedTestCase
         string $applicationType,
         string $convertTo,
         string $loanType
-    ) {
+    ): void {
         $application = Application::factory()->{$applicationType}()->create();
 
         /** @var \App\Models\Application\Business $company */
@@ -211,7 +211,7 @@ class ConvertAppServiceTest extends TenantedTestCase
         string $applicationType,
         string $convertTo,
         string $loanType
-    ) {
+    ): void {
         $application = Application::factory()->{$applicationType}()->create();
 
         /** @var \App\Models\Application\Business $company */
@@ -270,7 +270,7 @@ class ConvertAppServiceTest extends TenantedTestCase
         string $applicationType,
         string $convertTo,
         string $loanType
-    ) {
+    ): void {
         $application = Application::factory()->{$applicationType}()->create();
 
         /** @var \App\Models\Application\Person $person1 */
@@ -341,7 +341,7 @@ class ConvertAppServiceTest extends TenantedTestCase
         string $applicationType,
         string $convertTo,
         string $loanType
-    ) {
+    ): void {
         $application = Application::factory()->{$applicationType}()->create();
 
         /** @var \App\Models\Application\Person $person1 */
@@ -412,7 +412,7 @@ class ConvertAppServiceTest extends TenantedTestCase
         string $applicationType,
         string $convertTo,
         string $loanType
-    ) {
+    ): void {
         $application = Application::factory()->{$applicationType}()->create();
 
         /** @var \App\Models\Application\Business $company */
@@ -455,7 +455,7 @@ class ConvertAppServiceTest extends TenantedTestCase
         string $applicationType,
         string $convertTo,
         string $loanType
-    ) {
+    ): void {
         $application = Application::factory()->{$applicationType}()->create();
 
         /** @var \App\Models\Application\Business $company */

@@ -8,7 +8,7 @@ use Tests\TenantedTestCase;
 class CalculateServiceTest extends TenantedTestCase
 {
     /** @test */
-    public function it_can_run_calculate_service_with_schema_assertion()
+    public function it_can_run_calculate_service_with_schema_assertion(): void
     {
         $application = Application::factory()->commercialIndividual()->withLoan()->create();
 

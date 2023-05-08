@@ -6,7 +6,7 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
-    public function up()
+    public function up(): void
     {
         Schema::table('expenses', function (Blueprint $table) {
             $table->double('lender_pepper_living_basic', 7)->nullable();

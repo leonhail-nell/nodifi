@@ -8,10 +8,8 @@ return new class extends Migration
 {
     /**
      * Run the migrations.
-     *
-     * @return void
      */
-    public function up()
+    public function up(): void
     {
         Schema::table('user_settings', function (Blueprint $table) {
             $table->tinyInteger('can_select_integrations')->nullable()->after('can_select_app_inspector')->default(0);

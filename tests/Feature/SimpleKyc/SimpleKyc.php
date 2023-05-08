@@ -5,7 +5,7 @@ namespace Tests\Feature\SimpleKyc;
 use Illuminate\Support\Facades\Config;
 use Tests\TestCase;
 
-abstract class SimpleKycTest extends TestCase
+abstract class SimpleKyc extends TestCase
 {
     protected function setUp(): void
     {

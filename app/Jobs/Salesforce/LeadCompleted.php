@@ -34,10 +34,8 @@ class LeadCompleted extends SalesforcePush implements ShouldQueue
 
     /**
      * Execute the job.
-     *
-     * @return void
      */
-    public function handle()
+    public function handle(): void
     {
         if (blank($this->lead)) {
             return;
@@ -146,8 +144,8 @@ class LeadCompleted extends SalesforcePush implements ShouldQueue
             'Is_Hybrid_TnF__c' => $this->application->hybrid_tnf ? true : false,
             'Referral_Type__c' => $this->application->salesforce_referral_type,
             'Primary_Location__c' => Helpers::getLocation(['postcode' => $this->lead->person_1_address_1_postcode, 'suburb' => $this->lead->person_1_address_1_suburb]),
-            'Referral_Partner__c' => data_get(json_decode(json_decode($this->application->meta_data, true), true), 'form-data.partnerid') ?? null,
-            'Introducer__c' => data_get(json_decode(json_decode($this->application->meta_data, true), true), 'form-data.relid') ?? null,
+            'Referral_Partner__c' => data_get($this->application->meta_data, 'form-data.partnerid') ?? null,
+            'Introducer__c' => data_get($this->application->meta_data, 'form-data.relid') ?? null,
             'Lead_Quality__c' => $this->lead->lead_type,
         ];
 
@@ -205,11 +203,11 @@ class LeadCompleted extends SalesforcePush implements ShouldQueue
     public function getAgilityReferralFilenoteData()
     {
         return implode('<br />', [
-            'Your Name: '.data_get(json_decode(json_decode($this->application->meta_data, true), true), 'form-data.your-name'),
-            'Your Email: '.data_get(json_decode(json_decode($this->application->meta_data, true), true), 'form-data.your-email'),
-            'Your Number: '.data_get(json_decode(json_decode($this->application->meta_data, true), true), 'form-data.your-number'),
-            'State: '.data_get(json_decode(json_decode($this->application->meta_data, true), true), 'form-data.state'),
-            'Aggregator: '.data_get(json_decode(json_decode($this->application->meta_data, true), true), 'form-data.aggregator'),
+            'Your Name: '.data_get($this->application->meta_data, 'form-data.your-name'),
+            'Your Email: '.data_get($this->application->meta_data, 'form-data.your-email'),
+            'Your Number: '.data_get($this->application->meta_data, 'form-data.your-number'),
+            'State: '.data_get($this->application->meta_data, 'form-data.state'),
+            'Aggregator: '.data_get($this->application->meta_data, 'form-data.aggregator'),
         ]);
     }
 }

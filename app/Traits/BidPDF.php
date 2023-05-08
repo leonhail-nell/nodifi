@@ -28,8 +28,8 @@ trait BidPDF
 
         foreach ($people as $person) {
             $primary_address = $person->occupancies()
-                                        ->where('occupancy_situation', 'Current')
-                                        ->first()->address()->first();
+                ->where('occupancy_situation', 'Current')
+                ->first()->address()->first();
 
             if ($person->isNonBorrower()) {
                 $borrower['non-borrower'][] = [
@@ -72,7 +72,7 @@ trait BidPDF
         $resultData = [];
         $totalIncome = 0;
         $incomes = Helpers::getResourceHasPeopleParentParts($application, 'incomes', ['people', 'kind'])
-                    ->where('income_situation', '<>', 'Previous');
+            ->where('income_situation', '<>', 'Previous');
 
         foreach ($incomes as $income) {
             $applicantName = $income->people->first()->first_name;
@@ -285,7 +285,7 @@ trait BidPDF
         foreach ($people as $person) {
             if (! $person->isNonBorrower()) {
                 $occupancies = $person->occupancies()
-                                  ->orderBy('start_date', 'desc')->get();
+                    ->orderBy('start_date', 'desc')->get();
                 $incomes = $person->incomes()->get();
                 $name = $person->first_name.' '.$person->last_name;
 
@@ -512,8 +512,8 @@ trait BidPDF
         $return_data = [];
 
         $bidLender = $bid->bidLenders()
-                            ->where('lender_type', $lender_type)
-                            ->first();
+            ->where('lender_type', $lender_type)
+            ->first();
 
         $return_data['Lender Name'] = $bidLender->lender_name;
         $return_data['Lender Class'] = $bidLender->lender_logo_class;
@@ -576,8 +576,8 @@ trait BidPDF
         $bid = $application->bid()->first();
         $loan = $application->loan()->first();
         $bidLender = $bid->bidLenders()
-                            ->where('lender_type', 'Primary')
-                            ->first();
+            ->where('lender_type', 'Primary')
+            ->first();
 
         $orignation_fee = $bidLender->origination_fee;
         $return_data['Origination Fee'] = '$ '.number_format($orignation_fee, 2);
@@ -595,8 +595,8 @@ trait BidPDF
         $bid = $application->bid()->first();
         $loan = $application->loan()->first();
         $bidLender = $bid->bidLenders()
-                            ->where('lender_type', 'Primary')
-                            ->first();
+            ->where('lender_type', 'Primary')
+            ->first();
 
         $setup_risk_fees = $bidLender->risk_fee + $bidLender->establishment_fee;
         $ppsr_fee = $bidLender->ppsr_fee;
@@ -626,8 +626,8 @@ trait BidPDF
         $loan = $application->loan()->first();
         $purchases = $application->purchases()->first();
         $bidLender = $bid->bidLenders()
-                            ->where('lender_type', 'Primary')
-                            ->first();
+            ->where('lender_type', 'Primary')
+            ->first();
 
         $required_loan_amount = number_format($bidLender->required_loan_amount, 2);
         $total_bank_fees = ($bidLender->risk_fee + $bidLender->ppsr_fee + $bidLender->establishment_fee);

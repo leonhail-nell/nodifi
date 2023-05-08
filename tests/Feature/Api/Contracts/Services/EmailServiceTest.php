@@ -22,7 +22,7 @@ class EmailServiceTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_can_email_a_user()
+    public function it_can_email_a_user(): void
     {
         /** @var \App\User */
         $user = User::factory()->create();

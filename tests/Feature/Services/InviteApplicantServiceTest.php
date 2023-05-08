@@ -19,7 +19,7 @@ use Tests\TenantedTestCase;
 class InviteApplicantServiceTest extends TenantedTestCase
 {
     /** @test */
-    public function it_can_invite_an_applicant_to_an_application()
+    public function it_can_invite_an_applicant_to_an_application(): void
     {
         Mail::fake();
         SmsSender::fake();
@@ -66,7 +66,7 @@ class InviteApplicantServiceTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_can_invite_an_applicant_to_an_application_with_no_first_name()
+    public function it_can_invite_an_applicant_to_an_application_with_no_first_name(): void
     {
         Mail::fake();
         SmsSender::fake();
@@ -109,7 +109,7 @@ class InviteApplicantServiceTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_can_invite_an_applicant_to_an_application_with_no_last_name()
+    public function it_can_invite_an_applicant_to_an_application_with_no_last_name(): void
     {
         Mail::fake();
         SmsSender::fake();
@@ -151,7 +151,7 @@ class InviteApplicantServiceTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_can_invite_an_applicant_to_an_application_with_no_name()
+    public function it_can_invite_an_applicant_to_an_application_with_no_name(): void
     {
         Mail::fake();
         SmsSender::fake();
@@ -192,7 +192,7 @@ class InviteApplicantServiceTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_does_not_create_a_new_user_for_an_existing_user()
+    public function it_does_not_create_a_new_user_for_an_existing_user(): void
     {
         Mail::fake();
         SmsSender::fake();
@@ -237,7 +237,7 @@ class InviteApplicantServiceTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_does_create_a_new_user_for_an_existing_user_that_is_inactive()
+    public function it_does_create_a_new_user_for_an_existing_user_that_is_inactive(): void
     {
         Mail::fake();
         SmsSender::fake();
@@ -285,7 +285,7 @@ class InviteApplicantServiceTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_requires_an_application_to_send_an_invite()
+    public function it_requires_an_application_to_send_an_invite(): void
     {
         Mail::fake();
         SmsSender::fake();
@@ -311,7 +311,7 @@ class InviteApplicantServiceTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_requires_an_email_to_send_an_invite()
+    public function it_requires_an_email_to_send_an_invite(): void
     {
         Mail::fake();
         SmsSender::fake();
@@ -340,7 +340,7 @@ class InviteApplicantServiceTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_disallows_inviting_an_applicant_to_an_application_the_user_cannot_access()
+    public function it_disallows_inviting_an_applicant_to_an_application_the_user_cannot_access(): void
     {
         Mail::fake();
         SmsSender::fake();
@@ -368,7 +368,7 @@ class InviteApplicantServiceTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_requires_a_valid_application()
+    public function it_requires_a_valid_application(): void
     {
         Mail::fake();
         SmsSender::fake();
@@ -399,7 +399,7 @@ class InviteApplicantServiceTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_sends_the_applicant_invitation_email()
+    public function it_sends_the_applicant_invitation_email(): void
     {
         Mail::fake();
         SmsSender::fake();
@@ -434,7 +434,7 @@ class InviteApplicantServiceTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_disallows_poisoning_of_the_redirect_url()
+    public function it_disallows_poisoning_of_the_redirect_url(): void
     {
         Mail::fake();
         SmsSender::fake();
@@ -468,7 +468,7 @@ class InviteApplicantServiceTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_allows_a_valid_redirect_url()
+    public function it_allows_a_valid_redirect_url(): void
     {
         Mail::fake();
         SmsSender::fake();
@@ -502,7 +502,7 @@ class InviteApplicantServiceTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_requires_sms_or_email_template_defined()
+    public function it_requires_sms_or_email_template_defined(): void
     {
         Mail::fake();
         SmsSender::fake();
@@ -530,7 +530,7 @@ class InviteApplicantServiceTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_requires_mobile_phone_if_sms_template_has_value()
+    public function it_requires_mobile_phone_if_sms_template_has_value(): void
     {
         Mail::fake();
         SmsSender::fake();
@@ -560,7 +560,7 @@ class InviteApplicantServiceTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_requires_email_if_email_template_has_value()
+    public function it_requires_email_if_email_template_has_value(): void
     {
         Mail::fake();
         SmsSender::fake();
@@ -589,7 +589,7 @@ class InviteApplicantServiceTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_set_the_invitee_as_owner_of_application()
+    public function it_set_the_invitee_as_owner_of_application(): void
     {
         Mail::fake();
         SmsSender::fake();
@@ -626,7 +626,7 @@ class InviteApplicantServiceTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_disallows_invitee_as_application_owner_in_owned_application()
+    public function it_disallows_invitee_as_application_owner_in_owned_application(): void
     {
         Mail::fake();
         SmsSender::fake();
@@ -690,7 +690,7 @@ class InviteApplicantServiceTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_sends_an_sms_to_invite_an_applicant()
+    public function it_sends_an_sms_to_invite_an_applicant(): void
     {
         SmsSender::fake();
         Mail::fake();
@@ -729,7 +729,7 @@ class InviteApplicantServiceTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_does_not_send_sms_without_redirect_url()
+    public function it_does_not_send_sms_without_redirect_url(): void
     {
         SmsSender::fake();
         Mail::fake();
@@ -763,7 +763,7 @@ class InviteApplicantServiceTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_disallows_sending_sms_without_mobile_phone()
+    public function it_disallows_sending_sms_without_mobile_phone(): void
     {
         SmsSender::fake();
         Mail::fake();
@@ -795,7 +795,7 @@ class InviteApplicantServiceTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_allows_a_valid_body_url_to_send_sms()
+    public function it_allows_a_valid_body_url_to_send_sms(): void
     {
         Mail::fake();
         SmsSender::fake();
@@ -825,7 +825,7 @@ class InviteApplicantServiceTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_disallows_a_poisoning_of_redirect_url_when_sending_an_sms()
+    public function it_disallows_a_poisoning_of_redirect_url_when_sending_an_sms(): void
     {
         Mail::fake();
         SmsSender::fake();

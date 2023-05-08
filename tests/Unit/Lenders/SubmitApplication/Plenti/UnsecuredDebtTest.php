@@ -15,7 +15,7 @@ use Tests\TestCase;
 class UnsecuredDebtTest extends TestCase
 {
     /** @test */
-    public function it_correctly_formats_credit_card_debt()
+    public function it_correctly_formats_credit_card_debt(): void
     {
         tap((new Unsecured([
             'type' => DebtType::creditCard(),
@@ -37,7 +37,7 @@ class UnsecuredDebtTest extends TestCase
     }
 
     /** @test */
-    public function it_correctly_formats_personal_loan_debt()
+    public function it_correctly_formats_personal_loan_debt(): void
     {
         tap((new Unsecured([
             'type' => DebtType::personalLoan(),
@@ -58,7 +58,7 @@ class UnsecuredDebtTest extends TestCase
     }
 
     /** @test */
-    public function it_correctly_formats_car_debt()
+    public function it_correctly_formats_car_debt(): void
     {
         tap((new Unsecured([
             'type' => DebtType::car(),
@@ -81,7 +81,7 @@ class UnsecuredDebtTest extends TestCase
     }
 
     /** @test */
-    public function it_correctly_formats_overdraft_debt()
+    public function it_correctly_formats_overdraft_debt(): void
     {
         tap((new Unsecured([
             'type' => DebtType::overdraft(),

@@ -49,7 +49,7 @@ class FlowSeeder extends Seeder
 {
     protected array $data;
 
-    public function run()
+    public function run(): void
     {
         $this->data = BaseData::FLOWS;
 

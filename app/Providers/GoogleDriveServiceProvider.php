@@ -9,7 +9,7 @@ use Illuminate\Support\ServiceProvider;
 
 class GoogleDriveServiceProvider extends ServiceProvider
 {
-    public function register()
+    public function register(): void
     {
         $this->app->bind(Client::class, function (Application $app, array $credentials = []) {
             $credentials = $credentials ?: $app['config']->get('services.google');

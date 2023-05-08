@@ -15,7 +15,7 @@ class LixiTransactionServiceTest extends TenantedTestCase
     use AuthenticatesApiUsers;
 
     /** @test */
-    public function it_can_run_lixi_transaction_with_schema_assertion()
+    public function it_can_run_lixi_transaction_with_schema_assertion(): void
     {
         /** @var \App\User $actor */
         Passport::actingAs($actor = $this->resolveActor('admin'));

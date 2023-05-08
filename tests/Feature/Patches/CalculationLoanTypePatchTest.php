@@ -12,7 +12,7 @@ use Tests\TenantedTestCase;
 class CalculationLoanTypePatchTest extends TenantedTestCase
 {
     /** @test */
-    public function it_will_update_app_loan_type_when_loan_type_is_unsecured()
+    public function it_will_update_app_loan_type_when_loan_type_is_unsecured(): void
     {
         // app_loan_type will become Personal Loan
         /** @var \App\Models\Application\Application */

@@ -10,7 +10,7 @@ use Illuminate\Support\Facades\Date;
 
 class HemLenderScaleCriteriaSeeder extends Seeder
 {
-    public function run()
+    public function run(): void
     {
         $this->seedMacquarie();
         $this->seedPlenti();

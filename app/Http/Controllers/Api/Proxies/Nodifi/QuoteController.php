@@ -79,8 +79,8 @@ class QuoteController extends NodifiApiController
                         // Log::info('DEBUG Residential Status: '.json_encode($childPartPeople->toArray(), JSON_PRETTY_PRINT)); // for debug
                         if (! empty($childPartPeople)) {
                             $business_people = $application->people()
-                                            ->where('id', $childPartPeople->child_partable_id)
-                                            ->first();
+                                ->where('id', $childPartPeople->child_partable_id)
+                                ->first();
 
                             if (! empty($business_people->{$relationship}()->get())) {
                                 $resource = $business_people->{$relationship}()->get();
@@ -104,8 +104,8 @@ class QuoteController extends NodifiApiController
 
                         if (! empty($childPartPeople)) {
                             $resource = $application->people()
-                                            ->where('id', $childPartPeople->child_partable_id)
-                                            ->first();
+                                ->where('id', $childPartPeople->child_partable_id)
+                                ->first();
                         } else {
                             $resource = null;
                         }

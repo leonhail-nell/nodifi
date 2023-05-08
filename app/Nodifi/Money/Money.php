@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Nodifi\Money;
 
 use App\Nodifi\Concerns\Makeable;
@@ -35,7 +37,9 @@ class Money
             return;
         }
 
-        $this->money = BaseMoney::AUD(bcmul(100, $amount ?: 0));
+        $this->money = BaseMoney::AUD(
+            bcmul('100', (string) ($amount ?: 0))
+        );
     }
 
     public function getMoney(): BaseMoney
@@ -60,7 +64,7 @@ class Money
 
     public function toInteger(): int
     {
-        return (int) bcmul(1, $this->toDecimal(), 0);
+        return (int) bcmul('1', $this->toDecimal(), 0);
     }
 
     public function __call($name, $arguments)
@@ -97,10 +101,10 @@ class Money
 
     private static function normaliseArguments(array $arguments = []): array
     {
-        return array_map(function ($argument) {
-            return $argument instanceof Money
-                ? $argument->getMoney()
-                : $argument;
+        return array_map(fn ($argument) => match (true) {
+            $argument instanceof Money => $argument->getMoney(),
+            is_float($argument) => (string) $argument,
+            default => $argument
         }, $arguments);
     }
 }

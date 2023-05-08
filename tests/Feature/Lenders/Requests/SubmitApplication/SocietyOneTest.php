@@ -34,7 +34,7 @@ class SocietyOneTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_builds_request_from_application_unsecured()
+    public function it_builds_request_from_application_unsecured(): void
     {
         $application = Application::firstWhere('guid', SubmittableApplicationsTestSeeder::APPLICATION_UNSECURED_SOCIETY_ONE);
 
@@ -43,7 +43,7 @@ class SocietyOneTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_builds_request_from_application_secured()
+    public function it_builds_request_from_application_secured(): void
     {
         $application = Application::firstWhere('guid', SubmittableApplicationsTestSeeder::APPLICATION_SECURED_SOCIETY_ONE);
         $application->getPrimaryPerson()->update([
@@ -55,7 +55,7 @@ class SocietyOneTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_builds_request_from_application_personal_no_business()
+    public function it_builds_request_from_application_personal_no_business(): void
     {
         $application = Application::firstWhere('guid', SubmittableApplicationsTestSeeder::APPLICATION_UNSECURED_SOCIETY_ONE);
         $application->businesses()->delete();
@@ -65,7 +65,7 @@ class SocietyOneTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_builds_request_from_application_personal_no_primary_business()
+    public function it_builds_request_from_application_personal_no_primary_business(): void
     {
         $application = Application::firstWhere('guid', SubmittableApplicationsTestSeeder::APPLICATION_UNSECURED_SOCIETY_ONE);
         $application->primaryBusiness()->delete();
@@ -75,7 +75,7 @@ class SocietyOneTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_builds_request_from_application_personal_no_liabilities()
+    public function it_builds_request_from_application_personal_no_liabilities(): void
     {
         $application = Application::firstWhere('guid', SubmittableApplicationsTestSeeder::APPLICATION_UNSECURED_SOCIETY_ONE);
         $application->liabilities()->delete();
@@ -85,7 +85,7 @@ class SocietyOneTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_builds_request_from_application_personal_no_previous_address()
+    public function it_builds_request_from_application_personal_no_previous_address(): void
     {
         $application = Application::firstWhere('guid', SubmittableApplicationsTestSeeder::APPLICATION_UNSECURED_SOCIETY_ONE);
 

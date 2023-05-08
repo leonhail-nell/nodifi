@@ -27,7 +27,7 @@ class AdminTest extends TenantedTestCase
     }
 
     /** @test */
-    public function can_create_an_application()
+    public function can_create_an_application(): void
     {
         $this
             ->withResourceType('applications')
@@ -41,7 +41,7 @@ class AdminTest extends TenantedTestCase
     }
 
     /** @test */
-    public function can_read_an_application()
+    public function can_read_an_application(): void
     {
         /** @var \App\Models\Application\Application $application */
         $application = Application::factory()->guest()->create();
@@ -53,7 +53,7 @@ class AdminTest extends TenantedTestCase
     }
 
     /** @test */
-    public function can_read_a_guest_application()
+    public function can_read_a_guest_application(): void
     {
         /** @var \App\Models\Application $application */
         $application = Application::factory()->guest()->create();
@@ -65,7 +65,7 @@ class AdminTest extends TenantedTestCase
     }
 
     /** @test */
-    public function can_update_an_application()
+    public function can_update_an_application(): void
     {
         /** @var \App\Models\Application\Person $person */
         $person = Person::factory()->create();
@@ -90,7 +90,7 @@ class AdminTest extends TenantedTestCase
     }
 
     /** @test */
-    public function can_update_a_guest_application()
+    public function can_update_a_guest_application(): void
     {
         /** @var \App\Models\Application\Person $person */
         $person = Person::factory()->create();
@@ -115,7 +115,7 @@ class AdminTest extends TenantedTestCase
     }
 
     /** @test */
-    public function can_delete_an_application()
+    public function can_delete_an_application(): void
     {
         /** @var \App\Models\Application\Application $application */
         $application = Application::factory()->create();
@@ -131,7 +131,7 @@ class AdminTest extends TenantedTestCase
     }
 
     /** @test */
-    public function can_delete_a_guest_application()
+    public function can_delete_a_guest_application(): void
     {
         /** @var \App\Models\Application\Application $application */
         $application = Application::factory()->guest()->create();

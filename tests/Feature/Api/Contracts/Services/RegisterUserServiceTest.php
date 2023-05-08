@@ -17,7 +17,7 @@ class RegisterUserServiceTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_can_register_a_user()
+    public function it_can_register_a_user(): void
     {
         $this
             ->post(route('run-service', 'register-user'), [

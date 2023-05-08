@@ -27,7 +27,7 @@ class GenerateBidPdfServiceTest extends TenantedTestCase
     use MocksGuzzle;
 
     /** @test */
-    public function it_can_run_the_bid_pdf_service()
+    public function it_can_run_the_bid_pdf_service(): void
     {
         Event::fake([GeneratedPdf::class, Updated::class]);
 
@@ -74,7 +74,7 @@ class GenerateBidPdfServiceTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_should_dispatch_application_bid_to_google_sheet_job()
+    public function it_should_dispatch_application_bid_to_google_sheet_job(): void
     {
         Event::fake([Updated::class]);
 

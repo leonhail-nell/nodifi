@@ -35,10 +35,8 @@ class JitterbitJob implements ShouldQueue
 
     /**
      * Execute the command.
-     *
-     * @return void
      */
-    public function handle()
+    public function handle(): void
     {
         $process_name = Config::get('jitterbit.'.$this->process_name);
         $id = $this->id;
@@ -50,9 +48,8 @@ class JitterbitJob implements ShouldQueue
      * As of Laravel 5.3 and onwards, the Exception param is needed so that the JobFailed event will trigger.
      *
      * @param  \Exception  $e
-     * @return void
      */
-    public function failed(\Exception $e = null)
+    public function failed(\Exception $e = null): void
     {
         //handle error
     }

@@ -19,7 +19,7 @@ class BidTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_returns_the_paginated_list_of_bids()
+    public function it_returns_the_paginated_list_of_bids(): void
     {
         /** @var \App\Models\Application\Bid $bid */
         $bid = Bid::factory()->times(2)->create();
@@ -37,7 +37,7 @@ class BidTest extends TenantedTestCase
      *
      * @dataProvider tmdClientRecommendationReasonProvider
      */
-    public function it_sets_valid_tmd_client_recommendation_reason_enum_values(?string $tmdClientRecommendationReason)
+    public function it_sets_valid_tmd_client_recommendation_reason_enum_values(?string $tmdClientRecommendationReason): void
     {
         /** @var \App\Models\Application\Bid $bid */
         $bid = Bid::factory()->withApplication()->create([
@@ -57,7 +57,7 @@ class BidTest extends TenantedTestCase
      *
      * @dataProvider tmdClientFitProvider
      */
-    public function it_sets_valid_tmd_client_fit_enum_values(?string $tmdClientFit)
+    public function it_sets_valid_tmd_client_fit_enum_values(?string $tmdClientFit): void
     {
         /** @var \App\Models\Application\Bid $bid */
         $bid = Bid::factory()->withApplication()->create([

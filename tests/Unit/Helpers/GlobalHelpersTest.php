@@ -11,7 +11,7 @@ use Tests\TenantedTestCase;
 class GlobalHelpersTest extends TenantedTestCase
 {
     /** @test */
-    public function it_handles_getting_bare_nodifi_cloud_url()
+    public function it_handles_getting_bare_nodifi_cloud_url(): void
     {
         config([
             'app.nodifi_cloud_protocol' => 'https',
@@ -22,7 +22,7 @@ class GlobalHelpersTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_handles_getting_nodifi_cloud_url_with_path()
+    public function it_handles_getting_nodifi_cloud_url_with_path(): void
     {
         config([
             'app.nodifi_cloud_protocol' => 'https',
@@ -34,7 +34,7 @@ class GlobalHelpersTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_handles_getting_nodifi_cloud_url_with_query_params()
+    public function it_handles_getting_nodifi_cloud_url_with_query_params(): void
     {
         config([
             'app.nodifi_cloud_protocol' => 'https',
@@ -47,7 +47,7 @@ class GlobalHelpersTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_handles_getting_nodifi_cloud_url_with_path_and_query_params()
+    public function it_handles_getting_nodifi_cloud_url_with_path_and_query_params(): void
     {
         config([
             'app.nodifi_cloud_protocol' => 'https',
@@ -60,7 +60,7 @@ class GlobalHelpersTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_identifies_the_nodifi_cloud_domain()
+    public function it_identifies_the_nodifi_cloud_domain(): void
     {
         config([
             'app.nodifi_cloud_domain' => 'nodificloud.test',
@@ -70,7 +70,7 @@ class GlobalHelpersTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_generates_a_token_url()
+    public function it_generates_a_token_url(): void
     {
         config(['app.nodifi_cloud_domain' => 'nodificloud.test']);
 
@@ -81,7 +81,7 @@ class GlobalHelpersTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_generates_a_token_url_with_a_path()
+    public function it_generates_a_token_url_with_a_path(): void
     {
         config(['app.nodifi_cloud_domain' => 'nodificloud.test']);
 
@@ -92,7 +92,7 @@ class GlobalHelpersTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_generates_a_token_url_with_a_query_string()
+    public function it_generates_a_token_url_with_a_query_string(): void
     {
         config(['app.nodifi_cloud_domain' => 'nodificloud.test']);
 
@@ -108,7 +108,7 @@ class GlobalHelpersTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_generates_a_token_url_with_a_path_and_query_string()
+    public function it_generates_a_token_url_with_a_path_and_query_string(): void
     {
         config(['app.nodifi_cloud_domain' => 'nodificloud.test']);
 
@@ -124,7 +124,7 @@ class GlobalHelpersTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_identifies_if_an_array_is_a_multidimensional()
+    public function it_identifies_if_an_array_is_a_multidimensional(): void
     {
         $this->assertFalse(array_is_multidimensional(['key' => 'value']));
         $this->assertTrue(array_is_multidimensional([
@@ -138,7 +138,7 @@ class GlobalHelpersTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_converts_to_an_array_of_arrays()
+    public function it_converts_to_an_array_of_arrays(): void
     {
         $this->assertSame([
             ['single' => 'value'],
@@ -155,7 +155,7 @@ class GlobalHelpersTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_converts_an_array_to_an_array_of_objects()
+    public function it_converts_an_array_to_an_array_of_objects(): void
     {
         $this->assertContainsOnlyInstancesOf(
             ValueObject::class,
@@ -173,21 +173,21 @@ class GlobalHelpersTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_handles_converting_an_empty_array()
+    public function it_handles_converting_an_empty_array(): void
     {
         $this->assertEmpty(array_of(ValueObject::class, null));
         $this->assertEmpty(array_of(ValueObject::class, []));
     }
 
     /** @test */
-    public function it_handles_getting_default_assister()
+    public function it_handles_getting_default_assister(): void
     {
         config(['tenants.nodifitestingtenant.assisters.default' => 'nectar-referral-hub']);
         EnumAssertions::assertSameEnum(Assister::nectarReferralHub(), getDefaultAssister());
     }
 
     /** @test */
-    public function it_converts_arrays_of_strings()
+    public function it_converts_arrays_of_strings(): void
     {
         $this->assertSame([
             'string',
@@ -204,7 +204,7 @@ class GlobalHelpersTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_selectively_converts_arrays_of_strings()
+    public function it_selectively_converts_arrays_of_strings(): void
     {
         $this->assertSame([
             'string' => 'string',
@@ -226,7 +226,7 @@ class GlobalHelpersTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_selectively_omits_arrays_of_strings()
+    public function it_selectively_omits_arrays_of_strings(): void
     {
         $this->assertSame([
             'string' => 'string',
@@ -248,7 +248,7 @@ class GlobalHelpersTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_does_not_cast_objects()
+    public function it_does_not_cast_objects(): void
     {
         $object = new class
         {
@@ -259,7 +259,7 @@ class GlobalHelpersTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_casts_stringables()
+    public function it_casts_stringables(): void
     {
         $object = new class implements Stringable
         {
@@ -275,7 +275,7 @@ class GlobalHelpersTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_does_not_cast_nested_arrays()
+    public function it_does_not_cast_nested_arrays(): void
     {
         $this->assertSame([
             'string',

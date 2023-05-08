@@ -14,7 +14,7 @@ use Tests\TenantedTestCase;
 class SsoProviderLoginTest extends TenantedTestCase
 {
     /** @test */
-    public function it_only_allows_valid_sso_providers()
+    public function it_only_allows_valid_sso_providers(): void
     {
         $this
             ->get(route('sso-login', 'definitelynotreal'))
@@ -26,7 +26,7 @@ class SsoProviderLoginTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_handles_known_but_unconfigured_providers()
+    public function it_handles_known_but_unconfigured_providers(): void
     {
         config(['services.okta' => null]);
 
@@ -40,7 +40,7 @@ class SsoProviderLoginTest extends TenantedTestCase
      *
      * @dataProvider validProvidersProvider
      */
-    public function it_works_for_valid_sso_providers_for_redirect(string $provider)
+    public function it_works_for_valid_sso_providers_for_redirect(string $provider): void
     {
         $this
             ->get(route('sso-login', $provider))
@@ -50,7 +50,7 @@ class SsoProviderLoginTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_works_with_okta_for_callback()
+    public function it_works_with_okta_for_callback(): void
     {
         $user = User::factory()->active()->create();
 
@@ -66,7 +66,7 @@ class SsoProviderLoginTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_handles_missing_local_user()
+    public function it_handles_missing_local_user(): void
     {
         /** @var \Mockery\MockInterface $socialiteUser */
         $socialiteUser = m::mock('Laravel\Socialite\Two\User');
@@ -80,7 +80,7 @@ class SsoProviderLoginTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_handles_inactive_local_user()
+    public function it_handles_inactive_local_user(): void
     {
         $user = User::factory()->inactive()->create();
 
@@ -96,7 +96,7 @@ class SsoProviderLoginTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_should_fire_access_token_created_event_when_logging_in_with_okta()
+    public function it_should_fire_access_token_created_event_when_logging_in_with_okta(): void
     {
         Event::fake();
 
@@ -116,7 +116,7 @@ class SsoProviderLoginTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_should_have_event_log_when_logging_in_with_okta()
+    public function it_should_have_event_log_when_logging_in_with_okta(): void
     {
         $user = User::factory()->active()->create();
 

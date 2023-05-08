@@ -4,7 +4,7 @@ namespace Tests\Unit\Lenders\Wisr\Mapping;
 
 use App\Lenders\Integrations\Wisr\DataTransferObjects\Income;
 use Spatie\Snapshots\MatchesSnapshots;
-use Tests\Unit\Lenders\Wisr\ApplicationSubmissionTest;
+use Tests\Unit\Lenders\Wisr\ApplicationSubmission;
 
 /**
  * @group Lenders
@@ -12,12 +12,12 @@ use Tests\Unit\Lenders\Wisr\ApplicationSubmissionTest;
  * @group Lenders-Wisr
  * @group Lenders-Wisr-Mapping
  */
-final class IncomeTest extends ApplicationSubmissionTest
+final class IncomeTest extends ApplicationSubmission
 {
     use MatchesSnapshots;
 
     /** @test */
-    public function it_correctly_maps_an_income_object()
+    public function it_correctly_maps_an_income_object(): void
     {
         $this->assertMatchesJsonSnapshot(
             Income::fromModel(
@@ -36,7 +36,7 @@ final class IncomeTest extends ApplicationSubmissionTest
         float $expectedAmount,
         string $actualFrequency,
         string $expectedFrequency
-    ) {
+    ): void {
         $income = $this->traveler->getApplication()->getPrimaryPerson()->incomes->first->isCurrent();
         $income->update([
             'net_monthly_amount' => $actualAmount,

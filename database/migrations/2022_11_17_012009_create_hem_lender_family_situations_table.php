@@ -6,7 +6,7 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
-    public function up()
+    public function up(): void
     {
         Schema::create('hem_lender_family_situations', function (Blueprint $table) {
             $table->bigIncrements('id');

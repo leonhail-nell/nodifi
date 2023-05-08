@@ -12,7 +12,7 @@ use Tests\TenantedTestCase;
 class MyAppsPhaseOneTest extends TenantedTestCase
 {
     /** @test */
-    public function it_maps_loan_fields_correctly()
+    public function it_maps_loan_fields_correctly(): void
     {
         /** @var \App\Models\Application\Loan $loan */
         $loan = Loan::factory()->create([
@@ -37,7 +37,7 @@ class MyAppsPhaseOneTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_does_not_set_the_application_target_to_lender()
+    public function it_does_not_set_the_application_target_to_lender(): void
     {
         /** @var \App\Models\Application\Application $application */
         $application = Application::factory()->create([
@@ -50,7 +50,7 @@ class MyAppsPhaseOneTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_does_not_set_application_target_to_assister()
+    public function it_does_not_set_application_target_to_assister(): void
     {
         /** @var \App\Models\Application\Application $application */
         $application = Application::factory()->create([
@@ -69,7 +69,7 @@ class MyAppsPhaseOneTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_correctly_differentiates_plenti_asset_and_personal()
+    public function it_correctly_differentiates_plenti_asset_and_personal(): void
     {
         /** @var \App\Models\Application\Loan $personal */
         $personal = Loan::factory()->create([
@@ -89,7 +89,7 @@ class MyAppsPhaseOneTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_does_not_modify_lender_quote_algorithm_for_non_plenti_asset_finance()
+    public function it_does_not_modify_lender_quote_algorithm_for_non_plenti_asset_finance(): void
     {
         /** @var \App\Models\Application\Loan $asset */
         $asset = Loan::factory()->withApplication()->create([
@@ -109,7 +109,7 @@ class MyAppsPhaseOneTest extends TenantedTestCase
     /**
      * @test
      */
-    public function it_ignores_unrecognised_quoted_lender_selected_values()
+    public function it_ignores_unrecognised_quoted_lender_selected_values(): void
     {
         /** @var \App\Models\Application\Loan $loan */
         $loan = Loan::factory()->create([
@@ -130,7 +130,7 @@ class MyAppsPhaseOneTest extends TenantedTestCase
     public function it_sets_selected_lender_quote_algorithm_slug(
         ?string $quotedLenderSelected,
         ?string $lenderQuoteAlgorithmSlug
-    ) {
+    ): void {
         /** @var \App\Models\Application\Loan $loan */
         $loan = Loan::factory()->create([
             'quoted_lender_selected' => $quotedLenderSelected,

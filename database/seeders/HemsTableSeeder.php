@@ -6,7 +6,7 @@ use Illuminate\Database\Seeder;
 
 class HemsTableSeeder extends Seeder
 {
-    public function run()
+    public function run(): void
     {
         $this->call(HemFamilySituationSeeder::class);
         $this->call(HemScaleCategorySeeder::class);

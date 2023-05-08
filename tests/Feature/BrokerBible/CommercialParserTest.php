@@ -33,7 +33,7 @@ class CommercialParserTest extends TestCase
         array $categories,
         array $assetTypes,
         string $logo
-    ) {
+    ): void {
         App::make(ParseProductBible::class, [
             'path' => base_path('tests/fixtures/broker-bible/commercial-secured.csv'),
             'type' => Parser::COMMERCIAL_SECURED,
@@ -68,7 +68,7 @@ class CommercialParserTest extends TestCase
         string $name,
         array $categories,
         string $logo
-    ) {
+    ): void {
         App::make(ParseProductBible::class, [
             'path' => base_path('tests/fixtures/broker-bible/commercial-unsecured.csv'),
             'type' => Parser::COMMERCIAL_UNSECURED,
@@ -89,7 +89,7 @@ class CommercialParserTest extends TestCase
     }
 
     /** @test */
-    public function it_creates_facets_from_the_commercial_secured_sheet()
+    public function it_creates_facets_from_the_commercial_secured_sheet(): void
     {
         App::make(ParseProductBible::class, [
             'path' => base_path('tests/fixtures/broker-bible/commercial-secured.csv'),
@@ -116,7 +116,7 @@ class CommercialParserTest extends TestCase
     }
 
     /** @test */
-    public function it_creates_facets_from_the_commercial_unsecured_sheet()
+    public function it_creates_facets_from_the_commercial_unsecured_sheet(): void
     {
         App::make(ParseProductBible::class, [
             'path' => base_path('tests/fixtures/broker-bible/commercial-unsecured.csv'),

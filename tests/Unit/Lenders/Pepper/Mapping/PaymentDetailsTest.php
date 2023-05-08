@@ -6,7 +6,7 @@ use App\Lenders\Integrations\Pepper\DataTransferObjects\Consumer\PaymentDetails;
 use App\Models\Application\Application;
 use Database\Seeders\Tests\SubmittableApplicationsTestSeeder;
 use Spatie\Snapshots\MatchesSnapshots;
-use Tests\Unit\Lenders\Pepper\ApplicationSubmissionTest;
+use Tests\Unit\Lenders\Pepper\ApplicationSubmission;
 
 /**
  * @group Lenders
@@ -14,7 +14,7 @@ use Tests\Unit\Lenders\Pepper\ApplicationSubmissionTest;
  * @group Lenders-Pepper
  * @group Lenders-Pepper-Mapping
  */
-final class PaymentDetailsTest extends ApplicationSubmissionTest
+final class PaymentDetailsTest extends ApplicationSubmission
 {
     use MatchesSnapshots;
 
@@ -28,7 +28,7 @@ final class PaymentDetailsTest extends ApplicationSubmissionTest
     }
 
     /** @test */
-    public function it_handles_bsb()
+    public function it_handles_bsb(): void
     {
         $details = (new PaymentDetails([
             'bsb' => '123456',
@@ -38,7 +38,7 @@ final class PaymentDetailsTest extends ApplicationSubmissionTest
     }
 
     /** @test */
-    public function it_handles_empty_bsb()
+    public function it_handles_empty_bsb(): void
     {
         $details = (new PaymentDetails([
             'bsb' => null,
@@ -48,7 +48,7 @@ final class PaymentDetailsTest extends ApplicationSubmissionTest
     }
 
     /** @test */
-    public function it_handles_incomplete_bsb()
+    public function it_handles_incomplete_bsb(): void
     {
         $details = (new PaymentDetails([
             'bsb' => '123',

@@ -4,16 +4,16 @@ namespace Tests\Unit\Lixi\Resource\Mapping;
 
 use App\Nodifi\Lixi\Resources\Package\Content\Application\Household\ExpenseDetails\OtherCommitment;
 use Illuminate\Testing\Assert;
-use Tests\Unit\Lixi\Resource\MappingTest;
+use Tests\Unit\Lixi\Resource\Mapping;
 
 /**
  * @group Lixi
  * @group Lixi-Mapping
  */
-class OtherCommitmentTest extends MappingTest
+class OtherCommitmentTest extends Mapping
 {
     /** @test */
-    public function it_correctly_maps_an_other_commitment()
+    public function it_correctly_maps_an_other_commitment(): void
     {
         $otherCommitment = new OtherCommitment($this->fixture('other-commitment'));
 

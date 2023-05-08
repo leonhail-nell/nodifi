@@ -3,7 +3,7 @@
 namespace Tests\Unit\Lenders\Wisr\Mapping;
 
 use App\Lenders\Integrations\Wisr\DataTransferObjects\SubmitApplication;
-use Tests\Unit\Lenders\Wisr\ApplicationSubmissionTest;
+use Tests\Unit\Lenders\Wisr\ApplicationSubmission;
 
 /**
  * @group Lenders
@@ -11,7 +11,7 @@ use Tests\Unit\Lenders\Wisr\ApplicationSubmissionTest;
  * @group Lenders-Wisr
  * @group Lenders-Wisr-Mapping
  */
-final class SubmitApplicationTest extends ApplicationSubmissionTest
+final class SubmitApplicationTest extends ApplicationSubmission
 {
     /**
      * @test
@@ -22,7 +22,7 @@ final class SubmitApplicationTest extends ApplicationSubmissionTest
         string $loanType,
         string $purpose,
         string $expected
-    ) {
+    ): void {
         $application = $this->traveler->getApplication();
         $application->loan->update([
             'loan_type' => $loanType,

@@ -5,16 +5,16 @@ namespace Tests\Unit\Lixi\Resource\Mapping;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\PersonApplicant\Employment\SelfEmployed;
 use Illuminate\Support\Carbon;
 use Illuminate\Testing\Assert;
-use Tests\Unit\Lixi\Resource\MappingTest;
+use Tests\Unit\Lixi\Resource\Mapping;
 
 /**
  * @group Lixi
  * @group Lixi-Mapping
  */
-class SelfEmployedTest extends MappingTest
+class SelfEmployedTest extends Mapping
 {
     /** @test */
-    public function it_correctly_maps_self_employment()
+    public function it_correctly_maps_self_employment(): void
     {
         Carbon::setTestNow('2022-05-25');
 

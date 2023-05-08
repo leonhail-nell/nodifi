@@ -19,7 +19,7 @@ class NowFinanceTest extends TenantedTestCase
      *
      * @dataProvider monthlyFrequencyValueProvider
      */
-    public function it_can_get_income_per_tax_correctly(string $frequency, float $netMonthlyIncome, float $expected)
+    public function it_can_get_income_per_tax_correctly(string $frequency, float $netMonthlyIncome, float $expected): void
     {
         $this->assertEquals($expected, $this->getIncomeAfterTax($netMonthlyIncome, $frequency));
     }

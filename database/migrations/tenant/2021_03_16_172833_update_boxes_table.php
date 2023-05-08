@@ -8,10 +8,8 @@ return new class extends Migration
 {
     /**
      * Run the migrations.
-     *
-     * @return void
      */
-    public function up()
+    public function up(): void
     {
         Schema::table('boxes', function (Blueprint $table) {
             $table->dropColumn(['folder_id']);
@@ -24,10 +22,8 @@ return new class extends Migration
 
     /**
      * Reverse the migrations.
-     *
-     * @return void
      */
-    public function down()
+    public function down(): void
     {
         Schema::table('boxes', function (Blueprint $table) {
             $table->string('folder_id', 20)->after('application_id')->nullable();

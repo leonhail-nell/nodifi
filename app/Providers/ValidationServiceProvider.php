@@ -7,7 +7,7 @@ use Illuminate\Support\ServiceProvider;
 
 class ValidationServiceProvider extends ServiceProvider
 {
-    public function boot()
+    public function boot(): void
     {
         /*
          * ABN Validation based on the ABN format, which follows a mod-89 checksum.

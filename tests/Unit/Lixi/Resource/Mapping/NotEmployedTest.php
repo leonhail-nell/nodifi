@@ -13,7 +13,7 @@ use Tests\TestCase;
 class NotEmployedTest extends TestCase
 {
     /** @test */
-    public function it_correctly_maps_not_employed()
+    public function it_correctly_maps_not_employed(): void
     {
         $employment = new NotEmployed([
             '@EndDate' => '',

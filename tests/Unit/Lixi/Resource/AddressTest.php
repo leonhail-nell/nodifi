@@ -14,7 +14,7 @@ use App\Nodifi\Lixi\Resources\Types\Address\Standard;
  * @group Lixi
  * @group Lixi-Resource
  */
-class AddressTest extends MappingTest
+class AddressTest extends Mapping
 {
     /**
      * @test
@@ -23,7 +23,7 @@ class AddressTest extends MappingTest
      *
      * @param  class-string  $detailsClass
      */
-    public function it_identifies_the_address_details(AddressType $type, string $detailsClass)
+    public function it_identifies_the_address_details(AddressType $type, string $detailsClass): void
     {
         $address = new Address([
             '@Type' => $type->value,
@@ -42,7 +42,7 @@ class AddressTest extends MappingTest
      *
      * @dataProvider validAddressProvider
      * */
-    public function it_identifies_valid_address(string $address, bool $valid)
+    public function it_identifies_valid_address(string $address, bool $valid): void
     {
         $address = new Address($this->fixture($address));
 
@@ -54,7 +54,7 @@ class AddressTest extends MappingTest
      *
      * @dataProvider addressDetailsProvider
      */
-    public function it_supports_no_address_details(AddressType $type)
+    public function it_supports_no_address_details(AddressType $type): void
     {
         $address = new Address();
 

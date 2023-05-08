@@ -10,14 +10,14 @@ use Illuminate\Support\Facades\App;
 /**
  * @group SimpleKyc
  */
-class UpdateApplicationTest extends SimpleKycTest
+class UpdateApplicationTest extends SimpleKyc
 {
     /**
      * @test
      *
      * @group SimpleKyc-Integration
      */
-    public function it_updates_an_application()
+    public function it_updates_an_application(): void
     {
         // This method isn't actually implemented
         $this->expectException(BadMethodCallException::class);

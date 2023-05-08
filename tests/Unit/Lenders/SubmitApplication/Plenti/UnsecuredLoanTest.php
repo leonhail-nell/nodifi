@@ -13,7 +13,7 @@ use Tests\TestCase;
 class UnsecuredLoanTest extends TestCase
 {
     /** @test */
-    public function it_correctly_formats_an_unsecured_loan()
+    public function it_correctly_formats_an_unsecured_loan(): void
     {
         tap((new Unsecured([
             'amount' => 5000,
@@ -30,7 +30,7 @@ class UnsecuredLoanTest extends TestCase
     }
 
     /** @test */
-    public function it_correctly_formats_an_unsecured_loan_for_other_purpose()
+    public function it_correctly_formats_an_unsecured_loan_for_other_purpose(): void
     {
         tap((new Unsecured([
             'amount' => 2001,

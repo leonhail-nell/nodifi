@@ -9,7 +9,7 @@ use App\User;
  * @group FAM
  * @group FAM-Resource
  */
-final class GroupAppSupportTest extends GroupAppTest
+final class GroupAppSupportTest extends GroupApp
 {
     public function actor(): User
     {
@@ -23,7 +23,7 @@ final class GroupAppSupportTest extends GroupAppTest
      *
      * @dataProvider famResourceProvider
      **/
-    public function can_create_a_resource(string $resource, string $relationship)
+    public function can_create_a_resource(string $resource, string $relationship): void
     {
         parent::can_create_a_resource(...func_get_args());
     }
@@ -40,7 +40,7 @@ final class GroupAppSupportTest extends GroupAppTest
         string $method,
         string $relationship,
         string $model
-    ) {
+    ): void {
         parent::can_read_a_resource(...func_get_args());
     }
 
@@ -56,7 +56,7 @@ final class GroupAppSupportTest extends GroupAppTest
         string $method,
         string $relationship,
         string $model
-    ) {
+    ): void {
         parent::can_update_a_resource(...func_get_args());
     }
 
@@ -72,7 +72,7 @@ final class GroupAppSupportTest extends GroupAppTest
         string $method,
         string $relationship,
         string $model
-    ) {
+    ): void {
         parent::can_delete_a_resource(...func_get_args());
     }
 
@@ -88,7 +88,7 @@ final class GroupAppSupportTest extends GroupAppTest
         string $method,
         string $relationship,
         string $model
-    ) {
+    ): void {
         parent::cannot_read_resources_in_a_group_they_are_not_in(...func_get_args());
     }
 
@@ -104,7 +104,7 @@ final class GroupAppSupportTest extends GroupAppTest
         string $method,
         string $relationship,
         string $model
-    ) {
+    ): void {
         parent::cannot_create_resources_in_a_group_they_are_not_in(...func_get_args());
     }
 
@@ -120,7 +120,7 @@ final class GroupAppSupportTest extends GroupAppTest
         string $method,
         string $relationship,
         string $model
-    ) {
+    ): void {
         parent::cannot_update_resources_in_a_group_they_are_not_in(...func_get_args());
     }
 
@@ -136,7 +136,7 @@ final class GroupAppSupportTest extends GroupAppTest
         string $method,
         string $relationship,
         string $model
-    ) {
+    ): void {
         parent::cannot_delete_resources_in_a_group_they_are_not_in(...func_get_args());
     }
 }

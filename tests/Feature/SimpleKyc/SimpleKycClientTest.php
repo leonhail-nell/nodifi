@@ -15,14 +15,14 @@ use Illuminate\Support\Facades\Date;
 /**
  * @group SimpleKyc
  */
-class SimpleKycClientTest extends SimpleKycTest
+class SimpleKycClientTest extends SimpleKyc
 {
     /**
      * @test
      *
      * @group SimpleKyc-Integration
      */
-    public function it_handles_an_invalid_bearer_token()
+    public function it_handles_an_invalid_bearer_token(): void
     {
         // Place a token into cache so the API login is skipped, but will
         // still raise an authorisation exception that triggers reauth.
@@ -47,7 +47,7 @@ class SimpleKycClientTest extends SimpleKycTest
      *
      * @group SimpleKyc-Integration
      */
-    public function it_accounts_for_expiring_bearer_token()
+    public function it_accounts_for_expiring_bearer_token(): void
     {
         // Expire the cached token in 2 hours
         Config::set(['services.simplekyc.api.token_timeout' => 2 * 60 * 60]);

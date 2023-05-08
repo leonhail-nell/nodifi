@@ -21,7 +21,7 @@ class RelationshipsTest extends TenantedTestCase
      *
      * @dataProvider relationshipProvider
      */
-    public function it_correctly_relates_resources(array $parent, array $child)
+    public function it_correctly_relates_resources(array $parent, array $child): void
     {
         [$parentRelationship, $parentField, $parentModel] = $parent;
         [$childRelationship, $childField, $childModel] = $child;
@@ -46,7 +46,7 @@ class RelationshipsTest extends TenantedTestCase
      *
      * @dataProvider inverseRelationshipProvider
      */
-    public function it_correctly_associates_resources(array $child, array $parent)
+    public function it_correctly_associates_resources(array $child, array $parent): void
     {
         [$parentRelationship, $parentField, $parentModel] = $parent;
         [$childRelationship, $childField, $childModel] = $child;

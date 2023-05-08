@@ -29,7 +29,7 @@ class GroupAppManagerTest extends TenantedTestCase
     }
 
     /** @test */
-    public function can_create_a_guest_application_in_their_own_group()
+    public function can_create_a_guest_application_in_their_own_group(): void
     {
         $this
             ->withResourceType('applications')
@@ -43,7 +43,7 @@ class GroupAppManagerTest extends TenantedTestCase
     }
 
     /** @test */
-    public function can_read_a_guest_application_in_their_own_group()
+    public function can_read_a_guest_application_in_their_own_group(): void
     {
         $application = Application::factory()->guest()->create([
             'group_id' => $this->actor->groups()->value('id'),
@@ -56,7 +56,7 @@ class GroupAppManagerTest extends TenantedTestCase
     }
 
     /** @test */
-    public function can_read_another_users_application_in_their_own_group()
+    public function can_read_another_users_application_in_their_own_group(): void
     {
         $application = Application::factory()->owned()->create([
             'group_id' => $this->actor->groups()->value('id'),
@@ -69,7 +69,7 @@ class GroupAppManagerTest extends TenantedTestCase
     }
 
     /** @test */
-    public function can_update_a_guest_application_in_their_own_group()
+    public function can_update_a_guest_application_in_their_own_group(): void
     {
         /** @var \App\Models\Application\Person $person */
         $person = Person::factory()->create();
@@ -95,7 +95,7 @@ class GroupAppManagerTest extends TenantedTestCase
     }
 
     /** @test */
-    public function can_update_another_users_application_in_their_own_group()
+    public function can_update_another_users_application_in_their_own_group(): void
     {
         /** @var \App\Models\Application\Person $person */
         $person = Person::factory()->create();
@@ -121,7 +121,7 @@ class GroupAppManagerTest extends TenantedTestCase
     }
 
     /** @test */
-    public function can_delete_a_guest_application_in_their_own_group()
+    public function can_delete_a_guest_application_in_their_own_group(): void
     {
         /** @var \App\Models\Application\Application $application */
         $application = Application::factory()->guest()->create([
@@ -139,7 +139,7 @@ class GroupAppManagerTest extends TenantedTestCase
     }
 
     /** @test */
-    public function can_delete_another_users_application_in_their_own_group()
+    public function can_delete_another_users_application_in_their_own_group(): void
     {
         /** @var \App\Models\Application\Application $application */
         $application = Application::factory()->owned()->create([
@@ -157,7 +157,7 @@ class GroupAppManagerTest extends TenantedTestCase
     }
 
     /** @test */
-    public function cannot_create_a_guest_application_in_a_group_they_are_not_in()
+    public function cannot_create_a_guest_application_in_a_group_they_are_not_in(): void
     {
         /** @var \App\Models\Application\Group $group */
         $group = Group::factory()->canOwnApplications()->create();
@@ -171,7 +171,7 @@ class GroupAppManagerTest extends TenantedTestCase
     }
 
     /** @test */
-    public function cannot_create_another_users_application_in_a_group_they_are_not_in()
+    public function cannot_create_another_users_application_in_a_group_they_are_not_in(): void
     {
         /** @var \App\Models\Application\Group $group */
         $group = Group::factory()->canOwnApplications()->create();
@@ -189,7 +189,7 @@ class GroupAppManagerTest extends TenantedTestCase
     }
 
     /** @test */
-    public function cannot_read_a_guest_application_in_a_group_they_are_not_in()
+    public function cannot_read_a_guest_application_in_a_group_they_are_not_in(): void
     {
         /** @var \App\Models\Application\Application $application */
         $application = Application::factory()->create([
@@ -203,7 +203,7 @@ class GroupAppManagerTest extends TenantedTestCase
     }
 
     /** @test */
-    public function cannot_read_another_users_application_in_a_group_they_are_not_in()
+    public function cannot_read_another_users_application_in_a_group_they_are_not_in(): void
     {
         /** @var \App\Models\Application\Application $application */
         $application = Application::factory()->owned()->create([
@@ -217,7 +217,7 @@ class GroupAppManagerTest extends TenantedTestCase
     }
 
     /** @test */
-    public function can_read_a_guest_application_in_a_group_they_are_not_in_with_the_guid()
+    public function can_read_a_guest_application_in_a_group_they_are_not_in_with_the_guid(): void
     {
         /** @var \App\Models\Application\Application $application */
         $application = Application::factory()->create([
@@ -235,7 +235,7 @@ class GroupAppManagerTest extends TenantedTestCase
     }
 
     /** @test */
-    public function cannot_read_another_users_application_in_a_group_they_are_not_in_with_the_guid()
+    public function cannot_read_another_users_application_in_a_group_they_are_not_in_with_the_guid(): void
     {
         /** @var \App\Models\Application\Application $application */
         $application = Application::factory()->owned()->create([
@@ -253,7 +253,7 @@ class GroupAppManagerTest extends TenantedTestCase
     }
 
     /** @test */
-    public function cannot_update_a_guest_application_in_a_group_they_are_not_in()
+    public function cannot_update_a_guest_application_in_a_group_they_are_not_in(): void
     {
         /** @var \App\Models\Application\Person $person */
         $person = Person::factory()->create();
@@ -273,7 +273,7 @@ class GroupAppManagerTest extends TenantedTestCase
     }
 
     /** @test */
-    public function cannot_update_another_users_application_in_a_group_they_are_not_in()
+    public function cannot_update_another_users_application_in_a_group_they_are_not_in(): void
     {
         /** @var \App\Models\Application\Person $person */
         $person = Person::factory()->create();
@@ -293,7 +293,7 @@ class GroupAppManagerTest extends TenantedTestCase
     }
 
     /** @test */
-    public function cannot_delete_a_guest_application_in_a_group_they_are_not_in()
+    public function cannot_delete_a_guest_application_in_a_group_they_are_not_in(): void
     {
         /** @var \App\Models\Application\Application $application */
         $application = Application::factory()->create([
@@ -307,7 +307,7 @@ class GroupAppManagerTest extends TenantedTestCase
     }
 
     /** @test */
-    public function cannot_delete_another_users_application_in_a_group_they_are_not_in()
+    public function cannot_delete_another_users_application_in_a_group_they_are_not_in(): void
     {
         /** @var \App\Models\Application\Application $application */
         $application = Application::factory()->owned()->create([
@@ -321,7 +321,7 @@ class GroupAppManagerTest extends TenantedTestCase
     }
 
     /** @test */
-    public function cannot_delete_a_guest_application_in_a_group_they_are_not_in_with_the_guid()
+    public function cannot_delete_a_guest_application_in_a_group_they_are_not_in_with_the_guid(): void
     {
         /** @var \App\Models\Application\Application $application */
         $application = Application::factory()->create([
@@ -339,7 +339,7 @@ class GroupAppManagerTest extends TenantedTestCase
     }
 
     /** @test */
-    public function cannot_delete_another_users_application_in_a_group_they_are_not_in_with_the_guid()
+    public function cannot_delete_another_users_application_in_a_group_they_are_not_in_with_the_guid(): void
     {
         /** @var \App\Models\Application\Application $application */
         $application = Application::factory()->owned()->create([

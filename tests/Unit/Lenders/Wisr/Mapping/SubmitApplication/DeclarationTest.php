@@ -20,7 +20,7 @@ final class DeclarationTest extends TenantedTestCase
     use MatchesSnapshots;
 
     /** @test */
-    public function it_correctly_sets_declarations_object()
+    public function it_correctly_sets_declarations_object(): void
     {
         $application = Application::factory()->withCommitments()->create();
         $person = $application->people()->save(
@@ -52,7 +52,7 @@ final class DeclarationTest extends TenantedTestCase
     public function it_handles_submit_application_declarations_terms_per_term_group(
         string $lender,
         string $loanType,
-    ) {
+    ): void {
         $application = Application::factory()->withCommitments()->create();
         $person = $application->people()->save(
             Person::factory()->primaryPerson()->make()

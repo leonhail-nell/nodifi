@@ -29,7 +29,7 @@ class LowDocTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_can_load_the_other_income_service()
+    public function it_can_load_the_other_income_service(): void
     {
         Passport::actingAs($this->resolveActor('admin'));
 
@@ -41,7 +41,7 @@ class LowDocTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_disallows_unauthenticated_users()
+    public function it_disallows_unauthenticated_users(): void
     {
         $this
             ->getJson(route('run-broker-bible', [
@@ -51,7 +51,7 @@ class LowDocTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_disallows_guest_users()
+    public function it_disallows_guest_users(): void
     {
         $this
             ->getJson(route('run-broker-bible', [
@@ -61,7 +61,7 @@ class LowDocTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_returns_lenders_with_only_other_income_facets()
+    public function it_returns_lenders_with_only_other_income_facets(): void
     {
         $this->seed(BrokerBibleLowDocTestSeeder::class);
 
@@ -82,7 +82,7 @@ class LowDocTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_only_returns_lenders_that_have_other_income_facets()
+    public function it_only_returns_lenders_that_have_other_income_facets(): void
     {
         $this->seed(BrokerBibleLowDocTestSeeder::class);
 

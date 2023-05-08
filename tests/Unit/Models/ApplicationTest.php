@@ -37,7 +37,7 @@ class ApplicationTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_generates_a_guid_when_creating_a_new_application_record()
+    public function it_generates_a_guid_when_creating_a_new_application_record(): void
     {
         $application = Application::factory()->create();
 
@@ -46,7 +46,7 @@ class ApplicationTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_uses_an_existing_guid_if_it_has_been_specified()
+    public function it_uses_an_existing_guid_if_it_has_been_specified(): void
     {
         $application = Application::factory()->create([
             'guid' => $guid = (string) Str::uuid(),
@@ -56,7 +56,7 @@ class ApplicationTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_can_patch_when_all_attributes_are_omitted()
+    public function it_can_patch_when_all_attributes_are_omitted(): void
     {
         $application = Application::create([
             'guid' => (string) Str::uuid(),
@@ -74,7 +74,7 @@ class ApplicationTest extends TenantedTestCase
      */
 
     /** @test */
-    public function it_can_accept_null_primary_applicant_first_name()
+    public function it_can_accept_null_primary_applicant_first_name(): void
     {
         $application = Application::factory()->create();
 
@@ -88,7 +88,7 @@ class ApplicationTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_can_accept_null_primary_applicant_last_name()
+    public function it_can_accept_null_primary_applicant_last_name(): void
     {
         $application = Application::factory()->create();
 
@@ -102,7 +102,7 @@ class ApplicationTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_can_accept_blank_primary_applicant_last_name_and_first_name()
+    public function it_can_accept_blank_primary_applicant_last_name_and_first_name(): void
     {
         $application = Application::factory()->create();
 
@@ -115,7 +115,7 @@ class ApplicationTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_can_accept_null_primary_applicant_last_name_and_first_name()
+    public function it_can_accept_null_primary_applicant_last_name_and_first_name(): void
     {
         $application = Application::factory()->create();
 
@@ -129,7 +129,7 @@ class ApplicationTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_can_accept_primary_applicant_last_name_and_first_name()
+    public function it_can_accept_primary_applicant_last_name_and_first_name(): void
     {
         $application = Application::factory()->create();
 
@@ -143,7 +143,7 @@ class ApplicationTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_can_accept_primary_applicant_and_non_primary_applicant()
+    public function it_can_accept_primary_applicant_and_non_primary_applicant(): void
     {
         $application = Application::factory()->create();
 
@@ -163,7 +163,7 @@ class ApplicationTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_can_accept_null_primary_applicant_name_even_with_non_primary_applicant()
+    public function it_can_accept_null_primary_applicant_name_even_with_non_primary_applicant(): void
     {
         $application = Application::factory()->create();
 
@@ -183,7 +183,7 @@ class ApplicationTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_can_accept_primary_applicant_and_non_borrowing_spouse()
+    public function it_can_accept_primary_applicant_and_non_borrowing_spouse(): void
     {
         $application = Application::factory()->create();
 
@@ -203,7 +203,7 @@ class ApplicationTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_can_accept_null_primary_applicant_name_even_with_non_borrowing_spouse()
+    public function it_can_accept_null_primary_applicant_name_even_with_non_borrowing_spouse(): void
     {
         $application = Application::factory()->create();
 
@@ -223,7 +223,7 @@ class ApplicationTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_can_accept_primary_applicant_business_name()
+    public function it_can_accept_primary_applicant_business_name(): void
     {
         $application = Application::factory()->create();
 
@@ -237,7 +237,7 @@ class ApplicationTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_can_accept_null_primary_applicant_business_name()
+    public function it_can_accept_null_primary_applicant_business_name(): void
     {
         $application = Application::factory()->create();
 
@@ -251,7 +251,7 @@ class ApplicationTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_can_accept_blank_primary_applicant_business_name()
+    public function it_can_accept_blank_primary_applicant_business_name(): void
     {
         $application = Application::factory()->create();
 
@@ -265,7 +265,7 @@ class ApplicationTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_handles_missing_primary_applicant_when_fetching_name()
+    public function it_handles_missing_primary_applicant_when_fetching_name(): void
     {
         /** @var \App\Models\Application\Application */
         $application = Application::factory()->create();
@@ -286,7 +286,7 @@ class ApplicationTest extends TenantedTestCase
         string $loanType,
         string $businessPurposes,
         string $expected
-    ) {
+    ): void {
         /** @var \App\Models\Application\Application $application */
         $application = Application::factory()->create();
         $application->loan()->create([
@@ -298,7 +298,7 @@ class ApplicationTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_will_return_null_if_loan_type_is_null()
+    public function it_will_return_null_if_loan_type_is_null(): void
     {
         $application = Application::factory()->create();
         $application->loan()->create(['loan_type' => null]);
@@ -307,7 +307,7 @@ class ApplicationTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_will_return_the_correct_primary_applicant_if_the_loan_kind_is_sole_trader()
+    public function it_will_return_the_correct_primary_applicant_if_the_loan_kind_is_sole_trader(): void
     {
         $application = Application::factory()->create();
         $application->loan()->create(['loan_type' => 'Asset Finance', 'kind_id' => '2-6']);
@@ -358,7 +358,7 @@ class ApplicationTest extends TenantedTestCase
         ?string $form,
         $hybrid_tnf,
         string $expected
-    ) {
+    ): void {
         $application = Application::factory()->create([
             'hybrid_tnf' => $hybrid_tnf,
         ]);
@@ -394,7 +394,7 @@ class ApplicationTest extends TenantedTestCase
         ?string $lenderSlug,
         ?string $target,
         bool $expected
-    ) {
+    ): void {
         $application = Application::factory()->create([
             'target' => $target,
         ]);
@@ -417,7 +417,7 @@ class ApplicationTest extends TenantedTestCase
         ?string $lenderSlug,
         ?string $target,
         string $expected
-    ) {
+    ): void {
         $application = Application::factory()->create([
             'target' => $target,
         ]);
@@ -434,7 +434,7 @@ class ApplicationTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_determines_consumer_individual()
+    public function it_determines_consumer_individual(): void
     {
         /** @var \App\Models\Application\Application */
         $application = Application::factory()->create();
@@ -449,7 +449,7 @@ class ApplicationTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_determines_consumer_joint_app_type()
+    public function it_determines_consumer_joint_app_type(): void
     {
         /** @var \App\Models\Application\Application */
         $application = Application::factory()->create();
@@ -465,7 +465,7 @@ class ApplicationTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_handles_consumer_app_type_where_no_people_are_present()
+    public function it_handles_consumer_app_type_where_no_people_are_present(): void
     {
         $this->assertNull(
             Application::factory()->create()->consumerAppType()
@@ -473,7 +473,7 @@ class ApplicationTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_determines_consumer_individual_nbs_app_type()
+    public function it_determines_consumer_individual_nbs_app_type(): void
     {
         /** @var \App\Models\Application\Application */
         $application = Application::factory()->create();
@@ -489,7 +489,7 @@ class ApplicationTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_determines_primary_business()
+    public function it_determines_primary_business(): void
     {
         $this->assertTrue(
             ($primary = Business::factory()->primaryCompanyBusiness()->create())->isPrimaryBusiness()
@@ -513,7 +513,7 @@ class ApplicationTest extends TenantedTestCase
      *
      * @dataProvider commercialApplicationTypeProvider
      */
-    public function it_identifies_commercial_application_types(string $state, callable $type)
+    public function it_identifies_commercial_application_types(string $state, callable $type): void
     {
         /** @var \App\Models\Application\Loan */
         $loan = Loan::factory()->states(['withApplication', $state])->create();
@@ -526,7 +526,7 @@ class ApplicationTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_identifies_a_commercial_application()
+    public function it_identifies_a_commercial_application(): void
     {
         /** @var \App\Models\Application\Application */
         $application = Application::factory()->create();
@@ -539,7 +539,7 @@ class ApplicationTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_identifies_a_consumer_application()
+    public function it_identifies_a_consumer_application(): void
     {
         /** @var \App\Models\Application\Application */
         $application = Application::factory()->create();
@@ -552,7 +552,7 @@ class ApplicationTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_identifies_consumer_application_when_loan_is_missing()
+    public function it_identifies_consumer_application_when_loan_is_missing(): void
     {
         /** @var \App\Models\Application\Application */
         $application = Application::factory()->create();

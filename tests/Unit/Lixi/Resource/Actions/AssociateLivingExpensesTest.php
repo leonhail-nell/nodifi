@@ -20,7 +20,7 @@ class AssociateLivingExpensesTest extends TenantedTestCase
     use InvokesActions;
 
     /** @test */
-    public function it_associates_living_expenses_with_an_application()
+    public function it_associates_living_expenses_with_an_application(): void
     {
         $traveler = LixiTraveler::make()->setApplication(
             Application::factory()->create()
@@ -36,7 +36,7 @@ class AssociateLivingExpensesTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_associates_living_expenses_with_an_applicant()
+    public function it_associates_living_expenses_with_an_applicant(): void
     {
         $traveler = LixiTraveler::make()->setApplication(
             $application = Application::factory()->create()
@@ -62,7 +62,7 @@ class AssociateLivingExpensesTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_associates_living_expenses_with_all_applicants()
+    public function it_associates_living_expenses_with_all_applicants(): void
     {
         $traveler = LixiTraveler::make()->setApplication(
             $application = Application::factory()->create()
@@ -92,7 +92,7 @@ class AssociateLivingExpensesTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_handles_no_expense_details()
+    public function it_handles_no_expense_details(): void
     {
         $traveler = LixiTraveler::make()->setApplication(
             Application::factory()->create()
@@ -117,7 +117,7 @@ class AssociateLivingExpensesTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_handles_no_category_details()
+    public function it_handles_no_category_details(): void
     {
         $traveler = LixiTraveler::make()->setApplication(
             Application::factory()->create()
@@ -154,7 +154,7 @@ class AssociateLivingExpensesTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_increments_existing_living_expense_records_of_the_same_kind()
+    public function it_increments_existing_living_expense_records_of_the_same_kind(): void
     {
         $traveler = LixiTraveler::make()->setApplication(
             $application = Application::factory()->create()

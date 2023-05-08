@@ -22,7 +22,7 @@ class ParseProductBible implements ShouldQueue
         $this->parser = Parser::make($type ?: Parser::CONSUMER_SECURED, $path);
     }
 
-    public function handle()
+    public function handle(): void
     {
         tap($this->parser)->parse()
             ->records()

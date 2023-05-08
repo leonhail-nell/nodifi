@@ -29,7 +29,7 @@ class ApplicationResourceTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_locates_a_specific_application()
+    public function it_locates_a_specific_application(): void
     {
         $this
             ->withResourceType('applications')
@@ -38,7 +38,7 @@ class ApplicationResourceTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_does_not_locate_a_specific_application()
+    public function it_does_not_locate_a_specific_application(): void
     {
         $this
             ->withResourceType('applications')
@@ -47,7 +47,7 @@ class ApplicationResourceTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_locates_an_application_greater_than_a_given_id()
+    public function it_locates_an_application_greater_than_a_given_id(): void
     {
         $search = $this->resource->getKey();
         $search--;
@@ -66,7 +66,7 @@ class ApplicationResourceTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_locates_an_application_less_than_a_given_id()
+    public function it_locates_an_application_less_than_a_given_id(): void
     {
         $search = $this->resource->getKey();
         $search++;
@@ -85,7 +85,7 @@ class ApplicationResourceTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_locates_an_application_greater_than_or_equal_to_a_given_id()
+    public function it_locates_an_application_greater_than_or_equal_to_a_given_id(): void
     {
         $search = $this->resource->getKey();
 
@@ -103,7 +103,7 @@ class ApplicationResourceTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_locates_an_application_less_than_or_equal_to_a_given_id()
+    public function it_locates_an_application_less_than_or_equal_to_a_given_id(): void
     {
         $search = $this->resource->getKey();
 
@@ -121,7 +121,7 @@ class ApplicationResourceTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_locates_an_application_like_a_given_id()
+    public function it_locates_an_application_like_a_given_id(): void
     {
         $search = substr((string) $this->resource->getKey(), 0, -1);
 
@@ -132,7 +132,7 @@ class ApplicationResourceTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_locates_an_application_not_like_a_given_id()
+    public function it_locates_an_application_not_like_a_given_id(): void
     {
         $search = substr((string) $this->resource->getKey(), 0, -1);
 
@@ -148,7 +148,7 @@ class ApplicationResourceTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_locates_an_application_using_a_logical_or()
+    public function it_locates_an_application_using_a_logical_or(): void
     {
         $application = Application::factory()->create();
 
@@ -159,7 +159,7 @@ class ApplicationResourceTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_locates_an_application_using_a_logical_and()
+    public function it_locates_an_application_using_a_logical_and(): void
     {
         $this
             ->withResourceType('applications')
@@ -168,7 +168,7 @@ class ApplicationResourceTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_locates_an_application_using_combined_logical_conditions()
+    public function it_locates_an_application_using_combined_logical_conditions(): void
     {
         $application = Application::factory()->create();
 

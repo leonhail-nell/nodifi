@@ -3,7 +3,9 @@
 namespace App\Http\Middleware;
 
 use Closure;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\App;
+use Symfony\Component\HttpFoundation\Response;
 
 class InternalOnly
 {
@@ -17,10 +19,9 @@ class InternalOnly
     ];
 
     /**
-     * @param  \Illuminate\Http\Request  $request
      * @return mixed
      */
-    public function handle($request, Closure $next)
+    public function handle(Request $request, Closure $next): Response
     {
         if (! App::isLocal() && ! in_array($request->ip(), static::IP_WHITELIST)) {
             abort(403, 'Forbidden. Internal Access Only. Please speak to your Manager.');

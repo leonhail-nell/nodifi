@@ -13,7 +13,7 @@ use Tests\TenantedTestCase;
  * @group Lenders-Submission
  * @group Lenders-Wisr
  */
-abstract class ApplicationSubmissionTest extends TenantedTestCase
+abstract class ApplicationSubmission extends TenantedTestCase
 {
     use InvokesActions;
 

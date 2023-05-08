@@ -12,7 +12,7 @@ class LenderHelpersTest extends TestCase
      *
      * @dataProvider flowSlugProvider
      */
-    public function it_can_get_base_flow_slug_correctly($flowSlug, $expected)
+    public function it_can_get_base_flow_slug_correctly($flowSlug, $expected): void
     {
         $this->assertSame($expected, LenderHelpers::getBaseFlowSlug($flowSlug));
     }

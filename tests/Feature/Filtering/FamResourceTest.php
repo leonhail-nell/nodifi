@@ -35,7 +35,7 @@ final class FamResourceTest extends TenantedTestCase
         string $method,
         string $relationship,
         string $model
-    ) {
+    ): void {
         $entity = $model::factory()->create();
 
         $this
@@ -54,7 +54,7 @@ final class FamResourceTest extends TenantedTestCase
         string $method,
         string $relationship,
         string $model
-    ) {
+    ): void {
         $entity = $model::factory()->create();
 
         $this
@@ -74,7 +74,7 @@ final class FamResourceTest extends TenantedTestCase
         string $method,
         string $relationship,
         string $model
-    ) {
+    ): void {
         $entity = $model::factory()->create();
 
         $search = $entity->getKey();
@@ -103,7 +103,7 @@ final class FamResourceTest extends TenantedTestCase
         string $method,
         string $relationship,
         string $model
-    ) {
+    ): void {
         $entity = $model::factory()->create();
 
         $search = $entity->getKey();
@@ -132,7 +132,7 @@ final class FamResourceTest extends TenantedTestCase
         string $method,
         string $relationship,
         string $model
-    ) {
+    ): void {
         $entity = $model::factory()->create();
 
         $search = $entity->getKey();
@@ -160,7 +160,7 @@ final class FamResourceTest extends TenantedTestCase
         string $method,
         string $relationship,
         string $model
-    ) {
+    ): void {
         $entity = $model::factory()->create();
 
         $search = $entity->getKey();
@@ -188,7 +188,7 @@ final class FamResourceTest extends TenantedTestCase
         string $method,
         string $relationship,
         string $model
-    ) {
+    ): void {
         $entity = $model::factory()->create(['id' => '123']);
 
         $this
@@ -207,7 +207,7 @@ final class FamResourceTest extends TenantedTestCase
         string $method,
         string $relationship,
         string $model
-    ) {
+    ): void {
         $entity = $model::factory()->create(['id' => '123']);
 
         $this

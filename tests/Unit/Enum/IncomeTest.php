@@ -12,7 +12,7 @@ class IncomeTest extends TestCase
      *
      * @dataProvider propertyIncomeProvider
      */
-    public function it_identifies_property_income(callable $kind, bool $expected)
+    public function it_identifies_property_income(callable $kind, bool $expected): void
     {
         $this->assertSame($expected, $kind()->isProperty());
     }

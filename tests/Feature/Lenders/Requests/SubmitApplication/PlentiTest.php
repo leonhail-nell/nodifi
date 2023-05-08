@@ -35,7 +35,7 @@ class PlentiTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_builds_request_from_application_personal()
+    public function it_builds_request_from_application_personal(): void
     {
         $application = Application::firstWhere('guid', SubmittableApplicationsTestSeeder::APPLICATION_UNSECURED_PLENTI);
 
@@ -43,7 +43,7 @@ class PlentiTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_builds_request_from_application_asset()
+    public function it_builds_request_from_application_asset(): void
     {
         $application = Application::firstWhere('guid', SubmittableApplicationsTestSeeder::APPLICATION_SECURED_PLENTI);
         $application->getPrimaryPerson()->update([
@@ -54,7 +54,7 @@ class PlentiTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_builds_request_from_application_personal_no_employment()
+    public function it_builds_request_from_application_personal_no_employment(): void
     {
         $application = Application::firstWhere('guid', SubmittableApplicationsTestSeeder::APPLICATION_UNSECURED_PLENTI);
 
@@ -69,7 +69,7 @@ class PlentiTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_builds_request_from_application_personal_no_business()
+    public function it_builds_request_from_application_personal_no_business(): void
     {
         $application = Application::firstWhere('guid', SubmittableApplicationsTestSeeder::APPLICATION_UNSECURED_PLENTI);
         $application->businesses()->delete();
@@ -78,7 +78,7 @@ class PlentiTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_builds_request_from_application_personal_no_primary_business()
+    public function it_builds_request_from_application_personal_no_primary_business(): void
     {
         $application = Application::firstWhere('guid', SubmittableApplicationsTestSeeder::APPLICATION_UNSECURED_PLENTI);
         $application->primaryBusiness()->delete();
@@ -87,7 +87,7 @@ class PlentiTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_builds_request_from_application_personal_no_previous_address()
+    public function it_builds_request_from_application_personal_no_previous_address(): void
     {
         $application = Application::firstWhere('guid', SubmittableApplicationsTestSeeder::APPLICATION_UNSECURED_PLENTI);
         $application
@@ -101,7 +101,7 @@ class PlentiTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_builds_request_from_application_personal_no_expenses()
+    public function it_builds_request_from_application_personal_no_expenses(): void
     {
         $application = Application::firstWhere('guid', SubmittableApplicationsTestSeeder::APPLICATION_UNSECURED_PLENTI);
         $application->expenses()->delete();
@@ -110,7 +110,7 @@ class PlentiTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_builds_request_from_application_personal_forsee_repayment()
+    public function it_builds_request_from_application_personal_forsee_repayment(): void
     {
         $application = Application::firstWhere('guid', SubmittableApplicationsTestSeeder::APPLICATION_UNSECURED_PLENTI);
         $application->getPrimaryPerson()->update([
@@ -121,7 +121,7 @@ class PlentiTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_builds_request_from_application_personal_no_properties()
+    public function it_builds_request_from_application_personal_no_properties(): void
     {
         $application = Application::firstWhere('guid', SubmittableApplicationsTestSeeder::APPLICATION_UNSECURED_PLENTI);
         $application->getPrimaryPerson()->occupancies->first->isCurrent()->update([
@@ -132,7 +132,7 @@ class PlentiTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_builds_request_from_application_asset_previous_employment()
+    public function it_builds_request_from_application_asset_previous_employment(): void
     {
         $application = Application::firstWhere('guid', SubmittableApplicationsTestSeeder::APPLICATION_SECURED_PLENTI);
         $application

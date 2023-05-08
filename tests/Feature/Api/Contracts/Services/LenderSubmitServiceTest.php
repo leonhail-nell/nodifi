@@ -17,7 +17,7 @@ class LenderSubmitServiceTest extends TenantedTestCase
     use MocksGuzzle;
 
     /** @test */
-    public function it_can_run_lender_submit_with_schema_assertion()
+    public function it_can_run_lender_submit_with_schema_assertion(): void
     {
         $this->mockGuzzle([
             new Response(200),
@@ -44,6 +44,6 @@ class LenderSubmitServiceTest extends TenantedTestCase
                 ],
             ], $this->authenticateAs($this->resolveActor('admin')))
             ->assertOk()
-        ->assertJsonSchema('schemas/services/lender-submit.json');
+            ->assertJsonSchema('schemas/services/lender-submit.json');
     }
 }

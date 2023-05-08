@@ -19,7 +19,7 @@ class BusinessTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_returns_the_paginated_list_of_businesses()
+    public function it_returns_the_paginated_list_of_businesses(): void
     {
         /** @var \App\Models\Application\Business $business */
         $business = Business::factory()->times(2)->create();
@@ -33,7 +33,7 @@ class BusinessTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_checks_the_schema_format_of_a_single_business()
+    public function it_checks_the_schema_format_of_a_single_business(): void
     {
         /** @var \App\Models\Application\Business $business */
         $business = Business::factory()->create();
@@ -51,7 +51,7 @@ class BusinessTest extends TenantedTestCase
      *
      * @dataProvider booleanDataProvider
      */
-    public function it_sets_valid_for_gst_registered_enum_values(?string $boolean)
+    public function it_sets_valid_for_gst_registered_enum_values(?string $boolean): void
     {
         /** @var \App\Models\Application\Business $business */
         $business = Business::factory()->create([
@@ -71,7 +71,7 @@ class BusinessTest extends TenantedTestCase
      *
      * @dataProvider booleanDataProvider
      */
-    public function it_sets_valid_for_deposit_available_enum_values(?string $boolean)
+    public function it_sets_valid_for_deposit_available_enum_values(?string $boolean): void
     {
         /** @var \App\Models\Application\Business $business */
         $business = Business::factory()->create([
@@ -91,7 +91,7 @@ class BusinessTest extends TenantedTestCase
      *
      * @dataProvider booleanDataProvider
      */
-    public function it_sets_valid_for_last_tax_return_available_enum_values(?string $boolean)
+    public function it_sets_valid_for_last_tax_return_available_enum_values(?string $boolean): void
     {
         /** @var \App\Models\Application\Business $business */
         $business = Business::factory()->create([
@@ -111,7 +111,7 @@ class BusinessTest extends TenantedTestCase
      *
      * @dataProvider booleanDataProvider
      */
-    public function it_sets_valid_for_cash_flow_forecast_available_enum_values(?string $boolean)
+    public function it_sets_valid_for_cash_flow_forecast_available_enum_values(?string $boolean): void
     {
         /** @var \App\Models\Application\Business $business */
         $business = Business::factory()->create([

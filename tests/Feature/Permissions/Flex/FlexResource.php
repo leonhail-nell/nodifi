@@ -9,7 +9,7 @@ use Tests\Concerns\AuthenticatesApiUsers;
 use Tests\Concerns\YieldsResources;
 use Tests\TenantedTestCase;
 
-abstract class FlexResourceTest extends TenantedTestCase
+abstract class FlexResource extends TenantedTestCase
 {
     use AuthenticatesApiUsers;
     use MakesJsonApiRequests;
@@ -31,7 +31,7 @@ abstract class FlexResourceTest extends TenantedTestCase
      *
      * @dataProvider flexResourceProvider
      */
-    public function can_list_a_resource(string $resourceType, string $model)
+    public function can_list_a_resource(string $resourceType, string $model): void
     {
         $resource = $model::factory()->create();
 
@@ -46,7 +46,7 @@ abstract class FlexResourceTest extends TenantedTestCase
      *
      * @dataProvider flexResourceProvider
      */
-    public function can_read_a_resource(string $resourceType, string $model)
+    public function can_read_a_resource(string $resourceType, string $model): void
     {
         $resource = $model::factory()->create();
 

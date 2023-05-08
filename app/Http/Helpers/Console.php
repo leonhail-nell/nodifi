@@ -81,10 +81,8 @@ class Console
 
     /**
      * Console log functions.
-     *
-     * @return void
      */
-    public static function logTitle($name, $debug = false)
+    public static function logTitle($name, $debug = false): void
     {
         self::h1('Testing: '.$name.'Validator', $debug);
     }

@@ -24,7 +24,7 @@ class ServiceTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_can_determine_loan_serviceability()
+    public function it_can_determine_loan_serviceability(): void
     {
         $this
             ->postJson(
@@ -36,7 +36,7 @@ class ServiceTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_requires_numeric_values_for_optional_fields()
+    public function it_requires_numeric_values_for_optional_fields(): void
     {
         $this
             ->postJson(route('run-serviceability-calculator'), $this->serviceabilityInput([
@@ -63,7 +63,7 @@ class ServiceTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_requires_values_greater_than_zero_for_numeric_fields()
+    public function it_requires_values_greater_than_zero_for_numeric_fields(): void
     {
         $this
             ->postJson(route('run-serviceability-calculator'), $this->serviceabilityInput([
@@ -88,7 +88,7 @@ class ServiceTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_allows_zero_values_for_certain_numeric_fields()
+    public function it_allows_zero_values_for_certain_numeric_fields(): void
     {
         $this
             ->postJson(route('run-serviceability-calculator'), $this->serviceabilityInput([
@@ -108,7 +108,7 @@ class ServiceTest extends TenantedTestCase
      *
      * @dataProvider numberOfApplicantsProvider
      */
-    public function it_requires_a_valid_number_of_applicants(?int $applicants, int $status)
+    public function it_requires_a_valid_number_of_applicants(?int $applicants, int $status): void
     {
         $response = $this
             ->postJson(route('run-serviceability-calculator'), $this->serviceabilityInput([
@@ -124,7 +124,7 @@ class ServiceTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_requires_secondary_applicant_income_if_two_applicents()
+    public function it_requires_secondary_applicant_income_if_two_applicents(): void
     {
         $this
             ->postJson(route('run-serviceability-calculator'), $this->serviceabilityInput([
@@ -137,7 +137,7 @@ class ServiceTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_requires_secondary_applicant_income_greater_than_or_equal_to_zero()
+    public function it_requires_secondary_applicant_income_greater_than_or_equal_to_zero(): void
     {
         $this
             ->postJson(route('run-serviceability-calculator'), $this->serviceabilityInput([
@@ -155,7 +155,7 @@ class ServiceTest extends TenantedTestCase
      *
      * @dataProvider dependantCountProvider
      */
-    public function it_requires_a_valid_number_of_dependants(?int $dependants, int $status)
+    public function it_requires_a_valid_number_of_dependants(?int $dependants, int $status): void
     {
         $response = $this
             ->postJson(route('run-serviceability-calculator'), $this->serviceabilityInput([
@@ -175,7 +175,7 @@ class ServiceTest extends TenantedTestCase
      *
      * @dataProvider relationshipStatusProvider
      */
-    public function it_requires_a_valid_relationship_status(?string $relationshipStatus, int $status)
+    public function it_requires_a_valid_relationship_status(?string $relationshipStatus, int $status): void
     {
         $response = $this
             ->postJson(route('run-serviceability-calculator'), $this->serviceabilityInput([
@@ -195,7 +195,7 @@ class ServiceTest extends TenantedTestCase
      *
      * @dataProvider residentialStatusProvider
      */
-    public function it_requires_a_valid_residential_status(?string $residentialStatus, int $status)
+    public function it_requires_a_valid_residential_status(?string $residentialStatus, int $status): void
     {
         $response = $this
             ->postJson(route('run-serviceability-calculator'), $this->serviceabilityInput([
@@ -215,7 +215,7 @@ class ServiceTest extends TenantedTestCase
      *
      * @dataProvider stateProvider
      */
-    public function it_requires_a_valid_state(?string $state, int $status)
+    public function it_requires_a_valid_state(?string $state, int $status): void
     {
         $response = $this
             ->postJson(route('run-serviceability-calculator'), $this->serviceabilityInput([

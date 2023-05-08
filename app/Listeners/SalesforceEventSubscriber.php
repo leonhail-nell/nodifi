@@ -8,6 +8,7 @@ use App\Jobs\Salesforce\LeadCompleted;
 use App\Jobs\Salesforce\Nectar\LeadCompleted as NectarLeadCompleted;
 use App\Jobs\Salesforce\ScenarioCompleted;
 use Illuminate\Contracts\Queue\ShouldQueue;
+use Illuminate\Events\Dispatcher;
 use Illuminate\Support\Facades\Log;
 
 class SalesforceEventSubscriber implements ShouldQueue
@@ -107,10 +108,8 @@ class SalesforceEventSubscriber implements ShouldQueue
 
     /**
      * Register the listeners for the subscriber.
-     *
-     * @param  \Illuminate\Events\Dispatcher  $events
      */
-    public function subscribe($events)
+    public function subscribe(Dispatcher $events)
     {
         $events->listen(
             LeadCreated::class,

@@ -22,7 +22,7 @@ class GenerateBidPDFServiceTest extends TenantedTestCase
     use MocksGuzzle;
 
     /** @test */
-    public function it_can_get_generate_bid_pdf_details()
+    public function it_can_get_generate_bid_pdf_details(): void
     {
         Event::fake([GeneratedPdf::class, Updated::class]);
 

@@ -15,7 +15,7 @@ class ApplicationTransformTest extends TenantedTestCase
     /**
      * @test
      */
-    public function it_transforms_application_to_mycrm_format()
+    public function it_transforms_application_to_mycrm_format(): void
     {
         Passport::actingAs($this->resolveActor('admin'));
 
@@ -35,11 +35,11 @@ class ApplicationTransformTest extends TenantedTestCase
             ]);
 
         LenderSubmission::factory()
-             ->activeLenderNowFinance()
-             ->withApplication($application)
-             ->create([
-                 'external_reference' => 'edcf2e5b-9ddd-4d59-bd90-23413ce82f34',
-             ]);
+            ->activeLenderNowFinance()
+            ->withApplication($application)
+            ->create([
+                'external_reference' => 'edcf2e5b-9ddd-4d59-bd90-23413ce82f34',
+            ]);
 
         Purchase::factory()
             ->motorVehicle()
@@ -76,7 +76,7 @@ class ApplicationTransformTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_needs_authentication()
+    public function it_needs_authentication(): void
     {
         $application = Application::factory()->create();
 
@@ -86,7 +86,7 @@ class ApplicationTransformTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_needs_permissions_to_read_application()
+    public function it_needs_permissions_to_read_application(): void
     {
         $application = Application::factory()->owned()->create();
 
@@ -100,7 +100,7 @@ class ApplicationTransformTest extends TenantedTestCase
     /**
      * @test
      */
-    public function it_can_read_owned_application()
+    public function it_can_read_owned_application(): void
     {
         $application = Application::factory()->owned()->consumerIndividual()->withActiveLenderSubmissionsNowFinance()->create();
         $application->loan->actual_lender_quote_algorithm_slug = 'nod-asset-angle';
@@ -114,7 +114,7 @@ class ApplicationTransformTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_errors_when_no_loan()
+    public function it_errors_when_no_loan(): void
     {
         $application = Application::factory()->create();
 

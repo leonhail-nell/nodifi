@@ -21,7 +21,7 @@ class CommitmentTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_returns_the_paginated_list_of_commitments()
+    public function it_returns_the_paginated_list_of_commitments(): void
     {
         /** @var \App\Models\Application\Commitment $commitment */
         $commitment = Commitment::factory()->times(2)->create([
@@ -37,7 +37,7 @@ class CommitmentTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_checks_the_schema_format_of_a_single_commitment()
+    public function it_checks_the_schema_format_of_a_single_commitment(): void
     {
         /** @var \App\Models\Application\Commitment $commitment */
         $commitment = Commitment::factory()->create([

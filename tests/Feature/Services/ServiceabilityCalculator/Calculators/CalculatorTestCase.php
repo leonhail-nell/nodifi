@@ -23,49 +23,49 @@ abstract class CalculatorTestCase extends TestCase
     }
 
     /** @test */
-    public function it_identifies_calculator_defaults()
+    public function it_identifies_calculator_defaults(): void
     {
         $this->notImplemented();
     }
 
     /** @test */
-    public function it_services_a_single_applicant_with_no_dependants()
+    public function it_services_a_single_applicant_with_no_dependants(): void
     {
         $this->notImplemented();
     }
 
     /** @test */
-    public function it_services_a_joint_applicant_with_no_dependants()
+    public function it_services_a_joint_applicant_with_no_dependants(): void
     {
         $this->notImplemented();
     }
 
     /** @test */
-    public function it_services_a_single_applicant_with_dependants()
+    public function it_services_a_single_applicant_with_dependants(): void
     {
         $this->notImplemented();
     }
 
     /** @test */
-    public function it_services_a_joint_applicant_with_dependants()
+    public function it_services_a_joint_applicant_with_dependants(): void
     {
         $this->notImplemented();
     }
 
     /** @test */
-    public function it_services_a_single_applicant_with_nbs_with_no_dependants()
+    public function it_services_a_single_applicant_with_nbs_with_no_dependants(): void
     {
         $this->notImplemented();
     }
 
     /** @test */
-    public function it_services_a_single_applicant_with_nbs_with_dependants()
+    public function it_services_a_single_applicant_with_nbs_with_dependants(): void
     {
         $this->notImplemented();
     }
 
     /** @test */
-    public function it_returns_calculation_as_an_array()
+    public function it_returns_calculation_as_an_array(): void
     {
         $this->assertMatchesSnapshot($this->calculator($this->serviceabilityInput())->toArray());
     }

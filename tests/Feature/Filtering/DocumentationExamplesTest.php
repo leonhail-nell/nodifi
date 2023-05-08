@@ -36,7 +36,7 @@ class DocumentationExamplesTest extends TenantedTestCase
      *
      * @test
      */
-    public function can_filter_applications_by_guid()
+    public function can_filter_applications_by_guid(): void
     {
         $application = Application::factory()->create();
 
@@ -51,7 +51,7 @@ class DocumentationExamplesTest extends TenantedTestCase
      *
      * @test
      */
-    public function can_filter_for_people_named_john_smith()
+    public function can_filter_for_people_named_john_smith(): void
     {
         $person = Person::factory()->create([
             'first_name' => 'John',
@@ -74,7 +74,7 @@ class DocumentationExamplesTest extends TenantedTestCase
      *
      * @test
      */
-    public function can_filter_for_loans_with_given_loan_amount()
+    public function can_filter_for_loans_with_given_loan_amount(): void
     {
         $loan = Loan::factory()->create([
             'requested_required_loan_amount' => 55000,
@@ -96,7 +96,7 @@ class DocumentationExamplesTest extends TenantedTestCase
      *
      * @test
      */
-    public function can_filter_for_applications_related_to_user()
+    public function can_filter_for_applications_related_to_user(): void
     {
         $application = tap(Application::factory()->create(), function (Application $application) {
             $application->users()->save(User::factory()->make());
@@ -123,7 +123,7 @@ class DocumentationExamplesTest extends TenantedTestCase
      *
      * @test
      */
-    public function can_filter_for_an_application_by_owner()
+    public function can_filter_for_an_application_by_owner(): void
     {
         /** @var \App\Models\Application\Application $application */
         $application = Application::factory()->owned()->create();
@@ -149,7 +149,7 @@ class DocumentationExamplesTest extends TenantedTestCase
      *
      * @test
      */
-    public function can_filter_for_assets_belonging_to_an_application()
+    public function can_filter_for_assets_belonging_to_an_application(): void
     {
         $assets = Asset::factory()->count(2)->create([
             'application_id' => Application::factory(),
@@ -177,7 +177,7 @@ class DocumentationExamplesTest extends TenantedTestCase
      *
      * @test
      */
-    public function can_filter_applications_by_username()
+    public function can_filter_applications_by_username(): void
     {
         /** @var \App\Models\Application\Application $application */
         $application = Application::factory()->create();
@@ -201,7 +201,7 @@ class DocumentationExamplesTest extends TenantedTestCase
      *
      * @test
      */
-    public function can_filter_assets_that_do_not_have_a_value()
+    public function can_filter_assets_that_do_not_have_a_value(): void
     {
         $asset = Asset::factory()->create([
             'asset_value' => null,
@@ -223,7 +223,7 @@ class DocumentationExamplesTest extends TenantedTestCase
      *
      * @test
      */
-    public function can_filter_assets_that_have_a_value()
+    public function can_filter_assets_that_have_a_value(): void
     {
         $asset = Asset::factory()->create([
             'asset_value' => 55000,
@@ -245,7 +245,7 @@ class DocumentationExamplesTest extends TenantedTestCase
      *
      * @test
      */
-    public function can_filter_assets_that_have_one_or_more_values()
+    public function can_filter_assets_that_have_one_or_more_values(): void
     {
         $assets = Asset::factory()->createMany([
             ['asset_value' => 5000],
@@ -269,7 +269,7 @@ class DocumentationExamplesTest extends TenantedTestCase
      *
      * @test
      */
-    public function can_filter_assets_greater_than_a_value()
+    public function can_filter_assets_greater_than_a_value(): void
     {
         $assets = Asset::factory()->createMany([
             ['asset_value' => 5001],
@@ -293,7 +293,7 @@ class DocumentationExamplesTest extends TenantedTestCase
      *
      * @test
      */
-    public function can_filter_assets_less_than_or_equal_to_a_value()
+    public function can_filter_assets_less_than_or_equal_to_a_value(): void
     {
         $assets = Asset::factory()->createMany([
             ['asset_value' => 6000],
@@ -322,7 +322,7 @@ class DocumentationExamplesTest extends TenantedTestCase
      *
      * @test
      */
-    public function can_filter_assets_greater_than_and_less_than_or_equal_to_a_value()
+    public function can_filter_assets_greater_than_and_less_than_or_equal_to_a_value(): void
     {
         $missing = Asset::factory()->createMany([
             ['asset_value' => 5000],
@@ -351,7 +351,7 @@ class DocumentationExamplesTest extends TenantedTestCase
      *
      * @test
      */
-    public function can_filter_occupancies_for_start_date_later_than_value()
+    public function can_filter_occupancies_for_start_date_later_than_value(): void
     {
         $missing = Occupancy::factory()->create(['start_date' => '2020-01-01']);
 
@@ -378,7 +378,7 @@ class DocumentationExamplesTest extends TenantedTestCase
      *
      * @test
      */
-    public function can_filter_occupancies_with_complex_boolean_logic()
+    public function can_filter_occupancies_with_complex_boolean_logic(): void
     {
         // Will be missing because end_date will not be null
         Occupancy::factory()->ownerOccupied()->previous()->create([
@@ -412,7 +412,7 @@ class DocumentationExamplesTest extends TenantedTestCase
      *
      * @test
      */
-    public function can_filter_for_partial_user_email()
+    public function can_filter_for_partial_user_email(): void
     {
         $positive = User::factory()->create([
             'email' => 'michael.dyrynda@positivegroup.com.au',
@@ -443,7 +443,7 @@ class DocumentationExamplesTest extends TenantedTestCase
      *
      * @test
      */
-    public function can_filter_people_by_credit_status_and_first_name()
+    public function can_filter_people_by_credit_status_and_first_name(): void
     {
         // Won't be found because credit status is not like Infringements
         Person::factory()->unsureCredit()->create([
@@ -470,7 +470,7 @@ class DocumentationExamplesTest extends TenantedTestCase
      *
      * @test
      */
-    public function can_filter_applications_by_asset_id()
+    public function can_filter_applications_by_asset_id(): void
     {
         // Won't be found because we're not looking for this asset, and the application will have assets
         tap(Application::factory()->create(), function (Application $application) {
@@ -500,7 +500,7 @@ class DocumentationExamplesTest extends TenantedTestCase
      *
      * @test
      */
-    public function can_filter_by_complex_asset_filter()
+    public function can_filter_by_complex_asset_filter(): void
     {
         // Won't be found because asset value is too low
         Asset::factory()->create(['asset_value' => 5000]);
@@ -545,7 +545,7 @@ class DocumentationExamplesTest extends TenantedTestCase
      *
      * @test
      */
-    public function can_filter_applications_by_complex_asset_filter()
+    public function can_filter_applications_by_complex_asset_filter(): void
     {
         // Won't be found because asset value is too low
         Asset::factory()->withApplication()->create(['asset_value' => 5000]);

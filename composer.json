@@ -12,38 +12,46 @@
             "type": "composer",
             "url": "https://nova.laravel.com"
         },
-        "0": {
-            "type": "vcs",
-            "url": "https://github.com/positivegroup/laravel-json-api.git"
-        },
-        "1": {
-            "type": "vcs",
+        "json-api-testing": {
+            "type": "git",
             "url": "https://github.com/positivegroup/json-api-testing.git"
         },
-        "2": {
-            "type": "vcs",
+        "utils-object": {
+            "type": "git",
             "url": "https://github.com/positivegroup/utils-object.git"
+        },
+        "json-api": {
+            "type": "git",
+            "url": "https://github.com/positivegroup/json-api.git"
+        },
+        "laravel-json-api": {
+            "type": "git",
+            "url": "https://github.com/positivegroup/laravel-json-api.git"
+        },
+        "json-schema-assertions": {
+            "type": "git",
+            "url": "https://github.com/laravel-shift/laravel-json-schema-assertions.git"
         }
     },
     "require": {
-        "php": "^8.0",
+        "php": "^8.1",
         "ext-zip": "^1.15",
         "barryvdh/laravel-snappy": "^1.0.1",
         "binarytorch/larecipe": "^2.6.1",
-        "cloudcreativity/laravel-json-api": "dev-1.x-php80",
-        "doctrine/dbal": "^2.13.9",
+        "cloudcreativity/laravel-json-api": "dev-1.x-php81",
+        "doctrine/dbal": "^3.5",
         "google/apiclient": "^2.13.2",
         "guzzlehttp/guzzle": "^7.5",
         "laravel/envoy": "^2.8.6",
-        "laravel/framework": "^9.52.5",
+        "laravel/framework": "^10.7",
         "laravel/nova": "^4.23.0",
-        "laravel/passport": "^10.4.2",
+        "laravel/passport": "^11.5",
         "laravel/tinker": "^2.8.1",
-        "laravel/ui": "^3.4.6",
+        "laravel/ui": "^4.2",
         "lcobucci/jwt": "^4.3",
         "league/flysystem-aws-s3-v3": "^3.12.2",
         "league/iso3166": "^4.2.1",
-        "moneyphp/money": "^3.3.3",
+        "moneyphp/money": "^4.1",
         "nyholm/psr7": "^1.6.0",
         "outl1ne/nova-multiselect-field": "^4.2.3",
         "predis/predis": "^2.1.2",
@@ -61,19 +69,20 @@
     },
     "require-dev": {
         "barryvdh/laravel-ide-helper": "^2.13.0",
-        "cloudcreativity/json-api-testing": "dev-v2.1.0-php80",
+        "brianium/paratest": "^6.9",
+        "cloudcreativity/json-api-testing": "dev-v2.1.0-php81",
         "fakerphp/faker": "^1.21",
         "filp/whoops": "^2.15.1",
         "laracraft-tech/laravel-xhprof": "^1.0.9",
         "laravel/pint": "^1.8.0",
         "mockery/mockery": "^1.5.1",
-        "nunomaduro/collision": "^6.4",
-        "nunomaduro/larastan": "^2.5",
-        "phpunit/phpunit": "9.5.27 as 8.99.99",
-        "sixlive/laravel-json-schema-assertions": "^4.1",
-        "spatie/laravel-ignition": "^1.6.4",
+        "nunomaduro/collision": "^6.0",
+        "nunomaduro/larastan": "^2.6",
+        "phpunit/phpunit": "^9.5",
+        "sixlive/laravel-json-schema-assertions": "dev-l10-compatibility",
+        "spatie/laravel-ignition": "^2.0",
         "spatie/laravel-ray": "^1.32.4",
-        "spatie/phpunit-snapshot-assertions": "^4.2.16",
+        "spatie/phpunit-snapshot-assertions": "^4.0",
         "tightenco/tlint": "^6.3"
     },
     "config": {
@@ -122,7 +131,7 @@
         ],
         "test": [
             "Composer\\Config::disableProcessTimeout",
-            "php -d memory_limit=-1 vendor/bin/phpunit"
+            "php -d memory_limit=-1 artisan test"
         ],
         "test-chunk": [
             "Composer\\Config::disableProcessTimeout",

@@ -7,7 +7,7 @@ use Illuminate\Database\Seeder;
 
 class BrokerBibleLowDocTestSeeder extends Seeder
 {
-    public function run()
+    public function run(): void
     {
         /** @var \App\Models\Central\Lender $lender */
         $lender = Lender::factory()->prime()->active()->create([

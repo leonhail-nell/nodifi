@@ -23,7 +23,7 @@ class GenerateFlowConfig implements ShouldQueue
         $this->flow = $flow;
     }
 
-    public function handle()
+    public function handle(): void
     {
         tenancy()->find($this->tenant)->run(function () {
             Flow::where('id', $this->flow)->update([

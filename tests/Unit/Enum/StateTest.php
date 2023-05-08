@@ -13,7 +13,7 @@ class StateTest extends TestCase
      *
      * @dataProvider stateAbbreviationProvider
      */
-    public function it_loads_state_from_abbreviation(string $abbreviation, string $state)
+    public function it_loads_state_from_abbreviation(string $abbreviation, string $state): void
     {
         EnumAssertions::assertSameEnum(
             State::fromAbbreviation($abbreviation),

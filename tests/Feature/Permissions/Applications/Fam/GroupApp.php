@@ -8,7 +8,7 @@ use App\Models\Application\Lender;
 use App\User;
 use Tests\Concerns\FactoryHelpers;
 
-abstract class GroupAppTest extends FamResourceTest
+abstract class GroupApp extends FamResource
 {
     protected function setUp(): void
     {
@@ -29,7 +29,7 @@ abstract class GroupAppTest extends FamResourceTest
         string $method,
         string $relationship,
         string $model
-    ) {
+    ): void {
         /** @var \App\Models\Application\Application $application */
         $application = Application::factory()->owned()->create();
 
@@ -51,7 +51,7 @@ abstract class GroupAppTest extends FamResourceTest
         string $method,
         string $relationship,
         string $model
-    ) {
+    ): void {
         /** @var \App\Models\Application\Application $application */
         $application = Application::factory()->owned()->create();
 
@@ -88,7 +88,7 @@ abstract class GroupAppTest extends FamResourceTest
         string $method,
         string $relationship,
         string $model
-    ) {
+    ): void {
         /** @var \App\Models\Application\Application $application */
         $application = Application::factory()->owned()->create();
 
@@ -129,7 +129,7 @@ abstract class GroupAppTest extends FamResourceTest
         string $method,
         string $relationship,
         string $model
-    ) {
+    ): void {
         /** @var \App\Models\Application\Application $application */
         $application = Application::factory()->owned()->create();
 

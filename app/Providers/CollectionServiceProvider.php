@@ -10,7 +10,7 @@ use LengthException;
 
 class CollectionServiceProvider extends ServiceProvider
 {
-    public function boot()
+    public function boot(): void
     {
         Collection::macro('bcsum', function ($callback = null, int $scale = 2) {
             /** @var \Illuminate\Support\Collection $this */

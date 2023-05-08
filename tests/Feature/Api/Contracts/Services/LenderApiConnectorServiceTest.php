@@ -21,7 +21,7 @@ class LenderApiConnectorServiceTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_creates_lender_api_connector()
+    public function it_creates_lender_api_connector(): void
     {
         Saloon::fake([
             MockResponse::make([], 200),
@@ -45,7 +45,7 @@ class LenderApiConnectorServiceTest extends TenantedTestCase
      *
      * @dataProvider connectorTypeProvider
      */
-    public function it_sets_valid_connector_type_values(string $connectorType)
+    public function it_sets_valid_connector_type_values(string $connectorType): void
     {
         Connector::factory()->active()->create([
             'connector_type_id' => ConnectorType::where('slug', $connectorType)->value('id'),
@@ -60,7 +60,7 @@ class LenderApiConnectorServiceTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_returns_the_paginated_list_of_lender_api_connectors()
+    public function it_returns_the_paginated_list_of_lender_api_connectors(): void
     {
         Connector::factory()
             ->nowFinanceUnsecured()

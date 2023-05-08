@@ -18,7 +18,7 @@ class AbnLookupServiceTest extends TenantedTestCase
     use MocksGuzzle;
 
     /** @test */
-    public function it_can_run_the_abn_lookup_service()
+    public function it_can_run_the_abn_lookup_service(): void
     {
         Event::fake(TriggeredService::class);
 

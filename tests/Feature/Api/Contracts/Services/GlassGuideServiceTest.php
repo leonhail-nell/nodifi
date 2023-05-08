@@ -13,7 +13,7 @@ class GlassGuideServiceTest extends TenantedTestCase
     use MocksGuzzle;
 
     /** @test */
-    public function it_can_run_the_glasses_guide_service_with_schema_assertion()
+    public function it_can_run_the_glasses_guide_service_with_schema_assertion(): void
     {
         $this->mockGuzzle([
             new Response(200, [], json_encode(['data' => ['token' => 'thisisthetoken']])),

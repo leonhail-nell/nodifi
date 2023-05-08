@@ -7,7 +7,7 @@ use Illuminate\Database\Seeder;
 
 class LenderSeeder extends Seeder
 {
-    public function run()
+    public function run(): void
     {
         $configLenders = LendersBaseData::DATA;
         $this->seedLenders($configLenders);

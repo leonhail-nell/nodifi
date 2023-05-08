@@ -8,10 +8,8 @@ return new class extends Migration
 {
     /**
      * Run the migrations.
-     *
-     * @return void
      */
-    public function up()
+    public function up(): void
     {
         Schema::table('boxes', function (Blueprint $table) {
             $table->string('b2c_iframe_url', 255)->after('iframe_url')->nullable();
@@ -22,10 +20,8 @@ return new class extends Migration
 
     /**
      * Reverse the migrations.
-     *
-     * @return void
      */
-    public function down()
+    public function down(): void
     {
         Schema::table('boxes', function (Blueprint $table) {
             $table->dropColumn(['b2c_folder', 'b2c_token', 'b2c_iframe_url']);

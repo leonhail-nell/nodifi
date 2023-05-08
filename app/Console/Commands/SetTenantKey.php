@@ -20,17 +20,19 @@ class SetTenantKey extends Command
 
     protected Tenant $tenant;
 
-    public function handle()
+    public function handle(): int
     {
         $this->tenant = $this->askForTenant('Which tenant do you need to set credentials for?');
 
         if ($this->tenant->tenant_key) {
             $this->updateTenantKey();
 
-            return 0;
+            return static::SUCCESS;
         }
 
         $this->createTenantKey();
+
+        return static::SUCCESS;
     }
 
     private function updateTenantKey()

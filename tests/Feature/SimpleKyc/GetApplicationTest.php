@@ -15,7 +15,7 @@ use Spatie\Snapshots\MatchesSnapshots;
 /**
  * @group SimpleKyc
  */
-class GetApplicationTest extends SimpleKycTest
+class GetApplicationTest extends SimpleKyc
 {
     use MatchesSnapshots;
 
@@ -33,7 +33,7 @@ class GetApplicationTest extends SimpleKycTest
      *
      * @group SimpleKyc-Integration
      */
-    public function it_can_fetch_an_existing_application()
+    public function it_can_fetch_an_existing_application(): void
     {
         $response = $this->client->getApplication(
             Application::forId('3929-1272-4948-3539')
@@ -48,7 +48,7 @@ class GetApplicationTest extends SimpleKycTest
      *
      * @group SimpleKyc-Integration
      */
-    public function it_handles_a_missing_application()
+    public function it_handles_a_missing_application(): void
     {
         $this->expectException(SimpleKycClientException::class);
         $this->expectExceptionCode(SimpleKycError::CODE_BAD_REQUEST);
@@ -63,7 +63,7 @@ class GetApplicationTest extends SimpleKycTest
      *
      * @group SimpleKyc-Integration
      */
-    public function it_can_fetch_all_applications_created_between_two_dates()
+    public function it_can_fetch_all_applications_created_between_two_dates(): void
     {
         Carbon::setTestNow('2022-01-13');
 
@@ -89,7 +89,7 @@ class GetApplicationTest extends SimpleKycTest
      *
      * @group SimpleKyc-Integration
      */
-    public function it_can_ommit_the_created_to_argument()
+    public function it_can_ommit_the_created_to_argument(): void
     {
         Carbon::setTestNow('2022-01-13');
 
@@ -113,7 +113,7 @@ class GetApplicationTest extends SimpleKycTest
      *
      * @group SimpleKyc-Integration
      */
-    public function it_can_get_application_data()
+    public function it_can_get_application_data(): void
     {
         $response = $this->client->getApplicationData(
             Application::forId('8964-3913-8956-8409')
@@ -128,7 +128,7 @@ class GetApplicationTest extends SimpleKycTest
      *
      * @group SimpleKyc-Integration
      */
-    public function it_handles_a_missing_application_when_fetching_application_data()
+    public function it_handles_a_missing_application_when_fetching_application_data(): void
     {
         $this->expectException(SimpleKycClientException::class);
         $this->expectExceptionCode(SimpleKycError::CODE_NOT_FOUND);

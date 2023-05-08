@@ -2,15 +2,20 @@
 
 namespace Tests\Concerns;
 
+use App\Tenant;
+use Illuminate\Support\Facades\ParallelTesting;
 use Tests\TenantDatabaseState;
 
 trait CleansUpTenants
 {
     protected function cleanupTenants(): void
     {
-        tenancy()
-            ->model()
-            ->where(tenancy()->model()->getKeyName(), '<>', TenantDatabaseState::UNIVERSAL_TENANT_ID)
+        if (ParallelTesting::token() !== false) {
+            return;
+        }
+
+        Tenant::query()
+            ->where(tenancy()->model()->getKeyName(), '<>', TenantDatabaseState::id())
             ->lazy()
             ->each->delete();
     }

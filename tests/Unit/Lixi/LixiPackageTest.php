@@ -35,7 +35,7 @@ class LixiPackageTest extends TestCase
      *
      * @dataProvider lixiPackageProvider
      */
-    public function it_can_load_a_lixi_package_into_data_transfer_objects(string $package)
+    public function it_can_load_a_lixi_package_into_data_transfer_objects(string $package): void
     {
         $payload = $this->fixture($package);
 
@@ -52,7 +52,7 @@ class LixiPackageTest extends TestCase
     }
 
     /** @test */
-    public function it_identifies_all_reference_types()
+    public function it_identifies_all_reference_types(): void
     {
         $payload = $this->fixture('lixi/package/mycrm-2521439');
 
@@ -100,7 +100,7 @@ class LixiPackageTest extends TestCase
     }
 
     /** @test */
-    public function it_can_fetch_a_resource_by_unique_reference()
+    public function it_can_fetch_a_resource_by_unique_reference(): void
     {
         tap(new LixiPackage($this->fixture('lixi/package/mycrm-2521439')), function (LixiPackage $package) {
             $this->assertInstanceOf(Address::class, $package->resource('Address_3421327'));
@@ -119,7 +119,7 @@ class LixiPackageTest extends TestCase
     }
 
     /** @test */
-    public function it_handles_a_null_resource_reference()
+    public function it_handles_a_null_resource_reference(): void
     {
         tap(new LixiPackage($this->fixture('lixi/package/mycrm-2521439')), function (LixiPackage $package) {
             $this->assertNull($package->resource(null));
@@ -128,7 +128,7 @@ class LixiPackageTest extends TestCase
     }
 
     /** @test */
-    public function it_determines_if_a_package_key_exists()
+    public function it_determines_if_a_package_key_exists(): void
     {
         $package = LixiPackage::make([
             'Package' => [

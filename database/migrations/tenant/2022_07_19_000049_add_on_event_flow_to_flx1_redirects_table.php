@@ -6,7 +6,7 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
-    public function up()
+    public function up(): void
     {
         Schema::table('flx1_redirects', function (Blueprint $table) {
             $table->json('on_event_flow')->after('flow_id')->nullable();

@@ -12,7 +12,7 @@ use Tests\Concerns\AuthenticatesApiUsers;
 use Tests\Concerns\YieldsResources;
 use Tests\TenantedTestCase;
 
-abstract class IncludeRelatedResourceTest extends TenantedTestCase
+abstract class IncludeRelatedResource extends TenantedTestCase
 {
     use AuthenticatesApiUsers;
     use MakesJsonApiRequests;
@@ -29,7 +29,7 @@ abstract class IncludeRelatedResourceTest extends TenantedTestCase
         string $resource,
         string $relationship,
         string $relationshipName
-    ) {
+    ): void {
         $state = sprintf('with%s', Str::ucfirst($relationship));
 
         $application = Application::factory()->{$state}()

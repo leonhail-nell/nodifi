@@ -20,7 +20,7 @@ class AssociateLiabilitiesTest extends TenantedTestCase
     use InvokesActions;
 
     /** @test */
-    public function it_associates_liabilities_with_an_application()
+    public function it_associates_liabilities_with_an_application(): void
     {
         $traveler = LixiTraveler::make()->setApplication(
             Application::factory()->create()
@@ -127,7 +127,7 @@ class AssociateLiabilitiesTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_does_not_associate_mortgage_liabilities()
+    public function it_does_not_associate_mortgage_liabilities(): void
     {
         $traveler = LixiTraveler::make()->setApplication(
             Application::factory()->create()
@@ -146,7 +146,7 @@ class AssociateLiabilitiesTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_associates_other_liability_types()
+    public function it_associates_other_liability_types(): void
     {
         $traveler = LixiTraveler::make()->setApplication(
             Application::factory()->create()
@@ -168,7 +168,7 @@ class AssociateLiabilitiesTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_correctly_associates_company_liabilities()
+    public function it_correctly_associates_company_liabilities(): void
     {
         $traveler = LixiTraveler::make()->setApplication(
             Application::factory()->create()
@@ -224,7 +224,7 @@ class AssociateLiabilitiesTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_does_not_associate_liabilities_without_kind()
+    public function it_does_not_associate_liabilities_without_kind(): void
     {
         $traveler = LixiTraveler::make()->setApplication(
             /** @var \App\Models\Application\Application $application */

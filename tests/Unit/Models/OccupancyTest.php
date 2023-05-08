@@ -8,7 +8,7 @@ use Tests\TenantedTestCase;
 class OccupancyTest extends TenantedTestCase
 {
     /** @test */
-    public function it_identifies_the_current_occupancy()
+    public function it_identifies_the_current_occupancy(): void
     {
         /** @var \App\Models\Application\Occupancy $current */
         $current = Occupancy::factory()->current()->create();
@@ -26,7 +26,7 @@ class OccupancyTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_identifies_the_previous_occupancy()
+    public function it_identifies_the_previous_occupancy(): void
     {
         /** @var \App\Models\Application\Occupancy $current */
         $current = Occupancy::factory()->current()->create();
@@ -44,7 +44,7 @@ class OccupancyTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_identifies_rental_property()
+    public function it_identifies_rental_property(): void
     {
         tap(Occupancy::factory()->ownerOccupied()->create(), function (Occupancy $occupancy) {
             $this->assertFalse($occupancy->isRental());
@@ -60,7 +60,7 @@ class OccupancyTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_ensures_correct_rental_identification()
+    public function it_ensures_correct_rental_identification(): void
     {
         tap(Occupancy::factory()->rentingAgent()->create([
             'residential_category' => 'Owner Occupied',

@@ -3,12 +3,13 @@
 namespace App\Rules;
 
 use BadMethodCallException;
-use Illuminate\Contracts\Validation\Rule;
+use Closure;
+use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Support\Str;
 use InvalidArgumentException;
 use Spatie\Enum\Enum;
 
-class AcceptedEnum implements Rule
+class AcceptedEnum implements ValidationRule
 {
     /** @var class-string<\Spatie\Enum\Enum>|callable */
     protected $enum;
@@ -23,18 +24,24 @@ class AcceptedEnum implements Rule
         $this->enum = $enum;
     }
 
-    public function passes($attribute, $value)
+    public function validate(string $attribute, mixed $value, Closure $fail): void
     {
         $this->value = $value;
 
         if ($this->isConfigEnum()) {
-            return $this->validateConfigEnum();
+            if (! $this->validateConfigEnum()) {
+                $fail($this->message());
+            }
+
+            return;
         }
 
-        return $this->validateEnum();
+        if (! $this->validateEnum()) {
+            $fail($this->message());
+        }
     }
 
-    public function message()
+    protected function message()
     {
         $message = 'Invalid enum value for :attribute.';
 

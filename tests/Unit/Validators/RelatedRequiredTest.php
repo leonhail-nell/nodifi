@@ -41,7 +41,7 @@ class RelatedRequiredTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_has_valid_required_records_within_the_bound_range()
+    public function it_has_valid_required_records_within_the_bound_range(): void
     {
         $asset = tap(Asset::factory()->create(), function (Asset $asset) {
             $asset->businesses()->saveMany(
@@ -53,7 +53,7 @@ class RelatedRequiredTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_has_less_required_records_than_the_minimum_required()
+    public function it_has_less_required_records_than_the_minimum_required(): void
     {
         $asset = tap(Asset::factory()->create(), function (Asset $asset) {
             $asset->businesses()->save(
@@ -65,7 +65,7 @@ class RelatedRequiredTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_has_more_required_records_than_the_maximum_allowed()
+    public function it_has_more_required_records_than_the_maximum_allowed(): void
     {
         $asset = tap(Asset::factory()->create(), function (Asset $asset) {
             $asset->businesses()->saveMany(

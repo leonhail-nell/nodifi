@@ -19,9 +19,9 @@ class KycSearchController
             return collect(
                 collect($simpleKycClient->search($request->input('searchTerm'))->data->matches)
             )
-            ->flatten(1)
-            ->map(fn ($result) => SearchResult::fromProvider($result))
-            ->map->toArray();
+                ->flatten(1)
+                ->map(fn ($result) => SearchResult::fromProvider($result))
+                ->map->toArray();
         } catch (SimpleKycClientException|LoginFailedException $e) {
             return response()->json([
                 'error' => $e->getMessage(),

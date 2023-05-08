@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Api;
 use App\Http\Controllers\Controller;
 use App\Nodifi\Service;
 use Exception;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Validation\ValidationException;
 
@@ -41,7 +42,7 @@ class NodifiServicesController extends Controller
         'DeleteFileService',
     ];
 
-    public function run(Request $request, $serviceName)
+    public function run(Request $request, $serviceName): JsonResponse
     {
         Service::$routeName = $serviceName;
 

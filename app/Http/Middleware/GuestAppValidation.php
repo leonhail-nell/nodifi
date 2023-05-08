@@ -6,7 +6,9 @@ use App\Http\Helpers\JsonApi\Resources;
 use App\JsonApi\V1\BaseAuthorizer;
 use App\Permission;
 use Closure;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Symfony\Component\HttpFoundation\Response;
 
 class GuestAppValidation
 {
@@ -15,10 +17,9 @@ class GuestAppValidation
     /**
      * Handle an incoming request.
      *
-     * @param  \Illuminate\Http\Request  $request
      * @return mixed
      */
-    public function handle($request, Closure $next)
+    public function handle(Request $request, Closure $next): Response
     {
         [$resourceType, $id] = parseUrl($request);
 

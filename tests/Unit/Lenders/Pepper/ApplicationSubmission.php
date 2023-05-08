@@ -12,7 +12,7 @@ use Tests\TenantedTestCase;
  * @group Lenders-Submission
  * @group Lenders-Pepper
  */
-abstract class ApplicationSubmissionTest extends TenantedTestCase
+abstract class ApplicationSubmission extends TenantedTestCase
 {
     protected Application $application;
 

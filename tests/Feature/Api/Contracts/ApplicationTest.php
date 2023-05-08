@@ -21,7 +21,7 @@ class ApplicationTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_returns_an_individual_application()
+    public function it_returns_an_individual_application(): void
     {
         /** @var \App\Models\Application\Application $application */
         $application = Application::factory()->create();
@@ -39,7 +39,7 @@ class ApplicationTest extends TenantedTestCase
      *
      * @dataProvider applicationTargetProvider
      */
-    public function it_sets_valid_target_enum_values(?string $target)
+    public function it_sets_valid_target_enum_values(?string $target): void
     {
         /** @var \App\Models\Application\Application $application */
         $application = Application::factory()->create([
@@ -55,7 +55,7 @@ class ApplicationTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_identifies_invalid_target_enum_value()
+    public function it_identifies_invalid_target_enum_value(): void
     {
         /** @var \App\Models\Application\Application $application */
         $application = tap(Application::factory()->make()->setRawAttributes([
@@ -75,7 +75,7 @@ class ApplicationTest extends TenantedTestCase
      *
      * @dataProvider applicationStatusProvider
      */
-    public function it_sets_valid_status_enum_values(?string $status)
+    public function it_sets_valid_status_enum_values(?string $status): void
     {
         /** @var \App\Models\Application\Application $application */
         $application = Application::factory()->create([
@@ -91,7 +91,7 @@ class ApplicationTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_identifies_invalid_status_enum_value()
+    public function it_identifies_invalid_status_enum_value(): void
     {
         /** @var \App\Models\Application\Application $application */
         $application = tap(
@@ -114,7 +114,7 @@ class ApplicationTest extends TenantedTestCase
      *
      * @dataProvider applicationStageProvider
      */
-    public function it_sets_valid_stage_enum_values(?string $stage)
+    public function it_sets_valid_stage_enum_values(?string $stage): void
     {
         /** @var \App\Models\Application\Application $application */
         $application = Application::factory()->create([
@@ -130,7 +130,7 @@ class ApplicationTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_identifies_invalid_stage_enum_value()
+    public function it_identifies_invalid_stage_enum_value(): void
     {
         /** @var \App\Models\Application\Application $application */
         $application = tap(
@@ -149,7 +149,7 @@ class ApplicationTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_returns_the_paginated_list_of_applications()
+    public function it_returns_the_paginated_list_of_applications(): void
     {
         /** @var \Illuminate\Database\Collection<array-key, \App\Models\Application\Application> $applications */
         $applications = Application::factory()->create();
@@ -163,7 +163,7 @@ class ApplicationTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_should_delete_an_application_without_commitment_relation()
+    public function it_should_delete_an_application_without_commitment_relation(): void
     {
         /** @var \Illuminate\Database\Collection<array-key, \App\Models\Application\Application> $applications */
         $application = Application::factory()->create();
@@ -175,7 +175,7 @@ class ApplicationTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_should_return_forbidden_access_when_deleting_an_application_with_commitment_relation()
+    public function it_should_return_forbidden_access_when_deleting_an_application_with_commitment_relation(): void
     {
         /** @var \Illuminate\Database\Collection<array-key, \App\Models\Application\Application> $applications */
         $application = Application::factory()->create([

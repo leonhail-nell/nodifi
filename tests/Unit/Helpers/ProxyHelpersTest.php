@@ -14,7 +14,7 @@ class ProxyHelpersTest extends TestCase
      *
      * @dataProvider britishAmericanProvider
      */
-    public function it_corrects_british_credit_authority_type(string $british, string $american)
+    public function it_corrects_british_credit_authority_type(string $british, string $american): void
     {
         $payload = [
             'type' => 'salesforce-account-provision',
@@ -41,7 +41,7 @@ class ProxyHelpersTest extends TestCase
     }
 
     /** @test */
-    public function it_restricts_length_of_legal_business_name()
+    public function it_restricts_length_of_legal_business_name(): void
     {
         $payload = [
             'type' => 'salesforce-account-provision',
@@ -63,7 +63,7 @@ class ProxyHelpersTest extends TestCase
     }
 
     /** @test */
-    public function it_restricts_length_of_partner_name()
+    public function it_restricts_length_of_partner_name(): void
     {
         $payload = [
             'type' => 'salesforce-account-provision',
@@ -89,7 +89,7 @@ class ProxyHelpersTest extends TestCase
      *
      * @dataProvider clientAgeProvider
      */
-    public function it_calculates_client_age($date, int $age)
+    public function it_calculates_client_age($date, int $age): void
     {
         Carbon::setTestNow('2023-02-24');
 

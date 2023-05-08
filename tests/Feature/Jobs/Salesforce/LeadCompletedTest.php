@@ -48,7 +48,7 @@ class LeadCompletedTest extends TenantedTestCase
     public function it_will_push_to_salesforce_if_lead_is_created(
         string $formType,
         ?string $target
-    ) {
+    ): void {
         $this->app->bind(SalesforceDataController::class, fn () => new FakeSalesforceController(true));
 
         $application = Application::factory()->create();
@@ -108,7 +108,7 @@ class LeadCompletedTest extends TenantedTestCase
     /**
      * @test
      */
-    public function it_will_push_to_salesforce_if_scenario_is_created()
+    public function it_will_push_to_salesforce_if_scenario_is_created(): void
     {
         $this->app->bind(SalesforceDataController::class, fn () => new FakeSalesforceController(true));
 
@@ -158,7 +158,7 @@ class LeadCompletedTest extends TenantedTestCase
      *
      * @dataProvider leadFormTypeProvider
      */
-    public function it_will_dispatch_the_correct_job_if_lead_is_created(string $formType)
+    public function it_will_dispatch_the_correct_job_if_lead_is_created(string $formType): void
     {
         Bus::fake(LeadCompleted::class);
 
@@ -192,7 +192,7 @@ class LeadCompletedTest extends TenantedTestCase
     /**
      * @test
      */
-    public function it_will_trigger_the_lead_completed_job()
+    public function it_will_trigger_the_lead_completed_job(): void
     {
         $this->app->bind(SalesforceDataController::class, fn () => new FakeSalesforceController(true));
 
@@ -232,7 +232,7 @@ class LeadCompletedTest extends TenantedTestCase
     /**
      * @test
      */
-    public function it_will_trigger_the_scenario_completed_job()
+    public function it_will_trigger_the_scenario_completed_job(): void
     {
         $this->app->bind(SalesforceDataController::class, fn () => new FakeSalesforceController(true));
 
@@ -270,7 +270,7 @@ class LeadCompletedTest extends TenantedTestCase
     /**
      * @test
      */
-    public function it_will_trigger_lead_created_event()
+    public function it_will_trigger_lead_created_event(): void
     {
         Event::fake(LeadCreated::class);
 
@@ -311,7 +311,7 @@ class LeadCompletedTest extends TenantedTestCase
      *
      * @dataProvider leadFormSourceProvider
      */
-    public function it_will_send_sms_from_specific_lead_form(string $leadForm)
+    public function it_will_send_sms_from_specific_lead_form(string $leadForm): void
     {
         $this->app->bind(SalesforceDataController::class, fn () => new FakeSalesforceController(true));
 
@@ -366,7 +366,7 @@ class LeadCompletedTest extends TenantedTestCase
     public function it_dispatches_the_job_based_on_default_assister(
         string $config,
         $jobClass
-    ) {
+    ): void {
         $this->app->bind(SalesforceDataController::class, fn () => new FakeSalesforceController(true));
 
         config(['tenants.nodifitestingtenant.assisters.default' => $config]);
@@ -418,7 +418,7 @@ class LeadCompletedTest extends TenantedTestCase
     public function it_will_expand_the_lead_types_except_scenario_after_submitting_to_salesforce(
         string $leadType,
         int $expandedValue
-    ) {
+    ): void {
         SmsSender::fake();
         Mail::fake();
 
@@ -465,7 +465,7 @@ class LeadCompletedTest extends TenantedTestCase
     /**
      * @test
      */
-    public function it_will_push_to_salesforce_with_filenote_when_form_is_agiltity_referral()
+    public function it_will_push_to_salesforce_with_filenote_when_form_is_agiltity_referral(): void
     {
         $this->app->bind(SalesforceDataController::class, fn () => new FakeSalesforceController(true));
 
@@ -518,7 +518,7 @@ class LeadCompletedTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_should_not_expand_scenario_lead()
+    public function it_should_not_expand_scenario_lead(): void
     {
         $this->app->bind(SalesforceDataController::class, fn () => new FakeSalesforceController(true));
 

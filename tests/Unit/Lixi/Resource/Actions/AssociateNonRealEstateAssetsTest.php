@@ -18,7 +18,7 @@ class AssociateNonRealEstateAssetsTest extends TenantedTestCase
     use InvokesActions;
 
     /** @test */
-    public function it_associates_non_real_estate_assets()
+    public function it_associates_non_real_estate_assets(): void
     {
         $traveler = LixiTraveler::make()->setApplication(
             $application = Application::factory()->create()
@@ -43,7 +43,7 @@ class AssociateNonRealEstateAssetsTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_associates_expenses_for_non_real_estate_assets()
+    public function it_associates_expenses_for_non_real_estate_assets(): void
     {
         $traveler = LixiTraveler::make()->setApplication(
             $application = Application::factory()->create()
@@ -68,7 +68,7 @@ class AssociateNonRealEstateAssetsTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_does_not_associate_non_controlling_owners()
+    public function it_does_not_associate_non_controlling_owners(): void
     {
         $traveler = LixiTraveler::make()->setApplication(
             $application = Application::factory()->create()
@@ -121,7 +121,7 @@ class AssociateNonRealEstateAssetsTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_correctly_associates_company_assets()
+    public function it_correctly_associates_company_assets(): void
     {
         $traveler = LixiTraveler::make()->setApplication(
             $application = Application::factory()->create()
@@ -170,7 +170,7 @@ class AssociateNonRealEstateAssetsTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_does_not_resolve_non_real_estate_assets_without_a_kind()
+    public function it_does_not_resolve_non_real_estate_assets_without_a_kind(): void
     {
         $traveler = LixiTraveler::make()->setApplication(
             $application = Application::factory()->create()

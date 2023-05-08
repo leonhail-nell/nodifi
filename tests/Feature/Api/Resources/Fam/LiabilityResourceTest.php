@@ -21,7 +21,7 @@ class LiabilityResourceTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_can_create_a_liability_resource()
+    public function it_can_create_a_liability_resource(): void
     {
         /** @var \App\Models\Application\Application */
         $application = Application::factory()->create();
@@ -59,7 +59,7 @@ class LiabilityResourceTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_can_update_liability_resource()
+    public function it_can_update_liability_resource(): void
     {
         Carbon::setTestNow('2022-11-24 00:00:00');
 
@@ -102,7 +102,7 @@ class LiabilityResourceTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_can_delete_any_liability()
+    public function it_can_delete_any_liability(): void
     {
         /** @var \App\Models\Application\Liability */
         $liability = Liability::factory()->create();

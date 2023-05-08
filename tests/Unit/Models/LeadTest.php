@@ -19,7 +19,7 @@ class LeadTest extends TenantedTestCase
         ?string $loanType,
         ?string $forBusinessPurposes,
         string $expected
-    ) {
+    ): void {
         $this->assertSame($expected, Lead::factory()->make([
             'loan_type' => $loanType,
             'finance_for_business_purposes' => $forBusinessPurposes,
@@ -42,7 +42,7 @@ class LeadTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_identifies_lead_forms()
+    public function it_identifies_lead_forms(): void
     {
         Lead::factory()->tickNFlick()->create();
 
@@ -53,7 +53,7 @@ class LeadTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_handles_empty_form_state()
+    public function it_handles_empty_form_state(): void
     {
         $lead = Lead::factory()->create([
             'form' => null,
@@ -71,7 +71,7 @@ class LeadTest extends TenantedTestCase
         ?string $loanType,
         ?string $forBusinessPurposes,
         string $expected
-    ) {
+    ): void {
         $this->assertSame($expected, Lead::factory()->make([
             'loan_type' => $loanType,
             'finance_for_business_purposes' => $forBusinessPurposes,
@@ -93,7 +93,7 @@ class LeadTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_identifies_qualified_lead_type()
+    public function it_identifies_qualified_lead_type(): void
     {
         $lead = Lead::make([
             'lead_type' => LeadType::qualified(),
@@ -104,7 +104,7 @@ class LeadTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_identifies_bad_credit_lead_type()
+    public function it_identifies_bad_credit_lead_type(): void
     {
         $lead = Lead::make([
             'lead_type' => LeadType::badCredit(),
@@ -122,7 +122,7 @@ class LeadTest extends TenantedTestCase
     public function it_correctly_identifies_the_lead_type(
         ?string $leadType,
         ?string $actual
-    ) {
+    ): void {
         $lead = Lead::factory()->create([
             'lead_type' => $actual,
         ]);

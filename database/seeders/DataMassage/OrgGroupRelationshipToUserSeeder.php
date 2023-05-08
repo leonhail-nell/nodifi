@@ -11,10 +11,8 @@ class OrgGroupRelationshipToUserSeeder extends Seeder
 {
     /**
      * Run the database seeds.
-     *
-     * @return void
      */
-    public function run()
+    public function run(): void
     {
         // * B2C Users
         $this->removeB2CUsersOrg();

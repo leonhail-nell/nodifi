@@ -20,7 +20,7 @@ class IncomeResourceTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_can_create_an_income_resource()
+    public function it_can_create_an_income_resource(): void
     {
         /** @var \App\Models\Application\Application $application */
         $application = Application::factory()->create();
@@ -79,7 +79,7 @@ class IncomeResourceTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_can_update_income_resource()
+    public function it_can_update_income_resource(): void
     {
         $income = Income::factory()->withApplication()->create();
 
@@ -129,7 +129,7 @@ class IncomeResourceTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_can_delete_any_income()
+    public function it_can_delete_any_income(): void
     {
         $income = Income::factory()->withApplication()->create();
 

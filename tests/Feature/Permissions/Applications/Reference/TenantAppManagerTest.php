@@ -9,7 +9,7 @@ use App\User;
  * @group FAM
  * @group FAM-Reference
  */
-class TenantAppManagerTest extends ReferenceResourceTest
+class TenantAppManagerTest extends ReferenceResource
 {
     public function actor(): User
     {
@@ -23,7 +23,7 @@ class TenantAppManagerTest extends ReferenceResourceTest
      *
      * @dataProvider famReferenceResourceProvider
      */
-    public function cannot_create_a_reference_resource(string $resource)
+    public function cannot_create_a_reference_resource(string $resource): void
     {
         parent::cannot_create_a_reference_resource(...func_get_args());
     }
@@ -35,7 +35,7 @@ class TenantAppManagerTest extends ReferenceResourceTest
      *
      * @dataProvider famReferenceResourceProvider
      */
-    public function can_read_a_reference_resource(string $resource)
+    public function can_read_a_reference_resource(string $resource): void
     {
         parent::can_read_a_reference_resource(...func_get_args());
     }
@@ -47,7 +47,7 @@ class TenantAppManagerTest extends ReferenceResourceTest
      *
      * @dataProvider famReferenceResourceProvider
      */
-    public function cannot_update_a_reference_resource(string $resource)
+    public function cannot_update_a_reference_resource(string $resource): void
     {
         parent::cannot_update_a_reference_resource(...func_get_args());
     }
@@ -59,7 +59,7 @@ class TenantAppManagerTest extends ReferenceResourceTest
      *
      * @dataProvider famReferenceResourceProvider
      */
-    public function cannot_delete_a_reference_resource(string $resource)
+    public function cannot_delete_a_reference_resource(string $resource): void
     {
         parent::cannot_delete_a_reference_resource(...func_get_args());
     }

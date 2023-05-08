@@ -27,7 +27,7 @@ class ApplicationLenderQuoteCredentialsTest extends TenantedTestCase
         string $credentialsClass,
         array $resolved,
         string $connectorSlug
-    ) {
+    ): void {
         config(["services.{$lender}" => $defaults]);
 
         /** @var \App\Models\Application\Application $application */
@@ -56,7 +56,7 @@ class ApplicationLenderQuoteCredentialsTest extends TenantedTestCase
         string $credentialsClass,
         array $resolved,
         string $connectorSlug
-    ) {
+    ): void {
         /** @var \App\User $owner */
         $owner = User::factory()->create();
 
@@ -101,7 +101,7 @@ class ApplicationLenderQuoteCredentialsTest extends TenantedTestCase
         string $credentialsClass,
         array $resolved,
         string $connectorSlug
-    ) {
+    ): void {
         /** @var \App\User $creditOfficer */
         $creditOfficer = User::factory()->create();
 

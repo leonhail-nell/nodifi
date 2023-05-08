@@ -9,7 +9,7 @@ use Illuminate\Support\Facades\Date;
 
 class MacquarieServiceabilitySeeder extends Seeder
 {
-    public function run()
+    public function run(): void
     {
         $this->command->info('Seeding Macquarie serviceability data.');
 

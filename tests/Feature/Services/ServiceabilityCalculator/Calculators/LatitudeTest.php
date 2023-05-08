@@ -5,7 +5,7 @@ namespace Tests\Feature\Services\ServiceabilityCalculator\Calculators;
 use App\Nodifi\Serviceability\Calculator\Calculator;
 use App\Nodifi\Serviceability\Calculator\Latitude;
 use App\Nodifi\Serviceability\DataTransferObjects\ServiceabilityInput;
-use Tests\Feature\Services\ServiceabilityCalculator\Calculators\Hems\LatitudeTest as LatitudeHems;
+use Tests\Feature\Services\ServiceabilityCalculator\Calculators\Hems\Latitude as LatitudeHems;
 
 /**
  * @group Serviceability
@@ -21,7 +21,7 @@ class LatitudeTest extends LatitudeHems
     }
 
     /** @test */
-    public function it_identifies_calculator_defaults()
+    public function it_identifies_calculator_defaults(): void
     {
         $calculator = $this->calculator($this->serviceabilityInput());
 

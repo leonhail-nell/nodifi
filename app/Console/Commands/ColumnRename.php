@@ -52,7 +52,7 @@ class ColumnRename extends Command
      *
      * @return mixed
      */
-    public function handle()
+    public function handle(): int
     {
         $this->resource = $this->argument('resource');
         $tableName = Resources::getTable($this->resource);
@@ -68,7 +68,7 @@ class ColumnRename extends Command
         if (count($this->origColumns) != count($this->newColumns)) {
             Console::alert('Old and New Columns Count does not match.');
 
-            return 1;
+            return static::FAILURE;
         }
 
         // 1) Creates and runs  migration file to update the column(s) and the fields table
@@ -93,6 +93,8 @@ class ColumnRename extends Command
         for ($idx = 0; $idx < count($this->origColumns); $idx++) {
             Console::info("[$tableName] {$this->origColumns[$idx]} => {$this->newColumns[$idx]}");
         }
+
+        return static::SUCCESS;
     }
 
     private function createRunRenameMigration($tableName, $oldCols, $newCols, $tenant)

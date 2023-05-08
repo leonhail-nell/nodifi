@@ -8,6 +8,7 @@ use App\Http\Requests\Api\Auth\ForgotPasswordRequest;
 use App\Traits\EmailData;
 use App\User;
 use Illuminate\Foundation\Auth\SendsPasswordResetEmails;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\Password;
 
@@ -27,7 +28,7 @@ class ForgotPasswordController extends Controller
     use EmailData;
     use SendsPasswordResetEmails;
 
-    public function forgotPassword(ForgotPasswordRequest $request)
+    public function forgotPassword(ForgotPasswordRequest $request): JsonResponse
     {
         $this->sendResetEmail($request->validated());
 

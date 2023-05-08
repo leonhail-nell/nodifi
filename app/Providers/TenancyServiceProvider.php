@@ -98,7 +98,7 @@ class TenancyServiceProvider extends ServiceProvider
         ];
     }
 
-    public function register()
+    public function register(): void
     {
         /** @var \Stancl\Tenancy\Tenancy */
         $tenancy = $this->app->make(Tenancy::class);
@@ -110,7 +110,7 @@ class TenancyServiceProvider extends ServiceProvider
         });
     }
 
-    public function boot()
+    public function boot(): void
     {
         $this->bootEvents();
         $this->mapRoutes();
@@ -135,9 +135,8 @@ class TenancyServiceProvider extends ServiceProvider
 
     protected function mapRoutes()
     {
-        if (file_exists(base_path('routes/tenant.php'))) {
-            Route::namespace(static::$controllerNamespace)
-                ->group(base_path('routes/tenant.php'));
+        if (file_exists($path = base_path('routes/tenant.php'))) {
+            Route::namespace(static::$controllerNamespace)->group($path);
         }
     }
 

@@ -4,16 +4,16 @@ namespace Tests\Unit\Lixi\Resource\Mapping;
 
 use App\Nodifi\Lixi\Resources\Package\Content\Application\Household\ExpenseDetails;
 use Illuminate\Testing\Assert;
-use Tests\Unit\Lixi\Resource\MappingTest;
+use Tests\Unit\Lixi\Resource\Mapping;
 
 /**
  * @group Lixi
  * @group Lixi-Mapping
  */
-class ExpenseDetailsTest extends MappingTest
+class ExpenseDetailsTest extends Mapping
 {
     /** @test */
-    public function it_correctly_maps_expense_details()
+    public function it_correctly_maps_expense_details(): void
     {
         $expenseDetails = new ExpenseDetails($this->fixture('expense-details'));
 
@@ -46,7 +46,7 @@ class ExpenseDetailsTest extends MappingTest
     }
 
     /** @test */
-    public function it_correctly_handles_no_expenses()
+    public function it_correctly_handles_no_expenses(): void
     {
         $expenseDetails = new ExpenseDetails();
 

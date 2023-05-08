@@ -12,11 +12,8 @@ class UserLoggedIn
     /**
      * Handle the event.
      * Reference : https://laravel.com/docs/6.x/passport#events.
-     *
-     * @param  object  $event
-     * @return void
      */
-    public function handle($event)
+    public function handle(object $event): void
     {
         $eventLog = new EventLogController();
 

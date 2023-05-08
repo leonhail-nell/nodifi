@@ -9,7 +9,7 @@ use Tests\TenantedTestCase;
 class ValidationRuleTest extends TenantedTestCase
 {
     /** @test */
-    public function it_identifies_a_laravel_validation_rule()
+    public function it_identifies_a_laravel_validation_rule(): void
     {
         $this->assertTrue(
             ValidationRule::factory()->laravel()->make()->isLaravel()
@@ -21,7 +21,7 @@ class ValidationRuleTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_identifies_the_field_rule_name()
+    public function it_identifies_the_field_rule_name(): void
     {
         /** @var \App\Models\Application\ValidationRule $rule */
         $rule = ValidationRule::factory()->create([

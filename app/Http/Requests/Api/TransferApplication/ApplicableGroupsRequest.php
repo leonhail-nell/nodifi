@@ -6,7 +6,7 @@ use Illuminate\Validation\Rule;
 
 class ApplicableGroupsRequest extends ApplicabilityRequest
 {
-    public function rules()
+    public function rules(): array
     {
         return [
             'owner-id' => [

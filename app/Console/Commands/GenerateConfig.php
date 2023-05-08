@@ -11,7 +11,7 @@ class GenerateConfig extends Command
 
     protected $description = 'Generates A Flex Config and saves it in Flows';
 
-    public function handle()
+    public function handle(): void
     {
         GenerateFlowConfig::dispatch($this->option('tenants'), $this->option('id'));
 

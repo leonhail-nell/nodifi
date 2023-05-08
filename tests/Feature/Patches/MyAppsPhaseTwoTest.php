@@ -14,7 +14,7 @@ use Tests\TenantedTestCase;
 class MyAppsPhaseTwoTest extends TenantedTestCase
 {
     /** @test */
-    public function checks_when_status_is_NULL_or_stage_is_NULL_and_sflead_is_NOT_NULL()
+    public function checks_when_status_is_NULL_or_stage_is_NULL_and_sflead_is_NOT_NULL(): void
     {
         // setup status="Review" and stage = "Application Review"
         $application = Application::factory()->create();
@@ -32,7 +32,7 @@ class MyAppsPhaseTwoTest extends TenantedTestCase
     }
 
     /** @test */
-    public function checks_when_lead_expanded_is_NOT_1_and_lead_form_is_SCENARIO_and_sflead_is_NULL()
+    public function checks_when_lead_expanded_is_NOT_1_and_lead_form_is_SCENARIO_and_sflead_is_NULL(): void
     {
         // setup status="Draft" and stage = "Active"
         $application = Application::factory()->create();
@@ -70,7 +70,7 @@ class MyAppsPhaseTwoTest extends TenantedTestCase
     }
 
     /** @test */
-    public function checks_when_lead_expanded_is_1_and_lead_form_is_SCENARIO_and_sflead_is_NULL()
+    public function checks_when_lead_expanded_is_1_and_lead_form_is_SCENARIO_and_sflead_is_NULL(): void
     {
         // setup status="Draft" and stage = "Active"
         $application = Application::factory()->create();
@@ -93,7 +93,7 @@ class MyAppsPhaseTwoTest extends TenantedTestCase
     }
 
     /** @test */
-    public function checks_when_status_has_value_and_stage_has_value_should_retain_the_same_value()
+    public function checks_when_status_has_value_and_stage_has_value_should_retain_the_same_value(): void
     {
         $application = Application::factory()->create();
         DB::table('subs')->insert([
@@ -110,7 +110,7 @@ class MyAppsPhaseTwoTest extends TenantedTestCase
     }
 
     /** @test */
-    public function checks_when_status_is_CLOSED_and_stage_is_LOST()
+    public function checks_when_status_is_CLOSED_and_stage_is_LOST(): void
     {
         $application = Application::factory()->create();
         DB::table('subs')->insert([
@@ -127,7 +127,7 @@ class MyAppsPhaseTwoTest extends TenantedTestCase
     }
 
     /** @test */
-    public function checks_when_status_is_CLOSED_and_stage_is_WON()
+    public function checks_when_status_is_CLOSED_and_stage_is_WON(): void
     {
         $application = Application::factory()->create();
         DB::table('subs')->insert([
@@ -144,7 +144,7 @@ class MyAppsPhaseTwoTest extends TenantedTestCase
     }
 
     /** @test */
-    public function checks_when_status_is_NEW_OR_stage_is_OPEN()
+    public function checks_when_status_is_NEW_OR_stage_is_OPEN(): void
     {
         $application = Application::factory()->create();
         DB::table('subs')->insert([
@@ -172,7 +172,7 @@ class MyAppsPhaseTwoTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_maps_application_to_application_fields_correctly()
+    public function it_maps_application_to_application_fields_correctly(): void
     {
         $application1 = Application::factory()->create([
             'created_at' => '2021-05-27 23:58:45',
@@ -189,7 +189,7 @@ class MyAppsPhaseTwoTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_maps_subs_to_application_fields_correctly()
+    public function it_maps_subs_to_application_fields_correctly(): void
     {
         $application = Application::factory()->create();
         $subs = Sub::factory()->create([
@@ -251,7 +251,7 @@ class MyAppsPhaseTwoTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_maps_subs_to_calculations_fields_correctly()
+    public function it_maps_subs_to_calculations_fields_correctly(): void
     {
         $application = Application::factory()->create([]);
         $subs = Sub::factory()->create([
@@ -280,7 +280,7 @@ class MyAppsPhaseTwoTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_maps_subs_to_assister_submissions_fields_correctly()
+    public function it_maps_subs_to_assister_submissions_fields_correctly(): void
     {
         $application = Application::factory()->create();
         $sf = [
@@ -306,7 +306,7 @@ class MyAppsPhaseTwoTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_maps_subs_to_loans_fields_correctly()
+    public function it_maps_subs_to_loans_fields_correctly(): void
     {
         $application = Application::factory()->create();
         $subs = Sub::factory()->create([
@@ -346,7 +346,7 @@ class MyAppsPhaseTwoTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_does_not_overwrite_existing_loan_fields_with_null_subs_values()
+    public function it_does_not_overwrite_existing_loan_fields_with_null_subs_values(): void
     {
         $application = Application::factory()->create([
 

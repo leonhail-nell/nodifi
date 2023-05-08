@@ -20,10 +20,8 @@ class FLEX1_6477Seeder extends Seeder
      * !! This seeder is ONLY TEST data for said flex feature.
      *
      * Run the database seeds.
-     *
-     * @return void
      */
-    public function run()
+    public function run(): void
     {
         $this->batchPrefix = substr(md5(microtime()), rand(0, 26), 3); // produces random 3 character alpha/numeric string
 

@@ -22,7 +22,7 @@ class PepperTest extends TenantedTestCase
     use HasPayloads;
     use MatchesSnapshots;
 
-    public function setUp(): void
+    protected function setUp(): void
     {
         parent::setUp();
 
@@ -34,7 +34,7 @@ class PepperTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_builds_request_from_application_asset()
+    public function it_builds_request_from_application_asset(): void
     {
         $application = Application::firstWhere('guid', SubmittableApplicationsTestSeeder::APPLICATION_SECURED_PEPPER);
 

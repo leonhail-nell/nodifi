@@ -12,7 +12,7 @@ class DataHelpersTest extends TestCase
      *
      * @dataProvider emptyItemsArrayProvider
      */
-    public function it_removes_empty_items_from_an_array($input, $expected)
+    public function it_removes_empty_items_from_an_array($input, $expected): void
     {
         $this->assertEqualsCanonicalizing($expected, DataHelpers::removeEmptyItemsFromArray($input));
     }

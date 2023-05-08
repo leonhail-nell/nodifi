@@ -50,7 +50,7 @@ class RelatedRequiredByKindsTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_has_valid_related_records_within_the_bound_range()
+    public function it_has_valid_related_records_within_the_bound_range(): void
     {
         /** @var \App\Models\Application\Asset $asset */
         $asset = tap(Asset::factory()->create(), function (Asset $asset) {
@@ -65,7 +65,7 @@ class RelatedRequiredByKindsTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_has_valid_related_records_from_other_kind_group_as_kind_is_not_validated()
+    public function it_has_valid_related_records_from_other_kind_group_as_kind_is_not_validated(): void
     {
         /** @var \App\Models\Application\Asset $asset */
         $asset = tap(Asset::factory()->create(), function (Asset $asset) {
@@ -76,7 +76,7 @@ class RelatedRequiredByKindsTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_has_valid_related_records_below_the_minimum_required()
+    public function it_has_valid_related_records_below_the_minimum_required(): void
     {
         /** @var \App\Models\Application\Asset $asset */
         $asset = tap(Asset::factory()->create(), function (Asset $asset) {
@@ -91,7 +91,7 @@ class RelatedRequiredByKindsTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_has_valid_related_kinds_above_the_maximum_allowed()
+    public function it_has_valid_related_kinds_above_the_maximum_allowed(): void
     {
         /** @var \App\Models\Application\Asset $asset */
         $asset = tap(Asset::factory()->create(), function (Asset $asset) {

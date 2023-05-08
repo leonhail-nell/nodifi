@@ -11,10 +11,8 @@ class PartFactory extends Factory
 {
     /**
      * Define the model's default state.
-     *
-     * @return array
      */
-    public function definition()
+    public function definition(): array
     {
         return [
             'priority' => $this->faker->numberBetween(0, 32767),

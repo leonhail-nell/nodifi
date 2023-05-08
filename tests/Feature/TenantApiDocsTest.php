@@ -11,7 +11,7 @@ class TenantApiDocsTest extends TenantedTestCase
      *
      * @dataProvider environmentProvider
      */
-    public function should_forbid_access_to_api_root_docs_when_env_is_not_local(string $env, int $statusCode)
+    public function should_forbid_access_to_api_root_docs_when_env_is_not_local(string $env, int $statusCode): void
     {
         app()->detectEnvironment(fn () => $env);
 
@@ -24,7 +24,7 @@ class TenantApiDocsTest extends TenantedTestCase
      *
      * @dataProvider environmentProvider
      */
-    public function should_forbid_access_to_api_docs_when_env_is_not_local(string $env, int $rootStatusCode, int $nonRootStatusCode)
+    public function should_forbid_access_to_api_docs_when_env_is_not_local(string $env, int $rootStatusCode, int $nonRootStatusCode): void
     {
         app()->detectEnvironment(fn () => $env);
 

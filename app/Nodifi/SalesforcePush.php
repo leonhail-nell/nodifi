@@ -277,11 +277,6 @@ abstract class SalesforcePush
                     'sf-file-note' => $sf_file_note_id,
                 ],
             ]);
-
-            Log::info('Created File Note in Salesforce. ', [
-                'application_id' => $this->application->id,
-                'sf_file_note_id' => $sf_file_note_id,
-            ]);
         }
     }
 }

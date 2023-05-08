@@ -3,33 +3,31 @@
 namespace App\Rules;
 
 use App\User;
-use Illuminate\Contracts\Validation\Rule;
+use Closure;
+use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\Request;
 
-class SingleConnectorOfType implements Rule
+class SingleConnectorOfType implements ValidationRule
 {
     public function __construct(
         protected Request $request
     ) {
     }
 
-    public function passes($attribute, $value)
+    public function validate(string $attribute, mixed $value, Closure $fail): void
     {
         if (! $owner = $this->owner()) {
             // If the user is invalid it should be validated in other rules.
-            return true;
+            return;
         }
 
-        return $owner
+        if ($owner
             ->ownedConnectors()
             ->whereHas('type', fn (Builder $query) => $query->where('slug', $value))
-            ->doesntExist();
-    }
-
-    public function message()
-    {
-        return 'User already has a connector for this connector type.';
+            ->exists()) {
+            $fail('User already has a connector for this connector type.');
+        }
     }
 
     private function owner(): ?User

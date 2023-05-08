@@ -38,7 +38,7 @@ class CredentialsTest extends TenantedTestCase
         string $credentialClass,
         array $settings,
         array $expected
-    ) {
+    ): void {
         /** @var \App\Models\Application\Connector $connector */
         $connector = Connector::factory()->create([
             'settings' => call_user_func_array([$credentialClass, 'make'], [$settings]),
@@ -53,7 +53,7 @@ class CredentialsTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_handles_a_connector_without_settings()
+    public function it_handles_a_connector_without_settings(): void
     {
         /** @var \App\Models\Application\Connector $connector */
         $connector = Connector::factory()->create();
@@ -62,7 +62,7 @@ class CredentialsTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_allows_direct_property_access_to_real_mapped_properties()
+    public function it_allows_direct_property_access_to_real_mapped_properties(): void
     {
         $class = new class extends Credentials
         {
@@ -94,7 +94,7 @@ class CredentialsTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_requires_mapping_of_credential_keys_to_real_properties()
+    public function it_requires_mapping_of_credential_keys_to_real_properties(): void
     {
         $class = new class extends Credentials
         {
@@ -117,7 +117,7 @@ class CredentialsTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_disallows_setting_of_arbitrary_properties()
+    public function it_disallows_setting_of_arbitrary_properties(): void
     {
         $class = new class extends Credentials
         {
@@ -140,7 +140,7 @@ class CredentialsTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_disallows_direct_credential_access()
+    public function it_disallows_direct_credential_access(): void
     {
         $nowFinance = NowFinanceUnsecured::make([
             'token-key' => 'the token key',
@@ -160,7 +160,7 @@ class CredentialsTest extends TenantedTestCase
         string $connectorType,
         string $credentialClass,
         array $credentials
-    ) {
+    ): void {
         try {
             call_user_func([$credentialClass, 'make'], []);
         } catch (ValidationException $e) {
@@ -184,7 +184,7 @@ class CredentialsTest extends TenantedTestCase
         string $lender,
         array $config,
         array $defaults
-    ) {
+    ): void {
         config(["services.{$lender}" => $config]);
 
         $credentials = Credentials::defaultFor($lenderQuoteAlgorithm);
@@ -194,7 +194,7 @@ class CredentialsTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_handles_missing_lender_quote_algorithm()
+    public function it_handles_missing_lender_quote_algorithm(): void
     {
         $this->expectException(CredentialsException::class);
 
@@ -212,7 +212,7 @@ class CredentialsTest extends TenantedTestCase
         string $lender,
         array $config,
         array $defaults
-    ) {
+    ): void {
         config(["services.{$lender}" => $config]);
 
         $credentials = Credentials::defaultFor($lenderQuoteAlgorithm);
@@ -222,7 +222,7 @@ class CredentialsTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_describes_the_credentials_object()
+    public function it_describes_the_credentials_object(): void
     {
         $this->assertSame(
             'Required credential values are: `token-key`',
@@ -251,7 +251,7 @@ class CredentialsTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_throws_exception_when_plenti_experience_not_set()
+    public function it_throws_exception_when_plenti_experience_not_set(): void
     {
         $this->expectException(RuntimeException::class);
 
@@ -269,7 +269,7 @@ class CredentialsTest extends TenantedTestCase
     public function it_remaps_old_lender_credentials_to_new_classes(
         string $fixture,
         string $credentialsClass
-    ) {
+    ): void {
         $id = DB::table('connectors')->insertGetId([
             'settings' => $this->app->make(Encrypter::class)->encrypt($this->fixture($fixture)),
         ]);
@@ -291,7 +291,7 @@ class CredentialsTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_resolves_default_simple_kyc_credentials()
+    public function it_resolves_default_simple_kyc_credentials(): void
     {
         config(['services.simplekyc.verify_api' => [
             'username' => 'keanu reeves',

@@ -5,54 +5,34 @@ namespace Tests;
 use App\Tenant;
 use Database\Seeders\DatabaseSeeder;
 use Database\Seeders\Tests\TestingSeeder;
-use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Foundation\Testing\DatabaseTransactions;
 use Illuminate\Routing\Middleware\ThrottleRequests;
-use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\App;
-use Illuminate\Support\Facades\Config;
 use Tests\Concerns\AuthenticatesApiUsers;
 use Tests\Concerns\CleansUpTenants;
+use Tests\Concerns\CreatesTenants;
 use Tests\Concerns\HasPayloads;
 
 abstract class TenantedTestCase extends TestCase
 {
     use AuthenticatesApiUsers;
     use CleansUpTenants;
+    use CreatesTenants;
+    use DatabaseTransactions;
     use HasPayloads;
-    use RefreshDatabase;
 
     /** @var class-string[] */
     protected array $seeders = [];
 
-    public function createTenant(
-        array $data = [],
-        string $domain = 'nodifi.testing.localhost',
-        bool $createDatabase = false
-    ): Tenant {
-        $tenant = with(Tenant::make(array_merge($data, [
-            'name' => 'Nodifi Testing Tenant',
-        ])), function (Tenant $tenant) use ($domain, $createDatabase) {
-            $tenant->setInternal('create_database', $createDatabase);
-            $tenant->save();
-
-            $tenant->addDomains($domain);
-
-            return $tenant;
-        });
-
-        if (! $tenant->database()->manager()->databaseExists($tenant->database()->getName())) {
-            $tenant->database()->manager()->createDatabase($tenant);
-        }
-
-        return $tenant;
-    }
+    protected $connectionsToTransact = ['central'];
 
     protected function setUp(): void
     {
         parent::setUp();
 
-        Config::set([
-            'tenancy.database.prefix' => config('tenancy.database.prefix') ?: 'test_dat_',
+        // Don't use the ThrottleRequests middleware, as we will otherwise hit limits. Repeatedly.
+        $this->withoutMiddleware([
+            ThrottleRequests::class,
         ]);
 
         $this->beforeInitialisingUniversalTenant();
@@ -62,11 +42,6 @@ abstract class TenantedTestCase extends TestCase
         $this->initUniversalTenant();
 
         $this->afterInitialisingUniversalTenant();
-
-        // Don't use the ThrottleRequests middleware, as we will otherwise hit limits. Repeatedly.
-        $this->withoutMiddleware([
-            ThrottleRequests::class,
-        ]);
     }
 
     protected function tearDown(): void
@@ -78,17 +53,14 @@ abstract class TenantedTestCase extends TestCase
 
     protected function initUniversalTenant(): Tenant
     {
-        /** @var \App\Tenant */
-        $tenants = tenancy()->model();
-
         if (! isset(TenantDatabaseState::$tenant) ||
             // Handle scenarios where an errant RefreshDatabase trait can recreate the central database
-            $tenants->where('id', TenantDatabaseState::UNIVERSAL_TENANT_ID)->doesntExist()
+            Tenant::where('id', TenantDatabaseState::id())->doesntExist()
         ) {
-            if (! TenantDatabaseState::$tenant = $tenants->find(TenantDatabaseState::UNIVERSAL_TENANT_ID)) {
+            if (! TenantDatabaseState::$tenant = Tenant::find(TenantDatabaseState::id())) {
                 TenantDatabaseState::$tenant = $this->createTenant([
-                    'id' => TenantDatabaseState::UNIVERSAL_TENANT_ID,
-                    'name' => 'Nodifi Testing Tenant',
+                    'id' => TenantDatabaseState::id(),
+                    'data->name' => 'Nodifi Testing Tenant',
                 ]);
             }
         }
@@ -110,20 +82,19 @@ abstract class TenantedTestCase extends TestCase
 
     protected function prepareDomain(): void
     {
-        /** @var \Stancl\Tenancy\Contracts\Domain|null */
-        $domain = Arr::first(TenantDatabaseState::$tenant->domains);
+        $domain = tenant()->domains->first()?->domain;
 
-        App::make('url')->forceRootUrl("http://{$domain->domain}");
+        App::make('url')->forceRootUrl("http://{$domain}");
     }
 
     public function prepareTenantDatabase(?Tenant $tenant = null): void
     {
-        if (! TenantDatabaseState::shouldMigrate()) {
+        if (! TenantDatabaseState::shouldMigrate($tenant)) {
             return;
         }
 
         $this->artisan('tenants:migrate-fresh', [
-            '--tenants' => [$tenant->id ?? TenantDatabaseState::$tenant->id],
+            '--tenants' => [$tenant->id ?? tenant()->id],
         ]);
 
         foreach ([
@@ -131,7 +102,7 @@ abstract class TenantedTestCase extends TestCase
             TestingSeeder::class,
         ] as $seeder) {
             $this->artisan('tenants:seed', [
-                '--tenants' => [$tenant->id ?? TenantDatabaseState::$tenant->id],
+                '--tenants' => [$tenant->id ?? tenant()->id],
                 '--class' => $seeder,
             ]);
         }
@@ -181,7 +152,8 @@ abstract class TenantedTestCase extends TestCase
      */
     protected function beforeInitialisingUniversalTenant(): void
     {
-        // ...
+        // Migrate central database
+        $this->artisan('migrate');
     }
 
     /**
@@ -198,7 +170,7 @@ abstract class TenantedTestCase extends TestCase
         tap(tenant(), function (Tenant $tenant) use ($domain) {
             $tenant->domains()->delete();
 
-            $tenant->domains()->create([
+            $tenant->domains()->firstOrCreate([
                 'domain' => $domain,
             ]);
 

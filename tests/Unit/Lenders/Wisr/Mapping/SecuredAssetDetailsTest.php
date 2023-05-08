@@ -9,7 +9,7 @@ use App\Nodifi\Enum\Values\LoanType;
 use App\Nodifi\Enum\Values\Lookups\Wisr\VehicleCondition;
 use Spatie\Enum\Phpunit\EnumAssertions;
 use Spatie\Snapshots\MatchesSnapshots;
-use Tests\Unit\Lenders\Wisr\ApplicationSubmissionTest;
+use Tests\Unit\Lenders\Wisr\ApplicationSubmission;
 
 /**
  * @group Lenders
@@ -17,12 +17,12 @@ use Tests\Unit\Lenders\Wisr\ApplicationSubmissionTest;
  * @group Lenders-Wisr
  * @group Lenders-Wisr-Mapping
  */
-final class SecuredAssetDetailsTest extends ApplicationSubmissionTest
+final class SecuredAssetDetailsTest extends ApplicationSubmission
 {
     use MatchesSnapshots;
 
     /** @test */
-    public function it_correctly_maps_secured_asset_details()
+    public function it_correctly_maps_secured_asset_details(): void
     {
         $application = $this->traveler->getApplication();
 
@@ -32,7 +32,7 @@ final class SecuredAssetDetailsTest extends ApplicationSubmissionTest
     }
 
     /** @test */
-    public function it_handles_null_secured_asset_details()
+    public function it_handles_null_secured_asset_details(): void
     {
         $application = $this->traveler->getApplication();
         $application->loan->update([
@@ -44,7 +44,7 @@ final class SecuredAssetDetailsTest extends ApplicationSubmissionTest
     }
 
     /** @test */
-    public function it_handles_empty_secured_asset_object_when_unsecured_loan()
+    public function it_handles_empty_secured_asset_object_when_unsecured_loan(): void
     {
         $application = $this->traveler->getApplication();
         $application->loan->update([
@@ -85,7 +85,7 @@ final class SecuredAssetDetailsTest extends ApplicationSubmissionTest
      */
     public function it_computes_approxiamte_age_correctly(
         int $yearOfManufacture, int $expected
-    ) {
+    ): void {
         $application = $this->traveler->getApplication();
         $application->purchases()->first()->update([
             'year_of_manufacture' => $yearOfManufacture,

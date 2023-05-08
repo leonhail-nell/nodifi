@@ -4,6 +4,7 @@ namespace App\Logging;
 
 use Illuminate\Http\Request;
 use Illuminate\Log\Logger;
+use Monolog\LogRecord;
 
 class RequestTraceContextFormatter
 {
@@ -14,9 +15,9 @@ class RequestTraceContextFormatter
 
     public function __invoke(Logger $logger)
     {
-        $logger->pushProcessor(function (array $record): array {
+        $logger->pushProcessor(function (LogRecord $record): LogRecord {
             if ($trace = $this->request->header('X-Request-ID')) {
-                $record['extra']['trace'] = $trace;
+                $record->extra['extra']['trace'] = $trace;
             }
 
             return $record;

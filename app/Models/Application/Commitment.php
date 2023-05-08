@@ -42,7 +42,7 @@ class Commitment extends Model
     public static function scopeTermsForGroup($query, string $groupSlug): ?self
     {
         return $query->whereHas('terms.termGroups', fn ($q) => $q->where('slug', $groupSlug))
-                ->with('terms')->first();
+            ->with('terms')->first();
     }
 
     /*

@@ -8,7 +8,6 @@ use App\Http\Helpers\JsonApi\Filters\ComplexFilter;
 use App\Http\Helpers\JsonApi\Resources;
 use CloudCreativity\LaravelJsonApi\Eloquent\AbstractAdapter;
 use CloudCreativity\LaravelJsonApi\Pagination\StandardStrategy;
-use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Collection;
 
 class BaseAdapter extends AbstractAdapter
@@ -50,11 +49,7 @@ class BaseAdapter extends AbstractAdapter
         $this->includePaths = Helper::getIncludePaths($this->resourceType);
     }
 
-    /**
-     * @param  Builder  $query
-     * @return void
-     */
-    protected function filter($query, Collection $filters)
+    protected function filter($query, Collection $filters): void
     {
         $this->authFilter($query);
         (new ComplexFilter($this->resourceType, $query, $filters))->run();
@@ -68,19 +63,12 @@ class BaseAdapter extends AbstractAdapter
         return (new AuthFilter($this->resourceType, $query))->run();
     }
 
-    /**
-     * @param  string|null  $modelKey
-     * @return HasMany
-     */
-    protected function hasMany($modelKey = null)
+    protected function hasMany($modelKey = null): HasMany
     {
         return new HasMany($modelKey ?: $this->guessRelation()); // uses our own HasMany class
     }
 
-    /**
-     * @return string
-     */
-    protected function guessRelation()
+    protected function guessRelation(): string
     {
         [$one, $two, $caller] = debug_backtrace(DEBUG_BACKTRACE_IGNORE_ARGS, 3);
 

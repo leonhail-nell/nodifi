@@ -9,7 +9,7 @@ use Tests\TestCase;
 class PatchedModelFieldTest extends TestCase
 {
     /** @test */
-    public function it_patches_a_single_property_in_a_patched_field()
+    public function it_patches_a_single_property_in_a_patched_field(): void
     {
         $patchModel = PatchModel::make([
             'patched_field' => [
@@ -31,7 +31,7 @@ class PatchedModelFieldTest extends TestCase
     }
 
     /** @test */
-    public function it_patches_a_single_property_in_a_nested_patched_field()
+    public function it_patches_a_single_property_in_a_nested_patched_field(): void
     {
         $patchModel = PatchModel::make([
             'patched_field' => [
@@ -61,7 +61,7 @@ class PatchedModelFieldTest extends TestCase
     }
 
     /** @test */
-    public function it_can_empty_a_patched_field()
+    public function it_can_empty_a_patched_field(): void
     {
         $patchModel = PatchModel::make([
             'patched_field' => [
@@ -81,7 +81,7 @@ class PatchedModelFieldTest extends TestCase
     }
 
     /** @test */
-    public function it_can_set_a_single_property_null()
+    public function it_can_set_a_single_property_null(): void
     {
         $patchModel = PatchModel::make([
             'patched_field' => [

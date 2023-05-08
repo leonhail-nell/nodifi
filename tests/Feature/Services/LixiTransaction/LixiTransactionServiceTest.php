@@ -32,7 +32,7 @@ class LixiTransactionServiceTest extends TenantedTestCase
     use AuthenticatesApiUsers;
 
     /** @test */
-    public function it_can_ingest_a_lixi_package()
+    public function it_can_ingest_a_lixi_package(): void
     {
         Event::fake(TriggeredService::class);
 
@@ -86,7 +86,7 @@ class LixiTransactionServiceTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_only_attaches_the_request_user_if_the_setting_is_enabled()
+    public function it_only_attaches_the_request_user_if_the_setting_is_enabled(): void
     {
         Event::fake(TriggeredService::class);
 
@@ -128,7 +128,7 @@ class LixiTransactionServiceTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_defaults_to_consumer_asset_finance_when_loan_type_is_not_specified()
+    public function it_defaults_to_consumer_asset_finance_when_loan_type_is_not_specified(): void
     {
         /** @var \App\User $actor */
         $actor = tap($this->resolveActor('admin'), function (User $actor) {
@@ -163,7 +163,7 @@ class LixiTransactionServiceTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_returns_the_nodifi_cloud_url_for_a_valid_package_on_creation()
+    public function it_returns_the_nodifi_cloud_url_for_a_valid_package_on_creation(): void
     {
         Storage::fake();
 
@@ -209,7 +209,7 @@ class LixiTransactionServiceTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_creates_an_empty_people_record_if_no_person_applicant_resources_exist()
+    public function it_creates_an_empty_people_record_if_no_person_applicant_resources_exist(): void
     {
         /** @var \App\User $actor */
         $actor = tap($this->resolveActor('admin'), function (User $actor) {
@@ -253,7 +253,7 @@ class LixiTransactionServiceTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_creates_an_application_resource_for_a_valid_package()
+    public function it_creates_an_application_resource_for_a_valid_package(): void
     {
         Storage::fake();
         Event::fake(TriggeredService::class);
@@ -340,7 +340,7 @@ class LixiTransactionServiceTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_identifies_a_tick_n_flick_individual_application()
+    public function it_identfies_a_tick_n_flick_application(): void
     {
         Storage::fake();
         Event::fake([
@@ -512,7 +512,7 @@ class LixiTransactionServiceTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_preferences_tick_n_flick_when_introducer_and_loan_writer_are_present()
+    public function it_preferences_tick_n_flick_when_introducer_and_loan_writer_are_present(): void
     {
         Storage::fake();
         Event::fake([
@@ -575,7 +575,7 @@ class LixiTransactionServiceTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_requires_one_of_loan_writer_or_introducer()
+    public function it_requires_one_of_loan_writer_or_introducer(): void
     {
         Storage::fake();
         Event::fake([
@@ -618,12 +618,12 @@ class LixiTransactionServiceTest extends TenantedTestCase
                     'id' => $actor->getKey(),
                 ],
             ])
-        ->assertJsonValidationErrors([
-            'lixi.Package.Content.Application.SalesChannel.LoanWriter',
-            'lixi.Package.Content.Application.SalesChannel.LoanWriter.Contact.@Email',
-            'lixi.Package.Content.Application.SalesChannel.Introducer',
-            'lixi.Package.Content.Application.SalesChannel.Introducer.@IntroducerID',
-        ]);
+            ->assertJsonValidationErrors([
+                'lixi.Package.Content.Application.SalesChannel.LoanWriter',
+                'lixi.Package.Content.Application.SalesChannel.LoanWriter.Contact.@Email',
+                'lixi.Package.Content.Application.SalesChannel.Introducer',
+                'lixi.Package.Content.Application.SalesChannel.Introducer.@IntroducerID',
+            ]);
 
         $this->assertDatabaseCount(Application::class, 0);
 
@@ -637,7 +637,7 @@ class LixiTransactionServiceTest extends TenantedTestCase
      */
     public function it_requires_a_valid_person_applicant_is_specified(
         callable $destructor
-    ) {
+    ): void {
         Storage::fake();
         Event::fake(TriggeredService::class);
 
@@ -670,9 +670,9 @@ class LixiTransactionServiceTest extends TenantedTestCase
                     'id' => $actor->getKey(),
                 ],
             ])
-        ->assertJsonValidationErrors([
-            'lixi.Package.Content.Application.PersonApplicant',
-        ]);
+            ->assertJsonValidationErrors([
+                'lixi.Package.Content.Application.PersonApplicant',
+            ]);
 
         $this->assertDatabaseCount('application_user', 0);
         $this->assertDatabaseCount(Application::class, 0);

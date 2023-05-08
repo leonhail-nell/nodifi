@@ -4,16 +4,16 @@ namespace Tests\Unit\Lixi\Resource\Mapping;
 
 use App\Nodifi\Lixi\Resources\Types\Address;
 use Illuminate\Testing\Assert;
-use Tests\Unit\Lixi\Resource\MappingTest;
+use Tests\Unit\Lixi\Resource\Mapping;
 
 /**
  * @group Lixi
  * @group Lixi-Mapping
  */
-class AddressTest extends MappingTest
+class AddressTest extends Mapping
 {
     /** @test */
-    public function it_correctly_maps_a_standard_address()
+    public function it_correctly_maps_a_standard_address(): void
     {
         $address = new Address($this->fixture('standard-address'));
 
@@ -29,7 +29,7 @@ class AddressTest extends MappingTest
     }
 
     /** @test */
-    public function it_correctly_maps_a_standard_unit_address()
+    public function it_correctly_maps_a_standard_unit_address(): void
     {
         $address = new Address($this->fixture('standard-unit-address'));
 
@@ -45,7 +45,7 @@ class AddressTest extends MappingTest
     }
 
     /** @test */
-    public function it_handles_empty_values()
+    public function it_handles_empty_values(): void
     {
         $fixture = $this->fixture('standard-address');
 
@@ -68,7 +68,7 @@ class AddressTest extends MappingTest
     }
 
     /** @test */
-    public function it_handles_situations_where_street_type_is_null_when_formatting_the_address()
+    public function it_handles_situations_where_street_type_is_null_when_formatting_the_address(): void
     {
         $address = new Address([
             '@AustralianPostCode' => '5037',
@@ -90,7 +90,7 @@ class AddressTest extends MappingTest
     }
 
     /** @test */
-    public function it_handles_situations_where_level_type_is_null_when_formatting_the_address()
+    public function it_handles_situations_where_level_type_is_null_when_formatting_the_address(): void
     {
         $address = new Address([
             '@AustralianPostCode' => '5037',

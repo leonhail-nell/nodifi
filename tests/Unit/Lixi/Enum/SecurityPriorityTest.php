@@ -12,7 +12,7 @@ class SecurityPriorityTest extends TestCase
      *
      * @dataProvider securityPriorityProvider
      */
-    public function it_identifies_a_mortgate(SecurityPriority $priority, bool $isMortgage)
+    public function it_identifies_a_mortgate(SecurityPriority $priority, bool $isMortgage): void
     {
         $this->assertSame($isMortgage, $priority->isMortgage());
     }

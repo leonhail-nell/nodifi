@@ -4,7 +4,9 @@ namespace App\Nodifi\Services;
 
 use App\Events\Lead\Expand;
 use App\Http\Helpers\Business\TemplateHelpers;
+use App\Models\Application\Application;
 use App\Models\Application\Kind;
+use App\Models\Application\Lead;
 use App\Nodifi\Enum\Values\ApplicationStage;
 use App\Nodifi\Enum\Values\ApplicationStatus;
 use App\Nodifi\Enum\Values\Form;
@@ -103,9 +105,8 @@ class LeadExpandService extends Service
      * Expands the lead to a corresponding full app type.
      *
      * @param  int  $lead_id
-     * @return void
      */
-    public function expandTo($lead)
+    public function expandTo($lead): void
     {
         $appType = $this->getAppType($lead);
 
@@ -233,11 +234,8 @@ class LeadExpandService extends Service
 
     /**
      * Checks if the required lead fields (based on application type) are met to expand to a full app.
-     *
-     * @param  string  $appType
-     * @return void
      */
-    private function isLeadFieldsSufficient($appType, $lead)
+    private function isLeadFieldsSufficient(string $appType, $lead): void
     {
         $requiredFields = self::LEAD_REQUIRED_FIELDS;
 
@@ -282,11 +280,8 @@ class LeadExpandService extends Service
 
     /**
      * Retrieves the application record through the lead record.
-     *
-     * @param  Lead  $lead
-     * @return application
      */
-    private function getApplicationThroughLead($lead)
+    private function getApplicationThroughLead(Lead $lead): Application
     {
         return $lead->application()->first() ?? abort(400, 'Application for lead id '.$lead->id.' is not existing.');
     }

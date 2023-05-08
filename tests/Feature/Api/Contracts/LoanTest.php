@@ -20,7 +20,7 @@ class LoanTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_returns_an_individual_loan()
+    public function it_returns_an_individual_loan(): void
     {
         /** @var \App\Models\Application\Loan $loan */
         $loan = Loan::factory()->withApplication()->create();
@@ -38,7 +38,7 @@ class LoanTest extends TenantedTestCase
      *
      * @dataProvider loanLoanTypesProvider
      */
-    public function it_sets_valid_loan_type_enum_values(?string $loanType)
+    public function it_sets_valid_loan_type_enum_values(?string $loanType): void
     {
         /** @var \App\Models\Application\Loan $loan */
         $loan = Loan::factory()->withApplication()->create([
@@ -58,7 +58,7 @@ class LoanTest extends TenantedTestCase
      *
      * @dataProvider loanFinanceForBusinessPurposesProvider
      */
-    public function it_sets_valid_finance_for_business_purposes_enum_values(?string $ffbp)
+    public function it_sets_valid_finance_for_business_purposes_enum_values(?string $ffbp): void
     {
         /** @var \App\Models\Application\Loan $loan */
         $loan = Loan::factory()->withApplication()->create([
@@ -78,7 +78,7 @@ class LoanTest extends TenantedTestCase
      *
      * @dataProvider loanLeadPurposeProvider
      */
-    public function it_sets_valid_lead_purpose_enum_values(?string $leadPurpose)
+    public function it_sets_valid_lead_purpose_enum_values(?string $leadPurpose): void
     {
         /** @var \App\Models\Application\Loan $loan */
         $loan = Loan::factory()->withApplication()->create([
@@ -98,7 +98,7 @@ class LoanTest extends TenantedTestCase
      *
      * @dataProvider loanPaymentFrequencyProvider
      */
-    public function it_sets_valid_requested_payment_frequency_enum_values(?string $paymentFrequency)
+    public function it_sets_valid_requested_payment_frequency_enum_values(?string $paymentFrequency): void
     {
         /** @var \App\Models\Application\Loan $loan */
         $loan = Loan::factory()->withApplication()->create([
@@ -118,7 +118,7 @@ class LoanTest extends TenantedTestCase
      *
      * @dataProvider loanPaymentFrequencyProvider
      */
-    public function it_sets_valid_actual_payment_frequency_enum_values(?string $paymentFrequency)
+    public function it_sets_valid_actual_payment_frequency_enum_values(?string $paymentFrequency): void
     {
         /** @var \App\Models\Application\Loan $loan */
         $loan = Loan::factory()->withApplication()->create([
@@ -138,7 +138,7 @@ class LoanTest extends TenantedTestCase
      *
      * @dataProvider loanTermMonthsProvider
      */
-    public function it_sets_valid_quoted_term_months_enum_values(?string $termMonths)
+    public function it_sets_valid_quoted_term_months_enum_values(?string $termMonths): void
     {
         /** @var \App\Models\Application\Loan $loan */
         $loan = Loan::factory()->withApplication()->create([
@@ -158,7 +158,7 @@ class LoanTest extends TenantedTestCase
      *
      * @dataProvider loanTermMonthsProvider
      */
-    public function it_sets_valid_actual_term_months_enum_values(?string $termMonths)
+    public function it_sets_valid_actual_term_months_enum_values(?string $termMonths): void
     {
         /** @var \App\Models\Application\Loan $loan */
         $loan = Loan::factory()->withApplication()->create([
@@ -178,7 +178,7 @@ class LoanTest extends TenantedTestCase
      *
      * @dataProvider loanTermMonthsProvider
      */
-    public function it_sets_valid_requested_term_months_enum_values(?string $termMonths)
+    public function it_sets_valid_requested_term_months_enum_values(?string $termMonths): void
     {
         /** @var \App\Models\Application\Loan $loan */
         $loan = Loan::factory()->withApplication()->create([
@@ -198,7 +198,7 @@ class LoanTest extends TenantedTestCase
      *
      * @dataProvider loanPaymentTermsProvider
      */
-    public function it_sets_valid_quoted_payment_terms_enum_values(?string $paymentTerms)
+    public function it_sets_valid_quoted_payment_terms_enum_values(?string $paymentTerms): void
     {
         /** @var \App\Models\Application\Loan $loan */
         $loan = Loan::factory()->withApplication()->create([
@@ -218,7 +218,7 @@ class LoanTest extends TenantedTestCase
      *
      * @dataProvider loanPaymentTermsProvider
      */
-    public function it_sets_valid_requested_payment_terms_enum_values(?string $paymentTerms)
+    public function it_sets_valid_requested_payment_terms_enum_values(?string $paymentTerms): void
     {
         /** @var \App\Models\Application\Loan $loan */
         $loan = Loan::factory()->withApplication()->create([
@@ -238,7 +238,7 @@ class LoanTest extends TenantedTestCase
      *
      * @dataProvider loanPaymentTermsProvider
      */
-    public function it_sets_valid_actual_payment_terms_enum_values(?string $paymentTerms)
+    public function it_sets_valid_actual_payment_terms_enum_values(?string $paymentTerms): void
     {
         /** @var \App\Models\Application\Loan $loan */
         $loan = Loan::factory()->withApplication()->create([
@@ -258,7 +258,7 @@ class LoanTest extends TenantedTestCase
      *
      * @dataProvider loanSaleTypeProvider
      */
-    public function it_sets_valid_sale_type_enum_values(?string $loanSaleTypeProvider)
+    public function it_sets_valid_sale_type_enum_values(?string $loanSaleTypeProvider): void
     {
         /** @var \App\Models\Application\Loan $loan */
         $loan = Loan::factory()->withApplication()->create([
@@ -278,7 +278,7 @@ class LoanTest extends TenantedTestCase
      *
      * @dataProvider loanPersonalLoanReasonProvider
      */
-    public function it_sets_valid_personal_loan_reason_enum_values(?string $personalLoanReason)
+    public function it_sets_valid_personal_loan_reason_enum_values(?string $personalLoanReason): void
     {
         /** @var \App\Models\Application\Loan $loan */
         $loan = Loan::factory()->withApplication()->create([
@@ -298,7 +298,7 @@ class LoanTest extends TenantedTestCase
      *
      * @dataProvider loanSelectedLenderQuoteAlgorithmSlugProvider
      */
-    public function it_sets_valid_selected_lender_quote_algorithm_slug_enum_values(?string $loanSelectedLenderQuoteAlgorithmSlugProvider)
+    public function it_sets_valid_selected_lender_quote_algorithm_slug_enum_values(?string $loanSelectedLenderQuoteAlgorithmSlugProvider): void
     {
         /** @var \App\Models\Application\Loan $loan */
         $loan = Loan::factory()->withApplication()->create([
@@ -318,7 +318,7 @@ class LoanTest extends TenantedTestCase
      *
      * @dataProvider actualLenderProvider
      */
-    public function it_sets_valid_actual_lender_enum_values(?string $lender)
+    public function it_sets_valid_actual_lender_enum_values(?string $lender): void
     {
         $loan = Loan::factory()->withApplication()->create([
             'actual_lender' => $lender,

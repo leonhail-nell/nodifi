@@ -13,14 +13,14 @@ use Illuminate\Validation\Rule;
 
 class LixiTransactionRequest extends FormRequest
 {
-    public function authorize()
+    public function authorize(): bool
     {
         // A user must have the ability to read all users, in order to be able to
         // use this endpoint. This implies Tenant App Managers and Admin users.
         return $this->user()->hasPermission('read', 'users', 'all');
     }
 
-    public function rules()
+    public function rules(): array
     {
         return [
             'lixi' => [
@@ -84,7 +84,7 @@ class LixiTransactionRequest extends FormRequest
         ];
     }
 
-    public function messages()
+    public function messages(): array
     {
         return [
             'lixi.Package.SchemaVersion.@LIXITransactionType.in' => 'Supported LIXI transaction types are: '.implode(', ', SupportedTransactionType::cases()),

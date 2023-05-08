@@ -18,7 +18,7 @@ class ParsesDatesTest extends TestCase
      *
      * @dataProvider parsesDateStringsProvider
      */
-    public function it_can_parse_date_strings(?string $given, ?string $expected)
+    public function it_can_parse_date_strings(?string $given, ?string $expected): void
     {
         $mock = $this->getMockForTrait(ParsesDates::class);
 
@@ -39,7 +39,7 @@ class ParsesDatesTest extends TestCase
      *
      * @dataProvider parsesDateArraysProvider
      */
-    public function it_can_parse_date_arrays(array $parameters, ?string $expected)
+    public function it_can_parse_date_arrays(array $parameters, ?string $expected): void
     {
         $mock = $this->getMockForTrait(ParsesDates::class);
 
@@ -53,7 +53,7 @@ class ParsesDatesTest extends TestCase
         }
     }
 
-    public function parsesDateStringsProvider()
+    public function parsesDateStringsProvider(): array
     {
         return [
             ['', null],
@@ -65,7 +65,7 @@ class ParsesDatesTest extends TestCase
         ];
     }
 
-    public function parsesDateArraysProvider()
+    public function parsesDateArraysProvider(): array
     {
         return [
             [[], null],

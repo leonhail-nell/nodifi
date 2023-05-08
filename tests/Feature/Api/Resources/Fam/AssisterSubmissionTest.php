@@ -6,7 +6,7 @@ use App\Models\Application\Application;
 use App\Models\Application\Assister;
 use App\Models\Application\AssisterSubmission;
 
-final class AssisterSubmissionTest extends SubmissionResourcesTest
+final class AssisterSubmissionTest extends SubmissionResources
 {
     public string $submissionModel = AssisterSubmission::class;
 
@@ -21,7 +21,7 @@ final class AssisterSubmissionTest extends SubmissionResourcesTest
         ?array $externalData,
         int $status,
         ?array $returnedExternalData
-    ) {
+    ): void {
         /** @var \App\Models\Application\Application $application */
         $application = Application::factory()->create();
 
@@ -61,19 +61,19 @@ final class AssisterSubmissionTest extends SubmissionResourcesTest
     }
 
     /** @test */
-    public function it_can_update_a_single_property_in_nested_object_in_external_data()
+    public function it_can_update_a_single_property_in_nested_object_in_external_data(): void
     {
         parent::it_can_update_a_single_property_in_nested_object_in_external_data();
     }
 
     /** @test */
-    public function it_can_return_a_json_object_from_external_data()
+    public function it_can_return_a_json_object_from_external_data(): void
     {
         parent::it_can_return_a_json_object_from_external_data();
     }
 
     /** @test */
-    public function it_identifies_active_submissions()
+    public function it_identifies_active_submissions(): void
     {
         parent::it_identifies_active_submissions();
     }

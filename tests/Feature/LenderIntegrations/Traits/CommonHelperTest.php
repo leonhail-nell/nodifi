@@ -18,13 +18,13 @@ class CommonHelperTest extends TenantedTestCase
      *
      * @dataProvider countryProvider
      */
-    public function it_can_get_country_code_alpha3_correctly(?string $expected, ?string $country)
+    public function it_can_get_country_code_alpha3_correctly(?string $expected, ?string $country): void
     {
         $this->assertSame($expected, $this->getCountryCode($country));
     }
 
     /** @test */
-    public function it_handles_no_value_passed_to_get_country_code()
+    public function it_handles_no_value_passed_to_get_country_code(): void
     {
         $this->assertSame('AUS', $this->getCountryCode());
     }
@@ -34,7 +34,7 @@ class CommonHelperTest extends TenantedTestCase
      *
      * @dataProvider titleProvider
      */
-    public function it_can_get_person_title_correctly(string $expected, ?string $gender, ?string $maritalStatus)
+    public function it_can_get_person_title_correctly(string $expected, ?string $gender, ?string $maritalStatus): void
     {
         /** @var \App\Models\Application\Person $person */
         $person = Person::factory()->make([

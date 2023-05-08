@@ -4,6 +4,7 @@ namespace App\Http\Middleware;
 
 use Closure;
 use Illuminate\Http\Request;
+use Symfony\Component\HttpFoundation\Response;
 
 class PreventAccessFromTenantDomains
 {
@@ -14,7 +15,7 @@ class PreventAccessFromTenantDomains
      */
     public static $abortRequest;
 
-    public function handle(Request $request, Closure $next)
+    public function handle(Request $request, Closure $next): Response
     {
         if (! in_array($request->getHost(), config('tenancy.central_domains'))) {
             /** @var callable(\Illuminate\Http\Request, \Closure) */

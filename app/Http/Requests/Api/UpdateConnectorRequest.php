@@ -10,7 +10,7 @@ class UpdateConnectorRequest extends FormRequest
 {
     use TestsCredentials;
 
-    public function authorize()
+    public function authorize(): bool
     {
         // Authorize if the connector is owned by user, or the user
         // has the read all users permission.
@@ -18,7 +18,7 @@ class UpdateConnectorRequest extends FormRequest
             || $this->user()->hasPermission('read', 'users', 'all');
     }
 
-    public function rules()
+    public function rules(): array
     {
         return [
             'settings' => [

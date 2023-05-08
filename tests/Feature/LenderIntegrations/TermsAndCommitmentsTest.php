@@ -26,7 +26,7 @@ class TermsAndCommitmentsTest extends TenantedTestCase
     /**
      * @test
      */
-    public function application_can_have_multiple_lender_commitments()
+    public function application_can_have_multiple_lender_commitments(): void
     {
         $application = Application::factory()->create();
         $application->loan()->save(
@@ -45,11 +45,11 @@ class TermsAndCommitmentsTest extends TenantedTestCase
             ]);
 
             $this->withResourceType('commitments')
-             ->doCreate($this->payload('lender-integrations/create-commitments', [
-                 'applicationId' => $application->getKey(),
-                 'terms' => Term::forGroup($slug)->pluck('id'),
-             ]))
-             ->assertStatus(201);
+                ->doCreate($this->payload('lender-integrations/create-commitments', [
+                    'applicationId' => $application->getKey(),
+                    'terms' => Term::forGroup($slug)->pluck('id'),
+                ]))
+                ->assertStatus(201);
 
             tap($application->fresh(), function (Application $application) use ($lender) {
                 $this->assertSame($lender, data_get($application, 'loan.selected_lender_quote_algorithm_slug'));
@@ -73,7 +73,7 @@ class TermsAndCommitmentsTest extends TenantedTestCase
         array $expectedCommitedTerms,
         array $termSlugs,
         array $expectedResult
-    ) {
+    ): void {
         $application = Application::factory()->create();
 
         $groupSlugs = ['plenti-asset-submission', 'society-pl-submission',
@@ -90,11 +90,11 @@ class TermsAndCommitmentsTest extends TenantedTestCase
             }
 
             $this->withResourceType('commitments')
-             ->doCreate($this->payload('lender-integrations/create-commitments', [
-                 'applicationId' => $application->getKey(),
-                 'terms' => $terms,
-             ]))
-             ->assertStatus(201);
+                ->doCreate($this->payload('lender-integrations/create-commitments', [
+                    'applicationId' => $application->getKey(),
+                    'terms' => $terms,
+                ]))
+                ->assertStatus(201);
         }
 
         $actualCommittedTerms = $application->getCommittedTermsFromGroupSlug($groupSlug);

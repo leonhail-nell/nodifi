@@ -18,7 +18,7 @@ class GlassesGuideServiceTest extends TenantedTestCase
     use MocksGuzzle;
 
     /** @test */
-    public function it_can_run_the_glasses_guide_service()
+    public function it_can_run_the_glasses_guide_service(): void
     {
         Event::fake(TriggeredService::class);
 

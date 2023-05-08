@@ -8,10 +8,8 @@ return new class extends Migration
 {
     /**
      * Run the migrations.
-     *
-     * @return void
      */
-    public function up()
+    public function up(): void
     {
         Schema::table('event_logs', function (Blueprint $table) {
             $table->string('token_name', 255)->after('id')->nullable();

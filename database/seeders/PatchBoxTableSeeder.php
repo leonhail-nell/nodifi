@@ -10,17 +10,15 @@ class PatchBoxTableSeeder extends Seeder
 {
     /**
      * Run the database seeds.
-     *
-     * @return void
      */
-    public function run()
+    public function run(): void
     {
         $applications = DB::table('applications')
-        ->select('applications.id')
-        ->leftJoin('boxes', 'boxes.application_id', '=', 'applications.id')
-        ->where('boxes.id', null)
-        ->take(1)
-        ->get()->toArray();
+            ->select('applications.id')
+            ->leftJoin('boxes', 'boxes.application_id', '=', 'applications.id')
+            ->where('boxes.id', null)
+            ->take(1)
+            ->get()->toArray();
 
         foreach ($applications as $key => $application) {
             CreateFoldersForApplication::dispatchSync($application);

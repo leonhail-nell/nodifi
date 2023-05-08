@@ -10,7 +10,7 @@ use Illuminate\Support\Facades\Log;
 
 class TermSeeder extends Seeder
 {
-    public function run()
+    public function run(): void
     {
         $configTerms = TermsBaseData::TERMS;
         $completeTermsConfig = $this->parseContentFilesToArrays($configTerms);

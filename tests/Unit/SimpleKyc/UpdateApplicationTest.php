@@ -19,7 +19,7 @@ class UpdateApplicationTest extends TestCase
      *
      * @group SimpleKyc-Integration
      */
-    public function it_updates_an_application()
+    public function it_updates_an_application(): void
     {
         App::singleton(Client::class, FakeSimpleKycClient::class);
 

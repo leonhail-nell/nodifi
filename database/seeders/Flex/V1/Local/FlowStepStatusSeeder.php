@@ -11,7 +11,7 @@ use Illuminate\Database\Seeder;
 
 class FlowStepStatusSeeder extends Seeder
 {
-    public function run()
+    public function run(): void
     {
         $application = new Application;
         $application->group()->associate(Group::factory()->create())->save();

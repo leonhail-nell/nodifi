@@ -12,7 +12,7 @@ class ContactTest extends TestCase
      *
      * @dataProvider preferredContactProvider
      */
-    public function it_resolves_the_preferred_contact_number(string $preferredContact, string $number)
+    public function it_resolves_the_preferred_contact_number(string $preferredContact, string $number): void
     {
         $contact = new Contact([
             $preferredContact => [
@@ -29,7 +29,7 @@ class ContactTest extends TestCase
      *
      * @dataProvider preferredContactProvider
      */
-    public function it_falls_back_to_when_preferred_contact_is_email(string $alternativeContact, string $number)
+    public function it_falls_back_to_when_preferred_contact_is_email(string $alternativeContact, string $number): void
     {
         $contact = new Contact([
             'email' => 'test@nodifi.test',
@@ -43,7 +43,7 @@ class ContactTest extends TestCase
     }
 
     /** @test */
-    public function it_handles_no_contact_details_present()
+    public function it_handles_no_contact_details_present(): void
     {
         $contact = new Contact([
             'email' => 'test@nodifi.test',

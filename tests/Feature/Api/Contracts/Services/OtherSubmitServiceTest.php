@@ -8,7 +8,7 @@ use Tests\TenantedTestCase;
 class OtherSubmitServiceTest extends TenantedTestCase
 {
     /** @test */
-    public function it_can_run_the_other_submit_service_with_reference_using_schema_assertion()
+    public function it_can_run_the_other_submit_service_with_reference_using_schema_assertion(): void
     {
         /** @var \App\Models\Application\Application $application */
         $application = Application::factory()->create();
@@ -26,7 +26,7 @@ class OtherSubmitServiceTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_can_run_the_other_submit_service_without_reference_using_schema_assertion()
+    public function it_can_run_the_other_submit_service_without_reference_using_schema_assertion(): void
     {
         /** @var \App\Models\Application\Application $application */
         $application = Application::factory()->create();

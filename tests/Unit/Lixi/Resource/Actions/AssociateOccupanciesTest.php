@@ -21,7 +21,7 @@ class AssociateOccupanciesTest extends TenantedTestCase
     use InvokesActions;
 
     /** @test */
-    public function it_associates_occupancies_with_an_application()
+    public function it_associates_occupancies_with_an_application(): void
     {
         $traveler = LixiTraveler::make()->setApplication(
             $application = Application::factory()->create()
@@ -53,7 +53,7 @@ class AssociateOccupanciesTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_associates_previous_occupancies_with_an_application()
+    public function it_associates_previous_occupancies_with_an_application(): void
     {
         $traveler = LixiTraveler::make()->setApplication(
             $application = Application::factory()->create()
@@ -85,7 +85,7 @@ class AssociateOccupanciesTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_associates_prior_occupancies_with_an_application()
+    public function it_associates_prior_occupancies_with_an_application(): void
     {
         $traveler = LixiTraveler::make()->setApplication(
             $application = Application::factory()->create()
@@ -117,7 +117,7 @@ class AssociateOccupanciesTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_does_not_duplicate_previous_addresses()
+    public function it_does_not_duplicate_previous_addresses(): void
     {
         $traveler = LixiTraveler::make()->setApplication(
             $application = Application::factory()->create()

@@ -36,7 +36,7 @@ class TenantsDatabaseEmpty extends Command
      *
      * @return mixed
      */
-    public function handle()
+    public function handle(): void
     {
         $nodifiHelper = new NodifiDBHelperCommand();
         $config = $nodifiHelper->getConfig();

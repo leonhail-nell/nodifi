@@ -14,7 +14,7 @@ use Tests\Concerns\FactoryHelpers;
  * @group FAM
  * @group FAM-Resource
  */
-final class TenantAppManagerTest extends FamResourceTest
+final class TenantAppManagerTest extends FamResource
 {
     public function actor(): User
     {
@@ -28,7 +28,7 @@ final class TenantAppManagerTest extends FamResourceTest
      *
      * @dataProvider famResourceProvider
      **/
-    public function can_create_a_resource(string $resource, string $relationship)
+    public function can_create_a_resource(string $resource, string $relationship): void
     {
         parent::can_create_a_resource(...func_get_args());
     }
@@ -45,7 +45,7 @@ final class TenantAppManagerTest extends FamResourceTest
         string $method,
         string $relationship,
         string $model
-    ) {
+    ): void {
         parent::can_read_a_resource(...func_get_args());
     }
 
@@ -61,7 +61,7 @@ final class TenantAppManagerTest extends FamResourceTest
         string $method,
         string $relationship,
         string $model
-    ) {
+    ): void {
         parent::can_update_a_resource(...func_get_args());
     }
 
@@ -77,7 +77,7 @@ final class TenantAppManagerTest extends FamResourceTest
         string $method,
         string $relationship,
         string $model
-    ) {
+    ): void {
         parent::can_delete_a_resource(...func_get_args());
     }
 
@@ -91,7 +91,7 @@ final class TenantAppManagerTest extends FamResourceTest
         string $method,
         string $relationship,
         string $model
-    ) {
+    ): void {
         /** @var \App\Models\Application\Application $application */
         $application = Application::factory()->owned()->create();
 
@@ -113,7 +113,7 @@ final class TenantAppManagerTest extends FamResourceTest
         string $method,
         string $relationship,
         string $model
-    ) {
+    ): void {
         /** @var \App\Models\Application\Application $application */
         $application = Application::factory()->owned()->create();
 
@@ -155,7 +155,7 @@ final class TenantAppManagerTest extends FamResourceTest
         string $method,
         string $relationship,
         string $model
-    ) {
+    ): void {
         /** @var \App\Models\Application\Application $application */
         $application = Application::factory()->owned()->create();
 
@@ -194,7 +194,7 @@ final class TenantAppManagerTest extends FamResourceTest
         string $method,
         string $relationship,
         string $model
-    ) {
+    ): void {
         /** @var \App\Models\Application\Application $application */
         $application = Application::factory()->owned()->create();
 

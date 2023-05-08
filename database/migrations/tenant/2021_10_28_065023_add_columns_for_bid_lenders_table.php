@@ -8,10 +8,8 @@ return new class extends Migration
 {
     /**
      * Run the migrations.
-     *
-     * @return void
      */
-    public function up()
+    public function up(): void
     {
         Schema::table('bid_lenders', function (Blueprint $table) {
             $table->string('payment_terms')->after('monthly_account_fee')->nullable();
@@ -25,10 +23,8 @@ return new class extends Migration
 
     /**
      * Reverse the migrations.
-     *
-     * @return void
      */
-    public function down()
+    public function down(): void
     {
         Schema::table('bid_lenders', function (Blueprint $table) {
             $table->dropColumn(['payment_terms', 'base_rate', 'customer_rate', 'brokerage_commission', 'total_commission', 'monthly_payment']);

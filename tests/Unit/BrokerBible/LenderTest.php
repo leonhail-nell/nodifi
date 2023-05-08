@@ -25,7 +25,7 @@ class LenderTest extends TestCase
      *
      * @dataProvider loanCategoryProvider
      */
-    public function it_identifies_lender_category(string $category, string $assertion)
+    public function it_identifies_lender_category(string $category, string $assertion): void
     {
         $lender = Lender::factory()->{$category}()->create();
 
@@ -36,7 +36,7 @@ class LenderTest extends TestCase
     }
 
     /** @test */
-    public function it_identifies_a_lender_with_multiple_categories()
+    public function it_identifies_a_lender_with_multiple_categories(): void
     {
         $lender = Lender::factory()->create([
             'categories' => [
@@ -52,7 +52,7 @@ class LenderTest extends TestCase
     }
 
     /** @test */
-    public function it_handles_unsupported_categories()
+    public function it_handles_unsupported_categories(): void
     {
         $lender = Lender::factory()->create([
             'categories' => [
@@ -68,7 +68,7 @@ class LenderTest extends TestCase
     }
 
     /** @test */
-    public function it_handles_no_lender_categories()
+    public function it_handles_no_lender_categories(): void
     {
         $lender = Lender::factory()->create(['categories' => null]);
 
@@ -78,7 +78,7 @@ class LenderTest extends TestCase
     }
 
     /** @test */
-    public function it_handles_lender_for_centrelink()
+    public function it_handles_lender_for_centrelink(): void
     {
         $lender = Lender::factory()->centrelinkOnly()->create();
 
@@ -90,7 +90,7 @@ class LenderTest extends TestCase
     }
 
     /** @test */
-    public function it_identifies_an_active_lender()
+    public function it_identifies_an_active_lender(): void
     {
         $lender = Lender::factory()->active()->create();
 
@@ -101,7 +101,7 @@ class LenderTest extends TestCase
     }
 
     /** @test */
-    public function it_identifies_an_inactive_lender_with_no_dates()
+    public function it_identifies_an_inactive_lender_with_no_dates(): void
     {
         $lender = Lender::factory()->create([
             'active_from' => null,
@@ -115,7 +115,7 @@ class LenderTest extends TestCase
     }
 
     /** @test */
-    public function it_identifies_an_inactive_lender_with_no_start_date()
+    public function it_identifies_an_inactive_lender_with_no_start_date(): void
     {
         $lender = Lender::factory()->create([
             'active_from' => null,
@@ -127,7 +127,7 @@ class LenderTest extends TestCase
     }
 
     /** @test */
-    public function it_identifies_a_future_active_lender()
+    public function it_identifies_a_future_active_lender(): void
     {
         Carbon::setTestNow('2022-08-09 13:52:00');
 
@@ -150,7 +150,7 @@ class LenderTest extends TestCase
     }
 
     /** @test */
-    public function it_identifies_a_past_active_lender()
+    public function it_identifies_a_past_active_lender(): void
     {
         Carbon::setTestNow('2022-08-09 14:06:01');
 
@@ -174,7 +174,7 @@ class LenderTest extends TestCase
     }
 
     /** @test */
-    public function it_always_sorts_facets_alphabetically()
+    public function it_always_sorts_facets_alphabetically(): void
     {
         $lender = Lender::factory()->create();
 
@@ -190,7 +190,7 @@ class LenderTest extends TestCase
     }
 
     /** @test */
-    public function it_identifies_lender_applicant_types()
+    public function it_identifies_lender_applicant_types(): void
     {
         $lender = Lender::factory()->create([
             'applicant_types' => ['Consumer'],
@@ -202,7 +202,7 @@ class LenderTest extends TestCase
     }
 
     /** @test */
-    public function it_identifies_lender_loan_types()
+    public function it_identifies_lender_loan_types(): void
     {
         $lender = Lender::factory()->create([
             'loan_types' => ['Secured'],
@@ -214,7 +214,7 @@ class LenderTest extends TestCase
     }
 
     /** @test */
-    public function it_scopes_for_appendices()
+    public function it_scopes_for_appendices(): void
     {
         /** @var \App\Models\Central\Lender $lender */
         $lender = Lender::factory()->create();
@@ -228,7 +228,7 @@ class LenderTest extends TestCase
     }
 
     /** @test */
-    public function it_scopes_for_other_income()
+    public function it_scopes_for_other_income(): void
     {
         /** @var \App\Models\Central\Lender $lender */
         $lender = Lender::factory()->create();

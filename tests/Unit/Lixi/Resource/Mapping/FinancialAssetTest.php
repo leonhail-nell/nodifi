@@ -4,16 +4,16 @@ namespace Tests\Unit\Lixi\Resource\Mapping;
 
 use App\Nodifi\Lixi\Resources\Package\Content\Application\NonRealEstateAsset\FinancialAsset;
 use Illuminate\Support\Arr;
-use Tests\Unit\Lixi\Resource\MappingTest;
+use Tests\Unit\Lixi\Resource\Mapping;
 
 /**
  * @group Lixi
  * @group Lixi-Mapping
  */
-class FinancialAssetTest extends MappingTest
+class FinancialAssetTest extends Mapping
 {
     /** @test */
-    public function it_correctly_maps_a_financial_asset()
+    public function it_correctly_maps_a_financial_asset(): void
     {
         $asset = new FinancialAsset($this->fixture('financial-asset'));
 
@@ -27,7 +27,7 @@ class FinancialAssetTest extends MappingTest
     }
 
     /** @test */
-    public function it_correctly_maps_a_financial_asset_with_known_institution()
+    public function it_correctly_maps_a_financial_asset_with_known_institution(): void
     {
         $fixture = with($this->fixture('financial-asset'), function ($fixture) {
             Arr::set($fixture, 'AccountNumber.@FinancialInstitution', 'Westpac Bank');

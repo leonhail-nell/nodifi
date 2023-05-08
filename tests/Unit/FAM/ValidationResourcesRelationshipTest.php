@@ -20,7 +20,7 @@ class ValidationResourcesRelationshipTest extends TenantedTestCase
      *
      * @dataProvider validatableFamResourceProvider
      */
-    public function it_validates_resource_relationships(string $resource, string $method, string $model)
+    public function it_validates_resource_relationships(string $resource, string $method, string $model): void
     {
         $record = $model::factory()->create();
 

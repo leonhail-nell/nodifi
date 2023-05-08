@@ -18,7 +18,7 @@ class GuestTest extends TenantedTestCase
     use MakesJsonApiRequests;
 
     /** @test */
-    public function can_create_a_guest_application()
+    public function can_create_a_guest_application(): void
     {
         $this
             ->withResourceType('applications')
@@ -32,7 +32,7 @@ class GuestTest extends TenantedTestCase
     }
 
     /** @test */
-    public function can_read_a_guest_application_with_guid()
+    public function can_read_a_guest_application_with_guid(): void
     {
         $application = Application::factory()->guest()->create();
 
@@ -47,7 +47,7 @@ class GuestTest extends TenantedTestCase
     }
 
     /** @test */
-    public function can_update_a_guest_application_with_guid()
+    public function can_update_a_guest_application_with_guid(): void
     {
         $application = Application::factory()->guest()->create([
             'target' => null,
@@ -73,7 +73,7 @@ class GuestTest extends TenantedTestCase
     }
 
     /** @test */
-    public function cannot_delete_a_guest_application()
+    public function cannot_delete_a_guest_application(): void
     {
         $application = Application::factory()->guest()->create();
 
@@ -92,7 +92,7 @@ class GuestTest extends TenantedTestCase
     }
 
     /** @test */
-    public function cannot_read_another_guests_application()
+    public function cannot_read_another_guests_application(): void
     {
         $mine = Application::factory()->guest()->create();
         $as = Application::factory()->guest()->create();
@@ -108,7 +108,7 @@ class GuestTest extends TenantedTestCase
     }
 
     /** @test */
-    public function cannot_update_another_guests_application()
+    public function cannot_update_another_guests_application(): void
     {
         $mine = Application::factory()->guest()->create();
         $as = Application::factory()->guest()->create();
@@ -133,7 +133,7 @@ class GuestTest extends TenantedTestCase
     }
 
     /** @test */
-    public function cannot_delete_another_guests_application()
+    public function cannot_delete_another_guests_application(): void
     {
         $mine = Application::factory()->guest()->create();
         $as = Application::factory()->guest()->create();

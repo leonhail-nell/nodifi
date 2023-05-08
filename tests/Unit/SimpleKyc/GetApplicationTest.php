@@ -34,7 +34,7 @@ class GetApplicationTest extends TestCase
      *
      * @dataProvider getApplicationResponseProvider
      */
-    public function it_transforms_a_get_application_response(string $id, string $fixture)
+    public function it_transforms_a_get_application_response(string $id, string $fixture): void
     {
         $response = $this
             ->client
@@ -44,7 +44,7 @@ class GetApplicationTest extends TestCase
         $this->assertInstanceOf(GetApplicationResponse::class, $response);
     }
 
-    public function getApplicationResponseProvider()
+    public function getApplicationResponseProvider(): array
     {
         return [
             'A FINE BALANCE PTY LTD' => ['3929-1272-4948-3539', 'a-fine-balance'],

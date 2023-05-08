@@ -127,7 +127,7 @@ class Business extends Model
     public function addresses(): MorphToMany
     {
         return $this->morphToMany(Address::class, 'addressable');
-//            ->withPivot('start_date', 'end_date', 'residential_situation_pvid'); TODO: Notifi Dave that this column fields does not exist in `addressables` table
+        //            ->withPivot('start_date', 'end_date', 'residential_situation_pvid'); TODO: Notifi Dave that this column fields does not exist in `addressables` table
     }
 
     /**
@@ -136,7 +136,7 @@ class Business extends Model
     public function incomes(): MorphToMany
     {
         return $this->morphToMany(Income::class, 'incomeable');
-//            ->withPivot('start_date', 'end_date', 'situation_pvid'); TODO: Notifi Dave that `situation_pvid` field does not exist in `incomeables` table
+        //            ->withPivot('start_date', 'end_date', 'situation_pvid'); TODO: Notifi Dave that `situation_pvid` field does not exist in `incomeables` table
     }
 
     /**

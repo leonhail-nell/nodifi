@@ -26,7 +26,7 @@ class TestingSeeder extends Seeder
 
     protected Group $group;
 
-    public function run()
+    public function run(): void
     {
         $this->call(RolesTableSeeder::class);
 

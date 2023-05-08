@@ -27,7 +27,7 @@ class ApplicationBidToGoogleSheet implements ShouldQueue
         $this->tenantName = $tenantName;
     }
 
-    public function handle()
+    public function handle(): void
     {
         $client = tap(App::make(Client::class), function (Client $client) {
             $client->setScopes(Sheets::SPREADSHEETS);

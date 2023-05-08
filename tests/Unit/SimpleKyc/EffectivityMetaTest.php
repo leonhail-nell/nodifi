@@ -26,7 +26,7 @@ class EffectivityMetaTest extends TestCase
         string $fromString,
         ?CarbonInterface $to,
         ?string $toString
-    ) {
+    ): void {
         $meta = new EffectivityMeta($parameters);
 
         $this->assertSame($value, $meta->value);
@@ -42,7 +42,7 @@ class EffectivityMetaTest extends TestCase
         }
     }
 
-    public function effectivityMetaProvider()
+    public function effectivityMetaProvider(): array
     {
         return [
             'Current GST Status' => [

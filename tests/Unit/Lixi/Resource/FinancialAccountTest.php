@@ -21,7 +21,7 @@ class FinancialAccountTest extends TestCase
         string $financialInstitution,
         ?string $financialInstitutionOther,
         ?string $expected
-    ) {
+    ): void {
         $this->assertSame($expected, (new FinancialAccount([
             '@FinancialInstitution' => $financialInstitution,
             '@OtherFIName' => $financialInstitutionOther,
@@ -29,13 +29,13 @@ class FinancialAccountTest extends TestCase
     }
 
     /** @test */
-    public function it_handles_no_financial_institution_set()
+    public function it_handles_no_financial_institution_set(): void
     {
         $this->assertNull((new FinancialAccount)->financialInstitutionName());
     }
 
     /** @test */
-    public function it_handles_other_financial_institution()
+    public function it_handles_other_financial_institution(): void
     {
         $this->assertSame('Other', (new FinancialAccount([
             '@FinancialInstitution' => 'Other',
@@ -44,7 +44,7 @@ class FinancialAccountTest extends TestCase
     }
 
     /** @test */
-    public function it_handles_other_financial_institution_not_set()
+    public function it_handles_other_financial_institution_not_set(): void
     {
         $this->assertSame('Other', (new FinancialAccount([
             '@FinancialInstitution' => 'Other',
@@ -53,7 +53,7 @@ class FinancialAccountTest extends TestCase
     }
 
     /** @test */
-    public function it_sets_bank_account_details_when_set()
+    public function it_sets_bank_account_details_when_set(): void
     {
         Assert::assertArraySubset([
             'bank_account_name' => 'Testing',
@@ -67,7 +67,7 @@ class FinancialAccountTest extends TestCase
     }
 
     /** @test */
-    public function it_handles_bank_account_not_set()
+    public function it_handles_bank_account_not_set(): void
     {
         Assert::assertArraySubset([
             'bank_account_name' => '',

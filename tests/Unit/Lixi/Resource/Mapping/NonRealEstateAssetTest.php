@@ -4,16 +4,16 @@ namespace Tests\Unit\Lixi\Resource\Mapping;
 
 use App\Nodifi\Lixi\Resources\Package\Content\Application\NonRealEstateAsset;
 use Illuminate\Testing\Assert;
-use Tests\Unit\Lixi\Resource\MappingTest;
+use Tests\Unit\Lixi\Resource\Mapping;
 
 /**
  * @group Lixi
  * @group Lixi-Mapping
  */
-class NonRealEstateAssetTest extends MappingTest
+class NonRealEstateAssetTest extends Mapping
 {
     /** @test */
-    public function it_correctly_maps_a_non_real_estate_asset()
+    public function it_correctly_maps_a_non_real_estate_asset(): void
     {
         $asset = new NonRealEstateAsset($this->fixture('non-real-estate-asset'));
 
@@ -33,7 +33,7 @@ class NonRealEstateAssetTest extends MappingTest
     }
 
     /** @test */
-    public function it_correctly_maps_an_other_non_real_estate_asset()
+    public function it_correctly_maps_an_other_non_real_estate_asset(): void
     {
         $asset = new NonRealEstateAsset($this->fixture('other-non-real-estate-asset'));
 

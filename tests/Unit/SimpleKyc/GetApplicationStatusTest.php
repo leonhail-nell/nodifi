@@ -32,7 +32,7 @@ class GetApplicationStatusTest extends TestCase
      *
      * @group SimpleKyc-Unit
      */
-    public function it_transforms_a_get_application_status_response()
+    public function it_transforms_a_get_application_status_response(): void
     {
         $response = $this->client->getApplicationStatus(
             $application = Application::forId('8200-2396-7882-4078')

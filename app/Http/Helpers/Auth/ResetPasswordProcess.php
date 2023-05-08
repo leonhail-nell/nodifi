@@ -5,6 +5,7 @@ namespace App\Http\Helpers\Auth;
 use App\User;
 use Closure;
 use Config;
+use Illuminate\Database\Query\Builder;
 use Illuminate\Support\Facades\Date;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
@@ -59,27 +60,20 @@ class ResetPasswordProcess extends Password
 
     /**
      * Delete all existing reset tokens from the database.
-     *
-     * @param  \App\User  $user
-     * @return int
      */
-    protected function deleteExisting($user)
+    protected function deleteExisting(User $user): int
     {
         return $this->getTable()->where('email', $user->email)
-                                ->delete();
+            ->delete();
     }
 
     /**
      * Determine if a token record exists and is valid.
-     *
-     * @param  \App\User  $user
-     * @param  string  $token
-     * @return bool
      */
-    public function checkTokenExists($user, $token)
+    public function checkTokenExists(User $user, string $token): bool
     {
         $record = (array) $this->getTable()->where('email', $user->email)
-                        ->first();
+            ->first();
 
         return $record &&
                ! $this->tokenExpired($record['created_at']) &&
@@ -88,11 +82,8 @@ class ResetPasswordProcess extends Password
 
     /**
      * Determine if the token has expired.
-     *
-     * @param  string  $createdAt
-     * @return bool
      */
-    protected function tokenExpired($createdAt)
+    protected function tokenExpired(string $createdAt): bool
     {
         return Date::parse($createdAt)
             ->addSeconds(Config::get('auth.passwords.users.expire') * 60)
@@ -101,10 +92,8 @@ class ResetPasswordProcess extends Password
 
     /**
      * Get the table where the tokens was stored.
-     *
-     * @return \Illuminate\Database\Query\Builder
      */
-    protected function getTable()
+    protected function getTable(): Builder
     {
         return DB::table(Config::get('auth.passwords.users.table'));
     }

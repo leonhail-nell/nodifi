@@ -6,16 +6,16 @@ use App\Nodifi\Enum\Kinds\Person;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\CompanyApplicant;
 use Illuminate\Support\Arr;
 use Illuminate\Testing\Assert;
-use Tests\Unit\Lixi\Resource\MappingTest;
+use Tests\Unit\Lixi\Resource\Mapping;
 
 /**
  * @group Lixi
  * @group Lixi-Mapping
  */
-class CompanyApplicantTest extends MappingTest
+class CompanyApplicantTest extends Mapping
 {
     /** @test */
-    public function it_correctly_maps_a_company_applicant()
+    public function it_correctly_maps_a_company_applicant(): void
     {
         $applicant = new CompanyApplicant($this->fixture('company-applicant'));
 
@@ -29,7 +29,7 @@ class CompanyApplicantTest extends MappingTest
     }
 
     /** @test */
-    public function it_maps_business_name_to_legal_name_if_company_name_is_missing()
+    public function it_maps_business_name_to_legal_name_if_company_name_is_missing(): void
     {
         $fixture = tap($this->fixture('company-applicant'), function (&$fixture) {
             Arr::forget($fixture, '@CompanyName');

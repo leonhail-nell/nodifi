@@ -14,7 +14,7 @@ use Tests\TestCase;
 class SecuredDebtTest extends TestCase
 {
     /** @test */
-    public function it_correctly_formats_credit_card_debt()
+    public function it_correctly_formats_credit_card_debt(): void
     {
         tap((new Secured([
             'type' => DebtType::creditCard(),
@@ -30,7 +30,7 @@ class SecuredDebtTest extends TestCase
     }
 
     /** @test */
-    public function it_correctly_formats_personal_loan_debt()
+    public function it_correctly_formats_personal_loan_debt(): void
     {
         tap((new Secured([
             'type' => DebtType::personalLoan(),

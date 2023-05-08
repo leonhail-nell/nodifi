@@ -14,7 +14,7 @@ use Illuminate\Support\Facades\DB;
 
 class FlexSeeder extends Seeder
 {
-    public function run()
+    public function run(): void
     {
         // IMPORTANT
         // truncate all tables before seeding to avoid possiblity of duplicates and id shifts.

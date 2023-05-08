@@ -5,7 +5,7 @@ namespace Tests\Unit\Lixi\Resource;
 use Tests\Concerns\HasPayloads;
 use Tests\TestCase;
 
-abstract class MappingTest extends TestCase
+abstract class Mapping extends TestCase
 {
     use HasPayloads {
         fixture as baseFixture;

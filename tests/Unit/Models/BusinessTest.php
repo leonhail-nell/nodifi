@@ -8,7 +8,7 @@ use Tests\TenantedTestCase;
 class BusinessTest extends TenantedTestCase
 {
     /** @test */
-    public function it_identifies_primary_business()
+    public function it_identifies_primary_business(): void
     {
         /** @var \App\Models\Application\Business */
         $business = Business::factory()->primaryCompanyBusiness()->create();
@@ -21,7 +21,7 @@ class BusinessTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_identifies_non_primary_business()
+    public function it_identifies_non_primary_business(): void
     {
         /** @var \App\Models\Application\Business */
         $business = Business::factory()->companyTrustee()->create();

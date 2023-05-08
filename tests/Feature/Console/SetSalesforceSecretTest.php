@@ -48,7 +48,7 @@ class SetSalesforceSecretTest extends TestCase
     }
 
     /** @test */
-    public function it_sets_a_new_salesforce_secret_for_a_tenant_without_one()
+    public function it_sets_a_new_salesforce_secret_for_a_tenant_without_one(): void
     {
         $this->tenant->update([
             'salesforce' => null,
@@ -74,7 +74,7 @@ class SetSalesforceSecretTest extends TestCase
     }
 
     /** @test */
-    public function it_updates_an_existing_tenant_salesforce_secret()
+    public function it_updates_an_existing_tenant_salesforce_secret(): void
     {
         $this->tenant->run(fn (Tenant $tenant) => $tenant->update([
             'salesforce' => [
@@ -109,7 +109,7 @@ class SetSalesforceSecretTest extends TestCase
     }
 
     /** @test */
-    public function it_can_have_multiple_organisation_secrets()
+    public function it_can_have_multiple_organisation_secrets(): void
     {
         $this->tenant->run(fn (Tenant $tenant) => $tenant->update([
             'salesforce' => [

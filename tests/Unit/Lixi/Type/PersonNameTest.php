@@ -12,7 +12,7 @@ use PHPUnit\Framework\TestCase;
 class PersonNameTest extends TestCase
 {
     /** @test */
-    public function it_can_identify_a_person_name()
+    public function it_can_identify_a_person_name(): void
     {
         $person = new PersonName([
             '@NameTitle' => 'Mr',
@@ -26,7 +26,7 @@ class PersonNameTest extends TestCase
     }
 
     /** @test */
-    public function it_prefers_known_as()
+    public function it_prefers_known_as(): void
     {
         $person = new PersonName([
             '@NameTitle' => 'Mr',
@@ -41,7 +41,7 @@ class PersonNameTest extends TestCase
     }
 
     /** @test */
-    public function it_handles_missing_fields()
+    public function it_handles_missing_fields(): void
     {
         $person = new PersonName([
             '@NameTitle' => 'Mr',

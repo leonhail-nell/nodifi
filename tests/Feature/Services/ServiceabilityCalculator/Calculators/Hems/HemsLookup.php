@@ -4,19 +4,17 @@ namespace Tests\Feature\Services\ServiceabilityCalculator\Calculators\Hems;
 
 use Database\Seeders\HemsLendersSeeder;
 use Database\Seeders\HemsTableSeeder;
-use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Foundation\Testing\DatabaseTransactions;
 use Illuminate\Support\Facades\App;
 use Tests\Concerns\AssertsMoney;
 use Tests\Feature\Services\ServiceabilityCalculator\Concerns\HasServiceabilityInput;
 use Tests\TestCase;
 
-abstract class HemsLookupTest extends TestCase
+abstract class HemsLookup extends TestCase
 {
     use AssertsMoney;
+    use DatabaseTransactions;
     use HasServiceabilityInput;
-    use RefreshDatabase;
-
-    protected $connectionsToRefresh = ['central'];
 
     protected $connectionsToTransact = ['central'];
 
@@ -46,7 +44,7 @@ abstract class HemsLookupTest extends TestCase
         string $relationshipStatus,
         string $state,
         float $applicableHems
-    ) {
+    ): void {
         $this->assertSameAmount(
             $applicableHems,
             App::make($this->calculator(), ['input' => $this->singleApplicantInput(0, [

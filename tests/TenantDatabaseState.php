@@ -4,6 +4,7 @@ namespace Tests;
 
 use App\Tenant;
 use Illuminate\Support\Facades\File;
+use Illuminate\Support\Facades\ParallelTesting;
 use SplFileInfo;
 use Symfony\Component\Finder\Finder;
 use Symfony\Component\Process\Process;
@@ -16,8 +17,12 @@ class TenantDatabaseState
 
     public static ?Tenant $tenant;
 
-    public static function shouldMigrate(): bool
+    public static function shouldMigrate(?Tenant $tenant = null): bool
     {
+        if ($tenant) {
+            return true;
+        }
+
         $calculated = static::calculateChecksum();
         $cached = static::getChecksum();
 
@@ -28,6 +33,25 @@ class TenantDatabaseState
         static::storeChecksum($calculated);
 
         return true;
+    }
+
+    public static function id(): string
+    {
+        $token = (string) ParallelTesting::token();
+
+        return sprintf('tenant%s', $token ? "_{$token}" : '');
+    }
+
+    public static function name(): string
+    {
+        $token = (string) ParallelTesting::token();
+
+        return 'nodifi';
+    }
+
+    public static function domain(): string
+    {
+        return sprintf('%s.testing.localhost', static::name());
     }
 
     protected static function calculateChecksum(): string
@@ -45,6 +69,7 @@ class TenantDatabaseState
         );
 
         return hash('sha256', json_encode([
+            'id' => static::id(),
             'migrations' => $migrations,
             'branch' => static::getBranch(),
             'seeders' => [

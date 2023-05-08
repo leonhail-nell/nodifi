@@ -9,7 +9,7 @@ use Illuminate\Http\Resources\Json\JsonResource;
  */
 class Lender extends JsonResource
 {
-    public function toArray($request)
+    public function toArray($request): array
     {
         return [
             'name' => $this->name,

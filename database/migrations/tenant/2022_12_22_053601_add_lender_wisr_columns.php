@@ -6,7 +6,7 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
-    public function up()
+    public function up(): void
     {
         Schema::table('people', function (Blueprint $table) {
             $table->string('lender_wisr_bank_statement_preference')->nullable()->after('lender_pepper_is_planning_to_retire');

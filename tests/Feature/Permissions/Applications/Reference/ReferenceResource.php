@@ -11,7 +11,7 @@ use Tests\Concerns\AuthenticatesApiUsers;
 use Tests\Concerns\YieldsResources;
 use Tests\TenantedTestCase;
 
-abstract class ReferenceResourceTest extends TenantedTestCase
+abstract class ReferenceResource extends TenantedTestCase
 {
     use AuthenticatesApiUsers;
     use MakesJsonApiRequests;
@@ -31,7 +31,7 @@ abstract class ReferenceResourceTest extends TenantedTestCase
      *
      * @dataProvider famReferenceResourceProvider
      */
-    public function cannot_create_a_reference_resource(string $resource)
+    public function cannot_create_a_reference_resource(string $resource): void
     {
         $this
             ->withResourceType($resource)
@@ -44,7 +44,7 @@ abstract class ReferenceResourceTest extends TenantedTestCase
      *
      * @dataProvider famReferenceResourceProvider
      */
-    public function can_read_a_reference_resource(string $resource)
+    public function can_read_a_reference_resource(string $resource): void
     {
         $record = Resources::getModel($resource)->first();
 
@@ -59,7 +59,7 @@ abstract class ReferenceResourceTest extends TenantedTestCase
      *
      * @dataProvider famReferenceResourceProvider
      */
-    public function cannot_update_a_reference_resource(string $resource)
+    public function cannot_update_a_reference_resource(string $resource): void
     {
         $record = Resources::getModel($resource)->first();
 
@@ -78,7 +78,7 @@ abstract class ReferenceResourceTest extends TenantedTestCase
      *
      * @dataProvider famReferenceResourceProvider
      */
-    public function cannot_delete_a_reference_resource(string $resource)
+    public function cannot_delete_a_reference_resource(string $resource): void
     {
         $record = Resources::getModel($resource)->first();
 

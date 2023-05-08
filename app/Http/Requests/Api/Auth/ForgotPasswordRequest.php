@@ -12,12 +12,12 @@ class ForgotPasswordRequest extends FormRequest
     /**
      * Always authorise, given that this is encapsulated in API auth middleware.
      */
-    public function authorize()
+    public function authorize(): bool
     {
         return true;
     }
 
-    public function rules()
+    public function rules(): array
     {
         return [
             'data.attributes.email' => [
@@ -33,7 +33,7 @@ class ForgotPasswordRequest extends FormRequest
         ];
     }
 
-    public function attributes()
+    public function attributes(): array
     {
         return [
             'data.attributes.email' => 'email',

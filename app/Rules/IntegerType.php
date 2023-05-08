@@ -2,17 +2,15 @@
 
 namespace App\Rules;
 
-use Illuminate\Contracts\Validation\Rule;
+use Closure;
+use Illuminate\Contracts\Validation\ValidationRule;
 
-class IntegerType implements Rule
+class IntegerType implements ValidationRule
 {
-    public function passes($attribute, $value)
+    public function validate(string $attribute, mixed $value, Closure $fail): void
     {
-        return intval($value) === $value;
-    }
-
-    public function message()
-    {
-        return ':attribute must be an integer.';
+        if (intval($value) !== $value) {
+            $fail(':attribute must be an integer.');
+        }
     }
 }

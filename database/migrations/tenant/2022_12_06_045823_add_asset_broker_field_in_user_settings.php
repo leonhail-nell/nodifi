@@ -6,7 +6,7 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
-    public function up()
+    public function up(): void
     {
         Schema::table('user_settings', function (Blueprint $table) {
             $table->boolean('asset_broker')->default(false)->after('can_select_application');

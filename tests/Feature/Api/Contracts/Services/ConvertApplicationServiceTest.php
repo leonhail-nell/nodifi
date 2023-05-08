@@ -19,7 +19,7 @@ class ConvertApplicationServiceTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_can_convert_an_application()
+    public function it_can_convert_an_application(): void
     {
         $application = Application::factory()->commercialEntity()->create();
 

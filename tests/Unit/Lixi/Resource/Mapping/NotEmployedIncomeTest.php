@@ -17,7 +17,7 @@ class NotEmployedIncomeTest extends TestCase
      *
      * @dataProvider notEmployedIncomeProvider
      */
-    public function it_correctly_maps_not_employed_income(string $kind, string $fieldPrefix)
+    public function it_correctly_maps_not_employed_income(string $kind, string $fieldPrefix): void
     {
         $income = new Income([
             "@{$fieldPrefix}Frequency" => 'Fortnightly',
@@ -31,7 +31,7 @@ class NotEmployedIncomeTest extends TestCase
     }
 
     /** @test */
-    public function it_handles_no_income_details()
+    public function it_handles_no_income_details(): void
     {
         $income = new Income;
 
@@ -42,7 +42,7 @@ class NotEmployedIncomeTest extends TestCase
     }
 
     /** @test */
-    public function it_calculates_monthly_amount()
+    public function it_calculates_monthly_amount(): void
     {
         $income = new Income([
             '@GovernmentBenefitsFrequency' => 'Fortnightly',
@@ -53,7 +53,7 @@ class NotEmployedIncomeTest extends TestCase
     }
 
     /** @test */
-    public function it_calculates_annual_amount()
+    public function it_calculates_annual_amount(): void
     {
         $income = new Income([
             '@GovernmentBenefitsFrequency' => 'Fortnightly',

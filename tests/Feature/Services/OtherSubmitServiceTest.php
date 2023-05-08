@@ -22,7 +22,7 @@ class OtherSubmitServiceTest extends TenantedTestCase
     use AuthenticatesApiUsers;
 
     /** @test */
-    public function it_can_run_the_other_submit_service()
+    public function it_can_run_the_other_submit_service(): void
     {
         /** @var \App\Models\Application\Application $application */
         $application = Application::factory()->withLoan()->create();
@@ -39,7 +39,7 @@ class OtherSubmitServiceTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_should_have_updated_loan_details()
+    public function it_should_have_updated_loan_details(): void
     {
         /** @var \App\Models\Application\Application $application */
         $application = Application::factory()->withLoan()->create();
@@ -60,7 +60,7 @@ class OtherSubmitServiceTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_should_have_updated_application_details()
+    public function it_should_have_updated_application_details(): void
     {
         Carbon::setTestNow('2022-09-15');
 
@@ -86,7 +86,7 @@ class OtherSubmitServiceTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_should_not_allow_overwrite_of_assister_application_target()
+    public function it_should_not_allow_overwrite_of_assister_application_target(): void
     {
         /** @var \App\Models\Application\Application $application */
         $application = Application::factory()->withLoan()->create([
@@ -106,7 +106,7 @@ class OtherSubmitServiceTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_should_allow_overwrite_of_lender_application_target()
+    public function it_should_allow_overwrite_of_lender_application_target(): void
     {
         /** @var \App\Models\Application\Application $application */
         $application = Application::factory()->withLoan()->create([
@@ -131,7 +131,7 @@ class OtherSubmitServiceTest extends TenantedTestCase
      *
      * @dataProvider requiredFieldsProvider
      */
-    public function it_should_validate_required_fields(string $field)
+    public function it_should_validate_required_fields(string $field): void
     {
         /** @var \App\Models\Application\Application $application */
         $application = Application::factory()->withLoan()->create();
@@ -149,7 +149,7 @@ class OtherSubmitServiceTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_should_validate_the_application_ownership_of_the_user()
+    public function it_should_validate_the_application_ownership_of_the_user(): void
     {
         /** @var \App\Models\Application\Application $application */
         $application = Application::factory()->owned()->withLoan()->create();

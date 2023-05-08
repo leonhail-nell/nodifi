@@ -6,7 +6,7 @@ use App\Models\Application\Application;
 use App\Models\Application\Lender;
 use App\Models\Application\LenderSubmission;
 
-final class LenderSubmissionTest extends SubmissionResourcesTest
+final class LenderSubmissionTest extends SubmissionResources
 {
     public string $submissionModel = LenderSubmission::class;
 
@@ -21,7 +21,7 @@ final class LenderSubmissionTest extends SubmissionResourcesTest
         ?array $externalData,
         int $status,
         ?array $returnedExternalData
-    ) {
+    ): void {
         /** @var \App\Models\Application\Application $application */
         $application = Application::factory()->create();
 
@@ -61,19 +61,19 @@ final class LenderSubmissionTest extends SubmissionResourcesTest
     }
 
     /** @test */
-    public function it_can_update_a_single_property_in_nested_object_in_external_data()
+    public function it_can_update_a_single_property_in_nested_object_in_external_data(): void
     {
         parent::it_can_update_a_single_property_in_nested_object_in_external_data();
     }
 
     /** @test */
-    public function it_can_return_a_json_object_from_external_data()
+    public function it_can_return_a_json_object_from_external_data(): void
     {
         parent::it_can_return_a_json_object_from_external_data();
     }
 
     /** @test */
-    public function it_identifies_active_submissions()
+    public function it_identifies_active_submissions(): void
     {
         parent::it_identifies_active_submissions();
     }
@@ -81,7 +81,7 @@ final class LenderSubmissionTest extends SubmissionResourcesTest
     /** @test
      *  @dataProvider statusMessageProvider
      */
-    public function it_requires_valid_status_when_creating(?string $statusName, int $status)
+    public function it_requires_valid_status_when_creating(?string $statusName, int $status): void
     {
         /** @var \App\Models\Application\Application $application */
         $application = Application::factory()->create();

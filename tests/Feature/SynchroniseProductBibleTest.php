@@ -45,7 +45,7 @@ class SynchroniseProductBibleTest extends TestCase
     }
 
     /** @test */
-    public function it_requires_a_document_id()
+    public function it_requires_a_document_id(): void
     {
         config([
             'google.product_bible' => [
@@ -66,7 +66,7 @@ class SynchroniseProductBibleTest extends TestCase
     }
 
     /** @test */
-    public function it_requires_the_sheet_id()
+    public function it_requires_the_sheet_id(): void
     {
         config([
             'google.product_bible' => [
@@ -88,7 +88,7 @@ class SynchroniseProductBibleTest extends TestCase
     }
 
     /** @test */
-    public function it_requires_the_sheet_id_is_an_integer()
+    public function it_requires_the_sheet_id_is_an_integer(): void
     {
         config([
             'google.product_bible' => [
@@ -110,7 +110,7 @@ class SynchroniseProductBibleTest extends TestCase
     }
 
     /** @test */
-    public function it_requires_the_sheet_type_is_valid()
+    public function it_requires_the_sheet_type_is_valid(): void
     {
         config([
             'google.product_bible' => [
@@ -132,7 +132,7 @@ class SynchroniseProductBibleTest extends TestCase
     }
 
     /** @test */
-    public function it_does_not_clear_old_lenders_when_syncing()
+    public function it_does_not_clear_old_lenders_when_syncing(): void
     {
         Storage::fake();
 
@@ -169,7 +169,7 @@ class SynchroniseProductBibleTest extends TestCase
     }
 
     /** @test */
-    public function it_clears_old_lenders_only_when_there_are_new_lenders_to_fetch()
+    public function it_clears_old_lenders_only_when_there_are_new_lenders_to_fetch(): void
     {
         $this->mockGoogleClient();
 
@@ -191,7 +191,7 @@ class SynchroniseProductBibleTest extends TestCase
     }
 
     /** @test */
-    public function it_fetches_the_source_spreadsheets()
+    public function it_fetches_the_source_spreadsheets(): void
     {
         Storage::fake();
         Bus::fake();
@@ -224,7 +224,7 @@ class SynchroniseProductBibleTest extends TestCase
     }
 
     /** @test */
-    public function it_handles_no_sheets_configured()
+    public function it_handles_no_sheets_configured(): void
     {
         Bus::fake();
 

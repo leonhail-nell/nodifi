@@ -13,7 +13,7 @@ use Tests\TestCase as TestsTestCase;
 class PaygIncomeTest extends TestsTestCase
 {
     /** @test */
-    public function it_calculates_net_monthly_work_allowance()
+    public function it_calculates_net_monthly_work_allowance(): void
     {
         $income = new Income([
             '@CarAllowanceAmount' => 100.00,
@@ -32,7 +32,7 @@ class PaygIncomeTest extends TestsTestCase
     }
 
     /** @test */
-    public function it_calculates_net_monthly_salary()
+    public function it_calculates_net_monthly_salary(): void
     {
         $income = new Income([
             '@GrossSalaryAmount' => 500.00,
@@ -47,7 +47,7 @@ class PaygIncomeTest extends TestsTestCase
     }
 
     /** @test */
-    public function it_calculates_net_monthly_bonus()
+    public function it_calculates_net_monthly_bonus(): void
     {
         $income = new Income([
             '@BonusAmount' => 500.00,
@@ -62,7 +62,7 @@ class PaygIncomeTest extends TestsTestCase
     }
 
     /** @test */
-    public function it_calculates_net_monthly_commission()
+    public function it_calculates_net_monthly_commission(): void
     {
         $income = new Income([
             '@CommissionAmount' => 500.00,
@@ -77,7 +77,7 @@ class PaygIncomeTest extends TestsTestCase
     }
 
     /** @test */
-    public function it_calculates_net_monthly_overtime()
+    public function it_calculates_net_monthly_overtime(): void
     {
         $income = new Income([
             '@GrossRegularOvertimeAmount' => 500.00,
@@ -88,7 +88,7 @@ class PaygIncomeTest extends TestsTestCase
     }
 
     /** @test */
-    public function it_calculates_net_income()
+    public function it_calculates_net_income(): void
     {
         $income = new Income([
             '@CommissionAmount' => 5000.10,
@@ -107,7 +107,7 @@ class PaygIncomeTest extends TestsTestCase
     }
 
     /** @test */
-    public function it_calculates_bonus_income()
+    public function it_calculates_bonus_income(): void
     {
         $income = new Income([
             '@BonusAmount' => 5000.00,
@@ -118,7 +118,7 @@ class PaygIncomeTest extends TestsTestCase
     }
 
     /** @test */
-    public function it_calculates_gross_annual_income()
+    public function it_calculates_gross_annual_income(): void
     {
         $income = new Income([
             '@GrossSalaryAmount' => 1923.08,
@@ -133,7 +133,7 @@ class PaygIncomeTest extends TestsTestCase
      *
      * @dataProvider nullIncomeInputProvider
      */
-    public function it_handles_null_income_inputs(string $method, string $field)
+    public function it_handles_null_income_inputs(string $method, string $field): void
     {
         $income = new Income;
 

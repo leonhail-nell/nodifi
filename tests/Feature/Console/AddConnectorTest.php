@@ -10,6 +10,7 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Str;
 use Stancl\Tenancy\Database\Models\Tenant;
+use Tests\Concerns\CreatesTenants;
 use Tests\TestCase;
 
 /**
@@ -18,6 +19,7 @@ use Tests\TestCase;
  */
 class AddConnectorTest extends TestCase
 {
+    use CreatesTenants;
     use RefreshDatabase;
 
     protected Tenant $tenant;
@@ -31,10 +33,9 @@ class AddConnectorTest extends TestCase
             'tenancy.delete_database_after_tenant_deletion' => true,
         ]);
 
-        $this->tenant = tenancy()->model()->create([
-            'name' => 'Tenant Connector',
-        ]);
-        $this->tenant->createDomain(Str::random(10).'.nodifi.test');
+        $this->tenant = $this->createTenant([
+            'id' => 'tenantconnector',
+        ], domain: Str::random(10).'.nodifi.test', createDatabase: true);
 
         $this->beforeApplicationDestroyed(fn () => $this->tenant->delete());
     }
@@ -50,7 +51,7 @@ class AddConnectorTest extends TestCase
     }
 
     /** @test */
-    public function it_can_add_a_new_connector_by_user_id()
+    public function it_can_add_a_new_connector_by_user_id(): void
     {
         $this->artisan('tenants:migrate', [
             '--tenants' => $this->tenant->id,
@@ -87,7 +88,7 @@ class AddConnectorTest extends TestCase
     }
 
     /** @test */
-    public function it_can_add_a_new_connector_by_user_email()
+    public function it_can_add_a_new_connector_by_user_email(): void
     {
         $this->artisan('tenants:migrate', [
             '--tenants' => $this->tenant->id,
@@ -131,7 +132,7 @@ class AddConnectorTest extends TestCase
     }
 
     /** @test */
-    public function it_identifies_a_tenant_without_encryption_key()
+    public function it_identifies_a_tenant_without_encryption_key(): void
     {
         $this->tenant->update([
             'tenant_key' => null,

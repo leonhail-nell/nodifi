@@ -9,7 +9,7 @@ use Illuminate\Support\Facades\Date;
 
 class LatitudeServiceabilitySeeder extends Seeder
 {
-    public function run()
+    public function run(): void
     {
         $this->command->info('Seeding Latitude serviceability data.');
 

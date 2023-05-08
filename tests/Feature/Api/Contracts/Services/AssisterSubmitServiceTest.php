@@ -14,7 +14,7 @@ use Tests\TenantedTestCase;
 class AssisterSubmitServiceTest extends TenantedTestCase
 {
     /** @test */
-    public function it_can_submit_an_application_to_an_assister_with_schema_assertion()
+    public function it_can_submit_an_application_to_an_assister_with_schema_assertion(): void
     {
         $this->app->bind(MappingService::class, fn ($app, $data) => new FakeMappingService($data));
         $this->app->bind(SalesforceDataController::class, fn () => new FakeSalesforceController(true));

@@ -15,7 +15,7 @@ class ChildKindRequiredTest extends TenantedTestCase
     private $kindIds = [];
 
     /** @test */
-    public function it_validates_child_kinds_required()
+    public function it_validates_child_kinds_required(): void
     {
         $validator = new $this->validator;
 

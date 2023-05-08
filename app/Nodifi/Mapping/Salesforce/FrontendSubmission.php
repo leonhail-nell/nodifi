@@ -96,8 +96,6 @@ class FrontendSubmission
             return [];
         }
 
-        $meta_data = json_decode($this->application->meta_data, true);
-
-        return data_get(json_decode($meta_data, true), 'source') ?: [];
+        return data_get($this->application->meta_data, 'source') ?: [];
     }
 }

@@ -19,7 +19,7 @@ use Illuminate\Support\Facades\Log;
  */
 class FLX8387BidUpdatesSeeder extends Seeder
 {
-    public function run()
+    public function run(): void
     {
         Console::log('Running FLX8387BidUpdatesSeeder...');
 
@@ -70,8 +70,8 @@ class FLX8387BidUpdatesSeeder extends Seeder
                     Log::info('FLX8387BidUpdatesSeeder - updating flow', [$flowSlug, $flow->id]);
 
                     $method = $flow->steps()->where('name', 'Submit')->first()
-                    ->states()->first()
-                    ->methods()->with('methodType')->first();
+                        ->states()->first()
+                        ->methods()->with('methodType')->first();
 
                     Log::info('FLX8387BidUpdatesSeeder - method (before)', $method->toArray());
 

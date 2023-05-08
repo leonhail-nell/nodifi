@@ -27,7 +27,7 @@ class NowFinanceTest extends TestCase
     }
 
     /** @test */
-    public function it_transforms_run_quote_request_from_now_finance()
+    public function it_transforms_run_quote_request_from_now_finance(): void
     {
         $dto = RunQuoteResponse::fromNowFinance(
             $this->fixture('payloads/lender-integrations/requests/run-quote-request-response-now-finance')

@@ -13,7 +13,7 @@ use PHPUnit\Framework\TestCase;
 class PhoneTest extends TestCase
 {
     /** @test */
-    public function it_handles_e164_number_format()
+    public function it_handles_e164_number_format(): void
     {
         $phone = new Phone([
             'number' => '61883338833',
@@ -27,7 +27,7 @@ class PhoneTest extends TestCase
     }
 
     /** @test */
-    public function it_handles_human_number_format()
+    public function it_handles_human_number_format(): void
     {
         $phone = new Phone([
             'number' => '0883338833',
@@ -41,7 +41,7 @@ class PhoneTest extends TestCase
     }
 
     /** @test */
-    public function it_handles_e164_mobile_number()
+    public function it_handles_e164_mobile_number(): void
     {
         $phone = new Phone([
             'number' => '61498765432',
@@ -55,7 +55,7 @@ class PhoneTest extends TestCase
     }
 
     /** @test */
-    public function it_handles_human_mobile_number()
+    public function it_handles_human_mobile_number(): void
     {
         $phone = new Phone([
             'number' => '0498765432',
@@ -69,7 +69,7 @@ class PhoneTest extends TestCase
     }
 
     /** @test */
-    public function it_handles_no_phone_number()
+    public function it_handles_no_phone_number(): void
     {
         $phone = new Phone([
             'number' => '',
@@ -83,7 +83,7 @@ class PhoneTest extends TestCase
     }
 
     /** @test */
-    public function it_handles_null_phone_number()
+    public function it_handles_null_phone_number(): void
     {
         $phone = new Phone([
             'number' => null,
@@ -97,7 +97,7 @@ class PhoneTest extends TestCase
     }
 
     /** @test */
-    public function it_handles_phone_number_with_spaces()
+    public function it_handles_phone_number_with_spaces(): void
     {
         $phone = new Phone([
             'number' => '08 8333 8833',
@@ -111,7 +111,7 @@ class PhoneTest extends TestCase
     }
 
     /** @test */
-    public function it_handles_e164_phone_number_with_spaces()
+    public function it_handles_e164_phone_number_with_spaces(): void
     {
         $phone = new Phone([
             'number' => '61 8 8333 8833',

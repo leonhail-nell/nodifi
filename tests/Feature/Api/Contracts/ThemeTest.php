@@ -19,7 +19,7 @@ class ThemeTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_returns_the_paginated_list_of_themes()
+    public function it_returns_the_paginated_list_of_themes(): void
     {
         $this
             ->withResourceType('themes')
@@ -29,7 +29,7 @@ class ThemeTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_checks_the_schema_format_of_a_single_theme()
+    public function it_checks_the_schema_format_of_a_single_theme(): void
     {
         /** @var \App\Models\Application\Theme $theme */
         $theme = Theme::factory()->create();

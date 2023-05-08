@@ -19,7 +19,7 @@ class BidLenderTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_returns_the_paginated_list_of_bid_lenders()
+    public function it_returns_the_paginated_list_of_bid_lenders(): void
     {
         /** @var \App\Models\Application\BidLender $bidLender */
         $bidLender = BidLender::factory()->times(2)->create();
@@ -33,7 +33,7 @@ class BidLenderTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_checks_the_schema_format_of_a_bid_lender()
+    public function it_checks_the_schema_format_of_a_bid_lender(): void
     {
         /** @var \App\Models\Application\BidLender $bidLender */
         $bidLender = BidLender::factory()->create();
@@ -51,7 +51,7 @@ class BidLenderTest extends TenantedTestCase
      *
      * @dataProvider paymentTermsDataProvider
      */
-    public function it_sets_valid_payment_terms_enum_values(?string $paymentTerms)
+    public function it_sets_valid_payment_terms_enum_values(?string $paymentTerms): void
     {
         /** @var \App\Models\Application\BidLender $bidLender */
         $bidLender = BidLender::factory()->create([

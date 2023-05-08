@@ -27,11 +27,7 @@ use Neomerx\JsonApi\Contracts\Encoder\Parameters\EncodingParametersInterface;
 // For this ticket: https://positivegroup.atlassian.net/browse/FLEX1-2168 (Patch Strategy)
 class HasMany extends JsonApiHasMany
 {
-    /**
-     * @param  Model  $record
-     * @return void
-     */
-    public function update($record, array $relationship, EncodingParametersInterface $parameters)
+    public function update($record, array $relationship, EncodingParametersInterface $parameters): void
     {
         $strategy = $this->meta($relationship, 'strategy');
 

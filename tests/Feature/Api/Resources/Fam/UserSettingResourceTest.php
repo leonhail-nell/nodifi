@@ -22,7 +22,7 @@ class UserSettingResourceTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_can_create_a_user_setting_resource()
+    public function it_can_create_a_user_setting_resource(): void
     {
         /** @var \App\User */
         $user = User::factory()->create();
@@ -69,7 +69,7 @@ class UserSettingResourceTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_can_update_a_user_setting_resource()
+    public function it_can_update_a_user_setting_resource(): void
     {
         /** @var \App\User */
         $user = User::factory()->create();
@@ -107,7 +107,7 @@ class UserSettingResourceTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_can_delete_any_user_setting()
+    public function it_can_delete_any_user_setting(): void
     {
         /** @var \App\Models\Application\UserSetting */
         $userSetting = UserSetting::factory()->create();
@@ -123,7 +123,7 @@ class UserSettingResourceTest extends TenantedTestCase
      *
      * @dataProvider actorWithRolesProvider
      */
-    public function it_does_not_allow_user_to_update_user_setting_with_specific_role(Closure $getUser)
+    public function it_does_not_allow_user_to_update_user_setting_with_specific_role(Closure $getUser): void
     {
         Passport::actingAs($getUser());
 
@@ -145,7 +145,7 @@ class UserSettingResourceTest extends TenantedTestCase
      *
      * @dataProvider actorWithRolesProvider
      */
-    public function it_does_not_allow_user_to_create_user_setting_with_specific_role(Closure $getUser)
+    public function it_does_not_allow_user_to_create_user_setting_with_specific_role(Closure $getUser): void
     {
         Passport::actingAs($getUser());
 
@@ -163,7 +163,7 @@ class UserSettingResourceTest extends TenantedTestCase
      *
      * @dataProvider actorWithRolesProvider
      */
-    public function it_does_not_allow_user_to_delete_user_setting_with_specific_role(Closure $getUser)
+    public function it_does_not_allow_user_to_delete_user_setting_with_specific_role(Closure $getUser): void
     {
         Passport::actingAs($getUser());
 
@@ -181,7 +181,7 @@ class UserSettingResourceTest extends TenantedTestCase
      *
      * @dataProvider actorWithRolesProvider
      */
-    public function it_does_allow_user_to_read_user_setting_with_specific_role(Closure $getUser)
+    public function it_does_allow_user_to_read_user_setting_with_specific_role(Closure $getUser): void
     {
         Passport::actingAs($getUser());
 

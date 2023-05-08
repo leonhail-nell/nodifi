@@ -11,7 +11,7 @@ use NumberFormatter;
 
 class MoneyProvider extends ServiceProvider
 {
-    public function register()
+    public function register(): void
     {
         $this->app->singleton(NumberFormatter::class, function () {
             return tap(new NumberFormatter('en_au', NumberFormatter::CURRENCY), function (NumberFormatter $formatter) {

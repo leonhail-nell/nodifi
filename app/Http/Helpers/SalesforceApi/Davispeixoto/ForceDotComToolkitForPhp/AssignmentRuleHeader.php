@@ -46,7 +46,7 @@ class AssignmentRuleHeader
      * @param  int  $id AssignmentRuleId
      * @param  bool  $flag UseDefaultRule flag
      */
-    public function __construct($id = null, $flag = null)
+    public function __construct(int $id = null, bool $flag = null)
     {
         if ($id != null) {
             $this->assignmentRuleId = $id;

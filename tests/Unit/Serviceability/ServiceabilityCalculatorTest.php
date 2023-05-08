@@ -54,7 +54,7 @@ class ServiceabilityCalculatorTest extends TestCase
         int $dependants,
         string $relationshipStatus,
         float $hems
-    ) {
+    ): void {
         $calculator = $this->calculator($this->serviceabilityInput([
             'applicants' => $applicants,
             'dependant_count' => $dependants,
@@ -73,7 +73,7 @@ class ServiceabilityCalculatorTest extends TestCase
         int $dependants,
         int $nbsIncome,
         float $nbsHems
-    ) {
+    ): void {
         $calculator = $this->calculator($this->serviceabilityInput([
             'applicants' => 1,
             'dependant_count' => $dependants,
@@ -94,7 +94,7 @@ class ServiceabilityCalculatorTest extends TestCase
         int $applicants,
         string $relationshipStatus,
         string $applicableCalculation
-    ) {
+    ): void {
         $calculator = $this->calculator($this->serviceabilityInput([
             'new_commitment_monthly_payment' => 4000,
             'applicants' => $applicants,
@@ -108,7 +108,7 @@ class ServiceabilityCalculatorTest extends TestCase
     }
 
     /** @test */
-    public function it_correctly_identifies_applicable_calculation_when_servicing_on_primary_alone()
+    public function it_correctly_identifies_applicable_calculation_when_servicing_on_primary_alone(): void
     {
         $calculator = $this->calculator($this->serviceabilityInput([
             'new_commitment_monthly_payment' => 2000,
@@ -123,7 +123,7 @@ class ServiceabilityCalculatorTest extends TestCase
     }
 
     /** @test */
-    public function it_correctly_identifies_applicable_calculation_when_not_servicing_on_primary_alone()
+    public function it_correctly_identifies_applicable_calculation_when_not_servicing_on_primary_alone(): void
     {
         $calculator = $this->calculator($this->serviceabilityInput([
             'new_commitment_monthly_payment' => 4000,
@@ -147,7 +147,7 @@ class ServiceabilityCalculatorTest extends TestCase
         int $applicants,
         string $relationshipStatus,
         float $surplus
-    ) {
+    ): void {
         $calculator = $this->calculator($this->serviceabilityInput([
             'new_commitment_monthly_payment' => $newCommitment,
             'applicants' => $applicants,
@@ -167,7 +167,7 @@ class ServiceabilityCalculatorTest extends TestCase
         string $relationshipStatus,
         float $accommodationExpense,
         float $applicableAccommodationExpense
-    ) {
+    ): void {
         $calculator = $this->calculator($this->serviceabilityInput([
             'applicants' => $applicants,
             'relationship_status' => $relationshipStatus,
@@ -178,7 +178,7 @@ class ServiceabilityCalculatorTest extends TestCase
     }
 
     /** @test */
-    public function it_correctly_identifies_mortgage_percentage_as_accommodation_expense()
+    public function it_correctly_identifies_mortgage_percentage_as_accommodation_expense(): void
     {
         $calculator = new class($this->serviceabilityInput(['accommodation_expense' => 1000])) extends Calculator
         {
@@ -197,7 +197,7 @@ class ServiceabilityCalculatorTest extends TestCase
      *
      * @dataProvider dependantAdditionProvider
      */
-    public function it_correctly_identifies_applicable_dependant_addition(int $dependants, float $dependantAddition)
+    public function it_correctly_identifies_applicable_dependant_addition(int $dependants, float $dependantAddition): void
     {
         $calculator = new class($this->serviceabilityInput(['dependant_count' => $dependants])) extends Calculator
         {
@@ -218,7 +218,7 @@ class ServiceabilityCalculatorTest extends TestCase
     public function it_determines_non_borrowing_spouse_warning(
         float $newCommitmentMonthlyPayment,
         bool $nonBorrowingSpouseWarning
-    ) {
+    ): void {
         $calculator = $this->calculator($this->serviceabilityInput([
             'new_commitment_monthly_payment' => $newCommitmentMonthlyPayment,
             'applicants' => 1,
@@ -236,7 +236,7 @@ class ServiceabilityCalculatorTest extends TestCase
     public function it_determines_primary_income_serviceability(
         float $newCommitmentMonthlyPayment,
         bool $serviceability
-    ) {
+    ): void {
         $calculator = $this->calculator($this->serviceabilityInput([
             'new_commitment_monthly_payment' => $newCommitmentMonthlyPayment,
         ]));
@@ -253,7 +253,7 @@ class ServiceabilityCalculatorTest extends TestCase
     public function it_determines_joint_income_serviceability(
         float $newCommitmentMonthlyPayment,
         bool $serviceability
-    ) {
+    ): void {
         $calculator = $this->calculator($this->serviceabilityInput([
             'new_commitment_monthly_payment' => $newCommitmentMonthlyPayment,
             'applicants' => 2,
@@ -273,7 +273,7 @@ class ServiceabilityCalculatorTest extends TestCase
     public function it_determines_nbs_income_serviceability(
         float $newCommitmentMonthlyPayment,
         bool $serviceability
-    ) {
+    ): void {
         $calculator = $this->calculator($this->serviceabilityInput([
             'new_commitment_monthly_payment' => $newCommitmentMonthlyPayment,
             'applicants' => 1,
@@ -292,7 +292,7 @@ class ServiceabilityCalculatorTest extends TestCase
      *
      * @param  class-string<\App\Nodifi\Enum\Serviceability\Calculator\Calculator>  $calculator
      */
-    public function it_correctly_identifies_the_lender_from_the_calculator(string $calculator, LenderIdentifier $lender)
+    public function it_correctly_identifies_the_lender_from_the_calculator(string $calculator, LenderIdentifier $lender): void
     {
         $calculator = App::make($calculator, [
             'input' => $this->serviceabilityInput(),

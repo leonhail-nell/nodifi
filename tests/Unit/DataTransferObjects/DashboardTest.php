@@ -22,7 +22,7 @@ class DashboardTest extends TestCase
         string $unit,
         string $serialisedLabel,
         string $serialisedUnit
-    ) {
+    ): void {
         $interval = new Interval([
             'interval' => $interval,
             'unit' => $unit,
@@ -42,7 +42,7 @@ class DashboardTest extends TestCase
     public function it_correctly_formats_metric_labels(
         mixed $label,
         string $serialised,
-    ) {
+    ): void {
         $metric = new Metric([
             'label' => $label,
             'interval' => [

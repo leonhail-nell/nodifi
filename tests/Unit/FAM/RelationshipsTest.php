@@ -24,7 +24,7 @@ class RelationshipsTest extends TenantedTestCase
      *
      * @dataProvider relationshipProvider
      */
-    public function it_correctly_relates_resources_and_kinds(string $relationship, string $kindId, string $model)
+    public function it_correctly_relates_resources_and_kinds(string $relationship, string $kindId, string $model): void
     {
         /** @var \Illuminate\Database\Eloquent\Model $related */
         $related = $model::factory()->create([
@@ -49,7 +49,7 @@ class RelationshipsTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_correctly_resolves_parent_and_child_relationships()
+    public function it_correctly_resolves_parent_and_child_relationships(): void
     {
         /** @var \App\Models\Application\Kind $kind */
         $kind = Kind::factory()->create([

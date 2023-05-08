@@ -10,7 +10,7 @@ use Illuminate\Support\Str;
  */
 class LenderApplicant extends JsonResource
 {
-    public function toArray($request)
+    public function toArray($request): array
     {
         return [
             'applicant-type' => $this->first()->applicant_type,

@@ -5,7 +5,7 @@ namespace Tests\Feature\Services\ServiceabilityCalculator\Calculators;
 use App\Nodifi\Serviceability\Calculator\Calculator;
 use App\Nodifi\Serviceability\Calculator\MoneyPlace;
 use App\Nodifi\Serviceability\DataTransferObjects\ServiceabilityInput;
-use Tests\Feature\Services\ServiceabilityCalculator\Calculators\Hems\MacquarieTest;
+use Tests\Feature\Services\ServiceabilityCalculator\Calculators\Hems\Macquarie;
 
 /**
  * @group Serviceability
@@ -13,7 +13,7 @@ use Tests\Feature\Services\ServiceabilityCalculator\Calculators\Hems\MacquarieTe
  * @group HemsServiceabilityCalculator
  * @group MacquarieHemsServiceabilityCalculator
  */
-class MoneyPlaceTest extends MacquarieTest
+class MoneyPlaceTest extends Macquarie
 {
     protected function calculator(ServiceabilityInput $input): Calculator
     {
@@ -21,7 +21,7 @@ class MoneyPlaceTest extends MacquarieTest
     }
 
     /** @test */
-    public function it_identifies_calculator_defaults()
+    public function it_identifies_calculator_defaults(): void
     {
         $calculator = $this->calculator($this->serviceabilityInput());
 

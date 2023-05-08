@@ -9,7 +9,7 @@ use Illuminate\Support\Facades\Date;
 
 class WisrServiceabilitySeeder extends Seeder
 {
-    public function run()
+    public function run(): void
     {
         $this->command->info('Seeding WISR serviceability data.');
 

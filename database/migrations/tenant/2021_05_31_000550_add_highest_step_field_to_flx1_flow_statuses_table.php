@@ -8,10 +8,8 @@ return new class extends Migration
 {
     /**
      * Run the migrations.
-     *
-     * @return void
      */
-    public function up()
+    public function up(): void
     {
         Schema::table('flx1_flow_statuses', function (Blueprint $table) {
             $table->integer('highest_step')->after('current_step')->nullable();
@@ -20,10 +18,8 @@ return new class extends Migration
 
     /**
      * Reverse the migrations.
-     *
-     * @return void
      */
-    public function down()
+    public function down(): void
     {
         Schema::table('flx1_flow_statuses', function (Blueprint $table) {
             $table->dropColumn(['highest_step']);

@@ -10,66 +10,66 @@ use Illuminate\Support\Arr;
  * @group ApplicationInfo
  * @group Services
  */
-final class ApplicationSnapshotServiceTest extends ApplicationInfoServiceTest
+final class ApplicationSnapshotServiceTest extends ApplicationInfoService
 {
     public string $summariseService = 'application-snapshot';
 
     /** @test */
-    public function it_cannot_run_the_service_when_application_id_is_invalid()
+    public function it_cannot_run_the_service_when_application_id_is_invalid(): void
     {
         parent::it_cannot_run_the_service_when_application_id_is_invalid();
     }
 
     /** @test */
-    public function it_matches_the_total_field_calculation_of_financial_objects()
+    public function it_matches_the_total_field_calculation_of_financial_objects(): void
     {
         parent::it_matches_the_total_field_calculation_of_financial_objects();
     }
 
     /** @test */
-    public function total_income_has_a_maximum_of_two_people()
+    public function total_income_has_a_maximum_of_two_people(): void
     {
         parent::total_income_has_a_maximum_of_two_people();
     }
 
     /** @test */
-    public function total_income_returns_a_json_object_contains_income_per_role_related_to_the_application()
+    public function total_income_returns_a_json_object_contains_income_per_role_related_to_the_application(): void
     {
         parent::total_income_returns_a_json_object_contains_income_per_role_related_to_the_application();
     }
 
     /** @test */
-    public function total_expenses_contains_general_expense_and_financial_expense()
+    public function total_expenses_contains_general_expense_and_financial_expense(): void
     {
         parent::total_expenses_contains_general_expense_and_financial_expense();
     }
 
     /** @test */
-    public function total_expenses_general_expenses_does_not_contain_expenses_with_related_liabilities()
+    public function total_expenses_general_expenses_does_not_contain_expenses_with_related_liabilities(): void
     {
         parent::total_expenses_general_expenses_does_not_contain_expenses_with_related_liabilities();
     }
 
     /** @test */
-    public function it_does_not_include_in_the_total_if_the_financial_object_has_no_related_kind()
+    public function it_does_not_include_in_the_total_if_the_financial_object_has_no_related_kind(): void
     {
         parent::it_does_not_include_in_the_total_if_the_financial_object_has_no_related_kind();
     }
 
     /** @test */
-    public function total_finance_position_return_values_should_be_always_string_with_2_decimal_places()
+    public function total_finance_position_return_values_should_be_always_string_with_2_decimal_places(): void
     {
         parent::total_finance_position_return_values_should_be_always_string_with_2_decimal_places();
     }
 
     /** @test */
-    public function total_expense_excluded_daily_frequency_expenses()
+    public function total_expense_excluded_daily_frequency_expenses(): void
     {
         parent::total_expense_excluded_daily_frequency_expenses();
     }
 
     /** @test */
-    public function it_handles_invalid_monthly_frequency()
+    public function it_handles_invalid_monthly_frequency(): void
     {
         /** @var \App\Models\Application\Application $application */
         $application = Application::factory()->grouped()->consumerJoint()->appSummary()
@@ -103,7 +103,7 @@ final class ApplicationSnapshotServiceTest extends ApplicationInfoServiceTest
     }
 
     /** @test */
-    public function it_returns_other_application_info_partner_selection_and_actual_selection_with_matched_data()
+    public function it_returns_other_application_info_partner_selection_and_actual_selection_with_matched_data(): void
     {
         /** @var \App\Models\Application\Application $application */
         $application = Application::factory()->grouped()->consumerJoint()->appSummary()
@@ -153,7 +153,7 @@ final class ApplicationSnapshotServiceTest extends ApplicationInfoServiceTest
     }
 
     /** @test */
-    public function it_returns_role_tree_with_included_businesses_people_parts()
+    public function it_returns_role_tree_with_included_businesses_people_parts(): void
     {
         /** @var \App\Models\Application\Application $application */
         $application = Application::factory()->grouped()->commercialEntity()->appSummary()
@@ -198,7 +198,7 @@ final class ApplicationSnapshotServiceTest extends ApplicationInfoServiceTest
      *
      * @dataProvider commercialIndividualAppTypeProvider
      */
-    public function role_tree_is_not_available_and_finance_position_is_available(?string $kind)
+    public function role_tree_is_not_available_and_finance_position_is_available(?string $kind): void
     {
         /** @var \App\Models\Application\Application $application */
         $application = Application::factory()->grouped()->commercialIndividual()->appSummary()
@@ -222,7 +222,7 @@ final class ApplicationSnapshotServiceTest extends ApplicationInfoServiceTest
     }
 
     /** @test */
-    public function ensures_the_primary_applicant_sets_correctly_without_calculations_record()
+    public function ensures_the_primary_applicant_sets_correctly_without_calculations_record(): void
     {
         /** @var \App\Models\Application\Application $application */
         $application = Application::factory()->grouped()->consumerIndividual()->appSummary()

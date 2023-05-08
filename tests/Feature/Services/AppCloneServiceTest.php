@@ -15,7 +15,7 @@ use Tests\TenantedTestCase;
 class AppCloneServiceTest extends TenantedTestCase
 {
     /** @test */
-    public function it_can_run_the_clone_application_service()
+    public function it_can_run_the_clone_application_service(): void
     {
         $application = Application::factory()->grouped()->consumerIndividual()->create();
 
@@ -32,7 +32,7 @@ class AppCloneServiceTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_can_clone_address_history_and_occupancies()
+    public function it_can_clone_address_history_and_occupancies(): void
     {
         Carbon::setTestNow('2020-08-16');
 
@@ -77,7 +77,7 @@ class AppCloneServiceTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_can_clone_the_people_and_all_related_financial_objects()
+    public function it_can_clone_the_people_and_all_related_financial_objects(): void
     {
         $application = Application::factory()->grouped()->consumerJoint()->create();
 
@@ -116,7 +116,7 @@ class AppCloneServiceTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_can_clone_all_the_directors_parts()
+    public function it_can_clone_all_the_directors_parts(): void
     {
         $application = Application::factory()->grouped()->commercialEntity()->create();
 
@@ -144,7 +144,7 @@ class AppCloneServiceTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_can_clone_application_without_any_purchase_records()
+    public function it_can_clone_application_without_any_purchase_records(): void
     {
         $application = Application::factory()->grouped()->consumerIndividual()->create();
 
@@ -163,7 +163,7 @@ class AppCloneServiceTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_can_clone_application_excluding_assister_submissions_sub_lender_submission()
+    public function it_can_clone_application_excluding_assister_submissions_sub_lender_submission(): void
     {
         Event::fake(Cloned::class);
 
@@ -191,7 +191,7 @@ class AppCloneServiceTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_will_always_set_status_to_draft_and_stage_to_active_and_target_is_null()
+    public function it_will_always_set_status_to_draft_and_stage_to_active_and_target_is_null(): void
     {
         Event::fake(Cloned::class);
 
@@ -219,7 +219,7 @@ class AppCloneServiceTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_must_set_the_group_id_owner_clone_of_cloned_application()
+    public function it_must_set_the_group_id_owner_clone_of_cloned_application(): void
     {
         Event::fake(Cloned::class);
 
@@ -247,7 +247,7 @@ class AppCloneServiceTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_should_validate_if_source_application_exists()
+    public function it_should_validate_if_source_application_exists(): void
     {
         Event::fake(Cloned::class);
 
@@ -263,7 +263,7 @@ class AppCloneServiceTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_can_clone_application_without_duplicates()
+    public function it_can_clone_application_without_duplicates(): void
     {
         $application = Application::factory()->consumerIndividual()->create();
 
@@ -277,7 +277,7 @@ class AppCloneServiceTest extends TenantedTestCase
             ->json('data.clone-application-id');
 
         $clonedApplication = Application::withCount('people')
-                                ->find($clonedAppId);
+            ->find($clonedAppId);
 
         $this->assertSame(1, $clonedApplication->people_count);
     }

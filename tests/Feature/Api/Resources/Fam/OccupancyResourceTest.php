@@ -20,7 +20,7 @@ class OccupancyResourceTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_can_create_a_occupancy_resource()
+    public function it_can_create_a_occupancy_resource(): void
     {
         /** @var \App\Models\Application\Application $application */
         $application = Application::factory()->create();
@@ -53,7 +53,7 @@ class OccupancyResourceTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_can_update_occupancy_resource()
+    public function it_can_update_occupancy_resource(): void
     {
         $occupancy = Occupancy::factory()->withApplication()->create();
 
@@ -79,7 +79,7 @@ class OccupancyResourceTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_can_delete_any_occupancy()
+    public function it_can_delete_any_occupancy(): void
     {
         $occupancy = Occupancy::factory()->withApplication()->create();
 
@@ -94,7 +94,7 @@ class OccupancyResourceTest extends TenantedTestCase
      *
      * @dataProvider residentialSituationDataProvider
      */
-    public function it_will_check_the_valid_residential_situation_enum_values(?string $residentialSituation, int $status)
+    public function it_will_check_the_valid_residential_situation_enum_values(?string $residentialSituation, int $status): void
     {
         /** @var \App\Models\Application\Application $application */
         $application = Application::factory()->create();
@@ -122,7 +122,7 @@ class OccupancyResourceTest extends TenantedTestCase
      *
      * @dataProvider residentialCategoryDataProvider
      */
-    public function it_will_check_the_valid_residential_category_enum_values(?string $residentialCategory, int $status)
+    public function it_will_check_the_valid_residential_category_enum_values(?string $residentialCategory, int $status): void
     {
         /** @var \App\Models\Application\Application $application */
         $application = Application::factory()->create();
@@ -150,7 +150,7 @@ class OccupancyResourceTest extends TenantedTestCase
      *
      * @dataProvider occupancySituationDataProvider
      */
-    public function it_will_check_the_valid_occupancy_situation_enum_values(?string $occupancySituation, int $status)
+    public function it_will_check_the_valid_occupancy_situation_enum_values(?string $occupancySituation, int $status): void
     {
         /** @var \App\Models\Application\Application $application */
         $application = Application::factory()->create();
@@ -173,7 +173,7 @@ class OccupancyResourceTest extends TenantedTestCase
             ->assertStatus($status);
     }
 
-    public function residentialSituationDataProvider()
+    public function residentialSituationDataProvider(): array
     {
         return [
             'Boarder' => ['Boarder', 201],
@@ -188,7 +188,7 @@ class OccupancyResourceTest extends TenantedTestCase
         ];
     }
 
-    public function residentialCategoryDataProvider()
+    public function residentialCategoryDataProvider(): array
     {
         return [
             'Renting' => ['Renting', 201],
@@ -199,7 +199,7 @@ class OccupancyResourceTest extends TenantedTestCase
         ];
     }
 
-    public function occupancySituationDataProvider()
+    public function occupancySituationDataProvider(): array
     {
         return [
             'Current' => ['Current', 201],

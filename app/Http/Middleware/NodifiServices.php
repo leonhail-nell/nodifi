@@ -5,16 +5,17 @@ namespace App\Http\Middleware;
 use App\Nodifi\Service;
 use App\Nodifi\Services\GreetingService;
 use Closure;
+use Illuminate\Http\Request;
+use Symfony\Component\HttpFoundation\Response;
 
 class NodifiServices
 {
     /**
      * Handle an incoming request.
      *
-     * @param  \Illuminate\Http\Request  $request
      * @return mixed
      */
-    public function handle($request, Closure $next)
+    public function handle(Request $request, Closure $next): Response
     {
         Service::$request = $request;
 

@@ -17,14 +17,14 @@ use Spatie\Enum\Phpunit\EnumAssertions;
 /**
  * @group Lenders
  */
-class PlentiLookupTest extends LookupTest
+class PlentiLookupTest extends Lookup
 {
     /**
      * @test
      *
      * @dataProvider lenderLookupProvider
      */
-    public function it_maps_ownership_status(string $key, string $enum)
+    public function it_maps_ownership_status(string $key, string $enum): void
     {
         foreach ($this->lookup($key) as $nodifi => $plenti) {
             EnumAssertions::assertSameEnum($enum::from($plenti), $enum::fromNodifi($nodifi));
@@ -32,7 +32,7 @@ class PlentiLookupTest extends LookupTest
     }
 
     /** @test */
-    public function it_handles_value_with_no_mapping()
+    public function it_handles_value_with_no_mapping(): void
     {
         $this->assertNull(FinanceType::fromNodifi('Pre-Approval'));
         $this->assertNull(FinanceType::fromNodifi('Purchase'));
@@ -41,7 +41,7 @@ class PlentiLookupTest extends LookupTest
     }
 
     /** @test */
-    public function it_uses_correct_fallback_values()
+    public function it_uses_correct_fallback_values(): void
     {
         EnumAssertions::assertSameEnumValue(IncomeType::fromNodifi('does not exist'), 'Other');
         EnumAssertions::assertSameEnumValue(MaritalStatus::fromNodifi('does not exist'), 'Other');

@@ -19,7 +19,7 @@ class LeadTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_returns_the_paginated_list_of_leads()
+    public function it_returns_the_paginated_list_of_leads(): void
     {
         /** @var \App\Models\Application\Lead $lead */
         $lead = Lead::factory()->times(2)->create();
@@ -37,7 +37,7 @@ class LeadTest extends TenantedTestCase
      *
      * @dataProvider applicationTypeDataProvider
      */
-    public function it_sets_valid_application_type_enum_values(?string $applicationType)
+    public function it_sets_valid_application_type_enum_values(?string $applicationType): void
     {
         /** @var \App\Models\Application\Lead $lead */
         $lead = Lead::factory()->create([
@@ -57,7 +57,7 @@ class LeadTest extends TenantedTestCase
      *
      * @dataProvider loanTypeDataProvider
      */
-    public function it_sets_valid_loan_type_enum_values_for_leads(?string $loanType)
+    public function it_sets_valid_loan_type_enum_values_for_leads(?string $loanType): void
     {
         /** @var \App\Models\Application\Lead $lead */
         $lead = Lead::factory()->create([
@@ -77,7 +77,7 @@ class LeadTest extends TenantedTestCase
      *
      * @dataProvider formDataProvider
      */
-    public function it_sets_valid_form_enum_values(?string $form)
+    public function it_sets_valid_form_enum_values(?string $form): void
     {
         /** @var \App\Models\Application\Lead $lead */
         $lead = Lead::factory()->create([
@@ -97,7 +97,7 @@ class LeadTest extends TenantedTestCase
      *
      * @dataProvider booleanProvider
      */
-    public function it_sets_valid_for_business_1_gst_registered_enum_values(?string $boolean)
+    public function it_sets_valid_for_business_1_gst_registered_enum_values(?string $boolean): void
     {
         /** @var \App\Models\Application\Lead $lead */
         $lead = Lead::factory()->create([

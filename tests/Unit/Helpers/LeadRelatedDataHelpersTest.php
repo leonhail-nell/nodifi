@@ -14,7 +14,7 @@ class LeadRelatedDataHelpersTest extends TenantedTestCase
      *
      * @dataProvider leadChannelDataProvider
      */
-    public function it_correctly_identifies_the_lead_channel(string $domain, string $channel)
+    public function it_correctly_identifies_the_lead_channel(string $domain, string $channel): void
     {
         $originalDomain = tenant()->domains->first()->domain;
 
@@ -41,13 +41,13 @@ class LeadRelatedDataHelpersTest extends TenantedTestCase
      *
      * @dataProvider loanTypeProvider
      */
-    public function it_should_return_correct_record_type_id_for_loan_type(?string $loan_type, string $record_type_id)
+    public function it_should_return_correct_record_type_id_for_loan_type(?string $loan_type, string $record_type_id): void
     {
         $this->assertSame($record_type_id, LeadRelatedDataHelpers::getLeadRecordType($loan_type));
     }
 
     /** @test */
-    public function it_handles_invalid_record_type()
+    public function it_handles_invalid_record_type(): void
     {
         $this->assertNull(LeadRelatedDataHelpers::getRecordTypeId('lkjhsdf', 'sdkjh'));
     }
@@ -66,7 +66,7 @@ class LeadRelatedDataHelpersTest extends TenantedTestCase
      *
      * @dataProvider submissionTypeProvider
      */
-    public function it_should_return_correct_submission_type(string $expected, ?string $form, array $applicationData)
+    public function it_should_return_correct_submission_type(string $expected, ?string $form, array $applicationData): void
     {
         /** @var \App\Models\Application\Person $application */
         $application = Application::factory()->make([

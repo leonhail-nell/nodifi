@@ -44,12 +44,9 @@ class PackageVersion
     /**
      * Class constructor.
      *
-     * @param  int  $majorNumber
-     * @param  int  $minorNumber
-     * @param  string  $namespace
      * @return void
      */
-    public function __construct($majorNumber, $minorNumber, $namespace)
+    public function __construct(int $majorNumber, int $minorNumber, string $namespace)
     {
         $this->majorNumber = $majorNumber;
         $this->minorNumber = $minorNumber;

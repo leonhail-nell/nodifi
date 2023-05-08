@@ -20,7 +20,7 @@ class RepaymentTest extends TestCase
         string $frequency,
         float $amount,
         float $monthly
-    ) {
+    ): void {
         $repayment = new Repayment([
             '@RepaymentFrequency' => $frequency,
             '@RepaymentAmount' => $amount,

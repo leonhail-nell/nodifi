@@ -9,7 +9,7 @@ use App\Nodifi\Enum\Values\Lenders\Pepper\Relationship;
 use Database\Seeders\Tests\SubmittableApplicationsTestSeeder;
 use Spatie\Enum\Phpunit\EnumAssertions;
 use Spatie\Snapshots\MatchesSnapshots;
-use Tests\Unit\Lenders\Pepper\ApplicationSubmissionTest;
+use Tests\Unit\Lenders\Pepper\ApplicationSubmission;
 
 /**
  * @group Lenders
@@ -17,7 +17,7 @@ use Tests\Unit\Lenders\Pepper\ApplicationSubmissionTest;
  * @group Lenders-Pepper
  * @group Lenders-Pepper-Mapping
  */
-final class ApplicantTest extends ApplicationSubmissionTest
+final class ApplicantTest extends ApplicationSubmission
 {
     use MatchesSnapshots;
 
@@ -31,7 +31,7 @@ final class ApplicantTest extends ApplicationSubmissionTest
     }
 
     /** @test */
-    public function it_does_not_include_country_if_primary_applicant_country_is_aus()
+    public function it_does_not_include_country_if_primary_applicant_country_is_aus(): void
     {
         $applicant = PrimaryIndividualApplicant::fromModel(
             $this->application->people->first->isPrimaryApplicant()
@@ -41,7 +41,7 @@ final class ApplicantTest extends ApplicationSubmissionTest
     }
 
     /** @test */
-    public function it_does_not_include_country_if_primary_applicant_country_is_not_aus()
+    public function it_does_not_include_country_if_primary_applicant_country_is_not_aus(): void
     {
         $applicant = $this->application->people->first->isPrimaryApplicant();
         $applicant->primary_country_of_citizenship = 'New Zealand';
@@ -55,7 +55,7 @@ final class ApplicantTest extends ApplicationSubmissionTest
     }
 
     /** @test */
-    public function it_does_not_include_country_if_secondary_applicant_country_is_aus()
+    public function it_does_not_include_country_if_secondary_applicant_country_is_aus(): void
     {
         $applicant = AdditionalIndividualApplicant::fromModel(
             $this->application->people->first->isNonPrimaryApplicant()
@@ -65,7 +65,7 @@ final class ApplicantTest extends ApplicationSubmissionTest
     }
 
     /** @test */
-    public function it_does_not_include_country_if_non_primary_applicant_country_is_not_aus()
+    public function it_does_not_include_country_if_non_primary_applicant_country_is_not_aus(): void
     {
         $applicant = $this->application->people->first->isNonPrimaryApplicant();
         $applicant->primary_country_of_citizenship = 'New Zealand';
@@ -79,7 +79,7 @@ final class ApplicantTest extends ApplicationSubmissionTest
     }
 
     /** @test */
-    public function it_does_not_include_passport_if_passport_is_not_present()
+    public function it_does_not_include_passport_if_passport_is_not_present(): void
     {
         $applicant = $this->application->people->first->isPrimaryApplicant();
         $applicant->update([
@@ -92,7 +92,7 @@ final class ApplicantTest extends ApplicationSubmissionTest
     }
 
     /** @test */
-    public function it_does_not_include_drivers_licence_if_drivers_licence_is_not_present()
+    public function it_does_not_include_drivers_licence_if_drivers_licence_is_not_present(): void
     {
         $applicant = $this->application->people->first->isPrimaryApplicant();
         $applicant->update([
@@ -105,7 +105,7 @@ final class ApplicantTest extends ApplicationSubmissionTest
     }
 
     /** @test */
-    public function it_does_not_include_passport_if_passport_is_not_present_additional_applicant()
+    public function it_does_not_include_passport_if_passport_is_not_present_additional_applicant(): void
     {
         $applicant = $this->application->people->first->isNonPrimaryApplicant();
         $applicant->update([
@@ -118,7 +118,7 @@ final class ApplicantTest extends ApplicationSubmissionTest
     }
 
     /** @test */
-    public function it_does_not_include_drivers_licence_if_drivers_licence_is_not_present_additional_applicant()
+    public function it_does_not_include_drivers_licence_if_drivers_licence_is_not_present_additional_applicant(): void
     {
         $applicant = $this->application->people->first->isNonPrimaryApplicant();
         $applicant->update([

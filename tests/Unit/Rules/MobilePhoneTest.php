@@ -13,7 +13,7 @@ class MobilePhoneTest extends TestsTestCase
      *
      * @dataProvider mobilePhoneProvider
      */
-    public function it_requires_a_valid_mobile_phone(?string $mobile, bool $passes)
+    public function it_requires_a_valid_mobile_phone(?string $mobile, bool $passes): void
     {
         $this->assertSame(
             $passes,

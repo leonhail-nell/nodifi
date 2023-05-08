@@ -68,7 +68,7 @@ if (! function_exists('getCurrentTenant')) {
 if (! function_exists('getCurrentTenantSubDomain')) {
     function getCurrentTenantSubDomain(): ?string
     {
-        return Arr::first(explode('.', tenant()->domains->first()->domain));
+        return Arr::first(explode('.', tenant()->domains->first()?->domain ?: ''));
     }
 }
 
@@ -198,21 +198,12 @@ if (! function_exists('getGroupSlug')) {
             return $application->group->activeEmailTheme->slug;
         }
 
-        if (! auth()->check()) {
-            return null;
-        }
-
-        $authenticatedUser = auth()->user()->load('groups.activeEmailTheme');
-
-        if ($authenticatedUser->groups->isEmpty()) {
-            return null;
-        }
-
-        if (! $authenticatedUser->groups->first()->activeEmailTheme) {
-            return null;
-        }
-
-        return $authenticatedUser->groups->first()->activeEmailTheme->slug;
+        return auth()->user()
+            ?->load('groups.activeEmailTheme')
+            ?->groups
+            ?->first()
+            ?->activeEmailTheme
+            ?->slug;
     }
 }
 

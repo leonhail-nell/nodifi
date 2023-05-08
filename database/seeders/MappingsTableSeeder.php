@@ -12,10 +12,8 @@ class MappingsTableSeeder extends Seeder
 {
     /**
      * Run the database seeds.
-     *
-     * @return void
      */
-    public function run()
+    public function run(): void
     {
         //    truncate the mappings table
         DB::statement('SET FOREIGN_KEY_CHECKS=0;');

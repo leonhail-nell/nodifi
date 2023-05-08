@@ -99,12 +99,12 @@ trait CommonHelper
     {
         if ($application->businesses->isEmpty()) {
             return $application->getPrimaryPerson()->incomes
-                                ->where('income_situation', '<>', 'Previous')
-                                ->sum('gross_annual_income');
+                ->where('income_situation', '<>', 'Previous')
+                ->sum('gross_annual_income');
         } else {
             return $application->primaryBusiness()->incomes
-                                ->where('income_situation', '<>', 'Previous')
-                                ->sum('gross_annual_income');
+                ->where('income_situation', '<>', 'Previous')
+                ->sum('gross_annual_income');
         }
     }
 

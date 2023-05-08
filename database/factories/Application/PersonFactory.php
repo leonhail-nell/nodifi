@@ -19,10 +19,8 @@ class PersonFactory extends Factory
 {
     /**
      * Define the model's default state.
-     *
-     * @return array
      */
-    public function definition()
+    public function definition(): array
     {
         return [
             'kind_id' => (string) PersonKind::individual(),

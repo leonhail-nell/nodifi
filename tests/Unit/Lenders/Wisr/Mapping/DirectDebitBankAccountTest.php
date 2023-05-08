@@ -19,7 +19,7 @@ final class DirectDebitBankAccountTest extends TenantedTestCase
     use MatchesSnapshots;
 
     /** @test */
-    public function it_correctly_maps_direct_debit_bank_account_object()
+    public function it_correctly_maps_direct_debit_bank_account_object(): void
     {
         $application = Application::factory()->create();
         $loan = $application->loan()->save(

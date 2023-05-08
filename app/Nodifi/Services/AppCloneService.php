@@ -224,8 +224,8 @@ class AppCloneService extends Service
     private function getRelationships($resource)
     {
         return collect($resource->getRelated())
-        ->except(['assisterSubmissions', 'lenderSubmissions', 'sub'])
-        ->keys();
+            ->except(['assisterSubmissions', 'lenderSubmissions', 'sub'])
+            ->keys();
     }
 
     private function getRelatedResource($related)
@@ -236,9 +236,9 @@ class AppCloneService extends Service
     private function getClone($resource)
     {
         $data = collect($this->clonesContainer)
-                    ->where('type', get_class($resource))
-                    ->where('parent_id', $resource->id)
-                    ->first();
+            ->where('type', get_class($resource))
+            ->where('parent_id', $resource->id)
+            ->first();
 
         return $data['clone'] ?? null;
     }

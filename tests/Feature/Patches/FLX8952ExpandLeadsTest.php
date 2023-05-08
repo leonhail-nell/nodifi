@@ -16,7 +16,7 @@ class FLX8952ExpandLeadsTest extends TenantedTestCase
      *
      * @dataProvider loanTypeProvider
      */
-    public function it_expands_lead_record_correctly(string $loanType, string $financialBusinessPurpose, string $expected)
+    public function it_expands_lead_record_correctly(string $loanType, string $financialBusinessPurpose, string $expected): void
     {
         $application = Application::factory()->create();
 
@@ -39,7 +39,7 @@ class FLX8952ExpandLeadsTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_gets_last_90_application_records()
+    public function it_gets_last_90_application_records(): void
     {
         Carbon::setTestNow('2022-08-29');
 

@@ -12,7 +12,7 @@ class Authorizer extends BaseAuthorizer
     // note: overwrite functions here if necessary
 
     // * OVERWRITTEN
-    public function index($type, $request)
+    public function index($type, $request): void
     {
         $this->authUser();
 
@@ -20,7 +20,7 @@ class Authorizer extends BaseAuthorizer
     }
 
     // * OVERWRITTEN
-    public function read($record, $request)
+    public function read($record, $request): void
     {
         $this->authUser();
 

@@ -3,8 +3,10 @@
 namespace App\Http\Middleware;
 
 use Closure;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Date;
 use Lcobucci\JWT\Parser;
+use Symfony\Component\HttpFoundation\Response;
 
 /**
  * note:
@@ -18,10 +20,9 @@ class AuthToken
     }
 
     /**
-     * @param  \Illuminate\Http\Request  $request
      * @return mixed
      */
-    public function handle($request, Closure $next)
+    public function handle(Request $request, Closure $next): Response
     {
         $bearerToken = $request->bearerToken();
 

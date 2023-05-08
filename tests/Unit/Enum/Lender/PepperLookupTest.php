@@ -17,7 +17,7 @@ class PepperLookupTest extends TestCase
      *
      * @dataProvider fromNodifiFieldLookupProvider
      */
-    public function it_correctly_maps_from_nodifi_field_lookup(string $enum, string $nodifi, string $pepper)
+    public function it_correctly_maps_from_nodifi_field_lookup(string $enum, string $nodifi, string $pepper): void
     {
         EnumAssertions::assertSameEnum($enum::from($pepper), $enum::fromFieldNamed($nodifi));
     }

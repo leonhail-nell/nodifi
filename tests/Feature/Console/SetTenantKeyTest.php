@@ -47,7 +47,7 @@ class SetTenantKeyTest extends TestCase
     }
 
     /** @test */
-    public function it_sets_a_new_tenant_key_for_a_tenant_without_one()
+    public function it_sets_a_new_tenant_key_for_a_tenant_without_one(): void
     {
         // Because the tenant_key is set when tenant is created
         $this->tenant->update([
@@ -63,7 +63,7 @@ class SetTenantKeyTest extends TestCase
     }
 
     /** @test */
-    public function it_updates_an_existing_tenant_key()
+    public function it_updates_an_existing_tenant_key(): void
     {
         $this->artisan('tenants:migrate', [
             '--tenants' => $this->tenant->id,
@@ -82,7 +82,7 @@ class SetTenantKeyTest extends TestCase
     }
 
     /** @test */
-    public function it_cycles_credentials_when_updating_tenant_key()
+    public function it_cycles_credentials_when_updating_tenant_key(): void
     {
         $this->artisan('tenants:migrate', [
             '--tenants' => $this->tenant->id,

@@ -19,7 +19,7 @@ class UserSettingTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_can_list_user_setting_resource()
+    public function it_can_list_user_setting_resource(): void
     {
         UserSetting::factory()->times(20)->create();
 
@@ -31,7 +31,7 @@ class UserSettingTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_can_show_user_setting_resource()
+    public function it_can_show_user_setting_resource(): void
     {
         /** @var \App\Models\Application\UserSetting */
         $userSetting = UserSetting::factory()->create();
@@ -49,7 +49,7 @@ class UserSettingTest extends TenantedTestCase
      *
      * @dataProvider userSettingFieldDataProvider
      */
-    public function it_set_valid_field_enum_values(array $fieldAndValue)
+    public function it_set_valid_field_enum_values(array $fieldAndValue): void
     {
         /** @var \App\Models\Application\UserSetting */
         $userSetting = UserSetting::factory()->create($fieldAndValue);

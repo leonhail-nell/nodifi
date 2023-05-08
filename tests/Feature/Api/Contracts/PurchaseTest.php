@@ -19,7 +19,7 @@ class PurchaseTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_can_list_purchase_resource()
+    public function it_can_list_purchase_resource(): void
     {
         $purchase = Purchase::factory()->withApplication()->create();
         $purchase->kind()->associate('13-18')->save();
@@ -32,7 +32,7 @@ class PurchaseTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_can_show_purchase_resource()
+    public function it_can_show_purchase_resource(): void
     {
         $purchase = Purchase::factory()->withApplication()->create();
         $purchase->kind()->associate('13-18')->save();
@@ -50,7 +50,7 @@ class PurchaseTest extends TenantedTestCase
      *
      * @dataProvider purchaseKnownDataProvider
      */
-    public function it_sets_valid_purchase_known_enum_values(?string $purchaseKnown)
+    public function it_sets_valid_purchase_known_enum_values(?string $purchaseKnown): void
     {
         /** @var \App\Models\Application\Purchase */
         $purchase = Purchase::factory()->withApplication()->create([
@@ -70,7 +70,7 @@ class PurchaseTest extends TenantedTestCase
      *
      * @dataProvider conditionDataProvider
      */
-    public function it_sets_valid_condition_enum_values(?string $condition)
+    public function it_sets_valid_condition_enum_values(?string $condition): void
     {
         /** @var \App\Models\Application\Purchase */
         $purchase = Purchase::factory()->withApplication()->create([
@@ -90,7 +90,7 @@ class PurchaseTest extends TenantedTestCase
      *
      * @dataProvider registrationStateDataProvider
      */
-    public function it_sets_valid_registration_state_enum_values(?string $registrationState)
+    public function it_sets_valid_registration_state_enum_values(?string $registrationState): void
     {
         /** @var \App\Models\Application\Purchase */
         $purchase = Purchase::factory()->withApplication()->create([

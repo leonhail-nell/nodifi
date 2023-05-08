@@ -7,7 +7,7 @@ use App\Lenders\Integrations\Wisr\Exceptions\LoanApplicationException;
 use Illuminate\Http\Response;
 use Sammyjo20\Saloon\Http\MockResponse;
 use Sammyjo20\SaloonLaravel\Facades\Saloon;
-use Tests\Unit\Lenders\Wisr\ApplicationSubmissionTest;
+use Tests\Unit\Lenders\Wisr\ApplicationSubmission;
 
 /**
  * @group Lenders
@@ -15,10 +15,10 @@ use Tests\Unit\Lenders\Wisr\ApplicationSubmissionTest;
  * @group Lenders-Wisr
  * @group Lenders-Wisr-Actions
  */
-final class SubmitLoanApplicationTest extends ApplicationSubmissionTest
+final class SubmitLoanApplicationTest extends ApplicationSubmission
 {
     /** @test */
-    public function it_handles_successful_submit_loan_application()
+    public function it_handles_successful_submit_loan_application(): void
     {
         Saloon::fake([
             MockResponse::make([], Response::HTTP_ACCEPTED),
@@ -33,7 +33,7 @@ final class SubmitLoanApplicationTest extends ApplicationSubmissionTest
     }
 
     /** @test */
-    public function it_handles_missing_wisr_application_id()
+    public function it_handles_missing_wisr_application_id(): void
     {
         $this->expectException(LoanApplicationException::class);
         $this->expectExceptionMessageMatches('/`wisrApplicationId` is blank/');
@@ -42,7 +42,7 @@ final class SubmitLoanApplicationTest extends ApplicationSubmissionTest
     }
 
     /** @test */
-    public function it_handles_a_failed_submit_loan_application()
+    public function it_handles_a_failed_submit_loan_application(): void
     {
         Saloon::fake([
             MockResponse::make([], Response::HTTP_BAD_REQUEST),
@@ -51,7 +51,7 @@ final class SubmitLoanApplicationTest extends ApplicationSubmissionTest
         $this->traveler->setWisrApplicationId('failed-wisr-application-id');
 
         $this->expectException(LoanApplicationException::class);
-        $this->expectErrorMessageMatches('/^Wisr loan application was unsuccessful/');
+        $this->expectExceptionMessageMatches('/^Wisr loan application was unsuccessful/');
 
         $this->invokeAction(SubmitLoanApplication::class);
     }

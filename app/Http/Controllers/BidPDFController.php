@@ -75,12 +75,12 @@ class BidPDFController extends Controller
 
         $pdf->setPaper('a4');
         $pdf->setOption('margin-left', 0)
-           ->setOption('margin-right', 0)
-           ->setOption('margin-top', 0)
-           ->setOption('margin-bottom', 0)
-           ->setOption('dpi', 96)
-           ->setOption('disable-smart-shrinking', true)
-           ->setOption('zoom', env('WKHTML_TO_PDF_ZOOM', 1));
+            ->setOption('margin-right', 0)
+            ->setOption('margin-top', 0)
+            ->setOption('margin-bottom', 0)
+            ->setOption('dpi', 96)
+            ->setOption('disable-smart-shrinking', true)
+            ->setOption('zoom', env('WKHTML_TO_PDF_ZOOM', 1));
 
         Storage::put($filepath, $pdf->output());
 

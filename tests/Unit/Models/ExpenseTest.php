@@ -10,7 +10,7 @@ use Tests\TenantedTestCase;
 class ExpenseTest extends TenantedTestCase
 {
     /** @test */
-    public function it_identifies_if_an_expense_is_related_to_a_person()
+    public function it_identifies_if_an_expense_is_related_to_a_person(): void
     {
         /** @var \App\Models\Application\Expense $expense */
         $expense = Expense::factory()->create();
@@ -29,7 +29,7 @@ class ExpenseTest extends TenantedTestCase
      *
      * @dataProvider rentalExpensesProvider
      */
-    public function it_identifies_rental_expenses(?callable $kind, bool $result)
+    public function it_identifies_rental_expenses(?callable $kind, bool $result): void
     {
         /** @var \App\Models\Application\Expense */
         $expense = Expense::factory()->create([
@@ -44,7 +44,7 @@ class ExpenseTest extends TenantedTestCase
      *
      * @dataProvider livingExpensesProvider
      */
-    public function it_identifies_living_expenses(callable $kind, bool $assertion)
+    public function it_identifies_living_expenses(callable $kind, bool $assertion): void
     {
         $this->assertSame($assertion, Expense::make(['kind_id' => $kind()])->isLivingExpenses());
     }

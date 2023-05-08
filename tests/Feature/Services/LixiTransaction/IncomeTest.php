@@ -19,7 +19,7 @@ class IncomeTest extends TenantedTestCase
      *
      * @dataProvider applicationIncomeProvider
      */
-    public function it_handles_applicant_income(string $package, string $kind, string $resource, int $count)
+    public function it_handles_applicant_income(string $package, string $kind, string $resource, int $count): void
     {
         /** @var \App\User $actor */
         $actor = tap($this->resolveActor('admin'), function (User $actor) {
@@ -58,7 +58,7 @@ class IncomeTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_handles_real_estate_income()
+    public function it_handles_real_estate_income(): void
     {
         /** @var \App\User $actor */
         $actor = tap($this->resolveActor('admin'), function (User $actor) {
@@ -92,7 +92,7 @@ class IncomeTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_handles_payg_employer_details()
+    public function it_handles_payg_employer_details(): void
     {
         /** @var \App\User $actor */
         $actor = tap($this->resolveActor('admin'), function (User $actor) {

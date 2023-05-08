@@ -9,7 +9,7 @@ use Illuminate\Http\Resources\Json\JsonResource;
  */
 class LenderFacet extends JsonResource
 {
-    public function toArray($request)
+    public function toArray($request): array
     {
         return [
             'label' => $this->label(),

@@ -13,7 +13,7 @@ class AssetTest extends TenantedTestCase
      *
      * @dataProvider savingsAssetProvider
      */
-    public function it_identifies_savings_assets(callable $kind, bool $assertion)
+    public function it_identifies_savings_assets(callable $kind, bool $assertion): void
     {
         $this->assertSame($assertion, Asset::make(['kind_id' => $kind()])->isSavings());
     }
@@ -23,7 +23,7 @@ class AssetTest extends TenantedTestCase
      *
      * @dataProvider sharesAssetProvider
      */
-    public function it_identifies_shares_assets(callable $kind, bool $assertion)
+    public function it_identifies_shares_assets(callable $kind, bool $assertion): void
     {
         $this->assertSame($assertion, Asset::make(['kind_id' => $kind()])->isShares());
     }
@@ -33,7 +33,7 @@ class AssetTest extends TenantedTestCase
      *
      * @dataProvider vehicleAssetProvider
      */
-    public function it_identifies_vehicle_assets(callable $kind, bool $assertion)
+    public function it_identifies_vehicle_assets(callable $kind, bool $assertion): void
     {
         $this->assertSame($assertion, Asset::create(['kind_id' => $kind()])->isVehicle());
     }
@@ -43,7 +43,7 @@ class AssetTest extends TenantedTestCase
      *
      * @dataProvider homeContentsAssetProvider
      */
-    public function it_identifies_a_home_contents_assets(callable $kind, bool $assertion)
+    public function it_identifies_a_home_contents_assets(callable $kind, bool $assertion): void
     {
         $this->assertSame($assertion, Asset::create(['kind_id' => $kind()])->isHomeContents());
     }
@@ -53,7 +53,7 @@ class AssetTest extends TenantedTestCase
      *
      * @dataProvider otherAssetProvider
      */
-    public function it_identifies_other_assets(callable $kind, bool $assertion)
+    public function it_identifies_other_assets(callable $kind, bool $assertion): void
     {
         $this->assertSame($assertion, Asset::make(['kind_id' => $kind()])->isOther());
     }
@@ -63,7 +63,7 @@ class AssetTest extends TenantedTestCase
      *
      * @dataProvider propertyAssetProvider
      */
-    public function it_identifies_property_assets(callable $kind, bool $assertion)
+    public function it_identifies_property_assets(callable $kind, bool $assertion): void
     {
         $this->assertSame($assertion, Asset::make(['kind_id' => $kind()])->isProperty());
     }
