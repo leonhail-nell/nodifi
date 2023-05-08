@@ -42,7 +42,7 @@ interface Client
      *
      * @return \App\Data\GlassGuide\AutoDetailsData[] The cars.
      */
-    public function getAutoDetails(string $year, string $manufacturerCode, string $modelCode, string $variantName): array;
+    public function getAutoDetails(string $year, string $manufacturerCode, string $modelCode, string $variantName = ''): array;
 
     /**
      * Get detailed data for a car type.

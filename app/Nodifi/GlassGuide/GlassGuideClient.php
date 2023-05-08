@@ -11,7 +11,7 @@ use App\Data\GlassGuide\ManufacturerData;
 use App\Data\GlassGuide\ModelData;
 use App\Data\GlassGuide\VariantData;
 use App\Nodifi\GlassGuide\Contracts\Client;
-use Exception;
+use App\Nodifi\GlassGuide\Exceptions\ClientException;
 use RicorocksDigitalAgency\Soap\Facades\Soap;
 use RicorocksDigitalAgency\Soap\Response\Response;
 use SimpleXMLElement;
@@ -99,7 +99,7 @@ class GlassGuideClient implements Client
             ]), 'name');
     }
 
-    public function getAutoDetails(string $year, string $manufacturerCode, string $modelCode, string $variantName): array
+    public function getAutoDetails(string $year, string $manufacturerCode, string $modelCode, string $variantName = ''): array
     {
         return $this->name('GetAutoDetailsSpeByMake')
             ->payload([
@@ -107,7 +107,7 @@ class GlassGuideClient implements Client
                 'make' => $manufacturerCode,
                 'ModelTypeCode' => static::MODEL_TYPE_CODE,
                 'yearCreate' => $year,
-                'variantName' => '',
+                'variantName' => $variantName,
             ])
             ->send()
             ->readXml(fn ($autoDetail) => AutoDetailsData::from([
@@ -282,12 +282,17 @@ class GlassGuideClient implements Client
 
     private function readXml(callable $mapFn, string $sortByKey = ''): mixed
     {
-        $simpleXml = new SimpleXMLElement($this->response->{sprintf('%sResult', $this->functionName)}->any);
-        $data = $simpleXml->xpath('//NewDataSet/Table');
+        $unwrappedResponse = $this->response->{sprintf('%sResult', $this->functionName)};
+        throw_unless(
+            filled($unwrappedResponse) && isset($unwrappedResponse->any),
+            ClientException::failed()
+        );
 
+        $simpleXml = new SimpleXMLElement($unwrappedResponse->any);
+        $data = $simpleXml->xpath('//NewDataSet/Table');
         throw_unless(
             is_array($data) && count($data) > 0,
-            new Exception('Failed to fetch Glass\'s Guide Response')
+            ClientException::failed()
         );
 
         $result = collect($data)->map($mapFn)->sortBy($sortByKey);

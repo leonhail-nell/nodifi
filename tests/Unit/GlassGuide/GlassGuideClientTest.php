@@ -3,6 +3,7 @@
 namespace Tests\Unit\GlassGuide;
 
 use App\Nodifi\GlassGuide\Contracts\Client;
+use App\Nodifi\GlassGuide\Exceptions\ClientException;
 use Spatie\Snapshots\MatchesSnapshots;
 use Tests\TestCase;
 
@@ -35,6 +36,19 @@ class GlassGuideClientTest extends TestCase
         $this->assertMatchesSnapshot($response);
     }
 
+    /**
+     * @test
+     *
+     * @dataProvider invalidManufacturersProvider
+     */
+    public function it_fails_to_get_manufacturers($year)
+    {
+        $this->expectException(ClientException::class);
+        $this->expectExceptionCode(1);
+
+        $this->client->getManufacturers($year);
+    }
+
     /** @test */
     public function it_can_get_models()
     {
@@ -43,12 +57,38 @@ class GlassGuideClientTest extends TestCase
         $this->assertMatchesSnapshot($response);
     }
 
+    /**
+     * @test
+     *
+     * @dataProvider invalidModelsProvider
+     */
+    public function it_fails_to_get_models($year, $manufacturer)
+    {
+        $this->expectException(ClientException::class);
+        $this->expectExceptionCode(1);
+
+        $this->client->getModels($year, $manufacturer);
+    }
+
     /** @test */
     public function it_can_get_variants()
     {
         $response = $this->client->getVariants('2022', 'TOY', 'CAM');
 
         $this->assertMatchesSnapshot($response);
+    }
+
+    /**
+     * @test
+     *
+     * @dataProvider invalidVariantsProvider
+     */
+    public function it_fails_to_get_variants($year, $manufacturer, $model)
+    {
+        $this->expectException(ClientException::class);
+        $this->expectExceptionCode(1);
+
+        $this->client->getVariants($year, $manufacturer, $model);
     }
 
     /** @test */
@@ -60,11 +100,45 @@ class GlassGuideClientTest extends TestCase
     }
 
     /** @test */
+    public function it_can_get_auto_details_without_variant()
+    {
+        $response = $this->client->getAutoDetails('2022', 'TOY', 'CAM');
+
+        $this->assertMatchesSnapshot($response);
+    }
+
+    /**
+     * @test
+     *
+     * @dataProvider invalidAutoDetailsProvider
+     */
+    public function it_fails_to_get_auto_details($year, $manufacturer, $model, $variant)
+    {
+        $this->expectException(ClientException::class);
+        $this->expectExceptionCode(1);
+
+        $this->client->getAutoDetails($year, $manufacturer, $model, $variant);
+    }
+
+    /** @test */
     public function it_can_get_auto_details_specification()
     {
         $response = $this->client->getAutoDetailsSpecification('08XK22');
 
         $this->assertMatchesSnapshot($response);
+    }
+
+    /**
+     * @test
+     *
+     * @dataProvider invalidAutoDetailsSpecificationProvider
+     */
+    public function it_fails_to_get_auto_details_specification($nvic)
+    {
+        $this->expectException(ClientException::class);
+        $this->expectExceptionCode(1);
+
+        $this->client->getAutoDetailsSpecification($nvic);
     }
 
     /** @test */
@@ -73,5 +147,119 @@ class GlassGuideClientTest extends TestCase
         $response = $this->client->getKilometersAdjustment('08XI22', 12, 15);
 
         $this->assertMatchesSnapshot($response);
+    }
+
+    public function invalidManufacturersProvider(): iterable
+    {
+        yield 'Old' => [
+            '1872',
+        ];
+
+        yield 'Junk' => [
+            'dsfgd',
+        ];
+    }
+
+    public function invalidModelsProvider(): iterable
+    {
+        yield 'Old Year' => [
+            '1872',
+            'TOY',
+        ];
+
+        yield 'Junk Year' => [
+            'dsfgd',
+            'TOY',
+        ];
+
+        yield 'Junk Manufacturer' => [
+            'dsfgd',
+            'fdsgdfg',
+        ];
+    }
+
+    public function invalidVariantsProvider(): iterable
+    {
+        yield 'Old Year' => [
+            '1872',
+            'TOY',
+            'CAM',
+        ];
+
+        yield 'Junk Year' => [
+            'dsfgd',
+            'TOY',
+            'CAM',
+        ];
+
+        yield 'Junk Manufacturer' => [
+            '2022',
+            'fdsgdfg',
+            'CAM',
+        ];
+
+        yield 'Junk Model' => [
+            '2022',
+            'TOY',
+            'adsf',
+        ];
+
+        yield 'Mismatched Model' => [
+            '2022',
+            'KIA',
+            'CAM',
+        ];
+    }
+
+    public function invalidAutoDetailsProvider(): iterable
+    {
+        yield 'Old Year' => [
+            '1872',
+            'TOY',
+            'CAM',
+            'ASCENT',
+        ];
+
+        yield 'Junk Year' => [
+            'dsfgd',
+            'TOY',
+            'CAM',
+            'ASCENT',
+        ];
+
+        yield 'Junk Manufacturer' => [
+            '2022',
+            'fdsgdfg',
+            'CAM',
+            'ASCENT',
+        ];
+
+        yield 'Junk Model' => [
+            '2022',
+            'TOY',
+            'adsf',
+            'ASCENT',
+        ];
+
+        yield 'Mismatched Model' => [
+            '2022',
+            'KIA',
+            'CAM',
+            'ASCENT',
+        ];
+
+        yield 'Junk Variant' => [
+            '2022',
+            'KIA',
+            'CAM',
+            '   fds ff ',
+        ];
+    }
+
+    public function invalidAutoDetailsSpecificationProvider(): iterable
+    {
+        yield 'Junk' => [
+            'ertwiy',
+        ];
     }
 }
