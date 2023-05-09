@@ -23,7 +23,7 @@ final class PaymentDetails extends DataTransferObject
         ]));
     }
 
-    public static function fromModel(Loan $loan): self
+    public static function fromLoan(Loan $loan): self
     {
         return new self([
             'accountName' => $loan->bank_account_name,

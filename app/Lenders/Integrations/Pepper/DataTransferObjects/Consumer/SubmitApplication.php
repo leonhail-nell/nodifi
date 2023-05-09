@@ -81,7 +81,7 @@ final class SubmitApplication extends DataTransferObject
             'brokersReference' => $application->guid,
             'financialDetails' => FinancialDetails::fromModel($application->loan),
             'messageToCreditAnalyst' => $application->loan->submission_comments,
-            'paymentDetails' => PaymentDetails::fromModel($application->loan),
+            'paymentDetails' => PaymentDetails::fromLoan($application->loan),
             'primaryIndividualApplicant' => PrimaryIndividualApplicant::fromModel(
                 $application->people->first->isPrimaryApplicant(),
             ),
