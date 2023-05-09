@@ -2,6 +2,8 @@
 
 namespace Database\Factories\Application;
 
+use App\DataTransferObjects\Lender\Business as LenderBusiness;
+use App\Lenders\Integrations\Pepper\Enum\IndustryType;
 use App\Models\Application\Application;
 use App\Models\Application\Business;
 use App\Models\Application\Part;
@@ -74,6 +76,12 @@ class BusinessFactory extends Factory
         return $this->state(fn () => [
             'abn_number' => '89105230019',
             'acn_number' => '105230019',
+            'lender' => LenderBusiness::fromArray([
+                'pepper' => [
+                    'industry' => (string) IndustryType::financialAndInsuranceServices(),
+                    'mainBusinessActivity' => 'Financial aggregation services',
+                ],
+            ]),
         ]);
     }
 
