@@ -1,4 +1,5 @@
 import currency from 'currency.js';
+import { toPairs } from 'lodash';
 
 export type TableData = {
   headers: string[];
@@ -32,27 +33,31 @@ export function getTradeValues(
   return {
     headers: ['Trade Low', 'Trade', 'Retail Value'],
     rows: [
+      [formatCurrency(autoDetail.tradeLow), formatCurrency(autoDetail.trade), formatCurrency(autoDetail.retail)],
       [
-        `${currency(autoDetail.tradeLow, { precision: 0 }).format()}`,
-        `${currency(autoDetail.trade, { precision: 0 }).format()}`,
-        `${currency(autoDetail.retail, { precision: 0 }).format()}`,
+        formatCurrency((kilometersAdjustment?.adjustmentAmount ?? 0) / 3),
+        formatCurrency((kilometersAdjustment?.adjustmentAmount ?? 0) / 2),
+        formatCurrency(kilometersAdjustment?.adjustmentAmount ?? 0),
       ],
       [
-        `${currency((kilometersAdjustment?.adjustmentAmount ?? 0) / 3, { precision: 0 }).format()}`,
-        `${currency((kilometersAdjustment?.adjustmentAmount ?? 0) / 2, { precision: 0 }).format()}`,
-        `${currency(kilometersAdjustment?.adjustmentAmount ?? 0, { precision: 0 }).format()}`,
-      ],
-      [
-        `${currency(Number(autoDetail.tradeLow) + Number(kilometersAdjustment?.adjustmentAmount ?? 0) / 3, {
-          precision: 0,
-        }).format()}`,
-        `${currency(Number(autoDetail.trade) + Number(kilometersAdjustment?.adjustmentAmount ?? 0) / 2, {
-          precision: 0,
-        }).format()}`,
-        `${currency(Number(autoDetail.retail) + Number(kilometersAdjustment?.adjustmentAmount ?? 0), {
-          precision: 0,
-        }).format()}`,
+        formatCurrency(Number(autoDetail.tradeLow) + Number(kilometersAdjustment?.adjustmentAmount ?? 0) / 3),
+        formatCurrency(Number(autoDetail.trade) + Number(kilometersAdjustment?.adjustmentAmount ?? 0) / 2),
+        formatCurrency(Number(autoDetail.retail) + Number(kilometersAdjustment?.adjustmentAmount ?? 0)),
       ],
     ],
   };
+}
+
+export function getVehicleSpecifications(
+  autoDetails?: App.Data.GlassGuide.AutoDetailsSpecificationData
+): Array<[string, string]> {
+  if (!autoDetails) {
+    return [];
+  }
+
+  return toPairs(autoDetails).map(([key, value]) => [key, value.toString()]);
+}
+
+function formatCurrency(value: string | number): string {
+  return currency(Number(value), { precision: 0 }).format();
 }

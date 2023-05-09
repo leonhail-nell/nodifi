@@ -1,10 +1,10 @@
 <script setup lang="ts">
 import useInertiaReloads from '@/Composables/useInertiaReloads';
-import { getTradeValues, getVehicleDetails } from '@/Services/glassGuide';
+import { getTradeValues, getVehicleDetails, getVehicleSpecifications } from '@/Services/glassGuide';
 import { unwrap } from '@/Services/util';
 import { Option } from '@/Types/types';
 import { Head, router } from '@inertiajs/vue3';
-import { GlassesGuide, NodModalCard, NodText } from '@positivegroup/nodifi-component-library';
+import { GlassesGuide, NodKeyValueTable, NodModalCard, NodText } from '@positivegroup/nodifi-component-library';
 import { computed, ref } from 'vue';
 
 const props = withDefaults(
@@ -40,14 +40,13 @@ const selectedManufacturer = ref<Option | undefined>();
 const selectedModel = ref<Option | undefined>();
 const selectedVariant = ref<Option | undefined>();
 const selectedVehicle = ref<Option | undefined>();
+const selectedAutoDetails = computed(() => props.autoDetails.find((a) => a.nvic === selectedVehicle.value?.id));
 
 const yearOptions = computed(() => props.years.map((value, id) => ({ id, value })));
 const manufacturerOptions = computed(() => props.manufacturers.map((value) => ({ id: value.code, value: value.name })));
 const modelOptions = computed(() => props.models.map((value) => ({ id: value.code, value: value.name })));
 const variantOptions = computed(() => props.variants.map((value, id) => ({ id, value: value.name })));
-const autoDetailOptions = computed(() =>
-  props.autoDetails.length ? props.autoDetails.map((value) => ({ id: value.nvic, value: value.name })) : undefined
-);
+const autoDetailOptions = computed(() => props.autoDetails?.map((value) => ({ id: value.nvic, value: value.name })));
 
 const kilometers = ref('');
 const vehicleInfoModalOpen = ref(false);
@@ -57,9 +56,8 @@ function onChangeYear(event: Option | Option[]) {
   selectedManufacturer.value = undefined;
   selectedModel.value = undefined;
   selectedVariant.value = undefined;
-  selectedVehicle.value = undefined;
 
-  reload(['manufacturers', 'models', 'variants', 'autoDetails'], {
+  reload(['manufacturers', 'models', 'variants', 'autoDetails', 'autoDetailsSpecification'], {
     year: selectedYear.value.value,
   });
 }
@@ -68,7 +66,6 @@ function onChangeManufacturer(event: Option | Option[]) {
   selectedManufacturer.value = unwrap(event, { id: '', value: '' });
   selectedModel.value = undefined;
   selectedVariant.value = undefined;
-  selectedVehicle.value = undefined;
 
   reload(['models', 'variants', 'autoDetails'], {
     year: selectedYear.value?.value,
@@ -79,7 +76,6 @@ function onChangeManufacturer(event: Option | Option[]) {
 function onChangeModel(event: Option | Option[]) {
   selectedModel.value = unwrap(event, { id: '', value: '' });
   selectedVariant.value = undefined;
-  selectedVehicle.value = undefined;
 
   reload(['variants', 'autoDetails'], {
     year: selectedYear.value?.value,
@@ -90,7 +86,6 @@ function onChangeModel(event: Option | Option[]) {
 
 function onChangeVariant(event: Option | Option[]) {
   selectedVariant.value = unwrap(event, { id: '', value: '' });
-  selectedVehicle.value = undefined;
 
   reload(['autoDetails'], {
     year: selectedYear.value?.value,
@@ -144,7 +139,7 @@ function onUpdateKilometers() {
         </div>
       </template>
       <template #body>
-        <!-- <NodKeyValueTable class="mb-8" :data="" /> -->
+        <NodKeyValueTable class="mb-8" :data="getVehicleSpecifications(autoDetailsSpecification)" />
       </template>
     </NodModalCard>
     <div class="nod-flex nod-h-full nod-flex-col">
@@ -162,12 +157,7 @@ function onUpdateKilometers() {
           :variant-options="variantOptions"
           :auto-detail-options="autoDetailOptions"
           :vehicle-details="getVehicleDetails(autoDetailsSpecification)"
-          :trade-values="
-            getTradeValues(
-              autoDetails.find((a) => a.nvic === selectedVehicle?.id),
-              kilometersAdjustment
-            )
-          "
+          :trade-values="getTradeValues(selectedAutoDetails, kilometersAdjustment)"
           @update:year="onChangeYear"
           @update:manufacturer="onChangeManufacturer"
           @update:model="onChangeModel"

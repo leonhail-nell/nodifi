@@ -1,5 +1,7 @@
 <?php
 
+use App\Nodifi\Money\Money;
+
 return [
     /*
      * The paths where typescript-transformer will look for PHP classes
@@ -41,6 +43,7 @@ return [
      */
 
     'default_type_replacements' => [
+        Money::class => 'string',
         DateTime::class => 'string',
         DateTimeImmutable::class => 'string',
         Carbon\CarbonImmutable::class => 'string',
