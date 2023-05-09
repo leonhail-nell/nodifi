@@ -3,6 +3,7 @@
 namespace App\Models\Application;
 
 use App\DataTransferObjects\Lender\Business as LenderBusiness;
+use App\Models\Application\Concerns\ExternallyIdentifiable;
 use App\Models\Flex\FlowStatus;
 use App\Models\Model;
 use App\Nodifi\Enum\Kinds\Part as PartKind;
@@ -18,6 +19,7 @@ use Illuminate\Support\Str;
  */
 class Business extends Model
 {
+    use ExternallyIdentifiable;
     use HasFactory;
 
     // foreign key name

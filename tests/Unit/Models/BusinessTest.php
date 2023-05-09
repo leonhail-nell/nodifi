@@ -2,6 +2,7 @@
 
 namespace Tests\Unit\Models;
 
+use App\Models\Application\Application;
 use App\Models\Application\Business;
 use Tests\TenantedTestCase;
 
@@ -31,5 +32,17 @@ class BusinessTest extends TenantedTestCase
         $this->assertNull(
             Business::primaryBusiness()->firstWhere('id', $business->id)
         );
+    }
+
+    /** @test */
+    public function it_externally_identifies_a_business()
+    {
+        $business = Business::factory()
+            ->for(Application::factory([
+                'guid' => 'the-testing-guid',
+            ]))
+            ->make(['id' => 123098]);
+
+        $this->assertSame('the-testing-guid-123098', $business->external_identifier);
     }
 }

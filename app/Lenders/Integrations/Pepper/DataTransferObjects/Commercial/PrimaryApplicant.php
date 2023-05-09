@@ -48,7 +48,7 @@ class PrimaryApplicant extends DataTransferObject
         return new static([
             'abnContinuity' => AbnContinuity::fromBusiness($business),
             'mainBusinessActivity' => $business->nature_of_business,
-            'applicantId' => $business->id,
+            'applicantId' => $business->external_identifier,
             'abn' => $business->abn_number,
             'acn' => $business->acn_number,
             'industry' => $business->lender->pepper->industry,
