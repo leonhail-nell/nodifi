@@ -27,7 +27,7 @@ const props = withDefaults(
   }
 );
 
-const reload = useInertiaReloads<App.Data.GlassGuide.GlassGuidePageRequestData>({
+const { reload } = useInertiaReloads<App.Data.GlassGuide.GlassGuidePageRequestData>({
   year: undefined,
   manufacturer: undefined,
   model: undefined,

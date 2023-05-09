@@ -1,10 +1,23 @@
 import { router } from '@inertiajs/vue3';
-import { ref } from 'vue';
+import { useUrlSearchParams } from '@vueuse/core';
+import { toPairs } from 'lodash';
+import { Ref, UnwrapRef, ref } from 'vue';
 
-export default function useInertiaReloads<T>(
+export default function useInertiaReloads<T extends object>(
   defaultData: T
-): (only: string[], data: Partial<T>, after?: () => void) => void {
-  const reloadData = ref<Partial<T>>(defaultData);
+): { reload: (only: string[], data: Partial<T>, after?: () => void) => void; data: Ref<UnwrapRef<T>> } {
+  const reloadData = ref<T>(defaultData);
+  const currentData = ref<T>(defaultData);
+  const params = ref(useUrlSearchParams('history'));
+
+  const parseParams = (): void => {
+    currentData.value = { ...defaultData };
+    toPairs(params.value).forEach((value) => {
+      currentData.value[value[0]] = value[1];
+    });
+  };
+
+  parseParams();
 
   const reload = (only: string[], data: Partial<T>, after: () => void = () => {}) => {
     reloadData.value = {
@@ -15,9 +28,16 @@ export default function useInertiaReloads<T>(
     router.reload({
       only,
       data: reloadData.value,
-      onFinish: after,
+      onFinish: () => {
+        params.value = useUrlSearchParams();
+        parseParams();
+        after();
+      },
     });
   };
 
-  return reload;
+  return {
+    reload,
+    data: currentData,
+  };
 }
