@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 namespace App\Lenders\Integrations\Pepper\DataTransferObjects\Commercial\PrimaryApplicant;
 
+use App\Lenders\Integrations\Pepper\DataTransferObjects\DataTransferObject;
 use App\Lenders\Integrations\Pepper\Enum\IndustryType;
 use App\Models\Application\Business;
-use Spatie\DataTransferObject\DataTransferObject;
 
 class AbnContinuity extends DataTransferObject
 {
@@ -26,5 +26,10 @@ class AbnContinuity extends DataTransferObject
             'industry' => $business->lender->pepper->industry,
             'mainBusinessActivity' => $business->nature_of_business,
         ]);
+    }
+
+    public function toArray(): array
+    {
+        return array_of_strings(parent::toArray());
     }
 }
