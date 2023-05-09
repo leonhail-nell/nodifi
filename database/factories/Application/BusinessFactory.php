@@ -69,6 +69,14 @@ class BusinessFactory extends Factory
         ]);
     }
 
+    public function lmgaf()
+    {
+        return $this->state(fn () => [
+            'abn_number' => '89105230019',
+            'acn_number' => '105230019',
+        ]);
+    }
+
     public function null()
     {
         return $this->afterMaking(function (Business $business) {

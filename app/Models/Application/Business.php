@@ -2,15 +2,20 @@
 
 namespace App\Models\Application;
 
+use App\DataTransferObjects\Lender\Business as LenderBusiness;
 use App\Models\Flex\FlowStatus;
 use App\Models\Model;
 use App\Nodifi\Enum\Kinds\Part as PartKind;
+use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\MorphMany;
 use Illuminate\Database\Eloquent\Relations\MorphToMany;
 use Illuminate\Support\Str;
 
+/**
+ * @property \App\DataTransferObjects\Lender\Business|null $lender
+ */
 class Business extends Model
 {
     use HasFactory;
@@ -217,5 +222,13 @@ class Business extends Model
                 'priority' => 1,
             ]);
         });
+    }
+
+    protected function lender(): Attribute
+    {
+        return Attribute::make(
+            get: fn ($value): LenderBusiness => LenderBusiness::fromDatabase($value),
+            set: fn (?LenderBusiness $value) => json_encode($value?->toArray())
+        );
     }
 }
