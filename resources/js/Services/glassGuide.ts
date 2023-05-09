@@ -1,76 +1,57 @@
-export type KmAdjustment = { ['adjusted-actual-km']: string; ['adjustment-amount']: string };
-
-export type Option = { id: string | number; value: string };
-
-export type VehicleDetails = {
-  imageUrl: string;
-  model: string;
-  nvic: string;
-  newPrice: string;
-};
+import currency from 'currency.js';
 
 export type TableData = {
   headers: string[];
   rows: string[][];
 };
 
-export type AutoDetail = Option & {
-  averagekm: string;
-  averagekmfor: string;
-  averagekmthen: string;
-  'class-code': string;
-  'class-name': string;
-  ['model-name']: string;
-  ['nvic-cur']: string;
-  ['nvic-model']: string;
-  ['release-date']: string;
-  retail: string;
-  rrp: string;
-  trade: string;
-  ['trade-low']: string;
-  ['year-create']: string;
-};
+export function getVehicleDetails(autoDetail?: App.Data.GlassGuide.AutoDetailsSpecificationData) {
+  if (!autoDetail) {
+    return undefined;
+  }
 
-const i18 = new Intl.NumberFormat('en-AU', { style: 'currency', currency: 'AUD' });
-
-export function autoDetailsToOptions(autoDetails: AutoDetail[]): Option[] {
-  return autoDetails.map((value) => ({
-    id: value['nvic-cur'],
-    value: value['model-name'],
-  }));
-}
-
-export function getAutoDetail(autoDetails: AutoDetail[], nvic: string): AutoDetail {
-  return autoDetails.find((vehicle) => vehicle['nvic-cur'] === nvic);
-}
-
-export function autoDetailToVehicleDetails(autoDetail: AutoDetail): VehicleDetails {
   return {
-    imageUrl: `https://autoedgenet.com.au/Pictures/Auto/${autoDetail['nvic-cur']}.jpg`,
-    model: autoDetail['nvic-model'],
-    nvic: autoDetail['nvic-cur'],
-    newPrice: autoDetail['rrp'].slice(0, -2),
+    imageUrl: `https://autoedgenet.com.au/Pictures/Auto/${autoDetail.nvic}.jpg`,
+    model: `${autoDetail.manufacturerName} ${autoDetail.familyName}`,
+    nvic: `NVIC ${autoDetail.nvic}`,
+    newPrice: currency(autoDetail.rrp, { precision: 0 }).format().substring(1),
   };
 }
 
-export function autoDetailToTradeValues(autoDetail: AutoDetail, adjustmentAmount: number): TableData {
+export function getTradeValues(
+  autoDetail?: App.Data.GlassGuide.AutoDetailsData,
+  kilometersAdjustment?: App.Data.GlassGuide.KilometersAdjustmentData
+): TableData {
+  if (!autoDetail) {
+    return {
+      headers: ['Trade Low', 'Trade', 'Retail Value'],
+      rows: [],
+    };
+  }
+
   return {
     headers: ['Trade Low', 'Trade', 'Retail Value'],
     rows: [
       [
-        `${i18.format(Number(autoDetail['trade-low']))}`,
-        `${i18.format(Number(autoDetail.trade))}`,
-        `${i18.format(Number(autoDetail.retail))}`,
+        `${currency(autoDetail.tradeLow, { precision: 0 }).format()}`,
+        `${currency(autoDetail.trade, { precision: 0 }).format()}`,
+        `${currency(autoDetail.retail, { precision: 0 }).format()}`,
       ],
       [
-        `${i18.format(Number(adjustmentAmount ?? 0) / 3)}`,
-        `${i18.format(Number(adjustmentAmount ?? 0) / 2)}`,
-        `${i18.format(Number(adjustmentAmount ?? 0))}`,
+        `${currency((kilometersAdjustment?.adjustmentAmount ?? 0) / 3, { precision: 0 }).format()}`,
+        `${currency((kilometersAdjustment?.adjustmentAmount ?? 0) / 2, { precision: 0 }).format()}`,
+        `${currency(kilometersAdjustment?.adjustmentAmount ?? 0, { precision: 0 }).format()}`,
       ],
       [
-        `${i18.format(Number(autoDetail['trade-low']) + Number(adjustmentAmount ?? 0) / 3)}`,
-        `${i18.format(Number(autoDetail.trade) + Number(adjustmentAmount ?? 0) / 2)}`,
-        `${i18.format(Number(autoDetail.retail) + Number(adjustmentAmount ?? 0))}`,
+        `${currency(Number(autoDetail.tradeLow) + Number(kilometersAdjustment?.adjustmentAmount ?? 0) / 3, {
+          precision: 0,
+        }).format()}`,
+        `${currency(Number(autoDetail.trade) + Number(kilometersAdjustment?.adjustmentAmount ?? 0) / 2, {
+          precision: 0,
+        }).format()}`,
+        `${currency(Number(autoDetail.retail) + Number(kilometersAdjustment?.adjustmentAmount ?? 0), {
+          precision: 0,
+        }).format()}`,
       ],
     ],
   };

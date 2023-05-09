@@ -32,8 +32,8 @@ class GlassGuidePageController
             'models' => Inertia::lazy(fn () => $getModels($request)),
             'variants' => Inertia::lazy(fn () => $getVariants($request)),
             'autoDetails' => Inertia::lazy(fn () => $getAutoDetails($request)),
-            'kmAdjustment' => Inertia::lazy(fn () => $getKilometersAdjustment($request)),
-            'vehicleSpecification' => Inertia::lazy(fn () => $getAutoDetailsSpecification($request)),
+            'kilometersAdjustment' => Inertia::lazy(fn () => $getKilometersAdjustment($request)),
+            'autoDetailsSpecification' => Inertia::lazy(fn () => $getAutoDetailsSpecification($request)),
         ]);
     }
 }

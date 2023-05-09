@@ -92,7 +92,8 @@ class AutoDetailsSpecificationData extends Data
         public string $overallRating,
         public string $greenhouse,
         public string $airPollution,
-        public string $mth
+        public string $mth,
+        public int $actualKilometers = 0,
     ) {
     }
 }

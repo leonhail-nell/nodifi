@@ -53,7 +53,7 @@ class GetAutoDetails
         )
         ->map(function (AutoDetailsData $autoDetail) {
             $autoDetail->actualKilometers = $this->calculateActualKilometers(
-                $autoDetail->releaseDate,
+                $autoDetail->year,
                 $autoDetail->averageKilometers,
                 $autoDetail->averageKilometersFor,
                 $autoDetail->averageKilometersThen

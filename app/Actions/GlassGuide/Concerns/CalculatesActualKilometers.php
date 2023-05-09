@@ -2,18 +2,17 @@
 
 namespace App\Actions\GlassGuide\Concerns;
 
-use Carbon\CarbonInterface;
 use Illuminate\Support\Facades\Date;
 
 trait CalculatesActualKilometers
 {
     protected function calculateActualKilometers(
-        CarbonInterface $releaseDate,
+        int $year,
         int $averageKilometers,
         int $averageKilometersFor,
         int $averageKilometersThen
     ): int {
-        $age = $releaseDate->diffInYears(Date::now());
+        $age = Date::now()->year - $year;
 
         if ($age <= $averageKilometersFor) {
             return round($averageKilometers * $age) * 1000;

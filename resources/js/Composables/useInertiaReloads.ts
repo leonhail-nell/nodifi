@@ -1,10 +1,12 @@
 import { router } from '@inertiajs/vue3';
 import { ref } from 'vue';
 
-export default function useInertiaReloads<T>(defaultData: T): (only: string[], data: Partial<T>) => void {
+export default function useInertiaReloads<T>(
+  defaultData: T
+): (only: string[], data: Partial<T>, after?: () => void) => void {
   const reloadData = ref<Partial<T>>(defaultData);
 
-  const reload = (only: string[], data: Partial<T>) => {
+  const reload = (only: string[], data: Partial<T>, after: () => void = () => {}) => {
     reloadData.value = {
       ...defaultData,
       ...data,
@@ -13,6 +15,7 @@ export default function useInertiaReloads<T>(defaultData: T): (only: string[], d
     router.reload({
       only,
       data: reloadData.value,
+      onFinish: after,
     });
   };
 

@@ -133,7 +133,7 @@ class GlassGuideClient implements Client
         return $this->name('GetKilometerAdjustment')
             ->payload([
                 'ModelTypeCode' => static::MODEL_TYPE_CODE,
-                'nvic' => $nvic,
+                'NVIC' => $nvic,
                 'ActualKM' => $actualKilometers,
                 'AverageKM' => $averageKilometers,
             ])
@@ -298,7 +298,7 @@ class GlassGuideClient implements Client
         $result = collect($data)->map($mapFn)->sortBy($sortByKey);
 
          return tap(
-             ($this->unwrapPayload) ? $result->first() : $result->all(),
+             ($this->unwrapPayload) ? $result->first() : array_values($result->all()),
              fn () => $this->unwrapPayload = false
          );
     }

@@ -1,34 +1,29 @@
 <script setup lang="ts">
 import useInertiaReloads from '@/Composables/useInertiaReloads';
-import {
-  AutoDetail,
-  KmAdjustment,
-  Option,
-  autoDetailToTradeValues,
-  autoDetailToVehicleDetails,
-  autoDetailsToOptions,
-  getAutoDetail,
-} from '@/Services/glassGuide';
+import { getTradeValues, getVehicleDetails } from '@/Services/glassGuide';
+import { unwrap } from '@/Services/util';
+import { Option } from '@/Types/types';
 import { Head, router } from '@inertiajs/vue3';
-import { GlassesGuide, NodKeyValueTable, NodModalCard, NodText } from '@positivegroup/nodifi-component-library';
-import { toPairs } from 'lodash';
+import { GlassesGuide, NodModalCard, NodText } from '@positivegroup/nodifi-component-library';
 import { computed, ref } from 'vue';
 
 const props = withDefaults(
   defineProps<{
     years: string[];
-    manufacturers?: App.Data.GlassGuide.Client.ManufacturerData[];
-    models?: Option[];
-    variants?: Option[];
-    autoDetails?: AutoDetail[];
-    kmAdjustment?: KmAdjustment;
-    vehicleSpecification?: Record<string | number, string>;
+    manufacturers?: App.Data.GlassGuide.ManufacturerData[];
+    models?: App.Data.GlassGuide.ModelData[];
+    variants?: App.Data.GlassGuide.VariantData[];
+    autoDetails?: App.Data.GlassGuide.AutoDetailsData[];
+    kilometersAdjustment?: App.Data.GlassGuide.KilometersAdjustmentData;
+    autoDetailsSpecification?: App.Data.GlassGuide.AutoDetailsSpecificationData;
   }>(),
   {
     manufacturers: () => [],
     models: () => [],
     variants: () => [],
     autoDetails: () => [],
+    kilometersAdjustment: undefined,
+    autoDetailsSpecification: undefined,
   }
 );
 
@@ -46,78 +41,92 @@ const selectedModel = ref<Option | undefined>();
 const selectedVariant = ref<Option | undefined>();
 const selectedVehicle = ref<Option | undefined>();
 
-const kilometers = ref('');
-const formattedVehicleSpecification = computed(() =>
-  toPairs(props.vehicleSpecification).map(([key, value]) => [key, value])
+const yearOptions = computed(() => props.years.map((value, id) => ({ id, value })));
+const manufacturerOptions = computed(() => props.manufacturers.map((value) => ({ id: value.code, value: value.name })));
+const modelOptions = computed(() => props.models.map((value) => ({ id: value.code, value: value.name })));
+const variantOptions = computed(() => props.variants.map((value, id) => ({ id, value: value.name })));
+const autoDetailOptions = computed(() =>
+  props.autoDetails.length ? props.autoDetails.map((value) => ({ id: value.nvic, value: value.name })) : undefined
 );
+
+const kilometers = ref('');
 const vehicleInfoModalOpen = ref(false);
 
 function onChangeYear(event: Option | Option[]) {
-  event = Array.isArray(event) ? event[0] ?? { id: '', value: '' } : event;
-  selectedYear.value = event;
+  selectedYear.value = unwrap(event, { id: '', value: '' });
+  selectedManufacturer.value = undefined;
+  selectedModel.value = undefined;
+  selectedVariant.value = undefined;
+  selectedVehicle.value = undefined;
 
   reload(['manufacturers', 'models', 'variants', 'autoDetails'], {
-    year: event.value,
+    year: selectedYear.value.value,
   });
 }
 
 function onChangeManufacturer(event: Option | Option[]) {
-  event = Array.isArray(event) ? event[0] ?? { id: '', value: '' } : event;
-  selectedManufacturer.value = event;
+  selectedManufacturer.value = unwrap(event, { id: '', value: '' });
+  selectedModel.value = undefined;
+  selectedVariant.value = undefined;
+  selectedVehicle.value = undefined;
 
   reload(['models', 'variants', 'autoDetails'], {
-    year: selectedYear?.value?.value,
-    manufacturer: event.id.toString(),
+    year: selectedYear.value?.value,
+    manufacturer: selectedManufacturer.value.id.toString(),
   });
 }
 
 function onChangeModel(event: Option | Option[]) {
-  event = Array.isArray(event) ? event[0] ?? { id: '', value: '' } : event;
-  selectedModel.value = event;
+  selectedModel.value = unwrap(event, { id: '', value: '' });
+  selectedVariant.value = undefined;
+  selectedVehicle.value = undefined;
 
   reload(['variants', 'autoDetails'], {
-    year: selectedYear?.value?.value,
-    manufacturer: selectedManufacturer?.value?.id.toString(),
-    model: event.id.toString(),
+    year: selectedYear.value?.value,
+    manufacturer: selectedManufacturer.value?.id.toString(),
+    model: selectedModel.value.id.toString(),
   });
 }
 
 function onChangeVariant(event: Option | Option[]) {
-  event = Array.isArray(event) ? event[0] ?? { id: '', value: '' } : event;
-  selectedVariant.value = event;
+  selectedVariant.value = unwrap(event, { id: '', value: '' });
+  selectedVehicle.value = undefined;
 
   reload(['autoDetails'], {
-    year: selectedYear?.value?.value,
-    manufacturer: selectedManufacturer?.value?.id.toString(),
-    model: selectedModel?.value?.id.toString(),
-    variant: event.value,
+    year: selectedYear.value?.value,
+    manufacturer: selectedManufacturer.value?.id.toString(),
+    model: selectedModel.value?.id.toString(),
+    variant: selectedVariant.value.value,
   });
 }
 
 function onChangeVariantSelection(event: Option) {
   selectedVehicle.value = event;
-  kilometers.value = getAutoDetail(props.autoDetails, event.id.toString())?.['averagekm'];
 
-  if (selectedVehicle.value) {
-    reload(['vehicleSpecification'], {
-      year: selectedYear?.value?.value,
-      manufacturer: selectedManufacturer?.value?.id.toString(),
-      model: selectedModel?.value?.id.toString(),
-      variant: selectedVariant?.value?.value,
+  reload(
+    ['autoDetailsSpecification'],
+    {
+      year: selectedYear.value?.value,
+      manufacturer: selectedManufacturer.value?.id.toString(),
+      model: selectedModel.value?.id.toString(),
+      variant: selectedVariant.value?.value,
       nvic: event.id.toString(),
-    });
-  }
+    },
+    () => {
+      kilometers.value = props.autoDetailsSpecification?.actualKilometers.toString() ?? '0';
+    }
+  );
 }
 
 function onUpdateKilometers() {
   router.reload({
-    only: ['kmAdjustment'],
+    only: ['kilometersAdjustment'],
     data: {
       year: selectedYear?.value?.value,
       manufacturer: selectedManufacturer?.value?.id,
       model: selectedModel?.value?.id,
       variant: selectedVariant?.value?.value,
-      averagekm: getAutoDetail(props.autoDetails, selectedVehicle.value?.id.toString() || '')?.averagekm || 0,
+      averagekm: props.autoDetailsSpecification?.actualKilometers || 0,
       actualkm: kilometers.value || 0,
       nvic: selectedVehicle.value?.id,
     },
@@ -135,7 +144,7 @@ function onUpdateKilometers() {
         </div>
       </template>
       <template #body>
-        <NodKeyValueTable class="mb-8" :data="formattedVehicleSpecification" />
+        <!-- <NodKeyValueTable class="mb-8" :data="" /> -->
       </template>
     </NodModalCard>
     <div class="nod-flex nod-h-full nod-flex-col">
@@ -147,30 +156,24 @@ function onUpdateKilometers() {
           :model="selectedModel"
           :variant="selectedVariant"
           v-model:kilometers="kilometers"
-          :year-options="props.years.map((value, key) => ({ id: key, value }))"
-          :manufacturer-options="props.manufacturers.map((value) => ({ id: value.code, value: value.name }))"
-          :model-options="props.models"
-          :variant-options="props.variants"
-          :auto-detail-options="autoDetailsToOptions(props.autoDetails)"
-          :vehicle-details="
-            selectedVehicle
-              ? autoDetailToVehicleDetails(getAutoDetail(props.autoDetails, selectedVehicle.id))
-              : undefined
-          "
+          :year-options="yearOptions"
+          :manufacturer-options="manufacturerOptions"
+          :model-options="modelOptions"
+          :variant-options="variantOptions"
+          :auto-detail-options="autoDetailOptions"
+          :vehicle-details="getVehicleDetails(autoDetailsSpecification)"
           :trade-values="
-            selectedVehicle
-              ? autoDetailToTradeValues(
-                  getAutoDetail(props.autoDetails, selectedVehicle?.id),
-                  kmAdjustment?.['adjustment-amount']
-                )
-              : undefined
+            getTradeValues(
+              autoDetails.find((a) => a.nvic === selectedVehicle?.id),
+              kilometersAdjustment
+            )
           "
           @update:year="onChangeYear"
           @update:manufacturer="onChangeManufacturer"
           @update:model="onChangeModel"
           @update:variant="onChangeVariant"
-          @changed-variant-selection="onChangeVariantSelection($event)"
-          @clicked-update-kilometers="onUpdateKilometers()"
+          @changed-variant-selection="onChangeVariantSelection"
+          @clicked-update-kilometers="onUpdateKilometers"
           @clicked-info-icon="vehicleInfoModalOpen = !vehicleInfoModalOpen"
         />
       </div>

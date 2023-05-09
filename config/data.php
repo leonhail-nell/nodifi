@@ -1,6 +1,7 @@
 <?php
 
 use App\Data\Casts\MoneyCast;
+use App\Data\Transformers\MoneyTransformer;
 use App\Nodifi\Money\Money;
 
 return [
@@ -16,6 +17,7 @@ return [
      * types.
      */
     'transformers' => [
+        Money::class => MoneyTransformer::class,
         DateTimeInterface::class => \Spatie\LaravelData\Transformers\DateTimeInterfaceTransformer::class,
         \Illuminate\Contracts\Support\Arrayable::class => \Spatie\LaravelData\Transformers\ArrayableTransformer::class,
         BackedEnum::class => Spatie\LaravelData\Transformers\EnumTransformer::class,

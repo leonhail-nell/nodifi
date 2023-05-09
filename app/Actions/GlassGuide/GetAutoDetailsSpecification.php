@@ -45,9 +45,9 @@ class GetAutoDetailsSpecification
     {
         return tap(
             $this->client->getAutoDetailsSpecification($request->input('nvic')),
-            function ($autoDetails) {
+            function (AutoDetailsSpecificationData $autoDetails) {
                 $autoDetails->actualKilometers = $this->calculateActualKilometers(
-                    $autoDetails->releaseDate,
+                    $autoDetails->year,
                     $autoDetails->averageKilometers,
                     $autoDetails->averageKilometersFor,
                     $autoDetails->averageKilometersThen
