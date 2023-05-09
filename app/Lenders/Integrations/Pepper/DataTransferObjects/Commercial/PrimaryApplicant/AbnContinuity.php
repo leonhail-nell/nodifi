@@ -24,7 +24,7 @@ class AbnContinuity extends DataTransferObject
             'abn' => $business->abn_number,
             'acn' => $business->acn_number,
             'industry' => $business->lender->pepper->industry,
-            'mainBusinessActivity' => $business->lender->pepper->mainBusinessActivity,
+            'mainBusinessActivity' => $business->nature_of_business,
         ]);
     }
 }

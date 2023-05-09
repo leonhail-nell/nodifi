@@ -76,10 +76,10 @@ class BusinessFactory extends Factory
         return $this->state(fn () => [
             'abn_number' => '89105230019',
             'acn_number' => '105230019',
+            'nature_of_business' => 'Financial aggregation services',
             'lender' => LenderBusiness::fromArray([
                 'pepper' => [
                     'industry' => (string) IndustryType::financialAndInsuranceServices(),
-                    'mainBusinessActivity' => 'Financial aggregation services',
                 ],
             ]),
         ]);

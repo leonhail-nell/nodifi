@@ -16,7 +16,9 @@ class AbnContinuityTest extends TestCase
     /** @test */
     public function it_maps_abn_continuity()
     {
-        $continuity = AbnContinuity::fromBusiness(Business::factory()->lmgaf()->make());
+        $continuity = AbnContinuity::fromBusiness(
+            Business::factory()->lmgaf()->make()
+        );
 
         $this->assertSame('89105230019', $continuity->abn);
         $this->assertSame('105230019', $continuity->acn);
