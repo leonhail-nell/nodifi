@@ -42,7 +42,7 @@ class PrimaryApplicantTest extends TenantedTestCase
     public function it_maps_registered_business_address()
     {
         $applicant = PrimaryApplicant::fromBusiness(
-            $business = Business::factory()->lmgaf()->has(Address::factory()->business())->create()
+            Business::factory()->lmgaf()->has(Address::factory()->business())->create()
         );
 
         $this->assertInstanceOf(Addresses::class, $applicant->addresses);
@@ -60,5 +60,19 @@ class PrimaryApplicantTest extends TenantedTestCase
 
             EnumAssertions::assertSameEnum(State::SA(), $address->state);
         });
+    }
+
+    /** @test */
+    public function it_accepts_null_abn_and_acn()
+    {
+        $applicant = PrimaryApplicant::fromBusiness(
+            Business::factory()->make([
+                'abn_number' => null,
+                'acn_number' => null,
+            ])
+        );
+
+        $this->assertNull($applicant->abn);
+        $this->assertNull($applicant->acn);
     }
 }

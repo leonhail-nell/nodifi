@@ -5,10 +5,10 @@ declare(strict_types=1);
 namespace App\Lenders\Integrations\Pepper\DataTransferObjects\Commercial;
 
 use App\Lenders\Integrations\Pepper\DataTransferObjects\Commercial\PrimaryApplicant\AbnContinuity;
+use App\Lenders\Integrations\Pepper\DataTransferObjects\DataTransferObject;
 use App\Lenders\Integrations\Pepper\Enum\Commercial\ApplicantType;
 use App\Lenders\Integrations\Pepper\Enum\IndustryType;
 use App\Models\Application\Business;
-use Spatie\DataTransferObject\DataTransferObject;
 
 class PrimaryApplicant extends DataTransferObject
 {
@@ -20,9 +20,9 @@ class PrimaryApplicant extends DataTransferObject
 
     public ApplicantType $applicantType;
 
-    public string $abn;
+    public ?string $abn;
 
-    public string $acn;
+    public ?string $acn;
 
     public ?IndustryType $industry;
 
@@ -31,6 +31,8 @@ class PrimaryApplicant extends DataTransferObject
     public function __construct(array $parameters = [])
     {
         parent::__construct(array_merge($parameters, [
+            'abn' => $parameters['abn'] ?? null,
+            'acn' => $parameters['acn'] ?? null,
             'applicantId' => (string) $parameters['applicantId'],
             'applicantType' => ApplicantType::entity(),
         ]));
@@ -46,6 +48,14 @@ class PrimaryApplicant extends DataTransferObject
             'acn' => $business->acn_number,
             'industry' => $business->lender->pepper->industry,
             'addresses' => Addresses::fromBusiness($business),
+        ]);
+    }
+
+    public function toArray(): array
+    {
+        return array_of_strings(parent::toArray(), except: [
+            'abnContinuity',
+            'addresses',
         ]);
     }
 }
