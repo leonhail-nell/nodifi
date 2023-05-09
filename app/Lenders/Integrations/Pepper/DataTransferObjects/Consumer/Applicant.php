@@ -13,9 +13,9 @@ use App\Lenders\Integrations\Pepper\DataTransferObjects\Consumer\Applicant\Passp
 use App\Lenders\Integrations\Pepper\DataTransferObjects\DataTransferObject;
 use App\Lenders\Integrations\Pepper\Enum\Gender;
 use App\Lenders\Integrations\Pepper\Enum\MaritalStatus;
+use App\Lenders\Integrations\Pepper\Enum\ResidencyStatus;
 use App\Models\Application\Income;
 use App\Models\Application\Person;
-use App\Nodifi\Enum\Values\Lenders\Pepper\ResidencyStatus;
 use Carbon\CarbonInterface;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Date;

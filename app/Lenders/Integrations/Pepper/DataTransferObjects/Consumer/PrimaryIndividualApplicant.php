@@ -9,8 +9,8 @@ use App\Lenders\Integrations\Pepper\DataTransferObjects\Consumer\Applicant\Drive
 use App\Lenders\Integrations\Pepper\DataTransferObjects\Consumer\Applicant\JointIncomeDeclaration;
 use App\Lenders\Integrations\Pepper\DataTransferObjects\Consumer\Applicant\Passport;
 use App\Lenders\Integrations\Pepper\DataTransferObjects\Consumer\Applicant\PrimaryIndividualApplicant\Addresses;
+use App\Lenders\Integrations\Pepper\Enum\ResidencyStatus;
 use App\Models\Application\Person;
-use App\Nodifi\Enum\Values\Lenders\Pepper\ResidencyStatus;
 
 final class PrimaryIndividualApplicant extends Applicant
 {

@@ -8,20 +8,20 @@ use App\Lenders\Integrations\Pepper\DataTransferObjects\Consumer\Applicant\Addit
 use App\Lenders\Integrations\Pepper\DataTransferObjects\Consumer\Applicant\ApplicantNccp;
 use App\Lenders\Integrations\Pepper\DataTransferObjects\Consumer\Applicant\DriversLicence;
 use App\Lenders\Integrations\Pepper\DataTransferObjects\Consumer\Applicant\Passport;
+use App\Lenders\Integrations\Pepper\Enum\RelationshipWithPrimaryIndividualApplicant;
+use App\Lenders\Integrations\Pepper\Enum\ResidencyStatus;
 use App\Models\Application\Person;
-use App\Nodifi\Enum\Values\Lenders\Pepper\Relationship;
-use App\Nodifi\Enum\Values\Lenders\Pepper\ResidencyStatus;
 
 final class AdditionalIndividualApplicant extends Applicant
 {
     public Addresses $addresses;
 
-    public Relationship $relationshipWithprimaryIndividualApplicant;
+    public RelationshipWithPrimaryIndividualApplicant $relationshipWithprimaryIndividualApplicant;
 
     public function __construct(array $parameters = [])
     {
         parent::__construct(array_merge($parameters, [
-            'relationshipWithprimaryIndividualApplicant' => Relationship::from($parameters['relationshipWithprimaryIndividualApplicant']),
+            'relationshipWithprimaryIndividualApplicant' => RelationshipWithPrimaryIndividualApplicant::from($parameters['relationshipWithprimaryIndividualApplicant']),
         ]));
     }
 
@@ -46,7 +46,7 @@ final class AdditionalIndividualApplicant extends Applicant
             'numberOfDependants' => $person->number_of_dependants,
             'passport' => $person->hasPassport() ? Passport::fromModel($person) : null,
             'privacyFlag' => TermsAndConditions::fromModel($person->application)->privacyFlag,
-            'relationshipWithprimaryIndividualApplicant' => Relationship::from($person->lender_pepper_relationship),
+            'relationshipWithprimaryIndividualApplicant' => RelationshipWithPrimaryIndividualApplicant::from($person->lender_pepper_relationship),
             'residencyStatus' => ResidencyStatus::from($person->lender_pepper_residency),
             'title' => $person->title,
         ]);

@@ -4,8 +4,8 @@ namespace Tests\Unit\Lenders\Pepper\Mapping;
 
 use App\Lenders\Integrations\Pepper\DataTransferObjects\Consumer\AdditionalIndividualApplicant;
 use App\Lenders\Integrations\Pepper\DataTransferObjects\Consumer\PrimaryIndividualApplicant;
+use App\Lenders\Integrations\Pepper\Enum\RelationshipWithPrimaryIndividualApplicant;
 use App\Models\Application\Application;
-use App\Nodifi\Enum\Values\Lenders\Pepper\Relationship;
 use Database\Seeders\Tests\SubmittableApplicationsTestSeeder;
 use Spatie\Enum\Phpunit\EnumAssertions;
 use Spatie\Snapshots\MatchesSnapshots;
@@ -153,12 +153,12 @@ final class ApplicantTest extends ApplicationSubmission
     public function relationshipProvider(): iterable
     {
         yield 'De Facto' => [
-            fn () => Relationship::deFacto(),
+            fn () => RelationshipWithPrimaryIndividualApplicant::deFacto(),
             'Defacto',
         ];
 
         yield 'Spouse' => [
-            fn () => Relationship::spouse(),
+            fn () => RelationshipWithPrimaryIndividualApplicant::spouse(),
             'Spouse',
         ];
     }

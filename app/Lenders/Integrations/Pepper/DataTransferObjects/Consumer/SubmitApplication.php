@@ -6,10 +6,10 @@ namespace App\Lenders\Integrations\Pepper\DataTransferObjects\Consumer;
 
 use App\Lenders\Integrations\Pepper\DataTransferObjects\DataTransferObject;
 use App\Lenders\Integrations\Pepper\DataTransferObjects\PaymentDetails;
+use App\Lenders\Integrations\Pepper\Enum\RiskTier;
 use App\Lenders\Integrations\Pepper\Enum\SupplierType;
 use App\Models\Application\Application;
 use App\Models\Application\Purchase;
-use App\Nodifi\Enum\Values\Lenders\Pepper\RiskTier;
 
 final class SubmitApplication extends DataTransferObject
 {
