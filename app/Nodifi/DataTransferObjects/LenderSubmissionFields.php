@@ -20,6 +20,10 @@ class LenderSubmissionFields extends DataTransferObject
 
     public Money $brokerFee;
 
+    public Money $establishmentFee;
+
+    public float $interestRate;
+
     public Money $monthlyPayments;
 
     public Frequency $paymentFrequency;
@@ -42,6 +46,8 @@ class LenderSubmissionFields extends DataTransferObject
             'balloon' => Money::make(Arr::get($parameters, 'balloon')),
             'brokerCommissionIncGst' => Money::make(Arr::get($parameters, 'brokerCommissionIncGst')),
             'brokerFee' => Money::make(Arr::get($parameters, 'brokerFee')),
+            'establishmentFee' => Money::make(Arr::get($parameters, 'establishmentFee')),
+            'interestRate' => (float) (Arr::get($parameters, 'interestRate') ?: 0),
             'monthlyPayments' => Money::make(Arr::get($parameters, 'monthlyPayments')),
             'paymentFrequency' => Frequency::from(Arr::get($parameters, 'paymentFrequency')),
             'paymentTerms' => PaymentTerm::from(Arr::get($parameters, 'paymentTerms')),
@@ -57,8 +63,10 @@ class LenderSubmissionFields extends DataTransferObject
             'balloon' => data_get($loan, "{$loan->target_prefix}_balloon"),
             'brokerCommissionIncGst' => data_get($loan, "{$loan->target_prefix}_broker_commission_inc_gst"),
             'brokerFee' => data_get($loan, "{$loan->target_prefix}_broker_fee"),
+            'establishmentFee' => data_get($loan, "{$loan->target_prefix}_bank_fees"),
+            'interestRate' => data_get($loan, 'actual_writing_rate'),
             'monthlyPayments' => data_get($loan, "{$loan->target_prefix}_monthly_payments"),
-            'paymentTerms' => data_get($loan, "{$loan->target_prefix}_payment_terms", PaymentTerm::inArrears()),
+            'paymentTerms' => data_get($loan, "{$loan->target_prefix}_payment_tergs", PaymentTerm::inArrears()),
             'termMonths' => data_get($loan, "{$loan->target_prefix}_term_months"),
             'totalAmountFinanced' => Money::make($loan->actual_total_amount_financed ?: $loan->requested_required_loan_amount),
             'type' => $loan->target_prefix,
@@ -78,6 +86,8 @@ class LenderSubmissionFields extends DataTransferObject
             'balloon' => $this->balloon->toDecimal(),
             'brokerCommissionIncGst' => $this->brokerCommissionIncGst->toDecimal(),
             'brokerFee' => $this->brokerFee->toDecimal(),
+            'establishmentFee' => $this->establishmentFee->toDecimal(),
+            'interestRate' => (float) $this->interestRate,
             'monthlyPayments' => $this->monthlyPayments->toDecimal(),
             'paymentFrequency' => (string) $this->paymentFrequency,
             'paymentTerms' => (string) $this->paymentTerms,

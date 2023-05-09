@@ -11,6 +11,8 @@ use App\Lenders\Integrations\Pepper\Enum\IndustryType;
 use App\Lenders\Integrations\Pepper\Enum\State;
 use App\Models\Application\Address;
 use App\Models\Application\Business;
+use App\Models\Application\Loan;
+use Illuminate\Support\Arr;
 use Spatie\Enum\Phpunit\EnumAssertions;
 use Spatie\Snapshots\MatchesSnapshots;
 use Tests\TenantedTestCase;
@@ -28,7 +30,10 @@ class PrimaryApplicantTest extends TenantedTestCase
     public function it_maps_a_primary_applicant()
     {
         $applicant = PrimaryApplicant::fromBusiness(
-            Business::factory()->lmgaf()->make()
+            Business::factory()
+                ->lmgaf()
+                ->for(Application::factory()->has(Loan::factory()->commercialEntity()))
+                ->create()
         );
 
         $this->assertInstanceOf(AbnContinuity::class, $applicant->abnContinuity);
@@ -41,14 +46,20 @@ class PrimaryApplicantTest extends TenantedTestCase
         EnumAssertions::assertSameEnum(IndustryType::financialAndInsuranceServices(), $applicant->industry);
         EnumAssertions::assertSameEnum(ApplicantType::entity(), $applicant->applicantType);
 
-        $this->assertMatchesJsonSnapshot($applicant->toArray());
+        $this->assertMatchesJsonSnapshot(Arr::except($applicant->toArray(), [
+            'applicantId', // This changes every time and will break the snapshot
+        ]));
     }
 
     /** @test */
     public function it_maps_registered_business_address()
     {
         $applicant = PrimaryApplicant::fromBusiness(
-            Business::factory()->lmgaf()->has(Address::factory()->business())->create()
+            Business::factory()
+                ->lmgaf()
+                ->for(Application::factory()->has(Loan::factory()->commercialEntity()))
+                ->has(Address::factory()->business())
+                ->create()
         );
 
         $this->assertInstanceOf(Addresses::class, $applicant->addresses);
@@ -72,10 +83,12 @@ class PrimaryApplicantTest extends TenantedTestCase
     public function it_accepts_null_abn_and_acn()
     {
         $applicant = PrimaryApplicant::fromBusiness(
-            Business::factory()->make([
-                'abn_number' => null,
-                'acn_number' => null,
-            ])
+            Business::factory()
+                ->for(Application::factory()->has(Loan::factory()->commercialEntity()))
+                ->make([
+                    'abn_number' => null,
+                    'acn_number' => null,
+                ])
         );
 
         $this->assertNull($applicant->abn);

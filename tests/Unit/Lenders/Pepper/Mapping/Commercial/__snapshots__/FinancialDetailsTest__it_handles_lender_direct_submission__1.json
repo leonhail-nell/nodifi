@@ -1,0 +1,10 @@
+{
+    "brokerage": 0,
+    "loanTermInMonths": 84,
+    "establishmentFee": 200,
+    "paymentFrequency": "Monthly",
+    "establishmentFeeOccurrence": "Upfront",
+    "originationFee": 500.5,
+    "paymentMode": "Arrears",
+    "interestRate": 6.99
+}
