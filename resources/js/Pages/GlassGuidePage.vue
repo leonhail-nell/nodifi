@@ -46,7 +46,9 @@ const yearOptions = computed(() => props.years.map((value, id) => ({ id, value }
 const manufacturerOptions = computed(() => props.manufacturers.map((value) => ({ id: value.code, value: value.name })));
 const modelOptions = computed(() => props.models.map((value) => ({ id: value.code, value: value.name })));
 const variantOptions = computed(() => props.variants.map((value, id) => ({ id, value: value.name })));
-const autoDetailOptions = computed(() => props.autoDetails?.map((value) => ({ id: value.nvic, value: value.name })));
+const autoDetailOptions = computed(() =>
+  props.autoDetails.length ? props.autoDetails.map((value) => ({ id: value.nvic, value: value.name })) : undefined
+);
 
 const kilometers = ref('');
 const vehicleInfoModalOpen = ref(false);

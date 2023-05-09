@@ -20,9 +20,9 @@ class AutoDetailsData extends Data
         public string $classCode,
         public string $className,
         public CarbonImmutable $releaseDate,
-        public int $averageKilometers,
-        public int $averageKilometersFor,
-        public int $averageKilometersThen,
+        public int $averageKilometers = 0,
+        public int $averageKilometersFor = 0,
+        public int $averageKilometersThen = 0,
         public int $actualKilometers = 0
     ) {
     }

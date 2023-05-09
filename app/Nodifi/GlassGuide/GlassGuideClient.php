@@ -122,9 +122,9 @@ class GlassGuideClient implements Client
                 'classCode' => (string) $autoDetail->ClassCode,
                 'className' => (string) $autoDetail->ClassName,
                 'releaseDate' => (string) $autoDetail->ReleaseDate,
-                'averageKilometers' => (string) $autoDetail->AVERAGEKM,
-                'averageKilometersFor' => (string) $autoDetail->AVERAGEKMFOR,
-                'averageKilometersThen' => (string) $autoDetail->AVERAGEKMTHEN,
+                'averageKilometers' => intval((string) $autoDetail->AVERAGEKM),
+                'averageKilometersFor' => intval((string) $autoDetail->AVERAGEKMFOR),
+                'averageKilometersThen' => intval((string) $autoDetail->AVERAGEKMTHEN),
             ]), 'name');
     }
 
@@ -176,9 +176,9 @@ class GlassGuideClient implements Client
                 'engineName' => (string) $spec->EngineName,
                 'transmissionName' => (string) $spec->TransmissionName,
                 'modelName' => (string) $spec->ModelName,
-                'averageKilometers' => (string) $spec->AVERAGEKM,
-                'averageKilometersFor' => (string) $spec->AVERAGEKMFOR,
-                'averageKilometersThen' => (string) $spec->AVERAGEKMTHEN,
+                'averageKilometers' => intval((string) $spec->AVERAGEKM),
+                'averageKilometersFor' => intval((string) $spec->AVERAGEKMFOR),
+                'averageKilometersThen' => intval((string) $spec->AVERAGEKMTHEN),
                 'nvic' => (string) $spec->NVIC_CUR,
                 'rrp' => (string) $spec->RRP,
                 'year' => (string) $spec->YearCreate,
@@ -294,6 +294,8 @@ class GlassGuideClient implements Client
             is_array($data) && count($data) > 0,
             ClientException::failed()
         );
+
+        ray($data);
 
         $result = collect($data)->map($mapFn)->sortBy($sortByKey);
 

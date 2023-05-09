@@ -33,9 +33,6 @@ class AutoDetailsSpecificationData extends Data
         public string $engineName,
         public string $transmissionName,
         public string $modelName,
-        public int $averageKilometers,
-        public int $averageKilometersFor,
-        public int $averageKilometersThen,
         public string $nvic,
         public Money $rrp,
         public string $year,
@@ -93,6 +90,9 @@ class AutoDetailsSpecificationData extends Data
         public string $greenhouse,
         public string $airPollution,
         public string $mth,
+        public int $averageKilometers = 0,
+        public int $averageKilometersFor = 0,
+        public int $averageKilometersThen = 0,
         public int $actualKilometers = 0,
     ) {
     }

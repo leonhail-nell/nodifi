@@ -19,7 +19,7 @@ export default function useInertiaReloads<T extends object>(
 
   parseParams();
 
-  const reload = (only: string[], data: Partial<T>, after: () => void = () => {}) => {
+  const reload = (only: string[], data: Partial<T>, after?: () => void) => {
     reloadData.value = {
       ...defaultData,
       ...data,
@@ -31,7 +31,9 @@ export default function useInertiaReloads<T extends object>(
       onFinish: () => {
         params.value = useUrlSearchParams();
         parseParams();
-        after();
+        if (after) {
+          after();
+        }
       },
     });
   };
