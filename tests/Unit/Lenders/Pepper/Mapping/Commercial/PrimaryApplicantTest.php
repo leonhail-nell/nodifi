@@ -36,6 +36,7 @@ class PrimaryApplicantTest extends TenantedTestCase
         $this->assertSame('89105230019', $applicant->abn);
         $this->assertSame('105230019', $applicant->acn);
         $this->assertNull($applicant->addresses);
+        $this->assertFalse($applicant->isAbnContinuityRequired);
 
         EnumAssertions::assertSameEnum(IndustryType::financialAndInsuranceServices(), $applicant->industry);
         EnumAssertions::assertSameEnum(ApplicantType::entity(), $applicant->applicantType);

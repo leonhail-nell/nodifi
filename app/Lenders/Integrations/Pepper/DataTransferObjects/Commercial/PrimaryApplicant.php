@@ -26,6 +26,8 @@ class PrimaryApplicant extends DataTransferObject
 
     public ?IndustryType $industry;
 
+    public bool $isAbnContinuityRequired = false;
+
     public ?Addresses $addresses;
 
     public function __construct(array $parameters = [])
@@ -56,6 +58,7 @@ class PrimaryApplicant extends DataTransferObject
         return array_of_strings(parent::toArray(), except: [
             'abnContinuity',
             'addresses',
+            'isAbnContinuityRequired',
         ]);
     }
 }
