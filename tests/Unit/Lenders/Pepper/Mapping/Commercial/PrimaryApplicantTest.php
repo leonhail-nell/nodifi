@@ -15,6 +15,11 @@ use Spatie\Enum\Phpunit\EnumAssertions;
 use Spatie\Snapshots\MatchesSnapshots;
 use Tests\TenantedTestCase;
 
+/**
+ * @group Lenders
+ * @group Lenders-Pepper
+ * @group Lenders-PepperCommercial
+ */
 class PrimaryApplicantTest extends TenantedTestCase
 {
     use MatchesSnapshots;

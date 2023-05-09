@@ -9,6 +9,11 @@ use Spatie\Enum\Phpunit\EnumAssertions;
 use Spatie\Snapshots\MatchesSnapshots;
 use Tests\TestCase;
 
+/**
+ * @group Lenders
+ * @group Lenders-Pepper
+ * @group Lenders-PepperCommercial
+ */
 class AbnContinuityTest extends TestCase
 {
     use MatchesSnapshots;
