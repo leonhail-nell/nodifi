@@ -13,7 +13,7 @@ class Addresses extends DataTransferObject
 
     public static function fromBusiness(Business $business): ?self
     {
-        if (! $business->addresses) {
+        if ($business->addresses->isEmpty()) {
             return null;
         }
 
