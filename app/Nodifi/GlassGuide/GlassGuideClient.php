@@ -45,7 +45,8 @@ class GlassGuideClient implements Client
 
     public function getYears(): array
     {
-        return $this->name('GetListOfYears')
+        return $this
+            ->name('GetListOfYears')
             ->payload(['ModelTypeCode' => static::MODEL_TYPE_CODE])
             ->send()
             ->readXml(fn ($year) => (string) $year->YearCreate);
@@ -53,22 +54,21 @@ class GlassGuideClient implements Client
 
     public function getManufacturers(string $year): array
     {
-        return $this->name('GetListOfMakesYearFromTo')
+        return $this
+            ->name('GetListOfMakesYearFromTo')
             ->payload([
                 'ModelTypeCode' => static::MODEL_TYPE_CODE,
                 'YearFrom' => $year,
                 'YearTo' => $year,
             ])
             ->send()
-            ->readXml(fn ($manufacturer) => ManufacturerData::from([
-                'code' => (string) $manufacturer->code,
-                'name' => (string) $manufacturer->name,
-            ]), 'name');
+            ->readXml(fn ($manufacturer) => ManufacturerData::fromXml($manufacturer), 'name');
     }
 
     public function getModels(string $year, string $manufacturerCode): array
     {
-        return $this->name('GetListOfModelsYearFromTo')
+        return $this
+            ->name('GetListOfModelsYearFromTo')
             ->payload([
                 'ModelTypeCode' => static::MODEL_TYPE_CODE,
                 'ManufacturerCode' => $manufacturerCode,
@@ -76,15 +76,13 @@ class GlassGuideClient implements Client
                 'YearTo' => $year,
             ])
             ->send()
-            ->readXml(fn ($model) => ModelData::from([
-                'code' => (string) $model->Code,
-                'name' => (string) (isset($model->Name)) ? $model->Name : $model->NAME,
-            ]), 'name');
+            ->readXml(fn ($model) => ModelData::fromXml($model), 'name');
     }
 
     public function getVariants(string $year, string $manufacturerCode, string $modelCode): array
     {
-        return $this->name('GetListOfVariants')
+        return $this
+            ->name('GetListOfVariants')
             ->payload([
                 'FamilyCode' => $modelCode,
                 'ManufacturerCode' => $manufacturerCode,
@@ -94,14 +92,13 @@ class GlassGuideClient implements Client
                 'YearTo' => $year,
             ])
             ->send()
-            ->readXml(fn ($variant) => VariantData::from([
-                'name' => (string) $variant->Name,
-            ]), 'name');
+            ->readXml(fn ($variant) => VariantData::fromXml($variant), 'name');
     }
 
     public function getAutoDetails(string $year, string $manufacturerCode, string $modelCode, string $variantName = ''): array
     {
-        return $this->name('GetAutoDetailsSpeByMake')
+        return $this
+            ->name('GetAutoDetailsSpeByMake')
             ->payload([
                 'model' => $modelCode,
                 'make' => $manufacturerCode,
@@ -110,27 +107,13 @@ class GlassGuideClient implements Client
                 'variantName' => $variantName,
             ])
             ->send()
-            ->readXml(fn ($autoDetail) => AutoDetailsData::from([
-                'nvic' => (string) $autoDetail->NVIC_CUR,
-                'model' => (string) $autoDetail->NVIC_MODEL,
-                'name' => (string) $autoDetail->ModelName,
-                'rrp' => (string) $autoDetail->RRP,
-                'year' => (string) $autoDetail->YearCreate,
-                'tradeLow' => (string) $autoDetail->TradeLow,
-                'trade' => (string) $autoDetail->Trade,
-                'retail' => (string) $autoDetail->Retail,
-                'classCode' => (string) $autoDetail->ClassCode,
-                'className' => (string) $autoDetail->ClassName,
-                'releaseDate' => (string) $autoDetail->ReleaseDate,
-                'averageKilometers' => intval((string) $autoDetail->AVERAGEKM),
-                'averageKilometersFor' => intval((string) $autoDetail->AVERAGEKMFOR),
-                'averageKilometersThen' => intval((string) $autoDetail->AVERAGEKMTHEN),
-            ]), 'name');
+            ->readXml(fn ($autoDetail) => AutoDetailsData::fromXml($autoDetail), 'name');
     }
 
     public function getKilometersAdjustment(string $nvic, int $averageKilometers, int $actualKilometers): KilometersAdjustmentData
     {
-        return $this->name('GetKilometerAdjustment')
+        return $this
+            ->name('GetKilometerAdjustment')
             ->payload([
                 'ModelTypeCode' => static::MODEL_TYPE_CODE,
                 'NVIC' => $nvic,
@@ -139,104 +122,17 @@ class GlassGuideClient implements Client
             ])
             ->send()
             ->unwrap()
-            ->readXml(fn ($adjustment) => KilometersAdjustmentData::from([
-                'adjustmentAmount' => intval((string) $adjustment->AdjustmentAmount),
-                'adjustedActual' => intval((string) $adjustment->AdjustedActualKM),
-            ]));
+            ->readXml(fn ($adjustment) => KilometersAdjustmentData::fromXml($adjustment));
     }
 
     public function getAutoDetailsSpecification(string $nvic): AutoDetailsSpecificationData
     {
-        return $this->name('GetAutoDetailsSpecification')
+        return $this
+            ->name('GetAutoDetailsSpecification')
             ->payload(['NVIC' => $nvic])
             ->send()
             ->unwrap()
-            ->readXml(fn ($spec) => AutoDetailsSpecificationData::from([
-                'modelTypeCode' => (string) $spec->ModelTypeCode,
-                'nvicModel' => (string) $spec->NVIC_Model,
-                'manufacturerCode' => (string) $spec->ManufacturerCode,
-                'familyCode' => (string) $spec->FamilyCode,
-                'variantCode' => (string) $spec->VariantCode,
-                'seriesCode' => (string) $spec->SeriesCode,
-                'segmentCode' => (string) $spec->SegmentCode,
-                'classCode' => (string) $spec->ClassCode,
-                'countryCode' => (string) $spec->CountryCode,
-                'releaseDate' => (string) $spec->ReleaseDate,
-                'marketingModelCode' => (string) $spec->MarketingModelCode,
-                'manufacturerName' => (string) $spec->ManufacturerName,
-                'className' => (string) $spec->ClassName,
-                'segmentName' => (string) $spec->SegmentName,
-                'familyName' => (string) $spec->FamilyName,
-                'variantName' => (string) $spec->VariantName,
-                'seriesName' => (string) $spec->SeriesName,
-                'countryName' => (string) $spec->CountryName,
-                'bodyName' => (string) $spec->BodyName,
-                'engineConfigName' => (string) $spec->Engine_Configuration,
-                'ccName' => (string) $spec->CCName,
-                'engineName' => (string) $spec->EngineName,
-                'transmissionName' => (string) $spec->TransmissionName,
-                'modelName' => (string) $spec->ModelName,
-                'averageKilometers' => intval((string) $spec->AVERAGEKM),
-                'averageKilometersFor' => intval((string) $spec->AVERAGEKMFOR),
-                'averageKilometersThen' => intval((string) $spec->AVERAGEKMTHEN),
-                'nvic' => (string) $spec->NVIC_CUR,
-                'rrp' => (string) $spec->RRP,
-                'year' => (string) $spec->YearCreate,
-                'tradeLow' => (string) $spec->TradeLow,
-                'trade' => (string) $spec->Trade,
-                'retail' => (string) $spec->Retail,
-                'valveGearName' => (string) $spec->ValveGearName,
-                'numberOfValves' => intval((string) $spec->NumberOfValves),
-                'compressionRatio' => (string) $spec->CompressionRatio,
-                'bore' => (string) $spec->Bore,
-                'stroke' => (string) $spec->Stroke,
-                'kilowatts' => (string) $spec->KW,
-                'kilowattsRpm' => (string) $spec->KWRpm,
-                'torque' => (string) $spec->Torque,
-                'torqueRpm' => (string) $spec->TorqueRpm,
-                'fuelName' => (string) $spec->FuelName,
-                'capacity' => (string) $spec->Capacity,
-                'cityConsumption' => (string) $spec->CityConsumption,
-                'highwayConsumption' => (string) $spec->HighwayConsumption,
-                'drivenWheelsName' => (string) $spec->DrivenWheelsName,
-                'gearFinalRatio' => (string) $spec->GearFinalRatio,
-                'wheelRimsFront' => (string) $spec->WheelRimsfront,
-                'wheelRimsRear' => (string) $spec->WheelRimsRear,
-                'tyresFront' => (string) $spec->TyresFront,
-                'tyresRear' => (string) $spec->TyresRear,
-                'vinLocationName' => (string) $spec->VINLocationName,
-                'vinNumber' => (string) $spec->VINNumber,
-                'vinCompPlateCode' => (string) $spec->VINCompPlateCode,
-                'numberOfDoors' => intval((string) $spec->NoOfDoors),
-                'height' => (string) $spec->Height,
-                'length' => (string) $spec->Length,
-                'width' => (string) $spec->Width,
-                'groundClearance' => (string) $spec->GroundClearance,
-                'wheelBase' => (string) $spec->WheelBase,
-                'gcm' => (string) $spec->GCM,
-                'gvm' => (string) $spec->GVM,
-                'kerbWeight' => (string) $spec->KerbWeight,
-                'turningCircle' => (string) $spec->TurningCircle,
-                'trackFront' => (string) $spec->TrackFront,
-                'trackRear' => (string) $spec->TrackRear,
-                'towCapacityBraked' => (string) $spec->TowCapBraked,
-                'towCapacityUnbraked' => (string) $spec->TowCapUnBraked,
-                'numberOfSeats' => intval((string) $spec->NumberOfSeats),
-                'payload' => (string) $spec->PayLoad,
-                'steeringName' => (string) $spec->SteeringName,
-                'frontBrakes' => (string) $spec->FrontBrakes,
-                'rearBrakes' => (string) $spec->RearBrakes,
-                'frontSuspension' => (string) $spec->SuspensionFront,
-                'rearSuspension' => (string) $spec->SuspensionRear,
-                'serviceMonths' => (string) $spec->Service_Months,
-                'serviceKilometers' => (string) $spec->Service_KMS,
-                'co2Emission' => (string) $spec->CO2Emission,
-                'ancapSafetyRating' => (string) $spec->ANCAP,
-                'overallRating' => (string) $spec->OverAllRating,
-                'greenhouse' => (string) $spec->GreenHouse,
-                'airPollution' => (string) $spec->AirPollution,
-                'mth' => (string) $spec->MTH,
-            ]), 'name');
+            ->readXml(fn ($spec) => AutoDetailsSpecificationData::fromXml($spec), 'name');
     }
 
     private function name($functionName): self

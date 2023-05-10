@@ -4,6 +4,7 @@ namespace Tests\Feature\GlassGuide;
 
 use App\Nodifi\GlassGuide\Contracts\Client;
 use App\Nodifi\GlassGuide\Exceptions\ClientException;
+use Illuminate\Support\Facades\Date;
 use Spatie\Snapshots\MatchesSnapshots;
 use Tests\TestCase;
 
@@ -19,6 +20,8 @@ class GlassGuideClientTest extends TestCase
     public function setUp(): void
     {
         parent::setUp();
+
+        Date::setTestNow('2023-01-01');
 
         $this->client = $this->app->get(Client::class);
     }

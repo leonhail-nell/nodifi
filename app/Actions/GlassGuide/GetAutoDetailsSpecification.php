@@ -4,17 +4,15 @@ declare(strict_types=1);
 
 namespace App\Actions\GlassGuide;
 
-use App\Actions\GlassGuide\Concerns\CalculatesAverageKilometers;
 use App\Data\GlassGuide\AutoDetailsSpecificationData;
 use App\Http\Requests\Pages\GlassGuidePageRequest;
 use App\Nodifi\GlassGuide\Contracts\Client;
-use Illuminate\Cache\Repository;
+use Illuminate\Config\Repository;
 use Illuminate\Contracts\Cache\Factory;
+use Illuminate\Support\Facades\Date;
 
 class GetAutoDetailsSpecification
 {
-    use CalculatesAverageKilometers;
-
     public function __construct(
         private Client $client,
         private Factory $cache,
@@ -33,29 +31,13 @@ class GetAutoDetailsSpecification
 
         return $this->cache->store('file')->remember(
             sprintf('glassguide.getAutoDetailsSpecification.%s', $request->input('nvic')),
-            $this->config->get('services.glassguide.data_ttl'),
-            fn () => $this->retrieveData($request)
+            Date::now()->addSeconds($this->config->get('services.glassguide.data_ttl')),
+            fn () => $this->client->getAutoDetailsSpecification($request->input('nvic')),
         );
     }
 
     private function valid(GlassGuidePageRequest $request): bool
     {
         return $request->filled('nvic');
-    }
-
-    private function retrieveData(GlassGuidePageRequest $request)
-    {
-        return with(
-            $this->client->getAutoDetailsSpecification($request->input('nvic')),
-            fn (AutoDetailsSpecificationData $autoDetails) => AutoDetailsSpecificationData::from([
-                ...$autoDetails->all(),
-                'calculatedKilometers' => $this->calculateAverageKilometers(
-                    $autoDetails->year,
-                    $autoDetails->averageKilometers,
-                    $autoDetails->averageKilometersFor,
-                    $autoDetails->averageKilometersThen
-                ),
-            ])
-        );
     }
 }

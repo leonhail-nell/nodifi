@@ -6,8 +6,9 @@ namespace App\Actions\GlassGuide;
 
 use App\Http\Requests\Pages\GlassGuidePageRequest;
 use App\Nodifi\GlassGuide\Contracts\Client;
-use Illuminate\Cache\Repository;
+use Illuminate\Config\Repository;
 use Illuminate\Contracts\Cache\Factory;
+use Illuminate\Support\Facades\Date;
 
 class GetManufacturers
 {
@@ -34,7 +35,7 @@ class GetManufacturers
     {
         return $this->cache->store('file')->remember(
             sprintf('glassguide.getManufacturers.%s', $year),
-            $this->config->get('services.glassguide.data_ttl'),
+            Date::now()->addSeconds($this->config->get('services.glassguide.data_ttl')),
             fn () => $this->client->getManufacturers($year)
         );
     }

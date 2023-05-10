@@ -12,8 +12,8 @@ export default function useInertiaReloads<T extends object>(
 
   const parseParams = (): void => {
     currentData.value = { ...defaultData };
-    toPairs(params.value).forEach((value) => {
-      currentData.value[value[0]] = value[1];
+    toPairs(params.value).forEach(([key, value]) => {
+      currentData.value[key] = value;
     });
   };
 

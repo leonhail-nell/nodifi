@@ -4,12 +4,16 @@ declare(strict_types=1);
 
 namespace App\Data\GlassGuide;
 
+use App\Data\GlassGuide\Concerns\CalculatesAverageKilometers;
 use App\Nodifi\Money\Money;
 use Carbon\CarbonImmutable;
+use SimpleXMLElement;
 use Spatie\LaravelData\Data;
 
 class AutoDetailsSpecificationData extends Data
 {
+    use CalculatesAverageKilometers;
+
     public function __construct(
         public string $modelTypeCode,
         public string $nvicModel,
@@ -97,5 +101,108 @@ class AutoDetailsSpecificationData extends Data
         public int $averageKilometersThen = 0,
         public int $calculatedKilometers = 0,
     ) {
+    }
+
+    public static function fromXml(SimpleXMLElement $element): static
+    {
+        return static::from([
+            'modelTypeCode' => (string) $element->ModelTypeCode,
+            'nvicModel' => (string) $element->NVIC_Model,
+            'manufacturerCode' => (string) $element->ManufacturerCode,
+            'familyCode' => (string) $element->FamilyCode,
+            'variantCode' => (string) $element->VariantCode,
+            'seriesCode' => (string) $element->SeriesCode,
+            'segmentCode' => (string) $element->SegmentCode,
+            'classCode' => (string) $element->ClassCode,
+            'countryCode' => (string) $element->CountryCode,
+            'releaseDate' => (string) $element->ReleaseDate,
+            'marketingModelCode' => (string) $element->MarketingModelCode,
+            'manufacturerName' => (string) $element->ManufacturerName,
+            'className' => (string) $element->ClassName,
+            'segmentName' => (string) $element->SegmentName,
+            'familyName' => (string) $element->FamilyName,
+            'variantName' => (string) $element->VariantName,
+            'seriesName' => (string) $element->SeriesName,
+            'countryName' => (string) $element->CountryName,
+            'bodyName' => (string) $element->BodyName,
+            'engineConfigName' => (string) $element->Engine_Configuration,
+            'ccName' => (string) $element->CCName,
+            'engineName' => (string) $element->EngineName,
+            'transmissionName' => (string) $element->TransmissionName,
+            'modelName' => (string) $element->ModelName,
+            'averageKilometers' => intval((string) $element->AVERAGEKM),
+            'averageKilometersFor' => intval((string) $element->AVERAGEKMFOR),
+            'averageKilometersThen' => intval((string) $element->AVERAGEKMTHEN),
+            'nvic' => (string) $element->NVIC_CUR,
+            'rrp' => (string) $element->RRP,
+            'year' => (string) $element->YearCreate,
+            'tradeLow' => (string) $element->TradeLow,
+            'trade' => (string) $element->Trade,
+            'retail' => (string) $element->Retail,
+            'valveGearName' => (string) $element->ValveGearName,
+            'numberOfValves' => intval((string) $element->NumberOfValves),
+            'compressionRatio' => (string) $element->CompressionRatio,
+            'bore' => (string) $element->Bore,
+            'stroke' => (string) $element->Stroke,
+            'kilowatts' => (string) $element->KW,
+            'kilowattsRpm' => (string) $element->KWRpm,
+            'torque' => (string) $element->Torque,
+            'torqueRpm' => (string) $element->TorqueRpm,
+            'fuelName' => (string) $element->FuelName,
+            'capacity' => (string) $element->Capacity,
+            'cityConsumption' => (string) $element->CityConsumption,
+            'highwayConsumption' => (string) $element->HighwayConsumption,
+            'drivenWheelsName' => (string) $element->DrivenWheelsName,
+            'gearFinalRatio' => (string) $element->GearFinalRatio,
+            'wheelRimsFront' => (string) $element->WheelRimsfront,
+            'wheelRimsRear' => (string) $element->WheelRimsRear,
+            'tyresFront' => (string) $element->TyresFront,
+            'tyresRear' => (string) $element->TyresRear,
+            'vinLocationName' => (string) $element->VINLocationName,
+            'vinNumber' => (string) $element->VINNumber,
+            'vinCompPlateCode' => (string) $element->VINCompPlateCode,
+            'numberOfDoors' => intval((string) $element->NoOfDoors),
+            'height' => (string) $element->Height,
+            'length' => (string) $element->Length,
+            'width' => (string) $element->Width,
+            'groundClearance' => (string) $element->GroundClearance,
+            'wheelBase' => (string) $element->WheelBase,
+            'gcm' => (string) $element->GCM,
+            'gvm' => (string) $element->GVM,
+            'kerbWeight' => (string) $element->KerbWeight,
+            'turningCircle' => (string) $element->TurningCircle,
+            'trackFront' => (string) $element->TrackFront,
+            'trackRear' => (string) $element->TrackRear,
+            'towCapacityBraked' => (string) $element->TowCapBraked,
+            'towCapacityUnbraked' => (string) $element->TowCapUnBraked,
+            'numberOfSeats' => intval((string) $element->NumberOfSeats),
+            'payload' => (string) $element->PayLoad,
+            'steeringName' => (string) $element->SteeringName,
+            'frontBrakes' => (string) $element->FrontBrakes,
+            'rearBrakes' => (string) $element->RearBrakes,
+            'frontSuspension' => (string) $element->SuspensionFront,
+            'rearSuspension' => (string) $element->SuspensionRear,
+            'serviceMonths' => (string) $element->Service_Months,
+            'serviceKilometers' => (string) $element->Service_KMS,
+            'co2Emission' => (string) $element->CO2Emission,
+            'ancapSafetyRating' => (string) $element->ANCAP,
+            'overallRating' => (string) $element->OverAllRating,
+            'greenhouse' => (string) $element->GreenHouse,
+            'airPollution' => (string) $element->AirPollution,
+            'mth' => (string) $element->MTH,
+        ])->setCalculatedKilometers();
+    }
+
+    private function setCalculatedKilometers(): static
+    {
+        return static::from([
+            ...$this->all(),
+            'calculatedKilometers' => $this->calculateAverageKilometers(
+                $this->year,
+                $this->averageKilometers,
+                $this->averageKilometersFor,
+                $this->averageKilometersThen,
+            ),
+        ]);
     }
 }

@@ -13,7 +13,7 @@
     averageKilometers: 15
     averageKilometersFor: 3
     averageKilometersThen: 14
-    calculatedKilometers: 0
+    calculatedKilometers: 15000
 -
     nvic: 08XL22
     model: 08XL
@@ -29,7 +29,7 @@
     averageKilometers: 15
     averageKilometersFor: 3
     averageKilometersThen: 14
-    calculatedKilometers: 0
+    calculatedKilometers: 15000
 -
     nvic: 08XI22
     model: 08XI
@@ -45,7 +45,7 @@
     averageKilometers: 15
     averageKilometersFor: 3
     averageKilometersThen: 14
-    calculatedKilometers: 0
+    calculatedKilometers: 15000
 -
     nvic: 08XK22
     model: 08XK
@@ -61,7 +61,7 @@
     averageKilometers: 15
     averageKilometersFor: 3
     averageKilometersThen: 14
-    calculatedKilometers: 0
+    calculatedKilometers: 15000
 -
     nvic: 08XM22
     model: 08XM
@@ -77,7 +77,7 @@
     averageKilometers: 15
     averageKilometersFor: 3
     averageKilometersThen: 14
-    calculatedKilometers: 0
+    calculatedKilometers: 15000
 -
     nvic: 08XN22
     model: 08XN
@@ -93,7 +93,7 @@
     averageKilometers: 15
     averageKilometersFor: 3
     averageKilometersThen: 14
-    calculatedKilometers: 0
+    calculatedKilometers: 15000
 -
     nvic: 08XO22
     model: 08XO
@@ -109,4 +109,4 @@
     averageKilometers: 15
     averageKilometersFor: 3
     averageKilometersThen: 14
-    calculatedKilometers: 0
+    calculatedKilometers: 15000

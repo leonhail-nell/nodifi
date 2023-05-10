@@ -57,8 +57,6 @@ class GetAutoDetailsSpecificationTest extends TestCase
             'nvic' => 'asdf',
         ]));
 
-        ray($result);
-
         Soap::assertSentCount(1);
         $this->assertMatchesSnapshot($result->toArray());
     }

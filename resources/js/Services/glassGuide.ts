@@ -30,19 +30,20 @@ export function getTradeValues(
     };
   }
 
+  const tradeLow = currency(autoDetail.tradeLow, { precision: 0 });
+  const trade = currency(autoDetail.trade, { precision: 0 });
+  const retail = currency(autoDetail.retail, { precision: 0 });
+  const adjustment = currency(kilometersAdjustment?.adjustmentAmount ?? 0, { precision: 0 });
+
   return {
     headers: ['Trade Low', 'Trade', 'Retail Value'],
     rows: [
-      [formatCurrency(autoDetail.tradeLow), formatCurrency(autoDetail.trade), formatCurrency(autoDetail.retail)],
+      [tradeLow.format(), trade.format(), retail.format()],
+      [adjustment.divide(3).format(), adjustment.divide(2).format(), adjustment.format()],
       [
-        formatCurrency((kilometersAdjustment?.adjustmentAmount ?? 0) / 3),
-        formatCurrency((kilometersAdjustment?.adjustmentAmount ?? 0) / 2),
-        formatCurrency(kilometersAdjustment?.adjustmentAmount ?? 0),
-      ],
-      [
-        formatCurrency(Number(autoDetail.tradeLow) + Number(kilometersAdjustment?.adjustmentAmount ?? 0) / 3),
-        formatCurrency(Number(autoDetail.trade) + Number(kilometersAdjustment?.adjustmentAmount ?? 0) / 2),
-        formatCurrency(Number(autoDetail.retail) + Number(kilometersAdjustment?.adjustmentAmount ?? 0)),
+        tradeLow.add(adjustment.divide(3)).format(),
+        trade.add(adjustment.divide(2)).format(),
+        retail.add(adjustment).format(),
       ],
     ],
   };
@@ -56,8 +57,4 @@ export function getVehicleSpecifications(
   }
 
   return toPairs(autoDetails).map(([key, value]) => [key, value.toString()]);
-}
-
-function formatCurrency(value: string | number): string {
-  return currency(Number(value), { precision: 0 }).format();
 }
