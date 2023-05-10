@@ -167,6 +167,9 @@ jobs:
           MONEY3_COMPANY_NAME: ${{secrets.MONEY3_COMPANY_NAME}}
           MONEY3_BROKER_FIRST_NAME: ${{secrets.MONEY3_BROKER_FIRST_NAME}}
           MONEY3_BROKER_LAST_NAME: ${{secrets.MONEY3_BROKER_LAST_NAME}}
+          GLASS_GUIDE_API_URL: https://www.eurotaxglasswebservices.com.au/GeneralGGWebService.asmx?WSDL
+          GLASS_GUIDE_API_USERNAME: ${{secrets.GLASS_GUIDE_API_USERNAME}}
+          GLASS_GUIDE_API_PASSWORD: ${{secrets.GLASS_GUIDE_API_PASSWORD}}
         run: |
           sudo apt-get update
           sudo apt-get install wkhtmltopdf -y
