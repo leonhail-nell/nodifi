@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Tests\Feature\Actions\GlassGuide;
 
 use App\Actions\GlassGuide\GetModels;

@@ -22,19 +22,12 @@ ccName: '2487 cc'
 engineName: 'MULTI POINT F/INJ'
 transmissionName: 'CONTINUOUS VARIABLE'
 modelName: 'TOYOTA CAMRY ASCENT HYBRID AXHV70R 4D SEDAN INLINE 4 2487 cc MPFI CONTINUOUS VARIABLE'
-averageKilometers: 15
-averageKilometersFor: 3
-averageKilometersThen: 14
 nvic: 08XK22
-rrp:
-    money: { amount: '3349000', currency: { code: AUD }, zero: false, positive: true, negative: false }
+rrp: '33490.00'
 year: '2022'
-tradeLow:
-    money: { amount: '2880000', currency: { code: AUD }, zero: false, positive: true, negative: false }
-trade:
-    money: { amount: '3410000', currency: { code: AUD }, zero: false, positive: true, negative: false }
-retail:
-    money: { amount: '4010000', currency: { code: AUD }, zero: false, positive: true, negative: false }
+tradeLow: '28800.00'
+trade: '34100.00'
+retail: '40100.00'
 valveGearName: 'VARIABLE DOUBLE OVERHEAD CAM'
 numberOfValves: 16
 compressionRatio: '104'
@@ -86,3 +79,7 @@ overallRating: '0.00'
 greenhouse: '0.00'
 airPollution: '0.00'
 mth: '2'
+averageKilometers: 15
+averageKilometersFor: 3
+averageKilometersThen: 14
+calculatedKilometers: 0

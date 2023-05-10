@@ -34,7 +34,7 @@ declare namespace App.Data.GlassGuide {
     averageKilometers: number;
     averageKilometersFor: number;
     averageKilometersThen: number;
-    actualKilometers: number;
+    calculatedKilometers: number;
   };
   export type AutoDetailsSpecificationData = {
     modelTypeCode: string;
@@ -121,7 +121,7 @@ declare namespace App.Data.GlassGuide {
     averageKilometers: number;
     averageKilometersFor: number;
     averageKilometersThen: number;
-    actualKilometers: number;
+    calculatedKilometers: number;
   };
   export type GlassGuidePageRequestData = {
     year?: string;

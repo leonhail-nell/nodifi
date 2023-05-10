@@ -1,8 +1,10 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Actions\GlassGuide;
 
-use App\Actions\GlassGuide\Concerns\CalculatesActualKilometers;
+use App\Actions\GlassGuide\Concerns\CalculatesAverageKilometers;
 use App\Data\GlassGuide\AutoDetailsData;
 use App\Http\Requests\Pages\GlassGuidePageRequest;
 use App\Nodifi\GlassGuide\Contracts\Client;
@@ -11,7 +13,7 @@ use Illuminate\Contracts\Cache\Factory;
 
 class GetAutoDetails
 {
-    use CalculatesActualKilometers;
+    use CalculatesAverageKilometers;
 
     public function __construct(
         private Client $client,
@@ -40,7 +42,7 @@ class GetAutoDetails
     {
         return $request->has('year')
             && $request->has('manufacturer')
-            && $request->input('model');
+            && $request->has('model');
     }
 
     private function retrieveData(GlassGuidePageRequest $request)
@@ -52,7 +54,7 @@ class GetAutoDetails
             $request->input('variant', ''))
         )
         ->map(function (AutoDetailsData $autoDetail) {
-            $autoDetail->actualKilometers = $this->calculateActualKilometers(
+            $autoDetail->calculatedKilometers = $this->calculateAverageKilometers(
                 $autoDetail->year,
                 $autoDetail->averageKilometers,
                 $autoDetail->averageKilometersFor,
@@ -62,6 +64,6 @@ class GetAutoDetails
             return $autoDetail;
         })
         ->sortBy('name')
-        ->toArray();
+        ->all();
     }
 }

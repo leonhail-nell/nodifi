@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Actions\GlassGuide;
 
 use App\Data\GlassGuide\KilometersAdjustmentData;
@@ -29,7 +31,11 @@ class GetKilometersAdjustment
         return $this->cache->store('file')->remember(
             sprintf('glassguide.getKilometersAdjustment.%s.%s.%s', $request->input('nvic'), $request->input('averagekm'), $request->input('actualkm')),
             $this->config->get('services.glassguide.data_ttl'),
-            fn () => $this->client->getKilometersAdjustment($request->input('nvic'), $request->input('averagekm'), $request->input('actualkm'))
+            fn () => $this->client->getKilometersAdjustment(
+                $request->input('nvic'),
+                (int) $request->input('averagekm'),
+                (int) $request->input('actualkm')
+            )
         );
     }
 

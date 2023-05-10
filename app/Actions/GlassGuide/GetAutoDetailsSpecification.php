@@ -1,8 +1,10 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Actions\GlassGuide;
 
-use App\Actions\GlassGuide\Concerns\CalculatesActualKilometers;
+use App\Actions\GlassGuide\Concerns\CalculatesAverageKilometers;
 use App\Data\GlassGuide\AutoDetailsSpecificationData;
 use App\Http\Requests\Pages\GlassGuidePageRequest;
 use App\Nodifi\GlassGuide\Contracts\Client;
@@ -11,7 +13,7 @@ use Illuminate\Contracts\Cache\Factory;
 
 class GetAutoDetailsSpecification
 {
-    use CalculatesActualKilometers;
+    use CalculatesAverageKilometers;
 
     public function __construct(
         private Client $client,
@@ -46,7 +48,7 @@ class GetAutoDetailsSpecification
         return tap(
             $this->client->getAutoDetailsSpecification($request->input('nvic')),
             function (AutoDetailsSpecificationData $autoDetails) {
-                $autoDetails->actualKilometers = $this->calculateActualKilometers(
+                $autoDetails->calculatedKilometers = $this->calculateAverageKilometers(
                     $autoDetails->year,
                     $autoDetails->averageKilometers,
                     $autoDetails->averageKilometersFor,

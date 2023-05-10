@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Actions\GlassGuide;
 
 use App\Http\Requests\Pages\GlassGuidePageRequest;
@@ -36,6 +38,6 @@ class GetVariants
     {
         return $request->has('year')
             && $request->has('manufacturer')
-            && $request->input('model');
+            && $request->has('model');
     }
 }

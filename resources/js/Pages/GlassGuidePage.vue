@@ -110,7 +110,7 @@ function onChangeVariantSelection(event: Option) {
       nvic: event.id.toString(),
     },
     () => {
-      kilometers.value = props.autoDetailsSpecification?.actualKilometers.toString() ?? '0';
+      kilometers.value = props.autoDetailsSpecification?.calculatedKilometers.toString() ?? '0';
     }
   );
 }
@@ -123,7 +123,7 @@ function onUpdateKilometers() {
       manufacturer: selectedManufacturer?.value?.id,
       model: selectedModel?.value?.id,
       variant: selectedVariant?.value?.value,
-      averagekm: props.autoDetailsSpecification?.actualKilometers || 0,
+      averagekm: props.autoDetailsSpecification?.calculatedKilometers || 0,
       actualkm: kilometers.value || 0,
       nvic: selectedVehicle.value?.id,
     },

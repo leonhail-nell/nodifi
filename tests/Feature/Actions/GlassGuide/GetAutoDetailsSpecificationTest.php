@@ -1,11 +1,14 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Tests\Feature\Actions\GlassGuide;
 
 use App\Actions\GlassGuide\GetAutoDetailsSpecification;
 use App\Http\Requests\Pages\GlassGuidePageRequest;
 use Exception;
 use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\Date;
 use RicorocksDigitalAgency\Soap\Facades\Soap;
 use RicorocksDigitalAgency\Soap\Response\Response;
 use Spatie\Snapshots\MatchesSnapshots;
@@ -27,6 +30,7 @@ class GetAutoDetailsSpecificationTest extends TestCase
     {
         parent::setUp();
 
+        Date::setTestNow('2028-01-01');
         Soap::fake();
         Cache::store('file')->clear();
 
@@ -52,6 +56,8 @@ class GetAutoDetailsSpecificationTest extends TestCase
         $result = call_user_func($this->action, new GlassGuidePageRequest([
             'nvic' => 'asdf',
         ]));
+
+        ray($result);
 
         Soap::assertSentCount(1);
         $this->assertMatchesSnapshot($result->toArray());

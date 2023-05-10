@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Data\GlassGuide;
 
 use App\Nodifi\Money\Money;
@@ -23,7 +25,7 @@ class AutoDetailsData extends Data
         public int $averageKilometers = 0,
         public int $averageKilometersFor = 0,
         public int $averageKilometersThen = 0,
-        public int $actualKilometers = 0
+        public int $calculatedKilometers = 0
     ) {
     }
 }

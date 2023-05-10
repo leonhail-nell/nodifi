@@ -295,8 +295,6 @@ class GlassGuideClient implements Client
             ClientException::failed()
         );
 
-        ray($data);
-
         $result = collect($data)->map($mapFn)->sortBy($sortByKey);
 
          return tap(
