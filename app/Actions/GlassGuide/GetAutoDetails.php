@@ -40,9 +40,9 @@ class GetAutoDetails
 
     private function valid(GlassGuidePageRequest $request): bool
     {
-        return $request->has('year')
-            && $request->has('manufacturer')
-            && $request->has('model');
+        return $request->filled('year')
+            && $request->filled('manufacturer')
+            && $request->filled('model');
     }
 
     private function retrieveData(GlassGuidePageRequest $request)
@@ -53,16 +53,15 @@ class GetAutoDetails
             $request->input('model'),
             $request->input('variant', ''))
         )
-        ->map(function (AutoDetailsData $autoDetail) {
-            $autoDetail->calculatedKilometers = $this->calculateAverageKilometers(
+        ->map(fn (AutoDetailsData $autoDetail) => AutoDetailsData::from([
+            ...$autoDetail->all(),
+            'calculatedKilometers' => $this->calculateAverageKilometers(
                 $autoDetail->year,
                 $autoDetail->averageKilometers,
                 $autoDetail->averageKilometersFor,
                 $autoDetail->averageKilometersThen
-            );
-
-            return $autoDetail;
-        })
+            ),
+        ]))
         ->sortBy('name')
         ->all();
     }

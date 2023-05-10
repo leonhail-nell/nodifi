@@ -36,6 +36,6 @@ class GetModels
 
     private function valid(GlassGuidePageRequest $request): bool
     {
-        return $request->has('year') && $request->has('manufacturer');
+        return $request->filled('year') && $request->filled('manufacturer');
     }
 }

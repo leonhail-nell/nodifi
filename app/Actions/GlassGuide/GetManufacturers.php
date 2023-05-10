@@ -23,11 +23,11 @@ class GetManufacturers
      */
     public function __invoke(GlassGuidePageRequest $request): array
     {
-        return $request->whenHas(
-            'year',
-            fn ($year) => $this->getData($year),
-            fn () => []
-        );
+        if (! $request->filled('year')) {
+            return [];
+        }
+
+        return $this->getData($request->input('year'));
     }
 
     private function getData(string $year): array

@@ -41,8 +41,8 @@ class GetKilometersAdjustment
 
     private function valid(GlassGuidePageRequest $request): bool
     {
-        return $request->has('nvic')
-            && $request->has('averagekm')
-            && $request->has('actualkm');
+        return $request->filled('nvic')
+            && $request->filled('averagekm')
+            && $request->filled('actualkm');
     }
 }

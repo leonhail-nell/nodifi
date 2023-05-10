@@ -40,21 +40,22 @@ class GetAutoDetailsSpecification
 
     private function valid(GlassGuidePageRequest $request): bool
     {
-        return $request->has('nvic');
+        return $request->filled('nvic');
     }
 
     private function retrieveData(GlassGuidePageRequest $request)
     {
-        return tap(
+        return with(
             $this->client->getAutoDetailsSpecification($request->input('nvic')),
-            function (AutoDetailsSpecificationData $autoDetails) {
-                $autoDetails->calculatedKilometers = $this->calculateAverageKilometers(
+            fn (AutoDetailsSpecificationData $autoDetails) => AutoDetailsSpecificationData::from([
+                ...$autoDetails->all(),
+                'calculatedKilometers' => $this->calculateAverageKilometers(
                     $autoDetails->year,
                     $autoDetails->averageKilometers,
                     $autoDetails->averageKilometersFor,
                     $autoDetails->averageKilometersThen
-                );
-            }
+                ),
+            ])
         );
     }
 }

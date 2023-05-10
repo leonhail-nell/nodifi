@@ -36,8 +36,8 @@ class GetVariants
 
     private function valid(GlassGuidePageRequest $request): bool
     {
-        return $request->has('year')
-            && $request->has('manufacturer')
-            && $request->has('model');
+        return $request->filled('year')
+            && $request->filled('manufacturer')
+            && $request->filled('model');
     }
 }
