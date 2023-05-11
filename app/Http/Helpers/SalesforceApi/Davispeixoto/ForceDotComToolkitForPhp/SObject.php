@@ -171,7 +171,7 @@ class SObject
         xml_parser_free($parser);
 
         if (! $xml_values) {
-            return;
+            return [];
         }
 
         //Initializations

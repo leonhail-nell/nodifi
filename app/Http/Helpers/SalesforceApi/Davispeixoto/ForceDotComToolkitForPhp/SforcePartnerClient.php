@@ -102,7 +102,7 @@ class SforcePartnerClient extends SforceBaseClient
         }
     }
 
-    public function sendMassEmail(array $request)
+    public function sendMassEmail($request)
     {
         $arg = new stdClass();
         if (is_array($request)) {
@@ -163,7 +163,7 @@ class SforcePartnerClient extends SforceBaseClient
         return parent::_upsert($arg);
     }
 
-    public function retrieve(string $fieldList, string $sObjectType, array $ids): string
+    public function retrieve(string $fieldList, string $sObjectType, array $ids): array
     {
         return $this->_retrieveResult(parent::retrieve($fieldList, $sObjectType, $ids));
     }
