@@ -4,7 +4,7 @@ namespace Tests\Feature\Lenders\Requests\SubmitApplication;
 
 use App\Lenders\Integrations\Pepper\Requests\Consumer\SubmitApplicationRequest;
 use App\Models\Application\Application;
-use Database\Seeders\Tests\SubmittableApplicationsTestSeeder;
+use Database\Seeders\Tests\SubmittableConsumerApplicationsTestSeeder;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Storage;
@@ -28,7 +28,7 @@ class PepperTest extends TenantedTestCase
 
         Carbon::setTestNow('2022-11-01');
 
-        $this->seed(SubmittableApplicationsTestSeeder::class);
+        $this->seed(SubmittableConsumerApplicationsTestSeeder::class);
 
         Storage::fake();
     }
@@ -36,7 +36,7 @@ class PepperTest extends TenantedTestCase
     /** @test */
     public function it_builds_request_from_application_asset(): void
     {
-        $application = Application::firstWhere('guid', SubmittableApplicationsTestSeeder::APPLICATION_SECURED_PEPPER);
+        $application = Application::firstWhere('guid', SubmittableConsumerApplicationsTestSeeder::APPLICATION_SECURED_PEPPER);
 
         $this->applicationRequestFromApplication($application);
     }

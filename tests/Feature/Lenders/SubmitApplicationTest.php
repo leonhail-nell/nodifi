@@ -7,7 +7,7 @@ use App\Nodifi\Enum\Values\ApplicationStage;
 use App\Nodifi\Enum\Values\ApplicationStatus;
 use App\Nodifi\Enum\Values\ApplicationTarget;
 use App\Nodifi\Enum\Values\LenderSubmissionStatus;
-use Database\Seeders\Tests\SubmittableApplicationsTestSeeder;
+use Database\Seeders\Tests\SubmittableConsumerApplicationsTestSeeder;
 use Illuminate\Support\Facades\Storage;
 use Sammyjo20\Saloon\Http\MockResponse;
 use Sammyjo20\SaloonLaravel\Facades\Saloon;
@@ -28,7 +28,7 @@ class SubmitApplicationTest extends TenantedTestCase
     {
         parent::setUp();
 
-        $this->seed(SubmittableApplicationsTestSeeder::class);
+        $this->seed(SubmittableConsumerApplicationsTestSeeder::class);
 
         Storage::fake();
     }
@@ -146,50 +146,50 @@ class SubmitApplicationTest extends TenantedTestCase
         ];
 
         yield 'Wisr Secured' => [
-            SubmittableApplicationsTestSeeder::APPLICATION_SECURED_WISR,
+            SubmittableConsumerApplicationsTestSeeder::APPLICATION_SECURED_WISR,
         ];
 
         yield 'Wisr Unsecured' => [
-            SubmittableApplicationsTestSeeder::APPLICATION_UNSECURED_WISR,
+            SubmittableConsumerApplicationsTestSeeder::APPLICATION_UNSECURED_WISR,
         ];
 
         yield 'Pepper Consumer Secured' => [
-            SubmittableApplicationsTestSeeder::APPLICATION_SECURED_PEPPER,
+            SubmittableConsumerApplicationsTestSeeder::APPLICATION_SECURED_PEPPER,
         ];
 
         yield 'Plenti Unsecured' => [
-            SubmittableApplicationsTestSeeder::APPLICATION_UNSECURED_PLENTI,
+            SubmittableConsumerApplicationsTestSeeder::APPLICATION_UNSECURED_PLENTI,
         ];
 
         yield 'Plenti Secured' => [
-            SubmittableApplicationsTestSeeder::APPLICATION_SECURED_PLENTI,
+            SubmittableConsumerApplicationsTestSeeder::APPLICATION_SECURED_PLENTI,
         ];
     }
 
     public function invalidLenderProvider(): iterable
     {
         yield 'Society One Unsecured' => [
-            SubmittableApplicationsTestSeeder::APPLICATION_UNSECURED_SOCIETY_ONE,
+            SubmittableConsumerApplicationsTestSeeder::APPLICATION_UNSECURED_SOCIETY_ONE,
             'firstName',
         ];
 
         yield 'Wisr Secured' => [
-            SubmittableApplicationsTestSeeder::APPLICATION_SECURED_WISR,
+            SubmittableConsumerApplicationsTestSeeder::APPLICATION_SECURED_WISR,
             'firstName',
         ];
 
         yield 'Wisr Unsecured' => [
-            SubmittableApplicationsTestSeeder::APPLICATION_UNSECURED_WISR,
+            SubmittableConsumerApplicationsTestSeeder::APPLICATION_UNSECURED_WISR,
             'firstName',
         ];
 
         yield 'Plenti Unsecured' => [
-            SubmittableApplicationsTestSeeder::APPLICATION_UNSECURED_PLENTI,
+            SubmittableConsumerApplicationsTestSeeder::APPLICATION_UNSECURED_PLENTI,
             'firstName',
         ];
 
         yield 'Plenti Secured' => [
-            SubmittableApplicationsTestSeeder::APPLICATION_SECURED_PLENTI,
+            SubmittableConsumerApplicationsTestSeeder::APPLICATION_SECURED_PLENTI,
             'firstName',
         ];
     }

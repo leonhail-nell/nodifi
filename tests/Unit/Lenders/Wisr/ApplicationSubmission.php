@@ -4,7 +4,7 @@ namespace Tests\Unit\Lenders\Wisr;
 
 use App\Lenders\Integrations\Wisr\Travelers\SubmissionTraveler;
 use App\Models\Application\Application;
-use Database\Seeders\Tests\SubmittableApplicationsTestSeeder;
+use Database\Seeders\Tests\SubmittableConsumerApplicationsTestSeeder;
 use Tests\Concerns\InvokesActions;
 use Tests\TenantedTestCase;
 
@@ -18,7 +18,7 @@ abstract class ApplicationSubmission extends TenantedTestCase
     use InvokesActions;
 
     protected array $seeders = [
-        SubmittableApplicationsTestSeeder::class,
+        SubmittableConsumerApplicationsTestSeeder::class,
     ];
 
     /** @var \App\Lenders\Integrations\Wisr\Travelers\SubmissionTraveler */
@@ -46,7 +46,7 @@ abstract class ApplicationSubmission extends TenantedTestCase
         ]);
 
         $this->traveler = SubmissionTraveler::make(
-            Application::firstWhere('guid', SubmittableApplicationsTestSeeder::APPLICATION_SECURED_WISR)
+            Application::firstWhere('guid', SubmittableConsumerApplicationsTestSeeder::APPLICATION_SECURED_WISR)
         );
     }
 }

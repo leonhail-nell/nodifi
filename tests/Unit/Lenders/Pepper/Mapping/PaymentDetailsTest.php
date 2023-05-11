@@ -4,7 +4,7 @@ namespace Tests\Unit\Lenders\Pepper\Mapping;
 
 use App\Lenders\Integrations\Pepper\DataTransferObjects\PaymentDetails;
 use App\Models\Application\Application;
-use Database\Seeders\Tests\SubmittableApplicationsTestSeeder;
+use Database\Seeders\Tests\SubmittableConsumerApplicationsTestSeeder;
 use Spatie\Snapshots\MatchesSnapshots;
 use Tests\Unit\Lenders\Pepper\ApplicationSubmission;
 
@@ -22,9 +22,9 @@ final class PaymentDetailsTest extends ApplicationSubmission
     {
         parent::setUp();
 
-        $this->seed(SubmittableApplicationsTestSeeder::class);
+        $this->seed(SubmittableConsumerApplicationsTestSeeder::class);
 
-        $this->application = Application::firstWhere('guid', SubmittableApplicationsTestSeeder::APPLICATION_SECURED_PEPPER);
+        $this->application = Application::firstWhere('guid', SubmittableConsumerApplicationsTestSeeder::APPLICATION_SECURED_PEPPER);
     }
 
     /** @test */

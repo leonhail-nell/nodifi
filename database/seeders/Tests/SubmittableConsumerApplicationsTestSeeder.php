@@ -33,7 +33,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\Date;
 
-class SubmittableApplicationsTestSeeder extends Seeder
+class SubmittableConsumerApplicationsTestSeeder extends Seeder
 {
     public const APPLICATION_UNSECURED_PLENTI = '8a96dbf7-0b21-41c3-a51f-233d6c6f4802';
 

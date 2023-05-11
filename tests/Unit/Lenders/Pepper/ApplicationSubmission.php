@@ -3,7 +3,7 @@
 namespace Tests\Unit\Lenders\Pepper;
 
 use App\Models\Application\Application;
-use Database\Seeders\Tests\SubmittableApplicationsTestSeeder;
+use Database\Seeders\Tests\SubmittableConsumerApplicationsTestSeeder;
 use Illuminate\Support\Carbon;
 use Tests\TenantedTestCase;
 
@@ -22,8 +22,8 @@ abstract class ApplicationSubmission extends TenantedTestCase
 
         Carbon::setTestNow('2022-11-01');
 
-        $this->seed(SubmittableApplicationsTestSeeder::class);
+        $this->seed(SubmittableConsumerApplicationsTestSeeder::class);
 
-        $this->application = Application::firstWhere('guid', SubmittableApplicationsTestSeeder::APPLICATION_SECURED_PEPPER);
+        $this->application = Application::firstWhere('guid', SubmittableConsumerApplicationsTestSeeder::APPLICATION_SECURED_PEPPER);
     }
 }

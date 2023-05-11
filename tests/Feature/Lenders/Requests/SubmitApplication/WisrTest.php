@@ -5,7 +5,7 @@ namespace Tests\Feature\Lenders\Requests\SubmitApplication;
 use App\Lenders\Integrations\Wisr\Requests\DraftLoanApplicationRequest;
 use App\Lenders\Integrations\Wisr\Requests\RequestRateEstimateRequest;
 use App\Models\Application\Application;
-use Database\Seeders\Tests\SubmittableApplicationsTestSeeder;
+use Database\Seeders\Tests\SubmittableConsumerApplicationsTestSeeder;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Storage;
 use Spatie\Snapshots\MatchesSnapshots;
@@ -28,7 +28,7 @@ class WisrTest extends TenantedTestCase
 
         Carbon::setTestNow('2022-11-01');
 
-        $this->seed(SubmittableApplicationsTestSeeder::class);
+        $this->seed(SubmittableConsumerApplicationsTestSeeder::class);
 
         Storage::fake();
     }
@@ -36,7 +36,7 @@ class WisrTest extends TenantedTestCase
     /** @test */
     public function it_builds_request_from_application_personal(): void
     {
-        $application = Application::firstWhere('guid', SubmittableApplicationsTestSeeder::APPLICATION_UNSECURED_WISR);
+        $application = Application::firstWhere('guid', SubmittableConsumerApplicationsTestSeeder::APPLICATION_UNSECURED_WISR);
         $application->getPrimaryPerson()->update([
             'first_name' => 'Platinum',
         ]);
@@ -48,7 +48,7 @@ class WisrTest extends TenantedTestCase
     /** @test */
     public function it_builds_request_from_application_asset(): void
     {
-        $application = Application::firstWhere('guid', SubmittableApplicationsTestSeeder::APPLICATION_SECURED_WISR);
+        $application = Application::firstWhere('guid', SubmittableConsumerApplicationsTestSeeder::APPLICATION_SECURED_WISR);
         $application->getPrimaryPerson()->update([
             'first_name' => 'Platinum',
             'number_of_dependants' => 12,
@@ -61,7 +61,7 @@ class WisrTest extends TenantedTestCase
     /** @test */
     public function it_builds_request_from_application_personal_no_business(): void
     {
-        $application = Application::firstWhere('guid', SubmittableApplicationsTestSeeder::APPLICATION_UNSECURED_WISR);
+        $application = Application::firstWhere('guid', SubmittableConsumerApplicationsTestSeeder::APPLICATION_UNSECURED_WISR);
         $application->getPrimaryPerson()->update([
             'first_name' => 'Platinum',
         ]);
@@ -74,7 +74,7 @@ class WisrTest extends TenantedTestCase
     /** @test */
     public function it_builds_request_from_application_personal_no_primary_business(): void
     {
-        $application = Application::firstWhere('guid', SubmittableApplicationsTestSeeder::APPLICATION_UNSECURED_WISR);
+        $application = Application::firstWhere('guid', SubmittableConsumerApplicationsTestSeeder::APPLICATION_UNSECURED_WISR);
         $application->getPrimaryPerson()->update([
             'first_name' => 'Platinum',
         ]);
@@ -87,7 +87,7 @@ class WisrTest extends TenantedTestCase
     /** @test */
     public function it_builds_request_from_application_personal_no_previous_address(): void
     {
-        $application = Application::firstWhere('guid', SubmittableApplicationsTestSeeder::APPLICATION_UNSECURED_WISR);
+        $application = Application::firstWhere('guid', SubmittableConsumerApplicationsTestSeeder::APPLICATION_UNSECURED_WISR);
         $application->getPrimaryPerson()->update([
             'first_name' => 'Platinum',
         ]);
@@ -105,7 +105,7 @@ class WisrTest extends TenantedTestCase
     /** @test */
     public function it_builds_rate_estimate_request_from_application_personal_no_expenses(): void
     {
-        $application = Application::firstWhere('guid', SubmittableApplicationsTestSeeder::APPLICATION_UNSECURED_WISR);
+        $application = Application::firstWhere('guid', SubmittableConsumerApplicationsTestSeeder::APPLICATION_UNSECURED_WISR);
         $application->getPrimaryPerson()->update([
             'first_name' => 'Platinum',
         ]);
