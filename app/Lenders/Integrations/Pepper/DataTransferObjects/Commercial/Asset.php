@@ -13,6 +13,7 @@ use App\Lenders\Integrations\Pepper\Enum\Commercial\AssetCategory;
 use App\Lenders\Integrations\Pepper\Enum\Commercial\AssetType;
 use App\Lenders\Integrations\Pepper\Enum\State;
 use App\Models\Application\Purchase;
+use Illuminate\Support\Str;
 
 final class Asset extends BaseAsset
 {
@@ -42,16 +43,19 @@ final class Asset extends BaseAsset
             'bikeType' => BikeType::tryFrom($purchase->kind_id),
             'category' => $category,
             'class' => AssetClass::from($purchase->condition),
-            'colour' => $purchase->colour,
+            'colour' => (string) Str::of($purchase->colour)->lower()->ucfirst(),
             'complianceDate' => $purchase->compliance_date,
             'deposit' => $purchase->cash_deposit,
             'description' => $purchase->description,
             'engineNumber' => $purchase->engine_number,
+            'make' => $purchase->make,
+            'model' => $purchase->model,
             'nvic' => $purchase->nvic,
             'odometer' => $purchase->odometer ?: 0,
             'registrationNumber' => $purchase->registration_number,
-            'registrationState' => State::tryFrom($purchase->registration_state),
-            'tradeIn' => TradeIn::fromModel($purchase),
+            'registrationState' => State::fromNodifi($purchase->registration_state),
+            'tradeIn' => TradeIn::fromPurchase($purchase),
+            'variant' => $purchase->variant,
             'type' => $type,
             'vin' => $purchase->vin,
             'yearOfManufacture' => $purchase->year_of_manufacture,

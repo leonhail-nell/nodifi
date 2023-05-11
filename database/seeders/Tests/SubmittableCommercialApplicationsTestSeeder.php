@@ -13,6 +13,7 @@ use App\Models\Application\Purchase;
 use App\Nodifi\CalculationEngine;
 use App\Nodifi\Enum\Values\LoanType;
 use App\Nodifi\Enum\Values\MedicareColourOfCard;
+use App\Nodifi\Enum\Values\SaleType;
 use App\User;
 use Database\Seeders\Terms\TermSeeder;
 use Illuminate\Database\Eloquent\Model;
@@ -58,7 +59,7 @@ class SubmittableCommercialApplicationsTestSeeder extends Seeder
                 'requested_broker_fee' => 1100.50,
                 'bank_bsb_number' => '085436',
                 'customer_discount_rate' => 65,
-                'sale_type' => 'Used',
+                'sale_type' => (string) SaleType::dealer(),
                 'quoted_bank_fees' => 300,
                 'quoted_term_months' => 36,
                 'requested_term_months' => 36,
@@ -107,8 +108,12 @@ class SubmittableCommercialApplicationsTestSeeder extends Seeder
 
         // Businesses
         $primaryBusiness = $application->businesses()->save(
-            Business::factory()->primaryCompanyBusiness()->create()
+            Business::factory()->primaryCompanyBusiness()->create([
+                'abn_number' => '41581139213',
+            ])
         );
+
+        $primaryBusiness->addresses()->attach($currentAddress);
 
         $part2 = $application->parts()->save(
             Part::factory()->individualPriority1()->make()

@@ -6,7 +6,6 @@ use App\Models\Application\Application;
 use App\Models\Application\Purchase;
 use App\Nodifi\Enum\Kinds\Purchase as PurchaseKind;
 use Illuminate\Database\Eloquent\Factories\Factory;
-use Illuminate\Support\Facades\Date;
 
 class PurchaseFactory extends Factory
 {
@@ -58,28 +57,27 @@ class PurchaseFactory extends Factory
     {
         return $this->state(fn () => [
             'kind_id' => (string) PurchaseKind::motorVehicle(),
-            'purchase_price' => 55000,
+            'purchase_price' => 88296,
             'cash_deposit' => 10000,
-            'trade_in_amount' => 5000,
+            'trade_in_amount' => 15000,
             'trade_in_description' => 'Ford Ranger',
             'payout_amount' => 2000,
             'payout_to' => $this->faker->name(),
-            'required_loan_amount' => 42000,
+            'required_loan_amount' => 63296,
             'description' => $this->faker->sentence(),
-            'condition' => 'New',
-            'year_of_manufacture' => Date::today()->year,
-            'make' => 'HONDA',
-            'model' => 'CR-V',
-            'variant' => 'VTi (2WD) 5 SEATS',
-            'nvic' => '07T421',
-            'vendor_known' => 'No',
+            'condition' => 'Used',
+            'year_of_manufacture' => '2021',
+            'make' => 'TESLA',
+            'model' => 'MODEL Y',
+            'variant' => 'LONG RANGE MY23 5D WAGON NOT APPLICABLE 0000 ELEC 1 SP AUTOMATIC',
+            'nvic' => '0DCN23',
+            'vendor_known' => 'Yes',
             'vin' => 'LRWYHCEK4MCR00103',
-            'engine_number' => 19192376,
-            'registration_number' => 25679724,
             'registration_state' => 'South Australia',
-            'compliance_date' => '2022-02-20',
-            'colour' => 'red',
-            'odometer' => 45000,
+            'compliance_date' => '2022-06-09',
+            'build_date' => '2021-06-20',
+            'colour' => 'white',
+            'odometer' => 5000,
         ]);
     }
 

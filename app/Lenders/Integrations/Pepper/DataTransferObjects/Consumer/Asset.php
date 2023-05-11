@@ -51,7 +51,7 @@ final class Asset extends BaseAsset
             'odometer' => $purchase->odometer ?: 0,
             'registrationNumber' => $purchase->registration_number,
             'registrationState' => State::tryFrom($purchase->registration_state),
-            'tradeIn' => TradeIn::fromModel($purchase),
+            'tradeIn' => TradeIn::fromPurchase($purchase),
             'type' => $type,
             'vin' => $purchase->vin,
             'yearOfManufacture' => $purchase->year_of_manufacture,
