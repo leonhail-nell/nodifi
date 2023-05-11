@@ -160,8 +160,8 @@ jobs:
           WISR_PARTNER_COMPANY_ID: ${{secrets.WISR_PARTNER_COMPANY_ID}}
           WISR_PARTNER_ID: ${{secrets.WISR_PARTNER_ID}}
           PEPPER_BASE_URL: https://api-test.pepper.com.au/uat/v3
-          PEPPER_CONSUMER_CLIENT_ID: ${{secrets.PEPPER_CONSUMER_CLIENT_ID}}
-          PEPPER_CONSUMER_CLIENT_SECRET: ${{secrets.PEPPER_CONSUMER_CLIENT_SECRET}}
+          PEPPER_CLIENT_ID: ${{secrets.PEPPER_CLIENT_ID}}
+          PEPPER_CLIENT_SECRET: ${{secrets.PEPPER_CLIENT_SECRET}}
           PEPPER_CONSUMER_LOAN_WRITER: ${{secrets.PEPPER_CONSUMER_LOAN_WRITER}}
           PEPPER_CONSUMER_MERCHANT: ${{secrets.PEPPER_CONSUMER_MERCHANT}}
           SIMPLEKYC_API_BASE_URL: https://sandbox-aus-api.simplekyc.com

@@ -6,7 +6,7 @@ use App\Jobs\LenderSubmitApplication as LenderSubmitApplicationJob;
 use App\Lenders\Exceptions\LenderSubmissionException;
 use App\Lenders\Integrations\Morris\SubmitApplication as MorrisSubmitApplication;
 use App\Lenders\Integrations\NowFinance\SubmitApplication as NowFinanceSubmitApplication;
-use App\Lenders\Integrations\Pepper\Consumer\SubmitApplication as PepperSubmitApplication;
+use App\Lenders\Integrations\Pepper\Consumer\SubmitApplication as PepperConsumerSubmitApplication;
 use App\Lenders\Integrations\Plenti\SubmitApplication as PlentiSubmitApplication;
 use App\Lenders\Integrations\SocietyOne\SubmitApplicationFactory as SocietyOneSubmitApplicationFactory;
 use App\Lenders\Integrations\Wisr\SubmitApplication as WisrSubmitApplication;
@@ -124,7 +124,7 @@ class LenderSubmitService extends ApplicationSubmitService
             'api-personal-society-one' => SocietyOneSubmitApplicationFactory::class,
             'nod-asset-morris' => MorrisSubmitApplication::class,
             'api-personal-plenti', 'nod-asset-plenti' => PlentiSubmitApplication::class,
-            'nod-asset-pepper-consumer' => PepperSubmitApplication::class,
+            'nod-asset-pepper-consumer' => PepperConsumerSubmitApplication::class,
             'nod-asset-wisr-auto', 'nod-personal-wisr' => WisrSubmitApplication::class,
             default => throw LenderSubmissionException::unhandledLender($lenderSlug),
         };

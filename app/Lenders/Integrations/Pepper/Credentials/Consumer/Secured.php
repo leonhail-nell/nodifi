@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace App\Lenders\Integrations\Pepper\Credentials;
+namespace App\Lenders\Integrations\Pepper\Credentials\Consumer;
 
 class Secured extends Pepper
 {

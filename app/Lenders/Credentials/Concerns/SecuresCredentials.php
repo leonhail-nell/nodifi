@@ -8,7 +8,7 @@ use __PHP_Incomplete_Class;
 use App\Lenders\Credentials\Exceptions\CredentialsException;
 use App\Lenders\Integrations\Morris\Credentials\Secured as MorrisSecured;
 use App\Lenders\Integrations\NowFinance\Credentials\Unsecured as NowFinanceUnsecured;
-use App\Lenders\Integrations\Pepper\Credentials\Secured as PepperSecured;
+use App\Lenders\Integrations\Pepper\Credentials\Consumer\Secured as PepperSecured;
 use App\Lenders\Integrations\Plenti\Credentials\Secured as PlentiSecured;
 use App\Lenders\Integrations\Plenti\Credentials\Unsecured as PlentiUnsecured;
 use App\Lenders\Integrations\SocietyOne\Credentials\Unsecured as SocietyOneUnsecured;
@@ -73,7 +73,7 @@ trait SecuresCredentials
                 ->all();
 
             $credentials = match ($old) {
-                \App\Lenders\Integrations\Pepper\Credentials\Secured::class => PepperSecured::make($credentials),
+                'App\Lenders\Integrations\Pepper\Credentials\Secured' => PepperSecured::make($credentials),
                 'App\Lenders\SocietyOne\Credentials\Unsecured' => SocietyOneUnsecured::make($credentials),
                 'App\Lenders\Wisr\Credentials\Secured' => WisrSecured::make($credentials),
                 'App\Lenders\Wisr\Credentials\Unsecured' => WisrUnsecured::make($credentials),

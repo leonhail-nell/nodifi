@@ -5,7 +5,7 @@ namespace Tests\Feature\Services;
 use App\Events\Services\TriggeredService;
 use App\Jobs\LenderSubmitApplication;
 use App\Lenders\Integrations\NowFinance\SubmitApplication;
-use App\Lenders\Integrations\Pepper\Consumer\SubmitApplication as PepperSubmitApp;
+use App\Lenders\Integrations\Pepper\Consumer\SubmitApplication as PepperSubmitConsumerApp;
 use App\Lenders\Integrations\Plenti\SubmitApplication as PlentiSubmitApp;
 use App\Lenders\Integrations\SocietyOne\SubmitApplicationFactory as SocietyOneSubmitApplication;
 use App\Mail\SendMail;
@@ -879,7 +879,7 @@ class LenderSubmitServiceTest extends TenantedTestCase
         yield 'Now Finance' => ['api-personal-now-finance', 'withLoanSelectedLenderNowFinance', '', SubmitApplication::class];
         yield 'Plenti' => ['api-personal-plenti', 'withLoanSelectedLenderPlenti', 'consumerIndividual', PlentiSubmitApp::class];
         yield 'Society One' => ['api-personal-society-one', 'withLoanSelectedLenderSocietyOne', '', SocietyOneSubmitApplication::class];
-        yield 'Pepper Consumer' => ['nod-asset-pepper-consumer', 'withLoanSelectedLenderPepperConsumer', '', PepperSubmitApp::class];
+        yield 'Pepper Consumer' => ['nod-asset-pepper-consumer', 'withLoanSelectedLenderPepperConsumer', '', PepperSubmitConsumerApp::class];
     }
 
     /**

@@ -34,8 +34,8 @@ final class SubmitApplicationRequest extends BaseSubmitApplicationRequest
     public function getAuthenticator(): ?AuthenticatorInterface
     {
         return new BasicAuthenticator(
-            config('services.pepper.consumer.client-id'),
-            config('services.pepper.consumer.client-secret')
+            config('services.pepper.client-id'),
+            config('services.pepper.client-secret')
         );
     }
 
