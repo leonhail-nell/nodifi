@@ -57,7 +57,6 @@ class FinancialDetails extends DataTransferObject
     {
         return array_merge(array_of_strings(parent::toArray(), except: [
             'interestRate',
-            'loanTermInMonths',
         ]), [
             'brokerage' => $this->brokerage->toFloat(),
             'establishmentFee' => $this->establishmentFee->toFloat(),
