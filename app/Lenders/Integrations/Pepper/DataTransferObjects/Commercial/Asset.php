@@ -31,7 +31,7 @@ final class Asset extends BaseAsset
         ]));
     }
 
-    public static function fromModel(Purchase $purchase): self
+    public static function fromPurchase(Purchase $purchase): static
     {
         $type = AssetType::fromNodifi($purchase->kind_id);
         $category = AssetCategory::fromNodifi($purchase->kind_id);
