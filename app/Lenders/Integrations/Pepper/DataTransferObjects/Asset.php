@@ -7,7 +7,6 @@ namespace App\Lenders\Integrations\Pepper\DataTransferObjects;
 use App\Lenders\Integrations\Pepper\DataTransferObjects\Consumer\Assets\TradeIn;
 use App\Lenders\Integrations\Pepper\Enum\AssetClass;
 use App\Lenders\Integrations\Pepper\Enum\BikeType;
-use App\Lenders\Integrations\Pepper\Enum\Consumer\AssetCategory;
 use App\Lenders\Integrations\Pepper\Enum\State;
 use App\Nodifi\Money\Money;
 use Carbon\Carbon;
@@ -74,7 +73,6 @@ abstract class Asset extends DataTransferObject
             'assetCost' => Money::make($parameters['assetCost']),
             'balloonAmount' => Money::make($parameters['balloonAmount']),
             'bikeType' => BikeType::tryFrom($parameters['bikeType']),
-            'category' => AssetCategory::from($parameters['category']),
             'complianceDate' => Carbon::parse($parameters['complianceDate']),
             'deposit' => Money::make($parameters['deposit'] ?? null),
             'registrationState' => State::tryFrom($parameters['registrationState']),
