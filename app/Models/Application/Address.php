@@ -2,6 +2,7 @@
 
 namespace App\Models\Application;
 
+use App\Models\Application\Concerns\ExternallyIdentifiable;
 use App\Models\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -11,6 +12,7 @@ use Illuminate\Database\Eloquent\Relations\MorphToMany;
 
 class Address extends Model
 {
+    use ExternallyIdentifiable;
     use HasFactory;
 
     // foreign key name

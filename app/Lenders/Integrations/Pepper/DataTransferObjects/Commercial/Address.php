@@ -17,7 +17,7 @@ class Address extends BaseAddress
     public static function fromAddress(AddressModel $address): static
     {
         return new static([
-            'addressId' => $address->id,
+            'addressId' => $address->external_identifier,
             'addressLine1' => $address->address_line1,
             'countryCode' => $address->country,
             'postcode' => $address->postcode,
