@@ -7,6 +7,7 @@ use App\Nodifi\Enum\Values\ApplicationStage;
 use App\Nodifi\Enum\Values\ApplicationStatus;
 use App\Nodifi\Enum\Values\ApplicationTarget;
 use App\Nodifi\Enum\Values\LenderSubmissionStatus;
+use Database\Seeders\Tests\SubmittableCommercialApplicationsTestSeeder;
 use Database\Seeders\Tests\SubmittableConsumerApplicationsTestSeeder;
 use Illuminate\Support\Facades\Storage;
 use Sammyjo20\Saloon\Http\MockResponse;
@@ -29,6 +30,7 @@ class SubmitApplicationTest extends TenantedTestCase
         parent::setUp();
 
         $this->seed(SubmittableConsumerApplicationsTestSeeder::class);
+        $this->seed(SubmittableCommercialApplicationsTestSeeder::class);
 
         Storage::fake();
     }
@@ -36,7 +38,7 @@ class SubmitApplicationTest extends TenantedTestCase
     /**
      * @test
      *
-     * @dataProvider lenderProvider
+     * @dataProvider consumerLenderProvider
      */
     public function it_submits_an_application(string $applicationGuid): void
     {
@@ -73,7 +75,7 @@ class SubmitApplicationTest extends TenantedTestCase
     /**
      * @test
      *
-     * @dataProvider invalidLenderProvider
+     * @dataProvider invalidConsumerLenderProvider
      */
     public function it_fails_with_invalid_request(string $applicationGuid, string $validationError): void
     {
@@ -107,7 +109,7 @@ class SubmitApplicationTest extends TenantedTestCase
     /**
      * @test
      *
-     * @dataProvider lenderProvider
+     * @dataProvider consumerLenderProvider
      */
     public function it_fails_when_sent_with_invalid_request(string $applicationGuid): void
     {
@@ -139,7 +141,39 @@ class SubmitApplicationTest extends TenantedTestCase
         });
     }
 
-    public function lenderProvider(): iterable
+    /**
+     * @test
+     *
+     * @dataProvider commercialLenderProvider
+     */
+    public function it_submits_a_commercial_application(string $applicationGuid): void
+    {
+        $application = Application::firstWhere('guid', $applicationGuid);
+
+        $response = $this
+            ->postJson(route('run-service', 'lender-submit'), [
+                'data' => [
+                    'application' => $application->guid,
+                ],
+            ], $this->authenticateAs($this->resolveActor('admin')))
+            ->assertOk()
+            ->json('message');
+
+        // The run-service route doesn't do failure http codes so
+        // we have to check the message instead :(
+        $this->assertNotEquals('Lender Submission Failed', $response);
+
+        // The submission is recorded in the DB.
+        tap($application->fresh(), function (Application $application) {
+            EnumAssertions::assertSameEnum(ApplicationTarget::lender(), $application->target);
+            EnumAssertions::assertSameEnum(ApplicationStatus::submitted(), $application->status);
+            EnumAssertions::assertSameEnum(ApplicationStage::submittedToLender(), $application->stage);
+            EnumAssertions::assertSameEnum(LenderSubmissionStatus::lenderSubmissionSuccessful(), $application->lenderSubmissions->last()->status);
+            $this->assertNotNull($application->submitted_to_lender_date);
+        });
+    }
+
+    public function consumerLenderProvider(): iterable
     {
         yield 'Society One Unsecured' => [
             SubmittableApplicationsTestSeeder::APPLICATION_UNSECURED_SOCIETY_ONE,
@@ -166,7 +200,7 @@ class SubmitApplicationTest extends TenantedTestCase
         ];
     }
 
-    public function invalidLenderProvider(): iterable
+    public function invalidConsumerLenderProvider(): iterable
     {
         yield 'Society One Unsecured' => [
             SubmittableConsumerApplicationsTestSeeder::APPLICATION_UNSECURED_SOCIETY_ONE,
@@ -191,6 +225,13 @@ class SubmitApplicationTest extends TenantedTestCase
         yield 'Plenti Secured' => [
             SubmittableConsumerApplicationsTestSeeder::APPLICATION_SECURED_PLENTI,
             'firstName',
+        ];
+    }
+
+    public function commercialLenderProvider(): iterable
+    {
+        yield 'Pepper Commercial Secured' => [
+            SubmittableCommercialApplicationsTestSeeder::APPLICATION_SECURED_PEPPER,
         ];
     }
 }
