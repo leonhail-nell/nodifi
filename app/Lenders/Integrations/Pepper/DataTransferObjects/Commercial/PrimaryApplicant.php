@@ -6,7 +6,6 @@ namespace App\Lenders\Integrations\Pepper\DataTransferObjects\Commercial;
 
 use App\Lenders\Integrations\Pepper\DataTransferObjects\Commercial\PrimaryApplicant\AbnContinuity;
 use App\Lenders\Integrations\Pepper\DataTransferObjects\DataTransferObject;
-use App\Lenders\Integrations\Pepper\DataTransferObjects\PaymentDetails;
 use App\Lenders\Integrations\Pepper\Enum\Commercial\ApplicantType;
 use App\Lenders\Integrations\Pepper\Enum\IndustryType;
 use App\Models\Application\Business;
@@ -31,8 +30,6 @@ class PrimaryApplicant extends DataTransferObject
 
     public ?Addresses $addresses;
 
-    public ?PaymentDetails $paymentDetails;
-
     public function __construct(array $parameters = [])
     {
         parent::__construct(array_merge($parameters, [
@@ -53,7 +50,6 @@ class PrimaryApplicant extends DataTransferObject
             'acn' => $business->acn_number,
             'industry' => $business->lender->pepper->industry,
             'addresses' => Addresses::fromBusiness($business),
-            'paymentDetails' => PaymentDetails::fromLoan($business->application->loan),
         ]);
     }
 
