@@ -20,8 +20,8 @@ class BusinessFactory extends Factory
     {
         return [
             'business_legal_name' => $this->faker->name(),
-            'abn_number' => $this->faker->ean8(),
-            'acn_number' => $this->faker->ean8(),
+            'abn_number' => $this->faker->numerify('###########'),
+            'acn_number' => $this->faker->numerify('#########'),
             'business_phone_number' => $this->faker->phoneNumber(),
             'registered_business_name' => $this->faker->name(),
             'nature_of_business' => $this->faker->name(),
