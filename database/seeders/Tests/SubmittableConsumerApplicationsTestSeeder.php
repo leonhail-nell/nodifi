@@ -51,8 +51,6 @@ class SubmittableConsumerApplicationsTestSeeder extends Seeder
 
     public const APPLICATION_SECURED_PEPPER = '88d67be1-f4d8-4ae5-bd79-164516520a71';
 
-    public const APPLICATION_SECURED_PEPPER_COMMERCIAL = '855ccc8a-64df-443e-878f-7d86662286a6';
-
     public function run(): void
     {
         $this->call(TermSeeder::class);
@@ -69,7 +67,6 @@ class SubmittableConsumerApplicationsTestSeeder extends Seeder
         $this->seedApplication($user, static::APPLICATION_SECURED_WISR, 'nod-asset-wisr-auto', LoanType::assetFinance());
         $this->seedApplication($user, static::APPLICATION_UNSECURED_WISR, 'nod-personal-wisr');
         $this->seedApplication($user, static::APPLICATION_SECURED_PEPPER, 'nod-asset-pepper-consumer', LoanType::assetFinance());
-        $this->seedApplication($user, static::APPLICATION_SECURED_PEPPER_COMMERCIAL, 'nod-asset-pepper', LoanType::assetFinance());
     }
 
     private function seedApplication(
@@ -116,13 +113,8 @@ class SubmittableConsumerApplicationsTestSeeder extends Seeder
             $saleType = 'Dealer';
         }
 
-        $loanTypeState = in_array($lenderSlug, [
-            'nod-asset-pepper',
-        ]) ? 'commercialEntity' : 'consumerIndividual';
-
-        // Loans
         $loan = $application->loan()->save(
-            Loan::factory()->{$loanTypeState}()->create([
+            Loan::factory()->consumerIndividual()->create([
                 'selected_lender_quote_algorithm_slug' => $lenderSlug,
                 'loan_type' => (string) $loanType,
                 'bank_account_number' => '263692563',
@@ -156,7 +148,7 @@ class SubmittableConsumerApplicationsTestSeeder extends Seeder
 
         // People
         $primary = $application->people()->save(
-            Person::factory()->{$loanTypeState}()->primaryPerson()->create([
+            Person::factory()->consumerIndividual()->primaryPerson()->create([
                 'first_name' => $firstName,
                 'last_name' => $lastName,
                 'date_of_birth' => Date::parse('1945-03-22'), //  Used for credit checks in Society One UAT API
@@ -192,7 +184,7 @@ class SubmittableConsumerApplicationsTestSeeder extends Seeder
 
         /** @var \App\Models\Application\Person */
         $secondary = $application->people()->save(
-            Person::factory()->{$loanTypeState}()->secondaryPerson()->create([
+            Person::factory()->consumerIndividual()->secondaryPerson()->create([
                 'kind_id' => '3-6',
                 'middle_name' => 'FFFPPPFFFPFP RSONE', // Used for credit checks in the Plenti uat API.
                 'lender_plenti_residency' => 'onVisa',
