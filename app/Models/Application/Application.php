@@ -1004,8 +1004,12 @@ class Application extends Model
 
     public function getCommittedTermsFromGroupSlug(string $termGroupSlug): ?Collection
     {
-        return $this->commitments()->termsForGroup($termGroupSlug)
-            ->terms->pluck('slug');
+        return $this
+            ->commitments()
+            ->termsForGroup($termGroupSlug)
+            ->first()
+            ?->terms
+            ?->pluck('slug') ?: collect();
     }
 
     public function selectionLenderQuoteAlgorithm(): ?LenderQuoteAlgorithm
