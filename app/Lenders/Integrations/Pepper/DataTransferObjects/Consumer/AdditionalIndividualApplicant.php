@@ -8,6 +8,7 @@ use App\Lenders\Integrations\Pepper\DataTransferObjects\Consumer\Applicant\Addit
 use App\Lenders\Integrations\Pepper\DataTransferObjects\Consumer\Applicant\ApplicantNccp;
 use App\Lenders\Integrations\Pepper\DataTransferObjects\Consumer\Applicant\DriversLicence;
 use App\Lenders\Integrations\Pepper\DataTransferObjects\Consumer\Applicant\Passport;
+use App\Lenders\Integrations\Pepper\DataTransferObjects\TermsAndConditions;
 use App\Lenders\Integrations\Pepper\Enum\RelationshipWithPrimaryIndividualApplicant;
 use App\Lenders\Integrations\Pepper\Enum\ResidencyStatus;
 use App\Models\Application\Person;
@@ -45,7 +46,7 @@ final class AdditionalIndividualApplicant extends Applicant
             'mobile' => $person->mobile_phone,
             'numberOfDependants' => $person->number_of_dependants,
             'passport' => $person->hasPassport() ? Passport::fromModel($person) : null,
-            'privacyFlag' => TermsAndConditions::fromModel($person->application)->privacyFlag,
+            'privacyFlag' => TermsAndConditions::fromApplication($person->application)->privacyFlag,
             'relationshipWithprimaryIndividualApplicant' => RelationshipWithPrimaryIndividualApplicant::from($person->lender_pepper_relationship),
             'residencyStatus' => ResidencyStatus::from($person->lender_pepper_residency),
             'title' => $person->title,

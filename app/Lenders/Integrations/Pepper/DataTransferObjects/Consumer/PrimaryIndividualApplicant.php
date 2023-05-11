@@ -9,6 +9,7 @@ use App\Lenders\Integrations\Pepper\DataTransferObjects\Consumer\Applicant\Drive
 use App\Lenders\Integrations\Pepper\DataTransferObjects\Consumer\Applicant\JointIncomeDeclaration;
 use App\Lenders\Integrations\Pepper\DataTransferObjects\Consumer\Applicant\Passport;
 use App\Lenders\Integrations\Pepper\DataTransferObjects\Consumer\Applicant\PrimaryIndividualApplicant\Addresses;
+use App\Lenders\Integrations\Pepper\DataTransferObjects\TermsAndConditions;
 use App\Lenders\Integrations\Pepper\Enum\ResidencyStatus;
 use App\Models\Application\Person;
 
@@ -41,7 +42,7 @@ final class PrimaryIndividualApplicant extends Applicant
             'mobile' => $person->mobile_phone,
             'numberOfDependants' => $person->number_of_dependants,
             'passport' => $person->hasPassport() ? Passport::fromModel($person) : null,
-            'privacyFlag' => TermsAndConditions::fromModel($person->application)->privacyFlag,
+            'privacyFlag' => TermsAndConditions::fromApplication($person->application)->privacyFlag,
             'residencyStatus' => ResidencyStatus::from($person->lender_pepper_residency),
             'title' => $person->title,
         ]);

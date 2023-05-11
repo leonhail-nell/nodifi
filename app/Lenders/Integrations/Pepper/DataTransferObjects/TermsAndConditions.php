@@ -2,10 +2,9 @@
 
 declare(strict_types=1);
 
-namespace App\Lenders\Integrations\Pepper\DataTransferObjects\Consumer;
+namespace App\Lenders\Integrations\Pepper\DataTransferObjects;
 
 use App\Http\Helpers\LenderHelpers;
-use App\Lenders\Integrations\Pepper\DataTransferObjects\DataTransferObject;
 use App\Models\Application\Application;
 
 class TermsAndConditions extends DataTransferObject
@@ -14,7 +13,7 @@ class TermsAndConditions extends DataTransferObject
 
     public bool $brokerDeclaration;
 
-    public static function fromModel(Application $application): self
+    public static function fromApplication(Application $application): self
     {
         return new static(LenderHelpers::getCommitmentTerms(
             $application->getCommittedTermsFromGroupSlug('pepper-asset-submission'),

@@ -6,6 +6,7 @@ namespace App\Lenders\Integrations\Pepper\DataTransferObjects\Consumer;
 
 use App\Lenders\Integrations\Pepper\DataTransferObjects\DataTransferObject;
 use App\Lenders\Integrations\Pepper\DataTransferObjects\PaymentDetails;
+use App\Lenders\Integrations\Pepper\DataTransferObjects\TermsAndConditions;
 use App\Lenders\Integrations\Pepper\Enum\RiskTier;
 use App\Lenders\Integrations\Pepper\Enum\SupplierType;
 use App\Models\Application\Application;
@@ -77,7 +78,7 @@ final class SubmitApplication extends DataTransferObject
                 : null,
             'applicationNo' => self::getApplicationNo($application),
             'assets' => self::getAssets($application),
-            'brokerDeclaration' => TermsAndConditions::fromModel($application)->brokerDeclaration,
+            'brokerDeclaration' => TermsAndConditions::fromApplication($application)->brokerDeclaration,
             'brokersReference' => $application->guid,
             'financialDetails' => FinancialDetails::fromModel($application->loan),
             'messageToCreditAnalyst' => $application->loan->submission_comments,
