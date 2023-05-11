@@ -493,6 +493,17 @@ class ApplicationFactory extends Factory
         });
     }
 
+    public function withLoanSelectedLenderPepperCommercial()
+    {
+        return $this->afterCreating(function (Application $application) {
+            $application->loan()->save(
+                Loan::factory()->make([
+                    'selected_lender_quote_algorithm_slug' => 'nod-asset-pepper',
+                ])
+            );
+        });
+    }
+
     public function withFlowStatuses()
     {
         return $this->afterCreating(function (Application $application) {

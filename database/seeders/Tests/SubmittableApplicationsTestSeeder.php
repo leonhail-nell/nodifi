@@ -29,6 +29,7 @@ use App\Nodifi\Service;
 use App\Nodifi\Services\CalculateService;
 use App\User;
 use Database\Seeders\Terms\TermSeeder;
+use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\Date;
 
@@ -50,39 +51,15 @@ class SubmittableApplicationsTestSeeder extends Seeder
 
     public const APPLICATION_SECURED_PEPPER = '88d67be1-f4d8-4ae5-bd79-164516520a71';
 
+    public const APPLICATION_SECURED_PEPPER_COMMERCIAL = '855ccc8a-64df-443e-878f-7d86662286a6';
+
     public function run(): void
     {
         $this->call(TermSeeder::class);
 
         $user = User::firstWhere('username', 'testing.admin');
 
-        Connector::factory()->active()->plentiUnsecured()->create([
-            'owner_user_id' => $user->id,
-        ]);
-
-        Connector::factory()->active()->plentiSecured()->create([
-            'owner_user_id' => $user->id,
-        ]);
-
-        Connector::factory()->active()->societyOneUnsecured()->create([
-            'owner_user_id' => $user->id,
-        ]);
-
-        Connector::factory()->active()->nowFinanceUnsecured()->create([
-            'owner_user_id' => $user->id,
-        ]);
-
-        Connector::factory()->active()->wisrUnsecured()->create([
-            'owner_user_id' => $user->id,
-        ]);
-
-        Connector::factory()->active()->wisrSecured()->create([
-            'owner_user_id' => $user->id,
-        ]);
-
-        Connector::factory()->active()->pepperConsumerSecured()->create([
-            'owner_user_id' => $user->id,
-        ]);
+        $this->setupLenderConnectors($user);
 
         $this->seedApplication($user, static::APPLICATION_UNSECURED_PLENTI, 'api-personal-plenti');
         $this->seedApplication($user, static::APPLICATION_SECURED_PLENTI, 'nod-asset-plenti', LoanType::assetFinance());
@@ -92,6 +69,7 @@ class SubmittableApplicationsTestSeeder extends Seeder
         $this->seedApplication($user, static::APPLICATION_SECURED_WISR, 'nod-asset-wisr-auto', LoanType::assetFinance());
         $this->seedApplication($user, static::APPLICATION_UNSECURED_WISR, 'nod-personal-wisr');
         $this->seedApplication($user, static::APPLICATION_SECURED_PEPPER, 'nod-asset-pepper-consumer', LoanType::assetFinance());
+        $this->seedApplication($user, static::APPLICATION_SECURED_PEPPER_COMMERCIAL, 'nod-asset-pepper', LoanType::assetFinance());
     }
 
     private function seedApplication(
@@ -138,9 +116,13 @@ class SubmittableApplicationsTestSeeder extends Seeder
             $saleType = 'Dealer';
         }
 
+        $loanTypeState = in_array($lenderSlug, [
+            'nod-asset-pepper',
+        ]) ? 'commercialEntity' : 'consumerIndividual';
+
         // Loans
         $loan = $application->loan()->save(
-            Loan::factory()->consumerIndividual()->create([
+            Loan::factory()->{$loanTypeState}()->create([
                 'selected_lender_quote_algorithm_slug' => $lenderSlug,
                 'loan_type' => (string) $loanType,
                 'bank_account_number' => '263692563',
@@ -174,7 +156,7 @@ class SubmittableApplicationsTestSeeder extends Seeder
 
         // People
         $primary = $application->people()->save(
-            Person::factory()->consumerIndividual()->primaryPerson()->create([
+            Person::factory()->{$loanTypeState}()->primaryPerson()->create([
                 'first_name' => $firstName,
                 'last_name' => $lastName,
                 'date_of_birth' => Date::parse('1945-03-22'), //  Used for credit checks in Society One UAT API
@@ -210,7 +192,7 @@ class SubmittableApplicationsTestSeeder extends Seeder
 
         /** @var \App\Models\Application\Person */
         $secondary = $application->people()->save(
-            Person::factory()->consumerIndividual()->secondaryPerson()->create([
+            Person::factory()->{$loanTypeState}()->secondaryPerson()->create([
                 'kind_id' => '3-6',
                 'middle_name' => 'FFFPPPFFFPFP RSONE', // Used for credit checks in the Plenti uat API.
                 'lender_plenti_residency' => 'onVisa',
@@ -506,5 +488,40 @@ class SubmittableApplicationsTestSeeder extends Seeder
                 'application-id' => $application->id,
             ],
         ], false))->run();
+    }
+
+    private function setupLenderConnectors(Model|User|null $user)
+    {
+        Connector::factory()->active()->plentiUnsecured()->create([
+            'owner_user_id' => $user->id,
+        ]);
+
+        Connector::factory()->active()->plentiSecured()->create([
+            'owner_user_id' => $user->id,
+        ]);
+
+        Connector::factory()->active()->societyOneUnsecured()->create([
+            'owner_user_id' => $user->id,
+        ]);
+
+        Connector::factory()->active()->nowFinanceUnsecured()->create([
+            'owner_user_id' => $user->id,
+        ]);
+
+        Connector::factory()->active()->wisrUnsecured()->create([
+            'owner_user_id' => $user->id,
+        ]);
+
+        Connector::factory()->active()->wisrSecured()->create([
+            'owner_user_id' => $user->id,
+        ]);
+
+        Connector::factory()->active()->pepperConsumerSecured()->create([
+            'owner_user_id' => $user->id,
+        ]);
+
+        Connector::factory()->active()->pepperCommercialSecured()->create([
+            'owner_user_id' => $user->id,
+        ]);
     }
 }

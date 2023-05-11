@@ -268,6 +268,7 @@ class LoanTest extends TenantedTestCase
     public function lenderLoanTypeProvider(): iterable
     {
         yield 'Pepper' => ['Asset Finance', 'pepper', 'nod-asset-pepper', 'commercialEntity'];
+        yield 'Pepper Commercial' => ['Asset Finance', 'pepper', 'nod-asset-pepper', 'commercialEntity'];
         yield 'Pepper Consumer' => ['Asset Finance', 'pepper', 'nod-asset-pepper-consumer', 'consumerIndividual'];
         yield 'Plenti Auto' => ['Asset Finance', 'plenti', 'nod-asset-plenti', 'commercialEntity'];
         yield 'Plenti Personal' => ['Unsecured', 'plenti', 'api-personal-plenti', 'consumerIndividual'];

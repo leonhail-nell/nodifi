@@ -15,6 +15,7 @@ class ConnectorType extends Model
 
     public const NOW_FINANCE_UNSECURED = 'connector-submission-personal-now-finance';
 
+    // Applies to both Pepper Consumer and Pepper Commercial
     public const PEPPER_SECURED = 'connector-submission-asset-pepper';
 
     public const PLENTI_SECURED = 'connector-submission-asset-plenti';

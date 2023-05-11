@@ -4,7 +4,8 @@ namespace Database\Factories\Application;
 
 use App\Lenders\Integrations\Morris\Credentials\Secured as MorrisSecured;
 use App\Lenders\Integrations\NowFinance\Credentials\Unsecured as NowFinanceUnsecured;
-use App\Lenders\Integrations\Pepper\Credentials\Consumer\Secured as PepperSecured;
+use App\Lenders\Integrations\Pepper\Credentials\Commercial\Secured as PepperCommercialSecured;
+use App\Lenders\Integrations\Pepper\Credentials\Consumer\Secured as PepperConsumerSecured;
 use App\Lenders\Integrations\Plenti\Credentials\Secured as PlentiSecured;
 use App\Lenders\Integrations\Plenti\Credentials\Unsecured as PlentiUnsecured;
 use App\Lenders\Integrations\SimpleKyc\Credentials\SimpleKyc;
@@ -140,9 +141,20 @@ class ConnectorFactory extends Factory
     {
         return $this->state(fn () => [
             'connector_type_id' => ConnectorType::where('slug', ConnectorType::PEPPER_SECURED)->value('id'),
-            'settings' => PepperSecured::make([
+            'settings' => PepperConsumerSecured::make([
                 'loan-writer' => Config::get('services.pepper.consumer.loan-writer'),
                 'merchant' => Config::get('services.pepper.consumer.merchant'),
+            ]),
+        ]);
+    }
+
+    public function pepperCommercialSecured()
+    {
+        return $this->state(fn () => [
+            'connector_type_id' => ConnectorType::where('slug', ConnectorType::PEPPER_SECURED)->value('id'),
+            'settings' => PepperCommercialSecured::make([
+                'loan-writer' => Config::get('services.pepper.commercial.loan-writer'),
+                'merchant' => Config::get('services.pepper.commercial.merchant'),
             ]),
         ]);
     }
