@@ -6,6 +6,7 @@ use App\Models\Application\Application;
 use App\Models\Application\Purchase;
 use App\Nodifi\Enum\Kinds\Purchase as PurchaseKind;
 use Illuminate\Database\Eloquent\Factories\Factory;
+use Illuminate\Support\Facades\Date;
 
 class PurchaseFactory extends Factory
 {
@@ -66,7 +67,7 @@ class PurchaseFactory extends Factory
             'required_loan_amount' => 42000,
             'description' => $this->faker->sentence(),
             'condition' => 'New',
-            'year_of_manufacture' => 2021,
+            'year_of_manufacture' => Date::today()->year,
             'make' => 'HONDA',
             'model' => 'CR-V',
             'variant' => 'VTi (2WD) 5 SEATS',
