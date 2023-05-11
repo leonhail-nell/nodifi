@@ -1,12 +1,13 @@
 <?php
 
-use App\Nodifi\Enum\Values\Lenders\Pepper\RiskTier;
-
 /**
  * ! NOTE: If a column/field name is updated,
  * ! CHANGE THE FIELD's VALUE HERE. or
  * ! we parse this file in the artisan command and update it there.
  */
+
+use App\Lenders\Integrations\Pepper\Enum\RiskTier;
+
 $resource = 'loans';
 
 return [
