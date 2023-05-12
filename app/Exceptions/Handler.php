@@ -2,9 +2,9 @@
 
 namespace App\Exceptions;
 
+use App\Http\Responses\InertiaError;
 use App\Nodifi\Salesforce\SalesforceException;
 use CloudCreativity\LaravelJsonApi\Exceptions\HandlesErrors;
-use Exception;
 use Illuminate\Foundation\Exceptions\Handler as ExceptionHandler;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Support\Arr;
@@ -57,6 +57,13 @@ class Handler extends ExceptionHandler
         if (config('app.env') === 'production') {
             if ($this->isJsonApi($request, $exception)) {
                 return $this->renderJsonApi($request, $exception);
+            }
+
+            // Render a pretty error using inertia for tenant routes.
+            if (tenancy()->initialized) {
+                return InertiaError::make(
+                    parent::render($request, $exception)
+                )->toResponse($request);
             }
         }
 
