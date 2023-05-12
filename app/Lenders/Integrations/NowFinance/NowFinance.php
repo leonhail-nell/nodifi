@@ -167,6 +167,8 @@ trait NowFinance
 
                 if ($employmentStatus == 'self_employed') {
                     $details[$prefix.$situation.'employer_australian_business_number'] = $income->abn;
+                    $details[$prefix.$situation.'job_description'] = $income->nature_of_business ?: '';
+                    $details[$prefix.$situation.'employer_name'] = $income->business_name ?: '';
                 } else {
                     $details[$prefix.$situation.'employer_primary_contact_phone_number'] = $income->employer_contact_phone ?: '0800000000';
                 }

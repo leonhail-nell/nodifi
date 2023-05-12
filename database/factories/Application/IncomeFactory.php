@@ -145,6 +145,7 @@ class IncomeFactory extends Factory
             'kind_id' => (string) IncomeKind::selfEmployed(),
             'income_situation' => (string) IncomeSituation::current(),
             'net_monthly_amount' => 12345,
+            'employment_job_status' => 'Self-Employed - Company',
             'additional_notes' => 'This is test addition notes',
         ]);
     }
