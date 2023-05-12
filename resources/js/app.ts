@@ -5,6 +5,8 @@ import { createInertiaApp } from '@inertiajs/vue3';
 import '@positivegroup/nodifi-component-library/dist/style.css';
 import { trail } from 'momentum-trail';
 import { DefineComponent, createApp, h } from 'vue';
+import Toast from 'vue-toastification';
+import { notifications } from './Plugins/notifications';
 
 // Use relative paths due to tenancy.
 routes.url = '';
@@ -20,6 +22,8 @@ createInertiaApp({
   setup({ el, App, props, plugin }) {
     createApp({ render: () => h(App, props) })
       .use(plugin)
+      .use(Toast)
+      .use(notifications)
       .use(trail, { routes })
       .mount(el);
   },

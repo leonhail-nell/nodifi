@@ -5,6 +5,7 @@ use App\Providers\BoxApiServiceProvider;
 use App\Providers\CollectionServiceProvider;
 use App\Providers\FortifyServiceProvider;
 use App\Providers\GoogleDriveServiceProvider;
+use App\Providers\InertiaServiceProvider;
 use App\Providers\IntegrationsProvider;
 use App\Providers\ModelObserverProvider;
 use App\Providers\MoneyProvider;
@@ -252,6 +253,7 @@ return [
         IntegrationsProvider::class,
         BladeDirectivesProvider::class,
         FortifyServiceProvider::class,
+        InertiaServiceProvider::class,
     ],
 
     /*

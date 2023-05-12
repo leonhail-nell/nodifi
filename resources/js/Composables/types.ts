@@ -5,4 +5,5 @@ export interface InertiaPage extends Page<PageProps> {
   errors: Errors & ErrorBag;
   tenant: App.Data.TenantData;
   user: App.Data.UserData;
+  notification: App.Data.NotificationData;
 }

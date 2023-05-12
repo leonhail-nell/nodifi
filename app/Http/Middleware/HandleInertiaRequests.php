@@ -14,6 +14,7 @@ class HandleInertiaRequests extends Middleware
     {
         return collect(parent::share($request))
             ->merge([
+                'notification' => $request->session()->get('notification'),
                 'tenant' => TenantData::fromTenant(tenant()),
                 'user' => (Auth::check()) ? UserData::fromUser(Auth::user()) : UserData::empty(),
             ])

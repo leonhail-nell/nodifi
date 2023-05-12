@@ -26,7 +26,7 @@ export default function useInertiaReloads<T extends object>(
     };
 
     router.reload({
-      only,
+      only: [...only, 'notification'],
       data: reloadData.value,
       onFinish: () => {
         params.value = useUrlSearchParams();
