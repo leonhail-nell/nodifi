@@ -4,10 +4,16 @@ namespace App\Traits;
 
 use App\Http\Controllers\SalesforceDataController;
 use App\Http\Helpers\BidPDFHelpers as Helpers;
+use App\Models\Application\Application;
+use App\Models\Application\Expense;
 use App\Models\Application\Purchase;
+use App\Nodifi\Enum\Values\Frequency;
+use App\Nodifi\Money\Money;
 use App\Nodifi\Salesforce\SalesforceException;
+use App\Nodifi\Support\NormalisePaymentFrequency;
 use Exception;
 use Illuminate\Support\Facades\App;
+use Illuminate\Support\Str;
 
 trait BidPDF
 {
@@ -107,65 +113,57 @@ trait BidPDF
 
     public static function getExpenses($application)
     {
-        $expenses = $application->expenses()->get();
+        $nonLivingExpenses = self::getNonLivingExpenses($application);
+        $livingExpenses = self::getLivingExpenses($application);
 
-        $return_data = [];
-        $total_expense = 0;
+        $returnData = array_merge($livingExpenses, $nonLivingExpenses);
 
-        $convertedExpenses = self::convertWeeklyToMonthlyExpenses($expenses->toArray());
-        $mergedExpenses = self::getSumLivingExpensesData($convertedExpenses);
+        $returnData['Monthly Total'] = Money::make(collect($returnData)
+            ->pluck('Amount')
+            ->map(fn (string $amount) => Str::replace(['$', ','], '', $amount))
+            ->sum()
+        )->toDollars();
 
-        foreach ($mergedExpenses as $key => $value) {
-            $exp = [
-                'Type' => $key,
-                'Amount' => '$ '.number_format($value, 2),
-            ];
-
-            $total_expense += $value;
-            array_push($return_data, $exp);
-        }
-
-        $return_data['Monthly Total'] = '$ '.number_format($total_expense, 2);
-
-        // dd($return_data);
-
-        return $return_data;
+        return $returnData;
     }
 
-    private static function getSumLivingExpensesData($expenses)
+    private static function getNonLivingExpenses(Application $application): array
     {
-        $data = [];
-
-        array_walk_recursive($expenses, function ($item, $key) use (&$data) {
-            if (substr($key, 0, 6) == 'living') {
-                $key = Helpers::sanitizeKeys($key, true);
-                $data[$key] = isset($data[$key]) ? $item + $data[$key] : $item;
-            }
-        });
-
-        // dd($data);
-
-        return $data;
+        return $application->expenses
+            ->reject->isLivingExpenses()
+            ->map(fn (Expense $expense) => [
+                'Type' => $expense->expense_kind?->label,
+                'Amount' => Money::make(NormalisePaymentFrequency::make(
+                    Frequency::tryFrom($expense->payment_frequency),
+                    $expense->payment_amount ?: 0
+                )->toMonthly())->toDollars(),
+            ])
+            ->values()
+            ->toArray();
     }
 
-    private static function convertWeeklyToMonthlyExpenses($expenses)
+    private static function getLivingExpenses(Application $application): array
     {
-        return array_map(function ($expense) {
-            if ($expense['payment_frequency'] == 'Weekly') {
-                $expense['living_food_and_clothing'] = $expense['living_food_and_clothing'] * 4;
-                $expense['living_transport'] = $expense['living_transport'] * 4;
-                $expense['living_utilities_and_rates'] = $expense['living_utilities_and_rates'] * 4;
-                $expense['living_lifestyle'] = $expense['living_lifestyle'] * 4;
-                $expense['living_tv_and_communications'] = $expense['living_tv_and_communications'] * 4;
-                $expense['living_child_care_fees'] = $expense['living_child_care_fees'] * 4;
-                $expense['living_family_maintenance'] = $expense['living_family_maintenance'] * 4;
-                $expense['living_insurance'] = $expense['living_insurance'] * 4;
-                $expense['living_education'] = $expense['living_education'] * 4;
-                $expense['living_other_living_expenses'] = $expense['living_other_living_expenses'] * 4;
-            }
+        $expense = $application->expenses->first->isLivingExpenses();
 
-            return $expense;
-        }, $expenses);
+        return collect($expense->only([
+            'living_food_and_clothing',
+            'living_transport',
+            'living_utilities_and_rates',
+            'living_lifestyle',
+            'living_tv_and_communications',
+            'living_child_care_fees',
+            'living_family_maintenance',
+            'living_insurance',
+            'living_education',
+            'living_other_living_expenses',
+        ]))
+            ->map(fn (?float $amount, string $field) => [
+                'Type' => Helpers::sanitizeKeys($field, true),
+                'Amount' => Money::make($amount)->toDollars(),
+            ])
+            ->values()
+            ->toArray();
     }
 
     public static function getAssets($application)
