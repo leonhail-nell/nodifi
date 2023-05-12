@@ -26,6 +26,6 @@ class SubmitApplication extends BaseSubmitApplication implements SubmitsApplicat
 
     protected function responseId(SaloonResponse $response): string
     {
-        return $response->json('application.applicationNo') ?: '';
+        return $response->dto()?->applicationNo ?: '';
     }
 }

@@ -7,16 +7,20 @@ namespace App\Lenders\Integrations\Pepper\Requests\Commercial;
 use App\Lenders\Credentials\Credentials;
 use App\Lenders\Integrations\Pepper\Connectors\PepperConnector;
 use App\Lenders\Integrations\Pepper\DataTransferObjects\Commercial\SubmitApplication;
+use App\Lenders\Integrations\Pepper\DataTransferObjects\Commercial\SubmitApplicationResponse;
 use App\Lenders\Requests\SubmitApplicationRequest as BaseSubmitApplicationRequest;
 use App\Models\Application\Application;
 use App\Nodifi\Concerns\Makeable;
 use Sammyjo20\Saloon\Constants\Saloon;
 use Sammyjo20\Saloon\Http\Auth\BasicAuthenticator;
+use Sammyjo20\Saloon\Http\SaloonResponse;
 use Sammyjo20\Saloon\Interfaces\AuthenticatorInterface;
+use Sammyjo20\Saloon\Traits\Plugins\CastsToDto;
 use Sammyjo20\Saloon\Traits\Plugins\HasJsonBody;
 
 final class SubmitApplicationRequest extends BaseSubmitApplicationRequest
 {
+    use CastsToDto;
     use HasJsonBody;
     use Makeable;
 
@@ -33,6 +37,10 @@ final class SubmitApplicationRequest extends BaseSubmitApplicationRequest
         parent::__construct($application);
     }
 
+    protected function castToDto(SaloonResponse $response): SubmitApplicationResponse
+    {
+        return SubmitApplicationResponse::fromSaloonResponse($response);
+    }
     public function getAuthenticator(): ?AuthenticatorInterface
     {
         return new BasicAuthenticator(

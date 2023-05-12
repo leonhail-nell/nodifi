@@ -3,6 +3,7 @@
 namespace Tests\Feature\Lenders;
 
 use App\Models\Application\Application;
+use App\Models\Application\LenderSubmission;
 use App\Nodifi\Enum\Values\ApplicationStage;
 use App\Nodifi\Enum\Values\ApplicationStatus;
 use App\Nodifi\Enum\Values\ApplicationTarget;
@@ -40,7 +41,7 @@ class SubmitApplicationTest extends TenantedTestCase
      *
      * @dataProvider consumerLenderProvider
      */
-    public function it_submits_an_application(string $applicationGuid): void
+    public function it_submits_a_consumer_application(string $applicationGuid): void
     {
         $application = Application::firstWhere('guid', $applicationGuid);
 
@@ -168,8 +169,13 @@ class SubmitApplicationTest extends TenantedTestCase
             EnumAssertions::assertSameEnum(ApplicationTarget::lender(), $application->target);
             EnumAssertions::assertSameEnum(ApplicationStatus::submitted(), $application->status);
             EnumAssertions::assertSameEnum(ApplicationStage::submittedToLender(), $application->stage);
-            EnumAssertions::assertSameEnum(LenderSubmissionStatus::lenderSubmissionSuccessful(), $application->lenderSubmissions->last()->status);
             $this->assertNotNull($application->submitted_to_lender_date);
+
+            tap($application->lenderSubmissions->last(), function (LenderSubmission $lenderSubmission) {
+                $this->assertNotNull($lenderSubmission->external_reference);
+
+                EnumAssertions::assertSameEnum(LenderSubmissionStatus::lenderSubmissionSuccessful(), $lenderSubmission->status);
+            });
         });
     }
 
