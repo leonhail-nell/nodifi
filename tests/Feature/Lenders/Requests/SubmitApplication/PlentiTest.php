@@ -144,6 +144,16 @@ class PlentiTest extends TenantedTestCase
         $this->requestFromApplication($application);
     }
 
+    /** @test */
+    public function it_adds_submission_notes_to_an_application(): void
+    {
+        $application = Application::firstWhere('guid', SubmittableApplicationsTestSeeder::APPLICATION_UNSECURED_PLENTI);
+
+        $request = new SubmitApplicationRequest($application);
+
+        $this->assertEquals('Factory consumer application', data_get($request->defaultData(), 'Application.termsAndConditions.additionalComments'));
+    }
+
     private function requestFromApplication($application)
     {
         $request = new SubmitApplicationRequest($application);

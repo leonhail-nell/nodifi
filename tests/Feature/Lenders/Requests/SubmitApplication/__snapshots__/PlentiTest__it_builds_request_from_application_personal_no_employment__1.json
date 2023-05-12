@@ -118,10 +118,10 @@
             "term": "36"
         },
         "termsAndConditions": {
+            "additionalComments": "Factory consumer application",
             "creditGuideConfirmation": true,
             "creditReportingAgreement": true,
-            "privacyAgreement": true,
-            "additionalComments": null
+            "privacyAgreement": true
         }
     },
     "DefinitionName": "personalLoanBrokerApplication",

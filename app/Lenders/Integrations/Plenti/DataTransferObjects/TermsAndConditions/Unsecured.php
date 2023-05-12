@@ -14,10 +14,10 @@ class Unsecured extends TermsAndConditions
 
     public static function fromModel(Application $application): TermsAndConditions
     {
-        return new static(LenderHelpers::getCommitmentTerms(
+        return new static(array_merge(LenderHelpers::getCommitmentTerms(
             $application->getCommittedTermsFromGroupSlug('plenti-asset-submission'),
             static::applicableTerms()
-        ));
+        ), ['additionalComments' => $application->loan->submission_comments]));
     }
 
     public function toArray(): array
