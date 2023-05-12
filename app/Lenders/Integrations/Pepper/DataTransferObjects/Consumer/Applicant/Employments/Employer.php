@@ -41,8 +41,8 @@ final class Employer extends DataTransferObject
             'name' => $income->entityName(),
             'industry' => $income->lender_pepper_industry,
             'ABN' => $income->abn,
-            'phone' => Str::of($income->employment_contact_phone)->toAustralianPhoneNumber(),
-            'mobile' => Str::of($income->employment_contact_phone)->toMobileNumber(),
+            'phone' => Str::of($income->employment_contact_phone ?: $income->contact_person_direct_mobile)->toAustralianPhoneNumber(),
+            'mobile' => Str::of($income->employment_contact_phone ?: $income->contact_person_direct_mobile)->toMobileNumber(),
         ]);
     }
 

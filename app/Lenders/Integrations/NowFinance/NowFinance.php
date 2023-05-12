@@ -164,11 +164,12 @@ trait NowFinance
                 $details[$prefix.$situation.'job_description'] = $income->job_title ?: '';
                 $details[$prefix.$situation.'employer_name'] = $income->employer_name ?: '';
                 $details[$prefix.$situation.'employment_status'] = $employmentStatus;
+                $employerPhone = $income->employment_contact_phone ?: $income->contact_person_direct_mobile;
 
                 if ($employmentStatus == 'self_employed') {
                     $details[$prefix.$situation.'employer_australian_business_number'] = $income->abn;
                 } else {
-                    $details[$prefix.$situation.'employer_primary_contact_phone_number'] = $income->employment_contact_phone ?: '0800000000';
+                    $details[$prefix.$situation.'employer_primary_contact_phone_number'] = $employerPhone ?: '0800000000';
                 }
 
                 $details[$prefix.'annual_bonus'] = (int) ! empty($income->net_monthly_amount)
