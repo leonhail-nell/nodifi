@@ -41,6 +41,7 @@ final class SubmitApplicationRequest extends BaseSubmitApplicationRequest
     {
         return SubmitApplicationResponse::fromSaloonResponse($response);
     }
+
     public function getAuthenticator(): ?AuthenticatorInterface
     {
         return new BasicAuthenticator(
