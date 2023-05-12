@@ -1007,7 +1007,6 @@ class Application extends Model
         return $this
             ->commitments()
             ->termsForGroup($termGroupSlug)
-            ->first()
             ?->terms
             ?->pluck('slug') ?: collect();
     }
