@@ -19,11 +19,11 @@ final class Employer extends DataTransferObject
 
     public ?IndustryType $industry;
 
-    public Stringable $mobile;
+    public ?string $mobile;
 
     public string $name;
 
-    public Stringable $phone;
+    public ?string $phone;
 
     public function __construct(array $parameters = [])
     {
