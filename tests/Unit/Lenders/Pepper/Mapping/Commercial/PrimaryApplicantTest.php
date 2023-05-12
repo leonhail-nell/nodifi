@@ -6,7 +6,6 @@ use App\Lenders\Integrations\Pepper\DataTransferObjects\Commercial\Address as Co
 use App\Lenders\Integrations\Pepper\DataTransferObjects\Commercial\Addresses;
 use App\Lenders\Integrations\Pepper\DataTransferObjects\Commercial\PrimaryApplicant;
 use App\Lenders\Integrations\Pepper\DataTransferObjects\Commercial\PrimaryApplicant\AbnContinuity;
-use App\Lenders\Integrations\Pepper\DataTransferObjects\PaymentDetails;
 use App\Lenders\Integrations\Pepper\Enum\Commercial\ApplicantType;
 use App\Lenders\Integrations\Pepper\Enum\IndustryType;
 use App\Lenders\Integrations\Pepper\Enum\State;
@@ -59,8 +58,8 @@ class PrimaryApplicantTest extends TenantedTestCase
         $applicant = PrimaryApplicant::fromBusiness(
             Business::factory()
                 ->lmgaf()
-                ->for(Application::factory()->has(Loan::factory()->commercialEntity()))
-                ->has(Address::factory()->business())
+                ->for($application = Application::factory()->has(Loan::factory()->commercialEntity()))
+                ->has(Address::factory()->for($application)->business())
                 ->create()
         );
 
@@ -78,26 +77,6 @@ class PrimaryApplicantTest extends TenantedTestCase
             $this->assertTrue($address->countryCode->is('AUS'));
 
             EnumAssertions::assertSameEnum(State::SA(), $address->state);
-        });
-    }
-
-    /** @test */
-    public function it_maps_payment_details()
-    {
-        $applicant = PrimaryApplicant::fromBusiness(
-            Business::factory()
-                ->for(Application::factory()->has(Loan::factory()->commercialEntity()))
-                ->lmgaf()
-                ->has(Address::factory()->business())
-                ->create()
-        );
-
-        $this->assertInstanceOf(PaymentDetails::class, $applicant->paymentDetails);
-
-        tap($applicant->paymentDetails, function (PaymentDetails $details) {
-            $this->assertSame('Commercial Bank', $details->accountName);
-            $this->assertSame('9012345', $details->accountNumber);
-            $this->assertTrue($details->bsb->is('234567'));
         });
     }
 

@@ -137,13 +137,13 @@
         "loan": {
             "addon": "0",
             "comprehensiveInsurance": "0",
-            "deposit": "15000",
+            "deposit": "25000",
             "financeType": "Purchase",
             "modelYear": 2021,
-            "purchasedPrice": "55000",
+            "purchasedPrice": "88296",
             "saleType": "Private",
             "term": "36",
-            "vehicleCondition": "New"
+            "vehicleCondition": "Used"
         },
         "termsAndConditions": {
             "balloonPaymentConsentConfirmation": true,

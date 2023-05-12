@@ -73,6 +73,8 @@ class PurchaseFactory extends Factory
             'nvic' => '0DCN23',
             'vendor_known' => 'Yes',
             'vin' => 'LRWYHCEK4MCR00103',
+            'engine_number' => '1029384756',
+            'registration_number' => 'AA123Z',
             'registration_state' => 'South Australia',
             'compliance_date' => '2022-06-09',
             'build_date' => '2021-06-20',

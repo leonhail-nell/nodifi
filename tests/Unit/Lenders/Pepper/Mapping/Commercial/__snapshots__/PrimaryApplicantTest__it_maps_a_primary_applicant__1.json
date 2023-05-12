@@ -10,10 +10,5 @@
     "abn": "89105230019",
     "acn": "105230019",
     "industry": "FINANCIAL AND INSURANCE SERVICES",
-    "isAbnContinuityRequired": false,
-    "paymentDetails": {
-        "accountName": "Commercial Bank",
-        "accountNumber": "9012345",
-        "bsb": "234-567"
-    }
+    "isAbnContinuityRequired": false
 }

@@ -1,6 +1,6 @@
 {
     "brokerage": 0,
-    "loanTermInMonths": 84,
+    "loanTermInMonths": "84",
     "establishmentFee": 200,
     "paymentFrequency": "Monthly",
     "establishmentFeeOccurrence": "Upfront",

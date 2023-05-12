@@ -8,14 +8,14 @@
             },
             "previousAddress": [
                 {
+                    "residentialStatus": "Buyer",
+                    "timeAtAddressInMonths": 86,
                     "addressLine1": "111 Haydn Road",
                     "countryCode": "AUS",
                     "format": "Non Standard",
                     "postcode": "5070",
-                    "residentialStatus": "Buyer",
                     "state": "SA",
-                    "suburb": "Payneham South",
-                    "timeAtAddressInMonths": 86
+                    "suburb": "Payneham South"
                 }
             ]
         },
@@ -86,20 +86,20 @@
         {
             "category": "MOTORVEHICLE",
             "type": "MOTORVEHICLE",
-            "assetCost": 55000,
+            "assetCost": 88296,
             "balloonAmount": 3000,
-            "class": "New",
-            "colour": "red",
-            "complianceDate": "2022-02-20",
+            "class": "Used",
+            "colour": "white",
+            "complianceDate": "2022-06-09",
             "deposit": 10000,
             "description": "purchase description",
-            "engineNumber": "19192376",
-            "nvic": "07T421",
-            "odometer": 45000,
-            "registrationNumber": "25679724",
+            "engineNumber": "1029384756",
+            "nvic": "0DCN23",
+            "odometer": 5000,
+            "registrationNumber": "AA123Z",
             "tradeIn": {
                 "payoutAmount": 2000,
-                "value": 5000
+                "value": 15000
             },
             "vin": "LRWYHCEK4MCR00103",
             "yearOfManufacture": 2021
@@ -127,24 +127,24 @@
             "currentAddress": {
                 "mailingAsResidential": true,
                 "residentialStatus": "Buyer",
+                "timeAtAddressInMonths": 10,
                 "addressLine1": "6 Halton Place",
                 "countryCode": "AUS",
                 "format": "Non Standard",
                 "postcode": "6021",
                 "state": "WA",
-                "suburb": "Balcatta",
-                "timeAtAddressInMonths": 10
+                "suburb": "Balcatta"
             },
             "previousAddress": [
                 {
+                    "residentialStatus": "Buyer",
+                    "timeAtAddressInMonths": 86,
                     "addressLine1": "111 Haydn Road",
                     "countryCode": "AUS",
                     "format": "Non Standard",
                     "postcode": "5070",
-                    "residentialStatus": "Buyer",
                     "state": "SA",
-                    "suburb": "Payneham South",
-                    "timeAtAddressInMonths": 86
+                    "suburb": "Payneham South"
                 }
             ]
         },

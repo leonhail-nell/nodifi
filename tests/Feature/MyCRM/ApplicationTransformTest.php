@@ -66,7 +66,7 @@ class ApplicationTransformTest extends TenantedTestCase
         $this->assertEquals('edcf2e5b-9ddd-4d59-bd90-23413ce82f34', data_get($response, 'data.lender-submission-reference'));
         $this->assertEquals(39000, data_get($response, 'data.loan-amount'));
         $this->assertEquals('Now Finance', data_get($response, 'data.lender'));
-        $this->assertEquals(55000, data_get($response, 'data.purchase-price'));
+        $this->assertEquals(88296, data_get($response, 'data.purchase-price'));
         $this->assertEquals(29000, data_get($response, 'data.repayment-amount'));
         $this->assertEquals('Monthly', data_get($response, 'data.repayment-frequency'));
         $this->assertEquals(60, data_get($response, 'data.loan-term'));

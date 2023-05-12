@@ -12,6 +12,7 @@ class VisaFactory extends Factory
     public function definition(): array
     {
         return [
+            'id' => $this->faker->numerify('####'),
             'subclass' => $this->faker->name(),
             'name' => $this->faker->name(),
             'home_affairs_url' => $this->faker->slug(),
