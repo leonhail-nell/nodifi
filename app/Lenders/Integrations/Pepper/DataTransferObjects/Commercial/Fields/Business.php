@@ -11,17 +11,24 @@ class Business extends DataTransferObject
 {
     public ?IndustryType $industry;
 
-    public static function fromArray(?array $business): self
+    public ?string $mainBusinessActivity;
+
+    public static function fromAttribute(mixed $lender, array $parameters): self
     {
         return new static([
-            'industry' => IndustryType::tryFrom($business['industry'] ?? null),
+            'industry' => IndustryType::tryFrom($lender['industry'] ?? null),
+            'mainBusinessActivity' => $parameters['nature_of_business'] ?? null,
         ]);
     }
 
+    /**
+     * This method should return only the lender-specific fields, and
+     * not fields that are resolved from other fields on the model.
+     */
     public function toArray(): array
     {
-        return array_of_strings(parent::toArray(), [
-            'industry' => $this->industry,
+        return array_of_strings(parent::toArray(), only: [
+            'industry',
         ]);
     }
 }

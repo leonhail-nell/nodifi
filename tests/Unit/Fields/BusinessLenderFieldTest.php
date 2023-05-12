@@ -3,7 +3,9 @@
 namespace Tests\Unit\Fields;
 
 use App\DataTransferObjects\Lender\Business as LenderBusiness;
+use App\Lenders\Integrations\Pepper\Enum\IndustryType;
 use App\Models\Application\Business;
+use Spatie\Enum\Phpunit\EnumAssertions;
 use Tests\TenantedTestCase;
 
 class BusinessLenderFieldTest extends TenantedTestCase
@@ -11,7 +13,8 @@ class BusinessLenderFieldTest extends TenantedTestCase
     /** @test */
     public function it_handles_null_lender_field()
     {
-        $business = Business::factory()->make([
+        $business = Business::factory()->create([
+            'nature_of_business' => null,
             'lender' => null,
         ]);
 
@@ -24,14 +27,17 @@ class BusinessLenderFieldTest extends TenantedTestCase
     public function it_can_access_lender_field_data()
     {
         $business = Business::factory()->make([
-            'lender' => LenderBusiness::fromArray([
+            'nature_of_business' => 'testing things',
+            'lender' => [
                 'pepper' => [
-                    'mainBusinessActivity' => 'testing things',
+                    'industry' => IndustryType::financialAndInsuranceServices(),
                 ],
-            ]),
+            ],
         ]);
 
         $this->assertSame('testing things', $business->lender->pepper->mainBusinessActivity);
+
+        EnumAssertions::assertSameEnum(IndustryType::financialAndInsuranceServices(), $business->lender->pepper->industry);
     }
 
     /** @test */
@@ -39,37 +45,69 @@ class BusinessLenderFieldTest extends TenantedTestCase
     {
 
         $business = Business::factory()->create([
-            'lender' => LenderBusiness::fromArray([
+            'nature_of_business' => 'testing things',
+            'lender' => [
                 'pepper' => [
-                    'mainBusinessActivity' => 'testing things',
+                    'industry' => IndustryType::financialAndInsuranceServices(),
                 ],
-            ]),
+            ],
         ]);
 
-        $business->lender->pepper->mainBusinessActivity = 'testing different things';
+        $business->nature_of_business = 'testing different things';
+        $business->lender->pepper->industry = IndustryType::mining();
 
+        EnumAssertions::assertSameEnum(IndustryType::mining(), $business->lender->pepper->industry);
         $this->assertSame('testing different things', $business->lender->pepper->mainBusinessActivity);
 
         $business->save();
 
+        EnumAssertions::assertSameEnum(IndustryType::mining(), $business->lender->pepper->industry);
         $this->assertSame('testing different things', $business->fresh()->lender->pepper->mainBusinessActivity);
     }
 
     /** @test */
-    public function it_can_set_lender_field_null()
+    public function it_can_set_a_lender_field_null()
     {
-        $business = Business::factory()->make([
-            'lender' => LenderBusiness::fromArray([
+        $business = Business::factory()->create([
+            'nature_of_business' => 'testing things',
+            'lender' => [
                 'pepper' => [
-                    'mainBusinessActivity' => 'testing things',
+                    'industry' => IndustryType::financialAndInsuranceServices(),
                 ],
-            ]),
+            ],
         ]);
 
         $this->assertInstanceOf(LenderBusiness::class, $business->lender);
 
-        $business->lender = null;
+        EnumAssertions::assertSameEnum(IndustryType::financialAndInsuranceServices(), $business->lender->pepper->industry);
+
+        $business->lender->pepper->industry = null;
+
+        $this->assertNull($business->lender->pepper->industry);
+
         $business->save();
+
+        $this->assertNull($business->lender->pepper->industry);
+    }
+
+    /** @test */
+    public function it_can_persist_a_lender_field_as_null()
+    {
+        $business = Business::factory()->create([
+            'nature_of_business' => 'testing things',
+            'lender' => [
+                'pepper' => [
+                    'industry' => IndustryType::financialAndInsuranceServices(),
+                ],
+            ],
+        ]);
+
+        $this->assertInstanceOf(LenderBusiness::class, $business->lender);
+
+        $business->update([
+            'nature_of_business' => null,
+            'lender' => null,
+        ]);
 
         $this->assertInstanceOf(LenderBusiness::class, $business->lender);
         $this->assertNull($business->lender->pepper->mainBusinessActivity);

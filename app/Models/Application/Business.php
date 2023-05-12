@@ -45,6 +45,7 @@ class Business extends Model
         'deposit_available',
         'last_tax_return_available',
         'cash_flow_forecast_available',
+        'lender',
     ];
 
     /**
@@ -229,8 +230,10 @@ class Business extends Model
     protected function lender(): Attribute
     {
         return Attribute::make(
-            get: fn ($value): LenderBusiness => LenderBusiness::fromDatabase($value),
-            set: fn (?LenderBusiness $value) => json_encode($value?->toArray())
+            get: fn (mixed $value, array $attributes): LenderBusiness => LenderBusiness::make($attributes),
+            set: fn (LenderBusiness|array|null $value) => [
+                'lender' => $value ? json_encode((array) $value) : $value,
+            ]
         );
     }
 }
