@@ -301,4 +301,9 @@ class Income extends Model
     {
         return $this->getEnum(IncomeKind::class, $this->kind_id);
     }
+
+    public function getEmployerContactPhoneAttribute(): ?string
+    {
+        return $this->employment_contact_phone ?: $this->contact_person_direct_mobile;
+    }
 }

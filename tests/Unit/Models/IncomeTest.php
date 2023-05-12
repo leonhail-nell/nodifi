@@ -131,4 +131,29 @@ class IncomeTest extends TenantedTestCase
             'Null' => [fn () => null, false],
         ];
     }
+
+    /**
+     * @test
+     *
+     * @dataProvider employerContactPhone
+     */
+    public function it_identifies_employer_contact_phone(
+        ?string $employment_contact_phone,
+        ?string $contact_person_direct_mobile,
+        ?string $expected,
+    ): void {
+        $this->assertSame($expected, Income::factory()->make([
+            'employment_contact_phone' => $employment_contact_phone,
+            'contact_person_direct_mobile' => $contact_person_direct_mobile,
+        ])->employer_contact_phone);
+    }
+
+    public function employerContactPhone(): array
+    {
+        return [
+            'Employment Contact Phone is Not Empty' => ['0484371494', '1800', '0484371494'],
+            'Employment Contact Phone is Empty' => [null, '1800', '1800'],
+            'Both NULL values' => [null, null, null],
+        ];
+    }
 }

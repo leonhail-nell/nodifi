@@ -7,7 +7,6 @@ namespace App\Lenders\Integrations\Pepper\DataTransferObjects\Consumer\Applicant
 use App\Lenders\Integrations\Pepper\DataTransferObjects\DataTransferObject;
 use App\Lenders\Integrations\Pepper\Enum\IndustryType;
 use App\Models\Application\Income;
-use Illuminate\Support\Str;
 use Illuminate\Support\Stringable;
 
 final class Employer extends DataTransferObject
@@ -41,8 +40,8 @@ final class Employer extends DataTransferObject
             'name' => $income->entityName(),
             'industry' => $income->lender_pepper_industry,
             'ABN' => $income->abn,
-            'phone' => Str::of($income->employment_contact_phone ?: $income->contact_person_direct_mobile)->toAustralianPhoneNumber(),
-            'mobile' => Str::of($income->employment_contact_phone ?: $income->contact_person_direct_mobile)->toMobileNumber(),
+            'phone' => $income->employer_contact_phone,
+            'mobile' => $income->employer_contact_phone,
         ]);
     }
 
