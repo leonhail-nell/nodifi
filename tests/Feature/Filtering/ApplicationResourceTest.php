@@ -25,7 +25,7 @@ class ApplicationResourceTest extends TenantedTestCase
 
         Passport::actingAs($this->resolveActor('admin'));
 
-        $this->resource = Application::factory()->create();
+        $this->resource = Application::factory()->create(['id' => '987']);
     }
 
     /** @test */

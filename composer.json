@@ -133,6 +133,14 @@
             "Composer\\Config::disableProcessTimeout",
             "php -d memory_limit=-1 artisan test"
         ],
+        "ptest": [
+            "[ ! -f phpunit.xml ] || mv phpunit.xml phpunit.xml.bak",
+            "cp phpunit.parallel.xml phpunit.xml",
+            "rm -rf storage/tenant* || true",
+            "mysql < database/reset-parallel.sql",
+            "php artisan test -p --recreate-databases --stop-on-failure",
+            "[ ! -f phpunit.xml.bak ] || mv phpunit.xml.bak phpunit.xml"
+        ],
         "test-chunk": [
             "Composer\\Config::disableProcessTimeout",
             "vendor/bin/phpunit tests/Unit",

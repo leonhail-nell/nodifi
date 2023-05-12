@@ -12,7 +12,7 @@ class ThemeFactory extends Factory
     public function definition(): array
     {
         return [
-            'id' => $this->faker->randomNumber(),
+            'id' => $this->faker->numerify('#####'),
             'name' => $this->faker->name(),
             'slug' => $this->faker->name(),
         ];

@@ -8,6 +8,7 @@ use App\User;
 use Database\Seeders\DatabaseSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Collection;
+use Illuminate\Support\Facades\ParallelTesting;
 use Illuminate\Support\Str;
 use Stancl\Tenancy\Database\Models\Tenant;
 use Tests\Concerns\CreatesTenants;
@@ -34,7 +35,7 @@ class AddConnectorTest extends TestCase
         ]);
 
         $this->tenant = $this->createTenant([
-            'id' => 'tenantconnector',
+            'id' => 'tenantconnector'.ParallelTesting::token(),
         ], domain: Str::random(10).'.nodifi.test', createDatabase: true);
 
         $this->beforeApplicationDestroyed(fn () => $this->tenant->delete());

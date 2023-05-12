@@ -19,6 +19,7 @@ trait CreatesTenants
             $tenant->setInternal('create_database', $createDatabase);
             $tenant->save();
 
+            $tenant->domains()->delete();
             $tenant->domains()->firstOrCreate([
                 'domain' => $domain ?: TenantDatabaseState::domain(),
             ]);
