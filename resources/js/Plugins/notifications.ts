@@ -10,7 +10,7 @@ export const notifications = () => {
   nextTick(() => {
     const { notification } = useSharedData();
 
-    if (notification.type) {
+    if (notification) {
       toast(notification.message, {
         type: notification.type,
       });
