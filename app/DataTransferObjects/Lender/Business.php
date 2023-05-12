@@ -14,7 +14,7 @@ class Business extends Lender
 
     public function __construct(?array $parameters = [])
     {
-        $lender = json_decode($parameters['lender'] ?: '', associative: true);
+        $lender = json_decode($parameters['lender'] ?? '', associative: true);
         $attributes = Arr::except($parameters ?: [], ['lender']);
 
         parent::__construct([
