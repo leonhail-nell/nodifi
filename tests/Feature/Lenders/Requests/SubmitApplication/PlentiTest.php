@@ -147,7 +147,7 @@ class PlentiTest extends TenantedTestCase
     /** @test */
     public function it_adds_submission_notes_to_an_application(): void
     {
-        $application = Application::firstWhere('guid', SubmittableApplicationsTestSeeder::APPLICATION_UNSECURED_PLENTI);
+        $application = Application::firstWhere('guid', SubmittableConsumerApplicationsTestSeeder::APPLICATION_UNSECURED_PLENTI);
 
         $request = new SubmitApplicationRequest($application);
 
