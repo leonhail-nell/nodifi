@@ -1,3 +1,17 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+/* Manually override toast styles. CSS overrides is is the only way to do it. */
+body .Vue-Toastification__container .Vue-Toastification__toast {
+    background-color: transparent;
+    box-shadow: none;
+    margin: 0;
+    padding: 5px;
+    overflow: visible;
+}
+body .Vue-Toastification__container .Vue-Toastification__toast .Vue-Toastification__icon,
+body .Vue-Toastification__container .Vue-Toastification__toast .Vue-Toastification__close-button,
+body .Vue-Toastification__container .Vue-Toastification__toast .Vue-Toastification__progress-bar {
+    display: none;
+}

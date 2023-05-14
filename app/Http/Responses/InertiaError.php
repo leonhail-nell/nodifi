@@ -38,16 +38,8 @@ class InertiaError implements Responsable
 
     private function inertiaResponse($request)
     {
-        if ($request->inertia()) {
+        if ($request->wantsJson()) {
             return back()->notify(
-                NotificationType::Error,
-                $this->formatTitle(),
-                sprintf('%s%s', $this->formatMessage(), $this->formatTrace())
-            );
-        }
-
-        if (! $request->routeIs('inertia.home')) {
-            return redirect(route('inertia.home'))->notify(
                 NotificationType::Error,
                 $this->formatTitle(),
                 sprintf('%s%s', $this->formatMessage(), $this->formatTrace())
@@ -71,7 +63,7 @@ class InertiaError implements Responsable
 
     private function formatTitle(): string
     {
-        return '😭 Sorry, an error ocurred.';
+        return 'Sorry, an error ocurred.';
     }
 
     private function formatTrace(): string

@@ -1,5 +1,6 @@
 import useSharedData from '@/Composables/useSharedData';
 import { router } from '@inertiajs/vue3';
+import { NodAlert } from '@positivegroup/nodifi-component-library';
 import { nextTick } from 'process';
 import { useToast } from 'vue-toastification';
 import 'vue-toastification/dist/index.css';
@@ -11,8 +12,13 @@ export const notifications = () => {
     const { notification } = useSharedData();
 
     if (notification) {
-      toast(notification.message, {
-        type: notification.type,
+      toast({
+        component: NodAlert,
+        props: {
+          status: notification.type,
+          title: notification.title,
+          subtitle: notification.message,
+        },
       });
     }
   });
@@ -21,8 +27,13 @@ export const notifications = () => {
     const { notification } = useSharedData();
 
     if (notification.type) {
-      toast(notification.message, {
-        type: notification.type,
+      toast({
+        component: NodAlert,
+        props: {
+          status: notification.type,
+          title: notification.title,
+          subtitle: notification.message,
+        },
       });
     }
   });
