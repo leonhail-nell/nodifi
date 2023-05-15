@@ -99,9 +99,9 @@ class ConnectorTypesSeeder extends Seeder
             ],
             [
                 'id' => 12,
-                'name' => 'Money Place Submission - Asset',
+                'name' => 'Money Place Submission - Secured',
                 'description' => 'Submit a Money Place asset finance application',
-                'slug' => 'connector-submission-asset-money-place',
+                'slug' => 'connector-submission-secured-money-place',
                 'lender_submission_flow_slug' => 'lender-submission-money-place',
                 'active' => true,
             ],
