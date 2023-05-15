@@ -7,6 +7,7 @@ namespace App\Lenders\Integrations\Pepper\DataTransferObjects\Consumer\Applicant
 use App\Lenders\Integrations\Pepper\DataTransferObjects\DataTransferObject;
 use App\Lenders\Integrations\Pepper\Enum\IndustryType;
 use App\Models\Application\Income;
+use Illuminate\Support\Str;
 use Illuminate\Support\Stringable;
 
 final class Employer extends DataTransferObject
@@ -19,16 +20,18 @@ final class Employer extends DataTransferObject
 
     public ?IndustryType $industry;
 
-    public ?string $mobile;
+    public Stringable $mobile;
 
     public string $name;
 
-    public ?string $phone;
+    public Stringable $phone;
 
     public function __construct(array $parameters = [])
     {
         parent::__construct(array_merge($parameters, [
             'industry' => IndustryType::tryFrom($parameters['industry']),
+            'mobile' => Str::of($parameters['mobile'])->toMobileNumber(),
+            'phone' => Str::of($parameters['phone'])->toAustralianPhoneNumber(),
         ]));
     }
 
