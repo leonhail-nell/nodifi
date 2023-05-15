@@ -68,6 +68,7 @@
                 "nod-asset-grow",
                 "nod-asset-flexi-commercial",
                 "nod-asset-selfco-leasing",
+                "api-secured-money-place",
                 null
             ],
             "readOnly": true

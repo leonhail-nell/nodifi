@@ -383,6 +383,7 @@
                         "nod-asset-grow",
                         "nod-asset-flexi-commercial",
                         "nod-asset-selfco-leasing",
+                        "api-secured-money-place",
                         null
                     ]
                 },
@@ -439,7 +440,8 @@
                         "selfco",
                         "society-one",
                         "westpac",
-                        "wisr"
+                        "wisr",
+                        "money-place"
                     ]
                 },
                 "created-at": {

@@ -137,5 +137,10 @@ class LendersBaseData
             'slug' => 'finance-one',
             'logo' => 'lender-logo-financeone',
         ],
+        [
+            'name' => 'Money Place',
+            'slug' => 'money-place',
+            'logo' => 'lender-logo-moneyplace',
+        ],
     ];
 }
