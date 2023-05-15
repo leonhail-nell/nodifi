@@ -22,7 +22,7 @@ createInertiaApp({
   setup({ el, App, props, plugin }) {
     createApp({ render: () => h(App, props) })
       .use(plugin)
-      .use(Toast)
+      .use(Toast, { hideProgressBar: true })
       .use(notifications)
       .use(trail, { routes })
       .mount(el);

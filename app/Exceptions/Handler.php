@@ -60,7 +60,7 @@ class Handler extends ExceptionHandler
             }
 
             // Render a pretty error using inertia for tenant routes.
-            if ($request->inertia() && tenancy()->initialized) {
+            if (tenancy()->initialized) {
                 return InertiaError::make(
                     parent::render($request, $exception)
                 )->toResponse($request);

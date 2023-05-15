@@ -8,18 +8,22 @@ import 'vue-toastification/dist/index.css';
 const toast = useToast();
 
 export const notifications = () => {
+  function displayToast(type: App.Enums.NotificationType, title: string, message: string) {
+    toast({
+      component: NodAlert,
+      props: {
+        status: type,
+        title: title,
+        subtitle: message,
+      },
+    });
+  }
+
   nextTick(() => {
     const { notification } = useSharedData();
 
     if (notification) {
-      toast({
-        component: NodAlert,
-        props: {
-          status: notification.type,
-          title: notification.title,
-          subtitle: notification.message,
-        },
-      });
+      displayToast(notification.type, notification.title, notification.message);
     }
   });
 
@@ -27,14 +31,7 @@ export const notifications = () => {
     const { notification } = useSharedData();
 
     if (notification.type) {
-      toast({
-        component: NodAlert,
-        props: {
-          status: notification.type,
-          title: notification.title,
-          subtitle: notification.message,
-        },
-      });
+      displayToast(notification.type, notification.title, notification.message);
     }
   });
 };

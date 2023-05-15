@@ -21,16 +21,8 @@ class InertiaError implements Responsable
 
     public function toResponse($request)
     {
-        if (in_array($this->response->getStatusCode(), [500, 503, 404, 403])) {
+        if (in_array($this->response->getStatusCode(), [500, 503, 401, 404, 403, 419])) {
             return $this->inertiaResponse($request);
-        }
-
-        if ($this->response->getStatusCode() === 419) {
-            return back()->notify(
-                NotificationType::Error,
-                'The page has expired.',
-                'Please refresh the page and try again.'
-            );
         }
 
         return $this->response;
@@ -38,11 +30,11 @@ class InertiaError implements Responsable
 
     private function inertiaResponse($request)
     {
-        if ($request->wantsJson()) {
+        if ($request->header('X-Inertia')) {
             return back()->notify(
                 NotificationType::Error,
                 $this->formatTitle(),
-                sprintf('%s%s', $this->formatMessage(), $this->formatTrace())
+                $this->formatMessage(true)
             );
         }
 
@@ -56,14 +48,20 @@ class InertiaError implements Responsable
             ->setStatusCode($this->response->getStatusCode());
     }
 
-    private function formatMessage(): string
+    private function formatMessage(bool $withTrace = false): string
     {
-        return 'Please refresh the page and try again.';
+        $message = __(sprintf('errors.message.%s', $this->response->getStatusCode())) ?: __('errors.message.default');
+
+        if ($withTrace) {
+            return sprintf('%s %s', $message, $this->formatTrace());
+        }
+
+        return $message;
     }
 
     private function formatTitle(): string
     {
-        return 'Sorry, an error ocurred.';
+        return __(sprintf('errors.title.%s', $this->response->getStatusCode())) ?: __('errors.title.default');
     }
 
     private function formatTrace(): string
