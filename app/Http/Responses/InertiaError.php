@@ -7,6 +7,8 @@ namespace App\Http\Responses;
 use App\Enums\NotificationType;
 use App\Nodifi\Concerns\Makeable;
 use Illuminate\Contracts\Support\Responsable;
+use Illuminate\Http\Request;
+use Illuminate\Support\Arr;
 use Inertia\Inertia;
 use Symfony\Component\HttpFoundation\Response;
 
@@ -28,10 +30,10 @@ class InertiaError implements Responsable
         return $this->response;
     }
 
-    private function inertiaResponse($request)
+    private function inertiaResponse(Request $request)
     {
-        if ($request->header('X-Inertia')) {
-            return back()->notify(
+        if ($this->isPartialReload($request)) {
+            return back()->withNotification(
                 NotificationType::Error,
                 $this->formatTitle(),
                 $this->formatMessage(true)
@@ -66,6 +68,15 @@ class InertiaError implements Responsable
 
     private function formatTrace(): string
     {
-        return '';
+        if (! app()->environment('production', 'staging') || ! function_exists('current_context')) {
+            return '';
+        }
+
+        return sprintf('Trace: %s', Arr::get(current_context(), 'trace_id', 'No trace available.'));
+    }
+
+    private function isPartialReload(Request $request): bool
+    {
+        return $request->hasHeader('X-Inertia-Partial-Component');
     }
 }

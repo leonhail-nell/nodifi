@@ -11,7 +11,7 @@ class InertiaServiceProvider extends ServiceProvider
 {
     public function register(): void
     {
-        RedirectResponse::macro('notify', function (NotificationType $type, string $title, string $message) {
+        RedirectResponse::macro('withNotification', function (NotificationType $type, string $title, string $message) {
             /** @var \Illuminate\Http\RedirectResponse $this */
             return tap($this, fn ($response) => $response->getSession()->flash(
                 'notification',
