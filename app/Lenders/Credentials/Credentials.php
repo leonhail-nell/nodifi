@@ -8,6 +8,7 @@ use App\Lenders\Credentials\Concerns\SecuresCredentials;
 use App\Lenders\Credentials\Exceptions\CredentialsException;
 use App\Lenders\Credentials\Testers\CredentialsTester;
 use App\Lenders\Credentials\Testers\NullCredentialsTester;
+use App\Lenders\Integrations\MoneyPlace\Credentials\Secured as MoneyPlaceSecured;
 use App\Lenders\Integrations\Morris\Credentials\Secured as MorrisSecured;
 use App\Lenders\Integrations\NowFinance\Credentials\Unsecured as NowFinanceUnsecured;
 use App\Lenders\Integrations\Pepper\Credentials\Secured as PepperSecured;
@@ -58,6 +59,7 @@ abstract class Credentials implements Arrayable, Jsonable, Stringable
         SocietyOneUnsecured::LENDER_QUOTE_ALGORITHM => SocietyOneUnsecured::class,
         WisrSecured::LENDER_QUOTE_ALGORITHM => WisrSecured::class,
         WisrUnsecured::LENDER_QUOTE_ALGORITHM => WisrUnsecured::class,
+        MoneyPlaceSecured::LENDER_QUOTE_ALGORITHM => MoneyPlaceSecured::class,
     ];
 
     abstract public static function default(): self;
@@ -126,6 +128,7 @@ abstract class Credentials implements Arrayable, Jsonable, Stringable
             ConnectorType::WISR_SECURED => WisrSecured::class,
             ConnectorType::WISR_UNSECURED => WisrUnsecured::class,
             ConnectorType::SIMPLE_KYC => SimpleKyc::class,
+            ConnectorType::MONEY_PLACE_SECURED => MoneyPlaceSecured::class,
             default => throw CredentialsException::unhandledConnectorType($connectorType)
         };
     }

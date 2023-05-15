@@ -97,6 +97,14 @@ class ConnectorTypesSeeder extends Seeder
                 'lender_submission_flow_slug' => '',
                 'active' => true,
             ],
+            [
+                'id' => 12,
+                'name' => 'Money Place Submission - Asset',
+                'description' => 'Submit a Money Place asset finance application',
+                'slug' => 'connector-submission-asset-money-place',
+                'lender_submission_flow_slug' => 'lender-submission-money-place',
+                'active' => true,
+            ],
         ]);
     }
 }

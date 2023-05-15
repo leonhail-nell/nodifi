@@ -165,4 +165,11 @@ return [
         ],
     ],
 
+    'money-place' => [
+        'url' => env('MONEY_PLACE_URL'),
+        'api-key' => env('MONEY_PLACE_API_KEY'),
+        'partner-code' => env('MONEY_PLACE_PARTNER_CODE'),
+        'broker-code' => env('MONEY_PLACE_BROKER_CODE'),
+    ],
+
 ];
