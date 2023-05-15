@@ -163,6 +163,22 @@ class EventsTableSeeder extends Seeder
                 'id' => 32,
                 'name' => 'simplekyc.request',
             ],
+            [
+                'id' => 33,
+                'name' => 'lenderhub.view',
+            ],
+            [
+                'id' => 34,
+                'name' => 'glassesguide.view',
+            ],
+            [
+                'id' => 35,
+                'name' => 'serviceability.request',
+            ],
+            [
+                'id' => 36,
+                'name' => 'knowledge.view',
+            ],
         ];
     }
 

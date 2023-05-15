@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Api;
 
 use App\Http\Requests\LoanServiceabilityRequest;
+use App\Models\Application\EventLog;
 use App\Nodifi\Serviceability\Calculator\Acl;
 use App\Nodifi\Serviceability\Calculator\Afs;
 use App\Nodifi\Serviceability\Calculator\Ammf;
@@ -49,6 +50,8 @@ class ServiceabilityCalculatorController
     public function __invoke(LoanServiceabilityRequest $request): JsonResponse
     {
         $input = ServiceabilityInput::fromRequest($request);
+
+        EventLog::log('serviceability.request', $input->toArray());
 
         return response()->json([
             'data' => collect($this->calculators)

@@ -95,4 +95,19 @@ class EventLog extends Model
     {
         return self::FOREIGN_KEY_NAME;
     }
+
+    public static function log(string $eventName, array $metadata): void
+    {
+
+        if (! ($event = Event::firstWhere('name', $eventName))) {
+            return;
+        }
+
+        static::create([
+            'user_id' => auth()->id(),
+            'event_id' => $event->id,
+            'ip' => request()->getClientIp(),
+            'meta' => $metadata,
+        ]);
+    }
 }

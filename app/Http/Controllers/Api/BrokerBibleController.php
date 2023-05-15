@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Api;
 
 use App\Http\Resources\BrokerBible\Lender as LenderResource;
+use App\Models\Application\EventLog;
 use App\Models\Central\Lender;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
@@ -16,6 +17,8 @@ class BrokerBibleController
             Response::HTTP_FORBIDDEN,
             'You do not have permission to access this resource.'
         );
+
+        EventLog::log('knowledge.view', ['appendices' => $request->appendix]);
 
         return LenderResource::collection(
             Lender::active()
