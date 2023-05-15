@@ -382,11 +382,7 @@ class ProxyHelpers
             return floatval($days) / 30;  //round one month to 30 days;
         }
 
-        if (! empty($previous_income->estimated_term_in_months)) {
-            return $previous_income->estimated_term_in_months;
-        }
-
-        return 0;
+        return data_get($previous_income, 'estimated_term_in_months', 0);
     }
 
     public static function diff_in_days($start_date, $end_date)
