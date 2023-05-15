@@ -13,7 +13,7 @@ class GlassesGuideController extends NodifiApiController
 
     public function run(Request $request)
     {
-        EventLog::log('glassesguide.view', $request->json());
+        EventLog::log('glassesguide.view', $request->json()->all());
 
         return parent::run($request);
     }
