@@ -3,11 +3,13 @@
 namespace Tests\Unit\Helpers;
 
 use App\Http\Helpers\Nodifi\Api\ProxyHelpers;
+use App\Models\Application\Application;
+use App\Models\Application\Income;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Date;
-use Tests\TestCase;
+use Tests\TenantedTestCase;
 
-class ProxyHelpersTest extends TestCase
+class ProxyHelpersTest extends TenantedTestCase
 {
     /**
      * @test
@@ -96,12 +98,58 @@ class ProxyHelpersTest extends TestCase
         $this->assertSame($age, ProxyHelpers::getClientAge($date));
     }
 
+    /**
+     * @test
+     *
+     * @dataProvider datesProvider
+     */
+    public function it_correctly_returns_term_previous_employment(
+        string $startDate,
+        string $endDate,
+        float $expected
+    ): void {
+        $application = Application::factory()->create();
+
+        $application->incomes()->save(
+            Income::factory()->previousPaygEmployment()->create([
+                'start_date' => $startDate,
+                'end_date' => $endDate,
+            ])
+        );
+
+        $this->assertSame($expected, ProxyHelpers::getTimeInPreviousEmploymentMonths($application->incomes));
+    }
+
+    /** @test */
+    public function it_returns_zero_when_incomes_has_no_previous_employment(): void
+    {
+        $application = Application::factory()->create();
+
+        $application->incomes()->save(
+            Income::factory()->currentPaygEmployment()->create()
+        );
+
+        $application->incomes()->save(
+            Income::factory()->secondaryAgePension()->create()
+        );
+
+        $this->assertSame(0, ProxyHelpers::getTimeInPreviousEmploymentMonths($application->incomes));
+    }
+
     public function clientAgeProvider(): array
     {
         return [
             'Date instance' => [Date::parse('2005-02-24'), 18],
             'String' => ['2005-02-24', 18],
             'Null' => [null, 0],
+        ];
+    }
+
+    public function datesProvider(): array
+    {
+        return [
+            'Over years' => ['2016-08-01', '2019-08-01', 36.5],
+            'Within a year' => ['2019-10-01', '2019-12-01', 2.033333333333333],
         ];
     }
 }
