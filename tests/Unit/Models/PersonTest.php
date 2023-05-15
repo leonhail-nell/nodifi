@@ -214,7 +214,7 @@ class PersonTest extends TenantedTestCase
     public function it_identifies_person_name(?string $firstName, ?string $lastName, ?string $name)
     {
         $this->assertSame(
-           $name,
+            $name,
             Person::make(['first_name' => $firstName, 'last_name' => $lastName])->name()
         );
     }
