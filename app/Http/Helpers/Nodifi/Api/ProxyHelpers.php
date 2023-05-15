@@ -384,9 +384,9 @@ class ProxyHelpers
 
         if (! empty($previous_income->estimated_term_in_months)) {
             return $previous_income->estimated_term_in_months;
-        } else {
-            return;
         }
+
+        return 0;
     }
 
     public static function diff_in_days($start_date, $end_date)
