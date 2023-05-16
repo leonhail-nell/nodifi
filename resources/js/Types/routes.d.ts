@@ -18,7 +18,8 @@ declare module 'momentum-trail' {
       'inertia.glass-guide': { uri: 'glass-guide'; methods: ['GET', 'HEAD'] };
       'inertia.home': { uri: 'home'; methods: ['GET', 'HEAD'] };
       'inertia.contacts': { uri: 'contacts'; methods: ['GET', 'HEAD'] };
+      'api.v2.csrf-cookie': { uri: 'api/v2/csrf-cookie'; methods: ['GET', 'HEAD'] };
     };
-    wildcards: { 'password.*': []; 'inertia.*': [] };
+    wildcards: { 'password.*': []; 'inertia.*': []; 'api.*': []; 'api.v2.*': [] };
   }
 }

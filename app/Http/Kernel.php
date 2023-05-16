@@ -45,7 +45,10 @@ class Kernel extends HttpKernel
         ],
 
         'universal' => [
+            \Stancl\Tenancy\Middleware\PreventAccessFromCentralDomains::class,
+            \App\Http\Middleware\EncryptCookies::class,
             \Illuminate\Session\Middleware\StartSession::class,
+            \App\Http\Middleware\VerifyCsrfToken::class,
             \App\Http\Middleware\HandleInertiaRequests::class,
         ],
     ];

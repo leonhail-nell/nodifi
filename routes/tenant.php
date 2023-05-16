@@ -3,6 +3,8 @@
 use App\Http\Controllers\Auth;
 use App\Http\Controllers\Pages\GlassGuidePageController;
 use Illuminate\Support\Facades\Route;
+use Laravel\Sanctum\Http\Controllers\CsrfCookieController;
+use Laravel\Sanctum\Http\Middleware\EnsureFrontendRequestsAreStateful;
 use Stancl\Tenancy\Middleware\InitializeTenancyByDomain;
 
 /*
@@ -17,11 +19,16 @@ Route::middleware(['universal', InitializeTenancyByDomain::class])->group(functi
 
     Route::post('salesforce/authorise', Auth\AuthoriseSalesForceCanvas::class)->name('authorise-salesforce-canvas');
 
-    // Inertia front end routes.
-    Route::middleware('auth')->group(function () {
+    Route::middleware('auth', 'throttle:tenant')->group(function () {
+        // Inertia page routes.
         Route::inertia('/', 'IndexPage')->name('inertia.index');
         Route::get('/glass-guide', GlassGuidePageController::class)->name('inertia.glass-guide');
         Route::inertia('/home', 'HomePage')->name('inertia.home');
         Route::inertia('/contacts', 'ContactPage')->name('inertia.contacts');
+
+        // Sanctum API routes.
+        Route::prefix('api/v2')->group(function () {
+            Route::get('/csrf-cookie', [CsrfCookieController::class, 'show'])->name('api.v2.csrf-cookie');
+        })->middleware(EnsureFrontendRequestsAreStateful::class);
     });
 });

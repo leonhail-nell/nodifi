@@ -6,6 +6,7 @@ import '@positivegroup/nodifi-component-library/dist/style.css';
 import { trail } from 'momentum-trail';
 import { DefineComponent, createApp, h } from 'vue';
 import Toast from 'vue-toastification';
+import http from './Plugins/http';
 import { notifications } from './Plugins/notifications';
 
 // Use relative paths due to tenancy.
@@ -24,6 +25,7 @@ createInertiaApp({
       .use(plugin)
       .use(Toast, { hideProgressBar: true })
       .use(notifications)
+      .use(http)
       .use(trail, { routes })
       .mount(el);
   },

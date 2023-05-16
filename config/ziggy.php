@@ -6,5 +6,6 @@ return [
         'logout',
         'password.*',
         'inertia.*',
+        'api.v2.*',
     ],
 ];
