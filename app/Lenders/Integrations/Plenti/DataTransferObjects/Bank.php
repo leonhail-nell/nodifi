@@ -17,17 +17,21 @@ class Bank extends PlentiSubmitApplicationRequest
 
     public function __construct(array $parameters = [])
     {
+        if ($parameters['bsb'] == '000000') {
+            $parameters['bsb'] = '';
+        }
+
         parent::__construct(array_merge($parameters, [
-            'bsb' => $this->resolveBsb(Arr::get($parameters, 'bsb')),
+            'bsb' => $this->resolveBsb(Arr::get($parameters, 'bsb', '')),
         ]));
     }
 
     public static function fromModel(Loan $loan): self
     {
         return new static([
-            'accountNumber' => $loan->bank_account_number,
+            'accountNumber' => $loan->bank_bsb_number ? $loan->bank_account_number : '',
             'bsb' => $loan->isUnsecured()
-                ? ['inputString' => $loan->bank_bsb_number]
+                ? ['inputString' => $loan->bank_bsb_number ?? '']
                 : (string) $loan->bank_bsb_number,
         ]);
     }

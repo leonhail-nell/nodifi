@@ -154,6 +154,42 @@ class PlentiTest extends TenantedTestCase
         $this->assertEquals('Factory consumer application', data_get($request->defaultData(), 'Application.termsAndConditions.additionalComments'));
     }
 
+    /** @test */
+    public function it_excludes_bank_account_if_bsb_is_not_provided_for_secured(): void
+    {
+        $application = Application::firstWhere('guid', SubmittableConsumerApplicationsTestSeeder::APPLICATION_SECURED_PLENTI);
+        $application->loan->update(['bank_bsb_number' => null, 'bank_account_number' => 'ABC123']);
+
+        $request = new SubmitApplicationRequest($application);
+
+        $this->assertEmpty(data_get($request->defaultData(), 'Application.bank.accountNumber'));
+        $this->assertEmpty(data_get($request->defaultData(), 'Application.bank.bsb'));
+    }
+
+    /** @test */
+    public function it_excludes_bank_account_if_bsb_is_not_provided_for_unsecured(): void
+    {
+        $application = Application::firstWhere('guid', SubmittableConsumerApplicationsTestSeeder::APPLICATION_UNSECURED_PLENTI);
+        $application->loan->update(['bank_bsb_number' => null, 'bank_account_number' => 'ABC123']);
+
+        $request = new SubmitApplicationRequest($application);
+
+        $this->assertEmpty('', data_get($request->defaultData(), 'Application.bank.accountNumber'));
+        $this->assertEmpty('', data_get($request->defaultData(), 'Application.bank.bsb.inputString'));
+    }
+
+    /** @test */
+    public function it_removes_the_bsb_if_it_is_000000()
+    {
+        $application = Application::firstWhere('guid', SubmittableConsumerApplicationsTestSeeder::APPLICATION_UNSECURED_PLENTI);
+        $application->loan->update(['bank_bsb_number' => '000000', 'bank_account_number' => 'ABC123']);
+
+        $request = new SubmitApplicationRequest($application);
+
+        $this->assertEmpty('', data_get($request->defaultData(), 'Application.bank.accountNumber'));
+        $this->assertEmpty('', data_get($request->defaultData(), 'Application.bank.bsb.inputString'));
+    }
+
     private function requestFromApplication($application)
     {
         $request = new SubmitApplicationRequest($application);
