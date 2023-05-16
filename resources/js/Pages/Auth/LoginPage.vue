@@ -1,12 +1,10 @@
 <script setup lang="ts">
-import { useHttp } from '@/Composables/useHttp';
 import useQuery from '@/Composables/useQuery';
 import useSharedData from '@/Composables/useSharedData';
 import PlainLayout from '@/Layouts/PlainLayout.vue';
 import { Head, router, useForm } from '@inertiajs/vue3';
 import { NodLogin, isLogo } from '@positivegroup/nodifi-component-library';
 import { route } from 'momentum-trail';
-import { onMounted } from 'vue';
 
 defineProps<{
   canResetPassword: boolean;
@@ -16,14 +14,6 @@ defineProps<{
 defineOptions({ layout: PlainLayout });
 
 const { tenant } = useSharedData();
-
-const http = useHttp();
-
-onMounted(async () => {
-  const res = await http.get(route('api.v2.hello'));
-
-  console.log(res.data);
-});
 
 const form = useForm({
   email: '',

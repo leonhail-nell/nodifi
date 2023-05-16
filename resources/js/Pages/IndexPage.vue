@@ -1,24 +1,14 @@
 <script setup lang="ts">
-import { useHttp } from '@/Composables/useHttp';
 import useSharedData from '@/Composables/useSharedData';
 import { Head, router } from '@inertiajs/vue3';
 import { NodButton, NodMiniPage, NodMiniPageHeader, NodText } from '@positivegroup/nodifi-component-library';
 import { route } from 'momentum-trail';
-import { onMounted } from 'vue';
 
 const { tenant } = useSharedData();
-
-const http = useHttp();
 
 const logout = () => {
   router.post(route('logout'));
 };
-
-onMounted(async () => {
-  const res = await http.post(route('api.v2.hello'));
-
-  console.log(res.data);
-});
 </script>
 
 <template>
