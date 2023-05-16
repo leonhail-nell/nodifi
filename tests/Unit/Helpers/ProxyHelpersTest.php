@@ -149,7 +149,7 @@ class ProxyHelpersTest extends TenantedTestCase
     {
         return [
             'Over years' => ['2016-08-01', '2019-08-01', 36.5],
-            'Within a year' => ['2019-10-01', '2019-12-01', 2.033333333333333],
+            'Within a year' => ['2019-10-01', '2019-11-30', 2.0],
         ];
     }
 }
