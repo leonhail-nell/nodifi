@@ -30,10 +30,10 @@ Route::middleware(['universal', InitializeTenancyByDomain::class])->group(functi
         'throttle:tenant'
     )->group(function () {
         // Inertia page routes.
-        Route::inertia('/', 'IndexPage')->name('inertia.index');
-        Route::get('/glass-guide', GlassGuidePageController::class)->name('inertia.glass-guide');
         Route::inertia('/home', 'HomePage')->name('inertia.home');
+        Route::redirect('/', '/home');
         Route::inertia('/contacts', 'ContactPage')->name('inertia.contacts');
+        Route::get('/glass-guide', GlassGuidePageController::class)->name('inertia.glass-guide');
 
         // Sanctum API routes.
         Route::prefix('api/v2')->group(function () {

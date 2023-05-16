@@ -50,7 +50,7 @@ class GetAutoDetails
             $request->input('model'),
             $request->input('variant', ''))
         )
-        ->sortBy('name')
-        ->all();
+            ->sortBy('name')
+            ->all();
     }
 }
