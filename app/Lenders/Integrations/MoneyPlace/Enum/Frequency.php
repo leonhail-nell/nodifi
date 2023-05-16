@@ -29,7 +29,7 @@ class Frequency extends Enum implements Nodifiable
             NodifiFrequency::weekly()->value => static::weekly()->value,
             NodifiFrequency::fortnightly()->value => static::fortnightly()->value,
             NodifiFrequency::monthly()->value => static::monthly()->value,
-            NodifiFrequency::yearly()->value => static::annual()->value,
+            NodifiFrequency::annual()->value => static::yearly()->value,
         ];
     }
 
