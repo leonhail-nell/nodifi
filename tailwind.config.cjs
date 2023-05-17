@@ -1,10 +1,50 @@
-import { Spacing as spacing } from '@positivegroup/nodifi-component-library';
-
 /** @type {import('tailwindcss').Config} */
 module.exports = {
-  prefix: 'nod-', // Avoids conflicts with component library.
   content: ['./storage/framework/views/*.php', './resources/views/**/*.blade.php', './resources/js/**/*.vue'],
   theme: {
-    spacing,
+    extend: {
+      colors: {
+        primary: {
+          50: 'rgb(var(--primary-color-tw-50) / <alpha-value>)',
+          100: 'rgb(var(--primary-color-tw-100) / <alpha-value>)',
+          200: 'rgb(var(--primary-color-tw-200) / <alpha-value>)',
+          300: 'rgb(var(--primary-color-tw-300) / <alpha-value>)',
+          400: 'rgb(var(--primary-color-tw-400) / <alpha-value>)',
+          500: 'rgb(var(--primary-color-tw-500) / <alpha-value>)',
+          600: 'rgb(var(--primary-color-tw-600) / <alpha-value>)',
+          700: 'rgb(var(--primary-color-tw-700) / <alpha-value>)',
+          800: 'rgb(var(--primary-color-tw-800) / <alpha-value>)',
+          900: 'rgb(var(--primary-color-tw-900) / <alpha-value>)',
+          950: 'rgb(var(--primary-color-tw-950) / <alpha-value>)',
+          text: 'rgb(var(--primary-color-tw-0) / <alpha-value>)',
+        },
+        secondary: {
+          50: 'rgb(var(--secondary-color-tw-50) / <alpha-value>)',
+          100: 'rgb(var(--secondary-color-tw-100) / <alpha-value>)',
+          200: 'rgb(var(--secondary-color-tw-200) / <alpha-value>)',
+          300: 'rgb(var(--secondary-color-tw-300) / <alpha-value>)',
+          400: 'rgb(var(--secondary-color-tw-400) / <alpha-value>)',
+          500: 'rgb(var(--secondary-color-tw-500) / <alpha-value>)',
+          600: 'rgb(var(--secondary-color-tw-600) / <alpha-value>)',
+          700: 'rgb(var(--secondary-color-tw-700) / <alpha-value>)',
+          800: 'rgb(var(--secondary-color-tw-800) / <alpha-value>)',
+          900: 'rgb(var(--secondary-color-tw-900) / <alpha-value>)',
+          950: 'rgb(var(--secondary-color-tw-950) / <alpha-value>)',
+        },
+        tertiary: {
+          50: 'rgb(var(--tertiary-color-tw-50) / <alpha-value>)',
+          100: 'rgb(var(--tertiary-color-tw-100) / <alpha-value>)',
+          200: 'rgb(var(--tertiary-color-tw-200) / <alpha-value>)',
+          300: 'rgb(var(--tertiary-color-tw-300) / <alpha-value>)',
+          400: 'rgb(var(--tertiary-color-tw-400) / <alpha-value>)',
+          500: 'rgb(var(--tertiary-color-tw-500) / <alpha-value>)',
+          600: 'rgb(var(--tertiary-color-tw-600) / <alpha-value>)',
+          700: 'rgb(var(--tertiary-color-tw-700) / <alpha-value>)',
+          800: 'rgb(var(--tertiary-color-tw-800) / <alpha-value>)',
+          900: 'rgb(var(--tertiary-color-tw-900) / <alpha-value>)',
+          950: 'rgb(var(--tertiary-color-tw-950) / <alpha-value>)',
+        },
+      },
+    },
   },
 };

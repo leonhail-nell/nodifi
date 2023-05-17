@@ -8,7 +8,7 @@ initBranding(tenant.theme);
 </script>
 
 <template>
-  <main class="bg-primary-6 nod-flex nod-h-screen nod-w-screen nod-items-center nod-justify-center">
+  <main class="h-screen w-full">
     <slot />
   </main>
 </template>

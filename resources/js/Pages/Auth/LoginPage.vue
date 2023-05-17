@@ -1,9 +1,8 @@
 <script setup lang="ts">
+import { Login } from '@/Components';
 import useQuery from '@/Composables/useQuery';
-import useSharedData from '@/Composables/useSharedData';
 import PlainLayout from '@/Layouts/PlainLayout.vue';
 import { Head, router, useForm } from '@inertiajs/vue3';
-import { NodLogin, isLogo } from '@positivegroup/nodifi-component-library';
 import { route } from 'momentum-trail';
 
 defineProps<{
@@ -13,8 +12,6 @@ defineProps<{
 
 defineOptions({ layout: PlainLayout });
 
-const { tenant } = useSharedData();
-
 const form = useForm({
   email: '',
   password: '',
@@ -23,12 +20,10 @@ const form = useForm({
   redirect: useQuery('redirect'),
 });
 
-const submit = (email: string, password: string) => {
+const submit = () => {
   form
     .transform((data) => ({
       ...data,
-      email,
-      password,
       remember: form.remember ? 'on' : '',
     }))
     .post(route('login'), {
@@ -40,16 +35,15 @@ const submit = (email: string, password: string) => {
 <template>
   <Head title="Login" />
 
-  <NodLogin
-    :logo="isLogo(tenant.theme.logo) ? tenant.theme.logo : 'nodifi'"
-    :email="form.email"
-    :password="form.password"
-    :email-error="form.errors.email ?? ''"
-    :password-error="form.errors.password ?? ''"
-    :status="status"
-    :can-reset-password="canResetPassword"
+  <Login
+    v-model:email="form.email"
+    v-model:password="form.password"
+    v-model:remember-me="form.remember"
+    :input-error="form.errors.email"
+    :password-error="form.errors.password"
     :disabled="form.processing"
-    @submitted="submit"
+    :loading="form.processing"
+    @submit-clicked="submit"
     @forgot-password-clicked="router.visit(route('password.request'))"
   />
 </template>

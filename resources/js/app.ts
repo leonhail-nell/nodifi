@@ -1,11 +1,15 @@
 import '@/../css/app.css';
-import DefaultLayout from '@/Layouts/DefaultLayout.vue';
+import { InertiaPage } from '@/Composables/types';
+import { DefaultLayout } from '@/Layouts';
+import Color from '@/Services/color';
 import routes from '@/routes.json';
 import { createInertiaApp } from '@inertiajs/vue3';
-import '@positivegroup/nodifi-component-library/dist/style.css';
 import { trail } from 'momentum-trail';
+import PrimeVue from 'primevue/config';
+import 'primevue/resources/primevue.min.css';
 import { DefineComponent, createApp, h } from 'vue';
 import Toast from 'vue-toastification';
+import '../../public/css/themes/lara-light-indigo/theme.css';
 import http from './Plugins/http';
 import { notifications } from './Plugins/notifications';
 
@@ -21,11 +25,14 @@ createInertiaApp({
     return page;
   },
   setup({ el, App, props, plugin }) {
+    // Set CSS color variables on the :root element based on the tenant theme
+    Color.setColorConfig((props.initialPage.props as InertiaPage).tenant.theme);
     createApp({ render: () => h(App, props) })
       .use(plugin)
       .use(Toast, { hideProgressBar: true })
       .use(notifications)
       .use(http)
+      .use(PrimeVue, { ripple: true })
       .use(trail, { routes })
       .mount(el);
   },
