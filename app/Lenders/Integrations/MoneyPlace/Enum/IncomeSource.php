@@ -39,7 +39,7 @@ class IncomeSource extends Enum implements Nodifiable
             NodifiIncome::PAYGEmployment()->value => static::primaryJob()->value,
             NodifiIncome::privatePension()->value => static::superannuation()->value,
             NodifiIncome::superannuation()->value => static::superannuation()->value,
-            NodifiIncome::superannuation()->value => static::incomeProtectionPayment()->value,
+            NodifiIncome::incomeProtectionPayment()->value => static::superannuation()->value,
             NodifiIncome::newstart()->value => static::governmentPayments()->value,
             NodifiIncome::otherBenefits()->value => static::governmentPayments()->value,
             NodifiIncome::parentingPayments()->value => static::governmentPayments()->value,
