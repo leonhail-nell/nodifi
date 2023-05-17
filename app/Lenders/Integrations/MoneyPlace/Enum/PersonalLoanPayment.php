@@ -16,11 +16,4 @@ use Spatie\Enum\Enum;
  */
 class PersonalLoanPayment extends Enum
 {
-    /**
-     * @return array<string, string>
-     */
-    protected static function labels(): array
-    {
-        return static::values();
-    }
 }

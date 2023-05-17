@@ -92,18 +92,8 @@ class LoanLender extends Enum implements Nodifiable
     protected static function values(): array
     {
         return [
-            'anz' => 'anz',
-            'bankwest' => 'bankwest',
-            'bendigo' => 'bendigo',
-            'cba' => 'cba',
-            'ing' => 'ing',
             'libertyFinancial' => 'liberty financial',
-            'macquarie' => 'macquarie',
-            'nab' => 'nab',
             'stGeorge' => 'st. george',
-            'suncorp' => 'suncorp',
-            'westpac' => 'westpac',
-            'other' => 'other',
         ];
     }
 }

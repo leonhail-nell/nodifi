@@ -92,17 +92,7 @@ class CreditCardIssuer extends Enum implements Nodifiable
     protected static function values(): array
     {
         return [
-            'anz' => 'anz',
-            'bankwest' => 'bankwest',
-            'cba' => 'cba',
-            'citigroup' => 'citigroup',
-            'hsbc' => 'hsbc',
-            'latitude' => 'latitude',
-            'nab' => 'nab',
             'stGeorge' => 'st. george',
-            'westpac' => 'westpac',
-            'amex' => 'amex',
-            'other' => 'other',
         ];
     }
 }

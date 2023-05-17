@@ -50,15 +50,7 @@ class MaritalStatus extends Enum implements Nodifiable
     protected static function values(): array
     {
         return [
-            'single' => 'single',
-            'married' => 'married',
-            'separated' => 'separated',
-            'divorced' => 'divorced',
             'deFacto' => 'de facto',
-            'widowed' => 'widowed',
-            'student' => 'student',
-            'retired' => 'retired',
-            'unemployed' => 'unemployed',
         ];
     }
 }

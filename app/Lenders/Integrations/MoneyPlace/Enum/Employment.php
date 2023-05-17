@@ -61,12 +61,8 @@ class Employment extends Enum implements Nodifiable
             'fullTime' => 'full time',
             'partTime' => 'part time',
             'casualTemp' => 'casual/temp',
-            'contract' => 'contract',
             'selfEmployed' => 'self employed',
             'homeDutiesPrimaryCarer' => 'home duties/primary carer',
-            'student' => 'student',
-            'retired' => 'retired',
-            'unemployed' => 'unemployed',
         ];
     }
 }

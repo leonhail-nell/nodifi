@@ -14,11 +14,4 @@ use Spatie\Enum\Enum;
  */
 class Product extends Enum
 {
-    /**
-     * @return array<string, string>
-     */
-    protected static function labels(): array
-    {
-        return static::values();
-    }
 }

@@ -72,10 +72,8 @@ class IncomeSource extends Enum implements Nodifiable
         return [
             'primaryJob' => 'primary job',
             'secondJob' => 'second job',
-            'superannuation' => 'superannuation',
             'governmentPayments' => 'government payments',
             'childSupport' => 'child support',
-            'dividents' => 'dividents',
             'rentalProperty' => 'rental property',
             'interestIncome' => 'interest income',
         ];

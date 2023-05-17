@@ -69,8 +69,6 @@ class LoanType extends Enum implements Nodifiable
             'taxDebt' => 'tax debt',
             'familyMembers' => 'family members',
             'carFinance' => 'car finance',
-            'afterpay' => 'afterpay',
-            'other' => 'other',
         ];
     }
 }

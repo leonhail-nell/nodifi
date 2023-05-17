@@ -53,8 +53,6 @@ class AddressStatus extends Enum implements Nodifiable
         return [
             'homeOwnerWithMortgage' => 'home owner with mortgage',
             'homeOwnerWithoutMortgage' => 'home owner without mortgage',
-            'renting' => 'renting',
-            'boarding' => 'boarding',
             'employerSupplied' => 'employer supplied',
             'livingWithParents' => 'living with parents',
         ];
