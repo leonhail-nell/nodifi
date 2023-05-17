@@ -24,14 +24,6 @@ use Spatie\Enum\Enum;
  */
 class CovidImpact extends Enum
 {
-    /**
-     * @return array<string, string>
-     */
-    protected static function labels(): array
-    {
-        return static::values();
-    }
-
     protected static function values(): array
     {
         return [
