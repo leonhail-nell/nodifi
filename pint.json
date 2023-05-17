@@ -5,6 +5,11 @@
             "imports_order": ["const", "class", "function"]
         },
         "fully_qualified_strict_types": true,
-        "psr_autoloading": true
+        "psr_autoloading": true,
+        "class_attributes_separation": {
+            "elements": {
+                "case": "one"
+            }
+        }
     }
 }
