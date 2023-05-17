@@ -25,8 +25,13 @@ class AssetPurchaseType extends Enum implements Nodifiable
     {
         return [
             NodifiSaleType::dealer()->value => static::dealer()->value,
+            NodifiSaleType::preApproval()->value => static::dealer()->value,
+            NodifiSaleType::purchase()->value => static::dealer()->value,
             NodifiSaleType::privateSale()->value => static::private()->value,
+            NodifiSaleType::saleBuyback()->value => static::private()->value,
             NodifiSaleType::refinance()->value => static::refinance()->value,
+            NodifiSaleType::topup()->value => static::refinance()->value,
+            NodifiSaleType::variation()->value => static::refinance()->value,
         ];
     }
 
