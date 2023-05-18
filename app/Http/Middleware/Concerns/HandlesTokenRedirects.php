@@ -25,7 +25,7 @@ trait HandlesTokenRedirects
     {
         return Url::fromString($this->getRedirectUrl($request))
             ->withQueryParameter('access_token', $token->accessToken)
-            ->withQueryParameter('exires_at', $token->token->expires_at->timestamp)
+            ->withQueryParameter('expires_at', $token->token->expires_at->timestamp)
             ->__toString();
     }
 }

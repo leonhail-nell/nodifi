@@ -31,7 +31,7 @@ Route::middleware(['universal', InitializeTenancyByDomain::class])->group(functi
     )->group(function () {
         // Inertia page routes.
         Route::inertia('/home', 'HomePage')->name('inertia.home');
-        Route::redirect('/', '/home');
+        Route::redirect('/', '/home')->name('inertia.index');
         Route::inertia('/contacts', 'ContactPage')->name('inertia.contacts');
         Route::get('/glass-guide', GlassGuidePageController::class)->name('inertia.glass-guide');
 

@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Tests\Unit\Actiuons\Tenant;
+namespace Tests\Unit\Actions\Tenant;
 
 use App\Actions\Tenant\UpdateBrandConfig;
 use InvalidArgumentException;

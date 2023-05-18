@@ -18,7 +18,7 @@ const { tenant } = useSharedData();
 const form = useForm({
   email: '',
   password: '',
-  remember: false,
+  remember: true,
   type: useQuery('type'),
   redirect: useQuery('redirect'),
 });

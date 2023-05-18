@@ -1,0 +1,97 @@
+<?php
+
+declare(strict_types=1);
+
+use App\Enums\NotificationType;
+use Illuminate\Support\Facades\Route;
+use Inertia\Testing\AssertableInertia as Assert;
+use Stancl\Tenancy\Middleware\InitializeTenancyByDomain;
+use Tests\TenantedTestCase;
+
+/**
+ * @group Inertia
+ */
+class HandleInertiaRequestsTest extends TenantedTestCase
+{
+    protected function setUp(): void
+    {
+        parent::setUp();
+    }
+
+    /** @test */
+    public function it_should_contain_user_and_tenant_data()
+    {
+        $this
+            ->actingAs($this->resolveActor('admin'))
+            ->get(route('inertia.home'))
+            ->assertOk()
+            ->assertInertia(fn (Assert $page) => $page
+                ->has('tenant', fn (Assert $tenant) => $tenant
+                    ->has('id')
+                    ->has('name')
+                    ->has('domain')
+                    ->has('theme', fn (Assert $theme) => $theme
+                        ->has('logo')
+                        ->has('primaryColour')
+                        ->has('secondaryColour')
+                        ->has('tertiaryColour')
+                    )
+                )
+                ->has('user', fn (Assert $user) => $user
+                    ->where('id', '1')
+                    ->where('name', ' ')
+                    ->where('username', 'testing.admin')
+                    ->where('email', 'testing.admin@nodifi.com.au')
+                )
+                ->where('notification', null)
+            );
+    }
+
+    /** @test */
+    public function it_should_contain_notification_data_on_redirect()
+    {
+        Route::get('/redirect-with-notification', fn () => redirect(route('inertia.home'))->withNotification(NotificationType::Warning, 'Foo', 'Bar'))
+            ->middleware(['universal', InitializeTenancyByDomain::class]);
+
+        $this
+            ->actingAs($this->resolveActor('admin'))
+            ->followingRedirects()
+            ->get('/redirect-with-notification')
+            ->assertOk()
+            ->assertInertia(fn (Assert $page) => $page
+                ->has('notification', fn (Assert $notification) => $notification
+                    ->where('type', NotificationType::Warning->value)
+                    ->where('title', 'Foo')
+                    ->where('message', 'Bar')
+                )
+            );
+    }
+
+    /** @test */
+    public function it_should_provide_empty_user_when_unauthenticated()
+    {
+        $this
+            ->get(route('login'))
+            ->assertOk()
+            ->assertInertia(fn (Assert $page) => $page
+                ->has('tenant', fn (Assert $tenant) => $tenant
+                    ->has('id')
+                    ->has('name')
+                    ->has('domain')
+                    ->has('theme', fn (Assert $theme) => $theme
+                        ->has('logo')
+                        ->has('primaryColour')
+                        ->has('secondaryColour')
+                        ->has('tertiaryColour')
+                    )
+                )
+                ->has('user', fn (Assert $user) => $user
+                    ->where('id', null)
+                    ->where('name', null)
+                    ->where('username', null)
+                    ->where('email', null)
+                )
+                ->where('notification', null)
+            );
+    }
+}
