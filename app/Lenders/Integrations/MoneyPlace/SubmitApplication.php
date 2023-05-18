@@ -2,8 +2,9 @@
 
 namespace App\Lenders\Integrations\MoneyPlace;
 
+use App\Lenders\Integrations\MoneyPlace\Actions\ApplicationSubmission\EstimateQuoteApplication;
+use App\Lenders\Integrations\MoneyPlace\Actions\ApplicationSubmission\SubmitQuoteApplication;
 use App\Lenders\Integrations\MoneyPlace\Requests\SubmitApplicationRequest;
-use App\Lenders\Integrations\MoneyPlace\Requests\SubmitQuoteRequest;
 use App\Lenders\Integrations\MoneyPlace\Travelers\SubmissionTraveler;
 use App\Lenders\SubmitApplication as BaseSubmitApplication;
 use App\Lenders\SubmitsApplications;
@@ -18,7 +19,7 @@ class SubmitApplication extends BaseSubmitApplication implements SubmitsApplicat
 {
     protected function lender(): ?Lender
     {
-        return Lender::firstWhere('slug', 'wisr');
+        return Lender::firstWhere('slug', 'money-place');
     }
 
     protected function makeRequest(): ?SubmitApplicationRequest
@@ -30,7 +31,7 @@ class SubmitApplication extends BaseSubmitApplication implements SubmitsApplicat
             $traveler = App::make(Pipeline::class)
                 ->send($traveler)
                 ->through([
-                    SubmitQuoteRequest::class,
+                    SubmitQuoteApplication::class,
                     EstimateQuoteApplication::class,
                 ])
                 ->thenReturn();
@@ -59,6 +60,6 @@ class SubmitApplication extends BaseSubmitApplication implements SubmitsApplicat
 
     protected function responseId(SaloonResponse $response): string
     {
-        return $response->json('getWisrApplicationId') ?: '';
+        return $response->json('getMoneyPlaceApplicationId') ?: '';
     }
 }
