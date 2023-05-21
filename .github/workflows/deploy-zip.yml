@@ -1,0 +1,38 @@
+name: deploy
+on:
+  workflow_run:
+    workflows:
+      - build
+    types:
+      - completed
+
+jobs:
+  deploy:
+    strategy:
+      matrix:
+        php-versions: ['8.1']
+        environment: [stg]
+      fail-fast: false
+    environment: ${{matrix.environment}}
+    runs-on: ubuntu-20.04
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v3
+      # Docs: https://github.com/shivammathur/setup-php
+      - name: Setup PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php-versions }}
+      - name: Deploy
+        run: |
+          mkdir -p ~/.ssh
+          cp .github/ssh_config ~/.ssh/config
+          cp .github/known_hosts ~/.ssh/known_hosts
+          chmod 600 ~/.ssh/*
+          eval `ssh-agent -s`
+          ssh-add -v - <<< "${{secrets.SSH_PRIVATE_KEY}}"
+          ssh-add -l
+          ./vendor/bin/envoy run deploy --environment=${{matrix.environment}} -vvv
+          ./vendor/bin/envoy run migrate-tenant --tenant=all --environment=${{matrix.environment}}
+          ./vendor/bin/envoy run seed-tenant --tenant=all --class="\\\\Database\\\\Seeders\\\\DatabaseSeeder" --environment=${{matrix.environment}}
+

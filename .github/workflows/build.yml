@@ -37,10 +37,11 @@ jobs:
           cd ..
           tar --exclude='.git' --exclude='node_modules' -czf archive.tar.gz nodifi-data
           mv archive.tar.gz nodifi-data/
-      - name: Release
-        uses: softprops/action-gh-release@v1
+      - name: Upload Artifact
+        uses: actions/upload-artifact@v3
         with:
-          files: archive.tar.gz
+          name: ${{github.sha}}
+          path: archive.tar.gz
 #      - name: (Container Build) Set up QEMU
 #        uses: docker/setup-qemu-action@v2
 #      - name: (Container Build) Set up Docker Buildx
