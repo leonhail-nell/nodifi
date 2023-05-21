@@ -40,7 +40,7 @@ jobs:
       - name: Upload Artifact
         uses: actions/upload-artifact@v3
         with:
-          name: ${{github.sha}}.tar.gz
+          name: ${{github.sha}}
           path: archive.tar.gz
 #      - name: (Container Build) Set up QEMU
 #        uses: docker/setup-qemu-action@v2
