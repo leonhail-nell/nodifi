@@ -129,6 +129,24 @@ function logMessage($message) {
   display summary
 @endstory
 
+@story('deploy zip')
+    ensure environment config exists
+    download artifact
+    configure app
+    migrate central database
+    mark release
+    tag release
+    bless release
+    clean up
+    link release
+    datadog env
+    restart fpm
+    reload workers
+    clean old releases
+    clean old environment files
+    display summary
+@endstory
+
 @story('rollback')
   prepare rollback
   reload fpm
@@ -246,6 +264,10 @@ function logMessage($message) {
   echo "*" > .git/info/sparse-checkout
   echo "!storage" >> .git/info/sparse-checkout
   git read-tree -mu HEAD
+@endtask
+
+@task('download artifact', ['on' => 'remote', 'parallel' => true])
+
 @endtask
 
 @task('setup storage', ['on' => 'remote', 'parallel' => true])
