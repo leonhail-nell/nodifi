@@ -38,21 +38,20 @@ jobs:
           cd ..
           tar --exclude='.git' --exclude='node_modules' -czf archive.tar.gz nodifi-data
           mv archive.tar.gz nodifi-data/
-      - name: Upload Artifact
-        uses: actions/upload-artifact@v3
-        with:
-          name: ${{github.sha}}
-          path: archive.tar.gz
-      - name: Release Name
-        run: echo "RELEASE_NAME=$(date +"%Y%m%d%H%M%S")" >> $GITHUB_ENV
-      - name: Get Release Name
-        run: echo ${{ env.RELEASE_NAME }}
-      # - name: Push Tag
-      #   # https://github.com/mathieudutour/github-tag-action
-      #   uses: mathieudutour/github-tag-action@v6.1
+      # - name: Upload Artifact
+      #   uses: actions/upload-artifact@v3
       #   with:
-      #     github_token: ${{ secrets.GITHUB_TOKEN }}
-      #     custom_tag: ${{ env.RELEASE_NAME }}
+      #     name: ${{github.sha}}
+      #     path: archive.tar.gz
+      - name: Add Release Name to Environment
+        run: echo "RELEASE_NAME=$(date +"%Y%m%d%H%M%S")" >> $GITHUB_ENV
+      - name: Push Tag
+        # https://github.com/mathieudutour/github-tag-action
+        uses: mathieudutour/github-tag-action@v6.1
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          custom_tag: ${{ env.RELEASE_NAME }}
+          dry_run: true
       # TODO: Create release: https://github.com/softprops/action-gh-release
 #      - name: (Container Build) Set up QEMU
 #        uses: docker/setup-qemu-action@v2
