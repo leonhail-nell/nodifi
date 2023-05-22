@@ -129,13 +129,12 @@ function logMessage($message) {
   display summary
 @endstory
 
-@story('deploy-zip')
+@story('deploy-release')
     ensure environment config exists
     download release
     configure app
     migrate central database
     mark release
-    tag release
     bless release
     clean up
     link release
@@ -268,6 +267,7 @@ function logMessage($message) {
 
 @task('download release', ['on' => 'remote', 'parallel' => true])
     # TODO: Download release from GitHub.
+    echo "Downloading release..."
 @endtask
 
 @task('setup storage', ['on' => 'remote', 'parallel' => true])
