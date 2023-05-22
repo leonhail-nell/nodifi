@@ -48,7 +48,7 @@ class CreateFoldersForApplication implements ShouldQueue
                 fn () => $box->createFolder($folder, $folderId)?->id,
             );
 
-            throw_unless($folderId, new Exception("Unable to create Box hierarchy ({$path})"));
+            throw_unless($folderId, new Exception("Unable to create Box hierarchy ({$path}) ({$folderId})"));
 
             return [$folder => $folderId];
         });
