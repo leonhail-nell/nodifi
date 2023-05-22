@@ -43,7 +43,16 @@ jobs:
         with:
           name: ${{github.sha}}
           path: archive.tar.gz
-      # TODO: Tag commit from CI (use Envoy task maybe?).
+      - name: Release Name
+        run: echo "RELEASE_NAME=$(date +"%Y%m%d%H%M%S")" >> $GITHUB_ENV
+      - name: Get Release Name
+        run: echo $RELEASE_NAME
+      # - name: Push Tag
+      #   # https://github.com/mathieudutour/github-tag-action
+      #   uses: mathieudutour/github-tag-action@v6.1
+      #   with:
+      #     github_token: ${{ secrets.GITHUB_TOKEN }}
+      #     custom_tag:
       # TODO: Create release: https://github.com/softprops/action-gh-release
 #      - name: (Container Build) Set up QEMU
 #        uses: docker/setup-qemu-action@v2
