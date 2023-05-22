@@ -1,10 +1,11 @@
 name: deploy-zip
 on:
   workflow_run:
-    workflows:
-      - build
-    types:
-      - completed
+    workflows: ["build"]
+    types: [completed]
+    branches:
+      # TODO: This will need to be "master"
+      - chore/cicd-for-inertia
 
 jobs:
   deploy:
@@ -24,15 +25,15 @@ jobs:
         uses: shivammathur/setup-php@v2
         with:
           php-version: ${{ matrix.php-versions }}
-      - name: Deploy
-        run: |
-          mkdir -p ~/.ssh
-          cp .github/ssh_config ~/.ssh/config
-          cp .github/known_hosts ~/.ssh/known_hosts
-          chmod 600 ~/.ssh/*
-          eval `ssh-agent -s`
-          ssh-add -v - <<< "${{secrets.SSH_PRIVATE_KEY}}"
-          ssh-add -l
-          ./vendor/bin/envoy run deploy-zip --environment=${{matrix.environment}} -vvv
-          ./vendor/bin/envoy run migrate-tenant --tenant=all --environment=${{matrix.environment}}
-          ./vendor/bin/envoy run seed-tenant --tenant=all --class="\\\\Database\\\\Seeders\\\\DatabaseSeeder" --environment=${{matrix.environment}}
+      # - name: Deploy
+      #   run: |
+      #     mkdir -p ~/.ssh
+      #     cp .github/ssh_config ~/.ssh/config
+      #     cp .github/known_hosts ~/.ssh/known_hosts
+      #     chmod 600 ~/.ssh/*
+      #     eval `ssh-agent -s`
+      #     ssh-add -v - <<< "${{secrets.SSH_PRIVATE_KEY}}"
+      #     ssh-add -l
+      #     ./vendor/bin/envoy run deploy-zip --environment=${{matrix.environment}} -vvv
+      #     ./vendor/bin/envoy run migrate-tenant --tenant=all --environment=${{matrix.environment}}
+      #     ./vendor/bin/envoy run seed-tenant --tenant=all --class="\\\\Database\\\\Seeders\\\\DatabaseSeeder" --environment=${{matrix.environment}}

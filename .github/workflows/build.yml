@@ -38,11 +38,6 @@ jobs:
           cd ..
           tar --exclude='.git' --exclude='node_modules' -czf release.tar.gz nodifi-data
           mv release.tar.gz nodifi-data/
-      # - name: Upload Artifact
-      #   uses: actions/upload-artifact@v3
-      #   with:
-      #     name: ${{github.sha}}
-      #     path: archive.tar.gz
       - name: Add Release Name to Environment
         run: echo "RELEASE_NAME=$(date +"%Y%m%d%H%M%S")" >> $GITHUB_ENV
       - name: Push Tag
@@ -57,7 +52,7 @@ jobs:
         uses: softprops/action-gh-release@v1
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
-          name: Release ${{ env.RELEASE_NAME }} of Nodifi.
+          name: ${{ env.RELEASE_NAME }}
           tag_name: ${{ env.RELEASE_NAME }}
           files: release.tar.gz
           fail_on_unmatched_files: true
