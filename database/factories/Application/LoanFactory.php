@@ -51,7 +51,7 @@ class LoanFactory extends Factory
             'bank_bsb_number' => $this->faker->word(),
             'bank_account_name' => $this->faker->word(),
             'bank_account_number' => $this->faker->word(),
-            'personal_loan_reason' => $this->faker->randomElement(config('values.person_loan_reasons')),
+            'personal_loan_reason' => $this->faker->randomElement(config('values.personal_loan_reasons')),
             'requested_broker_fee' => $this->faker->randomFloat(),
             'requested_writing_rate' => $this->faker->randomFloat(2, 0, 99),
             'customer_discount_rate' => $this->faker->randomFloat(2, 0, 99),
@@ -65,7 +65,7 @@ class LoanFactory extends Factory
             'other_lender_name' => $this->faker->word(),
             'actual_partner_split' => $this->faker->randomFloat(),
             'actual_total_amount_financed' => $this->faker->randomFloat(),
-            'lender_pepper_risk_tier' => $this->faker->randomElement(config('values.pepper_consumer.applicant_nccp.risk_tier')),
+            'lender_pepper_risk_tier' => $this->faker->randomElement(config('values.lenders.pepper.risk_tier')),
             'actual_lender' => 'angle',
         ];
     }

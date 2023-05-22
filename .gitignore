@@ -37,3 +37,5 @@ phpunit.xml
 !/db/readme.md
 .php_cs.cache
 .DS_Store
+pint.cache
+phpstan-temp

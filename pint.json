@@ -1,5 +1,6 @@
 {
     "preset": "laravel",
+    "cache-file": "pint.cache",
     "rules": {
         "ordered_imports": {
             "imports_order": ["const", "class", "function"]
