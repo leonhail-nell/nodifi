@@ -2,6 +2,7 @@ name: build
 on:
   push:
     branches:
+      # TODO: This will need to be "master"
       - chore/cicd-for-inertia
 jobs:
   build:
@@ -42,6 +43,8 @@ jobs:
         with:
           name: ${{github.sha}}
           path: archive.tar.gz
+      # TODO: Tag commit from CI (use Envoy task maybe?).
+      # TODO: Create release: https://github.com/softprops/action-gh-release
 #      - name: (Container Build) Set up QEMU
 #        uses: docker/setup-qemu-action@v2
 #      - name: (Container Build) Set up Docker Buildx

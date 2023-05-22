@@ -11,6 +11,7 @@ jobs:
     strategy:
       matrix:
         php-versions: ['8.1']
+        # TODO: This will need to be "[stg, prod]"
         environment: [stg]
       fail-fast: false
     environment: ${{matrix.environment}}
@@ -32,7 +33,6 @@ jobs:
           eval `ssh-agent -s`
           ssh-add -v - <<< "${{secrets.SSH_PRIVATE_KEY}}"
           ssh-add -l
-          ./vendor/bin/envoy run deploy --environment=${{matrix.environment}} -vvv
+          ./vendor/bin/envoy run deploy-zip --environment=${{matrix.environment}} -vvv
           ./vendor/bin/envoy run migrate-tenant --tenant=all --environment=${{matrix.environment}}
           ./vendor/bin/envoy run seed-tenant --tenant=all --class="\\\\Database\\\\Seeders\\\\DatabaseSeeder" --environment=${{matrix.environment}}
-

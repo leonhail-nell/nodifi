@@ -129,9 +129,9 @@ function logMessage($message) {
   display summary
 @endstory
 
-@story('deploy zip')
+@story('deploy-zip')
     ensure environment config exists
-    download artifact
+    download release
     configure app
     migrate central database
     mark release
@@ -266,8 +266,8 @@ function logMessage($message) {
   git read-tree -mu HEAD
 @endtask
 
-@task('download artifact', ['on' => 'remote', 'parallel' => true])
-
+@task('download release', ['on' => 'remote', 'parallel' => true])
+    # TODO: Download release from GitHub.
 @endtask
 
 @task('setup storage', ['on' => 'remote', 'parallel' => true])
