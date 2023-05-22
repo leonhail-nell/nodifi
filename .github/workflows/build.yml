@@ -36,8 +36,8 @@ jobs:
       - name: Create Tar Artifact
         run: |
           cd ..
-          tar --exclude='.git' --exclude='node_modules' -czf archive.tar.gz nodifi-data
-          mv archive.tar.gz nodifi-data/
+          tar --exclude='.git' --exclude='node_modules' -czf release.tar.gz nodifi-data
+          mv release.tar.gz nodifi-data/
       # - name: Upload Artifact
       #   uses: actions/upload-artifact@v3
       #   with:
@@ -52,7 +52,15 @@ jobs:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           custom_tag: ${{ env.RELEASE_NAME }}
           tag_prefix: ""
-      # TODO: Create release: https://github.com/softprops/action-gh-release
+      - name: Create Release
+        # https://github.com/softprops/action-gh-release
+        uses: softprops/action-gh-release@v1
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+          name: Release ${{ env.RELEASE_NAME }} of Nodifi.
+          tag_name: ${{ env.RELEASE_NAME }}
+          files: release.tar.gz
+          fail_on_unmatched_files: true
 #      - name: (Container Build) Set up QEMU
 #        uses: docker/setup-qemu-action@v2
 #      - name: (Container Build) Set up Docker Buildx
