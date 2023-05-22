@@ -17,7 +17,7 @@ jobs:
   on-success:
     strategy:
       matrix:
-        php-versions: ['8.1']
+        php-versions: ['8.2']
         # TODO: This will need to be "[stg, prod]"
         environment: [stg]
       fail-fast: false

@@ -8,15 +8,13 @@ jobs:
   build:
     strategy:
       matrix:
-        php-versions: ['8.1']
+        php-versions: ['8.2']
         node-versions: ['18']
       fail-fast: false
     runs-on: ubuntu-20.04
     steps:
       - name: Checkout
         uses: actions/checkout@v3
-        with:
-          ssh-key: "${{secrets.SSH_DEPLOY_PRIVATE_KEY}}"
       # Docs: https://github.com/shivammathur/setup-php
       - name: Setup PHP
         uses: shivammathur/setup-php@v2
