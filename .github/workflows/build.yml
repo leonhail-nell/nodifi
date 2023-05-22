@@ -51,6 +51,7 @@ jobs:
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           custom_tag: ${{ env.RELEASE_NAME }}
+          tag_prefix: ""
           dry_run: true
       # TODO: Create release: https://github.com/softprops/action-gh-release
 #      - name: (Container Build) Set up QEMU
