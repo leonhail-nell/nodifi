@@ -2,9 +2,6 @@ name: deploy-zip
 on:
   release:
     types: [created]
-    branches:
-      # TODO: This will need to be "master"
-      - chore/cicd-for-inertia
 
 jobs:
   deploy:
