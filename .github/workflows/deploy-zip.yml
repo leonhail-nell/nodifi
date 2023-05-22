@@ -1,7 +1,11 @@
 name: deploy-zip
 on:
-  release:
-    types: [created]
+  workflow_run:
+    workflows: ["build"]
+    types: [completed]
+    branches:
+      # TODO: This will need to be "master"
+      - chore/cicd-for-inertia
 
 jobs:
   deploy:

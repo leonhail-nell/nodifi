@@ -46,14 +46,16 @@ jobs:
         # https://github.com/mathieudutour/github-tag-action
         uses: mathieudutour/github-tag-action@v6.1
         with:
-          github_token: ${{ secrets.NPM_TOKEN }}
+          github_token: ${{ secrets.GITHUB_TOKEN }}
           custom_tag: ${{ env.RELEASE_NAME }}
           tag_prefix: ""
       - name: Create Release
         # https://github.com/softprops/action-gh-release
         uses: softprops/action-gh-release@v1
         with:
-          token: ${{ secrets.NPM_TOKEN }}
+          # Using the GITHUB_TOKEN here will not trigger the deploy workflow,
+          # so we use a personal access token instead.
+          token: ${{ secrets.PERSONAL_ACCESS_TOKEN }}
           name: ${{ env.RELEASE_NAME }}
           tag_name: ${{ env.RELEASE_NAME }}
           files: release.tar.gz
