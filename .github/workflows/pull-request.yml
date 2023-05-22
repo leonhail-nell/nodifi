@@ -164,6 +164,9 @@ jobs:
           SIMPLEKYC_VERIFY_API_USERNAME: "${{secrets.SIMPLEKYC_VERIFY_API_USERNAME}}"
           SIMPLEKYC_VERIFY_API_PASSWORD: ${{secrets.SIMPLEKYC_VERIFY_API_PASSWORD}}
           SIMPLEKYC_VERIFY_API_SUBSCRIPTION_KEY: ${{secrets.SIMPLEKYC_VERIFY_API_SUBSCRIPTION_KEY}}
+          MONEY3_COMPANY_NAME: ${{secrets.MONEY3_COMPANY_NAME}}
+          MONEY3_BROKER_FIRST_NAME: ${{secrets.MONEY3_BROKER_FIRST_NAME}}
+          MONEY3_BROKER_LAST_NAME: ${{secrets.MONEY3_BROKER_LAST_NAME}}
         run: |
           sudo apt-get install wkhtmltopdf -y
           php artisan test --verbose ${{ matrix.test-group }}
