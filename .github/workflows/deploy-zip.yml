@@ -1,14 +1,20 @@
 name: deploy-zip
+# TODO: This will only work once it's on the default branch.
+# on:
+#   workflow_run:
+#     workflows: ["build"]
+#     types: [completed]
+#     branches:
+#       # TODO: This will need to be "master"
+#       - chore/cicd-for-inertia
+
+# TODO: Replace this with the above once it's working.
 on:
-  workflow_run:
-    workflows: ["build"]
-    types: [completed]
-    branches:
-      # TODO: This will need to be "master"
-      - chore/cicd-for-inertia
+  release:
+    types: [created]
 
 jobs:
-  deploy:
+  on-success:
     strategy:
       matrix:
         php-versions: ['8.1']
@@ -25,6 +31,14 @@ jobs:
         uses: shivammathur/setup-php@v2
         with:
           php-version: ${{ matrix.php-versions }}
+      - name: Install dependencies
+        run: |
+          cp .env.example .env
+          composer config http-basic.nova.laravel.com ${{secrets.NOVA_USERNAME}} ${{secrets.NOVA_LICENSE_KEY}}
+          composer install --no-progress --prefer-dist --optimize-autoloader
+      - name: Deploy
+        run: |
+          echo "Hello!"
       # - name: Deploy
       #   run: |
       #     mkdir -p ~/.ssh
