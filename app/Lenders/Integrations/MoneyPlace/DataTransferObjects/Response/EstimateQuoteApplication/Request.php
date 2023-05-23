@@ -13,6 +13,8 @@ use App\Lenders\Integrations\MoneyPlace\Enum\MaritalStatus;
 use App\Lenders\Integrations\MoneyPlace\Enum\Product;
 use App\Lenders\Integrations\MoneyPlace\Enum\Purpose;
 use App\Nodifi\Money\Money;
+use Carbon\CarbonInterface;
+use Illuminate\Support\Facades\Date;
 use Illuminate\Support\Str;
 use Illuminate\Support\Stringable;
 use Spatie\DataTransferObject\FlexibleDataTransferObject;
@@ -35,7 +37,7 @@ final class Request extends FlexibleDataTransferObject
 
     public int $dependants;
 
-    public string $dob;
+    public CarbonInterface $dob;
 
     public string $email;
 
@@ -72,6 +74,7 @@ final class Request extends FlexibleDataTransferObject
             'brokerFee' => Money::make($parameters['brokerFee'] ?? null),
             'channel' => Channel::from($parameters['channel']),
             'creditCardBalance' => Money::make($parameters['creditCardBalance'] ?? null),
+            'dob' => Date::parse($parameters['dob']),
             'employment' => Employment::from($parameters['employment']),
             'maritalStatus' => MaritalStatus::from($parameters['maritalStatus']),
             'mobile' => Str::of($parameters['mobile'])->toMobileNumber(),
@@ -92,6 +95,7 @@ final class Request extends FlexibleDataTransferObject
                     'assetYear',
                     'brokerFee',
                     'creditCardBalance',
+                    'dob',
                     'dependants',
                     'employmentMonths',
                     'equifaxScore',
@@ -104,6 +108,7 @@ final class Request extends FlexibleDataTransferObject
                     'amount' => $this->amount->toFloat(),
                     'brokerFee' => $this->brokerFee->toFloat(),
                     'creditCardBalance' => $this->creditCardBalance->toFloat(),
+                    'dob' => $this->dob->format('Y-m-d'),
                     'netAnnualIncome' => $this->netAnnualIncome->toFloat(),
                     'personalLoanBalance' => $this->personalLoanBalance->toFloat(),
                     'savings' => $this->savings->toFloat(),
