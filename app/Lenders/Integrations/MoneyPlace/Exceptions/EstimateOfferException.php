@@ -27,4 +27,16 @@ class EstimateOfferException extends RuntimeException
             $response,
         );
     }
+
+    public static function noOffer(SaloonResponse $response): static
+    {
+        $mainError = $response->json('contributing_factors')
+            ? 'contributing_factors: '.json_encode($response->json('contributing_factors'))
+            : $response->json('result');
+
+        return static::fromResponse(
+            'Unable to estimate Money Place offer: '.$mainError,
+            $response,
+        );
+    }
 }
