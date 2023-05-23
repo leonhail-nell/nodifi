@@ -11,8 +11,7 @@ jobs:
     strategy:
       matrix:
         php-versions: ['8.2']
-        # TODO: This will need to be "[stg, prod]"
-        environment: [stg]
+        environment: [stg, prod]
       fail-fast: false
     environment: ${{matrix.environment}}
     runs-on: ubuntu-20.04
