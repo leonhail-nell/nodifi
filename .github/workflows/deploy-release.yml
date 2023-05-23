@@ -1,17 +1,10 @@
 name: deploy-release
-# TODO: This will only work once it's on the default branch.
-# on:
-#   workflow_run:
-#     workflows: ["build"]
-#     types: [completed]
-#     branches:
-#       # TODO: This will need to be "master"
-#       - chore/cicd-for-inertia
-
-# TODO: Replace this with the above once it's working.
 on:
-  release:
-    types: [created]
+  workflow_run:
+    workflows: ["build"]
+    types: [completed]
+    branches:
+      - master
 
 jobs:
   on-success:
