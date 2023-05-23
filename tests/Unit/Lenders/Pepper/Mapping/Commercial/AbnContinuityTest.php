@@ -11,6 +11,7 @@ use Tests\TestCase;
 
 /**
  * @group Lenders
+ * @group Lenders-Mapping
  * @group Lenders-Pepper
  * @group Lenders-PepperCommercial
  */

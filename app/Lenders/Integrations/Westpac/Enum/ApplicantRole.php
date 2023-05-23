@@ -6,10 +6,14 @@ namespace App\Lenders\Integrations\Westpac\Enum;
 
 use App\Concerns\Enum\Labellable;
 use App\Contracts\Enum\HasLabel;
+use App\Nodifi\Enum\Concerns\MapsToLender;
+use App\Nodifi\Enum\Contracts\Nodifiable;
+use App\Nodifi\Enum\Kinds\Part;
 
-enum ApplicantRole: string implements HasLabel
+enum ApplicantRole: string implements HasLabel, Nodifiable
 {
     use Labellable;
+    use MapsToLender;
 
     case Borrower = 'Borrower';
 
@@ -26,6 +30,22 @@ enum ApplicantRole: string implements HasLabel
     case AuthorisedSignatory = 'AuthorisedSignatory';
 
     case BeneficialOwner = 'BeneficialOwner';
+
+    public static function map(): array
+    {
+        return [
+            Part::applicant()->value => static::Borrower->value,
+            Part::beneficialOwner()->value => static::BeneficialOwner->value,
+            Part::director()->value => static::Director->value,
+            Part::guarantor()->value => static::Guarantor->value,
+            Part::trustee()->value => static::Trustee->value,
+        ];
+    }
+
+    public function nodifiEnum(): string
+    {
+        return Part::class;
+    }
 
     public function label(): string
     {

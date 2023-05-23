@@ -15,6 +15,13 @@ use App\Nodifi\Money\Money;
 use Illuminate\Support\Collection;
 use Tests\TenantedTestCase;
 
+/**
+ * @group Lenders
+ * @group Lenders-Mapping
+ * @group Lenders-Submission
+ * @group Lenders-Pepper
+ * @group Lenders-Pepper-Mapping
+ */
 class ServiceabilityTest extends TenantedTestCase
 {
     /** @test */

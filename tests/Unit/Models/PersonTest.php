@@ -2,6 +2,7 @@
 
 namespace Tests\Unit\Models;
 
+use App\Enum\Person\Title;
 use App\Models\Application\Application;
 use App\Models\Application\Kind;
 use App\Models\Application\Occupancy;
@@ -231,6 +232,50 @@ class PersonTest extends TenantedTestCase
         ])->hasOtherCitizenship());
 
         $this->assertTrue(Person::factory()->otherCitizenship()->make()->hasOtherCitizenship());
+    }
+
+    /**
+     * @test
+     *
+     * @dataProvider personTitleProvider
+     */
+    public function it_identifies_person_title(array $person, Title $title)
+    {
+        $this->assertSame(Person::make($person)->title, $title->name);
+    }
+
+    public function personTitleProvider(): iterable
+    {
+        yield 'Male - Unmarried' => [
+            [
+                'gender' => 'Male',
+            ],
+            Title::Mr,
+        ];
+
+        yield 'Male - Married' => [
+            [
+                'gender' => 'Male',
+                'marital_status' => 'Married',
+            ],
+            Title::Mr,
+        ];
+
+        yield 'Female - Unmarried' => [
+            [
+                'gender' => 'Female',
+                'marital_status' => 'Single',
+            ],
+            Title::Ms,
+        ];
+
+        yield 'Female - Married' => [
+            [
+                'gender' => 'Female',
+                'marital_status' => 'Married',
+            ],
+            Title::Mrs,
+        ];
     }
 
     public function applicantTypeProvider(): array

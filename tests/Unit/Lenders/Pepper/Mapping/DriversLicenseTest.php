@@ -8,6 +8,7 @@ use Tests\Unit\Lenders\Pepper\ApplicationSubmission;
 
 /**
  * @group Lenders
+ * @group Lenders-Mapping
  * @group Lenders-Submission
  * @group Lenders-Pepper
  * @group Lenders-Pepper-Mapping

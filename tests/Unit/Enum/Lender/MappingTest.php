@@ -8,6 +8,8 @@ use App\Nodifi\Enum\Values\Frequency;
 use Spatie\Enum\Enum as BaseEnum;
 use Spatie\Enum\Phpunit\EnumAssertions;
 use Tests\TestCase;
+use Tests\Unit\Enum\Lender\BackedFrequency as TestBackedFrequency;
+use Tests\Unit\Enum\Lender\BasicFrequency as TestBasicFrequency;
 
 class MappingTest extends TestCase
 {
@@ -66,6 +68,55 @@ class MappingTest extends TestCase
         $this->assertSame($expected, Mappable::fromNodifi(Frequency::{$nodifi}())->value);
     }
 
+    /**
+     * @test
+     *
+     * @dataProvider fromNativeEnumProvider
+     */
+    public function it_maps_a_native_enumeration(
+        TestBasicFrequency|TestBackedFrequency $nodifi,
+        callable $lender
+    ) {
+        EnumAssertions::assertSameEnum(
+            $lender(),
+            Mappable::fromNodifi($nodifi)
+        );
+    }
+
+    /**
+     * @test
+     *
+     * @dataProvider toNativeEnumProvider
+     */
+    public function it_maps_from_a_native_enumeration(
+        callable $lender,
+        TestBasicFrequency|TestBackedFrequency $nodifi
+    ) {
+        $this->assertSame($nodifi, $lender()->toNodifi());
+    }
+
+    public function fromNativeEnumProvider(): iterable
+    {
+        yield 'Basic - Weekly' => [TestBasicFrequency::Weekly, fn () => Mappable::firstValue()];
+        yield 'Basic - Fortnightly' => [TestBasicFrequency::Fortnightly, fn () => Mappable::secondValue()];
+        yield 'Basic - Monthly' => [TestBasicFrequency::Monthly, fn () => Mappable::thirdValue()];
+
+        yield 'Backed - Weekly' => [TestBackedFrequency::Weekly, fn () => Mappable::firstValue()];
+        yield 'Backed - Fortnightly' => [TestBackedFrequency::Fortnightly, fn () => Mappable::secondValue()];
+        yield 'Backed - Monthly' => [TestBackedFrequency::Monthly, fn () => Mappable::thirdValue()];
+    }
+
+    public function toNativeEnumProvider(): iterable
+    {
+        yield 'Basic - Weekly' => [fn () => BasicMappable::firstValue(), TestBasicFrequency::Weekly];
+        yield 'Basic - Fortnightly' => [fn () => BasicMappable::secondValue(), TestBasicFrequency::Fortnightly];
+        yield 'Basic - Monthly' => [fn () => BasicMappable::thirdValue(), TestBasicFrequency::Monthly];
+
+        yield 'Backed - Weekly' => [fn () => BackedMappable::firstValue(), TestBackedFrequency::Weekly];
+        yield 'Backed - Fortnightly' => [fn () => BackedMappable::firstValue(), TestBackedFrequency::Weekly];
+        yield 'Backed - Monthly' => [fn () => BackedMappable::firstValue(), TestBackedFrequency::Weekly];
+    }
+
     public function reverseLenderMappingProvider(): iterable
     {
         yield 'First value - weekly' => ['firstValue', 'Weekly'];
@@ -116,5 +167,53 @@ class Mappable extends BaseEnum implements Nodifiable
             'secondValue' => 'second-value',
             'thirdValue' => 'third-value',
         ];
+    }
+}
+
+/**
+ * @method static self firstValue()
+ * @method static self secondValue()
+ * @method static self thirdValue()
+ */
+class BasicMappable extends BaseEnum implements Nodifiable
+{
+    use MapsToLender;
+
+    public static function map(): array
+    {
+        return [
+            TestBasicFrequency::Weekly->name => static::firstValue()->value,
+            TestBasicFrequency::Fortnightly->name => static::secondValue()->value,
+            TestBasicFrequency::Monthly->name => static::thirdValue()->value,
+        ];
+    }
+
+    public function nodifiEnum(): string
+    {
+        return TestBasicFrequency::class;
+    }
+}
+
+/**
+ * @method static self firstValue()
+ * @method static self secondValue()
+ * @method static self thirdValue()
+ */
+class BackedMappable extends BaseEnum implements Nodifiable
+{
+    use MapsToLender;
+
+    public static function map(): array
+    {
+        return [
+            TestBackedFrequency::Weekly->name => static::firstValue()->value,
+            TestBackedFrequency::Fortnightly->name => static::secondValue()->value,
+            TestBackedFrequency::Monthly->name => static::thirdValue()->value,
+        ];
+    }
+
+    public function nodifiEnum(): string
+    {
+        return TestBackedFrequency::class;
     }
 }

@@ -5,6 +5,13 @@ namespace Tests\Unit\Lenders\Wisr\Mapping;
 use App\Lenders\Integrations\Wisr\DataTransferObjects\Applicant\Identities\Passport;
 use Tests\TestCase;
 
+/**
+ * @group Lenders
+ * @group Lenders-Mapping
+ * @group Lenders-Submission
+ * @group Lenders-Wisr
+ * @group Lenders-Wisr-Mapping
+ */
 class PassportTest extends TestCase
 {
     /** @test */

@@ -11,6 +11,7 @@ use Tests\TenantedTestCase;
 
 /**
  * @group Lenders
+ * @group Lenders-Mapping
  * @group Lenders-Submission
  * @group Lenders-Wisr
  * @group Lenders-Wisr-Mapping

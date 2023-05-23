@@ -6,6 +6,7 @@ namespace App\Lenders\Integrations\Westpac\Enum\PersonName;
 
 use App\Concerns\Enum\Labellable;
 use App\Contracts\Enum\HasLabel;
+use App\Models\Application\Person;
 
 enum Title: string implements HasLabel
 {
@@ -24,4 +25,14 @@ enum Title: string implements HasLabel
     case Prof = 'Prof';
 
     case Rev = 'Rev';
+
+    public static function fromPerson(Person $person): ?self
+    {
+        return match ($person->title) {
+            static::Mr->value => static::Mr,
+            static::Mrs->value => static::Mrs,
+            static::Ms->value => static::Ms,
+            default => null,
+        };
+    }
 }

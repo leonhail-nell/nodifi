@@ -7,6 +7,7 @@ use Tests\Unit\Lenders\Wisr\ApplicationSubmission;
 
 /**
  * @group Lenders
+ * @group Lenders-Mapping
  * @group Lenders-Submission
  * @group Lenders-Wisr
  * @group Lenders-Wisr-Mapping

@@ -15,6 +15,7 @@ use Tests\TenantedTestCase;
 
 /**
  * @group Lenders
+ * @group Lenders-Mapping
  * @group Lenders-Pepper
  * @group Lenders-PepperCommercial
  */

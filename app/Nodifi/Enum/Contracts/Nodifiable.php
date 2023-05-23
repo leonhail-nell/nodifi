@@ -4,22 +4,20 @@ namespace App\Nodifi\Enum\Contracts;
 
 use App\Nodifi\Enum\Enum;
 use Spatie\Enum\Enum as BaseEnum;
+use UnitEnum;
 
 interface Nodifiable
 {
-    /**
-     * @param  \App\Nodifi\Enum\Enum|string|null  $enum
-     */
-    public static function fromNodifi($enum = null): ?BaseEnum;
+    public static function fromNodifi(UnitEnum|BaseEnum|string|null $enum = null): UnitEnum|BaseEnum|null;
 
-    public static function lenderDefault(): ?BaseEnum;
+    public static function lenderDefault(): UnitEnum|BaseEnum|null;
 
     public static function map(): array;
 
     /**
-     * @return class-string<\App\Nodifi\Enum\Enum>
+     * @return class-string<\App\Nodifi\Enum\Enum|\UnitEnum>
      */
     public function nodifiEnum(): string;
 
-    public function toNodifi(): ?Enum;
+    public function toNodifi(): UnitEnum|Enum|null;
 }

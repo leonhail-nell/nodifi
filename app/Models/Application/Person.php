@@ -3,6 +3,7 @@
 namespace App\Models\Application;
 
 use App\Contracts\Nameable;
+use App\Enum\Person\Title;
 use App\Models\Concerns\CastsEnums;
 use App\Models\Flex\FlowStatus;
 use App\Models\Model;
@@ -394,10 +395,10 @@ class Person extends Model implements Nameable
     public function getTitleAttribute(): string
     {
         if (Gender::tryFrom($this->gender)?->equals(Gender::female() ?: false)) {
-            return (MaritalStatus::tryFrom($this->marital_status)?->equals(MaritalStatus::married()) ?: false) ? 'Mrs' : 'Ms';
+            return (MaritalStatus::tryFrom($this->marital_status)?->equals(MaritalStatus::married()) ?: false) ? Title::Mrs->name : Title::Ms->name;
         }
 
-        return 'Mr';
+        return Title::Mr->name;
     }
 
     public function hasDriversLicence(): bool
