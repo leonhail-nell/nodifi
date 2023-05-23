@@ -6,9 +6,11 @@ use App\Models\Concerns\CalculatesAge;
 use App\Models\Model;
 use App\Nodifi\Enum\Values\ResidentialCategory;
 use App\Nodifi\Enum\Values\ResidentialSituation;
+use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\MorphMany;
+use Illuminate\Support\Facades\Date;
 
 class Occupancy extends Model
 {
@@ -150,5 +152,12 @@ class Occupancy extends Model
     public function getMonthsAttribute(): int
     {
         return $this->diffDates($this->start_date, $this->end_date, true);
+    }
+
+    public function monthsActive(): Attribute
+    {
+        return Attribute::make(
+            get: fn ($value) => Date::parse($this->end_date)->diffInMonths(Date::parse($this->start_date))
+        );
     }
 }

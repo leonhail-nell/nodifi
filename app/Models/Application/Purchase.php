@@ -6,6 +6,7 @@ use App\DataTransferObjects\Lender\Purchase as LenderPurchase;
 use App\Models\Application\Concerns\ExternallyIdentifiable;
 use App\Models\Model;
 use Illuminate\Database\Eloquent\Casts\Attribute;
+use App\Nodifi\Enum\Values\Condition;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\MorphMany;
@@ -180,5 +181,10 @@ class Purchase extends Model
                 'lender' => $value ? json_encode((array) $value) : $value,
             ]
         );
+    }
+
+    public function isNew(): bool
+    {
+        return Condition::from($this->condition)->equals(Condition::new()) ?: false;
     }
 }

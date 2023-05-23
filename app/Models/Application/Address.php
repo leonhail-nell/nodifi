@@ -4,6 +4,7 @@ namespace App\Models\Application;
 
 use App\Models\Application\Concerns\ExternallyIdentifiable;
 use App\Models\Model;
+use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
@@ -151,5 +152,20 @@ class Address extends Model
     public function getAddressLine1Attribute(): string
     {
         return sprintf('%s %s %s', $this->street_number, $this->street_name, $this->street_type);
+    }
+
+    public function complete(): Attribute
+    {
+        return Attribute::make(
+            get: fn ($value) => trim(vsprintf('%s %s %s %s %s %s %s', [
+                $this->street_number,
+                $this->street_name,
+                $this->street_type,
+                $this->suburb,
+                $this->state,
+                $this->postcode,
+                $this->country,
+            ]))
+        );
     }
 }
