@@ -157,7 +157,6 @@ class EstimateOffer extends DataTransferObject
             'title' => $person->title,
             'firstName' => $person->first_name,
             'lastName' => $person->last_name,
-            'title' => $person->title,
             'dob' => $person->date_of_birth,
             'mobile' => $person->mobile_phone,
             'email' => $person->email,
