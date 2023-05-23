@@ -96,6 +96,7 @@ class SubmitQuote extends DataTransferObject
         $loan = $application->loan;
         $person = $application->primaryApplicant();
         $personIncome = $person->current_employment;
+        $purchase = $application->purchases->first();
 
         return new static([
             'channel' => Channel::broker(),
@@ -105,7 +106,7 @@ class SubmitQuote extends DataTransferObject
             'amount' => $loan->lender_submission_fields->totalAmountFinanced->toInteger(),
             'term' => $loan->lender_submission_fields->termYears(),
             'purpose' => $loan->isSecured()
-                ? Purpose::newCar()
+                ? Purpose::fromPurchaseKind($purchase->kind->id, $purchase->isNew())
                 : Purpose::fromNodifi($loan->personal_loan_reason),
             'dob' => $person->date_of_birth,
             'mobile' => $person->mobile_phone,
@@ -124,7 +125,7 @@ class SubmitQuote extends DataTransferObject
                 ? AssetPurchaseType::fromNodifi($loan->sale_type)
                 : null,
             'assetYear' => $loan->isSecured()
-                ? min(2021, max(2000, $application->purchases->first()->year_of_manufacture))
+                ? min(2021, max(2000, $purchase->year_of_manufacture))
                 : null,
             'equifaxScore' => $person->comprehensive_credit_score,
         ]);

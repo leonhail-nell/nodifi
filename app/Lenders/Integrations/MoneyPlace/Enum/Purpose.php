@@ -6,6 +6,7 @@ namespace App\Lenders\Integrations\MoneyPlace\Enum;
 
 use App\Nodifi\Enum\Concerns\MapsToLender;
 use App\Nodifi\Enum\Contracts\Nodifiable;
+use App\Nodifi\Enum\Kinds\Purchase as NodifiPurchase;
 use App\Nodifi\Enum\Values\PersonalLoanReason as NodifiPersonalLoanReason;
 use Spatie\Enum\Enum;
 
@@ -71,8 +72,28 @@ class Purpose extends Enum implements Nodifiable
             NodifiPersonalLoanReason::motorOrLeisureVehicle()->value => static::trailer()->value,
             NodifiPersonalLoanReason::furnitureandAppliances()->value => static::homeFurnishing()->value,
             NodifiPersonalLoanReason::solarEnergy()->value => static::solarAndRenewableEnergy()->value,
-            NodifiPersonalLoanReason::vehicleRepairs()->value => static::vehicleMaintenance()->value,
+            NodifiPurchase::motorVehicle()->value => static::usedCar()->value,
+            NodifiPurchase::boatMoared()->value => static::boat()->value,
+            NodifiPurchase::boatTrailered()->value => static::boat()->value,
+            NodifiPurchase::camperTrailer()->value => static::caravan()->value,
+            NodifiPurchase::caravan()->value => static::caravan()->value,
+            NodifiPurchase::horseFloat()->value => static::trailer()->value,
+            NodifiPurchase::jetski()->value => static::boat()->value,
+            NodifiPurchase::lightTrailer()->value => static::trailer()->value,
+            NodifiPurchase::marineEngine()->value => static::boat()->value,
+            NodifiPurchase::motorbikeRoadRegistered()->value => static::motorbike()->value,
+            NodifiPurchase::motorhome()->value => static::caravan()->value,
+            NodifiPurchase::trailBikeUnregistered()->value => static::motorbike()->value,
         ];
+    }
+
+    public static function fromPurchaseKind(NodifiPurchase|string|null $purchaseKind, bool|null $new): ?Enum
+    {
+        if (NodifiPurchase::tryFrom($purchaseKind)->equals(NodifiPurchase::motorVehicle()) && $new) {
+            return static::newCar();
+        }
+
+        return static::fromNodifi($purchaseKind);
     }
 
     public function nodifiEnum(): string
