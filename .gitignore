@@ -6,6 +6,8 @@
 .idea/
 .DS_Store
 box_private_key.pem
+generated.d.ts
+routes.d.ts
 
 /coverage
 /node_modules
@@ -15,7 +17,7 @@ box_private_key.pem
 /public/release
 /public/storage
 /public/vendor/xhprof
-/public/mix-manifext.json
+/public/mix-manifest.json
 /storage/*.key
 /storage/tenant*
 /vendor
