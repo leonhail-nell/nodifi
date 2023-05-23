@@ -1,6 +1,5 @@
 <?php
 
-use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\BoxController;
 use Illuminate\Support\Facades\Route;
 
@@ -15,10 +14,6 @@ use Illuminate\Support\Facades\Route;
 |
 */
 
-Route::redirect('/', 'login');
-
-Route::get('login', [LoginController::class, 'showLoginForm']);
-Route::post('login', [LoginController::class, 'login']);
-Route::post('logout', [LoginController::class, 'logout']);
+Route::redirect('/', 'admin/login');
 
 Route::get('/box/{folder}/{token}', [BoxController::class, 'index']);
