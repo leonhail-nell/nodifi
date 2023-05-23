@@ -4,6 +4,7 @@ namespace App\Nodifi\Services;
 
 use App\Jobs\LenderSubmitApplication as LenderSubmitApplicationJob;
 use App\Lenders\Exceptions\LenderSubmissionException;
+use App\Lenders\Integrations\MoneyPlace\SubmitApplication as MoneyPlaceSubmitApplication;
 use App\Lenders\Integrations\Morris\SubmitApplication as MorrisSubmitApplication;
 use App\Lenders\Integrations\NowFinance\SubmitApplication as NowFinanceSubmitApplication;
 use App\Lenders\Integrations\Pepper\Commercial\SubmitApplication as PepperCommercialSubmitApplication;
@@ -128,6 +129,7 @@ class LenderSubmitService extends ApplicationSubmitService
             'nod-asset-pepper' => PepperCommercialSubmitApplication::class,
             'nod-asset-pepper-consumer' => PepperConsumerSubmitApplication::class,
             'nod-asset-wisr-auto', 'nod-personal-wisr' => WisrSubmitApplication::class,
+            'api-secured-money-place' => MoneyPlaceSubmitApplication::class,
             default => throw LenderSubmissionException::unhandledLender($lenderSlug),
         };
 
