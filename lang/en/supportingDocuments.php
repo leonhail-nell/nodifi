@@ -25,6 +25,10 @@ return [
         'proof_of_property' => [
             'ratesNotice' => 'Most recent council rates notice noting applicant ownership of property.',
         ],
+
+        'other_document' => [
+            'otherDocument' => "Other documents that you think will support the application. These can include:\n- Dealer Tax Invoices\n- Proof of Address",
+        ],
     ],
 
     'label' => [
@@ -51,6 +55,10 @@ return [
         'proof_of_property' => [
             'ratesNotice' => 'Council Rates Notice',
         ],
+
+        'other_document' => [
+            'otherDocument' => 'Other Documents',
+        ],
     ],
 
     'prefix' => [
@@ -76,6 +84,10 @@ return [
 
         'proof_of_property' => [
             'ratesNotice' => 'council_rates_notice',
+        ],
+
+        'other_document' => [
+            'otherDocument' => 'other_document',
         ],
     ],
 ];

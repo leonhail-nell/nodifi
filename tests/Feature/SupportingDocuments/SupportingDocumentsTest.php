@@ -155,13 +155,15 @@ class SupportingDocumentsTest extends TenantedTestCase
             'Individual Tax Return' => ['proof_of_income', 'proof_of_income', 'Individual Tax Return', 'individual_tax_return'],
             'Notice Of Assessment' => ['proof_of_income', 'proof_of_income', 'Notice of Assessment', 'notice_of_assessment'],
             'Certified Trust Deed' => ['proof_of_income', 'proof_of_income', 'Certified Trust Deed', 'certified_trust_deed'],
+            'Other Documents' => ['other_documents', 'other_documents', 'Other Documents', 'other_document'],
         ];
     }
 
-        public function assetDocumentTypeProvider(): array
-        {
-            return [
-                'Rates notice' => ['proof_of_property', 'proof_of_property', 'Council Rates Notice', 'council_rates_notice'],
-            ];
-        }
+    public function assetDocumentTypeProvider(): array
+    {
+        return [
+            'Rates notice' => ['proof_of_property', 'proof_of_property', 'Council Rates Notice', 'council_rates_notice'],
+            'Other Documents' => ['other_documents', 'other_documents', 'Other Documents', 'other_document'],
+        ];
+    }
 }

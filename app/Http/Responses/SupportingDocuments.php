@@ -11,6 +11,7 @@ use App\Models\Application\Person;
 use App\Models\Application\Person as PersonModel;
 use App\SupportingDocuments\Requirement;
 use App\SupportingDocuments\Requirements\BankStatements;
+use App\SupportingDocuments\Requirements\OtherDocuments;
 use App\SupportingDocuments\Requirements\ProofOfIdentity;
 use App\SupportingDocuments\Requirements\ProofOfIncome;
 use App\SupportingDocuments\Requirements\ProofOfProperty;
@@ -54,6 +55,7 @@ class SupportingDocuments implements Responsable
                         'bank_statements' => BankStatements::make($person, $this->documents),
                         'proof_of_identity' => ProofOfIdentity::make($person, $this->documents, $this->primaryPerson),
                         'proof_of_income' => ProofOfIncome::make($person, $this->documents, $this->primaryPerson),
+                        'other_documents' => OtherDocuments::make($person, $this->documents, $this->primaryPerson),
                     ])
                         ->filter->requiresDocuments()
                         ->map->toArray()
@@ -71,6 +73,7 @@ class SupportingDocuments implements Responsable
                     'name' => $asset->name(),
                     'requirements' => collect([
                         'proof_of_property' => ProofOfProperty::make($asset, $this->documents),
+                        'other_documents' => OtherDocuments::make($asset, $this->documents),
                     ])
                         ->filter(fn (Requirement $requirement) => $requirement->requirements()->isNotEmpty())
                         ->map(fn (Requirement $requirement) => $requirement->toArray())
