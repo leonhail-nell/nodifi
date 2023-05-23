@@ -27,6 +27,7 @@ final class SubmitQuoteRequest extends SubmitApplicationRequest
     public function defaultHeaders(): array
     {
         return [
+            'Content-Type' => 'application/json',
             'api-key' => $this->credentials->apiKey,
         ];
     }
