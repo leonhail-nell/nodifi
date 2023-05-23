@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace App\Lenders\Integrations\MoneyPlace\DataTransferObjects\Response\EstimateQuoteApplication;
+namespace App\Lenders\Integrations\MoneyPlace\DataTransferObjects\Response\EstimateOfferApplication;
 
 use App\Http\Helpers\DataHelpers;
 use App\Nodifi\Money\Money;

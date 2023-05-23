@@ -2,7 +2,7 @@
 
 namespace App\Lenders\Integrations\MoneyPlace;
 
-use App\Lenders\Integrations\MoneyPlace\Actions\ApplicationSubmission\EstimateQuoteApplication;
+use App\Lenders\Integrations\MoneyPlace\Actions\ApplicationSubmission\EstimateOfferApplication;
 use App\Lenders\Integrations\MoneyPlace\Actions\ApplicationSubmission\SubmitQuoteApplication;
 use App\Lenders\Integrations\MoneyPlace\Requests\SubmitApplicationRequest;
 use App\Lenders\Integrations\MoneyPlace\Travelers\SubmissionTraveler;
@@ -32,7 +32,7 @@ class SubmitApplication extends BaseSubmitApplication implements SubmitsApplicat
                 ->send($traveler)
                 ->through([
                     SubmitQuoteApplication::class,
-                    EstimateQuoteApplication::class,
+                    EstimateOfferApplication::class,
                 ])
                 ->thenReturn();
 

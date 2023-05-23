@@ -5,7 +5,8 @@ declare(strict_types=1);
 namespace App\Lenders\Integrations\MoneyPlace\Requests;
 
 use App\Lenders\Integrations\MoneyPlace\Connectors\MoneyPlaceConnector;
-use App\Lenders\Integrations\MoneyPlace\DataTransferObjects\Response\EstimateQuoteApplication as EstimateQuoteApplicationResponse;
+use App\Lenders\Integrations\MoneyPlace\DataTransferObjects\EstimateOffer;
+use App\Lenders\Integrations\MoneyPlace\DataTransferObjects\Response\EstimateOfferApplication as EstimateOfferApplicationResponse;
 use App\Lenders\Requests\SubmitApplicationRequest;
 use App\Models\Application\Application;
 use Sammyjo20\Saloon\Constants\Saloon;
@@ -13,7 +14,7 @@ use Sammyjo20\Saloon\Http\SaloonResponse;
 use Sammyjo20\Saloon\Traits\Plugins\CastsToDto;
 use Sammyjo20\Saloon\Traits\Plugins\HasJsonBody;
 
-final class EstimateQuoteApplication extends SubmitApplicationRequest
+final class EstimateOfferApplication extends SubmitApplicationRequest
 {
     use CastsToDto;
     use HasJsonBody;
@@ -27,14 +28,15 @@ final class EstimateQuoteApplication extends SubmitApplicationRequest
         parent::__construct($application);
     }
 
-    protected function castToDto(SaloonResponse $response): EstimateQuoteApplicationResponse
+    protected function castToDto(SaloonResponse $response): EstimateOfferApplicationResponse
     {
-        return EstimateQuoteApplicationResponse::fromSaloon($response);
+        return EstimateOfferApplicationResponse::fromSaloon($response);
     }
 
     public function defaultHeaders(): array
     {
         return [
+            'Content-Type' => 'application/json',
             'api-key' => $this->credentials->apiKey,
         ];
     }
@@ -46,6 +48,9 @@ final class EstimateQuoteApplication extends SubmitApplicationRequest
 
     public function payload(): array
     {
-        return [];
+        return EstimateOffer::fromApplication($this->application)
+            ->withPartnerCode($this->credentials->partnerCode)
+            ->withBrokerCode($this->credentials->brokerCode)
+            ->toArray();
     }
 }

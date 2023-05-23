@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace App\Lenders\Integrations\MoneyPlace\DataTransferObjects\Response\EstimateQuoteApplication;
+namespace App\Lenders\Integrations\MoneyPlace\DataTransferObjects\Response\EstimateOfferApplication;
 
 use App\Http\Helpers\DataHelpers;
 use App\Lenders\Integrations\MoneyPlace\Enum\AddressStatus;
@@ -21,13 +21,13 @@ use Spatie\DataTransferObject\FlexibleDataTransferObject;
 
 final class Request extends FlexibleDataTransferObject
 {
-    public AddressStatus $addressStatus;
+    public ?AddressStatus $addressStatus;
 
     public Money $amount;
 
-    public AssetPurchaseType $assetPurchaseType;
+    public ?AssetPurchaseType $assetPurchaseType;
 
-    public int $assetYear;
+    public ?int $assetYear;
 
     public Money $brokerFee;
 
@@ -43,17 +43,17 @@ final class Request extends FlexibleDataTransferObject
 
     public Employment $employment;
 
-    public int $employmentMonths;
+    public ?int $employmentMonths;
 
-    public int $equifaxScore;
+    public ?int $equifaxScore;
 
-    public MaritalStatus $maritalStatus;
+    public ?MaritalStatus $maritalStatus;
 
     public Stringable $mobile;
 
     public Money $netAnnualIncome;
 
-    public string $partnerCode;
+    public ?string $partnerCode;
 
     public Money $personalLoanBalance;
 
@@ -68,20 +68,20 @@ final class Request extends FlexibleDataTransferObject
     public function __construct(array $parameters = [])
     {
         parent::__construct(array_merge($parameters, [
-            'addressStatus' => AddressStatus::from($parameters['addressStatus']),
+            'addressStatus' => AddressStatus::tryFrom($parameters['addressStatus'] ?? null),
             'amount' => Money::make($parameters['amount'] ?? null),
-            'assetPurchaseType' => AssetPurchaseType::from($parameters['assetPurchaseType']),
+            'assetPurchaseType' => AssetPurchaseType::tryFrom($parameters['assetPurchaseType'] ?? null),
             'brokerFee' => Money::make($parameters['brokerFee'] ?? null),
-            'channel' => Channel::from($parameters['channel']),
+            'channel' => Channel::tryFrom($parameters['channel'] ?? null),
             'creditCardBalance' => Money::make($parameters['creditCardBalance'] ?? null),
             'dob' => Date::parse($parameters['dob']),
-            'employment' => Employment::from($parameters['employment']),
-            'maritalStatus' => MaritalStatus::from($parameters['maritalStatus']),
+            'employment' => Employment::tryFrom($parameters['employment'] ?? null),
+            'maritalStatus' => MaritalStatus::tryFrom($parameters['maritalStatus'] ?? null),
             'mobile' => Str::of($parameters['mobile'])->toMobileNumber(),
             'netAnnualIncome' => Money::make($parameters['netAnnualIncome'] ?? null),
             'personalLoanBalance' => Money::make($parameters['personalLoanBalance'] ?? null),
-            'product' => Product::from($parameters['product']),
-            'purpose' => Purpose::from($parameters['purpose']),
+            'product' => Product::tryFrom($parameters['product'] ?? null),
+            'purpose' => Purpose::tryFrom($parameters['purpose'] ?? null),
             'savings' => Money::make($parameters['savings'] ?? null),
         ]));
     }
