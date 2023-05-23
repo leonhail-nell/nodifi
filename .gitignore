@@ -9,10 +9,13 @@ box_private_key.pem
 
 /coverage
 /node_modules
+/public/assets/css
+/public/build
 /public/hot
 /public/release
 /public/storage
 /public/vendor/xhprof
+/public/mix-manifext.json
 /storage/*.key
 /storage/tenant*
 /vendor
