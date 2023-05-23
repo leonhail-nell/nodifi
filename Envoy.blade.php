@@ -8,6 +8,10 @@ $centralDatabase ??= 'central';
 $environment ??= 'stg';
 $currentEnv ??= false;
 
+# GitHub API configuration.
+$ghToken ??= '';
+$ghApiUrl = 'https://api.github.com/repos/positivegroup/nodifi-data';
+
 if (! in_array($environment, $validEnvironments = ['stg', 'prod', 'local'])) {
   die('Invalid environment. Choose one of `'.implode('`, `', $validEnvironments));
 }
@@ -266,8 +270,43 @@ function logMessage($message) {
 @endtask
 
 @task('download release', ['on' => 'remote', 'parallel' => true])
-    # TODO: Download release from GitHub.
-    echo "Downloading release..."
+    {{ logMessage("Downloading release {$branch} from {$ghApiUrl}...") }}
+
+    if [[ -d {{ $releaseDir }} ]]; then
+      echo "Release directory already exists. Skipping."
+      exit 0
+    fi
+
+    if [[ -z "{{ $tag }}" ]]; then
+      echo 'Cannot download release. You must pass --tag=<tag>'
+      exit 1
+    fi
+
+    if [[ -z "{{ $ghToken }}" ]]; then
+      echo 'Cannot download release. You must pass a GitHub API auth token using --ghToken=<token>'
+      exit 1
+    fi
+
+    if [[ -f release.tar.gz ]]; then
+        echo 'The release asset from a previous release has not been removed. This could mean something is wrong with the script cleanup process.'
+        exit 1
+    fi
+
+    # Download release asset.
+    ASSET_URI=$(curl -s {{ $ghApiUrl }}/releases/tags/{{ $tag }} --header "Authorization: token {{ $ghToken }}" | grep "releases/assets" | sed -E 's/.*"([^"]+)".*/\1/')
+    curl -s $ASSET_URI --header "Authorization: token {{ $ghToken }}" --header "Accept: application/octet-stream" -o release.tar.gz -L
+
+    if [[ ! -f release.tar.gz ]]; then
+        echo 'Failed to download release!'
+        exit 1
+    fi
+
+    # Extract to $releaseDir.
+    mkdir {{ $releaseDir }}
+    tar -xf release.tar.gz -C {{ $releaseDir }} --strip-components 1
+
+    # Delete release asset.
+    rm release.tar.gz
 @endtask
 
 @task('setup storage', ['on' => 'remote', 'parallel' => true])
@@ -354,8 +393,7 @@ function logMessage($message) {
     exit 0
   fi
 
-  commit=`git rev-parse HEAD | tr -d '\n'`
-  release="{{ $releaseName }}.$commit ({{ $branch }})"
+  release="{{ $releaseName }} ({{ $branch }})"
 
   echo "Release is $release"
 

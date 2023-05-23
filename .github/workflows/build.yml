@@ -53,6 +53,7 @@ jobs:
         with:
           # Using the GITHUB_TOKEN here will not trigger the deploy workflow,
           # so we use a personal access token instead.
+          # TODO: Wont need this when the trigger is workflow_run
           token: ${{ secrets.PERSONAL_ACCESS_TOKEN }}
           name: ${{ env.RELEASE_NAME }}
           tag_name: ${{ env.RELEASE_NAME }}

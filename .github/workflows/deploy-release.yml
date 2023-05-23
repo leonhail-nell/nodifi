@@ -1,4 +1,4 @@
-name: deploy-zip
+name: deploy-release
 # TODO: This will only work once it's on the default branch.
 # on:
 #   workflow_run:
@@ -37,8 +37,6 @@ jobs:
           composer config http-basic.nova.laravel.com ${{secrets.NOVA_USERNAME}} ${{secrets.NOVA_LICENSE_KEY}}
           composer install --no-progress --prefer-dist --optimize-autoloader
       - name: Deploy
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           mkdir -p ~/.ssh
           cp .github/ssh_config ~/.ssh/config
@@ -47,6 +45,7 @@ jobs:
           eval `ssh-agent -s`
           ssh-add -v - <<< "${{secrets.SSH_PRIVATE_KEY}}"
           ssh-add -l
-          gh api /octocat
           LATEST_RELEASE=$(git for-each-ref --sort=-creatordate --count 1 --format="%(refname:short)" "refs/tags/")
-          echo $LATEST_RELEASE
+          ./vendor/bin/envoy run deploy-release --tag=$LATEST_RELEASE --ghToken=${{secrets.GITHUB_TOKEN}} --environment=${{matrix.environment}} -vvv
+          ./vendor/bin/envoy run migrate-tenant --tenant=all --environment=${{matrix.environment}}
+          ./vendor/bin/envoy run seed-tenant --tenant=all --class="\\\\Database\\\\Seeders\\\\DatabaseSeeder" --environment=${{matrix.environment}}
