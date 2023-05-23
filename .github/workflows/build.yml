@@ -20,7 +20,18 @@ jobs:
         uses: shivammathur/setup-php@v2
         with:
           php-version: ${{ matrix.php-versions }}
-      - name: Install PHP dependencies
+      - name: Cache PHP Dependencies
+        uses: actions/cache@v3
+        with:
+          path: ${{ steps.composer-cache.outputs.dir }}
+          key: ${{ runner.os }}-composer-${{ hashFiles('**/composer.lock') }}
+          restore-keys: ${{ runner.os }}-composer-
+      - name: Cache Node Dependencies
+        uses: actions/cache@v3
+        with:
+          path: 'node_modules'
+          key: ${{ runner.os }}-node-modules-${{ hashFiles('**/package-lock.json') }}
+      - name: Install PHP Dependencies
         run: |
           composer config http-basic.nova.laravel.com ${{secrets.NOVA_USERNAME}} ${{secrets.NOVA_LICENSE_KEY}}
           composer install --no-progress --prefer-dist --optimize-autoloader
@@ -28,11 +39,15 @@ jobs:
         uses: actions/setup-node@v3
         with:
           node-version: ${{ matrix.node-versions }}
-      - name: Install Node dependencies
+      - name: Install Node Dependencies
         run: |
           echo "//npm.pkg.github.com/:_authToken=${{secrets.NPM_TOKEN}}" > ~/.npmrc
           npm install
+      - name: Generate Front-end Assets
+        run: |
+          npm run pdf
           npm run generate
+          npm run build
       - name: Create Tar Artifact
         run: |
           cd ..
