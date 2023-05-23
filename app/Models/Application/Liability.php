@@ -191,4 +191,9 @@ class Liability extends Model
             ]
         );
     }
+
+    public function isCardsCredit(): bool
+    {
+        return LiabilityKind::tryFrom($this->kind?->parent?->name)?->equals(LiabilityKind::cardsCredit()) ?: false;
+    }
 }

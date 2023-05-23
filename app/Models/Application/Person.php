@@ -12,6 +12,7 @@ use App\Nodifi\Enum\Values\Country;
 use App\Nodifi\Enum\Values\Gender;
 use App\Nodifi\Enum\Values\MaritalStatus;
 use App\Nodifi\Enum\Values\MedicareColourOfCard;
+use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
@@ -435,4 +436,12 @@ class Person extends Model implements Nameable
             Country::newZealand(),
         ]);
     }
+
+    protected function currentEmployment(): Attribute
+    {
+        return Attribute::make(
+            get: fn ($value) => $this->incomes->filter(fn (Income $income) => $income->isCurrent() && $income->isPAYGEmployment())->first(),
+        );
+    }
+
 }
