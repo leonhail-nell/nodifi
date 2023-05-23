@@ -183,6 +183,7 @@ jobs:
           node-version: 18
       - run: echo "//npm.pkg.github.com/:_authToken=${{secrets.NPM_TOKEN}}" > ~/.npmrc
       - run: npm ci
+      - run: npm generate
       - run: npm run typecheck
   lint:
     runs-on: ubuntu-20.04
