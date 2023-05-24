@@ -8,7 +8,7 @@ import { default as vRipple } from 'primevue/ripple';
 import { computed } from 'vue';
 
 const props = defineProps<{
-  // no generics fight me
+  // Any type until we can use generics
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   item: any;
   selected: string | null;
