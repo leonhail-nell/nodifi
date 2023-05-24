@@ -13,9 +13,6 @@ const { tenant, user } = useSharedData();
 
 const sidebarOpen = ref(true);
 const selectedNavItem = ref<string | null>(null);
-const navItems = navConfig;
-const tools = toolConfig;
-const userNavigation = userDropdownConfig;
 </script>
 
 <template>
@@ -87,7 +84,7 @@ const userNavigation = userDropdownConfig;
               <MenuItems
                 class="absolute right-0 z-10 mt-4 w-40 origin-top-right rounded-md bg-white py-2 shadow-lg ring-1 ring-gray-900/5 focus:outline-none"
               >
-                <MenuItem v-for="item in userNavigation" :key="item.id" v-slot="{ active }">
+                <MenuItem v-for="item in userDropdownConfig" :key="item.id" v-slot="{ active }">
                   <Link
                     :href="item.href"
                     :class="[
@@ -119,7 +116,7 @@ const userNavigation = userDropdownConfig;
                   <NavItem
                     @clicked="({ id }) => (selectedNavItem = id)"
                     :item="item"
-                    v-for="item in navItems"
+                    v-for="item in navConfig"
                     :key="item.label"
                     :selected="selectedNavItem"
                   />
@@ -131,7 +128,7 @@ const userNavigation = userDropdownConfig;
                   <NavItem
                     @clicked="({ id }) => (selectedNavItem = id)"
                     :item="item"
-                    v-for="item in tools"
+                    v-for="item in toolConfig"
                     :key="item.label"
                     :selected="selectedNavItem"
                   />
