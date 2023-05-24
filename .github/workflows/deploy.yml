@@ -9,7 +9,7 @@ jobs:
     strategy:
       matrix:
         php-versions: ['8.2']
-        environment: [stg, prod]
+        environment: [prod]
       fail-fast: false
     environment: ${{matrix.environment}}
     runs-on: ubuntu-20.04
@@ -38,4 +38,3 @@ jobs:
           ./vendor/bin/envoy run deploy --environment=${{matrix.environment}} -vvv
           ./vendor/bin/envoy run migrate-tenant --tenant=all --environment=${{matrix.environment}}
           ./vendor/bin/envoy run seed-tenant --tenant=all --class="\\\\Database\\\\Seeders\\\\DatabaseSeeder" --environment=${{matrix.environment}}
-

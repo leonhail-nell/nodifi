@@ -11,7 +11,7 @@ jobs:
     strategy:
       matrix:
         php-versions: ['8.2']
-        environment: [stg, prod]
+        environment: [stg]
       fail-fast: false
     environment: ${{matrix.environment}}
     runs-on: ubuntu-20.04
