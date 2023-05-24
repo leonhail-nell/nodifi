@@ -8,6 +8,7 @@
 box_private_key.pem
 generated.d.ts
 routes.d.ts
+resources/js/routes.json
 
 /coverage
 /node_modules
