@@ -87,10 +87,10 @@ defineExpose({
 
     <Transition
       enter-from-class="max-h-0"
-      enter-to-class="max-h-[300px]"
+      enter-to-class="max-h-80"
       enter-active-class="transition-all duration-500 ease-out"
       leave-active-class="transition-all duration-500 ease-out"
-      leave-from-class="max-h-[300px]"
+      leave-from-class="max-h-80"
       leave-to-class="max-h-0"
     >
       <DisclosurePanel class="ml-4 space-y-1 overflow-hidden transition-all">
