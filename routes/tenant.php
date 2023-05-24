@@ -29,7 +29,7 @@ Route::middleware(['universal', InitializeTenancyByDomain::class])->group(functi
         'throttle:tenant'
     )->group(function () {
         // Inertia page routes.
-        Route::inertia('/home', 'IndexPage');
+        Route::inertia('/home', 'HomePage')->name('inertia.home');
         Route::redirect('/', '/home')->name('inertia.index');
         Route::inertia('/contacts', 'ContactPage')->name('inertia.contacts');
 
