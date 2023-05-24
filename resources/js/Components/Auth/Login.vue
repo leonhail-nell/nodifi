@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { LogoComponent } from '@/Components/index';
+import { Logo } from '@/Components/index';
 import useSharedData from '@/Composables/useSharedData';
 import { isLogo } from '@/Services/logo';
 import Button from 'primevue/button';
@@ -48,7 +48,7 @@ defineEmits<{
           </div>
           <div class="mb-12 sm:mx-auto sm:w-full sm:max-w-md">
             <div class="mx-auto h-full w-52">
-              <LogoComponent :logo="isLogo(tenant.theme.logo) ? tenant.theme.logo : 'nodifi'" />
+              <Logo :logo="isLogo(tenant.theme.logo) ? tenant.theme.logo : 'nodifi'" />
             </div>
           </div>
 

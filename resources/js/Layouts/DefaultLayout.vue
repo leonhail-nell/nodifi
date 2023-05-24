@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { LogoComponent, NavItem } from '@/Components/index';
+import { Logo, NavItem } from '@/Components/index';
 import useSharedData from '@/Composables/useSharedData';
 import { isLogo } from '@/Services/logo';
 import { Menu, MenuButton, MenuItem, MenuItems } from '@headlessui/vue';
@@ -22,7 +22,7 @@ const selectedNavItem = ref<string | null>(null);
       class="fixed top-0 z-40 flex h-16 w-full shrink-0 items-center gap-x-4 border-b border-gray-100 bg-white px-4 shadow-sm sm:gap-x-6 sm:px-6 lg:px-8"
     >
       <div class="hidden h-16 w-32 shrink-0 items-center md:flex">
-        <LogoComponent :logo="isLogo(tenant.theme.logo) ? tenant.theme.logo : 'nodifi'" />
+        <Logo :logo="isLogo(tenant.theme.logo) ? tenant.theme.logo : 'nodifi'" />
       </div>
       <button type="button" class="-m-2.5 p-2.5 text-gray-700" @click="sidebarOpen = !sidebarOpen">
         <span class="sr-only">Open sidebar</span>
@@ -32,7 +32,7 @@ const selectedNavItem = ref<string | null>(null);
       <div class="h-6 w-px bg-gray-200 lg:hidden" aria-hidden="true" />
       <div class="flex flex-1 gap-x-4 self-stretch lg:gap-x-6">
         <div class="flex h-8 w-32 grow items-center justify-center self-center md:hidden">
-          <LogoComponent :logo="isLogo(tenant.theme.logo) ? tenant.theme.logo : 'nodifi'" />
+          <Logo :logo="isLogo(tenant.theme.logo) ? tenant.theme.logo : 'nodifi'" />
         </div>
         <div class="hidden flex-1 md:block"></div>
         <div class="flex items-center gap-x-4 lg:gap-x-6">

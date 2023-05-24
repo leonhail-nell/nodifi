@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { LoginForm } from '@/Components';
+import { Login } from '@/Components';
 import useQuery from '@/Composables/useQuery';
 import PlainLayout from '@/Layouts/PlainLayout.vue';
 import { Head, router, useForm } from '@inertiajs/vue3';
@@ -35,7 +35,7 @@ const submit = () => {
 <template>
   <Head title="Login" />
 
-  <LoginForm
+  <Login
     v-model:email="form.email"
     v-model:password="form.password"
     v-model:remember-me="form.remember"

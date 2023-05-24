@@ -28,7 +28,8 @@ module.exports = {
     eqeqeq: ['error', 'always'],
     'vue/eqeqeq': ['error', 'always'],
     'vue/no-required-prop-with-default': ['error'],
+    'vue/multi-word-component-names': 'off', // Low risk and prevents short component names
     'vue/no-multiple-template-root': 'off', // Not compatible with Inertia.
-    "no-undef": "off", // Not needed as typechecks pick this up.
+    'no-undef': 'off', // Not needed as typechecks pick this up.
   },
 };

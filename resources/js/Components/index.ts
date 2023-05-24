@@ -1,7 +1,7 @@
 import ForgotPassword from './Auth/ForgotPassword.vue';
-import LoginForm from './Auth/LoginForm.vue';
+import Login from './Auth/Login.vue';
 import ResetPassword from './Auth/ResetPassword.vue';
-import LogoComponent from './LogoComponent.vue';
+import Logo from './Logo.vue';
 import NavItem from './NavItem.vue';
 
-export { LogoComponent, NavItem, LoginForm, ForgotPassword, ResetPassword };
+export { Logo, NavItem, Login, ForgotPassword, ResetPassword };
