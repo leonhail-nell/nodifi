@@ -33,7 +33,6 @@ Route::middleware(['universal', InitializeTenancyByDomain::class])->group(functi
         Route::inertia('/home', 'IndexPage');
         Route::redirect('/', '/home')->name('inertia.index');
         Route::inertia('/contacts', 'ContactPage')->name('inertia.contacts');
-        Route::get('/glass-guide', GlassGuidePageController::class)->name('inertia.glass-guide');
 
         // Sanctum API routes.
         Route::prefix('api/v2')->group(function () {
