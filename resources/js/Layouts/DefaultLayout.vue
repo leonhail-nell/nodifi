@@ -4,7 +4,7 @@ import useSharedData from '@/Composables/useSharedData';
 import { isLogo } from '@/Services/logo';
 import { Menu, MenuButton, MenuItem, MenuItems } from '@headlessui/vue';
 import { Bars3Icon } from '@heroicons/vue/24/outline';
-import { ChevronDownIcon } from '@heroicons/vue/24/solid';
+import { ChevronDownIcon, UserCircleIcon } from '@heroicons/vue/24/solid';
 import { Link } from '@inertiajs/vue3';
 import { ref } from 'vue';
 import { navConfig, toolConfig, userDropdownConfig } from './NavConfig';
@@ -31,12 +31,8 @@ const selectedNavItem = ref<string | null>(null);
       <!-- SEPARATOR -->
       <div class="h-6 w-px bg-gray-200 lg:hidden" aria-hidden="true" />
       <div class="flex flex-1 gap-x-4 self-stretch lg:gap-x-6">
-        <div class="flex grow items-center justify-center md:hidden">
-          <img
-            class="h-8 w-auto"
-            src="https://nodifi.com.au/wp-content/uploads/2020/09/Nodifi-logo-dekstop-web.png"
-            alt="Your Company"
-          />
+        <div class="flex h-8 w-32 grow items-center justify-center self-center md:hidden">
+          <LogoComponent :logo="isLogo(tenant.theme.logo) ? tenant.theme.logo : 'nodifi'" />
         </div>
         <div class="hidden flex-1 md:block"></div>
         <div class="flex items-center gap-x-4 lg:gap-x-6">
@@ -46,11 +42,7 @@ const selectedNavItem = ref<string | null>(null);
           <Menu as="div" class="relative">
             <MenuButton class="-m-1.5 flex items-center p-1.5">
               <span class="sr-only">Open user menu</span>
-              <img
-                class="h-8 w-8 rounded-full bg-gray-50"
-                src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=facearea&facepad=2&w=256&h=256&q=80"
-                alt=""
-              />
+              <UserCircleIcon class="ml-2 h-8 w-8 text-gray-400" aria-hidden="true" />
               <span class="hidden lg:flex lg:items-center">
                 <span class="ml-4 text-sm font-semibold leading-6 text-gray-900" aria-hidden="true">{{
                   user.name
