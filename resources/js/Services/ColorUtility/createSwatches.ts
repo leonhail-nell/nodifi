@@ -7,17 +7,17 @@ export function createSwatches(palette: PaletteConfig) {
   const { value, valueStop } = palette;
 
   const useLightness = palette.useLightness ?? DEFAULT_PALETTE_CONFIG.useLightness;
-  const h = palette.h ?? DEFAULT_PALETTE_CONFIG.h;
-  const s = palette.s ?? DEFAULT_PALETTE_CONFIG.s;
+  const hue = palette.hue ?? DEFAULT_PALETTE_CONFIG.hue;
+  const saturation = palette.saturation ?? DEFAULT_PALETTE_CONFIG.saturation;
   const lMin = palette.lMin ?? DEFAULT_PALETTE_CONFIG.lMin;
   const lMax = palette.lMax ?? DEFAULT_PALETTE_CONFIG.lMax;
   const vS = valueStop ?? DEFAULT_STOP;
 
-  // Create hue and saturation scales based on tweaks
-  const hueScale = createHueScale(h, vS);
-  const saturationScale = createSaturationScale(s, vS);
+  // Create scales for hue & saturation
+  const hueScale = createHueScale(hue, vS);
+  const saturationScale = createSaturationScale(saturation, vS);
 
-  // Get the base hex's H/S/L values
+  // Get the base hex HSL values
   const { h: valueH, s: valueS, l: valueL } = hexToHSL(value);
 
   // Create lightness scales based on tweak + lightness/luminance of current value
@@ -33,22 +33,21 @@ export function createSwatches(palette: PaletteConfig) {
     const saturation = saturationScale[stopIndex]?.tweak ?? 0;
     const distribution = distributionScale[stopIndex]?.tweak ?? 0;
 
-    const newH = valueH + hue;
-    const newS = valueS + saturation;
-    const newL = useLightness ? distribution : lightnessFromHSLum(newH, newS, distribution);
+    const newHue = valueH + hue;
+    const newSaturation = valueS + saturation;
+    const newL = useLightness ? distribution : lightnessFromHSLum(newHue, newSaturation, distribution);
 
-    const newHex = HSLToHex(newH, newS, newL);
+    const newHex = HSLToHex(newHue, newSaturation, newL);
 
     return {
       stop,
       // Sometimes the initial value is changed slightly during conversion,
       // overriding that with the original value
       hex: stop === vS ? `#${value.toUpperCase()}` : newHex.toUpperCase(),
-      // Used in graphs
-      h: newH,
-      hScale: hue,
-      s: newS,
-      sScale: saturation,
+      hue: newHue,
+      hueScale: hue,
+      saturation: newSaturation,
+      saturationScale: saturation,
       l: newL,
     };
   });

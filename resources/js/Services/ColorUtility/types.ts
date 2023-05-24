@@ -3,8 +3,8 @@ export interface PaletteConfig {
   valueStop?: number;
   swatches?: SwatchValue[];
   useLightness?: boolean;
-  h?: number;
-  s?: number;
+  hue?: number;
+  saturation?: number;
   lMin?: number;
   lMax?: number;
 }
@@ -12,9 +12,9 @@ export interface PaletteConfig {
 export interface SwatchValue {
   hex: string;
   stop: number;
-  h: number;
-  hScale: number;
-  s: number;
-  sScale: number;
+  hue: number;
+  hueScale: number;
+  saturation: number;
+  saturationScale: number;
   l: number;
 }
