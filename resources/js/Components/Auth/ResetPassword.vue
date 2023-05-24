@@ -42,8 +42,8 @@ defineEmits<{
 
 <template>
   <div class="flex min-h-full">
-    <div class="flex min-w-full flex-col justify-center px-0 py-12 sm:px-6 lg:min-w-[45%] lg:px-24">
-      <div class="w-full sm:mx-auto sm:min-w-[400px] sm:max-w-[480px]">
+    <div class="flex min-w-full flex-col justify-center px-0 py-12 sm:px-6 lg:min-w-5/12 lg:px-24">
+      <div class="w-full sm:mx-auto sm:min-w-96 sm:max-w-md">
         <div class="relative overflow-hidden bg-white px-6 py-12 shadow sm:rounded-lg sm:px-12">
           <div v-if="loading" class="absolute left-0 top-0 h-2 w-full rounded-2xl">
             <ProgressBar mode="indeterminate" style="height: 2px"></ProgressBar>
