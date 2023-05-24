@@ -49,10 +49,9 @@ const dropdownItem = ref(null);
             <div class="mt-2">
               <Dropdown
                 class="w-full"
-                id="state"
                 v-model="dropdownItem"
                 :options="dropdownItems"
-                optionLabel="name"
+                option-label="name"
                 placeholder="Select One"
               ></Dropdown>
             </div>
@@ -126,10 +125,9 @@ const dropdownItem = ref(null);
             <div class="mt-2">
               <Dropdown
                 class="w-full"
-                id="state"
                 v-model="dropdownItem"
                 :options="dropdownItems"
-                optionLabel="name"
+                option-label="name"
                 placeholder="Select One"
               ></Dropdown>
             </div>
@@ -203,10 +201,9 @@ const dropdownItem = ref(null);
             <div class="mt-2">
               <Dropdown
                 class="w-full"
-                id="state"
                 v-model="dropdownItem"
                 :options="dropdownItems"
-                optionLabel="name"
+                option-label="name"
                 placeholder="Select One"
               ></Dropdown>
             </div>
