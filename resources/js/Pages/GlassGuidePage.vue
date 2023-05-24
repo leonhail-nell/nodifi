@@ -132,7 +132,7 @@ function onUpdateKilometers() {
 </script>
 
 <template>
-  <div class="bg-white rounded-xl drop-shadow-2 h-full nod-p-6">
+  <div class="drop-shadow-2 nod-p-6 h-full rounded-xl bg-white">
     <Head title="Glass's Guide" />
     <NodModalCard v-if="vehicleInfoModalOpen" @closed="vehicleInfoModalOpen = false">
       <template #header>
@@ -145,8 +145,8 @@ function onUpdateKilometers() {
       </template>
     </NodModalCard>
     <div class="nod-flex nod-h-full nod-flex-col">
-      <NodText type="display2" class="text-center mb-6">Glass's Guide</NodText>
-      <div class="bg-primary-6 p-6 rounded-xl nod-flex-1">
+      <NodText type="display2" class="mb-6 text-center">Glass's Guide</NodText>
+      <div class="bg-primary-6 nod-flex-1 rounded-xl p-6">
         <GlassesGuide
           :year="selectedYear"
           :manufacturer="selectedManufacturer"
