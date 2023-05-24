@@ -1,5 +1,5 @@
 import { createSwatches } from './ColorUtility/createSwatches';
-import { PaletteConfig } from './CreateSwatches/types';
+import { PaletteConfig } from './ColorUtility/types';
 /**
  * Provides global functions for setting CSS color variables.
  */
@@ -47,7 +47,7 @@ export default class Color {
 
   private static setColor(variable: string, color: string) {
     const hex = this.validateHexCode(color);
-    const swatches = this.createSwatches({ id: '1', name: 'tw-colors', value: hex.slice(1), valueStop: 500 });
+    const swatches = this.createSwatches({ value: hex.slice(1), valueStop: 500 });
     swatches.forEach((value) => {
       this.setCssVariable(`${variable}-${value.stop}`, this.convertHex(value.hex));
     });
