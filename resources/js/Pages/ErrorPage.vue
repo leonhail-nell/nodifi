@@ -27,7 +27,7 @@ defineOptions({ layout: DefaultLayout });
     </template>
     <template #footer>
       <NodButton @click="() => router.visit(route('inertia.home'))" size="large" text="Home" />
-      <NodText v-if="trace.length" class="mt-6 text-neutral-light-2" type="body6">Trace ID: {{ trace }}</NodText>
+      <NodText v-if="trace.length" class="mt-6 text-black" type="body6">Trace ID: {{ trace }}</NodText>
     </template>
   </NodMiniPage>
 </template>
