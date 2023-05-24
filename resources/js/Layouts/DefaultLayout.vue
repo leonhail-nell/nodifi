@@ -39,21 +39,6 @@ const selectedNavItem = ref<string | null>(null);
           />
         </div>
         <div class="hidden flex-1 md:block"></div>
-        <!-- TODO: ADD SEARCH - KEEP FOR STYLING -->
-        <!-- <form class="relative flex hidden flex-1 md:block" action="#" method="GET">
-          <label for="search-field" class="sr-only">Search</label>
-          <MagnifyingGlassIcon
-            class="pointer-events-none absolute inset-y-0 left-0 h-full w-5 text-gray-400"
-            aria-hidden="true"
-          />
-          <input
-            id="search-field"
-            class="block h-full w-full border-0 py-0 pl-8 pr-0 text-gray-900 placeholder:text-gray-400 focus:ring-0 focus-visible:outline-none sm:text-sm"
-            placeholder="Search..."
-            type="search"
-            name="search"
-          />
-        </form> -->
         <div class="flex items-center gap-x-4 lg:gap-x-6">
           <!-- SEPARATOR -->
           <div class="hidden lg:block lg:h-6 lg:w-px lg:bg-gray-200" aria-hidden="true" />
