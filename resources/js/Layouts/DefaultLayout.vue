@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Logo, NavItem } from '@/Components/index';
+import { LogoComponent, NavItem } from '@/Components/index';
 import useSharedData from '@/Composables/useSharedData';
 import { isLogo } from '@/Services/logo';
 import { Menu, MenuButton, MenuItem, MenuItems } from '@headlessui/vue';
@@ -22,7 +22,7 @@ const selectedNavItem = ref<string | null>(null);
       class="fixed top-0 z-40 flex h-16 w-full shrink-0 items-center gap-x-4 border-b border-gray-100 bg-white px-4 shadow-sm sm:gap-x-6 sm:px-6 lg:px-8"
     >
       <div class="hidden h-16 w-32 shrink-0 items-center md:flex">
-        <Logo :logo="isLogo(tenant.theme.logo) ? tenant.theme.logo : 'nodifi'" />
+        <LogoComponent :logo="isLogo(tenant.theme.logo) ? tenant.theme.logo : 'nodifi'" />
       </div>
       <button type="button" class="-m-2.5 p-2.5 text-gray-700" @click="sidebarOpen = !sidebarOpen">
         <span class="sr-only">Open sidebar</span>

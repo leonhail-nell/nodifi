@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Logo } from '@/Components/index';
+import { LogoComponent } from '@/Components/index';
 import useSharedData from '@/Composables/useSharedData';
 import { PlainLayout } from '@/Layouts';
 import { isLogo } from '@/Services/logo';
@@ -35,6 +35,8 @@ defineOptions({ layout: PlainLayout });
 defineEmits<{
   (e: 'submit-clicked'): void;
   (e: 'update:email', email: string): void;
+  (e: 'update:password', password: string): void;
+  (e: 'update:confirm-password', confirmPassword: string): void;
 }>();
 </script>
 
@@ -48,7 +50,7 @@ defineEmits<{
           </div>
           <div class="mb-12 sm:mx-auto sm:w-full sm:max-w-md">
             <div class="mx-auto h-full w-52">
-              <Logo :logo="isLogo(tenant.theme.logo) ? tenant.theme.logo : 'nodifi'" />
+              <LogoComponent :logo="isLogo(tenant.theme.logo) ? tenant.theme.logo : 'nodifi'" />
             </div>
           </div>
 
