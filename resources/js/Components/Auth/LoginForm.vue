@@ -122,36 +122,11 @@ defineEmits<{
               <Button type="submit" label="Sign In" :disabled="disabled" @click.prevent="$emit('submit-clicked')" />
             </div>
           </form>
-
-          <!-- TODO: Add MyCRM SSO - Keeping as a comment to persist styling -->
-          <!-- <div>
-            <div class="relative mt-10">
-              <div class="absolute inset-0 flex items-center" aria-hidden="true">
-                <div class="w-full border-t border-gray-200" />
-              </div>
-              <div class="relative flex justify-center text-sm font-medium leading-6">
-                <span class="select-none bg-white px-6 text-gray-900">Or continue with</span>
-              </div>
-            </div>
-
-            <div class="mt-4 grid text-xs">
-              <Button
-                label="MyCRM"
-                severity="secondary"
-                @click="$emit('secondary-button-clicked')"
-                :disabled="disabled"
-              />
-            </div>
-          </div> -->
         </div>
       </div>
     </div>
     <div class="relative hidden flex-1 lg:block">
-      <img
-        class="absolute inset-0 h-full w-full object-cover"
-        src="https://images.unsplash.com/photo-1496917756835-20cb06e75b4e?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=crop&w=1908&q=80"
-        alt=""
-      />
+      <img class="absolute inset-0 h-full w-full object-cover" src="../../../img/login-image.png" alt="" />
     </div>
   </div>
 </template>
