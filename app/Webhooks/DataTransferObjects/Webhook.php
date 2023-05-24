@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Webhooks\DataTransferObjects;
 
 use App\Events\Application\UpdatedWebhook;
+use App\Events\EventLog\Created as EventLogCreated;
 use App\Webhooks\ShouldSendWebhooks;
 use Carbon\CarbonImmutable;
 use Illuminate\Support\Facades\Date;
@@ -33,6 +34,7 @@ class Webhook extends DataTransferObject
     {
         return match ($event::class) {
             UpdatedWebhook::class => self::fromApplicationUpdated($event),
+            EventLogCreated::class => self::fromEventLogCreated($event),
             default => null,
         };
     }
@@ -44,6 +46,17 @@ class Webhook extends DataTransferObject
             'resourceType' => 'applications',
             'resourceId' => (string) $event->application->id,
             'eventType' => $event->eventName,
+        ]);
+    }
+
+    public static function fromEventlogCreated(EventLogCreated $event): self
+    {
+        return new static([
+            'resourceUrl' => route('api:v1:event-logs.read', $event->eventLog->id),
+            'resourceType' => 'eventlog',
+            'resourceId' => (string) $event->eventLog->id,
+            'eventType' => $event->eventLog->event->name,
+            'userId' => $event->eventLog->user_id,
         ]);
     }
 

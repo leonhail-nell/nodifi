@@ -2,6 +2,7 @@
 
 namespace App\Models\Application;
 
+use App\Events\EventLog\Created;
 use App\Models\Flex\Flow;
 use App\Models\Model;
 use App\User;
@@ -57,6 +58,10 @@ class EventLog extends Model
     {
         return $this->casts;
     }
+
+    protected $dispatchesEvents = [
+        'created' => Created::class,
+    ];
 
     /**
      * Return users attached.
