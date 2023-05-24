@@ -1,7 +1,6 @@
 <?php
 
 use App\Http\Controllers\Auth;
-use App\Http\Controllers\Pages\GlassGuidePageController;
 use App\Http\Middleware\EncryptCookies;
 use App\Http\Middleware\VerifyCsrfToken;
 use Illuminate\Support\Facades\Route;
