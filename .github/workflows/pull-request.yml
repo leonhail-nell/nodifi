@@ -168,5 +168,6 @@ jobs:
           MONEY3_BROKER_FIRST_NAME: ${{secrets.MONEY3_BROKER_FIRST_NAME}}
           MONEY3_BROKER_LAST_NAME: ${{secrets.MONEY3_BROKER_LAST_NAME}}
         run: |
+          sudo apt-get update
           sudo apt-get install wkhtmltopdf -y
           php artisan test --verbose ${{ matrix.test-group }}
