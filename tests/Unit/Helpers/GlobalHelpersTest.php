@@ -2,6 +2,8 @@
 
 namespace Tests\Unit\Helpers;
 
+use App\Enum\Person\Title;
+use App\Lenders\Integrations\Westpac\Enum\ApplicantRole;
 use App\Nodifi\Enum\Values\Assister;
 use Illuminate\Support\Str;
 use Spatie\Enum\Phpunit\EnumAssertions;
@@ -193,10 +195,14 @@ class GlobalHelpersTest extends TenantedTestCase
             'string',
             '',
             'AUS',
+            'Mr',
+            'Borrower',
         ], array_of_strings([
             'string',
             null,
             Str::of('Australia')->toCountryCode(), // Stringable
+            Title::Mr,
+            ApplicantRole::Borrower,
         ]));
 
         $this->assertSame([], array_of_strings([]));

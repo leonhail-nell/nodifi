@@ -177,6 +177,8 @@ if (! function_exists('array_of_strings')) {
                 ! empty($only) && ! in_array($key, $only) => $value,
                 ! empty($except) && in_array($key, $except) => $value,
                 $value instanceof Stringable => (string) $value,
+                $value instanceof BackedEnum => $value->value,
+                $value instanceof UnitEnum => $value->name,
                 is_object($value), is_array($value) => $value,
                 default => (string) $value,
             }])

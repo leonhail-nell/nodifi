@@ -1,0 +1,17 @@
+<?xml version="1.0"?>
+<Asset UniqueID="asset1">
+  <AssetType>RealEstate</AssetType>
+  <Description>This is our home</Description>
+  <Ownership UniqueID="ownership1">
+    <PercentOwned UniqueID="owner1">
+      <Reference>person1</Reference>
+      <Percent>70</Percent>
+    </PercentOwned>
+    <PercentOwned UniqueID="owner2">
+      <Reference>person2</Reference>
+      <Percent>30</Percent>
+    </PercentOwned>
+  </Ownership>
+  <RentalIncomeMonthly/>
+  <Value>1000000.00</Value>
+</Asset>

@@ -1,0 +1,44 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Lenders\Integrations\Westpac\DataTransferObjects;
+
+use App\Lenders\Integrations\Westpac\Enum;
+use App\Nodifi\Money\Money;
+
+final class FeesType extends DataTransferObject
+{
+    public string $UniqueID;
+
+    public ?Enum\FeesType $feesType;
+
+    public ?Money $amount;
+
+    public ?Enum\PaymentPeriod\PeriodUnit $periodUnit;
+
+    public ?string $description;
+
+    public ?LenderType $lender;
+
+    public ?Enum\YesNo $feeFinanced;
+
+    public ?Enum\YesNo $GSTTaxable;
+
+    public ?Enum\YesNo $feeDisclosed;
+
+    public ?Money $feeGST;
+
+    public ?Money $amountNonGST;
+
+    public ?string $accountToBeCharged;
+
+    public ?AccountType $account;
+
+    public function attributes(): array
+    {
+        return [
+            'UniqueID',
+        ];
+    }
+}
