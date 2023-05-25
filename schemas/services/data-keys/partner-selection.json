@@ -34,8 +34,7 @@
                 "nod-asset-grow",
                 "nod-asset-flexi-commercial",
                 "nod-asset-selfco-leasing",
-                "api-secured-money-place",
-                "api-unsecured-money-place",
+                "api-money-place",
                 null
             ],
             "readOnly": true

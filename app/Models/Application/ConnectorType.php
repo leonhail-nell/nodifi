@@ -30,9 +30,7 @@ class ConnectorType extends Model
 
     public const SIMPLE_KYC = 'connector-simple-kyc';
 
-    public const MONEY_PLACE_SECURED = 'connector-submission-secured-money-place';
-
-    public const MONEY_PLACE_UNSECURED = 'connector-submission-unsecured-money-place';
+    public const MONEY_PLACE = 'connector-submission-money-place';
 
     protected $fillable = [
         'name',
