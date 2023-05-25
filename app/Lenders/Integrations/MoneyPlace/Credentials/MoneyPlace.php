@@ -14,7 +14,7 @@ class MoneyPlace extends Credentials
 {
     protected string $brokerCode;
     
-    public const LENDER_QUOTE_ALGORITHM = 'api-secured-money-place';
+    public const LENDER_QUOTE_ALGORITHM = 'api-money-place';
 
     public function __construct(array $credentials = [])
     {
