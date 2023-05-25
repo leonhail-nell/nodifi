@@ -105,6 +105,14 @@ class ConnectorTypesSeeder extends Seeder
                 'lender_submission_flow_slug' => 'lender-submission-money-place',
                 'active' => true,
             ],
+            [
+                'id' => 13,
+                'name' => 'Money Place Submission - Unecured',
+                'description' => 'Submit a Money Place personal loan application',
+                'slug' => 'connector-submission-unsecured-money-place',
+                'lender_submission_flow_slug' => 'lender-submission-money-place',
+                'active' => true,
+            ],
         ]);
     }
 }

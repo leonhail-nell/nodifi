@@ -32,6 +32,8 @@ class ConnectorType extends Model
 
     public const MONEY_PLACE_SECURED = 'connector-submission-secured-money-place';
 
+    public const MONEY_PLACE_UNSECURED = 'connector-submission-unsecured-money-place';
+
     protected $fillable = [
         'name',
         'description',

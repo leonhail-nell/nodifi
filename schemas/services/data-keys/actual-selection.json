@@ -69,6 +69,7 @@
                 "nod-asset-flexi-commercial",
                 "nod-asset-selfco-leasing",
                 "api-secured-money-place",
+                "api-unsecured-money-place",
                 null
             ],
             "readOnly": true
