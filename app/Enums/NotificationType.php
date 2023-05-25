@@ -10,7 +10,10 @@ use Spatie\TypeScriptTransformer\Attributes\TypeScript;
 enum NotificationType: string
 {
     case Success = 'success';
+
     case Error = 'error';
+
     case Warning = 'warning';
+
     case Info = 'info';
 }
