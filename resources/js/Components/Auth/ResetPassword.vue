@@ -136,7 +136,11 @@ defineEmits<{
       </div>
     </div>
     <div class="relative hidden flex-1 lg:block">
-      <img class="absolute inset-0 h-full w-full object-cover" src="../../../img/login-image.png" alt="" />
+      <img
+        class="absolute inset-0 h-full w-full object-cover"
+        src="/assets/img/login-image.png"
+        alt="Man on laptop making money"
+      />
     </div>
   </div>
 </template>
