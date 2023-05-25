@@ -19,12 +19,14 @@ withDefaults(
     disabled?: boolean;
     inputError?: string;
     passwordError?: string;
+    status?: string;
   }>(),
   {
     loading: false,
     disabled: false,
     inputError: undefined,
     passwordError: undefined,
+    status: '',
   }
 );
 
@@ -71,6 +73,7 @@ defineEmits<{
                   type="text"
                 />
                 <small class="p-error" id="input-error">{{ inputError || '&nbsp;' }}</small>
+                <small class="text-primary-400" id="input-status">{{ status || '&nbsp;' }}</small>
               </div>
             </div>
 

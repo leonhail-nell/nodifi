@@ -23,7 +23,7 @@ class InertiaError implements Responsable
 
     public function toResponse($request)
     {
-        if (in_array($this->response->getStatusCode(), [500, 503, 401, 404, 403, 419])) {
+        if (in_array($this->response->getStatusCode(), [500, 503, 401, 404, 403, 419, 429])) {
             return $this->inertiaResponse($request);
         }
 

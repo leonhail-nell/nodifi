@@ -28,6 +28,7 @@ const form = useForm({
     :input-error="form.errors.email"
     :loading="form.processing"
     :disabled="form.processing"
+    :status="status"
     @submit-clicked="form.post(route('password.email'))"
   />
 </template>

@@ -1,3 +1,4 @@
+import { nodifiCloudTld } from '@/Services/domain';
 import {
   AcademicCapIcon,
   ArchiveBoxIcon,
@@ -16,7 +17,7 @@ import {
   UsersIcon,
   XCircleIcon,
 } from '@heroicons/vue/24/outline';
-import { InertiaLinkProps, Link } from '@inertiajs/vue3';
+import { InertiaLinkProps } from '@inertiajs/vue3';
 import { RouteName } from 'momentum-trail/dist/types/router';
 import type { FunctionalComponent } from 'vue';
 import { DefineComponent } from 'vue';
@@ -30,13 +31,15 @@ export type NavItemType = {
   icon: FunctionalComponent | null;
 };
 
-function navConfig(tenant: string): NavItemType[] {
+function navConfig(tenantDomain: string): NavItemType[] {
+  const href = `https://${tenantDomain.split('.')[0] ?? 'nodifi'}.${nodifiCloudTld(window.location.href)}/`;
+
   return [
-    { id: '0', href: 'inertia.home', linkElement: Link, label: 'Home', children: [], icon: HomeIcon },
+    { id: '0', href, linkElement: 'a', label: 'Home', children: [], icon: HomeIcon },
     {
       id: '1',
-      href: 'inertia.contacts',
-      linkElement: Link,
+      href,
+      linkElement: 'a',
       label: 'Contacts',
       children: [],
       icon: UsersIcon,
@@ -49,7 +52,7 @@ function navConfig(tenant: string): NavItemType[] {
       children: [
         {
           id: '2-0',
-          href: `https://${tenant}.nodificloud.com/`,
+          href,
           linkElement: 'a',
           label: 'Quote',
           children: [],
@@ -57,7 +60,7 @@ function navConfig(tenant: string): NavItemType[] {
         },
         {
           id: '2-1',
-          href: `https://${tenant}.nodificloud.com/`,
+          href,
           linkElement: 'a',
           label: 'Application',
           children: [],
@@ -65,7 +68,7 @@ function navConfig(tenant: string): NavItemType[] {
         },
         {
           id: '2-2',
-          href: `https://${tenant}.nodificloud.com/`,
+          href,
           linkElement: 'a',
           label: 'Tick n Flick',
           children: [],
@@ -73,7 +76,7 @@ function navConfig(tenant: string): NavItemType[] {
         },
         {
           id: '2-3',
-          href: `https://${tenant}.nodificloud.com/`,
+          href,
           linkElement: 'a',
           label: 'Scenario',
           children: [],
@@ -90,7 +93,7 @@ function navConfig(tenant: string): NavItemType[] {
       children: [
         {
           id: '3-0',
-          href: `https://${tenant}.nodificloud.com/`,
+          href,
           linkElement: 'a',
           label: 'Scenarios',
           children: [],
@@ -98,7 +101,7 @@ function navConfig(tenant: string): NavItemType[] {
         },
         {
           id: '3-1',
-          href: `https://${tenant}.nodificloud.com/`,
+          href,
           linkElement: 'a',
           label: 'Quotes',
           children: [],
@@ -106,7 +109,7 @@ function navConfig(tenant: string): NavItemType[] {
         },
         {
           id: '3-2',
-          href: `https://${tenant}.nodificloud.com/`,
+          href,
           linkElement: 'a',
           label: 'Drafts',
           children: [],
@@ -114,7 +117,7 @@ function navConfig(tenant: string): NavItemType[] {
         },
         {
           id: '3-3',
-          href: `https://${tenant}.nodificloud.com/`,
+          href,
           linkElement: 'a',
           label: 'Submitted',
           children: [],
@@ -122,7 +125,7 @@ function navConfig(tenant: string): NavItemType[] {
         },
         {
           id: '3-4',
-          href: `https://${tenant}.nodificloud.com/`,
+          href,
           linkElement: 'a',
           label: 'Settled',
           children: [],
@@ -130,7 +133,7 @@ function navConfig(tenant: string): NavItemType[] {
         },
         {
           id: '3-5',
-          href: `https://${tenant}.nodificloud.com/`,
+          href,
           linkElement: 'a',
           label: 'Lost',
           children: [],
@@ -138,7 +141,7 @@ function navConfig(tenant: string): NavItemType[] {
         },
         {
           id: '3-6',
-          href: `https://${tenant}.nodificloud.com/`,
+          href,
           linkElement: 'a',
           label: 'Archived',
           children: [],
@@ -150,11 +153,13 @@ function navConfig(tenant: string): NavItemType[] {
   ];
 }
 
-function toolConfig(tenant: Pick<App.Data.TenantData, 'name'>): NavItemType[] {
+function toolConfig(tenantDomain: string): NavItemType[] {
+  const href = `https://${tenantDomain.split('.')[0] ?? 'nodifi'}.${nodifiCloudTld(window.location.href)}/`;
+
   return [
     {
       id: '5',
-      href: `https://${tenant}.nodificloud.com/`,
+      href,
       linkElement: 'a',
       label: "Glass's Guide",
       children: [],
@@ -162,7 +167,7 @@ function toolConfig(tenant: Pick<App.Data.TenantData, 'name'>): NavItemType[] {
     },
     {
       id: '6',
-      href: `https://${tenant}.nodificloud.com/`,
+      href,
       linkElement: 'a',
       label: 'ABN Lookup',
       children: [],
@@ -170,7 +175,7 @@ function toolConfig(tenant: Pick<App.Data.TenantData, 'name'>): NavItemType[] {
     },
     {
       id: '7',
-      href: `https://${tenant}.nodificloud.com/`,
+      href,
       linkElement: 'a',
       label: 'Nodifi Knowledge',
       children: [],
@@ -178,7 +183,7 @@ function toolConfig(tenant: Pick<App.Data.TenantData, 'name'>): NavItemType[] {
     },
     {
       id: '8',
-      href: `https://${tenant}.nodificloud.com/`,
+      href,
       linkElement: 'a',
       label: 'Servicing Calculator',
       children: [],
@@ -186,7 +191,7 @@ function toolConfig(tenant: Pick<App.Data.TenantData, 'name'>): NavItemType[] {
     },
     {
       id: '9',
-      href: `https://${tenant}.nodificloud.com/`,
+      href,
       linkElement: 'a',
       label: 'SimplyKYC',
       children: [],

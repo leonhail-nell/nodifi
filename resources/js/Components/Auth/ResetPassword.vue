@@ -129,7 +129,12 @@ defineEmits<{
             </div>
 
             <div class="grid text-xs">
-              <Button type="submit" label="Send" :disabled="disabled" @click.prevent="$emit('submit-clicked')" />
+              <Button
+                type="submit"
+                label="Reset Password"
+                :disabled="disabled"
+                @click.prevent="$emit('submit-clicked')"
+              />
             </div>
           </form>
         </div>

@@ -30,7 +30,7 @@ export const notifications = () => {
   router.on('finish', () => {
     const { notification } = useSharedData();
 
-    if (notification.type) {
+    if (notification && notification.type) {
       displayToast(notification.type, notification.title, notification.message);
     }
   });

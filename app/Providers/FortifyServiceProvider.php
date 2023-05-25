@@ -4,8 +4,10 @@ namespace App\Providers;
 
 use App\Actions\Fortify\PrepareTokenOrAuthenticatedSession;
 use App\Actions\Fortify\ResetUserPassword;
+use App\User;
 use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\ServiceProvider;
@@ -38,6 +40,17 @@ class FortifyServiceProvider extends ServiceProvider
                 'email' => $request->input('email'),
                 'token' => $request->route('token'),
             ]);
+        });
+
+        Fortify::authenticateUsing(function (Request $request) {
+            $user = User::where('email', $request->input(Fortify::username()))
+                ->orWhere('username', $request->input(Fortify::username()))
+                ->first();
+
+            if ($user &&
+                Hash::check($request->password, $user->password)) {
+                return $user;
+            }
         });
 
         Fortify::authenticateThrough(function (Request $request) {

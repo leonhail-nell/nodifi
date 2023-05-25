@@ -43,6 +43,7 @@ const submit = () => {
     :password-error="form.errors.password"
     :disabled="form.processing"
     :loading="form.processing"
+    :status="status"
     @submit-clicked="submit"
     @forgot-password-clicked="router.visit(route('password.request'))"
   />

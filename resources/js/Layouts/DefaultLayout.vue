@@ -93,7 +93,7 @@ const selectedNavItem = ref<string | null>(null);
                   <NavItem
                     @clicked="({ id }) => (selectedNavItem = id)"
                     :item="item"
-                    v-for="item in navConfig(tenant.name)"
+                    v-for="item in navConfig(tenant.domain)"
                     :key="item.label"
                     :selected="selectedNavItem"
                   />
@@ -105,7 +105,7 @@ const selectedNavItem = ref<string | null>(null);
                   <NavItem
                     @clicked="({ id }) => (selectedNavItem = id)"
                     :item="item"
-                    v-for="item in toolConfig(tenant)"
+                    v-for="item in toolConfig(tenant.domain)"
                     :key="item.label"
                     :selected="selectedNavItem"
                   />
