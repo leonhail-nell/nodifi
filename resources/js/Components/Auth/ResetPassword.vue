@@ -143,7 +143,7 @@ defineEmits<{
     <div class="relative hidden flex-1 lg:block">
       <img
         class="absolute inset-0 h-full w-full object-cover"
-        src="/assets/img/login-image.png"
+        src="/assets/img/login-image.jpg"
         alt="Man on laptop making money"
       />
     </div>
