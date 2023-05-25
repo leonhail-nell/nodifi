@@ -1,13 +1,11 @@
 <script setup lang="ts">
 import { Disclosure, DisclosureButton, DisclosurePanel } from '@headlessui/vue';
 import { ChevronDownIcon } from '@heroicons/vue/20/solid';
-import { Link } from '@inertiajs/vue3';
 import { route } from 'momentum-trail';
 import { usePrimeVue } from 'primevue/config';
 import { default as vRipple } from 'primevue/ripple';
-import { computed } from 'vue';
 
-const props = defineProps<{
+defineProps<{
   // Any type until we can use generics
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   item: any;
@@ -19,22 +17,6 @@ const emits = defineEmits<{
   (e: 'clicked', item: any): void;
 }>();
 
-const hasActiveChild = computed(() => {
-  function hasActiveItem(items: unknown): boolean | undefined {
-    if (!Array.isArray(items)) return undefined;
-    return items.some((item: unknown) => {
-      if (typeof item === 'object' && item && 'children' in item) {
-        if ('active' in item) {
-          return item.active || hasActiveItem(item.children);
-        }
-      }
-      return undefined;
-    });
-  }
-
-  return hasActiveItem(props.item.children);
-});
-
 const $primevue = usePrimeVue();
 defineExpose({
   $primevue,
@@ -43,13 +25,14 @@ defineExpose({
 
 <template>
   <li v-if="!item.children.length" @click="emits('clicked', item)">
-    <Link
+    <component
+      :is="item.linkElement"
       :class="[
         'p-ripple group flex w-full items-center gap-x-3 rounded-l-md px-2 py-2 text-sm transition-all',
         'hover:bg-gray-200 hover:text-primary-500',
         selected === item.id ? 'bg-gray-200 text-gray-800' : 'font-normal text-gray-600',
       ]"
-      :href="item.href === '#' ? '#' : route(item.href)"
+      :href="item.linkElement === 'a' ? item.href : route(item.href)"
       v-ripple
     >
       <component
@@ -61,10 +44,10 @@ defineExpose({
         v-if="item.icon"
       ></component>
       <span>{{ item.label }}</span>
-    </Link>
+    </component>
   </li>
 
-  <Disclosure v-else v-slot="{ open }" :default-open="hasActiveChild">
+  <Disclosure v-else v-slot="{ open }" :default-open="false">
     <DisclosureButton
       :class="[
         'p-ripple group flex w-full items-center gap-x-3 rounded-md py-2 pl-2 pr-4 text-left text-sm transition-all',
@@ -100,6 +83,7 @@ defineExpose({
           v-for="child in item.children"
           :item="child"
           :key="child.href"
+          :link-element="item.linkElement"
         />
       </DisclosurePanel>
     </Transition>
