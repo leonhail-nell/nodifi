@@ -69,6 +69,7 @@ jobs:
         # https://github.com/softprops/action-gh-release
         uses: softprops/action-gh-release@v1
         with:
+          token: ${{ secrets.PERSONAL_ACCESS_TOKEN }}
           name: ${{ env.RELEASE_NAME }}
           tag_name: ${{ env.RELEASE_NAME }}
           files: release.tar.gz
