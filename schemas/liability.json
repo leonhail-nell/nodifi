@@ -173,6 +173,12 @@
           ],
           "maxLength": 20
         },
+        "lender": {
+          "type": [
+            "object",
+            "null"
+          ]
+        },
         "lender-wisr-close-account": {
           "type": [
             "null",

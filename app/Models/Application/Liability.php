@@ -2,9 +2,11 @@
 
 namespace App\Models\Application;
 
+use App\DataTransferObjects\Lender\Liability as LenderLiability;
 use App\Models\Concerns\CastsEnums;
 use App\Models\Model;
 use App\Nodifi\Enum\Kinds\Liability as LiabilityKind;
+use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\MorphMany;
@@ -38,6 +40,7 @@ class Liability extends Model
         'mortgage_structure',
         'other_institution',
         'to_be_paid_out',
+        'lender',
         'lender_wisr_close_account',
     ];
 
@@ -68,6 +71,7 @@ class Liability extends Model
         'mortgage_structure' => 'string',
         'other_institution' => 'string',
         'to_be_paid_out' => 'string',
+        'lender' => 'array',
         'lender_wisr_close_account' => 'boolean',
         'created_at' => 'datetime',
         'updated_at' => 'datetime',
@@ -171,5 +175,15 @@ class Liability extends Model
     public function getLiabilityKindAttribute(): ?LiabilityKind
     {
         return $this->getEnum(LiabilityKind::class, $this->kind_id);
+    }
+
+    protected function lender(): Attribute
+    {
+        return Attribute::make(
+            get: fn (mixed $value, array $attributes): LenderLiability => LenderLiability::fromLenderField($attributes),
+            set: fn (LenderLiability|array|null $value) => [
+                'lender' => $value ? json_encode((array) $value) : $value,
+            ]
+        );
     }
 }

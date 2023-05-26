@@ -208,6 +208,12 @@
           "example": 3686396.28,
           "format": "double"
         },
+        "lender": {
+          "type": [
+            "object",
+            "null"
+          ]
+        },
         "lender-now-finance-accommodations-payed-by-partner": {
           "type": [
             "number",

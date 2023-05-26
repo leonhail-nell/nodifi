@@ -77,6 +77,7 @@ class Business extends Model
         'nature_of_business' => 'string',
         'registered_business_name' => 'string',
         'updated_at' => 'datetime',
+        'lender' => 'array',
     ];
 
     /*
@@ -230,7 +231,7 @@ class Business extends Model
     protected function lender(): Attribute
     {
         return Attribute::make(
-            get: fn (mixed $value, array $attributes): LenderBusiness => LenderBusiness::make($attributes),
+            get: fn (mixed $value, array $attributes): LenderBusiness => LenderBusiness::fromLenderField($attributes),
             set: fn (LenderBusiness|array|null $value) => [
                 'lender' => $value ? json_encode((array) $value) : $value,
             ]

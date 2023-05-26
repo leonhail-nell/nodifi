@@ -411,6 +411,12 @@
                     ],
                     "format": "double"
                 },
+                "lender": {
+                    "type": [
+                        "object",
+                        "null"
+                    ]
+                },
                 "lender-plenti-industry": {
                     "type": [
                         "null",

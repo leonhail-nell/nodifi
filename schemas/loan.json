@@ -211,6 +211,9 @@
                 "submit-to-lender": {
                     "type": ["string", "null"]
                 },
+                "lender": {
+                    "type": ["object", "null"]
+                },
                 "lender-plenti-customer-reason": {
                     "type": ["string", "null"]
                 },

@@ -18,7 +18,6 @@ class BusinessLenderFieldTest extends TenantedTestCase
             'lender' => null,
         ]);
 
-        $this->assertInstanceOf(LenderBusiness::class, $business->lender);
         $this->assertNull($business->lender->pepper->industry);
         $this->assertNull($business->lender->pepper->mainBusinessActivity);
     }

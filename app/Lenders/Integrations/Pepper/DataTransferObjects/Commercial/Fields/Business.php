@@ -4,10 +4,11 @@ declare(strict_types=1);
 
 namespace App\Lenders\Integrations\Pepper\DataTransferObjects\Commercial\Fields;
 
+use App\DataTransferObjects\Lender\Contracts\BuildsFromAttributes;
 use App\Lenders\Integrations\Pepper\Enum\IndustryType;
 use Spatie\DataTransferObject\DataTransferObject;
 
-class Business extends DataTransferObject
+class Business extends DataTransferObject implements BuildsFromAttributes
 {
     public ?IndustryType $industry;
 

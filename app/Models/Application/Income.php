@@ -2,11 +2,13 @@
 
 namespace App\Models\Application;
 
+use App\DataTransferObjects\Lender\Income as LenderIncome;
 use App\Models\Concerns\CalculatesAge;
 use App\Models\Concerns\CastsEnums;
 use App\Models\Model;
 use App\Nodifi\Enum\Kinds\Income as IncomeKind;
 use App\Nodifi\Enum\Values\IncomeSituation;
+use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\MorphMany;
@@ -69,6 +71,7 @@ class Income extends Model
         'estimated_gap_before_in_weeks',
         'start_date',
         'end_date',
+        'lender',
         'lender_plenti_industry',
         'lender_plenti_occupation',
         'lender_now_finance_partner_employed',
@@ -135,6 +138,7 @@ class Income extends Model
         'estimated_term_in_months' => 'integer',
         'estimated_gap_before_in_weeks' => 'integer',
         'work_allowance_net_monthly' => 'double',
+        'lender' => 'array',
         'lender_plenti_industry' => 'string',
         'lender_plenti_occupation' => 'string',
         'lender_now_finance_partner_employed' => 'string',
@@ -305,5 +309,15 @@ class Income extends Model
     public function getEmployerContactPhoneAttribute(): ?string
     {
         return $this->employment_contact_phone ?: $this->contact_person_direct_mobile;
+    }
+
+    protected function lender(): Attribute
+    {
+        return Attribute::make(
+            get: fn (mixed $value, array $attributes): LenderIncome => LenderIncome::fromLenderField($attributes),
+            set: fn (LenderIncome|array|null $value) => [
+                'lender' => $value ? json_encode((array) $value) : $value,
+            ]
+        );
     }
 }

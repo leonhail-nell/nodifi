@@ -2,9 +2,11 @@
 
 namespace App\Models\Application;
 
+use App\DataTransferObjects\Lender\Expense as LenderExpense;
 use App\Models\Concerns\CastsEnums;
 use App\Models\Model;
 use App\Nodifi\Enum\Kinds\Expense as ExpenseEnum;
+use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\MorphMany;
@@ -42,6 +44,7 @@ class Expense extends Model
         'living_insurance',
         'living_education',
         'living_other_living_expenses',
+        'lender',
         'lender_now_finance_accommodations_payed_by_partner',
         'lender_now_finance_living_expenses_payed_by_partner',
         'lender_pepper_living_basic',
@@ -103,6 +106,7 @@ class Expense extends Model
         'living_insurance' => 'double',
         'living_education' => 'double',
         'living_other_living_expenses' => 'double',
+        'lender' => 'array',
         'lender_now_finance_accommodations_payed_by_partner' => 'double',
         'lender_now_finance_living_expenses_payed_by_partner' => 'double',
         'lender_pepper_living_basic' => 'double',
@@ -268,5 +272,15 @@ class Expense extends Model
     public function getExpenseKindAttribute(): ?ExpenseEnum
     {
         return $this->getEnum(ExpenseEnum::class, $this->kind_id);
+    }
+
+    protected function lender(): Attribute
+    {
+        return Attribute::make(
+            get: fn (mixed $value, array $attributes): LenderExpense => LenderExpense::fromLenderField($attributes),
+            set: fn (LenderExpense|array|null $value) => [
+                'lender' => $value ? json_encode((array) $value) : $value,
+            ]
+        );
     }
 }

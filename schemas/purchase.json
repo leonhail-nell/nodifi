@@ -354,6 +354,12 @@
           "pattern": "\\d{4}-\\d{2}-\\d{2}",
           "format": "date",
           "example": "2025-04-07"
+        },
+        "lender": {
+          "type": [
+            "object",
+            "null"
+          ]
         }
       }
     },

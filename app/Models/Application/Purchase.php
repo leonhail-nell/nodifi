@@ -2,7 +2,9 @@
 
 namespace App\Models\Application;
 
+use App\DataTransferObjects\Lender\Purchase as LenderPurchase;
 use App\Models\Model;
+use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\MorphMany;
@@ -59,6 +61,7 @@ class Purchase extends Model
         'vendor_phone',
         'build_date',
         'compliance_date',
+        'lender',
     ];
 
     /**
@@ -113,6 +116,7 @@ class Purchase extends Model
         'vendor_phone' => 'string',
         'build_date' => 'date:Y-m-d',
         'compliance_date' => 'date:Y-m-d',
+        'lender' => 'array',
     ];
 
     /*
@@ -159,5 +163,15 @@ class Purchase extends Model
     public static function foreignKeyName()
     {
         return Purchase::FOREIGN_KEY_NAME;
+    }
+
+    protected function lender(): Attribute
+    {
+        return Attribute::make(
+            get: fn (mixed $value, array $attributes): LenderPurchase => LenderPurchase::fromLenderField($attributes),
+            set: fn (LenderPurchase|array|null $value) => [
+                'lender' => $value ? json_encode((array) $value) : $value,
+            ]
+        );
     }
 }

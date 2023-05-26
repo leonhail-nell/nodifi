@@ -2,12 +2,14 @@
 
 namespace App\Models\Application;
 
+use App\DataTransferObjects\Lender\Loan as LenderLoan;
 use App\Models\Model;
 use App\Nodifi\DataTransferObjects\LenderSubmissionFields;
 use App\Nodifi\Enum\Values\Frequency;
 use App\Nodifi\Enum\Values\LoanType;
 use App\Nodifi\Enum\Values\PersonalLoanReason;
 use App\Nodifi\Support\NormalisePaymentFrequency;
+use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\MorphMany;
@@ -59,6 +61,7 @@ class Loan extends Model
         'budgeted_payment_amount',
         'finance_for_business_purposes',
         'submit_to_lender',
+        'lender',
         'lender_plenti_customer_reason',
         'lender_plenti_customer_reason_explanation',
         'lender_plenti_customer_paid_method_when_loan_due',
@@ -305,5 +308,15 @@ class Loan extends Model
                 $this->actual_monthly_payments),
             sprintf('to%s', $this->actual_payment_frequency ?? 'Monthly'),
         ]) : 0;
+    }
+
+    protected function lender(): Attribute
+    {
+        return Attribute::make(
+            get: fn (mixed $value, array $attributes): LenderLoan => LenderLoan::fromLenderField($attributes),
+            set: fn (LenderLoan|array|null $value) => [
+                'lender' => $value ? json_encode((array) $value) : $value,
+            ]
+        );
     }
 }
