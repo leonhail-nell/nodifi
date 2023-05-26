@@ -8,7 +8,7 @@ name: deploy-release
 
 on:
   release:
-    types: [created]
+    types: [published]
 
 jobs:
   on-success:
