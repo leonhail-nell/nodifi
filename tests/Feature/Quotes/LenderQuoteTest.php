@@ -39,6 +39,16 @@ class LenderQuoteTest extends TenantedTestCase
         /** @var \App\Models\Application\Application $application */
         $application = Application::factory()->consumerIndividual()->owned()->create();
 
+        if ($lender == 'api-money-place') {
+            $application->loan()->update([
+                'loan_type' => 'Unsecured',
+            ]);
+
+            $application->incomes()->first()->update([
+                'net_income' => 36500,
+            ]);
+        }
+
         $this->mockGuzzle([
             new Response(200, [], json_encode(['data' => ['token' => 'thisisthetoken']])),
             new Response(200, [], $this->fixture('lightning-response-run-quote-consumer-individual', false)),
@@ -93,6 +103,17 @@ class LenderQuoteTest extends TenantedTestCase
 
     public function lenderProvider(): iterable
     {
+        yield 'Money Place' => ['api-money-place', 'money-place-response-consumer-individual', [
+            'base-rate' => 0,
+            'customer-rate' => 8.74,
+            'term-in-months' => 60,
+            'monthly-payment' => 742.56,
+            'bank-fees' => 0,
+            'broker-fee' => 990,
+            'naf' => 35990,
+            'account-fee' => 0,
+        ]];
+
         yield 'Society One' => ['api-personal-society-one', 'society-one-response-consumer-individual', [
             'base-rate' => 0,
             'customer-rate' => 11.99,

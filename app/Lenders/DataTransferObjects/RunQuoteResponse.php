@@ -2,10 +2,10 @@
 
 namespace App\Lenders\DataTransferObjects;
 
+use App\Lenders\Integrations\MoneyPlace\DataTransferObjects\Responses\RunQuote as MoneyPlaceRunQuoteResponse;
 use App\Lenders\Integrations\NowFinance\DataTransferObjects\RunQuote as NowFinanceRunQuoteResponse;
 use App\Lenders\Integrations\Plenti\DataTransferObjects\RunQuote as PlentiRunQuoteResponse;
 use App\Lenders\Integrations\SocietyOne\DataTransferObjects\RunQuoteResponse as SocietyOneRunQuoteResponse;
-use App\Lenders\Integrations\MoneyPlace\DataTransferObjects\Responses\RunQuote as MoneyPlaceRunQuoteResponse;
 use Illuminate\Support\Facades\App;
 use Illuminate\Support\Str;
 use Spatie\DataTransferObject\FlexibleDataTransferObject;
