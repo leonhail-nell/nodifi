@@ -50,9 +50,7 @@ class RunQuoteRequest extends LenderQuoteRequest
 
     protected function castToDto(SaloonResponse $response): RunQuoteResponse
     {
-        return RunQuoteResponse::fromPlenti($response->json(), [
-            'term' => $this->application->loan->requested_term_months,
-        ]);
+        return RunQuoteResponse::fromMoneyPlace($response->json());
     }
 
     protected function payload(): array

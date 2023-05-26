@@ -5,6 +5,7 @@ namespace App\Lenders\DataTransferObjects;
 use App\Lenders\Integrations\NowFinance\DataTransferObjects\RunQuote as NowFinanceRunQuoteResponse;
 use App\Lenders\Integrations\Plenti\DataTransferObjects\RunQuote as PlentiRunQuoteResponse;
 use App\Lenders\Integrations\SocietyOne\DataTransferObjects\RunQuoteResponse as SocietyOneRunQuoteResponse;
+use App\Lenders\Integrations\MoneyPlace\DataTransferObjects\Responses\RunQuote as MoneyPlaceRunQuoteResponse;
 use Illuminate\Support\Facades\App;
 use Illuminate\Support\Str;
 use Spatie\DataTransferObject\FlexibleDataTransferObject;
@@ -13,6 +14,7 @@ use Spatie\DataTransferObject\FlexibleDataTransferObject;
  * @method static \App\Lenders\Integrations\NowFinance\DataTransferObjects\RunQuote fromNowFinance(array $parameters = []) Return a NowFinance RunQuoteResponse
  * @method static \App\Lenders\Integrations\Plenti\DataTransferObjects\RunQuote fromPlenti(array $parameters = [], array $context = []) Return a Plenti RunQuoteResponse
  * @method static \App\Lenders\Integrations\SocietyOne\DataTransferObjects\RunQuoteResponse fromSocietyOne(array $parameters = []) Return a RunQuoteResponse RunQuoteResponse
+ * @method static \App\Lenders\Integrations\MoneyPlace\DataTransferObjects\Responses\RunQuote fromMoneyPlace(array $parameters = []) Return a MoneyPlace RunQuoteResponse
  */
 class RunQuoteResponse extends FlexibleDataTransferObject
 {
@@ -38,6 +40,7 @@ class RunQuoteResponse extends FlexibleDataTransferObject
                 'SocietyOne' => SocietyOneRunQuoteResponse::class,
                 'NowFinance' => NowFinanceRunQuoteResponse::class,
                 'Plenti' => PlentiRunQuoteResponse::class,
+                'MoneyPlace' => MoneyPlaceRunQuoteResponse::class,
             };
 
             return App::make($class, [
