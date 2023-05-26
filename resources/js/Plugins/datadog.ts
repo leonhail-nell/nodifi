@@ -14,6 +14,7 @@ export const datadog = () => {
     version: import.meta.env.VITE_APP_VERSION,
     sessionSampleRate: 100,
     sessionReplaySampleRate: 100,
+    trackInteractions: true,
     trackUserInteractions: true,
     trackResources: true,
     trackLongTasks: true,
