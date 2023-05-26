@@ -2,6 +2,7 @@
 
 namespace App\SupportingDocuments\RequiredDocument;
 
+use App\Models\Application\Application;
 use App\Models\Application\Asset;
 use App\Models\Application\Person;
 use App\Nodifi\Concerns\Makeable;
@@ -15,7 +16,7 @@ abstract class RequiredDocument implements Arrayable
     use Makeable;
 
     public function __construct(
-        public readonly Asset|Person $owner,
+        public readonly Application|Asset|Person $owner,
         public readonly ?Collection $documents = new Collection,
         public readonly ?Person $primaryPerson = new Person
     ) {

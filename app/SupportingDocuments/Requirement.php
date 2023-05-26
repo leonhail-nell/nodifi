@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\SupportingDocuments;
 
+use App\Models\Application\Application;
 use App\Models\Application\Asset;
 use App\Models\Application\Person;
 use App\Nodifi\Concerns\Makeable;
@@ -17,7 +18,7 @@ abstract class Requirement implements Arrayable
     use Makeable;
 
     public function __construct(
-        public readonly Asset|Person $owner,
+        public readonly Application|Asset|Person $owner,
         public readonly ?Collection $documents = new Collection,
         public readonly ?Person $primaryPerson = new Person
     ) {

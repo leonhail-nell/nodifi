@@ -141,29 +141,63 @@ class SupportingDocumentsTest extends TenantedTestCase
         ));
     }
 
+    /**
+     * @test
+     *
+     * @dataProvider applicationDocumentTypeProvider
+     */
+    public function it_returns_existing_application_paths_when_present(
+        string $documentGroup,
+        string $documentPrefix,
+        string $documentCategory,
+        string $documentType
+    ) {
+        Storage::fake();
+
+        $application = Application::factory()->create();
+
+        Storage::putFileAs(
+            "files/{$application->guid}",
+            UploadedFile::fake()->create('applicant_Original file.pdf'),
+            $uploaded = "application_{$application->id}_{$documentPrefix}_{$documentType}_applicant_original_file.pdf"
+        );
+
+        $documents = new SupportingDocuments($application);
+
+        $this->assertTrue(in_array(
+            $uploaded,
+            $documents->toResponse(request())->getData(assoc: true)['data']["application_{$application->id}"]['requirements'][$documentCategory]['paths']
+        ));
+    }
+
     public function personDocumentTypeProvider(): array
     {
         return [
-            'Centrelink Statement' => ['bank_statements', 'bank_statement', 'Centrelink Statements', 'centrelink_statement'],
-            'Bank Statement' => ['bank_statements', 'bank_statement', 'Bank Statements', 'bank_statement'],
-            'Drivers Licence' => ['proof_of_identity', 'proof_of_identity', 'Drivers Licence', 'drivers_licence'],
-            'Medicare Card' => ['proof_of_identity', 'proof_of_identity', 'Medicare Card', 'medicare_card'],
-            'Passport' => ['proof_of_identity', 'proof_of_identity', 'Passport', 'passport'],
-            'Vevo Visa Documentation' => ['proof_of_identity', 'proof_of_identity', 'Vevo Visa Documentation', 'vevo_visa_documentation'],
-            'PAYG Payslip' => ['proof_of_income', 'proof_of_income', 'PAYG Payslip', 'payg_payslip'],
-            'Rental Income' => ['proof_of_income', 'proof_of_income', 'Rental Income Statement', 'rental_income_statement'],
-            'Individual Tax Return' => ['proof_of_income', 'proof_of_income', 'Individual Tax Return', 'individual_tax_return'],
-            'Notice Of Assessment' => ['proof_of_income', 'proof_of_income', 'Notice of Assessment', 'notice_of_assessment'],
-            'Certified Trust Deed' => ['proof_of_income', 'proof_of_income', 'Certified Trust Deed', 'certified_trust_deed'],
-            'Other Documents' => ['other_documents', 'other_documents', 'Other Documents', 'other_document'],
+            'Centrelink Statement' => ['Centrelink Statements', 'bank_statement', 'Centrelink Statements', 'centrelink_statement'],
+            'Bank Statement' => ['Bank Statements', 'bank_statement', 'Bank Statements', 'bank_statement'],
+            'Drivers Licence' => ['Drivers Licence', 'proof_of_identity', 'Drivers Licence', 'drivers_licence'],
+            'Medicare Card' => ['Medicare Card', 'proof_of_identity', 'Medicare Card', 'medicare_card'],
+            'Passport' => ['Passport', 'proof_of_identity', 'Passport', 'passport'],
+            'Vevo Visa Documentation' => ['Vevo Visa Documentation', 'proof_of_identity', 'Vevo Visa Documentation', 'vevo_visa_documentation'],
+            'PAYG Payslip' => ['PAYG Payslip', 'proof_of_income', 'PAYG Payslip', 'payg_payslip'],
+            'Rental Income' => ['Rental Income Statement', 'proof_of_income', 'Rental Income Statement', 'rental_income_statement'],
+            'Individual Tax Return' => ['Individual Tax Return', 'proof_of_income', 'Individual Tax Return', 'individual_tax_return'],
+            'Notice Of Assessment' => ['Notice of Assessment', 'proof_of_income', 'Notice of Assessment', 'notice_of_assessment'],
+            'Certified Trust Deed' => ['Certified Trust Deed', 'proof_of_income', 'Certified Trust Deed', 'certified_trust_deed'],
         ];
     }
 
     public function assetDocumentTypeProvider(): array
     {
         return [
-            'Rates notice' => ['proof_of_property', 'proof_of_property', 'Council Rates Notice', 'council_rates_notice'],
-            'Other Documents' => ['other_documents', 'other_documents', 'Other Documents', 'other_document'],
+            'Rates notice' => ['Council Rates Notice', 'proof_of_property', 'Council Rates Notice', 'council_rates_notice'],
+        ];
+    }
+
+    public function applicationDocumentTypeProvider(): array
+    {
+        return [
+            'Other Documents' => ['Other Documents', 'other_documents', 'Other Documents', 'other_document'],
         ];
     }
 }

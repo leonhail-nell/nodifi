@@ -22,6 +22,8 @@ use Illuminate\Support\Facades\Storage;
 
 class SupportingDocuments implements Responsable
 {
+    protected ?string $applicationName;
+
     protected Collection $documents;
 
     protected ?Person $primaryPerson;
@@ -33,6 +35,7 @@ class SupportingDocuments implements Responsable
 
         $this->documents = collect(Storage::allFiles("files/{$this->application->guid}"));
 
+        $this->applicationName = $this->application->applicationName();
         $this->primaryPerson = $this->application->getPrimaryPerson();
     }
 
@@ -41,7 +44,8 @@ class SupportingDocuments implements Responsable
         return response()->json([
             'data' => $this
                 ->peopleRequirements()
-                ->merge($this->assetRequirements()),
+                ->merge($this->assetRequirements())
+                ->merge($this->applicationRequirements()),
         ]);
     }
 
@@ -55,14 +59,14 @@ class SupportingDocuments implements Responsable
                         'bank_statements' => BankStatements::make($person, $this->documents),
                         'proof_of_identity' => ProofOfIdentity::make($person, $this->documents, $this->primaryPerson),
                         'proof_of_income' => ProofOfIncome::make($person, $this->documents, $this->primaryPerson),
-                        'other_documents' => OtherDocuments::make($person, $this->documents, $this->primaryPerson),
                     ])
                         ->filter->requiresDocuments()
                         ->map->toArray()
                         ->collapse()
                         ->toArray(),
                 ],
-            ]);
+            ])
+            ->toBase();
     }
 
     protected function assetRequirements(): Collection
@@ -73,14 +77,31 @@ class SupportingDocuments implements Responsable
                     'name' => $asset->name(),
                     'requirements' => collect([
                         'proof_of_property' => ProofOfProperty::make($asset, $this->documents),
-                        'other_documents' => OtherDocuments::make($asset, $this->documents),
                     ])
                         ->filter(fn (Requirement $requirement) => $requirement->requirements()->isNotEmpty())
                         ->map(fn (Requirement $requirement) => $requirement->toArray())
                         ->collapse()
                         ->toArray(),
                 ],
-            ]);
+            ])
+            ->toBase();
+    }
+
+    protected function applicationRequirements(): Collection
+    {
+
+        return collect([
+            "application_{$this->application->id}" => [
+                'name' => $this->application->applicationName(),
+                'requirements' => collect([
+                    'other_documents' => OtherDocuments::make($this->application, $this->documents),
+                ])
+                    ->filter->requiresDocuments()
+                    ->map->toArray()
+                    ->collapse()
+                    ->toArray(),
+            ],
+        ]);
     }
 
     protected function loadApplication(): void
@@ -92,14 +113,14 @@ class SupportingDocuments implements Responsable
             'people' => fn ($query) => $query->with('parentParts', 'incomes'),
         ]);
 
-        $this->application->loan->setRelation('application', $this->application);
+        $this->application->loan?->setRelation('application', $this->application);
 
-        $this->application->people->each(function (Person $person) {
+        $this->application->people?->each(function (Person $person) {
             $person->setRelation('application', $this->application);
 
             $person->incomes->each(fn (Income $income) => $income->setRelation('application', $this->application));
         });
 
-        $this->application->assets->each(fn (Asset $asset) => $asset->setRelation('application', $this->application));
+        $this->application->assets?->each(fn (Asset $asset) => $asset->setRelation('application', $this->application));
     }
 }
