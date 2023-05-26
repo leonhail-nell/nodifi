@@ -2,13 +2,14 @@
 
 namespace Tests\Feature\Quotes;
 
-use App\Models\Application\Application;
-use GuzzleHttp\Psr7\Response;
-use Illuminate\Testing\TestResponse;
+use Tests\TenantedTestCase;
+use Tests\Concerns\MocksGuzzle;
 use Sammyjo20\Saloon\Http\MockResponse;
 use Sammyjo20\SaloonLaravel\Facades\Saloon;
-use Tests\Concerns\MocksGuzzle;
-use Tests\TenantedTestCase;
+use Illuminate\Testing\TestResponse;
+use GuzzleHttp\Psr7\Response;
+use App\Models\Application\Asset;
+use App\Models\Application\Application;
 
 /**
  * This test mocks known-good responses from lenders with whom we have an API
@@ -42,11 +43,22 @@ class LenderQuoteTest extends TenantedTestCase
         if ($lender == 'api-money-place') {
             $application->loan()->update([
                 'loan_type' => 'Unsecured',
+                'requested_broker_fee' => 990,
             ]);
 
             $application->incomes()->first()->update([
                 'net_income' => 36500,
             ]);
+            
+            /** @var \App\Models\Application\Asset $asset */
+            $asset = $application->assets()->save(
+                Asset::factory()->personalAccount()->make([
+                    'asset_value' => 199000
+                ])
+            );
+
+            $asset->people()->attach($application->primaryApplicant());
+            $asset->save();
         }
 
         $this->mockGuzzle([

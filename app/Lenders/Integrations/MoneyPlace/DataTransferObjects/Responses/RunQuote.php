@@ -22,11 +22,7 @@ class RunQuote extends RunQuoteResponse
                 'brokerFee' => (float) data_get($parameters, 'result.broker_fee'),
                 'naf' => (float) data_get($parameters, 'result.funded_amount'),
                 'comparisonRate' => (float) data_get($parameters, 'result.comparison_rate'),
-            ],
-            'variables' => [
-                'monthlyAccountFee' => (float) data_get($parameters, 'data.debit_fee'),
-                'setupRiskFee' => (float) data_get($parameters, 'data.application_fee'),
-            ],
+            ]
         ]);
     }
 }
