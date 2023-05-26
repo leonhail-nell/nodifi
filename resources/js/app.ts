@@ -10,6 +10,7 @@ import 'primevue/resources/primevue.min.css';
 import { DefineComponent, createApp, h } from 'vue';
 import Toast from 'vue-toastification';
 import '../../public/css/themes/lara-light-indigo/theme.css';
+import { datadog } from './Plugins/datadog';
 import http from './Plugins/http';
 import { notifications } from './Plugins/notifications';
 
@@ -32,6 +33,7 @@ createInertiaApp({
       .use(Toast, { hideProgressBar: true })
       .use(notifications)
       .use(http)
+      .use(datadog)
       .use(PrimeVue, { ripple: true })
       .use(trail, { routes })
       .mount(el);

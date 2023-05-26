@@ -1,0 +1,24 @@
+import { datadogRum } from '@datadog/browser-rum';
+
+export const datadog = () => {
+  if (!['staging', 'production'].includes(import.meta.env.VITE_APP_ENV)) {
+    return;
+  }
+
+  datadogRum.init({
+    applicationId: '4721e2a5-7db4-431f-b08b-dc367ccc675f',
+    clientToken: 'pubb3bf8dfda1f3aca4e1a4c10f698afae7',
+    site: 'datadoghq.com',
+    service: 'inertia-frontend',
+    env: import.meta.env.VITE_APP_ENV,
+    version: import.meta.env.VITE_APP_VERSION,
+    sessionSampleRate: 100,
+    sessionReplaySampleRate: 100,
+    trackUserInteractions: true,
+    trackResources: true,
+    trackLongTasks: true,
+    defaultPrivacyLevel: 'mask-user-input',
+  });
+
+  datadogRum.startSessionReplayRecording();
+};

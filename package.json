@@ -9,6 +9,7 @@
     "generate": "php artisan typescript:transform --force --no-interaction && php artisan trail:generate && npm run lint -- --fix"
   },
   "dependencies": {
+    "@datadog/browser-rum": "^4.42.2",
     "@headlessui/vue": "^1.7.13",
     "@heroicons/vue": "^2.0.18",
     "@inertiajs/vue3": "^1.0.2",
