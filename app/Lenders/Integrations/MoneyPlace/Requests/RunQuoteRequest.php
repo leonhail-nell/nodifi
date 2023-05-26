@@ -5,7 +5,8 @@ declare(strict_types=1);
 namespace App\Lenders\Integrations\MoneyPlace\Requests;
 
 use App\Lenders\DataTransferObjects\RunQuoteResponse;
-use App\Lenders\Integrations\MoneyPlace\DataTransferObjects\SubmitQuote;
+use App\Lenders\Integrations\MoneyPlace\Connectors\MoneyPlaceConnector;
+use App\Lenders\Integrations\MoneyPlace\DataTransferObjects\RunQuote;
 use App\Lenders\Integrations\MoneyPlace\Enum\AddressStatus;
 use App\Lenders\Integrations\MoneyPlace\Enum\AssetPurchaseType;
 use App\Lenders\Integrations\MoneyPlace\Enum\Channel;
@@ -24,6 +25,8 @@ class RunQuoteRequest extends LenderQuoteRequest
 {
     use CastsToDto;
     use HasJsonBody;
+
+    protected ?string $connector = MoneyPlaceConnector::class;
 
     protected ?string $method = Saloon::POST;
 
@@ -54,7 +57,7 @@ class RunQuoteRequest extends LenderQuoteRequest
 
     protected function payload(): array
     {
-        return SubmitQuote::fromApplication($this->application)
+        return RunQuote::fromApplication($this->application)
             ->withPartnerCode(config('services.money-place.partner-code'))
             ->toArray();
     }
@@ -68,11 +71,11 @@ class RunQuoteRequest extends LenderQuoteRequest
             ],
             'channel' => [
                 'required',
-                Rule::in(Channel::toArray()),
+                Rule::in(Channel::toValues()),
             ],
             'product' => [
                 'required',
-                Rule::in(Product::toArray()),
+                Rule::in(Product::toValues()),
             ],
             'amount' => [
                 'required',
@@ -85,7 +88,7 @@ class RunQuoteRequest extends LenderQuoteRequest
             ],
             'purpose' => [
                 'required',
-                Rule::in(Purpose::toArray()),
+                Rule::in(Purpose::toValues()),
             ],
             'dob' => [
                 'required',
@@ -93,7 +96,7 @@ class RunQuoteRequest extends LenderQuoteRequest
             ],
             'marital_status' => [
                 'required',
-                Rule::in(MaritalStatus::toArray()),
+                Rule::in(MaritalStatus::toValues()),
             ],
             'dependants' => [
                 'required',
@@ -102,7 +105,7 @@ class RunQuoteRequest extends LenderQuoteRequest
             ],
             'employment' => [
                 'required',
-                Rule::in(Employment::toArray()),
+                Rule::in(Employment::toValues()),
             ],
             'net_annual_income' => [
                 'required',
@@ -126,7 +129,7 @@ class RunQuoteRequest extends LenderQuoteRequest
             ],
             'address_status' => [
                 'required',
-                Rule::in(AddressStatus::toArray()),
+                Rule::in(AddressStatus::toValues()),
             ],
             'broker_fee' => [
                 'required',
@@ -135,7 +138,7 @@ class RunQuoteRequest extends LenderQuoteRequest
             ],
             'asset_purchase_type' => [
                 'required_if:product,secured',
-                Rule::in(AssetPurchaseType::toArray()),
+                Rule::in(AssetPurchaseType::toValues()),
             ],
             'equifax_score' => [
                 'required',
