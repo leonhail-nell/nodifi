@@ -20,7 +20,7 @@ use Illuminate\Support\Str;
 use Illuminate\Support\Stringable;
 use Spatie\DataTransferObject\DataTransferObject;
 
-class SubmitQuote extends DataTransferObject
+class RunQuote extends DataTransferObject
 {
     public AddressStatus $addressStatus;
 
@@ -74,7 +74,7 @@ class SubmitQuote extends DataTransferObject
         parent::__construct(array_merge($parameters, [
             'addressStatus' => AddressStatus::from($parameters['addressStatus']),
             'amount' => Money::make($parameters['amount'] ?? null),
-            'assetPurchaseType' => AssetPurchaseType::from($parameters['assetPurchaseType']),
+            'assetPurchaseType' => AssetPurchaseType::tryFrom($parameters['assetPurchaseType'] ?? null),
             'brokerFee' => Money::make($parameters['brokerFee'] ?? null),
             'channel' => Channel::from($parameters['channel']),
             'creditCardBalance' => Money::make($parameters['creditCardBalance'] ?? null),
@@ -163,8 +163,10 @@ class SubmitQuote extends DataTransferObject
         return $this;
     }
 
-    private function term(int $years): int
+    private function term(int $months): int
     {
+        $years = (int) floor($months / 12);
+
         return DataHelpers::getTheNearestNumber([3, 5, 7], $years);
     }
 }
