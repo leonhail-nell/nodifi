@@ -50,7 +50,7 @@ jobs:
           eval `ssh-agent -s`
           ssh-add -v - <<< "${{secrets.SSH_PRIVATE_KEY}}"
           ssh-add -l
-          git fetch --all
+          git fetch --prune --unshallow --tags
           LATEST_RELEASE=$(git for-each-ref --sort=-creatordate --count 1 --format="%(refname:short)" "refs/tags/")
           echo "Deploying release for tag: $LATEST_RELEASE"
           ./vendor/bin/envoy run deploy-release --tag=$LATEST_RELEASE --ghToken=${{secrets.GITHUB_TOKEN}} --environment=${{matrix.environment}} -vvv
