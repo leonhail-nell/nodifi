@@ -129,7 +129,7 @@ class LenderSubmitService extends ApplicationSubmitService
             'nod-asset-pepper' => PepperCommercialSubmitApplication::class,
             'nod-asset-pepper-consumer' => PepperConsumerSubmitApplication::class,
             'nod-asset-wisr-auto', 'nod-personal-wisr' => WisrSubmitApplication::class,
-            'api-secured-money-place' => MoneyPlaceSubmitApplication::class,
+            'api-money-place' => MoneyPlaceSubmitApplication::class,
             default => throw LenderSubmissionException::unhandledLender($lenderSlug),
         };
 

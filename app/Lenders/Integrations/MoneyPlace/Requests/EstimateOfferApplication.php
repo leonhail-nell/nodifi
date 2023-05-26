@@ -37,7 +37,7 @@ final class EstimateOfferApplication extends SubmitApplicationRequest
     {
         return [
             'Content-Type' => 'application/json',
-            'api-key' => $this->credentials->apiKey,
+            'api-key' => config('services.money-place.api-key'),
         ];
     }
 
@@ -49,7 +49,7 @@ final class EstimateOfferApplication extends SubmitApplicationRequest
     public function payload(): array
     {
         return EstimateOffer::fromApplication($this->application)
-            ->withPartnerCode($this->credentials->partnerCode)
+            ->withPartnerCode(config('services.money-place.partner-code'))
             ->withBrokerCode($this->credentials->brokerCode)
             ->toArray();
     }

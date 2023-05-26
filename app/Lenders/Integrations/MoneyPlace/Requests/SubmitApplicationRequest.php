@@ -26,7 +26,7 @@ final class SubmitApplicationRequest extends BaseSubmitApplicationRequest
     public function defaultHeaders(): array
     {
         return [
-            'api-key' => $this->credentials->apiKey,
+            'api-key' => config('services.money-place.api-key'),
         ];
     }
 
