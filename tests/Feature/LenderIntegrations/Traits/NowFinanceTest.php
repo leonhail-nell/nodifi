@@ -45,6 +45,22 @@ class NowFinanceTest extends TenantedTestCase
         $this->assertEquals('Terrible Haircuts', $nfIncome['job_description']);
     }
 
+    /**
+     * @test
+     *
+     * @dataProvider abnProvider
+     */
+    public function it_correctly_sets_employer_australian_business_number(
+        string $abn,
+        string $expected
+    ) {
+        $income = Income::factory()->currentSelfEmployed()->make(['abn' => $abn]);
+
+        $nfIncome = $this->getEmployerIncomeDetails([$income], ['employment_status' => ['Self-Employed - Company' => 'self_employed']], '');
+
+        $this->assertEquals($expected, $nfIncome['employer_australian_business_number']);
+    }
+
     public function monthlyFrequencyValueProvider(): iterable
     {
         return [
@@ -54,6 +70,14 @@ class NowFinanceTest extends TenantedTestCase
             'Fortnightly' => ['Fortnightly', 12345.00, 5702.00],
             'Daily' => ['Daily', 543.00, 543.00],
             'Quarterly' => ['Quarterly', 123.00, 123.00],
+        ];
+    }
+
+    public function abnProvider(): iterable
+    {
+        return [
+            'Normal' => ['12345678900', '12345678900'],
+            'With Extra Spaces Between' => ['11 222 333 444', '11222333444'],
         ];
     }
 }
