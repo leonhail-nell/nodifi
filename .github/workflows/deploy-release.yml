@@ -8,7 +8,9 @@ name: deploy-release
 
 on:
   release:
-    types: [published]
+    types: [created]
+    branches:
+      - fix/deploy-release-workflow
 
 jobs:
   on-success:
