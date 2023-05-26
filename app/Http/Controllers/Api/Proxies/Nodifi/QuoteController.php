@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Api\Proxies\Nodifi;
 
 use App\Events\Services\TriggeredService;
 use App\Http\Helpers\Nodifi\Api\ProxyHelpers;
+use App\Lenders\Integrations\MoneyPlace\RunQuote as MoneyPlaceRunQuote;
 use App\Lenders\Integrations\NowFinance\RunQuote as NowFinanceRunQuote;
 use App\Lenders\Integrations\Plenti\RunQuote as PlentiRunQuote;
 use App\Lenders\Integrations\SocietyOne\RunQuoteFactory;
@@ -238,6 +239,7 @@ class QuoteController extends NodifiApiController
                         'api-personal-now-finance' => NowFinanceRunQuote::class,
                         'api-personal-society-one' => RunQuoteFactory::class,
                         'api-personal-plenti' => PlentiRunQuote::class,
+                        'api-money-place' => MoneyPlaceRunQuote::class,
                         default => null
                     };
 
