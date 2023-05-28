@@ -1,10 +1,14 @@
 name: deploy-release
+# on:
+#   workflow_run:
+#     workflows: ["build"]
+#     types: [completed]
+#     branches:
+#       - master
+
 on:
-  workflow_run:
-    workflows: ["build"]
-    types: [completed]
-    branches:
-      - master
+  release:
+    types: [created]
 
 jobs:
   on-success:
