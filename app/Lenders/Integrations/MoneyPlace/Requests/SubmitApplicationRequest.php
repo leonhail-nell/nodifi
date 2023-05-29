@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Lenders\Integrations\MoneyPlace\Requests;
 
 use App\Lenders\Integrations\MoneyPlace\Connectors\MoneyPlaceConnector;
+use App\Lenders\Integrations\MoneyPlace\DataTransferObjects\SubmitApplication;
 use App\Lenders\Requests\SubmitApplicationRequest as BaseSubmitApplicationRequest;
 use App\Models\Application\Application;
 use Sammyjo20\Saloon\Constants\Saloon;
@@ -18,8 +19,11 @@ final class SubmitApplicationRequest extends BaseSubmitApplicationRequest
 
     protected ?string $method = Saloon::POST;
 
-    public function __construct(Application $application)
-    {
+    public function __construct(
+        Application $application,
+        private string $estimateOfferId
+    ) {
+        $this->estimateOfferId = $estimateOfferId;
         parent::__construct($application);
     }
 
@@ -37,6 +41,9 @@ final class SubmitApplicationRequest extends BaseSubmitApplicationRequest
 
     public function payload(): array
     {
-        return [];
+        return SubmitApplication::fromApplication($this->application)
+            ->withPartnerCode(config('services.money-place.partner-code'))
+            ->withId($this->estimateOfferId)
+            ->toArray();
     }
 }

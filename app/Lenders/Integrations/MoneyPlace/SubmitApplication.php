@@ -36,7 +36,10 @@ class SubmitApplication extends BaseSubmitApplication implements SubmitsApplicat
                 ])
                 ->thenReturn();
 
-            return SubmitApplicationRequest::make($this->application);
+            return SubmitApplicationRequest::make(
+                $this->application,
+                $traveler->getMoneyPlaceApplicationId()
+            );
 
         } catch (Throwable $e) {
             if ($e instanceof ValidationException) {
