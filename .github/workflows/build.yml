@@ -46,18 +46,21 @@ jobs:
         run: |
           echo "//npm.pkg.github.com/:_authToken=${{secrets.NPM_TOKEN}}" > ~/.npmrc
           npm install
+      - name: Add Release Name to Environment
+        run: echo "RELEASE_NAME=$(date +"%Y%m%d%H%M%S")" >> $GITHUB_ENV
       - name: Generate Front-end Assets
         run: |
           npm run pdf
           npm run generate
-          VITE_APP_VERSION=$(git rev-parse --short HEAD) npm run build
+          VITE_APP_VERSION={{ env.RELEASE_NAME }} npm run build
+      - name: Upload Sourcemaps to Datadog
+        run: |
+          npx datadog-ci sourcemaps upload /path/to/dist --service=inertia-frontend --release-version=${{ env.RELEASE_NAME }} --minified-path-prefix=/build/assets/
       - name: Create Tar Artifact
         run: |
           cd ..
           tar --exclude='.git' --exclude='node_modules' -czf release.tar.gz nodifi-data
           mv release.tar.gz nodifi-data/
-      - name: Add Release Name to Environment
-        run: echo "RELEASE_NAME=$(date +"%Y%m%d%H%M%S")" >> $GITHUB_ENV
       - name: Push Tag
         # https://github.com/mathieudutour/github-tag-action
         uses: mathieudutour/github-tag-action@v6.1

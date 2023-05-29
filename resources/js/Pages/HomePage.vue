@@ -7,4 +7,13 @@ defineOptions({ layout: DefaultLayout });
 
 <template>
   <Head title="Home" />
+  <button
+    @click="
+      () => {
+        new Error('debug error');
+      }
+    "
+  >
+    Error!
+  </button>
 </template>

@@ -5,6 +5,9 @@ import DefineOptions from 'unplugin-vue-define-options/vite'
 import { watch } from "vite-plugin-watch"
 
 export default defineConfig({
+  build: {
+    sourcemap: true
+  },
   resolve: {
     alias: {
       "@": "/resources/js",
