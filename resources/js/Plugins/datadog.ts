@@ -1,7 +1,7 @@
 import { datadogRum } from '@datadog/browser-rum';
 
 export const datadog = () => {
-  if (!['staging', 'production'].includes(import.meta.env.VITE_APP_ENV)) {
+  if (import.meta.env.VITE_APP_VERSION === undefined || import.meta.env.MODE !== 'production') {
     return;
   }
 
@@ -10,7 +10,7 @@ export const datadog = () => {
     clientToken: 'pubb3bf8dfda1f3aca4e1a4c10f698afae7',
     site: 'datadoghq.com',
     service: 'inertia-frontend',
-    env: import.meta.env.VITE_APP_ENV,
+    env: import.meta.env.MODE,
     version: import.meta.env.VITE_APP_VERSION,
     sessionSampleRate: 100,
     sessionReplaySampleRate: 100,

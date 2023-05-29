@@ -50,7 +50,7 @@ jobs:
         run: |
           npm run pdf
           npm run generate
-          npm run build
+          VITE_APP_VERSION=$(git rev-parse --short HEAD) npm run build
       - name: Create Tar Artifact
         run: |
           cd ..
