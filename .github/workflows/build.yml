@@ -49,10 +49,12 @@ jobs:
       - name: Add Release Name to Environment
         run: echo "RELEASE_NAME=$(date +"%Y%m%d%H%M%S")" >> $GITHUB_ENV
       - name: Generate Front-end Assets
+        env:
+          VITE_APP_VERSION: ${{ env.RELEASE_NAME }}
         run: |
           npm run pdf
           npm run generate
-          VITE_APP_VERSION="${{ env.RELEASE_NAME }}" npm run build
+          npm run build
       - name: Upload Sourcemaps to Datadog
         env:
           DATADOG_API_KEY: ${{ secrets.DATADOG_API_KEY }}
