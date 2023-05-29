@@ -40,70 +40,6 @@
                 "child_partable_type": "people",
                 "child_data": {
                     "kind_id": "4-2",
-                    "first_name": "Brandon",
-                    "last_name": "Bates",
-                    "middle_name": "",
-                    "date_of_birth": "1976-10-18T00:00:00.000000Z",
-                    "business_legal_name": null,
-                    "abn_number": null,
-                    "acn_number": null,
-                    "registered_business_name": null,
-                    "nature_of_business": null,
-                    "deposit_available": null,
-                    "last_tax_return_available": null,
-                    "cash_flow_forecast_available": null,
-                    "business_phone_number": null,
-                    "date_registered_abn": null,
-                    "gst_registered": null,
-                    "date_registered_gst": null
-                },
-                "child_incomes": [
-                    {
-                        "start_date": "2016-03-17T00:00:00.000000Z",
-                        "business_name": "Simple Kyc Pty Ltd",
-                        "income_situation": "Current",
-                        "employment_job_status": "Self-Employed - Company",
-                        "kind_id": "12-16"
-                    }
-                ],
-                "child_addresses": null,
-                "child_occupancies": [
-                    {
-                        "data": {
-                            "occupancy_situation": "Current"
-                        },
-                        "address": {
-                            "street_number": "9",
-                            "street_type": "Porlier",
-                            "street_name": "Calle General Diaz",
-                            "suburb": "Madrid",
-                            "state": null,
-                            "postcode": "28001",
-                            "country": "ES"
-                        }
-                    },
-                    {
-                        "data": {
-                            "occupancy_situation": "Current"
-                        },
-                        "address": {
-                            "street_number": "9",
-                            "street_type": "Porlier",
-                            "street_name": "Calle General Diaz",
-                            "suburb": "Madrid",
-                            "state": null,
-                            "postcode": "28001",
-                            "country": "ES"
-                        }
-                    }
-                ],
-                "child_parts": []
-            },
-            {
-                "kind_id": "3-4",
-                "child_partable_type": "people",
-                "child_data": {
-                    "kind_id": "4-2",
                     "first_name": "Eric",
                     "last_name": "Frost",
                     "middle_name": "Alan",
@@ -214,13 +150,13 @@
                 "child_parts": []
             },
             {
-                "kind_id": "3-3",
+                "kind_id": "3-4",
                 "child_partable_type": "people",
                 "child_data": {
                     "kind_id": "4-2",
                     "first_name": "Brandon",
                     "last_name": "Bates",
-                    "middle_name": "",
+                    "middle_name": "David",
                     "date_of_birth": "1976-10-18T00:00:00.000000Z",
                     "business_legal_name": null,
                     "abn_number": null,
@@ -336,6 +272,70 @@
                             "state": "New South Wales",
                             "postcode": "2034",
                             "country": "AU"
+                        }
+                    }
+                ],
+                "child_parts": []
+            },
+            {
+                "kind_id": "3-3",
+                "child_partable_type": "people",
+                "child_data": {
+                    "kind_id": "4-2",
+                    "first_name": "Brandon",
+                    "last_name": "Bates",
+                    "middle_name": "David",
+                    "date_of_birth": "1976-10-18T00:00:00.000000Z",
+                    "business_legal_name": null,
+                    "abn_number": null,
+                    "acn_number": null,
+                    "registered_business_name": null,
+                    "nature_of_business": null,
+                    "deposit_available": null,
+                    "last_tax_return_available": null,
+                    "cash_flow_forecast_available": null,
+                    "business_phone_number": null,
+                    "date_registered_abn": null,
+                    "gst_registered": null,
+                    "date_registered_gst": null
+                },
+                "child_incomes": [
+                    {
+                        "start_date": "2016-03-17T00:00:00.000000Z",
+                        "business_name": "Simple Kyc Pty Ltd",
+                        "income_situation": "Current",
+                        "employment_job_status": "Self-Employed - Company",
+                        "kind_id": "12-16"
+                    }
+                ],
+                "child_addresses": null,
+                "child_occupancies": [
+                    {
+                        "data": {
+                            "occupancy_situation": "Current"
+                        },
+                        "address": {
+                            "street_number": "9",
+                            "street_type": "Porlier",
+                            "street_name": "Calle General Diaz",
+                            "suburb": "Madrid",
+                            "state": null,
+                            "postcode": "28001",
+                            "country": "ES"
+                        }
+                    },
+                    {
+                        "data": {
+                            "occupancy_situation": "Current"
+                        },
+                        "address": {
+                            "street_number": "9",
+                            "street_type": "Porlier",
+                            "street_name": "Calle General Diaz",
+                            "suburb": "Madrid",
+                            "state": null,
+                            "postcode": "28001",
+                            "country": "ES"
                         }
                     }
                 ],
