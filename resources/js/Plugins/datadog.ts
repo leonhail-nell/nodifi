@@ -22,7 +22,7 @@ export const datadog = () => {
     trackResources: true,
     trackLongTasks: true,
     defaultPrivacyLevel: 'mask-user-input',
-    allowedTracingUrls: [/https:\/\/.*\.nodifidata\.com/, /https:\/\/.*\.3nodifidata\.com/],
+    allowedTracingUrls: [/https:\/\/.*\.nodifidata\.com/],
   });
 
   datadogRum.startSessionReplayRecording();
