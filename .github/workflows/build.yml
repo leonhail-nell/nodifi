@@ -55,7 +55,7 @@ jobs:
           VITE_APP_VERSION=${{ env.RELEASE_NAME }} npm run build
       - name: Upload Sourcemaps to Datadog
         env:
-          DATADOG_API_KEY: ${{ env.DATADOG_API_KEY }}
+          DATADOG_API_KEY: ${{ secrets.DATADOG_API_KEY }}
         run: |
           npx datadog-ci sourcemaps upload /path/to/dist --service=inertia-frontend --release-version=${{ env.RELEASE_NAME }} --minified-path-prefix=/build/assets/
       - name: Create Tar Artifact
