@@ -8,6 +8,7 @@ use App\Models\Application\Kind;
 use App\Models\Application\Lead;
 use App\Models\Application\LenderQuoteAlgorithm;
 use App\Models\Application\Loan;
+use App\Models\Application\Part;
 use App\Models\Application\Person;
 use App\Models\Application\Purchase;
 use App\Nodifi\Enum\Values\ApplicationType;
@@ -481,6 +482,32 @@ class ApplicationTest extends TenantedTestCase
         $nbs = Person::factory()->nonBorrowingSpouse()->create();
 
         $application->people()->saveMany([$applicant, $nbs]);
+
+        EnumAssertions::assertSameEnumValue(
+            ApplicationType::consumerIndividualNonBorrowingSpouse(),
+            $application->refresh()->consumerAppType(),
+        );
+    }
+
+    /**
+     * @test
+     *
+     * This scenario occurs (typically) when a Lixi package is sent across with multiple
+     * people resources. We create the first as applicant, second as NBS while others
+     * receive no part whatsoever. The app can be converted, if it can be loaded...
+     */
+    public function it_determines_consumer_individual_nbs_app_type_when_there_are_more_than_two_people(): void
+    {
+        /** @var \App\Models\Application\Application */
+        $application = Application::factory()->create();
+        [$applicant, $nbs, $party3, $party4] = [
+            Person::factory()->primaryPerson()->applicant()->create(),
+            Person::factory()->nonBorrowingSpouse()->create(),
+            Person::factory()->has(Part::factory(['kind_id' => null]), 'parentParts')->create(),
+            Person::factory()->has(Part::factory(['kind_id' => null]), 'parentParts')->create(),
+        ];
+
+        $application->people()->saveMany([$applicant, $nbs, $party3, $party4]);
 
         EnumAssertions::assertSameEnumValue(
             ApplicationType::consumerIndividualNonBorrowingSpouse(),

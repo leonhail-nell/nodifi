@@ -648,7 +648,7 @@ class Application extends Model
     {
         [$applicants, $nbs] = $this->people->load('parentParts')
             ->filter(function (Person $person) {
-                return $person->parentParts->pluck('kind_id')->contains(fn (string $kindId) => in_array($kindId, [
+                return $person->parentParts->pluck('kind_id')->contains(fn (?string $kindId) => in_array($kindId, [
                     PartKind::applicant(),
                     PartKind::nonBorrowingSpouse(),
                 ]));
