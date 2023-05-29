@@ -5,9 +5,6 @@ declare(strict_types=1);
 namespace App\Lenders\Integrations\MoneyPlace\DataTransferObjects;
 
 use App\Http\Helpers\DataHelpers;
-use App\Lenders\Integrations\MoneyPlace\DataTransferObjects\SubmitApplication\CreditCard;
-use App\Lenders\Integrations\MoneyPlace\DataTransferObjects\SubmitApplication\Income;
-use App\Lenders\Integrations\MoneyPlace\DataTransferObjects\SubmitApplication\Loan;
 use App\Lenders\Integrations\MoneyPlace\Enum\Employment;
 use App\Lenders\Integrations\MoneyPlace\Enum\Frequency;
 use App\Lenders\Integrations\MoneyPlace\Enum\State;
@@ -58,7 +55,8 @@ class SubmitApplication extends DataTransferObject
 
     public ?bool $covidWfh;
 
-    public CreditCard $creditCards;
+    /** @var \App\Lenders\Integrations\MoneyPlace\DataTransferObjects\SubmitApplication\CreditCard[] */
+    public array $creditCards;
 
     public int $dependants;
 
@@ -75,9 +73,11 @@ class SubmitApplication extends DataTransferObject
      */
     public ?string $id;
 
-    public Income $incomes;
+    /** @var \App\Lenders\Integrations\MoneyPlace\DataTransferObjects\SubmitApplication\Income[] */
+    public array $incomes;
 
-    public Loan $loans;
+    /** @var \App\Lenders\Integrations\MoneyPlace\DataTransferObjects\SubmitApplication\Loan[] */
+    public array $loans;
 
     /**
      * Partner Code may be instantiated as `null` and set later using `withPartnerCode`
