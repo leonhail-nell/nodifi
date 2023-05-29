@@ -20,6 +20,7 @@
     "@vitejs/plugin-vue": "^4.1.0",
     "axios": "^1.4.0",
     "bootstrap": "^4.3.1",
+    "chart.js": "^4.3.0",
     "currency.js": "^2.0.4",
     "js-cookie": "^3.0.5",
     "laravel-mix": "^6.0.49",
