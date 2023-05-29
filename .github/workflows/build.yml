@@ -52,12 +52,12 @@ jobs:
         run: |
           npm run pdf
           npm run generate
-          VITE_APP_VERSION=${{ env.RELEASE_NAME }} npm run build
+          VITE_APP_VERSION="${{ env.RELEASE_NAME }}" npm run build
       - name: Upload Sourcemaps to Datadog
         env:
           DATADOG_API_KEY: ${{ secrets.DATADOG_API_KEY }}
         run: |
-          npx datadog-ci sourcemaps upload /public/build/assets --service=inertia-frontend --release-version=${{ env.RELEASE_NAME }} --minified-path-prefix=/build/assets/
+          npx datadog-ci sourcemaps upload ./public/build/assets --service=inertia-frontend --release-version=${{ env.RELEASE_NAME }} --minified-path-prefix=/build/assets/
       - name: Create Tar Artifact
         run: |
           cd ..
