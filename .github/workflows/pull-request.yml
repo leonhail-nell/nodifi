@@ -91,7 +91,7 @@ jobs:
     strategy:
       matrix:
         php-versions: ['8.2']
-        test-group: ['--parallel tests/Unit', '--parallel tests/Feature --group FAM,Slow --exclude-group ExcludeParallel', '--parallel tests/Feature --group Lixi,Serviceability,Lenders --exclude-group ExcludeParallel', 'tests/Feature --group=ExcludeParallel']
+        test-group: ['--parallel tests/Unit', '--parallel tests/Feature --group FAM,Slow', '--parallel tests/Feature --group Lixi,Serviceability,Lenders', '--parallel tests/Feature --exclude-group FAM,Slow,Lixi,Serviceability,Lenders,ExcludeParallel', 'tests/Feature --group ExcludeParallel']
     runs-on: ubuntu-latest-4-cores
     if: ${{ github.ref != 'refs/heads/master' && github.event.pull_request.draft == false }}
     # Docs: https://docs.github.com/en/actions/using-containerized-services
