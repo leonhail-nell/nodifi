@@ -1,6 +1,7 @@
 import useSharedData from '@/Composables/useSharedData';
 import { datadogRum } from '@datadog/browser-rum';
 import { router } from '@inertiajs/core';
+import { nextTick } from 'process';
 
 export const datadog = () => {
   if (import.meta.env.VITE_APP_VERSION === undefined || import.meta.env.MODE !== 'production') {
@@ -26,17 +27,21 @@ export const datadog = () => {
 
   datadogRum.startSessionReplayRecording();
 
-  router.on('finish', () => {
+  const updateUserContext = () => {
     const { user } = useSharedData();
 
-    if (user.id !== null && !datadogRum.getUser()) {
+    if (user.id !== null && datadogRum.getUser().id === undefined) {
       datadogRum.setUser({
         id: user.id,
         name: user.name,
         email: user.email,
+        username: user.username,
       });
     } else if (user.id === null && datadogRum.getUser()) {
       datadogRum.clearUser();
     }
-  });
+  };
+
+  nextTick(() => updateUserContext());
+  router.on('finish', () => updateUserContext());
 };
