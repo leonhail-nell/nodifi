@@ -28,14 +28,15 @@ createInertiaApp({
   setup({ el, App, props, plugin }) {
     // Set CSS color variables on the :root element based on the tenant theme
     Color.setColorConfig((props.initialPage.props as InertiaPage).tenant.theme);
-    createApp({ render: () => h(App, props) })
+    const app = createApp({ render: () => h(App, props) })
       .use(plugin)
       .use(Toast, { hideProgressBar: true })
       .use(notifications)
       .use(http)
       .use(datadog)
       .use(PrimeVue, { ripple: true })
-      .use(trail, { routes })
-      .mount(el);
+      .use(trail, { routes });
+    app.config.globalProperties.window = window;
+    app.mount(el);
   },
 });
