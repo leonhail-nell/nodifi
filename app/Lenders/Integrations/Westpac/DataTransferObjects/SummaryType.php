@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace App\Lenders\Integrations\Westpac\DataTransferObjects;
 
-use App\Lenders\Integrations\Westpac\Enum;
+use App\Enums\YesNo;
 use App\Nodifi\Money\Money;
 use Carbon\CarbonInterface;
 
@@ -88,11 +88,11 @@ final class SummaryType extends DataTransferObject
 
     public ?Money $monthlyInstallmentNonCancellable;
 
-    public ?Enum\YesNo $tradeFinanceRequired;
+    public ?YesNo $tradeFinanceRequired;
 
-    public ?Enum\YesNo $progressPaymentRequired;
+    public ?YesNo $progressPaymentRequired;
 
-    public ?Enum\YesNo $goodsToBeSubleased;
+    public ?YesNo $goodsToBeSubleased;
 
     public ?StructuredPaymentSchedulesType $structuredPaymentSchedules;
 
@@ -102,11 +102,11 @@ final class SummaryType extends DataTransferObject
 
     public ?Money $totalAmountFinancedAdjusted;
 
-    public ?Enum\YesNo $paymentScheduleGenerated;
+    public ?YesNo $paymentScheduleGenerated;
 
     public ?int $structuredPaymentsWarningMessageDisplay;
 
-    public ?Enum\YesNo $structuredPaymentsRequireRegenerate;
+    public ?YesNo $structuredPaymentsRequireRegenerate;
 
     public function attributes(): array
     {

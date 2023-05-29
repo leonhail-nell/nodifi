@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Lenders\Integrations\Westpac\DataTransferObjects;
 
+use App\Enums\YesNo;
 use App\Lenders\Integrations\Westpac\Enum;
 use Carbon\CarbonInterface;
 
@@ -17,7 +18,7 @@ final class CreditBureauCheckInputType extends DataTransferObject
 
     public ?int $numOfParty;
 
-    public ?Enum\YesNo $businessCustomer;
+    public ?YesNo $businessCustomer;
 
     public ?PersonNameType $personName;
 

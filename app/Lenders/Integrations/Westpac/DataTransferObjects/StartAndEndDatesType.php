@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace App\Lenders\Integrations\Westpac\DataTransferObjects;
 
-use App\Lenders\Integrations\Westpac\Enum;
+use App\Enums\YesNo;
 use Carbon\CarbonInterface;
 
 final class StartAndEndDatesType extends DataTransferObject
@@ -15,7 +15,7 @@ final class StartAndEndDatesType extends DataTransferObject
 
     public ?CarbonInterface $endDate;
 
-    public ?Enum\YesNo $currentDate;
+    public ?YesNo $currentDate;
 
     public function attributes(): array
     {

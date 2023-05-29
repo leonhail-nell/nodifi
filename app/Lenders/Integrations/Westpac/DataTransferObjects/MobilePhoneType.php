@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace App\Lenders\Integrations\Westpac\DataTransferObjects;
 
-use App\Lenders\Integrations\Westpac\Enum;
+use App\Enums\YesNo;
 
 final class MobilePhoneType extends DataTransferObject
 {
@@ -14,7 +14,7 @@ final class MobilePhoneType extends DataTransferObject
 
     public ?string $phoneNumber;
 
-    public ?Enum\YesNo $preferredContactMethod;
+    public ?YesNo $preferredContactMethod;
 
     public function attributes(): array
     {

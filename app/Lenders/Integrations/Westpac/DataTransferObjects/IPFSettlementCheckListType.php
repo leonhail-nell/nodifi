@@ -4,21 +4,21 @@ declare(strict_types=1);
 
 namespace App\Lenders\Integrations\Westpac\DataTransferObjects;
 
-use App\Lenders\Integrations\Westpac\Enum;
+use App\Enums\YesNo;
 
 final class IPFSettlementCheckListType extends DataTransferObject
 {
     public string $UniqueID;
 
-    public ?Enum\YesNo $isInsuredParty;
+    public ?YesNo $isInsuredParty;
 
     public ?string $reason;
 
-    public ?Enum\YesNo $isInvoiceAttached;
+    public ?YesNo $isInvoiceAttached;
 
-    public ?Enum\YesNo $isBankDetailProvided;
+    public ?YesNo $isBankDetailProvided;
 
-    public ?Enum\YesNo $isContractStartDateMatchCommencementDate;
+    public ?YesNo $isContractStartDateMatchCommencementDate;
 
     public ?string $taxInvoiceStatus;
 

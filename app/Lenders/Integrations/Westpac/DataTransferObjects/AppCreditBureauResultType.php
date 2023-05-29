@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace App\Lenders\Integrations\Westpac\DataTransferObjects;
 
-use App\Lenders\Integrations\Westpac\Enum;
+use App\Enums\YesNo;
 
 final class AppCreditBureauResultType extends DataTransferObject
 {
@@ -12,7 +12,7 @@ final class AppCreditBureauResultType extends DataTransferObject
 
     public ?string $decisionCode;
 
-    public ?Enum\YesNo $hasError;
+    public ?YesNo $hasError;
 
     public ?string $errorMessage;
 

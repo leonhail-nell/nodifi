@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace App\Lenders\Integrations\Westpac\DataTransferObjects;
 
-use App\Lenders\Integrations\Westpac\Enum;
+use App\Enums\YesNo;
 
 final class EmailType extends DataTransferObject
 {
@@ -12,7 +12,7 @@ final class EmailType extends DataTransferObject
 
     public ?string $emailAddress;
 
-    public ?Enum\YesNo $preferredContactMethod;
+    public ?YesNo $preferredContactMethod;
 
     public function attributes(): array
     {

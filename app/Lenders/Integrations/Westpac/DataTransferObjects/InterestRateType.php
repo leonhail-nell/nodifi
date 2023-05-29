@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Lenders\Integrations\Westpac\DataTransferObjects;
 
+use App\Enums\YesNo;
 use App\Lenders\Integrations\Westpac\Enum;
 use App\Nodifi\Money\Money;
 
@@ -23,7 +24,7 @@ final class InterestRateType extends DataTransferObject
 
     public ?float $lenderRate;
 
-    public ?Enum\YesNo $brokerageInputPattern;
+    public ?YesNo $brokerageInputPattern;
 
     public ?float $brokerageFeeRate;
 

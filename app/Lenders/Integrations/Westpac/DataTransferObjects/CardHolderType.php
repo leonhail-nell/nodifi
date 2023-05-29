@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace App\Lenders\Integrations\Westpac\DataTransferObjects;
 
-use App\Lenders\Integrations\Westpac\Enum;
+use App\Enums\YesNo;
 use App\Nodifi\Money\Money;
 
 final class CardHolderType extends DataTransferObject
@@ -13,11 +13,11 @@ final class CardHolderType extends DataTransferObject
 
     public ?string $reference;
 
-    public ?Enum\YesNo $principal;
+    public ?YesNo $principal;
 
-    public ?Enum\YesNo $additional;
+    public ?YesNo $additional;
 
-    public ?Enum\YesNo $feeWaive;
+    public ?YesNo $feeWaive;
 
     public ?float $percentAllocated;
 

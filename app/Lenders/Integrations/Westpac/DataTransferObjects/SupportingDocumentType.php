@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace App\Lenders\Integrations\Westpac\DataTransferObjects;
 
-use App\Lenders\Integrations\Westpac\Enum;
+use App\Enums\YesNo;
 use Carbon\CarbonInterface;
 
 final class SupportingDocumentType extends DataTransferObject
@@ -25,13 +25,13 @@ final class SupportingDocumentType extends DataTransferObject
 
     public ?string $fileSize;
 
-    public ?Enum\YesNo $documentSettled;
+    public ?YesNo $documentSettled;
 
-    public ?Enum\YesNo $selected;
+    public ?YesNo $selected;
 
     public ?string $attachmentType;
 
-    public ?Enum\YesNo $filePresent;
+    public ?YesNo $filePresent;
 
     public function attributes(): array
     {

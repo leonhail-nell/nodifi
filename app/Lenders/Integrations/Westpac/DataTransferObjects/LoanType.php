@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Lenders\Integrations\Westpac\DataTransferObjects;
 
+use App\Enums\YesNo;
 use App\Lenders\Integrations\Westpac\Enum;
 use App\Nodifi\Money\Money;
 use Carbon\CarbonInterface;
@@ -50,7 +51,7 @@ final class LoanType extends DataTransferObject
 
     public ?ReferencesType $references;
 
-    public ?Enum\YesNo $drawdownLimit;
+    public ?YesNo $drawdownLimit;
 
     public ?CarbonInterface $dateOfAgreement;
 
@@ -58,7 +59,7 @@ final class LoanType extends DataTransferObject
 
     public ?StructuredPaymentsType $structuredPayments;
 
-    public ?Enum\YesNo $GSTToBeFinanced;
+    public ?YesNo $GSTToBeFinanced;
 
     public ?Money $GSTInterestCHP;
 
@@ -70,7 +71,7 @@ final class LoanType extends DataTransferObject
 
     public ?AccountType $linkingAccount;
 
-    public ?Enum\YesNo $useCustomAmount;
+    public ?YesNo $useCustomAmount;
 
     public ?string $businessNameOnCard;
 
@@ -82,7 +83,7 @@ final class LoanType extends DataTransferObject
 
     public ?CardHoldersType $cardHolders;
 
-    public ?Enum\YesNo $partOfMBSPackage;
+    public ?YesNo $partOfMBSPackage;
 
     public ?PaymentInstructionsType $paymentInstructions;
 
@@ -94,7 +95,7 @@ final class LoanType extends DataTransferObject
 
     public ?string $lenderContractNumber;
 
-    public ?Enum\YesNo $isBuyBack;
+    public ?YesNo $isBuyBack;
 
     public function attributes(): array
     {

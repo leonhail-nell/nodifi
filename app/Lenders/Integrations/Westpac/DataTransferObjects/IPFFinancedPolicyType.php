@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace App\Lenders\Integrations\Westpac\DataTransferObjects;
 
-use App\Lenders\Integrations\Westpac\Enum;
+use App\Enums\YesNo;
 use App\Nodifi\Money\Money;
 use Carbon\CarbonInterface;
 
@@ -22,7 +22,7 @@ final class IPFFinancedPolicyType extends DataTransferObject
 
     public ?CarbonInterface $expiryDate;
 
-    public ?Enum\YesNo $fullAmount;
+    public ?YesNo $fullAmount;
 
     public ?int $numberOfUpfrontPayments;
 
@@ -32,7 +32,7 @@ final class IPFFinancedPolicyType extends DataTransferObject
 
     public ?Money $premiumAmount;
 
-    public ?Enum\YesNo $previouslyFunded;
+    public ?YesNo $previouslyFunded;
 
     public ?string $transactionType;
 

@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Lenders\Integrations\Westpac\DataTransferObjects;
 
+use App\Enums\YesNo;
 use App\Lenders\Integrations\Westpac\Enum;
 
 final class LenderType extends DataTransferObject
@@ -14,7 +15,7 @@ final class LenderType extends DataTransferObject
 
     public ?string $lenderFullName;
 
-    public ?Enum\YesNo $existingCustomer;
+    public ?YesNo $existingCustomer;
 
     public ?AccountType $account;
 

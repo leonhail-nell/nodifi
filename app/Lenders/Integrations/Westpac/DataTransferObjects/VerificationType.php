@@ -4,23 +4,21 @@ declare(strict_types=1);
 
 namespace App\Lenders\Integrations\Westpac\DataTransferObjects;
 
-use App\Lenders\Integrations\Westpac\Enum;
+use App\Enums\YesNo;
 
 final class VerificationType extends DataTransferObject
 {
     public string $UniqueID;
 
-    public ?Enum\YesNo $businessCustomer;
+    public ?YesNo $businessCustomer;
 
-    public ?Enum\YesNo $customerIdentified;
+    public ?YesNo $customerIdentified;
 
-    public ?Enum\YesNo $privacyConsentType;
+    public ?YesNo $privacyConsentType;
 
     public ?PrivacyConsentType $privacyConsent;
 
-    public ?Enum\YesNo $bureauClear;
-
-    public ?Enum\YesNo $bureauObtained;
+    public ?YesNo $bureauClear;
 
     public function attributes(): array
     {

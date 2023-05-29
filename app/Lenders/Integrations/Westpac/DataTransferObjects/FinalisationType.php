@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace App\Lenders\Integrations\Westpac\DataTransferObjects;
 
-use App\Lenders\Integrations\Westpac\Enum;
+use App\Enums\YesNo;
 
 final class FinalisationType extends DataTransferObject
 {
@@ -22,9 +22,9 @@ final class FinalisationType extends DataTransferObject
 
     public ?string $background;
 
-    public ?Enum\YesNo $documentProduction;
+    public ?YesNo $documentProduction;
 
-    public ?Enum\YesNo $areStatutoryPaymentsUpdated;
+    public ?YesNo $areStatutoryPaymentsUpdated;
 
     public function attributes(): array
     {

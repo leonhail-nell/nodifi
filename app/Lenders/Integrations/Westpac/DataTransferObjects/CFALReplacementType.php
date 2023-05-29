@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace App\Lenders\Integrations\Westpac\DataTransferObjects;
 
-use App\Lenders\Integrations\Westpac\Enum;
+use App\Enums\YesNo;
 
 final class CFALReplacementType extends DataTransferObject
 {
@@ -12,27 +12,27 @@ final class CFALReplacementType extends DataTransferObject
 
     public ?string $customerType;
 
-    public ?Enum\YesNo $financeGoodUnderFinance;
+    public ?YesNo $financeGoodUnderFinance;
 
-    public ?Enum\YesNo $minusEquity;
+    public ?YesNo $minusEquity;
 
-    public ?Enum\YesNo $withinFinanceThreshold;
+    public ?YesNo $withinFinanceThreshold;
 
-    public ?Enum\YesNo $commitmentsWithin125Percent;
+    public ?YesNo $commitmentsWithin125Percent;
 
-    public ?Enum\YesNo $replacedWithin6Months;
+    public ?YesNo $replacedWithin6Months;
 
-    public ?Enum\YesNo $replacedWithin12Months;
+    public ?YesNo $replacedWithin12Months;
 
-    public ?Enum\YesNo $residualValueEqualsATO;
+    public ?YesNo $residualValueEqualsATO;
 
-    public ?Enum\YesNo $borrowersOnContract;
+    public ?YesNo $borrowersOnContract;
 
-    public ?Enum\YesNo $borrowersWithin2Years;
+    public ?YesNo $borrowersWithin2Years;
 
     public ?string $creditBureauSatisfactory;
 
-    public ?Enum\YesNo $ownResidentialProperty;
+    public ?YesNo $ownResidentialProperty;
 
     public function attributes(): array
     {

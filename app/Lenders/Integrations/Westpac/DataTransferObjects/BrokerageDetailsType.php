@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Lenders\Integrations\Westpac\DataTransferObjects;
 
+use App\Enums\YesNo;
 use App\Lenders\Integrations\Westpac\Enum;
 
 final class BrokerageDetailsType extends DataTransferObject
@@ -18,11 +19,11 @@ final class BrokerageDetailsType extends DataTransferObject
 
     public ?string $tradingName;
 
-    public ?Enum\YesNo $privacyClause;
+    public ?YesNo $privacyClause;
 
-    public ?Enum\YesNo $CRBClause;
+    public ?YesNo $CRBClause;
 
-    public ?Enum\YesNo $saEnumClause;
+    public ?YesNo $saEnumClause;
 
     public ?string $OSInformation;
 

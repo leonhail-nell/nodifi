@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Lenders\Integrations\Westpac\DataTransferObjects;
 
+use App\Enums\YesNo;
 use App\Lenders\Integrations\Westpac\Enum;
 use App\Nodifi\Money\Money;
 
@@ -21,11 +22,11 @@ final class FeesType extends DataTransferObject
 
     public ?LenderType $lender;
 
-    public ?Enum\YesNo $feeFinanced;
+    public ?YesNo $feeFinanced;
 
-    public ?Enum\YesNo $GSTTaxable;
+    public ?YesNo $GSTTaxable;
 
-    public ?Enum\YesNo $feeDisclosed;
+    public ?YesNo $feeDisclosed;
 
     public ?Money $feeGST;
 

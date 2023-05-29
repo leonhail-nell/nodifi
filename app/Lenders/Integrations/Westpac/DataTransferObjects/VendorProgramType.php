@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace App\Lenders\Integrations\Westpac\DataTransferObjects;
 
-use App\Lenders\Integrations\Westpac\Enum;
+use App\Enums\YesNo;
 use Carbon\CarbonInterface;
 
 final class VendorProgramType extends DataTransferObject
@@ -19,13 +19,13 @@ final class VendorProgramType extends DataTransferObject
 
     public ?CarbonInterface $expiryDate;
 
-    public ?Enum\YesNo $isBrandingReqd;
+    public ?YesNo $isBrandingReqd;
 
-    public ?Enum\YesNo $undisclosedlender;
+    public ?YesNo $undisclosedlender;
 
     public ?string $whiteLabelLender;
 
-    public ?Enum\YesNo $isApplicableKeepingFee;
+    public ?YesNo $isApplicableKeepingFee;
 
     public function attributes(): array
     {

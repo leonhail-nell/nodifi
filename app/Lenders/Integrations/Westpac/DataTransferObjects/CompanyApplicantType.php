@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Lenders\Integrations\Westpac\DataTransferObjects;
 
+use App\Enums\YesNo;
 use App\Lenders\Integrations\Westpac\Enum;
 use App\Nodifi\Money\Money;
 
@@ -19,7 +20,7 @@ final class CompanyApplicantType extends DataTransferObject
 
     public ?string $applicationType;
 
-    public ?Enum\YesNo $apraRegulated;
+    public ?YesNo $ApraRegulated;
 
     public ?BeneficialOwnershipsType $beneficialOwnerships;
 
@@ -53,19 +54,19 @@ final class CompanyApplicantType extends DataTransferObject
 
     public ?FinancialAnalysisType $financialAnalysis;
 
-    public ?Enum\YesNo $hasAssetsLiabilities;
+    public ?YesNo $hasAssetsLiabilities;
 
-    public ?Enum\YesNo $hasFinancialAnalysis;
+    public ?YesNo $hasFinancialAnalysis;
 
     public ?string $industry;
 
-    public ?Enum\YesNo $insuredParty;
+    public ?YesNo $insuredParty;
 
-    public ?Enum\YesNo $isBorrowerTrustee;
+    public ?YesNo $isBorrowerTrustee;
 
-    public ?Enum\YesNo $isCompanyListed;
+    public ?YesNo $isCompanyListed;
 
-    public ?Enum\YesNo $isPropertyOwner;
+    public ?YesNo $isPropertyOwner;
 
     public ?Money $mortgageBalance;
 
@@ -75,7 +76,7 @@ final class CompanyApplicantType extends DataTransferObject
 
     public ?CompanyOrgIdResultType $orgIdResult;
 
-    public ?Enum\YesNo $orgIdUpdated;
+    public ?YesNo $orgIdUpdated;
 
     public ?string $orgRegisteredForGST;
 
@@ -83,7 +84,7 @@ final class CompanyApplicantType extends DataTransferObject
 
     public ?string $placeOfRegistration;
 
-    public ?Enum\YesNo $primaryApplicant;
+    public ?YesNo $primaryApplicant;
 
     public ?Money $propertyValue;
 

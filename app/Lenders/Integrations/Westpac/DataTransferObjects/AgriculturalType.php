@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Lenders\Integrations\Westpac\DataTransferObjects;
 
+use App\Enums\YesNo;
 use App\Lenders\Integrations\Westpac\Enum;
 use App\Nodifi\Money\Money;
 use Carbon\CarbonInterface;
@@ -20,7 +21,7 @@ final class AgriculturalType extends DataTransferObject
 
     public ?float $autoRV;
 
-    public ?Enum\YesNo $balloonInputPattern;
+    public ?YesNo $balloonInputPattern;
 
     public ?string $buyBack;
 
@@ -30,7 +31,7 @@ final class AgriculturalType extends DataTransferObject
 
     public ?string $buyBackPartyName;
 
-    public ?Enum\YesNo $collateralType;
+    public ?YesNo $collateralType;
 
     public ?Enum\Condition $condition;
 
@@ -50,17 +51,17 @@ final class AgriculturalType extends DataTransferObject
 
     public ?Money $GST;
 
-    public ?Enum\YesNo $GSTInclusive;
+    public ?YesNo $GSTInclusive;
 
-    public ?Enum\YesNo $GSTOverwritten;
+    public ?YesNo $GSTOverwritten;
 
     public ?Money $inputTaxCredit;
 
     public ?Money $insurance;
 
-    public ?Enum\YesNo $isBuyBack;
+    public ?YesNo $isBuyBack;
 
-    public ?Enum\YesNo $isManualRVFromBrokerOrBanker;
+    public ?YesNo $isManualRVFromBrokerOrBanker;
 
     public ?Money $luxuryCarTax;
 
@@ -90,21 +91,21 @@ final class AgriculturalType extends DataTransferObject
 
     public ?OwnershipType $ownership;
 
-    public ?Enum\YesNo $PMSI;
+    public ?YesNo $PMSI;
 
-    public ?Enum\YesNo $PPSR1;
+    public ?YesNo $PPSR1;
 
-    public ?Enum\YesNo $PPSR2;
+    public ?YesNo $PPSR2;
 
-    public ?Enum\YesNo $PPSR3;
+    public ?YesNo $PPSR3;
 
     public ?string $PPSR4;
 
-    public ?Enum\YesNo $PPSR5;
+    public ?YesNo $PPSR5;
 
     public ?string $PPSR6;
 
-    public ?Enum\YesNo $PPSR7;
+    public ?YesNo $PPSR7;
 
     public ?string $PPSR8;
 

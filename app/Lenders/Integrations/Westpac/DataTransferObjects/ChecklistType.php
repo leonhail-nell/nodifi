@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace App\Lenders\Integrations\Westpac\DataTransferObjects;
 
-use App\Lenders\Integrations\Westpac\Enum;
+use App\Enums\YesNo;
 use App\Nodifi\Money\Money;
 use Carbon\CarbonInterface;
 
@@ -12,171 +12,171 @@ final class ChecklistType extends DataTransferObject
 {
     public string $UniqueID;
 
-    public ?Enum\YesNo $replacementCheckPoint1;
+    public ?YesNo $replacementCheckPoint1;
 
-    public ?Enum\YesNo $replacementCheckPoint2;
+    public ?YesNo $replacementCheckPoint2;
 
-    public ?Enum\YesNo $replacementCheckPoint3;
+    public ?YesNo $replacementCheckPoint3;
 
-    public ?Enum\YesNo $replacementCheckPoint4;
+    public ?YesNo $replacementCheckPoint4;
 
-    public ?Enum\YesNo $replacementCheckPoint5;
+    public ?YesNo $replacementCheckPoint5;
 
-    public ?Enum\YesNo $replacementCheckPoint6;
+    public ?YesNo $replacementCheckPoint6;
 
-    public ?Enum\YesNo $replacementCheckPoint7;
+    public ?YesNo $replacementCheckPoint7;
 
-    public ?Enum\YesNo $replacementCheckPoint8;
+    public ?YesNo $replacementCheckPoint8;
 
-    public ?Enum\YesNo $replacementCheckPoint9;
+    public ?YesNo $replacementCheckPoint9;
 
-    public ?Enum\YesNo $replacementCheckPoint10;
+    public ?YesNo $replacementCheckPoint10;
 
-    public ?Enum\YesNo $replacementCheckPoint11;
+    public ?YesNo $replacementCheckPoint11;
 
     public ?string $replacementCheckPoint12;
 
-    public ?Enum\YesNo $replacementNewPolicyCheckPoint1;
+    public ?YesNo $replacementNewPolicyCheckPoint1;
 
-    public ?Enum\YesNo $replacementNewPolicyCheckPoint2;
+    public ?YesNo $replacementNewPolicyCheckPoint2;
 
     public ?string $replacementNewPolicyCheckPoint3;
 
-    public ?Enum\YesNo $replacementNewPolicyCheckPoint4;
+    public ?YesNo $replacementNewPolicyCheckPoint4;
 
-    public ?Enum\YesNo $replacementNewPolicyCheckPoint5;
+    public ?YesNo $replacementNewPolicyCheckPoint5;
 
-    public ?Enum\YesNo $replacementNewPolicyCheckPoint6;
+    public ?YesNo $replacementNewPolicyCheckPoint6;
 
-    public ?Enum\YesNo $replacementNewPolicyCheckPoint7;
+    public ?YesNo $replacementNewPolicyCheckPoint7;
 
-    public ?Enum\YesNo $replacementNewPolicyCheckPoint8;
+    public ?YesNo $replacementNewPolicyCheckPoint8;
 
-    public ?Enum\YesNo $replacementNewPolicyCheckPoint9;
+    public ?YesNo $replacementNewPolicyCheckPoint9;
 
-    public ?Enum\YesNo $replacementNewPolicyCheckPoint10;
+    public ?YesNo $replacementNewPolicyCheckPoint10;
 
-    public ?Enum\YesNo $replacementNewPolicyCheckPoint11;
+    public ?YesNo $replacementNewPolicyCheckPoint11;
 
-    public ?Enum\YesNo $replacementNewPolicyCheckPoint12;
+    public ?YesNo $replacementNewPolicyCheckPoint12;
 
     public ?string $replacementNewPolicyCheckPoint13;
 
-    public ?Enum\YesNo $rolloverCheckPoint1;
+    public ?YesNo $rolloverCheckPoint1;
 
-    public ?Enum\YesNo $rolloverCheckPoint2;
+    public ?YesNo $rolloverCheckPoint2;
 
-    public ?Enum\YesNo $rolloverCheckPoint3;
+    public ?YesNo $rolloverCheckPoint3;
 
-    public ?Enum\YesNo $rolloverCheckPoint4;
+    public ?YesNo $rolloverCheckPoint4;
 
-    public ?Enum\YesNo $rolloverCheckPoint5;
+    public ?YesNo $rolloverCheckPoint5;
 
     public ?string $rolloverCheckPoint6;
 
-    public ?Enum\YesNo $rolloverCheckPoint7;
+    public ?YesNo $rolloverCheckPoint7;
 
-    public ?Enum\YesNo $rolloverCheckPoint8;
+    public ?YesNo $rolloverCheckPoint8;
 
-    public ?Enum\YesNo $rolloverCheckPoint9;
+    public ?YesNo $rolloverCheckPoint9;
 
-    public ?Enum\YesNo $rolloverCheckPoint10;
+    public ?YesNo $rolloverCheckPoint10;
 
-    public ?Enum\YesNo $rolloverCheckPoint11;
+    public ?YesNo $rolloverCheckPoint11;
 
-    public ?Enum\YesNo $rolloverNewPolicyCheckPoint1;
+    public ?YesNo $rolloverNewPolicyCheckPoint1;
 
-    public ?Enum\YesNo $rolloverNewPolicyCheckPoint2;
+    public ?YesNo $rolloverNewPolicyCheckPoint2;
 
-    public ?Enum\YesNo $rolloverNewPolicyCheckPoint3;
+    public ?YesNo $rolloverNewPolicyCheckPoint3;
 
-    public ?Enum\YesNo $rolloverNewPolicyCheckPoint4;
+    public ?YesNo $rolloverNewPolicyCheckPoint4;
 
-    public ?Enum\YesNo $rolloverNewPolicyCheckPoint5;
+    public ?YesNo $rolloverNewPolicyCheckPoint5;
 
     public ?string $rolloverNewPolicyCheckPoint6;
 
-    public ?Enum\YesNo $rolloverNewPolicyCheckPoint7;
+    public ?YesNo $rolloverNewPolicyCheckPoint7;
 
-    public ?Enum\YesNo $rolloverNewPolicyCheckPoint8;
+    public ?YesNo $rolloverNewPolicyCheckPoint8;
 
     public ?string $rolloverNewPolicyCheckPoint9;
 
-    public ?Enum\YesNo $rolloverNewPolicyCheckPoint10;
+    public ?YesNo $rolloverNewPolicyCheckPoint10;
 
-    public ?Enum\YesNo $rolloverNewPolicyCheckPoint11;
+    public ?YesNo $rolloverNewPolicyCheckPoint11;
 
-    public ?Enum\YesNo $CALCheckPoint1;
+    public ?YesNo $CALCheckPoint1;
 
-    public ?Enum\YesNo $CALCheckPoint2;
+    public ?YesNo $CALCheckPoint2;
 
-    public ?Enum\YesNo $CALCheckPoint3;
+    public ?YesNo $CALCheckPoint3;
 
-    public ?Enum\YesNo $CALCheckPoint4;
+    public ?YesNo $CALCheckPoint4;
 
-    public ?Enum\YesNo $CALCheckPoint5;
+    public ?YesNo $CALCheckPoint5;
 
-    public ?Enum\YesNo $CALCheckPoint6;
+    public ?YesNo $CALCheckPoint6;
 
-    public ?Enum\YesNo $CALCheckPoint7;
+    public ?YesNo $CALCheckPoint7;
 
-    public ?Enum\YesNo $CALCheckPoint8;
+    public ?YesNo $CALCheckPoint8;
 
-    public ?Enum\YesNo $CALCheckPoint9;
+    public ?YesNo $CALCheckPoint9;
 
-    public ?Enum\YesNo $CALCheckPoint10;
+    public ?YesNo $CALCheckPoint10;
 
-    public ?Enum\YesNo $CALCheckPoint11;
+    public ?YesNo $CALCheckPoint11;
 
-    public ?Enum\YesNo $CALNewPolicyCheckPoint1;
+    public ?YesNo $CALNewPolicyCheckPoint1;
 
-    public ?Enum\YesNo $CALNewPolicyCheckPoint2;
+    public ?YesNo $CALNewPolicyCheckPoint2;
 
-    public ?Enum\YesNo $CALNewPolicyCheckPoint3;
+    public ?YesNo $CALNewPolicyCheckPoint3;
 
-    public ?Enum\YesNo $CALNewPolicyCheckPoint4;
+    public ?YesNo $CALNewPolicyCheckPoint4;
 
-    public ?Enum\YesNo $CALNewPolicyCheckPoint5;
+    public ?YesNo $CALNewPolicyCheckPoint5;
 
-    public ?Enum\YesNo $CALNewPolicyCheckPoint6;
+    public ?YesNo $CALNewPolicyCheckPoint6;
 
-    public ?Enum\YesNo $CALNewPolicyCheckPoint7;
+    public ?YesNo $CALNewPolicyCheckPoint7;
 
     public ?string $CALNewPolicyCheckPoint8;
 
-    public ?Enum\YesNo $CALNewPolicyCheckPoint9;
+    public ?YesNo $CALNewPolicyCheckPoint9;
 
     public ?string $CALNewPolicyCheckPoint10;
 
-    public ?Enum\YesNo $CALNewPolicyCheckPoint11;
+    public ?YesNo $CALNewPolicyCheckPoint11;
 
-    public ?Enum\YesNo $CALNewPolicyCheckPoint12;
+    public ?YesNo $CALNewPolicyCheckPoint12;
 
     public ?CarbonInterface $CALNewPolicyCheckPoint12Q1;
 
-    public ?Enum\YesNo $CALNewPolicyCheckPoint12Q2;
+    public ?YesNo $CALNewPolicyCheckPoint12Q2;
 
-    public ?Enum\YesNo $CALNewPolicyCheckPoint12Q3;
+    public ?YesNo $CALNewPolicyCheckPoint12Q3;
 
-    public ?Enum\YesNo $CALNewAnalysisInputPattern;
+    public ?YesNo $CALNewAnalysisInputPattern;
 
     public ?string $CALNewICR;
 
     public ?string $CALNewDSC;
 
-    public ?Enum\YesNo $driveXpressCheckPoint1;
+    public ?YesNo $driveXpressCheckPoint1;
 
-    public ?Enum\YesNo $driveXpressCheckPoint2;
+    public ?YesNo $driveXpressCheckPoint2;
 
     public ?string $driveXpressCheckPoint3;
 
-    public ?Enum\YesNo $driveXpressCheckPoint4;
+    public ?YesNo $driveXpressCheckPoint4;
 
-    public ?Enum\YesNo $driveXpressCheckPoint5;
+    public ?YesNo $driveXpressCheckPoint5;
 
-    public ?Enum\YesNo $driveXpressCheckPoint6;
+    public ?YesNo $driveXpressCheckPoint6;
 
-    public ?Enum\YesNo $driveXpressCheckPoint7;
+    public ?YesNo $driveXpressCheckPoint7;
 
     public ?string $driveXpressCheckPoint8;
 
@@ -192,11 +192,11 @@ final class ChecklistType extends DataTransferObject
 
     public ?CarbonInterface $driveXpressAdditionalCheckPoint1;
 
-    public ?Enum\YesNo $driveXpressAdditionalCheckPoint2;
+    public ?YesNo $driveXpressAdditionalCheckPoint2;
 
-    public ?Enum\YesNo $driveXpressAdditionalCheckPoint3;
+    public ?YesNo $driveXpressAdditionalCheckPoint3;
 
-    public ?Enum\YesNo $creditApprovalHeldIsMemo;
+    public ?YesNo $creditApprovalHeldIsMemo;
 
     public ?string $creditApprovalHeldCreditManagerName;
 
@@ -226,65 +226,65 @@ final class ChecklistType extends DataTransferObject
 
     public ?CIGSAccountType $CIGSAccount;
 
-    public ?Enum\YesNo $BLCheckPoint1;
+    public ?YesNo $BLCheckPoint1;
 
-    public ?Enum\YesNo $BLCheckPoint2;
+    public ?YesNo $BLCheckPoint2;
 
-    public ?Enum\YesNo $BLCheckPoint3;
+    public ?YesNo $BLCheckPoint3;
 
-    public ?Enum\YesNo $BLCheckPoint4;
+    public ?YesNo $BLCheckPoint4;
 
-    public ?Enum\YesNo $BLCheckPoint5;
+    public ?YesNo $BLCheckPoint5;
 
-    public ?Enum\YesNo $BLCheckPoint6;
+    public ?YesNo $BLCheckPoint6;
 
-    public ?Enum\YesNo $BLCheckPoint7;
+    public ?YesNo $BLCheckPoint7;
 
-    public ?Enum\YesNo $BLCheckPoint8;
+    public ?YesNo $BLCheckPoint8;
 
-    public ?Enum\YesNo $BLCheckPoint9;
+    public ?YesNo $BLCheckPoint9;
 
-    public ?Enum\YesNo $MBSCheckPoint1;
+    public ?YesNo $MBSCheckPoint1;
 
-    public ?Enum\YesNo $MBSCheckPoint2;
+    public ?YesNo $MBSCheckPoint2;
 
-    public ?Enum\YesNo $MBSCheckPoint3;
+    public ?YesNo $MBSCheckPoint3;
 
-    public ?Enum\YesNo $MBSCheckPoint4;
+    public ?YesNo $MBSCheckPoint4;
 
-    public ?Enum\YesNo $MBSCheckPoint5;
+    public ?YesNo $MBSCheckPoint5;
 
     public ?string $MBSCheckPoint6;
 
-    public ?Enum\YesNo $MBSCheckPoint7;
+    public ?YesNo $MBSCheckPoint7;
 
-    public ?Enum\YesNo $MBSCheckPoint8;
+    public ?YesNo $MBSCheckPoint8;
 
-    public ?Enum\YesNo $MBSCheckPoint9;
+    public ?YesNo $MBSCheckPoint9;
 
     public ?string $MBSCheckPoint10;
 
-    public ?Enum\YesNo $MBSCheckPoint11;
+    public ?YesNo $MBSCheckPoint11;
 
-    public ?Enum\YesNo $MBSCheckPoint12;
+    public ?YesNo $MBSCheckPoint12;
 
-    public ?Enum\YesNo $MBSCheckPoint13;
+    public ?YesNo $MBSCheckPoint13;
 
-    public ?Enum\YesNo $MBSCheckPoint14;
+    public ?YesNo $MBSCheckPoint14;
 
     public ?string $MBSCheckPoint15;
 
-    public ?Enum\YesNo $MBSCheckPoint16;
+    public ?YesNo $MBSCheckPoint16;
 
-    public ?Enum\YesNo $MBSCheckPoint17;
+    public ?YesNo $MBSCheckPoint17;
 
-    public ?Enum\YesNo $MBSCheckPoint18;
+    public ?YesNo $MBSCheckPoint18;
 
-    public ?Enum\YesNo $MBSCheckPoint19;
+    public ?YesNo $MBSCheckPoint19;
 
-    public ?Enum\YesNo $MBSCheckPoint20;
+    public ?YesNo $MBSCheckPoint20;
 
-    public ?Enum\YesNo $MBSCheckPoint21;
+    public ?YesNo $MBSCheckPoint21;
 
     public ?Money $limitUsed;
 
@@ -294,7 +294,7 @@ final class ChecklistType extends DataTransferObject
 
     public ?string $promotionCode;
 
-    public ?Enum\YesNo $IPFCheckPoint01;
+    public ?YesNo $IPFCheckPoint01;
 
     public ?string $IPFCheckPointPreviousContactNumber;
 
@@ -308,23 +308,23 @@ final class ChecklistType extends DataTransferObject
 
     public ?float $IPFCheckPointDSC;
 
-    public ?Enum\YesNo $IPFCheckPoint02;
+    public ?YesNo $IPFCheckPoint02;
 
     public ?string $rapidDecisioningMotorVehicleCheckpoint1;
 
-    public ?Enum\YesNo $rapidDecisioningMotorVehicleCheckpoint2;
+    public ?YesNo $rapidDecisioningMotorVehicleCheckpoint2;
 
-    public ?Enum\YesNo $rapidDecisioningMotorVehicleCheckpoint3;
+    public ?YesNo $rapidDecisioningMotorVehicleCheckpoint3;
 
     public ?string $rapidDecisioningMotorVehicleCheckpoint4;
 
-    public ?Enum\YesNo $rapidDecisioningMotorVehicleCheckpoint5;
+    public ?YesNo $rapidDecisioningMotorVehicleCheckpoint5;
 
-    public ?Enum\YesNo $rapidDecisioningMotorVehicleCheckpoint6;
+    public ?YesNo $rapidDecisioningMotorVehicleCheckpoint6;
 
-    public ?Enum\YesNo $rapidDecisioningMotorVehicleCheckpoint7;
+    public ?YesNo $rapidDecisioningMotorVehicleCheckpoint7;
 
-    public ?Enum\YesNo $rapidDecisioningMotorVehicleCheckpoint8;
+    public ?YesNo $rapidDecisioningMotorVehicleCheckpoint8;
 
     public ?string $rapidDecisioningMotorVehicleCheckpoint9;
 
@@ -332,7 +332,7 @@ final class ChecklistType extends DataTransferObject
 
     public ?CFALReplacementType $CFALReplacement;
 
-    public ?Enum\YesNo $policyMet;
+    public ?YesNo $policyMet;
 
     public function attributes(): array
     {

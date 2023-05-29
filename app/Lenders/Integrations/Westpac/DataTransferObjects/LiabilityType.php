@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Lenders\Integrations\Westpac\DataTransferObjects;
 
+use App\Enums\YesNo;
 use App\Lenders\Integrations\Westpac\Enum;
 use App\Nodifi\Money\Money;
 
@@ -11,7 +12,7 @@ final class LiabilityType extends DataTransferObject
 {
     public string $UniqueID;
 
-    public ?Enum\YesNo $clearingFromThisLoan;
+    public ?YesNo $clearingFromThisLoan;
 
     public ?string $conduct;
 

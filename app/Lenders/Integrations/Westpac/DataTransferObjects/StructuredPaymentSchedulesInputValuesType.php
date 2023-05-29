@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace App\Lenders\Integrations\Westpac\DataTransferObjects;
 
-use App\Lenders\Integrations\Westpac\Enum;
+use App\Enums\YesNo;
 use App\Nodifi\Money\Money;
 use Carbon\CarbonInterface;
 
@@ -14,7 +14,7 @@ final class StructuredPaymentSchedulesInputValuesType extends DataTransferObject
 
     public ?int $terms;
 
-    public ?Enum\YesNo $repaymentsIn;
+    public ?YesNo $repaymentsIn;
 
     public ?float $shading;
 

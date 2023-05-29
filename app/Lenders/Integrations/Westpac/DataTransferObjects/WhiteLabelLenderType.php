@@ -4,13 +4,13 @@ declare(strict_types=1);
 
 namespace App\Lenders\Integrations\Westpac\DataTransferObjects;
 
-use App\Lenders\Integrations\Westpac\Enum;
+use App\Enums\YesNo;
 
 final class WhiteLabelLenderType extends DataTransferObject
 {
     public string $UniqueID;
 
-    public ?Enum\YesNo $offPlatformDocs;
+    public ?YesNo $offPlatformDocs;
 
     public ?string $whiteLabelLenderName;
 

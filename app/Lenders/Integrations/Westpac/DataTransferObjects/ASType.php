@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace App\Lenders\Integrations\Westpac\DataTransferObjects;
 
-use App\Lenders\Integrations\Westpac\Enum;
+use App\Enums\YesNo;
 use App\Nodifi\Money\Money;
 use Carbon\CarbonInterface;
 
@@ -12,13 +12,13 @@ final class ASType extends DataTransferObject
 {
     public string $UniqueID;
 
-    public ?Enum\YesNo $guarantor;
+    public ?YesNo $guarantor;
 
-    public ?Enum\YesNo $guarantorSecurityProvided;
+    public ?YesNo $guarantorSecurityProvided;
 
-    public ?Enum\YesNo $guaranteeViaAllMonies;
+    public ?YesNo $guaranteeViaAllMonies;
 
-    public ?Enum\YesNo $guaranteeHeldOffer;
+    public ?YesNo $guaranteeHeldOffer;
 
     public ?string $guarantee;
 

@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Lenders\Integrations\Westpac\DataTransferObjects;
 
+use App\Enums\YesNo;
 use App\Lenders\Integrations\Westpac\Enum;
 use Carbon\CarbonInterface;
 
@@ -27,7 +28,7 @@ final class ApplicationType extends DataTransferObject
 
     public ?EntityApplicantsType $entityApplicants;
 
-    public ?Enum\YesNo $hasAggregateFinancialAnalysis;
+    public ?YesNo $hasAggregateFinancialAnalysis;
 
     public ?FinancialAnalysisType $aggregateFinancialAnalysis;
 
@@ -47,7 +48,7 @@ final class ApplicationType extends DataTransferObject
 
     public ?Enum\DealType $dealType;
 
-    public ?Enum\YesNo $contractType;
+    public ?YesNo $contractType;
 
     public ?AnnexeType $annexe;
 
@@ -59,17 +60,17 @@ final class ApplicationType extends DataTransferObject
 
     public ?string $brokerApplicationId;
 
-    public ?Enum\YesNo $drawdownAproved;
+    public ?YesNo $drawdownAproved;
 
     public ?CarbonInterface $dateOfAssetFacility;
 
-    public ?Enum\YesNo $referral;
+    public ?YesNo $referral;
 
-    public ?Enum\YesNo $isVariationExistingContract;
+    public ?YesNo $isVariationExistingContract;
 
     public ?string $referrersNumber;
 
-    public ?Enum\YesNo $printDocument;
+    public ?YesNo $printDocument;
 
     public ?CodeOfBankingPracticeType $codeOfBankingPractice;
 
@@ -81,7 +82,7 @@ final class ApplicationType extends DataTransferObject
 
     public ?QuoteApplicantInformationType $quoteApplicantInformation;
 
-    public ?Enum\YesNo $isVendorProgram;
+    public ?YesNo $isVendorProgram;
 
     public ?string $vendorProgram;
 
@@ -105,7 +106,7 @@ final class ApplicationType extends DataTransferObject
 
     public ?string $applicationOwnerBusinessUnit;
 
-    public ?Enum\YesNo $withdrawnUsingCancelApp;
+    public ?YesNo $withdrawnUsingCancelApp;
 
     public function __construct(array $parameters = [])
     {

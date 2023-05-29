@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Lenders\Integrations\Westpac\DataTransferObjects;
 
+use App\Enums\YesNo;
 use App\Lenders\Integrations\Westpac\Enum;
 use App\Nodifi\Money\Money;
 
@@ -13,7 +14,7 @@ final class PartyType extends DataTransferObject
 
     public ?string $applicationType;
 
-    public ?Enum\YesNo $primaryApplicant;
+    public ?YesNo $primaryApplicant;
 
     public ?int $applicantIndex;
 
@@ -23,11 +24,11 @@ final class PartyType extends DataTransferObject
 
     public ?VerificationType $verification;
 
-    public ?Enum\YesNo $hasAssetsLiabilities;
+    public ?YesNo $hasAssetsLiabilities;
 
-    public ?Enum\YesNo $hasFinancialAnalysis;
+    public ?YesNo $hasFinancialAnalysis;
 
-    public ?Enum\YesNo $isPropertyOwner;
+    public ?YesNo $isPropertyOwner;
 
     public ?Money $propertyValue;
 
@@ -51,7 +52,7 @@ final class PartyType extends DataTransferObject
 
     public ?string $riskGrade;
 
-    public ?Enum\YesNo $orgIdUpdated;
+    public ?YesNo $orgIdUpdated;
 
     public ?string $CIGSStatus;
 
@@ -65,7 +66,7 @@ final class PartyType extends DataTransferObject
 
     public ?string $sourceOfWealth;
 
-    public ?Enum\YesNo $apraRegulated;
+    public ?YesNo $ApraRegulated;
 
     public ?BeneficialOwnershipsType $beneficialOwnerships;
 
@@ -73,11 +74,11 @@ final class PartyType extends DataTransferObject
 
     public ?Enum\EntitySubType $entitySubType;
 
-    public ?Enum\YesNo $insuredParty;
+    public ?YesNo $insuredParty;
 
-    public ?Enum\YesNo $isCompanyListed;
+    public ?YesNo $isCompanyListed;
 
-    public ?Enum\YesNo $isBorrowerTrustee;
+    public ?YesNo $isBorrowerTrustee;
 
     public ?string $trustName;
 

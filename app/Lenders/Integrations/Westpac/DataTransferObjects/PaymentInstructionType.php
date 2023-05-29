@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Lenders\Integrations\Westpac\DataTransferObjects;
 
+use App\Enums\YesNo;
 use App\Lenders\Integrations\Westpac\Enum;
 use App\Nodifi\Money\Money;
 
@@ -21,7 +22,7 @@ final class PaymentInstructionType extends DataTransferObject
 
     public ?Enum\PaymentInstruction\Frequency $frequency;
 
-    public ?Enum\YesNo $requiresValidation;
+    public ?YesNo $requiresValidation;
 
     public function attributes(): array
     {

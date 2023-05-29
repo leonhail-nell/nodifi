@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Lenders\Integrations\Westpac\DataTransferObjects;
 
+use App\Enums\YesNo;
 use App\Lenders\Integrations\Westpac\Enum;
 
 final class AddressType extends DataTransferObject
@@ -38,7 +39,7 @@ final class AddressType extends DataTransferObject
 
     public ?DurationType $duration;
 
-    public ?Enum\YesNo $preferredContactMethod;
+    public ?YesNo $preferredContactMethod;
 
     public function attributes(): array
     {

@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace App\Lenders\Integrations\Westpac\DataTransferObjects;
 
-use App\Lenders\Integrations\Westpac\Enum;
+use App\Enums\YesNo;
 
 final class AccountType extends DataTransferObject
 {
@@ -20,7 +20,7 @@ final class AccountType extends DataTransferObject
 
     public ?BranchType $branch;
 
-    public ?Enum\YesNo $existingOverdraft;
+    public ?YesNo $existingOverdraft;
 
     public ?string $productType;
 

@@ -4,14 +4,14 @@ declare(strict_types=1);
 
 namespace App\Lenders\Integrations\Westpac\DataTransferObjects;
 
-use App\Lenders\Integrations\Westpac\Enum;
+use App\Enums\YesNo;
 use Carbon\CarbonInterface;
 
 final class DocGenerationQuestionsType extends DataTransferObject
 {
     public string $UniqueID;
 
-    public ?Enum\YesNo $isMasterFacilityAgreement;
+    public ?YesNo $isMasterFacilityAgreement;
 
     public ?string $isExistingMasterFacilityAgreement;
 
@@ -19,15 +19,15 @@ final class DocGenerationQuestionsType extends DataTransferObject
 
     public ?string $existingMasterFacilityAgreementReferenceNumber;
 
-    public ?Enum\YesNo $isCoverLetterRequired;
+    public ?YesNo $isCoverLetterRequired;
 
-    public ?Enum\YesNo $isStatutoryDeclarationRequired;
+    public ?YesNo $isStatutoryDeclarationRequired;
 
-    public ?Enum\YesNo $isAssetInspectionFromRequired;
+    public ?YesNo $isAssetInspectionFromRequired;
 
     public ?string $requiredGuaranteeType;
 
-    public ?Enum\YesNo $isMasterRentalAgreement;
+    public ?YesNo $isMasterRentalAgreement;
 
     public ?string $isExistingMasterRentalAgreement;
 
@@ -35,9 +35,9 @@ final class DocGenerationQuestionsType extends DataTransferObject
 
     public ?string $existingMasterRentalAgreementReferenceNumber;
 
-    public ?Enum\YesNo $isWaiverOfLegalAdviceRequired;
+    public ?YesNo $isWaiverOfLegalAdviceRequired;
 
-    public ?Enum\YesNo $isCustomerSecurityAgreementRequired;
+    public ?YesNo $isCustomerSecurityAgreementRequired;
 
     public function attributes(): array
     {
