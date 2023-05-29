@@ -33,9 +33,8 @@ export const datadog = () => {
     if (user.id !== null && datadogRum.getUser().id === undefined) {
       datadogRum.setUser({
         id: user.id,
-        name: user.name,
+        name: user.username,
         email: user.email,
-        username: user.username,
       });
     } else if (user.id === null && datadogRum.getUser()) {
       datadogRum.clearUser();
