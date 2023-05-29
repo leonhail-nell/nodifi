@@ -52,7 +52,7 @@ jobs:
         run: |
           npm run pdf
           npm run generate
-          VITE_APP_VERSION={{ env.RELEASE_NAME }} npm run build
+          VITE_APP_VERSION=${{ env.RELEASE_NAME }} npm run build
       - name: Upload Sourcemaps to Datadog
         run: |
           npx datadog-ci sourcemaps upload /path/to/dist --service=inertia-frontend --release-version=${{ env.RELEASE_NAME }} --minified-path-prefix=/build/assets/
