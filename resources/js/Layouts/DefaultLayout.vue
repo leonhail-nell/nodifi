@@ -119,7 +119,7 @@ const selectedNavItem = ref<string | null>(null);
     <!-- PAGE CONTENT -->
     <main>
       <div
-        class="mt-16 flex flex-col justify-between space-y-6 p-6 px-4 transition-all ease-in-out sm:px-6 lg:px-8"
+        class="mt-16 flex flex-col justify-between p-6 px-4 transition-all ease-in-out sm:px-6 lg:px-8"
         :class="[sidebarOpen ? 'lg:ml-64' : 'lg:ml-0']"
       >
         <slot></slot>
