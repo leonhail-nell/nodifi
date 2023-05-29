@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Auth;
+use App\Http\Controllers\Pages\HomePageController;
 use App\Http\Middleware\EncryptCookies;
 use App\Http\Middleware\VerifyCsrfToken;
 use Illuminate\Support\Facades\Route;
@@ -29,7 +30,7 @@ Route::middleware(['universal', InitializeTenancyByDomain::class])->group(functi
         'throttle:tenant'
     )->group(function () {
         // Inertia page routes.
-        Route::inertia('/home', 'HomePage')->name('inertia.home');
+        Route::get('/home', HomePageController::class)->name('inertia.home');
         Route::redirect('/', '/home')->name('inertia.index');
         Route::inertia('/contacts', 'ContactPage')->name('inertia.contacts');
 
