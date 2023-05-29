@@ -34,7 +34,7 @@ const stats = ref([
     icon: CheckBadgeIcon,
   },
 ]);
-const selectedPeriod = ref<Period>({ id: 3, label: '1 Year', value: { interval: 1, unit: 'year' } });
+const selectedPeriod = ref<Period>({ id: 3, label: 'Last 12 Months', value: { interval: 1, unit: 'year' } });
 
 const graphData = [
   {
