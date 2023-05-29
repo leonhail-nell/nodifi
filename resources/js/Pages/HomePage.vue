@@ -1,11 +1,15 @@
 <script setup lang="ts">
 import { ActivePipelineChart, InformationDisplayBlock, StatCard } from '@/Components';
+import useSharedData from '@/Composables/useSharedData';
 import { DefaultLayout } from '@/Layouts';
+import { nodifiCloudTld } from '@/Services/domain';
 import { CheckBadgeIcon, DocumentTextIcon } from '@heroicons/vue/24/outline';
 import { ChatBubbleLeftEllipsisIcon } from '@heroicons/vue/24/solid';
 import { Head, router } from '@inertiajs/vue3';
 import Dropdown from 'primevue/dropdown';
 import { ref } from 'vue';
+
+const { tenant } = useSharedData();
 
 const props = defineProps<{ dashboard: App.Data.Dashboard.Dashboard }>();
 
@@ -70,9 +74,16 @@ function onChange(event: Period) {
   selectedPeriod.value = event;
 }
 
-function onClick() {
-  console.log('click');
-  window.location.assign('https://nodifi.nodificloud.com/');
+function onClickRunQuote() {
+  window.location.assign(
+    `https://${tenant.domain.split('.')[0] ?? 'nodifi'}.${nodifiCloudTld(window.location.href)}/quote`
+  );
+}
+
+function onClickStartApp() {
+  window.location.assign(
+    `https://${tenant.domain.split('.')[0] ?? 'nodifi'}.${nodifiCloudTld(window.location.href)}/startapp`
+  );
 }
 </script>
 
@@ -121,7 +132,7 @@ function onClick() {
         primary-text="Go Now"
         description="Consumer secured and Commercial secured"
         :icon="ChatBubbleLeftEllipsisIcon"
-        @click="onClick"
+        @click="onClickRunQuote"
       />
       <InformationDisplayBlock
         class="basis-1/2"
@@ -129,6 +140,7 @@ function onClick() {
         primary-text="Go Now"
         description="Consumer Asset, Commercial assets, Business funding and Personal Loans"
         :icon="DocumentTextIcon"
+        @click="onClickStartApp"
       />
     </div>
   </div>
