@@ -2,14 +2,11 @@
 import Chart from 'primevue/chart';
 import { computed, onMounted, ref } from 'vue';
 
-type GraphData = {
-  label: string;
-  value: number;
-  color: string;
-  bgColor: string;
-};
+const LABEL = ['Review', 'Submitted', 'Approved', 'Committed'];
+const BACKGROUND_COLOR = ['bg-primary-200', 'bg-primary-400', 'bg-primary-600', 'bg-primary-800'];
+const CHART_COLOR = ['--primary-color-200', '--primary-color-400', '--primary-color-600', '--primary-color-800'];
 
-const props = defineProps<{ data: GraphData[] }>();
+const props = defineProps<{ data: number[] }>();
 
 onMounted(() => {
   chartData.value = setChartData();
@@ -21,18 +18,19 @@ const chartOptions = ref({
 });
 
 const dataAvailable = computed(() => {
-  return props.data.every((d) => d.value !== 0);
+  return props.data.every((d) => d !== 0);
 });
 
 const setChartData = () => {
   const documentStyle = getComputedStyle(document.body);
+  const colors = CHART_COLOR.map((color) => documentStyle.getPropertyValue(color));
 
   return {
     datasets: [
       {
-        data: dataAvailable.value ? props.data.map((data) => data.value) : [1, 1, 1, 1],
-        backgroundColor: props.data.map((data) => documentStyle.getPropertyValue(data.color)),
-        hoverBackgroundColor: props.data.map((data) => documentStyle.getPropertyValue(data.color)),
+        data: dataAvailable.value ? props.data.map((data) => data) : [1, 1, 1, 1],
+        backgroundColor: colors,
+        hoverBackgroundColor: colors,
       },
     ],
   };
@@ -57,11 +55,11 @@ const setChartData = () => {
         </div>
         <div class="col-span-2">
           <div class="flex flex-col gap-4">
-            <div v-for="d in data" :key="d.label" class="overflow-hidden">
+            <div v-for="(d, idx) in data" :key="LABEL[idx]" class="overflow-hidden">
               <div class="truncate text-sm font-medium text-gray-500">
-                {{ d.label }}<span class="ml-1 inline-block rounded-3xl p-1" :class="[d.bgColor]" />
+                {{ LABEL[idx] }}<span class="ml-1 inline-block rounded-3xl p-1" :class="[BACKGROUND_COLOR[idx]]" />
               </div>
-              <dd class="mt-1 text-2xl font-semibold tracking-tight text-gray-900">{{ d.value }}</dd>
+              <dd class="mt-1 text-2xl font-semibold tracking-tight text-gray-900">{{ d }}</dd>
             </div>
           </div>
         </div>

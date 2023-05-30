@@ -41,30 +41,10 @@ const stats = ref([
 const selectedPeriod = ref<Period>({ id: 3, label: 'Last 12 Months', value: { interval: 1, unit: 'year' } });
 
 const graphData = [
-  {
-    label: 'Review',
-    value: Number(props.dashboard.pipeline.review.label),
-    color: '--primary-color-200',
-    bgColor: 'bg-primary-200',
-  },
-  {
-    label: 'Submitted',
-    value: Number(props.dashboard.pipeline.review.label),
-    color: '--primary-color-400',
-    bgColor: 'bg-primary-400',
-  },
-  {
-    label: 'Approved',
-    value: Number(props.dashboard.pipeline.review.label),
-    color: '--primary-color-600',
-    bgColor: 'bg-primary-600',
-  },
-  {
-    label: 'Committed',
-    value: Number(props.dashboard.pipeline.review.label),
-    color: '--primary-color-800',
-    bgColor: 'bg-primary-800',
-  },
+  Number(props.dashboard.pipeline.review.label),
+  Number(props.dashboard.pipeline.submitted.label),
+  Number(props.dashboard.pipeline.approved.label),
+  Number(props.dashboard.pipeline.committed.label),
 ];
 
 function onChange(event: Period) {
