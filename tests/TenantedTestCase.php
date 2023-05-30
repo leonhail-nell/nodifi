@@ -12,6 +12,7 @@ use Tests\Concerns\AuthenticatesApiUsers;
 use Tests\Concerns\CleansUpTenants;
 use Tests\Concerns\CreatesTenants;
 use Tests\Concerns\HasPayloads;
+use Tests\Concerns\ManagesViteAssets;
 
 abstract class TenantedTestCase extends TestCase
 {
@@ -20,6 +21,7 @@ abstract class TenantedTestCase extends TestCase
     use CreatesTenants;
     use DatabaseTransactions;
     use HasPayloads;
+    use ManagesViteAssets;
 
     /** @var class-string[] */
     protected array $seeders = [];
@@ -29,6 +31,9 @@ abstract class TenantedTestCase extends TestCase
     protected function setUp(): void
     {
         parent::setUp();
+
+        // Don't try to resolve frontend assets. They will not exist.
+        $this->withoutTenantedVite();
 
         // Don't use the ThrottleRequests middleware, as we will otherwise hit limits. Repeatedly.
         $this->withoutMiddleware([
