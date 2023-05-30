@@ -3,6 +3,7 @@
 namespace App\Models\Application;
 
 use App\Lenders\Credentials\Credentials;
+use App\Models\Application\Concerns\SupportsLoans;
 use App\Models\Model;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -10,6 +11,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 class ConnectorType extends Model
 {
     use HasFactory;
+    use SupportsLoans;
 
     public const MORRIS_SECURED = 'connector-submission-asset-morris';
 
@@ -38,6 +40,7 @@ class ConnectorType extends Model
         'slug',
         'lender_submission_flow_slug',
         'active',
+        'supported_loans',
     ];
 
     protected $casts = [

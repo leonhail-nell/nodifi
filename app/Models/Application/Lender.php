@@ -2,6 +2,7 @@
 
 namespace App\Models\Application;
 
+use App\Models\Application\Concerns\SupportsLoans;
 use App\Models\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\HasMany;
@@ -9,6 +10,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 class Lender extends Model
 {
     use HasFactory;
+    use SupportsLoans;
 
     // foreign key name
     protected const FOREIGN_KEY_NAME = 'lender_id';
@@ -17,6 +19,7 @@ class Lender extends Model
         'name',
         'slug',
         'logo',
+        'supported_loans',
     ];
 
     protected $table = 'lenders';
