@@ -1,7 +1,6 @@
 <script setup lang="ts">
 import { Disclosure, DisclosureButton, DisclosurePanel } from '@headlessui/vue';
 import { ChevronDownIcon } from '@heroicons/vue/20/solid';
-import { route } from 'momentum-trail';
 import { usePrimeVue } from 'primevue/config';
 import { default as vRipple } from 'primevue/ripple';
 
@@ -32,7 +31,7 @@ defineExpose({
         'hover:bg-gray-200 hover:text-primary-500',
         selected === item.id ? 'bg-gray-200 text-gray-800' : 'font-normal text-gray-600',
       ]"
-      :href="item.linkElement === 'a' ? item.href : route(item.href)"
+      :href="item.href"
       v-ripple
     >
       <component

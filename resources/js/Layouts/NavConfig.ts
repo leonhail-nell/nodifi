@@ -1,4 +1,4 @@
-import { nodifiCloudTld } from '@/Services/domain';
+import { constructTenantUrl } from '@/Services/domain';
 import {
   AcademicCapIcon,
   ArchiveBoxIcon,
@@ -17,7 +17,8 @@ import {
   UsersIcon,
   XCircleIcon,
 } from '@heroicons/vue/24/outline';
-import { InertiaLinkProps } from '@inertiajs/vue3';
+import { InertiaLinkProps, Link } from '@inertiajs/vue3';
+import { route } from 'momentum-trail';
 import { RouteName } from 'momentum-trail/dist/types/router';
 import type { FunctionalComponent } from 'vue';
 import { DefineComponent } from 'vue';
@@ -32,10 +33,10 @@ export type NavItemType = {
 };
 
 function navConfig(tenantDomain: string): NavItemType[] {
-  const href = `https://${tenantDomain.split('.')[0] ?? 'nodifi'}.${nodifiCloudTld(window.location.href)}/`;
+  const href = constructTenantUrl(tenantDomain);
 
   return [
-    { id: '0', href, linkElement: 'a', label: 'Home', children: [], icon: HomeIcon },
+    { id: '0', href: route('inertia.home'), linkElement: Link, label: 'Home', children: [], icon: HomeIcon },
     {
       id: '1',
       href,
@@ -154,7 +155,7 @@ function navConfig(tenantDomain: string): NavItemType[] {
 }
 
 function toolConfig(tenantDomain: string): NavItemType[] {
-  const href = `https://${tenantDomain.split('.')[0] ?? 'nodifi'}.${nodifiCloudTld(window.location.href)}/`;
+  const href = constructTenantUrl(tenantDomain);
 
   return [
     {

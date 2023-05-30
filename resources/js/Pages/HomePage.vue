@@ -2,7 +2,7 @@
 import { ActivePipelineChart, InformationDisplayBlock, StatCard } from '@/Components';
 import useSharedData from '@/Composables/useSharedData';
 import { DefaultLayout } from '@/Layouts';
-import { nodifiCloudTld } from '@/Services/domain';
+import { constructTenantUrl } from '@/Services/domain';
 import { CheckBadgeIcon, DocumentTextIcon } from '@heroicons/vue/24/outline';
 import { ChatBubbleLeftEllipsisIcon } from '@heroicons/vue/24/solid';
 import { Head, router } from '@inertiajs/vue3';
@@ -55,15 +55,11 @@ function onChange(event: Period) {
 }
 
 function onClickRunQuote() {
-  window.location.assign(
-    `https://${tenant.domain.split('.')[0] ?? 'nodifi'}.${nodifiCloudTld(window.location.href)}/quote`
-  );
+  window.location.assign(`${constructTenantUrl(tenant.domain)}/quote`);
 }
 
 function onClickStartApp() {
-  window.location.assign(
-    `https://${tenant.domain.split('.')[0] ?? 'nodifi'}.${nodifiCloudTld(window.location.href)}/startapp`
-  );
+  window.location.assign(`${constructTenantUrl(tenant.domain)}/startapp`);
 }
 </script>
 

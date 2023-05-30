@@ -11,3 +11,10 @@ export function nodifiCloudTld(domain: string) {
 
   return 'nodificloud.com';
 }
+
+/**
+ * Construct tenant url from the tenant domain. Defaults to nodifi tenant.
+ */
+export function constructTenantUrl(domain: string) {
+  return `https://${domain.split('.')[0] ?? 'nodifi'}.${nodifiCloudTld(window.location.href)}`;
+}
