@@ -454,4 +454,10 @@ class Person extends Model implements Nameable
         return $this->liabilities->filter->isUnsecuredPersonalLoan()->isNotEmpty();
     }
 
+    protected function previousEmployment(): Attribute
+    {
+        return Attribute::make(
+            get: fn ($value) => $this->incomes->filter(fn (Income $income) => $income->isPrevious() && $income->isPAYGEmployment())->first(),
+        );
+    }
 }

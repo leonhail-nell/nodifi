@@ -243,6 +243,16 @@ class Asset extends Model implements Nameable
             && ! $this->isProperty();
     }
 
+    public function isOtherInvestment(): bool
+    {
+        return in_array($this->kind_id, [
+            AssetKind::businessEquity(),
+            AssetKind::goodwillOfBusiness(),
+            AssetKind::managedFunds(),
+            AssetKind::shares(),
+        ]);
+    }
+
     public function name(): ?string
     {
         return vsprintf('%s%s', [
