@@ -28,9 +28,13 @@ class Income extends DataTransferObject
         ]));
     }
 
-    public static function fromLiability(NodifiIncome $income): self
+    public static function fromIncome(NodifiIncome $income): self
     {
-        return new static([]);
+        return new static([
+            'source' => IncomeSource::fromNodifi($income->income_kind),
+            'earn' => $income->net_monthly_amount,
+            'earnFrequency' => $income->income_period,
+        ]);
     }
 
     public function toArray(): array
