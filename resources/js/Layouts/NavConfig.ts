@@ -67,8 +67,8 @@ function navConfig(cloudUrl: string): NavItemType[] {
         },
         {
           id: '2-2',
-          href: route('inertia.tickflick'),
-          linkElement: Link,
+          href,
+          linkElement: 'a',
           label: 'Tick n Flick',
           children: [],
           icon: CheckBadgeIcon,
