@@ -14,10 +14,8 @@ class HomePageController
         HomePageRequest $request,
         GetDashboard $getDashboard,
     ) {
-        $data = $getDashboard($request);
-
         return Inertia::render('HomePage', [
-            'dashboard' => $data,
+            'dashboard' => $getDashboard($request),
         ]);
     }
 }

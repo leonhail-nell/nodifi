@@ -13,9 +13,9 @@ use Illuminate\Support\Facades\Date;
 
 class GetDashboard
 {
-    public const DEFAULT_INTERVAL = 1;
+    private const DEFAULT_INTERVAL = 1;
 
-    public const DEFAULT_UNIT = 'year';
+    private const DEFAULT_UNIT = 'year';
 
     private array $calculations;
 
@@ -27,7 +27,7 @@ class GetDashboard
         private Repository $config,
         protected Request $request
     ) {
-        $this->interval = intval((string) $this->request->input('interval')) ?: static::DEFAULT_INTERVAL;
+        $this->interval = $this->request->integer('interval')) ?: static::DEFAULT_INTERVAL;
         $this->unit = $this->request->input('unit') ?: static::DEFAULT_UNIT;
 
         $this->calculations = $this->calculateMetrics();
@@ -38,9 +38,7 @@ class GetDashboard
      */
     public function __invoke()
     {
-        $data = $this->retrieveData();
-
-        return $data;
+        return $this->retrieveData();
     }
 
     private function retrieveData()

@@ -17,8 +17,8 @@ class Interval extends Data
     ) {
         $this->label = vsprintf('%s %s', [
             $this->value,
-            Str::of($this->unit)->singular()->plural($this->value)->trim(),
+            Str::of($this->unit)->singular()->plural($this->value)->trim()->toString(),
         ]);
-        $this->unit = (string) Str::of($this->unit)->trim()->ucfirst();
+        $this->unit = Str::of($this->unit)->trim()->ucfirst()->toString();
     }
 }

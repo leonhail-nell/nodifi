@@ -16,7 +16,7 @@ use Tests\Concerns\HasPayloads;
 use Tests\TenantedTestCase;
 
 /**
- * @group Homepage
+ * @group Inertia
  */
 class HomePageControllerTest extends TenantedTestCase
 {
@@ -24,29 +24,26 @@ class HomePageControllerTest extends TenantedTestCase
     use HasPayloads;
     use MatchesSnapshots;
 
-    private $action;
-
     /** @test */
     public function it_can_request_endpoint(): void
     {
         $this
             ->actingAs($this->resolveActor('admin'))
-            ->get(route('inertia.home'))->assertOk();
+            ->get(route('inertia.home'))
+            ->assertOk();
     }
 
     /** @test */
     public function it_returns_dashboard_greeting_correctly(): void
     {
-        /** @var \App\User */
-        User::factory()->registered()->active()->create([
-            'username' => 'testing.user.basil',
-            'first_name' => 'Basil',
-        ]);
-
         $this
-            ->actingAs($this->resolveActor('user.basil'))
-            ->get(route('inertia.home'))->assertInertia(fn (Assert $page) => $page
-            ->where('dashboard.greeting', 'Welcome Basil!'));
+            ->actingAs(User::factory()->registered()->active()->create([
+                'username' => 'testing.user.basil',
+                'first_name' => 'Basil',
+            ]))
+            ->get(route('inertia.home'))
+            ->assertInertia(fn (Assert $page) => $page
+                ->where('dashboard.greeting', 'Welcome Basil!'));
 
     }
 
@@ -59,7 +56,9 @@ class HomePageControllerTest extends TenantedTestCase
         ]);
 
         $s = new Sequence(
-            ['status' => ApplicationStatus::review()->value],
+            [
+                'status' => ApplicationStatus::review()->value
+            ],
             [
                 'status' => ApplicationStatus::closedWon()->value,
                 'settlement_date' => new Carbon('now'),
@@ -74,11 +73,12 @@ class HomePageControllerTest extends TenantedTestCase
             });
 
         $this
-            ->actingAs($this->resolveActor('transfer.registered'))
-            ->get(route('inertia.home'))->assertInertia(fn (Assert $page) => $page
-            ->where('dashboard.metrics.applications.label', '2')
-            ->where('dashboard.metrics.settlements.label', '1')
-            ->where('dashboard.metrics.conversions.label', '50%')
+            ->actingAs($user)
+            ->get(route('inertia.home'))
+            ->assertInertia(fn (Assert $page) => $page
+                ->where('dashboard.metrics.applications.label', '2')
+                ->where('dashboard.metrics.settlements.label', '1')
+                ->where('dashboard.metrics.conversions.label', '50%')
             );
     }
 
@@ -105,12 +105,13 @@ class HomePageControllerTest extends TenantedTestCase
             });
 
         $this
-            ->actingAs($this->resolveActor('transfer.registered'))
-            ->get(route('inertia.home'))->assertInertia(fn (Assert $page) => $page
-            ->where('dashboard.pipeline.review.label', '1')
-            ->where('dashboard.pipeline.submitted.label', '1')
-            ->where('dashboard.pipeline.committed.label', '1')
-            ->where('dashboard.pipeline.approved.label', '1')
+            ->actingAs($user)
+            ->get(route('inertia.home'))
+            ->assertInertia(fn (Assert $page) => $page
+                ->where('dashboard.pipeline.review.label', '1')
+                ->where('dashboard.pipeline.submitted.label', '1')
+                ->where('dashboard.pipeline.committed.label', '1')
+                ->where('dashboard.pipeline.approved.label', '1')
             );
     }
 
@@ -119,14 +120,15 @@ class HomePageControllerTest extends TenantedTestCase
     {
         $this
             ->actingAs($this->resolveActor('admin'))
-            ->get(route('inertia.home'))->assertInertia(fn (Assert $page) => $page
-            ->where('dashboard.metrics.applications.label', '0')
-            ->where('dashboard.metrics.settlements.label', '0')
-            ->where('dashboard.metrics.conversions.label', '0%')
-            ->where('dashboard.pipeline.review.label', '0')
-            ->where('dashboard.pipeline.submitted.label', '0')
-            ->where('dashboard.pipeline.approved.label', '0')
-            ->where('dashboard.pipeline.committed.label', '0')
+            ->get(route('inertia.home'))
+            ->assertInertia(fn (Assert $page) => $page
+                ->where('dashboard.metrics.applications.label', '0')
+                ->where('dashboard.metrics.settlements.label', '0')
+                ->where('dashboard.metrics.conversions.label', '0%')
+                ->where('dashboard.pipeline.review.label', '0')
+                ->where('dashboard.pipeline.submitted.label', '0')
+                ->where('dashboard.pipeline.approved.label', '0')
+                ->where('dashboard.pipeline.committed.label', '0')
             );
     }
 
@@ -138,27 +140,26 @@ class HomePageControllerTest extends TenantedTestCase
             ->get(route('inertia.home', [
                 'unit' => 'days',
                 'interval' => 7,
-            ]))->assertInertia(fn (Assert $page) => $page
-            ->where('dashboard.metrics.applications.interval.value', 7)
-            ->where('dashboard.metrics.applications.interval.unit', 'Days')
-            ->where('dashboard.metrics.applications.interval.label', '7 days')
+            ]))
+            ->assertInertia(fn (Assert $page) => $page
+                ->where('dashboard.metrics.applications.interval.value', 7)
+                ->where('dashboard.metrics.applications.interval.unit', 'Days')
+                ->where('dashboard.metrics.applications.interval.label', '7 days')
             );
     }
 
     /** @test */
     public function it_handles_preferred_name_in_greeting(): void
     {
-        /** @var \App\User */
-        User::factory()->registered()->active()->create([
-            'username' => 'testing.transfer.registered',
-            'preferred_name' => 'Drake',
-            'first_name' => 'Aubrey',
-        ]);
-
         $this
-            ->actingAs($this->resolveActor('transfer.registered'))
-            ->get(route('inertia.home'))->assertInertia(fn (Assert $page) => $page
-            ->where('dashboard.greeting', 'Welcome Drake!'));
+            ->actingAs(User::factory()->registered()->active()->create([
+                'username' => 'testing.transfer.registered',
+                'preferred_name' => 'Drake',
+                'first_name' => 'Aubrey',
+            ]))
+            ->get(route('inertia.home'))
+            ->assertInertia(fn (Assert $page) => $page
+                ->where('dashboard.greeting', 'Welcome Drake!'));
     }
 
     /** @test */
