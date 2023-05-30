@@ -12,5 +12,6 @@ class Dashboard extends Data
         public string $greeting,
         public AppMetrics $metrics,
         public PipelineMetrics $pipeline,
-    ) {}
+    ) {
+    }
 }

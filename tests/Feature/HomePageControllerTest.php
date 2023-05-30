@@ -6,15 +6,14 @@ namespace Tests\Feature;
 
 use App\Models\Application\Application;
 use App\Nodifi\Enum\Values\ApplicationStatus;
-
-use Spatie\Snapshots\MatchesSnapshots;
-use Inertia\Testing\AssertableInertia as Assert;
-use Tests\Concerns\AuthenticatesApiUsers;
-use Tests\Concerns\HasPayloads;
-use Tests\TenantedTestCase;
 use App\User;
 use Illuminate\Database\Eloquent\Factories\Sequence;
 use Illuminate\Support\Carbon;
+use Inertia\Testing\AssertableInertia as Assert;
+use Spatie\Snapshots\MatchesSnapshots;
+use Tests\Concerns\AuthenticatesApiUsers;
+use Tests\Concerns\HasPayloads;
+use Tests\TenantedTestCase;
 
 /**
  * @group Homepage
@@ -47,7 +46,7 @@ class HomePageControllerTest extends TenantedTestCase
         $this
             ->actingAs($this->resolveActor('user.basil'))
             ->get(route('inertia.home'))->assertInertia(fn (Assert $page) => $page
-                ->where('dashboard.greeting', 'Welcome Basil!'));
+            ->where('dashboard.greeting', 'Welcome Basil!'));
 
     }
 
@@ -63,7 +62,7 @@ class HomePageControllerTest extends TenantedTestCase
             ['status' => ApplicationStatus::review()->value],
             [
                 'status' => ApplicationStatus::closedWon()->value,
-                'settlement_date' => new Carbon('now')
+                'settlement_date' => new Carbon('now'),
             ],
         );
 
@@ -77,9 +76,9 @@ class HomePageControllerTest extends TenantedTestCase
         $this
             ->actingAs($this->resolveActor('transfer.registered'))
             ->get(route('inertia.home'))->assertInertia(fn (Assert $page) => $page
-                ->where('dashboard.metrics.applications.label', '2')
-                ->where('dashboard.metrics.settlements.label', '1')
-                ->where('dashboard.metrics.conversions.label', '50%')
+            ->where('dashboard.metrics.applications.label', '2')
+            ->where('dashboard.metrics.settlements.label', '1')
+            ->where('dashboard.metrics.conversions.label', '50%')
             );
     }
 
@@ -108,10 +107,10 @@ class HomePageControllerTest extends TenantedTestCase
         $this
             ->actingAs($this->resolveActor('transfer.registered'))
             ->get(route('inertia.home'))->assertInertia(fn (Assert $page) => $page
-                ->where('dashboard.pipeline.review.label', '1')
-                ->where('dashboard.pipeline.submitted.label', '1')
-                ->where('dashboard.pipeline.committed.label', '1')
-                ->where('dashboard.pipeline.approved.label', '1')
+            ->where('dashboard.pipeline.review.label', '1')
+            ->where('dashboard.pipeline.submitted.label', '1')
+            ->where('dashboard.pipeline.committed.label', '1')
+            ->where('dashboard.pipeline.approved.label', '1')
             );
     }
 
@@ -121,13 +120,13 @@ class HomePageControllerTest extends TenantedTestCase
         $this
             ->actingAs($this->resolveActor('admin'))
             ->get(route('inertia.home'))->assertInertia(fn (Assert $page) => $page
-                ->where('dashboard.metrics.applications.label', '0')
-                ->where('dashboard.metrics.settlements.label', '0')
-                ->where('dashboard.metrics.conversions.label', '0%')
-                ->where('dashboard.pipeline.review.label', '0')
-                ->where('dashboard.pipeline.submitted.label', '0')
-                ->where('dashboard.pipeline.approved.label', '0')
-                ->where('dashboard.pipeline.committed.label', '0')
+            ->where('dashboard.metrics.applications.label', '0')
+            ->where('dashboard.metrics.settlements.label', '0')
+            ->where('dashboard.metrics.conversions.label', '0%')
+            ->where('dashboard.pipeline.review.label', '0')
+            ->where('dashboard.pipeline.submitted.label', '0')
+            ->where('dashboard.pipeline.approved.label', '0')
+            ->where('dashboard.pipeline.committed.label', '0')
             );
     }
 
@@ -135,15 +134,15 @@ class HomePageControllerTest extends TenantedTestCase
     public function it_accepts_unit_and_interval_via_route(): void
     {
         $this
-        ->actingAs($this->resolveActor('admin'))
-        ->get(route('inertia.home', [
-            'unit' => 'days',
-            'interval' => 7,
-        ]))->assertInertia(fn (Assert $page) => $page
-            ->where('dashboard.metrics.applications.interval.value' , 7)
-            ->where('dashboard.metrics.applications.interval.unit' , 'Days')
-            ->where('dashboard.metrics.applications.interval.label' , '7 days')
-        );
+            ->actingAs($this->resolveActor('admin'))
+            ->get(route('inertia.home', [
+                'unit' => 'days',
+                'interval' => 7,
+            ]))->assertInertia(fn (Assert $page) => $page
+            ->where('dashboard.metrics.applications.interval.value', 7)
+            ->where('dashboard.metrics.applications.interval.unit', 'Days')
+            ->where('dashboard.metrics.applications.interval.label', '7 days')
+            );
     }
 
     /** @test */
@@ -159,7 +158,7 @@ class HomePageControllerTest extends TenantedTestCase
         $this
             ->actingAs($this->resolveActor('transfer.registered'))
             ->get(route('inertia.home'))->assertInertia(fn (Assert $page) => $page
-                ->where('dashboard.greeting', 'Welcome Drake!'));
+            ->where('dashboard.greeting', 'Welcome Drake!'));
     }
 
     /** @test */

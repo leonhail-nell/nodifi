@@ -47,9 +47,9 @@ class GetDashboard
     private function retrieveData()
     {
         return Dashboard::from([
-                'greeting' => sprintf('Welcome %s!', $this->request->user()->preferred_name ?: $this->request->user()->first_name),
-                'metrics' => $this->gatherMetrics(),
-                'pipeline' => $this->gatherPipeline(),
+            'greeting' => sprintf('Welcome %s!', $this->request->user()->preferred_name ?: $this->request->user()->first_name),
+            'metrics' => $this->gatherMetrics(),
+            'pipeline' => $this->gatherPipeline(),
         ]);
     }
 
