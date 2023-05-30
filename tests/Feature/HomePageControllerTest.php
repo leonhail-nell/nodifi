@@ -42,8 +42,7 @@ class HomePageControllerTest extends TenantedTestCase
                 'first_name' => 'Basil',
             ]))
             ->get(route('inertia.home'))
-            ->assertInertia(fn (Assert $page) => $page
-                ->where('dashboard.greeting', 'Welcome Basil!'));
+            ->assertInertia(fn (Assert $page) => $page->where('dashboard.greeting', 'Welcome Basil!'));
 
     }
 
