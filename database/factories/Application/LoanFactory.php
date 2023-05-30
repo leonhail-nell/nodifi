@@ -66,7 +66,6 @@ class LoanFactory extends Factory
             'actual_partner_split' => $this->faker->randomFloat(),
             'actual_total_amount_financed' => $this->faker->randomFloat(),
             'lender_pepper_risk_tier' => $this->faker->randomElement(config('values.lenders.pepper.risk_tier')),
-            'actual_lender' => 'angle',
         ];
     }
 
@@ -110,7 +109,6 @@ class LoanFactory extends Factory
             'actual_total_amount_financed' => 39000,
             'requested_balloon' => 5000,
             'lender_pepper_risk_tier' => 'A',
-            'actual_lender' => 'angle',
             'actual_writing_rate' => 5.99,
         ]);
     }
@@ -155,7 +153,6 @@ class LoanFactory extends Factory
             'requested_broker_fee' => 990,
             'customer_discount_rate' => 13,
             'lender_pepper_risk_tier' => 'A',
-            'actual_lender' => 'angle',
         ]);
     }
 
@@ -199,7 +196,6 @@ class LoanFactory extends Factory
             'requested_broker_fee' => 990,
             'customer_discount_rate' => 13,
             'lender_pepper_risk_tier' => 'A',
-            'actual_lender' => 'angle',
         ]);
     }
 
@@ -243,7 +239,6 @@ class LoanFactory extends Factory
             'actual_total_amount_financed' => 39000,
             'actual_lender_quote_algorithm_slug' => 'nod-asset-angle',
             'lender_pepper_risk_tier' => 'A',
-            'actual_lender' => 'angle',
             'actual_writing_rate' => 9.39,
         ]);
     }
@@ -285,7 +280,6 @@ class LoanFactory extends Factory
             'actual_total_amount_financed' => 39000,
             'actual_lender_quote_algorithm_slug' => 'nod-asset-angle',
             'lender_pepper_risk_tier' => 'A',
-            'actual_lender' => 'angle',
         ]);
     }
 
@@ -320,7 +314,6 @@ class LoanFactory extends Factory
             'actual_partner_split' => 39000,
             'actual_total_amount_financed' => 39000,
             'actual_lender_quote_algorithm_slug' => 'nod-asset-angle',
-            'actual_lender' => 'angle',
         ]);
     }
 
@@ -355,7 +348,6 @@ class LoanFactory extends Factory
             'actual_partner_split' => 39000,
             'actual_total_amount_financed' => 39000,
             'actual_lender_quote_algorithm_slug' => 'nod-asset-angle',
-            'actual_lender' => 'angle',
         ])->afterCreating(function (Loan $loan) {
             /** @var \App\Models\Application\Business */
             $business = $loan->application->businesses()->save(
@@ -414,7 +406,6 @@ class LoanFactory extends Factory
             'actual_partner_split' => 39000,
             'actual_total_amount_financed' => 39000,
             'actual_lender_quote_algorithm_slug' => 'nod-asset-angle',
-            'actual_lender' => 'angle',
         ])->afterCreating(function (Loan $loan) {
             /** @var \App\Models\Application\Business */
             $business = $loan->application->businesses()->save(
@@ -482,7 +473,6 @@ class LoanFactory extends Factory
             'actual_total_amount_financed' => 39000,
             'requested_balloon' => 5000,
             'lender_pepper_risk_tier' => 'A',
-            'actual_lender' => 'angle',
         ]);
     }
 

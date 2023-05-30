@@ -221,6 +221,11 @@ class Loan extends Model
         return $this->belongsTo(Kind::class);
     }
 
+    public function actualLender(): BelongsTo
+    {
+        return $this->belongsTo(Lender::class);
+    }
+
     public function selectedLenderQuoteAlgorithm(): BelongsTo
     {
         return $this->belongsTo(LenderQuoteAlgorithm::class, 'selected_lender_quote_algorithm_slug', 'slug');
