@@ -162,6 +162,11 @@ class BaseData
         ['name' => 'LenderWisrDisclaimers1'],
         ['name' => 'LenderWisrExpenses1'],
         ['name' => 'LenderWisrSecurity1'],
+        ['name' => 'MoneyPlaceCustomizations1'],
+        ['name' => 'MoneyPlaceEntities1'],
+        ['name' => 'MoneyPlaceExpenses1'],
+        ['name' => 'MoneyPlaceSecurity1'],
+        ['name' => 'MoneyPlaceSubmit1'],
 
     ];
 

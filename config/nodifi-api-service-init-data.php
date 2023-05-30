@@ -155,6 +155,10 @@ return [
             'default' => 'lender-submission-wisr-1',
         ],
 
+        'lender-submission-money-place' => [
+            'default' => 'lender-submission-money-place-1',
+        ],
+
         // ASSISTER FLOW
         'assister-view-consumer-asset' => [
             'default' => 'assister-view-consumer-asset',
