@@ -1,4 +1,3 @@
-import { constructTenantUrl } from '@/Services/domain';
 import {
   AcademicCapIcon,
   ArchiveBoxIcon,
@@ -32,9 +31,8 @@ export type NavItemType = {
   icon: FunctionalComponent | null;
 };
 
-function navConfig(tenantDomain: string): NavItemType[] {
-  const href = constructTenantUrl(tenantDomain);
-
+function navConfig(cloudUrl: string): NavItemType[] {
+  const href = cloudUrl;
   return [
     { id: '0', href: route('inertia.home'), linkElement: Link, label: 'Home', children: [], icon: HomeIcon },
     {
@@ -69,8 +67,8 @@ function navConfig(tenantDomain: string): NavItemType[] {
         },
         {
           id: '2-2',
-          href,
-          linkElement: 'a',
+          href: route('inertia.tickflick'),
+          linkElement: Link,
           label: 'Tick n Flick',
           children: [],
           icon: CheckBadgeIcon,
@@ -154,9 +152,8 @@ function navConfig(tenantDomain: string): NavItemType[] {
   ];
 }
 
-function toolConfig(tenantDomain: string): NavItemType[] {
-  const href = constructTenantUrl(tenantDomain);
-
+function toolConfig(cloudUrl: string): NavItemType[] {
+  const href = cloudUrl;
   return [
     {
       id: '5',

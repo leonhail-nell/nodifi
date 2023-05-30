@@ -11,6 +11,7 @@ class TenantData extends Data
         public string $id,
         public string $name,
         public string $domain,
+        public string $nodifiCloudUrl,
         public TenantThemeData $theme = new TenantThemeData()
     ) {
     }
@@ -21,6 +22,7 @@ class TenantData extends Data
             $tenant->id,
             $tenant->name,
             $tenant->domains->pluck('domain')->first(),
+            getNodifiCloudUrl(),
             TenantThemeData::fromTenant($tenant)
         );
     }
