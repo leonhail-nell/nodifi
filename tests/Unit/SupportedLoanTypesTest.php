@@ -18,7 +18,7 @@ class SupportedLoanTypesTest extends TenantedTestCase
      */
     public function it_identifies_supported_loan_types(string $model, LoanType $loanType)
     {
-        $model = $model::make([
+        $model = $model::factory()->create([
             'supported_loans' => array_reduce(
                 LoanType::cases(),
                 fn (int $carry, LoanType $supportedLoan) => $carry | $supportedLoan->value,
@@ -27,6 +27,7 @@ class SupportedLoanTypesTest extends TenantedTestCase
         ]);
 
         $this->assertTrue($model->supports($loanType));
+        $this->assertTrue($model->query()->supports($loanType)->exists());
     }
 
     /**
@@ -38,7 +39,7 @@ class SupportedLoanTypesTest extends TenantedTestCase
      */
     public function it_identifies_unsupported_loan_types(string $model, LoanType $loanType)
     {
-        $model = $model::make([
+        $model = $model::factory()->create([
             'supported_loans' => array_reduce(
                 LoanType::cases(),
                 fn (int $carry, LoanType $type) => $carry | $type->value,
@@ -48,8 +49,10 @@ class SupportedLoanTypesTest extends TenantedTestCase
 
         // Remove the bit for the loan type we want to test
         $model->supported_loans &= ~$loanType->value;
+        $model->save();
 
         $this->assertFalse($model->supports($loanType));
+        $this->assertFalse($model->query()->supports($loanType)->where('id', $model->id)->exists());
 
         // Check the remaining supported loan types
         foreach (array_filter(
