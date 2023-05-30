@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import Notification from '@/Components/Notification.vue';
 import { Logo, NavItem } from '@/Components/index';
 import useSharedData from '@/Composables/useSharedData';
 import { isLogo } from '@/Services/logo';
@@ -17,6 +18,7 @@ const selectedNavItem = ref<string | null>(null);
 
 <template>
   <div>
+    <Notification />
     <!-- TOP NAVIGATION BAR -->
     <div
       class="fixed top-0 z-40 flex h-16 w-full shrink-0 items-center gap-x-4 border-b border-gray-100 bg-white px-4 shadow-sm sm:gap-x-6 sm:px-6 lg:px-8"
