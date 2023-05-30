@@ -21,7 +21,6 @@ use Carbon\CarbonInterface;
 use Illuminate\Support\Facades\Date;
 use Illuminate\Support\Str;
 use Illuminate\Support\Stringable;
-use Spatie\DataTransferObject\DataTransferObject;
 
 class EstimateOffer extends DataTransferObject
 {

@@ -12,13 +12,13 @@ use App\Lenders\Integrations\MoneyPlace\Enum\Employment;
 use App\Lenders\Integrations\MoneyPlace\Enum\MaritalStatus;
 use App\Lenders\Integrations\MoneyPlace\Enum\Product;
 use App\Lenders\Integrations\MoneyPlace\Enum\Purpose;
+use App\Lenders\Integrations\Pepper\DataTransferObjects\DataTransferObject;
 use App\Models\Application\Application;
 use App\Nodifi\Money\Money;
 use Carbon\CarbonInterface;
 use Illuminate\Support\Facades\Date;
 use Illuminate\Support\Str;
 use Illuminate\Support\Stringable;
-use Spatie\DataTransferObject\DataTransferObject;
 
 class RunQuote extends DataTransferObject
 {
