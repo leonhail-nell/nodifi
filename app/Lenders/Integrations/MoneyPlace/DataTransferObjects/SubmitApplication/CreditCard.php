@@ -31,12 +31,22 @@ class CreditCard extends DataTransferObject
         parent::__construct(array_merge($parameters, [
             'issuer' => CreditCardIssuer::from($parameters['issuer']),
             'limit' => Money::make($parameters['limit']),
+            'balance' => Money::make($parameters['balance']),
+            'newLimit' => Money::make($parameters['newLimit']),
         ]));
     }
 
     public static function fromLiability(Liability $liability): self
     {
-        return new static([]);
+        return new static([
+            'issuer' => CreditCardIssuer::fromNodifi($liability->financial_institution),
+            'limit' => $liability->credit_limit,
+            'balance' => $liability->amount_owing,
+            'payout' => filter_var($liability->to_be_paid_out, FILTER_VALIDATE_BOOLEAN),
+            'close' => true,
+            'reduce' => true,
+            'newLimit' => 123456,
+        ]);
     }
 
     public function toArray(): array
