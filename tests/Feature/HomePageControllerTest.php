@@ -57,7 +57,7 @@ class HomePageControllerTest extends TenantedTestCase
 
         $s = new Sequence(
             [
-                'status' => ApplicationStatus::review()->value
+                'status' => ApplicationStatus::review()->value,
             ],
             [
                 'status' => ApplicationStatus::closedWon()->value,
