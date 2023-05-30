@@ -35,7 +35,7 @@ class ConnectorTypesTest extends TenantedTestCase
                 ],
             ])
             ->assertJsonCount(10, 'data')
-            ->assertJsonPath('data.4', [
+            ->assertJsonPath('data.3', [
                 'id' => '5',
                 'name' => 'Pepper Submission - Asset',
                 'description' => 'Submit a Pepper asset finance application',
