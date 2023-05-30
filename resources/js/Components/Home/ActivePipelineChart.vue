@@ -50,7 +50,7 @@ const setChartData = () => {
             v-if="!dataAvailable"
             class="absolute left-0 top-0 flex h-full w-full items-center justify-center rounded-lg bg-white/75"
           >
-            <div class="mt-2 text-center text-xl font-bold text-gray-600 drop-shadow-sm xl:text-2xl">
+            <div class="mt-2 rounded-md bg-white p-2 text-center text-xl font-semibold text-gray-600 xl:text-xl">
               No Data Available
             </div>
           </div>
