@@ -63,6 +63,6 @@ class SubmitApplication extends BaseSubmitApplication implements SubmitsApplicat
 
     protected function responseId(SaloonResponse $response): string
     {
-        return $response->json('getMoneyPlaceApplicationId') ?: '';
+        return $response->json('update_id') ?: '';
     }
 }
