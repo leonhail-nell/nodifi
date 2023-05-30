@@ -27,7 +27,7 @@ class GetDashboard
         private Repository $config,
         protected Request $request
     ) {
-        $this->interval = $this->request->integer('interval')) ?: static::DEFAULT_INTERVAL;
+        $this->interval = $this->request->integer('interval') ?: static::DEFAULT_INTERVAL;
         $this->unit = $this->request->input('unit') ?: static::DEFAULT_UNIT;
 
         $this->calculations = $this->calculateMetrics();
