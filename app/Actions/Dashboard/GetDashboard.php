@@ -6,7 +6,6 @@ namespace App\Actions\Dashboard;
 
 use App\Data\Dashboard\Dashboard;
 use App\Data\Dashboard\Metric;
-use App\Http\Requests\Pages\HomePageRequest;
 use Illuminate\Config\Repository;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Cache;
@@ -37,9 +36,9 @@ class GetDashboard
     /**
      * @return \App\Data\Dashboard\Dashboard\[]
      */
-    public function __invoke(HomePageRequest $request)
+    public function __invoke()
     {
-        $data = $this->retrieveData($request);
+        $data = $this->retrieveData();
 
         return $data;
     }
