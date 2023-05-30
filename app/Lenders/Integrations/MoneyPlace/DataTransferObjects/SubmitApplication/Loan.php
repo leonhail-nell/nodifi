@@ -41,7 +41,15 @@ class Loan extends DataTransferObject
 
     public static function fromLiability(Liability $liability): self
     {
-        return new static([]);
+        return new static([
+            'type' => LoanType::fromNodifi($liability->liability_kind),
+            'lender' => LoanLender::fromNodifi($liability->financial_institution),
+            'purpose' => $liability->liability_description,
+            'owing' => $liability->amount_owing,
+            'repayment' => $liability->expenses->first()->payment_amount,
+            'repaymentFrequency' => $liability->expenses->first()->payment_frequency,
+            'payout' => filter_var($liability->to_be_paid_out, FILTER_VALIDATE_BOOLEAN),
+        ]);
     }
 
     public function toArray(): array
