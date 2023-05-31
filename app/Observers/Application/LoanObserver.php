@@ -12,12 +12,8 @@ class LoanObserver
             return;
         }
 
-        if (! $loan->application) {
-            return;
-        }
-
         $loan->actualLender()->associate(
-            ($loan->application->target?->isAssister() ?: false)
+            ($loan->application?->target?->isAssister() ?: false)
                 ? $loan->actualLenderQuoteAlgorithm?->lender_id
                 : $loan->selectedLenderQuoteAlgorithm?->lender_id
         );
