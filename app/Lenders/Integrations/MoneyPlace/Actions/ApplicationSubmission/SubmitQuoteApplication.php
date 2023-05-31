@@ -16,14 +16,6 @@ final class SubmitQuoteApplication extends ApplicationSubmission
      */
     public function execute(): void
     {
-        $this->makeRequest();
-    }
-
-    /**
-     * @throws \App\Lenders\Integrations\MoneyPlace\Exceptions\QuoteSubmissionException
-     */
-    private function makeRequest(): void
-    {
         $this->traveler->sendRequest(
             SubmitQuoteRequest::make($this->traveler->getApplication())
         );

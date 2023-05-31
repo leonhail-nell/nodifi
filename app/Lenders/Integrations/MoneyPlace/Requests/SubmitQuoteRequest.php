@@ -27,7 +27,6 @@ final class SubmitQuoteRequest extends SubmitApplicationRequest
     public function defaultHeaders(): array
     {
         return [
-            'Content-Type' => 'application/json',
             'api-key' => config('services.money-place.api-key'),
         ];
     }

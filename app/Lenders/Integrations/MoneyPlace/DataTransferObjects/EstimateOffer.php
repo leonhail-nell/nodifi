@@ -137,22 +137,19 @@ class EstimateOffer extends DataTransferObject
 
     public static function fromApplication(Application $application): self
     {
-        $loan = $application->loan;
         $person = $application->primaryApplicant();
-        $personIncome = $person->current_employment;
-        $purchase = $application->purchases->first();
 
         return new static([
             'channel' => Channel::broker(),
-            'product' => $loan->isSecured()
+            'product' => $application->loan->isSecured()
                 ? Product::secured()
                 : Product::unsecured(),
-            'amount' => $loan->lender_submission_fields->totalAmountFinanced->toInteger(),
-            'term' => $loan->lender_submission_fields->termYears(),
+            'amount' => $application->loan->lender_submission_fields->totalAmountFinanced->toInteger(),
+            'term' => $application->loan->lender_submission_fields->termYears(),
 
-            'purpose' => $loan->isSecured()
-                ? Purpose::fromPurchaseKind($purchase->kind->id, $purchase->isNew())
-                : Purpose::fromNodifi($loan->personal_loan_reason),
+            'purpose' => $application->loan->isSecured()
+                ? Purpose::fromPurchaseKind($application->purchases->first()->get_kind, $application->purchases->first()->isNew())
+                : Purpose::fromNodifi($application->loan->personal_loan_reason),
 
             'title' => $person->title,
             'firstName' => $person->first_name,
@@ -162,23 +159,23 @@ class EstimateOffer extends DataTransferObject
             'email' => $person->email,
             'maritalStatus' => MaritalStatus::fromNodifi($person->marital_status),
             'dependants' => $person->number_of_dependants,
-            'employment' => Employment::fromNodifi($personIncome->employment_job_status),
-            'employmentMonths' => $personIncome->months,
-            'netAnnualIncome' => $personIncome->net_income,
+            'employment' => Employment::fromNodifi($person->current_employment->employment_job_status),
+            'employmentMonths' => $person->current_employment->months,
+            'netAnnualIncome' => $person->current_employment->net_income,
             'spouseAnnualIncome' => ($spouseIncome = $application->people->first->isNonPrimaryApplicant())
                 ? $spouseIncome->net_income
                 : null,
             'savings' => $person->assets->filter->isSavings()->sum('asset_value'),
 
-            'hasCreditCard' => $hasCreditCard = ($creditCard = $person->liabilities->filter->isCardsCredit())->isNotEmpty(),
-            'creditCardBalance' => $hasCreditCard
-                ? $creditCard->sum('amount_owing')
+            'hasCreditCard' => $person->hasCreditCard(),
+            'creditCardBalance' => $person->hasCreditCard()
+                ? $person->liabilities->filter->isCardsCredit()->sum('amount_owing')
                 : null,
             'creditCardPayments' => CreditCardPayment::completely(),
 
-            'hasPersonalLoan' => $hasPersonalLoan = ($personalLoan = $person->liabilities->filter->isUnsecuredPersonalLoan())->isNotEmpty(),
-            'personalLoanBalance' => $hasPersonalLoan
-                ? $personalLoan->sum('amount_owing')
+            'hasPersonalLoan' => $person->hasPersonalLoan(),
+            'personalLoanBalance' => $person->hasPersonalLoan()
+                ? $person->liabilities->filter->isUnsecuredPersonalLoan()->sum('amount_owing')
                 : null,
             'personalLoanPayments' => PersonalLoanPayment::ahead(),
             'address' => $person->current_occupancy->address->complete,
@@ -186,7 +183,6 @@ class EstimateOffer extends DataTransferObject
             'addressStatus' => AddressStatus::fromNodifi($person->current_occupancy->residential_situation),
             'previousAddress' => $person->previous_occupancy->address?->complete,
             'previousAddressMonths' => $person->previous_occupancy?->monthsActive,
-
             'noDriversLicense' => $noDriversLicense = ! $person->hasDriversLicence(),
             'licenceNumber' => ! $noDriversLicense
                 ? $person->drivers_licence_number
@@ -197,12 +193,12 @@ class EstimateOffer extends DataTransferObject
             'licenceCardNumber' => $person->drivers_licence_card_number,
             'noDriversLicenceCardNumber' => ! Str::of($person->drivers_licence_card_number)->isNotEmpty(),
 
-            'brokerFee' => $loan->lender_submission_fields->brokerFee->toInteger(),
-            'assetPurchaseType' => $loan->isSecured()
-                ? AssetPurchaseType::fromNodifi($loan->sale_type)
+            'brokerFee' => $application->loan->lender_submission_fields->brokerFee->toInteger(),
+            'assetPurchaseType' => $application->loan->isSecured()
+                ? AssetPurchaseType::fromNodifi($application->loan->sale_type)
                 : null,
-            'assetYear' => $loan->isSecured()
-                ? min(2021, max(2000, $purchase->year_of_manufacture))
+            'assetYear' => $application->loan->isSecured()
+                ? min(2021, max(2000, $application->purchases->first()->year_of_manufacture))
                 : null,
         ]);
     }

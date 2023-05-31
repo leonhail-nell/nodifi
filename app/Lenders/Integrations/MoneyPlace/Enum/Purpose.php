@@ -87,7 +87,7 @@ class Purpose extends Enum implements Nodifiable
         ];
     }
 
-    public static function fromPurchaseKind(NodifiPurchase|string|null $purchaseKind, bool|null $new): ?Enum
+    public static function fromPurchaseKind(NodifiPurchase $purchaseKind, bool $new): ?Enum
     {
         if (NodifiPurchase::tryFrom($purchaseKind)->equals(NodifiPurchase::motorVehicle()) && $new) {
             return static::newCar();

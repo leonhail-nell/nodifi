@@ -444,4 +444,14 @@ class Person extends Model implements Nameable
         );
     }
 
+    public function hasCreditCard(): bool
+    {
+        return $this->liabilities->filter->isCardsCredit()->isNotEmpty();
+    }
+
+    public function hasPersonalLoan(): bool
+    {
+        return $this->liabilities->filter->isUnsecuredPersonalLoan()->isNotEmpty();
+    }
+
 }

@@ -5,6 +5,7 @@ namespace App\Models\Application;
 use App\DataTransferObjects\Lender\Purchase as LenderPurchase;
 use App\Models\Application\Concerns\ExternallyIdentifiable;
 use App\Models\Model;
+use App\Nodifi\Enum\Kinds\Purchase as PurchaseKind;
 use App\Nodifi\Enum\Values\Condition;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -186,5 +187,12 @@ class Purchase extends Model
     public function isNew(): bool
     {
         return Condition::from($this->condition)->equals(Condition::new()) ?: false;
+    }
+
+    protected function getKind(): Attribute
+    {
+        return Attribute::make(
+            get: $this->getEnum(PurchaseKind::class, $this->kind_id),
+        );
     }
 }
