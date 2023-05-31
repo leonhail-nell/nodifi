@@ -313,25 +313,6 @@ class LoanTest extends TenantedTestCase
             ->assertJsonSchema('schemas/loan.show.json');
     }
 
-    /**
-     * @test
-     *
-     * @dataProvider actualLenderProvider
-     */
-    public function it_sets_valid_actual_lender_enum_values(?string $lender): void
-    {
-        $loan = Loan::factory()->withApplication()->create([
-            'actual_lender' => $lender,
-        ]);
-
-        $this
-            ->withResourceType('loans')
-            ->doRead($loan->getKey())
-            ->assertOk()
-            ->assertFetchedOne($loan)
-            ->assertJsonSchema('schemas/loan.show.json');
-    }
-
     public function loanLoanTypesProvider(): iterable
     {
         yield 'Asset Finance' => ['Asset Finance'];

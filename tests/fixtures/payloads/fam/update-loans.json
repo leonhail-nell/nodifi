@@ -22,8 +22,7 @@
         "submission-comments": "This is a submission.",
         "sale-type": "Dealer",
         "sum-purchase-price": 45.98,
-        "lender-pepper-risk-tier": "A",
-        "actual-lender": "angle"
+        "lender-pepper-risk-tier": "A"
     }
     @else
     "attributes": @json($attributes)

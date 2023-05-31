@@ -26,8 +26,7 @@
         "bank-account-number": "123456",
         "personal-loan-reason": "Debt Consolidation",
         "finance-for-business-purposes": "No",
-        "lender-pepper-risk-tier": "A",
-        "actual-lender": "angle"
+        "lender-pepper-risk-tier": "A"
     },
     "relationships": {
         "application": {
