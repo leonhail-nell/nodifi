@@ -9,7 +9,6 @@ import PrimeVue from 'primevue/config';
 import 'primevue/resources/primevue.min.css';
 import ToastService from 'primevue/toastservice';
 import { DefineComponent, createApp, h } from 'vue';
-import Toast from 'vue-toastification';
 import '../../public/css/themes/lara-light-indigo/theme.css';
 import { datadog } from './Plugins/datadog';
 import http from './Plugins/http';
@@ -30,7 +29,6 @@ createInertiaApp({
     Color.setColorConfig((props.initialPage.props as InertiaPage).tenant.theme);
     const app = createApp({ render: () => h(App, props) })
       .use(plugin)
-      .use(Toast, { hideProgressBar: true })
       .use(http)
       .use(datadog)
       .use(ToastService)
