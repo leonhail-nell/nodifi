@@ -12,6 +12,9 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\MorphMany;
 use Illuminate\Database\Eloquent\Relations\MorphToMany;
 
+/**
+ * @property \App\DataTransferObjects\Lender\Expense $lender
+ */
 class Expense extends Model
 {
     use CastsEnums;

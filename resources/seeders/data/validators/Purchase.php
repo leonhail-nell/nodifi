@@ -1652,4 +1652,40 @@ return [
             'rule' => 'date_format:Y-m-d',
         ],
     ],
+    [
+        'id' => '120',
+        'resource' => "$resource",
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '9-33', // vendor_email
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'string',
+        ],
+    ],
+    [
+        'id' => '121',
+        'resource' => "$resource",
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '9-33', // vendor_email
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'nullable',
+        ],
+    ],
+    [
+        'id' => '122',
+        'resource' => "$resource",
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '9-33', // vendor_email
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'email',
+        ],
+    ],
 ];

@@ -15,7 +15,7 @@ use Illuminate\Database\Eloquent\Relations\MorphToMany;
 use Illuminate\Support\Str;
 
 /**
- * @property \App\DataTransferObjects\Lender\Business|null $lender
+ * @property \App\DataTransferObjects\Lender\Business $lender
  */
 class Business extends Model
 {

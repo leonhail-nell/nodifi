@@ -35,6 +35,7 @@
             "vendor-known": "Yes",
             "vendor-name": "Some Vendor",
             "vendor-phone": "0811112222",
+            "vendor-email": "test@example.com",
             "compliance-date": "2021-02-01"
         },
         "relationships": {

@@ -1,15 +1,18 @@
 <?php
 
-namespace Tests\Unit\Fields;
+namespace Tests\Unit\Fields\Business;
 
 use App\DataTransferObjects\Lender\Business as LenderBusiness;
 use App\Lenders\Integrations\Pepper\Enum\IndustryType;
 use App\Models\Application\Business;
 use Spatie\Enum\Phpunit\EnumAssertions;
+use Spatie\Snapshots\MatchesSnapshots;
 use Tests\TenantedTestCase;
 
-class BusinessLenderFieldTest extends TenantedTestCase
+class PepperLenderFieldTest extends TenantedTestCase
 {
+    use MatchesSnapshots;
+
     /** @test */
     public function it_handles_null_lender_field()
     {
@@ -37,6 +40,8 @@ class BusinessLenderFieldTest extends TenantedTestCase
         $this->assertSame('testing things', $business->lender->pepper->mainBusinessActivity);
 
         EnumAssertions::assertSameEnum(IndustryType::financialAndInsuranceServices(), $business->lender->pepper->industry);
+
+        $this->assertMatchesJsonSnapshot($business->lender->pepper->toArray());
     }
 
     /** @test */

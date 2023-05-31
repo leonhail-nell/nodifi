@@ -41,6 +41,7 @@
         "vendor-known": "Yes",
         "vendor-name": "Vendorzzzzz",
         "vendor-phone": "0899997777",
+        "vendor-email": "test@example.com",
         "build-date": null,
         "compliance-date": null
       },
@@ -331,6 +332,13 @@
           "maxLength": 255
         },
         "vendor-phone": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 255
+        },
+        "vendor-email": {
           "type": [
             "string",
             "null"

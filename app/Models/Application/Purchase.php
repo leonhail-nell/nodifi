@@ -3,14 +3,19 @@
 namespace App\Models\Application;
 
 use App\DataTransferObjects\Lender\Purchase as LenderPurchase;
+use App\Models\Application\Concerns\ExternallyIdentifiable;
 use App\Models\Model;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\MorphMany;
 
+/**
+ * @property \App\DataTransferObjects\Lender\Purchase $lender
+ */
 class Purchase extends Model
 {
+    use ExternallyIdentifiable;
     use HasFactory;
 
     // foreign key name
@@ -62,6 +67,7 @@ class Purchase extends Model
         'build_date',
         'compliance_date',
         'lender',
+        'vendor_email',
     ];
 
     /**
@@ -117,6 +123,7 @@ class Purchase extends Model
         'build_date' => 'date:Y-m-d',
         'compliance_date' => 'date:Y-m-d',
         'lender' => 'array',
+        'vendor_email' => 'string',
     ];
 
     /*

@@ -50,6 +50,7 @@ class PurchaseFactory extends Factory
             'vendor_phone' => $this->faker->e164PhoneNumber(),
             'build_date' => $this->faker->date(),
             'compliance_date' => $this->faker->date(),
+            'vendor_email' => $this->faker->email(),
         ];
     }
 

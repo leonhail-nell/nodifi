@@ -162,4 +162,9 @@ return [
         'active' => 1,
         'name' => 'compliance_date',
     ],
+    [
+        'id' => '33',
+        'active' => 1,
+        'name' => 'vendor_email',
+    ],
 ];

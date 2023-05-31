@@ -3,6 +3,7 @@
 namespace App\Models\Application;
 
 use App\DataTransferObjects\Lender\Income as LenderIncome;
+use App\Models\Application\Concerns\ExternallyIdentifiable;
 use App\Models\Concerns\CalculatesAge;
 use App\Models\Concerns\CastsEnums;
 use App\Models\Model;
@@ -14,10 +15,14 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\MorphMany;
 use Illuminate\Database\Eloquent\Relations\MorphToMany;
 
+/**
+ * @property \App\DataTransferObjects\Lender\Income $lender
+ */
 class Income extends Model
 {
     use CalculatesAge;
     use CastsEnums;
+    use ExternallyIdentifiable;
     use HasFactory;
 
     // foreign key name
