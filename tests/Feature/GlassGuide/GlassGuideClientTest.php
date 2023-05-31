@@ -5,7 +5,10 @@ namespace Tests\Feature\GlassGuide;
 use App\Nodifi\GlassGuide\Contracts\Client;
 use App\Nodifi\GlassGuide\Exceptions\ClientException;
 use Illuminate\Support\Facades\Date;
+use RicorocksDigitalAgency\Soap\Facades\Soap;
+use RicorocksDigitalAgency\Soap\Response\Response;
 use Spatie\Snapshots\MatchesSnapshots;
+use Tests\Concerns\HasPayloads;
 use Tests\TestCase;
 
 /**
@@ -13,6 +16,7 @@ use Tests\TestCase;
  */
 class GlassGuideClientTest extends TestCase
 {
+    use HasPayloads;
     use MatchesSnapshots;
 
     private Client $client;
@@ -100,6 +104,12 @@ class GlassGuideClientTest extends TestCase
     /** @test */
     public function it_can_get_auto_details()
     {
+        Soap::fake([
+            config('services.glassguide.base_url') => Response::new(
+                json_decode(json_encode($this->fixture('glass-guide/GetAutoDetailsSpeByMake(CAM,TOY,A,2022,ASCENT + SAT NAV HYBRID)')))
+            ),
+        ]);
+
         $response = $this->client->getAutoDetails('2022', 'TOY', 'CAM', 'ASCENT + SAT NAV HYBRID');
 
         $this->assertMatchesSnapshot(collect($response)->toArray());
@@ -108,6 +118,12 @@ class GlassGuideClientTest extends TestCase
     /** @test */
     public function it_can_get_auto_details_without_variant()
     {
+        Soap::fake([
+            config('services.glassguide.base_url') => Response::new(
+                json_decode(json_encode($this->fixture('glass-guide/GetAutoDetailsSpeByMake(CAM,TOY,A,2022,)')))
+            ),
+        ]);
+
         $response = $this->client->getAutoDetails('2022', 'TOY', 'CAM');
 
         $this->assertMatchesSnapshot(collect($response)->toArray());
@@ -129,6 +145,12 @@ class GlassGuideClientTest extends TestCase
     /** @test */
     public function it_can_get_auto_details_specification()
     {
+        Soap::fake([
+            config('services.glassguide.base_url') => Response::new(
+                json_decode(json_encode($this->fixture('glass-guide/GetAutoDetailsSpecification(08XK22)')))
+            ),
+        ]);
+
         $response = $this->client->getAutoDetailsSpecification('08XK22');
 
         $this->assertMatchesSnapshot($response->toArray());
