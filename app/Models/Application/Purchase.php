@@ -194,7 +194,7 @@ class Purchase extends Model
     protected function getKind(): Attribute
     {
         return Attribute::make(
-            get: fn ($value) => $this->getEnum(PurchaseKind::class, $this->kind_id),
+            get: $this->getEnum(PurchaseKind::class, $this->kind_id),
         );
     }
 }
