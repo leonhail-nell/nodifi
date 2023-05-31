@@ -1,6 +1,7 @@
 <?php
 
 use App\Models\Application\Lender;
+use Database\Seeders\Tenant\SeedActualLenderField;
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Artisan;
