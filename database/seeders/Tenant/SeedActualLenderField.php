@@ -30,8 +30,8 @@ class SeedActualLenderField extends Seeder
             ->each(function (Loan $loan) {
                 $loan->actualLender()->associate(
                     ($loan->application->target?->isAssister() ?: false)
-                        ? $loan->actualLenderQuoteAlgorithm->lender_id
-                        : $loan->selectedLenderQuoteAlgorithm->lender_id
+                        ? $loan->actualLenderQuoteAlgorithm?->lender_id
+                        : $loan->selectedLenderQuoteAlgorithm?->lender_id
                 )->save();
             });
     }

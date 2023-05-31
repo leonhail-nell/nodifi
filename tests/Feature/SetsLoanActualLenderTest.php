@@ -53,13 +53,42 @@ class SetsLoanActualLenderTest extends TenantedTestCase
     public function it_ignores_application_with_no_target()
     {
         $loan = Loan::factory()
-            ->for(Application::factory(['target' => null]))
+            ->for(Application::factory()->targetNone())
             ->create([
                 'actual_lender_quote_algorithm_slug' => null,
                 'selected_lender_quote_algorithm_slug' => null,
             ]);
 
         $this->assertNull($loan->application->target);
+
+        $this->seed(SeedActualLenderField::class);
+
+        $this->assertNull($loan->fresh()->actual_lender_id);
+    }
+
+    /** @test */
+    public function it_handles_missing_actual_lender_quote_algorithm_slug()
+    {
+        $loan = Loan::factory()
+            ->for(Application::factory()->targetAssister())
+            ->create([
+                'actual_lender_quote_algorithm_slug' => null,
+            ]);
+
+        $this->seed(SeedActualLenderField::class);
+
+        $this->assertNull($loan->fresh()->actual_lender_id);
+    }
+
+    /** @test */
+    public function it_handles_missing_selected_lender_quote_algorithm_slug()
+    {
+        $loan = Loan::factory()
+            ->for(Application::factory()->targetLender())
+            ->create([
+                'actual_lender_quote_algorithm_slug' => 'nod-asset-testing',
+                'selected_lender_quote_algorithm_slug' => null,
+            ]);
 
         $this->seed(SeedActualLenderField::class);
 
