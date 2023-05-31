@@ -19,7 +19,6 @@ class MoneyPlaceLenderFieldTest extends TenantedTestCase
         ]);
 
         $this->assertNull($purchase->lender->moneyPlace->assetSellerCompany);
-        $this->assertNull($purchase->lender->moneyPlace->assetSellerEmail);
     }
 
     /** @test */
@@ -36,7 +35,6 @@ class MoneyPlaceLenderFieldTest extends TenantedTestCase
         ]);
 
         $this->assertSame('Seller Company Test', $purchase->lender->moneyPlace->assetSellerCompany);
-        $this->assertSame('test.seller@notvalidemai.com', $purchase->lender->moneyPlace->assetSellerEmail);
 
         $this->assertMatchesJsonSnapshot($purchase->lender->moneyPlace->toArray());
     }
@@ -49,24 +47,17 @@ class MoneyPlaceLenderFieldTest extends TenantedTestCase
             'lender' => [
                 'moneyPlace' => [
                     'assetSellerCompany' => 'Seller Company Test',
-                    'assetSellerEmail' => 'test.seller@notvalidemai.com',
                 ],
             ],
         ]);
 
         $purchase->lender->moneyPlace->assetSellerCompany = 'Seller Another Company';
-        $purchase->lender->moneyPlace->assetSellerEmail = 'test.anotherseller@notvalidemail.com';
 
         $this->assertSame('Seller Another Company', $purchase->lender->moneyPlace->assetSellerCompany);
-        $this->assertSame('test.anotherseller@notvalidemail.com', $purchase->lender->moneyPlace->assetSellerEmail);
 
         $purchase->save();
 
-        tap($purchase->fresh(), function (Purchase $purchase) {
-            $this->assertSame('Seller Another Company', $purchase->lender->moneyPlace->assetSellerCompany);
-            $this->assertSame('test.anotherseller@notvalidemail.com', $purchase->lender->moneyPlace->assetSellerEmail);
-        });
-
+        $this->assertSame('Seller Another Company', $purchase->fresh()->lender->moneyPlace->assetSellerCompany);
     }
 
     /** @test */
@@ -76,7 +67,6 @@ class MoneyPlaceLenderFieldTest extends TenantedTestCase
             'lender' => [
                 'moneyPlace' => [
                     'assetSellerCompany' => 'Seller Company Test',
-                    'assetSellerEmail' => 'test.seller@notvalidemai.com',
                 ],
             ],
         ]);
@@ -99,7 +89,6 @@ class MoneyPlaceLenderFieldTest extends TenantedTestCase
             'lender' => [
                 'moneyPlace' => [
                     'assetSellerCompany' => 'Seller Company Test',
-                    'assetSellerEmail' => 'test.seller@notvalidemai.com',
                 ],
             ],
         ]);
@@ -112,6 +101,5 @@ class MoneyPlaceLenderFieldTest extends TenantedTestCase
 
         $this->assertInstanceOf(LenderPurchase::class, $purchase->lender);
         $this->assertNull($purchase->lender->moneyPlace->assetSellerCompany);
-        $this->assertNull($purchase->lender->moneyPlace->assetSellerEmail);
     }
 }

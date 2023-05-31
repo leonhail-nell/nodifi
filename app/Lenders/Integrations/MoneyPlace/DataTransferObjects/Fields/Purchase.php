@@ -11,13 +11,10 @@ class Purchase extends DataTransferObject implements BuildsFromAttributes
 {
     public ?string $assetSellerCompany;
 
-    public ?string $assetSellerEmail;
-
     public static function fromAttribute(array $lender, array $parameters): self
     {
         return new static([
             'assetSellerCompany' => $lender['assetSellerCompany'] ?? null,
-            'assetSellerEmail' => $lender['assetSellerEmail'] ?? null,
         ]);
     }
 
@@ -29,7 +26,6 @@ class Purchase extends DataTransferObject implements BuildsFromAttributes
     {
         return [
             'asset-seller-company' => $this->assetSellerCompany,
-            'asset-seller-email' => $this->assetSellerEmail,
         ];
     }
 }
