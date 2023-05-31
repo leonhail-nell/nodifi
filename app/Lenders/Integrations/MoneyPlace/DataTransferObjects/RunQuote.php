@@ -98,10 +98,10 @@ class RunQuote extends DataTransferObject
             'product' => $application->loan->isSecured()
                 ? Product::secured()
                 : Product::unsecured(),
-            'amount' => $application->loan->lender_submission_fields->totalAmountFinanced->toInteger(),
-            'term' => $application->loan->lender_submission_fields->termYears(),
+            'amount' => $application->loan->requested_required_loan_amount,
+            'term' => $application->loan->requested_term_months,
             'purpose' => $application->loan->isSecured()
-                ? Purpose::fromPurchaseKind($application->purchases->first()->get_kind, $application->purchases->first()->isNew())
+                ? Purpose::fromPurchaseKind($application->purchases->first()->kind->id, $application->purchases->first()->isNew())
                 : Purpose::fromNodifi($application->loan->personal_loan_reason),
             'dob' => $application->primaryApplicant()->date_of_birth,
             'mobile' => $application->primaryApplicant()->mobile_phone,
@@ -115,7 +115,7 @@ class RunQuote extends DataTransferObject
             'creditCardBalance' => $application->primaryApplicant()->liabilities->filter->isCardsCredit()->sum('amount_owing'),
             'personalLoanBalance' => $application->primaryApplicant()->liabilities->filter->isUnsecuredPersonalLoan()->sum('amount_owing'),
             'addressStatus' => AddressStatus::fromNodifi($application->primaryApplicant()->current_occupancy->residential_situation),
-            'brokerFee' => $application->loan->lender_submission_fields->brokerFee->toInteger(),
+            'brokerFee' => $application->loan->requested_broker_fee,
             'assetPurchaseType' => $application->loan->isSecured()
                 ? AssetPurchaseType::fromNodifi($application->loan->sale_type)
                 : null,
