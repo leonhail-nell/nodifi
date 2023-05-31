@@ -4,6 +4,7 @@ namespace App\Models\Application;
 
 use App\DataTransferObjects\Lender\Purchase as LenderPurchase;
 use App\Models\Application\Concerns\ExternallyIdentifiable;
+use App\Models\Concerns\CastsEnums;
 use App\Models\Model;
 use App\Nodifi\Enum\Kinds\Purchase as PurchaseKind;
 use App\Nodifi\Enum\Values\Condition;
@@ -18,6 +19,7 @@ use Illuminate\Database\Eloquent\Relations\MorphMany;
 class Purchase extends Model
 {
     use ExternallyIdentifiable;
+    use CastsEnums;
     use HasFactory;
 
     // foreign key name
