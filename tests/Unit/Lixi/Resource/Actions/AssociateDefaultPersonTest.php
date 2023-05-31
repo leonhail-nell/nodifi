@@ -3,6 +3,8 @@
 namespace Tests\Unit\Lixi\Resource\Actions;
 
 use App\Models\Application\Application;
+use App\Nodifi\Enum\Kinds\Part;
+use App\Nodifi\Enum\Kinds\Person as PersonKind;
 use App\Nodifi\Lixi\Actions\AssociateDefaultPerson;
 use App\Nodifi\Lixi\LixiPackage;
 use App\Nodifi\Lixi\LixiTraveler;
@@ -47,9 +49,10 @@ class AssociateDefaultPersonTest extends TenantedTestCase
         $this->invokeAction(AssociateDefaultPerson::class, $traveler);
 
         $this->assertSame(1, $traveler->getApplication()->people()->where([
-            'kind_id' => '4-2',
+            'kind_id' => (string) PersonKind::individual(),
         ])->whereHas('parentParts', fn ($q) => $q->where([
             'priority' => 1,
+            'kind_id' => (string) Part::applicant(),
             'parent_partable_id' => $application->loan->getKey(),
             'parent_partable_type' => 'loans',
         ]))->count());
@@ -69,9 +72,10 @@ class AssociateDefaultPersonTest extends TenantedTestCase
         $this->invokeAction(AssociateDefaultPerson::class, $traveler);
 
         $this->assertSame(1, $traveler->getApplication()->people()->where([
-            'kind_id' => '4-2',
+            'kind_id' => (string) PersonKind::individual(),
         ])->whereHas('parentParts', fn ($q) => $q->where([
             'priority' => 1,
+            'kind_id' => (string) Part::applicant(),
             'parent_partable_id' => $application->loan->getKey(),
             'parent_partable_type' => 'loans',
         ]))->count());
@@ -91,9 +95,10 @@ class AssociateDefaultPersonTest extends TenantedTestCase
         $this->invokeAction(AssociateDefaultPerson::class, $traveler);
 
         $this->assertSame(1, $traveler->getApplication()->people()->where([
-            'kind_id' => '4-2',
+            'kind_id' => (string) PersonKind::individual(),
         ])->whereHas('parentParts', fn ($q) => $q->where([
             'priority' => 1,
+            'kind_id' => (string) Part::applicant(),
             'parent_partable_id' => $application->loan->getKey(),
             'parent_partable_type' => 'loans',
         ]))->count());
