@@ -93,8 +93,6 @@ class SubmitQuote extends DataTransferObject
 
     public static function fromApplication(Application $application): self
     {
-        $person = $application->primaryApplicant();
-
         return new static([
             'channel' => Channel::broker(),
             'product' => $application->loan->isSecured()
@@ -105,18 +103,18 @@ class SubmitQuote extends DataTransferObject
             'purpose' => $application->loan->isSecured()
                 ? Purpose::fromPurchaseKind($application->purchases->first()->get_kind, $application->purchases->first()->isNew())
                 : Purpose::fromNodifi($application->loan->personal_loan_reason),
-            'dob' => $person->date_of_birth,
-            'mobile' => $person->mobile_phone,
-            'email' => $person->email,
-            'maritalStatus' => MaritalStatus::fromNodifi($person->marital_status),
-            'dependants' => $person->number_of_dependants,
-            'employment' => Employment::fromNodifi($person->current_employment->employment_job_status),
-            'employmentMonths' => $person->current_employment->months,
-            'netAnnualIncome' => $person->current_employment->net_income,
-            'savings' => $person->assets->filter->isSavings()->sum('asset_value'),
-            'creditCardBalance' => $person->liabilities->filter->isCardsCredit()->sum('amount_owing'),
-            'personalLoanBalance' => $person->liabilities->filter->isUnsecuredPersonalLoan()->sum('amount_owing'),
-            'addressStatus' => AddressStatus::fromNodifi($person->current_occupancy->residential_situation),
+            'dob' => $application->primaryApplicant()->date_of_birth,
+            'mobile' => $application->primaryApplicant()->mobile_phone,
+            'email' => $application->primaryApplicant()->email,
+            'maritalStatus' => MaritalStatus::fromNodifi($application->primaryApplicant()->marital_status),
+            'dependants' => $application->primaryApplicant()->number_of_dependants,
+            'employment' => Employment::fromNodifi($application->primaryApplicant()->current_employment->employment_job_status),
+            'employmentMonths' => $application->primaryApplicant()->current_employment->months,
+            'netAnnualIncome' => $application->primaryApplicant()->current_employment->net_income,
+            'savings' => $application->primaryApplicant()->assets->filter->isSavings()->sum('asset_value'),
+            'creditCardBalance' => $application->primaryApplicant()->liabilities->filter->isCardsCredit()->sum('amount_owing'),
+            'personalLoanBalance' => $application->primaryApplicant()->liabilities->filter->isUnsecuredPersonalLoan()->sum('amount_owing'),
+            'addressStatus' => AddressStatus::fromNodifi($application->primaryApplicant()->current_occupancy->residential_situation),
             'brokerFee' => $application->loan->lender_submission_fields->brokerFee->toInteger(),
             'assetPurchaseType' => $application->loan->isSecured()
                 ? AssetPurchaseType::fromNodifi($application->loan->sale_type)
@@ -124,7 +122,7 @@ class SubmitQuote extends DataTransferObject
             'assetYear' => $application->loan->isSecured()
                 ? min(2021, max(2000, $application->purchases->first()->year_of_manufacture))
                 : null,
-            'equifaxScore' => $person->comprehensive_credit_score,
+            'equifaxScore' => $application->primaryApplicant()->comprehensive_credit_score,
         ]);
     }
 

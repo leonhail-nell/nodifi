@@ -137,8 +137,6 @@ class EstimateOffer extends DataTransferObject
 
     public static function fromApplication(Application $application): self
     {
-        $person = $application->primaryApplicant();
-
         return new static([
             'channel' => Channel::broker(),
             'product' => $application->loan->isSecured()
@@ -151,47 +149,47 @@ class EstimateOffer extends DataTransferObject
                 ? Purpose::fromPurchaseKind($application->purchases->first()->get_kind, $application->purchases->first()->isNew())
                 : Purpose::fromNodifi($application->loan->personal_loan_reason),
 
-            'title' => $person->title,
-            'firstName' => $person->first_name,
-            'lastName' => $person->last_name,
-            'dob' => $person->date_of_birth,
-            'mobile' => $person->mobile_phone,
-            'email' => $person->email,
-            'maritalStatus' => MaritalStatus::fromNodifi($person->marital_status),
-            'dependants' => $person->number_of_dependants,
-            'employment' => Employment::fromNodifi($person->current_employment->employment_job_status),
-            'employmentMonths' => $person->current_employment->months,
-            'netAnnualIncome' => $person->current_employment->net_income,
+            'title' => $application->primaryApplicant()->title,
+            'firstName' => $application->primaryApplicant()->first_name,
+            'lastName' => $application->primaryApplicant()->last_name,
+            'dob' => $application->primaryApplicant()->date_of_birth,
+            'mobile' => $application->primaryApplicant()->mobile_phone,
+            'email' => $application->primaryApplicant()->email,
+            'maritalStatus' => MaritalStatus::fromNodifi($application->primaryApplicant()->marital_status),
+            'dependants' => $application->primaryApplicant()->number_of_dependants,
+            'employment' => Employment::fromNodifi($application->primaryApplicant()->current_employment->employment_job_status),
+            'employmentMonths' => $application->primaryApplicant()->current_employment->months,
+            'netAnnualIncome' => $application->primaryApplicant()->current_employment->net_income,
             'spouseAnnualIncome' => ($spouseIncome = $application->people->first->isNonPrimaryApplicant())
                 ? $spouseIncome->net_income
                 : null,
-            'savings' => $person->assets->filter->isSavings()->sum('asset_value'),
+            'savings' => $application->primaryApplicant()->assets->filter->isSavings()->sum('asset_value'),
 
-            'hasCreditCard' => $person->hasCreditCard(),
-            'creditCardBalance' => $person->hasCreditCard()
-                ? $person->liabilities->filter->isCardsCredit()->sum('amount_owing')
+            'hasCreditCard' => $application->primaryApplicant()->hasCreditCard(),
+            'creditCardBalance' => $application->primaryApplicant()->hasCreditCard()
+                ? $application->primaryApplicant()->liabilities->filter->isCardsCredit()->sum('amount_owing')
                 : null,
             'creditCardPayments' => CreditCardPayment::completely(),
 
-            'hasPersonalLoan' => $person->hasPersonalLoan(),
-            'personalLoanBalance' => $person->hasPersonalLoan()
-                ? $person->liabilities->filter->isUnsecuredPersonalLoan()->sum('amount_owing')
+            'hasPersonalLoan' => $application->primaryApplicant()->hasPersonalLoan(),
+            'personalLoanBalance' => $application->primaryApplicant()->hasPersonalLoan()
+                ? $application->primaryApplicant()->liabilities->filter->isUnsecuredPersonalLoan()->sum('amount_owing')
                 : null,
             'personalLoanPayments' => PersonalLoanPayment::ahead(),
-            'address' => $person->current_occupancy->address->complete,
-            'addressMonths' => $person->current_occupancy->monthsActive,
-            'addressStatus' => AddressStatus::fromNodifi($person->current_occupancy->residential_situation),
-            'previousAddress' => $person->previous_occupancy->address?->complete,
-            'previousAddressMonths' => $person->previous_occupancy?->monthsActive,
-            'noDriversLicense' => $noDriversLicense = ! $person->hasDriversLicence(),
+            'address' => $application->primaryApplicant()->current_occupancy->address->complete,
+            'addressMonths' => $application->primaryApplicant()->current_occupancy->monthsActive,
+            'addressStatus' => AddressStatus::fromNodifi($application->primaryApplicant()->current_occupancy->residential_situation),
+            'previousAddress' => $application->primaryApplicant()->previous_occupancy->address?->complete,
+            'previousAddressMonths' => $application->primaryApplicant()->previous_occupancy?->monthsActive,
+            'noDriversLicense' => $noDriversLicense = ! $application->primaryApplicant()->hasDriversLicence(),
             'licenceNumber' => ! $noDriversLicense
-                ? $person->drivers_licence_number
+                ? $application->primaryApplicant()->drivers_licence_number
                 : null,
             'licenceState' => ! $noDriversLicense
-                ? State::fromNodifi($person->drivers_licence_state)
+                ? State::fromNodifi($application->primaryApplicant()->drivers_licence_state)
                 : null,
-            'licenceCardNumber' => $person->drivers_licence_card_number,
-            'noDriversLicenceCardNumber' => ! Str::of($person->drivers_licence_card_number)->isNotEmpty(),
+            'licenceCardNumber' => $application->primaryApplicant()->drivers_licence_card_number,
+            'noDriversLicenceCardNumber' => ! Str::of($application->primaryApplicant()->drivers_licence_card_number)->isNotEmpty(),
 
             'brokerFee' => $application->loan->lender_submission_fields->brokerFee->toInteger(),
             'assetPurchaseType' => $application->loan->isSecured()
