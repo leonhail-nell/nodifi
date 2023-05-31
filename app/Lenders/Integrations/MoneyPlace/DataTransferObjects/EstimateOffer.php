@@ -169,13 +169,13 @@ class EstimateOffer extends DataTransferObject
             'creditCardBalance' => $application->primaryApplicant()->hasCreditCard()
                 ? $application->primaryApplicant()->liabilities->filter->isCardsCredit()->sum('amount_owing')
                 : null,
-            'creditCardPayments' => CreditCardPayment::completely(),
+            'creditCardPayments' => $application->primaryApplicant()->liabilities->first->isCreditCard()?->lender->moneyPlace->creditCardPayments,
 
             'hasPersonalLoan' => $application->primaryApplicant()->hasPersonalLoan(),
             'personalLoanBalance' => $application->primaryApplicant()->hasPersonalLoan()
                 ? $application->primaryApplicant()->liabilities->filter->isUnsecuredPersonalLoan()->sum('amount_owing')
                 : null,
-            'personalLoanPayments' => PersonalLoanPayment::ahead(),
+            'personalLoanPayments' => $application->primaryApplicant()->liabilities->first->isUnsecuredPersonalLoan()?->lender->moneyPlace->personalLoanPayments,
             'address' => $application->primaryApplicant()->current_occupancy->address->complete,
             'addressMonths' => $application->primaryApplicant()->current_occupancy->monthsActive,
             'addressStatus' => AddressStatus::fromNodifi($application->primaryApplicant()->current_occupancy->residential_situation),
