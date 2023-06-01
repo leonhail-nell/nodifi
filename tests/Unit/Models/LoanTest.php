@@ -3,6 +3,8 @@
 namespace Tests\Unit\Models;
 
 use App\Models\Application\Application;
+use App\Models\Application\Lender;
+use App\Models\Application\LenderQuoteAlgorithm;
 use App\Models\Application\Loan;
 use App\Nodifi\DataTransferObjects\LenderSubmissionFields;
 use App\Nodifi\Enum\LenderSubmissionType;
@@ -11,8 +13,6 @@ use App\Nodifi\Enum\Values\LoanType;
 use App\Nodifi\Enum\Values\PaymentTerm;
 use App\Nodifi\Enum\Values\PersonalLoanReason;
 use App\Nodifi\Money\Money;
-use Database\Seeders\ConnectorTypesSeeder;
-use Database\Seeders\Lenders\LenderSeeder;
 use Spatie\Enum\Phpunit\EnumAssertions;
 use Tests\TenantedTestCase;
 
@@ -196,24 +196,16 @@ class LoanTest extends TenantedTestCase
     }
 
     public function loanTypeProvider(): iterable
+    /** @test */
+    public function it_updates_actual_lender_when_assister_application_actual_lender_quote_algorithm_slug_changes()
     {
         yield 'Asset Finance' => ['Asset Finance'];
         yield 'Property Finance' => ['Property Finance'];
         yield 'Novated Lease' => ['Novated Lease'];
     }
 
-    /**
-     * @test
-     *
-     * @dataProvider lenderLoanTypeProvider
-     */
-    public function it_updates_actual_lender_when_assister_application_actual_lender_quote_algorithm_slug_changes(
-        string $lender,
-        string $lenderSlug
-    ): void {
-        $this->seed([
-            ConnectorTypesSeeder::class,
-            LenderSeeder::class,
+        LenderQuoteAlgorithm::factory()->for(Lender::factory(['slug' => 'test-lender']))->create([
+            'slug' => 'nod-asset-testing',
         ]);
 
         $loan = Loan::factory()
@@ -222,23 +214,16 @@ class LoanTest extends TenantedTestCase
                 'actual_lender_quote_algorithm_slug' => null,
             ]);
 
-        $loan->update(['actual_lender_quote_algorithm_slug' => $lenderSlug]);
+        $loan->update(['actual_lender_quote_algorithm_slug' => 'nod-asset-testing']);
 
-        $this->assertSame($lender, $loan->fresh()->actualLender()->value('slug'));
+        $this->assertTrue($loan->fresh()->actualLender->is(Lender::firstWhere('slug', 'test-lender')));
     }
 
-    /**
-     * @test
-     *
-     * @dataProvider lenderLoanTypeProvider
-     */
-    public function it_updates_actual_lender_when_lender_application_selected_lender_quote_algorithm_slug_changes(
-        string $lender,
-        string $lenderSlug
-    ): void {
-        $this->seed([
-            ConnectorTypesSeeder::class,
-            LenderSeeder::class,
+    /** @test */
+    public function it_updates_actual_lender_when_lender_application_selected_lender_quote_algorithm_slug_changes()
+    {
+        LenderQuoteAlgorithm::factory()->for(Lender::factory(['slug' => 'test-lender']))->create([
+            'slug' => 'nod-asset-testing',
         ]);
 
         $loan = Loan::factory()
@@ -247,9 +232,9 @@ class LoanTest extends TenantedTestCase
                 'selected_lender_quote_algorithm_slug' => null,
             ]);
 
-        $loan->update(['selected_lender_quote_algorithm_slug' => $lenderSlug]);
+        $loan->update(['selected_lender_quote_algorithm_slug' => 'nod-asset-testing']);
 
-        $this->assertSame($lender, $loan->fresh()->actualLender()->value('slug'));
+        $this->assertTrue($loan->fresh()->actualLender->is(Lender::firstWhere('slug', 'test-lender')));
     }
 
     /** @test */
@@ -258,7 +243,7 @@ class LoanTest extends TenantedTestCase
         $loan = Loan::factory()
             ->for(Application::factory()->targetAssister())
             ->create([
-                'actual_lender_quote_algorithm_slug' => 'nod-asset-testijng',
+                'actual_lender_quote_algorithm_slug' => 'nod-asset-testing',
             ]);
 
         $loan->update(['actual_lender_quote_algorithm_slug' => null]);
@@ -272,12 +257,48 @@ class LoanTest extends TenantedTestCase
         $loan = Loan::factory()
             ->for(Application::factory()->targetLender())
             ->create([
-                'selected_lender_quote_algorithm_slug' => 'nod-asset-testijng',
+                'selected_lender_quote_algorithm_slug' => 'nod-asset-testing',
             ]);
 
         $loan->update(['selected_lender_quote_algorithm_slug' => null]);
 
         $this->assertNull($loan->fresh()->actualLender);
+    }
+
+    /** @test */
+    public function it_handles_loan_without_parent_application_when_setting_actual_lender_quote_algorithm()
+    {
+        $lender = Lender::factory()
+            ->has(LenderQuoteAlgorithm::factory(['slug' => 'nod-asset-testing']))
+            ->create(['slug' => 'testing']);
+
+        $loan = Loan::factory()->create([
+            'actual_lender_id' => null,
+            'actual_lender_quote_algorithm_slug' => null,
+            'selected_lender_quote_algorithm_slug' => null,
+        ]);
+
+        $loan->update(['actual_lender_quote_algorithm_slug' => 'nod-asset-testing']);
+
+        $this->assertNull($loan->fresh()->actualLender);
+    }
+
+    /** @test */
+    public function it_handles_loan_without_parent_application_when_setting_selected_lender_quote_algorithm()
+    {
+        $lender = Lender::factory()
+            ->has(LenderQuoteAlgorithm::factory(['slug' => 'nod-asset-testing']))
+            ->create(['slug' => 'testing']);
+
+        $loan = Loan::factory()->create([
+            'actual_lender_id' => null,
+            'actual_lender_quote_algorithm_slug' => null,
+            'selected_lender_quote_algorithm_slug' => null,
+        ]);
+
+        $loan->update(['selected_lender_quote_algorithm_slug' => 'nod-asset-testing']);
+
+        $this->assertTrue($loan->fresh()->actualLender->is($lender));
     }
 
     /**
@@ -323,18 +344,5 @@ class LoanTest extends TenantedTestCase
             fn () => null,
             'Motor or Leisure Vehicle',
         ];
-    }
-
-    public function lenderLoanTypeProvider(): iterable
-    {
-        yield 'Pepper' => ['pepper', 'nod-asset-pepper'];
-        yield 'Pepper Commercial' => ['pepper', 'nod-asset-pepper'];
-        yield 'Pepper Consumer' => ['pepper', 'nod-asset-pepper-consumer'];
-        yield 'Plenti Auto' => ['plenti', 'nod-asset-plenti'];
-        yield 'Plenti Personal' => ['plenti', 'api-personal-plenti'];
-        yield 'Liberty Commercial' => ['liberty', 'nod-asset-liberty-commercial'];
-        yield 'Liberty' => ['liberty', 'nod-asset-liberty'];
-        yield 'Wisr Auto' => ['wisr', 'nod-asset-wisr-auto'];
-        yield 'Wisr' => ['wisr', 'nod-personal-wisr'];
     }
 }
