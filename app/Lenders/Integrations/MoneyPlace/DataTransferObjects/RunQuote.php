@@ -120,7 +120,7 @@ class RunQuote extends DataTransferObject
                 ? AssetPurchaseType::fromNodifi($application->loan->sale_type)
                 : null,
             'assetYear' => $application->loan->isSecured()
-                ? min(2021, max(2000, $application->purchases->first()->year_of_manufacture))
+                ? min(2021, max(2000, (int) $application->purchases->first()->year_of_manufacture))
                 : null,
             'equifaxScore' => $application->primaryApplicant()->comprehensive_credit_score,
         ]);

@@ -5,10 +5,10 @@ declare(strict_types=1);
 namespace App\Lenders\Integrations\MoneyPlace\Exceptions;
 
 use App\Lenders\Integrations\MoneyPlace\Exceptions\Concerns\HasResponseExceptions;
-use RuntimeException;
+use Exception;
 use Sammyjo20\Saloon\Http\SaloonResponse;
 
-class EstimateOfferException extends RuntimeException
+class EstimateOfferException extends Exception
 {
     use HasResponseExceptions;
 
@@ -35,7 +35,7 @@ class EstimateOfferException extends RuntimeException
             : $response->json('result');
 
         return static::fromResponse(
-            'Unable to estimate Money Place offer: '.$mainError,
+            'Money Place no offer: '.$mainError,
             $response,
         );
     }
