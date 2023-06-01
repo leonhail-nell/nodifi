@@ -174,10 +174,6 @@ jobs:
           GLASS_GUIDE_API_URL: https://www.eurotaxglasswebservices.com.au/GeneralGGWebService.asmx?WSDL
           GLASS_GUIDE_API_USERNAME: ${{secrets.GLASS_GUIDE_API_USERNAME}}
           GLASS_GUIDE_API_PASSWORD: ${{secrets.GLASS_GUIDE_API_PASSWORD}}
-          MONEY_PLACE_URL: ${{secrets.MONEY_PLACE_URL}}
-          MONEY_PLACE_API_KEY: ${{secrets.MONEY_PLACE_API_KEY}}
-          MONEY_PLACE_PARTNER_CODE: ${{secrets.MONEY_PLACE_PARTNER_CODE}}
-          MONEY_PLACE_BROKER_CODE: ${{secrets.MONEY_PLACE_BROKER_CODE}}
         run: |
           sudo apt-get update
           sudo apt-get install wkhtmltopdf -y
