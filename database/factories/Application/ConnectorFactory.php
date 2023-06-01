@@ -2,6 +2,7 @@
 
 namespace Database\Factories\Application;
 
+use App\Lenders\Integrations\MoneyPlace\Credentials\MoneyPlace;
 use App\Lenders\Integrations\Morris\Credentials\Secured as MorrisSecured;
 use App\Lenders\Integrations\NowFinance\Credentials\Unsecured as NowFinanceUnsecured;
 use App\Lenders\Integrations\Pepper\Credentials\Commercial\Secured as PepperCommercialSecured;
@@ -155,6 +156,16 @@ class ConnectorFactory extends Factory
             'settings' => PepperCommercialSecured::make([
                 'loan-writer' => Config::get('services.pepper.commercial.loan-writer'),
                 'merchant' => Config::get('services.pepper.commercial.merchant'),
+            ]),
+        ]);
+    }
+
+    public function moneyPlace()
+    {
+        return $this->state(fn () => [
+            'connector_type_id' => ConnectorType::where('slug', ConnectorType::MONEY_PLACE)->value('id'),
+            'settings' => MoneyPlace::make([
+                'broker-code' => Config::get('services.money-place.broker-code'),
             ]),
         ]);
     }

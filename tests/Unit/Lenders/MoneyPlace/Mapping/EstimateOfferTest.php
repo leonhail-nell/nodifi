@@ -1,0 +1,235 @@
+<?php
+
+namespace Tests\Unit\Lenders\MoneyPlace\Mapping;
+
+use Tests\Unit\Lenders\MoneyPlace\ApplicationSubmission;
+use Spatie\Snapshots\MatchesSnapshots;
+use Spatie\Enum\Phpunit\EnumAssertions;
+use Illuminate\Support\Arr;
+use App\Nodifi\Enum\Values\SaleType;
+use App\Nodifi\Enum\Values\PersonalLoanReason;
+use App\Nodifi\Enum\Values\MaritalStatus;
+use App\Nodifi\Enum\Values\LoanType;
+use App\Nodifi\Enum\Values\Condition;
+use App\Nodifi\Enum\Kinds\Purchase as PurchaseKind;
+use App\Nodifi\Enum\Kinds\Liability as LiabilityKind;
+use App\Models\Application\Liability;
+use App\Models\Application\Income;
+use App\Models\Application\Asset;
+use App\Lenders\Integrations\MoneyPlace\Enum\Purpose;
+use App\Lenders\Integrations\MoneyPlace\Enum\Product;
+use App\Lenders\Integrations\MoneyPlace\Enum\Channel;
+use App\Lenders\Integrations\MoneyPlace\Enum\AssetPurchaseType;
+use App\Lenders\Integrations\MoneyPlace\DataTransferObjects\EstimateOffer;
+
+/**
+ * @group Lenders
+ * @group Lenders-Mapping
+ * @group Lenders-Submission
+ * @group Lenders-MoneyPlace
+ * @group Lenders-MoneyPlace-Mapping
+ */
+final class EstimateOfferTest extends ApplicationSubmission
+{
+    use MatchesSnapshots;
+
+    /** @test */
+    public function it_correctly_sets_estimate_offer_payload(): void
+    {
+        $this->assertMatchesJsonSnapshot(
+            Arr::except(
+                EstimateOffer::fromApplication($this->traveler->getApplication())->toArray(),
+                ['email']
+            )
+        );
+    }
+    
+    /** @test */
+    public function it_defaults_the_channel_to_broker(): void
+    {
+        $estimateOffer = EstimateOffer::fromApplication($this->traveler->getApplication());
+        
+        EnumAssertions::assertSameEnum(Channel::broker(), $estimateOffer->channel);
+    }
+    
+    /**
+     * @test
+     *
+     * @dataProvider productProvider
+     */
+    public function it_correctly_sets_product(string $loanType, string $product): void
+    {
+        $application = $this->traveler->getApplication();
+        $application->loan->update([
+            'loan_type' => $loanType,
+        ]);
+        
+        $estimateOffer = EstimateOffer::fromApplication($application);
+        
+        EnumAssertions::assertSameEnum(Product::$product(), $estimateOffer->product);
+    }
+    
+    /** @test */
+    public function it_maps_the_purpose_to_purchase_kind_when_secured_and_vehicle_condition_is_new(): void
+    {
+        $application = $this->traveler->getApplication();
+        $application->purchases->first()->update([
+            'kind_id' => (string) PurchaseKind::motorVehicle(),
+            'condition' => (string) Condition::new(),
+        ]);
+        $estimateOffer = EstimateOffer::fromApplication($application);
+        
+        EnumAssertions::assertSameEnum(Purpose::newCar(), $estimateOffer->purpose);
+    }
+    
+    /** @test */
+    public function it_maps_the_purpose_to_personal_loan_reason_when_unsecured(): void
+    {
+        $application = $this->traveler->getApplication();
+        $application->purchases()->delete();
+        $application->loan->update([
+            'loan_type' => (string) LoanType::unsecured(),
+            'personal_loan_reason' => (string) PersonalLoanReason::homeImprovements(),
+        ]);
+        $estimateOffer = EstimateOffer::fromApplication($application);
+        
+        EnumAssertions::assertSameEnum(Purpose::homeImprovement(), $estimateOffer->purpose);
+    }
+    
+    /** @test */
+    public function it_correctly_computes_the_spouse_annual_income(): void
+    {
+        $application = $this->traveler->getApplication();
+        $application->people->first->isNonPrimaryApplicant()->update([
+            'marital_status' => (string) MaritalStatus::married(),
+        ]);
+        $application->people->first->isNonPrimaryApplicant()->incomes()->delete();
+        
+        $application->people->first->isNonPrimaryApplicant()->incomes()->save(
+            Income::factory()->secondaryWorkersCompensations()->create([
+                'income_situation' => 'Current',
+                'net_income' => 12546.0,
+            ])
+        )->application()->associate($application)->save();
+        
+        $estimateOffer = EstimateOffer::fromApplication($application)->toArray();
+        
+        $this->assertSame(12546,$estimateOffer['spouse_annual_income']);
+    }
+    
+    /** @test */
+    public function it_sets_driver_license_details_to_null_when_not_provided(): void
+    {
+        $application = $this->traveler->getApplication();
+        $application->primaryApplicant()->update([
+            'drivers_licence_state' => null,
+            'drivers_licence_expiry' => null,
+            'drivers_licence_number' => null,
+            'drivers_licence_card_number' => null,
+        ]);
+        
+        $estimateOffer = EstimateOffer::fromApplication($application);
+        
+        $this->assertTrue($estimateOffer->noDriversLicense);
+        $this->assertNull($estimateOffer->licenceNumber);
+        $this->assertNull($estimateOffer->licenceState);
+        $this->assertNull($estimateOffer->licenceCardNumber);
+        $this->assertTrue($estimateOffer->noDriversLicenceCardNumber);
+    }
+    
+    /** @test */
+    public function it_correctly_computes_the_sum_of_assets_and_liabilities(): void
+    {
+        $application = $this->traveler->getApplication();
+        $application->primaryApplicant()->assets()->delete();
+        $application->primaryApplicant()->liabilities()->delete();
+        $application->primaryApplicant()->assets()->save(
+            Asset::factory()->personalAccount()->create([
+                'asset_value' => 54321,
+            ])
+        );
+        $application->primaryApplicant()->liabilities()->save(
+            Liability::factory()->creditCard()->create([
+                'amount_owing' => 10000,
+            ])
+        );
+        $application->primaryApplicant()->liabilities()->save(
+            Liability::factory()->create([
+                'kind_id' => (string) LiabilityKind::unsecuredPersonalLoan(),
+                'amount_owing' => 25430,
+            ])
+        );
+        
+        $estimateOffer = EstimateOffer::fromApplication($application)->toArray();
+        
+        $this->assertSame(54321,$estimateOffer['savings']);
+        $this->assertSame(10000,$estimateOffer['credit_card_balance']);
+        $this->assertSame(25430,$estimateOffer['personal_loan_balance']);
+    }
+    
+    /** @test */
+    public function it_sets_the_asset_details_to_null_when_unsecured(): void
+    {
+        $application = $this->traveler->getApplication();
+        $application->purchases()->delete();
+        $application->loan->update([
+            'loan_type' => (string) LoanType::unsecured(),
+            'personal_loan_reason' => (string) PersonalLoanReason::homeImprovements(),
+        ]);
+        $estimateOffer = EstimateOffer::fromApplication($application);
+        
+        $this->assertNull($estimateOffer->assetPurchaseType);
+        $this->assertNull($estimateOffer->assetYear);
+    }
+    
+    /** @test */
+    public function it_correctly_sets_the_asset_details_when_secured(): void
+    {
+        $application = $this->traveler->getApplication();
+        $application->loan->update([            
+            'sale_type' => (string) SaleType::dealer(),
+        ]);
+        $application->purchases->first()->update([
+            'kind_id' => (string) PurchaseKind::motorVehicle(),
+            'year_of_manufacture' => 2021,
+        ]);
+        $estimateOffer = EstimateOffer::fromApplication($application);
+        
+        EnumAssertions::assertSameEnum(AssetPurchaseType::dealer(), $estimateOffer->assetPurchaseType);
+        $this->assertSame(2021,$estimateOffer->assetYear);
+    }
+    
+    /**
+     * @test
+     *
+     * @dataProvider assetYearProvider
+     */
+    public function it_correctly_sets_asset_year_between_2000_2021(int $year, int $expected): void
+    {
+        $application = $this->traveler->getApplication();
+        $application->purchases->first()->update([
+            'year_of_manufacture' => $year,
+        ]);
+        $estimateOffer = EstimateOffer::fromApplication($application);
+        
+        $this->assertSame($expected,$estimateOffer->assetYear);
+    }
+    
+    public function productProvider(): array
+    {
+        return [
+            'Secured' => ['Asset Finance', 'secured'],
+            'Unsecured' => ['Unsecured', 'unsecured'],
+        ];
+    }
+    
+    public function assetYearProvider(): array
+    {
+        return [
+            '1996' => [1996, 2000],
+            '2000' => [2000, 2000],
+            '2015' => [2015, 2015],
+            '2023' => [2023, 2021],
+        ];
+    }
+}

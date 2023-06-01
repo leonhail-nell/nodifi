@@ -51,6 +51,8 @@ class SubmittableConsumerApplicationsTestSeeder extends Seeder
 
     public const APPLICATION_SECURED_PEPPER = '88d67be1-f4d8-4ae5-bd79-164516520a71';
 
+    public const APPLICATION_SECURED_MONEY_PLACE = '5968bc33-1377-4e5c-870f-ab74285f0c88';
+
     public function run(): void
     {
         $this->call(TermSeeder::class);
@@ -67,6 +69,7 @@ class SubmittableConsumerApplicationsTestSeeder extends Seeder
         $this->seedApplication($user, static::APPLICATION_SECURED_WISR, 'nod-asset-wisr-auto', LoanType::assetFinance());
         $this->seedApplication($user, static::APPLICATION_UNSECURED_WISR, 'nod-personal-wisr');
         $this->seedApplication($user, static::APPLICATION_SECURED_PEPPER, 'nod-asset-pepper-consumer', LoanType::assetFinance());
+        $this->seedApplication($user, static::APPLICATION_SECURED_MONEY_PLACE, 'api-money-place', LoanType::assetFinance());
     }
 
     private function seedApplication(
@@ -86,6 +89,16 @@ class SubmittableConsumerApplicationsTestSeeder extends Seeder
         $otherIncomeState = 'secondaryPaygEmployment';
         $otherPhone = '0413688492';
         $saleType = 'Private Sale';
+        $driversLicenceNumber = 'DT5566889';
+        $address = [
+            'street_number' => '111',
+            'street_name' => 'Haydn',
+            'street_type' => 'Road',
+            'suburb' => 'Payneham South',
+            'state' => 'South Australia',
+            'postcode' => '5070',
+            'country' => 'Australia',
+        ];
 
         // Application
         /** @var \App\Models\Application\Application */
@@ -111,6 +124,21 @@ class SubmittableConsumerApplicationsTestSeeder extends Seeder
             $streetType = 'Place';
             $otherPhone = '0233688492';
             $saleType = 'Dealer';
+        }
+    
+        if ($lenderSlug == 'api-money-place') {
+            $streetType = 'Place';
+            $driversLicenceNumber = 'MP0001';
+            $email = Fake()->companyEmail();
+            $address = [
+                'street_number' => '10',
+                'street_name' => 'Bourke',
+                'street_type' => 'Street',
+                'suburb' => 'Melbourne',
+                'state' => 'Victoria',
+                'postcode' => '3000',
+                'country' => 'Australia',
+            ];
         }
 
         $loan = $application->loan()->save(
@@ -152,7 +180,7 @@ class SubmittableConsumerApplicationsTestSeeder extends Seeder
                 'first_name' => $firstName,
                 'last_name' => $lastName,
                 'date_of_birth' => Date::parse('1945-03-22'), //  Used for credit checks in Society One UAT API
-                'drivers_licence_number' => 'DT5566889', //  Used for credit checks in Society One UAT API
+                'drivers_licence_number' => $driversLicenceNumber, //  Used for credit checks in Society One UAT API
                 'middle_name' => 'FFFPPPFFFPFP RSONE', // Used for credit checks in the Plenti uat API.
                 'email' => $email,
                 'lender_plenti_residency' => 'auPermanentResident',
@@ -237,15 +265,7 @@ class SubmittableConsumerApplicationsTestSeeder extends Seeder
         );
         $currentAddress->occupancies()->save($currentOccupancy);
         $previousAddress = $application->addresses()->save(
-            Address::factory()->create([
-                'street_number' => '111',
-                'street_name' => 'Haydn',
-                'street_type' => 'Road',
-                'suburb' => 'Payneham South',
-                'state' => 'South Australia',
-                'postcode' => '5070',
-                'country' => 'Australia',
-            ])
+            Address::factory()->create($address)
         );
         $previousAddress->occupancies()->save($previousOccupancy);
 
@@ -261,6 +281,7 @@ class SubmittableConsumerApplicationsTestSeeder extends Seeder
                 'abn' => '98227389',
                 'employment_contact_person' => 'Abbigail Casper',
                 'estimated_term_in_months' => null,
+                'net_income' => 56200,
                 'lender_society_one_occupation' => 'Manager',
                 'lender_wisr_occupation' => Occupation::professional(),
                 'lender_wisr_industry' => Industry::technology(),
@@ -281,6 +302,7 @@ class SubmittableConsumerApplicationsTestSeeder extends Seeder
                 'start_date' => '2018-01-01',
                 'end_date' => null,
                 'estimated_term_in_months' => null,
+                'net_income' => 56200,
             ])
         )->application()->associate($application)->save();
         $primary->incomes()->save(
@@ -296,6 +318,7 @@ class SubmittableConsumerApplicationsTestSeeder extends Seeder
                 'lender_wisr_industry' => Industry::technology(),
                 'lender_pepper_industry' => 'ACCOMMODATION AND FOOD SERVICES',
                 'lender_pepper_occupation' => 'Local Government Legislator',
+                'net_income' => 56200,
             ])
         )->application()->associate($application)->save();
         $secondary->incomes()->save(
@@ -308,6 +331,7 @@ class SubmittableConsumerApplicationsTestSeeder extends Seeder
                 'lender_wisr_industry' => Industry::technology(),
                 'lender_pepper_industry' => 'ACCOMMODATION AND FOOD SERVICES',
                 'lender_pepper_occupation' => 'Local Government Legislator',
+                'net_income' => 56200,
             ])
         )->application()->associate($application)->save();
 
@@ -513,6 +537,10 @@ class SubmittableConsumerApplicationsTestSeeder extends Seeder
         ]);
 
         Connector::factory()->active()->pepperCommercialSecured()->create([
+            'owner_user_id' => $user->id,
+        ]);
+
+        Connector::factory()->active()->moneyPlace()->create([
             'owner_user_id' => $user->id,
         ]);
     }

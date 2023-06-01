@@ -1,0 +1,9 @@
+{
+    "success": false,
+    "id": "06852649-2ddd-4ec7-832b-729498ae0c03",
+    "errors": {
+        "net_annual_income": [
+            "The net annual income must be between 20000 and 999999."
+        ]
+    }
+}

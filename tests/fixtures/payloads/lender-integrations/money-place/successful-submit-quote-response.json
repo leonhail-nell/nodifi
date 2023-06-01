@@ -1,0 +1,41 @@
+{
+    "success": true,
+    "result": {
+        "id": "q-60e6336a-819b-44d7-8908-612e5a1b7aed",
+        "url": "https://moneyplace.com.au/start/q-60e6336a-819b-44d7-8908-612e5a1b7aed",
+        "term": 5,
+        "amount": 35000,
+        "application_fee": 0,
+        "broker_fee": 990,
+        "funded_amount": 35990,
+        "rate": 8.74,
+        "comparison_rate": 10.18,
+        "repayment_monthly": 742.56,
+        "repayment_fortnightly": 371.28,
+        "repayment_weekly": 185.64
+    },
+    "request": {
+        "address_status": "renting",
+        "amount": 35000,
+        "asset_purchase_type": "",
+        "asset_year": null,
+        "broker_fee": 990,
+        "channel": "broker",
+        "credit_card_balance": 1500,
+        "dependants": 0,
+        "dob": "1990-05-05",
+        "email": "primary.person.test@notarealemailaddress.com",
+        "employment": "full time",
+        "employment_months": 6,
+        "equifax_score": 999,
+        "marital_status": "married",
+        "mobile": "0484371494",
+        "net_annual_income": 36500,
+        "partner_code": "Nodifi",
+        "personal_loan_balance": 0,
+        "product": "unsecured",
+        "purpose": "debt consolidation",
+        "savings": 199000,
+        "term": 5
+    }
+}
