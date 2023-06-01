@@ -8,6 +8,7 @@
     "broker_fee": 452,
     "channel": "broker",
     "credit_card_balance": 10000,
+    "credit_card_payments": "ahead",
     "dependants": 0,
     "dob": "1945-03-22",
     "employment": "full time",
