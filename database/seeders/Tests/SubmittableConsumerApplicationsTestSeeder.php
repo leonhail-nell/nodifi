@@ -2,36 +2,39 @@
 
 namespace Database\Seeders\Tests;
 
-use App\Models\Application\Address;
-use App\Models\Application\Application;
-use App\Models\Application\Asset;
-use App\Models\Application\Business;
-use App\Models\Application\Connector;
-use App\Models\Application\Expense;
-use App\Models\Application\Income;
-use App\Models\Application\Liability;
-use App\Models\Application\Loan;
-use App\Models\Application\Occupancy;
-use App\Models\Application\Part;
-use App\Models\Application\Person;
-use App\Models\Application\Purchase;
-use App\Nodifi\Enum\Kinds\Business as KindsBusiness;
-use App\Nodifi\Enum\Kinds\Expense as ExpenseKind;
-use App\Nodifi\Enum\Kinds\Income as KindsIncome;
-use App\Nodifi\Enum\Kinds\Liability as LiabilityKind;
-use App\Nodifi\Enum\Values\Frequency;
-use App\Nodifi\Enum\Values\IncomeSituation;
-use App\Nodifi\Enum\Values\LoanType;
-use App\Nodifi\Enum\Values\Lookups\Wisr\Industry;
-use App\Nodifi\Enum\Values\Lookups\Wisr\Occupation;
-use App\Nodifi\Enum\Values\MedicareColourOfCard;
-use App\Nodifi\Service;
-use App\Nodifi\Services\CalculateService;
-use App\User;
-use Database\Seeders\Terms\TermSeeder;
-use Illuminate\Database\Eloquent\Model;
-use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\Date;
+use Illuminate\Database\Seeder;
+use Illuminate\Database\Eloquent\Model;
+use Database\Seeders\Terms\TermSeeder;
+use App\User;
+use App\Nodifi\Services\CalculateService;
+use App\Nodifi\Service;
+use App\Nodifi\Enum\Values\MedicareColourOfCard;
+use App\Nodifi\Enum\Values\Lookups\Wisr\Occupation;
+use App\Nodifi\Enum\Values\Lookups\Wisr\Industry;
+use App\Nodifi\Enum\Values\LoanType;
+use App\Nodifi\Enum\Values\IncomeSituation;
+use App\Nodifi\Enum\Values\Frequency;
+use App\Nodifi\Enum\Kinds\Liability as LiabilityKind;
+use App\Nodifi\Enum\Kinds\Income as KindsIncome;
+use App\Nodifi\Enum\Kinds\Expense as ExpenseKind;
+use App\Nodifi\Enum\Kinds\Business as KindsBusiness;
+use App\Models\Application\Purchase;
+use App\Models\Application\Person;
+use App\Models\Application\Part;
+use App\Models\Application\Occupancy;
+use App\Models\Application\Loan;
+use App\Models\Application\Liability;
+use App\Models\Application\Income;
+use App\Models\Application\Expense;
+use App\Models\Application\Connector;
+use App\Models\Application\Business;
+use App\Models\Application\Asset;
+use App\Models\Application\Application;
+use App\Models\Application\Address;
+use App\Lenders\Integrations\MoneyPlace\Enum\PersonalLoanPayment;
+use App\Lenders\Integrations\MoneyPlace\Enum\Industry as MoneyPlaceIndustry;
+use App\Lenders\Integrations\MoneyPlace\Enum\CreditCardPayment;
 
 class SubmittableConsumerApplicationsTestSeeder extends Seeder
 {
@@ -129,7 +132,7 @@ class SubmittableConsumerApplicationsTestSeeder extends Seeder
         if ($lenderSlug == 'api-money-place') {
             $streetType = 'Place';
             $driversLicenceNumber = 'MP0001';
-            $email = Fake()->companyEmail();
+            $email = str_replace(' ','.',Fake()->firstName()).'@nodifi.com.au';
             $address = [
                 'street_number' => '10',
                 'street_name' => 'Bourke',
@@ -287,6 +290,11 @@ class SubmittableConsumerApplicationsTestSeeder extends Seeder
                 'lender_wisr_industry' => Industry::technology(),
                 'lender_pepper_industry' => 'ACCOMMODATION AND FOOD SERVICES',
                 'lender_pepper_occupation' => 'Local Government Legislator',
+                'lender' => [
+                    'moneyPlace' => [
+                        'primaryIndustry' => MoneyPlaceIndustry::accounting(),
+                    ]
+                ]
             ])
         )->application()->associate($application)->save();
         $primary->incomes()->save(
@@ -319,6 +327,11 @@ class SubmittableConsumerApplicationsTestSeeder extends Seeder
                 'lender_pepper_industry' => 'ACCOMMODATION AND FOOD SERVICES',
                 'lender_pepper_occupation' => 'Local Government Legislator',
                 'net_income' => 56200,
+                'lender' => [
+                    'moneyPlace' => [
+                        'previousIndustry' => MoneyPlaceIndustry::advertisingArtsMedia(),
+                    ]
+                ]
             ])
         )->application()->associate($application)->save();
         $secondary->incomes()->save(
@@ -374,6 +387,11 @@ class SubmittableConsumerApplicationsTestSeeder extends Seeder
                 'interest_rate' => 5,
                 'to_be_paid_out' => 'No',
                 'financial_institution' => 'Latitude',
+                'lender' => [
+                    'moneyPlace' => [
+                        'creditCardPayments' => CreditCardPayment::ahead(),
+                    ]
+                ]
             ])
         );
         $liability3 = $primary->liabilities()->save(
@@ -405,6 +423,11 @@ class SubmittableConsumerApplicationsTestSeeder extends Seeder
                     'amount_financed' => 54321,
                     'liability_description' => 'This is a test description.',
                     'financial_institution' => 'Resimac',
+                    'lender' => [
+                        'moneyPlace' => [
+                            'personalLoanPayments' => PersonalLoanPayment::ahead(),
+                        ]
+                    ]
                 ])
             );
             $liability->expenses()->save($expense);
@@ -464,6 +487,7 @@ class SubmittableConsumerApplicationsTestSeeder extends Seeder
                 'start_date' => '2018-01-01',
                 'end_date' => null,
                 'gross_annual_income' => 100000,
+                
             ])
         );
         $primaryBusiness->incomes()->save(

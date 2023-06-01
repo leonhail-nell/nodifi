@@ -181,6 +181,10 @@ class SubmitApplicationTest extends TenantedTestCase
 
     public function consumerLenderProvider(): iterable
     {
+        yield 'Money Place Secured' => [
+            SubmittableConsumerApplicationsTestSeeder::APPLICATION_SECURED_MONEY_PLACE,
+        ];
+
         yield 'Society One Unsecured' => [
             SubmittableConsumerApplicationsTestSeeder::APPLICATION_UNSECURED_SOCIETY_ONE,
         ];
