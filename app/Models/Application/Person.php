@@ -460,4 +460,12 @@ class Person extends Model implements Nameable
             get: fn ($value) => $this->incomes->filter(fn (Income $income) => $income->isPrevious() && $income->isPAYGEmployment())->first(),
         );
     }
+
+    public function isSpouse(): bool
+    {
+        return $this->isNonPrimaryApplicant() && in_array($this->marital_status, [
+            MaritalStatus::married()->value,
+            MaritalStatus::deFacto()->value,
+        ]);
+    }
 }

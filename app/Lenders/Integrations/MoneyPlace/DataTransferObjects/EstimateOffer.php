@@ -69,9 +69,9 @@ class EstimateOffer extends DataTransferObject
 
     public ?string $licenceCardNumber;
 
-    public string $licenceNumber;
+    public ?string $licenceNumber;
 
-    public State $licenceState;
+    public ?State $licenceState;
 
     public MaritalStatus $maritalStatus;
 
@@ -113,13 +113,13 @@ class EstimateOffer extends DataTransferObject
         parent::__construct(array_merge($parameters, [
             'addressStatus' => AddressStatus::from($parameters['addressStatus']),
             'amount' => Money::make($parameters['amount'] ?? null),
-            'assetPurchaseType' => AssetPurchaseType::from($parameters['assetPurchaseType']),
+            'assetPurchaseType' => AssetPurchaseType::tryFrom($parameters['assetPurchaseType']),
             'brokerFee' => Money::make($parameters['brokerFee'] ?? null),
             'channel' => Channel::from($parameters['channel']),
             'creditCardBalance' => Money::make($parameters['creditCardBalance'] ?? null),
             'dob' => Date::parse($parameters['dob']),
             'employment' => Employment::from($parameters['employment']),
-            'licenceState' => State::from($parameters['licenceState']),
+            'licenceState' => State::tryFrom($parameters['licenceState'] ?? null),
             'maritalStatus' => MaritalStatus::from($parameters['maritalStatus']),
             'mobile' => Str::of($parameters['mobile'])->toMobileNumber(),
             'netAnnualIncome' => Money::make($parameters['netAnnualIncome'] ?? null),
@@ -141,11 +141,9 @@ class EstimateOffer extends DataTransferObject
                 : Product::unsecured(),
             'amount' => $application->loan->lender_submission_fields->totalAmountFinanced->toInteger(),
             'term' => $application->loan->lender_submission_fields->termYears(),
-
             'purpose' => $application->loan->isSecured()
                 ? Purpose::fromPurchaseKind($application->purchases->first()->get_kind, $application->purchases->first()->isNew())
                 : Purpose::fromNodifi($application->loan->personal_loan_reason),
-
             'title' => $application->primaryApplicant()->title,
             'firstName' => $application->primaryApplicant()->first_name,
             'lastName' => $application->primaryApplicant()->last_name,
@@ -157,17 +155,15 @@ class EstimateOffer extends DataTransferObject
             'employment' => Employment::fromNodifi($application->primaryApplicant()->current_employment->employment_job_status),
             'employmentMonths' => $application->primaryApplicant()->current_employment->months,
             'netAnnualIncome' => $application->primaryApplicant()->current_employment->net_income,
-            'spouseAnnualIncome' => ($spouseIncome = $application->people->first->isNonPrimaryApplicant())
-                ? $spouseIncome->net_income
+            'spouseAnnualIncome' => ($spouse = $application->people->first->isSpouse())
+                ? $spouse->incomes->filter->isCurrent()->sum('net_income')
                 : null,
             'savings' => $application->primaryApplicant()->assets->filter->isSavings()->sum('asset_value'),
-
             'hasCreditCard' => $application->primaryApplicant()->hasCreditCard(),
             'creditCardBalance' => $application->primaryApplicant()->hasCreditCard()
                 ? $application->primaryApplicant()->liabilities->filter->isCardsCredit()->sum('amount_owing')
                 : null,
             'creditCardPayments' => $application->primaryApplicant()->liabilities->first->isCreditCard()?->lender->moneyPlace->creditCardPayments,
-
             'hasPersonalLoan' => $application->primaryApplicant()->hasPersonalLoan(),
             'personalLoanBalance' => $application->primaryApplicant()->hasPersonalLoan()
                 ? $application->primaryApplicant()->liabilities->filter->isUnsecuredPersonalLoan()->sum('amount_owing')
@@ -187,7 +183,6 @@ class EstimateOffer extends DataTransferObject
                 : null,
             'licenceCardNumber' => $application->primaryApplicant()->drivers_licence_card_number,
             'noDriversLicenceCardNumber' => ! Str::of($application->primaryApplicant()->drivers_licence_card_number)->isNotEmpty(),
-
             'brokerFee' => $application->loan->lender_submission_fields->brokerFee->toInteger(),
             'assetPurchaseType' => $application->loan->isSecured()
                 ? AssetPurchaseType::fromNodifi($application->loan->sale_type)
