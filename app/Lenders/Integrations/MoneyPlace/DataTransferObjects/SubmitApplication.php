@@ -50,7 +50,7 @@ class SubmitApplication extends DataTransferObject
 
     public ?string $assetStoredAddress;
 
-    public ?int $assetsVehicles;
+    public ?Money $assetsVehicles;
 
     public ?string $assetType;
 
@@ -139,6 +139,7 @@ class SubmitApplication extends DataTransferObject
             'assetsProperty' => Money::make($parameters['assetsProperty'] ?? null),
             'assetsSavings' => Money::make($parameters['assetsSavings'] ?? null),
             'assetsSuperannuation' => Money::make($parameters['assetsSuperannuation'] ?? null),
+            'assetsVehicles' => Money::make($parameters['assetsVehicles'] ?? null),
             'expensesFixed' => Money::make($parameters['expensesFixed'] ?? null),
             'previousEmploymentStatus' => Employment::tryFrom($parameters['previousEmploymentStatus'] ?? null),
             'primaryContactNumber' => Str::of($parameters['primaryContactNumber'] ?? null)?->toMobileNumber(),
@@ -175,7 +176,7 @@ class SubmitApplication extends DataTransferObject
             'assetsVehicles' => $application->primaryApplicant()->assets->filter->isVehicle()->sum('asset_value'),
             'assetsInvestments' => $application->primaryApplicant()->assets->filter->isOtherInvestment()->sum('asset_value'),
             'assetsHomeContents' => $application->primaryApplicant()->assets->filter->isHomeContents()->sum('asset_value'),
-            'assetType' => 'Car',
+            'assetType' => $application->loan->isSecured() ? 'Car' : null,
             'assetYear' => (string) $application->purchases->first()?->year_of_manufacture,
             'assetRegistrationNumber' => $application->purchases->first()?->registration_number,
             'assetRegistrationState' => State::fromNodifi($application->purchases->first()?->registration_state),
@@ -268,6 +269,7 @@ class SubmitApplication extends DataTransferObject
                     'assetsProperty' => $this->assetsProperty->toInteger(),
                     'assetsSavings' => $this->assetsSavings->toInteger(),
                     'assetsSuperannuation' => $this->assetsSuperannuation->toInteger(),
+                    'assetsVehicles' => $this->assetsVehicles->toInteger(),
                     'expensesFixed' => $this->expensesFixed->toInteger(),
                     'rent' => $this->rent->toInteger(),
                 ]
