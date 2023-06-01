@@ -2,12 +2,12 @@
 
 namespace Tests\Unit\Lenders\MoneyPlace\Actions;
 
-use Tests\Unit\Lenders\MoneyPlace\ApplicationSubmission;
+use App\Lenders\Integrations\MoneyPlace\Actions\ApplicationSubmission\EstimateOfferApplication;
+use App\Lenders\Integrations\MoneyPlace\Exceptions\EstimateOfferException;
+use Illuminate\Http\Response;
 use Sammyjo20\Saloon\Http\MockResponse;
 use Sammyjo20\SaloonLaravel\Facades\Saloon;
-use Illuminate\Http\Response;
-use App\Lenders\Integrations\MoneyPlace\Exceptions\EstimateOfferException;
-use App\Lenders\Integrations\MoneyPlace\Actions\ApplicationSubmission\EstimateOfferApplication;
+use Tests\Unit\Lenders\MoneyPlace\ApplicationSubmission;
 
 /**
  * @group Lenders
@@ -29,7 +29,7 @@ final class EstimateOfferApplicationTest extends ApplicationSubmission
 
         $this->invokeAction(EstimateOfferApplication::class);
 
-        $this->assertSame('84084a63-1f60-48ac-a08f-7aa429931484',$this->traveler->getMoneyPlaceApplicationId());
+        $this->assertSame('84084a63-1f60-48ac-a08f-7aa429931484', $this->traveler->getMoneyPlaceApplicationId());
     }
 
     /** @test */

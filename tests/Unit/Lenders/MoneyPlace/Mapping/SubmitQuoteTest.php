@@ -2,23 +2,23 @@
 
 namespace Tests\Unit\Lenders\MoneyPlace\Mapping;
 
-use Tests\Unit\Lenders\MoneyPlace\ApplicationSubmission;
-use Spatie\Snapshots\MatchesSnapshots;
-use Spatie\Enum\Phpunit\EnumAssertions;
-use Illuminate\Support\Arr;
-use App\Nodifi\Enum\Values\SaleType;
-use App\Nodifi\Enum\Values\PersonalLoanReason;
-use App\Nodifi\Enum\Values\LoanType;
-use App\Nodifi\Enum\Values\Condition;
-use App\Nodifi\Enum\Kinds\Purchase as PurchaseKind;
-use App\Nodifi\Enum\Kinds\Liability as LiabilityKind;
-use App\Models\Application\Liability;
-use App\Models\Application\Asset;
-use App\Lenders\Integrations\MoneyPlace\Enum\Purpose;
-use App\Lenders\Integrations\MoneyPlace\Enum\Product;
-use App\Lenders\Integrations\MoneyPlace\Enum\Channel;
-use App\Lenders\Integrations\MoneyPlace\Enum\AssetPurchaseType;
 use App\Lenders\Integrations\MoneyPlace\DataTransferObjects\SubmitQuote;
+use App\Lenders\Integrations\MoneyPlace\Enum\AssetPurchaseType;
+use App\Lenders\Integrations\MoneyPlace\Enum\Channel;
+use App\Lenders\Integrations\MoneyPlace\Enum\Product;
+use App\Lenders\Integrations\MoneyPlace\Enum\Purpose;
+use App\Models\Application\Asset;
+use App\Models\Application\Liability;
+use App\Nodifi\Enum\Kinds\Liability as LiabilityKind;
+use App\Nodifi\Enum\Kinds\Purchase as PurchaseKind;
+use App\Nodifi\Enum\Values\Condition;
+use App\Nodifi\Enum\Values\LoanType;
+use App\Nodifi\Enum\Values\PersonalLoanReason;
+use App\Nodifi\Enum\Values\SaleType;
+use Illuminate\Support\Arr;
+use Spatie\Enum\Phpunit\EnumAssertions;
+use Spatie\Snapshots\MatchesSnapshots;
+use Tests\Unit\Lenders\MoneyPlace\ApplicationSubmission;
 
 /**
  * @group Lenders
@@ -41,15 +41,15 @@ final class SubmitQuoteTest extends ApplicationSubmission
             )
         );
     }
-    
+
     /** @test */
     public function it_defaults_the_channel_to_broker(): void
     {
         $submitQuote = SubmitQuote::fromApplication($this->traveler->getApplication());
-        
+
         EnumAssertions::assertSameEnum(Channel::broker(), $submitQuote->channel);
     }
-    
+
     /**
      * @test
      *
@@ -61,12 +61,12 @@ final class SubmitQuoteTest extends ApplicationSubmission
         $application->loan->update([
             'loan_type' => $loanType,
         ]);
-        
+
         $submitQuote = SubmitQuote::fromApplication($application);
-        
+
         EnumAssertions::assertSameEnum(Product::$product(), $submitQuote->product);
     }
-    
+
     /** @test */
     public function it_maps_the_purpose_to_purchase_kind_when_secured_and_vehicle_condition_is_new(): void
     {
@@ -76,10 +76,10 @@ final class SubmitQuoteTest extends ApplicationSubmission
             'condition' => (string) Condition::new(),
         ]);
         $submitQuote = SubmitQuote::fromApplication($application);
-        
+
         EnumAssertions::assertSameEnum(Purpose::newCar(), $submitQuote->purpose);
     }
-    
+
     /** @test */
     public function it_maps_the_purpose_to_personal_loan_reason_when_unsecured(): void
     {
@@ -90,10 +90,10 @@ final class SubmitQuoteTest extends ApplicationSubmission
             'personal_loan_reason' => (string) PersonalLoanReason::homeImprovements(),
         ]);
         $submitQuote = SubmitQuote::fromApplication($application);
-        
+
         EnumAssertions::assertSameEnum(Purpose::homeImprovement(), $submitQuote->purpose);
     }
-    
+
     /** @test */
     public function it_correctly_computes_the_sum_of_assets_and_liabilities(): void
     {
@@ -116,14 +116,14 @@ final class SubmitQuoteTest extends ApplicationSubmission
                 'amount_owing' => 25430,
             ])
         );
-        
+
         $submitQuote = SubmitQuote::fromApplication($application)->toArray();
-        
-        $this->assertSame(54321,$submitQuote['savings']);
-        $this->assertSame(10000,$submitQuote['credit_card_balance']);
-        $this->assertSame(25430,$submitQuote['personal_loan_balance']);
+
+        $this->assertSame(54321, $submitQuote['savings']);
+        $this->assertSame(10000, $submitQuote['credit_card_balance']);
+        $this->assertSame(25430, $submitQuote['personal_loan_balance']);
     }
-    
+
     /** @test */
     public function it_sets_the_asset_details_to_null_when_unsecured(): void
     {
@@ -134,16 +134,16 @@ final class SubmitQuoteTest extends ApplicationSubmission
             'personal_loan_reason' => (string) PersonalLoanReason::homeImprovements(),
         ]);
         $submitQuote = SubmitQuote::fromApplication($application);
-        
+
         $this->assertNull($submitQuote->assetPurchaseType);
         $this->assertNull($submitQuote->assetYear);
     }
-    
+
     /** @test */
     public function it_correctly_sets_the_asset_details_when_secured(): void
     {
         $application = $this->traveler->getApplication();
-        $application->loan->update([            
+        $application->loan->update([
             'sale_type' => (string) SaleType::dealer(),
         ]);
         $application->purchases->first()->update([
@@ -151,11 +151,11 @@ final class SubmitQuoteTest extends ApplicationSubmission
             'year_of_manufacture' => 2021,
         ]);
         $submitQuote = SubmitQuote::fromApplication($application);
-        
+
         EnumAssertions::assertSameEnum(AssetPurchaseType::dealer(), $submitQuote->assetPurchaseType);
-        $this->assertSame(2021,$submitQuote->assetYear);
+        $this->assertSame(2021, $submitQuote->assetYear);
     }
-    
+
     /**
      * @test
      *
@@ -168,10 +168,10 @@ final class SubmitQuoteTest extends ApplicationSubmission
             'year_of_manufacture' => $year,
         ]);
         $submitQuote = SubmitQuote::fromApplication($application);
-        
-        $this->assertSame($expected,$submitQuote->assetYear);
+
+        $this->assertSame($expected, $submitQuote->assetYear);
     }
-    
+
     public function productProvider(): array
     {
         return [
@@ -179,7 +179,7 @@ final class SubmitQuoteTest extends ApplicationSubmission
             'Unsecured' => ['Unsecured', 'unsecured'],
         ];
     }
-    
+
     public function assetYearProvider(): array
     {
         return [

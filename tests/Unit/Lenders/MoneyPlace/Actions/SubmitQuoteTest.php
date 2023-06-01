@@ -2,12 +2,12 @@
 
 namespace Tests\Unit\Lenders\MoneyPlace\Actions;
 
-use Tests\Unit\Lenders\MoneyPlace\ApplicationSubmission;
+use App\Lenders\Integrations\MoneyPlace\Actions\ApplicationSubmission\SubmitQuoteApplication;
+use App\Lenders\Integrations\MoneyPlace\Exceptions\QuoteSubmissionException;
+use Illuminate\Http\Response;
 use Sammyjo20\Saloon\Http\MockResponse;
 use Sammyjo20\SaloonLaravel\Facades\Saloon;
-use Illuminate\Http\Response;
-use App\Lenders\Integrations\MoneyPlace\Exceptions\QuoteSubmissionException;
-use App\Lenders\Integrations\MoneyPlace\Actions\ApplicationSubmission\SubmitQuoteApplication;
+use Tests\Unit\Lenders\MoneyPlace\ApplicationSubmission;
 
 /**
  * @group Lenders
@@ -31,7 +31,7 @@ final class SubmitQuoteTest extends ApplicationSubmission
 
         $this->assertFalse($this->traveler->getLastResponse()->failed());
     }
-    
+
     /** @test */
     public function it_handles_submit_quote_failure(): void
     {
