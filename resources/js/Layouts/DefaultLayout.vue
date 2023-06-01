@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import { Notification } from '@/Components/Common';
 import { Logo, NavItem } from '@/Components';
+import { Notification } from '@/Components/Common';
 import useSharedData from '@/Composables/useSharedData';
 import { isLogo } from '@/Services/logo';
 import { Menu, MenuButton, MenuItem, MenuItems } from '@headlessui/vue';
