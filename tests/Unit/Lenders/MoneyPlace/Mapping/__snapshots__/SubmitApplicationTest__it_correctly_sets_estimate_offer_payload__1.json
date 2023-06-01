@@ -1,0 +1,76 @@
+{
+    "asset_price": 88296,
+    "asset_registration_number": "AA123Z",
+    "asset_registration_state": "SA",
+    "asset_seller_email": "vhoppe@yahoo.com",
+    "asset_seller_name": "possimus",
+    "assets_home_contents": 0,
+    "assets_investments": 0,
+    "assets_property": 251233,
+    "assets_savings": 54321,
+    "assets_superannuation": 0,
+    "asset_stored_address": "6 Halton Place Balcatta Western Australia 6021 Australia",
+    "assets_vehicles": 0,
+    "asset_type": "Car",
+    "asset_year": "2021",
+    "bank_statements_doc_id": "111111111",
+    "covid_impact": [
+        "no impact"
+    ],
+    "credit_cards": [
+        {
+            "balance": 10000,
+            "close": true,
+            "issuer": "latitude",
+            "limit": 12345,
+            "new_limit": 123456,
+            "payout": false,
+            "reduce": true
+        }
+    ],
+    "dependants": 0,
+    "edit_application": false,
+    "expenses_fixed": 1000,
+    "handover": false,
+    "incomes": [
+        {
+            "earn": 119442,
+            "earn_frequency": "monthly",
+            "source": "primary job"
+        }
+    ],
+    "loans": [
+        {
+            "lender": "other",
+            "owing": 99000,
+            "payout": true,
+            "purpose": "This is a test description.",
+            "repayment": 1000,
+            "repayment_frequency": "monthly",
+            "type": "home loan"
+        },
+        {
+            "lender": "other",
+            "owing": 99000,
+            "payout": false,
+            "purpose": "This is a test description.",
+            "repayment": 2000,
+            "repayment_frequency": "weekly",
+            "type": "home loan"
+        }
+    ],
+    "previous_business_name": "Vianca's Corporation For Company",
+    "previous_employed_months": 11,
+    "previous_employed_years": 0,
+    "previous_industry": "advertising arts & media",
+    "previous_occupation": "Manager",
+    "primary_business_name": "Vianca's Corporation For Company",
+    "primary_contact_name": "Abbigail Casper",
+    "primary_employed_months": 10,
+    "primary_employed_years": 6,
+    "primary_employment_status": "full time",
+    "primary_industry": "accounting",
+    "primary_occupation": "Developer",
+    "rent": 800,
+    "rent_frequency": "fortnightly"
+}
