@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import Notification from '@/Components/Notification.vue';
+import { Notification } from '@/Components/Common';
 import { Logo, NavItem } from '@/Components/index';
 import useSharedData from '@/Composables/useSharedData';
 import { isLogo } from '@/Services/logo';
