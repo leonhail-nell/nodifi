@@ -22,7 +22,7 @@ return new class extends Migration
                 ->nullable()
                 ->default(null)
                 ->after('requested_balloon')
-                ->constrained(Lender::make()->getTable());
+                ->constrained('lenders');
         });
 
         Artisan::call('db:seed', [
