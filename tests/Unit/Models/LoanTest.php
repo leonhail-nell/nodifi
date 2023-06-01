@@ -188,22 +188,9 @@ class LoanTest extends TenantedTestCase
         );
     }
 
-    public function totalAmountFinancedProvider(): iterable
-    {
-        yield 'null' => [null, 1000];
-        yield 'zero' => [0, 1000];
-        yield 'set value' => [1500, 1500];
-    }
-
-    public function loanTypeProvider(): iterable
     /** @test */
     public function it_updates_actual_lender_when_assister_application_actual_lender_quote_algorithm_slug_changes()
     {
-        yield 'Asset Finance' => ['Asset Finance'];
-        yield 'Property Finance' => ['Property Finance'];
-        yield 'Novated Lease' => ['Novated Lease'];
-    }
-
         LenderQuoteAlgorithm::factory()->for(Lender::factory(['slug' => 'test-lender']))->create([
             'slug' => 'nod-asset-testing',
         ]);
@@ -317,6 +304,20 @@ class LoanTest extends TenantedTestCase
         ]);
 
         $this->assertSame($expected, (string) $loan->loan_purpose);
+    }
+
+    public function totalAmountFinancedProvider(): iterable
+    {
+        yield 'null' => [null, 1000];
+        yield 'zero' => [0, 1000];
+        yield 'set value' => [1500, 1500];
+    }
+
+    public function loanTypeProvider(): iterable
+    {
+        yield 'Asset Finance' => ['Asset Finance'];
+        yield 'Property Finance' => ['Property Finance'];
+        yield 'Novated Lease' => ['Novated Lease'];
     }
 
     public function loanPurposeProvider(): iterable
