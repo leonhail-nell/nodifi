@@ -30,7 +30,6 @@ class GetManufacturersTest extends TestCase
         parent::setUp();
 
         Soap::fake();
-        Cache::store('file')->clear();
 
         $this->action = $this->app->get(GetManufacturers::class);
     }
@@ -84,6 +83,6 @@ class GetManufacturersTest extends TestCase
         }
 
         Soap::assertSentCount(1);
-        $this->assertNull(Cache::store('file')->get('glassguide.getManufacturers.2022'));
+        $this->assertNull(Cache::get('glassguide.getManufacturers.2022'));
     }
 }

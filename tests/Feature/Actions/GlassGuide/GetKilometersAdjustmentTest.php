@@ -31,7 +31,6 @@ class GetKilometersAdjustmentTest extends TestCase
         parent::setUp();
 
         Soap::fake();
-        Cache::store('file')->clear();
 
         $this->action = $this->app->get(GetKilometersAdjustment::class);
     }
@@ -95,6 +94,6 @@ class GetKilometersAdjustmentTest extends TestCase
         }
 
         Soap::assertSentCount(1);
-        $this->assertNull(Cache::store('file')->get('glassguide.getKilometersAdjustment.08XK22.12.15'));
+        $this->assertNull(Cache::get('glassguide.getKilometersAdjustment.08XK22.12.15'));
     }
 }

@@ -32,7 +32,6 @@ class GetAutoDetailsSpecificationTest extends TestCase
 
         Date::setTestNow('2028-01-01');
         Soap::fake();
-        Cache::store('file')->clear();
 
         $this->action = $this->app->get(GetAutoDetailsSpecification::class);
     }
@@ -86,6 +85,6 @@ class GetAutoDetailsSpecificationTest extends TestCase
         }
 
         Soap::assertSentCount(1);
-        $this->assertNull(Cache::store('file')->get('glassguide.getAutoDetailsSpecification.foo'));
+        $this->assertNull(Cache::get('glassguide.getAutoDetailsSpecification.foo'));
     }
 }

@@ -7,16 +7,16 @@ namespace App\Actions\GlassGuide;
 use App\Data\GlassGuide\AutoDetailsSpecificationData;
 use App\Http\Requests\Pages\GlassGuidePageRequest;
 use App\Nodifi\GlassGuide\Contracts\Client;
-use Illuminate\Config\Repository;
-use Illuminate\Contracts\Cache\Factory;
+use Illuminate\Cache\Repository as CacheRepository;
+use Illuminate\Config\Repository as ConfigRepository;
 use Illuminate\Support\Facades\Date;
 
 class GetAutoDetailsSpecification
 {
     public function __construct(
         private Client $client,
-        private Factory $cache,
-        private Repository $config
+        private CacheRepository $cache,
+        private ConfigRepository $config
     ) {
     }
 
@@ -29,7 +29,7 @@ class GetAutoDetailsSpecification
             return null;
         }
 
-        return $this->cache->store('file')->remember(
+        return $this->cache->remember(
             sprintf('glassguide.getAutoDetailsSpecification.%s', $request->input('nvic')),
             Date::now()->addSeconds($this->config->get('services.glassguide.data_ttl')),
             fn () => $this->client->getAutoDetailsSpecification($request->input('nvic')),

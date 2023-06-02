@@ -6,16 +6,16 @@ namespace App\Actions\GlassGuide;
 
 use App\Http\Requests\Pages\GlassGuidePageRequest;
 use App\Nodifi\GlassGuide\Contracts\Client;
-use Illuminate\Config\Repository;
-use Illuminate\Contracts\Cache\Factory;
+use Illuminate\Cache\Repository as CacheRepository;
+use Illuminate\Config\Repository as ConfigRepository;
 use Illuminate\Support\Facades\Date;
 
 class GetManufacturers
 {
     public function __construct(
         private Client $client,
-        private Factory $cache,
-        private Repository $config
+        private CacheRepository $cache,
+        private ConfigRepository $config
     ) {
     }
 
@@ -33,7 +33,7 @@ class GetManufacturers
 
     private function getData(string $year): array
     {
-        return $this->cache->store('file')->remember(
+        return $this->cache->remember(
             sprintf('glassguide.getManufacturers.%s', $year),
             Date::now()->addSeconds($this->config->get('services.glassguide.data_ttl')),
             fn () => $this->client->getManufacturers($year)

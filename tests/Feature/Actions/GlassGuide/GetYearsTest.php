@@ -30,7 +30,6 @@ class GetYearsTest extends TestCase
         parent::setUp();
 
         Soap::fake();
-        Cache::store('file')->clear();
 
         $this->action = $this->app->get(GetYears::class);
     }
@@ -68,7 +67,7 @@ class GetYearsTest extends TestCase
         call_user_func($this->action);
 
         Soap::assertSentCount(1);
-        $this->assertNull(Cache::store('file')->get('glassguide.getYears'));
+        $this->assertNull(Cache::get('glassguide.getYears'));
     }
 
     /** @test */
@@ -86,6 +85,6 @@ class GetYearsTest extends TestCase
         }
 
         Soap::assertSentCount(1);
-        $this->assertNull(Cache::store('file')->get('glassguide.getYears'));
+        $this->assertNull(Cache::get('glassguide.getYears'));
     }
 }

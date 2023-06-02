@@ -30,7 +30,6 @@ class GetVariantsTest extends TestCase
         parent::setUp();
 
         Soap::fake();
-        Cache::store('file')->clear();
 
         $this->action = $this->app->get(GetVariants::class);
     }
@@ -92,6 +91,6 @@ class GetVariantsTest extends TestCase
         }
 
         Soap::assertSentCount(1);
-        $this->assertNull(Cache::store('file')->get('glassguide.getVariants.2022.TOY.CAM'));
+        $this->assertNull(Cache::get('glassguide.getVariants.2022.TOY.CAM'));
     }
 }

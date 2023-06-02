@@ -6,16 +6,16 @@ namespace App\Actions\GlassGuide;
 
 use App\Http\Requests\Pages\GlassGuidePageRequest;
 use App\Nodifi\GlassGuide\Contracts\Client;
-use Illuminate\Config\Repository;
-use Illuminate\Contracts\Cache\Factory;
+use Illuminate\Cache\Repository as CacheRepository;
+use Illuminate\Config\Repository as ConfigRepository;
 use Illuminate\Support\Facades\Date;
 
 class GetVariants
 {
     public function __construct(
         private Client $client,
-        private Factory $cache,
-        private Repository $config
+        private CacheRepository $cache,
+        private ConfigRepository $config
     ) {
     }
 
@@ -28,7 +28,7 @@ class GetVariants
             return [];
         }
 
-        return $this->cache->store('file')->remember(
+        return $this->cache->remember(
             sprintf('glassguide.getVariants.%s.%s.%s', $request->input('year'), $request->input('manufacturer'), $request->input('model')),
             Date::now()->addSeconds($this->config->get('services.glassguide.data_ttl')),
             fn () => $this->client->getVariants($request->input('year'), $request->input('manufacturer'), $request->input('model'))

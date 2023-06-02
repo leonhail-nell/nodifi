@@ -32,7 +32,6 @@ class GetAutoDetailsTest extends TestCase
 
         Date::setTestNow('2028-01-01');
         Soap::fake();
-        Cache::store('file')->clear();
 
         $this->action = $this->app->get(GetAutoDetails::class);
     }
@@ -128,6 +127,6 @@ class GetAutoDetailsTest extends TestCase
         }
 
         Soap::assertSentCount(1);
-        $this->assertNull(Cache::store('file')->get('glassguide.getAutoDetails.2022.TOY.CAM.ASCENT'));
+        $this->assertNull(Cache::get('glassguide.getAutoDetails.2022.TOY.CAM.ASCENT'));
     }
 }

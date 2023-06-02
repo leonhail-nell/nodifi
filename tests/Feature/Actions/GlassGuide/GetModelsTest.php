@@ -30,7 +30,6 @@ class GetModelsTest extends TestCase
         parent::setUp();
 
         Soap::fake();
-        Cache::store('file')->clear();
 
         $this->action = $this->app->get(GetModels::class);
     }
@@ -88,6 +87,6 @@ class GetModelsTest extends TestCase
         }
 
         Soap::assertSentCount(1);
-        $this->assertNull(Cache::store('file')->get('glassguide.getModels.2022.TOY'));
+        $this->assertNull(Cache::get('glassguide.getModels.2022.TOY'));
     }
 }
