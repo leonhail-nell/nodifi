@@ -84,34 +84,46 @@ class UploadSupportingDocumentsTest extends TenantedTestCase
             UploadedFile::fake()->create('payslips.jpg'),
             "person_{$person->id}_proof_of_income_payg_payslip_Uploaded payslip.jpg",
         );
+        Storage::putFileAs(
+            $this->application->file_path,
+            UploadedFile::fake()->create('payslips.jpg'),
+            "application_{$this->application->id}_other_documents_other_document_Uploaded other document.jpg",
+        );
 
         $this->mock(Box::class, function (MockInterface $mock) use ($person) {
             $mock->shouldReceive('uploadFromStorage')->with(
-                "person_{$person->id}_proof_of_identity_drivers_licence_Uploaded drivers licence.jpg",
+                "{$this->application->file_path}/person_{$person->id}_proof_of_identity_drivers_licence_Uploaded drivers licence.jpg",
                 123,
                 null,
                 'Drivers Licence - Jane Smith - Uploaded drivers licence.jpg',
             )->andReturnTrue();
 
             $mock->expects('uploadFromStorage')->with(
-                "person_{$person->id}_proof_of_identity_medicare_card_Uploaded medicare card.jpg",
+                "{$this->application->file_path}/person_{$person->id}_proof_of_identity_medicare_card_Uploaded medicare card.jpg",
                 123,
                 null,
                 'Medicare Card - Jane Smith - Uploaded medicare card.jpg',
             )->andReturnTrue();
 
             $mock->expects('uploadFromStorage')->with(
-                "person_{$person->id}_proof_of_identity_passport_Uploaded passport.jpg",
+                "{$this->application->file_path}/person_{$person->id}_proof_of_identity_passport_Uploaded passport.jpg",
                 123,
                 null,
                 'Passport - Jane Smith - Uploaded passport.jpg',
             )->andReturnTrue();
 
             $mock->expects('uploadFromStorage')->with(
-                "person_{$person->id}_proof_of_income_payg_payslip_Uploaded payslip.jpg",
+                "{$this->application->file_path}/person_{$person->id}_proof_of_income_payg_payslip_Uploaded payslip.jpg",
                 123,
                 null,
                 'PAYG Payslip - Jane Smith - Uploaded payslip.jpg',
+            )->andReturnTrue();
+
+            $mock->expects('uploadFromStorage')->with(
+                "{$this->application->file_path}/application_{$this->application->id}_other_documents_other_document_Uploaded other document.jpg",
+                123,
+                null,
+                'Other Document - Jane Smith - Uploaded other document.jpg',
             )->andReturnTrue();
         });
 
@@ -121,6 +133,7 @@ class UploadSupportingDocumentsTest extends TenantedTestCase
         Storage::assertMissing("{$this->application->file_path}/person_{$person->id}_proof_of_identity_medicare_card_Uploaded medicare card.jpg");
         Storage::assertMissing("{$this->application->file_path}/person_{$person->id}_proof_of_identity_passport_Uploaded passport.jpg");
         Storage::assertMissing("{$this->application->file_path}/person_{$person->id}_proof_of_income_payg_payslip_Uploaded payslip.jpg");
+        Storage::assertMissing("{$this->application->file_path}/application_{$this->application->id}_other_documents_other_document_Uploaded other document.jpg");
 
         Storage::assertDirectoryEmpty($this->application->file_path);
     }
@@ -144,7 +157,7 @@ class UploadSupportingDocumentsTest extends TenantedTestCase
 
         $this->mock(Box::class, function (MockInterface $mock) use ($person) {
             $mock->shouldReceive('uploadFromStorage')->with(
-                "person_{$person->id}_proof_of_identity_drivers_licence_Uploaded drivers licence.jpg",
+                "{$this->application->file_path}/person_{$person->id}_proof_of_identity_drivers_licence_Uploaded drivers licence.jpg",
                 123,
                 null,
                 'Drivers Licence - Jane Smith - Uploaded drivers licence.jpg',

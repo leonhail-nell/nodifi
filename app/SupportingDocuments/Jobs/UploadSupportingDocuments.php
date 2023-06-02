@@ -6,9 +6,11 @@ use App\Box\Box;
 use App\Models\Application\Application;
 use App\Models\Application\Asset;
 use App\Models\Application\Person;
+use App\SupportingDocuments\RequiredDocument\OtherDocuments\OtherDocument;
 use App\SupportingDocuments\RequiredDocument\RequiredDocument;
 use App\SupportingDocuments\Requirement;
 use App\SupportingDocuments\Requirements\BankStatements;
+use App\SupportingDocuments\Requirements\OtherDocuments;
 use App\SupportingDocuments\Requirements\ProofOfIdentity;
 use App\SupportingDocuments\Requirements\ProofOfIncome;
 use App\SupportingDocuments\Requirements\ProofOfProperty;
@@ -39,14 +41,13 @@ class UploadSupportingDocuments implements ShouldQueue
         $this
             ->gatherSupportingDocuments()
             ->each(function (string $boxPath, string $storagePath) use ($box) {
-                // We need to do the actual upload here (pending Sam's Box rewrite)
                 if ($box->uploadFromStorage(
                     $storagePath,
                     $this->application->box->b2c_folder,
                     destinationFilename: $boxPath
                 )) {
                     // Once the file is uploaded, we need to delete it from storage
-                    Storage::delete("{$this->application->file_path}/{$storagePath}");
+                    Storage::delete($storagePath);
                 }
             });
     }
@@ -78,16 +79,23 @@ class UploadSupportingDocuments implements ShouldQueue
 
             // Asset requirements
             ProofOfProperty::class => $this->application->assets,
+
+            // Application requirements
+            OtherDocuments::class => collect([$this->application]),
         ])
             ->map(function (Collection $resources, string $requirement) use ($documents) {
-                return $resources->map(fn (Asset|Person $resource) => $requirement::make($resource, $documents, $this->primaryPerson));
+                return $resources->map(fn (Application|Asset|Person $resource) => $requirement::make($resource, $documents, $this->primaryPerson));
             })
             ->collapse()
             ->map(fn (Requirement $requirement) => $requirement->requirements()->map(function (RequiredDocument $document) {
+                $owner = $document instanceof OtherDocument
+                    ? $document->owner->applicationName()
+                    : $document->owner->name();
+
                 return collect($document->existingFiles())->mapWithKeys(fn (string $path) => [
-                    $path => vsprintf('%s - %s - %s', [
+                    "{$this->application->file_path}/{$path}" => vsprintf('%s - %s - %s', [
                         $document->type(),
-                        $document->owner->name(),
+                        $owner,
                         Str::of($path)->after($document->uploadPrefix())->trim('_')->toString(),
                     ]),
                 ]);
