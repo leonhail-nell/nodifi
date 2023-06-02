@@ -72,6 +72,14 @@ return [
             'default' => 'b2c-consumer-asset-6',
         ],
 
+        'b2c-consumer-1' => [
+            'default' => 'b2c-consumer-1',
+        ],
+
+        'b2c-consumer-1-people-1' => [
+            'default' => 'b2c-consumer-1-people-1',
+        ],
+
         'b2c-consumer-asset-6-people-1' => [
             'default' => 'b2c-consumer-asset-6-people-1',
         ],
@@ -87,6 +95,10 @@ return [
 
         'b2c-consumer-asset-6-finances-1' => [
             'default' => 'b2c-consumer-asset-6-finances-1',
+        ],
+
+        'b2c-consumer-1-finances-1' => [
+            'default' => 'b2c-consumer-1-finances-1',
         ],
 
         'b2c-consumer-personal-6' => [

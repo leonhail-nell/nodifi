@@ -712,4 +712,19 @@ class SalesforceDataController extends Controller
 
         return self::tryFetchData($query_input_data);
     }
+
+    public static function fetchOpportunityById(string $opportunityId): ?array
+    {
+        return self::tryFetchData([
+            'object' => 'Opportunity',
+            'fields_list' => [
+                'Id' => 'Id',
+                'Owner.Name' => 'Owner.Name',
+                'Owner.Email' => 'Owner.Email',
+            ],
+            'conditions' => [
+                "Id   = '".$opportunityId."'",
+            ],
+        ]);
+    }
 }

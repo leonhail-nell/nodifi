@@ -610,6 +610,16 @@ class ApplicationTest extends TenantedTestCase
         $this->assertSame('files/testing-app', $application->file_path);
     }
 
+    /** @test */
+    public function it_correctly_fetch_the_active_assister_submission(): void
+    {
+        $application = Application::factory()->withAssisterSubmissions()->create();
+        $application->assisterSubmissions->first()->update([
+            'active' => 1,
+        ]);
+        $this->assertNotNull($application->getActiveAssisterSubmission());
+    }
+
     public function commercialApplicationTypeProvider(): array
     {
         return [

@@ -789,11 +789,25 @@ class BaseData
             'description' => 'B2C full application for consumer asset loans finances sub flow.',
             'config' => 'b2c/b2c-consumer-personal-6-finances-1.json',
         ],
-
         [
             'slug' => 'b2c-consumer-personal-6-people-1',
             'description' => 'B2C full application for consumer asset loans finances sub flow.',
             'config' => 'b2c/b2c-consumer-personal-6-people-1.json',
+        ],
+        [
+            'slug' => 'b2c-consumer-1',
+            'description' => 'B2C full application for consumer asset loans.',
+            'config' => 'b2c/b2c-consumer-1.json',
+        ],
+        [
+            'slug' => 'b2c-consumer-1-people-1',
+            'description' => 'B2C full application for consumer asset loans people sub flow.',
+            'config' => 'b2c/b2c-consumer-1-people-1.json',
+        ],
+        [
+            'slug' => 'b2c-consumer-1-finances-1',
+            'description' => 'B2C full application for consumer asset loans finances sub flow.',
+            'config' => 'b2c/b2c-consumer-1-finances-1.json',
         ],
 
         // test

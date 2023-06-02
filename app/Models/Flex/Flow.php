@@ -328,4 +328,9 @@ class Flow extends FlexModel
 
         return $listenersConfig;
     }
+
+    public function hasInviteTag(): bool
+    {
+        return $this->tags?->contains('name', 'invite');
+    }
 }

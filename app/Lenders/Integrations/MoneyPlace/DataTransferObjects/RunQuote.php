@@ -101,7 +101,7 @@ class RunQuote extends DataTransferObject
             'amount' => $application->loan->requested_required_loan_amount,
             'term' => $application->loan->requested_term_months,
             'purpose' => $application->loan->isSecured()
-                ? Purpose::fromPurchaseKind($application->purchases->first()->kind->id, $application->purchases->first()->isNew())
+                ? Purpose::fromPurchaseKind($application->purchases->first()->get_kind, $application->purchases->first()->isNew())
                 : Purpose::fromNodifi($application->loan->personal_loan_reason),
             'dob' => $application->primaryApplicant()->date_of_birth,
             'mobile' => $application->primaryApplicant()->mobile_phone,

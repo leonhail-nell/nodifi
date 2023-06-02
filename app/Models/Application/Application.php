@@ -3,6 +3,7 @@
 namespace App\Models\Application;
 
 use App\Events\Application\UpdatedWebhook;
+use App\Http\Controllers\SalesforceDataController;
 use App\Http\Helpers\JsonApi\Resources;
 use App\Models\Concerns\CastsEnums;
 use App\Models\Flex\FlowStatus;
@@ -31,6 +32,7 @@ use Illuminate\Database\Eloquent\Relations\HasManyThrough;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Database\Eloquent\Relations\MorphOne;
 use Illuminate\Support\Collection;
+use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Str;
 
@@ -1090,5 +1092,24 @@ class Application extends Model
         return Attribute::make(
             get: fn () => "files/{$this->guid}"
         );
+    }
+
+    public function opportunityOwner(): ?array
+    {
+        if (! $this->target?->equals(ApplicationTarget::assister())) {
+            return null;
+        }
+
+        return App::make(SalesforceDataController::class)
+            ->fetchOpportunityById($this->getActiveAssisterSubmission()?->external_data['sf-opportunity']);
+    }
+
+    public function ownerNotificationEmail(): string
+    {
+        return $this->target?->isAssister() ? data_get($this->opportunityOwner(), '0.Owner.Email') : $this->owner?->email;
+    }
+    public function getActiveAssisterSubmission(): ?AssisterSubmission
+    {
+        return $this->assisterSubmissions()?->active()->first();
     }
 }

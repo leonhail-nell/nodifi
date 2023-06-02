@@ -172,6 +172,17 @@ class FakeSalesforceController extends SalesforcePush
         $email->sendMail();
     }
 
+    public static function fetchOpportunityById(string $opportunityId): array
+    {
+        return [
+            (object) [
+                'Owner' => [
+                    'Email' => 'Oppowner@pgatest.com',
+                ],
+            ],
+        ];
+    }
+
     public function __call($name, $arguments)
     {
         return [

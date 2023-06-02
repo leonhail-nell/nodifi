@@ -1,9 +1,9 @@
 {
     "address_status": "home owner with mortgage",
-    "amount": 39000,
+    "amount": 20000,
     "asset_purchase_type": "private",
     "asset_year": 2021,
-    "broker_fee": 452,
+    "broker_fee": 1100,
     "channel": "broker",
     "credit_card_balance": 10000,
     "dependants": 0,

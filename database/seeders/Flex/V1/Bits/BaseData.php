@@ -167,6 +167,7 @@ class BaseData
         ['name' => 'MoneyPlaceExpenses1'],
         ['name' => 'MoneyPlaceSecurity1'],
         ['name' => 'MoneyPlaceSubmit1'],
+        ['name' => 'AppSubmitter6'],
 
     ];
 
