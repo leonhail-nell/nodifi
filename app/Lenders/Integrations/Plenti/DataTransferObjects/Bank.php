@@ -30,9 +30,7 @@ class Bank extends PlentiSubmitApplicationRequest
     {
         return new static([
             'accountNumber' => $loan->bank_bsb_number ? $loan->bank_account_number : '',
-            'bsb' => $loan->isUnsecured()
-                ? ['inputString' => $loan->bank_bsb_number ?? '']
-                : (string) $loan->bank_bsb_number,
+            'bsb' => ['inputString' => $loan->bank_bsb_number ?? ''],
         ]);
     }
 

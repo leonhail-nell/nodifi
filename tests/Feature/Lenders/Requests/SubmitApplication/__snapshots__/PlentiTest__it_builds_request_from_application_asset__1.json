@@ -43,7 +43,9 @@
         },
         "bank": {
             "accountNumber": "263692563",
-            "bsb": "085436"
+            "bsb": {
+                "inputString": "085436"
+            }
         },
         "borrowerMetaInfo": {
             "sourceFromApi": true

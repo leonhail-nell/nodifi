@@ -163,7 +163,7 @@ class PlentiTest extends TenantedTestCase
         $request = new SubmitApplicationRequest($application);
 
         $this->assertEmpty(data_get($request->defaultData(), 'Application.bank.accountNumber'));
-        $this->assertEmpty(data_get($request->defaultData(), 'Application.bank.bsb'));
+        $this->assertEmpty(data_get($request->defaultData(), 'Application.bank.bsb.inputString'));
     }
 
     /** @test */
