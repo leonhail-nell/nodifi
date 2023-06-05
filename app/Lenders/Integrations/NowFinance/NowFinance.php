@@ -7,6 +7,7 @@ use App\Lenders\CommonHelper;
 use App\Nodifi\Enum\Kinds\Income;
 use App\Nodifi\Enum\Values\Frequency;
 use App\Nodifi\Enum\Values\IncomeSituation;
+use App\Nodifi\Support\NormalisePaymentFrequency;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Str;
 
@@ -198,11 +199,10 @@ trait NowFinance
 
     public function getIncomeAfterTax($netMonthlyAmount, $incomePeriod)
     {
-        if (is_null($incomePeriod = Frequency::tryFrom($incomePeriod))) {
-            return 0;
-        }
-
-        return round($netMonthlyAmount / $incomePeriod->monthlyDividend());
+        return round(NormalisePaymentFrequency::make(
+            Frequency::tryFrom($incomePeriod),
+            $netMonthlyAmount ?: 0
+        )->toMonthly());
     }
 
     public function getLivingExpensesDetails($expenses, $enums)
