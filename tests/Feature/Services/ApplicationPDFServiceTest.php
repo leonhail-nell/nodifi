@@ -3,7 +3,9 @@
 namespace Tests\Feature\Services;
 
 use App\Models\Application\Application;
+use App\Nodifi\Enum\Values\MedicareColourOfCard;
 use App\Traits\AppPDF;
+use Illuminate\Support\Facades\Date;
 use Tests\TenantedTestCase;
 
 class ApplicationPDFServiceTest extends TenantedTestCase
@@ -74,4 +76,43 @@ class ApplicationPDFServiceTest extends TenantedTestCase
             '$1,000',
         ], $appPDFResult);
     }
+
+    /** @test */
+    public function it_includes_drivers_license_details()
+    {
+        /** @var \App\Models\Application\Application */
+        $application = Application::factory()->consumerIndividual()->create();
+        $application->primaryApplicant()->update([
+            'drivers_licence_state' => 'South Australia',
+            'drivers_licence_expiry' => Date::today()->endOfYear(),
+            'drivers_licence_number' => 'AB1234',
+            'drivers_licence_card_number' => '10293847',
+        ]);
+
+        $appPDFResult = self::getRoleData($application->primaryApplicant(), $application->primaryApplicant()->name(), $application, 'Asset Finance');
+
+        $this->assertSame('South Australia', $appPDFResult['Detailed Information']['Identification']['Drivers Licence State']);
+        $this->assertSame('AB1234', $appPDFResult['Detailed Information']['Identification']['Drivers Licence Number']);
+        $this->assertSame('10293847', $appPDFResult['Detailed Information']['Identification']['Drivers Licence Card Number']);
+        $this->assertSame('31 Dec 2023', $appPDFResult['Detailed Information']['Identification']['Drivers Licence Expiry']);
+    }
+
+    /** @test */
+    public function it_includes_medicare_details()
+    {
+        /** @var \App\Models\Application\Application */
+        $application = Application::factory()->consumerIndividual()->create();
+        $application->primaryApplicant()->update([
+            'medicare_number' => '1029384756',
+            'medicare_expiry' => today()->endOfYear(),
+            'medicare_colour_of_card' => MedicareColourOfCard::green(),
+            'medicare_position_on_card' => 1,
+        ]);
+
+        $appPDFResult = self::getRoleData($application->primaryApplicant(), $application->primaryApplicant()->name(), $application, 'Asset Finance');
+
+        $this->assertSame('1029384756', $appPDFResult['Detailed Information']['Identification']['Medicare Number']);
+        $this->assertSame(1, $appPDFResult['Detailed Information']['Identification']['Medicare Position On Card']);
+    }
+
 }

@@ -127,6 +127,7 @@ return
                 'drivers_licence_card_number' => 'string',
                 'drivers_licence_expiry' => 'date',
                 'medicare_number' => 'string',
+                'medicare_position_on_card' => 'string',
                 'primary_country_of_citizenship' => 'string',
                 'secondary_country_of_citizenship' => 'string',
                 'visa' => 'string',

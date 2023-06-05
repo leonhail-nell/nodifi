@@ -717,7 +717,7 @@
                                                             </td>
                                                             <td style="width: 50%;">
                                                                 <div class="data-table-label">Expiry Date</div>
-                                                                <div class="data-table-field">{{$applicant[$key]['Detailed Information']['Identification']['Visa Expiry Date'] ? $applicant[$key]['Detailed Information']['Identification']['Visa Expiry Date'] : '-'}}</div>
+                                                                <div class="data-table-field">{{$applicant[$key]['Detailed Information']['Identification']['Drivers Licence Expiry'] ? $applicant[$key]['Detailed Information']['Identification']['Drivers Licence Expiry'] : '-'}}</div>
                                                             </td>
                                                         </tr>
                                                     </table>
@@ -731,7 +731,7 @@
                                                 </td>
                                                 <td style="width: 25%;">
                                                     <div class="data-table-label">Position on Card</div>
-                                                    <div class="data-table-field">{{isset($applicant[$key]['Detailed Information']['Identification']['Position on Card']) ? $applicant[$key]['Detailed Information']['Identification']['Position on Card'] : '-'}}</div>
+                                                    <div class="data-table-field">{{isset($applicant[$key]['Detailed Information']['Identification']['Medicare Position On Card']) ? $applicant[$key]['Detailed Information']['Identification']['Medicare Position On Card'] : '-'}}</div>
                                                 </td>
                                                 <td style="width: 50%;">
                                                 </td>
