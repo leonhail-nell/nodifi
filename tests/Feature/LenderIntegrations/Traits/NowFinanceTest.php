@@ -61,6 +61,29 @@ class NowFinanceTest extends TenantedTestCase
         $this->assertEquals($expected, $nfIncome['employer_australian_business_number']);
     }
 
+    /**
+     * @test
+     *
+     * @dataProvider incomeFrequencyProvider
+     */
+    public function it_correctly_defaults_income_frequency_to_monthly(string $frequency, string $expected): void
+    {
+        $income = Income::factory()->currentPaygEmployment()->make(['income_period' => $frequency]);
+
+        $nfIncome = $this->getEmployerIncomeDetails(
+            [$income],
+            ['income_frequency' => [
+                'Weekly' => 'weekly',
+                'Fortnightly' => 'fortnightly',
+                'Monthly' => 'monthly',
+                'Annual' => 'monthly',
+            ]],
+            ''
+        );
+
+        $this->assertSame($expected, $nfIncome['income_frequency']);
+    }
+
     public function monthlyFrequencyValueProvider(): iterable
     {
         return [
@@ -78,6 +101,16 @@ class NowFinanceTest extends TenantedTestCase
         return [
             'Normal' => ['12345678900', '12345678900'],
             'With Extra Spaces Between' => ['11 222 333 444', '11222333444'],
+        ];
+    }
+
+    public function incomeFrequencyProvider(): iterable
+    {
+        return [
+            'Monthly' => ['Monthly', 'monthly'],
+            'Annual' => ['Annual', 'monthly'],
+            'Weekly' => ['Weekly', 'monthly'],
+            'Fortnightly' => ['Fortnightly', 'monthly'],
         ];
     }
 }

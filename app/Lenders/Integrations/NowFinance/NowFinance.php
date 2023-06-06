@@ -145,7 +145,7 @@ trait NowFinance
         foreach ($incomes as $income) {
             $employmentStatus = data_get($enums, "employment_status.{$income->employment_job_status}") ?? 'other';
             $situation = ($income->income_situation == 'Previous') ? 'previous_' : '';
-            $incomePeriod = $income->income_period ?: Frequency::monthly()->value;
+            $incomePeriod = Frequency::monthly()->value;
 
             if ($employmentStatus == 'other') {
                 $details[$prefix.$situation.'other_employment_description'] = $income->kind->name;
