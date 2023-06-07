@@ -59,9 +59,7 @@ function onChangeYear(event: Option | Option[]) {
   selectedModel.value = undefined;
   selectedVariant.value = undefined;
 
-  reload(['manufacturers', 'models', 'variants', 'autoDetails', 'autoDetailsSpecification'], {
-    year: selectedYear.value.value,
-  });
+  reload(['manufacturers', 'models', 'variants', 'autoDetails', 'autoDetailsSpecification']);
 }
 
 function onChangeManufacturer(event: Option | Option[]) {
@@ -69,50 +67,28 @@ function onChangeManufacturer(event: Option | Option[]) {
   selectedModel.value = undefined;
   selectedVariant.value = undefined;
 
-  reload(['models', 'variants', 'autoDetails'], {
-    year: selectedYear.value?.value,
-    manufacturer: selectedManufacturer.value.id.toString(),
-  });
+  reload(['models', 'variants', 'autoDetails']);
 }
 
 function onChangeModel(event: Option | Option[]) {
   selectedModel.value = unwrap(event, { id: '', value: '' });
   selectedVariant.value = undefined;
 
-  reload(['variants', 'autoDetails'], {
-    year: selectedYear.value?.value,
-    manufacturer: selectedManufacturer.value?.id.toString(),
-    model: selectedModel.value.id.toString(),
-  });
+  reload(['variants', 'autoDetails']);
 }
 
 function onChangeVariant(event: Option | Option[]) {
   selectedVariant.value = unwrap(event, { id: '', value: '' });
 
-  reload(['autoDetails'], {
-    year: selectedYear.value?.value,
-    manufacturer: selectedManufacturer.value?.id.toString(),
-    model: selectedModel.value?.id.toString(),
-    variant: selectedVariant.value.value,
-  });
+  reload(['autoDetails']);
 }
 
 function onChangeVariantSelection(event: Option) {
   selectedVehicle.value = event;
 
-  reload(
-    ['autoDetailsSpecification'],
-    {
-      year: selectedYear.value?.value,
-      manufacturer: selectedManufacturer.value?.id.toString(),
-      model: selectedModel.value?.id.toString(),
-      variant: selectedVariant.value?.value,
-      nvic: event.id.toString(),
-    },
-    () => {
-      kilometers.value = props.autoDetailsSpecification?.calculatedKilometers.toString() ?? '0';
-    }
-  );
+  reload(['autoDetailsSpecification'], () => {
+    kilometers.value = props.autoDetailsSpecification?.calculatedKilometers.toString() ?? '0';
+  });
 }
 
 function onUpdateKilometers() {

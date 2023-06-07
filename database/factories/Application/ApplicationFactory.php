@@ -190,8 +190,13 @@ class ApplicationFactory extends Factory
     public function scenario()
     {
         return $this->afterCreating(function (Application $application) {
+            $application->leads()->save(Lead::factory()->scenario()->make());
             $application->sub()->save(Sub::factory()->scenario()->make());
             $application->users()->attach($application->owner_user_id);
+            $application->update([
+                'status' => null,
+                'stage' => null,
+            ]);
         });
     }
 

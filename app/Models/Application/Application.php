@@ -23,6 +23,7 @@ use App\Nodifi\Enum\Values\ApplicationType;
 use App\Nodifi\Enum\Values\Form;
 use App\Nodifi\Enum\Values\LenderSubmissionStatus;
 use App\User;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -872,6 +873,15 @@ class Application extends Model
     public function scopeGuid($query, $guid)
     {
         return $query->where('guid', $guid)->first();
+    }
+
+    public function scopeScenarios(Builder $query): void
+    {
+        $query
+            ->whereHas('leads', fn ($query) => $query->where('form', Form::scenario()))
+            ->whereNull('status')
+            ->whereNull('stage')
+            ->doesntHave('loan');
     }
 
     /**************************************************

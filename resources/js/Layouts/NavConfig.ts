@@ -92,16 +92,16 @@ function navConfig(cloudUrl: string): NavItemType[] {
       children: [
         {
           id: '3-0',
-          href,
-          linkElement: 'a',
+          href: route('inertia.scenarios.index'),
+          linkElement: Link,
           label: 'Scenarios',
           children: [],
           icon: DocumentTextIcon,
         },
         {
           id: '3-1',
-          href,
-          linkElement: 'a',
+          href: route('inertia.quotes.index'),
+          linkElement: Link,
           label: 'Quotes',
           children: [],
           icon: ChatBubbleLeftEllipsisIcon,

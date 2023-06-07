@@ -6,6 +6,7 @@ import routes from '@/routes.json';
 import { createInertiaApp } from '@inertiajs/vue3';
 import { trail } from 'momentum-trail';
 import PrimeVue from 'primevue/config';
+import ConfirmationService from 'primevue/confirmationservice';
 import 'primevue/resources/primevue.min.css';
 import ToastService from 'primevue/toastservice';
 import { DefineComponent, createApp, h } from 'vue';
@@ -32,6 +33,7 @@ createInertiaApp({
       .use(http)
       .use(datadog)
       .use(ToastService)
+      .use(ConfirmationService)
       .use(PrimeVue, { ripple: true })
       .use(trail, { routes });
     app.config.globalProperties.window = window;

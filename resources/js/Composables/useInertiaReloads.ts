@@ -3,9 +3,12 @@ import { useUrlSearchParams } from '@vueuse/core';
 import { toPairs } from 'lodash';
 import { Ref, UnwrapRef, ref } from 'vue';
 
-export default function useInertiaReloads<T extends object>(
+export default function useInertiaReloads<T extends Record<string, string>>(
   defaultData: T
-): { reload: (only: string[], data: Partial<T>, after?: () => void) => void; data: Ref<UnwrapRef<T>> } {
+): {
+  reload: (only: string[], after?: () => void) => void;
+  data: Ref<UnwrapRef<T>>;
+} {
   const reloadData = ref<T>(defaultData);
   const currentData = ref<T>(defaultData);
   const params = ref(useUrlSearchParams('history'));
@@ -19,14 +22,14 @@ export default function useInertiaReloads<T extends object>(
 
   parseParams();
 
-  const reload = (only: string[], data: Partial<T>, after?: () => void) => {
+  const reload = (only: string[], after?: () => void) => {
     reloadData.value = {
       ...defaultData,
-      ...data,
+      ...currentData.value,
     };
 
     router.reload({
-      only: [...only, 'notification'],
+      only: [...only, 'notification', 'errors'],
       data: reloadData.value,
       onFinish: () => {
         params.value = useUrlSearchParams();

@@ -2,8 +2,11 @@
 
 use App\Http\Controllers\Auth;
 use App\Http\Controllers\Pages\HomePageController;
+use App\Http\Controllers\Pages\QuoteController;
+use App\Http\Controllers\Pages\ScenarioController;
 use App\Http\Middleware\EncryptCookies;
 use App\Http\Middleware\VerifyCsrfToken;
+use Illuminate\Routing\Middleware\SubstituteBindings;
 use Illuminate\Support\Facades\Route;
 use Laravel\Sanctum\Http\Controllers\CsrfCookieController;
 use Laravel\Sanctum\Http\Middleware\EnsureFrontendRequestsAreStateful;
@@ -26,13 +29,22 @@ Route::middleware(['universal', InitializeTenancyByDomain::class])->group(functi
         PreventAccessFromCentralDomains::class,
         EncryptCookies::class,
         VerifyCsrfToken::class,
+        SubstituteBindings::class,
         'auth',
         'throttle:tenant'
     )->group(function () {
         // Inertia page routes.
-        Route::get('/home', HomePageController::class)->name('inertia.home');
-        Route::redirect('/', '/home')->name('inertia.index');
-        Route::inertia('/contacts', 'ContactPage')->name('inertia.contacts');
+        Route::name('inertia.')->group(function () {
+            Route::get('/home', HomePageController::class)->name('home');
+            Route::redirect('/', '/home')->name('index');
+            Route::inertia('/contacts', 'ContactPage')->name('contacts');
+            Route::resource('scenarios', ScenarioController::class)->only([
+                'index',
+            ]);
+            Route::resource('quotes', QuoteController::class)->only([
+                'index', 'destroy',
+            ]);
+        });
 
         // Sanctum API routes.
         Route::prefix('api/v2')->group(function () {

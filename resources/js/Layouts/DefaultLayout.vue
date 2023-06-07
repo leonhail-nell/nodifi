@@ -7,6 +7,7 @@ import { Menu, MenuButton, MenuItem, MenuItems } from '@headlessui/vue';
 import { Bars3Icon } from '@heroicons/vue/24/outline';
 import { ChevronDownIcon, UserCircleIcon } from '@heroicons/vue/24/solid';
 import { Link } from '@inertiajs/vue3';
+import ConfirmDialog from 'primevue/confirmdialog';
 import { ref } from 'vue';
 import { navConfig, toolConfig, userDropdownConfig } from './NavConfig';
 
@@ -19,6 +20,10 @@ const selectedNavItem = ref<string | null>(null);
 <template>
   <div>
     <Notification />
+    <ConfirmDialog :draggable="false">
+      <template #accepticon><div></div></template>
+      <template #rejecticon><div></div></template>
+    </ConfirmDialog>
     <!-- TOP NAVIGATION BAR -->
     <div
       class="fixed top-0 z-40 flex h-16 w-full shrink-0 items-center gap-x-4 border-b border-gray-100 bg-white px-4 shadow-sm sm:gap-x-6 sm:px-6 lg:px-8"
