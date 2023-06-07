@@ -54,7 +54,6 @@ class KycLookupPolicy
     {
         return $user
             ->ownedConnectors()
-            ->active()
             ->whereHas('type', fn (Builder $query) => $query->where('slug', ConnectorType::SIMPLE_KYC))
             ->exists();
     }

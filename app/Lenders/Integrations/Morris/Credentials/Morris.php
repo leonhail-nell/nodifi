@@ -3,19 +3,31 @@
 namespace App\Lenders\Integrations\Morris\Credentials;
 
 use App\Lenders\Credentials\Credentials;
+use Illuminate\Support\Arr;
 
 /**
  * @property-read  string  $brokerName
  * @property-read  string  $brokerEmail
  * @property-read  string  $brokerPhone
  */
-abstract class Morris extends Credentials
+class Morris extends Credentials
 {
+    public const LENDER_QUOTE_ALGORITHM = 'nod-asset-morris';
+
     protected string $brokerName;
 
     protected string $brokerEmail;
 
     protected string $brokerPhone;
+
+    public static function default(): Credentials
+    {
+        return static::make(Arr::only(config('services.morris'), [
+            'broker-name',
+            'broker-email',
+            'broker-phone',
+        ]));
+    }
 
     public static function rules(): array
     {

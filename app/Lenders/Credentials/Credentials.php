@@ -9,15 +9,18 @@ use App\Lenders\Credentials\Exceptions\CredentialsException;
 use App\Lenders\Credentials\Testers\CredentialsTester;
 use App\Lenders\Credentials\Testers\NullCredentialsTester;
 use App\Lenders\Integrations\MoneyPlace\Credentials\MoneyPlace;
-use App\Lenders\Integrations\Morris\Credentials\Secured as MorrisSecured;
-use App\Lenders\Integrations\NowFinance\Credentials\Unsecured as NowFinanceUnsecured;
-use App\Lenders\Integrations\Pepper\Credentials\Consumer\Secured as PepperSecured;
+use App\Lenders\Integrations\Morris\Credentials\Morris;
+use App\Lenders\Integrations\NowFinance\Credentials\NowFinance;
+use App\Lenders\Integrations\Pepper\Credentials\Commercial\Pepper as PepperCommercial;
+use App\Lenders\Integrations\Pepper\Credentials\Consumer\Pepper as PepperConsumer;
+use App\Lenders\Integrations\Pepper\Credentials\Pepper;
 use App\Lenders\Integrations\Plenti\Credentials\Secured as PlentiSecured;
 use App\Lenders\Integrations\Plenti\Credentials\Unsecured as PlentiUnsecured;
 use App\Lenders\Integrations\SimpleKyc\Credentials\SimpleKyc;
-use App\Lenders\Integrations\SocietyOne\Credentials\Unsecured as SocietyOneUnsecured;
+use App\Lenders\Integrations\SocietyOne\Credentials\SocietyOne;
 use App\Lenders\Integrations\Wisr\Credentials\Secured as WisrSecured;
 use App\Lenders\Integrations\Wisr\Credentials\Unsecured as WisrUnsecured;
+use App\Lenders\Integrations\Wisr\Credentials\Wisr;
 use App\Models\Application\Application;
 use App\Models\Application\Connector;
 use App\Models\Application\ConnectorType;
@@ -51,14 +54,15 @@ abstract class Credentials implements Arrayable, Jsonable, Stringable
      * @var  array<string, class-string>
      */
     private static array $defaults = [
-        MorrisSecured::LENDER_QUOTE_ALGORITHM => MorrisSecured::class,
-        NowFinanceUnsecured::LENDER_QUOTE_ALGORITHM => NowFinanceUnsecured::class,
-        PepperSecured::LENDER_QUOTE_ALGORITHM => PepperSecured::class,
+        Morris::LENDER_QUOTE_ALGORITHM => Morris::class,
+        NowFinance::LENDER_QUOTE_ALGORITHM => NowFinance::class,
+        PepperCommercial::LENDER_QUOTE_ALGORITHM => Pepper::class,
+        PepperConsumer::LENDER_QUOTE_ALGORITHM => Pepper::class,
         PlentiSecured::LENDER_QUOTE_ALGORITHM => PlentiSecured::class,
         PlentiUnsecured::LENDER_QUOTE_ALGORITHM => PlentiUnsecured::class,
-        SocietyOneUnsecured::LENDER_QUOTE_ALGORITHM => SocietyOneUnsecured::class,
-        WisrSecured::LENDER_QUOTE_ALGORITHM => WisrSecured::class,
-        WisrUnsecured::LENDER_QUOTE_ALGORITHM => WisrUnsecured::class,
+        SocietyOne::LENDER_QUOTE_ALGORITHM => SocietyOne::class,
+        WisrSecured::LENDER_QUOTE_ALGORITHM => Wisr::class,
+        WisrUnsecured::LENDER_QUOTE_ALGORITHM => Wisr::class,
         MoneyPlace::LENDER_QUOTE_ALGORITHM => MoneyPlace::class,
     ];
 
@@ -119,14 +123,13 @@ abstract class Credentials implements Arrayable, Jsonable, Stringable
     public static function forConnectorType(ConnectorType $connectorType): string
     {
         return match ($connectorType->slug) {
-            ConnectorType::MORRIS_SECURED => MorrisSecured::class,
-            ConnectorType::NOW_FINANCE_UNSECURED => NowFinanceUnsecured::class,
-            ConnectorType::PEPPER_SECURED => PepperSecured::class,
+            ConnectorType::MORRIS => Morris::class,
+            ConnectorType::NOW_FINANCE => NowFinance::class,
+            ConnectorType::PEPPER => Pepper::class,
             ConnectorType::PLENTI_SECURED => PlentiSecured::class,
             ConnectorType::PLENTI_UNSECURED => PlentiUnsecured::class,
-            ConnectorType::SOCIETY_ONE_UNSECURED => SocietyOneUnsecured::class,
-            ConnectorType::WISR_SECURED => WisrSecured::class,
-            ConnectorType::WISR_UNSECURED => WisrUnsecured::class,
+            ConnectorType::SOCIETY_ONE => SocietyOne::class,
+            ConnectorType::WISR => Wisr::class,
             ConnectorType::SIMPLE_KYC => SimpleKyc::class,
             ConnectorType::MONEY_PLACE => MoneyPlace::class,
             default => throw CredentialsException::unhandledConnectorType($connectorType)
@@ -185,10 +188,10 @@ abstract class Credentials implements Arrayable, Jsonable, Stringable
         $connector = $application
             ->owner
             ->ownedConnectors
-            ->first(function (Connector $connector) use ($application) {
-                return $connector->active === true
-                    && $connector->type->is($application->selectionLenderQuoteAlgorithm()->lenderSubmissionConnectorType);
-            });
+            ->first(fn (Connector $connector) => $connector
+                ->type
+                ->is($application->selectionLenderQuoteAlgorithm()->lenderSubmissionConnectorType)
+            );
 
         throw_if(
             is_null($connector),
@@ -278,9 +281,8 @@ abstract class Credentials implements Arrayable, Jsonable, Stringable
 
     public static function forApplicationQuote(Application $application, ConnectorType $connectorType): self
     {
-        return $application->userConnector?->ownedConnectors->first(function (Connector $connector) use ($connectorType) {
-            return $connector->active === true
-                && $connector->type->is($connectorType);
-        })->settings ?? call_user_func([Credentials::forConnectorType($connectorType), 'default']);
+        return $application->userConnector?->ownedConnectors
+            ->first(fn (Connector $connector) => $connector->type->is($connectorType))
+            ->settings ?? call_user_func([Credentials::forConnectorType($connectorType), 'default']);
     }
 }

@@ -2,7 +2,7 @@
 
 namespace Tests\Unit\Models;
 
-use App\Lenders\Integrations\NowFinance\Credentials\Unsecured as NowFinanceUnsecured;
+use App\Lenders\Integrations\NowFinance\Credentials\NowFinance;
 use App\Models\Application\Connector;
 use App\Models\Application\ConnectorType;
 use App\Nodifi\Enum\RoleName;
@@ -71,9 +71,8 @@ class UserTest extends TenantedTestCase
         $user = User::factory()->create();
         $user->ownedConnectors()->save(
             Connector::factory()->make()->forceFill([
-                'connector_type_id' => ConnectorType::where('slug', ConnectorType::NOW_FINANCE_UNSECURED)->value('id'),
-                'active' => true,
-                'settings' => NowFinanceUnsecured::make([
+                'connector_type_id' => ConnectorType::where('slug', ConnectorType::NOW_FINANCE)->value('id'),
+                'settings' => NowFinance::make([
                     'token-key' => 'the token key',
                 ]),
             ])
@@ -86,9 +85,9 @@ class UserTest extends TenantedTestCase
                 'token_key' => 'the token key',
             ], $connector->settings->toArray());
 
-            $this->assertSame('connector-submission-personal-now-finance', $connector->type->slug);
-            $this->assertSame('Now Finance Submission - Personal', $connector->type->name);
-            $this->assertSame('Submit a Now Finance personal finance application', $connector->type->description);
+            $this->assertSame('connector-submission-now-finance', $connector->type->slug);
+            $this->assertSame('Now Finance Submission', $connector->type->name);
+            $this->assertSame('Submit a Now Finance finance application.', $connector->type->description);
 
             $this->assertTrue($connector->owner->is($user));
         });

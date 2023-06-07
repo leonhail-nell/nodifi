@@ -4,7 +4,7 @@
     "x-examples": {
         "example-1": {
             "id": "string",
-            "type": "connector-submission-asset-plenti",
+            "type": "connector-submission-plenti-secured",
             "owner-user-id": "string"
         }
     },
@@ -17,12 +17,12 @@
         "type": {
             "type": "string",
             "enum": [
-                "connector-submission-personal-now-finance",
-                "connector-submission-asset-plenti",
-                "connector-submission-personal-plenti",
-                "connector-submission-personal-society-one",
-                "connector-submission-asset-pepper",
-                "connector-submission-asset-morris"
+                "connector-submission-now-finance",
+                "connector-submission-plenti-secured",
+                "connector-submission-plenti-unsecured",
+                "connector-submission-society-one",
+                "connector-submission-pepper",
+                "connector-submission-morris"
             ]
         },
         "owner-user-id": {

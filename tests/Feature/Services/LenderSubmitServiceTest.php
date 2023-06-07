@@ -131,7 +131,7 @@ class LenderSubmitServiceTest extends TenantedTestCase
         $application = Application::factory()->owned()->targetLender()->withLoanSelectedLenderNowFinance()->create();
 
         $application->owner->ownedConnectors()->save(
-            Connector::factory()->active()->nowFinanceUnsecured()->make()
+            Connector::factory()->active()->nowFinance()->make()
         );
 
         $message = $this
@@ -177,7 +177,7 @@ class LenderSubmitServiceTest extends TenantedTestCase
         $application = Application::factory()->owned()->withLoanSelectedLenderNowFinance()->withInactiveLenderSubmissionsNowFinance()->create();
 
         $application->owner->ownedConnectors()->save(
-            Connector::factory()->active()->nowFinanceUnsecured()->make()
+            Connector::factory()->active()->nowFinance()->make()
         );
 
         $this
@@ -219,7 +219,7 @@ class LenderSubmitServiceTest extends TenantedTestCase
         $application = Application::factory()->owned()->withLoanSelectedLenderNowFinance()->withActiveLenderSubmissionsNowFinance()->create();
 
         $application->owner->ownedConnectors()->save(
-            Connector::factory()->active()->nowFinanceUnsecured()->make()
+            Connector::factory()->active()->nowFinance()->make()
         );
 
         $existingLenderSubmission = $application->lenderSubmissions()->first();
@@ -304,7 +304,7 @@ class LenderSubmitServiceTest extends TenantedTestCase
         $application = Application::factory()->owned()->withLoanSelectedLenderNowFinance()->create();
 
         $application->owner->ownedConnectors()->save(
-            Connector::factory()->active()->nowFinanceUnsecured()->make()
+            Connector::factory()->active()->nowFinance()->make()
         );
 
         $this
@@ -346,7 +346,7 @@ class LenderSubmitServiceTest extends TenantedTestCase
         ]);
 
         $application->owner->ownedConnectors()->save(
-            Connector::factory()->active()->nowFinanceUnsecured()->make()
+            Connector::factory()->active()->nowFinance()->make()
         );
 
         $this
@@ -390,7 +390,7 @@ class LenderSubmitServiceTest extends TenantedTestCase
         $application = Application::factory()->owned()->withLoanSelectedLenderNowFinance()->create();
 
         $application->owner->ownedConnectors()->save(
-            Connector::factory()->active()->nowFinanceUnsecured()->make()
+            Connector::factory()->active()->nowFinance()->make()
         );
 
         $this
@@ -424,7 +424,7 @@ class LenderSubmitServiceTest extends TenantedTestCase
         ]);
 
         $application->owner->ownedConnectors()->save(
-            Connector::factory()->active()->nowFinanceUnsecured()->make()
+            Connector::factory()->active()->nowFinance()->make()
         );
 
         $this
@@ -463,7 +463,7 @@ class LenderSubmitServiceTest extends TenantedTestCase
         $application = Application::factory()->owned()->withLoanSelectedLenderNowFinance()->create();
 
         $application->owner->ownedConnectors()->save(
-            Connector::factory()->active()->nowFinanceUnsecured()->make()
+            Connector::factory()->active()->nowFinance()->make()
         );
 
         $this
@@ -490,7 +490,7 @@ class LenderSubmitServiceTest extends TenantedTestCase
         $application = Application::factory()->owned()->withLoanSelectedLenderNowFinance()->create();
 
         $application->owner->ownedConnectors()->save(
-            Connector::factory()->active()->nowFinanceUnsecured()->make()
+            Connector::factory()->active()->nowFinance()->make()
         );
 
         $this
@@ -528,7 +528,7 @@ class LenderSubmitServiceTest extends TenantedTestCase
             ->create();
 
         $application->owner->ownedConnectors()->save(
-            Connector::factory()->active()->nowFinanceUnsecured()->make()
+            Connector::factory()->active()->nowFinance()->make()
         );
 
         $this
@@ -562,7 +562,7 @@ class LenderSubmitServiceTest extends TenantedTestCase
         $application = Application::factory()->owned()->withLoanSelectedLenderSocietyOne()->withActiveLenderSubmissionsNowFinance()->create();
 
         $application->owner->ownedConnectors()->save(
-            Connector::factory()->active()->societyOneUnsecured()->make()
+            Connector::factory()->active()->societyOne()->make()
         );
 
         $this
@@ -748,7 +748,7 @@ class LenderSubmitServiceTest extends TenantedTestCase
         $application = Application::factory()->owned()->targetLender()->withLoanSelectedLenderNowFinance()->create();
 
         $application->owner->ownedConnectors()->save(
-            Connector::factory()->active()->nowFinanceUnsecured()->make()
+            Connector::factory()->active()->nowFinance()->make()
         );
 
         $message = $this

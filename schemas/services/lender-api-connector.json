@@ -4,7 +4,7 @@
         "example-1": {
             "data": {
                 "id": "20",
-                "type": "connector-submission-asset-plenti",
+                "type": "connector-submission-plenti-secured",
                 "owner-user-id": "8"
             }
         }

@@ -6,14 +6,13 @@ namespace App\Lenders\Credentials\Concerns;
 
 use __PHP_Incomplete_Class;
 use App\Lenders\Credentials\Exceptions\CredentialsException;
-use App\Lenders\Integrations\Morris\Credentials\Secured as MorrisSecured;
-use App\Lenders\Integrations\NowFinance\Credentials\Unsecured as NowFinanceUnsecured;
-use App\Lenders\Integrations\Pepper\Credentials\Consumer\Secured as PepperSecured;
+use App\Lenders\Integrations\Morris\Credentials\Morris;
+use App\Lenders\Integrations\NowFinance\Credentials\NowFinance;
+use App\Lenders\Integrations\Pepper\Credentials\Pepper;
 use App\Lenders\Integrations\Plenti\Credentials\Secured as PlentiSecured;
 use App\Lenders\Integrations\Plenti\Credentials\Unsecured as PlentiUnsecured;
-use App\Lenders\Integrations\SocietyOne\Credentials\Unsecured as SocietyOneUnsecured;
-use App\Lenders\Integrations\Wisr\Credentials\Secured as WisrSecured;
-use App\Lenders\Integrations\Wisr\Credentials\Unsecured as WisrUnsecured;
+use App\Lenders\Integrations\SocietyOne\Credentials\SocietyOne;
+use App\Lenders\Integrations\Wisr\Credentials\Wisr;
 use App\Nodifi\Encryption\Encrypter;
 use Illuminate\Encryption\Encrypter as IlluminateEncrypter;
 use Illuminate\Support\Facades\App;
@@ -73,16 +72,30 @@ trait SecuresCredentials
                 ->all();
 
             $credentials = match ($old) {
-                'App\Lenders\Integrations\Pepper\Credentials\Secured' => PepperSecured::make($credentials),
-                'App\Lenders\SocietyOne\Credentials\Unsecured' => SocietyOneUnsecured::make($credentials),
-                'App\Lenders\Wisr\Credentials\Secured' => WisrSecured::make($credentials),
-                'App\Lenders\Wisr\Credentials\Unsecured' => WisrUnsecured::make($credentials),
-                'App\Nodifi\Lenders\Credentials\Morris\Asset' => MorrisSecured::make($credentials),
-                'App\Nodifi\Lenders\Credentials\Pepper\Asset' => PepperSecured::make($credentials),
+                'App\Lenders\Integrations\Morris\Credentials\Secured' => Morris::make($credentials),
+                'App\Nodifi\Lenders\Credentials\Morris\Asset' => Morris::make($credentials),
+
+                'App\Lenders\Integrations\NowFinance\Credentials\Unsecured' => NowFinance::make($credentials),
+                'App\Nodifi\Lenders\Credentials\NowFinance\Personal' => NowFinance::make($credentials),
+
+                'App\Lenders\Integrations\Pepper\Credentials\Commercial\Secured' => Pepper::make($credentials),
+                'App\Lenders\Integrations\Pepper\Credentials\Consumer\Secured' => Pepper::make($credentials),
+                'App\Lenders\Integrations\Pepper\Credentials\Secured' => Pepper::make($credentials),
+                'App\Nodifi\Lenders\Credentials\Pepper\Asset' => Pepper::make($credentials),
+                'App\Nodifi\Lenders\Integrations\Pepper\Credentials\Pepper' => Pepper::make($credentials),
+
                 'App\Nodifi\Lenders\Credentials\Plenti\Asset' => PlentiSecured::make($credentials),
                 'App\Nodifi\Lenders\Credentials\Plenti\Personal' => PlentiUnsecured::make($credentials),
-                'App\Nodifi\Lenders\Credentials\SocietyOne\Personal' => SocietyOneUnsecured::make($credentials),
-                'App\Nodifi\Lenders\Credentials\NowFinance\Personal' => NowFinanceUnsecured::make($credentials),
+
+                'App\Lenders\Integrations\SocietyOne\Credentials\Unsecured' => SocietyOne::make($credentials),
+                'App\Lenders\SocietyOne\Credentials\Unsecured' => SocietyOne::make($credentials),
+                'App\Nodifi\Lenders\Credentials\SocietyOne\Personal' => SocietyOne::make($credentials),
+
+                'App\Lenders\Integrations\Wisr\Credentials\Secured' => Wisr::make($credentials),
+                'App\Lenders\Integrations\Wisr\Credentials\Unsecured' => Wisr::make($credentials),
+                'App\Lenders\Wisr\Credentials\Secured' => Wisr::make($credentials),
+                'App\Lenders\Wisr\Credentials\Unsecured' => Wisr::make($credentials),
+
                 default => throw new RuntimeException("Unable to map incomplete credentials class `{$old}`."),
             };
         }

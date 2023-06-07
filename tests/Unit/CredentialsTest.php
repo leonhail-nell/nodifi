@@ -4,16 +4,15 @@ namespace Tests\Unit;
 
 use App\Lenders\Credentials\Credentials;
 use App\Lenders\Credentials\Exceptions\CredentialsException;
-use App\Lenders\Integrations\Morris\Credentials\Secured as MorrisSecured;
-use App\Lenders\Integrations\NowFinance\Credentials\Unsecured as NowFinanceUnsecured;
-use App\Lenders\Integrations\Pepper\Credentials\Consumer\Secured as PepperSecured;
+use App\Lenders\Integrations\Morris\Credentials\Morris;
+use App\Lenders\Integrations\NowFinance\Credentials\NowFinance;
+use App\Lenders\Integrations\Pepper\Credentials\Pepper;
 use App\Lenders\Integrations\Plenti\Credentials\Plenti;
 use App\Lenders\Integrations\Plenti\Credentials\Secured as PlentiSecured;
 use App\Lenders\Integrations\Plenti\Credentials\Unsecured as PlentiUnsecured;
 use App\Lenders\Integrations\SimpleKyc\Credentials\SimpleKyc;
-use App\Lenders\Integrations\SocietyOne\Credentials\Unsecured as SocietyOneUnsecured;
-use App\Lenders\Integrations\Wisr\Credentials\Secured as WisrSecured;
-use App\Lenders\Integrations\Wisr\Credentials\Unsecured as WisrUnsecured;
+use App\Lenders\Integrations\SocietyOne\Credentials\SocietyOne;
+use App\Lenders\Integrations\Wisr\Credentials\Wisr;
 use App\Models\Application\Connector;
 use App\Models\Application\ConnectorType;
 use App\Nodifi\Encryption\Encrypter;
@@ -142,7 +141,7 @@ class CredentialsTest extends TenantedTestCase
     /** @test */
     public function it_disallows_direct_credential_access(): void
     {
-        $nowFinance = NowFinanceUnsecured::make([
+        $nowFinance = NowFinance::make([
             'token-key' => 'the token key',
         ]);
 
@@ -226,7 +225,7 @@ class CredentialsTest extends TenantedTestCase
     {
         $this->assertSame(
             'Required credential values are: `token-key`',
-            NowFinanceUnsecured::describe()
+            NowFinance::describe()
         );
 
         $this->assertSame(
@@ -241,7 +240,7 @@ class CredentialsTest extends TenantedTestCase
 
         $this->assertSame(
             'Required credential values are: `aggregator-id`, `broker-id`, `api-key`',
-            SocietyOneUnsecured::describe()
+            SocietyOne::describe()
         );
 
         $this->assertSame(
@@ -279,15 +278,27 @@ class CredentialsTest extends TenantedTestCase
 
     public function oldCredentialsProvider(): iterable
     {
-        yield 'NowFinance - Personal' => ['credentials/old-now-finance-personal', NowFinanceUnsecured::class];
-        yield 'Morris - Secured' => ['credentials/old-morris-secured', MorrisSecured::class];
-        yield 'Pepper - Secured' => ['credentials/old-pepper-secured', PepperSecured::class];
+        yield 'Morris - Consolidated' => ['credentials/consolidated-morris', Morris::class];
+        yield 'Morris - Secured' => ['credentials/old-morris-secured', Morris::class];
+
+        yield 'NowFinance - Consolidated' => ['credentials/consolidated-now-finance', NowFinance::class];
+        yield 'NowFinance - Personal' => ['credentials/old-now-finance-personal', NowFinance::class];
+
+        yield 'Pepper - Commercial - Consolidated' => ['credentials/consolidated-pepper-commercial', Pepper::class];
+        yield 'Pepper - Consumer - Consolidated' => ['credentials/consolidated-pepper-consumer', Pepper::class];
+        yield 'Pepper - Secured' => ['credentials/old-pepper-secured', Pepper::class];
+
         yield 'Plenti - Secured' => ['credentials/old-plenti-secured', PlentiSecured::class];
         yield 'Plenti - Unsecured' => ['credentials/old-plenti-unsecured', PlentiUnsecured::class];
-        yield 'Society One - Unsecured' => ['credentials/old-society-one-unsecured', SocietyOneUnsecured::class];
-        yield 'Society One - Personal' => ['credentials/old-society-one-personal', SocietyOneUnsecured::class];
-        yield 'Wisr - Secured' => ['credentials/old-wisr-secured', WisrSecured::class];
-        yield 'Wisr - Unsecured' => ['credentials/old-wisr-unsecured', WisrUnsecured::class];
+
+        yield 'Society One - Consolidated' => ['credentials/consolidated-society-one', SocietyOne::class];
+        yield 'Society One - Personal' => ['credentials/old-society-one-personal', SocietyOne::class];
+        yield 'Society One - Unsecured' => ['credentials/old-society-one-unsecured', SocietyOne::class];
+
+        yield 'Wisr - Secured - Consolidated' => ['credentials/consolidated-wisr-secured', Wisr::class];
+        yield 'Wisr - Secured' => ['credentials/old-wisr-secured', Wisr::class];
+        yield 'Wisr - Unsecured - Consolidated' => ['credentials/consolidated-wisr-unsecured', Wisr::class];
+        yield 'Wisr - Unsecured' => ['credentials/old-wisr-unsecured', Wisr::class];
     }
 
     /** @test */
@@ -309,8 +320,8 @@ class CredentialsTest extends TenantedTestCase
     public function connectorTypesProvider(): iterable
     {
         yield 'Now Finance' => [
-            ConnectorType::NOW_FINANCE_UNSECURED,
-            NowFinanceUnsecured::class,
+            ConnectorType::NOW_FINANCE,
+            NowFinance::class,
             ['token-key' => 'the-token-key'],
             ['token_key' => 'the-token-key'],
         ];
@@ -338,8 +349,8 @@ class CredentialsTest extends TenantedTestCase
         ];
 
         yield 'Society One' => [
-            ConnectorType::SOCIETY_ONE_UNSECURED,
-            SocietyOneUnsecured::class,
+            ConnectorType::SOCIETY_ONE,
+            SocietyOne::class,
             [
                 'aggregator-id' => 'the-aggregator-id',
                 'broker-id' => 'the-broker-id',
@@ -372,7 +383,7 @@ class CredentialsTest extends TenantedTestCase
     {
         yield 'Now Finance' => [
             'api-personal-now-finance',
-            NowFinanceUnsecured::class,
+            NowFinance::class,
             'now-finance',
             ['token-key' => 'the-token-key'],
             ['token-key' => 'the-token-key'],
@@ -410,7 +421,7 @@ class CredentialsTest extends TenantedTestCase
 
         yield 'Society One' => [
             'api-personal-society-one',
-            SocietyOneUnsecured::class,
+            SocietyOne::class,
             'society-one',
             [
                 'aggregator-id' => 'default aggregator id',

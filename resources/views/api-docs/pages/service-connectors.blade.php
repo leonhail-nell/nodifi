@@ -37,9 +37,9 @@ curl \
     "data": [
         {
             "id": "1",
-            "name": "Now Finance Submission - Personal",
-            "description": "Submit a Now Finance personal finance application",
-            "slug": "connector-submission-personal-now-finance"
+            "name": "Now Finance Submission",
+            "description": "Submit a Now Finance unsecured finance application",
+            "slug": "connector-submission-now-finance"
         }
     ]
 }
@@ -70,7 +70,7 @@ curl \
     "data": [
         {
             "id": "4",
-            "type": "connector-submission-asset-plenti",
+            "type": "connector-submission-plenti-secured",
             "owner-user-id": "8"
         },
     ]
@@ -91,19 +91,19 @@ curl \
                     </thead>
                     <tbody>
                     <tr>
-                        <td>connector-submission-asset-plenti</td>
-                        <td>{{ implode(', ', App\Lenders\Integrations\Plenti\Credentials\Asset::fields()) }}</td>
+                        <td>connector-submission-plenti-secured</td>
+                        <td>{{ implode(', ', App\Lenders\Integrations\Plenti\Credentials\Secured::fields()) }}</td>
                     </tr>
                     <tr>
-                        <td>connector-submission-personal-plenti</td>
-                        <td>{{ implode(', ', App\Lenders\Integrations\Plenti\Credentials\Personal::fields()) }}</td>
+                        <td>connector-submission-plenti-unsecured</td>
+                        <td>{{ implode(', ', App\Lenders\Integrations\Plenti\Credentials\Unsecured::fields()) }}</td>
                     </tr>
                     <tr>
-                        <td>connector-submission-personal-now-finance</td>
-                        <td>{{ implode(', ', App\Lenders\Integrations\NowFinance\Credentials\Personal::fields()) }}</td>
+                        <td>connector-submission-now-finance</td>
+                        <td>{{ implode(', ', App\Lenders\Integrations\NowFinance\Credentials\Unsecured::fields()) }}</td>
                     </tr>
                     <tr>
-                        <td>connector-submission-personal-society-one</td>
+                        <td>connector-submission-society-one</td>
                         <td>{{ implode(', ', App\Lenders\Integrations\SocietyOne\Credentials\Unsecured::fields()) }}</td>
                     </tr>
                     </tbody>
@@ -118,7 +118,7 @@ curl \
     --header 'Content-Type: application/json' \
     --header 'Accept: application/json' \
     --data-raw '{
-        "connector-type": "connector-submission-asset-plenti",
+        "connector-type": "connector-submission-plenti-secured",
         "settings": {
             "partner-id": "this_is_a_secret",
             "broker-email": "example@nodifi.com.au"
@@ -130,7 +130,7 @@ curl \
             <strong>Request Body:</strong>
             <pre class="px-3 py-2">
 {
-    "connector-type": "connector-submission-asset-plenti",
+    "connector-type": "connector-submission-plenti-secured",
     "settings": {
         "partner-id": "this_is_a_secret",
         "broker-email": "example@nodifi.com.au"
@@ -144,7 +144,7 @@ curl \
 {
     "data": {
         "id": "20",
-        "type": "connector-submission-asset-plenti",
+        "type": "connector-submission-plenti-secured",
         "owner-user-id": "8"
     }
 }

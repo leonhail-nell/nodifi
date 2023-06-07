@@ -30,7 +30,7 @@ class RunQuoteRequest extends LenderQuoteRequest
     {
         $credentials = Credentials::forApplicationQuote(
             $this->application,
-            ConnectorType::firstWhere('slug', ConnectorType::SOCIETY_ONE_UNSECURED)
+            ConnectorType::firstWhere('slug', ConnectorType::SOCIETY_ONE)
         );
 
         return [

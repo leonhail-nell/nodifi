@@ -544,27 +544,23 @@ class SubmittableConsumerApplicationsTestSeeder extends Seeder
             'owner_user_id' => $user->id,
         ]);
 
-        Connector::factory()->active()->societyOneUnsecured()->create([
+        Connector::factory()->active()->societyOne()->create([
             'owner_user_id' => $user->id,
         ]);
 
-        Connector::factory()->active()->nowFinanceUnsecured()->create([
+        Connector::factory()->active()->nowFinance()->create([
             'owner_user_id' => $user->id,
         ]);
 
-        Connector::factory()->active()->wisrUnsecured()->create([
+        Connector::factory()->active()->wisr()->create([
             'owner_user_id' => $user->id,
         ]);
 
-        Connector::factory()->active()->wisrSecured()->create([
+        Connector::factory()->active()->pepperConsumer()->create([
             'owner_user_id' => $user->id,
         ]);
 
-        Connector::factory()->active()->pepperConsumerSecured()->create([
-            'owner_user_id' => $user->id,
-        ]);
-
-        Connector::factory()->active()->pepperCommercialSecured()->create([
+        Connector::factory()->active()->pepperCommercial()->create([
             'owner_user_id' => $user->id,
         ]);
 

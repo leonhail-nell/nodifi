@@ -17,7 +17,7 @@ class RequestTraceContextFormatter
     {
         $logger->pushProcessor(function (LogRecord $record): LogRecord {
             if ($trace = $this->request->header('X-Request-ID')) {
-                $record->extra['extra']['trace'] = $trace;
+                $record->extra['trace'] = $trace;
             }
 
             return $record;

@@ -4,15 +4,16 @@ namespace Tests\Feature\Services;
 
 use App\Events\Services\TriggeredService;
 use App\Lenders\Credentials\Exceptions\CredentialsException;
-use App\Lenders\Integrations\NowFinance\Credentials\Unsecured as NowFinanceUnsecured;
+use App\Lenders\Integrations\NowFinance\Credentials\NowFinance;
 use App\Lenders\Integrations\Plenti\Credentials\Unsecured as PlentiUnsecured;
-use App\Lenders\Integrations\SocietyOne\Credentials\Unsecured as SocietyOneUnsecured;
+use App\Lenders\Integrations\SocietyOne\Credentials\SocietyOne;
 use App\Models\Application\Application;
 use App\Models\Application\Connector;
 use App\Models\Application\ConnectorType;
 use App\Models\Application\LenderQuoteAlgorithm;
 use App\Nodifi\Service;
 use App\Nodifi\Services\CalculateService;
+use Illuminate\Support\Facades\Date;
 use Illuminate\Support\Facades\Event;
 use Laravel\Passport\Passport;
 use Tests\TenantedTestCase;
@@ -43,7 +44,6 @@ class LenderFlowServiceTest extends TenantedTestCase
         $this->updateToPersonalLoanAndLender($application, $lender);
 
         tap($application->owner->ownedConnectors()->create([
-            'active' => true,
             'settings' => call_user_func_array([$credentialClass, 'make'], [$settings]),
         ]), function (Connector $connector) use ($connectorType) {
             $connector->type()->associate(
@@ -78,12 +78,12 @@ class LenderFlowServiceTest extends TenantedTestCase
 
         $this->updateToPersonalLoanAndLender($application, 'api-personal-now-finance');
 
-        tap($application->owner->ownedConnectors()->create([
-            'active' => false,
-            'settings' => NowFinanceUnsecured::make(['token-key' => 'the user token key']),
+        tap($application->owner->ownedConnectors()->forceCreate([
+            'settings' => NowFinance::make(['token-key' => 'the user token key']),
+            'deleted_at' => Date::now(),
         ]), function (Connector $connector) {
             $connector->type()->associate(
-                ConnectorType::firstWhere('slug', ConnectorType::NOW_FINANCE_UNSECURED)
+                ConnectorType::firstWhere('slug', ConnectorType::NOW_FINANCE)
             )->save();
         });
 
@@ -235,26 +235,26 @@ class LenderFlowServiceTest extends TenantedTestCase
     public function lenderFlowProvider(): iterable
     {
         yield 'Now Finance' => [
-            NowFinanceUnsecured::class,
+            NowFinance::class,
             ['token-key' => 'connector token key'],
             'api-personal-now-finance',
-            'connector-submission-personal-now-finance',
+            'connector-submission-now-finance',
             'lender-submission-now-finance',
         ];
 
-        yield 'Plenti - Personal' => [
+        yield 'Plenti - Unsecured' => [
             PlentiUnsecured::class,
             ['partner-id' => 'connector partner personal id', 'broker-email' => 'plenti.personal@nodifi.test'],
             'api-personal-plenti',
-            'connector-submission-personal-plenti',
+            'connector-submission-plenti-unsecured',
             'lender-submission-plenti',
         ];
 
         yield 'Society One' => [
-            SocietyOneUnsecured::class,
+            SocietyOne::class,
             ['aggregator-id' => 'connector aggregator id', 'broker-id' => 'connector broker id', 'api-key' => 'connector api key'],
             'api-personal-society-one',
-            'connector-submission-personal-society-one',
+            'connector-submission-society-one',
             'lender-submission-society-one',
         ];
     }

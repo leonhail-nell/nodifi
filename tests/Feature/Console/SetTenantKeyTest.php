@@ -2,7 +2,7 @@
 
 namespace Tests\Feature\Console;
 
-use App\Lenders\Integrations\NowFinance\Credentials\Unsecured as NowFinanceUnsecured;
+use App\Lenders\Integrations\NowFinance\Credentials\NowFinance;
 use App\Models\Application\Connector;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Str;
@@ -92,8 +92,8 @@ class SetTenantKeyTest extends TestCase
 
         $this->assertNotNull($originalKey);
 
-        $connector = $this->tenant->run(fn () => Connector::factory()->active()->nowFinanceUnsecured()->create([
-            'settings' => NowFinanceUnsecured::make([
+        $connector = $this->tenant->run(fn () => Connector::factory()->active()->nowFinance()->create([
+            'settings' => NowFinance::make([
                 'token-key' => 'the cycled token key',
             ]),
         ]));

@@ -127,7 +127,7 @@ class SubmittableCommercialApplicationsTestSeeder extends Seeder
 
     private function setupLenderConnectors(Model|User|null $user)
     {
-        Connector::factory()->active()->pepperCommercialSecured()->create([
+        Connector::factory()->active()->pepperCommercial()->create([
             'owner_user_id' => $user->id,
         ]);
     }

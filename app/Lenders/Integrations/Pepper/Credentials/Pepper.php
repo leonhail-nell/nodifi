@@ -12,7 +12,7 @@ use Illuminate\Support\Arr;
  * @property-read  string  $loanWriter
  * @property-read  int  $merchant
  */
-abstract class Pepper extends Credentials
+class Pepper extends Credentials
 {
     protected string $loanWriter;
 
@@ -24,6 +24,14 @@ abstract class Pepper extends Credentials
             'loan-writer' => Arr::get($credentials, 'loan-writer'),
             'merchant' => (int) Arr::get($credentials, 'merchant'),
         ]);
+    }
+
+    public static function default(): self
+    {
+        return static::make(Arr::only(config('services.pepper'), [
+            'loan-writer',
+            'merchant',
+        ]));
     }
 
     public function makeTester(): CredentialsTester

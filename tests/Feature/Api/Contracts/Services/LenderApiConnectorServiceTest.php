@@ -29,7 +29,7 @@ class LenderApiConnectorServiceTest extends TenantedTestCase
 
         $this
             ->postJson(route('connectors.store'), [
-                'connector-type' => 'connector-submission-asset-plenti',
+                'connector-type' => 'connector-submission-plenti-secured',
                 'settings' => [
                     'partner-id' => 'test_id',
                     'broker-email' => 'test@nodifi.com.au',
@@ -63,7 +63,7 @@ class LenderApiConnectorServiceTest extends TenantedTestCase
     public function it_returns_the_paginated_list_of_lender_api_connectors(): void
     {
         Connector::factory()
-            ->nowFinanceUnsecured()
+            ->nowFinance()
             ->active()
             ->create([
                 'owner_user_id' => $this->resolveActor('admin')->id,
@@ -79,11 +79,11 @@ class LenderApiConnectorServiceTest extends TenantedTestCase
 
     public function connectorTypeProvider(): iterable
     {
-        yield 'Now Finance - Unsecured' => ['connector-submission-personal-now-finance'];
-        yield 'Plenti - Secured' => ['connector-submission-asset-plenti'];
-        yield 'Plenti - Unsecured' => ['connector-submission-personal-plenti'];
-        yield 'Society One - Unsecured' => ['connector-submission-personal-society-one'];
-        yield 'Pepper - Secured' => ['connector-submission-asset-pepper'];
-        yield 'Morris - Secured' => ['connector-submission-asset-morris'];
+        yield 'Now Finance' => ['connector-submission-now-finance'];
+        yield 'Plenti - Secured' => ['connector-submission-plenti-secured'];
+        yield 'Plenti - Unsecured' => ['connector-submission-plenti-unsecured'];
+        yield 'Society One' => ['connector-submission-society-one'];
+        yield 'Pepper' => ['connector-submission-pepper'];
+        yield 'Morris' => ['connector-submission-morris'];
     }
 }

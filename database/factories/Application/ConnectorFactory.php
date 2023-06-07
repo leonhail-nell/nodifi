@@ -3,20 +3,20 @@
 namespace Database\Factories\Application;
 
 use App\Lenders\Integrations\MoneyPlace\Credentials\MoneyPlace;
-use App\Lenders\Integrations\Morris\Credentials\Secured as MorrisSecured;
-use App\Lenders\Integrations\NowFinance\Credentials\Unsecured as NowFinanceUnsecured;
-use App\Lenders\Integrations\Pepper\Credentials\Commercial\Secured as PepperCommercialSecured;
-use App\Lenders\Integrations\Pepper\Credentials\Consumer\Secured as PepperConsumerSecured;
+use App\Lenders\Integrations\Morris\Credentials\Morris;
+use App\Lenders\Integrations\NowFinance\Credentials\NowFinance;
+use App\Lenders\Integrations\Pepper\Credentials\Commercial\Pepper as PepperCommercial;
+use App\Lenders\Integrations\Pepper\Credentials\Consumer\Pepper as PepperConsumer;
 use App\Lenders\Integrations\Plenti\Credentials\Secured as PlentiSecured;
 use App\Lenders\Integrations\Plenti\Credentials\Unsecured as PlentiUnsecured;
 use App\Lenders\Integrations\SimpleKyc\Credentials\SimpleKyc;
-use App\Lenders\Integrations\SocietyOne\Credentials\Unsecured as SocietyOneUnsecured;
-use App\Lenders\Integrations\Wisr\Credentials\Secured as WisrSecured;
-use App\Lenders\Integrations\Wisr\Credentials\Unsecured as WisrUnsecured;
+use App\Lenders\Integrations\SocietyOne\Credentials\SocietyOne;
+use App\Lenders\Integrations\Wisr\Credentials\Wisr;
 use App\Models\Application\Connector;
 use App\Models\Application\ConnectorType;
 use Illuminate\Database\Eloquent\Factories\Factory;
 use Illuminate\Support\Facades\Config;
+use Illuminate\Support\Facades\Date;
 
 class ConnectorFactory extends Factory
 {
@@ -50,21 +50,21 @@ class ConnectorFactory extends Factory
         ]);
     }
 
-    public function nowFinanceUnsecured()
+    public function nowFinance()
     {
         return $this->state(fn () => [
-            'connector_type_id' => ConnectorType::where('slug', ConnectorType::NOW_FINANCE_UNSECURED)->value('id'),
-            'settings' => NowFinanceUnsecured::make([
+            'connector_type_id' => ConnectorType::where('slug', ConnectorType::NOW_FINANCE)->value('id'),
+            'settings' => NowFinance::make([
                 'token-key' => 'now-finance-factory-key',
             ]),
         ]);
     }
 
-    public function societyOneUnsecured()
+    public function societyOne()
     {
         return $this->state(fn () => [
-            'connector_type_id' => ConnectorType::where('slug', ConnectorType::SOCIETY_ONE_UNSECURED)->value('id'),
-            'settings' => SocietyOneUnsecured::make([
+            'connector_type_id' => ConnectorType::where('slug', ConnectorType::SOCIETY_ONE)->value('id'),
+            'settings' => SocietyOne::make([
                 'aggregator-id' => Config::get('services.society-one.aggregator-id'),
                 'broker-id' => Config::get('services.society-one.broker-id'),
                 'api-key' => Config::get('services.society-one.api-key'),
@@ -87,7 +87,14 @@ class ConnectorFactory extends Factory
     public function active()
     {
         return $this->state(fn () => [
-            'active' => true,
+            'deleted_at' => null,
+        ]);
+    }
+
+    public function inactive()
+    {
+        return $this->state(fn () => [
+            'deleted_at' => Date::now(),
         ]);
     }
 
@@ -102,11 +109,11 @@ class ConnectorFactory extends Factory
         });
     }
 
-    public function morrisSecured()
+    public function morris()
     {
         return $this->state(fn () => [
-            'connector_type_id' => ConnectorType::where('slug', ConnectorType::MORRIS_SECURED)->value('id'),
-            'settings' => MorrisSecured::make([
+            'connector_type_id' => ConnectorType::where('slug', ConnectorType::MORRIS)->value('id'),
+            'settings' => Morris::make([
                 'broker-name' => 'morris factory broker name',
                 'broker-email' => 'morris factory broker email',
                 'broker-phone' => 'morris factory broker phone',
@@ -114,11 +121,11 @@ class ConnectorFactory extends Factory
         ]);
     }
 
-    public function wisrSecured()
+    public function wisr()
     {
         return $this->state(fn () => [
-            'connector_type_id' => ConnectorType::where('slug', ConnectorType::WISR_SECURED)->value('id'),
-            'settings' => WisrSecured::make([
+            'connector_type_id' => ConnectorType::where('slug', ConnectorType::WISR)->value('id'),
+            'settings' => Wisr::make([
                 'subscription-key' => Config::get('services.wisr.subscription-key'),
                 'partner-company-id' => Config::get('services.wisr.partner-company-id'),
                 'partner-id' => Config::get('services.wisr.partner-id'),
@@ -126,36 +133,24 @@ class ConnectorFactory extends Factory
         ]);
     }
 
-    public function wisrUnsecured()
+    public function pepperConsumer()
     {
         return $this->state(fn () => [
-            'connector_type_id' => ConnectorType::where('slug', ConnectorType::WISR_UNSECURED)->value('id'),
-            'settings' => WisrUnsecured::make([
-                'subscription-key' => Config::get('services.wisr.subscription-key'),
-                'partner-company-id' => Config::get('services.wisr.partner-company-id'),
-                'partner-id' => Config::get('services.wisr.partner-id'),
+            'connector_type_id' => ConnectorType::where('slug', ConnectorType::PEPPER)->value('id'),
+            'settings' => PepperConsumer::make([
+                'loan-writer' => Config::get('services.pepper.loan-writer'),
+                'merchant' => Config::get('services.pepper.merchant'),
             ]),
         ]);
     }
 
-    public function pepperConsumerSecured()
+    public function pepperCommercial()
     {
         return $this->state(fn () => [
-            'connector_type_id' => ConnectorType::where('slug', ConnectorType::PEPPER_SECURED)->value('id'),
-            'settings' => PepperConsumerSecured::make([
-                'loan-writer' => Config::get('services.pepper.consumer.loan-writer'),
-                'merchant' => Config::get('services.pepper.consumer.merchant'),
-            ]),
-        ]);
-    }
-
-    public function pepperCommercialSecured()
-    {
-        return $this->state(fn () => [
-            'connector_type_id' => ConnectorType::where('slug', ConnectorType::PEPPER_SECURED)->value('id'),
-            'settings' => PepperCommercialSecured::make([
-                'loan-writer' => Config::get('services.pepper.commercial.loan-writer'),
-                'merchant' => Config::get('services.pepper.commercial.merchant'),
+            'connector_type_id' => ConnectorType::where('slug', ConnectorType::PEPPER)->value('id'),
+            'settings' => PepperCommercial::make([
+                'loan-writer' => Config::get('services.pepper.loan-writer'),
+                'merchant' => Config::get('services.pepper.merchant'),
             ]),
         ]);
     }

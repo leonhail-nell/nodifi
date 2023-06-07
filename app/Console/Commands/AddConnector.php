@@ -48,7 +48,6 @@ class AddConnector extends Command
             $user->ownedConnectors()->save(
                 Connector::make()->forceFill([
                     'connector_type_id' => $connector->id,
-                    'active' => true,
                     'settings' => call_user_func_array([$credentials, 'make'], [$settings]),
                 ])
             );

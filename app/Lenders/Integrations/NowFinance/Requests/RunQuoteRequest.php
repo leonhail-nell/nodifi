@@ -28,7 +28,7 @@ class RunQuoteRequest extends LenderQuoteRequest
     {
         $credentials = Credentials::forApplicationQuote(
             $this->application,
-            ConnectorType::firstWhere('slug', ConnectorType::NOW_FINANCE_UNSECURED)
+            ConnectorType::firstWhere('slug', ConnectorType::NOW_FINANCE)
         );
 
         return new TokenAuthenticator($credentials->tokenKey);

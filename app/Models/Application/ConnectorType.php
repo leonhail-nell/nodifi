@@ -13,22 +13,20 @@ class ConnectorType extends Model
     use HasFactory;
     use SupportsFeatures;
 
-    public const MORRIS_SECURED = 'connector-submission-asset-morris';
+    public const MORRIS = 'connector-submission-morris';
 
-    public const NOW_FINANCE_UNSECURED = 'connector-submission-personal-now-finance';
+    public const NOW_FINANCE = 'connector-submission-now-finance';
 
     // Applies to both Pepper Consumer and Pepper Commercial
-    public const PEPPER_SECURED = 'connector-submission-asset-pepper';
+    public const PEPPER = 'connector-submission-pepper';
 
-    public const PLENTI_SECURED = 'connector-submission-asset-plenti';
+    public const PLENTI_SECURED = 'connector-submission-plenti-secured';
 
-    public const PLENTI_UNSECURED = 'connector-submission-personal-plenti';
+    public const PLENTI_UNSECURED = 'connector-submission-plenti-unsecured';
 
-    public const SOCIETY_ONE_UNSECURED = 'connector-submission-personal-society-one';
+    public const SOCIETY_ONE = 'connector-submission-society-one';
 
-    public const WISR_SECURED = 'connector-submission-asset-wisr-auto';
-
-    public const WISR_UNSECURED = 'connector-submission-personal-wisr';
+    public const WISR = 'connector-submission-wisr';
 
     public const SIMPLE_KYC = 'connector-simple-kyc';
 

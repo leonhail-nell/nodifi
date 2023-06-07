@@ -8,10 +8,12 @@ use App\User;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\SoftDeletes;
 
 class Connector extends Model
 {
     use HasFactory;
+    use SoftDeletes;
 
     protected $fillable = [
         'active',
@@ -20,6 +22,7 @@ class Connector extends Model
 
     protected $casts = [
         'active' => 'boolean',
+        'deleted_at' => 'datetime',
     ];
 
     protected $hidden = [

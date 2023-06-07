@@ -15,7 +15,7 @@ class ConnectorsController
     public function index(ListConnectorRequest $request)
     {
         return ConnectorResource::collection(
-            $request->user()->ownedConnectors()->active()->get()
+            $request->user()->ownedConnectors()->get()
         );
     }
 
@@ -25,7 +25,6 @@ class ConnectorsController
             $request->user()->ownedConnectors()->save(
                 Connector::make()->forceFill([
                     'connector_type_id' => $request->connectorType()->id,
-                    'active' => true,
                     'settings' => $request->connectorType()->makeCredentials($request->input('settings')),
                 ])
             )

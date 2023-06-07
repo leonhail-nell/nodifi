@@ -359,7 +359,7 @@ class SubmitApplicationTest extends TenantedTestCase
                 $user = $this->resolveActor('user');
 
                 /** @var \App\Models\Application\Connector */
-                $connector = Connector::factory()->active()->morrisSecured()->create();
+                $connector = Connector::factory()->active()->morris()->create();
                 $connector->owner()->associate($user)->save();
 
                 $application = Application::factory()->targetLender()->withFlowStatuses()->consumerIndividual()->create([
@@ -391,7 +391,7 @@ class SubmitApplicationTest extends TenantedTestCase
                 $user = $this->resolveActor('user');
 
                 /** @var \App\Models\Application\Connector */
-                $connector = Connector::factory()->active()->morrisSecured()->create();
+                $connector = Connector::factory()->active()->morris()->create();
                 $connector->owner()->associate($user)->save();
 
                 $application = Application::factory()->withFlowStatuses()->consumerIndividual()->create([

@@ -11,7 +11,7 @@ use App\Lenders\Credentials\Credentials;
  * @property-read  string  $partnerCompanyId
  * @property-read  string  $partnerId
  */
-abstract class Wisr extends Credentials
+class Wisr extends Credentials
 {
     protected string $subscriptionKey;
 

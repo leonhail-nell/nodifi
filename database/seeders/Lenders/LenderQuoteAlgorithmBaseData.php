@@ -123,7 +123,7 @@ class LenderQuoteAlgorithmBaseData
         [
             'slug' => 'nod-personal-wisr',
             'lender_slug' => 'wisr',
-            'lender_submission_connector_type_id' => 8,
+            'lender_submission_connector_type_id' => 7,
         ],
         [
             'slug' => 'api-personal-society-one',

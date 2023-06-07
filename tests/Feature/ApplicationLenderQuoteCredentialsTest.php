@@ -3,9 +3,9 @@
 namespace Tests\Feature;
 
 use App\Lenders\Credentials\Credentials;
-use App\Lenders\Integrations\NowFinance\Credentials\Unsecured as NowFinanceUnsecured;
+use App\Lenders\Integrations\NowFinance\Credentials\NowFinance;
 use App\Lenders\Integrations\Plenti\Credentials\Unsecured as PlentiUnsecured;
-use App\Lenders\Integrations\SocietyOne\Credentials\Unsecured as SocietyOneUnsecured;
+use App\Lenders\Integrations\SocietyOne\Credentials\SocietyOne;
 use App\Models\Application\Application;
 use App\Models\Application\ConnectorType;
 use App\User;
@@ -65,7 +65,6 @@ class ApplicationLenderQuoteCredentialsTest extends TenantedTestCase
 
         /** @var \App\Models\Application\Connector $connector */
         $connector = $owner->ownedConnectors()->create([
-            'active' => true,
             'settings' => call_user_func_array([$credentialsClass, 'make'], [$defaults]),
         ]);
 
@@ -110,7 +109,6 @@ class ApplicationLenderQuoteCredentialsTest extends TenantedTestCase
 
         /** @var \App\Models\Application\Connector $connector */
         $connector = $creditOfficer->ownedConnectors()->create([
-            'active' => true,
             'settings' => call_user_func_array([$credentialsClass, 'make'], [$defaults]),
         ]);
 
@@ -141,23 +139,23 @@ class ApplicationLenderQuoteCredentialsTest extends TenantedTestCase
         yield 'Society One' => [
             'society-one',
             ['aggregator-id' => 'connector aggregator id', 'broker-id' => 'connector broker id', 'api-key' => 'connector api key'],
-            SocietyOneUnsecured::class,
+            SocietyOne::class,
             ['aggregatorId' => 'connector aggregator id', 'brokerId' => 'connector broker id', 'apiKey' => 'connector api key'],
-            'connector-submission-personal-society-one',
+            'connector-submission-society-one',
         ];
         yield 'Now Finance' => [
             'now-finance',
             ['token-key' => 'connector token key'],
-            NowFinanceUnsecured::class,
+            NowFinance::class,
             ['tokenKey' => 'connector token key'],
-            'connector-submission-personal-now-finance',
+            'connector-submission-now-finance',
         ];
-        yield 'Plenti - Personal' => [
+        yield 'Plenti - Unsecured' => [
             'plenti',
             ['partner-personal-id' => 'connector partner personal id', 'email' => 'plenti.personal@nodifi.test'],
             PlentiUnsecured::class,
             ['partnerId' => 'connector partner personal id', 'brokerEmail' => 'plenti.personal@nodifi.test'],
-            'connector-submission-personal-plenti',
+            'connector-submission-plenti-unsecured',
         ];
     }
 
@@ -165,21 +163,21 @@ class ApplicationLenderQuoteCredentialsTest extends TenantedTestCase
     {
         yield 'Society One' => [
             ['aggregator-id' => 'connector aggregator id', 'broker-id' => 'connector broker id', 'api-key' => 'connector api key'],
-            SocietyOneUnsecured::class,
+            SocietyOne::class,
             ['aggregatorId' => 'connector aggregator id', 'brokerId' => 'connector broker id', 'apiKey' => 'connector api key'],
-            'connector-submission-personal-society-one',
+            'connector-submission-society-one',
         ];
         yield 'Now Finance' => [
             ['token-key' => 'connector token key'],
-            NowFinanceUnsecured::class,
+            NowFinance::class,
             ['tokenKey' => 'connector token key'],
-            'connector-submission-personal-now-finance',
+            'connector-submission-now-finance',
         ];
-        yield 'Plenti - Personal' => [
+        yield 'Plenti - Unsecured' => [
             ['partner-id' => 'connector partner personal id', 'broker-email' => 'plenti.personal@nodifi.test'],
             PlentiUnsecured::class,
             ['partnerId' => 'connector partner personal id', 'brokerEmail' => 'plenti.personal@nodifi.test'],
-            'connector-submission-personal-plenti',
+            'connector-submission-plenti-unsecured',
         ];
     }
 }

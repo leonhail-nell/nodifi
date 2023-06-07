@@ -26,7 +26,6 @@ class RelationshipList
 
     public function getList($role_list)
     {
-        Log::info($role_list);
         $channel = Helpers::getChannel();
         $partition = Helpers::getPartition($channel);
         $this->levin = ApplicationData::$levin;

@@ -70,7 +70,7 @@ class AddConnectorTest extends TestCase
             ->artisan('tenants:add-connector')
             ->expectsQuestion('Which tenant do you need to add a connector for?', $this->tenant->id)
             ->expectsQuestion('What user are you adding a connector for (id or email)?', $user->id)
-            ->expectsQuestion('What connector type are you adding?', 'Now Finance Submission - Personal')
+            ->expectsQuestion('What connector type are you adding?', 'Now Finance Submission')
             ->expectsQuestion('What is the token-key value?', 'the test token key')
             ->assertExitCode(0);
 
@@ -78,7 +78,7 @@ class AddConnectorTest extends TestCase
             tap($user->ownedConnectors, function (Collection $connectors) {
                 $this->assertSame(1, $connectors->count());
 
-                $this->assertSame(ConnectorType::NOW_FINANCE_UNSECURED, $connectors->first()->type->slug);
+                $this->assertSame(ConnectorType::NOW_FINANCE, $connectors->first()->type->slug);
                 $this->assertEqualsCanonicalizing([
                     'token_key' => 'the test token key',
                 ], $connectors->first()->settings->toArray());
@@ -107,7 +107,7 @@ class AddConnectorTest extends TestCase
             ->artisan('tenants:add-connector')
             ->expectsQuestion('Which tenant do you need to add a connector for?', $this->tenant->id)
             ->expectsQuestion('What user are you adding a connector for (id or email)?', $user->email)
-            ->expectsQuestion('What connector type are you adding?', 'Plenti Submission - Personal')
+            ->expectsQuestion('What connector type are you adding?', 'Plenti Submission - Unsecured')
             ->expectsQuestion('What is the partner-id value?', 'the test partner id value')
             ->expectsQuestion('What is the broker-email value?', 'michael.dyrynda@nodifi.test')
             ->assertExitCode(0);

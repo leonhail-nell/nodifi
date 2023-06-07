@@ -10,8 +10,10 @@ use Illuminate\Support\Arr;
 /**
  * @property-read  string  $tokenKey
  */
-abstract class NowFinance extends Credentials
+class NowFinance extends Credentials
 {
+    public const LENDER_QUOTE_ALGORITHM = 'api-personal-now-finance';
+
     protected string $tokenKey;
 
     public static function default(): self
