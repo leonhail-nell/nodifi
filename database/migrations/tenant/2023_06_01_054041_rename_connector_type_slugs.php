@@ -10,6 +10,7 @@ return new class extends Migration
     {
         Artisan::call('db:seed', [
             '--class' => ConnectorTypeRenameSeeder::class,
+            '--force' => true,
         ]);
     }
 };
