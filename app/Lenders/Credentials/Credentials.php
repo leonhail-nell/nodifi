@@ -163,8 +163,7 @@ abstract class Credentials implements Arrayable, Jsonable, Stringable
 
         return $application->creditOfficer?->ownedConnectors
             ->first(function (Connector $connector) use ($application) {
-                return $connector->active === true
-                    && $connector->type->is($application->selectionLenderQuoteAlgorithm()->lenderSubmissionConnectorType);
+                return $connector->type->is($application->selectionLenderQuoteAlgorithm()->lenderSubmissionConnectorType);
             })->settings ?? static::defaultFor($application->selectionLenderQuoteAlgorithm()->slug);
     }
 

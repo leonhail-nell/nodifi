@@ -5,7 +5,6 @@ namespace App\Models\Application;
 use App\Lenders\Credentials\Credentials;
 use App\Models\Model;
 use App\User;
-use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\SoftDeletes;
@@ -16,12 +15,10 @@ class Connector extends Model
     use SoftDeletes;
 
     protected $fillable = [
-        'active',
         'settings',
     ];
 
     protected $casts = [
-        'active' => 'boolean',
         'deleted_at' => 'datetime',
     ];
 
@@ -37,11 +34,6 @@ class Connector extends Model
     public function type(): BelongsTo
     {
         return $this->belongsTo(ConnectorType::class, 'connector_type_id', 'id');
-    }
-
-    public function scopeActive(Builder $query): void
-    {
-        $query->where('active', true);
     }
 
     public function setSettingsAttribute(?Credentials $credentials): void
