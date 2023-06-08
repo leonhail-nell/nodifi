@@ -17,9 +17,9 @@ return [
      *
      * Only relevant if you're using the domain or subdomain identification middleware.
      */
-    'central_domains' => array_unique([
-        env('CENTRAL_DOMAIN', 'dat.test'),
-    ]),
+    'central_domains' => array_unique(
+        explode(',', env('CENTRAL_DOMAIN', 'dat.test')) ?: []
+    ),
 
     /**
      * Tenancy bootstrappers are executed when tenancy is initialized.
