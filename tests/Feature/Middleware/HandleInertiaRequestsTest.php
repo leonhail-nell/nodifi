@@ -31,7 +31,7 @@ class HandleInertiaRequestsTest extends TenantedTestCase
                 ->has('tenant', fn (Assert $tenant) => $tenant
                     ->has('id')
                     ->has('name')
-                    ->has('domain')
+                    ->has('subdomain')
                     ->has('nodifiCloudUrl')
                     ->has('theme', fn (Assert $theme) => $theme
                         ->has('logo')
@@ -80,7 +80,7 @@ class HandleInertiaRequestsTest extends TenantedTestCase
                 ->has('tenant', fn (Assert $tenant) => $tenant
                     ->has('id')
                     ->has('name')
-                    ->has('domain')
+                    ->has('subdomain')
                     ->has('nodifiCloudUrl')
                     ->has('theme', fn (Assert $theme) => $theme
                         ->has('logo')

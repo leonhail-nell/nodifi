@@ -100,7 +100,7 @@ const selectedNavItem = ref<string | null>(null);
                   <NavItem
                     @clicked="({ id }) => (selectedNavItem = id)"
                     :item="item"
-                    v-for="item in navConfig(tenant.domain)"
+                    v-for="item in navConfig(tenant.nodifiCloudUrl)"
                     :key="item.label"
                     :selected="selectedNavItem"
                   />
@@ -112,7 +112,7 @@ const selectedNavItem = ref<string | null>(null);
                   <NavItem
                     @clicked="({ id }) => (selectedNavItem = id)"
                     :item="item"
-                    v-for="item in toolConfig(tenant.domain)"
+                    v-for="item in toolConfig(tenant.nodifiCloudUrl)"
                     :key="item.label"
                     :selected="selectedNavItem"
                   />

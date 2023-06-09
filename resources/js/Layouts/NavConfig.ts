@@ -32,12 +32,11 @@ export type NavItemType = {
 };
 
 function navConfig(cloudUrl: string): NavItemType[] {
-  const href = cloudUrl;
   return [
     { id: '0', href: route('inertia.home'), linkElement: Link, label: 'Home', children: [], icon: HomeIcon },
     {
       id: '1',
-      href,
+      href: `${cloudUrl}/nodifi/contacts`,
       linkElement: 'a',
       label: 'Contacts',
       children: [],
@@ -51,7 +50,7 @@ function navConfig(cloudUrl: string): NavItemType[] {
       children: [
         {
           id: '2-0',
-          href,
+          href: `${cloudUrl}/nodifi/quote`,
           linkElement: 'a',
           label: 'Quote',
           children: [],
@@ -59,7 +58,7 @@ function navConfig(cloudUrl: string): NavItemType[] {
         },
         {
           id: '2-1',
-          href,
+          href: `${cloudUrl}/nodifi/startapp`,
           linkElement: 'a',
           label: 'Application',
           children: [],
@@ -67,7 +66,7 @@ function navConfig(cloudUrl: string): NavItemType[] {
         },
         {
           id: '2-2',
-          href,
+          href: `${cloudUrl}/nodifi/tick-flick`,
           linkElement: 'a',
           label: 'Tick n Flick',
           children: [],
@@ -75,7 +74,7 @@ function navConfig(cloudUrl: string): NavItemType[] {
         },
         {
           id: '2-3',
-          href,
+          href: `${cloudUrl}/nodifi/scenario`,
           linkElement: 'a',
           label: 'Scenario',
           children: [],
@@ -108,7 +107,7 @@ function navConfig(cloudUrl: string): NavItemType[] {
         },
         {
           id: '3-2',
-          href,
+          href: `${cloudUrl}/nodifi/my-apps/draft`,
           linkElement: 'a',
           label: 'Drafts',
           children: [],
@@ -116,7 +115,7 @@ function navConfig(cloudUrl: string): NavItemType[] {
         },
         {
           id: '3-3',
-          href,
+          href: `${cloudUrl}/nodifi/my-apps/submitted`,
           linkElement: 'a',
           label: 'Submitted',
           children: [],
@@ -124,7 +123,7 @@ function navConfig(cloudUrl: string): NavItemType[] {
         },
         {
           id: '3-4',
-          href,
+          href: `${cloudUrl}/nodifi/my-apps/settled`,
           linkElement: 'a',
           label: 'Settled',
           children: [],
@@ -132,7 +131,7 @@ function navConfig(cloudUrl: string): NavItemType[] {
         },
         {
           id: '3-5',
-          href,
+          href: `${cloudUrl}/nodifi/my-apps/lost`,
           linkElement: 'a',
           label: 'Lost',
           children: [],
@@ -140,7 +139,7 @@ function navConfig(cloudUrl: string): NavItemType[] {
         },
         {
           id: '3-6',
-          href,
+          href: `${cloudUrl}/nodifi/my-apps/archived`,
           linkElement: 'a',
           label: 'Archived',
           children: [],
@@ -153,11 +152,10 @@ function navConfig(cloudUrl: string): NavItemType[] {
 }
 
 function toolConfig(cloudUrl: string): NavItemType[] {
-  const href = cloudUrl;
   return [
     {
       id: '5',
-      href,
+      href: `${cloudUrl}/nodifi/glasses-guide`,
       linkElement: 'a',
       label: "Glass's Guide",
       children: [],
@@ -165,7 +163,7 @@ function toolConfig(cloudUrl: string): NavItemType[] {
     },
     {
       id: '6',
-      href,
+      href: `${cloudUrl}/nodifi/abn-lookup`,
       linkElement: 'a',
       label: 'ABN Lookup',
       children: [],
@@ -173,7 +171,7 @@ function toolConfig(cloudUrl: string): NavItemType[] {
     },
     {
       id: '7',
-      href,
+      href: `${cloudUrl}/nodifi/bible`,
       linkElement: 'a',
       label: 'Nodifi Knowledge',
       children: [],
@@ -181,7 +179,7 @@ function toolConfig(cloudUrl: string): NavItemType[] {
     },
     {
       id: '8',
-      href,
+      href: `${cloudUrl}/nodifi/servicing-calculator`,
       linkElement: 'a',
       label: 'Servicing Calculator',
       children: [],
@@ -189,7 +187,7 @@ function toolConfig(cloudUrl: string): NavItemType[] {
     },
     {
       id: '9',
-      href,
+      href: `${cloudUrl}/nodifi/simplekyc`,
       linkElement: 'a',
       label: 'SimplyKYC',
       children: [],

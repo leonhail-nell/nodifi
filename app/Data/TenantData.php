@@ -3,6 +3,7 @@
 namespace App\Data;
 
 use App\Tenant;
+use Illuminate\Support\Str;
 use Spatie\LaravelData\Data;
 
 class TenantData extends Data
@@ -10,7 +11,7 @@ class TenantData extends Data
     public function __construct(
         public string $id,
         public string $name,
-        public string $domain,
+        public string $subdomain,
         public string $nodifiCloudUrl,
         public TenantThemeData $theme = new TenantThemeData()
     ) {
@@ -21,7 +22,7 @@ class TenantData extends Data
         return new self(
             $tenant->id,
             $tenant->name,
-            $tenant->domains->pluck('domain')->first(),
+            Str::of($tenant->domains->pluck('domain')->first())->before('.'),
             getNodifiCloudUrl(),
             TenantThemeData::fromTenant($tenant)
         );
