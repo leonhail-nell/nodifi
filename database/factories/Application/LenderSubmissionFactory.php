@@ -2,6 +2,7 @@
 
 namespace Database\Factories\Application;
 
+use App\Enums\LenderSlug;
 use App\Models\Application\Application;
 use App\Models\Application\Lender;
 use App\Models\Application\LenderSubmission;
@@ -50,7 +51,7 @@ class LenderSubmissionFactory extends Factory
     public function activeLenderNowFinance()
     {
         return $this->state(fn () => [
-            'lender_id' => Lender::fromQuoteAlgorithmSlug('api-personal-now-finance')->id,
+            'lender_id' => Lender::where('slug', LenderSlug::NowFinance->value)->value('id'),
             'active' => 1,
             'status' => LenderSubmissionStatus::lenderSubmissionSuccessful(),
         ]);

@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace App\Lenders\Credentials;
 
+use App\Enums\ConnectorTypeFeature;
+use App\Enums\LenderSlug;
 use App\Lenders\Credentials\Concerns\SecuresCredentials;
 use App\Lenders\Credentials\Exceptions\CredentialsException;
 use App\Lenders\Credentials\Testers\CredentialsTester;
@@ -11,22 +13,18 @@ use App\Lenders\Credentials\Testers\NullCredentialsTester;
 use App\Lenders\Integrations\MoneyPlace\Credentials\MoneyPlace;
 use App\Lenders\Integrations\Morris\Credentials\Morris;
 use App\Lenders\Integrations\NowFinance\Credentials\NowFinance;
-use App\Lenders\Integrations\Pepper\Credentials\Commercial\Pepper as PepperCommercial;
-use App\Lenders\Integrations\Pepper\Credentials\Consumer\Pepper as PepperConsumer;
 use App\Lenders\Integrations\Pepper\Credentials\Pepper;
 use App\Lenders\Integrations\Plenti\Credentials\Secured as PlentiSecured;
 use App\Lenders\Integrations\Plenti\Credentials\Unsecured as PlentiUnsecured;
 use App\Lenders\Integrations\SimpleKyc\Credentials\SimpleKyc;
 use App\Lenders\Integrations\SocietyOne\Credentials\SocietyOne;
-use App\Lenders\Integrations\Wisr\Credentials\Secured as WisrSecured;
-use App\Lenders\Integrations\Wisr\Credentials\Unsecured as WisrUnsecured;
 use App\Lenders\Integrations\Wisr\Credentials\Wisr;
 use App\Models\Application\Application;
 use App\Models\Application\Connector;
 use App\Models\Application\ConnectorType;
-use App\Models\Application\LenderQuoteAlgorithm;
 use App\Nodifi\Concerns\Makeable;
 use App\Nodifi\Enum\Values\ApplicationTarget;
+use App\User;
 use Illuminate\Contracts\Support\Arrayable;
 use Illuminate\Contracts\Support\Jsonable;
 use Illuminate\Support\Facades\Validator;
@@ -47,25 +45,6 @@ abstract class Credentials implements Arrayable, Jsonable, Stringable
      */
     private array $credentials;
 
-    /**
-     * The defaults array is responsible for mapping the lender
-     * quote algorithm slug to the correct credentials class.
-     *
-     * @var  array<string, class-string>
-     */
-    private static array $defaults = [
-        Morris::LENDER_QUOTE_ALGORITHM => Morris::class,
-        NowFinance::LENDER_QUOTE_ALGORITHM => NowFinance::class,
-        PepperCommercial::LENDER_QUOTE_ALGORITHM => Pepper::class,
-        PepperConsumer::LENDER_QUOTE_ALGORITHM => Pepper::class,
-        PlentiSecured::LENDER_QUOTE_ALGORITHM => PlentiSecured::class,
-        PlentiUnsecured::LENDER_QUOTE_ALGORITHM => PlentiUnsecured::class,
-        SocietyOne::LENDER_QUOTE_ALGORITHM => SocietyOne::class,
-        WisrSecured::LENDER_QUOTE_ALGORITHM => Wisr::class,
-        WisrUnsecured::LENDER_QUOTE_ALGORITHM => Wisr::class,
-        MoneyPlace::LENDER_QUOTE_ALGORITHM => MoneyPlace::class,
-    ];
-
     abstract public static function default(): self;
 
     abstract public static function rules(): array;
@@ -78,20 +57,25 @@ abstract class Credentials implements Arrayable, Jsonable, Stringable
     }
 
     /**
-     * @param  \App\Models\Application\LenderQuoteAlgorithm|string  $lenderQuoteAlgorithm
-     *
      * @throws \App\Lenders\Credentials\Exceptions\CredentialsException
      */
-    public static function defaultFor($lenderQuoteAlgorithm): self
+    public static function defaultFor(LenderSlug|string $lender, bool $secured = true): self
     {
-        $slug = $lenderQuoteAlgorithm instanceof LenderQuoteAlgorithm
-            ? $lenderQuoteAlgorithm->slug
-            : $lenderQuoteAlgorithm;
-
-        throw_if(
-            is_null($class = static::$defaults[$slug] ?? null),
-            CredentialsException::noDefaults($slug)
+        $lender = rescue(
+            fn () => $lender instanceof LenderSlug ? $lender : LenderSlug::from($lender),
+            fn () => throw CredentialsException::noDefaults($lender?->name ?? $lender)
         );
+
+        $class = match ($lender) {
+            LenderSlug::Morris => Morris::class,
+            LenderSlug::NowFinance => NowFinance::class,
+            LenderSlug::Pepper => Pepper::class,
+            LenderSlug::Plenti => $secured ? PlentiSecured::class : PlentiUnsecured::class,
+            LenderSlug::SocietyOne => SocietyOne::class,
+            LenderSlug::Wisr => Wisr::class,
+            LenderSlug::MoneyPlace => MoneyPlace::class,
+            default => throw CredentialsException::noDefaults($lender->name)
+        };
 
         return call_user_func([$class, 'default']);
     }
@@ -156,15 +140,13 @@ abstract class Credentials implements Arrayable, Jsonable, Stringable
      */
     private static function forAssisterApplication(Application $application): self
     {
-        throw_if(
-            is_null($application->selectionLenderQuoteAlgorithm()),
-            CredentialsException::noLenderQuoteAlgorithm()
-        );
+        $application->load('creditOfficer.ownedConnectors', 'loan.actualLender');
 
-        return $application->creditOfficer?->ownedConnectors
-            ->first(function (Connector $connector) use ($application) {
-                return $connector->type->is($application->selectionLenderQuoteAlgorithm()->lenderSubmissionConnectorType);
-            })->settings ?? static::defaultFor($application->selectionLenderQuoteAlgorithm()->slug);
+        if ($connector = static::credentialsForUser($application->creditOfficer, $application)) {
+            return $connector->settings;
+        }
+
+        return static::defaultFor($application->loan->actualLender->slug, $application->loan->isSecured());
     }
 
     /**
@@ -172,32 +154,33 @@ abstract class Credentials implements Arrayable, Jsonable, Stringable
      */
     private static function forLenderApplication(Application $application): self
     {
-        $application->load('loan.selectedLenderQuoteAlgorithm.lenderSubmissionConnectorType');
-
         throw_if(
-            is_null($application->loan->selectedLenderQuoteAlgorithm),
-            CredentialsException::noLenderQuoteAlgorithm()
-        );
-
-        throw_if(
-            is_null($application->loan->selectedLenderQuoteAlgorithm->lenderSubmissionConnectorType),
-            CredentialsException::noAssociatedConnectorType()
-        );
-
-        $connector = $application
-            ->owner
-            ->ownedConnectors
-            ->first(fn (Connector $connector) => $connector
-                ->type
-                ->is($application->selectionLenderQuoteAlgorithm()->lenderSubmissionConnectorType)
-            );
-
-        throw_if(
-            is_null($connector),
+            is_null($connector = static::credentialsForUser($application->owner, $application)),
             CredentialsException::noActiveCredentials()
         );
 
         return $connector->settings;
+    }
+
+    private static function credentialsForUser(?User $user, Application $application): ?Connector
+    {
+        $user?->load('ownedConnectors.type.lender');
+        $application->load('loan.actualLender');
+
+        throw_if(
+            is_null($application->loan->actualLender),
+            CredentialsException::noLenderSelected(),
+        );
+
+        throw_if(
+            is_null($features = ConnectorTypeFeature::fromApplication($application)),
+            CredentialsException::noSupportedConnectors(),
+        );
+
+        return $user?->ownedConnectors?->first(function (Connector $connector) use ($application, $features) {
+            return $connector->type->lender->is($application->loan->actualLender)
+                && $connector->type->supports($features);
+        });
     }
 
     /**

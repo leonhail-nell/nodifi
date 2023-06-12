@@ -2,6 +2,7 @@
 
 namespace Tests\Unit;
 
+use App\Enums\LenderSlug;
 use App\Lenders\Credentials\Credentials;
 use App\Lenders\Credentials\Exceptions\CredentialsException;
 use App\Lenders\Integrations\Morris\Credentials\Morris;
@@ -176,9 +177,12 @@ class CredentialsTest extends TenantedTestCase
      * @test
      *
      * @dataProvider defaultCredentialsProvider
+     *
+     * @param  callable(): \App\Models\Application\Application  $application
      */
     public function it_resolves_default_lender_credentials(
-        string $lenderQuoteAlgorithm,
+        LenderSlug $lenderSlug,
+        bool $secured,
         string $credentialClass,
         string $lender,
         array $config,
@@ -186,7 +190,7 @@ class CredentialsTest extends TenantedTestCase
     ): void {
         config(["services.{$lender}" => $config]);
 
-        $credentials = Credentials::defaultFor($lenderQuoteAlgorithm);
+        $credentials = Credentials::defaultFor($lenderSlug, $secured);
 
         $this->assertInstanceOf($credentialClass, $credentials);
         $this->assertEqualsCanonicalizing($defaults, $credentials->toArray());
@@ -198,26 +202,6 @@ class CredentialsTest extends TenantedTestCase
         $this->expectException(CredentialsException::class);
 
         Credentials::defaultFor('some-missing-lender');
-    }
-
-    /**
-     * @test
-     *
-     * @dataProvider defaultCredentialsProvider
-     */
-    public function it_resolves_default_lender_credentials_for_a_lender_quote_algorithm(
-        string $lenderQuoteAlgorithm,
-        string $credentialClass,
-        string $lender,
-        array $config,
-        array $defaults
-    ): void {
-        config(["services.{$lender}" => $config]);
-
-        $credentials = Credentials::defaultFor($lenderQuoteAlgorithm);
-
-        $this->assertInstanceOf($credentialClass, $credentials);
-        $this->assertEqualsCanonicalizing($defaults, $credentials->toArray());
     }
 
     /** @test */
@@ -382,7 +366,8 @@ class CredentialsTest extends TenantedTestCase
     public function defaultCredentialsProvider(): iterable
     {
         yield 'Now Finance' => [
-            'api-personal-now-finance',
+            LenderSlug::NowFinance,
+            false,
             NowFinance::class,
             'now-finance',
             ['token-key' => 'the-token-key'],
@@ -390,7 +375,8 @@ class CredentialsTest extends TenantedTestCase
         ];
 
         yield 'Plenti - Asset' => [
-            'nod-asset-plenti',
+            LenderSlug::Plenti,
+            true,
             PlentiSecured::class,
             'plenti',
             [
@@ -405,7 +391,8 @@ class CredentialsTest extends TenantedTestCase
         ];
 
         yield 'Plenti - Personal' => [
-            'api-personal-plenti',
+            LenderSlug::Plenti,
+            false,
             PlentiUnsecured::class,
             'plenti',
             [
@@ -420,7 +407,8 @@ class CredentialsTest extends TenantedTestCase
         ];
 
         yield 'Society One' => [
-            'api-personal-society-one',
+            LenderSlug::SocietyOne,
+            false,
             SocietyOne::class,
             'society-one',
             [

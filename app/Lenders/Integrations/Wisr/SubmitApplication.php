@@ -2,6 +2,7 @@
 
 namespace App\Lenders\Integrations\Wisr;
 
+use App\Enums\LenderSlug;
 use App\Lenders\Integrations\Wisr\Actions\ApplicationSubmission\CheckLoanApplicationStatus;
 use App\Lenders\Integrations\Wisr\Actions\ApplicationSubmission\CheckRateEstimateStatus;
 use App\Lenders\Integrations\Wisr\Actions\ApplicationSubmission\DraftLoanApplication;
@@ -22,7 +23,7 @@ class SubmitApplication extends BaseSubmitApplication implements SubmitsApplicat
 {
     protected function lender(): ?Lender
     {
-        return Lender::firstWhere('slug', 'wisr');
+        return Lender::firstWhere('slug', LenderSlug::Wisr->value);
     }
 
     protected function makeRequest(): ?CheckLoanApplicationStatusRequest

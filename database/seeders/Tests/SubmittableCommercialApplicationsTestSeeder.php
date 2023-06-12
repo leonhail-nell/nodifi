@@ -2,10 +2,12 @@
 
 namespace Database\Seeders\Tests;
 
+use App\Enums\LenderSlug;
 use App\Models\Application\Address;
 use App\Models\Application\Application;
 use App\Models\Application\Business;
 use App\Models\Application\Connector;
+use App\Models\Application\Lender;
 use App\Models\Application\Loan;
 use App\Models\Application\Part;
 use App\Models\Application\Person;
@@ -32,13 +34,13 @@ class SubmittableCommercialApplicationsTestSeeder extends Seeder
 
         $this->setupLenderConnectors($user);
 
-        $this->seedApplication($user, static::APPLICATION_SECURED_PEPPER, 'nod-asset-pepper', LoanType::assetFinance());
+        $this->seedApplication($user, static::APPLICATION_SECURED_PEPPER, LenderSlug::Pepper, LoanType::assetFinance());
     }
 
     private function seedApplication(
         User $user,
         string $guid,
-        string $lenderSlug,
+        LenderSlug $lenderSlug,
         ?LoanType $loanType = null
     ): void {
         $loanType ??= LoanType::assetFinance();
@@ -53,7 +55,7 @@ class SubmittableCommercialApplicationsTestSeeder extends Seeder
         // Loans
         $loan = $application->loan()->save(
             Loan::factory()->commercialEntity()->create([
-                'selected_lender_quote_algorithm_slug' => $lenderSlug,
+                'actual_lender_id' => Lender::where('slug', $lenderSlug->value)->value('id'),
                 'loan_type' => (string) $loanType,
                 'bank_account_number' => '263692563',
                 'requested_broker_fee' => 1100.50,

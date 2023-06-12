@@ -43,18 +43,6 @@ class SocietyOneTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_builds_request_from_application_secured(): void
-    {
-        $application = Application::firstWhere('guid', SubmittableConsumerApplicationsTestSeeder::APPLICATION_SECURED_SOCIETY_ONE);
-        $application->getPrimaryPerson()->update([
-            'number_of_dependants' => 12,
-        ]);
-
-        $this->applicationRequestFromApplication($application);
-        $this->applicationQuoteRequestFromApplication($application);
-    }
-
-    /** @test */
     public function it_builds_request_from_application_personal_no_business(): void
     {
         $application = Application::firstWhere('guid', SubmittableConsumerApplicationsTestSeeder::APPLICATION_UNSECURED_SOCIETY_ONE);

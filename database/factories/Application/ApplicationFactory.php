@@ -2,6 +2,7 @@
 
 namespace Database\Factories\Application;
 
+use App\Enums\LenderSlug;
 use App\Models\Application\Address;
 use App\Models\Application\Application;
 use App\Models\Application\Asset;
@@ -15,6 +16,7 @@ use App\Models\Application\Expense;
 use App\Models\Application\Group;
 use App\Models\Application\Income;
 use App\Models\Application\Lead;
+use App\Models\Application\Lender;
 use App\Models\Application\LenderSubmission;
 use App\Models\Application\Liability;
 use App\Models\Application\Loan;
@@ -425,7 +427,8 @@ class ApplicationFactory extends Factory
     {
         return $this->afterCreating(function (Application $application) {
             $application->loan()->save(
-                Loan::factory()->make([
+                Loan::factory()->consumer()->unsecured()->make([
+                    'actual_lender_id' => Lender::firstWhere('slug', LenderSlug::NowFinance->value),
                     'selected_lender_quote_algorithm_slug' => 'api-personal-now-finance',
                 ])
             );
@@ -436,7 +439,8 @@ class ApplicationFactory extends Factory
     {
         return $this->afterCreating(function (Application $application) {
             $application->loan()->save(
-                Loan::factory()->make([
+                Loan::factory()->consumer()->secured()->make([
+                    'actual_lender_id' => Lender::firstWhere('slug', LenderSlug::Plenti->value),
                     'selected_lender_quote_algorithm_slug' => 'api-personal-plenti',
                 ])
             );
@@ -447,7 +451,8 @@ class ApplicationFactory extends Factory
     {
         return $this->afterCreating(function (Application $application) {
             $application->loan()->save(
-                Loan::factory()->make([
+                Loan::factory()->consumer()->unsecured()->make([
+                    'actual_lender_id' => Lender::firstWhere('slug', LenderSlug::SocietyOne->value),
                     'selected_lender_quote_algorithm_slug' => 'api-personal-society-one',
                 ])
             );
@@ -458,7 +463,8 @@ class ApplicationFactory extends Factory
     {
         return $this->afterCreating(function (Application $application) {
             $application->loan()->save(
-                Loan::factory()->make([
+                Loan::factory()->commercial()->secured()->make([
+                    'actual_lender_id' => Lender::firstWhere('slug', LenderSlug::Morris->value),
                     'selected_lender_quote_algorithm_slug' => 'nod-asset-morris',
                 ])
             );
@@ -469,7 +475,8 @@ class ApplicationFactory extends Factory
     {
         return $this->afterCreating(function (Application $application) {
             $application->loan()->save(
-                Loan::factory()->make([
+                Loan::factory()->consumer()->secured()->make([
+                    'actual_lender_id' => Lender::firstWhere('slug', LenderSlug::Plenti->value),
                     'selected_lender_quote_algorithm_slug' => 'nod-asset-plenti',
                 ])
             );
@@ -480,7 +487,8 @@ class ApplicationFactory extends Factory
     {
         return $this->afterCreating(function (Application $application) {
             $application->loan()->save(
-                Loan::factory()->make([
+                Loan::factory()->consumer()->unsecured()->make([
+                    'actual_lender_id' => Lender::firstWhere('slug', LenderSlug::Plenti->value),
                     'selected_lender_quote_algorithm_slug' => 'api-personal-plenti',
                 ])
             );
@@ -491,7 +499,8 @@ class ApplicationFactory extends Factory
     {
         return $this->afterCreating(function (Application $application) {
             $application->loan()->save(
-                Loan::factory()->make([
+                Loan::factory()->consumer()->secured()->make([
+                    'actual_lender_id' => Lender::firstWhere('slug', LenderSlug::Pepper->value),
                     'selected_lender_quote_algorithm_slug' => 'nod-asset-pepper-consumer',
                 ])
             );
@@ -502,7 +511,8 @@ class ApplicationFactory extends Factory
     {
         return $this->afterCreating(function (Application $application) {
             $application->loan()->save(
-                Loan::factory()->make([
+                Loan::factory()->commercial()->secured()->make([
+                    'actual_lender_id' => Lender::firstWhere('slug', LenderSlug::Pepper->value),
                     'selected_lender_quote_algorithm_slug' => 'nod-asset-pepper',
                 ])
             );

@@ -2,6 +2,7 @@
 
 namespace App\Lenders;
 
+use App\Enums\LenderSlug;
 use App\Http\Helpers\LenderHelpers;
 use App\Models\Application\Application;
 use App\Models\Application\Lender;
@@ -29,21 +30,13 @@ abstract class BaseApi
 {
     public string $endpoint;
 
-    protected Application $application;
-
     protected ?LenderSubmission $lenderSubmission;
 
     protected array $enums;
 
     protected bool $isLocal;
 
-    protected Lender $lender;
-
-    protected string $lenderSlug;
-
-    protected string $loanType;
-
-    protected ?User $authenticatedUser;
+    protected ?Lender $lender;
 
     protected array $request = [];
 
@@ -68,24 +61,21 @@ abstract class BaseApi
 
     protected ?string $url;
 
-    protected Encrypter $encrypter;
+    public function __construct(
+        protected Application $application,
+        ?string $lenderSlug = null,
+        protected ?Encrypter $encrypter = null,
+        protected ?User $authenticatedUser = null,
+    ) {
+        $this->encrypter ??= App::make(Encrypter::class);
 
-    public function __construct(Application $application, string $lenderSlug, ?Encrypter $encrypter = null, ?User $authenticatedUser = null)
-    {
-        $this->application = $application;
-        $this->lenderSlug = $lenderSlug;
-        $this->encrypter = $encrypter ?: App::make(Encrypter::class);
+        $this->lender = $this->application->loan->actualLender ?: Lender::fromQuoteAlgorithmSlug($lenderSlug);
+        $this->lenderSubmission = $this->application->getActiveLenderSubmissionFromLender($this->lender);
 
-        $this->lender = Lender::fromQuoteAlgorithmSlug($lenderSlug);
-
-        $this->lenderSubmission = $this->application->getActiveLenderSubmissionFromLenderSlug($this->lenderSlug);
         //* Load all the enums
         $this->loadRelatedEnums();
 
         $this->setApiUrl();
-
-        //* Loan Type
-        $this->loanType = strtok(substr($this->lenderSlug, strpos($this->lenderSlug, '-') + 1), '-');
 
         $this->isLocal = ! NodifiData::isInProduction();
 
@@ -113,7 +103,7 @@ abstract class BaseApi
     {
         $externalData = $this->lenderSubmission->external_data ?? [];
 
-        if ($this->lenderSlug == 'api-personal-society-one') {
+        if ($this->lender->slug === LenderSlug::SocietyOne->value) {
             $externalData['message'] = 'Applicant does not meet lending criteria, please find an alternate lender';
         }
 
@@ -139,7 +129,7 @@ abstract class BaseApi
 
         Log::error('Failed to submit application to lender', array_merge([
             'application' => $this->application->guid,
-            'lender' => $this->lenderSlug,
+            'lender' => $this->lender->slug,
             'reason' => $reason,
         ], $context));
     }
@@ -172,7 +162,7 @@ abstract class BaseApi
             $this->failed('API URL is not yet configured.');
 
             throw new RuntimeException(
-                "Failed to submit application {$this->application->guid} to lender {$this->lenderSlug}. Reason: `API URL is not yet configured`."
+                "Failed to submit application {$this->application->guid} to lender {$this->lender->slug}. Reason: `API URL is not yet configured`."
             );
         }
     }
@@ -209,7 +199,7 @@ abstract class BaseApi
 
             Log::info('Lender POST request succeeded.', [
                 'application' => $this->application->guid,
-                'lender' => $this->lenderSlug,
+                'lender' => $this->lender->slug,
             ]);
         } catch (ClientException $exception) {
             $this->lenderSubmission->update([
@@ -227,13 +217,13 @@ abstract class BaseApi
 
             Log::error('Lender POST request failed.', [
                 'application' => $this->application->guid,
-                'lender' => $this->lenderSlug,
+                'lender' => $this->lender->slug,
                 'error' => $exception->getMessage(),
             ]);
 
             return [
                 'code' => 500,
-                'message' => "{$this->lenderSlug} request failed. {$exception->getMessage()}",
+                'message' => "{$this->lender->slug} request failed. {$exception->getMessage()}",
             ];
         }
 
@@ -295,7 +285,7 @@ abstract class BaseApi
 
         Log::error('Unable to save external reference and external data. Lender response was empty.', [
             'application' => $this->application->guid,
-            'lender' => $this->lenderSlug,
+            'lender' => $this->lender->slug,
         ]);
     }
 
@@ -313,7 +303,7 @@ abstract class BaseApi
             'application' => $this->application,
             'api-endpoint' => $endpoint,
             'error-message' => $message,
-        ], $this->lenderSlug);
+        ], $this->lender->slug);
     }
 
     protected function commit(Application $application, string $termGroupSlug, array $termSlugs): array
@@ -341,6 +331,10 @@ abstract class BaseApi
 
     protected function loadRelatedEnums(): void
     {
+        if (! $this->lender) {
+            return;
+        }
+
         $this->enums = LenderHelpers::getEnumValues(str_replace(' ', '', $this->lender->name));
     }
 }

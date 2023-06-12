@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Lenders\Integrations\SocietyOne;
 
+use App\Enums\LenderSlug;
 use App\Lenders\Integrations\SocietyOne\Requests\SubmitApplicationQuoteRequest;
 use App\Lenders\Integrations\SocietyOne\Requests\SubmitApplicationRequest;
 use App\Lenders\SubmitApplication as BaseSubmitApplication;
@@ -15,7 +16,7 @@ class SubmitApplicationFactory extends BaseSubmitApplication implements SubmitsA
 {
     protected function lender(): ?Lender
     {
-        return Lender::firstWhere('slug', 'society-one');
+        return Lender::firstWhere('slug', LenderSlug::SocietyOne->value);
     }
 
     protected function makeRequest(): ?SubmitApplicationRequest

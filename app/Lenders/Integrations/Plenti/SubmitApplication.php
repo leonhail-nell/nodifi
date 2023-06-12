@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Lenders\Integrations\Plenti;
 
+use App\Enums\LenderSlug;
 use App\Lenders\Integrations\Plenti\Requests\SubmitApplicationRequest;
 use App\Lenders\SubmitApplication as BaseSubmitApplication;
 use App\Lenders\SubmitsApplications;
@@ -14,7 +15,7 @@ class SubmitApplication extends BaseSubmitApplication implements SubmitsApplicat
 {
     protected function lender(): ?Lender
     {
-        return Lender::firstWhere('slug', 'plenti');
+        return Lender::firstWhere('slug', LenderSlug::Plenti->value);
     }
 
     protected function makeRequest(): ?SubmitApplicationRequest

@@ -15,35 +15,17 @@ class LenderSubmitApplication implements ShouldQueue
 {
     use Dispatchable, InteractsWithQueue, Queueable, SerializesModels;
 
-    public Application $application;
-
-    public string $lenderSlug;
-
-    public string $lenderClass;
-
-    public ?User $authenticatedUser;
-
-    /**
-     * Create a new job instance.
-     *
-     * @return void
-     */
-    public function __construct(Application $application, string $lenderSlug, string $lenderClass, ?User $authenticatedUser)
-    {
-        $this->application = $application;
-        $this->lenderSlug = $lenderSlug;
-        $this->lenderClass = $lenderClass;
-        $this->authenticatedUser = $authenticatedUser;
+    public function __construct(
+        public Application $application,
+        public string $lenderClass,
+        public ?User $authenticatedUser
+    ) {
     }
 
-    /**
-     * Execute the job.
-     */
     public function handle(): void
     {
         App::make($this->lenderClass, [
             'application' => $this->application,
-            'lenderSlug' => $this->lenderSlug,
             'authenticatedUser' => $this->authenticatedUser,
         ])->run();
     }

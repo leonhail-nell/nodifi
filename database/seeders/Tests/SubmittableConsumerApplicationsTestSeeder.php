@@ -12,6 +12,7 @@ use App\Models\Application\Business;
 use App\Models\Application\Connector;
 use App\Models\Application\Expense;
 use App\Models\Application\Income;
+use App\Models\Application\LenderQuoteAlgorithm;
 use App\Models\Application\Liability;
 use App\Models\Application\Loan;
 use App\Models\Application\Occupancy;
@@ -44,8 +45,6 @@ class SubmittableConsumerApplicationsTestSeeder extends Seeder
 
     public const APPLICATION_UNSECURED_SOCIETY_ONE = '49cadf1d-cf58-41cf-8b12-b2ff2d734bc2';
 
-    public const APPLICATION_SECURED_SOCIETY_ONE = '0eab950b-0393-4385-9f6a-f978c3a50368';
-
     public const APPLICATION_UNSECURED_NOW_FINANCE = '4c31dfd9-4347-479a-9faa-d367fc731765';
 
     public const APPLICATION_SECURED_WISR = '804808be-ced7-4fdb-b7f8-c8ceb6466e55';
@@ -67,7 +66,6 @@ class SubmittableConsumerApplicationsTestSeeder extends Seeder
         $this->seedApplication($user, static::APPLICATION_UNSECURED_PLENTI, 'api-personal-plenti');
         $this->seedApplication($user, static::APPLICATION_SECURED_PLENTI, 'nod-asset-plenti', LoanType::assetFinance());
         $this->seedApplication($user, static::APPLICATION_UNSECURED_SOCIETY_ONE, 'api-personal-society-one');
-        $this->seedApplication($user, static::APPLICATION_SECURED_SOCIETY_ONE, 'api-personal-society-one', LoanType::assetFinance());
         $this->seedApplication($user, static::APPLICATION_UNSECURED_NOW_FINANCE, 'api-personal-now-finance');
         $this->seedApplication($user, static::APPLICATION_SECURED_WISR, 'nod-asset-wisr-auto', LoanType::assetFinance());
         $this->seedApplication($user, static::APPLICATION_UNSECURED_WISR, 'nod-personal-wisr');
@@ -146,6 +144,7 @@ class SubmittableConsumerApplicationsTestSeeder extends Seeder
 
         $loan = $application->loan()->save(
             Loan::factory()->consumerIndividual()->create([
+                'actual_lender_id' => LenderQuoteAlgorithm::where('slug', $lenderSlug)->value('lender_id'),
                 'selected_lender_quote_algorithm_slug' => $lenderSlug,
                 'loan_type' => (string) $loanType,
                 'bank_account_number' => '263692563',

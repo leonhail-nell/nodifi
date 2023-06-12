@@ -2,6 +2,7 @@
 
 namespace Tests\Feature\Services;
 
+use App\Enums\LenderSlug;
 use App\Events\Services\TriggeredService;
 use App\Jobs\LenderSubmitApplication;
 use App\Lenders\Integrations\NowFinance\SubmitApplication;
@@ -12,6 +13,7 @@ use App\Lenders\Integrations\SocietyOne\SubmitApplicationFactory as SocietyOneSu
 use App\Mail\SendMail;
 use App\Models\Application\Application;
 use App\Models\Application\Connector;
+use App\Models\Application\Lender;
 use App\Models\Application\LenderSubmission;
 use App\Nodifi\Enum\Values\ApplicationStage;
 use App\Nodifi\Enum\Values\ApplicationStatus;
@@ -78,6 +80,8 @@ class LenderSubmitServiceTest extends TenantedTestCase
 
         Event::fake(TriggeredService::class);
 
+        $lender = Lender::firstWhere('slug', LenderSlug::NowFinance->value);
+
         $this->mock(Client::class, function (MockInterface $mock) {
             $mock->shouldReceive('request')->once()->with('POST', 'http://localhost/test-endpoint', [
                 'json' => [
@@ -87,7 +91,7 @@ class LenderSubmitServiceTest extends TenantedTestCase
         });
 
         $this->app->bind(SubmitApplication::class, function ($app, $parameters) {
-            return new FakeSubmitApplication($parameters['application'], $parameters['lenderSlug']);
+            return new FakeSubmitApplication($parameters['application']);
         });
 
         /** @var \App\Models\Application\Application $application */
@@ -103,7 +107,7 @@ class LenderSubmitServiceTest extends TenantedTestCase
             ->json('message');
 
         $this->assertEquals(1, $application->lenderSubmissions()->active()->count());
-        $this->assertNotEmpty($application->getActiveLenderSubmissionFromLenderSlug('api-personal-now-finance'));
+        $this->assertNotEmpty($application->getActiveLenderSubmissionFromLender($lender));
         $this->assertSame('Lender Submission Successful', $message);
 
         Event::assertDispatched(
@@ -126,6 +130,7 @@ class LenderSubmitServiceTest extends TenantedTestCase
     {
         Event::fake(TriggeredService::class);
         Bus::fake(LenderSubmitApplication::class);
+        $lender = Lender::firstWhere('slug', LenderSlug::NowFinance->value);
 
         /** @var \App\Models\Application\Application $application */
         $application = Application::factory()->owned()->targetLender()->withLoanSelectedLenderNowFinance()->create();
@@ -144,7 +149,7 @@ class LenderSubmitServiceTest extends TenantedTestCase
             ->json('message');
 
         $this->assertEquals(1, $application->lenderSubmissions()->active()->count());
-        $this->assertNotEmpty($application->getActiveLenderSubmissionFromLenderSlug('api-personal-now-finance'));
+        $this->assertNotEmpty($application->getActiveLenderSubmissionFromLender($lender));
         $this->assertSame('Lender Submission Dispatched', $message);
 
         Event::assertDispatched(
@@ -162,6 +167,7 @@ class LenderSubmitServiceTest extends TenantedTestCase
             EnumAssertions::assertSameEnum(ApplicationStatus::draft(), $application->status);
             EnumAssertions::assertSameEnum(ApplicationStage::submittingToTarget(), $application->stage);
             EnumAssertions::assertSameEnum(LenderSubmissionStatus::lenderSubmissionDispatched(), $application->lenderSubmissions->last()->status);
+
             $this->assertSame('api-personal-now-finance', $application->loan->selected_lender_quote_algorithm_slug);
             $this->assertNull($application->submitted_to_lender_date);
         });
@@ -172,6 +178,7 @@ class LenderSubmitServiceTest extends TenantedTestCase
     {
         Event::fake(TriggeredService::class);
         Bus::fake(LenderSubmitApplication::class);
+        $lender = Lender::firstWhere('slug', LenderSlug::NowFinance->value);
 
         /** @var \App\Models\Application\Application $application */
         $application = Application::factory()->owned()->withLoanSelectedLenderNowFinance()->withInactiveLenderSubmissionsNowFinance()->create();
@@ -189,7 +196,7 @@ class LenderSubmitServiceTest extends TenantedTestCase
             ->assertOk();
 
         $this->assertEquals(1, $application->lenderSubmissions()->active()->count());
-        $this->assertNotEmpty($application->getActiveLenderSubmissionFromLenderSlug('api-personal-now-finance'));
+        $this->assertNotEmpty($application->getActiveLenderSubmissionFromLender($lender));
 
         Event::assertDispatched(
             TriggeredService::class, fn (TriggeredService $e) => $e->eventName === 'run.lenderSubmit'
@@ -214,6 +221,7 @@ class LenderSubmitServiceTest extends TenantedTestCase
     {
         Event::fake(TriggeredService::class);
         Bus::fake(LenderSubmitApplication::class);
+        $lender = Lender::firstWhere('slug', LenderSlug::NowFinance->value);
 
         /** @var \App\Models\Application\Application $application */
         $application = Application::factory()->owned()->withLoanSelectedLenderNowFinance()->withActiveLenderSubmissionsNowFinance()->create();
@@ -233,7 +241,7 @@ class LenderSubmitServiceTest extends TenantedTestCase
             ->assertStatus(400);
 
         $this->assertTrue(
-            $application->getActiveLenderSubmissionFromLenderSlug('api-personal-now-finance')->is($existingLenderSubmission)
+            $application->getActiveLenderSubmissionFromLender($lender)->is($existingLenderSubmission)
         );
         $this->assertEquals(1, $application->lenderSubmissions()->active()->count());
         $this->assertNull($application->submitted_to_lender_date);
@@ -299,6 +307,7 @@ class LenderSubmitServiceTest extends TenantedTestCase
     {
         Event::fake(TriggeredService::class);
         Bus::fake(LenderSubmitApplication::class);
+        $lender = Lender::firstWhere('slug', LenderSlug::NowFinance->value);
 
         /** @var \App\Models\Application\Application $application */
         $application = Application::factory()->owned()->withLoanSelectedLenderNowFinance()->create();
@@ -315,11 +324,8 @@ class LenderSubmitServiceTest extends TenantedTestCase
             ], $this->authenticateAs($this->resolveActor('admin')))
             ->assertOk();
 
-        tap(
-            $application->getActiveLenderSubmissionFromLenderSlug('api-personal-now-finance'),
-            function (LenderSubmission $lenderSubmission) {
-                $this->assertSame('api-personal-now-finance', $lenderSubmission->lender_quote_algorithm_slug);
-            }
+        $this->assertTrue(
+            $application->getActiveLenderSubmissionFromLender($lender)->lender->is($lender)
         );
 
         Event::assertDispatched(
@@ -378,12 +384,14 @@ class LenderSubmitServiceTest extends TenantedTestCase
             new Response(200),
         ]);
 
+        $lender = Lender::firstWhere('slug', LenderSlug::NowFinance->value);
+
         Carbon::setTestNow('2022-08-29');
 
         Event::fake(TriggeredService::class);
 
         $this->app->bind(SubmitApplication::class, function ($app, $parameters) {
-            return new FakeSubmitApplication($parameters['application'], $parameters['lenderSlug'], true);
+            return new FakeSubmitApplication($parameters['application'], true);
         });
 
         /** @var \App\Models\Application\Application $application */
@@ -405,7 +413,7 @@ class LenderSubmitServiceTest extends TenantedTestCase
             TriggeredService::class, fn (TriggeredService $e) => $e->eventName === 'run.lenderSubmit'
         );
 
-        tap($application->getActiveLenderSubmissionFromLenderSlug('api-personal-now-finance'), function (LenderSubmission $lenderSubmission) {
+        tap($application->getActiveLenderSubmissionFromLender($lender), function (LenderSubmission $lenderSubmission) {
             $this->assertSame("reference-{$lenderSubmission->application->id}", $lenderSubmission->external_reference);
 
             $this->assertTrue(Date::today()->isSameDay($lenderSubmission->application->submitted_to_lender_date));
@@ -417,6 +425,7 @@ class LenderSubmitServiceTest extends TenantedTestCase
     {
         Event::fake(TriggeredService::class);
         Bus::fake(LenderSubmitApplication::class);
+        $lender = Lender::firstWhere('slug', LenderSlug::NowFinance->value);
 
         /** @var \App\Models\Application\Application $application */
         $application = Application::factory()->owned()->withLoanSelectedLenderNowFinance()->create([
@@ -435,7 +444,7 @@ class LenderSubmitServiceTest extends TenantedTestCase
             ], $this->authenticateAs($this->resolveActor('admin')))
             ->assertOk();
 
-        $this->assertNotEmpty($application->getActiveLenderSubmissionFromLenderSlug('api-personal-now-finance'));
+        $this->assertNotEmpty($application->getActiveLenderSubmissionFromLender($lender));
 
         Event::assertDispatched(
             TriggeredService::class, fn (TriggeredService $e) => $e->eventName === 'run.lenderSubmit'
@@ -520,7 +529,7 @@ class LenderSubmitServiceTest extends TenantedTestCase
         Event::fake(TriggeredService::class);
 
         $this->app->bind(SubmitApplication::class, function ($app, $parameters) {
-            return new FakeSubmitApplication($parameters['application'], $parameters['lenderSlug'], false);
+            return new FakeSubmitApplication($parameters['application'], false);
         });
 
         /** @var \App\Models\Application\Application $application */
@@ -574,6 +583,7 @@ class LenderSubmitServiceTest extends TenantedTestCase
             ->assertOk();
 
         $this->assertEquals(1, $application->lenderSubmissions()->active()->count());
+        $this->assertEquals(2, $application->lenderSubmissions()->count());
 
         Event::assertDispatched(
             TriggeredService::class, fn (TriggeredService $e) => $e->eventName === 'run.lenderSubmit'
@@ -603,12 +613,14 @@ class LenderSubmitServiceTest extends TenantedTestCase
             new Response(200),
         ]);
 
+        $lender = Lender::firstWhere('slug', LenderSlug::NowFinance->value);
+
         Carbon::setTestNow('2022-08-29');
 
         Event::fake(TriggeredService::class);
 
         $this->app->bind(SubmitApplication::class, function ($app, $parameters) {
-            return new FakeSubmitApplication($parameters['application'], $parameters['lenderSlug']);
+            return new FakeSubmitApplication($parameters['application']);
         });
 
         /** @var \App\Models\Application\Application $application */
@@ -624,7 +636,7 @@ class LenderSubmitServiceTest extends TenantedTestCase
             ->json('message');
 
         $this->assertEquals(1, $application->lenderSubmissions()->active()->count());
-        $this->assertNotEmpty($application->getActiveLenderSubmissionFromLenderSlug('api-personal-now-finance'));
+        $this->assertNotEmpty($application->getActiveLenderSubmissionFromLender($lender));
         $this->assertSame('Lender Submission Successful', $message);
 
         Event::assertDispatched(
@@ -649,12 +661,14 @@ class LenderSubmitServiceTest extends TenantedTestCase
             new Response(200),
         ]);
 
+        $lender = Lender::firstWhere('slug', LenderSlug::NowFinance->value);
+
         Carbon::setTestNow('2022-08-29');
 
         Event::fake(TriggeredService::class);
 
         $this->app->bind(SubmitApplication::class, function ($app, $parameters) {
-            return new FakeSubmitApplication($parameters['application'], $parameters['lenderSlug']);
+            return new FakeSubmitApplication($parameters['application']);
         });
 
         /** @var \App\Models\Application\Application $application */
@@ -680,7 +694,7 @@ class LenderSubmitServiceTest extends TenantedTestCase
             });
 
         $this->assertEquals(1, $application->lenderSubmissions()->active()->count());
-        $this->assertNotEmpty($application->getActiveLenderSubmissionFromLenderSlug('api-personal-now-finance'));
+        $this->assertNotEmpty($application->getActiveLenderSubmissionFromLender($lender));
 
         Event::assertDispatched(
             TriggeredService::class, fn (TriggeredService $e) => $e->eventName === 'run.lenderSubmit'
@@ -703,10 +717,12 @@ class LenderSubmitServiceTest extends TenantedTestCase
             new Response(200),
         ]);
 
+        $lender = Lender::firstWhere('slug', LenderSlug::NowFinance->value);
+
         Event::fake(TriggeredService::class);
 
         $this->app->bind(SubmitApplication::class, function ($app, $parameters) {
-            return new FakeSubmitApplication($parameters['application'], $parameters['lenderSlug'], false);
+            return new FakeSubmitApplication($parameters['application'], false);
         });
 
         /** @var \App\Models\Application\Application $application */
@@ -722,7 +738,7 @@ class LenderSubmitServiceTest extends TenantedTestCase
             ->json('message');
 
         $this->assertEquals(1, $application->lenderSubmissions()->active()->count());
-        $this->assertNotEmpty($application->getActiveLenderSubmissionFromLenderSlug('api-personal-now-finance'));
+        $this->assertNotEmpty($application->getActiveLenderSubmissionFromLender($lender));
         $this->assertSame('Lender Submission Failed', $message);
 
         Event::assertDispatched(
@@ -744,6 +760,8 @@ class LenderSubmitServiceTest extends TenantedTestCase
         Event::fake(TriggeredService::class);
         Bus::fake(LenderSubmitApplication::class);
 
+        $lender = Lender::firstWhere('slug', LenderSlug::NowFinance->value);
+
         /** @var \App\Models\Application\Application $application */
         $application = Application::factory()->owned()->targetLender()->withLoanSelectedLenderNowFinance()->create();
 
@@ -761,7 +779,7 @@ class LenderSubmitServiceTest extends TenantedTestCase
             ->json('message');
 
         $this->assertEquals(1, $application->lenderSubmissions()->active()->count());
-        $this->assertNotEmpty($application->getActiveLenderSubmissionFromLenderSlug('api-personal-now-finance'));
+        $this->assertNotEmpty($application->getActiveLenderSubmissionFromLender($lender));
         $this->assertSame('Lender Submission Dispatched', $message);
 
         Event::assertDispatched(
@@ -793,7 +811,7 @@ class LenderSubmitServiceTest extends TenantedTestCase
         Event::fake(TriggeredService::class);
 
         $this->app->bind(SubmitApplication::class, function ($app, $parameters) {
-            return new FakeSubmitApplication($parameters['application'], $parameters['lenderSlug'], false);
+            return new FakeSubmitApplication($parameters['application'], false);
         });
 
         /** @var \App\Models\Application\Application $application */
@@ -837,15 +855,14 @@ class LenderSubmitServiceTest extends TenantedTestCase
         Event::fake(TriggeredService::class);
 
         $this->app->bind(SubmitApplication::class, function ($app, $parameters) {
-            return new FakeSubmitApplication($parameters['application'], $parameters['lenderSlug']);
+            return new FakeSubmitApplication($parameters['application']);
         });
 
         /** @var \App\Models\Application\Application $application */
         $application = Application::factory()->targetAssister()->withLoanSelectedLenderNowFinance()->create();
 
         /** @var \App\Models\Application\LenderSubmission $previousLenderSubmission */
-        $previousLenderSubmission = LenderSubmission::factory()->submissionFailedActiveLenderNowFinance()
-            ->create();
+        $previousLenderSubmission = LenderSubmission::factory()->submissionFailedActiveLenderNowFinance()->create();
         $previousLenderSubmission->application()->associate($application)->save();
 
         $message = $this
@@ -875,15 +892,6 @@ class LenderSubmitServiceTest extends TenantedTestCase
         });
     }
 
-    public function lenderProvider(): iterable
-    {
-        yield 'Now Finance' => ['api-personal-now-finance', 'withLoanSelectedLenderNowFinance', '', SubmitApplication::class];
-        yield 'Plenti' => ['api-personal-plenti', 'withLoanSelectedLenderPlenti', 'consumerIndividual', PlentiSubmitApp::class];
-        yield 'Society One' => ['api-personal-society-one', 'withLoanSelectedLenderSocietyOne', '', SocietyOneSubmitApplication::class];
-        yield 'Pepper Commercial' => ['nod-asset-pepper', 'withLoanSelectedLenderPepperCommercial', '', PepperSubmitCommercialApp::class];
-        yield 'Pepper Consumer' => ['nod-asset-pepper-consumer', 'withLoanSelectedLenderPepperConsumer', '', PepperSubmitConsumerApp::class];
-    }
-
     /**
      * @test
      *
@@ -903,7 +911,7 @@ class LenderSubmitServiceTest extends TenantedTestCase
         Event::fake(TriggeredService::class);
 
         $this->app->bind($lenderClass, function ($app, $parameters) {
-            return new FakeSubmitApplication($parameters['application'], $parameters['lenderSlug'], false);
+            return new FakeSubmitApplication($parameters['application'], false);
         });
 
         $states = [
@@ -962,7 +970,7 @@ class LenderSubmitServiceTest extends TenantedTestCase
         Event::fake(TriggeredService::class);
 
         $this->app->bind(SocietyOneSubmitApplication::class, function ($app, $parameters) {
-            return new FakeSubmitApplication($parameters['application'], $parameters['lenderSlug'], false);
+            return new FakeSubmitApplication($parameters['application'], false);
         });
 
         $states = [
@@ -1009,5 +1017,14 @@ class LenderSubmitServiceTest extends TenantedTestCase
         return array_merge(parent::authenticateAs($user, $password), [
             'X-Request-ID' => 'lender-test',
         ]);
+    }
+
+    public function lenderProvider(): iterable
+    {
+        yield 'Now Finance' => ['api-personal-now-finance', 'withLoanSelectedLenderNowFinance', '', SubmitApplication::class];
+        yield 'Plenti' => ['api-personal-plenti', 'withLoanSelectedLenderPlenti', 'consumerIndividual', PlentiSubmitApp::class];
+        yield 'Society One' => ['api-personal-society-one', 'withLoanSelectedLenderSocietyOne', '', SocietyOneSubmitApplication::class];
+        yield 'Pepper Commercial' => ['nod-asset-pepper', 'withLoanSelectedLenderPepperCommercial', '', PepperSubmitCommercialApp::class];
+        yield 'Pepper Consumer' => ['nod-asset-pepper-consumer', 'withLoanSelectedLenderPepperConsumer', '', PepperSubmitConsumerApp::class];
     }
 }

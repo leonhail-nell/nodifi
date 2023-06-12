@@ -14,9 +14,9 @@ class SubmitApplication extends BaseApi
 
     public string $endpoint = 'test-endpoint';
 
-    public function __construct(Application $application, string $lenderSlug, bool $success = true)
+    public function __construct(Application $application, bool $success = true)
     {
-        parent::__construct($application, $lenderSlug);
+        parent::__construct($application);
 
         $this->success = $success;
     }

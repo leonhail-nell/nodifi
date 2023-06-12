@@ -2,6 +2,7 @@
 
 namespace Database\Factories\Application;
 
+use App\Enums\YesNo;
 use App\Models\Application\Application;
 use App\Models\Application\Business;
 use App\Models\Application\Loan;
@@ -67,6 +68,34 @@ class LoanFactory extends Factory
             'actual_total_amount_financed' => $this->faker->randomFloat(),
             'lender_pepper_risk_tier' => $this->faker->randomElement(config('values.lenders.pepper.risk_tier')),
         ];
+    }
+
+    public function commercial()
+    {
+        return $this->state(fn () => [
+            'finance_for_business_purposes' => YesNo::Yes->value,
+        ]);
+    }
+
+    public function consumer()
+    {
+        return $this->state(fn () => [
+            'finance_for_business_purposes' => YesNo::No->value,
+        ]);
+    }
+
+    public function secured()
+    {
+        return $this->state(fn () => [
+            'loan_type' => (string) LoanType::assetFinance(),
+        ]);
+    }
+
+    public function unsecured()
+    {
+        return $this->state(fn () => [
+            'loan_type' => (string) LoanType::unsecured(),
+        ]);
     }
 
     public function consumerIndividual()
@@ -480,13 +509,6 @@ class LoanFactory extends Factory
     {
         return $this->state(fn () => [
             'application_id' => $application ?: Application::factory(),
-        ]);
-    }
-
-    public function unsecured()
-    {
-        return $this->state(fn () => [
-            'loan_type' => (string) LoanType::unsecured(),
         ]);
     }
 

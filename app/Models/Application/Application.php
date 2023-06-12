@@ -992,14 +992,9 @@ class Application extends Model
         return $resource;
     }
 
-    public function getActiveLenderSubmissionFromLenderSlug(string $lenderSlug): ?LenderSubmission
+    public function getActiveLenderSubmissionFromLender(Lender $lender): ?LenderSubmission
     {
-        return $this->lenderSubmissions()->active()
-            ->join('lender_quote_algorithms as lqa', 'lqa.lender_id', '=', 'lender_submissions.lender_id')
-            ->where('lqa.slug', $lenderSlug)
-            ->select('lender_submissions.*')
-            ->with('lender')
-            ->first();
+        return $this->lenderSubmissions()->active()->with('lender')->firstWhere('lender_id', $lender->id);
     }
 
     public function getSalesforceReferralTypeAttribute(): string

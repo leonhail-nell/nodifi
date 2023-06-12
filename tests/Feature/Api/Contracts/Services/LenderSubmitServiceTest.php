@@ -28,7 +28,7 @@ class LenderSubmitServiceTest extends TenantedTestCase
         Event::fake(TriggeredService::class);
 
         $this->app->bind(SubmitApplication::class, function ($app, $parameters) {
-            return new FakeSubmitApplication($parameters['application'], $parameters['lenderSlug']);
+            return new FakeSubmitApplication($parameters['application']);
         });
 
         /** @var \App\Models\Application\Application $application */

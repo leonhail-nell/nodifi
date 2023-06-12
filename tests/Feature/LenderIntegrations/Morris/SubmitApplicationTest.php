@@ -3,9 +3,11 @@
 namespace Tests\Feature\LenderIntegrations\Morris;
 
 use App\Box\Box;
+use App\Enums\LenderSlug;
 use App\Mail\SendMail;
 use App\Models\Application\Application;
 use App\Models\Application\Connector;
+use App\Models\Application\Lender;
 use Closure;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Carbon;
@@ -49,10 +51,14 @@ class SubmitApplicationTest extends TenantedTestCase
         $user = $this->resolveActor('user');
 
         /** @var \App\Models\Application\Application */
-        $application = Application::factory()->targetAssister()->withFlowStatuses()->consumerIndividual()->create();
+        $application = Application::factory()
+            ->targetAssister()
+            ->withFlowStatuses()
+            ->commercialEntity()
+            ->create();
 
         $application->loan()->update([
-            'selected_lender_quote_algorithm_slug' => 'nod-asset-morris',
+            'actual_lender_id' => Lender::where('slug', LenderSlug::Morris->value)->value('id'),
         ]);
 
         Storage::putFileAs($application->file_path, UploadedFile::fake()->create('morris_sample.txt'), 'morris_sample.txt');
@@ -80,18 +86,18 @@ class SubmitApplicationTest extends TenantedTestCase
 
             $attachments = collect($mail->diskAttachments);
 
-            return $mail->data->body['calculationAppName'] == 'Jane Smith'
+            return $mail->data->body['calculationAppName'] == "Vianca's Corporation"
                 && $mail->data->body['brokerName'] == 'Test Broker Name'
                 && $mail->data->body['brokerEmail'] == 'test+broker@morris.nodifi.test'
                 && $mail->data->body['brokerPhone'] == '0498765432'
                 && $mail->data->template == 'emails/templates/morris'
-                && $mail->data->subject == 'Submission - Jane Smith'
+                && $mail->data->subject == "Submission - Vianca's Corporation"
                 && $mail->hasCc('testing.user@nodifi.com.au')
                 && $mail->hasTo('test+submission@morris.nodifi.test')
                 && $attachments->count() === 9
                 // Ensure that the generated PDF document was included, along with the original 8 files
                 && $attachments->contains(function ($value) {
-                    return Str::endsWith($value['path'], '/morris_application_jane_smith_20221202.pdf');
+                    return Str::endsWith($value['path'], "/morris_application_vianca's_corporation_20221202.pdf");
                 })
                 && $attachments->contains(function ($value) {
                     return Str::endsWith($value['path'], '/application-pdf.pdf');
@@ -105,10 +111,10 @@ class SubmitApplicationTest extends TenantedTestCase
         Carbon::setTestNow('2022-12-02 10:00:00');
 
         /** @var \App\Models\Application\Application */
-        $application = Application::factory()->targetAssister()->withFlowStatuses()->consumerIndividual()->create();
+        $application = Application::factory()->targetAssister()->withFlowStatuses()->commercialEntity()->create();
 
         $application->loan()->update([
-            'selected_lender_quote_algorithm_slug' => 'nod-asset-morris',
+            'actual_lender_id' => Lender::where('slug', LenderSlug::Morris->value)->value('id'),
         ]);
 
         $this
@@ -122,17 +128,17 @@ class SubmitApplicationTest extends TenantedTestCase
                 $this->authenticateAs($this->resolveActor('user'))
             )
             ->assertOk()
-            ->assertJsonPath('data.external-reference', 'morris_application_jane_smith_20221202.pdf');
+            ->assertJsonPath('data.external-reference', "morris_application_vianca's_corporation_20221202.pdf");
     }
 
     /** @test */
     public function should_be_able_to_have_external_data_after_successful_submission_morris_lender(): void
     {
         /** @var \App\Models\Application\Application */
-        $application = Application::factory()->targetAssister()->withFlowStatuses()->consumerIndividual()->create();
+        $application = Application::factory()->targetAssister()->withFlowStatuses()->commercialEntity()->create();
 
         $application->loan()->update([
-            'selected_lender_quote_algorithm_slug' => 'nod-asset-morris',
+            'actual_lender_id' => Lender::where('slug', LenderSlug::Morris->value)->value('id'),
         ]);
 
         $this
@@ -156,10 +162,10 @@ class SubmitApplicationTest extends TenantedTestCase
         Carbon::setTestNow('2022-12-02 10:00:00');
 
         /** @var \App\Models\Application\Application */
-        $application = Application::factory()->targetAssister()->withFlowStatuses()->consumerIndividual()->create();
+        $application = Application::factory()->targetAssister()->withFlowStatuses()->commercialEntity()->create();
 
         $application->loan()->update([
-            'selected_lender_quote_algorithm_slug' => 'nod-asset-morris',
+            'actual_lender_id' => Lender::where('slug', LenderSlug::Morris->value)->value('id'),
         ]);
 
         Storage::putFileAs($application->file_path, UploadedFile::fake()->create('morris_sample.txt'), 'morris_sample.txt');
@@ -193,7 +199,7 @@ class SubmitApplicationTest extends TenantedTestCase
         Storage::assertMissing("{$application->file_path}/morris_sample.png");
         Storage::assertMissing("{$application->file_path}/morris_sample.jpeg");
         Storage::assertMissing("{$application->file_path}/morris_sample.jpg");
-        Storage::assertMissing("{$application->file_path}/morris_application_jane_smith_20221202.pdf");
+        Storage::assertMissing("{$application->file_path}/morris_application_vianca's_application_20221202.pdf");
         Storage::assertMissing("application-pdf/{$application->guid}/application-pdf.pdf");
     }
 
@@ -203,10 +209,10 @@ class SubmitApplicationTest extends TenantedTestCase
         Carbon::setTestNow('2022-12-02 10:00:00');
 
         /** @var \App\Models\Application\Application */
-        $application = Application::factory()->targetAssister()->withFlowStatuses()->consumerIndividual()->create();
+        $application = Application::factory()->targetAssister()->withFlowStatuses()->commercialEntity()->create();
 
         $application->loan()->update([
-            'selected_lender_quote_algorithm_slug' => 'nod-asset-morris',
+            'actual_lender_id' => Lender::where('slug', LenderSlug::Morris->value)->value('id'),
         ]);
 
         Storage::putFileAs($application->file_path, UploadedFile::fake()->create('morris_sample.txt'), 'morris_sample.txt');
@@ -240,7 +246,7 @@ class SubmitApplicationTest extends TenantedTestCase
         Storage::assertExists("{$application->file_path}/morris_sample.png");
         Storage::assertExists("{$application->file_path}/morris_sample.jpeg");
         Storage::assertExists("{$application->file_path}/morris_sample.jpg");
-        Storage::assertExists("{$application->file_path}/morris_application_jane_smith_20221202.pdf");
+        Storage::assertExists("{$application->file_path}/morris_application_vianca's_corporation_20221202.pdf");
         Storage::assertExists("application-pdf/{$application->guid}/application-pdf.pdf");
     }
 
@@ -280,25 +286,25 @@ class SubmitApplicationTest extends TenantedTestCase
 
             $attachments = collect($mail->diskAttachments);
 
-            return $mail->data->body['calculationAppName'] == 'Jane Smith'
+            return $mail->data->body['calculationAppName'] == "Vianca's Corporation"
                 && $mail->data->body['brokerName'] == ($requiresConnector ? 'morris factory broker name' : 'Test Broker Name')
                 && $mail->data->body['brokerEmail'] == ($requiresConnector ? 'morris factory broker email' : 'test+broker@morris.nodifi.test')
                 && $mail->data->body['brokerPhone'] == ($requiresConnector ? 'morris factory broker phone' : '0498765432')
                 && $mail->data->template == 'emails/templates/morris'
-                && $mail->data->subject == 'Submission - Jane Smith'
+                && $mail->data->subject == "Submission - Vianca's Corporation"
                 && $mail->hasCc('testing.user@nodifi.com.au')
                 && $mail->hasTo('test+submission@morris.nodifi.test')
                 && $attachments->count() === 2
                 // Ensure that the generated PDF document was attached
                 && $attachments->contains(function ($value) {
-                    return Str::endsWith($value['path'], '/morris_application_jane_smith_20221202.pdf');
+                    return Str::endsWith($value['path'], "/morris_application_vianca's_corporation_20221202.pdf");
                 })
                 && $attachments->contains(function ($value) {
                     return Str::endsWith($value['path'], '/application-pdf.pdf');
                 });
         });
 
-        Storage::assertMissing("{$application->file_path}/morris_application_jane_smith_20221202.pdf");
+        Storage::assertMissing("{$application->file_path}/morris_application_vianca's_corporation_20221202.pdf");
         Storage::assertMissing("application-pdf/{$application->guid}/application-pdf.pdf");
     }
 
@@ -308,10 +314,10 @@ class SubmitApplicationTest extends TenantedTestCase
         Carbon::setTestNow('2022-12-02 10:00:00');
 
         /** @var \App\Models\Application\Application */
-        $application = Application::factory()->targetAssister()->withFlowStatuses()->consumerIndividual()->create();
+        $application = Application::factory()->targetAssister()->withFlowStatuses()->commercialEntity()->create();
 
         $application->loan()->update([
-            'selected_lender_quote_algorithm_slug' => 'nod-asset-morris',
+            'actual_lender_id' => Lender::where('slug', LenderSlug::Morris->value)->value('id'),
         ]);
 
         $application->box()->update(['folder' => null]);
@@ -348,7 +354,7 @@ class SubmitApplicationTest extends TenantedTestCase
         Storage::assertExists("{$application->file_path}/morris_sample.png");
         Storage::assertExists("{$application->file_path}/morris_sample.jpeg");
         Storage::assertExists("{$application->file_path}/morris_sample.jpg");
-        Storage::assertExists("{$application->file_path}/morris_application_jane_smith_20221202.pdf");
+        Storage::assertExists("{$application->file_path}/morris_application_vianca's_corporation_20221202.pdf");
         Storage::assertExists("application-pdf/{$application->guid}/application-pdf.pdf");
     }
 
@@ -362,12 +368,12 @@ class SubmitApplicationTest extends TenantedTestCase
                 $connector = Connector::factory()->active()->morris()->create();
                 $connector->owner()->associate($user)->save();
 
-                $application = Application::factory()->targetLender()->withFlowStatuses()->consumerIndividual()->create([
+                $application = Application::factory()->targetLender()->withFlowStatuses()->commercialEntity()->create([
                     'owner_user_id' => $user,
                 ]);
 
                 $application->loan()->update([
-                    'selected_lender_quote_algorithm_slug' => 'nod-asset-morris',
+                    'actual_lender_id' => Lender::where('slug', LenderSlug::Morris->value)->value('id'),
                 ]);
 
                 return $application;
@@ -376,10 +382,10 @@ class SubmitApplicationTest extends TenantedTestCase
         ];
         yield 'Assister' => [
             function () {
-                $application = Application::factory()->targetAssister()->withFlowStatuses()->consumerIndividual()->create();
+                $application = Application::factory()->targetAssister()->withFlowStatuses()->commercialEntity()->create();
 
                 $application->loan()->update([
-                    'selected_lender_quote_algorithm_slug' => 'nod-asset-morris',
+                    'actual_lender_id' => Lender::where('slug', LenderSlug::Morris->value)->value('id'),
                 ]);
 
                 return $application;
@@ -394,12 +400,12 @@ class SubmitApplicationTest extends TenantedTestCase
                 $connector = Connector::factory()->active()->morris()->create();
                 $connector->owner()->associate($user)->save();
 
-                $application = Application::factory()->withFlowStatuses()->consumerIndividual()->create([
+                $application = Application::factory()->withFlowStatuses()->commercialEntity()->create([
                     'owner_user_id' => $user,
                 ]);
 
                 $application->loan()->update([
-                    'selected_lender_quote_algorithm_slug' => 'nod-asset-morris',
+                    'actual_lender_id' => Lender::where('slug', LenderSlug::Morris->value)->value('id'),
                 ]);
 
                 return $application;

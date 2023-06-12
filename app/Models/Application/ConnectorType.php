@@ -7,6 +7,7 @@ use App\Models\Application\Concerns\SupportsFeatures;
 use App\Models\Model;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class ConnectorType extends Model
 {
@@ -49,6 +50,11 @@ class ConnectorType extends Model
         'lender_submission_flow_slug' => 'string',
         'active' => 'boolean',
     ];
+
+    public function lender(): BelongsTo
+    {
+        return $this->belongsTo(Lender::class);
+    }
 
     /**
      * @param  \App\Models\Application\LenderQuoteAlgorithm|string  $lenderQuoteAlgorithm

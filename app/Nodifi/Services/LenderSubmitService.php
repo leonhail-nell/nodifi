@@ -2,16 +2,7 @@
 
 namespace App\Nodifi\Services;
 
-use App\Jobs\LenderSubmitApplication as LenderSubmitApplicationJob;
-use App\Lenders\Exceptions\LenderSubmissionException;
-use App\Lenders\Integrations\MoneyPlace\SubmitApplication as MoneyPlaceSubmitApplication;
-use App\Lenders\Integrations\Morris\SubmitApplication as MorrisSubmitApplication;
-use App\Lenders\Integrations\NowFinance\SubmitApplication as NowFinanceSubmitApplication;
-use App\Lenders\Integrations\Pepper\Commercial\SubmitApplication as PepperCommercialSubmitApplication;
-use App\Lenders\Integrations\Pepper\Consumer\SubmitApplication as PepperConsumerSubmitApplication;
-use App\Lenders\Integrations\Plenti\SubmitApplication as PlentiSubmitApplication;
-use App\Lenders\Integrations\SocietyOne\SubmitApplicationFactory as SocietyOneSubmitApplicationFactory;
-use App\Lenders\Integrations\Wisr\SubmitApplication as WisrSubmitApplication;
+use App\Lender\Submit;
 use App\Models\Application\Application;
 use App\Models\Application\LenderSubmission;
 use App\Nodifi\ApplicationSubmitService;
@@ -110,8 +101,7 @@ class LenderSubmitService extends ApplicationSubmitService
     {
         return $this->application->lenderSubmissions()->save(
             LenderSubmission::make()->forceFill([
-                'lender_id' => $this->application->selectionLenderQuoteAlgorithm()->lender->id,
-                'lender_quote_algorithm_slug' => $this->application->selectionLenderQuoteAlgorithm()->slug,
+                'lender_id' => $this->application->loan->actualLender->id,
                 'active' => 1,
             ])
         );
@@ -119,33 +109,16 @@ class LenderSubmitService extends ApplicationSubmitService
 
     private function submitToLender(Application $application, LenderSubmission $lenderSubmission)
     {
-        $lenderSlug = $this->application->selectionLenderQuoteAlgorithm()->slug;
-
-        $submitApplicationClass = match ($lenderSlug) {
-            'api-personal-now-finance' => NowFinanceSubmitApplication::class,
-            'api-personal-society-one' => SocietyOneSubmitApplicationFactory::class,
-            'nod-asset-morris' => MorrisSubmitApplication::class,
-            'api-personal-plenti', 'nod-asset-plenti' => PlentiSubmitApplication::class,
-            'nod-asset-pepper' => PepperCommercialSubmitApplication::class,
-            'nod-asset-pepper-consumer' => PepperConsumerSubmitApplication::class,
-            'nod-asset-wisr-auto', 'nod-personal-wisr' => WisrSubmitApplication::class,
-            'api-money-place' => MoneyPlaceSubmitApplication::class,
-            default => throw LenderSubmissionException::unhandledLender($lenderSlug),
-        };
-
-        if (! $this->application->target?->equals(ApplicationTarget::assister())) {
-            $lenderSubmission->update([
-                'status' => LenderSubmissionStatus::lenderSubmissionDispatched(),
-            ]);
-        }
-
-        LenderSubmitApplicationJob::dispatch($application, $lenderSlug, $submitApplicationClass, auth()->user());
+        Submit::loan($application)
+            ->withLenderSubmission($lenderSubmission)
+            ->forUser(static::$request->user())
+            ->now();
     }
 
     private function checkActiveLenderSubmission()
     {
-        $lenderSubmission = $this->application->getActiveLenderSubmissionFromLenderSlug(
-            $this->application->selectionLenderQuoteAlgorithm()->slug
+        $lenderSubmission = $this->application->getActiveLenderSubmissionFromLender(
+            $this->application->loan->actualLender
         );
 
         if (empty($lenderSubmission) || empty($lenderSubmission->status)) {

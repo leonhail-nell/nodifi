@@ -14,132 +14,134 @@
 
 namespace Database\Seeders\Lenders;
 
+use App\Enums;
+
 class LendersBaseData
 {
     public const DATA = [
         [
             'name' => 'Other',
-            'slug' => 'other',
+            'slug' => Enums\LenderSlug::Other->value,
             'logo' => 'lender-logo-other',
         ],
         [
             'name' => 'Angle',
-            'slug' => 'angle',
+            'slug' => Enums\LenderSlug::Angle->value,
             'logo' => 'lender-logo-angle',
         ],
         [
             'name' => 'ANZ',
-            'slug' => 'anz',
+            'slug' => Enums\LenderSlug::ANZ->value,
             'logo' => 'lender-logo-anz',
         ],
         [
             'name' => 'Macquarie',
-            'slug' => 'macquarie',
+            'slug' => Enums\LenderSlug::Macquarie->value,
             'logo' => 'lender-logo-mcquarie',
         ],
         [
             'name' => 'Pepper',
-            'slug' => 'pepper',
+            'slug' => Enums\LenderSlug::Pepper->value,
             'logo' => 'lender-logo-pepper',
         ],
         [
             'name' => 'Metro',
-            'slug' => 'metro',
+            'slug' => Enums\LenderSlug::Metro->value,
             'logo' => 'lender-logo-metro',
         ],
         [
             'name' => 'Capital',
-            'slug' => 'capital',
+            'slug' => Enums\LenderSlug::Capital->value,
             'logo' => 'lender-logo-capital',
         ],
         [
             'name' => 'First Mac',
-            'slug' => 'first-mac',
+            'slug' => Enums\LenderSlug::FirstMac->value,
             'logo' => 'lender-logo-firstmac',
         ],
         [
             'name' => 'NAB',
-            'slug' => 'nab',
+            'slug' => Enums\LenderSlug::NAB->value,
             'logo' => 'lender-logo-nab',
         ],
         [
             'name' => 'Westpac',
-            'slug' => 'westpac',
+            'slug' => Enums\LenderSlug::Westpac->value,
             'logo' => 'lender-logo-westpac',
         ],
         [
             'name' => 'Plenti',
-            'slug' => 'plenti',
+            'slug' => Enums\LenderSlug::Plenti->value,
             'logo' => 'lender-logo-plenti',
         ],
         [
             'name' => 'Liberty',
-            'slug' => 'liberty',
+            'slug' => Enums\LenderSlug::Liberty->value,
             'logo' => 'lender-logo-liberty',
         ],
         [
             'name' => 'AMMF',
-            'slug' => 'ammf',
+            'slug' => Enums\LenderSlug::AMMF->value,
             'logo' => 'lender-logo-ammf',
         ],
         [
             'name' => 'AFS',
-            'slug' => 'afs',
+            'slug' => Enums\LenderSlug::AFS->value,
             'logo' => 'lender-logo-afs',
         ],
         [
             'name' => 'Latitude',
-            'slug' => 'latitude',
+            'slug' => Enums\LenderSlug::Latitude->value,
             'logo' => 'lender-logo-latitude',
         ],
         [
             'name' => 'Wisr',
-            'slug' => 'wisr',
+            'slug' => Enums\LenderSlug::Wisr->value,
             'logo' => 'lender-logo-wisr',
         ],
         [
             'name' => 'Resimac',
-            'slug' => 'resimac',
+            'slug' => Enums\LenderSlug::Resimac->value,
             'logo' => 'lender-logo-resimac',
         ],
         [
             'name' => 'Morris',
-            'slug' => 'morris',
+            'slug' => Enums\LenderSlug::Morris->value,
             'logo' => 'lender-logo-morris',
         ],
         [
             'name' => 'Society One',
-            'slug' => 'society-one',
+            'slug' => Enums\LenderSlug::SocietyOne->value,
             'logo' => 'lender-logo-society',
         ],
         [
             'name' => 'Now Finance',
-            'slug' => 'now-finance',
+            'slug' => Enums\LenderSlug::NowFinance->value,
             'logo' => 'lender-logo-nowfinance',
         ],
         [
             'name' => 'Grow',
-            'slug' => 'grow',
+            'slug' => Enums\LenderSlug::Grow->value,
             'logo' => 'lender-logo-grow',
         ],
         [
             'name' => 'Flexi Commercial',
-            'slug' => 'flexi',
+            'slug' => Enums\LenderSlug::FlexiCommercial->value,
             'logo' => 'lender-logo-flexicomm',
         ],
         [
             'name' => 'Selfco Leasing',
-            'slug' => 'selfco',
+            'slug' => Enums\LenderSlug::SelfcoLeasing->value,
             'logo' => 'lender-logo-selfco',
         ],
         [
             'name' => 'Finance One Commercial',
-            'slug' => 'finance-one',
+            'slug' => Enums\LenderSlug::FinanceOneCommercial->value,
             'logo' => 'lender-logo-financeone',
         ],
         [
             'name' => 'Money Place',
-            'slug' => 'money-place',
+            'slug' => Enums\LenderSlug::MoneyPlace->value,
             'logo' => 'lender-logo-moneyplace',
         ],
     ];

@@ -166,7 +166,7 @@ class LenderFlowServiceTest extends TenantedTestCase
             ])
             ->assertStatus(422)
             ->assertJson([
-                'message' => CredentialsException::noLenderQuoteAlgorithm()->getMessage(),
+                'message' => CredentialsException::noLenderSelected()->getMessage(),
             ]);
 
         Event::assertDispatched(
@@ -197,7 +197,7 @@ class LenderFlowServiceTest extends TenantedTestCase
             ])
             ->assertStatus(422)
             ->assertJson([
-                'message' => CredentialsException::noAssociatedConnectorType()->getMessage(),
+                'message' => CredentialsException::noActiveCredentials()->getMessage(),
             ]);
 
         Event::assertDispatched(

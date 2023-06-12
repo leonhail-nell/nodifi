@@ -55,7 +55,7 @@ class SubmitApplication extends BaseApi implements SubmitsApplications
             $this->expenses = $application->expenses()->get();
             $this->appType = ($this->calculation->application_type == 'Consumer - Joint') ? 'joint' : 'individual';
             $this->termGroup = "{$this->termGroup}{$this->appType}";
-            $this->termSlugs = data_get($this->enums, "terms.{$this->loanType}.{$this->appType}");
+            $this->termSlugs = data_get($this->enums, "terms.personal.{$this->appType}");
 
             //run access Seeker
             $accessSeeker = new AccessSeeker($application, $this->enums);

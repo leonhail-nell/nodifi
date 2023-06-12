@@ -1,0 +1,135 @@
+<?php
+
+namespace Tests\Feature\Lenders;
+
+use App\Enums\LenderSlug;
+use App\Lender\Submission\PendingSubmission;
+use App\Lender\Submit;
+use App\Lenders\Integrations\MoneyPlace\SubmitApplication as SubmitMoneyPlace;
+use App\Lenders\Integrations\Morris\SubmitApplication as SubmitMorris;
+use App\Lenders\Integrations\NowFinance\SubmitApplication as SubmitNowFinance;
+use App\Lenders\Integrations\Pepper\Commercial\SubmitApplication as SubmitPepperCommercial;
+use App\Lenders\Integrations\Pepper\Consumer\SubmitApplication as SubmitPepperConsumer;
+use App\Lenders\Integrations\Plenti\SubmitApplication as SubmitPlenti;
+use App\Lenders\Integrations\SocietyOne\SubmitApplicationFactory as SubmitSocietyOne;
+use App\Lenders\Integrations\Wisr\SubmitApplication as SubmitWisr;
+use App\Models\Application\Application;
+use App\Models\Application\Lender;
+use App\Models\Application\Loan;
+use Tests\TenantedTestCase;
+
+class PendingSubmissionTest extends TenantedTestCase
+{
+    /**
+     * @test
+     *
+     * @dataProvider submissionClassProvider
+     *
+     * @param  class-string<\App\Lenders\SubmitsApplications>  $loanType
+     */
+    public function it_resolves_the_correct_submission_class(
+        LenderSlug $lender,
+        string $applicantType,
+        string $loanType,
+        string $submissionClass
+    ) {
+        $application = Application::factory()
+            ->targetLender()
+            ->has(Loan::factory([
+                'actual_lender_id' => Lender::where('slug', $lender->value)->value('id'),
+            ])->{$applicantType}()->{$loanType}())
+            ->create();
+
+        $this->assertSame(
+            $submissionClass,
+            (new PendingSubmission($application))->submissionClass
+        );
+
+        // This is really a wrapper to the underlying factory class, but good to test the access path
+        $this->assertSame(
+            $submissionClass,
+            Submit::loan($application)->submissionClass
+        );
+    }
+
+    public function submissionClassProvider(): iterable
+    {
+        //
+        // Secured submission types
+        //
+
+        yield 'MoneyPlace - Secured' => [
+            LenderSlug::MoneyPlace,
+            'consumer',
+            'secured',
+            SubmitMoneyPlace::class,
+        ];
+
+        yield 'Morris - Secured' => [
+            LenderSlug::Morris,
+            'commercial',
+            'secured',
+            SubmitMorris::class,
+        ];
+
+        yield 'Pepper Commercial - Secured' => [
+            LenderSlug::Pepper,
+            'commercial',
+            'secured',
+            SubmitPepperCommercial::class,
+        ];
+
+        yield 'Pepper Consumer - Secured' => [
+            LenderSlug::Pepper,
+            'consumer',
+            'secured',
+            SubmitPepperConsumer::class,
+        ];
+
+        yield 'Plenti Consumer - Secured' => [
+            LenderSlug::Plenti,
+            'consumer',
+            'secured',
+            SubmitPlenti::class,
+        ];
+
+        yield 'Wisr Consumer - Secured' => [
+            LenderSlug::Wisr,
+            'consumer',
+            'secured',
+            SubmitWisr::class,
+        ];
+
+        //
+        // Unsecured submission types
+        //
+
+        yield 'Now Finance Consumer - Unsecured' => [
+            LenderSlug::NowFinance,
+            'consumer',
+            'unsecured',
+            SubmitNowFinance::class,
+        ];
+
+        yield 'Plenti Consumer - Unsecured' => [
+            LenderSlug::Plenti,
+            'consumer',
+            'unsecured',
+            SubmitPlenti::class,
+        ];
+
+        yield 'Society One Consumer - Unsecured' => [
+            LenderSlug::SocietyOne,
+            'consumer',
+            'unsecured',
+            SubmitSocietyOne::class,
+        ];
+
+        yield 'Wisr Consumer - Unsecured' => [
+            LenderSlug::Wisr,
+            'consumer',
+            'unsecured',
+            SubmitWisr::class,
+        ];
+    }
+}

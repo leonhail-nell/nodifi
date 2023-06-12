@@ -2,6 +2,7 @@
 
 namespace App\Lenders\Integrations\MoneyPlace;
 
+use App\Enums\LenderSlug;
 use App\Lenders\Integrations\MoneyPlace\Actions\ApplicationSubmission\EstimateOfferApplication;
 use App\Lenders\Integrations\MoneyPlace\Actions\ApplicationSubmission\SubmitQuoteApplication;
 use App\Lenders\Integrations\MoneyPlace\Requests\SubmitApplicationRequest;
@@ -19,7 +20,7 @@ class SubmitApplication extends BaseSubmitApplication implements SubmitsApplicat
 {
     protected function lender(): ?Lender
     {
-        return Lender::firstWhere('slug', 'money-place');
+        return Lender::firstWhere('slug', LenderSlug::MoneyPlace->value);
     }
 
     protected function makeRequest(): ?SubmitApplicationRequest

@@ -2,6 +2,7 @@
 
 namespace Database\Seeders;
 
+use Database\Seeders\Lenders\LenderQuoteAlgorithmSeeder;
 use Database\Seeders\Lenders\LenderSeeder;
 use Database\Seeders\Terms\TermSeeder;
 use Illuminate\Database\Seeder;
@@ -22,8 +23,9 @@ class DatabaseSeeder extends Seeder
         $this->call(SoftwaresTableSeeeder::class);
         $this->call(MappingsTableSeeder::class);
         $this->call(TermSeeder::class);
-        $this->call(ConnectorTypesSeeder::class);
         $this->call(LenderSeeder::class);
+        $this->call(ConnectorTypesSeeder::class);
+        $this->call(LenderQuoteAlgorithmSeeder::class);
         $this->call(AssistersTableSeeder::class);
     }
 }

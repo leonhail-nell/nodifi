@@ -2,7 +2,10 @@
 
 namespace Database\Seeders;
 
+use App\Enums\ConnectorTypeFeature;
+use App\Enums\LenderSlug;
 use App\Models\Application\ConnectorType;
+use App\Models\Application\Lender;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Collection;
@@ -27,58 +30,77 @@ class ConnectorTypesSeeder extends Seeder
         return collect([
             [
                 'id' => 1,
+                'lender_id' => Lender::where('slug', LenderSlug::NowFinance->value)->value('id'),
                 'name' => 'Now Finance Submission',
                 'description' => 'Submit a Now Finance finance application.',
                 'slug' => 'connector-submission-now-finance',
                 'lender_submission_flow_slug' => 'lender-submission-now-finance',
+                'features' => ConnectorTypeFeature::ConsumerUnsecured->value,
                 'active' => true,
             ],
             [
                 'id' => 2,
+                'lender_id' => Lender::where('slug', LenderSlug::Plenti->value)->value('id'),
                 'name' => 'Plenti Submission - Secured',
                 'description' => 'Submit a Plenti secured finance application.',
                 'slug' => 'connector-submission-plenti-secured',
                 'lender_submission_flow_slug' => 'lender-submission-plenti',
+                'features' => ConnectorTypeFeature::ConsumerSecured->value,
                 'active' => true,
             ],
             [
                 'id' => 3,
+                'lender_id' => Lender::where('slug', LenderSlug::Plenti->value)->value('id'),
                 'name' => 'Plenti Submission - Unsecured',
                 'description' => 'Submit a Plenti unsecured finance application.',
                 'slug' => 'connector-submission-plenti-unsecured',
                 'lender_submission_flow_slug' => 'lender-submission-plenti',
+                'features' => ConnectorTypeFeature::ConsumerUnsecured->value,
                 'active' => true,
             ],
             [
                 'id' => 4,
+                'lender_id' => Lender::where('slug', LenderSlug::SocietyOne->value)->value('id'),
                 'name' => 'Society One Submission',
                 'description' => 'Submit a Society One finance application.',
                 'slug' => 'connector-submission-society-one',
                 'lender_submission_flow_slug' => 'lender-submission-society-one',
+                'features' => ConnectorTypeFeature::ConsumerUnsecured->value,
                 'active' => true,
             ],
             [
                 'id' => 5,
+                'lender_id' => Lender::where('slug', LenderSlug::Pepper->value)->value('id'),
                 'name' => 'Pepper Submission',
                 'description' => 'Submit a Pepper finance application.',
                 'slug' => 'connector-submission-pepper',
                 'lender_submission_flow_slug' => 'lender-submission-pepper',
+                'features' => array_reduce([
+                    ConnectorTypeFeature::CommercialSecured,
+                    ConnectorTypeFeature::CommercialUnsecured,
+                    ConnectorTypeFeature::ConsumerSecured,
+                    ConnectorTypeFeature::ConsumerUnsecured,
+                ], fn (int $carry, ConnectorTypeFeature $feature) => $carry | $feature->value, 0),
                 'active' => true,
             ],
             [
                 'id' => 6,
+                'lender_id' => Lender::where('slug', LenderSlug::Morris->value)->value('id'),
                 'name' => 'Morris Submission',
                 'description' => 'Submit a Morris finance application.',
                 'slug' => 'connector-submission-morris',
                 'lender_submission_flow_slug' => 'lender-submission-morris',
+                'features' => ConnectorTypeFeature::CommercialSecured->value,
                 'active' => true,
             ],
             [
                 'id' => 7,
+                'lender_id' => Lender::where('slug', LenderSlug::Wisr->value)->value('id'),
                 'name' => 'Wisr Submission',
                 'description' => 'Submit a Wisr finance application.',
                 'slug' => 'connector-submission-wisr',
                 'lender_submission_flow_slug' => 'lender-submission-wisr',
+                'features' => ConnectorTypeFeature::ConsumerSecured->value | ConnectorTypeFeature::ConsumerUnsecured->value,
                 'active' => true,
             ],
             /**
@@ -87,6 +109,7 @@ class ConnectorTypesSeeder extends Seeder
              */
             [
                 'id' => 8,
+                'lender_id' => Lender::where('slug', LenderSlug::Wisr->value)->value('id'),
                 'name' => 'Wisr Submission - Personal',
                 'description' => 'Submit a Wisr personal finance application.',
                 'slug' => 'connector-submission-personal-wisr',
@@ -95,18 +118,22 @@ class ConnectorTypesSeeder extends Seeder
             ],
             [
                 'id' => 9,
+                'lender_id' => null,
                 'name' => 'Simple KYC',
                 'description' => 'Populate business structures for an application using Simple KYC.',
                 'slug' => 'connector-simple-kyc',
                 'lender_submission_flow_slug' => '',
+                'features' => null,
                 'active' => true,
             ],
             [
                 'id' => 12,
+                'lender_id' => Lender::where('slug', LenderSlug::MoneyPlace->value)->value('id'),
                 'name' => 'Money Place Submission',
                 'description' => 'Submit a Money Place finance application.',
                 'slug' => 'connector-submission-money-place',
                 'lender_submission_flow_slug' => 'lender-submission-money-place',
+                'features' => ConnectorTypeFeature::ConsumerSecured->value,
                 'active' => true,
             ],
         ]);

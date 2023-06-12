@@ -14,9 +14,9 @@ class CredentialsException extends Exception
         return new static('No active credentials for the selected lender.');
     }
 
-    public static function noAssociatedConnectorType(): self
+    public static function noSupportedConnectors(): self
     {
-        return new static('The selected lender quote algorithm is not associated with a connector type.');
+        return new static('The application cannot be submitted with any available connectors.');
     }
 
     public static function noDefaults(string $slug): self
@@ -37,6 +37,11 @@ class CredentialsException extends Exception
     public static function noLenderQuoteAlgorithm(): self
     {
         return new static('The application is not associated with a lender quote algorithm.');
+    }
+
+    public static function noLenderSelected(): self
+    {
+        return new static('The application has not selected a lender.');
     }
 
     public static function undefinedProperty(string $property, string $class): self
