@@ -3,6 +3,7 @@
 namespace Tests\Feature\LenderIntegrations\Traits;
 
 use App\Lenders\Integrations\NowFinance\NowFinance;
+use App\Models\Application\Application;
 use App\Models\Application\Income;
 use Tests\TenantedTestCase;
 
@@ -82,6 +83,32 @@ class NowFinanceTest extends TenantedTestCase
         );
 
         $this->assertSame($expected, $nfIncome['income_frequency']);
+    }
+
+    /** @test */
+    public function it_correctly_sets_the_nbs_and_borrower_income()
+    {
+        $application = Application::factory()->consumerNonBorrowingSpouse()->create();
+        $application->incomes()->delete();
+
+        $application->primaryApplicant()->incomes()->save(
+            Income::factory()->currentPaygEmployment()->make(['net_monthly_amount' => 50442.0])
+        )->application()->associate($application);
+
+        $application->getNonBorrower()->incomes()->save(
+            Income::factory()->currentPaygEmployment()->make(['net_monthly_amount' => 10250.0])
+        )->application()->associate($application);
+
+        $result = $this->getApplicantEmployerDetails(
+            $application->people,
+            [
+                'employment_status' => ['Full-Time' => 'permanent'],
+                'income_frequency' => ['Monthly' => 'monthly'],
+            ]
+        );
+
+        $this->assertSame(50442, $result['income_after_tax']);
+        $this->assertSame(10250, $result['partner_income_after_tax']);
     }
 
     public function monthlyFrequencyValueProvider(): iterable

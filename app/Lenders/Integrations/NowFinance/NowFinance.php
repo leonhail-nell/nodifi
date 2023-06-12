@@ -107,10 +107,9 @@ trait NowFinance
 
     public function getApplicantEmployerDetails($applicants, $enums)
     {
-        $ctr = 0;
         $applicantEmployerDetails = [];
         foreach ($applicants as $applicant) {
-            $prefix = ($ctr > 0) ? 'partner_' : '';
+            $prefix = $applicant->isPrimaryApplicant() ? '' : 'partner_';
             $incomes = $applicant->incomes()->get();
 
             $employerIncomeDetails = $this->getEmployerIncomeDetails($incomes, $enums, $prefix);
@@ -121,8 +120,6 @@ trait NowFinance
             ];
 
             $applicantEmployerDetails = array_merge($applicantEmployerDetails, $details, $employerIncomeDetails);
-
-            $ctr++;
         }
 
         return $applicantEmployerDetails;
