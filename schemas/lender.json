@@ -40,6 +40,13 @@
                     "maxLength": 255,
                     "example": "lender-logo-macquarie"
                 },
+                "features": {
+                    "type": ["array"],
+                    "example": [
+                        "CommercialSecured",
+                        "ConsumerSecured"
+                    ]
+                },
                 "created-at": {
                     "type": "string",
                     "pattern": "\\d{4}-\\d{2}-\\d{2} \\d{2}:\\d{2}:\\d{2}",

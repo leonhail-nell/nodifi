@@ -16,7 +16,7 @@ trait SupportsFeatures
     {
         $feature = $this->resolveFeatureValue($feature);
 
-        return ($this->{$this->featureField()} & $feature) === $feature;
+        return ($this->attributes[$this->featureField()] & $feature) === $feature;
     }
 
     /**
@@ -33,7 +33,7 @@ trait SupportsFeatures
     public function supportsAny(array $features): bool
     {
         return collect($features)
-            ->filter(fn (BackedEnum $feature) => ($this->{$this->featureField()} & $feature->value) === $feature->value)
+            ->filter(fn (BackedEnum $feature) => ($this->attributes[$this->featureField()] & $feature->value) === $feature->value)
             ->isNotEmpty();
     }
 

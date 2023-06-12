@@ -60,7 +60,7 @@ class SupportedFeaturesTest extends TenantedTestCase
         ]);
 
         // Remove the bit for the loan type we want to test
-        $model->features &= ~$feature->value;
+        $model->features = $model->getRawOriginal('features') ^ $feature->value;
         $model->save();
 
         $this->assertFalse($model->supports($feature));

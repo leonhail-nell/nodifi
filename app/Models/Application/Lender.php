@@ -2,11 +2,16 @@
 
 namespace App\Models\Application;
 
+use App\Enums\LenderFeature;
 use App\Models\Application\Concerns\SupportsFeatures;
 use App\Models\Model;
+use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
+/**
+ * @property-read string[] $features
+ */
 class Lender extends Model
 {
     use HasFactory;
@@ -19,7 +24,7 @@ class Lender extends Model
         'name',
         'slug',
         'logo',
-        'supported_loans',
+        'features',
     ];
 
     protected $table = 'lenders';
@@ -34,6 +39,7 @@ class Lender extends Model
         'name' => 'string',
         'slug' => 'string',
         'logo' => 'string',
+        'features' => 'integer',
     ];
 
     public static function fromQuoteAlgorithmSlug(string $slug): ?self
@@ -80,5 +86,16 @@ class Lender extends Model
     public function scopeSlug($query, $slug)
     {
         return $query->firstWhere('slug', $slug);
+    }
+
+    protected function features(): Attribute
+    {
+        return Attribute::make(
+            get: fn ($features) => collect(LenderFeature::cases())
+                ->filter(fn (LenderFeature $feature) => ($features & $feature->value) === $feature->value)
+                ->map->name
+                ->values()
+                ->all()
+        );
     }
 }

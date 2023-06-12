@@ -2,6 +2,7 @@
 
 namespace Tests\Unit\Models;
 
+use App\Enums\LenderFeature;
 use App\Models\Application\Lender;
 use App\Models\Application\LenderQuoteAlgorithm;
 use Tests\TenantedTestCase;
@@ -27,5 +28,18 @@ class LenderTest extends TenantedTestCase
     public function it_handles_non_existent_algorighm_slug(): void
     {
         $this->assertNull(Lender::fromQuoteAlgorithmSlug('non-existent'));
+    }
+
+    /** @test */
+    public function it_returns_supported_features_in_human_readable_format()
+    {
+        $lender = Lender::factory()->create([
+            'features' => LenderFeature::CommercialSecured->value | LenderFeature::ConsumerSecured->value,
+        ]);
+
+        $this->assertEqualsCanonicalizing([
+            'CommercialSecured',
+            'ConsumerSecured',
+        ], $lender->features);
     }
 }

@@ -3,6 +3,7 @@
 namespace App\JsonApi\V1\Lenders;
 
 use App\JsonApi\V1\BaseAdapter;
+use Illuminate\Support\Collection;
 
 class Adapter extends BaseAdapter
 {
@@ -18,5 +19,16 @@ class Adapter extends BaseAdapter
     protected function lenderSubmissions()
     {
         return $this->hasMany();
+    }
+
+    protected function filter($query, Collection $filters): void
+    {
+        parent::filter($query, $filters);
+
+        if ($supports = $filters->get('supports')) {
+            $query->supportsAny(collect($supports)->map(fn (?string $flag) => rescue(
+                fn () => constant("App\Enums\LenderFeature::{$flag}"), report: false)
+            )->filter()->values()->all());
+        }
     }
 }
