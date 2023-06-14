@@ -35,7 +35,23 @@
                     "maxLength": 30,
                     "example": "845313211"
                 },
+                "previous-abn": {
+                    "type": [
+                        "string",
+                        "null"
+                    ],
+                    "maxLength": 30,
+                    "example": "845313211"
+                },
                 "acn-number": {
+                    "type": [
+                        "string",
+                        "null"
+                    ],
+                    "maxLength": 30,
+                    "example": "26545612"
+                },
+                "previous-acn": {
                     "type": [
                         "string",
                         "null"

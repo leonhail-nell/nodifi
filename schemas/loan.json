@@ -357,6 +357,15 @@
                     "format": "double",
                     "example": 39000.01
                 },
+                "structured-payment-amount": {
+                    "type": ["number", "null"],
+                    "format": "double",
+                    "example": 39000.01
+                },
+                "structured-payment-month": {
+                    "type": ["integer", "null"],
+                    "example": 36
+                },
                 "actual-lender-quote-algorithm-slug": {
                     "type": ["string", "null"],
                     "enum": [

@@ -35,7 +35,9 @@ class Business extends Model
         'kind_id',
         'business_legal_name',
         'abn_number',
+        'previous_abn',
         'acn_number',
+        'previous_acn',
         'business_phone_number',
         'registered_business_name',
         'nature_of_business',
@@ -62,7 +64,9 @@ class Business extends Model
      */
     protected $casts = [
         'abn_number' => 'string',
+        'previous_abn' => 'string',
         'acn_number' => 'string',
+        'previous_acn' => 'string',
         'business_legal_name' => 'string',
         'business_phone_number' => 'string',
         'cash_flow_forecast_available' => 'string',

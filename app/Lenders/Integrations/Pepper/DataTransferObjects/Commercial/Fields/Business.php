@@ -14,11 +14,14 @@ class Business extends DataTransferObject implements BuildsFromAttributes
 
     public ?string $mainBusinessActivity;
 
+    public ?IndustryType $previousIndustry;
+
     public static function fromAttribute(mixed $lender, array $parameters): self
     {
         return new static([
             'industry' => IndustryType::tryFrom($lender['industry'] ?? null),
             'mainBusinessActivity' => $parameters['nature_of_business'] ?? null,
+            'previousIndustry' => IndustryType::tryFrom($lender['previousIndustry'] ?? null),
         ]);
     }
 
@@ -30,6 +33,7 @@ class Business extends DataTransferObject implements BuildsFromAttributes
     {
         return array_of_strings(parent::toArray(), only: [
             'industry',
+            'previousIndustry',
         ]);
     }
 }

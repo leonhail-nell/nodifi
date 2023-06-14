@@ -23,6 +23,7 @@ class PepperLenderFieldTest extends TenantedTestCase
 
         $this->assertNull($business->lender->pepper->industry);
         $this->assertNull($business->lender->pepper->mainBusinessActivity);
+        $this->assertNull($business->lender->pepper->previousIndustry);
     }
 
     /** @test */
@@ -33,6 +34,7 @@ class PepperLenderFieldTest extends TenantedTestCase
             'lender' => [
                 'pepper' => [
                     'industry' => IndustryType::financialAndInsuranceServices(),
+                    'previousIndustry' => IndustryType::accommodationAndFoodServices(),
                 ],
             ],
         ]);
@@ -40,6 +42,7 @@ class PepperLenderFieldTest extends TenantedTestCase
         $this->assertSame('testing things', $business->lender->pepper->mainBusinessActivity);
 
         EnumAssertions::assertSameEnum(IndustryType::financialAndInsuranceServices(), $business->lender->pepper->industry);
+        EnumAssertions::assertSameEnum(IndustryType::accommodationAndFoodServices(), $business->lender->pepper->previousIndustry);
 
         $this->assertMatchesJsonSnapshot($business->lender->pepper->toArray());
     }
@@ -53,19 +56,25 @@ class PepperLenderFieldTest extends TenantedTestCase
             'lender' => [
                 'pepper' => [
                     'industry' => IndustryType::financialAndInsuranceServices(),
+                    'previousIndustry' => IndustryType::accommodationAndFoodServices(),
                 ],
             ],
         ]);
 
         $business->nature_of_business = 'testing different things';
         $business->lender->pepper->industry = IndustryType::mining();
+        $business->lender->pepper->previousIndustry = IndustryType::manufacturing();
 
         EnumAssertions::assertSameEnum(IndustryType::mining(), $business->lender->pepper->industry);
+        EnumAssertions::assertSameEnum(IndustryType::manufacturing(), $business->lender->pepper->previousIndustry);
+
         $this->assertSame('testing different things', $business->lender->pepper->mainBusinessActivity);
 
         $business->save();
 
         EnumAssertions::assertSameEnum(IndustryType::mining(), $business->lender->pepper->industry);
+        EnumAssertions::assertSameEnum(IndustryType::manufacturing(), $business->lender->pepper->previousIndustry);
+
         $this->assertSame('testing different things', $business->fresh()->lender->pepper->mainBusinessActivity);
     }
 
@@ -77,6 +86,7 @@ class PepperLenderFieldTest extends TenantedTestCase
             'lender' => [
                 'pepper' => [
                     'industry' => IndustryType::financialAndInsuranceServices(),
+                    'previousIndustry' => IndustryType::accommodationAndFoodServices(),
                 ],
             ],
         ]);
@@ -84,14 +94,18 @@ class PepperLenderFieldTest extends TenantedTestCase
         $this->assertInstanceOf(LenderBusiness::class, $business->lender);
 
         EnumAssertions::assertSameEnum(IndustryType::financialAndInsuranceServices(), $business->lender->pepper->industry);
+        EnumAssertions::assertSameEnum(IndustryType::accommodationAndFoodServices(), $business->lender->pepper->previousIndustry);
 
         $business->lender->pepper->industry = null;
+        $business->lender->pepper->previousIndustry = null;
 
         $this->assertNull($business->lender->pepper->industry);
+        $this->assertNull($business->lender->pepper->previousIndustry);
 
         $business->save();
 
         $this->assertNull($business->lender->pepper->industry);
+        $this->assertNull($business->lender->pepper->previousIndustry);
     }
 
     /** @test */
@@ -102,6 +116,7 @@ class PepperLenderFieldTest extends TenantedTestCase
             'lender' => [
                 'pepper' => [
                     'industry' => IndustryType::financialAndInsuranceServices(),
+                    'previousIndustry' => IndustryType::accommodationAndFoodServices(),
                 ],
             ],
         ]);
@@ -114,6 +129,8 @@ class PepperLenderFieldTest extends TenantedTestCase
         ]);
 
         $this->assertInstanceOf(LenderBusiness::class, $business->lender);
+        $this->assertNull($business->lender->pepper->industry);
         $this->assertNull($business->lender->pepper->mainBusinessActivity);
+        $this->assertNull($business->lender->pepper->previousIndustry);
     }
 }
