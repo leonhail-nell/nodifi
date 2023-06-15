@@ -2,6 +2,7 @@
 
 namespace Tests\Feature\Services;
 
+use App\Enums\LenderSlug;
 use App\Events\Services\TriggeredService;
 use App\Lenders\Credentials\Exceptions\CredentialsException;
 use App\Lenders\Integrations\NowFinance\Credentials\NowFinance;
@@ -10,9 +11,10 @@ use App\Lenders\Integrations\SocietyOne\Credentials\SocietyOne;
 use App\Models\Application\Application;
 use App\Models\Application\Connector;
 use App\Models\Application\ConnectorType;
+use App\Models\Application\Lender;
 use App\Models\Application\LenderQuoteAlgorithm;
-use App\Nodifi\Service;
-use App\Nodifi\Services\CalculateService;
+use App\Models\Application\Loan;
+use App\Nodifi\CalculationEngine;
 use Illuminate\Support\Facades\Date;
 use Illuminate\Support\Facades\Event;
 use Laravel\Passport\Passport;
@@ -206,13 +208,6 @@ class LenderFlowServiceTest extends TenantedTestCase
         );
     }
 
-    public function applicationTargetProvider(): iterable
-    {
-        yield 'Assister' => ['target-assister'];
-        yield 'Other' => ['target-other'];
-        yield 'None' => ['target-none'];
-    }
-
     /** @test */
     public function it_handles_disallowed_access(): void
     {
@@ -230,6 +225,65 @@ class LenderFlowServiceTest extends TenantedTestCase
             ->assertForbidden();
 
         Event::assertNotDispatched(TriggeredService::class);
+    }
+
+    /** @test */
+    public function it_handles_pepper_consumer()
+    {
+        Passport::actingAs($actor = $this->resolveActor('admin'));
+
+        $application = Application::factory()
+            ->targetAssister()
+            ->has(Loan::factory([
+                'actual_lender_id' => Lender::where('slug', LenderSlug::Pepper->value)->value('id'),
+            ])->consumer())
+            ->create([
+                'owner_user_id' => $actor->id,
+            ]);
+
+        CalculationEngine::calculateValuesInApplication($application);
+
+        $this
+            ->postJson(route('run-service', 'lender-flow'), [
+                'application' => $application->guid,
+            ])
+            ->assertOk()
+            ->assertJsonFragment([
+                'flow' => 'lender-submission-pepper',
+            ]);
+    }
+
+    /** @test */
+    public function it_handles_pepper_commercial()
+    {
+        Passport::actingAs($actor = $this->resolveActor('admin'));
+
+        $application = Application::factory()
+            ->targetAssister()
+            ->has(Loan::factory([
+                'actual_lender_id' => Lender::where('slug', LenderSlug::Pepper->value)->value('id'),
+            ])->commercial())
+            ->create([
+                'owner_user_id' => $actor->id,
+            ]);
+
+        CalculationEngine::calculateValuesInApplication($application);
+
+        $this
+            ->postJson(route('run-service', 'lender-flow'), [
+                'application' => $application->guid,
+            ])
+            ->assertOk()
+            ->assertJsonFragment([
+                'flow' => 'lender-submission-pepper-commercial',
+            ]);
+    }
+
+    public function applicationTargetProvider(): iterable
+    {
+        yield 'Assister' => ['target-assister'];
+        yield 'Other' => ['target-other'];
+        yield 'None' => ['target-none'];
     }
 
     public function lenderFlowProvider(): iterable
@@ -266,12 +320,6 @@ class LenderFlowServiceTest extends TenantedTestCase
             'selected_lender_quote_algorithm_slug' => $lender,
         ]);
 
-        Service::$routeName = 'calculate';
-
-        (new CalculateService([
-            'data' => [
-                'application-id' => $application->id,
-            ],
-        ], false))->run();
+        CalculationEngine::calculateValuesInApplication($application);
     }
 }

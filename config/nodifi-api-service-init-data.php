@@ -171,6 +171,10 @@ return [
             'default' => 'lender-submission-money-place-1',
         ],
 
+        'lender-submission-pepper-commercial' => [
+            'default' => 'lender-submission-pepper-commercial-1',
+        ],
+
         // ASSISTER FLOW
         'assister-view-consumer-asset' => [
             'default' => 'assister-view-consumer-asset',

@@ -168,6 +168,10 @@ class BaseData
         ['name' => 'MoneyPlaceSecurity1'],
         ['name' => 'MoneyPlaceSubmit1'],
         ['name' => 'AppSubmitter6'],
+        ['name' => 'PepperCommercialCustomizations1'],
+        ['name' => 'PepperCommercialEntities1'],
+        ['name' => 'PepperCommercialDirectDebit1'],
+        ['name' => 'PepperCommercialDisclaimer1'],
 
     ];
 

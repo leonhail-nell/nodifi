@@ -2,6 +2,7 @@
 
 namespace App\Nodifi\Services;
 
+use App\Enums\LenderSlug;
 use App\Lenders\Credentials\Credentials;
 use App\Lenders\Credentials\Exceptions\CredentialsException;
 use App\Models\Application\Application;
@@ -41,7 +42,7 @@ class LenderFlowService extends Service
         }
 
         $this->responseData = [
-            'flow' => $this->application->selectionLenderQuoteAlgorithm()->lenderSubmissionConnectorType->lender_submission_flow_slug,
+            'flow' => $this->resolveLenderSubmissionFlow(),
         ];
     }
 
@@ -101,5 +102,19 @@ class LenderFlowService extends Service
         }
 
         return false;
+    }
+
+    private function resolveLenderSubmissionFlow(): string
+    {
+        // We need to handle the lender_submission_flow_slug dynamically for Pepper,
+        // given it has one connector but two different lender sbusmission flows.
+        // Ultimately this all needs to be rebuilt, but this will do. For now.
+        if ($this->application->loan->actualLender?->slug === LenderSlug::Pepper->value) {
+            return $this->application->isConsumer()
+                ? 'lender-submission-pepper'
+                : 'lender-submission-pepper-commercial';
+        }
+
+        return $this->application->selectionLenderQuoteAlgorithm()->lenderSubmissionConnectorType->lender_submission_flow_slug;
     }
 }
