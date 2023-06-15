@@ -10,6 +10,7 @@ services:
     - unknown
     - vectorial
     - html_report
+    - html_reportCrown
     - pdf_report
     - cdds
     - flags
