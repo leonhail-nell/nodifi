@@ -10,10 +10,6 @@ import Skeleton from 'primevue/skeleton';
     <div>
       <div>
         <div class="mb-4 flex w-full flex-col md:flex-row">
-          <div class="flex space-x-2">
-            <Skeleton class="!h-full !w-32" />
-            <Skeleton class="!h-full !w-32" />
-          </div>
           <div class="ml-auto w-60 self-center">
             <Skeleton class="!h-16 !w-full" />
           </div>

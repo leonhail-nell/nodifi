@@ -120,9 +120,9 @@ const emits = defineEmits<{
     </div>
     <CarDetailsSkeleton v-if="!selectedVehicle" class="col-span-7" />
     <div v-if="selectedVehicle" class="col-span-12 rounded-md bg-white p-6 drop-shadow-md lg:col-span-7 lg:max-w-xl">
-      <div class="mb-4 w-full self-center justify-self-center">
+      <div class="w-full self-center justify-self-center">
         <div v-if="vehicleDetails?.imageUrl" class="relative">
-          <div class="h-80 max-h-96 min-h-80 w-full overflow-hidden rounded-lg bg-gray-300">
+          <div class="h-80 max-h-96 min-h-80 w-full overflow-hidden rounded-t-lg bg-gray-300">
             <img
               v-if="vehicleDetails.imageUrl"
               class="aspect-auto h-full w-full object-cover"
@@ -141,7 +141,7 @@ const emits = defineEmits<{
       <div>
         <div>
           <div class="mb-4 flex w-full flex-col sm:flex-row">
-            <div class="flex w-full rounded-md bg-primary-500 text-white">
+            <div class="flex w-full rounded-b-md bg-primary-500 text-white">
               <div v-if="vehicleDetails?.manufacturer" class="w-full grow p-3 sm:w-auto sm:grow-0">
                 <div class="text-xs font-light">Manufacturer</div>
                 <div>
