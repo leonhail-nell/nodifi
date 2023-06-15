@@ -16,7 +16,7 @@ use Inertia\Inertia;
 
 class GlassGuidePageController
 {
-    public function __invoke(
+    public function index(
         GlassGuidePageRequest $request,
         GetYears $getYears,
         GetManufacturers $getManufacturers,

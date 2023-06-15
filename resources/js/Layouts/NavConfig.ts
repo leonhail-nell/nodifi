@@ -155,8 +155,8 @@ function toolConfig(cloudUrl: string): NavItemType[] {
   return [
     {
       id: '5',
-      href: `${cloudUrl}/nodifi/glasses-guide`,
-      linkElement: 'a',
+      href: route('inertia.glasses-guide.index'),
+      linkElement: Link,
       label: "Glass's Guide",
       children: [],
       icon: NewspaperIcon,

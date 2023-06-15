@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Auth;
+use App\Http\Controllers\Pages\GlassGuidePageController;
 use App\Http\Controllers\Pages\HomePageController;
 use App\Http\Controllers\Pages\QuoteController;
 use App\Http\Controllers\Pages\ScenarioController;
@@ -43,6 +44,9 @@ Route::middleware(['universal', InitializeTenancyByDomain::class])->group(functi
             ]);
             Route::resource('quotes', QuoteController::class)->only([
                 'index', 'destroy',
+            ]);
+            Route::resource('glasses-guide', GlassGuidePageController::class)->only([
+                'index',
             ]);
         });
 

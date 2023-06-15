@@ -1,9 +1,12 @@
 import currency from 'currency.js';
 import { toPairs } from 'lodash';
 
-export type TableData = {
-  headers: string[];
-  rows: string[][];
+export type TradeTableData = {
+  id: number;
+  key: `Glass' value` | 'KM Adjustment' | 'Adjusted Values';
+  tradeLow: string;
+  trade: string;
+  retailValue: string;
 };
 
 export function getVehicleDetails(autoDetail?: App.Data.GlassGuide.AutoDetailsSpecificationData) {
@@ -13,8 +16,9 @@ export function getVehicleDetails(autoDetail?: App.Data.GlassGuide.AutoDetailsSp
 
   return {
     imageUrl: `https://autoedgenet.com.au/Pictures/Auto/${autoDetail.nvic}.jpg`,
-    model: `${autoDetail.manufacturerName} ${autoDetail.familyName}`,
-    nvic: `NVIC ${autoDetail.nvic}`,
+    model: `${autoDetail.familyName}`,
+    manufacturer: `${autoDetail.manufacturerName}`,
+    nvic: `${autoDetail.nvic}`,
     newPrice: currency(autoDetail.rrp, { precision: 0 }).format().substring(1),
   };
 }
@@ -22,12 +26,9 @@ export function getVehicleDetails(autoDetail?: App.Data.GlassGuide.AutoDetailsSp
 export function getTradeValues(
   autoDetail?: App.Data.GlassGuide.AutoDetailsData,
   kilometersAdjustment?: App.Data.GlassGuide.KilometersAdjustmentData
-): TableData {
+): TradeTableData[] {
   if (!autoDetail) {
-    return {
-      headers: ['Trade Low', 'Trade', 'Retail Value'],
-      rows: [],
-    };
+    return [];
   }
 
   const tradeLow = currency(autoDetail.tradeLow, { precision: 0 });
@@ -35,18 +36,29 @@ export function getTradeValues(
   const retail = currency(autoDetail.retail, { precision: 0 });
   const adjustment = currency(kilometersAdjustment?.adjustmentAmount ?? 0, { precision: 0 });
 
-  return {
-    headers: ['Trade Low', 'Trade', 'Retail Value'],
-    rows: [
-      [tradeLow.format(), trade.format(), retail.format()],
-      [adjustment.divide(3).format(), adjustment.divide(2).format(), adjustment.format()],
-      [
-        tradeLow.add(adjustment.divide(3)).format(),
-        trade.add(adjustment.divide(2)).format(),
-        retail.add(adjustment).format(),
-      ],
-    ],
-  };
+  return [
+    {
+      id: 0,
+      key: `Glass' value`,
+      tradeLow: tradeLow.format(),
+      trade: trade.format(),
+      retailValue: retail.format(),
+    },
+    {
+      id: 1,
+      key: `KM Adjustment`,
+      tradeLow: adjustment.divide(3).format(),
+      trade: adjustment.divide(2).format(),
+      retailValue: adjustment.format(),
+    },
+    {
+      id: 2,
+      key: `Adjusted Values`,
+      tradeLow: tradeLow.add(adjustment.divide(3)).format(),
+      trade: trade.add(adjustment.divide(2)).format(),
+      retailValue: retail.add(adjustment).format(),
+    },
+  ];
 }
 
 export function getVehicleSpecifications(

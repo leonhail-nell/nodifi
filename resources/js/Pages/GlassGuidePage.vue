@@ -1,10 +1,11 @@
 <script setup lang="ts">
+import { GlassesGuide } from '@/Components/GlassesGuide';
 import useInertiaReloads from '@/Composables/useInertiaReloads';
 import { getTradeValues, getVehicleDetails, getVehicleSpecifications } from '@/Services/glassGuide';
-import { unwrap } from '@/Services/util';
 import { Option } from '@/Types/types';
 import { Head, router } from '@inertiajs/vue3';
-import { GlassesGuide, NodKeyValueTable, NodModalCard, NodText } from '@positivegroup/nodifi-component-library';
+import { NodText } from '@positivegroup/nodifi-component-library';
+import Dialog from 'primevue/dialog';
 import { computed, ref } from 'vue';
 
 const props = withDefaults(
@@ -27,7 +28,7 @@ const props = withDefaults(
   }
 );
 
-const { reload } = useInertiaReloads<App.Data.GlassGuide.GlassGuidePageRequestData>({
+const { reload, data } = useInertiaReloads<App.Data.GlassGuide.GlassGuidePageRequestData>({
   year: undefined,
   manufacturer: undefined,
   model: undefined,
@@ -50,44 +51,72 @@ const autoDetailOptions = computed(() =>
   props.autoDetails.length ? props.autoDetails.map((value) => ({ id: value.nvic, value: value.name })) : undefined
 );
 
-const kilometers = ref('');
+const kilometers = ref(0);
 const vehicleInfoModalOpen = ref(false);
 
-function onChangeYear(event: Option | Option[]) {
-  selectedYear.value = unwrap(event, { id: '', value: '' });
+function onChangeYear(event: Option) {
+  selectedYear.value = event;
   selectedManufacturer.value = undefined;
   selectedModel.value = undefined;
   selectedVariant.value = undefined;
+  selectedVehicle.value = undefined;
+
+  data.value.year = selectedYear.value.value;
+  data.value.manufacturer = undefined;
+  data.value.model = undefined;
+  data.value.variant = undefined;
+  data.value.nvic = undefined;
 
   reload(['manufacturers', 'models', 'variants', 'autoDetails', 'autoDetailsSpecification']);
 }
 
-function onChangeManufacturer(event: Option | Option[]) {
-  selectedManufacturer.value = unwrap(event, { id: '', value: '' });
+function onChangeManufacturer(event: Option) {
+  selectedManufacturer.value = event;
   selectedModel.value = undefined;
   selectedVariant.value = undefined;
+  selectedVehicle.value = undefined;
+
+  data.value.manufacturer = String(event.id);
+  data.value.model = undefined;
+  data.value.variant = undefined;
+  data.value.nvic = undefined;
 
   reload(['models', 'variants', 'autoDetails']);
 }
 
-function onChangeModel(event: Option | Option[]) {
-  selectedModel.value = unwrap(event, { id: '', value: '' });
+function onChangeModel(event: Option) {
+  selectedModel.value = event;
   selectedVariant.value = undefined;
+  selectedVehicle.value = undefined;
+
+  data.value.model = String(event.id);
+  data.value.variant = undefined;
+  data.value.nvic = undefined;
 
   reload(['variants', 'autoDetails']);
 }
 
-function onChangeVariant(event: Option | Option[]) {
-  selectedVariant.value = unwrap(event, { id: '', value: '' });
+function onChangeVariant(event: Option) {
+  selectedVariant.value = event;
+  selectedVehicle.value = undefined;
+
+  data.value.variant = String(event.value);
+  data.value.nvic = undefined;
 
   reload(['autoDetails']);
 }
 
 function onChangeVariantSelection(event: Option) {
+  if (!event) {
+    return;
+  }
+
   selectedVehicle.value = event;
 
+  data.value.nvic = selectedAutoDetails.value?.nvic;
+
   reload(['autoDetailsSpecification'], () => {
-    kilometers.value = props.autoDetailsSpecification?.calculatedKilometers.toString() ?? '0';
+    kilometers.value = props.autoDetailsSpecification?.calculatedKilometers ?? 0;
   });
 }
 
@@ -108,26 +137,45 @@ function onUpdateKilometers() {
 </script>
 
 <template>
-  <div class="drop-shadow-2 nod-p-6 h-full rounded-xl bg-white">
+  <div>
     <Head title="Glass's Guide" />
-    <NodModalCard v-if="vehicleInfoModalOpen" @closed="vehicleInfoModalOpen = false">
-      <template #header>
-        <div class="text-center">
-          <NodText type="display3">Vehicle Specifications</NodText>
-        </div>
-      </template>
-      <template #body>
-        <NodKeyValueTable class="mb-8" :data="getVehicleSpecifications(autoDetailsSpecification)" />
-      </template>
-    </NodModalCard>
-    <div class="nod-flex nod-h-full nod-flex-col">
-      <NodText type="display2" class="mb-6 text-center">Glass's Guide</NodText>
-      <div class="bg-primary-6 nod-flex-1 rounded-xl p-6">
+    <div class="grid grid-cols-6 gap-4 md:grid-cols-12">
+      <div class="col-span-12">
+        <div class="text-3xl font-bold text-gray-800">Glass's Guide</div>
+      </div>
+      <section class="col-span-12">
+        <Dialog
+          class="!bg-white !p-6"
+          :visible="vehicleInfoModalOpen"
+          :closable="true"
+          modal
+          @update:visible="vehicleInfoModalOpen = false"
+          header="Vehicle Specifications"
+        >
+          <template #default>
+            <div class="grid max-w-3xl grid-cols-1 gap-x-6 gap-y-3 md:grid-cols-2">
+              <div v-for="([key, value], idx) in getVehicleSpecifications(autoDetailsSpecification)" :key="idx">
+                <div class="flex flex-row">
+                  <div class="w-1/2">
+                    <NodText class="text-neutral-dark-1" type="display6">{{ key }}</NodText>
+                  </div>
+                  <div class="w-1/2 text-left">
+                    <NodText class="text-neutral-dark-1" type="heading5">{{ value }}</NodText>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </template>
+          <template #footer>
+            <br />
+          </template>
+        </Dialog>
         <GlassesGuide
           :year="selectedYear"
           :manufacturer="selectedManufacturer"
           :model="selectedModel"
           :variant="selectedVariant"
+          :selected-vehicle="selectedVehicle"
           v-model:kilometers="kilometers"
           :year-options="yearOptions"
           :manufacturer-options="manufacturerOptions"
@@ -140,11 +188,11 @@ function onUpdateKilometers() {
           @update:manufacturer="onChangeManufacturer"
           @update:model="onChangeModel"
           @update:variant="onChangeVariant"
-          @changed-variant-selection="onChangeVariantSelection"
+          @changed-variant-selection="($event) => onChangeVariantSelection($event)"
           @clicked-update-kilometers="onUpdateKilometers"
           @clicked-info-icon="vehicleInfoModalOpen = !vehicleInfoModalOpen"
         />
-      </div>
+      </section>
     </div>
   </div>
 </template>
