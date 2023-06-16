@@ -158,6 +158,36 @@ final class SubmitApplicationTest extends ApplicationSubmission
     }
 
     /** @test */
+    public function it_correctly_sets_the_asset_seller_name_and_asset_seller_email_when_vendor_known_is_yes(): void
+    {
+        $application = $this->traveler->getApplication();
+        $application->purchases->first()->update([
+            'vendor_name' => 'possimus',
+            'vendor_email' => 'vhoppe@yahoo.com',
+            'vendor_known' => 'Yes',
+        ]);
+        $submitApp = SubmitApplication::fromApplication($application)->toArray();
+
+        $this->assertSame('possimus', $submitApp['asset_seller_name']);
+        $this->assertSame('vhoppe@yahoo.com', $submitApp['asset_seller_email']);
+    }
+
+    /** @test */
+    public function it_omits_the_asset_seller_name_and_asset_seller_email_when_vendor_known_is_yes(): void
+    {
+        $application = $this->traveler->getApplication();
+        $application->purchases->first()->update([
+            'vendor_name' => null,
+            'vendor_email' => null,
+            'vendor_known' => 'No',
+        ]);
+        $submitApp = SubmitApplication::fromApplication($application)->toArray();
+
+        $this->assertArrayNotHasKey('asset_seller_name', $submitApp);
+        $this->assertArrayNotHasKey('asset_seller_email', $submitApp);
+    }
+
+    /** @test */
     public function it_correctly_computes_the_sum_of_expenses_fixed(): void
     {
         $application = $this->traveler->getApplication();

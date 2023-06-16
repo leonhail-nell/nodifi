@@ -296,4 +296,28 @@ return [
             'rule' => 'nullable',
         ],
     ],
+    [
+        'id' => '25',
+        'resource' => $resource,
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '1-23', // lender
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'nullable',
+        ],
+    ],
+    [
+        'id' => '26',
+        'resource' => $resource,
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '1-23', // lender
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'array',
+        ],
+    ],
 ];

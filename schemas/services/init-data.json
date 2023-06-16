@@ -35,6 +35,11 @@
                                     "submitted-to-lender-date": null,
                                     "approval-condition": null,
                                     "settlement-docs-req": null,
+                                    "lender": {
+                                        "moneyPlace": {
+                                            "bankStatementsDocId": "111111111"
+                                        }
+                                    },
                                     "created-at": "2022-12-15 13:14:22",
                                     "updated-at": "2022-12-15 13:14:22",
                                     "archived-at": null
@@ -1677,6 +1682,22 @@
                                                         "example": "2022-08-08",
                                                         "pattern": "\\d{4}-\\d{2}-\\d{2}",
                                                         "readOnly": true
+                                                    },
+                                                    "lender": {
+                                                        "type": [
+                                                            "object",
+                                                            "null"
+                                                        ],
+                                                        "properties": {
+                                                            "": {
+                                                                "type": "object",
+                                                                "properties": {
+                                                                    "": {
+                                                                        "type": "string"
+                                                                    }
+                                                                }
+                                                            }
+                                                        }
                                                     },
                                                     "created-at": {
                                                         "type": "string",

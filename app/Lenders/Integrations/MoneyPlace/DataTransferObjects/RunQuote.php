@@ -14,7 +14,9 @@ use App\Lenders\Integrations\MoneyPlace\Enum\Product;
 use App\Lenders\Integrations\MoneyPlace\Enum\Purpose;
 use App\Lenders\Integrations\Pepper\DataTransferObjects\DataTransferObject;
 use App\Models\Application\Application;
+use App\Nodifi\Enum\Values\Frequency;
 use App\Nodifi\Money\Money;
+use App\Nodifi\Support\NormalisePaymentFrequency;
 use Carbon\CarbonInterface;
 use Illuminate\Support\Facades\Date;
 use Illuminate\Support\Str;
@@ -109,8 +111,11 @@ class RunQuote extends DataTransferObject
             'maritalStatus' => MaritalStatus::fromNodifi($application->primaryApplicant()->marital_status),
             'dependants' => $application->primaryApplicant()->number_of_dependants,
             'employment' => Employment::fromNodifi($application->primaryApplicant()->current_employment->employment_job_status),
-            'employmentMonths' => $application->primaryApplicant()->current_employment->months,
-            'netAnnualIncome' => $application->primaryApplicant()->current_employment->net_income,
+            'employmentMonths' => $application->primaryApplicant()->current_employment->months_active,
+            'netAnnualIncome' => NormalisePaymentFrequency::make(
+                Frequency::monthly(),
+                $application->primaryApplicant()->current_employment->net_monthly_amount
+            )->toAnnual(),
             'savings' => $application->primaryApplicant()->assets->filter->isSavings()->sum('asset_value'),
             'creditCardBalance' => $application->primaryApplicant()->liabilities->filter->isCardsCredit()->sum('amount_owing'),
             'personalLoanBalance' => $application->primaryApplicant()->liabilities->filter->isUnsecuredPersonalLoan()->sum('amount_owing'),

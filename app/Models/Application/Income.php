@@ -14,6 +14,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\MorphMany;
 use Illuminate\Database\Eloquent\Relations\MorphToMany;
+use Illuminate\Support\Facades\Date;
 
 /**
  * @property \App\DataTransferObjects\Lender\Income $lender
@@ -329,5 +330,12 @@ class Income extends Model
     public function isSelfEmployed(): bool
     {
         return $this->income_kind?->equals(IncomeKind::selfEmployed()) ?: false;
+    }
+
+    public function monthsActive(): Attribute
+    {
+        return Attribute::make(
+            get: fn ($value) => Date::parse($this->end_date)->diffInMonths(Date::parse($this->start_date))
+        );
     }
 }

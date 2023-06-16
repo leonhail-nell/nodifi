@@ -4,6 +4,7 @@ namespace Tests\Unit\Models;
 
 use App\Models\Application\Income;
 use App\Nodifi\Enum\Kinds\Income as IncomeKind;
+use Illuminate\Support\Facades\Date;
 use Tests\TenantedTestCase;
 
 class IncomeTest extends TenantedTestCase
@@ -148,12 +149,53 @@ class IncomeTest extends TenantedTestCase
         ])->employer_contact_phone);
     }
 
+    /**
+     * @test
+     *
+     * @dataProvider monthsProvider
+     */
+    public function it_computes_correctly_the_employment_active_ages(
+        string $start,
+        string $end,
+        int $expectedMonths
+    ): void {
+        Date::setTestNow('2023-06-08');
+
+        $income = Income::factory()->make([
+            'start_date' => $start,
+            'end_date' => $end,
+        ]);
+
+        $this->assertSame($expectedMonths, $income->months_active);
+    }
+
     public function employerContactPhone(): array
     {
         return [
             'Employment Contact Phone is Not Empty' => ['0484371494', '1800', '0484371494'],
             'Employment Contact Phone is Empty' => [null, '1800', '1800'],
             'Both NULL values' => [null, null, null],
+        ];
+    }
+
+    public function monthsProvider(): iterable
+    {
+        yield 'Happy path' => [
+            '2016-08-01',
+            '2023-05-08',
+            81,
+        ];
+
+        yield 'Zero years' => [
+            '2020-01-01',
+            '2020-07-01',
+            6,
+        ];
+
+        yield 'Negative time' => [
+            '2021-01-01',
+            '2019-10-01',
+            15,
         ];
     }
 }

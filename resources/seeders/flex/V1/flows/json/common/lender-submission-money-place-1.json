@@ -425,6 +425,17 @@
 				"icon": "mdi-lock",
 				"can-bypass": 0,
 				"css-class": "lender-moneyplace",
+				"states" : {
+					"included": {
+						"methods" : [
+							{
+								"side": "server",
+								"name": "isApplicationLoanTypeSecured",
+								"arguments": null
+							}
+						]
+					}
+				},
 				"layout": {
 					"name": "LeftSideBar1",
 					"spaces": [
@@ -626,7 +637,7 @@
 							},
 							{
 								"component": {
-									"name": "AppSubmitter3"
+									"name": "MoneyPlaceSubmit1"
 								},
 								"subscriptions": [
 									"Stepable"

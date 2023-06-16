@@ -4,6 +4,7 @@
     "asset_registration_state": "SA",
     "asset_seller_email": "vhoppe@yahoo.com",
     "asset_seller_name": "possimus",
+    "asset_seller_phone": "0484371494",
     "assets_home_contents": 0,
     "assets_investments": 0,
     "assets_property": 251233,
@@ -17,6 +18,7 @@
     "covid_impact": [
         "no impact"
     ],
+    "covid_wfh": false,
     "credit_cards": [
         {
             "balance": 10000,
@@ -34,7 +36,7 @@
     "handover": false,
     "incomes": [
         {
-            "earn": 119442,
+            "earn": 50000,
             "earn_frequency": "monthly",
             "source": "primary job"
         }
@@ -66,11 +68,14 @@
     "previous_occupation": "Manager",
     "primary_business_name": "Vianca's Corporation For Company",
     "primary_contact_name": "Abbigail Casper",
-    "primary_employed_months": 10,
+    "primary_contact_number": "0484371494",
+    "primary_employed_months": 82,
     "primary_employed_years": 6,
     "primary_employment_status": "full time",
+    "primary_hours": true,
     "primary_industry": "accounting",
     "primary_occupation": "Developer",
+    "primary_permanent": true,
     "rent": 800,
     "rent_frequency": "fortnightly"
 }

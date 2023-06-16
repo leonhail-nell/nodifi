@@ -157,13 +157,24 @@
                     "pattern": "\\d{4}-\\d{2}-\\d{2}",
                     "readOnly": true
                 },
-                "settlement-date": {
-                    "type": ["string", "null"],
-                    "example": "2022-08-08",
-                    "pattern": "\\d{4}-\\d{2}-\\d{2}"
-                },
                 "closed-reason": {
                     "type": ["string", "null"]
+                },
+                "lender": {
+                    "type": [
+                        "object",
+                        "null"
+                    ],
+                    "properties": {
+                        "": {
+                            "type": "object",
+                            "properties": {
+                                "": {
+                                    "type": "string"
+                                }
+                            }
+                        }
+                    }
                 },
                 "created-at": {
                     "type": "string",

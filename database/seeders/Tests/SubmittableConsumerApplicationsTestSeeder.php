@@ -103,12 +103,19 @@ class SubmittableConsumerApplicationsTestSeeder extends Seeder
             'postcode' => '5070',
             'country' => 'Australia',
         ];
+        $netMonthlyAmount = 119442.0;
+        $employmentContactPhone = '1300989493';
 
         // Application
         /** @var \App\Models\Application\Application */
         $application = Application::factory()->withCommitments()->withFlowStatuses()->create([
             'guid' => $guid,
             'owner_user_id' => $user->id,
+            'lender' => [
+                'moneyPlace' => [
+                    'bankStatementsDocId' => '111111111',
+                ],
+            ],
         ]);
 
         // User
@@ -149,6 +156,8 @@ class SubmittableConsumerApplicationsTestSeeder extends Seeder
                 'postcode' => '3000',
                 'country' => 'Australia',
             ];
+            $netMonthlyAmount = 50000;
+            $employmentContactPhone = '0484371494';
         }
 
         $loan = $application->loan()->save(
@@ -187,6 +196,7 @@ class SubmittableConsumerApplicationsTestSeeder extends Seeder
                 'body_type' => 'SUV',
                 'fuel_type' => 'Gasoline',
                 'transmission' => 'Automatic',
+                'vendor_phone' => '0484371494',
             ])
         );
 
@@ -300,9 +310,11 @@ class SubmittableConsumerApplicationsTestSeeder extends Seeder
                 'employment_contact_person' => 'Abbigail Casper',
                 'contact_person_direct_mobile' => '9958757696',
                 'job_title' => 'Developer',
+                'employment_on_probation' => 'No',
+                'employment_contact_phone' => $employmentContactPhone,
                 'estimated_term_in_months' => null,
                 'net_income' => 56200,
-                'employment_on_probation' => 'No',
+                'net_monthly_amount' => $netMonthlyAmount,
                 'lender_society_one_occupation' => 'Manager',
                 'lender_wisr_occupation' => Occupation::professional(),
                 'lender_wisr_industry' => Industry::technology(),
@@ -310,6 +322,9 @@ class SubmittableConsumerApplicationsTestSeeder extends Seeder
                 'lender_pepper_occupation' => 'Local Government Legislator',
                 'lender' => [
                     'moneyPlace' => [
+                        'covidWfh' => false,
+                        'primaryPermanent' => true,
+                        'primaryHours' => true,
                         'primaryIndustry' => MoneyPlaceIndustry::accounting(),
                     ],
                     'money3' => [
@@ -348,6 +363,7 @@ class SubmittableConsumerApplicationsTestSeeder extends Seeder
             Income::factory()->currentPaygEmployment()->create([
                 'abn' => '98227389',
                 'employment_contact_person' => 'Abbigail Casper',
+                'employment_contact_phone' => $employmentContactPhone,
                 'job_title' => 'Manager',
                 'contact_person_direct_mobile' => '9958757696',
                 'employment_on_probation' => 'No',
@@ -361,8 +377,12 @@ class SubmittableConsumerApplicationsTestSeeder extends Seeder
                 'lender_pepper_industry' => 'ACCOMMODATION AND FOOD SERVICES',
                 'lender_pepper_occupation' => 'Local Government Legislator',
                 'net_income' => 56200,
+                'net_monthly_amount' => $netMonthlyAmount,
                 'lender' => [
                     'moneyPlace' => [
+                        'covidWfh' => false,
+                        'primaryPermanent' => true,
+                        'primaryHours' => true,
                         'previousIndustry' => MoneyPlaceIndustry::advertisingArtsMedia(),
                     ],
                     'money3' => [
@@ -379,6 +399,7 @@ class SubmittableConsumerApplicationsTestSeeder extends Seeder
                 'contact_person_direct_mobile' => '9958757696',
                 'job_title' => 'Developer',
                 'employment_on_probation' => 'No',
+                'employment_contact_phone' => $employmentContactPhone,
                 'estimated_term_in_months' => null,
                 'start_date' => '2018-02-21',
                 'lender_wisr_occupation' => Occupation::professional(),
@@ -392,6 +413,7 @@ class SubmittableConsumerApplicationsTestSeeder extends Seeder
                         'occupation' => 'Accountant',
                     ],
                 ],
+                'net_monthly_amount' => $netMonthlyAmount,
             ])
         )->application()->associate($application)->save();
 
@@ -536,6 +558,7 @@ class SubmittableConsumerApplicationsTestSeeder extends Seeder
                 'start_date' => '2018-01-01',
                 'end_date' => null,
                 'gross_annual_income' => 100000,
+                'net_monthly_amount' => $netMonthlyAmount,
 
             ])
         );

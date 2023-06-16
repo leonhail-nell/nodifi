@@ -117,4 +117,9 @@ return [
         'active' => 1,
         'name' => 'submitted_to_lender_date',
     ],
+    [
+        'id' => '24',
+        'active' => 1,
+        'name' => 'lender',
+    ],
 ];

@@ -16,7 +16,10 @@ use App\Lenders\Integrations\MoneyPlace\Enum\Product;
 use App\Lenders\Integrations\MoneyPlace\Enum\Purpose;
 use App\Lenders\Integrations\MoneyPlace\Enum\State;
 use App\Models\Application\Application;
+use App\Models\Application\Income;
+use App\Nodifi\Enum\Values\Frequency;
 use App\Nodifi\Money\Money;
+use App\Nodifi\Support\NormalisePaymentFrequency;
 use Carbon\CarbonInterface;
 use Illuminate\Support\Facades\Date;
 use Illuminate\Support\Str;
@@ -153,10 +156,18 @@ class EstimateOffer extends DataTransferObject
             'maritalStatus' => MaritalStatus::fromNodifi($application->primaryApplicant()->marital_status),
             'dependants' => $application->primaryApplicant()->number_of_dependants,
             'employment' => Employment::fromNodifi($application->primaryApplicant()->current_employment->employment_job_status),
-            'employmentMonths' => $application->primaryApplicant()->current_employment->months,
-            'netAnnualIncome' => $application->primaryApplicant()->current_employment->net_income,
+            'employmentMonths' => $application->primaryApplicant()->current_employment->months_active,
+            'netAnnualIncome' => NormalisePaymentFrequency::make(
+                Frequency::monthly(),
+                $application->primaryApplicant()->current_employment->net_monthly_amount
+            )->toAnnual(),
             'spouseAnnualIncome' => ($spouse = $application->people->first->isSpouse())
-                ? $spouse->incomes->filter->isCurrent()->sum('net_income')
+                ? $spouse->incomes->filter->isCurrent()->bcsum(
+                    fn (Income $income) => NormalisePaymentFrequency::make(
+                        Frequency::monthly(),
+                        $income->net_monthly_amount
+                    )->toAnnual()
+                )
                 : null,
             'savings' => $application->primaryApplicant()->assets->filter->isSavings()->sum('asset_value'),
             'hasCreditCard' => $application->primaryApplicant()->hasCreditCard(),

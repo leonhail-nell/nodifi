@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace App\Lenders\Integrations\MoneyPlace\Requests;
 
 use App\Lenders\Integrations\MoneyPlace\Connectors\MoneyPlaceConnector;
-use App\Lenders\Integrations\MoneyPlace\DataTransferObjects\RunQuote;
+use App\Lenders\Integrations\MoneyPlace\DataTransferObjects\SubmitQuote;
 use App\Lenders\Requests\SubmitApplicationRequest;
 use App\Models\Application\Application;
 use Sammyjo20\Saloon\Constants\Saloon;
@@ -38,7 +38,7 @@ final class SubmitQuoteRequest extends SubmitApplicationRequest
 
     public function payload(): array
     {
-        return RunQuote::fromApplication($this->application)
+        return SubmitQuote::fromApplication($this->application)
             ->withPartnerCode(config('services.money-place.partner-code'))
             ->toArray();
     }

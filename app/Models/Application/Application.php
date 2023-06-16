@@ -2,6 +2,7 @@
 
 namespace App\Models\Application;
 
+use App\DataTransferObjects\Lender\Application as LenderApplication;
 use App\Events\Application\UpdatedWebhook;
 use App\Http\Controllers\SalesforceDataController;
 use App\Http\Helpers\JsonApi\Resources;
@@ -83,6 +84,7 @@ class Application extends Model
         'settlement_officer_name',
         'submitted_to_assister_date',
         'submitted_to_lender_date',
+        'lender',
     ];
 
     /**
@@ -123,6 +125,7 @@ class Application extends Model
         'submitted_to_assister_date' => 'date:Y-m-d',
         'submitted_to_lender_date' => 'date:Y-m-d',
         'closed_reason' => 'string',
+        'lender' => 'array',
         'created_at' => 'datetime',
         'updated_at' => 'datetime',
         'archived_at' => 'datetime',
@@ -1116,5 +1119,15 @@ class Application extends Model
     public function getActiveAssisterSubmission(): ?AssisterSubmission
     {
         return $this->assisterSubmissions()?->active()->first();
+    }
+
+    protected function lender(): Attribute
+    {
+        return Attribute::make(
+            get: fn (mixed $value, array $attributes): LenderApplication => LenderApplication::fromLenderField($attributes),
+            set: fn (LenderApplication|array|null $value) => [
+                'lender' => $value ? json_encode((array) $value) : $value,
+            ]
+        );
     }
 }

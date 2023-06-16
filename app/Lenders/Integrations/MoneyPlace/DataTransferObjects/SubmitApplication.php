@@ -163,12 +163,12 @@ class SubmitApplication extends DataTransferObject
             'primaryContactName' => $application->primaryApplicant()->current_employment->employment_contact_person,
             'primaryContactNumber' => $application->primaryApplicant()->current_employment->employment_contact_phone,
             'primaryEmployedYears' => $application->primaryApplicant()->current_employment->years,
-            'primaryEmployedMonths' => $application->primaryApplicant()->current_employment->months,
+            'primaryEmployedMonths' => $application->primaryApplicant()->current_employment->months_active,
             'previousIndustry' => $application->primaryApplicant()->previous_employment?->lender->moneyPlace->previousIndustry,
             'previousOccupation' => $application->primaryApplicant()->previous_employment?->job_title,
             'previousBusinessName' => $application->primaryApplicant()->previous_employment?->entityName(),
             'previousEmployedYears' => $application->primaryApplicant()->previous_employment?->years,
-            'previousEmployedMonths' => $application->primaryApplicant()->previous_employment?->months,
+            'previousEmployedMonths' => $application->primaryApplicant()->previous_employment?->months_active,
             'incomes' => self::mapIncomes($application->primaryApplicant()),
             'assetsSavings' => $application->primaryApplicant()->assets->filter->isSavings()->sum('asset_value'),
             'assetsProperty' => $application->primaryApplicant()->assets->filter->isProperty()->sum('asset_value'),
@@ -183,16 +183,20 @@ class SubmitApplication extends DataTransferObject
             'assetPrice' => $application->purchases->first()?->purchase_price,
             'assetStoredAddress' => $application->primaryApplicant()->current_occupancy->address->complete,
             'assetSellerCompany' => $application->purchases->first()?->lender->moneyPlace->assetSellerCompany,
-            'assetSellerName' => $application->purchases->first()?->vendor_name,
+            'assetSellerName' => $application->purchases->first()?->isVendorKnown()
+                ? $application->purchases->first()?->vendor_name
+                : null,
             'assetSellerPhone' => $application->purchases->first()?->vendor_phone,
-            'assetSellerEmail' => $application->purchases->first()?->vendor_email,
+            'assetSellerEmail' => $application->purchases->first()?->isVendorKnown()
+                ? $application->purchases->first()?->vendor_email
+                : null,
             'dependants' => $application->primaryApplicant()->number_of_dependants,
             'expensesFixed' => self::sumLivingExpenses($application->primaryApplicant()->expenses->first->isLivingExpenses()),
             'rentFrequency' => Frequency::fromNodifi($application->primaryApplicant()->expenses->first->isRental()?->payment_frequency),
             'rent' => $application->primaryApplicant()->expenses->first->isRental()?->payment_amount,
             'loans' => self::mapLoans($application->primaryApplicant()),
             'creditCards' => self::mapCreditCards($application->primaryApplicant()),
-            'bankStatementsDocId' => '111111111',
+            'bankStatementsDocId' => $application->lender->moneyPlace->bankStatementsDocId,
             'handover' => false,
             'editApplication' => false,
         ]);

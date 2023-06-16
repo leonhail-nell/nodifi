@@ -11,6 +11,7 @@ use App\Nodifi\StateMethods\Traits\includeIndicativeQuoteForB2BCommercialMethod;
 use App\Nodifi\StateMethods\Traits\includeIndicativeQuoteForB2BConsumerMethod;
 use App\Nodifi\StateMethods\Traits\includePreferenceAndPrioritiesForB2BConsumerMethod;
 use App\Nodifi\StateMethods\Traits\includeReferencesForB2BConsumerBidMethod;
+use App\Nodifi\StateMethods\Traits\IsApplicationLoanTypeSecuredMethod;
 use App\Nodifi\StateMethods\Traits\IsApplicationTypeConsumerIndividualNonBorrowingSpouseMethod;
 
 class StateMethod
@@ -24,6 +25,7 @@ class StateMethod
     use includeIndicativeQuoteForB2BConsumerMethod;
     use includePreferenceAndPrioritiesForB2BConsumerMethod;
     use includeReferencesForB2BConsumerBidMethod;
+    use IsApplicationLoanTypeSecuredMethod;
     use IsApplicationTypeConsumerIndividualNonBorrowingSpouseMethod;
 
     const VALID_RESULTS = [0, 1];

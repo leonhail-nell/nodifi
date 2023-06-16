@@ -106,15 +106,14 @@ final class EstimateOfferTest extends ApplicationSubmission
         $application->people->first->isNonPrimaryApplicant()->incomes()->delete();
 
         $application->people->first->isNonPrimaryApplicant()->incomes()->save(
-            Income::factory()->secondaryWorkersCompensations()->create([
-                'income_situation' => 'Current',
-                'net_income' => 12546.0,
+            Income::factory()->currentPaygEmployment()->create([
+                'net_monthly_amount' => 12546.0,
             ])
         )->application()->associate($application)->save();
 
         $estimateOffer = EstimateOffer::fromApplication($application)->toArray();
 
-        $this->assertSame(12546, $estimateOffer['spouse_annual_income']);
+        $this->assertSame(150552, $estimateOffer['spouse_annual_income']);
     }
 
     /** @test */
@@ -213,6 +212,23 @@ final class EstimateOfferTest extends ApplicationSubmission
         $estimateOffer = EstimateOffer::fromApplication($application);
 
         $this->assertSame($expected, $estimateOffer->assetYear);
+    }
+
+    /** @test */
+    public function it_correctly_computes_the_net_annual_income(): void
+    {
+        $application = $this->traveler->getApplication();
+        $application->primaryApplicant()->incomes()->delete();
+
+        $application->primaryApplicant()->incomes()->save(
+            Income::factory()->currentPaygEmployment()->create([
+                'net_monthly_amount' => 12345.0,
+            ])
+        )->application()->associate($application)->save();
+
+        $estimateOffer = EstimateOffer::fromApplication($application)->toArray();
+
+        $this->assertSame(148140, $estimateOffer['net_annual_income']);
     }
 
     public function productProvider(): array

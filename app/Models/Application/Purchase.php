@@ -197,4 +197,9 @@ class Purchase extends Model
             get: fn ($value) => $this->getEnum(PurchaseKind::class, $this->kind_id),
         );
     }
+
+    public function isVendorKnown(): bool
+    {
+        return filter_var($this->vendor_known, FILTER_VALIDATE_BOOLEAN);
+    }
 }

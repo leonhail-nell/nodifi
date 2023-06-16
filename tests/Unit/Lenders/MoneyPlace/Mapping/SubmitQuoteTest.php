@@ -2,12 +2,13 @@
 
 namespace Tests\Unit\Lenders\MoneyPlace\Mapping;
 
-use App\Lenders\Integrations\MoneyPlace\DataTransferObjects\RunQuote;
+use App\Lenders\Integrations\MoneyPlace\DataTransferObjects\SubmitQuote;
 use App\Lenders\Integrations\MoneyPlace\Enum\AssetPurchaseType;
 use App\Lenders\Integrations\MoneyPlace\Enum\Channel;
 use App\Lenders\Integrations\MoneyPlace\Enum\Product;
 use App\Lenders\Integrations\MoneyPlace\Enum\Purpose;
 use App\Models\Application\Asset;
+use App\Models\Application\Income;
 use App\Models\Application\Liability;
 use App\Nodifi\Enum\Kinds\Liability as LiabilityKind;
 use App\Nodifi\Enum\Kinds\Purchase as PurchaseKind;
@@ -36,7 +37,7 @@ final class SubmitQuoteTest extends ApplicationSubmission
     {
         $this->assertMatchesJsonSnapshot(
             Arr::except(
-                RunQuote::fromApplication($this->traveler->getApplication())->toArray(),
+                SubmitQuote::fromApplication($this->traveler->getApplication())->toArray(),
                 ['email']
             )
         );
@@ -45,7 +46,7 @@ final class SubmitQuoteTest extends ApplicationSubmission
     /** @test */
     public function it_defaults_the_channel_to_broker(): void
     {
-        $submitQuote = RunQuote::fromApplication($this->traveler->getApplication());
+        $submitQuote = SubmitQuote::fromApplication($this->traveler->getApplication());
 
         EnumAssertions::assertSameEnum(Channel::broker(), $submitQuote->channel);
     }
@@ -62,7 +63,7 @@ final class SubmitQuoteTest extends ApplicationSubmission
             'loan_type' => $loanType,
         ]);
 
-        $submitQuote = RunQuote::fromApplication($application);
+        $submitQuote = SubmitQuote::fromApplication($application);
 
         EnumAssertions::assertSameEnum(Product::$product(), $submitQuote->product);
     }
@@ -75,7 +76,7 @@ final class SubmitQuoteTest extends ApplicationSubmission
             'kind_id' => (string) PurchaseKind::motorVehicle(),
             'condition' => (string) Condition::new(),
         ]);
-        $submitQuote = RunQuote::fromApplication($application);
+        $submitQuote = SubmitQuote::fromApplication($application);
 
         EnumAssertions::assertSameEnum(Purpose::newCar(), $submitQuote->purpose);
     }
@@ -89,7 +90,7 @@ final class SubmitQuoteTest extends ApplicationSubmission
             'loan_type' => (string) LoanType::unsecured(),
             'personal_loan_reason' => (string) PersonalLoanReason::homeImprovements(),
         ]);
-        $submitQuote = RunQuote::fromApplication($application);
+        $submitQuote = SubmitQuote::fromApplication($application);
 
         EnumAssertions::assertSameEnum(Purpose::homeImprovement(), $submitQuote->purpose);
     }
@@ -117,7 +118,7 @@ final class SubmitQuoteTest extends ApplicationSubmission
             ])
         );
 
-        $submitQuote = RunQuote::fromApplication($application)->toArray();
+        $submitQuote = SubmitQuote::fromApplication($application)->toArray();
 
         $this->assertSame(54321, $submitQuote['savings']);
         $this->assertSame(10000, $submitQuote['credit_card_balance']);
@@ -133,7 +134,7 @@ final class SubmitQuoteTest extends ApplicationSubmission
             'loan_type' => (string) LoanType::unsecured(),
             'personal_loan_reason' => (string) PersonalLoanReason::homeImprovements(),
         ]);
-        $submitQuote = RunQuote::fromApplication($application);
+        $submitQuote = SubmitQuote::fromApplication($application);
 
         $this->assertNull($submitQuote->assetPurchaseType);
         $this->assertNull($submitQuote->assetYear);
@@ -150,7 +151,7 @@ final class SubmitQuoteTest extends ApplicationSubmission
             'kind_id' => (string) PurchaseKind::motorVehicle(),
             'year_of_manufacture' => 2021,
         ]);
-        $submitQuote = RunQuote::fromApplication($application);
+        $submitQuote = SubmitQuote::fromApplication($application);
 
         EnumAssertions::assertSameEnum(AssetPurchaseType::dealer(), $submitQuote->assetPurchaseType);
         $this->assertSame(2021, $submitQuote->assetYear);
@@ -167,9 +168,26 @@ final class SubmitQuoteTest extends ApplicationSubmission
         $application->purchases->first()->update([
             'year_of_manufacture' => $year,
         ]);
-        $submitQuote = RunQuote::fromApplication($application);
+        $submitQuote = SubmitQuote::fromApplication($application);
 
         $this->assertSame($expected, $submitQuote->assetYear);
+    }
+
+    /** @test */
+    public function it_correctly_computes_the_net_annual_income(): void
+    {
+        $application = $this->traveler->getApplication();
+        $application->primaryApplicant()->incomes()->delete();
+
+        $application->primaryApplicant()->incomes()->save(
+            Income::factory()->currentPaygEmployment()->create([
+                'net_monthly_amount' => 12345.0,
+            ])
+        )->application()->associate($application)->save();
+
+        $submitQuote = SubmitQuote::fromApplication($application)->toArray();
+
+        $this->assertSame(148140, $submitQuote['net_annual_income']);
     }
 
     public function productProvider(): array
