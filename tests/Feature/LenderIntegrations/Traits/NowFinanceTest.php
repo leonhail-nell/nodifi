@@ -111,6 +111,35 @@ class NowFinanceTest extends TenantedTestCase
         $this->assertSame(10250, $result['partner_income_after_tax']);
     }
 
+    /** @test */
+    public function it_excludes_previous_income_in_getting_the_income_per_tax(): void
+    {
+        $application = Application::factory()->consumerIndividual()->create();
+        $application->incomes()->delete();
+
+        $application->primaryApplicant()->incomes()->save(
+            Income::factory()->currentPaygEmployment()->make(['net_monthly_amount' => 50442.0])
+        )->application()->associate($application);
+
+        $application->primaryApplicant()->incomes()->save(
+            Income::factory()->secondaryAgePension()->make(['net_monthly_amount' => 10000.0])
+        )->application()->associate($application);
+
+        $application->primaryApplicant()->incomes()->save(
+            Income::factory()->previousPaygEmployment()->make(['net_monthly_amount' => 12000.0])
+        )->application()->associate($application);
+
+        $result = $this->getApplicantEmployerDetails(
+            $application->people,
+            [
+                'employment_status' => ['Full-Time' => 'permanent'],
+                'income_frequency' => ['Monthly' => 'monthly'],
+            ]
+        );
+
+        $this->assertSame(60442, $result['income_after_tax']);
+    }
+
     public function monthlyFrequencyValueProvider(): iterable
     {
         return [

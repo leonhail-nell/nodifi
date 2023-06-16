@@ -154,7 +154,9 @@ trait NowFinance
                 $incomeAfterTax = $this->getIncomeAfterTax($income->net_monthly_amount, $incomePeriod);
             }
 
-            $details[$prefix.'income_after_tax'] += (int) round($incomeAfterTax, 2);
+            if (! $income->isPrevious()) {
+                $details[$prefix.'income_after_tax'] += (int) round($incomeAfterTax, 2);
+            }
             $details[$prefix.'income_frequency'] = data_get($enums, "income_frequency.{$incomePeriod}");
             $details[$prefix.'annual_bonus'] = 0;
             $details[$prefix.'sales_incentive_commission'] = 0;
