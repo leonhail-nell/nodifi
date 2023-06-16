@@ -5,7 +5,6 @@ namespace App\Jobs;
 use App\Http\Controllers\EmailController;
 use App\Models\Application\Application;
 use App\Models\Flex\Flow;
-use App\Nodifi\Enum\Values\Form;
 use App\User;
 use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldQueue;
@@ -36,7 +35,7 @@ class SendEmailToApplicationOwner implements ShouldQueue
 
     public function handle(): void
     {
-        if ($this->application->salesforce_referral_type === Form::tickNFlick()->value || ! $this->flow->hasInviteTag()) {
+        if (! $this->flow->hasInviteTag()) {
             return;
         }
 

@@ -86,7 +86,7 @@ class SendEmailToApplicationOwnerTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_will_not_send_an_email_if_application_has_tick_n_flick()
+    public function it_will_send_an_email_if_application_has_tick_n_flick()
     {
         Mail::fake();
 
@@ -101,7 +101,7 @@ class SendEmailToApplicationOwnerTest extends TenantedTestCase
 
         SendEmailToApplicationOwner::dispatch($application, $application->flowStatuses->first()->flow, Auth::user());
 
-        Mail::assertNotSent(SendMail::class);
+        Mail::assertSent(SendMail::class);
     }
 
     /** @test */
