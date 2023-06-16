@@ -482,4 +482,10 @@ class Person extends Model implements Nameable
             ->filter(fn (Income $income) => $income->isPAYGEmployment() && $income->isCurrent())
             ->first();
     }
+
+    public function hasMortgageInvestment(): bool
+    {
+        return $this->liabilities->filter->isMortgageInvestment()->isNotEmpty() ||
+        $this->expenses->filter->isMortgageInvestment()->isNotEmpty();
+    }
 }

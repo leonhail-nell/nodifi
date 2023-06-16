@@ -286,4 +286,9 @@ class Expense extends Model
             ]
         );
     }
+
+    public function isMortgageInvestment(): bool
+    {
+        return ExpenseEnum::tryFrom($this->kind_id)?->equals(ExpenseEnum::mortgageInvestment()) ?: false;
+    }
 }

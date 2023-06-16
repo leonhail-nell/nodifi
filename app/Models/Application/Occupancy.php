@@ -160,4 +160,12 @@ class Occupancy extends Model
             get: fn ($value) => Date::parse($this->end_date)->diffInMonths(Date::parse($this->start_date))
         );
     }
+
+    public function isMortgageOwnOutright(): bool
+    {
+        return in_array(ResidentialSituation::tryFrom($this->residential_situation), [
+            ResidentialSituation::mortgageOwnerOccupied(),
+            ResidentialSituation::ownOutright(),
+        ]);
+    }
 }

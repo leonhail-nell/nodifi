@@ -118,7 +118,7 @@
             "monthlyMortgage": "0",
             "monthlyRent": "1732",
             "mortgageBalance": "0",
-            "ownershipStatus": "TenantWithoutMortgage",
+            "ownershipStatus": "TenantWithMortgage",
             "propertyValue": "0"
         },
         "income": {

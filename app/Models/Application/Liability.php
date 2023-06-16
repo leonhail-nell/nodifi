@@ -198,10 +198,11 @@ class Liability extends Model
     {
         return LiabilityKind::tryFrom($this->kind?->parent?->name)?->equals(LiabilityKind::cardsCredit()) ?: false;
     }
-        public function isProperty(): bool
-        {
-            return LiabilityKind::tryFrom($this->kind_id)?->equals(LiabilityKind::mortgageOwnerOccupied()) ?: false;
-        }
+
+    public function isProperty(): bool
+    {
+        return LiabilityKind::tryFrom($this->kind_id)?->equals(LiabilityKind::mortgageOwnerOccupied()) ?: false;
+    }
 
     public function monthlyExpensePayment(): float
     {
@@ -211,5 +212,10 @@ class Liability extends Model
                 $expense->payment_amount ?: 0,
             )->toMonthly()
         );
+    }
+
+    public function isMortgageInvestment(): bool
+    {
+        return LiabilityKind::tryFrom($this->kind_id)?->equals(LiabilityKind::mortgageInvestment()) ?: false;
     }
 }

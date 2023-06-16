@@ -4,6 +4,8 @@ namespace Tests\Feature\Lenders\Requests\SubmitApplication;
 
 use App\Lenders\Integrations\Plenti\Requests\SubmitApplicationRequest;
 use App\Models\Application\Application;
+use App\Models\Application\Expense;
+use App\Models\Application\Liability;
 use App\Models\Application\Person;
 use App\Nodifi\Enum\Values\ResidentialSituation;
 use Database\Seeders\Tests\SubmittableConsumerApplicationsTestSeeder;
@@ -212,10 +214,137 @@ class PlentiTest extends TenantedTestCase
         $this->assertNull(data_get($request->defaultData(), 'Application.bank'));
     }
 
+    /**
+     * @test
+     *
+     * @dataProvider residentialSituationProvider
+     */
+    public function it_correctly_set_housing_ownership_status_with_no_mortgage_investment(
+        callable $residentialSituation,
+        string $expected
+    ): void {
+        $application = Application::firstWhere('guid', SubmittableConsumerApplicationsTestSeeder::APPLICATION_SECURED_PLENTI);
+        $application->primaryApplicant()->liabilities()->delete();
+        $application->primaryApplicant()->expenses()->delete();
+        $application->primaryApplicant()->occupancies->first->isCurrent()->update([
+            'residential_situation' => (string) $residentialSituation(),
+        ]);
+
+        $request = new SubmitApplicationRequest($application);
+
+        $this->assertSame($expected, data_get($request->defaultData(), 'Application.housing.ownershipStatus'));
+    }
+
+    /**
+     * @test
+     *
+     * @dataProvider residentialSituationWithInvestmentProvider
+     */
+    public function it_correctly_set_housing_ownership_status_with_mortgage_investment(
+        callable $residentialSituation,
+        string $expected
+    ): void {
+        $application = Application::firstWhere('guid', SubmittableConsumerApplicationsTestSeeder::APPLICATION_SECURED_PLENTI);
+        $application->primaryApplicant()->liabilities()->delete();
+        $application->primaryApplicant()->expenses()->delete();
+
+        $application->primaryApplicant()->liabilities()->save(
+            Liability::factory()->mortgageInvestment()->make()
+        )->application()->associate($application);
+
+        $application->primaryApplicant()->expenses()->save(
+            Expense::factory()->mortgageInvestment()->make()
+        )->application()->associate($application);
+
+        $application->primaryApplicant()->occupancies->first->isCurrent()->update([
+            'residential_situation' => (string) $residentialSituation(),
+        ]);
+
+        $request = new SubmitApplicationRequest($application);
+
+        $this->assertSame($expected, data_get($request->defaultData(), 'Application.housing.ownershipStatus'));
+    }
+
     private function requestFromApplication($application)
     {
         $request = new SubmitApplicationRequest($application);
 
         $this->assertMatchesJsonSnapshot($request->defaultData());
+    }
+
+    public function residentialSituationProvider(): iterable
+    {
+        yield 'Mortgage Owner Occupied' => [
+            fn () => ResidentialSituation::mortgageOwnerOccupied(),
+            'OwnAHomeWithMortgage',
+        ];
+
+        yield 'Own Outright' => [
+            fn () => ResidentialSituation::ownOutright(),
+            'OwnAHomeWithoutMortgage',
+        ];
+
+        yield 'Renter - Agent' => [
+            fn () => ResidentialSituation::renterAgent(),
+            'TenantWithoutMortgage',
+        ];
+
+        yield 'Renter - Private' => [
+            fn () => ResidentialSituation::renterPrivate(),
+            'TenantWithoutMortgage',
+        ];
+
+        yield 'Employer Provided' => [
+            fn () => ResidentialSituation::employerProvided(),
+            'TenantWithoutMortgage',
+        ];
+
+        yield 'Living With Parents' => [
+            fn () => ResidentialSituation::livingWithParents(),
+            'LivingWithParents',
+        ];
+
+        yield 'Boarder' => [
+            fn () => ResidentialSituation::boarder(),
+            'Boarder',
+        ];
+    }
+
+    public function residentialSituationWithInvestmentProvider(): iterable
+    {
+        yield 'Mortgage Owner Occupied' => [
+            fn () => ResidentialSituation::mortgageOwnerOccupied(),
+            'OwnAHomeWithMortgage',
+        ];
+
+        yield 'Own Outright' => [
+            fn () => ResidentialSituation::ownOutright(),
+            'OwnAHomeWithoutMortgage',
+        ];
+
+        yield 'Renter - Agent' => [
+            fn () => ResidentialSituation::renterAgent(),
+            'TenantWithMortgage',
+        ];
+
+        yield 'Renter - Private' => [
+            fn () => ResidentialSituation::renterPrivate(),
+            'TenantWithMortgage',
+        ];
+
+        yield 'Employer Provided' => [
+            fn () => ResidentialSituation::employerProvided(),
+            'TenantWithMortgage',
+        ];
+
+        yield 'Living With Parents' => [
+            fn () => ResidentialSituation::livingWithParents(),
+            'TenantWithMortgage',
+        ];
+
+        yield 'Boarder' => [
+            fn () => ResidentialSituation::boarder(),
+            'TenantWithMortgage',
+        ];
     }
 }

@@ -44,9 +44,9 @@ class Housing extends PlentiSubmitApplicationRequest
     public static function fromModel(Person $person, Occupancy $occupancy): self
     {
         return new static([
-            'ownershipStatus' => OwnershipStatus::fromNodifi(
-                data_get($occupancy, 'residential_situation')
-            ),
+            'ownershipStatus' => $person->hasMortgageInvestment() && ! $occupancy->isMortgageOwnOutright()
+                ? OwnershipStatus::tenantWithMortgage()
+                : OwnershipStatus::fromNodifi($occupancy->residential_situation),
             'propertyValue' => static::propertyValue($person, $occupancy),
             'monthlyMortgage' => static::monthlyMortgage($person, $occupancy),
             'mortgageBalance' => static::mortgageBalance($person, $occupancy),
