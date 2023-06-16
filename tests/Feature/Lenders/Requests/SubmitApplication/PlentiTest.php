@@ -190,6 +190,28 @@ class PlentiTest extends TenantedTestCase
         $this->assertEmpty('', data_get($request->defaultData(), 'Application.bank.bsb.inputString'));
     }
 
+    /** @test */
+    public function it_sets_the_bank_details_to_null_if_its_not_provided_for_secured(): void
+    {
+        $application = Application::firstWhere('guid', SubmittableConsumerApplicationsTestSeeder::APPLICATION_SECURED_PLENTI);
+        $application->loan->update(['bank_bsb_number' => null, 'bank_account_number' => null]);
+
+        $request = new SubmitApplicationRequest($application);
+
+        $this->assertNull(data_get($request->defaultData(), 'Application.bank'));
+    }
+
+    /** @test */
+    public function it_sets_the_bank_details_to_null_if_its_not_provided_for_unsecured(): void
+    {
+        $application = Application::firstWhere('guid', SubmittableConsumerApplicationsTestSeeder::APPLICATION_UNSECURED_PLENTI);
+        $application->loan->update(['bank_bsb_number' => null, 'bank_account_number' => null]);
+
+        $request = new SubmitApplicationRequest($application);
+
+        $this->assertNull(data_get($request->defaultData(), 'Application.bank'));
+    }
+
     private function requestFromApplication($application)
     {
         $request = new SubmitApplicationRequest($application);

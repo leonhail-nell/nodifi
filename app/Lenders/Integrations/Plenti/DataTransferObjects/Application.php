@@ -21,7 +21,7 @@ class Application extends PlentiSubmitApplicationRequest
 
     public ?BalloonPayment $balloonPayment;
 
-    public Bank $bank;
+    public ?Bank $bank;
 
     public array $borrowerMetaInfo;
 
@@ -65,7 +65,9 @@ class Application extends PlentiSubmitApplicationRequest
             'housing' => Housing::fromModel($primaryPerson, $currentOccupancy),
             'income' => Income::fromModel($primaryPerson, $spouseOfPrimaryPerson, $primaryBusiness),
             'employment' => static::mapEmployment($primaryPerson),
-            'bank' => Bank::fromModel($application->loan),
+            'bank' => $application->loan->hasBankDetails()
+                ? Bank::fromModel($application->loan)
+                : null,
             'broker' => Broker::fromModel($application),
             'loan' => Loan::fromModel($application->loan, $application->purchases->first()),
             'termsAndConditions' => TermsAndConditions::fromModel($application),

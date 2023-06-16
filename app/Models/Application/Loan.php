@@ -13,6 +13,7 @@ use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\MorphMany;
+use Illuminate\Support\Str;
 
 /**
  * @property \App\DataTransferObjects\Lender\Loan $lender
@@ -329,5 +330,11 @@ class Loan extends Model
                 'lender' => $value ? json_encode((array) $value) : $value,
             ]
         );
+    }
+
+    public function hasBankDetails(): bool
+    {
+        return Str::of($this->bank_account_number)->isNotEmpty()
+            || Str::of($this->bank_bsb_number)->isNotEmpty();
     }
 }
