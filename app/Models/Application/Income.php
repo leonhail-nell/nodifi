@@ -325,4 +325,9 @@ class Income extends Model
             ]
         );
     }
+
+    public function isSelfEmployed(): bool
+    {
+        return $this->income_kind?->equals(IncomeKind::selfEmployed()) ?: false;
+    }
 }

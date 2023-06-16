@@ -55,7 +55,9 @@ class SubmittableConsumerApplicationsTestSeeder extends Seeder
 
     public const APPLICATION_SECURED_MONEY_PLACE = '5968bc33-1377-4e5c-870f-ab74285f0c88';
 
-    public function run(): void
+    public const APPLICATION_SECURED_MONEY_3 = '65a1ebf3-f31a-46f0-89da-f86609101a65';
+
+    public function run()
     {
         $this->call(TermSeeder::class);
 
@@ -71,6 +73,7 @@ class SubmittableConsumerApplicationsTestSeeder extends Seeder
         $this->seedApplication($user, static::APPLICATION_UNSECURED_WISR, 'nod-personal-wisr');
         $this->seedApplication($user, static::APPLICATION_SECURED_PEPPER, 'nod-asset-pepper-consumer', LoanType::assetFinance());
         $this->seedApplication($user, static::APPLICATION_SECURED_MONEY_PLACE, 'api-money-place', LoanType::assetFinance());
+        $this->seedApplication($user, static::APPLICATION_SECURED_MONEY_3, 'api-secured-money-3', LoanType::assetFinance());
     }
 
     private function seedApplication(
@@ -106,6 +109,12 @@ class SubmittableConsumerApplicationsTestSeeder extends Seeder
         $application = Application::factory()->withCommitments()->withFlowStatuses()->create([
             'guid' => $guid,
             'owner_user_id' => $user->id,
+        ]);
+
+        // User
+        $user->update([
+            'first_name' => 'Testing',
+            'last_name' => 'Admin',
         ]);
 
         if (in_array($lenderSlug, ['nod-personal-wisr', 'nod-asset-wisr-auto'])) {
@@ -175,6 +184,9 @@ class SubmittableConsumerApplicationsTestSeeder extends Seeder
                 'description' => 'purchase description',
                 'vendor_name' => 'possimus',
                 'vendor_email' => 'vhoppe@yahoo.com',
+                'body_type' => 'SUV',
+                'fuel_type' => 'Gasoline',
+                'transmission' => 'Automatic',
             ])
         );
 
@@ -193,6 +205,7 @@ class SubmittableConsumerApplicationsTestSeeder extends Seeder
                 'medicare_position_on_card' => 1,
                 'medicare_expiry' => Date::now()->addYears(3),
                 'drivers_licence_expiry' => Date::now()->addYears(3),
+                'bankruptcy_declared_date' => Date::now()->subYears(3),
                 'other_phone' => $otherPhone,
                 'lender_pepper_purpose' => 'Purchase the asset',
                 'lender_pepper_term_suit' => 'Want the maximum amount of time with the minimum repayment',
@@ -221,6 +234,7 @@ class SubmittableConsumerApplicationsTestSeeder extends Seeder
                 'middle_name' => 'FFFPPPFFFPFP RSONE', // Used for credit checks in the Plenti uat API.
                 'lender_plenti_residency' => 'onVisa',
                 'medicare_colour_of_card' => MedicareColourOfCard::blue(),
+                'bankruptcy_declared_date' => Date::now()->subYears(3),
                 'other_phone' => $otherPhone,
                 'lender_pepper_purpose' => 'Purchase the asset',
                 'lender_pepper_term_suit' => 'Want the maximum amount of time with the minimum repayment',
@@ -284,9 +298,11 @@ class SubmittableConsumerApplicationsTestSeeder extends Seeder
             Income::factory()->currentPaygEmployment()->create([
                 'abn' => '98227389',
                 'employment_contact_person' => 'Abbigail Casper',
+                'contact_person_direct_mobile' => '9958757696',
+                'job_title' => 'Developer',
                 'estimated_term_in_months' => null,
                 'net_income' => 56200,
-                'job_title' => 'Developer',
+                'employment_on_probation' => 'No',
                 'lender_society_one_occupation' => 'Manager',
                 'lender_wisr_occupation' => Occupation::professional(),
                 'lender_wisr_industry' => Industry::technology(),
@@ -296,6 +312,10 @@ class SubmittableConsumerApplicationsTestSeeder extends Seeder
                     'moneyPlace' => [
                         'primaryIndustry' => MoneyPlaceIndustry::accounting(),
                     ],
+                    'money3' => [
+                        'industry' => 'Accounting',
+                        'occupation' => 'Accountant',
+                    ],
                 ],
             ])
         )->application()->associate($application)->save();
@@ -303,12 +323,21 @@ class SubmittableConsumerApplicationsTestSeeder extends Seeder
             Income::factory()->states([$otherIncomeState])->create([
                 'abn' => '98227389',
                 'employment_contact_person' => 'Abbigail Casper',
+                'contact_person_direct_mobile' => '9958757696',
+                'job_title' => 'Developer',
                 'employment_job_status' => 'Full-Time',
+                'employment_on_probation' => 'No',
                 'gross_annual_income' => 12123,
                 'lender_wisr_occupation' => Occupation::professional(),
                 'lender_wisr_industry' => Industry::technology(),
                 'lender_pepper_industry' => 'ACCOMMODATION AND FOOD SERVICES',
                 'lender_pepper_occupation' => 'Local Government Legislator',
+                'lender' => [
+                    'money3' => [
+                        'industry' => 'Accounting',
+                        'occupation' => 'Accountant',
+                    ],
+                ],
                 'start_date' => '2018-01-01',
                 'end_date' => null,
                 'estimated_term_in_months' => null,
@@ -320,6 +349,8 @@ class SubmittableConsumerApplicationsTestSeeder extends Seeder
                 'abn' => '98227389',
                 'employment_contact_person' => 'Abbigail Casper',
                 'job_title' => 'Manager',
+                'contact_person_direct_mobile' => '9958757696',
+                'employment_on_probation' => 'No',
                 'estimated_term_in_months' => null,
                 'income_situation' => IncomeSituation::previous()->value,
                 'gross_annual_income' => 50300,
@@ -334,6 +365,10 @@ class SubmittableConsumerApplicationsTestSeeder extends Seeder
                     'moneyPlace' => [
                         'previousIndustry' => MoneyPlaceIndustry::advertisingArtsMedia(),
                     ],
+                    'money3' => [
+                        'industry' => 'Accounting',
+                        'occupation' => 'Accountant',
+                    ],
                 ],
             ])
         )->application()->associate($application)->save();
@@ -341,6 +376,9 @@ class SubmittableConsumerApplicationsTestSeeder extends Seeder
             Income::factory()->currentPaygEmployment()->create([
                 'abn' => '98227389',
                 'employment_contact_person' => 'Abbigail Casper',
+                'contact_person_direct_mobile' => '9958757696',
+                'job_title' => 'Developer',
+                'employment_on_probation' => 'No',
                 'estimated_term_in_months' => null,
                 'start_date' => '2018-02-21',
                 'lender_wisr_occupation' => Occupation::professional(),
@@ -348,6 +386,12 @@ class SubmittableConsumerApplicationsTestSeeder extends Seeder
                 'lender_pepper_industry' => 'ACCOMMODATION AND FOOD SERVICES',
                 'lender_pepper_occupation' => 'Local Government Legislator',
                 'net_income' => 56200,
+                'lender' => [
+                    'money3' => [
+                        'industry' => 'Accounting',
+                        'occupation' => 'Accountant',
+                    ],
+                ],
             ])
         )->application()->associate($application)->save();
 
@@ -455,6 +499,8 @@ class SubmittableConsumerApplicationsTestSeeder extends Seeder
         );
         $asset3->liabilities()->attach($liability3);
         $asset3->save();
+
+        $previousAddress->assets()->save($asset3);
 
         $secondary->assets()->save($asset3);
 
@@ -564,6 +610,10 @@ class SubmittableConsumerApplicationsTestSeeder extends Seeder
         ]);
 
         Connector::factory()->active()->moneyPlace()->create([
+            'owner_user_id' => $user->id,
+        ]);
+
+        Connector::factory()->active()->money3()->create([
             'owner_user_id' => $user->id,
         ]);
     }

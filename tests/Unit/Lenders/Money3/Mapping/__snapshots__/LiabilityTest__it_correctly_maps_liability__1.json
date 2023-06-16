@@ -1,0 +1,9 @@
+{
+    "balanceAmount": 99000,
+    "creditProvider": "Afterpay",
+    "isCurrent": true,
+    "liabilityType": "Housing Loan",
+    "limit": 12345,
+    "monthlyPayment": 1000,
+    "monthlyRepaymentMinimum": true
+}

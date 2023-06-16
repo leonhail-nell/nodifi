@@ -1,0 +1,365 @@
+{
+    "applicants": [
+        {
+            "addresses": [
+                {
+                    "addressType": "Residential",
+                    "isDefaultMailingAddress": true,
+                    "isDefaultResidentialAddress": true,
+                    "mortgageContact": {
+                        "financier": "Resimac"
+                    },
+                    "postcode": "6021",
+                    "property": {
+                        "addressStartDate": "2022-01-01",
+                        "periodMonth": 10,
+                        "periodYear": 0,
+                        "residentialStatus": "Mortgage"
+                    },
+                    "state": "W.A",
+                    "streetName": "Halton",
+                    "streetNumber": "6",
+                    "suburb": "Balcatta"
+                },
+                {
+                    "addressType": "Previous",
+                    "isDefaultMailingAddress": true,
+                    "isDefaultResidentialAddress": false,
+                    "mortgageContact": {
+                        "financier": "Resimac"
+                    },
+                    "postcode": "5070",
+                    "property": {
+                        "addressStartDate": "2013-01-01",
+                        "periodMonth": 2,
+                        "periodYear": 7,
+                        "residentialStatus": "Mortgage"
+                    },
+                    "state": "S.A",
+                    "streetName": "Haydn",
+                    "streetNumber": "111",
+                    "suburb": "Payneham South"
+                }
+            ],
+            "dateEnterBankruptcy": "2019-11-01",
+            "dateOfBirth": "1945-03-22",
+            "dependants": 0,
+            "email": "johnsmith@emailaddress.com",
+            "employments": [
+                {
+                    "contactPerson": "Abbigail Casper",
+                    "contactPhone": "9958757696",
+                    "employerAbn": "98227389",
+                    "employerName": "Acme Company",
+                    "employmentStatus": "Full Time",
+                    "endDate": "2022-11-01",
+                    "isCurrentEmployment": false,
+                    "isOnProbation": false,
+                    "isPrimaryEmployment": false,
+                    "jobTitle": "Accountant",
+                    "occupation": "Accountant",
+                    "seIndustryType": "Accounting",
+                    "serviceMonth": 10,
+                    "serviceYear": 4,
+                    "startDate": "2018-01-01"
+                },
+                {
+                    "contactPerson": "Abbigail Casper",
+                    "contactPhone": "9958757696",
+                    "employerAbn": "98227389",
+                    "employerName": "Vianca's Corporation For Company",
+                    "employmentStatus": "Full Time",
+                    "endDate": "2022-11-01",
+                    "isCurrentEmployment": true,
+                    "isOnProbation": false,
+                    "isPrimaryEmployment": true,
+                    "jobTitle": "Accountant",
+                    "occupation": "Accountant",
+                    "seIndustryType": "Accounting",
+                    "serviceMonth": 3,
+                    "serviceYear": 6,
+                    "startDate": "2016-08-01"
+                },
+                {
+                    "contactPerson": "Abbigail Casper",
+                    "contactPhone": "9958757696",
+                    "employerAbn": "98227389",
+                    "employerName": "Vianca's Corporation For Company",
+                    "employmentStatus": "Full Time",
+                    "endDate": "2012-12-31",
+                    "isCurrentEmployment": false,
+                    "isOnProbation": false,
+                    "isPrimaryEmployment": false,
+                    "jobTitle": "Accountant",
+                    "occupation": "Accountant",
+                    "seIndustryType": "Accounting",
+                    "serviceMonth": 11,
+                    "serviceYear": 0,
+                    "startDate": "2012-01-01"
+                }
+            ],
+            "firstName": "Kenneth",
+            "gender": "Male",
+            "identifications": [
+                {
+                    "dateOfIssue": "2022-11-01",
+                    "expiryDate": "2025-11-01",
+                    "identificationNumber": "DT5566889",
+                    "identificationType": "Drivers Licence"
+                },
+                {
+                    "dateOfIssue": "2022-11-01",
+                    "expiryDate": "2022-12-31",
+                    "identificationNumber": "A123456",
+                    "identificationType": "Passport"
+                },
+                {
+                    "dateOfIssue": "2022-11-01",
+                    "expiryDate": "2025-11-01",
+                    "identificationNumber": "1234567890",
+                    "identificationType": "Medicare Card"
+                }
+            ],
+            "isAustralianPermanentResident": true,
+            "lastName": "Change",
+            "maritalStatus": "Single",
+            "middleName": "FFFPPPFFFPFP RSONE",
+            "mobile": "0413688492",
+            "references": [],
+            "title": "Mr",
+            "workPhone": "1300989493"
+        },
+        {
+            "addresses": [
+                {
+                    "addressType": "Residential",
+                    "isDefaultMailingAddress": true,
+                    "isDefaultResidentialAddress": true,
+                    "mortgageContact": {
+                        "financier": "Resimac"
+                    },
+                    "postcode": "6021",
+                    "property": {
+                        "addressStartDate": "2022-01-01",
+                        "periodMonth": 10,
+                        "periodYear": 0,
+                        "residentialStatus": "Mortgage"
+                    },
+                    "state": "W.A",
+                    "streetName": "Halton",
+                    "streetNumber": "6",
+                    "suburb": "Balcatta"
+                },
+                {
+                    "addressType": "Previous",
+                    "isDefaultMailingAddress": true,
+                    "isDefaultResidentialAddress": false,
+                    "mortgageContact": {
+                        "financier": "Resimac"
+                    },
+                    "postcode": "5070",
+                    "property": {
+                        "addressStartDate": "2013-01-01",
+                        "periodMonth": 2,
+                        "periodYear": 7,
+                        "residentialStatus": "Mortgage"
+                    },
+                    "state": "S.A",
+                    "streetName": "Haydn",
+                    "streetNumber": "111",
+                    "suburb": "Payneham South"
+                }
+            ],
+            "dateEnterBankruptcy": "2019-11-01",
+            "dateOfBirth": "1990-05-05",
+            "dependants": 0,
+            "email": "johnsmith@emailaddress.com",
+            "employments": [
+                {
+                    "contactPerson": "Abbigail Casper",
+                    "contactPhone": "9958757696",
+                    "employerAbn": "98227389",
+                    "employerName": "Vianca's Corporation For Company",
+                    "employmentStatus": "Full Time",
+                    "endDate": "2022-11-01",
+                    "isCurrentEmployment": true,
+                    "isOnProbation": false,
+                    "isPrimaryEmployment": true,
+                    "jobTitle": "Accountant",
+                    "occupation": "Accountant",
+                    "seIndustryType": "Accounting",
+                    "serviceMonth": 8,
+                    "serviceYear": 4,
+                    "startDate": "2018-02-21"
+                }
+            ],
+            "firstName": "John",
+            "gender": "Male",
+            "identifications": [
+                {
+                    "dateOfIssue": "2022-11-01",
+                    "expiryDate": "2027-05-01",
+                    "identificationNumber": "C1001",
+                    "identificationType": "Drivers Licence"
+                },
+                {
+                    "dateOfIssue": "2022-11-01",
+                    "expiryDate": "2022-12-31",
+                    "identificationNumber": "A123456",
+                    "identificationType": "Passport"
+                },
+                {
+                    "dateOfIssue": "2022-11-01",
+                    "expiryDate": "2022-12-31",
+                    "identificationNumber": "1234567890",
+                    "identificationType": "Medicare Card"
+                }
+            ],
+            "isAustralianPermanentResident": true,
+            "lastName": "Smith",
+            "maritalStatus": "Single",
+            "middleName": "FFFPPPFFFPFP RSONE",
+            "mobile": "0413688492",
+            "references": [],
+            "title": "Mr",
+            "workPhone": "1300989493"
+        }
+    ],
+    "assets": [],
+    "broker": {
+        "company": "Nodifi",
+        "companyId": 373890,
+        "firstName": "Testing",
+        "id": 377342,
+        "lastName": "Admin"
+    },
+    "expenses": [
+        {
+            "amount": 2000,
+            "expenseType": "Mortgage\/Rent",
+            "frequency": "Weekly",
+            "isCurrent": true
+        },
+        {
+            "amount": 5860,
+            "expenseType": "Credit Cards",
+            "frequency": "Monthly",
+            "isCurrent": true
+        },
+        {
+            "amount": 800,
+            "expenseType": "Mortgage\/Rent",
+            "frequency": "Fortnightly",
+            "isCurrent": true
+        },
+        {
+            "amount": 2000,
+            "expenseType": "Mortgage\/Rent",
+            "frequency": "Weekly",
+            "isCurrent": true
+        },
+        {
+            "amount": 300,
+            "expenseType": "Food and Entertainment",
+            "frequency": "Monthly",
+            "isCurrent": true
+        },
+        {
+            "amount": 100,
+            "expenseType": "Travel Expenses",
+            "frequency": "Monthly",
+            "isCurrent": true
+        },
+        {
+            "amount": 100,
+            "expenseType": "Rates",
+            "frequency": "Monthly",
+            "isCurrent": true
+        },
+        {
+            "amount": 100,
+            "expenseType": "Child Care",
+            "frequency": "Monthly",
+            "isCurrent": true
+        },
+        {
+            "amount": 100,
+            "expenseType": "Child\/Spouse Maintenance",
+            "frequency": "Monthly",
+            "isCurrent": true
+        },
+        {
+            "amount": 100,
+            "expenseType": "Insurance",
+            "frequency": "Monthly",
+            "isCurrent": true
+        },
+        {
+            "amount": 200,
+            "expenseType": "Other Expenses",
+            "frequency": "Monthly",
+            "isCurrent": true
+        }
+    ],
+    "incomes": [
+        {
+            "amount": 119442,
+            "frequency": "Monthly",
+            "incomeType": "Salary",
+            "isCurrent": true,
+            "netOrGross": "Net"
+        },
+        {
+            "amount": 119442,
+            "frequency": "Monthly",
+            "incomeType": "Salary",
+            "isCurrent": false,
+            "netOrGross": "Net"
+        },
+        {
+            "amount": 119442,
+            "frequency": "Monthly",
+            "incomeType": "Salary",
+            "isCurrent": false,
+            "netOrGross": "Net"
+        },
+        {
+            "amount": 119442,
+            "frequency": "Monthly",
+            "incomeType": "Salary",
+            "isCurrent": true,
+            "netOrGross": "Net"
+        }
+    ],
+    "liabilities": [],
+    "loanAmount": 63296,
+    "loanType": "Car purchase",
+    "notes": [
+        {
+            "noteBody": "Factory consumer application",
+            "noteSubject": "Submission Note"
+        }
+    ],
+    "purpose": "To purchase 2021, TESLA, MODEL Y",
+    "residentialAssets": [],
+    "security": {
+        "bodyType": "SUV",
+        "color": "white",
+        "currentKms": 5000,
+        "depositTradeAmount": 0,
+        "engineNumber": "1029384756",
+        "fuelType": "Gasoline",
+        "glassValue": 0,
+        "isNewVehicle": false,
+        "make": "TESLA",
+        "model": "MODEL Y",
+        "ppsrExpiryDate": "2022-11-01",
+        "purchaseAmount": 88296,
+        "registrationNumber": "AA123Z",
+        "regoRenewal": "2022-11-01",
+        "transmission": "Automatic",
+        "typeOfSecurity": "Motor Vehicle",
+        "vinNumber": "LRWYHCEK4MCR00103",
+        "year": 2021
+    }
+}

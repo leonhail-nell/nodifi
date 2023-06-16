@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\DataTransferObjects\Lender;
 
 use App\DataTransferObjects\Lender;
+use App\Lenders\Integrations\Money3\DataTransferObjects\Fields\Income as Money3Income;
 use App\Lenders\Integrations\MoneyPlace\DataTransferObjects\Fields\Income as MoneyPlaceIncome;
 
 /**
@@ -13,4 +14,6 @@ use App\Lenders\Integrations\MoneyPlace\DataTransferObjects\Fields\Income as Mon
 class Income extends Lender
 {
     public MoneyPlaceIncome $moneyPlace;
+
+    public Money3Income $money3;
 }

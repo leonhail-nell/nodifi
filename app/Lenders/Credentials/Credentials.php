@@ -10,6 +10,7 @@ use App\Lenders\Credentials\Concerns\SecuresCredentials;
 use App\Lenders\Credentials\Exceptions\CredentialsException;
 use App\Lenders\Credentials\Testers\CredentialsTester;
 use App\Lenders\Credentials\Testers\NullCredentialsTester;
+use App\Lenders\Integrations\Money3\Credentials\Money3;
 use App\Lenders\Integrations\MoneyPlace\Credentials\MoneyPlace;
 use App\Lenders\Integrations\Morris\Credentials\Morris;
 use App\Lenders\Integrations\NowFinance\Credentials\NowFinance;
@@ -74,6 +75,7 @@ abstract class Credentials implements Arrayable, Jsonable, Stringable
             LenderSlug::SocietyOne => SocietyOne::class,
             LenderSlug::Wisr => Wisr::class,
             LenderSlug::MoneyPlace => MoneyPlace::class,
+            LenderSlug::Money3 => Money3::class,
             default => throw CredentialsException::noDefaults($lender->name)
         };
 
@@ -116,6 +118,7 @@ abstract class Credentials implements Arrayable, Jsonable, Stringable
             ConnectorType::WISR => Wisr::class,
             ConnectorType::SIMPLE_KYC => SimpleKyc::class,
             ConnectorType::MONEY_PLACE => MoneyPlace::class,
+            ConnectorType::MONEY3 => Money3::class,
             default => throw CredentialsException::unhandledConnectorType($connectorType)
         };
     }

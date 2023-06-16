@@ -482,6 +482,7 @@ class InitDataServiceTest extends TenantedTestCase
         yield 'Plenti' => ['lender-submission-plenti', 'lender-submission-plenti-3'];
         yield 'Society One' => ['lender-submission-society-one', 'lender-submission-society-one-3'];
         yield 'Wisr' => ['lender-submission-wisr', 'lender-submission-wisr-1'];
+        yield 'Money 3' => ['lender-submission-money-3', 'lender-submission-money-3-1'];
     }
 
     public function medeziFlowProvider(): iterable
@@ -490,6 +491,7 @@ class InitDataServiceTest extends TenantedTestCase
         yield 'Plenti' => ['lender-submission-plenti', 'lender-submission-plenti-2'];
         yield 'Society One' => ['lender-submission-society-one', 'lender-submission-society-one-2'];
         yield 'Wisr' => ['lender-submission-wisr', 'lender-submission-wisr-1'];
+        yield 'Money 3' => ['lender-submission-money-3', 'lender-submission-money-3-1'];
     }
 
     public function termGroupProvider(): iterable

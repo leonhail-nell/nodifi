@@ -1,0 +1,29 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Lenders\Integrations\Money3\DataTransferObjects;
+
+use App\Http\Helpers\DataHelpers;
+use Illuminate\Support\Collection;
+use Spatie\DataTransferObject\DataTransferObject as BaseDataTransferObject;
+
+class DataTransferObject extends BaseDataTransferObject
+{
+    public function toArray(): array
+    {
+        return DataHelpers::removeEmptyItemsFromArray(
+            parent::toArray()
+        );
+    }
+
+    /**
+     * Array of applicantIds from the Applicant object
+     */
+    protected static function setOwner(Collection $people): array
+    {
+        return $people->pluck('id')
+            ->map(fn ($id) => '{'.$id.'}')
+            ->toArray();
+    }
+}

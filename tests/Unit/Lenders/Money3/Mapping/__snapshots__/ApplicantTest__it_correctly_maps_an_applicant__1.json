@@ -1,0 +1,129 @@
+{
+    "addresses": [
+        {
+            "addressType": "Residential",
+            "isDefaultMailingAddress": true,
+            "isDefaultResidentialAddress": true,
+            "mortgageContact": {
+                "financier": "Resimac"
+            },
+            "postcode": "6021",
+            "property": {
+                "addressStartDate": "2022-01-01",
+                "periodMonth": 10,
+                "periodYear": 0,
+                "residentialStatus": "Mortgage"
+            },
+            "state": "W.A",
+            "streetName": "Halton",
+            "streetNumber": "6",
+            "suburb": "Balcatta"
+        },
+        {
+            "addressType": "Previous",
+            "isDefaultMailingAddress": true,
+            "isDefaultResidentialAddress": false,
+            "mortgageContact": {
+                "financier": "Resimac"
+            },
+            "postcode": "5070",
+            "property": {
+                "addressStartDate": "2013-01-01",
+                "periodMonth": 2,
+                "periodYear": 7,
+                "residentialStatus": "Mortgage"
+            },
+            "state": "S.A",
+            "streetName": "Haydn",
+            "streetNumber": "111",
+            "suburb": "Payneham South"
+        }
+    ],
+    "dateEnterBankruptcy": "2019-11-01",
+    "dateOfBirth": "1945-03-22",
+    "dependants": 0,
+    "email": "johnsmith@emailaddress.com",
+    "employments": [
+        {
+            "contactPerson": "Abbigail Casper",
+            "contactPhone": "9958757696",
+            "employerAbn": "98227389",
+            "employerName": "Acme Company",
+            "employmentStatus": "Full Time",
+            "endDate": "2022-11-01",
+            "isCurrentEmployment": false,
+            "isOnProbation": false,
+            "isPrimaryEmployment": false,
+            "jobTitle": "Accountant",
+            "occupation": "Accountant",
+            "seIndustryType": "Accounting",
+            "serviceMonth": 10,
+            "serviceYear": 4,
+            "startDate": "2018-01-01"
+        },
+        {
+            "contactPerson": "Abbigail Casper",
+            "contactPhone": "9958757696",
+            "employerAbn": "98227389",
+            "employerName": "Vianca's Corporation For Company",
+            "employmentStatus": "Full Time",
+            "endDate": "2022-11-01",
+            "isCurrentEmployment": true,
+            "isOnProbation": false,
+            "isPrimaryEmployment": true,
+            "jobTitle": "Accountant",
+            "occupation": "Accountant",
+            "seIndustryType": "Accounting",
+            "serviceMonth": 3,
+            "serviceYear": 6,
+            "startDate": "2016-08-01"
+        },
+        {
+            "contactPerson": "Abbigail Casper",
+            "contactPhone": "9958757696",
+            "employerAbn": "98227389",
+            "employerName": "Vianca's Corporation For Company",
+            "employmentStatus": "Full Time",
+            "endDate": "2012-12-31",
+            "isCurrentEmployment": false,
+            "isOnProbation": false,
+            "isPrimaryEmployment": false,
+            "jobTitle": "Accountant",
+            "occupation": "Accountant",
+            "seIndustryType": "Accounting",
+            "serviceMonth": 11,
+            "serviceYear": 0,
+            "startDate": "2012-01-01"
+        }
+    ],
+    "firstName": "Kenneth",
+    "gender": "Male",
+    "identifications": [
+        {
+            "dateOfIssue": "2022-11-01",
+            "expiryDate": "2025-11-01",
+            "identificationNumber": "DT5566889",
+            "identificationType": "Drivers Licence"
+        },
+        {
+            "dateOfIssue": "2022-11-01",
+            "expiryDate": "2022-12-31",
+            "identificationNumber": "A123456",
+            "identificationType": "Passport"
+        },
+        {
+            "dateOfIssue": "2022-11-01",
+            "expiryDate": "2025-11-01",
+            "identificationNumber": "1234567890",
+            "identificationType": "Medicare Card"
+        }
+    ],
+    "isAustralianPermanentResident": true,
+    "lastName": "Change",
+    "maritalStatus": "Single",
+    "middleName": "FFFPPPFFFPFP RSONE",
+    "mobile": "0413688492",
+    "references": [],
+    "title": "Mr",
+    "workPhone": "1300989493"
+}

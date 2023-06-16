@@ -30,6 +30,8 @@ enum LenderSlug: string
 
     case Metro = 'metro';
 
+    case Money3 = 'money-3';
+
     case MoneyPlace = 'money-place';
 
     case Morris = 'morris';

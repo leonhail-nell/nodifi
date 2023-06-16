@@ -260,4 +260,9 @@ class Asset extends Model implements Nameable
             $this->address ? sprintf(' - %s', $this->address->address_line1) : null,
         ]);
     }
+
+    public function isOwnerOccupied(): bool
+    {
+        return $this->kind_id === AssetKind::ownerOccupied()->value;
+    }
 }

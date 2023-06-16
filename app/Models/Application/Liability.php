@@ -7,6 +7,8 @@ use App\Models\Application\Concerns\ExternallyIdentifiable;
 use App\Models\Concerns\CastsEnums;
 use App\Models\Model;
 use App\Nodifi\Enum\Kinds\Liability as LiabilityKind;
+use App\Nodifi\Enum\Values\Frequency;
+use App\Nodifi\Support\NormalisePaymentFrequency;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -195,5 +197,19 @@ class Liability extends Model
     public function isCardsCredit(): bool
     {
         return LiabilityKind::tryFrom($this->kind?->parent?->name)?->equals(LiabilityKind::cardsCredit()) ?: false;
+    }
+        public function isProperty(): bool
+        {
+            return LiabilityKind::tryFrom($this->kind_id)?->equals(LiabilityKind::mortgageOwnerOccupied()) ?: false;
+        }
+
+    public function monthlyExpensePayment(): float
+    {
+        return $this->expenses->bcsum(
+            fn (Expense $expense) => NormalisePaymentFrequency::make(
+                Frequency::tryFrom($expense->payment_frequency),
+                $expense->payment_amount ?: 0,
+            )->toMonthly()
+        );
     }
 }

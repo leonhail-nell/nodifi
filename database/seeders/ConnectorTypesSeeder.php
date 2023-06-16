@@ -136,6 +136,16 @@ class ConnectorTypesSeeder extends Seeder
                 'features' => ConnectorTypeFeature::ConsumerSecured->value,
                 'active' => true,
             ],
+            [
+                'id' => 10,
+                'lender_id' => Lender::where('slug', LenderSlug::Money3->value)->value('id'),
+                'name' => 'Money 3 Submission',
+                'description' => 'Submit a Money Place finance application.',
+                'slug' => 'connector-submission-money-3',
+                'lender_submission_flow_slug' => 'lender-submission-money-3',
+                'features' => ConnectorTypeFeature::ConsumerSecured->value,
+                'active' => true,
+            ],
         ]);
     }
 }

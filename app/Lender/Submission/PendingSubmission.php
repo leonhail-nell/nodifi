@@ -5,6 +5,7 @@ namespace App\Lender\Submission;
 use App\Enums\LenderSlug;
 use App\Jobs\LenderSubmitApplication;
 use App\Lenders\Exceptions\LenderSubmissionException;
+use App\Lenders\Integrations\Money3\SubmitApplication as SubmitMoney3;
 use App\Lenders\Integrations\MoneyPlace\SubmitApplication as SubmitMoneyPlace;
 use App\Lenders\Integrations\Morris\SubmitApplication as SubmitMorris;
 use App\Lenders\Integrations\NowFinance\SubmitApplication as SubmitNowFinance;
@@ -98,6 +99,7 @@ class PendingSubmission
             LenderSlug::Pepper => $this->loan->isConsumer() ? SubmitPepperConsumer::class : SubmitPepperCommercial::class,
             LenderSlug::Plenti => SubmitPlenti::class,
             LenderSlug::Wisr => SubmitWisr::class,
+            LenderSlug::Money3 => SubmitMoney3::class,
             default => throw LenderSubmissionException::unhandledLender($this->lender->name),
         };
     }

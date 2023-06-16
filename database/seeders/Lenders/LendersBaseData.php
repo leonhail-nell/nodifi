@@ -221,5 +221,13 @@ class LendersBaseData
                 Enums\LenderFeature::ConsumerUnsecured,
             ],
         ],
+        [
+            'name' => 'Money 3',
+            'slug' => Enums\LenderSlug::Money3->value,
+            'logo' => 'lender-logo-money',
+            'features' => [
+                Enums\LenderFeature::ConsumerSecured,
+            ],
+        ],
     ];
 }

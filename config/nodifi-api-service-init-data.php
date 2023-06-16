@@ -171,6 +171,10 @@ return [
             'default' => 'lender-submission-money-place-1',
         ],
 
+        'lender-submission-money-3' => [
+            'default' => 'lender-submission-money-3-1',
+        ],
+
         'lender-submission-pepper-commercial' => [
             'default' => 'lender-submission-pepper-commercial-1',
         ],

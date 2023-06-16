@@ -1,0 +1,6 @@
+{
+    "amount": 2000,
+    "expenseType": "Mortgage\/Rent",
+    "frequency": "Weekly",
+    "isCurrent": true
+}

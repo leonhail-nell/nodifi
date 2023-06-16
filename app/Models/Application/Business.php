@@ -4,6 +4,7 @@ namespace App\Models\Application;
 
 use App\DataTransferObjects\Lender\Business as LenderBusiness;
 use App\Models\Application\Concerns\ExternallyIdentifiable;
+use App\Models\Concerns\CalculatesAge;
 use App\Models\Flex\FlowStatus;
 use App\Models\Model;
 use App\Nodifi\Enum\Kinds\Part as PartKind;
@@ -19,6 +20,7 @@ use Illuminate\Support\Str;
  */
 class Business extends Model
 {
+    use CalculatesAge;
     use ExternallyIdentifiable;
     use HasFactory;
 
@@ -239,6 +241,20 @@ class Business extends Model
             set: fn (LenderBusiness|array|null $value) => [
                 'lender' => $value ? json_encode((array) $value) : $value,
             ]
+        );
+    }
+
+    protected function yearsActive(): Attribute
+    {
+        return Attribute::make(
+            get: fn ($value) => $this->diffDates($this->date_registered_abn, $this->date_registered_gst),
+        );
+    }
+
+    protected function monthsActive(): Attribute
+    {
+        return Attribute::make(
+            get: fn ($value) => $this->diffDates($this->date_registered_abn, $this->date_registered_gst, true),
         );
     }
 }

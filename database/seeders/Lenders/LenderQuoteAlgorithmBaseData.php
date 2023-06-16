@@ -175,5 +175,10 @@ class LenderQuoteAlgorithmBaseData
             'lender_slug' => 'money-place',
             'lender_submission_connector_type_id' => 12,
         ],
+        [
+            'slug' => 'api-secured-money-3',
+            'lender_slug' => 'money-3',
+            'lender_submission_connector_type_id' => 10,
+        ],
     ];
 }

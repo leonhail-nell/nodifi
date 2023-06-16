@@ -176,6 +176,7 @@ class Loan extends Model
         'structured_payment_amount' => 'double',
         'structured_payment_month' => 'integer',
         'actual_lender_quote_algorithm_slug' => 'string',
+        'lender' => 'array',
         'lender_morris_business_description' => 'string',
         'lender_morris_source_of_business' => 'string',
         'lender_morris_loan_purpose' => 'string',

@@ -15,6 +15,7 @@ namespace App\Nodifi\Enum\Values;
  * @method static self taxDebt()
  * @method static self travel()
  * @method static self repairs()
+ * @method static self vehicleRepairs()
  * @method static self wedding()
  * @method static self vehicleRepairs()
  * @method static bool isDebtConsolidation(int|string $value = null)
@@ -29,6 +30,7 @@ namespace App\Nodifi\Enum\Values;
  * @method static bool isTaxDebt(int|string $value = null)
  * @method static bool isTravel(int|string $value = null)
  * @method static bool isRepairs(int|string $value = null)
+ * @method static bool isVehicleRepairs(int|string $value = null)
  * @method static bool isWedding(int|string $value = null)
  * @method static bool isVehicleRepairs(int|string $value = null)
  */

@@ -155,6 +155,16 @@ return [
         ],
     ],
 
+    'money-3' => [
+        'url' => env('MONEY3_URL'),
+        'broker-id' => env('MONEY3_BROKER_ID'),
+        'broker-firstname' => env('MONEY3_BROKER_FIRST_NAME'),
+        'broker-lastname' => env('MONEY3_BROKER_LAST_NAME'),
+        'company-id' => env('MONEY3_COMPANY_ID'),
+        'company-name' => env('MONEY3_COMPANY_NAME'),
+        'secret' => env('MONEY3_SECRET'),
+    ],
+
     'money-place' => [
         'url' => env('MONEY_PLACE_URL'),
         'api-key' => env('MONEY_PLACE_API_KEY'),

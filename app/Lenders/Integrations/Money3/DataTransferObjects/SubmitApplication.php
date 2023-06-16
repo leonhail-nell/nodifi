@@ -1,0 +1,229 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Lenders\Integrations\Money3\DataTransferObjects;
+
+use App\Lenders\Integrations\Money3\Enum\ExpenseType;
+use App\Lenders\Integrations\Money3\Enum\LoanType;
+use App\Models\Application\Application;
+use App\Models\Application\Asset as AssetModel;
+use App\Models\Application\Expense as ExpenseModel;
+use App\Models\Application\Income as IncomeModel;
+use App\Models\Application\Liability as LiabilityModel;
+use App\Models\Application\Person;
+use App\Models\Application\Purchase;
+use App\Nodifi\Money\Money;
+use Illuminate\Support\Collection;
+
+final class SubmitApplication extends DataTransferObject
+{
+    /** @var \App\Lenders\Integrations\Money3\DataTransferObjects\Applicant[] */
+    public array $applicants;
+
+    /** @var \App\Lenders\Integrations\Money3\DataTransferObjects\Asset[] */
+    public array $assets;
+
+    /**
+     * Broker may be instantiated as `null` and set later using `withBroker`
+     */
+    public ?Broker $broker;
+
+    public ?string $brokerLoanReferenceId;
+
+    /** @var \App\Lenders\Integrations\Money3\DataTransferObjects\Expense[] */
+    public array $expenses;
+
+    /** @var \App\Lenders\Integrations\Money3\DataTransferObjects\Income[] */
+    public array $incomes;
+
+    /** @var \App\Lenders\Integrations\Money3\DataTransferObjects\Insurance[]|null */
+    public ?array $insurances;
+
+    /** @var \App\Lenders\Integrations\Money3\DataTransferObjects\Liability[] */
+    public array $liabilities;
+
+    public Money $loanAmount;
+
+    public ?int $loanDuration;
+
+    public LoanType $loanType;
+
+    /** @var \App\Lenders\Integrations\Money3\DataTransferObjects\Note[] */
+    public array $notes;
+
+    public string $purpose;
+
+    /** @var \App\Lenders\Integrations\Money3\DataTransferObjects\ResidentialAsset[] */
+    public array $residentialAssets;
+
+    public ?SecurityVehicle $security;
+
+    public function __construct(array $parameters = [])
+    {
+        parent::__construct(array_merge($parameters, [
+            'loanAmount' => Money::make($parameters['loanAmount']),
+            'loanType' => LoanType::from($parameters['loanType']),
+        ]));
+    }
+
+    public static function fromModel(Application $application): self
+    {
+        $purchase = $application->purchases->first();
+
+        return new self([
+            'brokerLoanReferenceId' => $application->guid,
+            'loanType' => self::mapLoanType($application),
+            'loanAmount' => $purchase->required_loan_amount,
+            'purpose' => self::makePurpose($purchase),
+            'applicants' => self::mapApplicants($application),
+            'residentialAssets' => self::mapResidentialAssets($application),
+            'assets' => self::mapAssets($application),
+            'liabilities' => self::mapLiabilities($application),
+            'incomes' => self::mapIncomes($application),
+            'expenses' => self::mapExpenses($application),
+            'security' => $application->loan->isSecured()
+                    ? SecurityVehicle::fromModel($purchase)
+                    : null,
+            'notes' => [
+                Note::fromModel($application->loan),
+            ],
+        ]);
+    }
+
+    public function withBroker(
+        Application $application,
+        array $credentials
+    ): static {
+        $this->broker = Broker::fromModel($application)
+            ->withBrokerId($credentials['broker_id'])
+            ->withBrokerName($credentials['broker_firstname'], $credentials['broker_lastname'])
+            ->withCompanyId($credentials['company_id'])
+            ->withCompanyName($credentials['company_name']);
+
+        return $this;
+    }
+
+    public function toArray(): array
+    {
+        return array_merge(parent::toArray(), [
+            'loanAmount' => $this->loanAmount->toFloat(),
+            'loanType' => (string) $this->loanType,
+        ]);
+    }
+
+    /**
+     * @return \App\Lenders\Integrations\Money3\DataTransferObjects\Applicant[]
+     */
+    private static function mapApplicants(Application $application)
+    {
+        return $application->people
+            ->filter->isApplicant()
+            ->map(fn (Person $person) => Applicant::fromModel($person))
+            ->values()
+            ->toArray();
+    }
+
+    private static function makePurpose(Purchase $purchase): string
+    {
+        return 'To purchase '.collect($purchase)->only(['make', 'model', 'year_of_manufacture'])->implode(', ');
+    }
+
+    /**
+     * @return \App\Lenders\Integrations\Money3\DataTransferObjects\ResidentialAsset[]
+     */
+    private static function mapResidentialAssets(Application $application)
+    {
+        return $application->assets
+            ->filter->isOwnerOccupied()
+            ->map(fn (AssetModel $asset) => ResidentialAsset::fromModel($asset))
+            ->values()
+            ->toArray();
+    }
+
+    /**
+     * @return \App\Lenders\Integrations\Money3\DataTransferObjects\Asset[]
+     */
+    private static function mapAssets(Application $application)
+    {
+        return $application->assets
+            ->reject->isOwnerOccupied()
+            ->map(fn (AssetModel $asset) => Asset::fromModel($asset))
+            ->values()
+            ->toArray();
+    }
+
+    /**
+     * @return \App\Lenders\Integrations\Money3\DataTransferObjects\Liability[]
+     */
+    private static function mapLiabilities(Application $application)
+    {
+        return $application->liabilities
+            ->map(fn (LiabilityModel $liability) => Liability::fromModel($liability))
+            ->values()
+            ->toArray();
+    }
+
+    /**
+     * @return \App\Lenders\Integrations\Money3\DataTransferObjects\Income[]
+     */
+    private static function mapIncomes(Application $application)
+    {
+        return $application->incomes
+            ->map(fn (IncomeModel $income) => Income::fromModel($income))
+            ->values()
+            ->toArray();
+    }
+
+    /**
+     * @return \App\Lenders\Integrations\Money3\DataTransferObjects\Expense[]
+     */
+    private static function mapExpenses(Application $application)
+    {
+        return $application->expenses
+            ->reject->isLivingExpenses()
+            ->map(fn (ExpenseModel $expense) => Expense::fromModel($expense))
+            ->values()
+            ->merge(static::mapLivingExpenses($application))
+            ->toArray();
+    }
+
+    /**
+     * @return \App\Lenders\Integrations\Money3\DataTransferObjects\Expense[]
+     */
+    private static function mapLivingExpenses(Application $application)
+    {
+        $livingExpense = $application->expenses->first->isLivingExpenses();
+
+        return collect($livingExpense->only([
+            'living_food_and_clothing',
+            'living_transport',
+            'living_utilities_and_rates',
+            'living_lifestyle',
+            'living_tv_and_communications',
+            'living_child_care_fees',
+            'living_family_maintenance',
+            'living_insurance',
+            'living_education',
+            'living_other_living_expenses',
+        ]))
+            ->groupBy(fn ($_, $field) => ExpenseType::fromFieldNamed($field)->value)
+            ->map(fn (Collection $amounts, $type) => Expense::fromLivingExpense($livingExpense)
+                ->setId($livingExpense->id, $type)
+                ->setAmount($amounts->filter()->bcsum())
+                ->setExpenseType($type))
+            ->values()
+            ->toArray();
+    }
+
+    private static function mapLoanType(Application $application): LoanType
+    {
+        if ($loanType = $application->loan->lender->money3->loanType) {
+            return LoanType::from($loanType);
+        }
+
+        return $application->loan->isSecured()
+            ? LoanType::fromNodifi($application->purchases->first()->kind->id)
+            : LoanType::fromNodifi($application->loan->personal_loan_reason);
+    }
+}

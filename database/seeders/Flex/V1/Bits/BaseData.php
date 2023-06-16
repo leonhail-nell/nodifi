@@ -172,6 +172,10 @@ class BaseData
         ['name' => 'PepperCommercialEntities1'],
         ['name' => 'PepperCommercialDirectDebit1'],
         ['name' => 'PepperCommercialDisclaimer1'],
+        ['name' => 'Customizations1'],
+        ['name' => 'Money3Customizations1'],
+        ['name' => 'Money3Entities1'],
+        ['name' => 'AppSubmitter5'],
 
     ];
 

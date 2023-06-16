@@ -468,4 +468,18 @@ class Person extends Model implements Nameable
             MaritalStatus::deFacto()->value,
         ]);
     }
+
+    public function workPhone(): ?Attribute
+    {
+        return Attribute::make(
+            get: fn ($value) => $this->currentPAYGIncome()?->employment_contact_phone,
+        );
+    }
+
+    public function currentPAYGIncome(): ?Income
+    {
+        return $this->incomes
+            ->filter(fn (Income $income) => $income->isPAYGEmployment() && $income->isCurrent())
+            ->first();
+    }
 }

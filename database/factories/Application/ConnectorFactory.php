@@ -2,6 +2,7 @@
 
 namespace Database\Factories\Application;
 
+use App\Lenders\Integrations\Money3\Credentials\Money3;
 use App\Lenders\Integrations\MoneyPlace\Credentials\MoneyPlace;
 use App\Lenders\Integrations\Morris\Credentials\Morris;
 use App\Lenders\Integrations\NowFinance\Credentials\NowFinance;
@@ -161,6 +162,19 @@ class ConnectorFactory extends Factory
             'connector_type_id' => ConnectorType::where('slug', ConnectorType::MONEY_PLACE)->value('id'),
             'settings' => MoneyPlace::make([
                 'broker-code' => Config::get('services.money-place.broker-code'),
+            ]),
+        ]);
+    }
+
+    public function money3()
+    {
+        return $this->state(fn () => [
+            'connector_type_id' => ConnectorType::where('slug', ConnectorType::MONEY3)->value('id'),
+            'settings' => Money3::make([
+                'broker-id' => Config::get('services.money-3.broker-id'),
+                'company-id' => Config::get('services.money-3.company-id'),
+                'company-name' => Config::get('services.money-3.company-name'),
+                'secret' => Config::get('services.money-3.secret'),
             ]),
         ]);
     }

@@ -5,11 +5,12 @@ declare(strict_types=1);
 namespace App\DataTransferObjects\Lender;
 
 use App\DataTransferObjects\Lender;
+use App\Lenders\Integrations\Money3\DataTransferObjects\Fields\Loan as Money3Loan;
 
 /**
  * @see \App\Models\Application\Loan
  */
 class Loan extends Lender
 {
-    //
+    public Money3Loan $money3;
 }
