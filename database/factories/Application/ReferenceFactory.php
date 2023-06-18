@@ -4,6 +4,7 @@ namespace Database\Factories\Application;
 
 use App\Models\Application\Application;
 use App\Models\Application\Reference;
+use App\Nodifi\Enum\Kinds\Reference as ReferenceKind;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 class ReferenceFactory extends Factory
@@ -28,6 +29,26 @@ class ReferenceFactory extends Factory
     {
         return $this->state(fn () => [
             'application_id' => Application::factory(),
+        ]);
+    }
+
+    public function accountant()
+    {
+        return $this->state(fn () => [
+            'kind_id' => (string) ReferenceKind::accountant(),
+            'name' => 'Accountant',
+            'email' => 'accountant@pgatest.com',
+            'phone' => '0484371494',
+        ]);
+    }
+
+    public function landlord()
+    {
+        return $this->state(fn () => [
+            'kind_id' => (string) ReferenceKind::landlord(),
+            'name' => 'Landlord',
+            'email' => 'landlord@pgatest.com',
+            'phone' => '0484371494',
         ]);
     }
 

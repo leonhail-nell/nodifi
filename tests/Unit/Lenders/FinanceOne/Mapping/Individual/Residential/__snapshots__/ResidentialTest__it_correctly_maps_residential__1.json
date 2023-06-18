@@ -1,0 +1,34 @@
+{
+    "current": {
+        "numberOfIndividualsOnLease": "0",
+        "contact": {
+            "name": "N\/A",
+            "phone": "0000000000",
+            "email": null
+        },
+        "duration": "10",
+        "address": {
+            "street": "6 Halton St",
+            "suburb": "Balcatta",
+            "state": "wa",
+            "postcode": "6021"
+        },
+        "status": "owned_under_finance"
+    },
+    "previous": [
+        {
+            "endDate": "2020-03-01",
+            "duration": "86",
+            "address": {
+                "street": "111 Haydn Road",
+                "suburb": "Payneham South",
+                "state": "sa",
+                "postcode": "5070"
+            },
+            "status": "owned_under_finance"
+        }
+    ],
+    "postal": {
+        "sameAsCurrentAddress": true
+    }
+}

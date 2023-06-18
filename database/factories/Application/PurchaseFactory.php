@@ -81,6 +81,8 @@ class PurchaseFactory extends Factory
             'build_date' => '2021-06-20',
             'colour' => 'white',
             'odometer' => 5000,
+            'body_type' => 'sedan',
+
         ]);
     }
 

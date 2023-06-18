@@ -77,13 +77,13 @@
                 "months": "3",
                 "occupation": "CabinCrew",
                 "type": "FullTime",
-                "years": "6"
+                "years": "0"
             },
             {
                 "employer": "Vianca's Corporation For Company",
                 "industry": "FinancialServices",
                 "isCurrent": false,
-                "months": "11",
+                "months": "9",
                 "occupation": "CabinCrew",
                 "type": "FullTime",
                 "years": "0"
@@ -127,7 +127,7 @@
             "propertyValue": "251233"
         },
         "income": {
-            "employmentStartDate": "2016-08-01T00:00:00",
+            "employmentStartDate": "2023-02-01T00:00:00",
             "hasOtherIncome": false,
             "hasYTDDetail": true,
             "netIncome": "119442",

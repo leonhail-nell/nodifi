@@ -2,6 +2,7 @@
 
 namespace App\Models\Application;
 
+use App\DataTransferObjects\Lender\Occupancy as LenderOccupancy;
 use App\Models\Concerns\CalculatesAge;
 use App\Models\Model;
 use App\Nodifi\Enum\Values\ResidentialCategory;
@@ -38,6 +39,7 @@ class Occupancy extends Model
         'occupancy_situation',
         'estimated_term_in_months',
         'lender_pepper_is_mailing_residential',
+        'lender',
     ];
 
     /**
@@ -61,6 +63,7 @@ class Occupancy extends Model
         'occupancy_situation' => 'string',
         'estimated_term_in_months' => 'integer',
         'lender_pepper_is_mailing_residential' => 'integer',
+        'lender' => 'array',
         'created_at' => 'datetime',
         'updated_at' => 'datetime',
     ];
@@ -167,5 +170,15 @@ class Occupancy extends Model
             ResidentialSituation::mortgageOwnerOccupied(),
             ResidentialSituation::ownOutright(),
         ]);
+    }
+
+    protected function lender(): Attribute
+    {
+        return Attribute::make(
+            get: fn (mixed $value, array $attributes): LenderOccupancy => LenderOccupancy::fromLenderField($attributes),
+            set: fn (LenderOccupancy|array|null $value) => [
+                'lender' => $value ? json_encode((array) $value) : $value,
+            ]
+        );
     }
 }

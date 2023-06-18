@@ -979,7 +979,7 @@ class Application extends Model
         } else {
             // if Commercial, get related people record (Director)
             $childPartPeople = $this->parts()->where('child_partable_type', 'people')
-                ->whereIn('kind_id', ['3-4', '3-7'])
+                ->whereIn('kind_id', ['3-4', '3-7', '3-13'])
                 ->whereNotNull('child_partable_id')
                 ->first();
 

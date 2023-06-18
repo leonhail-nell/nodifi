@@ -3,6 +3,7 @@
 namespace App\Models\Application;
 
 use App\Models\Model;
+use App\Nodifi\Enum\Kinds\Reference as ReferenceKind;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\MorphMany;
@@ -120,5 +121,15 @@ class Reference extends Model
     public static function foreignKeyName()
     {
         return Reference::FOREIGN_KEY_NAME;
+    }
+
+    public function isAccountant(): bool
+    {
+        return ReferenceKind::tryFrom($this->kind_id)?->equals(ReferenceKind::accountant()) ?: false;
+    }
+
+    public function isLandlord(): bool
+    {
+        return ReferenceKind::tryFrom($this->kind_id)?->equals(ReferenceKind::landlord()) ?: false;
     }
 }

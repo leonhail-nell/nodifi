@@ -1,0 +1,24 @@
+{
+    "general": [
+        {
+            "type": "mortgage",
+            "balance": "99000.00",
+            "owedTo": "Afterpay",
+            "monthlyPayment": "1000.00"
+        },
+        {
+            "type": "mortgage",
+            "balance": "99000.00",
+            "owedTo": "Resimac",
+            "monthlyPayment": "8666.67"
+        }
+    ],
+    "creditFacilities": [
+        {
+            "type": "credit_card",
+            "balance": "10000.00",
+            "owedTo": "Latitude",
+            "creditLimit": "12345.00"
+        }
+    ]
+}

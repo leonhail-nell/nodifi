@@ -172,6 +172,12 @@ return [
         'broker-code' => env('MONEY_PLACE_BROKER_CODE'),
     ],
 
+    'finance-one' => [
+        'url' => env('FINANCE_ONE_URL'),
+        'x-api-key' => env('FINANCE_ONE_API_KEY'),
+        'broker-id' => env('FINANCE_ONE_BROKER_ID'),
+    ],
+
     'glassguide' => [
         'base_url' => env('GLASS_GUIDE_API_URL'),
         'username' => env('GLASS_GUIDE_API_USERNAME'),

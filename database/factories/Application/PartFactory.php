@@ -68,6 +68,14 @@ class PartFactory extends Factory
         ]);
     }
 
+    public function partner()
+    {
+        return $this->state(fn () => [
+            'kind_id' => (string) PartKind::partner(),
+            'priority' => 0,
+        ]);
+    }
+
     public function withApplication()
     {
         return $this->state(fn () => [

@@ -46,7 +46,7 @@ abstract class Employment extends DataTransferObject
     {
         return $person->incomes
             ->sortByDesc('start_date')
-            ->filter->isPAYGEmployment()
+            ->filter->isEmployed()
             ->map(fn (Income $income) => static::fromModel($income))
             ->values()
             ->toArray();

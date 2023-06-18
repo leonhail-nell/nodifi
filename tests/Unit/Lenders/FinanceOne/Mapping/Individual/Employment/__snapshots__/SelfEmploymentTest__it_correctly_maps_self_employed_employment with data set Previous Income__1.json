@@ -1,0 +1,17 @@
+{
+    "duration": 119,
+    "occupation": "IT",
+    "entity": {
+        "acn": null,
+        "abn": "19125415321",
+        "accountant": {
+            "name": "Accountant",
+            "phone": "0484371494",
+            "email": "accountant@pgatest.com"
+        },
+        "predominantBusinessActivity": "IT",
+        "tradingName": "Test Company",
+        "entityType": "sole_trader"
+    },
+    "endDate": "2021-02-01"
+}

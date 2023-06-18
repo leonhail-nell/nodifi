@@ -1,0 +1,16 @@
+{
+    "numberOfIndividualsOnLease": "0",
+    "contact": {
+        "name": "N\/A",
+        "phone": "0000000000",
+        "email": null
+    },
+    "duration": "10",
+    "address": {
+        "street": "6 Halton St",
+        "suburb": "Balcatta",
+        "state": "wa",
+        "postcode": "6021"
+    },
+    "status": "owned_under_finance"
+}

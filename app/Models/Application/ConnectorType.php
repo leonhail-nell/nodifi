@@ -33,6 +33,8 @@ class ConnectorType extends Model
 
     public const MONEY_PLACE = 'connector-submission-money-place';
 
+    public const FINANCE_ONE = 'connector-submission-finance-one';
+
     public const MONEY3 = 'connector-submission-money-3';
 
     protected $fillable = [

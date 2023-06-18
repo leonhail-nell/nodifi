@@ -98,9 +98,9 @@ class IncomeTest extends TenantedTestCase
      *
      * @dataProvider paygEmploymentProvider
      */
-    public function it_identifies_payg_employment(callable $kind, bool $assertion): void
+    public function it_identifies_if_employed(callable $kind, bool $assertion)
     {
-        $this->assertSame($assertion, Income::make(['kind_id' => $kind()])->isPAYGEmployment());
+        $this->assertSame($assertion, Income::make(['kind_id' => $kind()])->isEmployed());
     }
 
     public function centreLinksProvider(): array

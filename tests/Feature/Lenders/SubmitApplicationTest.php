@@ -10,6 +10,7 @@ use App\Nodifi\Enum\Values\ApplicationTarget;
 use App\Nodifi\Enum\Values\LenderSubmissionStatus;
 use Database\Seeders\Tests\SubmittableCommercialApplicationsTestSeeder;
 use Database\Seeders\Tests\SubmittableConsumerApplicationsTestSeeder;
+use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Storage;
 use Sammyjo20\Saloon\Http\MockResponse;
 use Sammyjo20\SaloonLaravel\Facades\Saloon;
@@ -41,9 +42,15 @@ class SubmitApplicationTest extends TenantedTestCase
      *
      * @dataProvider consumerLenderProvider
      */
-    public function it_submits_a_consumer_application(string $applicationGuid): void
-    {
+    public function it_submits_a_consumer_application(
+        string $applicationGuid,
+        ?string $fileName = null
+    ): void {
         $application = Application::firstWhere('guid', $applicationGuid);
+
+        if ($fileName) {
+            Storage::putFileAs("files/{$application->guid}", UploadedFile::fake()->create("$fileName.pdf", $fileName), "$fileName.pdf");
+        }
 
         rescue(function () use ($application) {
             $response = $this
@@ -147,22 +154,33 @@ class SubmitApplicationTest extends TenantedTestCase
      *
      * @dataProvider commercialLenderProvider
      */
-    public function it_submits_a_commercial_application(string $applicationGuid): void
-    {
+    public function it_submits_a_commercial_application(
+        string $applicationGuid,
+        ?string $fileName = null
+    ): void {
         $application = Application::firstWhere('guid', $applicationGuid);
 
-        $response = $this
-            ->postJson(route('run-service', 'lender-submit'), [
-                'data' => [
-                    'application' => $application->guid,
-                ],
-            ], $this->authenticateAs($this->resolveActor('admin')))
-            ->assertOk()
-            ->json('message');
+        if ($fileName) {
+            Storage::putFileAs("files/{$application->guid}", UploadedFile::fake()->create("$fileName.pdf", $fileName), "$fileName.pdf");
+        }
 
-        // The run-service route doesn't do failure http codes so
-        // we have to check the message instead :(
-        $this->assertNotEquals('Lender Submission Failed', $response);
+        rescue(function () use ($application) {
+            $response = $this
+                ->postJson(route('run-service', 'lender-submit'), [
+                    'data' => [
+                        'application' => $application->guid,
+                    ],
+                ], $this->authenticateAs($this->resolveActor('admin')))
+                ->assertOk()
+                ->json('message');
+
+            // The run-service route doesn't do failure http codes so
+            // we have to check the message instead :(
+            $this->assertNotEquals('Lender Submission Failed', $response);
+        },
+            fn () => $this->markTestSkipped("{$application->lenderSubmissions->last()->lender->name} is likely not responding at this time."),
+            report: false
+        );
 
         // The submission is recorded in the DB.
         tap($application->fresh(), function (Application $application) {
@@ -208,6 +226,11 @@ class SubmitApplicationTest extends TenantedTestCase
         yield 'Plenti Secured' => [
             SubmittableConsumerApplicationsTestSeeder::APPLICATION_SECURED_PLENTI,
         ];
+
+        yield 'Finance One Secured' => [
+            SubmittableConsumerApplicationsTestSeeder::APPLICATION_SECURED_FINANCE_ONE,
+            'finance-one_privacy_consent',
+        ];
     }
 
     public function invalidConsumerLenderProvider(): iterable
@@ -242,6 +265,11 @@ class SubmitApplicationTest extends TenantedTestCase
     {
         yield 'Pepper Commercial Secured' => [
             SubmittableCommercialApplicationsTestSeeder::APPLICATION_SECURED_PEPPER,
+        ];
+
+        yield 'Finance One Commercial Secured' => [
+            SubmittableCommercialApplicationsTestSeeder::APPLICATION_SECURED_FINANCE_ONE,
+            'finance-one_privacy_consent',
         ];
     }
 }

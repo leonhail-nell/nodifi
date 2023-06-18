@@ -3,6 +3,7 @@
 namespace App\Models\Application;
 
 use App\Contracts\Nameable;
+use App\DataTransferObjects\Lender\Person as LenderPerson;
 use App\Enum\Person\Title;
 use App\Models\Concerns\CastsEnums;
 use App\Models\Flex\FlowStatus;
@@ -99,6 +100,7 @@ class Person extends Model implements Nameable
         'lender_wisr_expense_increase_long_term',
         'lender_wisr_income_decrease_short_term',
         'lender_wisr_income_decrease_long_term',
+        'lender',
     ];
 
     /**
@@ -180,6 +182,7 @@ class Person extends Model implements Nameable
         'lender_wisr_expense_increase_long_term' => 'boolean',
         'lender_wisr_income_decrease_short_term' => 'boolean',
         'lender_wisr_income_decrease_long_term' => 'boolean',
+        'lender' => 'array',
         'created_at' => 'datetime',
         'updated_at' => 'datetime',
     ];
@@ -486,6 +489,32 @@ class Person extends Model implements Nameable
     public function hasMortgageInvestment(): bool
     {
         return $this->liabilities->filter->isMortgageInvestment()->isNotEmpty() ||
-        $this->expenses->filter->isMortgageInvestment()->isNotEmpty();
+            $this->expenses->filter->isMortgageInvestment()->isNotEmpty();
+    }
+
+    public function isDirector(): bool
+    {
+        return $this->parentParts->contains('kind_id', PartKind::director());
+    }
+
+    public function isTrustee(): bool
+    {
+        return $this->parentParts->contains('kind_id', PartKind::trustee());
+    }
+
+    public function isPartnership(): bool
+    {
+        return $this->isDirector() ||
+            $this->parentParts->contains('kind_id', PartKind::partner());
+    }
+
+    protected function lender(): Attribute
+    {
+        return Attribute::make(
+            get: fn (mixed $value, array $attributes): LenderPerson => LenderPerson::fromLenderField($attributes),
+            set: fn (LenderPerson|array|null $value) => [
+                'lender' => $value ? json_encode((array) $value) : $value,
+            ]
+        );
     }
 }

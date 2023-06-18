@@ -21,7 +21,7 @@
             "income-additional-comments": "Excepturi odit possimus laborum perferendis est.",
             "income-period": "Annual",
             "income-situation": "Previous",
-            "situation_casual_under_20_hours" : null,
+            "situation_casual_under_20_hours": null,
             "income-verification-method": "Full Documentation",
             "investment-income": 51510109.576128,
             "job-title": "Dayna Little",
@@ -51,7 +51,6 @@
             "lender-pepper-occupation": "Chief Executive or Managing Director",
             "lender-wisr-occupation": "Director",
             "lender-wisr-industry": "Technology"
-            
         },
         "relationships": {
             "application": {

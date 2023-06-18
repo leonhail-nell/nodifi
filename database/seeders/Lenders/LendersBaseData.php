@@ -206,11 +206,12 @@ class LendersBaseData
             ],
         ],
         [
-            'name' => 'Finance One Commercial',
-            'slug' => Enums\LenderSlug::FinanceOneCommercial->value,
+            'name' => 'Finance One',
+            'slug' => Enums\LenderSlug::FinanceOne->value,
             'logo' => 'lender-logo-financeone',
             'features' => [
                 Enums\LenderFeature::ConsumerSecured,
+                Enums\LenderFeature::CommercialSecured,
             ],
         ],
         [

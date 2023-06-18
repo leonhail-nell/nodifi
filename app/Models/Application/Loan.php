@@ -5,6 +5,7 @@ namespace App\Models\Application;
 use App\DataTransferObjects\Lender\Loan as LenderLoan;
 use App\Models\Model;
 use App\Nodifi\DataTransferObjects\LenderSubmissionFields;
+use App\Nodifi\Enum\Kinds\Loan as LoanKind;
 use App\Nodifi\Enum\Values\Frequency;
 use App\Nodifi\Enum\Values\LoanType;
 use App\Nodifi\Enum\Values\PersonalLoanReason;
@@ -177,12 +178,12 @@ class Loan extends Model
         'structured_payment_amount' => 'double',
         'structured_payment_month' => 'integer',
         'actual_lender_quote_algorithm_slug' => 'string',
-        'lender' => 'array',
         'lender_morris_business_description' => 'string',
         'lender_morris_source_of_business' => 'string',
         'lender_morris_loan_purpose' => 'string',
         'lender_morris_credit_history' => 'string',
         'lender_pepper_risk_tier' => 'string',
+        'lender' => 'array',
         'created_at' => 'datetime',
         'updated_at' => 'datetime',
     ];
@@ -316,8 +317,10 @@ class Loan extends Model
     public function getRepayment(): float
     {
         return $this->actual_monthly_payments ? call_user_func([
-            NormalisePaymentFrequency::make(Frequency::monthly(),
-                $this->actual_monthly_payments),
+            NormalisePaymentFrequency::make(
+                Frequency::monthly(),
+                $this->actual_monthly_payments
+            ),
             sprintf('to%s', $this->actual_payment_frequency ?? 'Monthly'),
         ]) : 0;
     }
@@ -336,5 +339,26 @@ class Loan extends Model
     {
         return Str::of($this->bank_account_number)->isNotEmpty()
             || Str::of($this->bank_bsb_number)->isNotEmpty();
+    }
+
+    public function isSoleTrader(): bool
+    {
+        return LoanKind::tryFrom($this->kind_id)?->equals(LoanKind::soleTrader()) ?: false;
+    }
+
+    public function repaymentCapacity(): float
+    {
+        $resource = $this->application->isCommercial() && ! $this->isSoleTrader() ?
+            $this->application->primaryBusiness() :
+            $this->application->primaryApplicant();
+
+        return floor($resource->incomes->reject->isPrevious()->sum('net_monthly_amount'))
+            -
+            ($resource->expenses->bcsum(
+                fn (Expense $expense) => NormalisePaymentFrequency::make(
+                    Frequency::tryFrom($expense->payment_frequency),
+                    $expense->payment_amount ?: 0,
+                )->toMonthly()
+            ));
     }
 }

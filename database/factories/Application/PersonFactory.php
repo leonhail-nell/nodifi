@@ -2,6 +2,8 @@
 
 namespace Database\Factories\Application;
 
+use App\Lenders\Integrations\FinanceOne\Enum\LicenceClass;
+use App\Lenders\Integrations\FinanceOne\Enum\LicenceType;
 use App\Models\Application\Application;
 use App\Models\Application\Income;
 use App\Models\Application\Part;
@@ -99,6 +101,18 @@ class PersonFactory extends Factory
             'lender_society_one_visa_status' => 'Australian Citizen',
             'lender_wisr_bank_statement_preference' => 'credit-sense',
             'lender_wisr_illion_document' => '2DB9QBC3G',
+            'lender' => [
+                'financeOne' => [
+                    'driversLicenceSpecialRestrictionDetails' => 'A brief detail',
+                    'driversLicenceHasSpecialRestriction' => false,
+                    'driversLicenceClass' => LicenceClass::personalWatercraft(),
+                    'driversLicenceType' => LicenceType::learner(),
+                    'otherHasCircumstancesChanging' => false,
+                    'otherChangeInformation' => 'Sample details',
+                    'creditHistory' => 'A brief history',
+                    'isExistingClient' => false,
+                ],
+            ],
         ]);
     }
 
@@ -108,6 +122,19 @@ class PersonFactory extends Factory
             'kind_id' => (string) PersonKind::individual(),
             'first_name' => 'Jane',
             'last_name' => 'Smith',
+            'marital_status' => (string) MaritalStatus::single(),
+            'lender' => [
+                'financeOne' => [
+                    'driversLicenceSpecialRestrictionDetails' => 'A brief detail',
+                    'driversLicenceHasSpecialRestriction' => false,
+                    'driversLicenceClass' => LicenceClass::personalWatercraft(),
+                    'driversLicenceType' => LicenceType::learner(),
+                    'otherHasCircumstancesChanging' => false,
+                    'otherChangeInformation' => 'Sample details',
+                    'creditHistory' => 'A brief history',
+                    'isExistingClient' => false,
+                ],
+            ],
         ]);
     }
 

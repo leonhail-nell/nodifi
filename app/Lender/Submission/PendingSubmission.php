@@ -5,6 +5,8 @@ namespace App\Lender\Submission;
 use App\Enums\LenderSlug;
 use App\Jobs\LenderSubmitApplication;
 use App\Lenders\Exceptions\LenderSubmissionException;
+use App\Lenders\Integrations\FinanceOne\Commercial\SubmitApplication as SubmitFinanceOneCommercial;
+use App\Lenders\Integrations\FinanceOne\Consumer\SubmitApplication as SubmitFinanceOneConsumer;
 use App\Lenders\Integrations\Money3\SubmitApplication as SubmitMoney3;
 use App\Lenders\Integrations\MoneyPlace\SubmitApplication as SubmitMoneyPlace;
 use App\Lenders\Integrations\Morris\SubmitApplication as SubmitMorris;
@@ -94,6 +96,7 @@ class PendingSubmission
     protected function resolveSecuredSubmissionClass(): string
     {
         return match (LenderSlug::tryFrom($this->lender->slug)) {
+            LenderSlug::FinanceOne => $this->loan->isConsumer() ? SubmitFinanceOneConsumer::class : SubmitFinanceOneCommercial::class,
             LenderSlug::MoneyPlace => SubmitMoneyPlace::class,
             LenderSlug::Morris => SubmitMorris::class,
             LenderSlug::Pepper => $this->loan->isConsumer() ? SubmitPepperConsumer::class : SubmitPepperCommercial::class,

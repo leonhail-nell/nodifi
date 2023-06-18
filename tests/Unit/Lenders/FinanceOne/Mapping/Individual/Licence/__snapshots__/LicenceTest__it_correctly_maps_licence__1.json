@@ -1,0 +1,12 @@
+{
+    "isLicenceProvided": true,
+    "hasSpecialRestrictions": false,
+    "vehicleLicences": [
+        {
+            "number": "DT5566889",
+            "state": "tas",
+            "expirationDate": "2025-11-01",
+            "licenceType": "learner"
+        }
+    ]
+}

@@ -2,6 +2,7 @@
 
 namespace Database\Factories\Application;
 
+use App\Lenders\Integrations\FinanceOne\Enum\EntityType;
 use App\Models\Application\Application;
 use App\Models\Application\Income;
 use App\Nodifi\Enum\Kinds\Income as IncomeKind;
@@ -105,6 +106,14 @@ class IncomeFactory extends Factory
             'lender_pepper_occupation' => 'Local Government Legislator',
             'lender_wisr_occupation' => 'Director',
             'lender_wisr_industry' => 'Technology',
+            'job_title' => 'Web Developer',
+            'nature_of_business' => 'Test Business',
+            'business_name' => 'Quantum Inc',
+            'lender' => [
+                'financeOne' => [
+                    'entityType' => EntityType::soleTrader(),
+                ],
+            ],
         ]);
     }
 
@@ -117,6 +126,11 @@ class IncomeFactory extends Factory
             'employer_name' => 'Acme Company',
             'net_monthly_amount' => 119442.0,
             'net_standard_pay' => 9988,
+            'lender' => [
+                'financeOne' => [
+                    'entityType' => EntityType::soleTrader(),
+                ],
+            ],
         ]);
     }
 
@@ -147,6 +161,12 @@ class IncomeFactory extends Factory
             'net_monthly_amount' => 12345,
             'employment_job_status' => 'Self-Employed - Company',
             'additional_notes' => 'This is test addition notes',
+            'lender' => [
+                'financeOne' => [
+                    'entityType' => EntityType::soleTrader(),
+                ],
+            ],
+            'job_title' => 'Web Developer',
         ]);
     }
 
@@ -159,6 +179,13 @@ class IncomeFactory extends Factory
             'gross_annual_income' => 54321,
             'net_monthly_amount' => 12345,
             'business_name' => 'Kramerica Industries',
+            'lender' => [
+                'financeOne' => [
+                    'entityType' => EntityType::soleTrader(),
+                ],
+            ],
+            'nature_of_business' => 'Financial',
+            'job_title' => 'Web Developer',
         ]);
     }
 
@@ -254,5 +281,44 @@ class IncomeFactory extends Factory
                 $income->setAttribute($attribute, null);
             }
         });
+    }
+
+    public function currentBusinessIncome()
+    {
+        return $this->state(fn () => [
+            'kind_id' => (string) IncomeKind::businessIncome(),
+            'abn' => '85661663681',
+            'income_situation' => (string) IncomeSituation::current(),
+            'net_monthly_amount' => 83333.33,
+            'business_name' => 'Quantum and Time Inc',
+            'start_date' => '2018-08-01',
+            'end_date' => null,
+            'income_period' => (string) Frequency::monthly(),
+            'lender' => [
+                'financeOne' => [
+                    'entityType' => EntityType::company(),
+                ],
+            ],
+        ]);
+    }
+
+    public function currentCompanyDirectorIncome()
+    {
+        return $this->state(fn () => [
+            'kind_id' => (string) IncomeKind::companyDirector(),
+            'abn' => '85661663681',
+            'income_situation' => (string) IncomeSituation::current(),
+            'net_monthly_amount' => 83333.33,
+            'business_name' => 'Quantum and Time Inc',
+            'employment_job_status' => EmploymentJobStatus::selfEmployedCompany()->value,
+            'start_date' => '2011-08-01',
+            'end_date' => null,
+            'income_period' => (string) Frequency::monthly(),
+            'lender' => [
+                'financeOne' => [
+                    'entityType' => EntityType::company(),
+                ],
+            ],
+        ]);
     }
 }

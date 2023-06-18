@@ -1,0 +1,20 @@
+{
+    "preApproval": false,
+    "motorVehicles": [
+        {
+            "motorVehicleType": "light_truck",
+            "make": "TESLA",
+            "model": "MODEL Y",
+            "year": 2021,
+            "hasOdometer": true,
+            "odometer": null,
+            "isUnderFinance": true,
+            "nvic": "0DCN23"
+        }
+    ],
+    "motorbikes": [],
+    "recreationalAssets": [],
+    "watercraft": [],
+    "allPAAP": [],
+    "otherGoods": []
+}

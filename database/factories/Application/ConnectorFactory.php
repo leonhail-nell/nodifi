@@ -2,6 +2,7 @@
 
 namespace Database\Factories\Application;
 
+use App\Lenders\Integrations\FinanceOne\Credentials\FinanceOne;
 use App\Lenders\Integrations\Money3\Credentials\Money3;
 use App\Lenders\Integrations\MoneyPlace\Credentials\MoneyPlace;
 use App\Lenders\Integrations\Morris\Credentials\Morris;
@@ -175,6 +176,18 @@ class ConnectorFactory extends Factory
                 'company-id' => Config::get('services.money-3.company-id'),
                 'company-name' => Config::get('services.money-3.company-name'),
                 'secret' => Config::get('services.money-3.secret'),
+            ]),
+        ]);
+    }
+
+    public function financeOne()
+    {
+        return $this->state(fn () => [
+            'connector_type_id' => ConnectorType::where('slug', ConnectorType::FINANCE_ONE)->value('id'),
+            'settings' => FinanceOne::make([
+                'url' => Config::get('services.finance-one.url'),
+                'x-api-key' => Config::get('services.finance-one.x-api-key'),
+                'broker-id' => Config::get('services.finance-one.broker-id'),
             ]),
         ]);
     }

@@ -1,0 +1,378 @@
+{
+    "uploadedDocuments": "fc9ff1c5-c188-4b97-ab0d-2294d9c14d2b",
+    "productTypeId": "CON.S.GOL",
+    "loan": {
+        "purpose": "motor_vehicle",
+        "term": 36,
+        "repaymentCapacity": 105860.33,
+        "repaymentFrequency": "monthly",
+        "feePaymentPreference": "pay_upfront",
+        "otherFeaturesOrRequirements": "Factory consumer application"
+    },
+    "financial": {
+        "retailPrice": "55000.00",
+        "brokerageFee": "452.20",
+        "existingPayout": "2000.00",
+        "deposit": "2000.00",
+        "tradeIn": "2000.00",
+        "insurances": []
+    },
+    "security": {
+        "preApproval": false,
+        "motorVehicles": [
+            {
+                "motorVehicleType": "suv",
+                "make": "TESLA",
+                "model": "MODEL Y",
+                "year": 2021,
+                "hasOdometer": true,
+                "odometer": null,
+                "isUnderFinance": true,
+                "nvic": "0DCN23"
+            }
+        ],
+        "motorbikes": [],
+        "recreationalAssets": [],
+        "watercraft": [],
+        "allPAAP": [],
+        "otherGoods": []
+    },
+    "householdExpenses": {
+        "livingExpenses": "1000.00",
+        "minorDependants": 0,
+        "adultDependants": 0,
+        "expensesIncludeDependants": true,
+        "sharesLivingExpenses": false
+    },
+    "additionalInformation": {
+        "notes": "0"
+    },
+    "individuals": [
+        {
+            "personal": {
+                "isExistingClient": false,
+                "title": "Mr",
+                "firstName": "Platinum",
+                "middleNames": "FFFPPPFFFPFP RSONE",
+                "lastName": "Accept",
+                "dateOfBirth": "1990-11-10",
+                "sex": "male",
+                "residencyStatus": "citizen",
+                "visaType": "not_listed",
+                "maritalStatus": "single",
+                "contactMethods": [
+                    {
+                        "type": "mobile_phone",
+                        "value": "0413688492"
+                    }
+                ]
+            },
+            "residential": {
+                "current": {
+                    "numberOfIndividualsOnLease": "0",
+                    "contact": {
+                        "name": "Landlord",
+                        "phone": "0484371494",
+                        "email": "landlord@pgatest.com"
+                    },
+                    "duration": "16",
+                    "address": {
+                        "street": "6 Halton Place",
+                        "suburb": "Balcatta",
+                        "state": "wa",
+                        "postcode": "6021"
+                    },
+                    "status": "owned_under_finance"
+                },
+                "previous": [
+                    {
+                        "endDate": "2020-03-01",
+                        "duration": "86",
+                        "address": {
+                            "street": "111 Haydn Road",
+                            "suburb": "Payneham South",
+                            "state": "sa",
+                            "postcode": "5070"
+                        },
+                        "status": "owned_under_finance"
+                    }
+                ],
+                "postal": {
+                    "sameAsCurrentAddress": true
+                }
+            },
+            "licence": {
+                "isLicenceProvided": true,
+                "hasSpecialRestrictions": false,
+                "vehicleLicences": [
+                    {
+                        "number": "DT5566889",
+                        "state": "tas",
+                        "expirationDate": "2026-05-08",
+                        "licenceType": "learner"
+                    }
+                ],
+                "marineLicences": []
+            },
+            "employment": {
+                "current": {
+                    "standard": [
+                        {
+                            "duration": 81,
+                            "basis": "full_time",
+                            "occupation": "Developer",
+                            "employerName": "Vianca's Corporation For Company",
+                            "contact": {
+                                "name": "Abbigail Casper",
+                                "phone": "1300989493"
+                            },
+                            "address": {
+                                "street": "6 Halton St",
+                                "suburb": "Balcatta",
+                                "state": "wa",
+                                "postcode": "6021"
+                            },
+                            "endDate": null
+                        }
+                    ],
+                    "self": [
+                        {
+                            "duration": 64,
+                            "occupation": "Financial",
+                            "entity": {
+                                "acn": null,
+                                "abn": "36632527318",
+                                "accountant": {
+                                    "name": "Accountant",
+                                    "phone": "0484371494",
+                                    "email": "accountant@pgatest.com"
+                                },
+                                "predominantBusinessActivity": "Financial",
+                                "tradingName": "Kramerica Industries",
+                                "entityType": "sole_trader"
+                            },
+                            "endDate": null
+                        }
+                    ],
+                    "unemployed": [],
+                    "benefits": []
+                },
+                "previous": {
+                    "standard": [
+                        {
+                            "duration": 11,
+                            "basis": "full_time",
+                            "occupation": "Manager",
+                            "employerName": "Vianca's Corporation For Company",
+                            "contact": {
+                                "name": "Abbigail Casper",
+                                "phone": "1300989493"
+                            },
+                            "address": {
+                                "street": "6 Halton St",
+                                "suburb": "Balcatta",
+                                "state": "wa",
+                                "postcode": "6021"
+                            },
+                            "endDate": "2012-12-31"
+                        }
+                    ],
+                    "self": [],
+                    "unemployed": [],
+                    "benefits": []
+                }
+            },
+            "creditHistory": {
+                "details": "A brief history"
+            },
+            "incomes": [
+                {
+                    "type": "payg_income",
+                    "value": "119442.00",
+                    "frequency": "monthly",
+                    "comment": ""
+                },
+                {
+                    "type": "business_income",
+                    "value": "12345.00",
+                    "frequency": "monthly",
+                    "comment": ""
+                }
+            ],
+            "liabilities": {
+                "general": [
+                    {
+                        "type": "mortgage",
+                        "balance": "99000.00",
+                        "owedTo": "Afterpay",
+                        "monthlyPayment": "1000.00"
+                    },
+                    {
+                        "type": "mortgage",
+                        "balance": "99000.00",
+                        "owedTo": "Resimac",
+                        "monthlyPayment": "8666.67"
+                    }
+                ],
+                "creditFacilities": [
+                    {
+                        "type": "credit_card",
+                        "balance": "10000.00",
+                        "owedTo": "Latitude",
+                        "creditLimit": "12345.00"
+                    }
+                ]
+            },
+            "expenses": [
+                {
+                    "type": "other_expense",
+                    "value": "2000.00",
+                    "frequency": "weekly"
+                },
+                {
+                    "type": "other_expense",
+                    "value": "5860.00",
+                    "frequency": "monthly"
+                },
+                {
+                    "type": "rent",
+                    "value": "800.00",
+                    "frequency": "fortnightly"
+                },
+                {
+                    "type": "rent",
+                    "value": "2000.00",
+                    "frequency": "weekly"
+                }
+            ],
+            "other": {
+                "circumstancesChanging": false
+            }
+        },
+        {
+            "personal": {
+                "isExistingClient": false,
+                "title": "Mr",
+                "firstName": "John",
+                "middleNames": "FFFPPPFFFPFP RSONE",
+                "lastName": "Smith",
+                "dateOfBirth": "1990-05-05",
+                "sex": "male",
+                "residencyStatus": "citizen",
+                "visaType": "not_listed",
+                "maritalStatus": "single",
+                "contactMethods": [
+                    {
+                        "type": "mobile_phone",
+                        "value": "0413688492"
+                    }
+                ]
+            },
+            "residential": {
+                "current": {
+                    "numberOfIndividualsOnLease": "0",
+                    "contact": {
+                        "name": "Landlord",
+                        "phone": "0484371494",
+                        "email": "landlord@pgatest.com"
+                    },
+                    "duration": "16",
+                    "address": {
+                        "street": "6 Halton Place",
+                        "suburb": "Balcatta",
+                        "state": "wa",
+                        "postcode": "6021"
+                    },
+                    "status": "owned_under_finance"
+                },
+                "previous": [
+                    {
+                        "endDate": "2020-03-01",
+                        "duration": "86",
+                        "address": {
+                            "street": "111 Haydn Road",
+                            "suburb": "Payneham South",
+                            "state": "sa",
+                            "postcode": "5070"
+                        },
+                        "status": "owned_under_finance"
+                    }
+                ],
+                "postal": {
+                    "sameAsCurrentAddress": true
+                }
+            },
+            "licence": {
+                "isLicenceProvided": true,
+                "hasSpecialRestrictions": false,
+                "vehicleLicences": [
+                    {
+                        "number": "C1001",
+                        "state": "tas",
+                        "expirationDate": "2027-05-01",
+                        "licenceType": "learner"
+                    }
+                ],
+                "marineLicences": []
+            },
+            "employment": {
+                "current": {
+                    "standard": [
+                        {
+                            "duration": 62,
+                            "basis": "full_time",
+                            "occupation": "Developer",
+                            "employerName": "Vianca's Corporation For Company",
+                            "contact": {
+                                "name": "Abbigail Casper",
+                                "phone": "1300989493"
+                            },
+                            "address": {
+                                "street": "6 Halton St",
+                                "suburb": "Balcatta",
+                                "state": "wa",
+                                "postcode": "6021"
+                            },
+                            "endDate": null
+                        }
+                    ],
+                    "self": [],
+                    "unemployed": [],
+                    "benefits": []
+                },
+                "previous": {
+                    "standard": [],
+                    "self": [],
+                    "unemployed": [],
+                    "benefits": []
+                }
+            },
+            "creditHistory": {
+                "details": "A brief history"
+            },
+            "incomes": [
+                {
+                    "type": "payg_income",
+                    "value": "119442.00",
+                    "frequency": "monthly",
+                    "comment": ""
+                }
+            ],
+            "liabilities": {
+                "general": [
+                    {
+                        "type": "mortgage",
+                        "balance": "99000.00",
+                        "owedTo": "Resimac",
+                        "monthlyPayment": "8666.67"
+                    }
+                ],
+                "creditFacilities": []
+            },
+            "expenses": [],
+            "other": {
+                "circumstancesChanging": false
+            }
+        }
+    ]
+}

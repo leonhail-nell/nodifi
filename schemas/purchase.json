@@ -368,6 +368,13 @@
             "object",
             "null"
           ]
+        },
+        "watercraft-type": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 255
         }
       }
     },

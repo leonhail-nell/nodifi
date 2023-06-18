@@ -296,7 +296,7 @@ class Income extends Model
         return IncomeKind::tryFrom($this->kind?->parent?->name)?->equals(IncomeKind::centrelink()) ?: false;
     }
 
-    public function isPAYGEmployment(): bool
+    public function isEmployed(): bool
     {
         return in_array(
             $this->income_kind,
@@ -312,9 +312,9 @@ class Income extends Model
         return $this->getEnum(IncomeKind::class, $this->kind_id);
     }
 
-    public function getEmployerContactPhoneAttribute(): ?string
+    public function isOtherIncome(): bool
     {
-        return $this->employment_contact_phone ?: $this->contact_person_direct_mobile;
+        return IncomeKind::tryFrom($this->kind?->parent?->name)?->equals(IncomeKind::otherIncome()) ?: false;
     }
 
     protected function lender(): Attribute
@@ -333,6 +333,23 @@ class Income extends Model
     }
 
     public function monthsActive(): Attribute
+    {
+        return Attribute::make(
+            get: fn ($value) => Date::parse($this->end_date)->diffInMonths(Date::parse($this->start_date))
+        );
+    }
+
+    public function isPAYGEmployment(): bool
+    {
+        return IncomeKind::tryFrom($this->income_kind)?->equals(IncomeKind::PAYGEmployment()) ?: false;
+    }
+
+    public function getEmployerContactPhoneAttribute(): ?string
+    {
+        return $this->employment_contact_phone ?: $this->contact_person_direct_mobile;
+    }
+
+    public function durationInMonths(): Attribute
     {
         return Attribute::make(
             get: fn ($value) => Date::parse($this->end_date)->diffInMonths(Date::parse($this->start_date))

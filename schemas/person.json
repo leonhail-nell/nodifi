@@ -457,6 +457,12 @@
           "maxLength": 255,
           "example": "010"
         },
+        "lender": {
+          "type": [
+            "object",
+            "null"
+          ]
+        },
         "lender-plenti-residency": {
           "type": [
             "string",

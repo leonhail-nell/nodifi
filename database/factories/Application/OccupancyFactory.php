@@ -29,6 +29,11 @@ class OccupancyFactory extends Factory
         return $this->state(fn () => [
             'residential_situation' => 'Mortgage - Owner Occupied',
             'residential_category' => 'Owner Occupied',
+            'lender' => [
+                'financeOne' => [
+                    'numberOfIndividualOnLease' => 1,
+                ],
+            ],
         ]);
     }
 

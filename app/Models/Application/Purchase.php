@@ -202,4 +202,48 @@ class Purchase extends Model
     {
         return filter_var($this->vendor_known, FILTER_VALIDATE_BOOLEAN);
     }
+
+    public function isMotorVehicle(): bool
+    {
+        return PurchaseKind::tryFrom($this->kind_id)?->equals(PurchaseKind::motorVehicle()) ?: false ||
+            (PurchaseKind::tryFrom($this->kind->parent->name)?->equals(PurchaseKind::heavyVehicles()) ?: false);
+    }
+
+    public function isMotorBike(): bool
+    {
+        return in_array(
+            PurchaseKind::tryFrom($this->kind_id),
+            [
+                PurchaseKind::motorbikeRoadRegistered(),
+                PurchaseKind::trailBikeUnregistered(),
+            ]
+        );
+    }
+
+    public function isRecreational(): bool
+    {
+        return in_array(
+            PurchaseKind::tryFrom($this->kind_id),
+            [
+                PurchaseKind::camperTrailer(),
+                PurchaseKind::caravan(),
+                PurchaseKind::horseFloat(),
+                PurchaseKind::lightTrailer(),
+                PurchaseKind::motorhome(),
+            ]
+        );
+    }
+
+    public function isWatercraft(): bool
+    {
+        return in_array(
+            PurchaseKind::tryFrom($this->kind_id),
+            [
+                PurchaseKind::boatMoared(),
+                PurchaseKind::boatTrailered(),
+                PurchaseKind::jetski(),
+                PurchaseKind::marineEngine(),
+            ]
+        );
+    }
 }

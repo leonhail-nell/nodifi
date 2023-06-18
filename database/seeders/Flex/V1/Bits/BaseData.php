@@ -38,10 +38,10 @@ class BaseData
     // but unless you have a good reason, just append any new reocrds to the end, to keep in good habits.
 
     const LAYOUT_SPACE_MAPPING = [
-        ['layout_name' => 'FullWidth1', 	'space_names' => ['Header', 'Footer', 'Page']],
-        ['layout_name' => 'LeftSideBar1', 	'space_names' => ['Header', 'Footer', 'Page', 'LeftSideBar']],
-        ['layout_name' => 'RightSideBar1', 	'space_names' => ['Header', 'Footer', 'Page', 'RightSideBar']],
-        ['layout_name' => 'DualSideBar1', 	'space_names' => ['Header', 'Footer', 'Page', 'LeftSideBar', 'RightSideBar']],
+        ['layout_name' => 'FullWidth1',     'space_names' => ['Header', 'Footer', 'Page']],
+        ['layout_name' => 'LeftSideBar1',     'space_names' => ['Header', 'Footer', 'Page', 'LeftSideBar']],
+        ['layout_name' => 'RightSideBar1',     'space_names' => ['Header', 'Footer', 'Page', 'RightSideBar']],
+        ['layout_name' => 'DualSideBar1',     'space_names' => ['Header', 'Footer', 'Page', 'LeftSideBar', 'RightSideBar']],
     ];
 
     // !! IMPORTANT : ALWAYS PUT NEW RECORDS ON THE END OF THE COMPONENTS ARRAY.
@@ -168,14 +168,11 @@ class BaseData
         ['name' => 'MoneyPlaceSecurity1'],
         ['name' => 'MoneyPlaceSubmit1'],
         ['name' => 'AppSubmitter6'],
-        ['name' => 'PepperCommercialCustomizations1'],
-        ['name' => 'PepperCommercialEntities1'],
-        ['name' => 'PepperCommercialDirectDebit1'],
-        ['name' => 'PepperCommercialDisclaimer1'],
-        ['name' => 'Customizations1'],
-        ['name' => 'Money3Customizations1'],
-        ['name' => 'Money3Entities1'],
-        ['name' => 'AppSubmitter5'],
+        ['name' => 'FinanceOneSubmit1'],
+        ['name' => 'FinanceOneCustomisations1'],
+        ['name' => 'FinanceOneEntities1'],
+        ['name' => 'FinanceOneSecurity1'],
+        ['name' => 'FinanceOneReference1'],
 
     ];
 
@@ -232,7 +229,7 @@ class BaseData
         ['side' => 'server', 'name' => 'includeReferencesForB2BConsumerBid'],
         ['side' => 'server', 'name' => 'B2bEnableSubmitWithoutQuoteStep'],
         ['side' => 'server', 'name' => 'isApplicationLoanTypeSecured'],
-
+        ['side' => 'server', 'name' => 'isApplicantHasSelfEmployedIncome'],
     ];
 
     // !! IMPORTANT : ALWAYS PUT NEW RECORDS ON THE END OF THE METHOD TYPES ARRAY.

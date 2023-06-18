@@ -14,7 +14,7 @@ enum LenderSlug: string
 
     case Capital = 'capital';
 
-    case FinanceOneCommercial = 'finance-one';
+    case FinanceOne = 'finance-one';
 
     case FirstMac = 'first-mac';
 

@@ -20,7 +20,10 @@
             "additionalProperties": false,
             "properties": {
                 "loan-type": {
-                    "type": ["string", "null"],
+                    "type": [
+                        "string",
+                        "null"
+                    ],
                     "enum": [
                         "Asset Finance",
                         "Property Finance",
@@ -30,11 +33,21 @@
                     ]
                 },
                 "finance-for-business-purposes": {
-                    "type": ["string", "null"],
-                    "enum": ["Yes", "No", null]
+                    "type": [
+                        "string",
+                        "null"
+                    ],
+                    "enum": [
+                        "Yes",
+                        "No",
+                        null
+                    ]
                 },
                 "lead-purpose": {
-                    "type": ["string", "null"],
+                    "type": [
+                        "string",
+                        "null"
+                    ],
                     "enum": [
                         "Car Loan",
                         "Bike Loan",
@@ -64,86 +77,159 @@
                     ]
                 },
                 "lead-loan-amount": {
-                    "type": ["number", "null"],
+                    "type": [
+                        "number",
+                        "null"
+                    ],
                     "format": "double",
                     "example": 20500.5
                 },
                 "client-ideal-repayment": {
-                    "type": ["number", "null"],
+                    "type": [
+                        "number",
+                        "null"
+                    ],
                     "format": "double",
                     "example": 400.35
                 },
                 "requested-payment-frequency": {
-                    "type": ["string", "null"],
-                    "enum": ["Weekly", "Fortnightly", "Monthly", "Annual", null]
+                    "type": [
+                        "string",
+                        "null"
+                    ],
+                    "enum": [
+                        "Weekly",
+                        "Fortnightly",
+                        "Monthly",
+                        "Annual",
+                        null
+                    ]
                 },
                 "budgeted-payment-amount": {
-                    "type": ["number", "null"],
+                    "type": [
+                        "number",
+                        "null"
+                    ],
                     "format": "double",
                     "example": 555.44
                 },
                 "quoted-lender-selected": {
-                    "type": ["string", "null"]
+                    "type": [
+                        "string",
+                        "null"
+                    ]
                 },
                 "quoted-term-months": {
-                    "type": ["integer", "null"],
-                    "enum": [null, 12, 24, 36, 48, 60, 72, 84]
+                    "type": [
+                        "integer",
+                        "null"
+                    ],
+                    "enum": [
+                        null,
+                        12,
+                        24,
+                        36,
+                        48,
+                        60,
+                        72,
+                        84
+                    ]
                 },
                 "quoted-monthly-payments": {
-                    "type": ["number", "null"],
+                    "type": [
+                        "number",
+                        "null"
+                    ],
                     "format": "double",
                     "example": 333.33
                 },
                 "quoted-payment-terms": {
-                    "type": ["string", "null"],
-                    "enum": ["In Arrears", "In Advance", null]
+                    "type": [
+                        "string",
+                        "null"
+                    ],
+                    "enum": [
+                        "In Arrears",
+                        "In Advance",
+                        null
+                    ]
                 },
                 "quoted-naf": {
-                    "type": ["number", "null"],
+                    "type": [
+                        "number",
+                        "null"
+                    ],
                     "format": "double",
                     "example": 18999.33
                 },
                 "quoted-balloon": {
-                    "type": ["number", "null"],
+                    "type": [
+                        "number",
+                        "null"
+                    ],
                     "format": "double",
                     "example": 2222.33
                 },
                 "quoted-base-rate": {
-                    "type": ["number", "null"],
+                    "type": [
+                        "number",
+                        "null"
+                    ],
                     "format": "double",
                     "example": 6.79
                 },
                 "quoted-customer-rate": {
-                    "type": ["number", "null"],
+                    "type": [
+                        "number",
+                        "null"
+                    ],
                     "format": "double",
                     "example": 6.79
                 },
                 "quoted-broker-commission-inc-gst": {
-                    "type": ["number", "null"],
+                    "type": [
+                        "number",
+                        "null"
+                    ],
                     "format": "double",
                     "example": 333.22
                 },
                 "quoted-bank-fees": {
-                    "type": ["number", "null"],
+                    "type": [
+                        "number",
+                        "null"
+                    ],
                     "format": "double",
                     "example": 199.11
                 },
                 "quoted-broker-fee": {
-                    "type": ["number", "null"],
+                    "type": [
+                        "number",
+                        "null"
+                    ],
                     "format": "double",
                     "example": 199.11
                 },
                 "quoted-account-fee": {
-                    "type": ["number", "null"],
+                    "type": [
+                        "number",
+                        "null"
+                    ],
                     "format": "double",
                     "example": 199.11
                 },
                 "submission-comments": {
-                    "type": ["string", "null"],
+                    "type": [
+                        "string",
+                        "null"
+                    ],
                     "example": "Temporibus vero sed qui iste aut eveniet deleniti et."
                 },
                 "sale-type": {
-                    "type": ["string", "null"],
+                    "type": [
+                        "string",
+                        "null"
+                    ],
                     "enum": [
                         "Dealer",
                         "Private Sale",
@@ -157,7 +243,10 @@
                     ]
                 },
                 "sum-purchase-price": {
-                    "type": ["number", "null"],
+                    "type": [
+                        "number",
+                        "null"
+                    ],
                     "format": "double",
                     "example": 15888.25
                 },
@@ -165,15 +254,24 @@
                     "example": "12321"
                 },
                 "bank-account-name": {
-                    "type": ["string", "null"],
+                    "type": [
+                        "string",
+                        "null"
+                    ],
                     "example": "Big Bux"
                 },
                 "bank-account-number": {
-                    "type": ["string", "null"],
+                    "type": [
+                        "string",
+                        "null"
+                    ],
                     "example": "123456"
                 },
                 "personal-loan-reason": {
-                    "type": ["string", "null"],
+                    "type": [
+                        "string",
+                        "null"
+                    ],
                     "enum": [
                         "Debt Consolidation",
                         "Education",
@@ -193,38 +291,68 @@
                     ]
                 },
                 "requested-broker-fee": {
-                    "type": ["number", "null"],
+                    "type": [
+                        "number",
+                        "null"
+                    ],
                     "format": "double",
                     "example": 222.33
                 },
                 "requested-writing-rate": {
-                    "type": ["string", "null"],
+                    "type": [
+                        "string",
+                        "null"
+                    ],
                     "example": "3.23"
                 },
                 "customer-discount-rate": {
-                    "type": ["string", "null"],
+                    "type": [
+                        "string",
+                        "null"
+                    ],
                     "example": "2.25"
                 },
                 "quoted-results": {
-                    "type": ["string", "null"]
+                    "type": [
+                        "string",
+                        "null"
+                    ]
                 },
                 "submit-to-lender": {
-                    "type": ["string", "null"]
+                    "type": [
+                        "string",
+                        "null"
+                    ]
                 },
                 "lender": {
-                    "type": ["object", "null"]
+                    "type": [
+                        "object",
+                        "null"
+                    ]
                 },
                 "lender-plenti-customer-reason": {
-                    "type": ["string", "null"]
+                    "type": [
+                        "string",
+                        "null"
+                    ]
                 },
                 "lender-plenti-customer-reason-explanation": {
-                    "type": ["string", "null"]
+                    "type": [
+                        "string",
+                        "null"
+                    ]
                 },
                 "lender-plenti-customer-paid-method-when-loan-due": {
-                    "type": ["string", "null"]
+                    "type": [
+                        "string",
+                        "null"
+                    ]
                 },
                 "selected-lender-quote-algorithm-slug": {
-                    "type": ["string", "null"],
+                    "type": [
+                        "string",
+                        "null"
+                    ],
                     "enum": [
                         "nod-asset-angle",
                         "nod-asset-anz-edge",
@@ -257,103 +385,201 @@
                     ]
                 },
                 "requested-required-loan-amount": {
-                    "type": ["number", "null"],
+                    "type": [
+                        "number",
+                        "null"
+                    ],
                     "format": "double",
                     "example": 20000.78
                 },
                 "requested-term-months": {
-                    "type": ["integer", "null"],
-                    "enum": [null, 12, 24, 36, 48, 60, 72, 84]
+                    "type": [
+                        "integer",
+                        "null"
+                    ],
+                    "enum": [
+                        null,
+                        12,
+                        24,
+                        36,
+                        48,
+                        60,
+                        72,
+                        84
+                    ]
                 },
                 "requested-payment-terms": {
-                    "type": ["string", "null"],
-                    "enum": ["In Arrears", "In Advance", null]
+                    "type": [
+                        "string",
+                        "null"
+                    ],
+                    "enum": [
+                        "In Arrears",
+                        "In Advance",
+                        null
+                    ]
                 },
                 "requested-balloon": {
-                    "type": ["number", "null"],
+                    "type": [
+                        "number",
+                        "null"
+                    ],
                     "format": "double",
                     "example": 2222.33
                 },
                 "actual-required-loan-amount": {
-                    "type": ["number", "null"],
+                    "type": [
+                        "number",
+                        "null"
+                    ],
                     "format": "double",
                     "example": 33000.76
                 },
                 "actual-payment-frequency": {
-                    "type": ["string", "null"],
-                    "enum": ["Weekly", "Fortnightly", "Monthly", "Annual", null]
+                    "type": [
+                        "string",
+                        "null"
+                    ],
+                    "enum": [
+                        "Weekly",
+                        "Fortnightly",
+                        "Monthly",
+                        "Annual",
+                        null
+                    ]
                 },
                 "actual-term-months": {
-                    "type": ["integer", "null"],
-                    "enum": [null, 12, 24, 36, 48, 60, 72, 84]
+                    "type": [
+                        "integer",
+                        "null"
+                    ],
+                    "enum": [
+                        null,
+                        12,
+                        24,
+                        36,
+                        48,
+                        60,
+                        72,
+                        84
+                    ]
                 },
                 "actual-monthly-payments": {
-                    "type": ["number", "null"],
+                    "type": [
+                        "number",
+                        "null"
+                    ],
                     "format": "double",
                     "example": 333.33
                 },
                 "actual-payment-terms": {
-                    "type": ["string", "null"],
-                    "enum": ["In Arrears", "In Advance", null]
+                    "type": [
+                        "string",
+                        "null"
+                    ],
+                    "enum": [
+                        "In Arrears",
+                        "In Advance",
+                        null
+                    ]
                 },
                 "actual-naf": {
-                    "type": ["number", "null"],
+                    "type": [
+                        "number",
+                        "null"
+                    ],
                     "format": "double",
                     "example": 18999.33
                 },
                 "actual-balloon": {
-                    "type": ["number", "null"],
+                    "type": [
+                        "number",
+                        "null"
+                    ],
                     "format": "double",
                     "example": 2222.33
                 },
                 "actual-base-rate": {
-                    "type": ["number", "null"],
+                    "type": [
+                        "number",
+                        "null"
+                    ],
                     "format": "double",
                     "example": 6.79
                 },
                 "actual-customer-rate": {
-                    "type": ["number", "null"],
+                    "type": [
+                        "number",
+                        "null"
+                    ],
                     "format": "double",
                     "example": 6.79
                 },
                 "actual-broker-commission-inc-gst": {
-                    "type": ["number", "null"],
+                    "type": [
+                        "number",
+                        "null"
+                    ],
                     "format": "double",
                     "example": 6.79
                 },
                 "actual-bank-fees": {
-                    "type": ["number", "null"],
+                    "type": [
+                        "number",
+                        "null"
+                    ],
                     "format": "double",
                     "example": 199.11
                 },
                 "actual-broker-fee": {
-                    "type": ["number", "null"],
+                    "type": [
+                        "number",
+                        "null"
+                    ],
                     "format": "double",
                     "example": 199.11
                 },
                 "actual-account-fee": {
-                    "type": ["number", "null"],
+                    "type": [
+                        "number",
+                        "null"
+                    ],
                     "format": "double",
                     "example": 199.11
                 },
                 "actual-writing-rate": {
-                    "type": ["number", "null"],
+                    "type": [
+                        "number",
+                        "null"
+                    ],
                     "format": "double",
                     "example": 6.79
                 },
                 "actual-lender-reference": {
-                    "type": ["string", "null"]
+                    "type": [
+                        "string",
+                        "null"
+                    ]
                 },
                 "other-lender-name": {
-                    "type": ["string", "null"]
+                    "type": [
+                        "string",
+                        "null"
+                    ]
                 },
                 "actual-partner-split": {
-                    "type": ["number", "null"],
+                    "type": [
+                        "number",
+                        "null"
+                    ],
                     "format": "double",
                     "example": 39000.01
                 },
                 "actual-total-amount-financed": {
-                    "type": ["number", "null"],
+                    "type": [
+                        "number",
+                        "null"
+                    ],
                     "format": "double",
                     "example": 39000.01
                 },
@@ -367,7 +593,10 @@
                     "example": 36
                 },
                 "actual-lender-quote-algorithm-slug": {
-                    "type": ["string", "null"],
+                    "type": [
+                        "string",
+                        "null"
+                    ],
                     "enum": [
                         "nod-asset-angle",
                         "nod-asset-anz-edge",
@@ -402,26 +631,46 @@
                     ]
                 },
                 "lender-pepper-risk-tier": {
-                    "type": ["string", "null"],
-                    "enum": ["A", "B", "C", null]
+                    "type": [
+                        "string",
+                        "null"
+                    ],
+                    "enum": [
+                        "A",
+                        "B",
+                        "C",
+                        null
+                    ]
                 },
                 "lender-morris-business-description": {
-                    "type": ["string", "null"],
+                    "type": [
+                        "string",
+                        "null"
+                    ],
                     "minLength": 0,
                     "maxLength": 255
                 },
                 "lender-morris-source-of-business": {
-                    "type": ["string", "null"],
+                    "type": [
+                        "string",
+                        "null"
+                    ],
                     "minLength": 0,
                     "maxLength": 255
                 },
                 "lender-morris-loan-purpose": {
-                    "type": ["string", "null"],
+                    "type": [
+                        "string",
+                        "null"
+                    ],
                     "minLength": 0,
                     "maxLength": 255
                 },
                 "lender-morris-credit-history": {
-                    "type": ["string", "null"],
+                    "type": [
+                        "string",
+                        "null"
+                    ],
                     "minLength": 0,
                     "maxLength": 255
                 },
@@ -443,5 +692,9 @@
             "type": "object"
         }
     },
-    "required": ["type", "id", "attributes"]
+    "required": [
+        "type",
+        "id",
+        "attributes"
+    ]
 }

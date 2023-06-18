@@ -388,10 +388,11 @@ return [
         'strict' => '0',
         'level' => 'field',
         'validator' => 'RequiredByKinds',
-        'data' => ['kinds' => [
-            'required' => ['4-2'],
-            'optional' => [],
-        ],
+        'data' => [
+            'kinds' => [
+                'required' => ['4-2'],
+                'optional' => [],
+            ],
         ],
     ],
     [
@@ -402,10 +403,11 @@ return [
         'strict' => '0',
         'level' => 'field',
         'validator' => 'RequiredByKinds',
-        'data' => ['kinds' => [
-            'required' => ['4-2'],
-            'optional' => [],
-        ],
+        'data' => [
+            'kinds' => [
+                'required' => ['4-2'],
+                'optional' => [],
+            ],
         ],
     ],
     [
@@ -416,10 +418,11 @@ return [
         'strict' => '0',
         'level' => 'field',
         'validator' => 'RequiredByKinds',
-        'data' => ['kinds' => [
-            'required' => ['4-2'],
-            'optional' => [],
-        ],
+        'data' => [
+            'kinds' => [
+                'required' => ['4-2'],
+                'optional' => [],
+            ],
         ],
     ],
     [
@@ -430,10 +433,11 @@ return [
         'strict' => '0',
         'level' => 'field',
         'validator' => 'RequiredByKinds',
-        'data' => ['kinds' => [
-            'required' => ['4-2'],
-            'optional' => [],
-        ],
+        'data' => [
+            'kinds' => [
+                'required' => ['4-2'],
+                'optional' => [],
+            ],
         ],
     ],
     [
@@ -444,10 +448,11 @@ return [
         'strict' => '0',
         'level' => 'field',
         'validator' => 'RequiredByKinds',
-        'data' => ['kinds' => [
-            'required' => ['4-2'],
-            'optional' => [],
-        ],
+        'data' => [
+            'kinds' => [
+                'required' => ['4-2'],
+                'optional' => [],
+            ],
         ],
     ],
     [
@@ -458,10 +463,11 @@ return [
         'strict' => '0',
         'level' => 'field',
         'validator' => 'RequiredByKinds',
-        'data' => ['kinds' => [
-            'required' => ['4-2'],
-            'optional' => [],
-        ],
+        'data' => [
+            'kinds' => [
+                'required' => ['4-2'],
+                'optional' => [],
+            ],
         ],
     ],
     [
@@ -472,10 +478,11 @@ return [
         'strict' => '0',
         'level' => 'field',
         'validator' => 'RequiredByKinds',
-        'data' => ['kinds' => [
-            'required' => ['4-2'],
-            'optional' => [],
-        ],
+        'data' => [
+            'kinds' => [
+                'required' => ['4-2'],
+                'optional' => [],
+            ],
         ],
     ],
     [
@@ -486,10 +493,11 @@ return [
         'strict' => '0',
         'level' => 'field',
         'validator' => 'RequiredByKinds',
-        'data' => ['kinds' => [
-            'required' => ['4-2'],
-            'optional' => [],
-        ],
+        'data' => [
+            'kinds' => [
+                'required' => ['4-2'],
+                'optional' => [],
+            ],
         ],
     ],
     [
@@ -500,10 +508,11 @@ return [
         'strict' => '0',
         'level' => 'field',
         'validator' => 'RequiredByKinds',
-        'data' => ['kinds' => [
-            'required' => ['4-2'],
-            'optional' => [],
-        ],
+        'data' => [
+            'kinds' => [
+                'required' => ['4-2'],
+                'optional' => [],
+            ],
         ],
     ],
     [
@@ -514,10 +523,11 @@ return [
         'strict' => '0',
         'level' => 'field',
         'validator' => 'RequiredByKinds',
-        'data' => ['kinds' => [
-            'required' => ['4-2'],
-            'optional' => [],
-        ],
+        'data' => [
+            'kinds' => [
+                'required' => ['4-2'],
+                'optional' => [],
+            ],
         ],
     ],
     [
@@ -1533,10 +1543,11 @@ return [
         'strict' => '0',
         'level' => 'field',
         'validator' => 'RequiredByKinds',
-        'data' => ['kinds' => [
-            'required' => [],
-            'optional' => ['4-2'],
-        ],
+        'data' => [
+            'kinds' => [
+                'required' => [],
+                'optional' => ['4-2'],
+            ],
         ],
     ],
     [
@@ -1547,10 +1558,11 @@ return [
         'strict' => '0',
         'level' => 'field',
         'validator' => 'RequiredByKinds',
-        'data' => ['kinds' => [
-            'required' => [],
-            'optional' => ['4-2'],
-        ],
+        'data' => [
+            'kinds' => [
+                'required' => [],
+                'optional' => ['4-2'],
+            ],
         ],
     ],
     [
@@ -2895,7 +2907,7 @@ return [
         'active' => 1,
         'strict' => '1',
         'level' => 'field',
-        'field_id' => '4-64', // lender_wisr_income_decrease_short_term
+        'field_id' => '4-64', // lender_wisr_income_decrease_long_term
         'validator' => 'Laravel',
         'data' => [
             'rule' => 'boolean',

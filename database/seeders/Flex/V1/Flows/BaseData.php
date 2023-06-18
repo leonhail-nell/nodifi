@@ -754,6 +754,11 @@ class BaseData
             'description' => 'Lender submission flows for money lender',
             'config' => 'common/lender-submission-money-3-1.json',
         ],
+        [
+            'slug' => 'lender-submission-finance-one-1',
+            'description' => 'Lender submission flows for Finance One lender',
+            'config' => 'common/lender-submission-finance-one-1.json',
+        ],
 
         // version 5 flows
         [

@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\DataTransferObjects\Lender;
 
 use App\DataTransferObjects\Lender;
+use App\Lenders\Integrations\FinanceOne\DataTransferObjects\Fields\Loan as FinanceOneLoan;
 use App\Lenders\Integrations\Money3\DataTransferObjects\Fields\Loan as Money3Loan;
 
 /**
@@ -12,5 +13,7 @@ use App\Lenders\Integrations\Money3\DataTransferObjects\Fields\Loan as Money3Loa
  */
 class Loan extends Lender
 {
+    public FinanceOneLoan $financeOne;
+
     public Money3Loan $money3;
 }
