@@ -5,6 +5,7 @@ namespace Tests\Feature\LenderIntegrations\Traits;
 use App\Lenders\Integrations\NowFinance\NowFinance;
 use App\Models\Application\Application;
 use App\Models\Application\Income;
+use Illuminate\Support\Carbon;
 use Tests\TenantedTestCase;
 
 /**
@@ -138,6 +139,50 @@ class NowFinanceTest extends TenantedTestCase
         );
 
         $this->assertSame(60442, $result['income_after_tax']);
+    }
+
+    /** @test */
+    public function it_defaults_duration_months_when_its_zero(): void
+    {
+        Carbon::setTestNow('2023-06-20');
+        $application = Application::factory()->consumerIndividual()->create();
+        $application->incomes()->delete();
+
+        $application->primaryApplicant()->incomes()->save(
+            Income::factory()->currentPaygEmployment()->make(['start_date' => '2023-06-01'])
+        )->application()->associate($application);
+
+        $result = $this->getApplicantEmployerDetails(
+            $application->people,
+            [
+                'employment_status' => ['Full-Time' => 'permanent'],
+                'income_frequency' => ['Monthly' => 'monthly'],
+            ]
+        );
+
+        $this->assertSame(1, $result['duration_months']);
+    }
+
+    /** @test */
+    public function it_correctly_gets_duration_months(): void
+    {
+        Carbon::setTestNow('2023-06-20');
+        $application = Application::factory()->consumerIndividual()->create();
+        $application->incomes()->delete();
+
+        $application->primaryApplicant()->incomes()->save(
+            Income::factory()->currentPaygEmployment()->make(['start_date' => '2015-06-01'])
+        )->application()->associate($application);
+
+        $result = $this->getApplicantEmployerDetails(
+            $application->people,
+            [
+                'employment_status' => ['Full-Time' => 'permanent'],
+                'income_frequency' => ['Monthly' => 'monthly'],
+            ]
+        );
+
+        $this->assertSame(98.0, $result['duration_months']);
     }
 
     public function monthlyFrequencyValueProvider(): iterable
