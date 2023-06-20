@@ -1021,6 +1021,7 @@ return [
         'byob',
         'plan',
         'nectar',
+        'nodifi',
     ],
     'assisters' => [
         'nodifi-referral-hub',
