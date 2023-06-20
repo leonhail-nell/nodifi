@@ -54,6 +54,10 @@ class Handler extends ExceptionHandler
      */
     public function render($request, Throwable $exception)
     {
+        if ($request->isPrecognitive()) {
+            return parent::render($request, $exception);
+        }
+
         if (config('app.env') === 'production') {
             if ($this->isJsonApi($request, $exception)) {
                 return $this->renderJsonApi($request, $exception);

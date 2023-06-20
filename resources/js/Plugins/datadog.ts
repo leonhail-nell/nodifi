@@ -32,7 +32,7 @@ export const datadog = () => {
 
     if (user.id !== null && datadogRum.getUser().id === undefined) {
       datadogRum.setUser({
-        id: user.id,
+        id: String(user.id),
         name: user.username,
         email: user.email,
       });

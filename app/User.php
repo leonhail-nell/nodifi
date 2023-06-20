@@ -347,4 +347,20 @@ class User extends Authenticatable
             get: fn ($value) => $this->preferred_name ?? sprintf('%s %s', $this->first_name, $this->last_name)
         );
     }
+
+    public function canSelectForOwn(): bool
+    {
+        return $this->userSetting->can_select_app_owner_own === 1;
+    }
+
+    public function canSelectForOther(int $otherId): bool
+    {
+        return $this->userSetting->can_select_app_owner_others === 1 &&
+            $this->allAccessible($this)->pluck('id')->contains($otherId);
+    }
+
+    public function canSelectForGroup(int $groupId): bool
+    {
+        return $this->groups->pluck('id')->contains($groupId);
+    }
 }

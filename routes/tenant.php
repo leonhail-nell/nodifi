@@ -5,8 +5,10 @@ use App\Http\Controllers\Pages\GlassGuidePageController;
 use App\Http\Controllers\Pages\HomePageController;
 use App\Http\Controllers\Pages\QuoteController;
 use App\Http\Controllers\Pages\ScenarioController;
+use App\Http\Controllers\Pages\TickFlickController;
 use App\Http\Middleware\EncryptCookies;
 use App\Http\Middleware\VerifyCsrfToken;
+use Illuminate\Foundation\Http\Middleware\HandlePrecognitiveRequests;
 use Illuminate\Routing\Middleware\SubstituteBindings;
 use Illuminate\Support\Facades\Route;
 use Laravel\Sanctum\Http\Controllers\CsrfCookieController;
@@ -48,6 +50,12 @@ Route::middleware(['universal', InitializeTenancyByDomain::class])->group(functi
             Route::resource('glasses-guide', GlassGuidePageController::class)->only([
                 'index',
             ]);
+            Route::middleware([HandlePrecognitiveRequests::class])->group(function () {
+                Route::resource('tickflick', TickFlickController::class)->only([
+                    'index',
+                    'store',
+                ]);
+            });
         });
 
         // Sanctum API routes.

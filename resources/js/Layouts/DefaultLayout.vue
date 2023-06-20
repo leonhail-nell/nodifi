@@ -8,6 +8,7 @@ import { Bars3Icon } from '@heroicons/vue/24/outline';
 import { ChevronDownIcon, UserCircleIcon } from '@heroicons/vue/24/solid';
 import { Link } from '@inertiajs/vue3';
 import ConfirmDialog from 'primevue/confirmdialog';
+import DynamicDialog from 'primevue/dynamicdialog';
 import { ref } from 'vue';
 import { navConfig, toolConfig, userDropdownConfig } from './NavConfig';
 
@@ -24,6 +25,9 @@ const selectedNavItem = ref<string | null>(null);
       <template #accepticon><div></div></template>
       <template #rejecticon><div></div></template>
     </ConfirmDialog>
+  </div>
+  <div class="h-full">
+    <DynamicDialog />
     <!-- TOP NAVIGATION BAR -->
     <div
       class="fixed top-0 z-40 flex h-16 w-full shrink-0 items-center gap-x-4 border-b border-gray-100 bg-white px-4 shadow-sm sm:gap-x-6 sm:px-6 lg:px-8"
@@ -126,7 +130,7 @@ const selectedNavItem = ref<string | null>(null);
     <!-- PAGE CONTENT -->
     <main>
       <div
-        class="mt-16 flex flex-col justify-between p-6 px-4 transition-all ease-in-out sm:px-6 lg:px-8"
+        class="mt-16 flex flex-col p-6 px-4 transition-all ease-in-out sm:px-6"
         :class="[sidebarOpen ? 'lg:ml-64' : 'lg:ml-0']"
       >
         <slot></slot>

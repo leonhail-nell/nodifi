@@ -41,10 +41,35 @@ class HandleInertiaRequestsTest extends TenantedTestCase
                     )
                 )
                 ->has('user', fn (Assert $user) => $user
-                    ->where('id', '1')
+                    ->where('id', 1)
                     ->where('name', ' ')
                     ->where('username', 'testing.admin')
                     ->where('email', 'testing.admin@nodifi.com.au')
+                    ->where('groups.0.id', 1)
+                    ->where('userSettings', [
+                        'assetBroker' => false,
+                        'assister' => false,
+                        'attachToUsersOnApplicationsCreated' => false,
+                        'attachToUsersOnApplicationsUpdated' => false,
+                        'b2b' => true,
+                        'bid' => false,
+                        'canSelectAppCommercialAsset' => false,
+                        'canSelectAppCommercialFunding' => false,
+                        'canSelectAppConsumerAsset' => false,
+                        'canSelectAppConsumerPersonal' => false,
+                        'canSelectAppInspector' => false,
+                        'canSelectAppOwnerOthers' => false,
+                        'canSelectAppOwnerOwn' => false,
+                        'canSelectApplication' => false,
+                        'canSelectIntegrations' => false,
+                        'canSelectQuote' => false,
+                        'canSelectScenario' => false,
+                        'canSelectTnf' => false,
+                        'canSubmitAppOthers' => false,
+                        'canSubmitAppOwn' => false,
+                        'lockedDiscount' => null,
+                        'lockedRate' => null,
+                    ])
                 )
                 ->where('notification', null)
             );
@@ -94,6 +119,31 @@ class HandleInertiaRequestsTest extends TenantedTestCase
                     ->where('name', null)
                     ->where('username', null)
                     ->where('email', null)
+                    ->where('groups', [])
+                    ->where('userSettings', [
+                        'assetBroker' => null,
+                        'assister' => null,
+                        'attachToUsersOnApplicationsCreated' => null,
+                        'attachToUsersOnApplicationsUpdated' => null,
+                        'b2b' => null,
+                        'bid' => null,
+                        'canSelectAppCommercialAsset' => null,
+                        'canSelectAppCommercialFunding' => null,
+                        'canSelectAppConsumerAsset' => null,
+                        'canSelectAppConsumerPersonal' => null,
+                        'canSelectAppInspector' => null,
+                        'canSelectAppOwnerOthers' => null,
+                        'canSelectAppOwnerOwn' => null,
+                        'canSelectApplication' => null,
+                        'canSelectIntegrations' => null,
+                        'canSelectQuote' => null,
+                        'canSelectScenario' => null,
+                        'canSelectTnf' => null,
+                        'canSubmitAppOthers' => null,
+                        'canSubmitAppOwn' => null,
+                        'lockedDiscount' => null,
+                        'lockedRate' => null,
+                    ])
                 )
                 ->where('notification', null)
             );

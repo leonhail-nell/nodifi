@@ -7,8 +7,10 @@ import { createInertiaApp } from '@inertiajs/vue3';
 import { trail } from 'momentum-trail';
 import PrimeVue from 'primevue/config';
 import ConfirmationService from 'primevue/confirmationservice';
+import DialogService from 'primevue/dialogservice';
 import 'primevue/resources/primevue.min.css';
 import ToastService from 'primevue/toastservice';
+import Tooltip from 'primevue/tooltip';
 import { DefineComponent, createApp, h } from 'vue';
 import '../../public/css/themes/lara-light-indigo/theme.css';
 import { datadog } from './Plugins/datadog';
@@ -34,6 +36,8 @@ createInertiaApp({
       .use(datadog)
       .use(ToastService)
       .use(ConfirmationService)
+      .directive('tooltip', Tooltip)
+      .use(DialogService)
       .use(PrimeVue, { ripple: true })
       .use(trail, { routes });
     app.config.globalProperties.window = window;

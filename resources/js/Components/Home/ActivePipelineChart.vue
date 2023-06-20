@@ -18,7 +18,7 @@ const chartOptions = ref({
 });
 
 const dataAvailable = computed(() => {
-  return props.data.every((d) => d !== 0);
+  return !props.data.every((d) => d === 0);
 });
 
 const setChartData = () => {

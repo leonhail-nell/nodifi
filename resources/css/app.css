@@ -14,3 +14,7 @@ body .Vue-Toastification__container .Vue-Toastification__toast .Vue-Toastificati
 body .Vue-Toastification__container .Vue-Toastification__toast .Vue-Toastification__close-button {
     display: none;
 }
+
+#app {
+    height: calc(100% - 63px);
+}

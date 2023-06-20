@@ -6,5 +6,16 @@ import StatCard from './Home/StatCard.vue';
 import InformationDisplayBlock from './InformationDisplayBlock.vue';
 import Logo from './Logo.vue';
 import NavItem from './NavItem.vue';
+import OwnerAssignmentModal from './OwnerAssignmentModal.vue';
 
-export { Logo, NavItem, Login, ForgotPassword, ResetPassword, InformationDisplayBlock, ActivePipelineChart, StatCard };
+export {
+  Logo,
+  NavItem,
+  Login,
+  ForgotPassword,
+  ResetPassword,
+  InformationDisplayBlock,
+  ActivePipelineChart,
+  StatCard,
+  OwnerAssignmentModal,
+};

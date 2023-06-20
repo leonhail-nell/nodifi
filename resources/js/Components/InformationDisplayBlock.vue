@@ -13,9 +13,9 @@ withDefaults(
     secondaryIcon?: FunctionalComponent;
   }>(),
   {
-    title: 'Run a quote',
+    title: '',
     primaryText: 'Go Now',
-    description: 'Consumer secured and Commercial secured',
+    description: '',
     secondaryText: undefined,
     secondaryIcon: undefined,
     verticalButtons: false,

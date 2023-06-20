@@ -46,7 +46,7 @@ defineExpose({
     </component>
   </li>
 
-  <Disclosure v-else v-slot="{ open }" :default-open="false">
+  <Disclosure v-else v-slot="{ open }" :default-open="true">
     <DisclosureButton
       :class="[
         'p-ripple group flex w-full items-center gap-x-3 rounded-md py-2 pl-2 pr-4 text-left text-sm transition-all',

@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Http\Middleware;
 
 use App\Data\TenantData;
@@ -16,7 +18,9 @@ class HandleInertiaRequests extends Middleware
             ->merge([
                 'notification' => $request->session()->get('notification'),
                 'tenant' => TenantData::fromTenant(tenant()),
-                'user' => (Auth::check()) ? UserData::fromUser(Auth::user()) : UserData::empty(),
+                'user' => Auth::check()
+                    ? UserData::fromUser(Auth::user())
+                    : UserData::empty(),
             ])
             ->toArray();
     }
