@@ -1,0 +1,28 @@
+{
+    "success": false,
+    "result": "no offer",
+    "request": {
+        "address_status": "renting",
+        "amount": 35000,
+        "asset_purchase_type": "",
+        "asset_year": null,
+        "broker_fee": 990,
+        "channel": "broker",
+        "credit_card_balance": 1500,
+        "dependants": 0,
+        "dob": "1990-05-05",
+        "email": "primary.person.test@notarealemailaddress.com",
+        "employment": "full time",
+        "employment_months": 6,
+        "equifax_score": 999,
+        "marital_status": "married",
+        "mobile": "0484371494",
+        "net_annual_income": 36500,
+        "partner_code": "Nodifi",
+        "personal_loan_balance": 0,
+        "product": "unsecured",
+        "purpose": "debt consolidation",
+        "savings": 199000,
+        "term": 5
+    }
+}

@@ -182,6 +182,84 @@ class LenderQuoteTest extends TenantedTestCase
             ->assertOk();
     }
 
+    /** @test */
+    public function its_not_quotable_when_the_result_is_no_offer_for_money_place(): void
+    {
+
+        Saloon::fake([
+            MockResponse::make($this->fixture('money-place-response-no-offer'), 200),
+        ]);
+
+        /** @var \App\Models\Application\Application $application */
+        $application = Application::factory()->consumerIndividual()->owned()->create();
+
+        $application->loan()->update([
+            'loan_type' => 'Unsecured',
+            'requested_broker_fee' => 990,
+        ]);
+        $application->incomes()->first()->update([
+            'net_income' => 36500,
+        ]);
+
+        /** @var \App\Models\Application\Asset $asset */
+        $asset = $application->assets()->save(
+            Asset::factory()->personalAccount()->make([
+                'asset_value' => 199000,
+            ])
+        );
+
+        $asset->people()->attach($application->primaryApplicant());
+        $asset->save();
+
+        $application->primaryApplicant()->update([
+            'comprehensive_credit_score' => 80,
+        ]);
+
+        $this->mockGuzzle([
+            new Response(200, [], json_encode(['data' => ['token' => 'thisisthetoken']])),
+            new Response(200, [], $this->fixture('lightning-response-run-quote-consumer-individual', false)),
+            new Response(200, [], $this->fixture('money-place-response-no-offer', false)),
+        ]);
+
+        $this->assertTrue($application->quote()->doesntExist());
+
+        $this
+            ->patchJson(route('api:v1:applications.update', [
+                'record' => $application->getKey(),
+                'run-quote' => '',
+                'include' => 'quote',
+            ]), [
+                'data' => [
+                    'type' => 'applications',
+                    'id' => (string) $application->getKey(),
+                    'attributes' => (object) [],
+                ],
+                'meta' => [
+                    'service' => [
+                        'data' => [
+                            'lenders' => [
+                                'api-money-place' => [
+                                    'include' => 'Yes',
+                                ],
+                            ],
+                        ],
+                    ],
+                ],
+            ], array_merge($this->authenticateAs($this->resolveActor('admin'), 'secret'), [
+                'X-Request-ID' => 'lender-test',
+            ]))
+            ->tap(function (TestResponse $response) {
+                $json = data_get(
+                    json_decode($response->json('included.0.attributes.results')),
+                    'lenders.api-money-place'
+                );
+
+                $this->assertSame('No', data_get($json, 'quotable'));
+
+            })
+            ->assertOk();
+    }
+
     public function lenderProvider(): iterable
     {
         yield 'Money Place' => ['api-money-place', 'money-place-response-consumer-individual', [
