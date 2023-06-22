@@ -4,8 +4,11 @@ namespace Tests\Unit\Lenders\MoneyPlace\Mapping;
 
 use App\Lenders\Integrations\MoneyPlace\DataTransferObjects\SubmitApplication;
 use App\Lenders\Integrations\MoneyPlace\Enum\CovidImpact;
+use App\Lenders\Integrations\MoneyPlace\Enum\Industry;
 use App\Models\Application\Asset;
+use App\Models\Application\Income;
 use App\Nodifi\Enum\Kinds\Asset as AssetKind;
+use App\Nodifi\Enum\Values\Frequency;
 use App\Nodifi\Enum\Values\LoanType;
 use App\Nodifi\Enum\Values\PersonalLoanReason;
 use Illuminate\Support\Arr;
@@ -207,5 +210,89 @@ final class SubmitApplicationTest extends ApplicationSubmission
         $submitApp = SubmitApplication::fromApplication($application)->toArray();
 
         $this->assertSame(1288, $submitApp['expenses_fixed']);
+    }
+
+    /** @test */
+    public function it_correctly_sets_the_employment_details_for_payg_employment(): void
+    {
+        $application = $this->traveler->getApplication();
+        $application->incomes()->delete();
+
+        $application->primaryApplicant()->incomes()->save(
+            Income::factory()->currentPaygEmployment()->create([
+                'employer_name' => 'Payg Company Corp',
+                'employment_contact_person' => 'Abbigail Casper',
+                'job_title' => 'Developer',
+                'employment_job_status' => 'Full-Time',
+                'employment_contact_phone' => '0484371494',
+                'net_monthly_amount' => '43000',
+                'lender' => [
+                    'moneyPlace' => [
+                        'covidWfh' => false,
+                        'primaryPermanent' => true,
+                        'primaryHours' => true,
+                        'primaryIndustry' => Industry::accounting(),
+                    ],
+                ],
+                'start_date' => '2016-08-01',
+            ])
+        );
+
+        $submitApp = SubmitApplication::fromApplication($application)->toArray();
+
+        $this->assertSame('full time', $submitApp['primary_employment_status']);
+        $this->assertFalse($submitApp['covid_wfh']);
+        $this->assertTrue($submitApp['primary_permanent']);
+        $this->assertTrue($submitApp['primary_hours']);
+        $this->assertSame('accounting', $submitApp['primary_industry']);
+        $this->assertSame('Developer', $submitApp['primary_occupation']);
+        $this->assertSame('Payg Company Corp', $submitApp['primary_business_name']);
+        $this->assertSame('Abbigail Casper', $submitApp['primary_contact_name']);
+        $this->assertSame('0484371494', $submitApp['primary_contact_number']);
+        $this->assertSame(6, $submitApp['primary_employed_years']);
+        $this->assertSame(82, $submitApp['primary_employed_months']);
+    }
+
+    /** @test */
+    public function it_correctly_sets_the_employment_details_for_self_employed(): void
+    {
+        $application = $this->traveler->getApplication();
+        $application->incomes()->delete();
+
+        $application->primaryApplicant()->incomes()->save(
+            Income::factory()->currentSelfEmployed()->create([
+                'business_name' => 'Self Employed Business',
+                'income_period' => (string) Frequency::monthly(),
+                'employment_contact_person' => 'Tamagotchi',
+                'job_title' => 'Manager',
+                'employment_job_status' => 'Self-Employed - Sole-Trader',
+                'employment_contact_phone' => '0484371494',
+                'net_monthly_amount' => '43000',
+                'lender' => [
+                    'moneyPlace' => [
+                        'covidWfh' => false,
+                        'primaryPermanent' => true,
+                        'primaryHours' => true,
+                        'primaryIndustry' => Industry::accounting(),
+                    ],
+                ],
+                'start_date' => '2016-08-01',
+                'end_date' => null,
+            ])
+        );
+
+        $submitApp = SubmitApplication::fromApplication($application)->toArray();
+
+        $this->assertSame('self employed', $submitApp['primary_employment_status']);
+        $this->assertFalse($submitApp['covid_wfh']);
+        $this->assertTrue($submitApp['primary_permanent']);
+        $this->assertTrue($submitApp['primary_hours']);
+        $this->assertSame('accounting', $submitApp['primary_industry']);
+        $this->assertSame('Manager', $submitApp['primary_occupation']);
+        $this->assertSame('Self Employed Business', $submitApp['primary_business_name']);
+        $this->assertSame('Tamagotchi', $submitApp['primary_contact_name']);
+        $this->assertSame('0484371494', $submitApp['primary_contact_number']);
+        $this->assertSame(6, $submitApp['primary_employed_years']);
+        $this->assertSame(82, $submitApp['primary_employed_months']);
     }
 }

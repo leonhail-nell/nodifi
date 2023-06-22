@@ -443,7 +443,7 @@ class Person extends Model implements Nameable
     protected function currentEmployment(): Attribute
     {
         return Attribute::make(
-            get: fn ($value) => $this->incomes->filter(fn (Income $income) => $income->isCurrent() && $income->isPAYGEmployment())->first(),
+            get: fn ($value) => $this->incomes->filter(fn (Income $income) => $income->isCurrent() && $income->isEmployed())->first(),
         );
     }
 
@@ -460,7 +460,7 @@ class Person extends Model implements Nameable
     protected function previousEmployment(): Attribute
     {
         return Attribute::make(
-            get: fn ($value) => $this->incomes->filter(fn (Income $income) => $income->isPrevious() && $income->isPAYGEmployment())->first(),
+            get: fn ($value) => $this->incomes->filter(fn (Income $income) => $income->isPrevious() && $income->isEmployed())->first(),
         );
     }
 

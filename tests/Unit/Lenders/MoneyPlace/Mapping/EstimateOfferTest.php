@@ -231,6 +231,50 @@ final class EstimateOfferTest extends ApplicationSubmission
         $this->assertSame(148140, $estimateOffer['net_annual_income']);
     }
 
+    /** @test */
+    public function it_correctly_sets_the_employment_details_for_payg_employment(): void
+    {
+        $application = $this->traveler->getApplication();
+        $application->incomes()->delete();
+
+        $application->primaryApplicant()->incomes()->save(
+            Income::factory()->currentPaygEmployment()->create([
+                'employment_job_status' => 'Full-Time',
+                'net_monthly_amount' => '43000',
+                'start_date' => '2016-08-01',
+            ])
+        );
+
+        $submitApp = EstimateOffer::fromApplication($application)->toArray();
+
+        $this->assertSame('full time', $submitApp['employment']);
+        $this->assertSame(516000, $submitApp['net_annual_income']);
+        $this->assertSame(82, $submitApp['employment_months']);
+    }
+
+    /** @test */
+    public function it_correctly_sets_the_employment_details_for_self_employed(): void
+    {
+        $application = $this->traveler->getApplication();
+        $application->incomes()->delete();
+
+        $application->primaryApplicant()->incomes()->save(
+            Income::factory()->currentSelfEmployed()->create([
+                'business_name' => 'Self Employed Business',
+                'employment_job_status' => 'Self-Employed - Sole-Trader',
+                'net_monthly_amount' => '43000',
+                'start_date' => '2016-08-01',
+                'end_date' => null,
+            ])
+        );
+
+        $submitApp = EstimateOffer::fromApplication($application)->toArray();
+
+        $this->assertSame('self employed', $submitApp['employment']);
+        $this->assertSame(516000, $submitApp['net_annual_income']);
+        $this->assertSame(82, $submitApp['employment_months']);
+    }
+
     public function productProvider(): array
     {
         return [
