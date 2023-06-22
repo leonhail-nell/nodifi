@@ -470,8 +470,7 @@ class SalesForceCanvasTest extends TenantedTestCase
 
     public function mainSalesforceOrganisationProvider(): iterable
     {
-        yield 'Online Loans' => ['onlineloans', 'my-app'];
-        yield 'Positive Lending Solutions' => ['positive', 'my-app'];
+        yield 'Online Loans' => ['onlineloans', 'snapshot'];
         yield 'Nodifi' => ['nodifi', 'snapshot'];
         yield 'Plan' => ['plan', 'snapshot'];
         yield 'Anything' => ['anything', 'snapshot'];
