@@ -30,6 +30,7 @@ final class MotorBikeTest extends ApplicationSubmissionTest
             'year_of_manufacture' => 2020,
             'odometer' => 500,
             'nvic' => 1236456,
+            'payout_amount' => 1234,
         ]));
 
         $this->assertMatchesJsonSnapshot(MotorBike::fromPurchase($this->application->purchases->first())->toArray());
