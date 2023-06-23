@@ -51,8 +51,12 @@ class ApplicationData extends Data
             $application->submitted_to_assister_date,
             $application->submitted_to_lender_date,
             $application->settlement_date,
-            $application->assisterSubmissions->count() ? AssisterSubmissionData::from($application->assisterSubmissions->where('active', 1)->first()) : null,
-            $application->lenderSubmissions->count() ? LenderSubmissionData::from($application->lenderSubmissions->where('active', 1)->first()) : null
+            $application->assisterSubmissions->where('active', 1)->isNotEmpty()
+                ? AssisterSubmissionData::from($application->assisterSubmissions->where('active', 1)->first())
+                : null,
+            $application->lenderSubmissions->where('active', 1)->isNotEmpty()
+                ? LenderSubmissionData::from($application->lenderSubmissions->where('active', 1)->first())
+                : null
         );
     }
 }
