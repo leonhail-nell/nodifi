@@ -15,8 +15,8 @@ class QuoteSettingData extends Data
         public string $user,
         public string $name,
         public string $type,
-        public DateTimeImmutable $created_at,
-        public DateTimeImmutable $updated_at
+        public DateTimeImmutable $createdAt,
+        public DateTimeImmutable $updatedAt
     ) {
     }
 
@@ -25,7 +25,7 @@ class QuoteSettingData extends Data
         return new self(
             $quoteSetting->id,
             $quoteSetting->owner?->username ?: '',
-            $quoteSetting->name ?: '',
+            $quoteSetting->name ?: sprintf('Quote #%s', $quoteSetting->id),
             $quoteSetting->loan_product ?: '',
             $quoteSetting->created_at,
             $quoteSetting->updated_at

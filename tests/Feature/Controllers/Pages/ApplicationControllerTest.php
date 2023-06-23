@@ -1,0 +1,264 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Tests\Feature\Controllers\Pages;
+
+use App\Models\Application\Application;
+use Inertia\Testing\AssertableInertia;
+use Tests\TenantedTestCase;
+
+/**
+ * @group Applications
+ */
+class ApplicationControllerTest extends TenantedTestCase
+{
+    protected string $paginatedDataKey = 'applications';
+
+    protected array $paginatedDataFields = [
+        'id',
+        'user',
+        'name',
+        'type',
+        'referralType',
+        'status',
+        'stage',
+        'target',
+        'createdAt',
+        'updatedAt',
+        'archivedAt',
+        'submittedToAssisterAt',
+        'submittedToLenderAt',
+        'settledAt',
+        'activeAssisterSubmission',
+        'activeLenderSubmission',
+    ];
+
+    public function setUp(): void
+    {
+        parent::setUp();
+
+        $this->createApplicationData();
+    }
+
+    /**
+     * @test
+     *
+     * @dataProvider listDataProvider
+     */
+    public function it_returns_data(string $route, string $component)
+    {
+        $this
+            ->actingAs($this->resolveActor('admin'))
+            ->get(route($route))
+            ->assertOk()
+            ->assertInertiaHasPagination($this->paginatedDataKey)
+            ->assertInertia(fn (AssertableInertia $page) => $page
+                ->component($component)
+                ->has(sprintf('%s.data', $this->paginatedDataKey), 15)
+                ->has(sprintf('%s.data.0', $this->paginatedDataKey), fn (AssertableInertia $data) => $data
+                    ->hasAll($this->paginatedDataFields)
+                    ->etc()
+                )
+            );
+    }
+
+    /**
+     * @test
+     *
+     * @dataProvider listDataProvider
+     */
+    public function it_filters_by_name(string $route, string $component)
+    {
+        $this
+            ->actingAs($this->resolveActor('admin'))
+            ->get(route($route, [
+                'filter' => 'noe',
+            ]))
+            ->assertOk()
+            ->assertInertiaHasPagination($this->paginatedDataKey)
+            ->assertInertia(fn (AssertableInertia $page) => $page
+                ->component($component)
+                ->has(sprintf('%s.data', $this->paginatedDataKey), 1)
+            );
+    }
+
+    /**
+     * @test
+     *
+     * @dataProvider listDataProvider
+     */
+    public function it_filters_by_user(string $route, string $component)
+    {
+        $this
+            ->actingAs($this->resolveActor('admin'))
+            ->get(route($route, [
+                'user' => $this->resolveActor('admin')->id,
+            ]))
+            ->assertOk()
+            ->assertInertiaHasPagination($this->paginatedDataKey)
+            ->assertInertia(fn (AssertableInertia $page) => $page
+                ->component($component)
+                ->has(sprintf('%s.data', $this->paginatedDataKey), 1)
+            );
+    }
+
+    /**
+     * @test
+     *
+     * @dataProvider listDataProvider
+     */
+    public function it_filters_by_name_and_user(string $route, string $component)
+    {
+        $this
+            ->actingAs($this->resolveActor('admin'))
+            ->get(route($route, [
+                'user' => $this->resolveActor('admin')->id,
+                'filter' => 'gallagher',
+            ]))
+            ->assertOk()
+            ->assertInertiaHasPagination($this->paginatedDataKey)
+            ->assertInertia(fn (AssertableInertia $page) => $page
+                ->component($component)
+                ->has(sprintf('%s.data', $this->paginatedDataKey), 1)
+            );
+    }
+
+    /**
+     * @test
+     *
+     * @dataProvider listDataProvider
+     */
+    public function it_paginates_data(string $route, string $component)
+    {
+        $this
+            ->actingAs($this->resolveActor('admin'))
+            ->get(route($route, [
+                'page' => 4,
+                'per_page' => 6,
+            ]))
+            ->assertOk()
+            ->assertInertiaHasPagination($this->paginatedDataKey)
+            ->assertInertia(fn (AssertableInertia $page) => $page
+                ->component($component)
+                ->has(sprintf('%s.data', $this->paginatedDataKey), 5)
+            );
+    }
+
+    /**
+     * @test
+     *
+     * @dataProvider listDataProvider
+     */
+    public function it_returns_validation_errors_for_bad_requests(string $route, string $component)
+    {
+        $this
+            ->actingAs($this->resolveActor('admin'))
+            ->followingRedirects()
+            ->get(route($route, [
+                'sort' => 'uh oh',
+            ]))
+            ->assertOk()
+            ->assertInertia(fn (AssertableInertia $page) => $page
+                ->component($component)
+                ->has(sprintf('%s.data', $this->paginatedDataKey), 15)
+            )
+            ->assertInertiaHasPagination($this->paginatedDataKey)
+            ->assertInertiaHasErrors('sort', 'order');
+    }
+
+    /**
+     * @test
+     *
+     * @dataProvider listDataProvider
+     */
+    public function it_doesnt_display_for_unauthorised_users(string $route, string $component)
+    {
+        $this
+            ->actingAs($this->resolveActor('user'))
+            ->followingRedirects()
+            ->get(route($route, [
+                'user' => $this->resolveActor('admin')->id,
+            ]))
+            ->assertOk()
+            ->assertInertia(fn (AssertableInertia $page) => $page
+                ->component($component)
+                ->has(sprintf('%s.data', $this->paginatedDataKey), 1)
+            )
+            ->assertInertiaHasPagination($this->paginatedDataKey)
+            ->assertInertiaHasErrors('user');
+    }
+
+    /**
+     * @test
+     *
+     * @dataProvider listDataProvider
+     */
+    public function it_doesnt_display_for_unauthenticated_users(string $route, string $component)
+    {
+        $this
+            ->get(route($route))
+            ->assertRedirectToRoute('login');
+    }
+
+    public function listDataProvider(): iterable
+    {
+        yield 'Drafts' => [
+            'inertia.applications.drafts',
+            'Applications/ListDraftsPage',
+        ];
+
+        yield 'Settled' => [
+            'inertia.applications.settled',
+            'Applications/ListSettledPage',
+        ];
+
+        yield 'Lost' => [
+            'inertia.applications.lost',
+            'Applications/ListLostPage',
+        ];
+
+        yield 'Archived' => [
+            'inertia.applications.archived',
+            'Applications/ListArchivedPage',
+        ];
+    }
+
+    public function createApplicationData(): void
+    {
+        $lists = ['draft', 'submitted', 'settled', 'lost', 'archived'];
+        foreach ($lists as $list) {
+            // For testing pagination
+            Application::factory()->$list()->withLoan()->owned()->count(20)->create();
+
+            // For testing name filters.
+            Application::factory()->$list()->withPeople()->withLoan()->owned()->create()
+                ->people()
+                ->first()
+                ->update([
+                    'first_name' => 'Noel',
+                    'last_name' => 'Gallagher',
+                ]);
+
+            // For testing user filters.
+            Application::factory()->$list()->withPeople()->withLoan()
+                ->create([
+                    'owner_user_id' => $this->resolveActor('admin')->id,
+                ])
+                ->people()
+                ->first()
+                ->update([
+                    'first_name' => 'Liam',
+                    'last_name' => 'Gallagher',
+                ]);
+
+            // For testing authorization.
+            Application::factory()
+                ->$list()
+                ->withLoan()
+                ->create([
+                    'owner_user_id' => $this->resolveActor('user')->id,
+                ]);
+        }
+    }
+}

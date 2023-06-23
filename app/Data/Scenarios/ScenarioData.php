@@ -15,8 +15,8 @@ class ScenarioData extends Data
         public int $id,
         public string $user,
         public string $name,
-        public DateTimeImmutable $created_at,
-        public DateTimeImmutable $updated_at
+        public DateTimeImmutable $createdAt,
+        public DateTimeImmutable $updatedAt
     ) {
     }
 

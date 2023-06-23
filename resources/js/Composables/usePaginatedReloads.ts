@@ -3,12 +3,12 @@ import { Ref, UnwrapRef } from 'vue';
 import useInertiaReloads from './useInertiaReloads';
 
 type PageData = {
-  page: string;
+  page: number;
   sort?: string;
-  order?: string;
+  order?: number;
 };
 
-export function usePaginatedReloads<T extends object>(
+export function usePaginatedReloads<T extends Record<string, string | number | undefined>>(
   prop: string,
   defaultData: T
 ): {
@@ -19,21 +19,21 @@ export function usePaginatedReloads<T extends object>(
 } {
   const { reload, data } = useInertiaReloads<T & PageData>({
     ...defaultData,
-    page: String(1),
+    page: 1,
     sort: undefined,
-    order: String(-1),
+    order: -1,
   });
 
   function onPageChanged(event: DataTablePageEvent) {
-    data.value.page = String(event.page + 1);
+    data.value.page = event.page + 1;
 
     reload([prop]);
   }
 
   function onSortChanged(event: DataTableSortEvent) {
     data.value.sort = event.sortField?.toString() ?? undefined;
-    data.value.order = String(event.sortOrder) ?? undefined;
-    data.value.page = String(1);
+    data.value.order = event.sortOrder ?? undefined;
+    data.value.page = 1;
 
     reload([prop]);
   }

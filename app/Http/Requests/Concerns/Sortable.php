@@ -6,20 +6,20 @@ namespace App\Http\Requests\Concerns;
 
 use Illuminate\Validation\Rule;
 
-trait HasSorting
+trait Sortable
 {
     protected $sortParameter = 'sort';
 
     protected $sortOrderParameter = 'order';
 
-    protected array $sortFields = [];
+    abstract protected function sortFields(): array;
 
     protected function sortingRules(): array
     {
         return [
             $this->sortParameter => [
                 'sometimes',
-                Rule::in($this->sortFields),
+                Rule::in($this->sortFields()),
             ],
             $this->sortOrderParameter => [
                 'required_with:sort',
@@ -35,6 +35,7 @@ trait HasSorting
 
     public function sortOrder(): string
     {
-        return $this->input($this->sortOrderParameter, 0) > 0 ? 'asc' : 'desc';
+        return $this->integer($this->sortOrderParameter, 0) > 0 ? 'asc' : 'desc';
     }
+
 }

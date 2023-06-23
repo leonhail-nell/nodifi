@@ -314,6 +314,27 @@ class User extends Authenticatable
         return $records;
     }
 
+    public function scopeAccessible(Builder $query, User $user)
+    {
+        if ($user->canRead('all', self::TYPE)) {
+            return;
+        }
+
+        $query->where(function (Builder $query) use ($user) {
+            $groups = $user->groups->pluck('id')->toArray();
+
+            if ($groups && $user->canRead('group', self::TYPE)) {
+                $query->whereHas('groups', function ($query) use ($groups) {
+                    $query->whereIntegerInRaw('id', $groups);
+                });
+            }
+
+            if ($user->canRead('own', self::TYPE)) {
+                $query->orWhere('id', $user->id);
+            }
+        });
+    }
+
     public function scopeOfGroups($query, $groups)
     {
         return $query->whereHas('groups', function ($query) use ($groups) {

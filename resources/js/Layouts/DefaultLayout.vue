@@ -19,15 +19,14 @@ const selectedNavItem = ref<string | null>(null);
 </script>
 
 <template>
-  <div>
+  <div class="h-screen w-screen">
     <Notification />
     <ConfirmDialog :draggable="false">
       <template #accepticon><div></div></template>
       <template #rejecticon><div></div></template>
     </ConfirmDialog>
-  </div>
-  <div class="h-full">
     <DynamicDialog />
+
     <!-- TOP NAVIGATION BAR -->
     <div
       class="fixed top-0 z-40 flex h-16 w-full shrink-0 items-center gap-x-4 border-b border-gray-100 bg-white px-4 shadow-sm sm:gap-x-6 sm:px-6 lg:px-8"
@@ -128,9 +127,9 @@ const selectedNavItem = ref<string | null>(null);
       </div>
     </div>
     <!-- PAGE CONTENT -->
-    <main>
+    <main class="h-full pt-16">
       <div
-        class="mt-16 flex flex-col p-6 px-4 transition-all ease-in-out sm:px-6"
+        class="flex h-full flex-col p-6 px-4 transition-all ease-in-out sm:px-6 lg:px-8"
         :class="[sidebarOpen ? 'lg:ml-64' : 'lg:ml-0']"
       >
         <slot></slot>

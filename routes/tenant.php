@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Auth;
+use App\Http\Controllers\Pages\ApplicationController;
 use App\Http\Controllers\Pages\GlassGuidePageController;
 use App\Http\Controllers\Pages\HomePageController;
 use App\Http\Controllers\Pages\QuoteController;
@@ -50,12 +51,19 @@ Route::middleware(['universal', InitializeTenancyByDomain::class])->group(functi
             Route::resource('glasses-guide', GlassGuidePageController::class)->only([
                 'index',
             ]);
+
             Route::middleware([HandlePrecognitiveRequests::class])->group(function () {
                 Route::resource('tickflick', TickFlickController::class)->only([
                     'index',
                     'store',
                 ]);
             });
+
+            Route::get('applications/drafts', [ApplicationController::class, 'drafts'])->name('applications.drafts');
+            Route::get('applications/submissions', [ApplicationController::class, 'submissions'])->name('applications.submissions');
+            Route::get('applications/settled', [ApplicationController::class, 'settled'])->name('applications.settled');
+            Route::get('applications/lost', [ApplicationController::class, 'lost'])->name('applications.lost');
+            Route::get('applications/archived', [ApplicationController::class, 'archived'])->name('applications.archived');
         });
 
         // Sanctum API routes.

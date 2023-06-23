@@ -109,7 +109,7 @@ class ListQuotesTest extends TenantedTestCase
         $this->assertInstanceOf(PaginatedDataCollection::class, $quotes);
         $this->assertCount(2, $quotes);
         $this->assertInstanceOf(QuoteSettingData::class, $quotes->items()->items()[0]);
-        $this->assertEquals(Date::create(2012, 1, 2), $quotes->items()->items()[0]->created_at);
+        $this->assertEquals(Date::create(2012, 1, 2), $quotes->items()->items()[0]->createdAt);
 
         $quotes = $this->action->__invoke(tap($this->request)->initialize([
             'sort' => 'created_at',
@@ -119,6 +119,6 @@ class ListQuotesTest extends TenantedTestCase
         $this->assertInstanceOf(PaginatedDataCollection::class, $quotes);
         $this->assertCount(2, $quotes);
         $this->assertInstanceOf(QuoteSettingData::class, $quotes->items()->items()[0]);
-        $this->assertEquals(Date::create(2012, 1, 1), $quotes->items()->items()[0]->created_at);
+        $this->assertEquals(Date::create(2012, 1, 1), $quotes->items()->items()[0]->createdAt);
     }
 }

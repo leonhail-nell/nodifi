@@ -887,6 +887,52 @@ class Application extends Model
             ->doesntHave('loan');
     }
 
+    public function scopeSubmissions(Builder $query): void
+    {
+        $query
+            ->where(fn ($query) => $query
+                ->where('status', ApplicationStatus::review())
+                ->orWhere('status', ApplicationStatus::submitted())
+                ->orWhere('status', ApplicationStatus::approved())
+                ->orWhere('status', ApplicationStatus::committed()))
+            ->whereNull('archived_at');
+    }
+
+    public function scopeSettled(Builder $query): void
+    {
+        $query
+            ->where('status', ApplicationStatus::closedWon())
+            ->whereNull('archived_at');
+    }
+
+    public function scopeLost(Builder $query): void
+    {
+        $query
+            ->where('status', ApplicationStatus::closedLost())
+            ->whereNull('archived_at');
+    }
+
+    public function scopeArchived(Builder $query): void
+    {
+        $query
+            ->whereNotNull('archived_at');
+    }
+
+    public function scopeWhereNameLike(Builder $query, string $partialName): void
+    {
+        // There are a few places the application name can be derived from. Here
+        // we query for that name.
+        $query->where(fn ($query) => $query
+            ->whereHas('leads', fn ($query) => $query->where('name', 'like', '%'.$partialName.'%'))
+            ->orWhereHas('businesses', fn ($query) => $query->where('registered_business_name', 'like', '%'.$partialName.'%'))
+            ->orWhereHas('people', fn ($query) => $query
+                ->where('first_name', 'like', '%'.$partialName.'%')
+                ->orWhere('last_name', 'like', '%'.$partialName.'%')
+                ->orWhereRaw('CONCAT(`first_name`, \' \', `last_name`) like ?', '%'.$partialName.'%')
+            )
+        );
+    }
+
     /**************************************************
      * ! ATTENTION:
      * * These functions are used by other classes.

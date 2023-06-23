@@ -14,9 +14,12 @@ class GetAccessibleUsers
      */
     public function __invoke(User $user)
     {
-        return UserData::collection(User::allAccessible($user)
-            ->sortBy('username')
-            ->values()
+        return UserData::collection(User::with('groups', 'userSetting')
+            ->active()
+            ->whereHas('userSetting')
+            ->accessible($user)
+            ->orderBy('username')
+            ->get()
         );
     }
 }

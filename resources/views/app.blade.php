@@ -6,7 +6,7 @@
     @tenantVite('resources/js/app.ts')
     @inertiaHead
   </head>
-  <body class="h-full">
+  <body>
     @inertia
   </body>
 </html>

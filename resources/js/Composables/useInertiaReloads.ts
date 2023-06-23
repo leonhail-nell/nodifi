@@ -3,7 +3,7 @@ import { useUrlSearchParams } from '@vueuse/core';
 import { toPairs } from 'lodash';
 import { Ref, UnwrapRef, ref } from 'vue';
 
-export default function useInertiaReloads<T extends Record<string, string>>(
+export default function useInertiaReloads<T extends Record<string, string | number | undefined>>(
   defaultData: T
 ): {
   reload: (only: string[], after?: () => void) => void;

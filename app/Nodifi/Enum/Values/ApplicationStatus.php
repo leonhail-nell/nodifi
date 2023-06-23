@@ -2,6 +2,8 @@
 
 namespace App\Nodifi\Enum\Values;
 
+use Spatie\TypeScriptTransformer\Attributes\TypeScript;
+
 /**
  * @method static self draft()
  * @method static self review()
@@ -18,6 +20,7 @@ namespace App\Nodifi\Enum\Values;
  * @method static bool isClosedLost(int|string $value = null)
  * @method static bool isClosedWon(int|string $value = null)
  */
+#[TypeScript]
 class ApplicationStatus extends Value
 {
 }

@@ -4,13 +4,13 @@ declare(strict_types=1);
 
 namespace App\Http\Requests\Concerns;
 
-trait HasPagination
+trait Paginatable
 {
     protected $pageParameter = 'page';
 
-    protected $perPageParameter = 'per_page';
+    protected $rowsPerPageParameter = 'per_page';
 
-    protected $defaultPerPage = 15;
+    protected $defaultRowsPerPage = 15;
 
     protected function paginationRules(): array
     {
@@ -28,11 +28,11 @@ trait HasPagination
 
     public function page(): int
     {
-        return intval($this->input($this->pageParameter, 1));
+        return $this->integer($this->pageParameter, 1);
     }
 
-    public function perPage(): int
+    public function rowsPerPage(): int
     {
-        return intval($this->input($this->perPageParameter, $this->defaultPerPage));
+        return $this->integer($this->rowsPerPageParameter, $this->defaultRowsPerPage);
     }
 }

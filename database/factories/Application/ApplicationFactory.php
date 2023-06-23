@@ -157,26 +157,50 @@ class ApplicationFactory extends Factory
     public function submitted()
     {
         return $this->afterCreating(function (Application $application) {
+            $application->status = ApplicationStatus::submitted();
             $application->sub()->save(Sub::factory()->submitted()->make());
             $application->users()->attach($application->owner_user_id);
+            $application->save();
+        });
+    }
+
+    public function approved()
+    {
+        return $this->afterCreating(function (Application $application) {
+            $application->status = ApplicationStatus::approved();
+            $application->sub()->save(Sub::factory()->submitted()->make());
+            $application->users()->attach($application->owner_user_id);
+            $application->save();
+        });
+    }
+
+    public function committed()
+    {
+        return $this->afterCreating(function (Application $application) {
+            $application->status = ApplicationStatus::committed();
+            $application->sub()->save(Sub::factory()->submitted()->make());
+            $application->users()->attach($application->owner_user_id);
+            $application->save();
         });
     }
 
     public function settled()
     {
         return $this->afterCreating(function (Application $application) {
+            $application->status = ApplicationStatus::closedWon();
             $application->sub()->save(Sub::factory()->settled()->make());
             $application->users()->attach($application->owner_user_id);
-        })->state(fn () => [
-            'status' => ApplicationStatus::closedWon(),
-        ]);
+            $application->save();
+        });
     }
 
     public function lost()
     {
         return $this->afterCreating(function (Application $application) {
+            $application->status = ApplicationStatus::closedLost();
             $application->sub()->save(Sub::factory()->lost()->make());
             $application->users()->attach($application->owner_user_id);
+            $application->save();
         });
     }
 

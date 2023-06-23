@@ -103,7 +103,7 @@ class ListScenariosTest extends TenantedTestCase
         $this->assertInstanceOf(PaginatedDataCollection::class, $scenarios);
         $this->assertCount(2, $scenarios);
         $this->assertInstanceOf(ScenarioData::class, $scenarios->items()->items()[0]);
-        $this->assertEquals(Date::create(2012, 1, 2), $scenarios->items()->items()[0]->created_at);
+        $this->assertEquals(Date::create(2012, 1, 2), $scenarios->items()->items()[0]->createdAt);
 
         $scenarios = $this->action->__invoke(tap($this->request)->initialize([
             'sort' => 'created_at',
@@ -113,6 +113,6 @@ class ListScenariosTest extends TenantedTestCase
         $this->assertInstanceOf(PaginatedDataCollection::class, $scenarios);
         $this->assertCount(2, $scenarios);
         $this->assertInstanceOf(ScenarioData::class, $scenarios->items()->items()[0]);
-        $this->assertEquals(Date::create(2012, 1, 1), $scenarios->items()->items()[0]->created_at);
+        $this->assertEquals(Date::create(2012, 1, 1), $scenarios->items()->items()[0]->createdAt);
     }
 }

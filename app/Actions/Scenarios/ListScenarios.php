@@ -6,7 +6,7 @@ namespace App\Actions\Scenarios;
 
 use App\Actions\Users\GetAccessibleUsers;
 use App\Data\Scenarios\ScenarioData;
-use App\Http\Requests\Pages\Scenarios\ListScenariosRequest;
+use App\Http\Requests\Pages\ListApplicationsRequest;
 use App\Models\Application\Application;
 
 class ListScenarios
@@ -18,25 +18,24 @@ class ListScenarios
     /**
      * @return \Spatie\LaravelData\PaginatedDataCollection<array-key, \App\Data\Scenarios\ScenarioData>
      */
-    public function __invoke(ListScenariosRequest $request)
+    public function __invoke(ListApplicationsRequest $request)
     {
         $scenarios = Application::scenarios()
             ->with('owner', 'leads')
-            ->whereHas('owner', fn ($query) => $query->active())
-            ->whereIn('owner_user_id', $this->getAccessibleUsers->__invoke($request->user())->toCollection()->pluck('id'));
+            ->whereHas('owner', fn ($query) => $query->active()->accessible($request->user()));
 
-        if ($request->filled('filter')) {
-            $scenarios->whereHas('leads', fn ($query) => $query->where('name', 'like', '%'.$request->input('filter').'%'));
+        if (filled($request->nameFilter())) {
+            $scenarios->whereHas('leads', fn ($query) => $query->where('name', 'like', '%'.$request->nameFilter().'%'));
         }
 
-        if ($request->filled('user')) {
-            $scenarios->where('owner_user_id', $request->input('user'));
+        if (filled($request->userFilter())) {
+            $scenarios->where('owner_user_id', $request->userFilter());
         }
 
         return ScenarioData::collection($scenarios
             ->orderBy($request->sortField('created_at'), $request->sortOrder())
             ->paginate(
-                perPage: $request->perPage(),
+                perPage: $request->rowsPerPage(),
                 page: $request->page()
             )
         );

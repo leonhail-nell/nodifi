@@ -18,11 +18,11 @@ const LogoList = {
   earlypay: 'earlypay',
   earlypay_white: 'earlypay_white',
   fast: 'fast',
-  financeone: 'financeone',
+  'finance-one': 'finance-one',
   financeone_white: 'financeone_white',
-  firstmac: 'firstmac',
+  'first-mac': 'first-mac',
   firstmac_white: 'firstmac_white',
-  flexicommercial: 'flexicommercial',
+  flexi: 'flexi',
   gedda: 'gedda',
   geddamoney: 'geddamoney',
   greenlight: 'greenlight',
@@ -47,11 +47,12 @@ const LogoList = {
   nab: 'nab',
   nectar: 'nectar',
   nodifi: 'nodifi',
+  nodifi_logo: 'nodifi_logo',
   nodifi_white: 'nodifi_white',
-  nowfinance: 'nowfinance',
+  'now-finance': 'now-finance',
   ondeck: 'ondeck',
   onlineloans: 'onlineloans',
-  peppermoney: 'peppermoney',
+  'pepper-money': 'pepper-money',
   peppermoney_2: 'peppermoney_2',
   plan: 'plan',
   plenti: 'plenti',
@@ -61,7 +62,7 @@ const LogoList = {
   selco: 'selco',
   shift: 'shift',
   shift_white: 'shift_white',
-  societyone: 'societyone',
+  'society-one': 'society-one',
   thornmoney: 'thornmoney',
   thornmoney_2: 'thornmoney_2',
   westpac: 'westpac',
@@ -77,4 +78,17 @@ function isLogo(name: string): name is LogoType {
   return name in LogoList;
 }
 
-export { LogoList, isLogo };
+function fromAssister(assister: App.Data.Applications.AssisterData): LogoType {
+  if (isLogo(assister.slug)) {
+    return assister.slug;
+  }
+
+  switch (assister.slug) {
+    case 'nectar-referral-hub':
+      return LogoList.nectar;
+    default:
+      return LogoList.nodifi_logo;
+  }
+}
+
+export { LogoList, isLogo, fromAssister };
