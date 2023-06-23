@@ -145,7 +145,7 @@
 				}
 			},
 			{
-				"name": "Income",
+				"name": "Submit",
 				"icon": "mdi-widgets",
 				"can-bypass": 0,
 				"css-class": "lender-morris",
