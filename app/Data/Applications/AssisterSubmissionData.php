@@ -30,7 +30,7 @@ class AssisterSubmissionData extends Data
             $assisterSubmission->application_id,
             $assisterSubmission->assister_id,
             $assisterSubmission->active === 1,
-            $assisterSubmission->external_data['sf-application-number'] ?: '',
+            $assisterSubmission->external_data['sf-application-number'] ?? '',
             AssisterData::from($assisterSubmission->assister),
             $assisterSubmission->created_at ?: Date::create(1970),
             $assisterSubmission->updated_at ?: Date::create(1970),
