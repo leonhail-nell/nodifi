@@ -7,8 +7,14 @@ use App\Models\Application\Business;
 use App\Models\Application\Kind;
 use App\Models\Application\Part;
 use App\Models\Application\Person;
+use App\Models\Flex\Flow;
+use App\Models\Flex\Step;
+use App\Models\Flex\StepStatus;
+use App\Nodifi\Enum\FlowStepValue;
 use App\Nodifi\Enum\Kinds\Business as BusinessKind;
 use App\Nodifi\Enum\Kinds\Person as PersonKind;
+use App\Nodifi\Enum\Values\ApplicationType;
+use App\Nodifi\Enum\Values\LoanType;
 use Tests\TenantedTestCase;
 
 class ConvertAppServiceTest extends TenantedTestCase
@@ -492,6 +498,46 @@ class ConvertAppServiceTest extends TenantedTestCase
                     ],
                 ],
             ]);
+    }
+
+    /** @test */
+    public function it_reset_the_valid_step_status(): void
+    {
+        $application = Application::factory()
+            ->commercialEntity()
+            ->withFlowStatuses()
+            ->create();
+
+        $flow = Flow::factory()->create();
+        $flowStatus = $application->flowStatuses->first();
+        $flowStatus->flow()->associate($flow);
+
+        $step = Step::factory()->create();
+        $flow->steps()->save($step);
+
+        $stepStatuses = StepStatus::factory()->create([
+            'flow_status_id' => $flowStatus->id,
+            'value' => (string) FlowStepValue::valid(),
+        ]);
+
+        $this
+            ->postJson(route('run-service', 'convert'), [
+                'data' => [
+                    'application-id' => $application->id,
+                    'applicant-1-id' => $application->businesses->first()->id,
+                    'application-type' => (string) ApplicationType::commercialCompany(),
+                    'loan-type' => (string) LoanType::unsecured(),
+                ],
+            ], $this->authenticateAs($this->resolveActor('admin')))
+            ->assertOk()
+            ->assertJsonFragment([
+                'message' => 'Successful Service call.',
+            ]);
+
+        tap($stepStatuses->first(), function (StepStatus $step) use ($application) {
+            $this->assertSame(FlowStepValue::pristine()->value, $step->value);
+            $this->assertSame(LoanType::unsecured()->value, $application->loan->loan_type);
+        });
     }
 
     public function consumerIndividualProvider(): array

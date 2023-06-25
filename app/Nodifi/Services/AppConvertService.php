@@ -8,7 +8,10 @@ use App\Models\Application\Application;
 use App\Models\Application\Business;
 use App\Models\Application\Loan;
 use App\Models\Application\Person;
+use App\Models\Flex\FlowStatus;
+use App\Models\Flex\StepStatus;
 use App\Nodifi\CalculationEngine;
+use App\Nodifi\Enum\FlowStepValue;
 use App\Nodifi\Enum\Values\ApplicationType;
 use App\Nodifi\Enum\Values\LoanType;
 use App\Nodifi\Service;
@@ -109,6 +112,8 @@ class AppConvertService extends Service
         $this->updateApplicationApplicants($application, $application->loan);
 
         $this->calculate($application);
+
+        $this->resetStepStatuses($application);
 
         event(new Converted($application));
     }
@@ -258,5 +263,19 @@ class AppConvertService extends Service
                 TemplateHelpers::relateParts($application, self::TRUSTEE_PART_KIND_ID, $business, $trustee);
                 break;
         }
+    }
+
+    private function resetStepStatuses($application): void
+    {
+        $application->flowStatuses
+            ->each(function (FlowStatus $flowStatus) {
+                $flowStatus->stepStatuses?->each(function (StepStatus $step) {
+                    if (FlowStepValue::tryFrom($step->value)?->equals(FlowStepValue::valid())) {
+                        $step->update([
+                            'value' => (string) FlowStepValue::pristine(),
+                        ]);
+                    }
+                });
+            });
     }
 }
