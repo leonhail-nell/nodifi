@@ -6,6 +6,7 @@ use App\Lenders\Integrations\MoneyPlace\DataTransferObjects\SubmitApplication;
 use App\Lenders\Integrations\MoneyPlace\Enum\CovidImpact;
 use App\Lenders\Integrations\MoneyPlace\Enum\Industry;
 use App\Models\Application\Asset;
+use App\Models\Application\Expense;
 use App\Models\Application\Income;
 use App\Nodifi\Enum\Kinds\Asset as AssetKind;
 use App\Nodifi\Enum\Values\Frequency;
@@ -294,5 +295,22 @@ final class SubmitApplicationTest extends ApplicationSubmission
         $this->assertSame('0484371494', $submitApp['primary_contact_number']);
         $this->assertSame(6, $submitApp['primary_employed_years']);
         $this->assertSame(82, $submitApp['primary_employed_months']);
+    }
+
+    /** @test */
+    public function it_omits_credit_cards_and_loans_when_application_has_no_liabilities(): void
+    {
+        $application = $this->traveler->getApplication();
+        $application->primaryApplicant()->liabilities()->delete();
+        $application->primaryApplicant()->expenses()->delete();
+
+        $application->primaryApplicant()->expenses()->save(
+            Expense::factory()->livingExpenses()->create()
+        );
+
+        $submitApp = SubmitApplication::fromApplication($application)->toArray();
+
+        $this->assertEmpty($submitApp['credit_cards']);
+        $this->assertEmpty($submitApp['loans']);
     }
 }

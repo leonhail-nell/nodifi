@@ -745,6 +745,11 @@ class BaseData
             'config' => 'common/lender-submission-money-place-1.json',
         ],
         [
+            'slug' => 'lender-submission-money-place-2',
+            'description' => 'Lender submission flows for money place lender',
+            'config' => 'common/lender-submission-money-place-2.json',
+        ],
+        [
             'slug' => 'lender-submission-pepper-commercial-1',
             'description' => 'Lender submission flows for Pepper Commercial lender',
             'config' => 'common/lender-submission-pepper-commercial-1.json',

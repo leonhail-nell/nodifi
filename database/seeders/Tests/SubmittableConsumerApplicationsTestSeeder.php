@@ -61,6 +61,8 @@ class SubmittableConsumerApplicationsTestSeeder extends Seeder
 
     public const APPLICATION_SECURED_FINANCE_ONE = '8c938f57-dec4-45bc-a3db-df2dfc7c091e';
 
+    public const APPLICATION_UNSECURED_MONEY_PLACE = 'c04be438-0176-4da2-86be-14328c4afc0c';
+
     public function run()
     {
         $this->call(TermSeeder::class);
@@ -79,6 +81,7 @@ class SubmittableConsumerApplicationsTestSeeder extends Seeder
         $this->seedApplication($user, static::APPLICATION_SECURED_MONEY_PLACE, 'api-money-place', LoanType::assetFinance());
         $this->seedApplication($user, static::APPLICATION_SECURED_MONEY_3, 'api-secured-money-3', LoanType::assetFinance());
         $this->seedApplication($user, static::APPLICATION_SECURED_FINANCE_ONE, 'api-finance-one', LoanType::assetFinance());
+        $this->seedApplication($user, static::APPLICATION_UNSECURED_MONEY_PLACE, 'api-money-place');
     }
 
     private function seedApplication(

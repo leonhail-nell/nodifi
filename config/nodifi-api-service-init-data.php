@@ -168,7 +168,7 @@ return [
         ],
 
         'lender-submission-money-place' => [
-            'default' => 'lender-submission-money-place-1',
+            'default' => 'lender-submission-money-place-2',
         ],
 
         'lender-submission-money-3' => [

@@ -63,8 +63,8 @@ class SubmitApplication extends DataTransferObject
 
     public ?bool $covidWfh;
 
-    /** @var \App\Lenders\Integrations\MoneyPlace\DataTransferObjects\SubmitApplication\CreditCard[] */
-    public array $creditCards;
+    /** @var \App\Lenders\Integrations\MoneyPlace\DataTransferObjects\SubmitApplication\CreditCard[]|null */
+    public ?array $creditCards;
 
     public int $dependants;
 
@@ -84,8 +84,8 @@ class SubmitApplication extends DataTransferObject
     /** @var \App\Lenders\Integrations\MoneyPlace\DataTransferObjects\SubmitApplication\Income[] */
     public array $incomes;
 
-    /** @var \App\Lenders\Integrations\MoneyPlace\DataTransferObjects\SubmitApplication\Loan[] */
-    public array $loans;
+    /** @var \App\Lenders\Integrations\MoneyPlace\DataTransferObjects\SubmitApplication\Loan[]|null */
+    public ?array $loans;
 
     /**
      * Partner Code may be instantiated as `null` and set later using `withPartnerCode`

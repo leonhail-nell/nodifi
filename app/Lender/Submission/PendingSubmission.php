@@ -119,6 +119,7 @@ class PendingSubmission
             LenderSlug::Plenti => SubmitPlenti::class,
             LenderSlug::SocietyOne => SubmitSocietyOne::class,
             LenderSlug::Wisr => SubmitWisr::class,
+            LenderSlug::MoneyPlace => SubmitMoneyPlace::class,
             default => throw LenderSubmissionException::unhandledLender($this->lender->name),
         };
     }
