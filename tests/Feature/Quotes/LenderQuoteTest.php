@@ -4,6 +4,8 @@ namespace Tests\Feature\Quotes;
 
 use App\Models\Application\Application;
 use App\Models\Application\Asset;
+use App\Models\Application\Income;
+use App\Nodifi\Enum\Kinds\Income as IncomeKind;
 use GuzzleHttp\Psr7\Response;
 use Illuminate\Testing\TestResponse;
 use Sammyjo20\Saloon\Http\MockResponse;
@@ -214,6 +216,89 @@ class LenderQuoteTest extends TenantedTestCase
         $application->primaryApplicant()->update([
             'comprehensive_credit_score' => 80,
         ]);
+
+        $this->mockGuzzle([
+            new Response(200, [], json_encode(['data' => ['token' => 'thisisthetoken']])),
+            new Response(200, [], $this->fixture('lightning-response-run-quote-consumer-individual', false)),
+            new Response(200, [], $this->fixture('money-place-response-no-offer', false)),
+        ]);
+
+        $this->assertTrue($application->quote()->doesntExist());
+
+        $this
+            ->patchJson(route('api:v1:applications.update', [
+                'record' => $application->getKey(),
+                'run-quote' => '',
+                'include' => 'quote',
+            ]), [
+                'data' => [
+                    'type' => 'applications',
+                    'id' => (string) $application->getKey(),
+                    'attributes' => (object) [],
+                ],
+                'meta' => [
+                    'service' => [
+                        'data' => [
+                            'lenders' => [
+                                'api-money-place' => [
+                                    'include' => 'Yes',
+                                ],
+                            ],
+                        ],
+                    ],
+                ],
+            ], array_merge($this->authenticateAs($this->resolveActor('admin'), 'secret'), [
+                'X-Request-ID' => 'lender-test',
+            ]))
+            ->tap(function (TestResponse $response) {
+                $json = data_get(
+                    json_decode($response->json('included.0.attributes.results')),
+                    'lenders.api-money-place'
+                );
+
+                $this->assertSame('No', data_get($json, 'quotable'));
+
+            })
+            ->assertOk();
+    }
+
+    /** @test */
+    public function its_not_quotable_when_applicant_is_unemployed_for_money_place(): void
+    {
+
+        Saloon::fake([
+            MockResponse::make($this->fixture('money-place-response-no-offer'), 200),
+        ]);
+
+        /** @var \App\Models\Application\Application $application */
+        $application = Application::factory()->consumerIndividual()->owned()->create();
+
+        $application->loan()->update([
+            'loan_type' => 'Unsecured',
+            'requested_broker_fee' => 990,
+        ]);
+        $application->incomes()->delete();
+
+        $application->primaryApplicant()->incomes()->save(
+            Income::factory()->currentSelfEmployed()->create([
+                'kind_id' => (string) IncomeKind::childCareBenefit(),
+                'employment_job_status' => 'Other Income',
+                'net_income' => 36500,
+                'net_monthly_amount' => '43000',
+                'start_date' => '2016-08-01',
+                'end_date' => null,
+            ])
+        );
+
+        /** @var \App\Models\Application\Asset $asset */
+        $asset = $application->assets()->save(
+            Asset::factory()->personalAccount()->make([
+                'asset_value' => 199000,
+            ])
+        );
+
+        $asset->people()->attach($application->primaryApplicant());
+        $asset->save();
 
         $this->mockGuzzle([
             new Response(200, [], json_encode(['data' => ['token' => 'thisisthetoken']])),
