@@ -4,7 +4,7 @@ import { Filters, Page } from '@/Components/MyApps';
 import useErrors from '@/Composables/useErrors';
 import { usePaginatedReloads } from '@/Composables/usePaginatedReloads';
 import useSharedData from '@/Composables/useSharedData';
-import { prettyDistance } from '@/Services/string';
+import { formatDate } from '@/Services/string';
 import { Paginator } from '@/Types';
 import { router } from '@inertiajs/vue3';
 import { route } from 'momentum-trail';
@@ -101,12 +101,12 @@ function onEdit(quoteSettingId: number) {
       </Column>
       <Column field="created_at" header="Created" sortable>
         <template #body="slotProps">
-          {{ prettyDistance(slotProps.data.createdAt) }}
+          {{ formatDate(`dd / MM / yy`, slotProps.data.createdAt) }}
         </template>
       </Column>
       <Column field="updated_at" header="Updated" sortable>
         <template #body="slotProps">
-          {{ prettyDistance(slotProps.data.updatedAt) }}
+          {{ formatDate('dd / MM / yy', slotProps.data.updatedAt) }}
         </template>
       </Column>
       <Column>

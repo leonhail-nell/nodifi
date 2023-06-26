@@ -3,7 +3,7 @@ import { DropdownMenu } from '@/Components/Common';
 import { Filters } from '@/Components/MyApps';
 import useErrors from '@/Composables/useErrors';
 import { usePaginatedReloads } from '@/Composables/usePaginatedReloads';
-import { prettyDistance } from '@/Services/string';
+import { formatDate } from '@/Services/string';
 import { Paginator } from '@/Types';
 import Column from 'primevue/column';
 import DataTable from 'primevue/datatable';
@@ -93,18 +93,18 @@ function onClearFilter() {
       </template>
     </Column>
     <Column v-if="!hideSubmitted" header="Submitted">
-      <template #body="slotProps">
-        {{ prettyDistance(slotProps.data.submittedToLenderAt ?? slotProps.data.submittedToAssisterAt) }}
-      </template>
+      <template #body="slotProps">{{
+        formatDate('dd / MM / yy', slotProps.data.submittedToLenderAt ?? slotProps.data.submittedToAssisterAt)
+      }}</template>
     </Column>
     <Column field="created_at" header="Created" sortable>
-      <template #body="slotProps"> {{ prettyDistance(slotProps.data.createdAt) }}</template>
+      <template #body="slotProps">{{ formatDate('dd / MM / yy', slotProps.data.createdAt) }}</template>
     </Column>
     <Column field="updated_at" header="Updated" sortable>
-      <template #body="slotProps"> {{ prettyDistance(slotProps.data.updatedAt) }}</template>
+      <template #body="slotProps">{{ formatDate('dd / MM / yy', slotProps.data.updatedAt) }}</template>
     </Column>
     <Column v-if="!hideArchived" field="archived_at" header="Archived" sortable>
-      <template #body="slotProps"> {{ prettyDistance(slotProps.data.archivedAt) }}</template>
+      <template #body="slotProps">{{ formatDate('dd / MM / yy', slotProps.data.archivedAt) }}</template>
     </Column>
     <Column>
       <template #body>

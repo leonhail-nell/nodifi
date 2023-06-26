@@ -3,7 +3,7 @@ import { DropdownMenu } from '@/Components/Common';
 import { Filters, Page } from '@/Components/MyApps';
 import useErrors from '@/Composables/useErrors';
 import { usePaginatedReloads } from '@/Composables/usePaginatedReloads';
-import { prettyDistance } from '@/Services/string';
+import { formatDate } from '@/Services/string';
 import { Paginator } from '@/Types';
 import Column from 'primevue/column';
 import DataTable from 'primevue/datatable';
@@ -83,12 +83,12 @@ function onClearFilter() {
       </Column>
       <Column field="created_at" header="Created" sortable>
         <template #body="slotProps">
-          {{ prettyDistance(slotProps.data.createdAt) }}
+          {{ formatDate('dd / MM / yy', slotProps.data.createdAt) }}
         </template>
       </Column>
       <Column field="updated_at" header="Updated" sortable>
         <template #body="slotProps">
-          {{ prettyDistance(slotProps.data.updatedAt) }}
+          {{ formatDate('dd / MM / yy', slotProps.data.updatedAt) }}
         </template>
       </Column>
       <Column>

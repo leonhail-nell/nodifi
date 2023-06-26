@@ -1,6 +1,6 @@
-import { formatDistance } from 'date-fns';
+import { formatDistance, format as formateDate } from 'date-fns';
 
-export function prettyDistance(str: string | undefined | null): string {
+export function prettyDistance(str?: string | null): string {
   if (!str) {
     return '-';
   }
@@ -8,4 +8,12 @@ export function prettyDistance(str: string | undefined | null): string {
   return formatDistance(new Date(str), new Date(), {
     addSuffix: true,
   });
+}
+
+export function formatDate(format: string, date?: string | null): string {
+  if (!date) {
+    return '-';
+  }
+
+  return formateDate(new Date(date), format);
 }
