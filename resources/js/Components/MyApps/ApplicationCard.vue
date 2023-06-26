@@ -1,7 +1,8 @@
 <script setup lang="ts">
 import { Logo } from '@/Components';
 import { DropdownMenu } from '@/Components/Common';
-import { fromAssister, isLogo } from '@/Services/logo';
+import { isLogo } from '@/Services/logo';
+import { InformationCircleIcon } from '@heroicons/vue/24/outline';
 import { ArrowRightIcon } from '@heroicons/vue/24/solid';
 import Avatar from 'primevue/avatar';
 import Chip from 'primevue/chip';
@@ -59,8 +60,7 @@ const applicationOwnerInitials = computed(() => {
           />
           <Avatar
             v-if="props.application.target === 'Assister' && props.application.edited"
-            label="?"
-            class="col-start-2 !bg-yellow-300 !text-base font-bold text-yellow-800"
+            class="col-start-2 !bg-yellow-300"
             size="normal"
             shape="circle"
             v-tooltip="{
@@ -68,7 +68,9 @@ const applicationOwnerInitials = computed(() => {
               escape: true,
               class: '!min-w-fit',
             }"
-          />
+            ><div class="flex items-center justify-center">
+              <component :is="InformationCircleIcon" class="h-7 w-7 text-black"></component></div
+          ></Avatar>
         </div>
       </div>
     </div>
@@ -89,11 +91,7 @@ const applicationOwnerInitials = computed(() => {
             src="../../../img/icon/direct-icon.png"
             alt="sent icon"
           />
-          <Logo
-            v-if="application.activeAssisterSubmission"
-            class="h-6"
-            :logo="fromAssister(application.activeAssisterSubmission.assister)"
-          />
+          <Logo v-if="application.target === 'Assister'" class="h-6" logo="nodifi_logo" />
           <ArrowRightIcon
             v-if="application.activeAssisterSubmission && application.activeLenderSubmission"
             class="mx-1 h-4 w-4"
