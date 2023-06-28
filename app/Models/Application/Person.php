@@ -520,13 +520,13 @@ class Person extends Model implements Nameable
 
     public function isUnemployed(): bool
     {
-        return $this->incomes->filter(fn (Income $income) => $income->isCurrent() && $income->isCentrelink())->isNotEmpty();
+        return $this->incomes->filter(fn (Income $income) => $income->isCurrent() && ! $income->isEmployed())->isNotEmpty();
     }
 
     protected function currentUnemployedIncome(): Attribute
     {
         return Attribute::make(
-            get: fn ($value) => $this->incomes->filter(fn (Income $income) => $income->isCurrent() && $income->isCentrelink())->first(),
+            get: fn ($value) => $this->incomes->filter(fn (Income $income) => $income->isCurrent() && ! $income->isEmployed())->first(),
         );
     }
 }

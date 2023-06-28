@@ -97,7 +97,6 @@ class PendingSubmission
     {
         return match (LenderSlug::tryFrom($this->lender->slug)) {
             LenderSlug::FinanceOne => $this->loan->isConsumer() ? SubmitFinanceOneConsumer::class : SubmitFinanceOneCommercial::class,
-            LenderSlug::MoneyPlace => SubmitMoneyPlace::class,
             LenderSlug::Morris => SubmitMorris::class,
             LenderSlug::Pepper => $this->loan->isConsumer() ? SubmitPepperConsumer::class : SubmitPepperCommercial::class,
             LenderSlug::Plenti => SubmitPlenti::class,

@@ -262,8 +262,12 @@ class LenderQuoteTest extends TenantedTestCase
             ->assertOk();
     }
 
-    /** @test */
-    public function its_not_quotable_when_applicant_is_unemployed_for_money_place(): void
+    /**
+     * @test
+     *
+     * @dataProvider incomeProvider
+     */
+    public function its_not_quotable_when_applicant_is_unemployed_for_money_place(callable $kind): void
     {
 
         Saloon::fake([
@@ -281,7 +285,7 @@ class LenderQuoteTest extends TenantedTestCase
 
         $application->primaryApplicant()->incomes()->save(
             Income::factory()->currentSelfEmployed()->create([
-                'kind_id' => (string) IncomeKind::childCareBenefit(),
+                'kind_id' => (string) $kind(),
                 'employment_job_status' => 'Other Income',
                 'net_income' => 36500,
                 'net_monthly_amount' => '43000',
@@ -343,6 +347,14 @@ class LenderQuoteTest extends TenantedTestCase
 
             })
             ->assertOk();
+    }
+
+    public function incomeProvider(): iterable
+    {
+        yield 'Unemployed - Centrelink' => [fn () => IncomeKind::childCareBenefit()];
+        yield 'Unemployed - Investment' => [fn () => IncomeKind::otherInvestment()];
+        yield 'Unemployed - Child Support' => [fn () => IncomeKind::childSupport()];
+        yield 'Unemployed - Other Income' => [fn () => IncomeKind::otherIncome()];
     }
 
     public function lenderProvider(): iterable

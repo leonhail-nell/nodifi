@@ -53,7 +53,7 @@ final class SubmitApplicationTest extends ApplicationSubmission
     {
         $application = $this->traveler->getApplication();
         $application->loan->update([
-            'loan_type' => 'Asset Finance',
+            'loan_type' => (string) LoanType::assetFinance(),
         ]);
         $submitApp = SubmitApplication::fromApplication($application);
 
@@ -136,6 +136,10 @@ final class SubmitApplicationTest extends ApplicationSubmission
     public function it_correctly_sets_the_asset_details_when_secured(): void
     {
         $application = $this->traveler->getApplication();
+        $application->loan->update([
+            'loan_type' => (string) LoanType::assetFinance(),
+            'personal_loan_reason' => null,
+        ]);
         $application->purchases->first()->update([
             'year_of_manufacture' => '2021',
             'registration_number' => 'AA123Z',
@@ -251,7 +255,7 @@ final class SubmitApplicationTest extends ApplicationSubmission
         $this->assertSame('Abbigail Casper', $submitApp['primary_contact_name']);
         $this->assertSame('0484371494', $submitApp['primary_contact_number']);
         $this->assertSame(6, $submitApp['primary_employed_years']);
-        $this->assertSame(82, $submitApp['primary_employed_months']);
+        $this->assertSame(10, $submitApp['primary_employed_months']);
     }
 
     /** @test */
@@ -294,7 +298,7 @@ final class SubmitApplicationTest extends ApplicationSubmission
         $this->assertSame('Tamagotchi', $submitApp['primary_contact_name']);
         $this->assertSame('0484371494', $submitApp['primary_contact_number']);
         $this->assertSame(6, $submitApp['primary_employed_years']);
-        $this->assertSame(82, $submitApp['primary_employed_months']);
+        $this->assertSame(10, $submitApp['primary_employed_months']);
     }
 
     /** @test */

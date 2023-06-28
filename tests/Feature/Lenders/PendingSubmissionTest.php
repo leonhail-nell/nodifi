@@ -58,13 +58,6 @@ class PendingSubmissionTest extends TenantedTestCase
         // Secured submission types
         //
 
-        yield 'MoneyPlace - Secured' => [
-            LenderSlug::MoneyPlace,
-            'consumer',
-            'secured',
-            SubmitMoneyPlace::class,
-        ];
-
         yield 'Morris - Secured' => [
             LenderSlug::Morris,
             'commercial',
@@ -130,6 +123,13 @@ class PendingSubmissionTest extends TenantedTestCase
             'consumer',
             'unsecured',
             SubmitWisr::class,
+        ];
+
+        yield 'MoneyPlace - Unsecured' => [
+            LenderSlug::MoneyPlace,
+            'consumer',
+            'unsecured',
+            SubmitMoneyPlace::class,
         ];
     }
 }

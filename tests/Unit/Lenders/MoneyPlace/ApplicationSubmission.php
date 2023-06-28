@@ -29,7 +29,7 @@ abstract class ApplicationSubmission extends TenantedTestCase
         parent::setUp();
 
         $this->traveler = SubmissionTraveler::make(
-            Application::firstWhere('guid', SubmittableConsumerApplicationsTestSeeder::APPLICATION_SECURED_MONEY_PLACE)
+            Application::firstWhere('guid', SubmittableConsumerApplicationsTestSeeder::APPLICATION_UNSECURED_MONEY_PLACE)
         );
     }
 }

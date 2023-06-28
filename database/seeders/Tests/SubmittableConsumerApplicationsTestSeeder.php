@@ -55,8 +55,6 @@ class SubmittableConsumerApplicationsTestSeeder extends Seeder
 
     public const APPLICATION_SECURED_PEPPER = '88d67be1-f4d8-4ae5-bd79-164516520a71';
 
-    public const APPLICATION_SECURED_MONEY_PLACE = '5968bc33-1377-4e5c-870f-ab74285f0c88';
-
     public const APPLICATION_SECURED_MONEY_3 = '65a1ebf3-f31a-46f0-89da-f86609101a65';
 
     public const APPLICATION_SECURED_FINANCE_ONE = '8c938f57-dec4-45bc-a3db-df2dfc7c091e';
@@ -78,7 +76,6 @@ class SubmittableConsumerApplicationsTestSeeder extends Seeder
         $this->seedApplication($user, static::APPLICATION_SECURED_WISR, 'nod-asset-wisr-auto', LoanType::assetFinance());
         $this->seedApplication($user, static::APPLICATION_UNSECURED_WISR, 'nod-personal-wisr');
         $this->seedApplication($user, static::APPLICATION_SECURED_PEPPER, 'nod-asset-pepper-consumer', LoanType::assetFinance());
-        $this->seedApplication($user, static::APPLICATION_SECURED_MONEY_PLACE, 'api-money-place', LoanType::assetFinance());
         $this->seedApplication($user, static::APPLICATION_SECURED_MONEY_3, 'api-secured-money-3', LoanType::assetFinance());
         $this->seedApplication($user, static::APPLICATION_SECURED_FINANCE_ONE, 'api-finance-one', LoanType::assetFinance());
         $this->seedApplication($user, static::APPLICATION_UNSECURED_MONEY_PLACE, 'api-money-place');

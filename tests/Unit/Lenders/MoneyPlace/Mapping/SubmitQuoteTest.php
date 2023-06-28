@@ -72,6 +72,10 @@ final class SubmitQuoteTest extends ApplicationSubmission
     public function it_maps_the_purpose_to_purchase_kind_when_secured_and_vehicle_condition_is_new(): void
     {
         $application = $this->traveler->getApplication();
+        $application->loan->update([
+            'loan_type' => (string) LoanType::assetFinance(),
+            'personal_loan_reason' => null,
+        ]);
         $application->purchases->first()->update([
             'kind_id' => (string) PurchaseKind::motorVehicle(),
             'condition' => (string) Condition::new(),
@@ -146,6 +150,8 @@ final class SubmitQuoteTest extends ApplicationSubmission
         $application = $this->traveler->getApplication();
         $application->loan->update([
             'sale_type' => (string) SaleType::dealer(),
+            'loan_type' => (string) LoanType::assetFinance(),
+            'personal_loan_reason' => null,
         ]);
         $application->purchases->first()->update([
             'kind_id' => (string) PurchaseKind::motorVehicle(),
@@ -165,6 +171,10 @@ final class SubmitQuoteTest extends ApplicationSubmission
     public function it_correctly_sets_asset_year_between_2000_2021(int $year, int $expected): void
     {
         $application = $this->traveler->getApplication();
+        $application->loan->update([
+            'loan_type' => (string) LoanType::assetFinance(),
+            'personal_loan_reason' => null,
+        ]);
         $application->purchases->first()->update([
             'year_of_manufacture' => $year,
         ]);

@@ -133,7 +133,7 @@ class ConnectorTypesSeeder extends Seeder
                 'description' => 'Submit a Money Place finance application.',
                 'slug' => 'connector-submission-money-place',
                 'lender_submission_flow_slug' => 'lender-submission-money-place',
-                'features' => ConnectorTypeFeature::ConsumerSecured->value,
+                'features' => ConnectorTypeFeature::ConsumerUnsecured->value,
                 'active' => true,
             ],
             [

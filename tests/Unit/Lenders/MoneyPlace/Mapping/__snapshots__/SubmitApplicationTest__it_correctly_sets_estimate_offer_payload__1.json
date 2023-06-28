@@ -12,7 +12,6 @@
     "assets_superannuation": 0,
     "asset_stored_address": "6 Halton Place Balcatta Western Australia 6021 Australia",
     "assets_vehicles": 0,
-    "asset_type": "Car",
     "asset_year": "2021",
     "bank_statements_doc_id": "111111111",
     "covid_impact": [
@@ -69,7 +68,7 @@
     "primary_business_name": "Vianca's Corporation For Company",
     "primary_contact_name": "Abbigail Casper",
     "primary_contact_number": "0484371494",
-    "primary_employed_months": 82,
+    "primary_employed_months": 10,
     "primary_employed_years": 6,
     "primary_employment_status": "full time",
     "primary_hours": true,
