@@ -5,8 +5,10 @@ namespace Tests\Feature\Lenders\Requests\SubmitApplication;
 use App\Lenders\Integrations\Plenti\Requests\SubmitApplicationRequest;
 use App\Models\Application\Application;
 use App\Models\Application\Expense;
+use App\Models\Application\Income;
 use App\Models\Application\Liability;
 use App\Models\Application\Person;
+use App\Nodifi\Enum\Kinds\Part as PartKind;
 use App\Nodifi\Enum\Values\ResidentialSituation;
 use Database\Seeders\Tests\SubmittableConsumerApplicationsTestSeeder;
 use Illuminate\Support\Carbon;
@@ -263,6 +265,54 @@ class PlentiTest extends TenantedTestCase
         $request = new SubmitApplicationRequest($application);
 
         $this->assertSame($expected, data_get($request->defaultData(), 'Application.housing.ownershipStatus'));
+    }
+
+    /** @test */
+    public function it_sets_correctly_primary_applicant_net_income(): void
+    {
+        $application = Application::firstWhere('guid', SubmittableConsumerApplicationsTestSeeder::APPLICATION_SECURED_PLENTI);
+        $application->businesses()->delete();
+        $application->primaryApplicant()->incomes()->delete();
+
+        $application->primaryApplicant()->incomes()->save(
+            Income::factory()->currentPaygEmployment()->make([
+                'net_monthly_amount' => 12345,
+            ])
+        )->application()->associate($application)->save();
+
+        $request = new SubmitApplicationRequest($application);
+
+        $this->assertSame('12345', data_get($request->defaultData(), 'Application.income.netIncome'));
+    }
+
+    /** @test */
+    public function it_sets_correctly_nbs_net_income(): void
+    {
+        $application = Application::firstWhere('guid', SubmittableConsumerApplicationsTestSeeder::APPLICATION_SECURED_PLENTI);
+        $application->businesses()->delete();
+        $application->incomes()->delete();
+
+        $application->parts->last()->forceFill([
+            'kind_id' => (string) PartKind::nonBorrowingSpouse(),
+            'priority' => 0,
+        ])->save();
+
+        $application->primaryApplicant()->incomes()->save(
+            Income::factory()->currentPaygEmployment()->make([
+                'net_monthly_amount' => 12345,
+            ])
+        )->application()->associate($application)->save();
+
+        $application->getNonBorrower()->incomes()->save(
+            Income::factory()->currentPaygEmployment()->make([
+                'net_monthly_amount' => 54321,
+            ])
+        )->application()->associate($application)->save();
+
+        $request = new SubmitApplicationRequest($application);
+
+        $this->assertSame('12345', data_get($request->defaultData(), 'Application.income.netIncome'));
+        $this->assertSame('54321', data_get($request->defaultData(), 'Application.income.spouseNetIncome'));
     }
 
     private function requestFromApplication($application)
