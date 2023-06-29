@@ -110,5 +110,7 @@
 @endtask
 
 @task('hydrate-flows', ['on' => 'primary'])
+  cd {{ $docRoot }}
+
   {{ $PHP }} artisan tenants:hydrate-flows
 @endtask
