@@ -102,9 +102,13 @@
     {{ $PHP }} artisan flow:config --tenants={{ $tenant }} --id={{ $flow }}
   @else
     {{ logMessage("Configuring flows 1 through {$count} for tenant {$tenant}...")}}
-    
+
     for i in {1..{{ $count }}}; do
       {{ $PHP }} artisan flow:config --tenants={{ $tenant }} --id=$i
     done
   @endif
+@endtask
+
+@task('hydrate-flows', ['on' => 'primary'])
+  {{ $PHP }} artisan tenants:hydrate-flows
 @endtask
