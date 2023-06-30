@@ -79,7 +79,7 @@ class RunQuoteRequest extends \App\Lenders\Requests\LenderQuoteRequest
                 'isCurrent' => true,
             ],
             'housing' => [
-                'ownershipStatus' => OwnershipStatus::fromNodifi($occupancy->residential_situation)->label ?? null,
+                'ownershipStatus' => OwnershipStatus::fromNodifi($occupancy->residential_situation)->value ?? null,
             ],
             'extraFields' => [
                 'brokerage' => OriginationFee::make(
