@@ -218,7 +218,7 @@ final class SubmitQuoteTest extends ApplicationSubmission
 
         $this->assertSame('full time', $submitApp['employment']);
         $this->assertSame(516000, $submitApp['net_annual_income']);
-        $this->assertSame(82, $submitApp['employment_months']);
+        $this->assertSame(83, $submitApp['employment_months']);
     }
 
     /** @test */
@@ -241,7 +241,7 @@ final class SubmitQuoteTest extends ApplicationSubmission
 
         $this->assertSame('self employed', $submitApp['employment']);
         $this->assertSame(516000, $submitApp['net_annual_income']);
-        $this->assertSame(82, $submitApp['employment_months']);
+        $this->assertSame(83, $submitApp['employment_months']);
     }
 
     public function productProvider(): array

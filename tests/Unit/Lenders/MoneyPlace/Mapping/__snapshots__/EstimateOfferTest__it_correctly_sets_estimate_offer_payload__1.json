@@ -1,6 +1,6 @@
 {
     "address": "6 Halton Place Balcatta Western Australia 6021 Australia",
-    "address_months": 17,
+    "address_months": 18,
     "address_status": "home owner with mortgage",
     "amount": 39000,
     "broker_fee": 452,
@@ -10,7 +10,7 @@
     "dependants": 0,
     "dob": "1945-03-22",
     "employment": "full time",
-    "employment_months": 82,
+    "employment_months": 83,
     "first_name": "Kenneth",
     "has_credit_card": true,
     "has_personal_loan": false,

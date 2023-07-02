@@ -198,21 +198,10 @@ return [
 
     'to' => [
 
-        /*
-         * override
-         *
-         * Can be used during testing to override all 'to' addresses (I haven't added the override to all implementations yet, but we will do this as we go)
-         * SHOULD ALWAYS BE false on production, so mails go to where they are configured to go
-         *
-         */
-
         'override' => [
             'on' => env('MAIL_TO_OVERRIDE_ON', false),
             'address' => env('MAIL_TO_OVERRIDE_ADDRESS', 'dev.positivegroup@gmail.com'),
         ],
-
-        //
-
         'admin' => [
             [
                 'address' => 'dave.longbottom+test.admin@positive.group.com.au',
@@ -228,32 +217,12 @@ return [
                 'address' => 'dave.longbottom+test.web@positive.group.com.au',
                 'name' => 'Test Web',
             ],
-            /*
-            [
-                'address' => 'mary.tapar@positivelendingsolutions.com.au',
-                'name' => 'Joy',
-            ],
-            [
-                'address' => 'vianca.aquino@positivegroup.com.au',
-                'name' => 'Vianca',
-            ],
-*/
         ],
         'salesforce_support' => [
             [
                 'address' => 'dave.longbottom+test.salesforce@positive.group.com.au',
                 'name' => 'Test Salesforce',
             ],
-            /*
-            [
-                'address' => 'jesfer.baculod@positive.group.com.au',
-                'name' => 'Jesfer',
-            ],
-            [
-                'address' => 'rex.david@positive.group.com.au',
-                'name' => 'Rex',
-            ],
-*/
         ],
 
         'web_dev_support' => [

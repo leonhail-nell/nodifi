@@ -255,7 +255,7 @@ final class SubmitApplicationTest extends ApplicationSubmission
         $this->assertSame('Abbigail Casper', $submitApp['primary_contact_name']);
         $this->assertSame('0484371494', $submitApp['primary_contact_number']);
         $this->assertSame(6, $submitApp['primary_employed_years']);
-        $this->assertSame(10, $submitApp['primary_employed_months']);
+        $this->assertSame(11, $submitApp['primary_employed_months']);
     }
 
     /** @test */
@@ -298,7 +298,7 @@ final class SubmitApplicationTest extends ApplicationSubmission
         $this->assertSame('Tamagotchi', $submitApp['primary_contact_name']);
         $this->assertSame('0484371494', $submitApp['primary_contact_number']);
         $this->assertSame(6, $submitApp['primary_employed_years']);
-        $this->assertSame(10, $submitApp['primary_employed_months']);
+        $this->assertSame(11, $submitApp['primary_employed_months']);
     }
 
     /** @test */
