@@ -2,7 +2,7 @@
 import { TickFlick } from '@/Components/TickFlick';
 import { Head } from '@inertiajs/vue3';
 
-defineProps<{ users: App.Data.UserData[]; success: boolean }>();
+defineProps<{ users: App.Data.UserListData[]; success: boolean }>();
 </script>
 
 <template>

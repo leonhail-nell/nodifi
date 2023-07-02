@@ -11,7 +11,7 @@ import { onMounted } from 'vue';
 
 defineProps<{
   scenarios: Paginator<App.Data.Scenarios.ScenarioData>;
-  users: Array<App.Data.UserData>;
+  users: Array<App.Data.UserListData>;
 }>();
 
 const { toastErrors } = useErrors();

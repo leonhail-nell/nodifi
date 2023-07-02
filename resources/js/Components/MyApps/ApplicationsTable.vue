@@ -13,7 +13,7 @@ import { onMounted } from 'vue';
 withDefaults(
   defineProps<{
     applications: Paginator<App.Data.Applications.ApplicationData>;
-    users: Array<App.Data.UserData>;
+    users: Array<App.Data.UserListData>;
     items: Array<MenuItem>;
     hideSubmitted?: boolean;
     hideArchived?: boolean;

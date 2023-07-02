@@ -15,7 +15,7 @@ import { onMounted } from 'vue';
 
 defineProps<{
   quotes: Paginator<App.Data.Quotes.QuoteSettingData>;
-  users: Array<App.Data.UserData>;
+  users: Array<App.Data.UserListData>;
 }>();
 
 const confirm = useConfirm();

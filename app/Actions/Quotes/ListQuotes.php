@@ -4,17 +4,12 @@ declare(strict_types=1);
 
 namespace App\Actions\Quotes;
 
-use App\Actions\Users\GetAccessibleUsers;
 use App\Data\Quotes\QuoteSettingData;
 use App\Http\Requests\Pages\ListApplicationsRequest;
 use App\Models\Application\QuoteSetting;
 
 class ListQuotes
 {
-    public function __construct(private GetAccessibleUsers $getAccessibleUsers)
-    {
-    }
-
     /**
      * @return \Spatie\LaravelData\PaginatedDataCollection<array-key, \App\Data\Quotes\QuoteSettingData>
      */

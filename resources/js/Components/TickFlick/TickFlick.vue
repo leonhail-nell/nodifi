@@ -14,7 +14,7 @@ import { Requirement } from './RequirementsStep.vue';
 
 const { user } = useSharedData();
 
-const props = defineProps<{ users: App.Data.UserData[]; success: boolean }>();
+const props = defineProps<{ users: App.Data.UserListData[]; success: boolean }>();
 
 const form = useForm('post', route('inertia.tickflick.store'), {
   group_id: null,

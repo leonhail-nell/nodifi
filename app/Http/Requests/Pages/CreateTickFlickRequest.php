@@ -4,15 +4,10 @@ declare(strict_types=1);
 
 namespace App\Http\Requests\Pages;
 
-use App\Actions\Users\GetAccessibleUsers;
 use Illuminate\Foundation\Http\FormRequest;
 
 class CreateTickFlickRequest extends FormRequest
 {
-    public function __construct(private GetAccessibleUsers $getAccessibleUsers)
-    {
-    }
-
     public function attributes()
     {
         return [

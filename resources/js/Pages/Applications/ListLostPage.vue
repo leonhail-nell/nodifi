@@ -4,7 +4,7 @@ import { Paginator } from '@/Types';
 
 defineProps<{
   applications: Paginator<App.Data.Applications.ApplicationData>;
-  users: Array<App.Data.UserData>;
+  users: Array<App.Data.UserListData>;
 }>();
 </script>
 

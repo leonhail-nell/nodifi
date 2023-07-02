@@ -8,7 +8,7 @@ import { ref } from 'vue';
 const props = defineProps<{
   defaultNameFilter?: string;
   defaultUserFilter?: string;
-  users: Array<App.Data.UserData>;
+  users: Array<App.Data.UserListData>;
 }>();
 
 const emits = defineEmits<{

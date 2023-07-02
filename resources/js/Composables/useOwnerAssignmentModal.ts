@@ -6,7 +6,7 @@ import { computed } from 'vue';
 
 export function useOwnerAssignmentModal(
   currentUser: App.Data.UserData,
-  users: App.Data.UserData[],
+  users: App.Data.UserListData[],
   onClose: (options: DynamicDialogCloseOptions) => void
 ) {
   const dialog = useDialog();

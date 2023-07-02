@@ -1,0 +1,27 @@
+<?php
+
+namespace App\Data;
+
+use App\User;
+use Spatie\LaravelData\Data;
+
+class UserListData extends Data
+{
+    public function __construct(
+        public int $id,
+        public string $name,
+        public string $username,
+        public string $email,
+    ) {
+    }
+
+    public static function fromUser(User $user): UserListData
+    {
+        return new self(
+            $user->id,
+            $user->name,
+            $user->username,
+            $user->email,
+        );
+    }
+}

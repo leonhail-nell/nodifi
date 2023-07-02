@@ -15,7 +15,7 @@ const props = defineProps<{
   totalSubmittedApplications: number;
   totalApprovedApplications: number;
   totalCommittedApplications: number;
-  users: Array<App.Data.UserData>;
+  users: Array<App.Data.UserListData>;
 }>();
 
 const columns = computed(() => ({

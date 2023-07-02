@@ -4,17 +4,12 @@ declare(strict_types=1);
 
 namespace App\Actions\Scenarios;
 
-use App\Actions\Users\GetAccessibleUsers;
 use App\Data\Scenarios\ScenarioData;
 use App\Http\Requests\Pages\ListApplicationsRequest;
 use App\Models\Application\Application;
 
 class ListScenarios
 {
-    public function __construct(private GetAccessibleUsers $getAccessibleUsers)
-    {
-    }
-
     /**
      * @return \Spatie\LaravelData\PaginatedDataCollection<array-key, \App\Data\Scenarios\ScenarioData>
      */

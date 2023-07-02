@@ -4,19 +4,18 @@ declare(strict_types=1);
 
 namespace App\Actions\Users;
 
-use App\Data\UserData;
+use App\Data\UserListData;
 use App\User;
 
 class GetAccessibleUsers
 {
     /**
-     * @return \Spatie\LaravelData\DataCollection<array-key, \App\Data\UserData>
+     * @return \Spatie\LaravelData\DataCollection<array-key, \App\Data\UserListData>
      */
     public function __invoke(User $user)
     {
-        return UserData::collection(User::with('groups', 'userSetting')
+        return UserListData::collection(User::query()
             ->active()
-            ->whereHas('userSetting')
             ->accessible($user)
             ->orderBy('username')
             ->get()
