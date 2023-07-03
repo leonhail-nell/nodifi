@@ -21,6 +21,9 @@ class KycSearchController
             )
                 ->flatten(1)
                 ->map(fn ($result) => SearchResult::fromProvider($result))
+                ->unique('abn')
+                ->unique('acn')
+                ->values()
                 ->map->toArray();
         } catch (SimpleKycClientException|LoginFailedException $e) {
             return response()->json([
