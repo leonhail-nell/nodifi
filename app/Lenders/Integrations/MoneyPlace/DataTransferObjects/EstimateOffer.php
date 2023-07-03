@@ -146,7 +146,9 @@ class EstimateOffer extends DataTransferObject
             'term' => $application->loan->lender_submission_fields->termYears(),
             'purpose' => $application->loan->isSecured()
                 ? Purpose::fromPurchaseKind($application->purchases->first()->get_kind, $application->purchases->first()->isNew())
-                : Purpose::fromNodifi($application->loan->personal_loan_reason),
+                : ($application->loan->isOtherPersonalLoanReason()
+                    ? $application->loan->lender->moneyPlace->purpose
+                    : Purpose::fromNodifi($application->loan->personal_loan_reason)),
             'title' => $application->primaryApplicant()->title,
             'firstName' => $application->primaryApplicant()->first_name,
             'lastName' => $application->primaryApplicant()->last_name,
@@ -155,11 +157,13 @@ class EstimateOffer extends DataTransferObject
             'email' => $application->primaryApplicant()->email,
             'maritalStatus' => MaritalStatus::fromNodifi($application->primaryApplicant()->marital_status),
             'dependants' => $application->primaryApplicant()->number_of_dependants,
-            'employment' => Employment::fromNodifi($application->primaryApplicant()->current_employment->employment_job_status),
-            'employmentMonths' => $application->primaryApplicant()->current_employment->months_active,
+            'employment' => $application->primaryApplicant()->isUnemployed()
+                ? Employment::unemployed()
+                : Employment::fromNodifi($application->primaryApplicant()->current_income->employment_job_status),
+            'employmentMonths' => $application->primaryApplicant()->current_income->months_active,
             'netAnnualIncome' => NormalisePaymentFrequency::make(
                 Frequency::monthly(),
-                $application->primaryApplicant()->current_employment->net_monthly_amount
+                $application->primaryApplicant()->current_income->net_monthly_amount
             )->toAnnual(),
             'spouseAnnualIncome' => ($spouse = $application->people->first->isSpouse())
                 ? $spouse->incomes->filter->isCurrent()->bcsum(

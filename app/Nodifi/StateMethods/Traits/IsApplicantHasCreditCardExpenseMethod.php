@@ -6,6 +6,6 @@ trait IsApplicantHasCreditCardExpenseMethod
 {
     protected function isApplicantHasCreditCardExpenseMethod()
     {
-        return $this->app->purchases->first()?->isVendorKnown() ?: false;
+        return $this->app->primaryApplicant()->hasCreditCard() ?: false;
     }
 }

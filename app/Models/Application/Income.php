@@ -355,4 +355,11 @@ class Income extends Model
             get: fn ($value) => Date::parse($this->end_date)->diffInMonths(Date::parse($this->start_date))
         );
     }
+
+    public function occupation(): Attribute
+    {
+        return Attribute::make(
+            get: fn ($value) => $this->isSelfEmployed() ? $this->nature_of_business : $this->job_title
+        );
+    }
 }

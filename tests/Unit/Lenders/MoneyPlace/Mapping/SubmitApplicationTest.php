@@ -9,7 +9,6 @@ use App\Models\Application\Asset;
 use App\Models\Application\Expense;
 use App\Models\Application\Income;
 use App\Nodifi\Enum\Kinds\Asset as AssetKind;
-use App\Nodifi\Enum\Values\Frequency;
 use App\Nodifi\Enum\Values\LoanType;
 use App\Nodifi\Enum\Values\PersonalLoanReason;
 use Illuminate\Support\Arr;
@@ -229,7 +228,7 @@ final class SubmitApplicationTest extends ApplicationSubmission
                 'employment_contact_person' => 'Abbigail Casper',
                 'job_title' => 'Developer',
                 'employment_job_status' => 'Full-Time',
-                'employment_contact_phone' => '0484371494',
+                'employment_contact_phone' => '0284371494',
                 'net_monthly_amount' => '43000',
                 'lender' => [
                     'moneyPlace' => [
@@ -253,7 +252,7 @@ final class SubmitApplicationTest extends ApplicationSubmission
         $this->assertSame('Developer', $submitApp['primary_occupation']);
         $this->assertSame('Payg Company Corp', $submitApp['primary_business_name']);
         $this->assertSame('Abbigail Casper', $submitApp['primary_contact_name']);
-        $this->assertSame('0484371494', $submitApp['primary_contact_number']);
+        $this->assertSame('0284371494', $submitApp['primary_contact_number']);
         $this->assertSame(6, $submitApp['primary_employed_years']);
         $this->assertSame(11, $submitApp['primary_employed_months']);
     }
@@ -267,11 +266,10 @@ final class SubmitApplicationTest extends ApplicationSubmission
         $application->primaryApplicant()->incomes()->save(
             Income::factory()->currentSelfEmployed()->create([
                 'business_name' => 'Self Employed Business',
-                'income_period' => (string) Frequency::monthly(),
-                'employment_contact_person' => 'Tamagotchi',
-                'job_title' => 'Manager',
+                'income_period' => null,
+                'job_title' => null,
+                'nature_of_business' => 'Manager',
                 'employment_job_status' => 'Self-Employed - Sole-Trader',
-                'employment_contact_phone' => '0484371494',
                 'net_monthly_amount' => '43000',
                 'lender' => [
                     'moneyPlace' => [
@@ -295,8 +293,6 @@ final class SubmitApplicationTest extends ApplicationSubmission
         $this->assertSame('accounting', $submitApp['primary_industry']);
         $this->assertSame('Manager', $submitApp['primary_occupation']);
         $this->assertSame('Self Employed Business', $submitApp['primary_business_name']);
-        $this->assertSame('Tamagotchi', $submitApp['primary_contact_name']);
-        $this->assertSame('0484371494', $submitApp['primary_contact_number']);
         $this->assertSame(6, $submitApp['primary_employed_years']);
         $this->assertSame(11, $submitApp['primary_employed_months']);
     }
@@ -316,5 +312,37 @@ final class SubmitApplicationTest extends ApplicationSubmission
 
         $this->assertEmpty($submitApp['credit_cards']);
         $this->assertEmpty($submitApp['loans']);
+    }
+
+    /** @test */
+    public function it_sets_earn_frequency_to_monthly_when_self_employed(): void
+    {
+        $application = $this->traveler->getApplication();
+        $application->incomes()->delete();
+
+        $application->primaryApplicant()->incomes()->save(
+            Income::factory()->currentSelfEmployed()->create([
+                'business_name' => 'Self Employed Business',
+                'income_period' => null,
+                'job_title' => null,
+                'nature_of_business' => 'Manager',
+                'employment_job_status' => 'Self-Employed - Sole-Trader',
+                'net_monthly_amount' => '43000',
+                'lender' => [
+                    'moneyPlace' => [
+                        'covidWfh' => false,
+                        'primaryPermanent' => true,
+                        'primaryHours' => true,
+                        'primaryIndustry' => Industry::accounting(),
+                    ],
+                ],
+                'start_date' => '2016-08-01',
+                'end_date' => null,
+            ])
+        );
+
+        $submitApp = SubmitApplication::fromApplication($application)->toArray();
+
+        $this->assertSame('monthly', $submitApp['incomes'][0]['earn_frequency']);
     }
 }

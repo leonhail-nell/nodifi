@@ -361,4 +361,9 @@ class Loan extends Model
                 )->toMonthly()
             ));
     }
+
+    public function isOtherPersonalLoanReason(): bool
+    {
+        return PersonalLoanReason::tryFrom($this->personal_loan_reason)?->equals(PersonalLoanReason::other()) ?: false;
+    }
 }

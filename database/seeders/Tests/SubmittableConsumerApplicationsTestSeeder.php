@@ -170,7 +170,7 @@ class SubmittableConsumerApplicationsTestSeeder extends Seeder
                 'country' => 'Australia',
             ];
             $netMonthlyAmount = 50000;
-            $employmentContactPhone = '0484371494';
+            $employmentContactPhone = '0284371494';
         }
 
         $incomeStartDate = '2016-08-01';

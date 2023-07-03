@@ -440,10 +440,12 @@ class Person extends Model implements Nameable
         ]);
     }
 
-    protected function currentEmployment(): Attribute
+    protected function currentIncome(): Attribute
     {
         return Attribute::make(
-            get: fn ($value) => $this->incomes->filter(fn (Income $income) => $income->isCurrent() && $income->isEmployed())->first(),
+            get: fn ($value) => $this->isUnemployed()
+                ? $this->incomes->filter(fn (Income $income) => $income->isCurrent() && ! $income->isEmployed())->first()
+                : $this->incomes->filter(fn (Income $income) => $income->isCurrent() && $income->isEmployed())->first(),
         );
     }
 
@@ -521,12 +523,5 @@ class Person extends Model implements Nameable
     public function isUnemployed(): bool
     {
         return $this->incomes->filter(fn (Income $income) => $income->isCurrent() && ! $income->isEmployed())->isNotEmpty();
-    }
-
-    protected function currentUnemployedIncome(): Attribute
-    {
-        return Attribute::make(
-            get: fn ($value) => $this->incomes->filter(fn (Income $income) => $income->isCurrent() && ! $income->isEmployed())->first(),
-        );
     }
 }

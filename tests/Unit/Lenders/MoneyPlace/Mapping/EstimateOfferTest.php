@@ -101,6 +101,25 @@ final class EstimateOfferTest extends ApplicationSubmission
     }
 
     /** @test */
+    public function it_maps_the_purpose_to_lender_field_purpose_when_loan_reason_is_other(): void
+    {
+        $application = $this->traveler->getApplication();
+        $application->purchases()->delete();
+        $application->loan->update([
+            'loan_type' => (string) LoanType::unsecured(),
+            'personal_loan_reason' => (string) PersonalLoanReason::other(),
+            'lender' => [
+                'moneyPlace' => [
+                    'purpose' => Purpose::debtConsolidation(),
+                ],
+            ],
+        ]);
+        $estimateOffer = EstimateOffer::fromApplication($application);
+
+        EnumAssertions::assertSameEnum(Purpose::debtConsolidation(), $estimateOffer->purpose);
+    }
+
+    /** @test */
     public function it_correctly_computes_the_spouse_annual_income(): void
     {
         $application = $this->traveler->getApplication();

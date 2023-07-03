@@ -33,7 +33,7 @@ class Income extends DataTransferObject
         return new static([
             'source' => IncomeSource::fromNodifi($income->income_kind),
             'earn' => $income->net_monthly_amount,
-            'earnFrequency' => $income->income_period,
+            'earnFrequency' => Frequency::monthly(),
         ]);
     }
 

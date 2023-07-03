@@ -104,7 +104,9 @@ class RunQuote extends DataTransferObject
             'term' => $application->loan->requested_term_months,
             'purpose' => $application->loan->isSecured()
                 ? Purpose::fromPurchaseKind($application->purchases->first()->get_kind, $application->purchases->first()->isNew())
-                : Purpose::fromNodifi($application->loan->personal_loan_reason),
+                : ($application->loan->isOtherPersonalLoanReason()
+                    ? Purpose::homeImprovement()
+                    : Purpose::fromNodifi($application->loan->personal_loan_reason)),
             'dob' => $application->primaryApplicant()->date_of_birth,
             'mobile' => $application->primaryApplicant()->mobile_phone,
             'email' => $application->primaryApplicant()->email,
@@ -112,19 +114,12 @@ class RunQuote extends DataTransferObject
             'dependants' => $application->primaryApplicant()->number_of_dependants,
             'employment' => $application->primaryApplicant()->isUnemployed()
                 ? Employment::unemployed()
-                : Employment::fromNodifi($application->primaryApplicant()->current_employment->employment_job_status),
-            'employmentMonths' => $application->primaryApplicant()->isUnemployed()
-                ? $application->primaryApplicant()->current_unemployed_income->months_active
-                : $application->primaryApplicant()->current_employment->months_active,
-            'netAnnualIncome' => $application->primaryApplicant()->isUnemployed()
-                ? NormalisePaymentFrequency::make(
-                    Frequency::monthly(),
-                    $application->primaryApplicant()->current_unemployed_income->net_monthly_amount
-                )->toAnnual()
-                : NormalisePaymentFrequency::make(
-                    Frequency::monthly(),
-                    $application->primaryApplicant()->current_employment->net_monthly_amount
-                )->toAnnual(),
+                : Employment::fromNodifi($application->primaryApplicant()->current_income->employment_job_status),
+            'employmentMonths' => $application->primaryApplicant()->current_income->months_active,
+            'netAnnualIncome' => NormalisePaymentFrequency::make(
+                Frequency::monthly(),
+                $application->primaryApplicant()->current_income->net_monthly_amount
+            )->toAnnual(),
             'savings' => $application->primaryApplicant()->assets->filter->isSavings()->sum('asset_value'),
             'creditCardBalance' => $application->primaryApplicant()->liabilities->filter->isCardsCredit()->sum('amount_owing'),
             'personalLoanBalance' => $application->primaryApplicant()->liabilities->filter->isUnsecuredPersonalLoan()->sum('amount_owing'),

@@ -7,6 +7,7 @@ namespace App\DataTransferObjects\Lender;
 use App\DataTransferObjects\Lender;
 use App\Lenders\Integrations\FinanceOne\DataTransferObjects\Fields\Loan as FinanceOneLoan;
 use App\Lenders\Integrations\Money3\DataTransferObjects\Fields\Loan as Money3Loan;
+use App\Lenders\Integrations\MoneyPlace\DataTransferObjects\Fields\Loan as MoneyPlaceLoan;
 
 /**
  * @see \App\Models\Application\Loan
@@ -16,4 +17,6 @@ class Loan extends Lender
     public FinanceOneLoan $financeOne;
 
     public Money3Loan $money3;
+
+    public MoneyPlaceLoan $moneyPlace;
 }
