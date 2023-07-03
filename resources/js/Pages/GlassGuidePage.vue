@@ -4,7 +4,6 @@ import useInertiaReloads from '@/Composables/useInertiaReloads';
 import { getTradeValues, getVehicleDetails, getVehicleSpecifications } from '@/Services/glassGuide';
 import { Option } from '@/Types/types';
 import { Head, router } from '@inertiajs/vue3';
-import { NodText } from '@positivegroup/nodifi-component-library';
 import Dialog from 'primevue/dialog';
 import { computed, ref } from 'vue';
 
@@ -157,10 +156,10 @@ function onUpdateKilometers() {
               <div v-for="([key, value], idx) in getVehicleSpecifications(autoDetailsSpecification)" :key="idx">
                 <div class="flex flex-row">
                   <div class="w-1/2">
-                    <NodText class="text-neutral-dark-1" type="display6">{{ key }}</NodText>
+                    <div class="text-sm font-bold text-gray-700">{{ key }}</div>
                   </div>
                   <div class="w-1/2 text-left">
-                    <NodText class="text-neutral-dark-1" type="heading5">{{ value }}</NodText>
+                    <div class="text-sm text-gray-700">{{ value }}</div>
                   </div>
                 </div>
               </div>
