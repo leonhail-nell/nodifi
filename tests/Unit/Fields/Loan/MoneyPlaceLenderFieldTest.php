@@ -30,11 +30,13 @@ class MoneyPlaceLenderFieldTest extends TenantedTestCase
             'lender' => [
                 'moneyPlace' => [
                     'purpose' => Purpose::debtConsolidation(),
+                    'term' => 3,
                 ],
             ],
         ]);
 
         EnumAssertions::assertSameEnum(Purpose::debtConsolidation(), $loan->lender->moneyPlace->purpose);
+        $this->assertSame(3, $loan->lender->moneyPlace->term);
 
         $this->assertMatchesJsonSnapshot($loan->lender->moneyPlace->toArray());
     }
@@ -47,15 +49,18 @@ class MoneyPlaceLenderFieldTest extends TenantedTestCase
             'lender' => [
                 'moneyPlace' => [
                     'purpose' => Purpose::debtConsolidation(),
+                    'term' => 3,
                 ],
             ],
         ]);
 
         $loan->lender->moneyPlace->purpose = Purpose::wedding();
+        $loan->lender->moneyPlace->term = 5;
 
         $loan->save();
 
         EnumAssertions::assertSameEnum(Purpose::wedding(), $loan->lender->moneyPlace->purpose);
+        $this->assertSame(5, $loan->lender->moneyPlace->term);
     }
 
     /** @test */
@@ -65,6 +70,7 @@ class MoneyPlaceLenderFieldTest extends TenantedTestCase
             'lender' => [
                 'moneyPlace' => [
                     'purpose' => Purpose::debtConsolidation(),
+                    'term' => 3,
                 ],
             ],
         ]);
@@ -72,14 +78,18 @@ class MoneyPlaceLenderFieldTest extends TenantedTestCase
         $this->assertInstanceOf(LenderLoan::class, $loan->lender);
 
         EnumAssertions::assertSameEnum(Purpose::debtConsolidation(), $loan->lender->moneyPlace->purpose);
+        $this->assertSame(3, $loan->lender->moneyPlace->term);
 
         $loan->lender->moneyPlace->purpose = null;
+        $loan->lender->moneyPlace->term = null;
 
         $this->assertNull($loan->lender->moneyPlace->purpose);
+        $this->assertNull($loan->lender->moneyPlace->term);
 
         $loan->save();
 
         $this->assertNull($loan->lender->moneyPlace->purpose);
+        $this->assertNull($loan->lender->moneyPlace->term);
     }
 
     /** @test */
@@ -101,5 +111,6 @@ class MoneyPlaceLenderFieldTest extends TenantedTestCase
 
         $this->assertInstanceOf(LenderLoan::class, $loan->lender);
         $this->assertNull($loan->lender->moneyPlace->purpose);
+        $this->assertNull($loan->lender->moneyPlace->term);
     }
 }

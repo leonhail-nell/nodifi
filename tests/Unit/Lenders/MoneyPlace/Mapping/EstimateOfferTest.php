@@ -111,6 +111,7 @@ final class EstimateOfferTest extends ApplicationSubmission
             'lender' => [
                 'moneyPlace' => [
                     'purpose' => Purpose::debtConsolidation(),
+                    'term' => 3,
                 ],
             ],
         ]);

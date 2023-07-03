@@ -12,10 +12,13 @@ class Loan extends DataTransferObject implements BuildsFromAttributes
 {
     public ?Purpose $purpose;
 
+    public ?int $term;
+
     public static function fromAttribute(array $lender, array $parameters): self
     {
         return new static([
             'purpose' => Purpose::tryFrom($lender['purpose'] ?? null),
+            'term' => $lender['term'] ?? null,
         ]);
     }
 
@@ -27,6 +30,7 @@ class Loan extends DataTransferObject implements BuildsFromAttributes
     {
         return [
             'purpose' => (string) $this->purpose,
+            'term' => $this->term,
         ];
     }
 }

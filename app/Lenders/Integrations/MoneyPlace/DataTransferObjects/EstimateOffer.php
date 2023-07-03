@@ -131,7 +131,6 @@ class EstimateOffer extends DataTransferObject
             'purpose' => Purpose::from($parameters['purpose']),
             'savings' => Money::make($parameters['savings'] ?? null),
             'spouseAnnualIncome' => Money::make($parameters['spouseAnnualIncome'] ?? null),
-            'term' => $this->term($parameters['term']),
         ]));
     }
 
@@ -143,7 +142,7 @@ class EstimateOffer extends DataTransferObject
                 ? Product::secured()
                 : Product::unsecured(),
             'amount' => $application->loan->lender_submission_fields->totalAmountFinanced->toInteger(),
-            'term' => $application->loan->lender_submission_fields->termYears(),
+            'term' => $application->loan->lender->moneyPlace->term,
             'purpose' => $application->loan->isSecured()
                 ? Purpose::fromPurchaseKind($application->purchases->first()->get_kind, $application->purchases->first()->isNew())
                 : ($application->loan->isOtherPersonalLoanReason()
@@ -257,10 +256,5 @@ class EstimateOffer extends DataTransferObject
         $this->brokerCode = $brokerCode;
 
         return $this;
-    }
-
-    private function term(int $years): int
-    {
-        return DataHelpers::getTheNearestNumber([3, 5, 7], $years);
     }
 }

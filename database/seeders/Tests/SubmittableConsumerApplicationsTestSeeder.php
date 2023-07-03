@@ -209,6 +209,9 @@ class SubmittableConsumerApplicationsTestSeeder extends Seeder
                     'financeOne' => [
                         'productType' => ProductType::conSGol(),
                     ],
+                    'moneyPlace' => [
+                        'term' => 3,
+                    ],
                 ],
             ])
         );

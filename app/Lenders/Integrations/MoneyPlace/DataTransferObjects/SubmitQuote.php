@@ -89,7 +89,6 @@ class SubmitQuote extends DataTransferObject
             'product' => Product::from($parameters['product']),
             'purpose' => Purpose::from($parameters['purpose']),
             'savings' => Money::make($parameters['savings'] ?? null),
-            'term' => $this->term($parameters['term']),
         ]));
     }
 
@@ -101,7 +100,7 @@ class SubmitQuote extends DataTransferObject
                 ? Product::secured()
                 : Product::unsecured(),
             'amount' => $application->loan->lender_submission_fields->requiredLoanAmount,
-            'term' => $application->loan->lender_submission_fields->termMonths,
+            'term' => $application->loan->lender->moneyPlace->term,
             'purpose' => $application->loan->isSecured()
                 ? Purpose::fromPurchaseKind($application->purchases->first()->get_kind, $application->purchases->first()->isNew())
                 : ($application->loan->isOtherPersonalLoanReason()
@@ -170,12 +169,5 @@ class SubmitQuote extends DataTransferObject
         $this->partnerCode = $partnerCode;
 
         return $this;
-    }
-
-    private function term(int $months): int
-    {
-        $years = (int) floor($months / 12);
-
-        return DataHelpers::getTheNearestNumber([3, 5, 7], $years);
     }
 }

@@ -174,8 +174,12 @@ class RunQuote extends DataTransferObject
 
     private function term(int $months): int
     {
-        $years = (int) floor($months / 12);
+        $year = (int) floor($months / 12);
 
-        return DataHelpers::getTheNearestNumber([3, 5, 7], $years);
+        if (in_array($year, [3, 5, 7])) {
+            return $year;
+        }
+
+        return ($year <= 3) ? 3 : 5;
     }
 }
