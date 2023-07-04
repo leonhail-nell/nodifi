@@ -38,8 +38,8 @@ const LogoList = {
   medezi: 'medezi',
   metro: 'metro',
   metro_white: 'metro_white',
-  money3: 'money3',
-  moneyplace: 'moneyplace',
+  'money-3': 'money3',
+  'money-place': 'moneyplace',
   morris: 'morris',
   moula: 'moula',
   moula_white: 'moula_white',
@@ -52,7 +52,7 @@ const LogoList = {
   'now-finance': 'now-finance',
   ondeck: 'ondeck',
   onlineloans: 'onlineloans',
-  'pepper-money': 'pepper-money',
+  pepper: 'pepper-money',
   peppermoney_2: 'peppermoney_2',
   plan: 'plan',
   plenti: 'plenti',
@@ -63,6 +63,7 @@ const LogoList = {
   shift: 'shift',
   shift_white: 'shift_white',
   'society-one': 'society-one',
+  simplekyc: 'simplekyc',
   thornmoney: 'thornmoney',
   thornmoney_2: 'thornmoney_2',
   westpac: 'westpac',
@@ -91,4 +92,24 @@ function fromAssister(assister: App.Data.Applications.AssisterData): LogoType {
   }
 }
 
-export { LogoList, isLogo, fromAssister };
+function fromLenderSlug(slug: string): LogoType {
+  if (isLogo(slug)) {
+    return slug;
+  }
+  return 'nodifi';
+}
+
+function fromConnectorSlug(slug: string): LogoType {
+  if (isLogo(slug)) {
+    return slug;
+  }
+
+  switch (slug) {
+    case 'connector-simple-kyc':
+      return LogoList.simplekyc;
+    default:
+      return LogoList.nodifi;
+  }
+}
+
+export { LogoList, isLogo, fromLenderSlug, fromConnectorSlug, fromAssister };

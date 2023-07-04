@@ -23,6 +23,13 @@ class MoneyPlace extends Credentials
         ]);
     }
 
+    public static function attributes(): array
+    {
+        return [
+            'broker-code' => 'broker code',
+        ];
+    }
+
     public static function default(): self
     {
         return static::make(Arr::only(config('services.money-place'), [

@@ -26,6 +26,13 @@ class Wisr extends Credentials
         ]);
     }
 
+    public static function attributes(): array
+    {
+        return [
+            'partner-id' => 'partner ID',
+        ];
+    }
+
     public static function default(): Credentials
     {
         return static::make([

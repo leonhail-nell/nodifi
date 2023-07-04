@@ -4,9 +4,11 @@ use App\Http\Controllers\Auth;
 use App\Http\Controllers\Pages\ApplicationController;
 use App\Http\Controllers\Pages\GlassGuidePageController;
 use App\Http\Controllers\Pages\HomePageController;
+use App\Http\Controllers\Pages\IntegrationsPageController;
 use App\Http\Controllers\Pages\QuoteController;
 use App\Http\Controllers\Pages\ScenarioController;
 use App\Http\Controllers\Pages\TickFlickController;
+use App\Http\Controllers\Pages\UserPageController;
 use App\Http\Middleware\EncryptCookies;
 use App\Http\Middleware\VerifyCsrfToken;
 use Illuminate\Foundation\Http\Middleware\HandlePrecognitiveRequests;
@@ -58,6 +60,12 @@ Route::middleware(['universal', InitializeTenancyByDomain::class])->group(functi
                     'store',
                 ]);
             });
+            Route::name('settings.')->group(function () {
+                Route::resource('settings/integrations', IntegrationsPageController::class)
+                    ->only(['index', 'destroy', 'update', 'store'])
+                    ->parameter('integrations', 'connector');
+            });
+            Route::get('/settings/user', UserPageController::class)->name('settings.user');
 
             Route::get('applications/drafts', [ApplicationController::class, 'drafts'])->name('applications.drafts');
             Route::get('applications/submissions', [ApplicationController::class, 'submissions'])->name('applications.submissions');

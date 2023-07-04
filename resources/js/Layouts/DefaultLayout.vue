@@ -20,6 +20,7 @@ const selectedNavItem = ref<string | null>(null);
 
 <template>
   <div class="h-screen w-screen">
+    <DynamicDialog></DynamicDialog>
     <Notification />
     <ConfirmDialog :draggable="false">
       <template #accepticon><div></div></template>
@@ -31,7 +32,7 @@ const selectedNavItem = ref<string | null>(null);
     <div
       class="fixed top-0 z-40 flex h-16 w-full shrink-0 items-center gap-x-4 border-b border-gray-100 bg-white px-4 shadow-sm sm:gap-x-6 sm:px-6 lg:px-8"
     >
-      <div class="hidden h-16 w-32 shrink-0 items-center md:flex">
+      <div class="hidden w-32 shrink-0 md:flex">
         <Logo :logo="isLogo(tenant.theme.logo) ? tenant.theme.logo : 'nodifi'" />
       </div>
       <button type="button" class="-m-2.5 p-2.5 text-gray-700" @click="sidebarOpen = !sidebarOpen">
@@ -71,14 +72,14 @@ const selectedNavItem = ref<string | null>(null);
               <MenuItems
                 class="absolute right-0 z-10 mt-4 w-40 origin-top-right rounded-md bg-white py-2 shadow-lg ring-1 ring-gray-900/5 focus:outline-none"
               >
-                <MenuItem v-for="item in userDropdownConfig" :key="item.id" v-slot="{ active }">
+                <MenuItem v-for="item in userDropdownConfig()" :key="item.id" v-slot="{ active }">
                   <Link
                     :href="item.href"
                     :class="[
                       active ? 'bg-gray-200' : '',
                       'block w-full px-3 py-1 text-left text-sm leading-6 text-gray-900',
                     ]"
-                    :method="item.href === 'logout' ? 'post' : 'get'"
+                    :method="item.href === '/logout' ? 'post' : 'get'"
                     as="button"
                     >{{ item.label }}</Link
                   >
@@ -91,7 +92,7 @@ const selectedNavItem = ref<string | null>(null);
     </div>
     <!-- DESKTOP SIDEBAR -->
     <div
-      class="fixed top-16 z-50 h-[calc(100%_-_64px)] w-64 transition-all ease-in-out"
+      class="fixed top-16 z-50 h-[calc(100%_-_57px)] w-64 transition-all ease-in-out"
       :class="[sidebarOpen ? 'translate-x-0' : '-translate-x-full']"
     >
       <div class="h-full overflow-auto bg-white shadow-md">

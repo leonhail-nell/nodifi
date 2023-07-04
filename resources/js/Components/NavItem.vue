@@ -27,18 +27,15 @@ defineExpose({
     <component
       :is="item.linkElement"
       :class="[
-        'p-ripple group flex w-full items-center gap-x-3 rounded-l-md px-2 py-2 text-sm transition-all',
+        'p-ripple group flex w-full items-center gap-x-3 rounded-l-md px-2 py-2 text-base text-gray-800 transition-all',
         'hover:bg-gray-200 hover:text-primary-500',
-        selected === item.id ? 'bg-gray-200 text-gray-800' : 'font-normal text-gray-600',
+        selected === item.id ? 'bg-gray-200' : '',
       ]"
       :href="item.href"
       v-ripple
     >
       <component
-        :class="[
-          ' h-5 w-5 shrink-0 group-hover:text-primary-500',
-          selected === item.id ? 'text-gray-600' : 'text-gray-400',
-        ]"
+        :class="['h-5 w-5 shrink-0 text-gray-400 group-hover:text-primary-500']"
         :is="item.icon"
         v-if="item.icon"
       ></component>
@@ -49,22 +46,19 @@ defineExpose({
   <Disclosure v-else v-slot="{ open }" :default-open="true">
     <DisclosureButton
       :class="[
-        'p-ripple group flex w-full items-center gap-x-3 rounded-md py-2 pl-2 pr-4 text-left text-sm transition-all',
+        'p-ripple group flex w-full items-center gap-x-3 rounded-md py-2 pl-2 pr-4 text-left text-base text-gray-800 transition-all',
         'hover:bg-gray-200 hover:text-primary-500',
-        open ? ' text-gray-800' : 'font-normal text-gray-600',
       ]"
       v-ripple
       as="div"
     >
       <component
-        :class="['h-5 w-5 shrink-0 group-hover:text-primary-500', open ? 'text-gray-600' : 'text-gray-400']"
+        :class="['h-5 w-5 shrink-0 text-gray-400 group-hover:text-primary-500']"
         :is="item.icon"
         v-if="item.icon"
       ></component>
       <span class="flex-1">{{ item.label }}</span>
-      <ChevronDownIcon
-        :class="['h-6 w-6 shrink-0 transition-all', open ? '-rotate-180 text-gray-600' : 'text-gray-400']"
-      />
+      <ChevronDownIcon :class="['h-6 w-6 shrink-0 text-gray-800 transition-all', open ? '-rotate-180' : '']" />
     </DisclosureButton>
 
     <Transition

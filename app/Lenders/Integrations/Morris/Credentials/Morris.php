@@ -20,6 +20,15 @@ class Morris extends Credentials
 
     protected string $brokerPhone;
 
+    public static function attributes(): array
+    {
+        return [
+            'broker-phone' => 'broker phone',
+            'broker-name' => 'broker name',
+            'broker-email' => 'broker email',
+        ];
+    }
+
     public static function default(): Credentials
     {
         return static::make(Arr::only(config('services.morris'), [

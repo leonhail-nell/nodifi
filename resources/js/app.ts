@@ -12,7 +12,7 @@ import 'primevue/resources/primevue.min.css';
 import ToastService from 'primevue/toastservice';
 import Tooltip from 'primevue/tooltip';
 import { DefineComponent, createApp, h } from 'vue';
-import '../../public/css/themes/lara-light-indigo/theme.css';
+import '../../public/css/themes/lara-light/theme.css';
 import { datadog } from './Plugins/datadog';
 import http from './Plugins/http';
 

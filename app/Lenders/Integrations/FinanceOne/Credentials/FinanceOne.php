@@ -27,6 +27,14 @@ class FinanceOne extends Credentials
         ]);
     }
 
+    public static function attributes(): array
+    {
+        return [
+            'x-api-key' => 'API key',
+            'broker-id' => 'broker ID',
+        ];
+    }
+
     public static function default(): self
     {
         return static::make(Arr::only(config('services.finance-one'), [

@@ -16,6 +16,13 @@ class NowFinance extends Credentials
 
     protected string $tokenKey;
 
+    public static function attributes(): array
+    {
+        return [
+            'token-key' => 'token key',
+        ];
+    }
+
     public static function default(): self
     {
         return static::make(Arr::only(config('services.now-finance'), [

@@ -19,6 +19,14 @@ abstract class Plenti extends Credentials
 
     protected string $experience;
 
+    public static function attributes(): array
+    {
+        return [
+            'partner-id' => 'partner ID',
+            'broker-email' => 'broker email',
+        ];
+    }
+
     public function experience(): string
     {
         throw_unless(

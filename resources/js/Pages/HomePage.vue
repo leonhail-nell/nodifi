@@ -6,7 +6,7 @@ import { CheckBadgeIcon, DocumentTextIcon } from '@heroicons/vue/24/outline';
 import { ChatBubbleLeftEllipsisIcon } from '@heroicons/vue/24/solid';
 import { Head, router } from '@inertiajs/vue3';
 import Dropdown from 'primevue/dropdown';
-import { ref } from 'vue';
+import { ref, watch } from 'vue';
 
 const { tenant } = useSharedData();
 
@@ -39,16 +39,25 @@ const stats = ref([
 ]);
 const selectedPeriod = ref<Period>({ id: 3, label: 'Last 12 Months', value: { interval: 1, unit: 'year' } });
 
-const graphData = [
-  Number(props.dashboard.pipeline.review.label),
-  Number(props.dashboard.pipeline.submitted.label),
-  Number(props.dashboard.pipeline.approved.label),
-  Number(props.dashboard.pipeline.committed.label),
-];
+const graphData = ref();
+
+watch(
+  props,
+  () => {
+    graphData.value = [
+      Number(props.dashboard.pipeline.review.label),
+      Number(props.dashboard.pipeline.submitted.label),
+      Number(props.dashboard.pipeline.approved.label),
+      Number(props.dashboard.pipeline.committed.label),
+    ];
+  },
+  { immediate: true }
+);
 
 function onChange(event: Period) {
   router.reload({
     data: event.value,
+    only: ['dashboard'],
   });
   selectedPeriod.value = event;
 }
@@ -63,60 +72,62 @@ function onClickStartApp() {
 </script>
 
 <template>
-  <Head title="Home" />
-  <div class="grid grid-cols-6 gap-6 md:grid-cols-12">
-    <div class="col-span-6 md:col-span-12">
-      <div class="text-4xl font-bold text-gray-800">{{ dashboard.greeting }}</div>
-    </div>
-    <div class="col-span-6 md:col-span-6">
-      <div class="mb-2 flex">
-        <h3 class="bold h-fit self-end text-2xl text-gray-600 drop-shadow-md">Overview</h3>
-        <div class="ml-auto">
-          <Dropdown
-            input-class="w-32"
-            :model-value="selectedPeriod"
-            :options="[
-              { id: 1, label: 'Last 30 Days', value: { interval: 30, unit: 'day' } },
-              { id: 2, label: 'Last 60 Days', value: { interval: 60, unit: 'day' } },
-              { id: 3, label: 'Last 12 Months', value: { interval: 1, unit: 'year' } },
-            ]"
-            option-label="label"
-            class="md:w-14rem w-full"
-            @update:model-value="onChange"
+  <div>
+    <Head title="Home" />
+    <div class="grid grid-cols-6 gap-6 md:grid-cols-12">
+      <div class="col-span-6 md:col-span-12">
+        <div class="text-4xl font-bold text-gray-800">{{ dashboard.greeting }}</div>
+      </div>
+      <div class="col-span-6 md:col-span-6">
+        <div class="mb-2 flex">
+          <h3 class="bold h-fit self-end text-2xl text-gray-600 drop-shadow-md">Overview</h3>
+          <div class="ml-auto">
+            <Dropdown
+              input-class="w-32"
+              :model-value="selectedPeriod"
+              :options="[
+                { id: 1, label: 'Last 30 Days', value: { interval: 30, unit: 'day' } },
+                { id: 2, label: 'Last 60 Days', value: { interval: 60, unit: 'day' } },
+                { id: 3, label: 'Last 12 Months', value: { interval: 1, unit: 'year' } },
+              ]"
+              option-label="label"
+              class="md:w-14rem w-full"
+              @update:model-value="onChange"
+            />
+          </div>
+        </div>
+        <div class="grid grid-cols-4 gap-4">
+          <StatCard
+            v-for="item in stats"
+            :key="item.name"
+            class="col-span-4 md:col-span-2"
+            :name="item.name"
+            :value="item.stat"
+            :icon="item.icon"
           />
+          <div class="col-span-4 rounded-xl bg-white p-6 shadow-md">
+            <ActivePipelineChart :data="graphData" />
+          </div>
         </div>
       </div>
-      <div class="grid grid-cols-4 gap-4">
-        <StatCard
-          v-for="item in stats"
-          :key="item.name"
-          class="col-span-4 md:col-span-2"
-          :name="item.name"
-          :value="item.stat"
-          :icon="item.icon"
+      <div class="col-span-6 flex w-full flex-col gap-y-10 md:col-span-6 md:flex-row md:gap-x-6 md:gap-y-0">
+        <InformationDisplayBlock
+          class="basis-1/2"
+          title="Run a quote"
+          primary-text="Go Now"
+          description="Consumer secured and Commercial secured"
+          :icon="ChatBubbleLeftEllipsisIcon"
+          @click="onClickRunQuote"
         />
-        <div class="col-span-4 rounded-xl bg-white p-6 shadow-md">
-          <ActivePipelineChart :data="graphData" />
-        </div>
+        <InformationDisplayBlock
+          class="basis-1/2"
+          title="Start an Application"
+          primary-text="Go Now"
+          description="Consumer Asset, Commercial assets, Business funding and Personal Loans"
+          :icon="DocumentTextIcon"
+          @click="onClickStartApp"
+        />
       </div>
-    </div>
-    <div class="col-span-6 flex w-full flex-col gap-y-10 md:col-span-6 md:flex-row md:gap-x-6 md:gap-y-0">
-      <InformationDisplayBlock
-        class="basis-1/2"
-        title="Run a quote"
-        primary-text="Go Now"
-        description="Consumer secured and Commercial secured"
-        :icon="ChatBubbleLeftEllipsisIcon"
-        @click="onClickRunQuote"
-      />
-      <InformationDisplayBlock
-        class="basis-1/2"
-        title="Start an Application"
-        primary-text="Go Now"
-        description="Consumer Asset, Commercial assets, Business funding and Personal Loans"
-        :icon="DocumentTextIcon"
-        @click="onClickStartApp"
-      />
     </div>
   </div>
 </template>

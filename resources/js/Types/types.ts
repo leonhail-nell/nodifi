@@ -65,3 +65,5 @@ export type StepperProvide = {
 };
 
 export const StepperSymbol: InjectionKey<StepperProvide> = Symbol.for('stepper');
+
+export type UnwrapArray<T> = T extends Array<infer U> ? U : T;

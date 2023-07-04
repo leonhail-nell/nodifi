@@ -5,6 +5,7 @@ import {
   CalculatorIcon,
   ChatBubbleLeftEllipsisIcon,
   CheckBadgeIcon,
+  Cog8ToothIcon,
   DocumentTextIcon,
   FolderIcon,
   HomeIcon,
@@ -193,9 +194,22 @@ function toolConfig(cloudUrl: string): NavItemType[] {
       children: [],
       icon: BookOpenIcon,
     },
+    {
+      id: '10',
+      href: route('inertia.settings.integrations.index'),
+      linkElement: Link,
+      label: 'Integrations Settings',
+      children: [],
+      icon: Cog8ToothIcon,
+    },
   ];
 }
 
-const userDropdownConfig: Pick<NavItemType, 'id' | 'href' | 'label'>[] = [{ id: '8', href: 'logout', label: 'Logout' }];
+function userDropdownConfig() {
+  return [
+    { id: '0', href: route('logout'), label: 'Logout' },
+    { id: '1', href: route('inertia.settings.user'), label: 'User Settings' },
+  ];
+}
 
 export { navConfig, toolConfig, userDropdownConfig };

@@ -22,8 +22,16 @@ class Pepper extends Credentials
     {
         parent::__construct([
             'loan-writer' => Arr::get($credentials, 'loan-writer'),
-            'merchant' => (int) Arr::get($credentials, 'merchant'),
+            'merchant' => $this->resolveInteger($credentials, 'merchant'),
         ]);
+    }
+
+    public static function attributes(): array
+    {
+        return [
+            'loan-writer' => 'loan writer',
+            'merchant' => 'merchant',
+        ];
     }
 
     public static function default(): self

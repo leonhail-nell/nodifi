@@ -1,21 +1,19 @@
-import { defineConfig } from 'vite';
-import laravel from 'laravel-vite-plugin';
 import vue from '@vitejs/plugin-vue';
-import DefineOptions from 'unplugin-vue-define-options/vite'
-import { watch } from "vite-plugin-watch"
+import laravel from 'laravel-vite-plugin';
+import { defineConfig } from 'vite';
+import { watch } from 'vite-plugin-watch';
 
 export default defineConfig({
   build: {
-    sourcemap: true
+    sourcemap: true,
   },
   resolve: {
     alias: {
-      "@": "/resources/js",
-      "~": "/node_modules",
+      '@': '/resources/js',
+      '~': '/node_modules',
     },
   },
   plugins: [
-    DefineOptions(),
     laravel({
       publicDirectory: './public',
       hotFile: './public/hot',
@@ -31,13 +29,13 @@ export default defineConfig({
       },
     }),
     watch({
-      pattern: "app/{Data,Enums}/**/*.php",
-      command: "php artisan typescript:transform",
+      pattern: 'app/{Data,Enums}/**/*.php',
+      command: 'php artisan typescript:transform',
       onInit: true,
     }),
     watch({
-      pattern: "routes/*.php",
-      command: "php artisan trail:generate",
+      pattern: 'routes/*.php',
+      command: 'php artisan trail:generate',
       onInit: true,
     }),
   ],

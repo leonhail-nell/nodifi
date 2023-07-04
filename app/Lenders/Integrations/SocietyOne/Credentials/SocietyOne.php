@@ -23,6 +23,15 @@ class SocietyOne extends Credentials
 
     protected string $apiKey;
 
+    public static function attributes(): array
+    {
+        return [
+            'aggregator-id' => 'aggregator ID',
+            'broker-id' => 'broker ID',
+            'api-key' => 'API key',
+        ];
+    }
+
     public function makeTester(): BaseCredentialsTester
     {
         return new SocietyOneCredentialTester($this);

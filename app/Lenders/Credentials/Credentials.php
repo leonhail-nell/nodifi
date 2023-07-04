@@ -29,6 +29,7 @@ use App\Nodifi\Enum\Values\ApplicationTarget;
 use App\User;
 use Illuminate\Contracts\Support\Arrayable;
 use Illuminate\Contracts\Support\Jsonable;
+use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Str;
 use Stringable;
@@ -49,13 +50,18 @@ abstract class Credentials implements Arrayable, Jsonable, Stringable
 
     abstract public static function default(): self;
 
-    abstract public static function rules(): array;
-
     public function __construct(array $credentials = [])
     {
-        Validator::validate($credentials, static::rules());
+        Validator::validate($credentials, static::rules(), [], static::attributes());
 
         $this->setCredentials($credentials);
+    }
+
+    abstract public static function rules(): array;
+
+    public static function attributes(): array
+    {
+        return [];
     }
 
     /**
@@ -272,5 +278,20 @@ abstract class Credentials implements Arrayable, Jsonable, Stringable
         return $application->userConnector?->ownedConnectors
             ->first(fn (Connector $connector) => $connector->type->is($connectorType))
             ->settings ?? call_user_func([Credentials::forConnectorType($connectorType), 'default']);
+    }
+
+    protected function resolveInteger(array $credentials, string $key): ?int
+    {
+        $value = Arr::get($credentials, $key);
+
+        if (! $value) {
+            return null;
+        }
+
+        if (is_numeric($value)) {
+            return (int) $value;
+        }
+
+        return 0;
     }
 }

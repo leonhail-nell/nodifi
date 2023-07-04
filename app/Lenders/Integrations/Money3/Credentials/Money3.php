@@ -36,12 +36,23 @@ class Money3 extends Credentials
     public function __construct(array $credentials = [])
     {
         parent::__construct([
-            'broker-id' => (int) Arr::get($credentials, 'broker-id'),
+            'broker-id' => $this->resolveInteger($credentials, 'broker-id'),
             'broker-firstname' => Arr::get($credentials, 'broker-firstname'),
             'broker-lastname' => Arr::get($credentials, 'broker-lastname'),
-            'company-id' => (int) Arr::get($credentials, 'company-id'),
+            'company-id' => $this->resolveInteger($credentials, 'company-id'),
             'company-name' => Arr::get($credentials, 'company-name'),
         ]);
+    }
+
+    public static function attributes(): array
+    {
+        return [
+            'broker-id' => 'broker ID',
+            'broker-firstname' => 'broker firstname',
+            'broker-lastname' => 'broker lastname',
+            'company-id' => 'company ID',
+            'company-name' => 'company name',
+        ];
     }
 
     public static function default(): self

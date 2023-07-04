@@ -14,8 +14,14 @@ export default function useInertiaReloads<T extends Record<string, string | numb
   const params = ref(useUrlSearchParams('history'));
 
   const parseParams = (): void => {
+    // Type issue, for more information - https://github.com/vuejs/core/issues/6766
+    // eslint-disable-next-line @typescript-eslint/ban-ts-comment
+    // @ts-ignore
     currentData.value = { ...defaultData };
     toPairs(params.value).forEach(([key, value]) => {
+      // Type issue, for more information - https://github.com/vuejs/core/issues/6766
+      // eslint-disable-next-line @typescript-eslint/ban-ts-comment
+      // @ts-ignore
       currentData.value[key] = value;
     });
   };

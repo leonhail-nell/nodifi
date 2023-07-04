@@ -16,6 +16,13 @@ class SimpleKyc extends Credentials
 
     protected string $subscriptionKey;
 
+    public static function attributes(): array
+    {
+        return [
+            'subscription-key' => 'subscription key',
+        ];
+    }
+
     public static function rules(): array
     {
         return [

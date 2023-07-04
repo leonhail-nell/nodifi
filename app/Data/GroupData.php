@@ -20,7 +20,7 @@ class GroupData extends Data
         #[MapInputName('parent_id')]
         public readonly ?string $parentId,
         #[MapInputName('organisation_id')]
-        public readonly ?string $organisationId,
+        public readonly ?int $organisationId,
     ) {
     }
 }
