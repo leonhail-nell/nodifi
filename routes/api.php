@@ -115,12 +115,14 @@ Route::middleware([
             Route::get('dashboard', DashboardController::class)->name('dashboard');
 
             // Simple KYC Tool.
-            Route::post('/kyc/search', KycSearchController::class)->name('kyc.search');
+            Route::prefix('kyc')->name('kyc.')->group(function () {
+                Route::post('/search', KycSearchController::class)->name('search');
 
-            Route::get('/kyc', [KycLookupController::class, 'index'])->name('kyc.lookups.index');
-            Route::post('/kyc/{lookup}/applications', KycApplicationController::class)->name('kyc.lookups.applications.store');
-            Route::get('/kyc/{lookup}', [KycLookupController::class, 'show'])->name('kyc.lookups.show');
-            Route::post('/kyc', [KycLookupController::class, 'store'])->name('kyc.lookups.store');
+                Route::get('/', [KycLookupController::class, 'index'])->name('lookups.index');
+                Route::post('/', [KycLookupController::class, 'store'])->name('lookups.store');
+                Route::post('/{lookup}/applications', KycApplicationController::class)->name('lookups.applications.store');
+                Route::get('/{lookup}', [KycLookupController::class, 'show'])->name('lookups.show');
+            });
 
             Route::get('applications/{application:guid}/supporting-documents', SupportingDocumentsController::class)->name('applications.supporting-documents');
 

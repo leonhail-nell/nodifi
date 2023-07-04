@@ -15,6 +15,8 @@ use Illuminate\Contracts\Database\Eloquent\Builder;
 
 class ExistingSimpleKyc extends SimpleKyc
 {
+    private ?int $group;
+
     private KycLookup $kycLookup;
 
     public function __construct(
@@ -25,6 +27,8 @@ class ExistingSimpleKyc extends SimpleKyc
         $this->kycLookup = KycLookup::with([
             'owner' => fn (Builder $query) => $query->with('groups:id'),
         ])->where('guid', $parameters['kycLookup'])->firstOrFail();
+
+        $this->group = $parameters['group'] ?? null;
 
         $this->createApplication();
 
@@ -44,7 +48,7 @@ class ExistingSimpleKyc extends SimpleKyc
             ]),
         ]), function (Application $application) {
             $application->group()->associate(
-                $this->kycLookup->owner->groups->first()
+                $this->group ?: $this->kycLookup->owner->groups->first()
             )->save();
 
             tap($application->loan()->create([

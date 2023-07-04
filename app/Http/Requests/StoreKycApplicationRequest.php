@@ -4,8 +4,10 @@ declare(strict_types=1);
 
 namespace App\Http\Requests;
 
+use App\Models\Application\Group;
 use App\Nodifi\Enum\Kyc\LookupStatus;
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rule;
 
 class StoreKycApplicationRequest extends FormRequest
 {
@@ -27,7 +29,10 @@ class StoreKycApplicationRequest extends FormRequest
     public function rules()
     {
         return [
-            //
+            'group' => [
+                'nullable',
+                Rule::exists(Group::class, 'id')->where('can_own_applications', 1),
+            ],
         ];
     }
 
@@ -42,6 +47,16 @@ class StoreKycApplicationRequest extends FormRequest
                         LookupStatus::Complete->name,
                     ])
                 );
+            }
+
+            // If the group is specified, the user must either have permission to
+            // create group app or they must be directly attached to the group.
+            if ($this->group && (
+                ! $this->user()->hasPermission('create', 'applications', 'group') &&
+                ! $this->user()->hasPermission('create', 'applications', 'all') &&
+                ! $this->user()->groups()->where('id', $this->group)->exists()
+            )) {
+                $validator->errors()->add('group', 'Unable to associate application with selected group.');
             }
         });
     }

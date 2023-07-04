@@ -49,6 +49,7 @@ class KycApplicationController
             Str::uuid()->toString(),
             [
                 'kycLookup' => $this->lookup->guid,
+                'group' => $this->request->integer('group', null),
             ]
         );
     }
