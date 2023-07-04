@@ -92,5 +92,15 @@ return [
             'logo_url' => null,
         ],
     ],
+    'demo' => [
+        'assisters' => [
+            'default' => 'nodifi-referral-hub',
+        ],
+        'bid' => [
+            'document_name' => 'Game Plan',
+            'primary_color' => '#477C73',
+            'logo_url' => null,
+        ],
+    ],
 
 ];
