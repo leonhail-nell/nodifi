@@ -30,6 +30,7 @@ use App\Http\Controllers\Api\Proxies\Nodifi\GlassesGuideController;
 use App\Http\Controllers\Api\Proxies\Nodifi\QuoteController;
 use App\Http\Controllers\Api\ServiceabilityCalculatorController;
 use App\Http\Controllers\Api\TransferApplicationController;
+use App\Http\Controllers\Api\WisrPartnerController;
 use App\Http\Controllers\ApiDocsController;
 use App\Http\Controllers\ApplicationsController;
 use App\Http\Controllers\BoxController;
@@ -122,6 +123,8 @@ Route::middleware([
             Route::post('/kyc', [KycLookupController::class, 'store'])->name('kyc.lookups.store');
 
             Route::get('applications/{application:guid}/supporting-documents', SupportingDocumentsController::class)->name('applications.supporting-documents');
+
+            Route::get('/wisr-partners', WisrPartnerController::class)->name('wisr.partners');
         });
     });
 

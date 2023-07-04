@@ -136,6 +136,7 @@ return [
         'url' => env('WISR_URL'),
         'subscription-key' => env('WISR_SUBSCRIPTION_KEY'),
         'partner-company-id' => env('WISR_PARTNER_COMPANY_ID'),
+        'partner-company-ids' => array_values(array_unique(array_filter(array_merge(explode(',', (string) env('WISR_PARTNER_COMPANY_IDS')), [env('WISR_PARTNER_COMPANY_ID')])))),
         'partner-id' => env('WISR_PARTNER_ID'),
         'settings' => [
             'request_rate_estimate' => [

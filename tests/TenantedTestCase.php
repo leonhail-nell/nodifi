@@ -8,6 +8,7 @@ use Database\Seeders\Tests\TestingSeeder;
 use Illuminate\Foundation\Testing\DatabaseTransactions;
 use Illuminate\Routing\Middleware\ThrottleRequests;
 use Illuminate\Support\Facades\App;
+use Sammyjo20\Saloon\Helpers\MockConfig;
 use Tests\Concerns\AuthenticatesApiUsers;
 use Tests\Concerns\CleansUpTenants;
 use Tests\Concerns\CreatesTenants;
@@ -31,6 +32,8 @@ abstract class TenantedTestCase extends TestCase
     protected function setUp(): void
     {
         parent::setUp();
+
+        MockConfig::setFixturePath('tests/fixtures/saloon');
 
         // Don't try to resolve frontend assets. They will not exist.
         $this->withoutTenantedVite();
