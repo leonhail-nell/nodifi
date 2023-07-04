@@ -18,8 +18,8 @@ enum BuyBackParty: string implements HasLabel
     public function label(): string
     {
         return match ($this) {
-            static::Customer => 'Customer',
-            static::ThirdParty => 'Third Party',
+            self::Customer => 'Customer',
+            self::ThirdParty => 'Third Party',
             default => $this->value
         };
     }

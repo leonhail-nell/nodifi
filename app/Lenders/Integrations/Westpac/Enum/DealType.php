@@ -40,17 +40,17 @@ enum DealType: string implements HasLabel
     public function label(): string
     {
         return match ($this) {
-            static::CALApproval => 'CAL Approval',
-            static::CALApprovalOldPolicy => 'CAL Approval (expired policy)',
-            static::CreditApprovalHeld => 'Credit Approval Held',
-            static::Drawdown => 'Revolving Limit Drawdown',
-            static::DriveXpress => 'DriveXpress',
-            static::NovatedLease => 'Novated Lease',
-            static::RapidDecisioningMotorVehicle => 'Rapid Decisioning Motor Vehicle',
-            static::RapidDecisioningSmallTicket => 'Rapid Decisioning Small Ticket',
-            static::ReplacementOldPolicy => 'Replacement (expired policy)',
-            static::RolloverOldPolicy => 'Rollover (expired policy)',
-            static::StandardApplication => 'Standard Application',
+            self::CALApproval => 'CAL Approval',
+            self::CALApprovalOldPolicy => 'CAL Approval (expired policy)',
+            self::CreditApprovalHeld => 'Credit Approval Held',
+            self::Drawdown => 'Revolving Limit Drawdown',
+            self::DriveXpress => 'DriveXpress',
+            self::NovatedLease => 'Novated Lease',
+            self::RapidDecisioningMotorVehicle => 'Rapid Decisioning Motor Vehicle',
+            self::RapidDecisioningSmallTicket => 'Rapid Decisioning Small Ticket',
+            self::ReplacementOldPolicy => 'Replacement (expired policy)',
+            self::RolloverOldPolicy => 'Rollover (expired policy)',
+            self::StandardApplication => 'Standard Application',
             default => $this->value
         };
     }

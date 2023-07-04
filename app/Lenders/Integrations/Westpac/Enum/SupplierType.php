@@ -34,14 +34,14 @@ enum SupplierType: string implements HasLabel, Nodifiable
     public static function map(): array
     {
         return [
-            SaleType::dealer()->value => static::LicensedDealer->value,
-            SaleType::privateSale()->value => static::PrivateSale->value,
-            SaleType::refinance()->value => static::Refinance->value,
-            SaleType::saleBuyback()->value => static::SaleHireLeaseBack->value,
-            SaleType::preApproval()->value => static::OtherUnknown->value,
-            SaleType::purchase()->value => static::OtherUnknown->value,
-            SaleType::topup()->value => static::OtherUnknown->value,
-            SaleType::variation()->value => static::OtherUnknown->value,
+            SaleType::dealer()->value => self::LicensedDealer->value,
+            SaleType::privateSale()->value => self::PrivateSale->value,
+            SaleType::refinance()->value => self::Refinance->value,
+            SaleType::saleBuyback()->value => self::SaleHireLeaseBack->value,
+            SaleType::preApproval()->value => self::OtherUnknown->value,
+            SaleType::purchase()->value => self::OtherUnknown->value,
+            SaleType::topup()->value => self::OtherUnknown->value,
+            SaleType::variation()->value => self::OtherUnknown->value,
         ];
     }
 
@@ -53,14 +53,14 @@ enum SupplierType: string implements HasLabel, Nodifiable
     public function label(): string
     {
         return match ($this) {
-            static::LicensedDealer => 'Licensed Dealer',
-            static::RecognisedSupplier => 'Recognised Supplier',
-            static::Manufacturer => 'Manufacturer',
-            static::PrivateSale => 'Private Sale',
-            static::SaleHireLeaseBack => 'Sale & Hire/Lease Back',
-            static::Refinance => 'Refinance',
-            static::Rollover => 'Rollover',
-            static::OtherUnknown => 'Other/Unknown',
+            self::LicensedDealer => 'Licensed Dealer',
+            self::RecognisedSupplier => 'Recognised Supplier',
+            self::Manufacturer => 'Manufacturer',
+            self::PrivateSale => 'Private Sale',
+            self::SaleHireLeaseBack => 'Sale & Hire/Lease Back',
+            self::Refinance => 'Refinance',
+            self::Rollover => 'Rollover',
+            self::OtherUnknown => 'Other/Unknown',
             default => $this->value
         };
     }

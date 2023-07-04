@@ -32,13 +32,13 @@ enum ResidentialStatus: string implements HasLabel, Nodifiable
     public static function map(): array
     {
         return [
-            ResidentialSituation::boarder()->value => static::Rent->value,
-            ResidentialSituation::employerProvided()->value => static::Other->value,
-            ResidentialSituation::livingWithParents()->value => static::LivesWithParents->value,
-            ResidentialSituation::mortgageOwnerOccupied()->value => static::Mortgage->value,
-            ResidentialSituation::ownOutright()->value => static::OwnsOutright->value,
-            ResidentialSituation::renterAgent()->value => static::Rent->value,
-            ResidentialSituation::renterPrivate()->value => static::Rent->value,
+            ResidentialSituation::boarder()->value => self::Rent->value,
+            ResidentialSituation::employerProvided()->value => self::Other->value,
+            ResidentialSituation::livingWithParents()->value => self::LivesWithParents->value,
+            ResidentialSituation::mortgageOwnerOccupied()->value => self::Mortgage->value,
+            ResidentialSituation::ownOutright()->value => self::OwnsOutright->value,
+            ResidentialSituation::renterAgent()->value => self::Rent->value,
+            ResidentialSituation::renterPrivate()->value => self::Rent->value,
         ];
     }
 
@@ -50,13 +50,13 @@ enum ResidentialStatus: string implements HasLabel, Nodifiable
     public function label(): string
     {
         return match ($this) {
-            static::OwnsOutright => 'Owns outright',
-            static::Mortgage => 'Mortgage/Buy',
-            static::Rent => 'Rent/Board',
-            static::LivesWithParents => 'Lives with Parents',
-            static::LivesWithRelatives => 'Lives with Relatives',
-            static::Other => 'Other',
-            static::Unknown => 'Unknown',
+            self::OwnsOutright => 'Owns outright',
+            self::Mortgage => 'Mortgage/Buy',
+            self::Rent => 'Rent/Board',
+            self::LivesWithParents => 'Lives with Parents',
+            self::LivesWithRelatives => 'Lives with Relatives',
+            self::Other => 'Other',
+            self::Unknown => 'Unknown',
             default => $this->value
         };
     }

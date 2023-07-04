@@ -31,7 +31,7 @@ class GuestAppValidation
 
         if (strtolower($request->method()) == 'post') {
             $this->checkRelatedApplication($request);
-        // $this->checkRelatedResources($request);
+            // $this->checkRelatedResources($request);
         } else {
             setMiddlewareData(self::class, [-1]);
 

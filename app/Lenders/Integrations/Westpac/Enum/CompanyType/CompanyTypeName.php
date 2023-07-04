@@ -24,11 +24,11 @@ enum CompanyTypeName: string implements HasLabel
     public function label(): string
     {
         return match ($this) {
-            static::Ltd => 'Limited (Ltd.)',
-            static::PtyLtd => 'Proprietary Limited (Pty. Ltd.)',
-            static::Pty => 'Proprietary (Pty)',
-            static::ForeignCompany => 'Foreign Company',
-            static::NL => 'No Liability (NL)',
+            self::Ltd => 'Limited (Ltd.)',
+            self::PtyLtd => 'Proprietary Limited (Pty. Ltd.)',
+            self::Pty => 'Proprietary (Pty)',
+            self::ForeignCompany => 'Foreign Company',
+            self::NL => 'No Liability (NL)',
             default => $this->value
         };
     }

@@ -3,7 +3,6 @@
 namespace Database\Factories\Central;
 
 use App\Models\Central\Lender;
-use App\Nodifi\Enum\Values\State;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 class LenderContactFactory extends Factory

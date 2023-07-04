@@ -7,7 +7,6 @@ use App\Models\Application\Lead;
 use App\Nodifi\Enum\Values\ApplicationType;
 use App\Nodifi\Enum\Values\Form;
 use App\Nodifi\Enum\Values\LoanType;
-use App\Nodifi\Lixi\Resources\Contracts\Applicant;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\CompanyApplicant;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\DetailedComment;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\PersonApplicant;

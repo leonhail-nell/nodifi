@@ -44,21 +44,21 @@ enum FinancedGoodType: string implements HasLabel
     public function label(): string
     {
         return match ($this) {
-            static::Agricultural => 'Agricultural',
-            static::Aircraft => 'Aircraft',
-            static::Cleaning => 'Cleaning',
-            static::EarthMovingMiningAndConstruction => 'Earth Moving, Mining and Construction',
-            static::FinancialAsset => 'Financial Asset',
-            static::HospitalityAndLeisure => 'Hospitality and Leisure',
-            static::ITAndAVEquipment => 'IT and AV equipment',
-            static::MaterialsHandlingAndLifting => 'Materials Handling and Lifting',
-            static::Medical => 'Medical',
-            static::MobileComputing => 'Mobile Computing',
-            static::MotorVehicleAndTransport => 'Motor Vehicle and Transport',
-            static::OfficeEquipment => 'Office Equipment',
-            static::PlantEquipmentAndIndustrial => 'Plant, Equipment and Industrial',
-            static::ToolsOfTrade => 'Tools of Trade',
-            static::Other => 'Other',
+            self::Agricultural => 'Agricultural',
+            self::Aircraft => 'Aircraft',
+            self::Cleaning => 'Cleaning',
+            self::EarthMovingMiningAndConstruction => 'Earth Moving, Mining and Construction',
+            self::FinancialAsset => 'Financial Asset',
+            self::HospitalityAndLeisure => 'Hospitality and Leisure',
+            self::ITAndAVEquipment => 'IT and AV equipment',
+            self::MaterialsHandlingAndLifting => 'Materials Handling and Lifting',
+            self::Medical => 'Medical',
+            self::MobileComputing => 'Mobile Computing',
+            self::MotorVehicleAndTransport => 'Motor Vehicle and Transport',
+            self::OfficeEquipment => 'Office Equipment',
+            self::PlantEquipmentAndIndustrial => 'Plant, Equipment and Industrial',
+            self::ToolsOfTrade => 'Tools of Trade',
+            self::Other => 'Other',
             default => $this->value
         };
     }

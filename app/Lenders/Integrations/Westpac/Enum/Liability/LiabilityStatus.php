@@ -18,8 +18,8 @@ enum LiabilityStatus: string implements HasLabel
     public function label(): string
     {
         return match ($this) {
-            static::Ongoing => 'Ongoing',
-            static::ToBeCleared => 'To be cleared',
+            self::Ongoing => 'Ongoing',
+            self::ToBeCleared => 'To be cleared',
             default => $this->value
         };
     }

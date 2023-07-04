@@ -26,12 +26,12 @@ enum SubFinancedGoodType: string implements HasLabel
     public function label(): string
     {
         return match ($this) {
-            static::ArtWorks => 'Art Works',
-            static::HomeContents => 'Home Contents',
-            static::IntellectualProperty => 'Intellectual Property',
-            static::GoodWillOfBusiness => 'Good Will of Business',
-            static::StockAndInventory => 'Stock and Inventory',
-            static::OtherOther => 'Other',
+            self::ArtWorks => 'Art Works',
+            self::HomeContents => 'Home Contents',
+            self::IntellectualProperty => 'Intellectual Property',
+            self::GoodWillOfBusiness => 'Good Will of Business',
+            self::StockAndInventory => 'Stock and Inventory',
+            self::OtherOther => 'Other',
             default => $this->value
         };
     }

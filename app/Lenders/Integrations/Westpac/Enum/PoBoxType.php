@@ -30,13 +30,13 @@ enum PoBoxType: string implements HasLabel
     public function label(): string
     {
         return match ($this) {
-            static::Lockedbag => 'Locked Bag',
-            static::Mailbag => 'Mailbag',
-            static::POBox => 'PO Box',
-            static::PostalMailbag => 'Postal Mailbag',
-            static::PrivateBag => 'Private Bag',
-            static::RoadSideMailService => 'Roadside Mail Service',
-            static::RuralMailbag => 'Rural Mailbag',
+            self::Lockedbag => 'Locked Bag',
+            self::Mailbag => 'Mailbag',
+            self::POBox => 'PO Box',
+            self::PostalMailbag => 'Postal Mailbag',
+            self::PrivateBag => 'Private Bag',
+            self::RoadSideMailService => 'Roadside Mail Service',
+            self::RuralMailbag => 'Rural Mailbag',
             default => $this->value
         };
     }

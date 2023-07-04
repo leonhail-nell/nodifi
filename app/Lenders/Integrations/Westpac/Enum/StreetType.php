@@ -184,7 +184,7 @@ enum StreetType: string implements HasLabel
     public function label(): string
     {
         return match ($this) {
-            static::RightOfWay => 'Right Of Way',
+            self::RightOfWay => 'Right Of Way',
             default => $this->value
         };
     }

@@ -6,7 +6,6 @@ use App\Nodifi\Lixi\Resources\Package\Content\Application\PersonApplicant\Employ
 use App\Nodifi\Lixi\Resources\Package\Content\Application\PersonApplicant\Employment\SelfEmployed\BusinessIncome;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Collection;
-use Illuminate\Support\Facades\Date;
 use Illuminate\Testing\Assert;
 use Tests\TestCase;
 

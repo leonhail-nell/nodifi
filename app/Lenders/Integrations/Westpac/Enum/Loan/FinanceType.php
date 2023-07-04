@@ -24,11 +24,11 @@ enum FinanceType: string implements HasLabel
     public function label(): string
     {
         return match ($this) {
-            static::CommercialLoan => 'Commercial Loan / Goods Loan',
-            static::CommercialHirePurchase => 'Commercial Hire Purchase',
-            static::FinanceLease => 'Finance Lease',
-            static::NovatedLease => 'Novated Lease',
-            static::Rental => 'Rental',
+            self::CommercialLoan => 'Commercial Loan / Goods Loan',
+            self::CommercialHirePurchase => 'Commercial Hire Purchase',
+            self::FinanceLease => 'Finance Lease',
+            self::NovatedLease => 'Novated Lease',
+            self::Rental => 'Rental',
             default => $this->value
         };
     }

@@ -34,16 +34,16 @@ enum SubFinancedGoodType: string implements HasLabel
     public function label(): string
     {
         return match ($this) {
-            static::Cash => 'Cash',
-            static::Investment => 'Investment',
-            static::ManagedFunds => 'Managed Funds',
-            static::PensionAccount => 'Pension Account',
-            static::Receiveables => 'Receiveables',
-            static::SharesAndDebentures => 'Shares and Debentures',
-            static::Superannuation => 'Superannuation',
-            static::TermDeposit => 'Term Deposit',
-            static::TransactionAccount => 'Transaction Account',
-            static::OtherFinancialAsset => 'Other',
+            self::Cash => 'Cash',
+            self::Investment => 'Investment',
+            self::ManagedFunds => 'Managed Funds',
+            self::PensionAccount => 'Pension Account',
+            self::Receiveables => 'Receiveables',
+            self::SharesAndDebentures => 'Shares and Debentures',
+            self::Superannuation => 'Superannuation',
+            self::TermDeposit => 'Term Deposit',
+            self::TransactionAccount => 'Transaction Account',
+            self::OtherFinancialAsset => 'Other',
             default => $this->value
         };
     }

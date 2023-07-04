@@ -24,9 +24,9 @@ enum Condition: string implements HasLabel, Nodifiable
     public static function map(): array
     {
         return [
-            ConditionValue::new()->value => static::New->value,
-            ConditionValue::used()->value => static::Used->value,
-            ConditionValue::demo()->value => static::Demo->value,
+            ConditionValue::new()->value => self::New->value,
+            ConditionValue::used()->value => self::Used->value,
+            ConditionValue::demo()->value => self::Demo->value,
         ];
     }
 

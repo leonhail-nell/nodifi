@@ -207,7 +207,7 @@ class LeadRelatedDataHelpers
             }
         });
 
-        foreach ($resource  as $key => $value) {
+        foreach ($resource as $key => $value) {
             if (in_array($value['id'], $ids, true)) {
                 $roles[] = $value['Role_External_Id__c'];
             }

@@ -22,10 +22,10 @@ enum ConnectorTypeFeature: int
     public static function fromApplication(Application $application): ?self
     {
         return match (true) {
-            $application->loan->isCommercial() && $application->loan->isSecured() => static::CommercialSecured,
-            $application->loan->isCommercial() && $application->loan->isUnsecured() => static::CommercialUnsecured,
-            $application->loan->isConsumer() && $application->loan->isSecured() => static::ConsumerSecured,
-            $application->loan->isConsumer() && $application->loan->isUnsecured() => static::ConsumerUnsecured,
+            $application->loan->isCommercial() && $application->loan->isSecured() => self::CommercialSecured,
+            $application->loan->isCommercial() && $application->loan->isUnsecured() => self::CommercialUnsecured,
+            $application->loan->isConsumer() && $application->loan->isSecured() => self::ConsumerSecured,
+            $application->loan->isConsumer() && $application->loan->isUnsecured() => self::ConsumerUnsecured,
             default => null
         };
     }

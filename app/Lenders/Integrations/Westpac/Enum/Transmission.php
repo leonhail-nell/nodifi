@@ -26,12 +26,12 @@ enum Transmission: string implements HasLabel
     public function label(): string
     {
         return match ($this) {
-            static::Automatic => 'Automatic',
-            static::Manual => 'Manual',
-            static::ConstantlyVariable => 'Constantly Variable',
-            static::SequentialManual => 'Sequential Manual',
-            static::AutoSingleClutch => 'Auto single Clutch',
-            static::SportsAutomatic => 'Sports Automatic',
+            self::Automatic => 'Automatic',
+            self::Manual => 'Manual',
+            self::ConstantlyVariable => 'Constantly Variable',
+            self::SequentialManual => 'Sequential Manual',
+            self::AutoSingleClutch => 'Auto single Clutch',
+            self::SportsAutomatic => 'Sports Automatic',
             default => $this->value
         };
     }

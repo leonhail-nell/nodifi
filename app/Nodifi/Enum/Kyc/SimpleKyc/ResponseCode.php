@@ -26,7 +26,7 @@ enum ResponseCode: string
     public static function fromResponseCode(?string $value): ?static
     {
         return Arr::first(
-            static::cases(),
+            self::cases(),
             fn (ResponseCode $code) => $code->name === Str::of($value)->replace('-', '_')->toString()
         );
     }

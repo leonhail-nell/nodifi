@@ -15,7 +15,6 @@
 //    return $request->user();
 //});
 
-use App\Http\Controllers\Api;
 use App\Http\Controllers\Api\Auth\ForgotPasswordController;
 use App\Http\Controllers\Api\Auth\ResetPasswordController;
 use App\Http\Controllers\Api\BrokerBibleController;

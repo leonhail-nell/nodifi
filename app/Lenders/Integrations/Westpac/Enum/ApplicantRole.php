@@ -34,11 +34,11 @@ enum ApplicantRole: string implements HasLabel, Nodifiable
     public static function map(): array
     {
         return [
-            Part::applicant()->value => static::Borrower->value,
-            Part::beneficialOwner()->value => static::BeneficialOwner->value,
-            Part::director()->value => static::Director->value,
-            Part::guarantor()->value => static::Guarantor->value,
-            Part::trustee()->value => static::Trustee->value,
+            Part::applicant()->value => self::Borrower->value,
+            Part::beneficialOwner()->value => self::BeneficialOwner->value,
+            Part::director()->value => self::Director->value,
+            Part::guarantor()->value => self::Guarantor->value,
+            Part::trustee()->value => self::Trustee->value,
         ];
     }
 
@@ -50,8 +50,8 @@ enum ApplicantRole: string implements HasLabel, Nodifiable
     public function label(): string
     {
         return match ($this) {
-            static::AuthorisedSignatory => 'Authorised Signatory',
-            static::BeneficialOwner => 'Beneficial Owner',
+            self::AuthorisedSignatory => 'Authorised Signatory',
+            self::BeneficialOwner => 'Beneficial Owner',
             default => $this->value
         };
     }

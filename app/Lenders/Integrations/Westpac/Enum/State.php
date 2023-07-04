@@ -36,15 +36,15 @@ enum State: string implements HasLabel, Nodifiable
     public static function map(): array
     {
         return [
-            StateValue::australianCapitalTerritory()->value => static::ACT->value,
-            StateValue::newSouthWales()->value => static::NSW->value,
-            StateValue::northernTerritory()->value => static::NT->value,
-            StateValue::queensland()->value => static::QLD->value,
-            StateValue::southAustralia()->value => static::SA->value,
-            StateValue::tasmania()->value => static::TAS->value,
-            StateValue::victoria()->value => static::VIC->value,
-            StateValue::westernAustralia()->value => static::WA->value,
-            StateValue::outsideAustralia()->value => static::Other->value,
+            StateValue::australianCapitalTerritory()->value => self::ACT->value,
+            StateValue::newSouthWales()->value => self::NSW->value,
+            StateValue::northernTerritory()->value => self::NT->value,
+            StateValue::queensland()->value => self::QLD->value,
+            StateValue::southAustralia()->value => self::SA->value,
+            StateValue::tasmania()->value => self::TAS->value,
+            StateValue::victoria()->value => self::VIC->value,
+            StateValue::westernAustralia()->value => self::WA->value,
+            StateValue::outsideAustralia()->value => self::Other->value,
         ];
     }
 
@@ -56,15 +56,15 @@ enum State: string implements HasLabel, Nodifiable
     public function label(): string
     {
         return match ($this) {
-            static::NSW => 'NSW',
-            static::VIC => 'VIC',
-            static::QLD => 'QLD',
-            static::WA => 'WA',
-            static::SA => 'SA',
-            static::TAS => 'TAS',
-            static::ACT => 'ACT',
-            static::NT => 'NT',
-            static::Other => 'Other',
+            self::NSW => 'NSW',
+            self::VIC => 'VIC',
+            self::QLD => 'QLD',
+            self::WA => 'WA',
+            self::SA => 'SA',
+            self::TAS => 'TAS',
+            self::ACT => 'ACT',
+            self::NT => 'NT',
+            self::Other => 'Other',
             default => $this->value
         };
     }

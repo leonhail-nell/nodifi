@@ -24,11 +24,11 @@ enum SubFinancedGoodType: string implements HasLabel
     public function label(): string
     {
         return match ($this) {
-            static::DiagnosticEquipment => 'Diagnostic Equipment',
-            static::TherapySystems => 'Therapy Systems',
-            static::LaboratoryEquipment => 'Laboratory Equipment',
-            static::ImagingEquipment => 'Imaging Equipment',
-            static::OtherMedical => 'Other',
+            self::DiagnosticEquipment => 'Diagnostic Equipment',
+            self::TherapySystems => 'Therapy Systems',
+            self::LaboratoryEquipment => 'Laboratory Equipment',
+            self::ImagingEquipment => 'Imaging Equipment',
+            self::OtherMedical => 'Other',
             default => $this->value
         };
     }

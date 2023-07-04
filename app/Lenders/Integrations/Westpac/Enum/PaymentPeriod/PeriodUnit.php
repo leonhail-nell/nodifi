@@ -24,7 +24,7 @@ enum PeriodUnit: string implements HasLabel
     public function label(): string
     {
         return match ($this) {
-            static::HalfYearly => 'Half-yearly',
+            self::HalfYearly => 'Half-yearly',
             default => $this->value
         };
     }

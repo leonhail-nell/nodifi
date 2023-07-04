@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace Tests\Feature\Controllers\Pages;
 
 use App\Models\Application\Application;
-use App\Models\Application\Group;
 use App\Models\Application\Lead;
 use Database\Seeders\Tests\TickFlickTestSeeder;
 use Inertia\Testing\AssertableInertia;

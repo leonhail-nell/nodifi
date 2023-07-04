@@ -36,17 +36,17 @@ enum SubFinancedGoodType: string implements HasLabel
     public function label(): string
     {
         return match ($this) {
-            static::ClientComputing => 'Client Computing',
-            static::Peripherals => 'Peripherals',
-            static::NetworkInfrastructure => 'Network Infrastructure',
-            static::SecurityHardwareAndAppliances => 'Security Hardware and Appliances',
-            static::ServerComputing => 'Server Computing',
-            static::StorageInfrastructure => 'Storage Infrastructure',
-            static::AudioVisual => 'Audio Visual',
-            static::Software => 'Software',
-            static::PointOfSaleSystem => 'Point of Sale System',
-            static::SurveillanceEquipment => 'Surveillance Equipment',
-            static::OtherITAndAVEquipment => 'Other',
+            self::ClientComputing => 'Client Computing',
+            self::Peripherals => 'Peripherals',
+            self::NetworkInfrastructure => 'Network Infrastructure',
+            self::SecurityHardwareAndAppliances => 'Security Hardware and Appliances',
+            self::ServerComputing => 'Server Computing',
+            self::StorageInfrastructure => 'Storage Infrastructure',
+            self::AudioVisual => 'Audio Visual',
+            self::Software => 'Software',
+            self::PointOfSaleSystem => 'Point of Sale System',
+            self::SurveillanceEquipment => 'Surveillance Equipment',
+            self::OtherITAndAVEquipment => 'Other',
             default => $this->value
         };
     }

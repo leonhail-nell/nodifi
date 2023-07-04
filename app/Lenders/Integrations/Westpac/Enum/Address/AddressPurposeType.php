@@ -22,10 +22,10 @@ enum AddressPurposeType: string implements HasLabel
     public function label(): string
     {
         return match ($this) {
-            static::Residential => 'Residential',
-            static::Business => 'Business',
-            static::Registered => 'Registered',
-            static::Mailing => 'Mailing',
+            self::Residential => 'Residential',
+            self::Business => 'Business',
+            self::Registered => 'Registered',
+            self::Mailing => 'Mailing',
             default => $this->value
         };
     }

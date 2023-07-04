@@ -32,15 +32,15 @@ enum AssetType: string implements HasLabel
     public function label(): string
     {
         return match ($this) {
-            static::RealEstate => 'Real Estate - Residential',
-            static::RealEstateInvestment => 'Real Estate - Investment',
-            static::Vehicle => 'Vehicle',
-            static::Superannuation => 'Superannuation',
-            static::CashInvestments => 'Cash / Investments',
-            static::PersonalEffects => 'Personal Effects',
-            static::BusinessEquity => 'Business Equity',
-            static::PlantAndEquipment => 'Plant and Equipment',
-            static::Other => 'Other',
+            self::RealEstate => 'Real Estate - Residential',
+            self::RealEstateInvestment => 'Real Estate - Investment',
+            self::Vehicle => 'Vehicle',
+            self::Superannuation => 'Superannuation',
+            self::CashInvestments => 'Cash / Investments',
+            self::PersonalEffects => 'Personal Effects',
+            self::BusinessEquity => 'Business Equity',
+            self::PlantAndEquipment => 'Plant and Equipment',
+            self::Other => 'Other',
             default => $this->value
         };
     }

@@ -18,8 +18,8 @@ enum SubType: string implements HasLabel
     public function label(): string
     {
         return match ($this) {
-            static::FixedAndFloatingCharge => 'Fixed and Floating Charge',
-            static::GeneralSecurityAgreement => 'General Security Agreement',
+            self::FixedAndFloatingCharge => 'Fixed and Floating Charge',
+            self::GeneralSecurityAgreement => 'General Security Agreement',
             default => $this->value
         };
     }

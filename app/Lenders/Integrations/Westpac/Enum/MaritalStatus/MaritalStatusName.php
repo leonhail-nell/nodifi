@@ -30,12 +30,12 @@ enum MaritalStatusName: string implements HasLabel, Nodifiable
     public static function map(): array
     {
         return [
-            MaritalStatus::married()->value => static::Married->value,
-            MaritalStatus::single()->value => static::Single->value,
-            MaritalStatus::deFacto()->value => static::DeFacto->value,
-            MaritalStatus::separated()->value => static::Separated->value,
-            MaritalStatus::divorced()->value => static::Divorced->value,
-            MaritalStatus::widowed()->value => static::Widowed->value,
+            MaritalStatus::married()->value => self::Married->value,
+            MaritalStatus::single()->value => self::Single->value,
+            MaritalStatus::deFacto()->value => self::DeFacto->value,
+            MaritalStatus::separated()->value => self::Separated->value,
+            MaritalStatus::divorced()->value => self::Divorced->value,
+            MaritalStatus::widowed()->value => self::Widowed->value,
         ];
     }
 

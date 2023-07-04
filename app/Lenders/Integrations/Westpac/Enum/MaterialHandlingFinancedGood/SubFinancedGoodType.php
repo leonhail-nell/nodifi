@@ -30,14 +30,14 @@ enum SubFinancedGoodType: string implements HasLabel
     public function label(): string
     {
         return match ($this) {
-            static::Forklift => 'Forklift',
-            static::Crane => 'Crane',
-            static::LiftElevator => 'Lift / Elevator',
-            static::JackLifting => 'Jack / Lifting',
-            static::ScissorLift => 'Scissor Lift',
-            static::StorageMaterialsHandlingAndLifting => 'Storage',
-            static::TelescopicHandler => 'Telescopic Handler',
-            static::OtherMaterialsHandlingAndLifting => 'Other',
+            self::Forklift => 'Forklift',
+            self::Crane => 'Crane',
+            self::LiftElevator => 'Lift / Elevator',
+            self::JackLifting => 'Jack / Lifting',
+            self::ScissorLift => 'Scissor Lift',
+            self::StorageMaterialsHandlingAndLifting => 'Storage',
+            self::TelescopicHandler => 'Telescopic Handler',
+            self::OtherMaterialsHandlingAndLifting => 'Other',
             default => $this->value
         };
     }

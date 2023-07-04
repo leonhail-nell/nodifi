@@ -21,7 +21,7 @@ class UpdateLoanProductQuotesettingsSeeder extends Seeder
 
     public function run(): void
     {
-        foreach ($this->replaceRecords  as $from => $to) {
+        foreach ($this->replaceRecords as $from => $to) {
             // lets get all the records affected
             $ids = DB::table('quote_settings')->where('loan_product', $from)->get('id');
             $count = DB::table('quote_settings')->whereIn('id', $ids)->update(['loan_product' => $to]);

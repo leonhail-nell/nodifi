@@ -19,9 +19,9 @@ enum LookupStatus: string
     public function isFinal(): bool
     {
         return in_array($this, [
-            static::Complete,
-            static::Failed,
-            static::Expired,
+            self::Complete,
+            self::Failed,
+            self::Expired,
         ]);
     }
 }

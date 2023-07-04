@@ -22,8 +22,8 @@ enum Sex: string implements HasLabel, Nodifiable
     public static function map(): array
     {
         return [
-            Gender::male()->value => static::Male->value,
-            Gender::female()->value => static::Female->value,
+            Gender::male()->value => self::Male->value,
+            Gender::female()->value => self::Female->value,
         ];
     }
 

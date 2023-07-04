@@ -20,9 +20,9 @@ enum PrivacyConsentType: string implements HasLabel
     public function label(): string
     {
         return match ($this) {
-            static::NotHeld => 'Not Held',
-            static::Signed => 'Signed',
-            static::Electronic => 'Electronic',
+            self::NotHeld => 'Not Held',
+            self::Signed => 'Signed',
+            self::Electronic => 'Electronic',
             default => $this->value
         };
     }

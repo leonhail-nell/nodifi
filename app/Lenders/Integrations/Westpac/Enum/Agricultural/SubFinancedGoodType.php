@@ -46,22 +46,22 @@ enum SubFinancedGoodType: string implements HasLabel
     public function label(): string
     {
         return match ($this) {
-            static::AllTerrainVehicle => 'All Terrain Vehicle',
-            static::CropsHay => 'Crops / Hay',
-            static::Fencing => 'Fencing',
-            static::FertiliserSlurry => 'Fertiliser / Slurry',
-            static::GPSLaserLevelling => 'GPS / Laser / Levelling',
-            static::HandlingStorage => 'Handling / Storage',
-            static::HarvesterHeader => 'Harvester / Header',
-            static::Irrigation => 'Irrigation',
-            static::Livestock => 'Livestock',
-            static::SeedingPlanting => 'Seeding / Planting',
-            static::Sprayer => 'Sprayer',
-            static::StorageAgricultural => 'Storage',
-            static::TillageEquipment => 'Tillage Equipment',
-            static::TractorWheeled => 'Tractor - Wheeled',
-            static::TractorFrontAttachments => 'Tractor Front Attachments',
-            static::OtherAgricultural => 'Other',
+            self::AllTerrainVehicle => 'All Terrain Vehicle',
+            self::CropsHay => 'Crops / Hay',
+            self::Fencing => 'Fencing',
+            self::FertiliserSlurry => 'Fertiliser / Slurry',
+            self::GPSLaserLevelling => 'GPS / Laser / Levelling',
+            self::HandlingStorage => 'Handling / Storage',
+            self::HarvesterHeader => 'Harvester / Header',
+            self::Irrigation => 'Irrigation',
+            self::Livestock => 'Livestock',
+            self::SeedingPlanting => 'Seeding / Planting',
+            self::Sprayer => 'Sprayer',
+            self::StorageAgricultural => 'Storage',
+            self::TillageEquipment => 'Tillage Equipment',
+            self::TractorWheeled => 'Tractor - Wheeled',
+            self::TractorFrontAttachments => 'Tractor Front Attachments',
+            self::OtherAgricultural => 'Other',
             default => $this->value
         };
     }

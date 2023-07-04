@@ -42,14 +42,14 @@ enum Financier: string implements HasLabel
     public function label(): string
     {
         return match ($this) {
-            static::BankOfQueensland => 'Bank of Queensland',
-            static::BedigoAdelaideBank => 'Bedigo & Adelaide Bank',
-            static::CBFC => 'Commonwealth (CBFC)',
-            static::CapitalFinance => 'Capital Finance',
-            static::NationalAustraliaBank => 'National Australia Bank',
-            static::StGeorge => 'St George',
-            static::Westpac => 'Westpac Banking Corporation',
-            static::BankOfMelbourne => 'Bank of Melbourne',
+            self::BankOfQueensland => 'Bank of Queensland',
+            self::BedigoAdelaideBank => 'Bedigo & Adelaide Bank',
+            self::CBFC => 'Commonwealth (CBFC)',
+            self::CapitalFinance => 'Capital Finance',
+            self::NationalAustraliaBank => 'National Australia Bank',
+            self::StGeorge => 'St George',
+            self::Westpac => 'Westpac Banking Corporation',
+            self::BankOfMelbourne => 'Bank of Melbourne',
             default => $this->value
         };
     }

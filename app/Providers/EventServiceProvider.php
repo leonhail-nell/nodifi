@@ -19,7 +19,6 @@ use App\Listeners\UserEventSubscriber;
 use App\Listeners\UserLoggedIn;
 use App\Listeners\WebhookEventSubscriber;
 use Illuminate\Foundation\Support\Providers\EventServiceProvider as ServiceProvider;
-use Illuminate\Support\Facades\Event;
 use Laravel\Passport\Events\AccessTokenCreated;
 use SocialiteProviders\Manager\SocialiteWasCalled;
 use SocialiteProviders\Okta\OktaExtendSocialite;

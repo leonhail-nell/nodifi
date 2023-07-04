@@ -4,13 +4,13 @@ namespace App\Nova;
 
 use App\Models\Central\Lender as LenderModel;
 use Laravel\Nova\Fields\Boolean;
+use Laravel\Nova\Fields\BooleanGroup;
 use Laravel\Nova\Fields\Date;
 use Laravel\Nova\Fields\HasMany;
 use Laravel\Nova\Fields\ID;
+use Laravel\Nova\Fields\MultiSelect;
 use Laravel\Nova\Fields\Text;
 use Laravel\Nova\Http\Requests\NovaRequest;
-use Outl1ne\MultiselectField\Multiselect;
-use Stepanenko3\NovaJson\JSON;
 
 class Lender extends Resource
 {
@@ -48,18 +48,18 @@ class Lender extends Resource
             Text::make('Name')
                 ->sortable()
                 ->rules('required', 'max:255'),
-            Multiselect::make('Applicant Types')->options([
+            MultiSelect::make('Applicant Types')->options([
                 'Consumer' => 'Consumer',
                 'Commercial' => 'Commercial',
             ]),
-            Multiselect::make('Loan Types')->options([
+            MultiSelect::make('Loan Types')->options([
                 'Secured' => 'Secured',
                 'Unsecured' => 'Unsecured',
             ]),
-            JSON::make('Categories', [
-                Boolean::make('Subprime')->hideFromIndex(),
-                Boolean::make('Midprime')->hideFromIndex(),
-                Boolean::make('Prime')->hideFromIndex(),
+            BooleanGroup::make('Categories')->options([
+                'Subprime' => 'Subprime',
+                'Midprime' => 'Midprime',
+                'Prime' => 'Prime',
             ]),
             Text::make('Box Folder ID')->help('The ID of the Box Folder for Lender Hub Documents.'),
             HasMany::make('Lender Contacts', 'contacts'),

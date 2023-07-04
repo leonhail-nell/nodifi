@@ -46,22 +46,22 @@ enum SubFinancedGoodType: string implements HasLabel
     public function label(): string
     {
         return match ($this) {
-            static::ConcreteEquipment => 'Concrete Equipment',
-            static::Conveyor => 'Conveyor',
-            static::CrushingScreening => 'Crushing / Screening',
-            static::Dozer => 'Dozer',
-            static::DrillRig => 'Drill Rig',
-            static::ExcavatorFaceShovel => 'Excavator / Face Shovel',
-            static::Grader => 'Grader',
-            static::Loader => 'Loader',
-            static::RollerCompacting => 'Roller / Compacting',
-            static::Scraper => 'Scraper',
-            static::OffHighwayTruck => 'Off Highway Truck',
-            static::Forestry => 'Forestry',
-            static::RoadMaintenance => 'Road Maintenance',
-            static::Trenching => 'Trenching',
-            static::SweepingCleaning => 'Sweeping / Cleaning',
-            static::OtherEarthMovingMiningAndConstruction => 'Other',
+            self::ConcreteEquipment => 'Concrete Equipment',
+            self::Conveyor => 'Conveyor',
+            self::CrushingScreening => 'Crushing / Screening',
+            self::Dozer => 'Dozer',
+            self::DrillRig => 'Drill Rig',
+            self::ExcavatorFaceShovel => 'Excavator / Face Shovel',
+            self::Grader => 'Grader',
+            self::Loader => 'Loader',
+            self::RollerCompacting => 'Roller / Compacting',
+            self::Scraper => 'Scraper',
+            self::OffHighwayTruck => 'Off Highway Truck',
+            self::Forestry => 'Forestry',
+            self::RoadMaintenance => 'Road Maintenance',
+            self::Trenching => 'Trenching',
+            self::SweepingCleaning => 'Sweeping / Cleaning',
+            self::OtherEarthMovingMiningAndConstruction => 'Other',
             default => $this->value
         };
     }

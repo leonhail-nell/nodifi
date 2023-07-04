@@ -34,16 +34,16 @@ enum FeesType: string implements HasLabel
     public function label(): string
     {
         return match ($this) {
-            static::AdValoremStampDuty => 'Ad Valorem Stamp Duty',
-            static::ASICFee => 'ASIC Search Fee',
-            static::EstablishmentFee => 'Establishment Fee',
-            static::GoodsInspectionReportFee => 'Goods Inspection Report Fee',
-            static::Insurance => 'Insurance',
-            static::MaintenanceFee => 'Maintenance Fee',
-            static::MonthlyAccountKeepingFee => 'Monthly Account Keeping Fee',
-            static::OtherFees => 'Other Fees',
-            static::RegistrationInterestSecurityFee => 'Registration of Interest on Security Fee',
-            static::SearchFee => 'Search Fee',
+            self::AdValoremStampDuty => 'Ad Valorem Stamp Duty',
+            self::ASICFee => 'ASIC Search Fee',
+            self::EstablishmentFee => 'Establishment Fee',
+            self::GoodsInspectionReportFee => 'Goods Inspection Report Fee',
+            self::Insurance => 'Insurance',
+            self::MaintenanceFee => 'Maintenance Fee',
+            self::MonthlyAccountKeepingFee => 'Monthly Account Keeping Fee',
+            self::OtherFees => 'Other Fees',
+            self::RegistrationInterestSecurityFee => 'Registration of Interest on Security Fee',
+            self::SearchFee => 'Search Fee',
             default => $this->value
         };
     }

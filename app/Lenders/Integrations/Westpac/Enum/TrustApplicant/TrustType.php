@@ -24,10 +24,10 @@ enum TrustType: string implements HasLabel
     public function label(): string
     {
         return match ($this) {
-            static::DiscretionaryTrust => 'Discretionary Trust',
-            static::BareTrust => 'Bare Trust',
-            static::SuperannuationTrust => 'Superannuation Trust',
-            static::UnitTrust => 'Unit Trust',
+            self::DiscretionaryTrust => 'Discretionary Trust',
+            self::BareTrust => 'Bare Trust',
+            self::SuperannuationTrust => 'Superannuation Trust',
+            self::UnitTrust => 'Unit Trust',
             default => $this->value
         };
     }

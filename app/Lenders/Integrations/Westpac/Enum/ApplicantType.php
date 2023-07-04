@@ -26,10 +26,10 @@ enum ApplicantType: string implements HasLabel, Nodifiable
     public static function map(): array
     {
         return [
-            Loan::company()->value => static::Company->value,
-            Loan::trust()->value => static::Trust->value,
-            Loan::individual()->value => static::Individual->value,
-            Loan::soleTrader()->value => static::Individual->value,
+            Loan::company()->value => self::Company->value,
+            Loan::trust()->value => self::Trust->value,
+            Loan::individual()->value => self::Individual->value,
+            Loan::soleTrader()->value => self::Individual->value,
         ];
     }
 
@@ -41,7 +41,7 @@ enum ApplicantType: string implements HasLabel, Nodifiable
     public function label(): string
     {
         return match ($this) {
-            static::IncorporatedUnincorporatedEntity => 'Incorporated / Unincorporated Entity',
+            self::IncorporatedUnincorporatedEntity => 'Incorporated / Unincorporated Entity',
             default => $this->value
         };
     }

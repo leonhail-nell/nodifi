@@ -21,9 +21,9 @@ enum BasicFrequency implements Nodifiable
     public static function map(): array
     {
         return [
-            Frequency::weekly()->value => static::Weekly->name,
-            Frequency::fortnightly()->value => static::Fortnightly->name,
-            Frequency::monthly()->value => static::Monthly->name,
+            Frequency::weekly()->value => self::Weekly->name,
+            Frequency::fortnightly()->value => self::Fortnightly->name,
+            Frequency::monthly()->value => self::Monthly->name,
         ];
     }
 

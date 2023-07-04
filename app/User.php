@@ -3,7 +3,6 @@
 namespace App;
 
 use App\Events\User\Saved;
-use App\Http\Helpers\JsonApi\Resources;
 use App\Models\Application\Application;
 use App\Models\Application\Commitment;
 use App\Models\Application\Connector;

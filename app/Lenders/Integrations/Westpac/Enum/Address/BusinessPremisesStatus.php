@@ -20,9 +20,9 @@ enum BusinessPremisesStatus: string implements HasLabel
     public function label(): string
     {
         return match ($this) {
-            static::Leased => 'Leased',
-            static::Own => 'Own',
-            static::RunFromHome => 'Run from home',
+            self::Leased => 'Leased',
+            self::Own => 'Own',
+            self::RunFromHome => 'Run from home',
             default => $this->value
         };
     }

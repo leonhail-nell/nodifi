@@ -29,9 +29,9 @@ enum Title: string implements HasLabel
     public static function fromPerson(Person $person): ?self
     {
         return match ($person->title) {
-            static::Mr->value => static::Mr,
-            static::Mrs->value => static::Mrs,
-            static::Ms->value => static::Ms,
+            self::Mr->value => self::Mr,
+            self::Mrs->value => self::Mrs,
+            self::Ms->value => self::Ms,
             default => null,
         };
     }

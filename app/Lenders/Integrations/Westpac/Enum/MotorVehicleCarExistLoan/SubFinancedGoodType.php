@@ -42,20 +42,20 @@ enum SubFinancedGoodType: string implements HasLabel
     public function label(): string
     {
         return match ($this) {
-            static::Car => 'Car',
-            static::TaxiHireCar => 'Taxi / Hire Car',
-            static::LightCommercial => 'Light Commercial',
-            static::Truck => 'Truck',
-            static::Motorcycle => 'Motorcycle',
-            static::Watercraft => 'Watercraft',
-            static::Bicycle => 'Bicycle',
-            static::BusCoachOrSpecialPurpose => 'Bus / Coach',
-            static::Caravan => 'Caravan',
-            static::Trailer => 'Trailer',
-            static::Bodies => 'Bodies',
-            static::Locomotive => 'Locomotive',
-            static::RailCars => 'Rail Cars',
-            static::OtherMotorVehicleAndTransport => 'Other',
+            self::Car => 'Car',
+            self::TaxiHireCar => 'Taxi / Hire Car',
+            self::LightCommercial => 'Light Commercial',
+            self::Truck => 'Truck',
+            self::Motorcycle => 'Motorcycle',
+            self::Watercraft => 'Watercraft',
+            self::Bicycle => 'Bicycle',
+            self::BusCoachOrSpecialPurpose => 'Bus / Coach',
+            self::Caravan => 'Caravan',
+            self::Trailer => 'Trailer',
+            self::Bodies => 'Bodies',
+            self::Locomotive => 'Locomotive',
+            self::RailCars => 'Rail Cars',
+            self::OtherMotorVehicleAndTransport => 'Other',
             default => $this->value
         };
     }

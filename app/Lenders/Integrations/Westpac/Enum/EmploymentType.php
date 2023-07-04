@@ -36,15 +36,15 @@ enum EmploymentType: string implements HasLabel, Nodifiable
     public static function map(): array
     {
         return [
-            EmploymentJobStatus::fullTime()->value => static::FullTime->value,
-            EmploymentJobStatus::partTime()->value => static::PartTime->value,
-            EmploymentJobStatus::casual()->value => static::Temporary->value,
-            EmploymentJobStatus::contract()->value => static::Contractor->value,
-            EmploymentJobStatus::selfEmployedSoleTrader()->value => static::SelfEmployed->value,
-            EmploymentJobStatus::selfEmployedCompany()->value => static::SelfEmployed->value,
-            EmploymentJobStatus::selfEmployedOther()->value => static::SelfEmployed->value,
-            EmploymentJobStatus::notGainFullyEmployed()->value => static::Unemployed->value,
-            EmploymentJobStatus::otherIncome()->value => static::Other->value,
+            EmploymentJobStatus::fullTime()->value => self::FullTime->value,
+            EmploymentJobStatus::partTime()->value => self::PartTime->value,
+            EmploymentJobStatus::casual()->value => self::Temporary->value,
+            EmploymentJobStatus::contract()->value => self::Contractor->value,
+            EmploymentJobStatus::selfEmployedSoleTrader()->value => self::SelfEmployed->value,
+            EmploymentJobStatus::selfEmployedCompany()->value => self::SelfEmployed->value,
+            EmploymentJobStatus::selfEmployedOther()->value => self::SelfEmployed->value,
+            EmploymentJobStatus::notGainFullyEmployed()->value => self::Unemployed->value,
+            EmploymentJobStatus::otherIncome()->value => self::Other->value,
         ];
     }
 
@@ -56,15 +56,15 @@ enum EmploymentType: string implements HasLabel, Nodifiable
     public function label(): string
     {
         return match ($this) {
-            static::FullTime => 'Full Time',
-            static::PartTime => 'Part Time',
-            static::SelfEmployed => 'Self Employed',
-            static::Contractor => 'Contractor',
-            static::Temporary => 'Temporary',
-            static::Unemployed => 'Unemployed',
-            static::Retired => 'Retired',
-            static::Student => 'Student',
-            static::Other => 'Other',
+            self::FullTime => 'Full Time',
+            self::PartTime => 'Part Time',
+            self::SelfEmployed => 'Self Employed',
+            self::Contractor => 'Contractor',
+            self::Temporary => 'Temporary',
+            self::Unemployed => 'Unemployed',
+            self::Retired => 'Retired',
+            self::Student => 'Student',
+            self::Other => 'Other',
             default => $this->value
         };
     }

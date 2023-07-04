@@ -34,16 +34,16 @@ enum LiabilityType: string implements HasLabel
     public function label(): string
     {
         return match ($this) {
-            static::HomeLoan => 'Home Loan',
-            static::InvestmentLoan => 'Investment Loan',
-            static::EFLoans => 'EF Loan',
-            static::PersonalLoan => 'Personal Loan',
-            static::NovatedLease => 'Novated Lease',
-            static::CreditCards => 'Credit Card',
-            static::Overdraft => 'Overdraft',
-            static::BusinessLoan => 'Business Loan',
-            static::TaxDebt => 'Tax Debt',
-            static::Other => 'Other',
+            self::HomeLoan => 'Home Loan',
+            self::InvestmentLoan => 'Investment Loan',
+            self::EFLoans => 'EF Loan',
+            self::PersonalLoan => 'Personal Loan',
+            self::NovatedLease => 'Novated Lease',
+            self::CreditCards => 'Credit Card',
+            self::Overdraft => 'Overdraft',
+            self::BusinessLoan => 'Business Loan',
+            self::TaxDebt => 'Tax Debt',
+            self::Other => 'Other',
             default => $this->value
         };
     }

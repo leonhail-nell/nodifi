@@ -3,15 +3,14 @@
 namespace App\Nova;
 
 use App\Models\Central\LenderContact as LenderContactModel;
-use Illuminate\Http\Request;
 use Laravel\Nova\Fields\BelongsTo;
 use Laravel\Nova\Fields\Email;
 use Laravel\Nova\Fields\FormData;
 use Laravel\Nova\Fields\ID;
+use Laravel\Nova\Fields\MultiSelect;
 use Laravel\Nova\Fields\Select;
 use Laravel\Nova\Fields\Text;
 use Laravel\Nova\Http\Requests\NovaRequest;
-use Outl1ne\MultiselectField\Multiselect;
 
 class LenderContact extends Resource
 {
@@ -59,7 +58,7 @@ class LenderContact extends Resource
                     $field->show();
                 }
             }),
-            Multiselect::make('State')->options([
+            MultiSelect::make('State')->options([
                 'National' => 'National',
                 'SA' => 'SA',
                 'WA' => 'WA',

@@ -19,8 +19,8 @@ enum YesNo: string
     public static function fromBoolean(mixed $boolean): ?static
     {
         return match (true) {
-            $boolean === true => static::Yes,
-            $boolean === false => static::No,
+            $boolean === true => self::Yes,
+            $boolean === false => self::No,
             default => null,
         };
     }

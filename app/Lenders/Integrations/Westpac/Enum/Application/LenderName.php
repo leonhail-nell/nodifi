@@ -24,10 +24,10 @@ enum LenderName: string implements HasLabel
     public function label(): string
     {
         return match ($this) {
-            static::BankOfMelbourne => 'Bank Of Melbourne',
-            static::BankSA => 'Bank SA',
-            static::StGeorge => 'St George',
-            static::CapitalFinance => 'Capital Finance',
+            self::BankOfMelbourne => 'Bank Of Melbourne',
+            self::BankSA => 'Bank SA',
+            self::StGeorge => 'St George',
+            self::CapitalFinance => 'Capital Finance',
             default => $this->value
         };
     }

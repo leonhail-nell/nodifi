@@ -22,9 +22,9 @@ enum FirmType: string implements HasLabel
     public function label(): string
     {
         return match ($this) {
-            static::Ltd => 'Limited (Ltd.)',
-            static::PtyLtd => 'Proprietary Limited (Pty. Ltd.)',
-            static::Individual => 'Individual',
+            self::Ltd => 'Limited (Ltd.)',
+            self::PtyLtd => 'Proprietary Limited (Pty. Ltd.)',
+            self::Individual => 'Individual',
             default => $this->value
         };
     }

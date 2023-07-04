@@ -65,7 +65,7 @@ abstract class FamResource extends TenantedTestCase
     }
 
     /**
-     * @param  (callable(\App\Models\Application\Application, \App\User): void) $callback
+     * @param  (callable(\App\Models\Application\Application, \App\User): void)  $callback
      */
     public function scaffoldApplication(callable $callback): void
     {

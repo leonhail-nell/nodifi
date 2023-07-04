@@ -28,13 +28,13 @@ enum SubFinancedGoodType: string implements HasLabel
     public function label(): string
     {
         return match ($this) {
-            static::Engine => 'Engine',
-            static::FixedWingCylinder => 'Fixed Wing - Cylinder',
-            static::FixedWingJet => 'Fixed Wing - Jet',
-            static::FixedWingTurboProp => 'Fixed Wing - Turbo Prop',
-            static::Helicopter => 'Helicopter',
-            static::UltraLight => 'Ultra Light',
-            static::OtherAircraft => 'Other',
+            self::Engine => 'Engine',
+            self::FixedWingCylinder => 'Fixed Wing - Cylinder',
+            self::FixedWingJet => 'Fixed Wing - Jet',
+            self::FixedWingTurboProp => 'Fixed Wing - Turbo Prop',
+            self::Helicopter => 'Helicopter',
+            self::UltraLight => 'Ultra Light',
+            self::OtherAircraft => 'Other',
             default => $this->value
         };
     }

@@ -6,7 +6,7 @@ namespace App\Lenders\Integrations\MoneyPlace\Enum;
 
 use App\Nodifi\Enum\Concerns\MapsToLender;
 use App\Nodifi\Enum\Contracts\Nodifiable;
-use App\Nodifi\Enum\Values\ResidentialSituation  as NodifiResidentialSituation;
+use App\Nodifi\Enum\Values\ResidentialSituation as NodifiResidentialSituation;
 use Spatie\Enum\Enum;
 
 /**

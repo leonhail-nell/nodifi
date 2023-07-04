@@ -18,8 +18,8 @@ enum RepaidStatus: string implements HasLabel
     public function label(): string
     {
         return match ($this) {
-            static::Repaid => 'Repaid',
-            static::ToBeRepaid => 'To Be Repaid',
+            self::Repaid => 'Repaid',
+            self::ToBeRepaid => 'To Be Repaid',
             default => $this->value
         };
     }

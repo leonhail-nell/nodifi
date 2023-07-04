@@ -20,9 +20,9 @@ enum SubFinancedGoodType: string implements HasLabel
     public function label(): string
     {
         return match ($this) {
-            static::SmartPhone => 'Smart Phone',
-            static::Tablet => 'Tablet',
-            static::OtherMobileComputing => 'Other',
+            self::SmartPhone => 'Smart Phone',
+            self::Tablet => 'Tablet',
+            self::OtherMobileComputing => 'Other',
             default => $this->value
         };
     }
