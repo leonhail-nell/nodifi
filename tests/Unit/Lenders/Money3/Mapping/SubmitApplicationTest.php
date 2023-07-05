@@ -44,18 +44,6 @@ final class SubmitApplicationTest extends ApplicationSubmissionTest
         $this->assertSame('To purchase 2023, Toyota, Hatchback', $submitApp['purpose']);
     }
 
-    /** @test */
-    public function it_omits_security_when_application_is_unsecured()
-    {
-        $this->application->loan->update([
-            'loan_type' => NodifiLoanType::unsecured(),
-        ]);
-
-        $submitApp = SubmitApplication::fromModel($this->application)->toArray();
-
-        $this->assertArrayNotHasKey('security', $submitApp);
-    }
-
     /**
      * @test
      *
@@ -100,6 +88,18 @@ final class SubmitApplicationTest extends ApplicationSubmissionTest
         $submitApp = SubmitApplication::fromModel($this->application);
 
         $this->assertTrue($submitApp->loanType->equals($expected));
+    }
+
+    /** @test */
+    public function it_omits_security_when_purchase_is_other_equipment()
+    {
+        $this->application->purchases->first()->forceFill([
+            'kind_id' => (string) PurchaseKind::computerHardware(),
+        ])->save();
+
+        $submitApp = SubmitApplication::fromModel($this->application)->toArray();
+
+        $this->assertArrayNotHasKey('security', $submitApp);
     }
 
     public function loanTypeProvider(): iterable

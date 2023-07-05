@@ -246,4 +246,9 @@ class Purchase extends Model
             ]
         );
     }
+
+    public function isOtherEquipment(): bool
+    {
+        return PurchaseKind::tryFrom($this->kind?->parent?->name)?->equals(PurchaseKind::otherEquipment()) ?: false;
+    }
 }

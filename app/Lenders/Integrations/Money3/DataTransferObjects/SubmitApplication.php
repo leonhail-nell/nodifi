@@ -82,7 +82,7 @@ final class SubmitApplication extends DataTransferObject
             'liabilities' => self::mapLiabilities($application),
             'incomes' => self::mapIncomes($application),
             'expenses' => self::mapExpenses($application),
-            'security' => $application->loan->isSecured()
+            'security' => ! $purchase->isOtherEquipment()
                     ? SecurityVehicle::fromModel($purchase)
                     : null,
             'notes' => [
