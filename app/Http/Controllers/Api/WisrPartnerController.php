@@ -20,6 +20,7 @@ class WisrPartnerController extends Controller
                 ))->send()->dto())
                 ->flatten()
                 ->filter()
+                ->values()
         );
     }
 }
