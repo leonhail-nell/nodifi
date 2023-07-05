@@ -19,6 +19,7 @@ class WisrPartnerController extends Controller
                     email: $request->get('email')
                 ))->send()->dto())
                 ->flatten()
+                ->filter()
         );
     }
 }
