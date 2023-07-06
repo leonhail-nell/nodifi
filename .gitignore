@@ -43,3 +43,4 @@ phpunit.xml
 .DS_Store
 pint.cache
 phpstan-temp
+*.docx

@@ -7,6 +7,7 @@ use App\Nodifi\NodifiData;
 use App\Nodifi\SimpleKyc\Contracts\Client;
 use App\Nodifi\SimpleKyc\SimpleKycClient;
 use App\Nodifi\SMS\SendSMS;
+use App\SObjects;
 use Carbon\CarbonImmutable;
 use CloudCreativity\LaravelJsonApi\LaravelJsonApi;
 use Exception;
@@ -116,6 +117,11 @@ class AppServiceProvider extends ServiceProvider
                 $email->sendMail();
             }
         });
+
+        $this->app->bind('sobjects', function () {
+            return new SObjects();
+        });
+
     }
 
     /*

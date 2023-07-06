@@ -8,4 +8,6 @@ return [
     'nodifi' => [
         'invite_applicant' => "Hi :firstName,\nPlease click the link below to start your application.\n:url\nRegards,\n:sender",
     ],
+
+    'privacy' => 'Hi :name, the link below will take you to our secure privacy consent and credit guide & quote form to complete. Please sign both sections to accept the terms. \n Please let us know if you have any questions by emailing support@lmgasset.broker and quoting your name and number. \n :url \n LMG Asset Finance',
 ];

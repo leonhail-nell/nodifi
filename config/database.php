@@ -121,6 +121,18 @@ return [
             // 'trust_server_certificate' => env('DB_TRUST_SERVER_CERTIFICATE', 'false'),
         ],
 
+        'soql' => [
+            'driver' => 'soql',
+            'database' => null,
+            'consumerKey' => env('SALESFORCE_API_CLIENT_ID'),
+            'consumerSecret' => env('SALESFORCE_API_CLIENT_SECRET'),
+            'loginURL' => env('SALESFORCE_URL'),
+            // Only required for UserPassword authentication:
+            'username' => env('SALESFORCE_USERNAME'),
+            // Security token might need to be amended to password unless IP Address is whitelisted
+            'password' => env('SALESFORCE_PASSWORD'),
+        ],
+
     ],
 
     /*

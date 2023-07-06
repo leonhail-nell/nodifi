@@ -4,6 +4,8 @@ namespace Tests\Feature\Box;
 
 use App\Box\Box;
 use App\Box\Jobs\CreateFoldersForApplication;
+use App\Box\Requests\CancelSignRequest;
+use App\Box\Requests\CreateSignRequest;
 use App\Models\Application\Application;
 use App\User;
 use Illuminate\Support\Facades\Storage;
@@ -17,6 +19,9 @@ class BoxTest extends TenantedTestCase
 {
     use AuthenticatesApiUsers;
     use MatchesSnapshots;
+
+    const BOX_SIGN_TEST_FILE = 1226356990681;
+    const BOX_TEST_FOLDER = 203635431518;
 
     public function setUp(): void
     {
@@ -32,7 +37,7 @@ class BoxTest extends TenantedTestCase
         /** @var Box $box */
         $box = app(Box::class);
 
-        $files = $box->getFilesInFolder(203635431518);
+        $files = $box->getFilesInFolder(self::BOX_TEST_FOLDER);
 
         $this->assertTrue($files->count() >= 1, 'Count of files in folder not > 1');
         $this->assertTrue($files->pluck('name')->contains('decree.md'), 'decree.md does not exist');
@@ -69,9 +74,9 @@ class BoxTest extends TenantedTestCase
         /** @var Box $box */
         $box = app(Box::class);
 
-        $success = $box->uploadFromStorage('testfile.txt', $application->box->folder);
+        $file = $box->uploadFromStorage('testfile.txt', $application->box->folder);
 
-        $this->assertTrue($success);
+        $this->assertNotNull($file);
 
     }
 
@@ -84,5 +89,19 @@ class BoxTest extends TenantedTestCase
             ->tap(function (TestResponse $response) {
                 $this->assertNotNull($response->json('token'));
             });
+    }
+
+    /** @test */
+    public function it_creates_an_esign_request()
+    {
+        $response = CreateSignRequest::make('sam@samgreenwood.me', [self::BOX_SIGN_TEST_FILE], self::BOX_TEST_FOLDER)->send();
+
+        $this->assertTrue($response->successful());
+
+        $cancelResponse = CancelSignRequest::make($response->dto()->id)->send();
+
+        $this->assertTrue($cancelResponse->successful());
+        $this->assertEquals('cancelled', $cancelResponse->dto()->status);
+
     }
 }

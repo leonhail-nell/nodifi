@@ -3,6 +3,7 @@
 namespace Tests\Feature\SupportingDocuments;
 
 use App\Box\Box;
+use App\Box\DataTransferObjects\File;
 use App\Events\FlowStatus\Completed;
 use App\Models\Application\Application;
 use App\Models\Application\Asset;
@@ -96,35 +97,35 @@ class UploadSupportingDocumentsTest extends TenantedTestCase
                 123,
                 null,
                 'Drivers Licence - Jane Smith - Uploaded drivers licence.jpg',
-            )->andReturnTrue();
+            )->andReturn(new File(['id' => '1', 'name' => 'Drivers Licence - Jane Smith - Uploaded drivers licence.jpg']));
 
             $mock->expects('uploadFromStorage')->with(
                 "{$this->application->file_path}/person_{$person->id}_proof_of_identity_medicare_card_Uploaded medicare card.jpg",
                 123,
                 null,
                 'Medicare Card - Jane Smith - Uploaded medicare card.jpg',
-            )->andReturnTrue();
+            )->andReturn(new File(['id' => '1', 'name' => 'Drivers Licence - Jane Smith - Uploaded medicare card.jpg']));
 
             $mock->expects('uploadFromStorage')->with(
                 "{$this->application->file_path}/person_{$person->id}_proof_of_identity_passport_Uploaded passport.jpg",
                 123,
                 null,
                 'Passport - Jane Smith - Uploaded passport.jpg',
-            )->andReturnTrue();
+            )->andReturn(new File(['id' => '1', 'name' => 'Drivers Licence - Jane Smith - Uploaded passport.jpg']));
 
             $mock->expects('uploadFromStorage')->with(
                 "{$this->application->file_path}/person_{$person->id}_proof_of_income_payg_payslip_Uploaded payslip.jpg",
                 123,
                 null,
                 'PAYG Payslip - Jane Smith - Uploaded payslip.jpg',
-            )->andReturnTrue();
+            )->andReturn(new File(['id' => '1', 'name' => 'PAYG Payslip - Jane Smith - Uploaded payslip.jpg']));
 
             $mock->expects('uploadFromStorage')->with(
                 "{$this->application->file_path}/application_{$this->application->id}_other_documents_other_document_Uploaded other document.jpg",
                 123,
                 null,
                 'Other Document - Jane Smith - Uploaded other document.jpg',
-            )->andReturnTrue();
+            )->andReturn(new File(['id' => '1', 'name' => 'Other Document - Jane Smith - Uploaded other document.jpg']));
         });
 
         UploadSupportingDocuments::dispatch($this->application);
@@ -161,7 +162,7 @@ class UploadSupportingDocumentsTest extends TenantedTestCase
                 123,
                 null,
                 'Drivers Licence - Jane Smith - Uploaded drivers licence.jpg',
-            )->andReturnFalse();
+            )->andReturnNull();
         });
 
         UploadSupportingDocuments::dispatch($this->application);

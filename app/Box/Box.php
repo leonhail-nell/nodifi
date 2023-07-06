@@ -4,8 +4,10 @@ declare(strict_types=1);
 
 namespace App\Box;
 
+use App\Box\DataTransferObjects\File;
 use App\Box\DataTransferObjects\Folder;
 use App\Box\Requests\CreateFolder;
+use App\Box\Requests\CreateSignRequest;
 use App\Box\Requests\ListItemsInFolderRequest;
 use App\Box\Requests\TokenRequest;
 use App\Box\Requests\UploadFile;
@@ -43,16 +45,36 @@ class Box
         int $destinationFolderId,
         string $disk = null,
         ?string $destinationFilename = null
-    ): bool {
+    ): ?File {
         return rescue(
             fn () => UploadFile::make(
                 $destinationFilename ?: basename($path),
                 Storage::disk($disk)->get($path),
                 $destinationFolderId
-            )->send()->successful(),
-            false,
+            )->send()->dto(),
+            null,
             fn (Throwable $e) => Log::error('Unable to upload file `{file}` to Box folder `{folder}` - {exception}', [
                 'file' => $path,
+                'folder' => $destinationFolderId,
+                'exception' => $e->getMessage(),
+            ])
+        );
+    }
+
+    public function uploadFromContent(
+        string $filename,
+        string $content,
+        int $destinationFolderId
+    ): ?File {
+        return rescue(
+            fn () => UploadFile::make(
+                $filename,
+                $content,
+                $destinationFolderId
+            )->send()->dto(),
+            null,
+            fn (Throwable $e) => Log::error('Unable to upload content {file} to Box folder `{folder}` - {exception}', [
+                'file' => $filename,
                 'folder' => $destinationFolderId,
                 'exception' => $e->getMessage(),
             ])
@@ -66,6 +88,19 @@ class Box
             collect(),
             fn (Throwable $e) => Log::error('Unable to list files in Box folder `{folder}` - {exception}', [
                 'folder' => $folderId,
+                'exception' => $e->getMessage(),
+            ])
+        );
+    }
+
+    public function createSignRequest(string $email, int $fileId, int $destinationFolderId)
+    {
+        return rescue(
+            fn () => CreateSignRequest::make($email, $fileId, $destinationFolderId)->send()->dto(),
+            null,
+            fn (Throwable $e) => Log::error('Unable to create sign request for file `{fileId}` to `{email}', [
+                'fileId' => $fileId,
+                'email' => $email,
                 'exception' => $e->getMessage(),
             ])
         );

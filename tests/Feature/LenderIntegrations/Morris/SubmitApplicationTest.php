@@ -3,6 +3,7 @@
 namespace Tests\Feature\LenderIntegrations\Morris;
 
 use App\Box\Box;
+use App\Box\DataTransferObjects\File;
 use App\Enums\LenderSlug;
 use App\Mail\SendMail;
 use App\Models\Application\Application;
@@ -177,7 +178,7 @@ class SubmitApplicationTest extends TenantedTestCase
         Storage::putFileAs($application->file_path, UploadedFile::fake()->image('morris_sample.jpg'), 'morris_sample.jpg');
 
         $this->partialMock(Box::class, function (MockInterface $mock) {
-            $mock->shouldReceive('uploadFromStorage')->andReturn(true);
+            $mock->shouldReceive('uploadFromStorage')->andReturn(new File(['id' => '1', 'name' => 'file.jpg']));
         });
 
         $this
@@ -224,7 +225,7 @@ class SubmitApplicationTest extends TenantedTestCase
         Storage::putFileAs($application->file_path, UploadedFile::fake()->image('morris_sample.jpg'), 'morris_sample.jpg');
 
         $this->partialMock(Box::class, function (MockInterface $mock) {
-            $mock->shouldReceive('uploadfFromStorage')->with(['name' => 'morris_sample.txt'])->andReturn(true);
+            $mock->shouldReceive('uploadfFromStorage')->with(['name' => 'morris_sample.txt'])->andReturn(new File(['id' => '1', 'name' => 'morriss_sample.txt']));
         });
 
         $this
@@ -266,7 +267,7 @@ class SubmitApplicationTest extends TenantedTestCase
         $application = $prepareApplication();
 
         $this->partialMock(Box::class, function (MockInterface $mock) {
-            $mock->shouldReceive('uploadFromStorage')->andReturn(true);
+            $mock->shouldReceive('uploadFromStorage')->andReturn(new File(['id' => '1', 'name' => 'file.jpg']));
         });
 
         $this

@@ -1,13 +1,20 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Box\Requests;
 
 use App\Box\Connector\BoxUploadConnector;
+use App\Box\DataTransferObjects\File;
+use Illuminate\Support\Arr;
+use Sammyjo20\Saloon\Http\SaloonResponse;
+use Sammyjo20\Saloon\Traits\Plugins\CastsToDto;
 use Sammyjo20\Saloon\Traits\Plugins\HasMultipartBody;
 
 class UploadFile extends BoxRequest
 {
     use HasMultipartBody;
+    use CastsToDto;
 
     protected ?string $connector = BoxUploadConnector::class;
 
@@ -40,5 +47,10 @@ class UploadFile extends BoxRequest
                 'filename' => $this->fileName,
             ],
         ];
+    }
+
+    protected function castToDto(SaloonResponse $response): File
+    {
+        return File::make(Arr::only($response->json('entries.0'), ['id', 'name']));
     }
 }
