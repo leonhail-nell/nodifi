@@ -5,6 +5,7 @@ namespace Tests\Unit\Lenders\Wisr\Mapping;
 use App\Lenders\Integrations\Wisr\DataTransferObjects\Address;
 use App\Models\Application\Address as ApplicationAddress;
 use App\Models\Application\Occupancy;
+use App\Models\Application\Reference;
 use Illuminate\Support\Facades\Date;
 use Spatie\Snapshots\MatchesSnapshots;
 use Tests\Unit\Lenders\Wisr\ApplicationSubmission;
@@ -128,5 +129,28 @@ final class AddressTest extends ApplicationSubmission
             'Philippines' => ['Philippines'],
             'New Zealand' => ['New Zealand'],
         ];
+    }
+
+    /** @test */
+    public function it_should_have_property_contact_details_from_address_reference(): void
+    {
+        $address = ApplicationAddress::factory()->create();
+
+        $occupancy = Occupancy::factory()->current()->create([
+            'residential_situation' => 'Living With Parents',
+        ]);
+        $address->occupancies()->save($occupancy);
+
+        $address->references()->save(
+            Reference::factory()->create([
+                'kind_id' => '3-12',
+                'name' => 'Jane Smith',
+                'phone' => '0413688492',
+            ])
+        );
+
+        $addressDto = Address::fromModel($occupancy);
+        $this->assertSame('Jane Smith', $addressDto->propertyContactName);
+        $this->assertSame('0413688492', $addressDto->propertyContactNumber);
     }
 }
