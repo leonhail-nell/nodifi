@@ -1,21 +1,33 @@
 <script setup lang="ts">
-import { Logo, NavItem } from '@/Components';
-import { Notification } from '@/Components/Common';
+import { NavItem } from '@/Components';
+import { GroupLogo, Notification } from '@/Components/Common';
+import { useDefaultGroupModal } from '@/Composables/useDefaultGroupModal';
 import useSharedData from '@/Composables/useSharedData';
-import { isLogo } from '@/Services/logo';
+import useTheme from '@/Composables/useTheme';
 import { Menu, MenuButton, MenuItem, MenuItems } from '@headlessui/vue';
 import { Bars3Icon } from '@heroicons/vue/24/outline';
 import { ChevronDownIcon, UserCircleIcon } from '@heroicons/vue/24/solid';
 import { Link } from '@inertiajs/vue3';
 import ConfirmDialog from 'primevue/confirmdialog';
 import DynamicDialog from 'primevue/dynamicdialog';
-import { ref } from 'vue';
+import { onBeforeMount, onMounted, ref } from 'vue';
 import { navConfig, toolConfig, userDropdownConfig } from './NavConfig';
 
 const { tenant, user } = useSharedData();
+const { fallbackLogo, logoUrl, setColours } = useTheme();
 
 const sidebarOpen = ref(true);
 const selectedNavItem = ref<string | null>(null);
+
+onBeforeMount(() => {
+  setColours();
+});
+
+onMounted(() => {
+  if (!user.defaultGroup) {
+    useDefaultGroupModal();
+  }
+});
 </script>
 
 <template>
@@ -32,19 +44,17 @@ const selectedNavItem = ref<string | null>(null);
     <div
       class="fixed top-0 z-40 flex h-16 w-full shrink-0 items-center gap-x-4 border-b border-gray-100 bg-white px-4 shadow-sm sm:gap-x-6 sm:px-6 lg:px-8"
     >
-      <div class="hidden w-32 shrink-0 md:flex">
-        <Logo :logo="isLogo(tenant.theme.logo) ? tenant.theme.logo : 'nodifi'" />
+      <div class="hidden w-32 shrink-0 p-2 md:flex">
+        <GroupLogo :logo-url="logoUrl" :fallback="fallbackLogo" />
       </div>
       <button type="button" class="-m-2.5 p-2.5 text-gray-700" @click="sidebarOpen = !sidebarOpen">
         <span class="sr-only">Open sidebar</span>
         <Bars3Icon class="h-6 w-6" aria-hidden="true" />
       </button>
       <!-- SEPARATOR -->
-      <div class="h-6 w-px bg-gray-200 lg:hidden" aria-hidden="true" />
+      <div class="h-6 w-px lg:hidden" aria-hidden="true" />
       <div class="flex flex-1 gap-x-4 self-stretch lg:gap-x-6">
-        <div class="flex h-8 w-32 grow items-center justify-center self-center md:hidden">
-          <Logo :logo="isLogo(tenant.theme.logo) ? tenant.theme.logo : 'nodifi'" />
-        </div>
+        <GroupLogo class="mx-auto w-32 self-center md:hidden" :logo-url="logoUrl" :fallback="fallbackLogo" />
         <div class="hidden flex-1 md:block"></div>
         <div class="flex items-center gap-x-4 lg:gap-x-6">
           <!-- SEPARATOR -->

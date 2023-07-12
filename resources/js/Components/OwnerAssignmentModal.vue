@@ -20,13 +20,13 @@ const rules = {
 };
 
 const selectedUser = ref<App.Data.UserData | undefined>(Permissions.canSelectAppOwnerOthers(user) ? user : undefined);
-const selectedGroup = ref<App.Data.GroupData | undefined>();
+const selectedGroup = ref<App.Data.Groups.GroupData | undefined>();
 const ownerSubmission = ref(Permissions.canSelectAppOwnerOwn(user) ? true : false);
 const ownerSubmissionOptions = ref([
   { label: 'Me', value: true },
   { label: 'Another User', value: false },
 ]);
-const groups = ref<App.Data.GroupData[]>(Permissions.canSelectAppOwnerOwn(user) ? user.groups : []);
+const groups = ref<App.Data.Groups.GroupData[]>(Permissions.canSelectAppOwnerOwn(user) ? user.groups : []);
 
 const v = useVuelidate(rules, { selectedUser, selectedGroup });
 
@@ -119,7 +119,7 @@ async function onConfirm() {
             class="w-2/4"
             :class="[v.selectedGroup.$errors.length > 0 && 'p-invalid']"
             id="select-group"
-            :options="sortBy(groups, (user: App.Data.GroupData) => user.name)"
+            :options="sortBy(groups, (user: App.Data.Groups.GroupData) => user.name)"
             option-label="name"
             aria-describedby="select-group-error"
             v-model="selectedGroup"

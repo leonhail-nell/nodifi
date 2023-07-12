@@ -66,7 +66,7 @@ class User extends Authenticatable
      * @var array
      */
     protected $hidden = [
-        'password', 'remember_token', 'two_factor_secret', 'two_factor_recovery_codes',
+        'password', 'remember_token', 'two_factor_secret', 'two_factor_recovery_codes', 'default_group_id',
     ];
 
     /**
@@ -86,6 +86,7 @@ class User extends Authenticatable
         'last_name' => 'string',
         'preferred_name' => 'string',
         'remember_token' => 'string',
+        'default_group_id' => 'integer',
         'created_at' => 'datetime',
         'updated_at' => 'datetime',
     ];
@@ -188,6 +189,11 @@ class User extends Authenticatable
     public function kycLookups(): HasMany
     {
         return $this->hasMany(KycLookup::class);
+    }
+
+    public function defaultGroup(): BelongsTo
+    {
+        return $this->belongsTo(Group::class);
     }
 
     public static function foreignKeyName()

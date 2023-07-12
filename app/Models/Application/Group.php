@@ -2,6 +2,7 @@
 
 namespace App\Models\Application;
 
+use App\Data\Groups\GroupSettingsData;
 use App\Models\Model;
 use App\User;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -32,6 +33,7 @@ class Group extends Model
         'name',
         'group_type',
         'can_own_applications',
+        'settings',
     ];
 
     /**
@@ -40,6 +42,10 @@ class Group extends Model
      * @var string
      */
     protected $keyType = 'bigInteger';
+
+    protected $hidden = [
+        'settings',
+    ];
 
     /**
      * The attributes that should be cast to native types.
@@ -58,6 +64,7 @@ class Group extends Model
         'active_email_theme_id' => 'integer',
         'created_at' => 'datetime',
         'updated_at' => 'datetime',
+        'settings' => GroupSettingsData::class,
     ];
 
     /*
@@ -65,7 +72,7 @@ class Group extends Model
      ! PLEASE ADD NEW RELATIONSHIP IN getRelated Function
      'relationshipName' => 'relationship-name'
      * ****************************************
-     */
+    */
     public function getRelated()
     {
         return [
@@ -96,11 +103,6 @@ class Group extends Model
     {
         return $this->hasMany(Application::class);
     }
-
-    // public function creator()
-    // {
-    //     return $this->belongsTo('\App\User', 'created_by_user_id');
-    // }
 
     public function themes(): BelongsToMany
     {

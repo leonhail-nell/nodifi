@@ -257,16 +257,28 @@
                       ]
                     },
                     "first-name": {
-                      "type": ["string", "null"]
+                      "type": [
+                        "string",
+                        "null"
+                      ]
                     },
                     "last-name": {
-                      "type": ["string", "null"]
+                      "type": [
+                        "string",
+                        "null"
+                      ]
                     },
                     "preferred-name": {
-                      "type": ["string", "null"]
+                      "type": [
+                        "string",
+                        "null"
+                      ]
                     },
                     "state": {
-                      "type": ["string", "null"]
+                      "type": [
+                        "string",
+                        "null"
+                      ]
                     },
                     "username": {
                       "type": "string"
@@ -282,6 +294,9 @@
                       "pattern": "\\d{4}-\\d{2}-\\d{2} \\d{2}:\\d{2}:\\d{2}",
                       "example": "2023-05-05 23:59:59",
                       "readOnly": true
+                    },
+                    "default-group-id": {
+                      "type": "null"
                     }
                   }
                 }
@@ -504,6 +519,12 @@
                             "type": [
                               "integer",
                               "null"
+                            ]
+                          },
+                          "settings": {
+                            "type": [
+                              "null",
+                              "object"
                             ]
                           }
                         }

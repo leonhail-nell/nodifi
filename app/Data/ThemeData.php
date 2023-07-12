@@ -7,17 +7,17 @@ namespace App\Data;
 use App\Tenant;
 use Spatie\LaravelData\Data;
 
-class TenantThemeData extends Data
+class ThemeData extends Data
 {
     public function __construct(
         public string $logo = 'lmg',
         public string $primaryColour = '#327E73',
         public string $secondaryColour = '#416A9F',
-        public string $tertiaryColour = '#EA9B7B'
+        public string $tertiaryColour = '#EA9B7B',
     ) {
     }
 
-    public static function fromTenant(Tenant $tenant): TenantThemeData
+    public static function fromTenant(Tenant $tenant): ThemeData
     {
         return new self(
             data_get($tenant, 'theme.logo') ?: 'lmgaf',

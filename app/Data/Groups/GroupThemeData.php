@@ -1,0 +1,28 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Data\Groups;
+
+use Spatie\LaravelData\Data;
+
+class GroupThemeData extends Data
+{
+    public function __construct(
+        public ?string $primaryColour,
+        public ?string $secondaryColour,
+        public ?string $tertiaryColour,
+        public ?string $logoPath
+    ) {
+    }
+
+    public static function fromArray(array $parameters): GroupThemeData
+    {
+        return new self(
+            $parameters['primaryColour'] ?? null,
+            $parameters['secondaryColour'] ?? null,
+            $parameters['tertiaryColour'] ?? null,
+            $parameters['logoPath'] ?? null,
+        );
+    }
+}

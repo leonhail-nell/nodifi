@@ -4,10 +4,12 @@ import { PaletteConfig } from './ColorUtility/types';
  * Provides global functions for setting CSS color variables.
  */
 export default class Color {
-  public static setColorConfig(tenant: App.Data.TenantThemeData) {
-    this.setPrimary(tenant.primaryColour);
-    this.setSecondary(tenant.secondaryColour);
-    this.setTertiary(tenant.tertiaryColour);
+  public static setColorConfig(
+    theme: Pick<App.Data.ThemeData, 'primaryColour' | 'secondaryColour' | 'tertiaryColour'>
+  ) {
+    this.setPrimary(theme.primaryColour);
+    this.setSecondary(theme.secondaryColour);
+    this.setTertiary(theme.tertiaryColour);
   }
   /**
    * Set the primary color. This will change the color of all components

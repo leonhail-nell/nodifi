@@ -13,7 +13,7 @@ class TenantData extends Data
         public string $name,
         public string $subdomain,
         public string $nodifiCloudUrl,
-        public TenantThemeData $theme = new TenantThemeData()
+        public ThemeData $theme = new ThemeData
     ) {
     }
 
@@ -22,9 +22,9 @@ class TenantData extends Data
         return new self(
             $tenant->id,
             $tenant->name,
-            Str::of($tenant->domains->pluck('domain')->first())->before('.'),
+            Str::of($tenant->domains->pluck('domain')->first() ?: '')->before('.'),
             getNodifiCloudUrl(),
-            TenantThemeData::fromTenant($tenant)
+            ThemeData::fromTenant($tenant)
         );
     }
 }

@@ -1,0 +1,78 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Data\Groups;
+
+use App\Data\Applications\LenderData;
+use App\Models\Application\Group;
+use App\Models\Application\Lender;
+use Illuminate\Support\Facades\Storage;
+use Spatie\LaravelData\Attributes\DataCollectionOf;
+use Spatie\LaravelData\Attributes\MapInputName;
+use Spatie\LaravelData\Data;
+use Spatie\LaravelData\DataCollection;
+
+class GroupData extends Data
+{
+    public function __construct(
+        public readonly int $id,
+        public readonly string $name,
+        public readonly string $slug,
+        #[MapInputName('group_type')]
+        public readonly ?string $groupType,
+        #[MapInputName('can_own_applications')]
+        public readonly bool $canOwnApplications,
+        #[MapInputName('parent_id')]
+        public readonly ?string $parentId,
+        #[MapInputName('organisation_id')]
+        public readonly ?int $organisationId,
+        public readonly ?string $primaryColour,
+        public readonly ?string $secondaryColour,
+        public readonly ?string $tertiaryColour,
+        public readonly ?string $logoUrl,
+        #[DataCollectionOf(LenderData::class)]
+        public readonly DataCollection $topSixLenders,
+        public readonly ?GroupWidgetData $widget,
+    ) {
+    }
+
+    public static function fromGroup(Group $group): GroupData
+    {
+        return new self(
+            $group->id,
+            $group->name,
+            $group->slug,
+            $group->group_type,
+            boolval($group->can_own_applications),
+            $group->parent_id,
+            $group->organisation_id,
+            $group->settings->theme->primaryColour,
+            $group->settings->theme->secondaryColour,
+            $group->settings->theme->tertiaryColour,
+            self::getLogoUrl($group->settings->theme->logoPath),
+            self::getLendersOrdered($group->settings->lenders->topSix),
+            $group->settings->widget
+        );
+    }
+
+    private static function getLogoUrl(?string $path): ?string
+    {
+        if (! $path) {
+            return null;
+        }
+
+        return Storage::url($path);
+    }
+
+    /** @return \Spatie\LaravelData\DataCollection<\App\Data\LenderData> */
+    private static function getLendersOrdered(array $ids)
+    {
+        return LenderData::collection(
+            // We preserve the database ordering of the lenders as we want an ordered array
+            Lender::find($ids)->sortBy(function (Lender $lender) use ($ids) {
+                return array_search($lender->getKey(), $ids);
+            })->values()
+        );
+    }
+}

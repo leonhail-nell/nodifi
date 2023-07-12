@@ -6,4 +6,8 @@ export default class Permissions {
   public static canSelectAppOwnerOwn(user: App.Data.UserData) {
     return user.userSettings?.canSelectAppOwnerOwn;
   }
+
+  public static canSelectIntegrations(user: App.Data.UserData) {
+    return user.userSettings?.canSelectIntegrations;
+  }
 }

@@ -27,7 +27,7 @@ export function useOwnerAssignmentModal(
       onClose({
         data: {
           // A user always has a group
-          group: currentUser.groups[0] as App.Data.GroupData,
+          group: currentUser.groups[0] as App.Data.Groups.GroupData,
           success: true,
           user: currentUser,
         },

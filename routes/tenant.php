@@ -7,8 +7,14 @@ use App\Http\Controllers\Pages\HomePageController;
 use App\Http\Controllers\Pages\IntegrationsPageController;
 use App\Http\Controllers\Pages\QuoteController;
 use App\Http\Controllers\Pages\ScenarioController;
+use App\Http\Controllers\Pages\Settings\GroupLogoController;
+use App\Http\Controllers\Pages\Settings\GroupPageController;
+use App\Http\Controllers\Pages\Settings\GroupThemeController;
+use App\Http\Controllers\Pages\Settings\GroupTopSixLendersController;
+use App\Http\Controllers\Pages\Settings\GroupWidgetController;
+use App\Http\Controllers\Pages\Settings\UserDefaultGroupController;
+use App\Http\Controllers\Pages\Settings\UserPageController;
 use App\Http\Controllers\Pages\TickFlickController;
-use App\Http\Controllers\Pages\UserPageController;
 use App\Http\Middleware\EncryptCookies;
 use App\Http\Middleware\VerifyCsrfToken;
 use Illuminate\Foundation\Http\Middleware\HandlePrecognitiveRequests;
@@ -64,8 +70,15 @@ Route::middleware(['universal', InitializeTenancyByDomain::class])->group(functi
                 Route::resource('settings/integrations', IntegrationsPageController::class)
                     ->only(['index', 'destroy', 'update', 'store'])
                     ->parameter('integrations', 'connector');
+                Route::get('settings/user', UserPageController::class)->name('user');
+                Route::put('settings/user/default-group', UserDefaultGroupController::class)->name('user.default-group.update');
+                Route::get('settings/group', GroupPageController::class)->name('group');
+                Route::put('settings/group/{group}/widget', [GroupWidgetController::class, 'update'])->name('group.widget.update');
+                Route::put('settings/group/{group}/top-lenders', GroupTopSixLendersController::class)->name('group.top-six-lenders.update');
+                Route::post('/settings/group/{group}/logo', [GroupLogoController::class, 'store'])->name('group.logo.store');
+                Route::delete('/settings/group/{group}/logo', [GroupLogoController::class, 'delete'])->name('group.logo.destroy');
+                Route::put('/settings/group/{group}/theme', [GroupThemeController::class, 'update'])->name('group.theme.update');
             });
-            Route::get('/settings/user', UserPageController::class)->name('settings.user');
 
             Route::get('applications/drafts', [ApplicationController::class, 'drafts'])->name('applications.drafts');
             Route::get('applications/submissions', [ApplicationController::class, 'submissions'])->name('applications.submissions');

@@ -10,6 +10,7 @@ use Spatie\LaravelData\Data;
 class LenderData extends Data
 {
     public function __construct(
+        public int $id,
         public string $name,
         public string $slug,
     ) {
@@ -18,6 +19,7 @@ class LenderData extends Data
     public static function fromLender(Lender $lender): self
     {
         return new self(
+            $lender->id,
             $lender->name,
             $lender->slug
         );

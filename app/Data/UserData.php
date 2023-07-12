@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Data;
 
+use App\Data\Groups\GroupData;
 use App\User;
 use Spatie\LaravelData\Attributes\DataCollectionOf;
 use Spatie\LaravelData\Data;
@@ -19,12 +20,13 @@ class UserData extends Data
         #[DataCollectionOf(GroupData::class)]
         public DataCollection $groups,
         public UserSettingData $userSettings,
+        public ?GroupData $defaultGroup,
     ) {
     }
 
     public static function fromUser(User $user): UserData
     {
-        /** @var \Spatie\LaravelData\DataCollection<\App\Data\GroupData> */
+        /** @var \Spatie\LaravelData\DataCollection<\App\Data\Groups\GroupData> */
         $groups = GroupData::collection($user->groups);
 
         return new self(
@@ -34,6 +36,7 @@ class UserData extends Data
             $user->email,
             $groups,
             UserSettingData::from($user->userSetting),
+            $user->defaultGroup ? GroupData::from($user->defaultGroup) : null,
         );
     }
 }

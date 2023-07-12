@@ -44,7 +44,7 @@ function closeDisclosure(id: string) {
         <SettingsTabs selected="Integrations" />
 
         <div class="divide-y divide-white/5">
-          <div class="mx-auto grid max-w-5xl grid-cols-1 gap-x-6 gap-y-10 px-4 py-10 sm:px-6 md:grid-cols-3 lg:px-8">
+          <div class="mx-auto grid max-w-5xl grid-cols-1 gap-x-6 gap-y-10 px-4 py-6 sm:px-6 md:grid-cols-3 lg:px-8">
             <div class="col-span-3">
               <Message severity="info" :closable="false">
                 <div class="ml-2 flex flex-col">
