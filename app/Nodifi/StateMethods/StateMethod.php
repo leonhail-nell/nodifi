@@ -6,12 +6,12 @@ use App\Nodifi\StateMethods\Traits\AllPreviousStepsAreValidMethod;
 use App\Nodifi\StateMethods\Traits\ApplicationTargetMethod;
 use App\Nodifi\StateMethods\Traits\B2bEnableSubmitMethod;
 use App\Nodifi\StateMethods\Traits\B2bEnableSubmitWithoutQuoteStepMethod;
+use App\Nodifi\StateMethods\Traits\DoesApplicantHaveCreditCardOrPersonalLoanMethod;
 use App\Nodifi\StateMethods\Traits\EvaluateConditionsMethod;
 use App\Nodifi\StateMethods\Traits\includeIndicativeQuoteForB2BCommercialMethod;
 use App\Nodifi\StateMethods\Traits\includeIndicativeQuoteForB2BConsumerMethod;
 use App\Nodifi\StateMethods\Traits\includePreferenceAndPrioritiesForB2BConsumerMethod;
 use App\Nodifi\StateMethods\Traits\includeReferencesForB2BConsumerBidMethod;
-use App\Nodifi\StateMethods\Traits\IsApplicantHasCreditCardExpenseMethod;
 use App\Nodifi\StateMethods\Traits\IsApplicantHasSelfEmployedIncomeMethod;
 use App\Nodifi\StateMethods\Traits\IsApplicationLoanTypeSecuredMethod;
 use App\Nodifi\StateMethods\Traits\IsApplicationTypeConsumerIndividualNonBorrowingSpouseMethod;
@@ -30,7 +30,7 @@ class StateMethod
     use IsApplicationLoanTypeSecuredMethod;
     use IsApplicationTypeConsumerIndividualNonBorrowingSpouseMethod;
     use IsApplicantHasSelfEmployedIncomeMethod;
-    use IsApplicantHasCreditCardExpenseMethod;
+    use DoesApplicantHaveCreditCardOrPersonalLoanMethod;
 
     const VALID_RESULTS = [0, 1];
 

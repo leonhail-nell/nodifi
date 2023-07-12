@@ -238,7 +238,7 @@ class BaseData
         ['side' => 'server', 'name' => 'B2bEnableSubmitWithoutQuoteStep'],
         ['side' => 'server', 'name' => 'isApplicationLoanTypeSecured'],
         ['side' => 'server', 'name' => 'isApplicantHasSelfEmployedIncome'],
-        ['side' => 'server', 'name' => 'isApplicantHasCreditCardExpenseMethod'],
+        ['side' => 'server', 'name' => 'doesApplicantHaveCreditCardOrPersonalLoanMethod'],
     ];
 
     // !! IMPORTANT : ALWAYS PUT NEW RECORDS ON THE END OF THE METHOD TYPES ARRAY.

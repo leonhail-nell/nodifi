@@ -9043,11 +9043,6 @@ parameters:
 		-
 			message: "#^File is missing a \"declare\\(strict_types\\=1\\)\" declaration\\.$#"
 			count: 1
-			path: app/Nodifi/StateMethods/Traits/IsApplicantHasCreditCardExpenseMethod.php
-
-		-
-			message: "#^File is missing a \"declare\\(strict_types\\=1\\)\" declaration\\.$#"
-			count: 1
 			path: app/Nodifi/StateMethods/Traits/IsApplicantHasSelfEmployedIncomeMethod.php
 
 		-

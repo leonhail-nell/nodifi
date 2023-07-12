@@ -7,6 +7,7 @@ use App\Lenders\Integrations\MoneyPlace\Enum\AssetPurchaseType;
 use App\Lenders\Integrations\MoneyPlace\Enum\Channel;
 use App\Lenders\Integrations\MoneyPlace\Enum\Product;
 use App\Lenders\Integrations\MoneyPlace\Enum\Purpose;
+use App\Lenders\Integrations\MoneyPlace\Enum\State;
 use App\Models\Application\Asset;
 use App\Models\Application\Income;
 use App\Models\Application\Liability;
@@ -141,7 +142,7 @@ final class EstimateOfferTest extends ApplicationSubmission
     }
 
     /** @test */
-    public function it_sets_driver_license_details_to_null_when_not_provided(): void
+    public function it_sets_no_driver_license_to_true_when_person_has_no_drivers_license(): void
     {
         $application = $this->traveler->getApplication();
         $application->primaryApplicant()->update([
@@ -149,6 +150,46 @@ final class EstimateOfferTest extends ApplicationSubmission
             'drivers_licence_expiry' => null,
             'drivers_licence_number' => null,
             'drivers_licence_card_number' => null,
+        ]);
+
+        $estimateOffer = EstimateOffer::fromApplication($application);
+
+        $this->assertTrue($estimateOffer->noDriversLicense);
+        $this->assertNull($estimateOffer->licenceNumber);
+        $this->assertNull($estimateOffer->licenceState);
+        $this->assertNull($estimateOffer->licenceCardNumber);
+        $this->assertTrue($estimateOffer->noDriversLicenceCardNumber);
+    }
+
+    /** @test */
+    public function it_sets_no_driver_license_to_false_when_person_has_drivers_license(): void
+    {
+        $application = $this->traveler->getApplication();
+        $application->primaryApplicant()->update([
+            'drivers_licence_state' => 'Queensland',
+            'drivers_licence_expiry' => '2026-01-01',
+            'drivers_licence_number' => 'MP0001',
+            'drivers_licence_card_number' => '2',
+        ]);
+
+        $estimateOffer = EstimateOffer::fromApplication($application);
+
+        $this->assertFalse($estimateOffer->noDriversLicense);
+        $this->assertSame('MP0001', $estimateOffer->licenceNumber);
+        EnumAssertions::assertSameEnum(State::qld(), $estimateOffer->licenceState);
+        $this->assertSame('2', $estimateOffer->licenceCardNumber);
+        $this->assertFalse($estimateOffer->noDriversLicenceCardNumber);
+    }
+
+    /** @test */
+    public function it_sets_no_driver_license_to_true_when_drivers_license_state_is_outside_australia(): void
+    {
+        $application = $this->traveler->getApplication();
+        $application->primaryApplicant()->update([
+            'drivers_licence_state' => 'Outside Australia',
+            'drivers_licence_expiry' => '2026-01-01',
+            'drivers_licence_number' => 'MP0001',
+            'drivers_licence_card_number' => '2',
         ]);
 
         $estimateOffer = EstimateOffer::fromApplication($application);
