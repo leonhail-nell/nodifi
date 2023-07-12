@@ -22,6 +22,8 @@ parameters:
         - app/Http/Helpers/Boxapi
         - app/Http/Helpers/SalesforceApi
         - app/Nodifi/ValidationEngine
+        - database/
+        - tests/
 
     checkMissingIterableValueType: false
     noModelMake: false
