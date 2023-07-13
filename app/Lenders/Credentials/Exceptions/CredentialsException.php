@@ -19,6 +19,11 @@ class CredentialsException extends Exception
         return new static('The application cannot be submitted with any available connectors.');
     }
 
+    public static function noApplicationOwner(): self
+    {
+        return new static('The application has no owner.');
+    }
+
     public static function noDefaults(string $slug): self
     {
         return new static("There are no default credentials for `{$slug}`.");

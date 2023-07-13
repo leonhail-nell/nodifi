@@ -56,6 +56,7 @@ class SubmitApplicationTest extends TenantedTestCase
             ->targetAssister()
             ->withFlowStatuses()
             ->commercialEntity()
+            ->withCreditOfficer()
             ->create();
 
         $application->loan()->update([
@@ -112,7 +113,7 @@ class SubmitApplicationTest extends TenantedTestCase
         Carbon::setTestNow('2022-12-02 10:00:00');
 
         /** @var \App\Models\Application\Application */
-        $application = Application::factory()->targetAssister()->withFlowStatuses()->commercialEntity()->create();
+        $application = Application::factory()->targetAssister()->withFlowStatuses()->commercialEntity()->withCreditOfficer()->create();
 
         $application->loan()->update([
             'actual_lender_id' => Lender::where('slug', LenderSlug::Morris->value)->value('id'),
@@ -136,7 +137,7 @@ class SubmitApplicationTest extends TenantedTestCase
     public function should_be_able_to_have_external_data_after_successful_submission_morris_lender(): void
     {
         /** @var \App\Models\Application\Application */
-        $application = Application::factory()->targetAssister()->withFlowStatuses()->commercialEntity()->create();
+        $application = Application::factory()->targetAssister()->withFlowStatuses()->commercialEntity()->withCreditOfficer()->create();
 
         $application->loan()->update([
             'actual_lender_id' => Lender::where('slug', LenderSlug::Morris->value)->value('id'),
@@ -163,7 +164,7 @@ class SubmitApplicationTest extends TenantedTestCase
         Carbon::setTestNow('2022-12-02 10:00:00');
 
         /** @var \App\Models\Application\Application */
-        $application = Application::factory()->targetAssister()->withFlowStatuses()->commercialEntity()->create();
+        $application = Application::factory()->targetAssister()->withFlowStatuses()->commercialEntity()->withCreditOfficer()->create();
 
         $application->loan()->update([
             'actual_lender_id' => Lender::where('slug', LenderSlug::Morris->value)->value('id'),
@@ -210,7 +211,7 @@ class SubmitApplicationTest extends TenantedTestCase
         Carbon::setTestNow('2022-12-02 10:00:00');
 
         /** @var \App\Models\Application\Application */
-        $application = Application::factory()->targetAssister()->withFlowStatuses()->commercialEntity()->create();
+        $application = Application::factory()->targetAssister()->withFlowStatuses()->commercialEntity()->withCreditOfficer()->create();
 
         $application->loan()->update([
             'actual_lender_id' => Lender::where('slug', LenderSlug::Morris->value)->value('id'),
@@ -315,7 +316,7 @@ class SubmitApplicationTest extends TenantedTestCase
         Carbon::setTestNow('2022-12-02 10:00:00');
 
         /** @var \App\Models\Application\Application */
-        $application = Application::factory()->targetAssister()->withFlowStatuses()->commercialEntity()->create();
+        $application = Application::factory()->targetAssister()->withFlowStatuses()->commercialEntity()->withCreditOfficer()->create();
 
         $application->loan()->update([
             'actual_lender_id' => Lender::where('slug', LenderSlug::Morris->value)->value('id'),
@@ -383,7 +384,7 @@ class SubmitApplicationTest extends TenantedTestCase
         ];
         yield 'Assister' => [
             function () {
-                $application = Application::factory()->targetAssister()->withFlowStatuses()->commercialEntity()->create();
+                $application = Application::factory()->targetAssister()->withFlowStatuses()->commercialEntity()->withCreditOfficer()->create();
 
                 $application->loan()->update([
                     'actual_lender_id' => Lender::where('slug', LenderSlug::Morris->value)->value('id'),

@@ -38,6 +38,7 @@ class ApplicationLenderCredentialsTest extends TenantedTestCase
         /** @var \App\Models\Application\Application $application */
         $application = Application::factory()
             ->targetAssister()
+            ->withCreditOfficer()
             ->{$applicationState}()
             ->create();
 
@@ -110,8 +111,7 @@ class ApplicationLenderCredentialsTest extends TenantedTestCase
         $connector->type()->associate(ConnectorType::firstWhere('slug', $connectorSlug))->save();
 
         /** @var \App\Models\Application\Application $application */
-        $application = Application::factory()->targetLender()->{$applicationState}()
-            ->create();
+        $application = Application::factory()->targetLender()->{$applicationState}()->withOwner()->create();
 
         $application->owner()->associate($owner)->save();
 
@@ -124,7 +124,7 @@ class ApplicationLenderCredentialsTest extends TenantedTestCase
     public function it_errors_when_there_is_no_selected_lender(): void
     {
         /** @var \App\Models\Application\Application $application */
-        $application = Application::factory()->targetLender()->create();
+        $application = Application::factory()->targetLender()->withOwner()->create();
 
         $application->loan()->save(
             Loan::factory()->create([

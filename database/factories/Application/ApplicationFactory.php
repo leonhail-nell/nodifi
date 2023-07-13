@@ -226,6 +226,15 @@ class ApplicationFactory extends Factory
         });
     }
 
+    public function withOwner()
+    {
+        return $this->afterCreating(function (Application $application) {
+            $application->owner()->associate(
+                User::factory()->create()
+            );
+        });
+    }
+
     public function withAddresses()
     {
         return $this->afterCreating(function (Application $application) {
@@ -602,6 +611,13 @@ class ApplicationFactory extends Factory
             ]));
             $application->users()->attach($application->owner_user_id);
         });
+    }
+
+    public function withCreditOfficer()
+    {
+        return $this->state(fn () => [
+            'credit_officer_user_id' => User::factory()->active(),
+        ]);
     }
 
     public function consumerIndividual()
@@ -1593,4 +1609,5 @@ class ApplicationFactory extends Factory
             ], false))->run();
         });
     }
+
 }

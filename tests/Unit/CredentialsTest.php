@@ -5,6 +5,7 @@ namespace Tests\Unit;
 use App\Enums\LenderSlug;
 use App\Lenders\Credentials\Credentials;
 use App\Lenders\Credentials\Exceptions\CredentialsException;
+use App\Lenders\Integrations\FinanceOne\Credentials\FinanceOne;
 use App\Lenders\Integrations\Morris\Credentials\Morris;
 use App\Lenders\Integrations\NowFinance\Credentials\NowFinance;
 use App\Lenders\Integrations\Pepper\Credentials\Pepper;
@@ -14,9 +15,13 @@ use App\Lenders\Integrations\Plenti\Credentials\Unsecured as PlentiUnsecured;
 use App\Lenders\Integrations\SimpleKyc\Credentials\SimpleKyc;
 use App\Lenders\Integrations\SocietyOne\Credentials\SocietyOne;
 use App\Lenders\Integrations\Wisr\Credentials\Wisr;
+use App\Models\Application\Application;
 use App\Models\Application\Connector;
 use App\Models\Application\ConnectorType;
+use App\Models\Application\Lender;
+use App\Models\Application\Loan;
 use App\Nodifi\Encryption\Encrypter;
+use App\User;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
 use RuntimeException;
@@ -242,6 +247,104 @@ class CredentialsTest extends TenantedTestCase
         $credentials = PlentiUnsetExperienceCredentials::default();
 
         $credentials->experience();
+    }
+
+    /**
+     * @test
+     *
+     * @dataProvider connectorTypeLenderProvider
+     */
+    public function it_correctly_handles_connectors_with_lenders(
+        string $state,
+        LenderSlug $slug,
+        ?string $class,
+        string $loanType,
+    ): void {
+        $user = User::firstWhere('username', 'testing.admin');
+
+        /** @var \App\Models\Application\Connector $connector */
+        $user->ownedConnectors()->save(
+            Connector::factory()->active()->{$state}()->make()
+        );
+
+        $application = $user->ownedApplications()->save(Application::factory()->make([
+            'target' => null,
+        ]));
+
+        $application->loan()->save(
+            Loan::factory()->consumerIndividual()->create([
+                'actual_lender_id' => Lender::where('slug', $slug->value)->value('id'),
+                'selected_lender_quote_algorithm_slug' => $slug,
+                'loan_type' => $loanType,
+            ])
+        );
+
+        $credentials = Credentials::forApplication($application);
+        $this->assertInstanceOf($class, $credentials);
+    }
+
+    /** @test */
+    public function it_returns_exception_when_connector_has_no_lender(): void
+    {
+        $user = User::firstWhere('username', 'testing.admin');
+
+        /** @var \App\Models\Application\Connector $connector */
+        $user->ownedConnectors()->save(
+            Connector::factory()->active()->simpleKyc()->make()
+        );
+
+        $application = $user->ownedApplications()->save(Application::factory()->make([
+            'target' => null,
+        ]));
+
+        $application->loan()->save(
+            Loan::factory()->consumerIndividual()->create([
+                'actual_lender_id' => Lender::where('slug', LenderSlug::NowFinance->value)->value('id'),
+                'selected_lender_quote_algorithm_slug' => LenderSlug::NowFinance,
+                'loan_type' => 'Unsecured',
+            ])
+        );
+
+        $this->expectException(CredentialsException::class);
+        Credentials::forApplication($application);
+    }
+
+    public function connectorTypeLenderProvider(): iterable
+    {
+        yield 'Now Finance' => [
+            'nowFinance',
+            LenderSlug::NowFinance,
+            NowFinance::class,
+            'Unsecured',
+        ];
+
+        yield 'Plenti - Asset' => [
+            'plentiSecured',
+            LenderSlug::Plenti,
+            PlentiSecured::class,
+            'Secured',
+        ];
+
+        yield 'Plenti - Personal' => [
+            'plentiUnsecured',
+            LenderSlug::Plenti,
+            PlentiUnsecured::class,
+            'Unsecured',
+        ];
+
+        yield 'Society One' => [
+            'societyOne',
+            LenderSlug::SocietyOne,
+            SocietyOne::class,
+            'Unsecured',
+        ];
+
+        yield 'Finance One' => [
+            'financeOne',
+            LenderSlug::FinanceOne,
+            FinanceOne::class,
+            'Secured',
+        ];
     }
 
     /**

@@ -154,7 +154,7 @@ abstract class Credentials implements Arrayable, Jsonable, Stringable
     {
         $application->load('creditOfficer.ownedConnectors', 'loan.actualLender');
 
-        if ($connector = static::credentialsForUser($application->creditOfficer, $application)) {
+        if ($application->creditOfficer && ($connector = static::credentialsForUser($application->creditOfficer, $application))) {
             return $connector->settings;
         }
 
@@ -167,6 +167,11 @@ abstract class Credentials implements Arrayable, Jsonable, Stringable
     private static function forLenderApplication(Application $application): self
     {
         throw_if(
+            is_null($application->owner),
+            CredentialsException::noApplicationOwner()
+        );
+
+        throw_if(
             is_null($connector = static::credentialsForUser($application->owner, $application)),
             CredentialsException::noActiveCredentials()
         );
@@ -174,9 +179,9 @@ abstract class Credentials implements Arrayable, Jsonable, Stringable
         return $connector->settings;
     }
 
-    private static function credentialsForUser(?User $user, Application $application): ?Connector
+    private static function credentialsForUser(User $user, Application $application): ?Connector
     {
-        $user?->load('ownedConnectors.type.lender');
+        $user->load('ownedConnectors.type.lender');
         $application->load('loan.actualLender');
 
         throw_if(
@@ -189,10 +194,9 @@ abstract class Credentials implements Arrayable, Jsonable, Stringable
             CredentialsException::noSupportedConnectors(),
         );
 
-        return $user?->ownedConnectors?->first(function (Connector $connector) use ($application, $features) {
-            return $connector->type->lender->is($application->loan->actualLender)
-                && $connector->type->supports($features);
-        });
+        return $user->ownedConnectors
+            ->reject(fn (Connector $connector) => is_null($connector->type->lender))
+            ?->first(fn (Connector $connector) => $connector->type->lender->is($application->loan->actualLender) && $connector->type->supports($features));
     }
 
     /**

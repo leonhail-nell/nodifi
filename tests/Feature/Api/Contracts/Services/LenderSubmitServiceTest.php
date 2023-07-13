@@ -34,6 +34,7 @@ class LenderSubmitServiceTest extends TenantedTestCase
         /** @var \App\Models\Application\Application $application */
         $application = Application::factory()
             ->targetAssister()
+            ->withCreditOfficer()
             ->withLoanSelectedLenderNowFinance()
             ->create();
 

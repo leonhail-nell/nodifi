@@ -234,6 +234,7 @@ class LenderFlowServiceTest extends TenantedTestCase
 
         $application = Application::factory()
             ->targetAssister()
+            ->withCreditOfficer()
             ->has(Loan::factory([
                 'actual_lender_id' => Lender::where('slug', LenderSlug::Pepper->value)->value('id'),
             ])->consumer())
@@ -260,6 +261,7 @@ class LenderFlowServiceTest extends TenantedTestCase
 
         $application = Application::factory()
             ->targetAssister()
+            ->withCreditOfficer()
             ->has(Loan::factory([
                 'actual_lender_id' => Lender::where('slug', LenderSlug::Pepper->value)->value('id'),
             ])->commercial())

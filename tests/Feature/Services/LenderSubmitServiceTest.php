@@ -95,7 +95,7 @@ class LenderSubmitServiceTest extends TenantedTestCase
         });
 
         /** @var \App\Models\Application\Application $application */
-        $application = Application::factory()->targetAssister()->withLoanSelectedLenderNowFinance()->create();
+        $application = Application::factory()->targetAssister()->withLoanSelectedLenderNowFinance()->withCreditOfficer()->create();
 
         $message = $this
             ->postJson(route('run-service', 'lender-submit'), [
@@ -624,7 +624,7 @@ class LenderSubmitServiceTest extends TenantedTestCase
         });
 
         /** @var \App\Models\Application\Application $application */
-        $application = Application::factory()->targetAssister()->withLoanSelectedLenderNowFinance()->create();
+        $application = Application::factory()->targetAssister()->withLoanSelectedLenderNowFinance()->withCreditOfficer()->create();
 
         $message = $this
             ->postJson(route('run-service', 'lender-submit'), [
@@ -672,7 +672,7 @@ class LenderSubmitServiceTest extends TenantedTestCase
         });
 
         /** @var \App\Models\Application\Application $application */
-        $application = Application::factory()->targetAssister()->withLoanSelectedLenderNowFinance()->create();
+        $application = Application::factory()->targetAssister()->withLoanSelectedLenderNowFinance()->withCreditOfficer()->create();
 
         $this
             ->postJson(route('run-service', 'lender-submit'), [
@@ -726,7 +726,7 @@ class LenderSubmitServiceTest extends TenantedTestCase
         });
 
         /** @var \App\Models\Application\Application $application */
-        $application = Application::factory()->targetAssister()->withFlowStatuses()->withLoanSelectedLenderNowFinance()->create();
+        $application = Application::factory()->targetAssister()->withFlowStatuses()->withLoanSelectedLenderNowFinance()->withCreditOfficer()->create();
 
         $message = $this
             ->postJson(route('run-service', 'lender-submit'), [
@@ -815,7 +815,7 @@ class LenderSubmitServiceTest extends TenantedTestCase
         });
 
         /** @var \App\Models\Application\Application $application */
-        $application = Application::factory()->targetAssister()->withFlowStatuses()->withLoanSelectedLenderNowFinance()->create();
+        $application = Application::factory()->targetAssister()->withFlowStatuses()->withLoanSelectedLenderNowFinance()->withCreditOfficer()->create();
 
         $message = $this
             ->postJson(route('run-service', 'lender-submit'), [
@@ -859,7 +859,7 @@ class LenderSubmitServiceTest extends TenantedTestCase
         });
 
         /** @var \App\Models\Application\Application $application */
-        $application = Application::factory()->targetAssister()->withLoanSelectedLenderNowFinance()->create();
+        $application = Application::factory()->targetAssister()->withLoanSelectedLenderNowFinance()->withCreditOfficer()->create();
 
         /** @var \App\Models\Application\LenderSubmission $previousLenderSubmission */
         $previousLenderSubmission = LenderSubmission::factory()->submissionFailedActiveLenderNowFinance()->create();
