@@ -96,7 +96,7 @@ class VerifyClientTest extends TestCase
     {
         $response = $this->client->getReport(
             '2979-1302-9443-3692',
-            'd150e465af85bac997b6df62e4abaa0e321ab0ed',
+            '707b6ece6bdb2d4c63fbf451059dab43c44f5f05',
             ReportType::Url,
         );
 
@@ -109,7 +109,7 @@ class VerifyClientTest extends TestCase
     {
         $response = $this->client->getReport(
             '2979-1302-9443-3692',
-            'd150e465af85bac997b6df62e4abaa0e321ab0ed',
+            '707b6ece6bdb2d4c63fbf451059dab43c44f5f05',
             ReportType::Base64,
         );
 
