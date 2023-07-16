@@ -3,6 +3,7 @@
 namespace Tests\Feature\MyCRM;
 
 use App\Models\Application\Application;
+use App\Models\Application\Lender;
 use App\Models\Application\LenderSubmission;
 use App\Models\Application\Loan;
 use App\Models\Application\Purchase;
@@ -12,10 +13,8 @@ use Tests\TenantedTestCase;
 
 class ApplicationTransformTest extends TenantedTestCase
 {
-    /**
-     * @test
-     */
-    public function it_transforms_application_to_mycrm_format(): void
+    /** @test */
+    public function it_uses_null_values_as_defaults_instead_of_0(): void
     {
         Passport::actingAs($this->resolveActor('admin'));
 
@@ -27,11 +26,62 @@ class ApplicationTransformTest extends TenantedTestCase
             'source_external_reference' => 'Lixi-edcf2e5b-9ddd-4d59-bd90-23413ce82f34 (LoanScenario-4726320-)',
         ]);
 
+        $application->loan()->save(
+            $loan = Loan::factory()->null()->make([])
+        );
+
+        $loan->update(['loan_type' => 'Asset Finance', 'actual_term_months' => 0]);
+
+        $response = $this
+            ->getJson(route('mycrm.application', [$application->id]))
+            ->assertSuccessful()
+            ->assertJsonSchema('schemas/mycrm/application.json')
+            ->json();
+
+        $data = $response['data'];
+
+        $this->assertEquals($application->id, data_get($response, 'data.id'));
+        $this->assertEquals($application->guid, data_get($response, 'data.guid'));
+        $this->assertEquals('edcf2e5b-9ddd-4d59-bd90-23413ce82f34', data_get($response, 'data.lixi-id'));
+        $this->assertEquals('LoanScenario-4726320-', data_get($response, 'data.mycrm-external-id'));
+        $this->assertEquals('Asset Finance', data_get($response, 'data.type'));
+        $this->assertEquals('Draft', data_get($response, 'data.status'));
+        $this->assertNull($data['purpose']);
+        $this->assertNull($data['security-type']);
+        $this->assertNull($data['lender-reference']);
+        $this->assertNull($data['loan-amount']);
+        $this->assertNull($data['lender']);
+        $this->assertNull($data['purchase-price']);
+        $this->assertNull($data['repayment-amount']);
+        $this->assertNull($data['repayment-frequency']);
+        $this->assertNull($data['loan-term']);
+        $this->assertNull($data['referrer-commission']);
+        $this->assertEquals(sprintf('nodifitestingtenant-%s', $loan->application->id), data_get($response, 'data.referral-id'));
+        $this->assertEquals($user->name, data_get($response, 'data.referral-agent'));
+    }
+
+    /**
+     * @test
+     */
+    public function it_transforms_application_to_mycrm_format(): void
+    {
+        Passport::actingAs($this->resolveActor('admin'));
+
+        $user = User::factory()->create();
+
+        $lender = Lender::factory()->create();
+
+        $application = Application::factory()->create([
+            'credit_officer_name' => $user->name,
+            'credit_officer_user_id' => $user->id,
+            'source_external_reference' => 'Lixi-edcf2e5b-9ddd-4d59-bd90-23413ce82f34 (LoanScenario-4726320-)',
+        ]);
+
         $loan = Loan::factory()
             ->consumerIndividual()
             ->withApplication($application)
             ->create([
-                'actual_lender_quote_algorithm_slug' => 'api-personal-now-finance',
+                'actual_lender_id' => $lender->id,
             ]);
 
         LenderSubmission::factory()
@@ -65,7 +115,7 @@ class ApplicationTransformTest extends TenantedTestCase
         $this->assertEquals('Sample Reference', data_get($response, 'data.lender-reference'));
         $this->assertEquals('edcf2e5b-9ddd-4d59-bd90-23413ce82f34', data_get($response, 'data.lender-submission-reference'));
         $this->assertEquals(39000, data_get($response, 'data.loan-amount'));
-        $this->assertEquals('Now Finance', data_get($response, 'data.lender'));
+        $this->assertEquals($lender->name, data_get($response, 'data.lender'));
         $this->assertEquals(88296, data_get($response, 'data.purchase-price'));
         $this->assertEquals(29000, data_get($response, 'data.repayment-amount'));
         $this->assertEquals('Monthly', data_get($response, 'data.repayment-frequency'));

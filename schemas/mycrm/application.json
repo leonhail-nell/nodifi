@@ -90,7 +90,7 @@
                     ]
                 },
                 "purpose": {
-                    "type": "string"
+                    "type": ["string", "null"]
                 },
                 "security-type": {
                     "type": ["string", "null"],
@@ -100,59 +100,35 @@
                         "Heavy Vehicles",
                         "Agricultural Machinery",
                         "Yellow Goods",
-                        "Other Equipment"
+                        "Other Equipment",
+                        null
                     ]
                 },
                 "lender-reference": {
-                    "type": "string"
+                    "type": ["string", "null"]
                 },
                 "lender-submission-reference": {
                     "type": ["string", "null"]
                 },
                 "loan-amount": {
-                    "type": "number"
+                    "type": ["number", "null"]
                 },
                 "lender": {
-                    "type": "string",
-                    "enum": [
-                        "AFS",
-                        "AMMF",
-                        "ANZ",
-                        "Angle",
-                        "Capital",
-                        "Finance One Commercial",
-                        "First Mac",
-                        "Flexi Commercial",
-                        "Grow",
-                        "Latitude",
-                        "Liberty",
-                        "Macquarie",
-                        "Metro",
-                        "Morris",
-                        "NAB",
-                        "Now Finance",
-                        "Other",
-                        "Pepper",
-                        "Plenti",
-                        "Resimac",
-                        "Selfco Leasing",
-                        "Society One",
-                        "Westpac",
-                        "Wisr"
-                    ]
+                    "type": ["string", "null"]
                 },
                 "purchase-price": {
                     "type": ["number", "null"]
                 },
                 "repayment-amount": {
-                    "type": "number"
+                    "type": ["number", "null"]
                 },
                 "repayment-frequency": {
-                    "type": "string",
+                    "type": ["string", "null"],
                     "enum": [
                         "Weekly",
                         "Fortnightly",
-                        "Monthly"
+                        "Monthly",
+                        null
                     ]
                 },
                 "loan-term": {
