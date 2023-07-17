@@ -44,8 +44,12 @@ final class Employment extends BaseEmployment
             'employerPhone' => $income->employer_contact_phone,
             'employmentStatus' => EmploymentStatus::fromNodifi($income->employment_job_status),
             'endDate' => $income->end_date,
-            'incomeAmount' => $income->gross_annual_income,
-            'incomeFrequency' => Frequency::fromNodifi($income->income_period),
+            'incomeAmount' => $income->isEmployed()
+                ? $income->gross_annual_income
+                : $income->net_monthly_amount,
+            'incomeFrequency' => $income->isEmployed()
+                ? Frequency::annual()
+                : Frequency::monthly(),
             'industry' => Industry::tryFrom($income->lender_wisr_industry),
             'isCurrent' => $income->isCurrent(),
             'isPrimaryIncome' => $income->isCurrent(),

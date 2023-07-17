@@ -1,7 +1,7 @@
 {
     "employerName": "Vianca's Corporation For Company",
     "incomeAmount": "678910",
-    "incomeFrequency": "monthly",
+    "incomeFrequency": "annual",
     "isCurrent": true,
     "isPrimaryIncome": true,
     "occupation": "professional",

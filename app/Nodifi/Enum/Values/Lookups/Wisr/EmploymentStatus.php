@@ -25,6 +25,11 @@ class EmploymentStatus extends Enum implements Nodifiable
 {
     use MapsToLender;
 
+    public static function lenderDefault(): ?Enum
+    {
+        return static::unemployed();
+    }
+
     public static function map(): array
     {
         return [

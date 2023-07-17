@@ -3,6 +3,11 @@
 namespace Tests\Unit\Lenders\Wisr\Mapping\RateEstimate;
 
 use App\Lenders\Integrations\Wisr\DataTransferObjects\RateEstimate\Employment;
+use App\Models\Application\Income;
+use App\Nodifi\Enum\Kinds\Income as IncomeKind;
+use App\Nodifi\Enum\Values\IncomeSituation;
+use App\Nodifi\Enum\Values\Lookups\Wisr\Industry;
+use App\Nodifi\Enum\Values\Lookups\Wisr\Occupation;
 use Spatie\Snapshots\MatchesSnapshots;
 use Tests\Unit\Lenders\Wisr\ApplicationSubmission;
 
@@ -36,5 +41,79 @@ final class EmploymentTest extends ApplicationSubmission
         ]);
 
         $this->assertSame('', Employment::fromModel($income)->toArray()['industry']);
+    }
+
+    /** @test */
+    public function it_correctly_sets_employment_status_when_unemployed(): void
+    {
+        $this->traveler->getApplication()->getPrimaryPerson()->incomes()->delete();
+        $this->traveler->getApplication()->getPrimaryPerson()->incomes()->save(
+            Income::factory()->centrelink()->make([
+                'income_situation' => (string) IncomeSituation::current(),
+                'end_date' => null,
+                'lender_wisr_occupation' => Occupation::professional(),
+                'lender_wisr_industry' => Industry::technology(),
+                'employment_job_status' => null,
+                'gross_annual_income' => null,
+            ])
+        )->application()->associate($this->traveler->getApplication());
+
+        $employment = Employment::fromModel(
+            $this->traveler->getApplication()->getPrimaryPerson()->incomes->first()
+        )->toArray();
+
+        $this->assertSame('unemployed', $employment['employmentStatus']);
+    }
+
+    /** @test */
+    public function it_includes_centrelink_income_as_the_current_income(): void
+    {
+        $this->traveler->getApplication()->getPrimaryPerson()->incomes()->delete();
+        $this->traveler->getApplication()->getPrimaryPerson()->incomes()->save(
+            Income::factory()->centrelink()->make([
+                'income_situation' => (string) IncomeSituation::current(),
+                'net_monthly_amount' => null,
+                'benefit_amount' => 1234.0,
+                'income_period' => 'Monthly',
+                'start_date' => '2016-08-01',
+                'end_date' => null,
+                'employer_name' => 'Temporary Employer Name',
+                'business_name' => null,
+                'employment_contact_phone' => null,
+                'contact_person_direct_mobile' => null,
+                'employment_job_status' => null,
+                'gross_annual_income' => null,
+            ])
+        )->application()->associate($this->traveler->getApplication());
+
+        $employment = Employment::fromModel(
+            $this->traveler->getApplication()->getPrimaryPerson()->incomes->first()
+        )->toArray();
+
+        $this->assertSame('Temporary Employer Name', $employment['employerName']);
+        $this->assertSame('unemployed', $employment['employmentStatus']);
+        $this->assertSame('08/2016', $employment['startDate']);
+    }
+
+    /** @test */
+    public function it_sets_not_gainfully_employed_as_unemployed(): void
+    {
+        $this->traveler->getApplication()->getPrimaryPerson()->incomes()->delete();
+        $this->traveler->getApplication()->getPrimaryPerson()->incomes()->save(
+            Income::factory()->make([
+                'kind_id' => (string) IncomeKind::otherIncome(),
+                'income_situation' => (string) IncomeSituation::current(),
+                'start_date' => '2016-08-01',
+                'end_date' => null,
+                'employer_name' => 'Other Income',
+                'employment_job_status' => 'Not Gainfully Employed',
+            ])
+        )->application()->associate($this->traveler->getApplication());
+
+        $employment = Employment::fromModel(
+            $this->traveler->getApplication()->getPrimaryPerson()->incomes->first()
+        )->toArray();
+
+        $this->assertSame('unemployed', $employment['employmentStatus']);
     }
 }

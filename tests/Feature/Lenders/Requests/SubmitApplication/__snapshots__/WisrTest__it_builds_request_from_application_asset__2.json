@@ -14,7 +14,7 @@
                 {
                     "employerName": "Kramerica Industries",
                     "incomeAmount": "12123",
-                    "incomeFrequency": "monthly",
+                    "incomeFrequency": "annual",
                     "isCurrent": false,
                     "isPrimaryIncome": false,
                     "occupation": "professional",
@@ -31,7 +31,7 @@
                 {
                     "employerName": "Vianca's Corporation For Company",
                     "incomeAmount": "678910",
-                    "incomeFrequency": "monthly",
+                    "incomeFrequency": "annual",
                     "isCurrent": true,
                     "isPrimaryIncome": true,
                     "occupation": "professional",
@@ -48,7 +48,7 @@
                 {
                     "employerName": "Vianca's Corporation For Company",
                     "incomeAmount": "50300",
-                    "incomeFrequency": "monthly",
+                    "incomeFrequency": "annual",
                     "isCurrent": false,
                     "isPrimaryIncome": false,
                     "occupation": "professional",
@@ -290,7 +290,7 @@
                 {
                     "employerName": "Vianca's Corporation For Company",
                     "incomeAmount": "678910",
-                    "incomeFrequency": "monthly",
+                    "incomeFrequency": "annual",
                     "isCurrent": true,
                     "isPrimaryIncome": true,
                     "occupation": "professional",
