@@ -84,7 +84,7 @@ return [
         'Solar Energy' => 'Other',
         'Tax Debt' => 'Other',
         'Travel' => 'Travel',
-        'Repairs' => 'Other',
+        'Vehicle Repairs' => 'Other',
         'Wedding' => 'Wedding Expenses',
     ],
     'state' => [

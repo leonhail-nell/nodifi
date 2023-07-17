@@ -3,6 +3,7 @@
 namespace App\Lenders\Integrations\NowFinance;
 
 use App\Nodifi\Enum\Values\ApplicationType;
+use App\Nodifi\Enum\Values\Lookups\NowFinance\LoanPurpose;
 
 class AccessSeeker
 {
@@ -45,7 +46,7 @@ class AccessSeeker
         $applicantDetails = $this->getApplicantDetails($applicants, $this->enums);
 
         return array_merge($debtsDetails, $applicantDetails, [
-            'loan_purpose' => $this->enums['loan_purpose'][$this->loan->personal_loan_reason],
+            'loan_purpose' => LoanPurpose::fromNodifi($this->loan->personal_loan_reason),
             'loan_amount' => $this->loan->lender_loan_amount ?: 0,
             'term_in_months' => $this->loan->lender_submission_fields->termMonths,
             'billing_frequency' => $this->enums['billing_frequency'][$this->loan->lender_payment_frequency],
