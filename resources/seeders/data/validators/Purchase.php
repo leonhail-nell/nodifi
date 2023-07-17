@@ -710,7 +710,7 @@ return [
         'field_id' => '9-24', // colour"
         'validator' => 'Laravel',
         'data' => [
-            'rule' => 'max:10',
+            'rule' => 'max:100',
         ],
     ],
     [

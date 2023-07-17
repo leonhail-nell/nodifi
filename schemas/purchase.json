@@ -288,7 +288,7 @@
             "string",
             "null"
           ],
-          "maxLength": 10
+          "maxLength": 100
         },
         "odometer": {
           "type": [

@@ -4,6 +4,7 @@ namespace Tests\Feature\Api\Contracts;
 
 use App\Models\Application\Purchase;
 use CloudCreativity\LaravelJsonApi\Testing\MakesJsonApiRequests;
+use Illuminate\Support\Str;
 use Laravel\Passport\Passport;
 use Tests\TenantedTestCase;
 
@@ -83,6 +84,20 @@ class PurchaseTest extends TenantedTestCase
             ->assertOk()
             ->assertFetchedOne($purchase)
             ->assertJsonSchema('schemas/purchase.show.json');
+    }
+
+    /** @test */
+    public function it_accepts_hundred_characters_of_colour_value(): void
+    {
+        /** @var \App\Models\Application\Purchase */
+        $purchase = Purchase::factory()->withApplication()->create([
+            'colour' => Str::random(100),
+        ]);
+
+        $this
+            ->withResourceType('purchases')
+            ->doRead($purchase->getKey())
+            ->assertOk();
     }
 
     /**

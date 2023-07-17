@@ -42,7 +42,7 @@ class PurchaseFactory extends Factory
             'transmission' => $this->faker->word(),
             'fuel_type' => $this->faker->word(),
             'body_type' => $this->faker->word(),
-            'colour' => $this->faker->randomElement(['green', 'red']),
+            'colour' => $this->faker->randomElement(['Titanium Silver', 'green', 'red']),
             'odometer' => $this->faker->randomDigit(),
             'hours' => $this->faker->randomDigit(),
             'vendor_known' => $this->faker->randomElement(config('values.boolean')),
