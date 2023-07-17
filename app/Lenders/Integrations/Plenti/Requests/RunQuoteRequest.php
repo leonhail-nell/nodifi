@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace App\Lenders\Integrations\Plenti\Requests;
 
-use App\Http\Helpers\Nodifi\Api\ProxyHelpers;
 use App\Lenders\Credentials\Credentials;
 use App\Lenders\DataTransferObjects\RunQuoteResponse;
 use App\Models\Application\ConnectorType;
@@ -74,8 +73,8 @@ class RunQuoteRequest extends \App\Lenders\Requests\LenderQuoteRequest
             ],
             'employment' => [
                 'employmentType' => EmploymentType::fromNodifi($income->employment_job_status)->label ?? null,
-                'years' => round(ProxyHelpers::getTimeInEmploymentMonths($income) / 12),
-                'months' => round(ProxyHelpers::getTimeInEmploymentMonths($income)),
+                'years' => $income->years,
+                'months' => $income->months,
                 'isCurrent' => true,
             ],
             'housing' => [

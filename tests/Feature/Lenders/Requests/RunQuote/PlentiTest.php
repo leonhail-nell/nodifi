@@ -6,7 +6,6 @@ use App\Lenders\Integrations\Plenti\Requests\RunQuoteRequest;
 use App\Models\Application\Application;
 use App\Nodifi\Enum\Values\ResidentialSituation;
 use Database\Seeders\Tests\SubmittableConsumerApplicationsTestSeeder;
-use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Storage;
 use Spatie\Snapshots\MatchesSnapshots;
 use Tests\Concerns\HasPayloads;
@@ -26,7 +25,7 @@ class PlentiTest extends TenantedTestCase
     {
         parent::setUp();
 
-        Carbon::setTestNow('2022-11-01');
+        $this->travelTo('2023-07-01');
 
         $this->seed(SubmittableConsumerApplicationsTestSeeder::class);
 
