@@ -4,9 +4,11 @@ namespace App\Lenders\Integrations\NowFinance;
 
 use App\Http\Helpers\Nodifi\Api\ProxyHelpers;
 use App\Lenders\CommonHelper;
+use App\Models\Application\Liability;
 use App\Nodifi\Enum\Kinds\Income;
 use App\Nodifi\Enum\Values\Frequency;
 use App\Nodifi\Enum\Values\IncomeSituation;
+use App\Nodifi\Money\Money;
 use App\Nodifi\Support\NormalisePaymentFrequency;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Str;
@@ -88,21 +90,12 @@ trait NowFinance
 
     public function getDebtsDetails($liabilities)
     {
-        $liabilities = $liabilities->where('to_be_paid_out', 'Yes');
-        $debtsDetails = [];
-        $ctr = 1;
-
-        foreach ($liabilities as $liability) {
-            $details = [
-                'debt_payee_'.$ctr => $liability->kind->name,
-                'debt_amount_'.$ctr => $liability->amount_owing,
-            ];
-
-            $debtsDetails = array_merge($debtsDetails, $details);
-            $ctr++;
-        }
-
-        return $debtsDetails;
+        return $liabilities->filter->isToBePaidOut()
+            ->values()
+            ->mapWithKeys(fn (Liability $liability, int $key) => [
+                'debt_payee_'.($key = ++$key) => $liability->kind->name,
+                'debt_amount_'.($key) => Money::make($liability->amount_owing)->toDecimal(),
+            ])->all();
     }
 
     public function getApplicantEmployerDetails($applicants, $enums)

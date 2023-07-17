@@ -218,4 +218,9 @@ class Liability extends Model
     {
         return LiabilityKind::tryFrom($this->kind_id)?->equals(LiabilityKind::mortgageInvestment()) ?: false;
     }
+
+    public function isToBePaidOut(): bool
+    {
+        return filter_var($this->to_be_paid_out, FILTER_VALIDATE_BOOLEAN) ?: false;
+    }
 }

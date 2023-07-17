@@ -31,6 +31,13 @@ class LiabilityTest extends TenantedTestCase
         $this->assertSame($assertion, Liability::make(['kind_id' => $kind()])->isUnsecuredPersonalLoan());
     }
 
+    /** @test */
+    public function it_identifies_if_its_to_be_paid_out(): void
+    {
+        $this->assertTrue(Liability::make(['to_be_paid_out' => 'Yes'])->isToBePaidOut());
+        $this->assertFalse(Liability::make(['to_be_paid_out' => 'No'])->isToBePaidOut());
+    }
+
     public function creditCardProvider(): array
     {
         return [

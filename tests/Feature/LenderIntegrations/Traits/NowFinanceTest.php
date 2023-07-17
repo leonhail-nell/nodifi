@@ -5,6 +5,8 @@ namespace Tests\Feature\LenderIntegrations\Traits;
 use App\Lenders\Integrations\NowFinance\NowFinance;
 use App\Models\Application\Application;
 use App\Models\Application\Income;
+use App\Models\Application\Liability as NodifiLiability;
+use Illuminate\Database\Eloquent\Factories\Sequence;
 use Illuminate\Support\Carbon;
 use Tests\TenantedTestCase;
 
@@ -183,6 +185,40 @@ class NowFinanceTest extends TenantedTestCase
         );
 
         $this->assertSame(98.0, $result['duration_months']);
+    }
+
+    /** @test */
+    public function it_correctly_sets_debts_to_be_paid_out_yes()
+    {
+        $application = Application::factory()->has(
+            NodifiLiability::factory()->count(4)->creditCard()->state(new Sequence(
+                [
+                    'amount_owing' => 1000,
+                    'to_be_paid_out' => 'Yes',
+                ],
+                [
+                    'amount_owing' => 12345,
+                    'to_be_paid_out' => 'No',
+                ],
+                [
+                    'amount_owing' => 123456.1,
+                    'to_be_paid_out' => 'Yes',
+                ],
+                [
+                    'amount_owing' => 123456.126,
+                    'to_be_paid_out' => 'Yes',
+                ]
+            ))
+        )->create();
+
+        $nfDebts = $this->getDebtsDetails($application->liabilities);
+
+        $this->assertSame('Credit Card', $nfDebts['debt_payee_1']);
+        $this->assertSame('1000.00', $nfDebts['debt_amount_1']);
+        $this->assertSame('Credit Card', $nfDebts['debt_payee_2']);
+        $this->assertSame('123456.10', $nfDebts['debt_amount_2']);
+        $this->assertSame('Credit Card', $nfDebts['debt_payee_3']);
+        $this->assertSame('123456.12', $nfDebts['debt_amount_3']);
     }
 
     public function monthlyFrequencyValueProvider(): iterable
