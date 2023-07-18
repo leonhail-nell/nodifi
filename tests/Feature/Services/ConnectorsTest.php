@@ -754,6 +754,13 @@ class ConnectorsTest extends TenantedTestCase
                 'merchant' => $credentials->merchant,
             ],
         ];
+
+        yield 'Finance One' => [
+            'finance-one',
+            fn ($credentials) => [
+                'broker-id' => $credentials->brokerId,
+            ],
+        ];
     }
 
     public function failsToCreateConnectorThatDoesntWorkDataProvider(): iterable

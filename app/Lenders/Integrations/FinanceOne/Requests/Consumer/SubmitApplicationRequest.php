@@ -7,12 +7,12 @@ namespace App\Lenders\Integrations\FinanceOne\Requests\Consumer;
 use App\Lenders\Credentials\Credentials;
 use App\Lenders\Integrations\FinanceOne\Connectors\FinanceOneConnector;
 use App\Lenders\Integrations\FinanceOne\DataTransferObjects\SubmitApplication;
-use App\Lenders\Requests\SubmitApplicationRequest as BaseSubmitApplicationRequest;
+use App\Lenders\Integrations\FinanceOne\Requests\FinanceOneRequest;
 use App\Models\Application\Application;
 use Sammyjo20\Saloon\Constants\Saloon;
 use Sammyjo20\Saloon\Traits\Plugins\HasJsonBody;
 
-final class SubmitApplicationRequest extends BaseSubmitApplicationRequest
+final class SubmitApplicationRequest extends FinanceOneRequest
 {
     use HasJsonBody;
 
@@ -31,13 +31,6 @@ final class SubmitApplicationRequest extends BaseSubmitApplicationRequest
     ) {
         $this->documentId = $documentId;
         parent::__construct($application);
-    }
-
-    public function defaultHeaders(): array
-    {
-        return [
-            'x-api-key' => $this->credentials->xApiKey,
-        ];
     }
 
     public function defaultQuery(): array

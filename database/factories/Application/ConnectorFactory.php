@@ -185,8 +185,7 @@ class ConnectorFactory extends Factory
         return $this->state(fn () => [
             'connector_type_id' => ConnectorType::where('slug', ConnectorType::FINANCE_ONE)->value('id'),
             'settings' => FinanceOne::make([
-                'url' => Config::get('services.finance-one.url'),
-                'x-api-key' => Config::get('services.finance-one.x-api-key'),
+                'aggregator' => 'nodifi',
                 'broker-id' => Config::get('services.finance-one.broker-id'),
             ]),
         ]);

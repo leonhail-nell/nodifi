@@ -8,14 +8,13 @@ use App\Lenders\Credentials\Credentials;
 use App\Lenders\Integrations\FinanceOne\Connectors\FinanceOneConnector;
 use App\Lenders\Integrations\FinanceOne\DataTransferObjects\Response\Document;
 use App\Lenders\Integrations\FinanceOne\DataTransferObjects\SubmitDocument;
-use App\Lenders\Requests\SubmitApplicationRequest as BaseSubmitApplicationRequest;
 use App\Models\Application\Application;
 use Sammyjo20\Saloon\Constants\Saloon;
 use Sammyjo20\Saloon\Http\SaloonResponse;
 use Sammyjo20\Saloon\Traits\Plugins\CastsToDto;
 use Sammyjo20\Saloon\Traits\Plugins\HasMultipartBody;
 
-final class SubmitDocumentRequest extends BaseSubmitApplicationRequest
+final class SubmitDocumentRequest extends FinanceOneRequest
 {
     use HasMultipartBody;
     use CastsToDto;
@@ -31,14 +30,6 @@ final class SubmitDocumentRequest extends BaseSubmitApplicationRequest
     ) {
         parent::__construct($application);
     }
-
-    public function defaultHeaders(): array
-    {
-        return [
-            'x-api-key' => $this->credentials->xApiKey,
-        ];
-    }
-
     public function defineEndpoint(): string
     {
         return '/documents';

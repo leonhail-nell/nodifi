@@ -175,7 +175,12 @@ return [
 
     'finance-one' => [
         'url' => env('FINANCE_ONE_URL'),
-        'x-api-key' => env('FINANCE_ONE_API_KEY'),
+        'nodifi' => [
+            'x-api-key' => env('FINANCE_ONE_API_KEY_NODIFI'),
+        ],
+        'lmg' => [
+            'x-api-key' => env('FINANCE_ONE_API_KEY_LMG'),
+        ],
         'broker-id' => env('FINANCE_ONE_BROKER_ID'),
     ],
 

@@ -237,4 +237,17 @@ class FinanceOneConsumerTest extends TenantedTestCase
 
         $this->assertMatchesJsonSnapshot($data);
     }
+
+    /** @test */
+    public function it_correctly_gets_x_api_key_from_default_headers()
+    {
+        $application = Application::firstWhere('guid', SubmittableConsumerApplicationsTestSeeder::APPLICATION_SECURED_FINANCE_ONE);
+
+        $request = new SubmitApplicationRequest(
+            $application,
+            'fdbe8593-959d-45a8-b686-7578a53ee966',
+        );
+
+        $this->assertSame($request->defaultHeaders()['x-api-key'], config('services.finance-one.nodifi.x-api-key'));
+    }
 }

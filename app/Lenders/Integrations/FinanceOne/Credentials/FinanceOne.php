@@ -8,12 +8,12 @@ use App\Lenders\Credentials\Credentials;
 use Illuminate\Support\Arr;
 
 /**
- * @property-read  string  $xApiKey
+ * @property-read  string  $aggregator
  * @property-read  string  $brokerId
  */
 class FinanceOne extends Credentials
 {
-    protected string $xApiKey;
+    protected string $aggregator;
 
     protected string $brokerId;
 
@@ -22,7 +22,7 @@ class FinanceOne extends Credentials
     public function __construct(array $credentials = [])
     {
         parent::__construct([
-            'x-api-key' => Arr::get($credentials, 'x-api-key'),
+            'aggregator' => Arr::get($credentials, 'aggregator', 'nodifi'),
             'broker-id' => Arr::get($credentials, 'broker-id'),
         ]);
     }
@@ -30,7 +30,6 @@ class FinanceOne extends Credentials
     public static function attributes(): array
     {
         return [
-            'x-api-key' => 'API key',
             'broker-id' => 'broker ID',
         ];
     }
@@ -38,7 +37,6 @@ class FinanceOne extends Credentials
     public static function default(): self
     {
         return static::make(Arr::only(config('services.finance-one'), [
-            'x-api-key',
             'broker-id',
         ]));
     }
@@ -46,7 +44,6 @@ class FinanceOne extends Credentials
     public static function rules(): array
     {
         return [
-            'x-api-key' => ['required', 'string'],
             'broker-id' => ['required', 'string'],
         ];
     }
@@ -54,7 +51,6 @@ class FinanceOne extends Credentials
     public function toArray()
     {
         return [
-            'x-api-key' => $this->xApiKey,
             'broker-id' => $this->brokerId,
         ];
     }

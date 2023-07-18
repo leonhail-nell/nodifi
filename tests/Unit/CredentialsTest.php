@@ -525,6 +525,26 @@ class CredentialsTest extends TenantedTestCase
                 'api_key' => 'default api key',
             ],
         ];
+
+        yield 'Finance One' => [
+            LenderSlug::FinanceOne,
+            false,
+            FinanceOne::class,
+            'finance-one',
+            [
+                'broker-id' => 'the broker id',
+            ],
+            [
+                'broker-id' => 'the broker id',
+            ],
+        ];
+    }
+
+    public function financeOneAggregatorProvider(): iterable
+    {
+        yield 'LMG' => ['lmg', 'lmg', 'lmg-token'];
+        yield 'NODIFI' => ['nodifi', 'nodifi', 'nodifi-token'];
+        yield 'Existing saved credentials' => ['nodifi', null, 'nodifi-token'];
     }
 }
 

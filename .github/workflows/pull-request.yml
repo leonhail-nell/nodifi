@@ -184,7 +184,8 @@ jobs:
           GLASS_GUIDE_API_USERNAME: ${{secrets.GLASS_GUIDE_API_USERNAME}}
           GLASS_GUIDE_API_PASSWORD: ${{secrets.GLASS_GUIDE_API_PASSWORD}}
           FINANCE_ONE_URL: https://sandbox.api.financeone.com.au/api/v1
-          FINANCE_ONE_API_KEY: ${{secrets.FINANCE_ONE_API_KEY}}
+          FINANCE_ONE_API_KEY_NODIFI: ${{secrets.FINANCE_ONE_API_KEY_NODIFI}}
+          FINANCE_ONE_API_KEY_LMG: ${{secrets.FINANCE_ONE_API_KEY_LMG}}
           FINANCE_ONE_BROKER_ID: ${{secrets.FINANCE_ONE_BROKER_ID}}
         run: |
           sudo apt-get update
