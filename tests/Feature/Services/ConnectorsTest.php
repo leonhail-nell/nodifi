@@ -738,6 +738,22 @@ class ConnectorsTest extends TenantedTestCase
                 'subscription-key' => $credentials->subscriptionKey,
             ],
         ];
+
+        yield 'Pepper - Consumer' => [
+            'pepper-consumer',
+            fn ($credentials) => [
+                'loan-writer' => $credentials->loanWriter,
+                'merchant' => $credentials->merchant,
+            ],
+        ];
+
+        yield 'Pepper - Commercial' => [
+            'pepper-commercial',
+            fn ($credentials) => [
+                'loan-writer' => $credentials->loanWriter,
+                'merchant' => $credentials->merchant,
+            ],
+        ];
     }
 
     public function failsToCreateConnectorThatDoesntWorkDataProvider(): iterable
@@ -760,6 +776,11 @@ class ConnectorsTest extends TenantedTestCase
         yield 'SimpleKYC' => [
             'connector-simple-kyc',
             ['username' => 'fake user', 'password' => 'fakepassword', 'subscription-key' => 'fake-subscription-key'],
+        ];
+
+        yield 'Pepper' => [
+            'connector-submission-pepper',
+            ['loan-writer' => 'bar@baz', 'merchant' => '1234'],
         ];
     }
 
@@ -794,6 +815,12 @@ class ConnectorsTest extends TenantedTestCase
             ['username' => 'the-username', 'password' => 'the-password', 'subscription-key' => 'the-subscription-key'],
             ['username' => 'the-username', 'password' => 'the-password', 'subscription_key' => 'the-subscription-key'],
             ['response' => 200, 'message' => '', 'token' => ''],
+        ];
+
+        yield 'Pepper' => [
+            'connector-submission-pepper',
+            ['loan-writer' => 'test@nodifi.com.au', 'merchant' => '123'],
+            ['loan_writer' => 'test@nodifi.com.au', 'merchant' => 123],
         ];
     }
 
@@ -879,6 +906,15 @@ class ConnectorsTest extends TenantedTestCase
             ],
             ['username', 'password', 'subscription-key'],
         ];
+
+        yield 'Pepper - Invalid settings' => [
+            [
+                'connector-type' => 'connector-submission-pepper',
+                'settings' => ['loan-writer' => '', 'mechant' => ''],
+                'users' => [static::ACTOR_ID],
+            ],
+            ['loan-writer', 'merchant'],
+        ];
     }
 
     public function updatesWorkingConnectorDataProvider(): iterable
@@ -920,6 +956,24 @@ class ConnectorsTest extends TenantedTestCase
                 'subscription-key' => $credentials->subscriptionKey,
             ],
         ];
+
+        yield 'Pepper - Consumer' => [
+            'pepper-consumer',
+            ['loan-writer' => 'bar@baz', 'merchant' => '123'],
+            fn ($credentials) => [
+                'loan-writer' => $credentials->loanWriter,
+                'merchant' => $credentials->merchant,
+            ],
+        ];
+
+        yield 'Pepper - Commercial' => [
+            'pepper-commercial',
+            ['loan-writer' => 'bar@baz', 'merchant' => '123'],
+            fn ($credentials) => [
+                'loan-writer' => $credentials->loanWriter,
+                'merchant' => $credentials->merchant,
+            ],
+        ];
     }
 
     public function failsToUpdateConnectorThatDoesntWorkDataProvider(): iterable
@@ -950,6 +1004,13 @@ class ConnectorsTest extends TenantedTestCase
             ['username' => 'foo', 'password' => 'bar', 'subscription-key' => 'baz'],
             ['username' => 'foo_updated', 'password' => 'bar_updated', 'subscription-key' => 'baz_updated'],
             ['username' => 'foo', 'password' => 'bar', 'subscription_key' => 'baz'],
+        ];
+
+        yield 'Pepper' => [
+            'connector-submission-pepper',
+            ['loan-writer' => 'bar@baz', 'merchant' => '123'],
+            ['loan-writer' => 'bar_updated@baz', 'merchant' => '1234'],
+            ['loan_writer' => 'bar@baz', 'merchant' => 123],
         ];
     }
 
@@ -990,6 +1051,13 @@ class ConnectorsTest extends TenantedTestCase
             ['username' => 'foo_updated', 'password' => 'bar_updated', 'subscription_key' => 'baz_updated'],
             ['response' => 200, 'message' => '', 'token' => ''],
         ];
+
+        yield 'Pepper' => [
+            'connector-submission-pepper',
+            ['loan-writer' => 'test@nodifi.com.au', 'merchant' => '123'],
+            ['loan-writer' => 'test_updated@nodifi.com.au', 'merchant' => '1234'],
+            ['loan_writer' => 'test_updated@nodifi.com.au', 'merchant' => 1234],
+        ];
     }
 
     public function deleteConnectorDataProvider(): iterable
@@ -1017,6 +1085,11 @@ class ConnectorsTest extends TenantedTestCase
         yield 'SimpleKYC' => [
             'connector-simple-kyc',
             ['username' => 'foo', 'password' => 'bar', 'subscription-key' => 'baz'],
+        ];
+
+        yield 'Pepper' => [
+            'connector-submission-pepper',
+            ['loan-writer' => 'test@nodifi.com.au', 'merchant' => '123'],
         ];
     }
 
@@ -1052,6 +1125,14 @@ class ConnectorsTest extends TenantedTestCase
             ['username' => 'foo_updated', 'password' => 'bar_updated', 'subscription-key' => ''],
             ['username' => 'foo', 'password' => 'bar', 'subscription_key' => 'baz'],
             ['subscription-key'],
+        ];
+
+        yield 'Pepper' => [
+            'connector-submission-pepper',
+            ['loan-writer' => 'bar@baz', 'merchant' => '123'],
+            ['loan-writer' => 'bar@baz', 'merchant' => ''],
+            ['loan_writer' => 'bar@baz', 'merchant' => 123],
+            ['merchant'],
         ];
     }
 

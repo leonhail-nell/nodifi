@@ -23,7 +23,7 @@ class TestCredentialsRequest extends BaseTestCredentialsRequest
 
     public function defineEndpoint(): string
     {
-        return '/v3/applications/supplierSearch';
+        return 'applications/pricingPlan';
     }
 
     public function defaultAuth(): ?AuthenticatorInterface
@@ -38,8 +38,8 @@ class TestCredentialsRequest extends BaseTestCredentialsRequest
     {
         return [
             'brokerage' => 0,
-            'loanWriter' => data_get($this->credentials, 'loan-writer'),
-            'merchant' => data_get($this->credentials, 'merchant'),
+            'loanWriter' => $this->credentials->loanWriter,
+            'merchant' => $this->credentials->merchant,
             'originationFee' => 0,
             'paymentMode' => 'Advance',
             'product' => 'ConsumerLoan',
@@ -49,10 +49,10 @@ class TestCredentialsRequest extends BaseTestCredentialsRequest
             'term' => 60,
             'assets' => [[
                 'balloonAmount' => 0,
-                'category' => 0,
-                'class' => 0,
-                'deposit' => 60000,
-                'totalAssetCost' => 0,
+                'category' => 'MOTORVEHICLE',
+                'class' => 'New',
+                'deposit' => 0,
+                'totalAssetCost' => 6000,
                 'type' => 'MOTORVEHICLE',
                 'year' => '2022',
                 'tradeIn' => [
