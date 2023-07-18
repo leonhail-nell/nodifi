@@ -19,7 +19,7 @@ final class WatercraftTest extends ApplicationSubmissionTest
     use MatchesSnapshots;
 
     /** @test */
-    public function it_correctly_maps_motorbike()
+    public function it_correctly_maps_watercraft()
     {
         $this->application->purchases()->delete();
 
@@ -29,8 +29,11 @@ final class WatercraftTest extends ApplicationSubmissionTest
             'model' => 'et',
             'year_of_manufacture' => 2020,
             'hin' => 'sunt',
+            'payout_amount' => 100,
         ]));
 
-        $this->assertMatchesJsonSnapshot(Watercraft::fromPurchase($this->application->purchases->first())->toArray());
+        $this->assertMatchesJsonSnapshot(
+            Watercraft::fromPurchase($this->application->purchases->first())->toArray(),
+        );
     }
 }

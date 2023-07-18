@@ -19,7 +19,7 @@ final class MotorBikeTest extends ApplicationSubmissionTest
     use MatchesSnapshots;
 
     /** @test */
-    public function it_correctly_maps_motorbike()
+    public function it_correctly_maps_motor_bike()
     {
         $this->application->purchases()->delete();
 
@@ -33,6 +33,8 @@ final class MotorBikeTest extends ApplicationSubmissionTest
             'payout_amount' => 1234,
         ]));
 
-        $this->assertMatchesJsonSnapshot(MotorBike::fromPurchase($this->application->purchases->first())->toArray());
+        $this->assertMatchesJsonSnapshot(
+            MotorBike::fromPurchase($this->application->purchases->first())->toArray(),
+        );
     }
 }

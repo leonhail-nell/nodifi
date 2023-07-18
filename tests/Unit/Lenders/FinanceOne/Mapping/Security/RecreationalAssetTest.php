@@ -19,7 +19,7 @@ final class RecreationalAssetTest extends ApplicationSubmissionTest
     use MatchesSnapshots;
 
     /** @test */
-    public function it_correctly_maps_motorbike()
+    public function it_correctly_maps_recreational_asset()
     {
         $this->application->purchases()->delete();
 
@@ -30,8 +30,11 @@ final class RecreationalAssetTest extends ApplicationSubmissionTest
             'year_of_manufacture' => 2020,
             'odometer' => 500,
             'nvic' => 1236456,
+            'payout_amount' => 100,
         ]));
 
-        $this->assertMatchesJsonSnapshot(RecreationalAsset::fromPurchase($this->application->purchases->first())->toArray());
+        $this->assertMatchesJsonSnapshot(
+            RecreationalAsset::fromPurchase($this->application->purchases->first())->toArray(),
+        );
     }
 }

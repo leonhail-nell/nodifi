@@ -19,7 +19,7 @@ final class MotorVehicleTest extends ApplicationSubmissionTest
     use MatchesSnapshots;
 
     /** @test */
-    public function it_correctly_maps_motorbike()
+    public function it_correctly_maps_motor_vehicle()
     {
         $this->application->purchases()->delete();
 
@@ -31,8 +31,11 @@ final class MotorVehicleTest extends ApplicationSubmissionTest
             'year_of_manufacture' => 2020,
             'odometer' => 500,
             'nvic' => 1236456,
+            'payout_amount' => 100,
         ]));
 
-        $this->assertMatchesJsonSnapshot(MotorVehicle::fromPurchase($this->application->purchases->first())->toArray());
+        $this->assertMatchesJsonSnapshot(
+            MotorVehicle::fromPurchase($this->application->purchases->first())->toArray(),
+        );
     }
 }
