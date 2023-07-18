@@ -1,0 +1,40 @@
+{
+    "quoteCreated": "2023-07-14T01:41:35.6781327Z",
+    "amountRequested": 45000.0,
+    "productQuotes": [
+        {
+            "productId": 54,
+            "name": "Warehouse Loan 36 Month Personal and Renewable",
+            "description": "36 Month Personal and Renewable Warehouse Loan",
+            "term": 36,
+            "loanAmount": 46649.0,
+            "annualRate": 22.79,
+            "financierRate": null,
+            "rateType": "Fixed",
+            "repayment": 1315.88,
+            "repaymentFrequency": "Monthly",
+            "totalRepaid": 47371.68,
+            "effectiveRate": 3.34,
+            "asicComparisonRate": 3.34,
+            "upfrontFees": [
+                {
+                    "name": "Credit Assistance Fee",
+                    "amount": 899.0,
+                    "feeType": "CreditAssistanceFee"
+                },
+                {
+                    "name": "Brokerage",
+                    "amount": 750.0,
+                    "feeType": "Brokerage"
+                }
+            ],
+            "repaymentFees": [],
+            "customFees": [],
+            "balloonAmount": 0.0,
+            "balloonPercentage": 0.0,
+            "paymentSchedule": null,
+            "fullPaymentSchedule": null
+        }
+    ]
+}
+

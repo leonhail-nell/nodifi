@@ -5,6 +5,7 @@ namespace App\Lenders\Integrations\Plenti\DataTransferObjects;
 use App\Lenders\DataTransferObjects\RunQuoteResponse;
 use App\Nodifi\Money\Money;
 use App\Nodifi\Support\ComparisonRate;
+use Illuminate\Support\Arr;
 use Illuminate\Support\Collection;
 
 class RunQuote extends RunQuoteResponse
@@ -18,7 +19,7 @@ class RunQuote extends RunQuoteResponse
         $productQuote = collect($parameters['productQuotes'] ?? [])
             ->firstWhere('term', $context['term'] ?? 0);
 
-        if (! $productQuote) {
+        if ($this->quoteIsInvalid($productQuote)) {
             parent::__construct();
 
             return;
@@ -90,5 +91,22 @@ class RunQuote extends RunQuoteResponse
             ->where('feeType', $type)
             ->pluck('amount')
             ->first(null, 0);
+    }
+
+    private function quoteIsInvalid(?array $productQuote): bool
+    {
+        if (! Arr::has($productQuote ?: [], ['financierRate', 'annualRate'])) {
+            return true;
+        }
+
+        if (is_null($productQuote['financierRate']) || $productQuote['financierRate'] <= 1) {
+            return true;
+        }
+
+        if (is_null($productQuote['annualRate']) || $productQuote['annualRate'] <= 1) {
+            return true;
+        }
+
+        return false;
     }
 }

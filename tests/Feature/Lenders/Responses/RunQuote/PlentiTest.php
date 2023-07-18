@@ -90,6 +90,23 @@ class PlentiTest extends TestCase
         $this->assertFalse($dto->quotable);
     }
 
+    /**
+     * @test
+     *
+     * @dataProvider lessThanOneRatePlentiProvider
+     */
+    public function it_transforms_run_quote_request_from_plenti_but_returns_not_quotable(
+        string $fixture
+    ): void {
+        $dto = RunQuoteResponse::fromPlenti(
+            $this->fixture($fixture)
+        );
+
+        $this->assertInstanceOf(RunQuoteResponse::class, $dto);
+        $this->assertInstanceOf(RunQuote::class, $dto);
+        $this->assertFalse($dto->quotable);
+    }
+
     public function transformsRunQuoteRequestFromPlentiProvider(): iterable
     {
         yield [
@@ -133,26 +150,16 @@ class PlentiTest extends TestCase
                 'ppsr' => 0.00,
             ],
         ];
+    }
 
-        yield [
-            'payloads/lender-integrations/requests/run-quote-request-response-plenti-with-repayment-fees',
-            6,
-            [
-                'baseRate' => 0.00,
-                'customerRate' => 3.28,
-                'termInMonths' => 6,
-                'monthlyPayment' => 1755.78,
-                'commissionIncGst' => 201.79,
-                'bankFees' => 100.00,
-                'brokerFee' => 0.00,
-                'naf' => 10189.5,
-                'balloon' => 0.00,
-                'accountFee' => 100.00,
-                'comparisonRate' => 11.52,
-                'monthlyAccountFee' => 100.00,
-                'setupRiskFee' => 0.00,
-                'ppsr' => 0.00,
-            ],
-        ];
+    public function lessThanOneRatePlentiProvider(): iterable
+    {
+        yield '<= 1 base rate' => ['payloads/lender-integrations/requests/run-quote-request-response-plenti-with-low-base-rate'];
+        yield '<= 1 customer rate' => ['payloads/lender-integrations/requests/run-quote-request-response-plenti-with-low-annual-rate'];
+        yield 'No product quotes' => ['payloads/lender-integrations/requests/run-quote-request-response-plenti-with-no-product-quotes'];
+        yield 'No base rate' => ['payloads/lender-integrations/requests/run-quote-request-response-plenti-with-no-base-rate'];
+        yield 'No customer rate' => ['payloads/lender-integrations/requests/run-quote-request-response-plenti-with-no-annual-rate'];
+        yield 'Null base rate' => ['payloads/lender-integrations/requests/run-quote-request-response-plenti-with-null-base-rate'];
+        yield 'Null customer rate' => ['payloads/lender-integrations/requests/run-quote-request-response-plenti-with-null-annual-rate'];
     }
 }
