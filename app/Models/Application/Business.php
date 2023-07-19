@@ -24,6 +24,7 @@ class Business extends Model
     use CalculatesAge;
     use ExternallyIdentifiable;
     use HasFactory;
+    use CalculatesAge;
 
     // foreign key name
     protected const FOREIGN_KEY_NAME = 'business_id';
@@ -248,19 +249,29 @@ class Business extends Model
     protected function yearsActive(): Attribute
     {
         return Attribute::make(
-            get: fn ($value) => $this->diffDates($this->date_registered_abn, $this->date_registered_gst),
+            get: fn ($value) => $this->diffDates($this->date_registered_abn),
         );
     }
 
     protected function monthsActive(): Attribute
     {
         return Attribute::make(
-            get: fn ($value) => $this->diffDates($this->date_registered_abn, $this->date_registered_gst, true),
+            get: fn ($value) => $this->diffDates($this->date_registered_abn, isMonths: true),
         );
     }
 
     public function isTrust(): bool
     {
         return BusinessKind::tryFrom($this->kind_id)?->equals(BusinessKind::trust()) ?: false;
+    }
+
+    public function isTrustee(): bool
+    {
+        return $this->parentParts?->contains('kind_id', PartKind::trustee());
+    }
+
+    public function isPartner(): bool
+    {
+        return $this->parentParts?->contains('kind_id', PartKind::partner());
     }
 }

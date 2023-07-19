@@ -231,6 +231,10 @@ class SubmitApplicationTest extends TenantedTestCase
             SubmittableConsumerApplicationsTestSeeder::APPLICATION_SECURED_FINANCE_ONE,
             'finance-one_privacy_consent',
         ];
+
+        yield 'Macquarie Consumer' => [
+            SubmittableConsumerApplicationsTestSeeder::APPLICATION_SECURED_MACQUARIE,
+        ];
     }
 
     public function invalidConsumerLenderProvider(): iterable
@@ -270,6 +274,10 @@ class SubmitApplicationTest extends TenantedTestCase
         yield 'Finance One Commercial Secured' => [
             SubmittableCommercialApplicationsTestSeeder::APPLICATION_SECURED_FINANCE_ONE,
             'finance-one_privacy_consent',
+        ];
+
+        yield 'Macquarie Commercial Secured' => [
+            SubmittableCommercialApplicationsTestSeeder::APPLICATION_SECURED_MACQUARIE,
         ];
     }
 }

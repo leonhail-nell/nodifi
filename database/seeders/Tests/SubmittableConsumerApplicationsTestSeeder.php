@@ -2,7 +2,15 @@
 
 namespace Database\Seeders\Tests;
 
+use App\Lenders\Integrations\FinanceOne\Enum\LicenceClass;
 use App\Lenders\Integrations\FinanceOne\Enum\ProductType;
+use App\Lenders\Integrations\Macquarie\Enum\AssetSubtype;
+use App\Lenders\Integrations\Macquarie\Enum\BeneficiaryType;
+use App\Lenders\Integrations\Macquarie\Enum\BodyType;
+use App\Lenders\Integrations\Macquarie\Enum\HouseholdReason;
+use App\Lenders\Integrations\Macquarie\Enum\LicenceType;
+use App\Lenders\Integrations\Macquarie\Enum\LvrBand;
+use App\Lenders\Integrations\Macquarie\Enum\YesNo;
 use App\Lenders\Integrations\MoneyPlace\Enum\CreditCardPayment;
 use App\Lenders\Integrations\MoneyPlace\Enum\Industry as MoneyPlaceIndustry;
 use App\Lenders\Integrations\MoneyPlace\Enum\PersonalLoanPayment;
@@ -61,6 +69,8 @@ class SubmittableConsumerApplicationsTestSeeder extends Seeder
 
     public const APPLICATION_UNSECURED_MONEY_PLACE = 'c04be438-0176-4da2-86be-14328c4afc0c';
 
+    public const APPLICATION_SECURED_MACQUARIE = '611e264a-8966-4524-94dd-6df3f585b304';
+
     public function run()
     {
         $this->call(TermSeeder::class);
@@ -79,6 +89,7 @@ class SubmittableConsumerApplicationsTestSeeder extends Seeder
         $this->seedApplication($user, static::APPLICATION_SECURED_MONEY_3, 'api-secured-money-3', LoanType::assetFinance());
         $this->seedApplication($user, static::APPLICATION_SECURED_FINANCE_ONE, 'api-finance-one', LoanType::assetFinance());
         $this->seedApplication($user, static::APPLICATION_UNSECURED_MONEY_PLACE, 'api-money-place');
+        $this->seedApplication($user, static::APPLICATION_SECURED_MACQUARIE, 'nod-asset-macquarie', LoanType::assetFinance());
     }
 
     private function seedApplication(
@@ -228,6 +239,13 @@ class SubmittableConsumerApplicationsTestSeeder extends Seeder
                 'transmission' => 'Automatic',
                 'vendor_phone' => '0484371494',
                 'purchase_price' => $purchasePrice ?? 88296,
+                'lender' => [
+                    'macquarie' => [
+                        'assetSubtype' => (string) AssetSubtype::motovCarsOtherCarsAu(),
+                        'bodyType' => (string) BodyType::bus(),
+                        'lvrBand' => (string) LvrBand::bandA(),
+                    ],
+                ],
             ])
         );
 
@@ -265,6 +283,24 @@ class SubmittableConsumerApplicationsTestSeeder extends Seeder
                 'lender_pepper_details' => 'Repayment details after retirement',
                 'lender_pepper_residency' => 'Citizen',
                 'lender_pepper_relationship' => 'Spouse',
+                'lender' => [
+                    'macquarie' => [
+                        'otherHasCircumstancesChanging' => (string) YesNo::yes(),
+                        'driversLicenceType' => (string) LicenceType::full(),
+                        'beneficiaryType' => (string) BeneficiaryType::class(),
+                        'name' => $firstName.' '.$lastName,
+                    ],
+                    'financeOne' => [
+                        'driversLicenceSpecialRestrictionDetails' => 'A brief detail',
+                        'driversLicenceHasSpecialRestriction' => false,
+                        'driversLicenceClass' => LicenceClass::personalWatercraft(),
+                        'driversLicenceType' => LicenceType::learner(),
+                        'otherHasCircumstancesChanging' => false,
+                        'otherChangeInformation' => 'Sample details',
+                        'creditHistory' => 'A brief history',
+                        'isExistingClient' => false,
+                    ],
+                ],
             ])
         );
 
@@ -277,6 +313,7 @@ class SubmittableConsumerApplicationsTestSeeder extends Seeder
                 'medicare_colour_of_card' => MedicareColourOfCard::blue(),
                 'bankruptcy_declared_date' => Date::now()->subYears(3),
                 'other_phone' => $otherPhone,
+                'mobile_phone' => '0413688491',
                 'lender_pepper_purpose' => 'Purchase the asset',
                 'lender_pepper_term_suit' => 'Want the maximum amount of time with the minimum repayment',
                 'lender_pepper_term_suit_details' => 'Test Details',
@@ -294,6 +331,24 @@ class SubmittableConsumerApplicationsTestSeeder extends Seeder
                 'lender_pepper_details' => 'Repayment details after retirement',
                 'lender_pepper_residency' => 'Citizen',
                 'lender_pepper_relationship' => 'Spouse',
+                'lender' => [
+                    'macquarie' => [
+                        'otherHasCircumstancesChanging' => (string) YesNo::yes(),
+                        'driversLicenceType' => (string) LicenceType::full(),
+                        'beneficiaryType' => (string) BeneficiaryType::class(),
+                        'name' => $firstName.' '.$lastName,
+                    ],
+                    'financeOne' => [
+                        'driversLicenceSpecialRestrictionDetails' => 'A brief detail',
+                        'driversLicenceHasSpecialRestriction' => false,
+                        'driversLicenceClass' => LicenceClass::personalWatercraft(),
+                        'driversLicenceType' => LicenceType::learner(),
+                        'otherHasCircumstancesChanging' => false,
+                        'otherChangeInformation' => 'Sample details',
+                        'creditHistory' => 'A brief history',
+                        'isExistingClient' => false,
+                    ],
+                ],
             ])
         );
 
@@ -340,7 +395,7 @@ class SubmittableConsumerApplicationsTestSeeder extends Seeder
         $secondary->occupancies()->save($previousOccupancy->replicate());
         // Incomes
         $primary->incomes()->save(
-            $income = Income::factory()->currentPaygEmployment()->create([
+            $income1 = Income::factory()->currentPaygEmployment()->create([
                 'abn' => '98227389',
                 'employment_contact_person' => 'Abbigail Casper',
                 'contact_person_direct_mobile' => '9958757696',
@@ -370,19 +425,19 @@ class SubmittableConsumerApplicationsTestSeeder extends Seeder
                 'start_date' => $incomeStartDate,
             ])
         )->application()->associate($application)->save();
-        if ($lenderSlug == 'api-finance-one') {
-            Address::factory()->create([
-                'street_number' => '6',
-                'street_name' => 'Halton',
-                'street_type' => 'St',
-                'suburb' => 'Balcatta',
-                'state' => 'Western Australia',
-                'postcode' => '6021',
-                'country' => 'Australia',
-            ])->incomes()->save($income);
-        }
+
+        Address::factory()->create([
+            'street_number' => '6',
+            'street_name' => 'Halton',
+            'street_type' => 'St',
+            'suburb' => 'Balcatta',
+            'state' => 'Western Australia',
+            'postcode' => '6021',
+            'country' => 'Australia',
+        ])->incomes()->save($income1);
+
         $primary->incomes()->save(
-            Income::factory()->states([$otherIncomeState])->create([
+            $income4 = Income::factory()->states([$otherIncomeState])->create([
                 'abn' => $abn, // finance one wants a valid abn number
                 'employment_contact_person' => 'Abbigail Casper',
                 'contact_person_direct_mobile' => '9958757696',
@@ -406,13 +461,25 @@ class SubmittableConsumerApplicationsTestSeeder extends Seeder
                 'net_income' => 56200,
             ])
         )->application()->associate($application)->save();
+
+        Address::factory()->create([
+            'street_number' => '6',
+            'street_name' => 'Halton',
+            'street_type' => 'St',
+            'suburb' => 'Balcatta',
+            'state' => 'Western Australia',
+            'postcode' => '6021',
+            'country' => 'Australia',
+        ])->incomes()->save($income4);
+
         $primary->incomes()->save(
-            $income2 = Income::factory()->currentPaygEmployment()->create([
-                'abn' => '98227389',
+            $income2 = Income::factory()->states([$otherIncomeState])->create([
+                'abn' => '85661663681',
                 'employment_contact_person' => 'Abbigail Casper',
                 'employment_contact_phone' => $employmentContactPhone,
-                'job_title' => 'Manager',
+                'job_title' => 'Developer',
                 'contact_person_direct_mobile' => '9958757696',
+                'employment_job_status' => 'Full-Time',
                 'employment_on_probation' => 'No',
                 'estimated_term_in_months' => null,
                 'income_situation' => IncomeSituation::previous()->value,
@@ -439,17 +506,17 @@ class SubmittableConsumerApplicationsTestSeeder extends Seeder
                 ],
             ])
         )->application()->associate($application)->save();
-        if ($lenderSlug == 'api-finance-one') {
-            Address::factory()->create([
-                'street_number' => '6',
-                'street_name' => 'Halton',
-                'street_type' => 'St',
-                'suburb' => 'Balcatta',
-                'state' => 'Western Australia',
-                'postcode' => '6021',
-                'country' => 'Australia',
-            ])->incomes()->save($income2);
-        }
+
+        Address::factory()->create([
+            'street_number' => '6',
+            'street_name' => 'Halton',
+            'street_type' => $streetType,
+            'suburb' => 'Balcatta',
+            'state' => 'Western Australia',
+            'postcode' => '6021',
+            'country' => 'Australia',
+        ])->incomes()->save($income2);
+
         $secondary->incomes()->save(
             $income3 = Income::factory()->currentPaygEmployment()->create([
                 'abn' => '98227389',
@@ -460,35 +527,42 @@ class SubmittableConsumerApplicationsTestSeeder extends Seeder
                 'employment_contact_phone' => $employmentContactPhone,
                 'estimated_term_in_months' => null,
                 'start_date' => '2018-02-21',
+                'income_situation' => IncomeSituation::previous()->value,
                 'lender_wisr_occupation' => Occupation::professional(),
                 'lender_wisr_industry' => Industry::technology(),
                 'lender_pepper_industry' => 'ACCOMMODATION AND FOOD SERVICES',
                 'lender_pepper_occupation' => 'Local Government Legislator',
+                'gross_annual_income' => 50300,
                 'net_income' => 56200,
+                'net_monthly_amount' => $netMonthlyAmount,
                 'lender' => [
                     'money3' => [
                         'industry' => 'Accounting',
                         'occupation' => 'Accountant',
                     ],
                 ],
-                'net_monthly_amount' => $netMonthlyAmount,
             ])
         )->application()->associate($application)->save();
-        if ($lenderSlug == 'api-finance-one') {
-            Address::factory()->create([
-                'street_number' => '6',
-                'street_name' => 'Halton',
-                'street_type' => 'St',
-                'suburb' => 'Balcatta',
-                'state' => 'Western Australia',
-                'postcode' => '6021',
-                'country' => 'Australia',
-            ])->incomes()->save($income3);
-        }
+
+        Address::factory()->create([
+            'street_number' => '6',
+            'street_name' => 'Halton',
+            'street_type' => 'St',
+            'suburb' => 'Balcatta',
+            'state' => 'Western Australia',
+            'postcode' => '6021',
+            'country' => 'Australia',
+        ])->incomes()->save($income3);
 
         // Expenses
         $expense1 = $primary->expenses()->save(
-            Expense::factory()->livingExpenses()->create()
+            Expense::factory()->livingExpenses()->create([
+                'lender' => [
+                    'macquarie' => [
+                        'householdReason' => (string) HouseholdReason::livingWithFamily(),
+                    ],
+                ],
+            ])
         );
         $expense2 = $primary->expenses()->save(
             Expense::factory()->mortgageInvestment()->create()
@@ -532,6 +606,7 @@ class SubmittableConsumerApplicationsTestSeeder extends Seeder
                 ],
             ])
         );
+
         $liability3 = $primary->liabilities()->save(
             Liability::factory()->mortgageOwner()->create()
         );
@@ -723,6 +798,10 @@ class SubmittableConsumerApplicationsTestSeeder extends Seeder
         ]);
 
         Connector::factory()->active()->financeOne()->create([
+            'owner_user_id' => $user->id,
+        ]);
+
+        Connector::factory()->active()->macquarie()->create([
             'owner_user_id' => $user->id,
         ]);
     }

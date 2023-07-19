@@ -71,6 +71,17 @@ class AssetFactory extends Factory
         ]);
     }
 
+    public function vehicleMotor()
+    {
+        return $this->state(fn () => [
+            'kind_id' => (string) AssetKind::motorVehicle(),
+            'asset_value' => 45000,
+            'year_of_manufacture' => 2020,
+            'make' => 'Toyota',
+            'model' => 'G Type',
+        ]);
+    }
+
     public function null()
     {
         return $this->afterMaking(function (Asset $asset) {

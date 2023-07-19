@@ -146,26 +146,32 @@
                     "benefits": []
                 },
                 "previous": {
-                    "standard": [
+                    "standard": [],
+                    "self": [
                         {
                             "duration": 11,
-                            "basis": "full_time",
-                            "occupation": "Manager",
-                            "employerName": "Vianca's Corporation For Company",
-                            "contact": {
-                                "name": "Abbigail Casper",
-                                "phone": "1300989493"
-                            },
-                            "address": {
-                                "street": "6 Halton St",
-                                "suburb": "Balcatta",
-                                "state": "wa",
-                                "postcode": "6021"
+                            "occupation": "Financial",
+                            "entity": {
+                                "acn": null,
+                                "abn": "85661663681",
+                                "address": {
+                                    "street": "6 Halton Place",
+                                    "suburb": "Balcatta",
+                                    "state": "wa",
+                                    "postcode": "6021"
+                                },
+                                "accountant": {
+                                    "name": "Accountant",
+                                    "phone": "0484371494",
+                                    "email": "accountant@pgatest.com"
+                                },
+                                "predominantBusinessActivity": "Financial",
+                                "tradingName": "Kramerica Industries",
+                                "entityType": "sole_trader"
                             },
                             "endDate": "2012-12-31"
                         }
                     ],
-                    "self": [],
                     "unemployed": [],
                     "benefits": []
                 }
@@ -252,7 +258,7 @@
                 "contactMethods": [
                     {
                         "type": "mobile_phone",
-                        "value": "0413688492"
+                        "value": "0413688491"
                     }
                 ]
             },
@@ -305,6 +311,12 @@
             },
             "employment": {
                 "current": {
+                    "standard": [],
+                    "self": [],
+                    "unemployed": [],
+                    "benefits": []
+                },
+                "previous": {
                     "standard": [
                         {
                             "duration": 62,
@@ -327,25 +339,12 @@
                     "self": [],
                     "unemployed": [],
                     "benefits": []
-                },
-                "previous": {
-                    "standard": [],
-                    "self": [],
-                    "unemployed": [],
-                    "benefits": []
                 }
             },
             "creditHistory": {
                 "details": "A brief history"
             },
-            "incomes": [
-                {
-                    "type": "payg_income",
-                    "value": "119442.00",
-                    "frequency": "monthly",
-                    "comment": ""
-                }
-            ],
+            "incomes": [],
             "liabilities": {
                 "general": [
                     {

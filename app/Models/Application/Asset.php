@@ -226,7 +226,7 @@ class Asset extends Model implements Nameable
 
     public function isProperty(): bool
     {
-        return in_array($this->kind_id, [
+        return in_array(AssetKind::tryFrom($this->kind_id), [
             AssetKind::investmentProperty(),
             AssetKind::ownerOccupied(),
             AssetKind::propertyOwnerOccupied(),

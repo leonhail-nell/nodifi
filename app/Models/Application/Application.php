@@ -1162,6 +1162,7 @@ class Application extends Model
     {
         return $this->target?->isAssister() ? data_get($this->opportunityOwner(), '0.Owner.Email') : $this->owner?->email;
     }
+
     public function getActiveAssisterSubmission(): ?AssisterSubmission
     {
         return $this->assisterSubmissions()?->active()->first();
@@ -1175,5 +1176,10 @@ class Application extends Model
                 'lender' => $value ? json_encode((array) $value) : $value,
             ]
         );
+    }
+
+    public function isNonBorrowingSpouse(): bool
+    {
+        return ApplicationType::tryFrom($this->calculation->application_type)?->equals(ApplicationType::consumerIndividualNonBorrowingSpouse()) ?: false;
     }
 }

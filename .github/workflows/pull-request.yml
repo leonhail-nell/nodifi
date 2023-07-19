@@ -187,6 +187,10 @@ jobs:
           FINANCE_ONE_API_KEY_NODIFI: ${{secrets.FINANCE_ONE_API_KEY_NODIFI}}
           FINANCE_ONE_API_KEY_LMG: ${{secrets.FINANCE_ONE_API_KEY_LMG}}
           FINANCE_ONE_BROKER_ID: ${{secrets.FINANCE_ONE_BROKER_ID}}
+          MACQUARIE_URL: https://beta.api.macquarieleasing.io
+          MACQUARIE_API_KEY: ${{secrets.MACQUARIE_API_KEY}}
+          MACQUARIE_API_SECRET: ${{secrets.MACQUARIE_API_SECRET}}
+          MACQUARIE_ACCESS_TOKEN: ${{secrets.MACQUARIE_ACCESS_TOKEN}}
         run: |
           sudo apt-get update
           sudo apt-get install wkhtmltopdf -y

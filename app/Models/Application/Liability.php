@@ -223,4 +223,9 @@ class Liability extends Model
     {
         return filter_var($this->to_be_paid_out, FILTER_VALIDATE_BOOLEAN) ?: false;
     }
+
+    public function hasAsset(): bool
+    {
+        return $this->assets()->exists();
+    }
 }

@@ -6,6 +6,7 @@ use App\Enums\LenderSlug;
 use App\Lenders\Credentials\Credentials;
 use App\Lenders\Credentials\Exceptions\CredentialsException;
 use App\Lenders\Integrations\FinanceOne\Credentials\FinanceOne;
+use App\Lenders\Integrations\Macquarie\Credentials\Macquarie;
 use App\Lenders\Integrations\Morris\Credentials\Morris;
 use App\Lenders\Integrations\NowFinance\Credentials\NowFinance;
 use App\Lenders\Integrations\Pepper\Credentials\Pepper;
@@ -236,6 +237,11 @@ class CredentialsTest extends TenantedTestCase
             'Required credential values are: `username`, `password`, `subscription-key`',
             SimpleKyc::describe()
         );
+
+        $this->assertSame(
+            'Required credential values are: `access-token`',
+            Macquarie::describe()
+        );
     }
 
     /** @test */
@@ -463,6 +469,13 @@ class CredentialsTest extends TenantedTestCase
                 'password' => '12345abc#!',
                 'subscription_key' => 'the-subscription-key',
             ],
+        ];
+
+        yield 'Macquarie' => [
+            ConnectorType::MACQUARIE,
+            Macquarie::class,
+            ['access-token' => 'the-access-token'],
+            ['access_token' => 'the-access-token'],
         ];
     }
 

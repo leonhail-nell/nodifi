@@ -76,6 +76,19 @@ class LiabilityFactory extends Factory
         ]);
     }
 
+    public function carLoan()
+    {
+        return $this->state(fn () => [
+            'kind_id' => (string) LiabilityKind::carLoan(),
+            'amount_owing' => 10000,
+            'to_be_paid_out' => 'No',
+            'credit_limit' => null,
+            'amount_financed' => 54321,
+            'liability_description' => null,
+            'financial_institution' => 'ANZ',
+        ]);
+    }
+
     public function null()
     {
         return $this->afterMaking(function (Liability $liability) {

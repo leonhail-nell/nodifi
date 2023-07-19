@@ -1,0 +1,33 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Lenders\Integrations\Macquarie\Actions\ApplicationSubmission;
+
+use App\Lenders\Integrations\Macquarie\Actions\ApplicationSubmission;
+use App\Lenders\Integrations\Macquarie\Exceptions\QuoteSubmissionException;
+use App\Lenders\Integrations\Macquarie\Requests\SubmitQuoteRequest;
+use Illuminate\Support\Facades\Log;
+
+final class SubmitQuote extends ApplicationSubmission
+{
+    public function execute(): void
+    {
+        /** @var \App\Lenders\Integrations\Macquarie\DataTransferObjects\Response\Quote */
+        $response = $this->traveler->sendRequest(
+            SubmitQuoteRequest::make($this->traveler->getApplication(), $this->traveler->getMacquarieAccessTokenId())
+        );
+
+        if (($error = $this->traveler->getLastResponse())->failed()) {
+
+            Log::error('Validation errors encountered when quoting to Macquarie', [
+                'message' => $error->json('errors')[0]['message'],
+                'errors' => $error->json('errors'),
+            ]);
+
+            throw QuoteSubmissionException::unableToQuote($this->traveler->getLastResponse());
+        }
+
+        $this->traveler->setMacquarieQuote($response);
+    }
+}

@@ -3,6 +3,7 @@
 namespace Database\Factories\Application;
 
 use App\Lenders\Integrations\FinanceOne\Credentials\FinanceOne;
+use App\Lenders\Integrations\Macquarie\Credentials\Macquarie;
 use App\Lenders\Integrations\Money3\Credentials\Money3;
 use App\Lenders\Integrations\MoneyPlace\Credentials\MoneyPlace;
 use App\Lenders\Integrations\Morris\Credentials\Morris;
@@ -187,6 +188,16 @@ class ConnectorFactory extends Factory
             'settings' => FinanceOne::make([
                 'aggregator' => 'nodifi',
                 'broker-id' => Config::get('services.finance-one.broker-id'),
+            ]),
+        ]);
+    }
+
+    public function macquarie()
+    {
+        return $this->state(fn () => [
+            'connector_type_id' => ConnectorType::where('slug', ConnectorType::MACQUARIE)->value('id'),
+            'settings' => Macquarie::make([
+                'access-token' => Config::get('services.macquarie.access-token'),
             ]),
         ]);
     }

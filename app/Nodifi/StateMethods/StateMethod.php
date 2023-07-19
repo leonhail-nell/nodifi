@@ -14,7 +14,9 @@ use App\Nodifi\StateMethods\Traits\includePreferenceAndPrioritiesForB2BConsumerM
 use App\Nodifi\StateMethods\Traits\includeReferencesForB2BConsumerBidMethod;
 use App\Nodifi\StateMethods\Traits\IsApplicantHasSelfEmployedIncomeMethod;
 use App\Nodifi\StateMethods\Traits\IsApplicationLoanTypeSecuredMethod;
+use App\Nodifi\StateMethods\Traits\IsApplicationTypeCommercialMethod;
 use App\Nodifi\StateMethods\Traits\IsApplicationTypeConsumerIndividualNonBorrowingSpouseMethod;
+use App\Nodifi\StateMethods\Traits\IsApplicationTypeConsumerMethod;
 
 class StateMethod
 {
@@ -31,6 +33,8 @@ class StateMethod
     use IsApplicationTypeConsumerIndividualNonBorrowingSpouseMethod;
     use IsApplicantHasSelfEmployedIncomeMethod;
     use DoesApplicantHaveCreditCardOrPersonalLoanMethod;
+    use IsApplicationTypeCommercialMethod;
+    use IsApplicationTypeConsumerMethod;
 
     const VALID_RESULTS = [0, 1];
 

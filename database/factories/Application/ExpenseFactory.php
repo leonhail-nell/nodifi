@@ -115,6 +115,15 @@ class ExpenseFactory extends Factory
         ]);
     }
 
+    public function carLoan()
+    {
+        return $this->state(fn () => [
+            'kind_id' => (string) ExpenseKind::carLoan(),
+            'payment_frequency' => (string) Frequency::monthly(),
+            'payment_amount' => 3000,
+        ]);
+    }
+
     public function null()
     {
         return $this->afterMaking(function (Expense $expense) {

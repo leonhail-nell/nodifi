@@ -247,6 +247,26 @@ class Purchase extends Model
         );
     }
 
+    public function getPurchaseKindAttribute(): ?PurchaseKind
+    {
+        return $this->getEnum(PurchaseKind::class, $this->kind_id);
+    }
+
+    public function isMotorHeavyVehicle(): bool
+    {
+        return in_array(
+            $this->purchase_kind,
+            [
+                PurchaseKind::motorVehicle(),
+                PurchaseKind::bus(),
+                PurchaseKind::crane(),
+                PurchaseKind::primeMover(),
+                PurchaseKind::rigidTruck45t(),
+                PurchaseKind::trailerTruck(),
+            ]
+        );
+    }
+
     public function isOtherEquipment(): bool
     {
         return PurchaseKind::tryFrom($this->kind?->parent?->name)?->equals(PurchaseKind::otherEquipment()) ?: false;

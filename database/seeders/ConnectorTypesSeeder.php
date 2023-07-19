@@ -154,6 +154,15 @@ class ConnectorTypesSeeder extends Seeder
                 'slug' => 'connector-submission-finance-one',
                 'lender_submission_flow_slug' => 'lender-submission-finance-one',
                 'features' => ConnectorTypeFeature::ConsumerSecured->value | ConnectorTypeFeature::CommercialSecured->value,
+            ],
+            [
+                'id' => 13,
+                'lender_id' => Lender::where('slug', LenderSlug::Macquarie->value)->value('id'),
+                'name' => 'Macquarie Submission',
+                'description' => 'Submit a Macquarie finance application',
+                'slug' => 'connector-submission-macquarie',
+                'lender_submission_flow_slug' => 'lender-submission-macquarie',
+                'features' => ConnectorTypeFeature::ConsumerSecured->value | ConnectorTypeFeature::CommercialSecured->value,
                 'active' => true,
             ],
         ]);

@@ -19,7 +19,9 @@ abstract class SubmitApplication extends BaseApi
     protected function runLender()
     {
         try {
+
             $request = $this->makeRequest();
+
         } catch (ValidationException $e) {
             $this->failed('Unable to build application submission request.', [
                 'error' => $e->validator->errors()->messages(),

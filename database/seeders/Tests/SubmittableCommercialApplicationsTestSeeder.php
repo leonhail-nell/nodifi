@@ -3,18 +3,28 @@
 namespace Database\Seeders\Tests;
 
 use App\Enums\LenderSlug;
+use App\Lenders\Integrations\FinanceOne\Enum\LicenceClass;
 use App\Lenders\Integrations\FinanceOne\Enum\ProductType;
+use App\Lenders\Integrations\Macquarie\Enum\AssetSubtype;
+use App\Lenders\Integrations\Macquarie\Enum\BodyType;
+use App\Lenders\Integrations\Macquarie\Enum\CreditOption;
+use App\Lenders\Integrations\Macquarie\Enum\LicenceType;
+use App\Lenders\Integrations\Macquarie\Enum\LvrBand;
+use App\Lenders\Integrations\Macquarie\Enum\YesNo;
 use App\Models\Application\Address;
 use App\Models\Application\Application;
+use App\Models\Application\Asset;
 use App\Models\Application\Business;
 use App\Models\Application\Connector;
 use App\Models\Application\Income;
 use App\Models\Application\Lender;
+use App\Models\Application\Liability;
 use App\Models\Application\Loan;
 use App\Models\Application\Occupancy;
 use App\Models\Application\Part;
 use App\Models\Application\Person;
 use App\Models\Application\Purchase;
+use App\Models\Application\Reference;
 use App\Nodifi\CalculationEngine;
 use App\Nodifi\Enum\Values\Gender;
 use App\Nodifi\Enum\Values\LoanType;
@@ -32,6 +42,8 @@ class SubmittableCommercialApplicationsTestSeeder extends Seeder
 
     public const APPLICATION_SECURED_FINANCE_ONE = '121bbfea-eea0-416a-b913-871a695227a3';
 
+    public const APPLICATION_SECURED_MACQUARIE = 'b596b4a4-e983-4e1d-a471-f6fada0bc575';
+
     public function run(): void
     {
         $this->call(TermSeeder::class);
@@ -42,6 +54,7 @@ class SubmittableCommercialApplicationsTestSeeder extends Seeder
 
         $this->seedApplication($user, static::APPLICATION_SECURED_PEPPER, LenderSlug::Pepper, LoanType::assetFinance());
         $this->seedApplication($user, static::APPLICATION_SECURED_FINANCE_ONE, LenderSlug::FinanceOne, LoanType::assetFinance());
+        $this->seedApplication($user, static::APPLICATION_SECURED_MACQUARIE, LenderSlug::Macquarie, LoanType::assetFinance());
     }
 
     private function seedApplication(
@@ -92,7 +105,15 @@ class SubmittableCommercialApplicationsTestSeeder extends Seeder
                     'financeOne' => [
                         'productType' => ProductType::comSSil(),
                     ],
+                    'macquarie' => [
+                        'repaymentAffordability' => YesNo::yes(),
+                        'creditOption' => CreditOption::commExpress(),
+                        'loanStatement' => YesNo::no(),
+                        'accountReference' => 'sample details',
+                        'financialReference' => 'FR001',
+                    ],
                 ],
+                'requested_writing_rate' => 7.50,
             ])
         );
 
@@ -102,11 +123,18 @@ class SubmittableCommercialApplicationsTestSeeder extends Seeder
                 'trade_in_description' => 'trade in description',
                 'description' => 'purchase description',
                 'purchase_price' => $purchasePrice,
+                'lender' => [
+                    'macquarie' => [
+                        'assetSubtype' => AssetSubtype::motovCarsHireTravellersAu(),
+                        'lvrBand' => LvrBand::bandA(),
+                        'bodyType' => BodyType::sedan(),
+                    ],
+                ],
             ])
         );
 
         // People
-        $primary = $application->people()->save(
+        $primaryPerson = $application->people()->save(
             Person::factory()->primaryPerson()->create([
                 'first_name' => 'Christopher',
                 'last_name' => 'Simsarelli',
@@ -124,30 +152,69 @@ class SubmittableCommercialApplicationsTestSeeder extends Seeder
                 'lender_pepper_purpose' => 'Purchase the asset',
                 'gender' => (string) Gender::male(),
                 'mobile_phone' => '0413688492',
+                'lender' => [
+                    'macquarie' => [
+                        'driversLicenceType' => LicenceType::full(),
+                        'otherHasCircumstancesChanging' => YesNo::no(),
+                    ],
+                    'financeOne' => [
+                        'driversLicenceSpecialRestrictionDetails' => 'A brief detail',
+                        'driversLicenceHasSpecialRestriction' => false,
+                        'driversLicenceClass' => LicenceClass::personalWatercraft(),
+                        'driversLicenceType' => LicenceType::learner(),
+                        'otherHasCircumstancesChanging' => false,
+                        'otherChangeInformation' => 'Sample details',
+                        'creditHistory' => 'A brief history',
+                        'isExistingClient' => false,
+                    ],
+                ],
             ])
         );
-
-        //Person Income
-        $primary->incomes()->save(
-            Income::factory()->currentCompanyDirectorIncome()->create()
-        )->application()->associate($application)->save();
 
         // Addresses
         $currentAddress = $application->addresses()->save(
             Address::factory()->business()->create()
         );
 
+        //Person Income
+        $primaryPerson->incomes()->save(
+            $directorIncome = Income::factory()->currentCompanyDirectorIncome()->create([
+                'abn' => '85661663681',
+                'start_date' => '2001-08-01',
+                'employment_contact_person' => 'Halie Okuneva',
+                'job_title' => 'Director',
+                'end_date' => null,
+                'employer_name' => 'Test Employer',
+            ])
+        )->application()->associate($application)->save();
+
+        $currentAddress->incomes()->save($directorIncome);
+
+        // Occupancies
+        $currentOccupancy = $primaryPerson->occupancies()->save(
+            Occupancy::factory()->ownerOccupied()->current()->create([
+                'start_date' => Date::parse('2011-01-01'),
+            ])
+        );
+        $currentAddress->occupancies()->save($currentOccupancy);
+
         // Businesses
         $primaryBusiness = $application->businesses()->save(
             Business::factory()->primaryCompanyBusiness()->create([
                 'abn_number' => $abn,
+                'business_phone_number' => '0298765432',
+                'lender' => [
+                    'macquarie' => [
+                        'isProprietaryCompany' => YesNo::yes(),
+                    ],
+                ],
             ])
         );
 
         $primaryBusiness->addresses()->attach($currentAddress);
 
         // Occupancies
-        $currentOccupancy = $primary->occupancies()->save(
+        $currentOccupancy = $primaryPerson->occupancies()->save(
             Occupancy::factory()->ownerOccupied()->current()->create([
                 'start_date' => Date::parse('2010-01-01'),
             ])
@@ -156,6 +223,24 @@ class SubmittableCommercialApplicationsTestSeeder extends Seeder
         $currentOccupancy->application()->associate($application);
         $currentAddress->occupancies()->save($currentOccupancy);
 
+        // Liabilities
+        $liability1 = $primaryBusiness->liabilities()->save(
+            Liability::factory()->mortgageInvestment()->create([
+                'interest_rate' => 3.75,
+                'to_be_paid_out' => 'Yes',
+                'financial_institution' => 'Afterpay',
+            ])
+        );
+
+        // Assets
+        $asset1 = $primaryBusiness->assets()->save(
+            Asset::factory()->investmentProperty()->create([
+                'application_id' => $application->id,
+            ])
+        );
+        $asset1->liabilities()->attach($liability1);
+        $asset1->save();
+
         $part2 = $application->parts()->save(
             Part::factory()->individualPriority1()->make()
         );
@@ -163,12 +248,17 @@ class SubmittableCommercialApplicationsTestSeeder extends Seeder
         $part2->child()->associate($primaryBusiness);
         $part2->save();
 
-        $part = $application->parts()->save(
+        $part3 = $application->parts()->save(
             Part::factory()->director()->make()
         );
-        $part->parent()->associate($loan);
-        $part->child()->associate($primary);
-        $part->save();
+        $part3->parent()->associate($primaryBusiness);
+        $part3->child()->associate($primaryPerson);
+        $part3->save();
+
+        //Reference
+        $application->references()->save(
+            Reference::factory()->accountant()->create()
+        );
 
         CalculationEngine::calculateValuesInApplication($application);
     }
@@ -180,6 +270,10 @@ class SubmittableCommercialApplicationsTestSeeder extends Seeder
         ]);
 
         Connector::factory()->active()->financeOne()->create([
+            'owner_user_id' => $user->id,
+        ]);
+
+        Connector::factory()->active()->macquarie()->create([
             'owner_user_id' => $user->id,
         ]);
     }

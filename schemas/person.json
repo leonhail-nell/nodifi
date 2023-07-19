@@ -755,6 +755,12 @@
           ],
           "example": false
         },
+        "lender": {
+          "type": [
+            "object",
+            "null"
+          ]
+        },
         "created-at": {
           "type": "string",
           "example": "2022-11-21 23:56:34",

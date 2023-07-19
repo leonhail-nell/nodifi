@@ -46,7 +46,7 @@
                     "startDate": "08\/2016"
                 },
                 {
-                    "employerName": "Vianca's Corporation For Company",
+                    "employerName": "Kramerica Industries",
                     "incomeAmount": "50300",
                     "incomeFrequency": "annual",
                     "isCurrent": false,
@@ -177,7 +177,7 @@
                         {
                             "incomeAmount": 50300,
                             "netAmount": 119442,
-                            "incomeDescription": "PAYG Employment",
+                            "incomeDescription": "Self-Employed",
                             "incomeFrequency": "monthly",
                             "isPartnerIncome": false
                         }
@@ -289,10 +289,10 @@
             "employments": [
                 {
                     "employerName": "Vianca's Corporation For Company",
-                    "incomeAmount": "678910",
+                    "incomeAmount": "50300",
                     "incomeFrequency": "annual",
-                    "isCurrent": true,
-                    "isPrimaryIncome": true,
+                    "isCurrent": false,
+                    "isPrimaryIncome": false,
                     "occupation": "professional",
                     "totalMonths": 8,
                     "employerAreaCode": null,
@@ -356,7 +356,7 @@
                 "taxableIncome": {
                     "income": [
                         {
-                            "incomeAmount": 678910,
+                            "incomeAmount": 50300,
                             "netAmount": 119442,
                             "incomeDescription": "PAYG Employment",
                             "incomeFrequency": "monthly",
@@ -422,7 +422,7 @@
                 "faxNumber": null,
                 "homeAreaCode": null,
                 "homePhone": null,
-                "mobile": "0413688492",
+                "mobile": "0413688491",
                 "workAreaCode": null,
                 "workExtension": null,
                 "workPhone": null
@@ -455,7 +455,7 @@
             "lastName": "Smith",
             "middleName": "FFFPPPFFFPFP RSONE",
             "title": "mr",
-            "totalIncomeBeforeTax": 678910
+            "totalIncomeBeforeTax": 0
         }
     ],
     "directDebitBankAccount": {

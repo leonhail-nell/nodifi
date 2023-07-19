@@ -183,6 +183,10 @@ return [
             'default' => 'lender-submission-finance-one-1',
         ],
 
+        'lender-submission-macquarie' => [
+            'default' => 'lender-submission-macquarie-1',
+        ],
+
         // ASSISTER FLOW
         'assister-view-consumer-asset' => [
             'default' => 'assister-view-consumer-asset',

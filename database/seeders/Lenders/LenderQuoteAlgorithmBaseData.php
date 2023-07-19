@@ -38,7 +38,7 @@ class LenderQuoteAlgorithmBaseData
         [
             'slug' => 'nod-asset-macquarie',
             'lender_slug' => 'macquarie',
-            'lender_submission_connector_type_id' => null,
+            'lender_submission_connector_type_id' => 13,
         ],
         [
             'slug' => 'nod-asset-pepper',

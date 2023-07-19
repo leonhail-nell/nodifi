@@ -47,6 +47,10 @@
             "email": "johnsmith@emailaddress.com",
             "employments": [
                 {
+                    "addressPostcode": "6021",
+                    "addressStreetName": "Halton",
+                    "addressStreetNumber": "6",
+                    "addressSuburb": "Balcatta",
                     "contactPerson": "Abbigail Casper",
                     "contactPhone": "9958757696",
                     "employerAbn": "98227389",
@@ -64,6 +68,10 @@
                     "startDate": "2018-01-01"
                 },
                 {
+                    "addressPostcode": "6021",
+                    "addressStreetName": "Halton",
+                    "addressStreetNumber": "6",
+                    "addressSuburb": "Balcatta",
                     "contactPerson": "Abbigail Casper",
                     "contactPhone": "9958757696",
                     "employerAbn": "98227389",
@@ -81,10 +89,14 @@
                     "startDate": "2016-08-01"
                 },
                 {
+                    "addressPostcode": "6021",
+                    "addressStreetName": "Halton",
+                    "addressStreetNumber": "6",
+                    "addressSuburb": "Balcatta",
                     "contactPerson": "Abbigail Casper",
                     "contactPhone": "9958757696",
-                    "employerAbn": "98227389",
-                    "employerName": "Vianca's Corporation For Company",
+                    "employerAbn": "85661663681",
+                    "employerName": "Acme Company",
                     "employmentStatus": "Full Time",
                     "endDate": "2012-12-31",
                     "isCurrentEmployment": false,
@@ -176,15 +188,19 @@
             "email": "johnsmith@emailaddress.com",
             "employments": [
                 {
+                    "addressPostcode": "6021",
+                    "addressStreetName": "Halton",
+                    "addressStreetNumber": "6",
+                    "addressSuburb": "Balcatta",
                     "contactPerson": "Abbigail Casper",
                     "contactPhone": "9958757696",
                     "employerAbn": "98227389",
                     "employerName": "Vianca's Corporation For Company",
                     "employmentStatus": "Full Time",
                     "endDate": "2022-11-01",
-                    "isCurrentEmployment": true,
+                    "isCurrentEmployment": false,
                     "isOnProbation": false,
-                    "isPrimaryEmployment": true,
+                    "isPrimaryEmployment": false,
                     "jobTitle": "Accountant",
                     "occupation": "Accountant",
                     "seIndustryType": "Accounting",
@@ -219,10 +235,9 @@
             "lastName": "Smith",
             "maritalStatus": "Single",
             "middleName": "FFFPPPFFFPFP RSONE",
-            "mobile": "0413688492",
+            "mobile": "0413688491",
             "references": [],
-            "title": "Mr",
-            "workPhone": "1300989493"
+            "title": "Mr"
         }
     ],
     "assets": [],
@@ -327,7 +342,7 @@
             "amount": 119442,
             "frequency": "Monthly",
             "incomeType": "Salary",
-            "isCurrent": true,
+            "isCurrent": false,
             "netOrGross": "Net"
         }
     ],

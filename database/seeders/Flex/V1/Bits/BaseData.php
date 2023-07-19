@@ -181,7 +181,14 @@ class BaseData
         ['name' => 'Money3Customizations1'],
         ['name' => 'Money3Entities1'],
         ['name' => 'AppSubmitter5'],
-
+        ['name' => 'MacquarieCustomisations1'],
+        ['name' => 'MacquarieSecurity1'],
+        ['name' => 'MacquarieFinancialExpense1'],
+        ['name' => 'MacquarieApplicant1'],
+        ['name' => 'MacquarieSubmit1'],
+        ['name' => 'MacquariePurchase1'],
+        ['name' => 'MacquarieLivingExpense1'],
+        ['name' => 'MacquarieDisclaimer1'],
     ];
 
     // !! IMPORTANT : ALWAYS PUT NEW RECORDS ON THE END OF THE SUBSCRIPTIONS ARRAY.
@@ -239,6 +246,8 @@ class BaseData
         ['side' => 'server', 'name' => 'isApplicationLoanTypeSecured'],
         ['side' => 'server', 'name' => 'isApplicantHasSelfEmployedIncome'],
         ['side' => 'server', 'name' => 'doesApplicantHaveCreditCardOrPersonalLoanMethod'],
+        ['side' => 'server', 'name' => 'IsApplicationTypeCommercial'],
+        ['side' => 'server', 'name' => 'IsApplicationTypeConsumer'],
     ];
 
     // !! IMPORTANT : ALWAYS PUT NEW RECORDS ON THE END OF THE METHOD TYPES ARRAY.

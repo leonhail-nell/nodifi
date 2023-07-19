@@ -1,0 +1,84 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Lenders\Integrations\Macquarie\DataTransferObjects\Applicant;
+
+use App\Http\Helpers\DataHelpers;
+use App\Lenders\Integrations\Macquarie\DataTransferObjects\Address;
+use App\Lenders\Integrations\Macquarie\Enum\EmploymentType;
+use App\Models\Application\Person;
+use Illuminate\Support\Str;
+use Illuminate\Support\Stringable;
+use Spatie\DataTransferObject\DataTransferObject;
+
+final class Employment extends DataTransferObject
+{
+    public ?string $abn;
+
+    public ?string $businessNum;
+
+    public ?string $employerContactName;
+
+    public ?Stringable $employerContactPhone;
+
+    public ?string $employerName;
+
+    public EmploymentType $employmentType;
+
+    public ?string $occupation;
+
+    public ?string $previousEmployerName;
+
+    public int $previousYearsEmployed;
+
+    public int $previousMonthsEmployed;
+
+    public int $yearsEmployed;
+
+    public int $monthsEmployed;
+
+    public Address $employerAddress;
+
+    public function __construct(array $parameters = [])
+    {
+        parent::__construct(array_merge($parameters, [
+            'employmentType' => EmploymentType::from($parameters['employmentType']),
+            'employerContactPhone' => Str::of($parameters['employerContactPhone'])->toAustralianPhoneNumber(),
+        ]));
+    }
+
+    public static function fromPerson(Person $person): self
+    {
+        $current = $person->incomes->filter->isCurrent()->first();
+        $previous = $person->incomes->filter->isPrevious()->first();
+
+        return new self([
+            'abn' => $current->abn,
+            'businessNum' => $current->acn,
+            'employerContactName' => $current->employment_contact_person,
+            'employerContactPhone' => $current->employer_contact_phone,
+            'employerName' => $current->employer_name,
+            'employmentType' => EmploymentType::fromNodifi($current->employment_job_status),
+            'occupation' => $current->job_title,
+            'previousEmployerName' => $previous?->employer_name,
+            'previousYearsEmployed' => $previous?->years ?: 0,
+            'previousMonthsEmployed' => $previous?->months ?: 0,
+            'yearsEmployed' => $current->years,
+            'monthsEmployed' => $current->months,
+            'employerAddress' => Address::fromAddress($current->address),
+        ]);
+    }
+
+    public function toArray(): array
+    {
+        return DataHelpers::arrayKeysToCase(array_merge(array_of_strings(parent::toArray(), except: [
+            'businessNum',
+            'previousYearsEmployed',
+            'previousMonthsEmployed',
+            'yearsEmployed',
+            'monthsEmployed',
+            'previousEmployerName',
+        ])), 'snake');
+    }
+}

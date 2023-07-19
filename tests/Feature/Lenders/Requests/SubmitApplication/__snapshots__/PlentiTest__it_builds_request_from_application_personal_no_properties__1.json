@@ -75,11 +75,11 @@
                 "years": "0"
             },
             {
-                "employer": "Vianca's Corporation For Company",
-                "industry": "FinancialServices",
+                "employer": "Acme Company",
+                "industry": "Other",
                 "isCurrent": false,
                 "months": "9",
-                "occupation": "CabinCrew",
+                "occupation": "Other",
                 "type": "FullTime",
                 "years": "0"
             }

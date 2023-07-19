@@ -54,13 +54,21 @@
             {
                 "employer": {
                     "ABN": "98227389",
+                    "address": {
+                        "addressLine1": "6 Halton St",
+                        "countryCode": "AUS",
+                        "format": "Non Standard",
+                        "postcode": "6021",
+                        "state": "WA",
+                        "suburb": "Balcatta"
+                    },
                     "contactName": "Abbigail Casper",
                     "industry": "ACCOMMODATION AND FOOD SERVICES",
                     "name": "Vianca's Corporation For Company",
                     "phone": "1300989493"
                 },
                 "occupation": "Local Government Legislator",
-                "status": "Current",
+                "status": "Previous",
                 "timeAtEmploymentInMonths": 56,
                 "type": "Full Time"
             }
@@ -71,7 +79,7 @@
         "lastName": "Smith",
         "maritalStatus": "Single",
         "middleName": "FFFPPPFFFPFP RSONE",
-        "mobile": "0413688492",
+        "mobile": "0413688491",
         "numberOfDependants": 0,
         "passport": {
             "country": "AUS",
@@ -182,6 +190,14 @@
             {
                 "employer": {
                     "ABN": "98227389",
+                    "address": {
+                        "addressLine1": "6 Halton St",
+                        "countryCode": "AUS",
+                        "format": "Non Standard",
+                        "postcode": "6021",
+                        "state": "WA",
+                        "suburb": "Balcatta"
+                    },
                     "contactName": "Abbigail Casper",
                     "industry": "ACCOMMODATION AND FOOD SERVICES",
                     "name": "Acme Company",
@@ -195,6 +211,14 @@
             {
                 "employer": {
                     "ABN": "98227389",
+                    "address": {
+                        "addressLine1": "6 Halton St",
+                        "countryCode": "AUS",
+                        "format": "Non Standard",
+                        "postcode": "6021",
+                        "state": "WA",
+                        "suburb": "Balcatta"
+                    },
                     "contactName": "Abbigail Casper",
                     "industry": "ACCOMMODATION AND FOOD SERVICES",
                     "name": "Vianca's Corporation For Company",
@@ -207,10 +231,18 @@
             },
             {
                 "employer": {
-                    "ABN": "98227389",
+                    "ABN": "85661663681",
+                    "address": {
+                        "addressLine1": "6 Halton Place",
+                        "countryCode": "AUS",
+                        "format": "Non Standard",
+                        "postcode": "6021",
+                        "state": "WA",
+                        "suburb": "Balcatta"
+                    },
                     "contactName": "Abbigail Casper",
                     "industry": "ACCOMMODATION AND FOOD SERVICES",
-                    "name": "Vianca's Corporation For Company",
+                    "name": "Acme Company",
                     "phone": "1300989493"
                 },
                 "occupation": "Local Government Legislator",
@@ -291,12 +323,6 @@
             {
                 "type": "Salary",
                 "owner": "Primary",
-                "frequency": "Monthly",
-                "amount": 119442
-            },
-            {
-                "type": "Salary",
-                "owner": "Co-borrower",
                 "frequency": "Monthly",
                 "amount": 119442
             }

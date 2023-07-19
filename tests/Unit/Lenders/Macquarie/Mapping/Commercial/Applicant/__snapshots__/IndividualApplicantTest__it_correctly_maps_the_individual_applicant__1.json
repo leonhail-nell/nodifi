@@ -1,0 +1,125 @@
+{
+    "accountant_contact_name": "Accountant",
+    "accountant_contact_phone": "0484371494",
+    "accountant_firm_name": "Brayan Gorczany",
+    "bo_flag": "NO",
+    "address": {
+        "address_1": "6 Halton St",
+        "address_2": "",
+        "address_3": "Balcatta",
+        "postcode": "6021",
+        "state": "WESTERN_AUSTRALIA",
+        "overseas_address_flag": "NO",
+        "years_at_address": 1,
+        "months_at_address": 6
+    },
+    "related_party_occupation": "",
+    "employment": {
+        "abn": "85661663681",
+        "business_num": null,
+        "employer_contact_name": "Abbigail Casper",
+        "employer_contact_phone": "1300989493",
+        "employer_name": "Vianca's Corporation For Company",
+        "employment_type": "PERMANENT_FULL_TIME",
+        "occupation": "Manager",
+        "previous_employer_name": "Vianca's Corporation For Company",
+        "previous_years_employed": 0,
+        "previous_months_employed": 11,
+        "years_employed": 6,
+        "months_employed": 11,
+        "employer_address": {
+            "address_1": "6 Halton St",
+            "address_2": "",
+            "address_3": "Balcatta",
+            "postcode": "6021",
+            "state": "WESTERN_AUSTRALIA"
+        }
+    },
+    "title": "MR",
+    "first_name": "Kenneth",
+    "middle_name": "FFFPPPFFFPFP RSONE",
+    "other_name": "",
+    "surname": "Change",
+    "date_of_birth": "10\/12\/1990",
+    "email": "johnsmith@emailaddress.com",
+    "licence_number": "DT5566889",
+    "licence_type": "FULL",
+    "licence_card_number": "7410515",
+    "licence_state": "TASMANIA",
+    "mobile": "0413688493",
+    "work_phone": "1300989493",
+    "residential_status": "OWN_MORTGAGED",
+    "landlord_name": "Landlord",
+    "landlord_phone": "0484371494",
+    "au_residency_status": "CITIZEN",
+    "guarantor_flag": "NO",
+    "financial_statement": {
+        "financial_assets": [
+            {
+                "sequence": 1,
+                "type": "INVESTMENT_PROPERTY",
+                "amount": "123456.00",
+                "owned_outright_flag": false
+            },
+            {
+                "sequence": 2,
+                "type": "CASH",
+                "amount": "54321.00",
+                "owned_outright_flag": true
+            },
+            {
+                "sequence": 3,
+                "type": "HOME_PROPERTY",
+                "amount": "4321.00",
+                "owned_outright_flag": false
+            }
+        ],
+        "financial_liabilities": [
+            {
+                "sequence": 1,
+                "type": "INVESTMENT_PROPERTY_LOAN",
+                "balance": "99000.00",
+                "asset_sequence_link": 1,
+                "monthly_payment": "8666.67",
+                "financier": "AMP",
+                "payout_flag": true,
+                "end_date": "01\/12\/2001",
+                "limit_amount": "12345.00"
+            },
+            {
+                "sequence": 2,
+                "type": "HOME_PROPERTY_LOAN",
+                "balance": "99000.00",
+                "asset_sequence_link": 3,
+                "monthly_payment": "8666.67",
+                "financier": "AMP",
+                "payout_flag": false,
+                "end_date": "01\/12\/2001",
+                "limit_amount": "12345.00"
+            }
+        ],
+        "financial_expense": {
+            "monthly_rent_board": "0.00",
+            "general_living": "800.00",
+            "household_reason": "LIVING_WITH_FAMILY",
+            "all_household_expenses_declared": true,
+            "vehicle_running_cost": "100.00",
+            "all_vehicle_cost_declared": true,
+            "private_education_childcare": "100.00",
+            "other_expenses": "100.00",
+            "spouse_no_additional_expense_flag": false,
+            "all_liabilities_disclosed": true
+        },
+        "financial_income": {
+            "net_income_verification": "PAYG",
+            "monthly_net_income": "119442.00",
+            "government_benefits": "0.00",
+            "superannuation": "0.00",
+            "investment_property": "0.00",
+            "investment_income": "0.00",
+            "other_income": "238884.00",
+            "spouse_gross_income": "0.00",
+            "spouse_net_income": "0.00"
+        }
+    }
+}

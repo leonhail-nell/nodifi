@@ -190,4 +190,11 @@ return [
         'password' => env('GLASS_GUIDE_API_PASSWORD'),
         'data_ttl' => env('GLASS_GUIDE_DATA_TTL', 86400), // seconds
     ],
+
+    'macquarie' => [
+        'url' => env('MACQUARIE_URL'),
+        'access-token' => env('MACQUARIE_ACCESS_TOKEN'),
+        'api-key' => env('MACQUARIE_API_KEY'),
+        'api-secret' => env('MACQUARIE_API_SECRET'),
+    ],
 ];

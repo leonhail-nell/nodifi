@@ -63,6 +63,14 @@ class BusinessFactory extends Factory
         ]);
     }
 
+    public function companyPartner()
+    {
+        return $this->state(fn () => [
+            'kind_id' => (string) BusinessKind::partnership(),
+            'business_legal_name' => 'Partner Industries',
+        ]);
+    }
+
     public function commercialCompany()
     {
         return $this->state(fn () => [

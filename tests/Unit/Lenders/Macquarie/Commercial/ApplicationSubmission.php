@@ -1,0 +1,58 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Tests\Unit\Lenders\Macquarie\Commercial;
+
+use App\Lenders\Integrations\Macquarie\DataTransferObjects\Response\Quote;
+use App\Lenders\Integrations\Macquarie\Enum\LvrBand;
+use App\Lenders\Integrations\Macquarie\Enum\PaymentFrequency;
+use App\Lenders\Integrations\Macquarie\Travelers\SubmissionTraveler;
+use App\Models\Application\Application;
+use App\Nodifi\Money\Money;
+use Database\Seeders\Tests\MacquarieCommercialApplicationTestSeeder;
+use Illuminate\Support\Carbon;
+use Tests\Concerns\InvokesActions;
+use Tests\TenantedTestCase;
+
+/**
+ * @group Lenders
+ * @group Lenders-Submission
+ * @group Lenders-Macquarie
+ */
+abstract class ApplicationSubmission extends TenantedTestCase
+{
+    use InvokesActions;
+
+    protected Application $application;
+
+    /** @var \App\Lenders\Integrations\Macquarie\Travelers\SubmissionTraveler */
+    protected $traveler;
+
+    protected function setUp(): void
+    {
+        parent::setUp();
+
+        Carbon::setTestNow('2023-07-05');
+
+        $this->seed(MacquarieCommercialApplicationTestSeeder::class);
+
+        $this->application = Application::firstWhere('guid', MacquarieCommercialApplicationTestSeeder::APPLICATION_SECURED_MACQUARIE);
+
+        $this->traveler = SubmissionTraveler::make(
+            $this->application
+        );
+    }
+
+    public function quoteResponse()
+    {
+        return new Quote([
+            'gross_payment' => Money::make(4000),
+            'payment_frequency' => PaymentFrequency::monthly(),
+            'customer_rate' => Money::make(0),
+            'financier_rate' => Money::make(2.25),
+            'lvr_band' => LvrBand::bandA(),
+            'brokerage_amount' => Money::make(1000),
+        ]);
+    }
+}

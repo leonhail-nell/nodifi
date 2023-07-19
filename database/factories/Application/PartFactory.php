@@ -72,6 +72,21 @@ class PartFactory extends Factory
     {
         return $this->state(fn () => [
             'kind_id' => (string) PartKind::partner(),
+        ]);
+    }
+
+    public function beneficialOwner()
+    {
+        return $this->state(fn () => [
+            'kind_id' => (string) PartKind::beneficialOwner(),
+            'priority' => 0,
+        ]);
+    }
+
+    public function guarantor()
+    {
+        return $this->state(fn () => [
+            'kind_id' => (string) PartKind::guarantor(),
             'priority' => 0,
         ]);
     }

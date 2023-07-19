@@ -70,6 +70,7 @@ class Person extends Model implements Nameable
         'credit_status',
         'visa',
         'comprehensive_credit_score',
+        'lender',
         'lender_plenti_residency',
         'lender_plenti_forsee_repayment',
         'lender_pepper_residency',
@@ -100,7 +101,6 @@ class Person extends Model implements Nameable
         'lender_wisr_expense_increase_long_term',
         'lender_wisr_income_decrease_short_term',
         'lender_wisr_income_decrease_long_term',
-        'lender',
     ];
 
     /**
@@ -152,6 +152,7 @@ class Person extends Model implements Nameable
         'comprehensive_credit_score' => 'integer',
         'comprehensive_credit_score_source' => 'string',
         'visa' => 'string',
+        'lender' => 'array',
         'lender_plenti_residency' => 'string',
         'lender_plenti_forsee_repayment' => 'integer',
         'lender_society_one_visa_status' => 'string',
@@ -182,7 +183,6 @@ class Person extends Model implements Nameable
         'lender_wisr_expense_increase_long_term' => 'boolean',
         'lender_wisr_income_decrease_short_term' => 'boolean',
         'lender_wisr_income_decrease_long_term' => 'boolean',
-        'lender' => 'array',
         'created_at' => 'datetime',
         'updated_at' => 'datetime',
     ];
@@ -496,18 +496,17 @@ class Person extends Model implements Nameable
 
     public function isDirector(): bool
     {
-        return $this->parentParts->contains('kind_id', PartKind::director());
+        return $this->parentParts?->contains('kind_id', PartKind::director()) ?: false;
     }
 
     public function isTrustee(): bool
     {
-        return $this->parentParts->contains('kind_id', PartKind::trustee());
+        return $this->parentParts?->contains('kind_id', PartKind::trustee()) ?: false;
     }
 
     public function isPartnership(): bool
     {
-        return $this->isDirector() ||
-            $this->parentParts->contains('kind_id', PartKind::partner());
+        return $this->parentParts->contains('kind_id', PartKind::partner());
     }
 
     protected function lender(): Attribute
@@ -524,4 +523,28 @@ class Person extends Model implements Nameable
     {
         return $this->incomes->filter(fn (Income $income) => $income->isCurrent() && ! $income->isEmployed())->isNotEmpty();
     }
+
+    public function isBeneficialOwner(): bool
+    {
+        return $this->parentParts?->contains('kind_id', PartKind::beneficialOwner()) ?: false;
+    }
+
+    public function isPartner(): bool
+    {
+        return $this->parentParts?->contains('kind_id', PartKind::partner()) ?: false;
+    }
+
+    public function isSecondaryApplicant(): bool
+    {
+        return $this->parentParts->filter(function (Part $part) {
+            return $part->kind_id === (string) PartKind::applicant()
+                && $part->priority === 2;
+        })->isNotEmpty();
+    }
+
+    public function isGuarantor(): bool
+    {
+        return $this->parentParts?->contains('kind_id', PartKind::guarantor());
+    }
+
 }

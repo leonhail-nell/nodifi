@@ -39,6 +39,7 @@ class ReferenceFactory extends Factory
             'name' => 'Accountant',
             'email' => 'accountant@pgatest.com',
             'phone' => '0484371494',
+            'business_name' => 'Brayan Gorczany',
         ]);
     }
 
