@@ -184,7 +184,7 @@ class NowFinanceTest extends TenantedTestCase
             ]
         );
 
-        $this->assertSame(99.0, $result['duration_months']);
+        $this->assertSame(96, $result['duration_months']);
     }
 
     /** @test */

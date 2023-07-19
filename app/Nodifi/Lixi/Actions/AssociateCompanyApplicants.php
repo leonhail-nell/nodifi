@@ -5,6 +5,7 @@ namespace App\Nodifi\Lixi\Actions;
 use App\Models\Application\Business;
 use App\Models\Application\Person;
 use App\Nodifi\Enum\Kinds;
+use App\Nodifi\Enum\Kinds\Part;
 use App\Nodifi\Lixi\Resources\Contracts\UniquelyIdentifiable;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\CompanyApplicant;
 
@@ -25,7 +26,7 @@ class AssociateCompanyApplicants extends LixiAction
                 );
 
                 $this->associateAddresses($applicant, $business);
-                $this->associatePerson($applicant);
+                $this->associatePeople($applicant);
 
                 /** @var \App\Models\Application\Part */
                 $part = $business->parentParts()->forceCreate([
@@ -50,14 +51,41 @@ class AssociateCompanyApplicants extends LixiAction
             ->each(fn (string $address) => $business->addresses()->attach($this->getFamResource($address)));
     }
 
-    private function associatePerson(CompanyApplicant $applicant): void
+    private function associatePeople(CompanyApplicant $applicant): void
     {
-        if (! $applicant->contact) {
+        if (! $applicant->contact && empty($applicant->director)) {
             return;
         }
 
-        $this->getApplication()->people()->create(
-            Person::make($applicant->contact->toNodifi())->toArray()
-        );
+        /**
+         * We need to check the CompanyApplicant and any RelatedPerson records
+         * in order to create the relevant person records for the applicant.
+         * We also ensure we set the director roles for people as needed.
+         */
+        collect($applicant->contact?->contactPerson?->x_ContactPerson)
+            ->merge($directors = array_column($applicant->director ?: [], 'x_Director'))
+            ->unique()
+            ->mapWithKeys(fn (string $identifier) => [
+                $identifier => $this->getApplication()->people()->save(
+                    Person::make($this->getPackage()->resource($identifier)->toNodifi()),
+                ),
+            ])
+            ->each(function (Person $person, string $identifier) use ($directors) {
+                $this->setFamResource($identifier, $person->getKey());
+
+                if (in_array($identifier, $directors)) {
+                    /** @var \App\Models\Application\Part */
+                    $part = $person->parentParts()->make()->forceFill([
+                        'kind_id' => Part::director(),
+                        'priority' => null,
+                    ]);
+
+                    $part->application()->associate($this->getApplication());
+                    $part->parent()->associate(Business::make()->forceFill([
+                        'id' => $person->getKey(),
+                    ]));
+                    $part->save();
+                }
+            });
     }
 }

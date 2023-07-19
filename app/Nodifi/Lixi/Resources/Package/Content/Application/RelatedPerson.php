@@ -2,6 +2,7 @@
 
 namespace App\Nodifi\Lixi\Resources\Package\Content\Application;
 
+use App\Nodifi\Enum\Kinds\Person;
 use App\Nodifi\Lixi\Concerns\ParsesDates;
 use App\Nodifi\Lixi\Concerns\Sequenced;
 use App\Nodifi\Lixi\Concerns\UniquelyIdentified;
@@ -12,6 +13,7 @@ use App\Nodifi\Lixi\Resources\Types\ForeignTaxAssociation;
 use App\Nodifi\Lixi\Resources\Types\PersonName;
 use App\Nodifi\Lixi\Resources\Types\TaxDeclarationDetails;
 use Carbon\CarbonInterface;
+use Illuminate\Support\Str;
 
 class RelatedPerson extends LixiDataTransferObject
 {
@@ -47,5 +49,18 @@ class RelatedPerson extends LixiDataTransferObject
     public function name(): ?string
     {
         return $this->personName->name();
+    }
+
+    public function toNodifi(): array
+    {
+        return [
+            'kind_id' => Person::individual()->value,
+            'first_name' => $this->personName?->firstName,
+            'middle_name' => $this->personName?->middleNames,
+            'last_name' => $this->personName?->surname,
+            'mobile_phone' => Str::of($this->contact?->mobile?->number ?: '')->toMobileNumber()->toString(),
+            'other_phone' => $this->contact?->workPhone?->number,
+            'email' => $this->contact?->email,
+        ];
     }
 }

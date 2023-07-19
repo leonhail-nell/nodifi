@@ -1,0 +1,236 @@
+{
+    "Package": {
+        "@ProductionData": "Yes",
+        "Content": {
+            "Application": {
+                "@UniqueID": "LoanScenario-4990483-",
+                "Address": [
+                    {
+                        "@AustralianPostCode": "6211",
+                        "@AustralianState": "WA",
+                        "@City": "Dawesville",
+                        "@Country": "AU",
+                        "@Latitude": -32.6418612,
+                        "@Longitude": 115.6421586,
+                        "@Suburb": "Dawesville",
+                        "@Type": "Standard",
+                        "@UniqueID": "Address_11838993",
+                        "Standard": {
+                            "@StreetNumber": "4"
+                        }
+                    }
+                ],
+                "CompanyApplicant": [
+                    {
+                        "@ABN": "12345678901",
+                        "@ABNVerified": "Yes",
+                        "@AllowThirdPartyDisclosure": "No",
+                        "@ApplicantType": "Borrower",
+                        "@BusinessName": "Test Company Pty Ltd",
+                        "@BusinessStructure": "Company",
+                        "@NumberOfDirectors": 1,
+                        "@NumberOfShareholders": 0,
+                        "@PrimaryApplicant": "Yes",
+                        "@UniqueID": "Family_359036",
+                        "Business": {
+                            "ConcentrationRisk": {
+                                "@CustomerOrSupplierConcentration": "No"
+                            },
+                            "Diversification": {},
+                            "ImportExport": {},
+                            "PropertyInvestment": {}
+                        },
+                        "Contact": {
+                            "@PreferredContact": "Office Phone",
+                            "ContactPerson": {
+                                "@x_ContactPerson": "Family_6045940"
+                            },
+                            "OfficePhone": {}
+                        },
+                        "DeclaredIncome": {},
+                        "Director": [
+                            {
+                                "@x_Director": "Family_6045940"
+                            },
+                            {
+                                "@x_Director": "Family_6045941"
+                            }
+                        ]
+                    }
+                ],
+                "CompanyFinancials": [
+                    {
+                        "@UniqueID": "Family_7507944",
+                        "BalanceSheet": {
+                            "@NetAssets": 0,
+                            "Assets": {
+                                "@Cash": 0,
+                                "@Intangibles": 0,
+                                "@TangibleAssets": 0,
+                                "@TotalAssets": 0,
+                                "@TotalCurrentAssets": 0
+                            },
+                            "Liabilities": {
+                                "@TotalCurrentLiabilities": 0,
+                                "@TotalLiabilities": 0
+                            }
+                        },
+                        "ProfitAndLoss": {
+                            "@TotalExpenses": 0
+                        }
+                    }
+                ],
+                "Overview": {
+                    "@ApplicationType": "Loan",
+                    "@BrokerApplicationReferenceNumber": "4990483",
+                    "@IsBridgingFinance": "No"
+                },
+                "RelatedPerson": [
+                    {
+                        "@UniqueID": "Family_6045940",
+                        "Contact": {
+                            "@Email": "first.person@nodifi.test",
+                            "Mobile": {
+                                "@Number": "61498765432"
+                            }
+                        },
+                        "PersonName": {
+                            "@FirstName": "First",
+                            "@Surname": "Person"
+                        }
+                    },
+                    {
+                        "@UniqueID": "Family_6045941",
+                        "Contact": {
+                            "@Email": "second.person@nodifi.test",
+                            "Mobile": {
+                                "@Number": "61498765431"
+                            }
+                        },
+                        "PersonName": {
+                            "@FirstName": "Second",
+                            "@Surname": "Person"
+                        }
+                    }
+                ],
+                "SalesChannel": {
+                    "@Type": "Mortgage Broker",
+                    "Aggregator": {
+                        "@ABN": "99086490833",
+                        "@CompanyName": "PLAN Australia",
+                        "@UniqueID": "Aggregator_6",
+                        "Contact": {
+                            "OfficePhone": {
+                                "@Number": "03 9320 1082 or 1800 763 486 (free call)"
+                            }
+                        }
+                    },
+                    "Company": {
+                        "@ABN": "91029384756",
+                        "@CompanyName": "Mortgage Broker Pty Ltd",
+                        "@LicenceNumber": "9999999"
+                    },
+                    "LoanWriter": {
+                        "@FirstName": "Test",
+                        "@NameTitle": "Ms",
+                        "@Surname": "Writer",
+                        "@UniqueID": "Family_7328772",
+                        "Contact": {
+                            "@Email": "test.writer@nodifi.test",
+                            "@x_Address": "Address_11838993",
+                            "Fax": {},
+                            "Mobile": {
+                                "@Number": "0433333333"
+                            },
+                            "OfficePhone": {
+                                "@Number": "0433333333"
+                            }
+                        }
+                    }
+                },
+                "Summary": {
+                    "Fee": [
+                        {
+                            "@Amount": 0,
+                            "@CapitaliseFee": "No",
+                            "@PayFeesFrom": "Account",
+                            "@Type": "LMI"
+                        }
+                    ],
+                    "LoanToValuationRatio": {
+                        "@ApplicationLVR": 0
+                    }
+                }
+            },
+            "NeedsAnalysis": {
+                "Interview": {},
+                "Preferences": {
+                    "@ConflictExists": "No",
+                    "FundsAccessTypeDetails": {
+                        "OffsetAccount": {
+                            "@Importance": "Not Important",
+                            "@RisksExplained": "No"
+                        },
+                        "Redraw": {
+                            "@Importance": "Not Important",
+                            "@RisksExplained": "No"
+                        }
+                    },
+                    "InterestRateTypeDetails": {
+                        "FixedAndVariableRate": {
+                            "@Importance": "Not Important",
+                            "@RisksExplained": "No"
+                        },
+                        "FixedRate": {
+                            "@Importance": "Not Important",
+                            "@RisksExplained": "No"
+                        },
+                        "VariableRate": {
+                            "@Importance": "Not Important",
+                            "@RisksExplained": "No"
+                        }
+                    },
+                    "RepaymentTypeDetails": {
+                        "InterestInAdvance": {
+                            "@Importance": "Not Important",
+                            "@RisksExplained": "No"
+                        },
+                        "InterestOnly": {
+                            "@Importance": "Not Important",
+                            "@RisksExplained": "No"
+                        },
+                        "LineOfCredit": {
+                            "@Importance": "Not Important",
+                            "@RisksExplained": "No"
+                        },
+                        "PrincipalAndInterest": {
+                            "@Importance": "Not Important",
+                            "@RisksExplained": "No"
+                        }
+                    }
+                },
+                "RetirementDetails": {}
+            }
+        },
+        "Instructions": {
+            "ApplicationInstructions": {
+                "Submit": {
+                    "@AssessmentType": "Full",
+                    "@IsAccountVariation": "No"
+                }
+            }
+        },
+        "Publisher": {
+            "@LIXICode": "Nodifi"
+        },
+        "Recipient": [
+            {
+                "@LIXICode": "Nodifi"
+            }
+        ],
+        "SchemaVersion": {
+            "@LIXITransactionType": "CAL",
+            "@LIXIVersion": "2.6.35"
+        }
+    }
+}

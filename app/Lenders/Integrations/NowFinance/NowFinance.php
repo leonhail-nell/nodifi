@@ -103,13 +103,16 @@ trait NowFinance
         $applicantEmployerDetails = [];
         foreach ($applicants as $applicant) {
             $prefix = $applicant->isPrimaryApplicant() ? '' : 'partner_';
-            $incomes = $applicant->incomes()->get();
+            $incomes = $applicant->incomes->sortByDesc('start_date');
 
             $employerIncomeDetails = $this->getEmployerIncomeDetails($incomes, $enums, $prefix);
 
+            $currentIncome = $incomes->first->isCurrent();
+            $previousIncome = $incomes->first->isPrevious();
+
             $details = [
-                $prefix.'duration_months' => $this->getDurationMonths($incomes, 'current') ?: 1,
-                $prefix.'previous_duration_months' => $this->getDurationMonths($incomes, 'previous'),
+                $prefix.'duration_months' => $currentIncome?->start_date?->diffInMonths($currentIncome->end_date) ?: 1,
+                $prefix.'previous_duration_months' => $previousIncome?->start_date?->diffInMonths($previousIncome->end_date),
             ];
 
             $applicantEmployerDetails = array_merge($applicantEmployerDetails, $details, $employerIncomeDetails);
