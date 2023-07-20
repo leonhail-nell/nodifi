@@ -33,7 +33,7 @@ class Money3 extends Calculator
         if ($this->input->hasNonBorrowingSpouse()) {
             return $this->minimumGeneralLivingJoint()->add(
                 $this->applicableDependantAddition()
-            )->multiply(0.5);
+            )->multipliedBy(0.5);
         }
 
         return $this->minimumGeneralLivingJoint()->add(
@@ -71,7 +71,7 @@ class Money3 extends Calculator
 
         return $this
             ->input->netMonthlyTotalIncomePrimaryApplicant
-            ->subtract(
+            ->minus(
                 $this
                     ->input->newCommitmentMonthlyPayment
                     ->add($this->applicableAccommodationExpense())
@@ -86,7 +86,7 @@ class Money3 extends Calculator
         return $this
             ->input->netMonthlyTotalIncomePrimaryApplicant
             ->add($this->input->netMonthlyTotalIncomeSecondaryApplicant)
-            ->subtract(
+            ->minus(
                 $this
                     ->input->newCommitmentMonthlyPayment
                     ->add($this->applicableAccommodationExpense())
@@ -103,7 +103,7 @@ class Money3 extends Calculator
     {
         return $this
             ->input->netMonthlyTotalIncomePrimaryApplicant
-            ->subtract(
+            ->minus(
                 $this
                     ->input->newCommitmentMonthlyPayment
                     ->add($this->applicableAccommodationExpense())

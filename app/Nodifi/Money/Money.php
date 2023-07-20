@@ -5,41 +5,61 @@ declare(strict_types=1);
 namespace App\Nodifi\Money;
 
 use App\Nodifi\Concerns\Makeable;
-use Illuminate\Support\Facades\App;
-use Money\Formatter\DecimalMoneyFormatter;
-use Money\Formatter\IntlMoneyFormatter;
-use Money\Money as BaseMoney;
+use Brick\Math\BigDecimal;
+use Brick\Math\BigNumber;
+use Brick\Math\RoundingMode;
+use Brick\Money\AbstractMoney;
+use Brick\Money\Currency;
+use Brick\Money\Money as BaseMoney;
+use InvalidArgumentException;
 
 /**
- * @mixin \Money\Money
+ * @mixin \Brick\Money\Money
  */
-class Money
+class Money extends AbstractMoney
 {
     use Makeable;
 
     private BaseMoney $money;
 
     /**
-     * @param  \Money\Money|string|int|float|null  $amount
+     * @param  \App\Nodifi\Money\Money|\Brick\Money\Money|string|int|float|null  $amount
      */
     public function __construct($amount)
     {
-        if ($amount instanceof BaseMoney) {
-            $this->money = $amount;
+        $amount = BigNumber::of(match (true) {
+            is_null($amount) => 0,
+            $amount instanceof AbstractMoney => $amount->getAmount(),
+            default => $amount
+        });
 
-            return;
-        }
+        $this->money = BaseMoney::of($amount, Currency::of('AUD'), roundingMode: RoundingMode::DOWN);
+    }
 
-        if ($amount instanceof Money) {
-            /** @var \Money\Money $amount */
-            $this->money = BaseMoney::AUD($amount->getAmount());
+    public function add(Money ...$addends): Money
+    {
+        return static::make(array_reduce($addends, function (BigDecimal $amount, Money $addend) {
+            if ($this->money->getCurrency() != $addend->getCurrency()) {
+                throw new InvalidArgumentException('Currencies must be identical');
+            }
 
-            return;
-        }
+            return $amount->plus($addend->getAmount());
+        }, $this->getAmount()));
+    }
 
-        $this->money = BaseMoney::AUD(
-            bcmul('100', (string) ($amount ?: 0))
-        );
+    public function dividedBy(BigNumber|int|float|string $that, int $roundingMode = RoundingMode::UNNECESSARY): Money
+    {
+        return static::make($this->money->dividedBy($that, $roundingMode));
+    }
+
+    public function getAmount(): BigNumber
+    {
+        return $this->money->getAmount();
+    }
+
+    public function getCurrency(): Currency
+    {
+        return $this->money->getCurrency();
     }
 
     public function getMoney(): BaseMoney
@@ -47,14 +67,34 @@ class Money
         return $this->money;
     }
 
+    public function multipliedBy(BigNumber|int|float|string $that, int $roundingMode = RoundingMode::UNNECESSARY): Money
+    {
+        return static::make($this->money->multipliedBy($that, $roundingMode));
+    }
+
+    public function ratioOf(Money $money): string
+    {
+        if ($money->isZero()) {
+            throw new InvalidArgumentException('Cannot calculate a ratio of zero');
+        }
+
+        if ($this->money->getCurrency() != $money->getCurrency()) {
+            throw new InvalidArgumentException('Currencies must be identical');
+        }
+
+        return $this->money->quotient(
+            $money->getAmount(),
+        )->getAmount()->__toString();
+    }
+
     public function toDecimal(): string
     {
-        return App::make(DecimalMoneyFormatter::class)->format($this->money);
+        return $this->getAmount()->__toString();
     }
 
     public function toDollars(): string
     {
-        return App::make(IntlMoneyFormatter::class)->format($this->money);
+        return $this->money->formatTo('en_AU');
     }
 
     public function toFloat(): float
@@ -64,7 +104,7 @@ class Money
 
     public function toInteger(): int
     {
-        return (int) bcmul('1', $this->toDecimal(), 0);
+        return (int) $this->getAmount()->toBigDecimal()->getIntegralPart();
     }
 
     public function __call($name, $arguments)
@@ -82,6 +122,11 @@ class Money
         }
 
         return $result;
+    }
+
+    public function __toString(): string
+    {
+        return $this->money->__toString();
     }
 
     public static function __callStatic($name, $arguments)

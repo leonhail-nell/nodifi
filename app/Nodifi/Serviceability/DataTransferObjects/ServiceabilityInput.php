@@ -77,7 +77,7 @@ class ServiceabilityInput extends DataTransferObject
 
     public function creditCardExpense(): Money
     {
-        return $this->creditCardLimit->multiply(static::CREDIT_CARD_EXPENSE_MULTIPLIER);
+        return $this->creditCardLimit->multipliedBy(static::CREDIT_CARD_EXPENSE_MULTIPLIER);
     }
 
     public function totalNetMonthlyIncome(): Money
@@ -108,7 +108,7 @@ class ServiceabilityInput extends DataTransferObject
         return $this
             ->netMonthlyTotalIncomePrimaryApplicant
             ->add($this->netMonthlyTotalIncomeSecondaryApplicant)
-            ->add($this->netMonthlyTotalIncomeNonBorrowingSpouse->multiply($this->hemsProportionateSplitApplicable()));
+            ->add($this->netMonthlyTotalIncomeNonBorrowingSpouse->multipliedBy($this->hemsProportionateSplitApplicable()));
     }
 
     public function hasNonBorrowingSpouse(): bool
@@ -123,7 +123,7 @@ class ServiceabilityInput extends DataTransferObject
             return null;
         }
 
-        return $this->netMonthlyTotalIncomeNonBorrowingSpouse->greaterThan(Money::make(0));
+        return $this->netMonthlyTotalIncomeNonBorrowingSpouse->isGreaterThan(Money::make(0));
     }
 
     public function hemsReference(): string

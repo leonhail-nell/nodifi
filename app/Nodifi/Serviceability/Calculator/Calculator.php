@@ -37,7 +37,7 @@ abstract class Calculator implements Arrayable, Jsonable
 
     public function applicableNbsHems(): Money
     {
-        return $this->applicableHems()->multiply(
+        return $this->applicableHems()->multipliedBy(
             $this->input->hemsProportionateSplitApplicable()
         );
     }
@@ -73,7 +73,7 @@ abstract class Calculator implements Arrayable, Jsonable
      */
     public function serviceabilityOutcome()
     {
-        if ($this->uncommittedMonthlyIncomeBeforeNewCommitment()->greaterThan(
+        if ($this->uncommittedMonthlyIncomeBeforeNewCommitment()->isGreaterThan(
             $this->input->newCommitmentMonthlyPayment
         )) {
             return true;

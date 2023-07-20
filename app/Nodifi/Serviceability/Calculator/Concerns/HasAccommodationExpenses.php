@@ -38,7 +38,7 @@ trait HasAccommodationExpenses
     {
         return $this
             ->input->ownerOccupiedMortgageBalance
-            ->multiply($this->mortgageMultiplier())
-            ->divide(12);
+            ->multipliedBy($this->mortgageMultiplier())
+            ->dividedBy(12);
     }
 }

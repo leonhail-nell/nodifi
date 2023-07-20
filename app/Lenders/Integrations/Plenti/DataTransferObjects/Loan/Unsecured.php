@@ -56,9 +56,9 @@ class Unsecured extends Loan
         return array_merge(parent::rules(), [
             'amount' => [
                 function ($attribute, Money $value, $fail) {
-                    if ($value->lessThan(Money::make(2001))) {
+                    if ($value->isLessThan(Money::make(2001))) {
                         $fail('Unsecured loan amount should be >= $2,001');
-                    } elseif ($value->greaterThan(Money::make(50000))) {
+                    } elseif ($value->isGreaterThan(Money::make(50000))) {
                         $fail('Unsecured loan amount should be < $50,000');
                     }
                 },

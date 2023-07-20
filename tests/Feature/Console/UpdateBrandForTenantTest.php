@@ -5,23 +5,43 @@ declare(strict_types=1);
 namespace Tests\Feature\Console;
 
 use App\Tenant;
+use Illuminate\Foundation\Testing\RefreshDatabase;
 use Symfony\Component\Console\Exception\RuntimeException;
-use Tests\TenantedTestCase;
+use Tests\TestCase;
 
 /**
  * @group Branding
  */
-class UpdateBrandForTenantTest extends TenantedTestCase
+class UpdateBrandForTenantTest extends TestCase
 {
+    use RefreshDatabase;
+
+    protected function setUp(): void
+    {
+        parent::setUp();
+
+        config([
+            'tenancy.create_database' => true,
+            'tenancy.delete_database_after_tenant_deletion' => true,
+        ]);
+
+        $tenant = Tenant::create([
+            'id' => 'testing',
+            'name' => 'Tenant Key',
+        ]);
+
+        $this->beforeApplicationDestroyed(fn () => $tenant->delete());
+    }
+
     /** @test */
     public function it_updates_a_tenant()
     {
         $this
             ->artisan('tenants:update-brand onlineloans #000000 #bbbbbb #ffffff')
-            ->expectsQuestion('For which tenant do you need to update the brand?', tenant()->id)
+            ->expectsQuestion('For which tenant do you need to update the brand?', 'testing')
             ->assertExitCode(0);
 
-        with(Tenant::query()->first(), function ($tenant) {
+        tap(Tenant::firstWhere('id', 'testing'), function (Tenant $tenant) {
             $this->assertEquals('onlineloans', data_get($tenant, 'theme.logo'));
             $this->assertEquals('#000000', data_get($tenant, 'theme.primary_colour'));
             $this->assertEquals('#bbbbbb', data_get($tenant, 'theme.secondary_colour'));
@@ -38,10 +58,10 @@ class UpdateBrandForTenantTest extends TenantedTestCase
     {
         $this
             ->artisan(sprintf('tenants:update-brand %s %s %s %s', $logo, $primary, $secondary, $tertiary))
-            ->expectsQuestion('For which tenant do you need to update the brand?', tenant()->id)
+            ->expectsQuestion('For which tenant do you need to update the brand?', 'testing')
             ->assertExitCode(1);
 
-        with(tenant(), function ($tenant) {
+        with(Tenant::firstWhere('id', 'testing'), function ($tenant) {
             $this->assertEquals(null, data_get($tenant, 'theme'));
         });
     }
@@ -57,9 +77,9 @@ class UpdateBrandForTenantTest extends TenantedTestCase
 
         $this
             ->artisan(sprintf('tenants:update-brand %s %s %s %s', $logo, $primary, $secondary, $tertiary))
-            ->expectsQuestion('For which tenant do you need to update the brand?', tenant()->id);
+            ->expectsQuestion('For which tenant do you need to update the brand?', 'testing');
 
-        with(tenant(), function ($tenant) {
+        with(Tenant::firstWhere('id', 'testing'), function ($tenant) {
             $this->assertEquals(null, data_get($tenant, 'theme'));
         });
     }

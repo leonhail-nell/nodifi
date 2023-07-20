@@ -3,7 +3,7 @@
 namespace Tests\Unit;
 
 use App\Nodifi\Money\Money;
-use Money\Currency;
+use Brick\Money\Currency;
 use Tests\TestCase;
 
 class MoneyTest extends TestCase
@@ -11,7 +11,7 @@ class MoneyTest extends TestCase
     /** @test */
     public function it_always_uses_aud(): void
     {
-        $this->assertTrue(Money::make(10000)->getCurrency()->equals(new Currency('AUD')));
+        $this->assertEquals(Money::make(10000)->getCurrency(), Currency::ofCountry('AU'));
     }
 
     /** @test */

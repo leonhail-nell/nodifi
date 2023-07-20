@@ -80,7 +80,7 @@ class Application extends PlentiSubmitApplicationRequest
             ->values()
             ->toArray();
 
-        if ($application->loan->lender_submission_fields->balloon->greaterThan(Money::make(0)) && $application->loan->isSecured()) {
+        if ($application->loan->lender_submission_fields->balloon->isGreaterThan(Money::make(0)) && $application->loan->isSecured()) {
             $parameters['balloonPayment'] = BalloonPayment::fromModel($application->loan);
         }
 

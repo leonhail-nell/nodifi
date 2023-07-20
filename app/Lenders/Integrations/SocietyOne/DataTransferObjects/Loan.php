@@ -52,7 +52,7 @@ class Loan extends SubmitApplicationRequest
             ],
             'brokerServiceFee' => [
                 function ($attribute, Money $value, $fail) {
-                    if ($value->greaterThan(Money::make(990))) {
+                    if ($value->isGreaterThan(Money::make(990))) {
                         $fail('brokerServiceFee must not exceed $990.');
                     }
                 },

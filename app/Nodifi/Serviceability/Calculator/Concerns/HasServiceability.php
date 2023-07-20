@@ -22,21 +22,21 @@ trait HasServiceability
     {
         return $this
             ->uncommittedMonthlyIncomeBeforeNewCommitment()
-            ->greaterThan($this->input->newCommitmentMonthlyPayment);
+            ->isGreaterThan($this->input->newCommitmentMonthlyPayment);
     }
 
     public function servicesOnPrimaryAlone(): bool
     {
-        return $this->uncommittedMonthlyIncomePrimary()->greaterThan(Money::make(0));
+        return $this->uncommittedMonthlyIncomePrimary()->isGreaterThan(Money::make(0));
     }
 
     public function servicesWithJoint(): bool
     {
-        return $this->uncommittedMonthlyIncomeWithJoint()->greaterThan(Money::make(0));
+        return $this->uncommittedMonthlyIncomeWithJoint()->isGreaterThan(Money::make(0));
     }
 
     public function servicesWithNonBorrowingSpouse(): bool
     {
-        return $this->uncommittedMonthlyIncomeWithNonBorrowingSpouse()->greaterThan(Money::make(0));
+        return $this->uncommittedMonthlyIncomeWithNonBorrowingSpouse()->isGreaterThan(Money::make(0));
     }
 }

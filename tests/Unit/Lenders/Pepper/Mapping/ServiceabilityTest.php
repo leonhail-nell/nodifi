@@ -83,7 +83,7 @@ class ServiceabilityTest extends TenantedTestCase
             function (Collection $expenses) {
                 $this->assertCount(1, $expenses->filter(function (OtherExpense $expense) {
                     return $expense->frequency->equals(Frequency::monthly())
-                        && $expense->amount->equals(Money::make(100))
+                        && $expense->amount->isEqualTo(Money::make(100))
                         && $expense->type->equals(OtherExpenseType::housing());
                 }));
             }

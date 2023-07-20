@@ -51,7 +51,7 @@ trait HasHemsLookup
     {
         return $this
             ->input->netMonthlyTotalIncomePrimaryApplicant
-            ->subtract(
+            ->minus(
                 $this
                     ->input->newCommitmentMonthlyPayment
                     ->add($this->applicableAccommodationExpense())
@@ -69,7 +69,7 @@ trait HasHemsLookup
         return $this
             ->input->netMonthlyTotalIncomePrimaryApplicant
             ->add($this->input->netMonthlyTotalIncomeSecondaryApplicant)
-            ->subtract(
+            ->minus(
                 $this
                     ->input->newCommitmentMonthlyPayment
                     ->add($this->applicableAccommodationExpense())
@@ -86,7 +86,7 @@ trait HasHemsLookup
     {
         return $this
             ->input->netMonthlyTotalIncomePrimaryApplicant
-            ->subtract(
+            ->minus(
                 $this
                     ->input->newCommitmentMonthlyPayment
                     ->add($this->applicableAccommodationExpense())

@@ -57,7 +57,6 @@
         "lcobucci/jwt": "^4.3",
         "league/flysystem-aws-s3-v3": "^3.15.0",
         "league/iso3166": "^4.2.1",
-        "moneyphp/money": "^4.1.1",
         "nyholm/psr7": "^1.8.0",
         "outl1ne/nova-multiselect-field": "^4.2.3",
         "phpoffice/phpword": "^1.0",

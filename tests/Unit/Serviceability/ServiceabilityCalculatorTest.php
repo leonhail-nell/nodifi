@@ -458,7 +458,7 @@ class Calculator extends BaseCalculator
 
         return $this
             ->input->netMonthlyTotalIncomePrimaryApplicant
-            ->subtract(
+            ->minus(
                 $this
                     ->input->newCommitmentMonthlyPayment
                     ->add($this->applicableAccommodationExpense())
@@ -475,7 +475,7 @@ class Calculator extends BaseCalculator
     {
         return $this
             ->input->netMonthlyTotalIncomePrimaryApplicant
-            ->subtract(
+            ->minus(
                 $this
                     ->input->newCommitmentMonthlyPayment
                     ->add($this->applicableAccommodationExpense())
@@ -492,7 +492,7 @@ class Calculator extends BaseCalculator
     {
         return $this
             ->input->netMonthlyTotalIncomePrimaryApplicant
-            ->subtract(
+            ->minus(
                 $this
                     ->input->newCommitmentMonthlyPayment
                     ->add($this->applicableAccommodationExpense())

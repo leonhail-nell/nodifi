@@ -10,8 +10,8 @@ class ScalingState extends Lookup
 {
     public function applicable(): bool
     {
-        return $this->combinedNetIncome->greaterThanOrEqual(Money::make(Arr::get($this->criteria, 'minimum')))
-            && $this->combinedNetIncome->lessThanOrEqual(Money::make(Arr::get($this->criteria, 'maximum')))
+        return $this->combinedNetIncome->isGreaterThanOrEqualTo(Money::make(Arr::get($this->criteria, 'minimum')))
+            && $this->combinedNetIncome->isLessThanOrEqualTo(Money::make(Arr::get($this->criteria, 'maximum')))
             && $this->state->equals(State::from(Arr::get($this->criteria, 'state')));
     }
 }

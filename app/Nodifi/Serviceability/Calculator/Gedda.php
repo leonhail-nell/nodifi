@@ -27,7 +27,7 @@ class Gedda extends Calculator
         if ($this->input->relationshipStatus->isSingle()) {
             $base = $this->minimumGeneralLivingIndividual();
         } elseif ($this->input->hasNonBorrowingSpouse()) {
-            $base = $this->minimumGeneralLivingJoint()->multiply(0.5);
+            $base = $this->minimumGeneralLivingJoint()->multipliedBy(0.5);
         } else {
             $base = $this->minimumGeneralLivingJoint();
         }
@@ -65,7 +65,7 @@ class Gedda extends Calculator
 
         return $this
             ->input->netMonthlyTotalIncomePrimaryApplicant
-            ->subtract(
+            ->minus(
                 $this
                     ->input->newCommitmentMonthlyPayment
                     ->add($this->applicableAccommodationExpense())
@@ -80,7 +80,7 @@ class Gedda extends Calculator
         return $this
             ->input->netMonthlyTotalIncomePrimaryApplicant
             ->add($this->input->netMonthlyTotalIncomeSecondaryApplicant)
-            ->subtract(
+            ->minus(
                 $this
                     ->input->newCommitmentMonthlyPayment
                     ->add($this->applicableAccommodationExpense())
@@ -97,7 +97,7 @@ class Gedda extends Calculator
     {
         return $this
             ->input->netMonthlyTotalIncomePrimaryApplicant
-            ->subtract(
+            ->minus(
                 $this
                     ->input->newCommitmentMonthlyPayment
                     ->add($this->applicableAccommodationExpense())

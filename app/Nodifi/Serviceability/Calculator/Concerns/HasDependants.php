@@ -13,7 +13,7 @@ trait HasDependants
 
     public function applicableDependantAddition(): Money
     {
-        return $this->dependantAddition()->multiply(
+        return $this->dependantAddition()->multipliedBy(
             $this->input->dependantCount
         );
     }

@@ -58,11 +58,11 @@ class BalloonPayment extends PlentiSubmitApplicationRequest
     private static function balloonPaymentPercentage(Loan $loan): int
     {
         $loanTerm = min($loan->lender_submission_fields->termMonths, 60);
-        $percentage = $loan->lender_submission_fields->balloon->divide(
+        $percentage = $loan->lender_submission_fields->balloon->dividedBy(
             $loan->lender_submission_fields->requiredLoanAmount->toInteger()
-        )->multiply(100)->toDecimal();
+        )->multipliedBy(100)->toDecimal();
 
-        if ($loan->lender_submission_fields->balloon->equals(Money::make(0))) {
+        if ($loan->lender_submission_fields->balloon->isEqualTo(Money::make(0))) {
             return 35;
         }
 
