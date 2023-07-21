@@ -16,8 +16,7 @@ use Spatie\Enum\Enum;
  * @method static self businessServices()
  * @method static self consulting()
  * @method static self consumerServices()
- * @method static self design()
- * @method static self directionAndCreativeManagement()
+ * @method static self designDirectionAndCreativeManagement()
  * @method static self distributorsDispatchersAndProcessors()
  * @method static self durableManufacturing()
  * @method static self eatingAndDrinkingPlaces()
@@ -51,8 +50,7 @@ use Spatie\Enum\Enum;
  * @method static bool isBusinessServices(int|string $value = null)
  * @method static bool isConsulting(int|string $value = null)
  * @method static bool isConsumerServices(int|string $value = null)
- * @method static bool isDesign(int|string $value = null)
- * @method static bool isDirectionAndCreativeManagement(int|string $value = null)
+ * @method static bool isDesignDirectionAndCreativeManagement(int|string $value = null)
  * @method static bool isDistributorsDispatchersAndProcessors(int|string $value = null)
  * @method static bool isDurableManufacturing(int|string $value = null)
  * @method static bool isEatingAndDrinkingPlaces(int|string $value = null)
@@ -96,15 +94,14 @@ class IndustryType extends Enum
         return [
             'benefits' => 'Benefits',
             'accounting' => 'Accounting',
-            'agricultureAndNonPetrolNaturalResourceExtraction' => 'Agriculture and Non_petrol Natural Resource Extraction',
+            'agricultureAndNonPetrolNaturalResourceExtraction' => 'Agriculture and Non-petrol Natural Resource Extraction',
             'broadcastingPrintingAndPublishing' => 'Broadcasting Printing and Publishing',
             'brokers' => 'Brokers',
             'buildingSupplyRetail' => 'Building Supply Retail',
             'businessServices' => 'Business Services',
             'consulting' => 'Consulting',
             'consumerServices' => 'Consumer Services',
-            'design' => 'Design',
-            'directionAndCreativeManagement' => 'Direction and Creative Management',
+            'designDirectionAndCreativeManagement' => 'Design, Direction and Creative Management',
             'distributorsDispatchersAndProcessors' => 'Distributors, Dispatchers and Processors',
             'durableManufacturing' => 'Durable Manufacturing',
             'eatingAndDrinkingPlaces' => 'Eating and Drinking Places',
@@ -117,7 +114,7 @@ class IndustryType extends Enum
             'insurance' => 'Insurance',
             'legalServices' => 'Legal Services',
             'newIndustry' => 'New Industry',
-            'nonDurableMerchandiseRetail' => 'Non_Durable Merchandise Retail',
+            'nonDurableMerchandiseRetail' => 'Non-Durable Merchandise Retail',
             'outboundConsumerServices' => 'Outbound Consumer Services',
             'petrochemicalExtractionAndDistribution' => 'Petrochemical Extraction and Distribution',
             'serviceRetail' => 'Service Retail',

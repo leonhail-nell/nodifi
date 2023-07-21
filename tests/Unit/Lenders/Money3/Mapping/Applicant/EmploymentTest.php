@@ -3,6 +3,7 @@
 namespace Tests\Unit\Lenders\Money3\Mapping\Applicant;
 
 use App\Lenders\Integrations\Money3\DataTransferObjects\Applicant\Employment;
+use App\Lenders\Integrations\Money3\Enum\IndustryType;
 use App\Lenders\Integrations\Money3\Enum\ProfitType;
 use App\Models\Application\Income;
 use Illuminate\Support\Arr;
@@ -107,6 +108,26 @@ final class EmploymentTest extends ApplicationSubmissionTest
         );
 
         $this->assertArrayNotHasKey('seProfitType', Employment::fromModel($income)->toArray());
+    }
+
+    /** @test */
+    public function it_correctly_sets_seIndustry_type()
+    {
+        $this->application->primaryApplicant()->incomes()->delete();
+        $income = $this->application->primaryApplicant()->incomes()->save(
+            Income::factory()->currentPaygEmployment()->make([
+                'lender' => [
+                    'money3' => [
+                        'industry' => 'Design, Direction and Creative Management',
+                        'occupation' => 'Accountant',
+                    ],
+                ],
+            ])
+        );
+
+        $employment = Employment::fromModel($income);
+
+        EnumAssertions::assertSameEnum(IndustryType::designDirectionAndCreativeManagement(), $employment->seIndustryType);
     }
 
     public function employerNameProvider(): iterable
