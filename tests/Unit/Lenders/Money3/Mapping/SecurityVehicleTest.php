@@ -23,4 +23,14 @@ final class SecurityVehicleTest extends ApplicationSubmissionTest
             SecurityVehicle::fromModel($this->application->purchases->first())->toArray()
         );
     }
+
+    /** @test */
+    public function it_correctly_sets_the_color_to_unknown_if_not_provided()
+    {
+        $this->application->purchases->first()->update([
+            'colour' => null,
+        ]);
+        $security = SecurityVehicle::fromModel($this->application->purchases->first())->toArray();
+        $this->assertSame('Unknown', $security['color']);
+    }
 }

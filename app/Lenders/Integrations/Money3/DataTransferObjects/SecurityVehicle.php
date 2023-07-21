@@ -86,7 +86,7 @@ final class SecurityVehicle extends DataTransferObject
             'make' => $purchase->make,
             'model' => $purchase->model,
             'year' => $purchase->year_of_manufacture,
-            'color' => $purchase->colour,
+            'color' => $purchase->colour ?: 'Unknown',
             'purchaseAmount' => $purchase->purchase_price,
             'depositTradeAmount' => ($purchase->deposit + $purchase->trade_in_value),
             'registrationNumber' => $purchase->registration_number,
