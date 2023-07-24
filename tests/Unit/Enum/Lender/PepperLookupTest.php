@@ -40,9 +40,9 @@ class PepperLookupTest extends TestCase
         yield 'additional vehicle' => [OtherExpenseType::class, 'lender_pepper_living_additional_vehicle', 'AdditionalVehicleExpenses'];
         yield 'owner occupied' => [OtherExpenseType::class, 'lender_pepper_living_owner_occupied', 'OwnerOccupiedExpenses'];
         yield 'investment' => [OtherExpenseType::class, 'lender_pepper_living_investment', 'Investments'];
-        yield 'family maintenance' => [OtherExpenseType::class, 'living_family_maintenance', 'AlimonyPayment'];
         yield 'life insurance' => [OtherExpenseType::class, 'lender_pepper_living_life_insurance', 'LifeInsurance'];
         yield 'medical' => [OtherExpenseType::class, 'lender_pepper_living_medical', 'Medical'];
+        yield 'family maintenance' => [OtherExpenseType::class, 'living_family_maintenance', 'AlimonyPayment'];
         yield 'other expenses' => [OtherExpenseType::class, 'living_other_living_expenses', 'Other'];
     }
 }

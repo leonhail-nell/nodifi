@@ -360,19 +360,29 @@
                 "frequency": "Monthly"
             },
             {
-                "type": "AlimonyPayment",
-                "amount": 100,
-                "frequency": "Monthly"
-            },
-            {
                 "type": "Other",
                 "description": "Test description",
                 "amount": 100,
                 "frequency": "Monthly"
             },
             {
+                "type": "AlimonyPayment",
+                "amount": 100,
+                "frequency": "Monthly"
+            },
+            {
                 "type": "Housing",
                 "amount": 1733.33,
+                "frequency": "Monthly"
+            },
+            {
+                "type": "EducationLoan",
+                "amount": 0,
+                "frequency": "Monthly"
+            },
+            {
+                "type": "PrivateSchoolFees",
+                "amount": 100,
                 "frequency": "Monthly"
             }
         ]

@@ -561,6 +561,9 @@ class SubmittableConsumerApplicationsTestSeeder extends Seeder
                     'macquarie' => [
                         'householdReason' => (string) HouseholdReason::livingWithFamily(),
                     ],
+                    'pepper' => [
+                        'privateSchoolFees' => 100,
+                    ],
                 ],
             ])
         );
@@ -577,7 +580,13 @@ class SubmittableConsumerApplicationsTestSeeder extends Seeder
             Expense::factory()->mortgageOwner()->create()
         );
         $expense6 = $secondary->expenses()->save(
-            Expense::factory()->livingExpenses()->create()
+            Expense::factory()->livingExpenses()->create([
+                'lender' => [
+                    'pepper' => [
+                        'privateSchoolFees' => 100,
+                    ],
+                ],
+            ])
         );
         $application->expenses()->save($expense1);
         $application->expenses()->save($expense2);

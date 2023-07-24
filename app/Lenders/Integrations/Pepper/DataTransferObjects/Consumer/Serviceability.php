@@ -94,11 +94,13 @@ final class Serviceability extends DataTransferObject
             'lender_pepper_living_life_insurance',
             'lender_pepper_living_medical',
             'lender_pepper_living_owner_occupied',
-            'living_family_maintenance',
             'living_other_living_expenses',
+            'living_family_maintenance',
         ]))
             ->groupBy(fn ($_, $field) => OtherExpenseType::fromFieldNamed($field)->value)
             ->merge(self::housingExpenses($application))
+            ->merge(self::educationLoanExpenses($application))
+            ->merge(self::privateSchoolFees($application))
             ->map(fn (Collection $amounts, string $type) => [
                 'type' => $type,
                 'amount' => $amounts->filter()->bcsum(),
@@ -109,6 +111,20 @@ final class Serviceability extends DataTransferObject
             ])
             ->values()
             ->toArray();
+    }
+
+    private static function privateSchoolFees(Application $application): array
+    {
+        return [
+            OtherExpenseType::privateSchoolFees()->value => collect($application->expenses)
+                ->filter->isLivingExpenses()
+                ->pluck('lender.pepper.privateSchoolFees', 'payment_frequency')
+                ->map(fn ($amount, $frequency) => NormalisePaymentFrequency::make(
+                    NodifiFrequency::from($frequency),
+                    $amount
+                )->toMonthly())
+                ->values(),
+        ];
     }
 
     private static function housingExpenses(Application $application): array
@@ -129,6 +145,20 @@ final class Serviceability extends DataTransferObject
                     $amount
                 )->toMonthly()
                 )
+                ->values(),
+        ];
+    }
+
+    private static function educationLoanExpenses(Application $application): array
+    {
+        return [
+            OtherExpenseType::educationLoan()->value => collect($application->expenses)
+                ->filter(fn (Expense $expense) => $expense->kind_id === (string) ExpenseKind::HECSHelp())
+                ->pluck('payment_amount', 'payment_frequency')
+                ->map(fn ($amount, $frequency) => NormalisePaymentFrequency::make(
+                    NodifiFrequency::from($frequency),
+                    $amount
+                )->toMonthly())
                 ->values(),
         ];
     }

@@ -6,6 +6,7 @@ namespace App\DataTransferObjects\Lender;
 
 use App\DataTransferObjects\Lender;
 use App\Lenders\Integrations\Macquarie\DataTransferObjects\Fields\Expense as MacquarieExpense;
+use App\Lenders\Integrations\Pepper\DataTransferObjects\Consumer\Fields\Expense as PepperExpense;
 
 /**
  * @see \App\Models\Application\Expense
@@ -13,4 +14,6 @@ use App\Lenders\Integrations\Macquarie\DataTransferObjects\Fields\Expense as Mac
 class Expense extends Lender
 {
     public MacquarieExpense $macquarie;
+
+    public PepperExpense $pepper;
 }

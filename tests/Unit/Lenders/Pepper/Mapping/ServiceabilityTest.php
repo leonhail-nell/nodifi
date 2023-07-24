@@ -11,6 +11,7 @@ use App\Models\Application\Expense;
 use App\Models\Application\Income;
 use App\Nodifi\Enum\Kinds\Expense as ExpenseKind;
 use App\Nodifi\Enum\Kinds\Part;
+use App\Nodifi\Enum\Values\Frequency as NodifiFrequency;
 use App\Nodifi\Money\Money;
 use Illuminate\Support\Collection;
 use Tests\TenantedTestCase;
@@ -98,5 +99,65 @@ class ServiceabilityTest extends TenantedTestCase
         yield 'Own outright' => [fn () => ExpenseKind::ownOutright()->value];
         yield 'Renter - Agent' => [fn () => ExpenseKind::renterAgent()->value];
         yield 'Renter - Private' => [fn () => ExpenseKind::renterPrivate()->value];
+    }
+
+    /** @test */
+    public function it_maps_education_loan_expenses()
+    {
+        /** @var \App\Models\Application\Application */
+        $application = Application::factory()
+            ->consumerIndividual()
+            ->withLoanSelectedLenderPepperConsumer()
+            ->create();
+
+        $application->expenses()->save(
+            Expense::factory()->make([
+                'kind_id' => (string) ExpenseKind::HECSHelp(),
+                'payment_amount' => 50.00,
+                'payment_frequency' => (string) NodifiFrequency::weekly(),
+            ])
+        );
+
+        tap(
+            collect(Serviceability::fromModel($application)->otherExpenses),
+            function (Collection $expenses) {
+                $this->assertCount(1, $expenses->filter(function (OtherExpense $expense) {
+                    return $expense->frequency->equals(Frequency::monthly())
+                        && $expense->amount->isEqualTo(Money::make(216.67))
+                        && $expense->type->equals(OtherExpenseType::educationLoan());
+                }));
+            }
+        );
+    }
+
+    /** @test */
+    public function it_maps_private_school_fees()
+    {
+        /** @var \App\Models\Application\Application */
+        $application = Application::factory()
+            ->consumerIndividual()
+            ->withLoanSelectedLenderPepperConsumer()
+            ->create();
+
+        $application->expenses->first->isLivingExpenses()->update([
+            'payment_frequency' => (string) NodifiFrequency::monthly(),
+            'lender' => [
+                'pepper' => [
+                    'privateSchoolFees' => 100.0,
+                ],
+            ],
+        ]
+        );
+
+        tap(
+            collect(Serviceability::fromModel($application)->otherExpenses),
+            function (Collection $expenses) {
+                $this->assertCount(1, $expenses->filter(function (OtherExpense $expense) {
+                    return $expense->frequency->equals(Frequency::monthly())
+                        && $expense->amount->isEqualTo(Money::make(100.0))
+                        && $expense->type->equals(OtherExpenseType::privateSchoolFees());
+                }));
+            }
+        );
     }
 }
