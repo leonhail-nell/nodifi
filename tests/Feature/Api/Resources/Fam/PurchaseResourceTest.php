@@ -4,6 +4,9 @@ namespace Tests\Feature\Api\Resources\Fam;
 
 use App\Models\Application\Application;
 use App\Models\Application\Purchase;
+use App\Nodifi\Enum\BodyType;
+use App\Nodifi\Enum\FuelType;
+use App\Nodifi\Enum\Transmission;
 use CloudCreativity\LaravelJsonApi\Testing\MakesJsonApiRequests;
 use Laravel\Passport\Passport;
 use Tests\TenantedTestCase;
@@ -54,9 +57,9 @@ class PurchaseResourceTest extends TenantedTestCase
                     'registration_number' => '0799410417637',
                     'registration_state' => 'Northern Territory',
                     'nvic' => '05062621',
-                    'transmission' => 'sit',
-                    'fuel_type' => 'nisi',
-                    'body_type' => 'rerum',
+                    'transmission' => Transmission::Automatic->value,
+                    'fuel_type' => FuelType::Diesel->value,
+                    'body_type' => BodyType::Sedan->value,
                     'colour' => 'green',
                     'odometer' => 7,
                     'hours' => 2,
@@ -120,9 +123,9 @@ class PurchaseResourceTest extends TenantedTestCase
                     'registration_number' => '0799410417637',
                     'registration_state' => 'Northern Territory',
                     'nvic' => '05062621',
-                    'transmission' => 'sit',
-                    'fuel_type' => 'nisi',
-                    'body_type' => 'rerum',
+                    'transmission' => Transmission::Automatic->value,
+                    'fuel_type' => FuelType::Diesel->value,
+                    'body_type' => BodyType::Sedan->value,
                     'colour' => 'green',
                     'odometer' => 7,
                     'hours' => 2,

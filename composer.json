@@ -36,6 +36,7 @@
     "require": {
         "php": "^8.1",
         "ext-zip": "^1.15",
+        "archtechx/enums": "^0.3.2",
         "barryvdh/laravel-snappy": "^1.0.2",
         "based/momentum-trail": "^0.2.2",
         "binarytorch/larecipe": "^2.6.1",

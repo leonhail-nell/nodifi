@@ -719,6 +719,9 @@ return [
                 'purchase_known' => 'boolean',
                 'condition' => 'conditions',
                 'registration_state' => 'states',
+                'fuel_type' => 'fuel_type',
+                'body_type' => 'body_type',
+                'transmission' => 'transmission',
             ],
 
             'Quote Settings' => [

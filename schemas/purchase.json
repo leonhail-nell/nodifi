@@ -30,9 +30,9 @@
         "registration-number": "SSS111",
         "registration-state": "South Australia",
         "nvic": "3456",
-        "transmission": "Auto",
-        "fuel-type": "Unleaded91",
-        "body-type": "Hatchback",
+        "transmission": "Automatic",
+        "fuel-type": "Diesel",
+        "body-type": "Sedan",
         "colour": "Black",
         "odometer": 69000,
         "hours": 1000,
@@ -267,6 +267,12 @@
             "string",
             "null"
           ],
+          "enum": [
+            "Automatic",
+            "CVT",
+            "Manual",
+            null
+          ],
           "maxLength": 15
         },
         "fuel-type": {
@@ -274,12 +280,29 @@
             "string",
             "null"
           ],
+          "enum": [
+            "Diesel",
+            "Electric",
+            "Hybrid",
+            "Petrol",
+            "Plug-in Hybrid Electric",
+            null
+          ],
           "maxLength": 100
         },
         "body-type": {
           "type": [
             "string",
             "null"
+          ],
+          "enum": [
+            "4WD",
+            "Coupe",
+            "Hatch",
+            "Sedan",
+            "Station Wagon",
+            "Utility",
+            null
           ],
           "maxLength": 30
         },

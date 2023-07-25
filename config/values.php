@@ -1,5 +1,9 @@
 <?php
 
+use App\Nodifi\Enum\BodyType;
+use App\Nodifi\Enum\FuelType;
+use App\Nodifi\Enum\Transmission;
+
 return [
     'boolean' => ['Yes', 'No'],
     'countries' => [
@@ -1032,4 +1036,7 @@ return [
         'Blue',
         'Yellow',
     ],
+    'body_type' => BodyType::values(),
+    'fuel_type' => FuelType::values(),
+    'transmission' => Transmission::values(),
 ];
