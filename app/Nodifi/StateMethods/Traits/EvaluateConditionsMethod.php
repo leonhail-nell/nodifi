@@ -72,7 +72,7 @@ trait EvaluateConditionsMethod
         switch ($name) {
             case 'purchase':
 
-                $record = $this->app->purchases()->first();
+                $record = $this->app->purchases->first();
 
                 break;
 
@@ -87,7 +87,7 @@ trait EvaluateConditionsMethod
                 $primaryApplicant = $this->app->primaryApplicant();
 
                 if ($primaryApplicant) {
-                    $occupancy = $primaryApplicant->occupancies()->where('occupancy_situation', 'Current')->first();
+                    $occupancy = $primaryApplicant->occupancies->firstWhere('occupancy_situation', 'Current');
                 }
 
                 $record = $occupancy ?? null;
@@ -99,7 +99,7 @@ trait EvaluateConditionsMethod
                 $primaryApplicant = $this->app->primaryApplicant();
 
                 if ($primaryApplicant) {
-                    $income = $primaryApplicant->incomes()->where('income_situation', 'Current')->first();
+                    $income = $primaryApplicant->incomes->firstWhere('income_situation', 'Current');
                 }
 
                 $record = $income ?? null;

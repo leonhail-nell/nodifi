@@ -88,6 +88,7 @@
         "filp/whoops": "^2.15.2",
         "laracraft-tech/laravel-xhprof": "^1.0.9",
         "laravel/pint": "^1.10.0",
+        "laravel/telescope": "^4.15",
         "mockery/mockery": "^1.5.1",
         "nunomaduro/collision": "^6.4",
         "nunomaduro/larastan": "^2.6",
@@ -108,7 +109,9 @@
     },
     "extra": {
         "laravel": {
-            "dont-discover": []
+            "dont-discover": [
+                "laravel/telescope"
+            ]
         }
     },
     "autoload": {

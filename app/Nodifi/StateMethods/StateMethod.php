@@ -2,6 +2,7 @@
 
 namespace App\Nodifi\StateMethods;
 
+use App\Models\Application\Application;
 use App\Nodifi\StateMethods\Traits\AllPreviousStepsAreValidMethod;
 use App\Nodifi\StateMethods\Traits\ApplicationTargetMethod;
 use App\Nodifi\StateMethods\Traits\B2bEnableSubmitMethod;
@@ -46,7 +47,7 @@ class StateMethod
 
     // You can add global functionality throughout all methods here
 
-    public function __construct($application, $currentStep, $currentStatus)
+    public function __construct(Application $application, $currentStep, $currentStatus)
     {
         $this->app = $application;
         $this->currentStep = $currentStep;

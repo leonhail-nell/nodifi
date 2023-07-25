@@ -174,16 +174,13 @@ class Resources
 
     public static function getRelatedAliases($resource)
     {
-        $related = self::getRelated($resource);
-
-        $aliases = [];
-        foreach ($related as $relationship => $alias) {
-            $path = is_null($alias) ? $relationship : $alias;
-
-            $aliases[$path] = $relationship;
-        }
-
-        return $aliases;
+        return cache()->remember(
+            "{$resource}:related",
+            Date::now()->addMinutes(5),
+            fn () => collect(self::getRelated($resource))->mapWithKeys(fn ($alias, $relationship) => [
+                $alias ?: $relationship => $relationship,
+            ])->all()
+        );
     }
 
     public static function getFkFields($resource)

@@ -15,6 +15,8 @@ class UserSetting extends Model
     // default `type`
     const TYPE = 'user-settings';
 
+    public $type = self::TYPE;
+
     // foreign key name
     protected const FOREIGN_KEY_NAME = 'user_setting_id';
 

@@ -92,12 +92,13 @@ class EvaluateStepStatesService extends Service
 
     private function evaluateStates($stepStatus, $states)
     {
+        $stateMethod = new StateMethod($this->app, $this->currentStep, $this->currentStepStatus);
         $orderedStates = $this->getOrderedStates($stateTypes = array_keys($states));
 
         foreach ($orderedStates as $state) {
             $data = $states[$state];
 
-            $stateResult = $this->runMethods($this->filterServerSideMethods($data['methods']));
+            $stateResult = $this->runMethods($stateMethod, $this->filterServerSideMethods($data['methods']));
 
             $stepStatus->$state = $stateResult;
             $stepStatus->save();
@@ -126,13 +127,12 @@ class EvaluateStepStatesService extends Service
         });
     }
 
-    private function runMethods($data)
+    private function runMethods(StateMethod $stateMethod, $data)
     {
         foreach ($data as $methodData) {
             $method = $methodData['name'];
-            $args = json_decode($methodData['arguments'], true);
+            $args = ($methodData['arguments'] ?? '') ? json_decode($methodData['arguments'], true) : [];
 
-            $stateMethod = new StateMethod($this->app, $this->currentStep, $this->currentStepStatus);
             $stepState = $stateMethod->run($method, $args);
 
             // - for now, when one of the methods fails, it'll no longer do the consequent methods

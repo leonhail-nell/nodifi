@@ -18,6 +18,7 @@ use Illuminate\Queue\Events\JobFailed;
 use Illuminate\Support\Facades\Date;
 use Illuminate\Support\Facades\URL;
 use Illuminate\Support\ServiceProvider;
+use Laravel\Telescope\TelescopeServiceProvider as LaravelTelescopeServiceProvider;
 use Queue;
 
 class AppServiceProvider extends ServiceProvider
@@ -71,6 +72,11 @@ class AppServiceProvider extends ServiceProvider
         });
 
         $this->app->register(ParallelTestingProvider::class);
+
+        if ($this->app->environment('local')) {
+            $this->app->register(LaravelTelescopeServiceProvider::class);
+            $this->app->register(TelescopeServiceProvider::class);
+        }
     }
 
     /**

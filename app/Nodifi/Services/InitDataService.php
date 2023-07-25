@@ -16,7 +16,6 @@ use App\Nodifi\Service;
 use App\Nodifi\Services\EvaluateStepStatesService as EvaluateService;
 use App\Role;
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Support\Arr;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Str;
 
@@ -102,7 +101,11 @@ class InitDataService extends Service
         (new EvaluateService(null, false))->processInitialStates($flowData, $this->application);
 
         // process flow status
-        $this->application->load(['flowStatuses', 'stepStatuses']);
+        $this->application->load([
+            'flowStatuses.flow.parentFlow',
+            'stepStatuses',
+        ]);
+
         if (! empty($entityType) && ! empty($entityId)) {
             $flowStatusData = $this->application->flowStatuses->filter(function (FlowStatus $status) use ($entityType, $entityId) {
                 return $status->entity_type === $entityType
@@ -141,7 +144,7 @@ class InitDataService extends Service
         } else {
             $stepStatusData = $this->application->stepStatuses;
             foreach ($stepStatusData as $ss) {
-                $step_statuses[] = $this->attributesToFields($ss, ['application_id', 'created_at', 'updated_at'], 'step-statuses');
+                $step_statuses[] = $this->attributesToFields($ss, ['application_id', 'created_at', 'updated_at', 'laravel_through_key'], 'step-statuses');
             }
         }
         $term_group = $this->getTermGroupSlug();
@@ -178,32 +181,30 @@ class InitDataService extends Service
         }
         $included = $this->formatIncludedArr($included);
 
-        // lets construct the response
-        $response = [];
-        data_set($response, 'type', 'init-flow');
-        data_set($response, 'output.application.data.type', 'applications');
-        data_set($response, 'output.application.data.id', $id);
-        data_set($response, 'output.application.data.type', 'applications');
-        data_set($response, 'output.application.data.attributes', $attributes);
-        data_set($response, 'output.application.data.relationships', $relationships);
-        data_set($response, 'output.application.included', $included);
-        data_set($response, 'output.flow.data', $flow);
-        data_set($response, 'output.term-group', $term_group);
-        data_set($response, 'output.commitment', $commitments);
-
-        return $response;
+        return [
+            'type' => 'init-flow',
+            'output' => [
+                'application' => [
+                    'data' => [
+                        'type' => 'applications',
+                        'id' => $id,
+                        'attributes' => $attributes,
+                        'relationships' => $relationships,
+                    ],
+                    'included' => $included,
+                ],
+                'flow' => [
+                    'data' => $flow,
+                ],
+                'term-group' => $term_group,
+                'commitment' => $commitments,
+            ],
+        ];
     }
 
     private function getRelationshipType($relationshipClass)
     {
-        $_getModelConfigByClass = function ($model) use ($relationshipClass) {
-            return $model['class'] == $relationshipClass;
-        };
-
-        $resource = array_keys(array_filter(config('models.tenants'), $_getModelConfigByClass));
-        $resource = array_pop($resource);
-
-        return $resource;
+        return (new $relationshipClass)->type;
     }
 
     /**
@@ -360,7 +361,8 @@ class InitDataService extends Service
         return $this->application = Application::with([
             'box',
             'owner' => fn ($query) => $query->with('userSetting', 'roles', 'groups'),
-            ...array_values(Arr::except(Resources::getRelatedAliases('applications'), ['box', 'owner'])),
+            'loan',
+            'purchases',
         ])
             ->where('guid', $guid)
             ->firstOrFail();
@@ -536,22 +538,17 @@ class InitDataService extends Service
 
     private function statusesExist(Flow $flow, ?string $entityType = null, ?int $entityId = null): bool
     {
-        if ($flow) {
-            $flowStatus = $this->application->flowStatuses
-                ->when($entityType && $entityId, function (Collection $collection) use ($entityType, $entityId) {
-                    return $collection->filter(function (FlowStatus $status) use ($entityType, $entityId) {
-                        return $status->entity_type === $entityType
-                            && $status->entity_id === $entityId;
-                    });
-                })
-                ->first(fn (FlowStatus $status) => $status->flow_id === $flow->getKey());
-
-            if ($flowStatus) {
-                return $this->application->stepStatuses->contains('flow_status_id', $flowStatus->id);
-            }
+        if (! $flow) {
+            return false;
         }
 
-        return false;
+        $flowStatus = $this->application->flowStatuses
+            ->when($entityType && $entityId, fn (Collection $collection) => $collection->filter(
+                fn (FlowStatus $status) => $status->entity_type === $entityType && $status->entity_id === $entityId)
+            )
+            ->first(fn (FlowStatus $status) => $status->flow_id === $flow->getKey());
+
+        return $flowStatus ? $this->application->stepStatuses->contains('flow_status_id', $flowStatus->id) : false;
     }
 
     /**
@@ -591,7 +588,7 @@ class InitDataService extends Service
         return [
             'user-setting' => [
                 'data' => [
-                    'type' => $this->getRelationshipType(get_class($this->application->owner->userSetting)),
+                    'type' => $this->application->owner->userSetting->type,
                     'id' => $this->application->owner->userSetting->id,
                 ],
             ],
