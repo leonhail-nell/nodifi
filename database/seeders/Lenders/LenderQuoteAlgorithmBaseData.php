@@ -180,5 +180,10 @@ class LenderQuoteAlgorithmBaseData
             'lender_slug' => 'finance-one',
             'lender_submission_connector_type_id' => 11,
         ],
+        [
+            'slug' => 'nod-asset-alex-bank',
+            'lender_slug' => 'alex-bank',
+            'lender_submission_connector_type_id' => null,
+        ],
     ];
 }

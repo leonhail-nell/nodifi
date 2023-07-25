@@ -230,5 +230,13 @@ class LendersBaseData
                 Enums\LenderFeature::ConsumerSecured,
             ],
         ],
+        [
+            'name' => 'Alex Bank',
+            'slug' => Enums\LenderSlug::AlexBank->value,
+            'logo' => 'lender-logo-alexbank',
+            'features' => [
+                Enums\LenderFeature::ConsumerSecured,
+            ],
+        ],
     ];
 }

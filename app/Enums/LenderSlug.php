@@ -6,6 +6,8 @@ enum LenderSlug: string
 {
     case AFS = 'afs';
 
+    case AlexBank = 'alex-bank';
+
     case AMMF = 'ammf';
 
     case ANZ = 'anz';
