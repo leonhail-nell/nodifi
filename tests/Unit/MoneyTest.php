@@ -50,4 +50,13 @@ class MoneyTest extends TestCase
         $this->assertSame(0, Money::make(0)->toInteger());
         $this->assertSame(0, Money::make(null)->toInteger());
     }
+
+    /** @test */
+    public function it_can_resolve_money_from_serialised_json()
+    {
+        $this->assertEquals(
+            $money = Money::make(100),
+            Money::make($money->jsonSerialize())
+        );
+    }
 }

@@ -30,6 +30,7 @@ class Money extends AbstractMoney
         $amount = BigNumber::of(match (true) {
             is_null($amount) => 0,
             $amount instanceof AbstractMoney => $amount->getAmount(),
+            is_array($amount) => $amount['amount'] ?? 0,
             default => $amount
         });
 
