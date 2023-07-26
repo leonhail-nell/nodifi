@@ -617,7 +617,7 @@ function logMessage($message) {
 
   release="{{ $releaseName }}"
 
-  echo "DD_ENV=prod" >> datadog.env
+  echo "DD_ENV=$environment" >> datadog.env
   echo "DD_VERSION=$release" >> datadog.env
   echo "DD_SERVICE=nodifi_data" >> datadog.env
 @endtask
