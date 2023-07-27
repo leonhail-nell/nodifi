@@ -29,7 +29,10 @@ class SimpleKycClientException extends InvalidArgumentException
             return new self(data_get($error, 'details.issue'), static::code($error));
         }
 
-        return new self(data_get($error, 'description'), $code);
+        return new self(
+            data_get($error, 'description') ?: data_get($error, 'message') ?: 'An unknown error has occured.',
+            $code,
+        );
     }
 
     public static function fromResponse(array $error)
