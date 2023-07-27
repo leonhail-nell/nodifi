@@ -438,7 +438,7 @@
 						"methods": [
 							{
 								"side": "server",
-								"name": "isApplicantHasSelfEmployedIncome",
+								"name": "doesApplicantHaveAccountantReference",
 								"arguments": null
 							}
 						]

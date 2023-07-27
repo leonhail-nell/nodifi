@@ -244,7 +244,7 @@ class BaseData
         ['side' => 'server', 'name' => 'includeReferencesForB2BConsumerBid'],
         ['side' => 'server', 'name' => 'B2bEnableSubmitWithoutQuoteStep'],
         ['side' => 'server', 'name' => 'isApplicationLoanTypeSecured'],
-        ['side' => 'server', 'name' => 'isApplicantHasSelfEmployedIncome'],
+        ['side' => 'server', 'name' => 'doesApplicantHaveAccountantReference'],
         ['side' => 'server', 'name' => 'doesApplicantHaveCreditCardOrPersonalLoanMethod'],
         ['side' => 'server', 'name' => 'IsApplicationTypeCommercial'],
         ['side' => 'server', 'name' => 'IsApplicationTypeConsumer'],
