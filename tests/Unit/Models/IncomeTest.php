@@ -2,6 +2,7 @@
 
 namespace Tests\Unit\Models;
 
+use App\Models\Application\Application;
 use App\Models\Application\Income;
 use App\Nodifi\Enum\Kinds\Income as IncomeKind;
 use Illuminate\Support\Facades\Date;
@@ -103,6 +104,29 @@ class IncomeTest extends TenantedTestCase
         $this->assertSame($assertion, Income::make(['kind_id' => $kind()])->isEmployed());
     }
 
+    /**
+     * @test
+     *
+     * @dataProvider contactPhoneProvider
+     */
+    public function it_sets_contact_phone_correctly(callable $incomeKind, string $expected): void
+    {
+        /** @var \App\Models\Application\Application $application */
+        $application = Application::factory()->consumerIndividual()->create();
+
+        $application->incomes->first->isCurrent()->forceFill([
+            'kind_id' => (string) $incomeKind(),
+            'employment_contact_phone' => '1300989493',
+        ])->save();
+
+        $application->primaryApplicant()->update([
+            'mobile_phone' => '0413688492',
+        ]);
+
+        $this->assertSame($expected, $application->incomes->first->isCurrent()->contact_phone);
+
+    }
+
     public function centreLinksProvider(): array
     {
         return [
@@ -197,5 +221,11 @@ class IncomeTest extends TenantedTestCase
             '2019-10-01',
             15,
         ];
+    }
+
+    public function contactPhoneProvider(): iterable
+    {
+        yield 'PAYG Employment' => [fn () => IncomeKind::PAYGEmployment(), '1300989493'];
+        yield 'Self Employed' => [fn () => IncomeKind::selfEmployed(), '0413688492'];
     }
 }

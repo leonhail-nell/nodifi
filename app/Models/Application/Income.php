@@ -15,6 +15,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\MorphMany;
 use Illuminate\Database\Eloquent\Relations\MorphToMany;
 use Illuminate\Support\Facades\Date;
+use Illuminate\Support\Str;
 
 /**
  * @property \App\DataTransferObjects\Lender\Income $lender
@@ -360,6 +361,16 @@ class Income extends Model
     {
         return Attribute::make(
             get: fn ($value) => $this->isSelfEmployed() ? $this->nature_of_business : $this->job_title
+        );
+    }
+
+    protected function contactPhone(): Attribute
+    {
+        return Attribute::make(
+            get: fn () => Str::of(match (true) {
+                $this->isSelfEmployed() => $this->people->first->isPrimaryApplicant()?->mobile_phone,
+                default => $this->employer_contact_phone
+            } ?: '')->toAustralianPhoneNumber(false)->toString() ?: null
         );
     }
 }

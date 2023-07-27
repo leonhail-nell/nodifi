@@ -116,4 +116,31 @@ final class EmploymentTest extends ApplicationSubmission
 
         $this->assertSame('unemployed', $employment['employmentStatus']);
     }
+
+    /** @test */
+    public function it_sets_applicant_phone_when_self_employed(): void
+    {
+        $this->traveler->getApplication()->getPrimaryPerson()->incomes()->delete();
+
+        $this->traveler->getApplication()->getPrimaryPerson()->update([
+            'mobile_phone' => '0212345678',
+        ]);
+
+        $this->traveler->getApplication()->getPrimaryPerson()->incomes()->save(
+            Income::factory()->make([
+                'kind_id' => (string) IncomeKind::selfEmployed(),
+                'income_situation' => (string) IncomeSituation::current(),
+                'start_date' => '2016-08-01',
+                'end_date' => null,
+                'lender_wisr_occupation' => Occupation::professional(),
+                'lender_wisr_industry' => Industry::technology(),
+            ])
+        )->application()->associate($this->traveler->getApplication());
+
+        $employment = Employment::fromModel(
+            $this->traveler->getApplication()->getPrimaryPerson()->incomes->first()
+        )->toArray();
+
+        $this->assertSame('0212345678', $employment['employerPhone']);
+    }
 }

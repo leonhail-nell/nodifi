@@ -28,7 +28,7 @@ final class Employment extends BaseEmployment
     {
         return new self([
             'employerName' => $income->entityName(),
-            'employerPhone' => $income->employer_contact_phone,
+            'employerPhone' => $income->contact_phone,
             'employmentStatus' => EmploymentStatus::fromNodifi($income->employment_job_status),
             'endDate' => $income->end_date,
             'industry' => Industry::tryFrom($income->lender_wisr_industry),
