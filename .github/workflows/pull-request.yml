@@ -89,6 +89,7 @@ jobs:
           composer stan -- -v
   phpunit:
     strategy:
+      fail-fast: false
       matrix:
         php-versions: ['8.2']
         test-group:
@@ -194,7 +195,7 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install wkhtmltopdf -y
-          php artisan test --verbose ${{ matrix.test-group }}
+          php artisan test --verbose ${{ matrix.test-group }} -c phpunit.parallel.xml
   typecheck:
     runs-on: ubuntu-20.04
     steps:

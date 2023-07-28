@@ -156,7 +156,8 @@
         "ptest": [
             "rm -rf storage/tenant* || true",
             "mysql < database/reset-parallel.sql",
-            "php artisan test -p -c phpunit.parallel.xml --recreate-databases --stop-on-failure --verbose"
+            "Composer\\Config::disableProcessTimeout",
+            "php artisan test -p -c phpunit.parallel.xml --recreate-databases --verbose"
         ],
         "test-chunk": [
             "Composer\\Config::disableProcessTimeout",

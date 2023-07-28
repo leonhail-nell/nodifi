@@ -35,7 +35,7 @@ class AddConnectorTest extends TestCase
         ]);
 
         $this->tenant = $this->createTenant([
-            'id' => 'tenantconnector'.ParallelTesting::token(),
+            'id' => 'tenantconnector'.Str::random(4).ParallelTesting::token(),
         ], domain: Str::random(10).'.nodifi.test', createDatabase: true);
 
         $this->beforeApplicationDestroyed(fn () => $this->tenant->delete());

@@ -16,7 +16,7 @@ class LenderFactory extends Factory
     public function definition(): array
     {
         return [
-            'name' => $this->faker->company(),
+            'name' => $this->faker->unique()->company(),
             'logo' => 'https://placehold.co/800x350',
             'categories' => ['prime' => $this->faker->boolean(), 'midprime' => $this->faker->boolean(), 'subprime' => $this->faker->boolean()],
             'applicant_types' => [],

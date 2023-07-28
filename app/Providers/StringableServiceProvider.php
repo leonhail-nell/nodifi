@@ -23,13 +23,14 @@ class StringableServiceProvider extends ServiceProvider
 
         Stringable::macro('toAustralianPhoneNumber', function (bool $disallowMobile = true): Stringable {
             /** @var \Illuminate\Support\Stringable $this */
-            $phone = (new Stringable($this->value))->toPhoneNumber(); // @phpstan-ignore-line
+            $phone = (new Stringable($this->value))->toPhoneNumber()->substr(0, 10); // @phpstan-ignore-line
 
             return match (true) {
                 $phone->startsWith('04') && $disallowMobile => new Stringable,
+                $phone->startsWith('04') && $phone->length() !== 10 => new Stringable,
                 $phone->startsWith('1300') => $phone->substr(0, 10),
                 $phone->startsWith('13') => $phone->substr(0, 6),
-                default => $phone->substr(0, 10),
+                default => $phone,
             };
         });
 
@@ -37,7 +38,12 @@ class StringableServiceProvider extends ServiceProvider
             /** @var \Illuminate\Support\Stringable $this */
             return (new Stringable($this->value)) // @phpstan-ignore-line
                 ->toPhoneNumber()
-                ->whenStartsWith('04', fn (Stringable $phone) => $phone->substr(0, 10), fn () => new Stringable);
+                ->whenStartsWith('04', fn (Stringable $phone) => $phone->substr(0, 10), fn () => new Stringable)
+                ->unless(
+                    fn (Stringable $value) => $value->length() === 10,
+                    fn () => new Stringable,
+                    fn (Stringable $value) => $value
+                );
         });
 
         Stringable::macro('toISO3166', function (string $key = ISO3166::KEY_ALPHA3): Stringable {

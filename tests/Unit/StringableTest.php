@@ -13,7 +13,7 @@ class StringableTest extends TestCase
      *
      * @dataProvider phoneNumberProvider
      */
-    public function it_handles_australian_phone_numbers(?string $number, string $expected): void
+    public function it_handles_phone_numbers(?string $number, string $expected): void
     {
         $this->assertSame($expected, Str::of($number)->toPhoneNumber()->__toString());
     }
@@ -40,12 +40,16 @@ class StringableTest extends TestCase
         // We disallow mobile numbers by default, looking instead for 'landline' numbers
         $this->assertSame('', Str::of('0498765432222222')->toAustralianPhoneNumber()->__toString());
         $this->assertSame('0498765432', Str::of('0498765432222222')->toAustralianPhoneNumber(disallowMobile: false)->__toString());
+
+        // Mobile numbers must be 10 digits, so anything shorter is invalid
+        $this->assertSame('', Str::of('0498 765 43')->toAustralianPhoneNumber()->__toString());
     }
 
     /** @test */
     public function it_handles_mobile_numbers(): void
     {
         $this->assertSame('0498765432', Str::of('0498 765 432')->toMobileNumber()->__toString());
+        $this->assertSame('', Str::of('0498 765 43')->toMobileNumber()->toString());
 
         $this->assertSame('', Str::of('13 22 33')->toMobileNumber()->__toString());
         $this->assertSame('', Str::of('1800 123 456')->toMobileNumber()->__toString());
