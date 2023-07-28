@@ -29,6 +29,7 @@ final class SubmitLoanApplicationRequest extends SubmitApplicationRequest
     {
         return [
             'partner-id' => $this->credentials->partnerId,
+            'partner-company-id' => $this->credentials->partnerCompanyId,
         ];
     }
 

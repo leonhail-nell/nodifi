@@ -15,6 +15,7 @@ use App\Lenders\Integrations\Plenti\Credentials\Secured as PlentiSecured;
 use App\Lenders\Integrations\Plenti\Credentials\Unsecured as PlentiUnsecured;
 use App\Lenders\Integrations\SimpleKyc\Credentials\SimpleKyc;
 use App\Lenders\Integrations\SocietyOne\Credentials\SocietyOne;
+use App\Lenders\Integrations\Wisr\Credentials\Secured;
 use App\Lenders\Integrations\Wisr\Credentials\Wisr;
 use App\Models\Application\Application;
 use App\Models\Application\Connector;
@@ -408,6 +409,24 @@ class CredentialsTest extends TenantedTestCase
             'password' => 'notkeanu123!',
             'subscription-key' => 'the-subscription-key',
         ], SimpleKyc::default()->toArray());
+    }
+
+    /**
+     * @test
+     */
+    public function it_resolves_default_wisr_partner_company_id_if_omitted(): void
+    {
+        config(['services.wisr' => [
+            'partner-company-id' => 'uoshi9aetohB7She',
+            'partner-id' => 'aey8Een9zi1Ongig',
+            'subscription-id' => 'eiM2giphee6ahlug',
+        ]]);
+
+        $credentialsWithoutPartnerCompanyId = Secured::make(['partner-id' => 'abc123']);
+        $this->assertEquals($credentialsWithoutPartnerCompanyId->partnerCompanyId, 'uoshi9aetohB7She');
+
+        $credentialsWithPartnerCompanyId = Secured::make(['partner-id' => 'abc123', 'partner-company-id' => 'def456']);
+        $this->assertEquals($credentialsWithPartnerCompanyId->partnerCompanyId, 'def456');
     }
 
     public function connectorTypesProvider(): iterable

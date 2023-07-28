@@ -22,7 +22,6 @@ class WisrConnector extends SaloonConnector
     {
         return [
             'subscription-key' => config('services.wisr.subscription-key'),
-            'partner-company-id' => config('services.wisr.partner-company-id'),
         ];
     }
 }
