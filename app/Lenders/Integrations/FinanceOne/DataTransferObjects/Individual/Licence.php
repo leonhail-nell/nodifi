@@ -13,7 +13,7 @@ final class Licence extends DataTransferObject
 {
     public bool $isLicenceProvided;
 
-    public bool $hasSpecialRestrictions;
+    public ?bool $hasSpecialRestrictions;
 
     public ?string $specialRestrictionsDetails;
 

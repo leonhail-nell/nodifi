@@ -113,6 +113,14 @@ class FinanceOneCommercialApplicationTestSeeder extends Seeder
                 'lender_pepper_purpose' => 'Purchase the asset',
                 'mobile_phone' => '0413688492',
                 'gender' => (string) Gender::male(),
+                'lender' => [
+                    'financeOne' => [
+                        'otherHasCircumstancesChanging' => false,
+                        'otherChangeInformation' => 'Sample details',
+                        'creditHistory' => 'A brief history',
+                        'isExistingClient' => false,
+                    ],
+                ],
             ])
         );
 
@@ -133,6 +141,14 @@ class FinanceOneCommercialApplicationTestSeeder extends Seeder
                 'other_phone' => '0400000000',
                 'lender_pepper_purpose' => 'Purchase the asset',
                 'gender' => (string) Gender::female(),
+                'lender' => [
+                    'financeOne' => [
+                        'otherHasCircumstancesChanging' => false,
+                        'otherChangeInformation' => 'Sample details',
+                        'creditHistory' => 'A brief history',
+                        'isExistingClient' => false,
+                    ],
+                ],
             ])
         );
 
@@ -153,6 +169,14 @@ class FinanceOneCommercialApplicationTestSeeder extends Seeder
                 'other_phone' => '0400000000',
                 'lender_pepper_purpose' => 'Purchase the asset',
                 'gender' => (string) Gender::female(),
+                'lender' => [
+                    'financeOne' => [
+                        'otherHasCircumstancesChanging' => false,
+                        'otherChangeInformation' => 'Sample details',
+                        'creditHistory' => 'A brief history',
+                        'isExistingClient' => false,
+                    ],
+                ],
             ])
         );
 

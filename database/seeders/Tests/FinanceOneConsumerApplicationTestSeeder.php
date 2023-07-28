@@ -3,6 +3,8 @@
 namespace Database\Seeders\Tests;
 
 use App\Enums\LenderSlug;
+use App\Lenders\Integrations\FinanceOne\Enum\LicenceClass;
+use App\Lenders\Integrations\FinanceOne\Enum\LicenceType;
 use App\Lenders\Integrations\FinanceOne\Enum\ProductType;
 use App\Models\Application\Address;
 use App\Models\Application\Application;
@@ -131,6 +133,18 @@ class FinanceOneConsumerApplicationTestSeeder extends Seeder
                 'drivers_licence_expiry' => Date::now()->addYears(3),
                 'other_phone' => $otherPhone,
                 'gender' => (string) Gender::male(),
+                'lender' => [
+                    'financeOne' => [
+                        'driversLicenceSpecialRestrictionDetails' => 'A brief detail',
+                        'driversLicenceHasSpecialRestriction' => false,
+                        'driversLicenceClass' => LicenceClass::personalWatercraft(),
+                        'driversLicenceType' => LicenceType::learner(),
+                        'otherHasCircumstancesChanging' => false,
+                        'otherChangeInformation' => 'Sample details',
+                        'creditHistory' => 'A brief history',
+                        'isExistingClient' => false,
+                    ],
+                ],
             ])
         );
 
@@ -141,6 +155,18 @@ class FinanceOneConsumerApplicationTestSeeder extends Seeder
                 'middle_name' => 'FFFPPPFFFPFP RSONE', // Used for credit checks in the Plenti uat API.
                 'medicare_colour_of_card' => MedicareColourOfCard::blue(),
                 'other_phone' => $otherPhone,
+                'lender' => [
+                    'financeOne' => [
+                        'driversLicenceSpecialRestrictionDetails' => 'A brief detail',
+                        'driversLicenceHasSpecialRestriction' => false,
+                        'driversLicenceClass' => LicenceClass::personalWatercraft(),
+                        'driversLicenceType' => LicenceType::learner(),
+                        'otherHasCircumstancesChanging' => false,
+                        'otherChangeInformation' => 'Sample details',
+                        'creditHistory' => 'A brief history',
+                        'isExistingClient' => false,
+                    ],
+                ],
             ])
         );
 

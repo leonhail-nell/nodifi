@@ -298,6 +298,7 @@ class IncomeFactory extends Factory
             'start_date' => '2018-08-01',
             'end_date' => null,
             'income_period' => (string) Frequency::monthly(),
+            'nature_of_business' => 'Test Business',
             'lender' => [
                 'financeOne' => [
                     'entityType' => EntityType::company(),
@@ -318,6 +319,7 @@ class IncomeFactory extends Factory
             'start_date' => '2011-08-01',
             'end_date' => null,
             'income_period' => (string) Frequency::monthly(),
+            'nature_of_business' => 'Test Business',
             'lender' => [
                 'financeOne' => [
                     'entityType' => EntityType::company(),

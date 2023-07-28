@@ -3,7 +3,6 @@
 namespace Database\Seeders\Tests;
 
 use App\Enums\LenderSlug;
-use App\Lenders\Integrations\FinanceOne\Enum\LicenceClass;
 use App\Lenders\Integrations\FinanceOne\Enum\ProductType;
 use App\Lenders\Integrations\Macquarie\Enum\AssetSubtype;
 use App\Lenders\Integrations\Macquarie\Enum\BodyType;
@@ -158,10 +157,6 @@ class SubmittableCommercialApplicationsTestSeeder extends Seeder
                         'otherHasCircumstancesChanging' => YesNo::no(),
                     ],
                     'financeOne' => [
-                        'driversLicenceSpecialRestrictionDetails' => 'A brief detail',
-                        'driversLicenceHasSpecialRestriction' => false,
-                        'driversLicenceClass' => LicenceClass::personalWatercraft(),
-                        'driversLicenceType' => LicenceType::learner(),
                         'otherHasCircumstancesChanging' => false,
                         'otherChangeInformation' => 'Sample details',
                         'creditHistory' => 'A brief history',

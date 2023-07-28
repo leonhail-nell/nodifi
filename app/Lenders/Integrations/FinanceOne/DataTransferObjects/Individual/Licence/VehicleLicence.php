@@ -19,7 +19,7 @@ final class VehicleLicence extends DataTransferObject
 
     public CarbonInterface $expirationDate;
 
-    public LicenceType $licenceType;
+    public ?LicenceType $licenceType;
 
     public function __construct(array $parameters = [])
     {

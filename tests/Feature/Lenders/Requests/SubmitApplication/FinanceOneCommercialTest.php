@@ -166,4 +166,42 @@ class FinanceOneCommercialTest extends TenantedTestCase
 
         $this->assertSame($request->defaultHeaders()['x-api-key'], config('services.finance-one.nodifi.x-api-key'));
     }
+
+    /** @test */
+    public function it_does_not_set_applicant_mapping_in_commercial_application()
+    {
+        $application = Application::firstWhere('guid', FinanceOneCommercialApplicationTestSeeder::APPLICATION_SECURED_FINANCE_ONE);
+
+        $person = $application->getPrimaryPerson();
+
+        $this->assertNull($person->lender->financeOne->driversLicenceHasSpecialRestriction);
+        $this->assertNull($person->lender->financeOne->driversLicenceSpecialRestrictionDetails);
+        $this->assertNull($person->lender->financeOne->driversLicenceClass);
+        $this->assertNull($person->lender->financeOne->driversLicenceType);
+    }
+
+    /** @test */
+    public function it_does_not_send_applicant_mapping_in_commercial_application()
+    {
+        $application = Application::firstWhere('guid', FinanceOneCommercialApplicationTestSeeder::APPLICATION_SECURED_FINANCE_ONE);
+
+        $request = new SubmitApplicationRequest(
+            $application,
+            'fdbe8593-959d-45a8-b686-7578a53ee966',
+        );
+
+        $data = Arr::except(
+            $request->defaultData(),
+            [
+                'soleTrader.residential.postal.address',
+                'directors.0.residential.postal.address',
+                'trustees.0.residential.postal.address',
+                'trusteeDirectors.0.residential.postal.address',
+                'partners.0.residential.postal.address',
+                'partners.1.residential.postal.address',
+            ]
+        );
+
+        $this->assertFalse(array_search('licence', $data['directors']));
+    }
 }
