@@ -10,7 +10,7 @@ import Widget from './Components/MyLeadGenerator/Widget.vue';
 
 WebFont.load({
   google: {
-    families: ['Poppins'],
+    families: ['Poppins:100,200,300,400,500,600,700,800,900'],
   },
 });
 

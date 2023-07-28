@@ -10,6 +10,7 @@ import { ref } from 'vue';
 defineProps<{
   title: string;
   isComplete: boolean;
+  loanPurpose?: string;
 }>();
 
 const emits = defineEmits<{
@@ -49,12 +50,12 @@ const v = useVuelidate(
 </script>
 
 <template>
-  <div>
-    <div class="nd-flex nd-flex-col nd-items-center">
+  <div class="nd-w-full">
+    <div class="nd-flex nd-flex-col nd-items-center nd-w-full">
       <h1 v-if="!isComplete" class="nd-mb-5 nd-text-3xl nd-font-bold nd-leading-10 nd-text-primary-500">
         {{ title }}
       </h1>
-      <div v-if="!isComplete" class="nd-grid nd-w-full @3xl:nd-grid-cols-2 nd-gap-3">
+      <div v-if="!isComplete" class="nd-grid nd-w-full @3xl:nd-grid-cols-2 nd-gap-3 nd-mb-6">
         <div class="nd-w-full">
           <div class="nd-mb-3 nd-text-center nd-font-semibold">First Name</div>
           <InputText
@@ -100,10 +101,18 @@ const v = useVuelidate(
       </div>
       <div v-else class="nd-min-h-96 nd-flex nd-flex-col">
         <div class="nd-grow nd-grid nd-place-content-center">
-          <div class="nd-mb-5 nd-text-5xl nd-font-bold nd-leading-10 nd-text-primary-500">Thank You!</div>
+          <div class="nd-mb-10 nd-text-5xl nd-font-bold nd-leading-10 nd-text-primary-500 nd-text-center">
+            Thank You, {{ firstName }}!
+          </div>
+          <div class="nd-text-center nd-flex nd-flex-col nd-space-y-5 nd-max-w-lg">
+            <div>We'll get to work on helping you secure those funds.</div>
+            <div>
+              A member from our trusted {{ loanPurpose?.toLowerCase() }} finance team will reach out to you shortly.
+            </div>
+          </div>
         </div>
-        <div>
-          <Button class="nd-w-full" label="Start New Quote" @click="emits('onClickStartNewQuote')" />
+        <div class="nd-flex nd-justify-center">
+          <Button label="Start New Quote" @click="emits('onClickStartNewQuote')" />
         </div>
       </div>
     </div>

@@ -146,7 +146,7 @@ const loanTermYears = computed(() => (loanTerm.value === 1 ? `${loanTerm.value} 
       <h1 class="nd-mb-5 nd-text-3xl nd-font-bold nd-leading-10 nd-text-primary-500">
         {{ title }}
       </h1>
-      <span class="nd-text-lg nd-font-semibold nd-leading-5 nd-text-gray-600">What type of finance are you after?</span>
+      <span class="nd-text-lg nd-font-semibold nd-leading-5 nd-text-gray-600">What are you looking to purchase?</span>
       <RadioGroup
         v-model="assetType"
         @update:model-value="onSelectAssetType"
@@ -172,7 +172,7 @@ const loanTermYears = computed(() => (loanTerm.value === 1 ? `${loanTerm.value} 
       </div>
       <div v-if="assetSubTypeRequired">
         <div class="nd-text-center nd-text-lg nd-font-semibold nd-leading-5 nd-text-gray-600">
-          What is the subtype of the vehicle?
+          What is the specific type of asset?
         </div>
         <RadioGroup v-model="assetSubType" class="nd-flex nd-flex-wrap nd-justify-center nd-gap-x-3 nd-gap-y-3 nd-py-6">
           <RadioGroupOption v-for="(type, idx) in assetSubTypeOptions" :key="idx" v-slot="{ checked }" :value="type">
@@ -220,7 +220,7 @@ const loanTermYears = computed(() => (loanTerm.value === 1 ? `${loanTerm.value} 
           <small class="p-error" id="loan-amount-error">{{ v.loanAmount.$errors[0]?.$message || '&nbsp;' }}</small>
         </div>
         <div class="nd-flex nd-flex-col nd-items-center">
-          <div class="nd-text-lg nd-font-semibold nd-text-gray-600 nd-mb-6">Asset Condition</div>
+          <div class="nd-text-lg nd-font-semibold nd-text-gray-600 nd-mb-6">What is the asset condition?</div>
           <div class="nd-w-full @3xl:nd-w-80">
             <Dropdown
               v-model="assetCondition"
@@ -237,7 +237,7 @@ const loanTermYears = computed(() => (loanTerm.value === 1 ? `${loanTerm.value} 
           }}</small>
         </div>
         <div class="nd-flex nd-flex-col nd-items-center">
-          <div class="nd-text-lg nd-font-semibold nd-text-gray-600 nd-mb-6">Vendor Type</div>
+          <div class="nd-text-lg nd-font-semibold nd-text-gray-600 nd-mb-6">Who are you buying the asset from?</div>
           <div class="nd-w-full @3xl:nd-w-80">
             <Dropdown
               v-model="vendorType"
@@ -252,7 +252,9 @@ const loanTermYears = computed(() => (loanTerm.value === 1 ? `${loanTerm.value} 
           <small class="p-error" id="vendor-type-error">{{ v.vendorType.$errors[0]?.$message || '&nbsp;' }}</small>
         </div>
         <div class="nd-flex nd-flex-col nd-gap-y-6 nd-items-center">
-          <div class="nd-text-lg nd-font-semibold nd-leading-5 nd-text-gray-600">Asset Year</div>
+          <div class="nd-text-lg nd-font-semibold nd-leading-5 nd-text-gray-600">
+            What year was the asset manufactured?
+          </div>
           <div class="nd-w-full @3xl:nd-w-80">
             <InputMask
               v-model="assetYear"
@@ -273,7 +275,7 @@ const loanTermYears = computed(() => (loanTerm.value === 1 ? `${loanTerm.value} 
         </div>
       </div>
       <div class="nd-mt-6 nd-w-full">
-        <div class="nd-text-lg nd-font-semibold">What is the loan term (years) you would like to request?</div>
+        <div class="nd-text-lg nd-font-semibold">How many years would you like to pay the loan over?</div>
         <div class="nd-my-4 nd-w-full">
           <Slider v-model="loanTerm" class="" :min="1" :max="7" :step="1" />
           <div class="nd-mt-2 nd-text-center nd-text-lg">{{ loanTermYears }}</div>

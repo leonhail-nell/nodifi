@@ -44,7 +44,9 @@ const v = useVuelidate(
         {{ title }}
       </h1>
       <div class="nd-flex nd-flex-col nd-gap-y-6 nd-w-full">
-        <div class="nd-text-center nd-text-lg nd-font-semibold nd-leading-5 nd-text-gray-600">Date of Birth</div>
+        <div class="nd-text-center nd-text-lg nd-font-semibold nd-leading-5 nd-text-gray-600">
+          What is your date of birth?
+        </div>
         <div class="nd-w-full @3xl:nd-w-80 nd-place-self-center">
           <Calendar
             v-model="dateOfBirth"
@@ -62,7 +64,9 @@ const v = useVuelidate(
           </div>
         </div>
       </div>
-      <span class="nd-mt-8 nd-text-lg nd-font-semibold nd-leading-5 nd-text-gray-600">Credit History</span>
+      <span class="nd-mt-8 nd-text-lg nd-font-semibold nd-leading-5 nd-text-gray-600"
+        >What is the status of your credit history?</span
+      >
       <RadioGroup
         v-model="creditHistory"
         class="nd-grid nd-w-full nd-grid-cols-1 @3xl:nd-grid-cols-3 nd-justify-center nd-gap-3 nd-py-6"
@@ -82,7 +86,7 @@ const v = useVuelidate(
       <div class="nd-flex nd-justify-center nd--mt-3 nd-mb-4">
         <small class="p-error" id="input-error">{{ v.creditHistory.$errors[0]?.$message || '&nbsp;' }}</small>
       </div>
-      <span class="nd-text-lg nd-font-semibold nd-leading-5 nd-text-gray-600">Previous Bankrupt</span>
+      <span class="nd-text-lg nd-font-semibold nd-leading-5 nd-text-gray-600">Have you previously been bankrupt?</span>
       <RadioGroup
         v-model="previouslyBankrupt"
         class="nd-grid nd-grid-cols-1 nd-w-full nd-justify-center nd-gap-3 nd-py-6 @3xl:nd-grid-cols-2 @3xl:place-content-center"

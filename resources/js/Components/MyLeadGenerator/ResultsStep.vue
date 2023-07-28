@@ -81,7 +81,7 @@ function onClickRecalculate() {
       </h1>
       <div class="nd-grid nd-w-full nd-grid-cols-1 @3xl:nd-grid-cols-3 nd-gap-3 nd-px-8 @3xl:nd-px-28">
         <div class="nd-w-full">
-          <div class="nd-mb-3 nd-text-center">Amount</div>
+          <div class="nd-mb-3 nd-text-center nd-font-semibold">Amount</div>
           <InputNumber
             v-model="resultsLoanAmount"
             class="nd-w-full"
@@ -98,7 +98,7 @@ function onClickRecalculate() {
           <small class="p-error" id="input-error">{{ v.resultsLoanAmount.$errors[0]?.$message || '&nbsp;' }}</small>
         </div>
         <div class="nd-w-full">
-          <div class="nd-mb-3 nd-text-center">Term</div>
+          <div class="nd-mb-3 nd-text-center nd-font-semibold">Term</div>
           <Dropdown
             v-model="resultsLoanTerm"
             :options="resultsLoanTermOptions"
@@ -110,7 +110,7 @@ function onClickRecalculate() {
           <small class="p-error" id="input-error">{{ v.resultsLoanTerm.$errors[0]?.$message || '&nbsp;' }}</small>
         </div>
         <div class="nd-w-full">
-          <div class="nd-mb-3 nd-text-center">Balloon</div>
+          <div class="nd-mb-3 nd-text-center nd-font-semibold">Balloon</div>
           <InputNumber
             v-model="resultsBalloon"
             class="nd-w-full"
@@ -160,7 +160,7 @@ function onClickRecalculate() {
               </div>
               <div class="nd-m-2 nd-rounded-lg nd-bg-primary-100 nd-p-2 fixed">
                 <div class="nd-font-bold">${{ data.monthlyPayment }} per month</div>
-                <div class="nd-font-extralight">over {{ data.termInMonths }} months</div>
+                <div class="nd-font-light">over {{ data.termInMonths }} months</div>
               </div>
               <div>
                 <div class="nd-my-4">

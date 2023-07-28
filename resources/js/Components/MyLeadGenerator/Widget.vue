@@ -247,7 +247,7 @@ const container = ref();
     </div>
     <div
       v-else
-      class="nd-max-w-4xl nd-min-h-full nd-rounded nd-bg-gray-50 nd-shadow-md nd-flex nd-flex-col"
+      class="nd-mx-auto nd-max-w-4xl nd-min-h-full nd-rounded nd-bg-gray-50 nd-shadow-md nd-flex nd-flex-col"
       :class="[stepper.isCurrent(StepNames.results) ? '' : 'nd-px-8 nd-py-6 @3xl:nd-px-28 @3xl:nd-py-12']"
     >
       <div>
@@ -354,6 +354,7 @@ const container = ref();
                   v-if="stepper.isCurrent(StepNames.yourDetails)"
                   :title="stepper.current.value.title"
                   :is-complete="isComplete"
+                  :loan-purpose="v.loanPurpose?.assetType?.$model?.label"
                   @on-click-start-new-quote="resetForm"
                 />
               </KeepAlive>

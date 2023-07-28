@@ -37,7 +37,9 @@ const v = useVuelidate(
     <h1 class="nd-mb-5 nd-text-3xl nd-font-bold nd-leading-10 nd-text-primary-500">
       {{ title }}
     </h1>
-    <span class="nd-text-lg nd-font-semibold nd-leading-5 nd-text-gray-600">Living Situation</span>
+    <span class="nd-text-lg nd-font-semibold nd-leading-5 nd-text-gray-600"
+      >What is your current living situation?</span
+    >
     <RadioGroup
       v-model="residentialSituation"
       class="nd-grid nd-w-full nd-grid-cols-1 sm:nd-grid-cols-2 @3xl:nd-grid-cols-3 nd-justify-center nd-gap-3 nd-py-6"
@@ -63,7 +65,7 @@ const v = useVuelidate(
       <small class="p-error" id="input-error">{{ v.residentialSituation.$errors[0]?.$message || '&nbsp;' }}</small>
     </div>
     <div class="nd-flex nd-flex-col nd-gap-y-6 nd-mb-6 nd-w-full">
-      <div class="nd-text-center nd-text-lg nd-font-semibold nd-leading-5 nd-text-gray-600">Move in date</div>
+      <div class="nd-text-center nd-text-lg nd-font-semibold nd-leading-5 nd-text-gray-600">When did you move in?</div>
       <div class="nd-w-full @3xl:nd-w-80 nd-text-center nd-place-self-center">
         <Calendar
           v-model="moveInDate"

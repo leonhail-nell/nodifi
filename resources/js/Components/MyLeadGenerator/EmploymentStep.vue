@@ -50,7 +50,9 @@ function humanReadableEmploymentStatus(status: App.Nodifi.Enum.Values.Employment
       <h1 class="nd-mb-5 nd-text-3xl nd-font-bold nd-leading-10 nd-text-primary-500">
         {{ title }}
       </h1>
-      <span class="nd-text-lg nd-font-semibold nd-leading-5 nd-text-gray-600">Situation</span>
+      <span class="nd-text-lg nd-font-semibold nd-leading-5 nd-text-gray-600"
+        >What is your current employment situation?</span
+      >
       <RadioGroup
         v-model="employmentJobStatus"
         class="nd-grid nd-w-full nd-grid-cols-2 nd-justify-center nd-gap-3 nd-py-6"
@@ -72,11 +74,11 @@ function humanReadableEmploymentStatus(status: App.Nodifi.Enum.Values.Employment
           </div>
         </RadioGroupOption>
       </RadioGroup>
-      <div class="nd-flex nd-justify-center nd--mt-3">
+      <div class="nd-flex nd-justify-center nd--mt-3 nd-mb-4">
         <small class="p-error" id="input-error">{{ v.employmentJobStatus.$errors[0]?.$message || '&nbsp;' }}</small>
       </div>
-      <div class="nd-flex nd-flex-col nd-gap-y-6 nd-w-full">
-        <div class="nd-text-center nd-text-lg nd-font-semibold nd-leading-5 nd-text-gray-600">Start date</div>
+      <div class="nd-flex nd-flex-col nd-gap-y-6 nd-w-full nd-mb-6">
+        <div class="nd-text-center nd-text-lg nd-font-semibold nd-leading-5 nd-text-gray-600">When did you start?</div>
         <div class="nd-w-full @3xl:nd-w-80 nd-text-center nd-place-self-center">
           <Calendar
             v-model="employmentStartDate"
