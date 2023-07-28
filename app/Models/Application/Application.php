@@ -1182,4 +1182,12 @@ class Application extends Model
     {
         return ApplicationType::tryFrom($this->calculation->application_type)?->equals(ApplicationType::consumerIndividualNonBorrowingSpouse()) ?: false;
     }
+
+    public function isCommercialIndividual(): bool
+    {
+        return in_array($this->calculation->application_type, [
+            ApplicationType::commercialSoleTrader(),
+            ApplicationType::commercialPAYGChattelMortgage(),
+        ]);
+    }
 }

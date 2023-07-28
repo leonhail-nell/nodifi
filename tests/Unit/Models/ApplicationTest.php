@@ -620,6 +620,23 @@ class ApplicationTest extends TenantedTestCase
         $this->assertNotNull($application->getActiveAssisterSubmission());
     }
 
+    /**
+     * @test
+     *
+     * @dataProvider commercialIndividualProvider
+     */
+    public function it_identifies_if_the_application_is_commecial_individual(
+        callable $applicationType, bool $expected
+    ) {
+        /** @var \App\Models\Application\Application */
+        $application = Application::factory()->commercialIndividual()->create();
+        $application->calculation->update([
+            'application_type' => (string) $applicationType(),
+        ]);
+
+        $this->assertSame($expected, $application->isCommercialIndividual());
+    }
+
     public function commercialApplicationTypeProvider(): array
     {
         return [
@@ -676,6 +693,28 @@ class ApplicationTest extends TenantedTestCase
         return [
             'Motor Vehicle' => ['9-2', 'Motor Vehicle'],
             'Marine Engine' => ['9-11', 'Leisure Goods'],
+        ];
+    }
+
+    public function commercialIndividualProvider(): array
+    {
+        return [
+            'Commercial - Sole Trader' => [
+                fn () => ApplicationType::commercialSoleTrader(),
+                true,
+            ],
+            'Commercial - PAYG Chattel Mortgage' => [
+                fn () => ApplicationType::commercialPAYGChattelMortgage(),
+                true,
+            ],
+            'Commercial - Partnership' => [
+                fn () => ApplicationType::commercialPartnership(),
+                false,
+            ],
+            'Consumer - Individual' => [
+                fn () => ApplicationType::consumerIndividual(),
+                false,
+            ],
         ];
     }
 }

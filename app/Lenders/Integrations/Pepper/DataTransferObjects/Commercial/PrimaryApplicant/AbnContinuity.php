@@ -7,6 +7,7 @@ namespace App\Lenders\Integrations\Pepper\DataTransferObjects\Commercial\Primary
 use App\Lenders\Integrations\Pepper\DataTransferObjects\DataTransferObject;
 use App\Lenders\Integrations\Pepper\Enum\IndustryType;
 use App\Models\Application\Business;
+use App\Models\Application\Income;
 
 class AbnContinuity extends DataTransferObject
 {
@@ -25,6 +26,15 @@ class AbnContinuity extends DataTransferObject
             'acn' => $business->acn_number,
             'industry' => $business->lender->pepper->industry,
             'mainBusinessActivity' => $business->nature_of_business,
+        ]);
+    }
+
+    public static function fromIncome(Income $income): static
+    {
+        return new static([
+            'abn' => $income->abn,
+            'industry' => $income->lender->pepper->industry,
+            'mainBusinessActivity' => $income->nature_of_business,
         ]);
     }
 

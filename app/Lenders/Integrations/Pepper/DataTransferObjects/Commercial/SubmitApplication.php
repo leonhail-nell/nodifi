@@ -68,7 +68,7 @@ class SubmitApplication extends DataTransferObject
             'applicationNo' => static::getApplicationNo($application),
             'supplierType' => SupplierType::fromNodifi($application->loan->sale_type),
             'riskTier' => RiskTier::tryFrom($application->loan->lender_pepper_risk_tier),
-            'primaryApplicant' => PrimaryApplicant::fromBusiness($application->primaryBusiness()),
+            'primaryApplicant' => PrimaryApplicant::fromApplication($application),
             'assets' => static::getAssets($application),
             'financialDetails' => FinancialDetails::fromLoan($application->loan),
             'paymentDetails' => PaymentDetails::fromLoan($application->loan),

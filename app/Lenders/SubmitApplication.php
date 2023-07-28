@@ -4,9 +4,11 @@ namespace App\Lenders;
 
 use App\Models\Application\Lender;
 use App\Nodifi\Enum\Values\ApplicationStage;
+use App\Nodifi\Enum\Values\ApplicationStatus;
 use Illuminate\Validation\ValidationException;
 use Sammyjo20\Saloon\Http\SaloonRequest;
 use Sammyjo20\Saloon\Http\SaloonResponse;
+use Throwable;
 
 abstract class SubmitApplication extends BaseApi
 {
@@ -33,7 +35,15 @@ abstract class SubmitApplication extends BaseApi
                 'stage' => ApplicationStage::active(),
             ]);
 
-            // Rethrow this exception for the route to handle.
+            throw $e;
+        } catch (Throwable $e) {
+            $this->failed("Unable to submit application to lender: {$e->getMessage()}");
+
+            $this->application->update([
+                'status' => ApplicationStatus::draft(),
+                'stage' => ApplicationStage::submissionToTargetFailed(),
+            ]);
+
             throw $e;
         }
 

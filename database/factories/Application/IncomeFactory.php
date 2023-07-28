@@ -3,6 +3,7 @@
 namespace Database\Factories\Application;
 
 use App\Lenders\Integrations\FinanceOne\Enum\EntityType;
+use App\Lenders\Integrations\Pepper\Enum\IndustryType;
 use App\Models\Application\Application;
 use App\Models\Application\Income;
 use App\Nodifi\Enum\Kinds\Income as IncomeKind;
@@ -164,6 +165,9 @@ class IncomeFactory extends Factory
             'lender' => [
                 'financeOne' => [
                     'entityType' => EntityType::soleTrader(),
+                ],
+                'pepper' => [
+                    'industry' => (string) IndustryType::financialAndInsuranceServices(),
                 ],
             ],
             'job_title' => 'Web Developer',

@@ -8,7 +8,9 @@ use App\Lenders\Integrations\Pepper\DataTransferObjects\Commercial\PrimaryApplic
 use App\Lenders\Integrations\Pepper\DataTransferObjects\DataTransferObject;
 use App\Lenders\Integrations\Pepper\Enum\Commercial\ApplicantType;
 use App\Lenders\Integrations\Pepper\Enum\IndustryType;
+use App\Models\Application\Application;
 use App\Models\Application\Business;
+use App\Models\Application\Person;
 
 class PrimaryApplicant extends DataTransferObject
 {
@@ -40,7 +42,14 @@ class PrimaryApplicant extends DataTransferObject
         ]));
     }
 
-    public static function fromBusiness(Business $business): static
+    public static function fromApplication(Application $application): static
+    {
+        return $application->isCommercialIndividual()
+            ? self::fromPerson($application->primaryApplicant())
+            : self::fromBusiness($application->primaryBusiness());
+    }
+
+    private static function fromBusiness(Business $business): static
     {
         return new static([
             'abnContinuity' => AbnContinuity::fromBusiness($business),
@@ -50,6 +59,25 @@ class PrimaryApplicant extends DataTransferObject
             'acn' => $business->acn_number,
             'industry' => $business->lender->pepper->industry,
             'addresses' => Addresses::fromBusiness($business),
+        ]);
+    }
+
+    private static function fromPerson(Person $person): static
+    {
+        /** @var \App\Models\Application\Income */
+        $income = $person->current_income;
+
+        return new static([
+            'abnContinuity' => ($income)
+                ? AbnContinuity::fromIncome($income)
+                : null,
+            'mainBusinessActivity' => $income?->nature_of_business,
+            'applicantId' => $income?->external_identifier,
+            'abn' => $income?->abn,
+            'industry' => $income?->lender->pepper->industry,
+            'addresses' => ($income)
+                ? Addresses::fromIncome($income)
+                : null,
         ]);
     }
 

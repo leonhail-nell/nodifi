@@ -11,8 +11,7 @@ use App\Lenders\Integrations\Pepper\Enum\IndustryType;
 use App\Lenders\Integrations\Pepper\Enum\State;
 use App\Models\Application\Address;
 use App\Models\Application\Application;
-use App\Models\Application\Business;
-use App\Models\Application\Loan;
+use App\Models\Application\Income;
 use Illuminate\Support\Arr;
 use Spatie\Enum\Phpunit\EnumAssertions;
 use Spatie\Snapshots\MatchesSnapshots;
@@ -29,14 +28,21 @@ class PrimaryApplicantTest extends TenantedTestCase
     use MatchesSnapshots;
 
     /** @test */
-    public function it_maps_a_primary_applicant()
+    public function it_maps_primary_applicant_for_a_commercial_entity()
     {
-        $applicant = PrimaryApplicant::fromBusiness(
-            Business::factory()
-                ->lmgaf()
-                ->for(Application::factory()->has(Loan::factory()->commercialEntity()))
-                ->create()
-        );
+        $app = Application::factory()->commercialEntity()->create();
+        $app->primaryBusiness()->update([
+            'abn_number' => '89105230019',
+            'acn_number' => '105230019',
+            'nature_of_business' => 'Financial aggregation services',
+            'lender' => [
+                'pepper' => [
+                    'industry' => (string) IndustryType::financialAndInsuranceServices(),
+                ],
+            ],
+        ]);
+
+        $applicant = PrimaryApplicant::fromApplication($app);
 
         $this->assertInstanceOf(AbnContinuity::class, $applicant->abnContinuity);
         $this->assertSame('Financial aggregation services', $applicant->mainBusinessActivity);
@@ -54,15 +60,22 @@ class PrimaryApplicantTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_maps_registered_business_address()
+    public function it_maps_registered_business_address_for_a_commercial_entity()
     {
-        $applicant = PrimaryApplicant::fromBusiness(
-            Business::factory()
-                ->lmgaf()
-                ->for($application = Application::factory()->has(Loan::factory()->commercialEntity()))
-                ->has(Address::factory()->for($application)->business())
-                ->create()
-        );
+        $app = Application::factory()->commercialEntity()->create();
+        $app->primaryBusiness()->update([
+            'abn_number' => '89105230019',
+            'acn_number' => '105230019',
+            'nature_of_business' => 'Financial aggregation services',
+            'lender' => [
+                'pepper' => [
+                    'industry' => (string) IndustryType::financialAndInsuranceServices(),
+                ],
+            ],
+        ]);
+        $app->primaryBusiness()->addresses()->save(Address::factory()->for($app)->business()->create());
+
+        $applicant = PrimaryApplicant::fromApplication($app);
 
         $this->assertInstanceOf(Addresses::class, $applicant->addresses);
         $this->assertInstanceOf(CommercialAddress::class, $applicant->addresses->tradingAddress);
@@ -82,16 +95,90 @@ class PrimaryApplicantTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_accepts_null_abn_and_acn()
+    public function it_accepts_null_abn_and_acn_for_a_commercial_applicant()
     {
-        $applicant = PrimaryApplicant::fromBusiness(
-            Business::factory()
-                ->for(Application::factory()->has(Loan::factory()->commercialEntity()))
-                ->make([
-                    'abn_number' => null,
-                    'acn_number' => null,
-                ])
+        $app = Application::factory()->commercialEntity()->create();
+        $app->primaryBusiness()->update([
+            'abn_number' => null,
+            'acn_number' => null,
+        ]);
+
+        $applicant = PrimaryApplicant::fromApplication($app);
+
+        $this->assertNull($applicant->abn);
+        $this->assertNull($applicant->acn);
+    }
+
+    /** @test */
+    public function it_maps_a_primary_applicant_for_a_self_employed_person()
+    {
+        $app = Application::factory()->commercialIndividual()->create();
+        $app->primaryApplicant()->incomes()->save(
+            Income::factory([
+                'abn' => '89105230019',
+                'nature_of_business' => 'Financial aggregation services',
+            ])->currentSelfEmployed()->for($app)->create()
         );
+
+        $applicant = PrimaryApplicant::fromApplication($app);
+
+        $this->assertInstanceOf(AbnContinuity::class, $applicant->abnContinuity);
+        $this->assertSame('Financial aggregation services', $applicant->mainBusinessActivity);
+        $this->assertSame('89105230019', $applicant->abn);
+        $this->assertNull($applicant->addresses);
+        $this->assertNull($applicant->acn);
+        $this->assertFalse($applicant->isAbnContinuityRequired);
+
+        EnumAssertions::assertSameEnum(IndustryType::financialAndInsuranceServices(), $applicant->industry);
+        EnumAssertions::assertSameEnum(ApplicantType::entity(), $applicant->applicantType);
+
+        $this->assertMatchesJsonSnapshot(Arr::except($applicant->toArray(), [
+            'applicantId', // This changes every time and will break the snapshot
+        ]));
+    }
+
+    /** @test */
+    public function it_maps_trading_address_for_a_self_employed_person()
+    {
+        $app = Application::factory()->commercialIndividual()->create();
+        $app->primaryApplicant()->incomes()->save(
+            Income::factory([
+                'abn' => '89105230019',
+                'nature_of_business' => 'Financial aggregation services',
+            ])->currentSelfEmployed()->for($app)
+                ->for(Address::factory()->business()->for($app))->create()
+        );
+
+        $applicant = PrimaryApplicant::fromApplication($app);
+
+        $this->assertInstanceOf(Addresses::class, $applicant->addresses);
+        $this->assertInstanceOf(CommercialAddress::class, $applicant->addresses->tradingAddress);
+
+        tap($applicant->addresses->tradingAddress, function (CommercialAddress $address) {
+            $this->assertTrue($address->postalAddressSameAsTrading);
+            $this->assertTrue($address->registeredAddressSameAsTrading);
+
+            $this->assertSame('262 Marion Road', $address->addressLine1);
+            $this->assertSame('Netley', $address->suburb);
+            $this->assertSame('5037', $address->postcode);
+
+            $this->assertTrue($address->countryCode->is('AUS'));
+
+            EnumAssertions::assertSameEnum(State::SA(), $address->state);
+        });
+    }
+
+    /** @test */
+    public function it_accepts_null_abn_and_acn_from_a_self_employed_person()
+    {
+        $app = Application::factory()->commercialIndividual()->create();
+        $app->primaryApplicant()->incomes()->save(
+            Income::factory([
+                'abn' => null,
+            ])->currentSelfEmployed()->for($app)->create()
+        );
+
+        $applicant = PrimaryApplicant::fromApplication($app);
 
         $this->assertNull($applicant->abn);
         $this->assertNull($applicant->acn);
