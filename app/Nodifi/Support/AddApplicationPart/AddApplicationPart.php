@@ -1,0 +1,138 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Nodifi\Support\AddApplicationPart;
+
+use App\Models\Application\Application;
+use App\Models\Application\Business;
+use App\Models\Application\Loan;
+use App\Models\Application\Part;
+use App\Models\Application\Person;
+use App\Models\Application\Reference;
+use App\Models\Model;
+use App\Nodifi\Concerns\Makeable;
+use App\Nodifi\Enum\Kinds;
+
+/**
+ * @method static self make(\App\Models\Application\Application $application)
+ */
+class AddApplicationPart
+{
+    use Makeable;
+
+    protected Model $child;
+
+    protected Model $parent;
+
+    protected Kinds\Part $kind;
+
+    protected ?int $priority = null;
+
+    public function __construct(
+        protected Application $application
+    ) {
+        throw_if(
+            is_null($application->loan),
+            AddApplicationPartException::noAttachedLoan()
+        );
+    }
+
+    public function save(): Part
+    {
+        return $this
+            ->parentIsInPartTree()
+            ->addParentToApplication()
+            ->addChildToApplication()
+            ->handleSave();
+    }
+
+    public function add(Person|Business|Reference $child): self
+    {
+        $this->child = $child;
+
+        return $this;
+    }
+
+    public function toLoan(): self
+    {
+        $this->parent = $this->application->loan;
+
+        return $this;
+    }
+
+    public function to(Model $parent): self
+    {
+        $this->parent = $parent;
+
+        return $this;
+    }
+
+    public function as(Kinds\Part $kind): self
+    {
+        $this->kind = $kind;
+
+        return $this;
+    }
+
+    public function asPrimaryApplicant(): self
+    {
+        $this->kind = Kinds\Part::applicant();
+        $this->priority = 1;
+
+        return $this;
+    }
+
+    protected function handleSave(): Part
+    {
+        return tap($this->createPart()
+            ->kind()->associate($this->kind)
+            ->parent()->associate($this->parent)
+            ->child()->associate($this->child))
+            ->save();
+    }
+
+    protected function createPart(): Part
+    {
+        return tap(
+            Part::create([
+                'priority' => $this->priority,
+            ]),
+            fn (Part $part) => $this->application->parts()->save($part)
+        );
+    }
+
+    private function parentIsInPartTree(): self
+    {
+        $loan = $this->findTreeRoot($this->parent);
+
+        if (is_null($loan) || $loan->isNot($this->application->loan)) {
+            throw AddApplicationPartException::parentNotInPartTree();
+        }
+
+        return $this;
+    }
+
+    private function addParentToApplication(): self
+    {
+        $this->parent->application()->associate($this->application)->save();
+
+        return $this;
+    }
+
+    private function addChildToApplication(): self
+    {
+        $this->child->application()->associate($this->application)->save();
+
+        return $this;
+    }
+
+    private function findTreeRoot(?Model $model): ?Loan
+    {
+        return match (true) {
+            $model instanceof Loan => $model,
+            is_null($model) => null,
+            default => $this->findTreeRoot($model->parentParts->first()?->parent),
+        };
+    }
+}

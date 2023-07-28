@@ -55,6 +55,7 @@ jobs:
           npm run pdf
           npm run generate
           npm run build
+          npm run widget:build
       - name: Upload Sourcemaps to Datadog
         env:
           DATADOG_API_KEY: ${{ secrets.DATADOG_API_KEY }}

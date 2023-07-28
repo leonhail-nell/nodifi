@@ -1,0 +1,15 @@
+kind_id: 2-5
+loan_type: 'Asset Finance'
+lead_purpose: 'Boat Loan'
+finance_for_business_purposes: 'No'
+requested_term_months: 24
+sale_type: Dealer
+quoted_lender_selected: Macquarie
+quoted_term_months: 72
+quoted_monthly_payments: 520.99
+quoted_naf: 30250.0
+quoted_balloon: 0.0
+quoted_base_rate: 7.0
+quoted_customer_rate: 7.0
+quoted_bank_fees: 250.0
+quoted_broker_fee: 0.0

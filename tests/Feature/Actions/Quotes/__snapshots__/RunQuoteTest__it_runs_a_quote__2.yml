@@ -1,0 +1,21 @@
+user_id: 1
+name: 'Test Quote.'
+loan_product: 'Consumer Asset'
+amount_required: 30000.0
+term_requested: '48'
+balloon_requested: 1000.0
+asset_type: 'Leisure Goods'
+sub_asset_type: Jetski
+vendor_type: Dealer
+vehicle_condition: New
+vehicle_year: '2022'
+residential_status: 'Own Outright'
+term_current_residential: '2020-01-01 00:00:00'
+property_owner: 'Yes'
+employment_type: Full-Time
+term_current_employment: '2016-06-20 00:00:00'
+credit_history: 'No Infringements'
+requested_broker_fee: '500'
+previous_bankrupt: 'No'
+date_of_birth: '1994-06-24T00:00:00+00:00'
+customer_discount_rate: '0.2'

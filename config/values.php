@@ -659,6 +659,7 @@ return [
         'Car Buyers',
         'Leadify',
         'Agility Referral',
+        'MyLeadGenerator Asset Finance',
     ],
     'loan_products' => [
         'Consumer Asset',

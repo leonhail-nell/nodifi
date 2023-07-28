@@ -2,6 +2,8 @@
 
 namespace App\Nodifi\Enum\Values;
 
+use Spatie\TypeScriptTransformer\Attributes\TypeScript;
+
 /**
  * @method static self noInfringements()
  * @method static self paidInfringements()
@@ -12,6 +14,7 @@ namespace App\Nodifi\Enum\Values;
  * @method static self isUnpaidInfringements(int|string $value = null)
  * @method static self isUnsure(int|string $value = null)
  */
+#[TypeScript]
 class CreditStatus extends Value
 {
 }

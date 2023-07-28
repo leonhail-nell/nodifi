@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Tests\Feature\Controllers\Pages\Settings;
 
 use App\Models\Application\Group;
+use App\User;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Storage;
 use Inertia\Testing\AssertableInertia;
@@ -15,12 +16,24 @@ use Tests\TenantedTestCase;
  */
 class GroupThemeControllerTest extends TenantedTestCase
 {
+    private User $user;
+
+    private Group $group;
+
+    protected function setUp(): void
+    {
+        parent::setUp();
+
+        $this->user = $this->resolveActor('group_app_manager');
+        $this->group = $this->user->groups->first();
+    }
+
     /** @test */
     public function it_returns_ok_response()
     {
         $this
-            ->actingAs($this->resolveActor('admin'))
-            ->from(route('inertia.settings.group'))
+            ->actingAs($this->user)
+            ->from(route('inertia.settings.group', $this->group->id))
             ->followingRedirects()
             ->put(route('inertia.settings.group.theme.update', 1), [
                 'primary_colour' => '#A0A0A0',
@@ -47,7 +60,7 @@ class GroupThemeControllerTest extends TenantedTestCase
     {
         $this
             ->actingAs($this->resolveActor('user'))
-            ->from(route('inertia.settings.group'))
+            ->from(route('inertia.settings.group', $this->group->id))
             ->followingRedirects()
             ->put(route('inertia.settings.group.theme.update', 1), [
                 'primary_colour' => '#A0A0A0',
@@ -67,8 +80,8 @@ class GroupThemeControllerTest extends TenantedTestCase
     public function it_returns_errors_when_colours_not_valid_hex()
     {
         $this
-            ->actingAs($this->resolveActor('admin'))
-            ->from(route('inertia.settings.group'))
+            ->actingAs($this->user)
+            ->from(route('inertia.settings.group', $this->group->id))
             ->followingRedirects()
             ->put(route('inertia.settings.group.theme.update', 1), [
                 'primary_colour' => '#',
@@ -94,8 +107,8 @@ class GroupThemeControllerTest extends TenantedTestCase
     public function it_returns_ok_response_for_null_values()
     {
         $this
-            ->actingAs($this->resolveActor('admin'))
-            ->from(route('inertia.settings.group'))
+            ->actingAs($this->user)
+            ->from(route('inertia.settings.group', $this->group->id))
             ->followingRedirects()
             ->put(route('inertia.settings.group.theme.update', 1), [
                 'primary_colour' => null,
@@ -126,8 +139,8 @@ class GroupThemeControllerTest extends TenantedTestCase
 
         // Upload File
         $this
-            ->actingAs($this->resolveActor('admin'))
-            ->from(route('inertia.settings.group'))
+            ->actingAs($this->user)
+            ->from(route('inertia.settings.group', $this->group->id))
             ->followingRedirects()
             ->post(route('inertia.settings.group.logo.store', 1), [
                 'logo' => $file,
@@ -142,8 +155,8 @@ class GroupThemeControllerTest extends TenantedTestCase
 
         // Update theme
         $this
-            ->actingAs($this->resolveActor('admin'))
-            ->from(route('inertia.settings.group'))
+            ->actingAs($this->user)
+            ->from(route('inertia.settings.group', $this->group->id))
             ->followingRedirects()
             ->put(route('inertia.settings.group.theme.update', 1), [
                 'primary_colour' => '#A0A0A0',

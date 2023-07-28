@@ -6,7 +6,9 @@ namespace App\Data\Quotes;
 
 use App\Models\Application\QuoteSetting;
 use DateTimeImmutable;
+use Spatie\LaravelData\Attributes\DataCollectionOf;
 use Spatie\LaravelData\Data;
+use Spatie\LaravelData\DataCollection;
 
 class QuoteSettingData extends Data
 {
@@ -15,6 +17,8 @@ class QuoteSettingData extends Data
         public string $user,
         public string $name,
         public string $type,
+        #[DataCollectionOf(ResultData::class)]
+        public DataCollection $results,
         public DateTimeImmutable $createdAt,
         public DateTimeImmutable $updatedAt
     ) {
@@ -27,6 +31,7 @@ class QuoteSettingData extends Data
             $quoteSetting->owner?->username ?: '',
             $quoteSetting->name ?: sprintf('Quote #%s', $quoteSetting->id),
             $quoteSetting->loan_product ?: '',
+            ResultData::fromQuoteSetting($quoteSetting),
             $quoteSetting->created_at,
             $quoteSetting->updated_at
         );

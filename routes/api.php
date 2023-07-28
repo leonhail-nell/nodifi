@@ -30,6 +30,9 @@ use App\Http\Controllers\Api\Proxies\Nodifi\GlassesGuideController;
 use App\Http\Controllers\Api\Proxies\Nodifi\QuoteController;
 use App\Http\Controllers\Api\ServiceabilityCalculatorController;
 use App\Http\Controllers\Api\TransferApplicationController;
+use App\Http\Controllers\Api\Widget\InitializeController;
+use App\Http\Controllers\Api\Widget\RunQuoteController;
+use App\Http\Controllers\Api\Widget\SubmitController;
 use App\Http\Controllers\Api\WisrPartnerController;
 use App\Http\Controllers\ApiDocsController;
 use App\Http\Controllers\ApplicationsController;
@@ -44,10 +47,22 @@ use App\Http\Controllers\SimpleKycPdfReport;
 use App\Http\Controllers\SimpleKycTreeReport;
 use App\Http\Controllers\SupportingDocumentsController;
 use App\Http\Controllers\UsersController;
+use App\Http\Middleware\InitializeTenancyByWidgetSecret;
+use App\Http\Middleware\PreventAccessFromTenantDomains;
 use CloudCreativity\LaravelJsonApi\Facades\JsonApi;
 use Illuminate\Support\Facades\Route;
 use Stancl\Tenancy\Middleware\InitializeTenancyByDomain;
 use Stancl\Tenancy\Middleware\PreventAccessFromCentralDomains;
+
+Route::middleware([
+    InitializeTenancyByWidgetSecret::class,
+    PreventAccessFromTenantDomains::class,
+    'throttle:tenant',
+])->prefix('widget')->name('widget.')->group(function () {
+    Route::post('/initialize', InitializeController::class)->name('initialize');
+    Route::post('/run-quote', RunQuoteController::class)->name('run-quote');
+    Route::post('/submit', SubmitController::class)->name('submit');
+});
 
 Route::middleware([
     InitializeTenancyByDomain::class,

@@ -1,0 +1,17 @@
+[
+    {
+        "lenderSlug": "wisr",
+        "lenderQuoteAlgorithmSlug": "nod-personal-wisr",
+        "name": "Wisr PL",
+        "monthlyPayment": "1346.53",
+        "termInMonths": 36,
+        "interestRate": "3.95",
+        "customerRate": "5.95",
+        "comparisonRate": "5.95",
+        "loanAmount": "30000.00",
+        "originationFee": "1500.00",
+        "bankSetupFee": "795.00",
+        "amountFinanced": "44295.00",
+        "balloon": "0.00"
+    }
+]

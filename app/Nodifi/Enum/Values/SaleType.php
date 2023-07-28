@@ -2,6 +2,8 @@
 
 namespace App\Nodifi\Enum\Values;
 
+use Spatie\TypeScriptTransformer\Attributes\TypeScript;
+
 /**
  * @method static self dealer()
  * @method static self privateSale()
@@ -20,6 +22,7 @@ namespace App\Nodifi\Enum\Values;
  * @method static bool isTopup(int|string $value = null)
  * @method static bool isVariation(int|string $value = null)
  */
+#[TypeScript]
 class SaleType extends Value
 {
 }

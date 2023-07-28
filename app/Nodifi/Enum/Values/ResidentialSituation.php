@@ -2,6 +2,8 @@
 
 namespace App\Nodifi\Enum\Values;
 
+use Spatie\TypeScriptTransformer\Attributes\TypeScript;
+
 /**
  * @method static self mortgageOwnerOccupied()
  * @method static self ownOutright()
@@ -18,7 +20,11 @@ namespace App\Nodifi\Enum\Values;
  * @method static bool isLivingWithParents(int|string $value = null)
  * @method static bool isBoarder(int|string $value = null)
  */
+#[TypeScript]
 class ResidentialSituation extends Value
 {
-    //
+    public function isPropertyOwner(): bool
+    {
+        return $this->isOwnOutright() || $this->isMortgageOwnerOccupied();
+    }
 }

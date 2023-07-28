@@ -72,7 +72,8 @@ Route::middleware(['universal', InitializeTenancyByDomain::class])->group(functi
                     ->parameter('integrations', 'connector');
                 Route::get('settings/user', UserPageController::class)->name('user');
                 Route::put('settings/user/default-group', UserDefaultGroupController::class)->name('user.default-group.update');
-                Route::get('settings/group', GroupPageController::class)->name('group');
+                Route::get('settings/group', [GroupPageController::class, 'index'])->name('group.index');
+                Route::get('settings/group/{group}', GroupPageController::class)->name('group');
                 Route::put('settings/group/{group}/widget', [GroupWidgetController::class, 'update'])->name('group.widget.update');
                 Route::put('settings/group/{group}/top-lenders', GroupTopSixLendersController::class)->name('group.top-six-lenders.update');
                 Route::post('/settings/group/{group}/logo', [GroupLogoController::class, 'store'])->name('group.logo.store');

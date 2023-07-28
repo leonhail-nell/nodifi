@@ -1,0 +1,83 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Data\Quotes;
+
+use App\Models\Application\LenderQuoteAlgorithm;
+use App\Models\Application\QuoteSetting;
+use App\Nodifi\Money\Money;
+use Illuminate\Support\Arr;
+use Spatie\LaravelData\Data;
+use Spatie\LaravelData\DataCollection;
+
+class ResultData extends Data
+{
+    public function __construct(
+        public string $lenderSlug,
+        public string $lenderQuoteAlgorithmSlug,
+        public string $name,
+        public Money $monthlyPayment,
+        public int $termInMonths,
+        public string $interestRate,
+        public string $customerRate,
+        public string $comparisonRate,
+        public Money $loanAmount,
+        public Money $originationFee,
+        public Money $bankSetupFee,
+        public Money $amountFinanced,
+        public Money $balloon
+    ) {
+    }
+
+    /**
+     * @return \Spatie\LaravelData\DataCollection<array-key, \App\Data\Quotes\ResultData>
+     */
+    public static function fromQuoteSetting(QuoteSetting $quoteSetting): DataCollection
+    {
+        if (is_null($results = data_get($quoteSetting, 'quote.results'))) {
+            return new DataCollection(static::class, []);
+        }
+
+        if (is_null($decoded = json_decode($results, true))) {
+            return new DataCollection(static::class, []);
+        }
+
+        $lenderQuoteAlgorithms = LenderQuoteAlgorithm::with('lender')->get();
+
+        return static::collection(
+            collect(data_get($decoded, 'lenders'))
+                ->where('quotable', 'Yes')
+                ->map(fn ($data, $lenderQuoteAlgorithmSlug) => static::fromQuoteResultArray(
+                    $lenderQuoteAlgorithmSlug,
+                    $lenderQuoteAlgorithms->firstWhere('slug', $lenderQuoteAlgorithmSlug)?->lender->slug ?: '',
+                    $quoteSetting->amount_required,
+                    $data,
+                ))
+                ->values()
+        );
+    }
+
+    private static function fromQuoteResultArray(
+        string $lenderQuoteAlgorithmSlug,
+        string $lenderSlug,
+        float $amountRequired,
+        array $quoteResultLender
+    ): ResultData {
+        return new self(
+            $lenderSlug,
+            $lenderQuoteAlgorithmSlug,
+            Arr::get($quoteResultLender, 'name'),
+            Money::make(Arr::get($quoteResultLender, 'actual-payment.monthly-payment')),
+            intval(Arr::get($quoteResultLender, 'actual-payment.term-in-months'), 0),
+            bcmul(strval(Arr::get($quoteResultLender, 'actual-payment.base-rate')), '1', 2),
+            bcmul(strval(Arr::get($quoteResultLender, 'actual-payment.customer-rate')), '1', 2),
+            bcmul(strval(Arr::get($quoteResultLender, 'actual-payment.comparison-rate')), '1', 2),
+            Money::make($amountRequired),
+            Money::make(Arr::get($quoteResultLender, 'actual-payment.broker-fee')),
+            Money::make(Arr::get($quoteResultLender, 'actual-payment.bank-fees')),
+            Money::make(Arr::get($quoteResultLender, 'actual-payment.naf')),
+            Money::make(Arr::get($quoteResultLender, 'actual-payment.balloon'))
+        );
+    }
+}

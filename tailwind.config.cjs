@@ -193,6 +193,10 @@ module.exports = {
           950: 'rgb(var(--tertiary-color-tw-950) / <alpha-value>)',
         },
       },
+      screens: {
+        xs: '460px',
+      },
     },
   },
+  plugins: [require('@tailwindcss/container-queries')],
 };

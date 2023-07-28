@@ -19,12 +19,13 @@ class GroupLogoControllerTest extends TenantedTestCase
     public function it_returns_error_with_file_size_under_1_byte()
     {
         $file = UploadedFile::fake()->create('group_logo.png', 0);
+        $user = $this->resolveActor('group_app_manager');
 
         $this
-            ->actingAs($this->resolveActor('admin'))
-            ->from(route('inertia.settings.group'))
+            ->actingAs($user)
+            ->from(route('inertia.settings.group', $user->groups->first()->id))
             ->followingRedirects()
-            ->post(route('inertia.settings.group.logo.store', 1), [
+            ->post(route('inertia.settings.group.logo.store', $user->groups->first()->id), [
                 'logo' => $file,
             ])
             ->assertInertia(fn (AssertableInertia $page) => $page
@@ -37,12 +38,13 @@ class GroupLogoControllerTest extends TenantedTestCase
     public function it_returns_error_with__file_size_over_2_megabyte()
     {
         $file = UploadedFile::fake()->create('group_logo.png', 2000001);
+        $user = $this->resolveActor('group_app_manager');
 
         $this
-            ->actingAs($this->resolveActor('admin'))
-            ->from(route('inertia.settings.group'))
+            ->actingAs($user)
+            ->from(route('inertia.settings.group', $user->groups->first()->id))
             ->followingRedirects()
-            ->post(route('inertia.settings.group.logo.store', 1), [
+            ->post(route('inertia.settings.group.logo.store', $user->groups->first()->id), [
                 'logo' => $file,
             ])
             ->assertInertia(fn (AssertableInertia $page) => $page
@@ -57,12 +59,13 @@ class GroupLogoControllerTest extends TenantedTestCase
         Storage::fake();
 
         $file = UploadedFile::fake()->create('group_logo.png', 500);
+        $user = $this->resolveActor('group_app_manager');
 
         $this
-            ->actingAs($this->resolveActor('admin'))
-            ->from(route('inertia.settings.group'))
+            ->actingAs($user)
+            ->from(route('inertia.settings.group', $user->groups->first()->id))
             ->followingRedirects()
-            ->post(route('inertia.settings.group.logo.store', 1), [
+            ->post(route('inertia.settings.group.logo.store', $user->groups->first()->id), [
                 'logo' => $file,
             ])
             ->assertOk()
@@ -82,12 +85,13 @@ class GroupLogoControllerTest extends TenantedTestCase
         Storage::fake();
 
         $file = UploadedFile::fake()->create('group_logo.png', 500);
+        $user = $this->resolveActor('group_app_manager');
 
         $this
-            ->actingAs($this->resolveActor('admin'))
-            ->from(route('inertia.settings.group'))
+            ->actingAs($user)
+            ->from(route('inertia.settings.group', $user->groups->first()->id))
             ->followingRedirects()
-            ->post(route('inertia.settings.group.logo.store', 1), [
+            ->post(route('inertia.settings.group.logo.store', $user->groups->first()->id), [
                 'logo' => $file,
             ])
             ->assertOk()
@@ -99,10 +103,10 @@ class GroupLogoControllerTest extends TenantedTestCase
             );
 
         $this
-            ->actingAs($this->resolveActor('admin'))
-            ->from(route('inertia.settings.group'))
+            ->actingAs($user)
+            ->from(route('inertia.settings.group', $user->groups->first()->id))
             ->followingRedirects()
-            ->delete(route('inertia.settings.group.logo.store', 1))
+            ->delete(route('inertia.settings.group.logo.store', $user->groups->first()->id))
             ->assertOk()
             ->assertInertia(fn (AssertableInertia $page) => $page
                 ->component('Settings/GroupSettingsPage')

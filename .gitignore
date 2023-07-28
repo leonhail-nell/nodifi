@@ -17,6 +17,7 @@ resources/js/routes.json
 /public/release
 /public/storage
 /public/vendor/xhprof
+/public/widget
 /storage/*.key
 /storage/tenant*
 /vendor

@@ -1,0 +1,15 @@
+kind_id: 2-2
+loan_type: 'Asset Finance'
+lead_purpose: 'Boat Loan'
+finance_for_business_purposes: 'Yes'
+requested_term_months: 24
+sale_type: Dealer
+quoted_lender_selected: 'First Mac'
+quoted_term_months: 72
+quoted_monthly_payments: 560.5
+quoted_naf: 30400.0
+quoted_balloon: 0.0
+quoted_base_rate: 7.59
+quoted_customer_rate: 9.59
+quoted_bank_fees: 400.0
+quoted_broker_fee: 0.0

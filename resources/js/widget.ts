@@ -1,0 +1,20 @@
+import '@/../css/widget.css';
+import { getElementAttribute } from '@/Services/widget';
+import PrimeVue from 'primevue/config';
+import 'primevue/resources/primevue.min.css';
+import Tooltip from 'primevue/tooltip';
+import { createApp } from 'vue';
+import WebFont from 'webfontloader';
+import '../../public/css/themes/lara-light/theme.css';
+import Widget from './Components/MyLeadGenerator/Widget.vue';
+
+WebFont.load({
+  google: {
+    families: ['Poppins'],
+  },
+});
+
+const app = createApp(Widget).directive('tooltip', Tooltip).use(PrimeVue, { ripple: true });
+app.config.globalProperties.window = window;
+
+app.mount(getElementAttribute());

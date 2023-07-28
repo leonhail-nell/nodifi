@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Tests\Feature\Controllers\Pages\Settings;
 
 use App\Models\Application\Group;
+use App\User;
 use Inertia\Testing\AssertableInertia;
 use Tests\TenantedTestCase;
 
@@ -13,6 +14,18 @@ use Tests\TenantedTestCase;
  */
 class GroupWidgetControllerTest extends TenantedTestCase
 {
+    private User $user;
+
+    private Group $group;
+
+    protected function setUp(): void
+    {
+        parent::setUp();
+
+        $this->user = $this->resolveActor('group_app_manager');
+        $this->group = $this->user->groups->first();
+    }
+
     /** @test */
     public function it_returns_ok_response()
     {
@@ -20,8 +33,8 @@ class GroupWidgetControllerTest extends TenantedTestCase
         $customerDiscountRate = 1.0;
 
         $this
-            ->actingAs($this->resolveActor('admin'))
-            ->from(route('inertia.settings.group'))
+            ->actingAs($this->user)
+            ->from(route('inertia.settings.group', $this->group->id))
             ->followingRedirects()
             ->put(route('inertia.settings.group.widget.update', 1), [
                 'origination_fee' => $originationFee,
@@ -49,7 +62,7 @@ class GroupWidgetControllerTest extends TenantedTestCase
 
         $this
             ->actingAs($this->resolveActor('user'))
-            ->from(route('inertia.settings.group'))
+            ->from(route('inertia.settings.group', $this->group->id))
             ->followingRedirects()
             ->put(route('inertia.settings.group.widget.update', 1), [
                 'origination_fee' => $originationFee,
@@ -67,8 +80,8 @@ class GroupWidgetControllerTest extends TenantedTestCase
     public function it_returns_errors_when_request_not_valid()
     {
         $this
-            ->actingAs($this->resolveActor('admin'))
-            ->from(route('inertia.settings.group'))
+            ->actingAs($this->user)
+            ->from(route('inertia.settings.group', $this->group->id))
             ->followingRedirects()
             ->put(route('inertia.settings.group.widget.update', 1), [
                 'origination_fee' => 9000,
@@ -91,8 +104,8 @@ class GroupWidgetControllerTest extends TenantedTestCase
     public function it_returns_errors_when_request_values_null()
     {
         $this
-            ->actingAs($this->resolveActor('admin'))
-            ->from(route('inertia.settings.group'))
+            ->actingAs($this->user)
+            ->from(route('inertia.settings.group', $this->group->id))
             ->followingRedirects()
             ->put(route('inertia.settings.group.widget.update', 1), [
                 'origination_fee' => null,

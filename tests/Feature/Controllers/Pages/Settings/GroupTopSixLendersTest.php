@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Tests\Feature\Controllers\Pages\Settings;
 
 use App\Models\Application\Group;
+use App\User;
 use Inertia\Testing\AssertableInertia;
 use Tests\TenantedTestCase;
 
@@ -13,12 +14,24 @@ use Tests\TenantedTestCase;
  */
 class GroupTopSixLendersTest extends TenantedTestCase
 {
+    private User $user;
+
+    private Group $group;
+
+    protected function setUp(): void
+    {
+        parent::setUp();
+
+        $this->user = $this->resolveActor('group_app_manager');
+        $this->group = $this->user->groups->first();
+    }
+
     /** @test */
     public function it_returns_valid_response_with_success_notification()
     {
         $this
-            ->actingAs($this->resolveActor('admin'))
-            ->from(route('inertia.settings.group'))
+            ->actingAs($this->user)
+            ->from(route('inertia.settings.group', $this->group->id))
             ->followingRedirects()
             ->put(route('inertia.settings.group.top-six-lenders.update', 1), [
                 'lenders' => [
@@ -44,8 +57,8 @@ class GroupTopSixLendersTest extends TenantedTestCase
     public function it_returns_error_with_less_than_six_lenders()
     {
         $this
-            ->actingAs($this->resolveActor('admin'))
-            ->from(route('inertia.settings.group'))
+            ->actingAs($this->user)
+            ->from(route('inertia.settings.group', $this->group->id))
             ->followingRedirects()
             ->put(route('inertia.settings.group.top-six-lenders.update', 1), [
                 'lenders' => [
@@ -64,8 +77,8 @@ class GroupTopSixLendersTest extends TenantedTestCase
     public function it_returns_error_with_more_than_six_lenders()
     {
         $this
-            ->actingAs($this->resolveActor('admin'))
-            ->from(route('inertia.settings.group'))
+            ->actingAs($this->user)
+            ->from(route('inertia.settings.group', $this->group->id))
             ->followingRedirects()
             ->put(route('inertia.settings.group.top-six-lenders.update', 1), [
                 'lenders' => [
@@ -90,8 +103,8 @@ class GroupTopSixLendersTest extends TenantedTestCase
     public function it_returns_error_with_lender_that_does_not_exist()
     {
         $this
-            ->actingAs($this->resolveActor('admin'))
-            ->from(route('inertia.settings.group'))
+            ->actingAs($this->user)
+            ->from(route('inertia.settings.group', $this->group->id))
             ->followingRedirects()
             ->put(route('inertia.settings.group.top-six-lenders.update', 1), [
                 'lenders' => [

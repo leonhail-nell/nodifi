@@ -7,6 +7,7 @@ use App\Jobs\Salesforce\FlowCompleted;
 use App\Jobs\Salesforce\LeadCompleted;
 use App\Jobs\Salesforce\Nectar\LeadCompleted as NectarLeadCompleted;
 use App\Jobs\Salesforce\ScenarioCompleted;
+use App\Nodifi\Enum\Values\Form;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Events\Dispatcher;
 use Illuminate\Support\Facades\Log;
@@ -94,6 +95,7 @@ class SalesforceEventSubscriber implements ShouldQueue
             case 'Agility Referral':
             case 'Car Buyers':
             case 'Dealercell':
+            case Form::myLeadGeneratorAssetFinance()->value:
                 LeadCompleted::dispatch($event);
                 break;
 

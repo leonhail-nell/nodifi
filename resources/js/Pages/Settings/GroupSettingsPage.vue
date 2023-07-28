@@ -6,7 +6,6 @@ import { isLogo } from '@/Services/logo';
 import { Head, router, useForm } from '@inertiajs/vue3';
 import useVuelidate from '@vuelidate/core';
 import { between, helpers, minLength, required } from '@vuelidate/validators';
-import { get, isDefined, set } from '@vueuse/core';
 import { sortBy } from 'lodash';
 import { route } from 'momentum-trail';
 import Button from 'primevue/button';
@@ -17,45 +16,39 @@ import InputMask from 'primevue/inputmask';
 import InputNumber from 'primevue/inputnumber';
 import MultiSelect from 'primevue/multiselect';
 import Textarea from 'primevue/textarea';
-import { onBeforeMount, ref, watch } from 'vue';
+import { onBeforeMount, ref } from 'vue';
 
 const { user, tenant } = useSharedData();
 
 const props = defineProps<{
   lenders: App.Data.Applications.LenderData[];
-  groups: App.Data.Groups.GroupData[];
+  accessibleGroups: App.Data.Groups.GroupData[];
+  group: { groupData: App.Data.Groups.GroupData; widgetScript: string };
+  widgetScript?: string;
 }>();
 
 const isLoading = ref(false);
-const selectedGroup = ref<App.Data.Groups.GroupData | null>(getInitialGroup() ?? null);
+const selectedGroup = ref(props.group.groupData);
 
 onBeforeMount(() => {
-  setColours(getInitialGroup());
-  topSixLendersForm.lenders = get(selectedGroup)?.topSixLenders ?? [];
-  widgetForm.origination_fee = get(selectedGroup)?.widget?.originationFee ?? null;
-  widgetForm.customer_discount_rate = get(selectedGroup)?.widget?.customerDiscountRate ?? null;
+  setColours(props.group.groupData);
+  topSixLendersForm.lenders = props.group.groupData.topSixLenders ?? [];
+  widgetForm.origination_fee = props.group.groupData.widget?.originationFee ?? null;
+  widgetForm.customer_discount_rate = props.group.groupData.widget?.customerDiscountRate ?? null;
 });
-
-watch(props, () => {
-  set(selectedGroup, props.groups.find((group) => get(selectedGroup)?.id === group.id) ?? null);
-});
-
-watch(selectedGroup, () => {
-  if (isDefined(selectedGroup)) {
-    setColours(get(selectedGroup));
-    topSixLendersForm.lenders = get(selectedGroup).topSixLenders;
-  }
-});
-
-function getInitialGroup(): App.Data.Groups.GroupData | undefined {
-  return user.defaultGroup ?? props.groups[0];
-}
 
 function onSelectGroup(selectedGroup: App.Data.Groups.GroupData) {
   setColours(selectedGroup);
-  topSixLendersForm.lenders = get(selectedGroup)?.topSixLenders;
-  widgetForm.origination_fee = get(selectedGroup)?.widget?.originationFee ?? null;
-  widgetForm.customer_discount_rate = get(selectedGroup)?.widget?.customerDiscountRate ?? null;
+  topSixLendersForm.lenders = selectedGroup.topSixLenders;
+  widgetForm.origination_fee = selectedGroup.widget?.originationFee ?? null;
+  widgetForm.customer_discount_rate = selectedGroup.widget?.customerDiscountRate ?? null;
+
+  router.visit(route('inertia.settings.group', selectedGroup.id), {
+    method: 'get',
+    preserveScroll: true,
+    preserveState: true,
+    only: ['widgetScript'],
+  });
 }
 
 const topSixLendersRules = {
@@ -71,15 +64,13 @@ const topSixLendersForm = useForm<{ lenders: App.Data.Applications.LenderData[] 
 const vTopSixLendersForm = useVuelidate(topSixLendersRules, topSixLendersForm);
 
 async function onSaveLenders() {
-  if (!(await get(vTopSixLendersForm).$validate())) {
+  if (!(await vTopSixLendersForm.value.$validate())) {
     return;
   }
-  topSixLendersForm.put(route('inertia.settings.group.top-six-lenders.update', get(selectedGroup)?.id), {
+  topSixLendersForm.put(route('inertia.settings.group.top-six-lenders.update', selectedGroup.value.id), {
     preserveScroll: true,
-    onStart: () => set(isLoading, true),
-    onSuccess: () => {
-      set(isLoading, false);
-    },
+    onStart: () => (isLoading.value = true),
+    onSuccess: () => (isLoading.value = false),
   });
 }
 
@@ -150,27 +141,25 @@ function onResetColours() {
     .transform(() => {
       return { primary_colour: null, secondary_colour: null, tertiary_colour: null };
     })
-    .put(route('inertia.settings.group.theme.update', get(selectedGroup)?.id), {
+    .put(route('inertia.settings.group.theme.update', selectedGroup.value.id), {
       preserveScroll: true,
-      onStart: () => set(isLoading, true),
+      onStart: () => (isLoading.value = true),
       onSuccess: () => {
-        set(isLoading, false);
+        isLoading.value = false;
         setColours();
       },
     });
 }
 
 async function onUpdateColours() {
-  if (!(await get(vTheme).$validate())) {
+  if (!(await vTheme.value.$validate())) {
     return;
   }
-  themeForm.put(route('inertia.settings.group.theme.update', get(selectedGroup)?.id), {
+  themeForm.put(route('inertia.settings.group.theme.update', selectedGroup.value?.id), {
     preserveScroll: true,
     only: ['groups'],
-    onStart: () => set(isLoading, true),
-    onSuccess: () => {
-      set(isLoading, false);
-    },
+    onStart: () => (isLoading.value = true),
+    onSuccess: () => (isLoading.value = false),
   });
 }
 
@@ -179,16 +168,14 @@ async function onUploadLogo(event: FileUploadUploaderEvent) {
     const file = event.files[0];
     if (file) {
       router.post(
-        route('inertia.settings.group.logo.store', get(selectedGroup)?.id),
+        route('inertia.settings.group.logo.store', selectedGroup.value?.id),
         {
           logo: event.files[0],
         },
         {
           preserveScroll: true,
-          onStart: () => set(isLoading, true),
-          onSuccess: () => {
-            set(isLoading, false);
-          },
+          onStart: () => (isLoading.value = true),
+          onSuccess: () => (isLoading.value = false),
         }
       );
     }
@@ -196,28 +183,24 @@ async function onUploadLogo(event: FileUploadUploaderEvent) {
 }
 
 function onResetLogo() {
-  if (get(selectedGroup)?.logoUrl) {
-    router.delete(route('inertia.settings.group.logo.destroy', get(selectedGroup)?.id), {
+  if (selectedGroup.value?.logoUrl) {
+    router.delete(route('inertia.settings.group.logo.destroy', selectedGroup.value?.id), {
       preserveScroll: true,
-      onStart: () => set(isLoading, true),
-      onSuccess: () => {
-        set(isLoading, false);
-      },
+      onStart: () => (isLoading.value = true),
+      onSuccess: () => (isLoading.value = false),
     });
   }
 }
 
 async function onUpdateWidgetSettings() {
-  if (!(await get(vWidget).$validate())) {
+  if (!(await vWidget.value.$validate())) {
     return;
   }
-  widgetForm.put(route('inertia.settings.group.widget.update', get(selectedGroup)?.id), {
+  widgetForm.put(route('inertia.settings.group.widget.update', selectedGroup.value?.id), {
     preserveScroll: true,
     only: ['groups'],
-    onStart: () => set(isLoading, true),
-    onSuccess: () => {
-      set(isLoading, false);
-    },
+    onStart: () => (isLoading.value = true),
+    onSuccess: () => (isLoading.value = false),
   });
 }
 </script>
@@ -251,7 +234,7 @@ async function onUpdateWidgetSettings() {
               <Dropdown
                 class="w-full"
                 v-model="selectedGroup"
-                :options="groups"
+                :options="accessibleGroups"
                 option-label="name"
                 @update:model-value="onSelectGroup"
               />
@@ -516,7 +499,7 @@ async function onUpdateWidgetSettings() {
                   </div>
                 </div>
 
-                <div class="col-span-full">
+                <div v-if="user.userSettings.bid === false" class="col-span-full">
                   <label for="current-password" class="block text-sm font-medium leading-6 text-black"
                     >Customer Discount Rate</label
                   >
@@ -544,7 +527,7 @@ async function onUpdateWidgetSettings() {
                     >Widget Embed Link</label
                   >
                   <div class="col-span-2 mt-2 flex items-end">
-                    <Textarea class="resize-none" rows="5" cols="80" readonly />
+                    <Textarea class="w-full resize-none !font-mono" disabled :value="group.widgetScript" rows="5" />
                   </div>
                 </div>
 

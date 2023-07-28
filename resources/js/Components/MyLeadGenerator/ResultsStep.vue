@@ -1,0 +1,205 @@
+<script setup lang="ts">
+import { useCarouselResponsive } from '@/Composables/MyLeadGenerator/useCarouselResponsive';
+import { isLogo } from '@/Services/logo';
+import { LoanTerms, StepNames } from '@/Types/MyLeadGenerator';
+import useVuelidate from '@vuelidate/core';
+import { between, helpers, required } from '@vuelidate/validators';
+import { MaybeComputedElementRef } from '@vueuse/core';
+import currency from 'currency.js';
+import Button from 'primevue/button';
+import Carousel from 'primevue/carousel';
+import Dropdown from 'primevue/dropdown';
+import InputNumber from 'primevue/inputnumber';
+import ProgressSpinner from 'primevue/progressspinner';
+import { ref, watchEffect } from 'vue';
+import { Logo } from '..';
+
+const props = defineProps<{
+  title: string;
+  quotes: App.Data.Quotes.ResultData[];
+  defaultAmount: number;
+  defaultTerm: number;
+  isLoading: boolean | undefined;
+  widgetContainerRef: MaybeComputedElementRef;
+}>();
+
+const emits = defineEmits<{
+  (e: 'onClickRecalculate', { loanAmount, term, balloon }: { loanAmount: number; term: number; balloon: number }): void;
+}>();
+
+const resultsLoanTermOptions = LoanTerms;
+const resultsLoanAmount = ref(props.defaultAmount);
+const resultsLoanTerm = ref(props.defaultTerm);
+const resultsBalloon = ref(0);
+const quote = ref<App.Data.Quotes.ResultData>();
+const { renderComponent, visible } = useCarouselResponsive(props.widgetContainerRef, 3);
+
+watchEffect(() => {
+  resultsLoanAmount.value = props.defaultAmount;
+  resultsLoanTerm.value = props.defaultTerm;
+});
+
+const rules = {
+  resultsLoanAmount: {
+    required: helpers.withMessage('Please enter a loan amount.', required),
+    between: helpers.withMessage('Please enter a loan amount between 5,000 and 10,000,000.', between(500, 10000000)),
+  },
+  resultsLoanTerm: { required: helpers.withMessage('Please select a loan term.', required) },
+  resultsBalloon: { required: helpers.withMessage('Please enter a balloon amount.', required) },
+  quote: { required: helpers.withMessage('Please select a quote.', required) },
+};
+
+const v = useVuelidate(
+  rules,
+  {
+    resultsLoanAmount,
+    resultsLoanTerm,
+    resultsBalloon,
+    quote,
+  },
+  { $registerAs: StepNames.results }
+);
+
+function onClickQuote(clickedQuote: App.Data.Quotes.ResultData) {
+  quote.value = clickedQuote;
+}
+
+function onClickRecalculate() {
+  return emits('onClickRecalculate', {
+    loanAmount: resultsLoanAmount.value,
+    term: resultsLoanTerm.value,
+    balloon: resultsBalloon.value,
+  });
+}
+</script>
+
+<template>
+  <div>
+    <div class="nd-flex nd-flex-col nd-items-center">
+      <h1 class="nd-mb-5 nd-text-3xl nd-font-bold nd-leading-10 nd-text-primary-500">
+        {{ title }}
+      </h1>
+      <div class="nd-grid nd-w-full nd-grid-cols-1 @3xl:nd-grid-cols-3 nd-gap-3 nd-px-8 @3xl:nd-px-28">
+        <div class="nd-w-full">
+          <div class="nd-mb-3 nd-text-center">Amount</div>
+          <InputNumber
+            v-model="resultsLoanAmount"
+            class="nd-w-full"
+            placeholder="$"
+            input-id="currency-aud"
+            mode="currency"
+            currency="AUD"
+            locale="en-AU"
+            :max="10000000"
+            :min="5000"
+            :max-fraction-digits="0"
+            @blur="v.resultsLoanAmount.$touch"
+          />
+          <small class="p-error" id="input-error">{{ v.resultsLoanAmount.$errors[0]?.$message || '&nbsp;' }}</small>
+        </div>
+        <div class="nd-w-full">
+          <div class="nd-mb-3 nd-text-center">Term</div>
+          <Dropdown
+            v-model="resultsLoanTerm"
+            :options="resultsLoanTermOptions"
+            option-label="label"
+            option-value="value"
+            class="nd-w-full"
+            @blur="v.resultsLoanTerm.$touch"
+          />
+          <small class="p-error" id="input-error">{{ v.resultsLoanTerm.$errors[0]?.$message || '&nbsp;' }}</small>
+        </div>
+        <div class="nd-w-full">
+          <div class="nd-mb-3 nd-text-center">Balloon</div>
+          <InputNumber
+            v-model="resultsBalloon"
+            class="nd-w-full"
+            placeholder="$"
+            input-id="currency-aud"
+            mode="currency"
+            currency="AUD"
+            locale="en-AU"
+            :max="8000"
+            :min="0"
+            :max-fraction-digits="0"
+            @blur="v.resultsBalloon.$touch"
+          />
+          <small class="p-error" id="input-error">{{ v.resultsBalloon.$errors[0]?.$message || '&nbsp;' }}</small>
+        </div>
+      </div>
+      <div class="nd-mb-4 nd-px-8 @3xl:nd-px-24">
+        <Button @click="onClickRecalculate()" label="Recalculate" :loading="isLoading"></Button>
+      </div>
+      <div class="nd-h-full nd-w-full">
+        <div v-if="quotes.length === 0" class="nd-bg-primary-500 nd-rounded-md nd-text-white nd-p-6">
+          No quotes returned for the details provided.
+        </div>
+        <Carousel
+          v-if="quotes.length > 0 && renderComponent"
+          :value="quotes"
+          :num-visible="visible"
+          :num-scroll="1"
+          show-navigators
+        >
+          <template #item="{ data }">
+            <div
+              class="nd-m-2 nd-rounded-md nd-bg-white nd-drop-shadow nd-p-4 nd-text-center nd-relative nd-min-w-60"
+              @click="onClickQuote(data)"
+              :class="[quote?.lenderSlug === data.lenderSlug && '!nd-outline !nd-outline-4 !nd-outline-primary-200']"
+            >
+              <div
+                v-if="isLoading"
+                class="nd-bg-gray-200/60 nd-h-full nd-w-full nd-absolute nd-z-50 nd-top-0 nd-left-0 nd-rounded-md nd-grid nd-place-content-center"
+              >
+                <ProgressSpinner class="!nd-h-24 !nd-w-24" stroke-width="'1'" />
+              </div>
+              <div class="nd-h-20 nd-grid nd-place-content-center">
+                <div class="nd-flex nd-w-32 nd-align-center nd-justify-center nd-text-center">
+                  <Logo :logo="isLogo(data.lenderSlug) ? data.lenderSlug : 'nodifi'" />
+                </div>
+              </div>
+              <div class="nd-m-2 nd-rounded-lg nd-bg-primary-100 nd-p-2 fixed">
+                <div class="nd-font-bold">${{ data.monthlyPayment }} per month</div>
+                <div class="nd-font-extralight">over {{ data.termInMonths }} months</div>
+              </div>
+              <div>
+                <div class="nd-my-4">
+                  <div class="nd-mb-1 nd-text-sm nd-font-thin nd-tracking-wide">Interest Rate</div>
+                  <div class="nd-mb-1 nd-font-light">{{ data.interestRate }}%</div>
+                </div>
+                <div class="nd-my-4">
+                  <div class="nd-mb-1 nd-text-sm nd-font-thin nd-tracking-wide">Comparison Rate</div>
+                  <div class="nd-mb-1 nd-font-light">{{ data.comparisonRate }}%</div>
+                </div>
+                <div class="nd-my-4">
+                  <div class="nd-mb-1 nd-text-sm nd-font-thin nd-tracking-wide">Loan Amount</div>
+                  <div class="nd-mb-1 nd-font-light">{{ currency(data.loanAmount).format() }}</div>
+                </div>
+                <div class="nd-my-4">
+                  <div class="nd-mb-1 nd-text-sm nd-font-thin nd-tracking-wide">Origination Fee</div>
+                  <div class="nd-mb-1 nd-font-light">{{ currency(data.originationFee).format() }}</div>
+                </div>
+                <div class="nd-my-4">
+                  <div class="nd-mb-1 nd-text-sm nd-font-thin nd-tracking-wide">Bank Setup Fees</div>
+                  <div class="nd-mb-1 nd-font-light">{{ currency(data.bankSetupFee).format() }}</div>
+                </div>
+                <div class="nd-my-4">
+                  <div class="nd-mb-1 nd-text-sm nd-font-thin nd-tracking-wide">Amount Financed</div>
+                  <div class="nd-mb-1 nd-font-light">{{ currency(data.amountFinanced).format() }}</div>
+                </div>
+                <div>
+                  <Button severity="warning" class="!nd-justify-center">
+                    <div class="!nd-font-bold nd-min-w-24">Select</div>
+                  </Button>
+                </div>
+              </div>
+            </div>
+          </template>
+        </Carousel>
+      </div>
+      <div class="nd-mt-2 nd-mb-6">
+        <small class="p-error" id="input-error">{{ v.quote.$errors[0]?.$message || '&nbsp;' }}</small>
+      </div>
+    </div>
+  </div>
+</template>

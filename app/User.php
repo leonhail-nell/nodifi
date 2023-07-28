@@ -389,4 +389,9 @@ class User extends Authenticatable
     {
         return $this->groups->pluck('id')->contains($groupId);
     }
+
+    public function attachToUsersOnApplicationCreated(): bool
+    {
+        return $this->userSetting?->attach_to_users_on_applications_created === 1;
+    }
 }
