@@ -568,6 +568,7 @@ class CredentialsTest extends TenantedTestCase
             ],
             [
                 'broker-id' => 'the broker id',
+                'aggregator' => 'nodifi',
             ],
         ];
     }

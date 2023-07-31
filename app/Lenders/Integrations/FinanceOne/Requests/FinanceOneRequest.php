@@ -15,7 +15,7 @@ abstract class FinanceOneRequest extends BaseSubmitApplicationRequest
     {
         parent::__construct($application);
 
-        $this->apiKey = config("services.finance-one.{$this->credentials->aggregator}.x-api-key");
+        $this->apiKey = config("services.finance-one.{$this->credentials->aggregator->value}.x-api-key");
     }
 
     public function defaultHeaders(): array

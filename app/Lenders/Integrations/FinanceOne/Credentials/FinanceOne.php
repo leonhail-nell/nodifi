@@ -5,15 +5,17 @@ declare(strict_types=1);
 namespace App\Lenders\Integrations\FinanceOne\Credentials;
 
 use App\Lenders\Credentials\Credentials;
+use App\Lenders\Integrations\FinanceOne\Enum\Aggregator;
 use Illuminate\Support\Arr;
+use Illuminate\Validation\Rule;
 
 /**
- * @property-read  string  $aggregator
+ * @property-read  \App\Lenders\Integrations\FinanceOne\Enum\Aggregator  $aggregator
  * @property-read  string  $brokerId
  */
 class FinanceOne extends Credentials
 {
-    protected string $aggregator;
+    protected Aggregator $aggregator;
 
     protected string $brokerId;
 
@@ -22,7 +24,7 @@ class FinanceOne extends Credentials
     public function __construct(array $credentials = [])
     {
         parent::__construct([
-            'aggregator' => Arr::get($credentials, 'aggregator', 'nodifi'),
+            'aggregator' => Aggregator::tryFrom(Arr::get($credentials, 'aggregator') ?: '') ?: Aggregator::Nodifi,
             'broker-id' => Arr::get($credentials, 'broker-id'),
         ]);
     }
@@ -41,16 +43,23 @@ class FinanceOne extends Credentials
         ]));
     }
 
+    public function makeTester(): CredentialsTester
+    {
+        return new CredentialsTester($this);
+    }
+
     public static function rules(): array
     {
         return [
             'broker-id' => ['required', 'string'],
+            'aggregator' => [Rule::enum(Aggregator::class)],
         ];
     }
 
     public function toArray()
     {
         return [
+            'aggregator' => $this->aggregator->value,
             'broker-id' => $this->brokerId,
         ];
     }
