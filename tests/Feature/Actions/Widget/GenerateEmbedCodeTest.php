@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Tests\Feature\Actions\Widget;
 
 use App\Actions\Widget\GenerateEmbedCode;
+use Illuminate\Support\Facades\Config;
 use Illuminate\Support\Facades\Crypt;
 use RuntimeException;
 use Stancl\Tenancy\Facades\Tenancy;
@@ -22,6 +23,8 @@ class GenerateEmbedCodeTest extends TenantedTestCase
         parent::setUp();
 
         $this->action = app()->make(GenerateEmbedCode::class);
+
+        Config::set(['widget.data_url' => 'http://localhost']);
     }
 
     /** @test */
@@ -35,7 +38,7 @@ class GenerateEmbedCodeTest extends TenantedTestCase
             tenant()
         );
 
-        $this->assertEquals($embedCode, <<<'DOC'
+        $this->assertEquals(<<<'DOC'
 <script
     async defer
     type="module"
@@ -44,7 +47,7 @@ class GenerateEmbedCodeTest extends TenantedTestCase
     data-secret="the-widget-secret"
     src="http://localhost/widget/widget.js"
 ></script>
-DOC);
+DOC, $embedCode);
     }
 
     /** @test */
@@ -57,7 +60,7 @@ DOC);
             $this->resolveActor('admin')->groups->first(),
         );
 
-        $this->assertEquals($embedCode, <<<'DOC'
+        $this->assertEquals(<<<'DOC'
 <script
     async defer
     type="module"
@@ -66,7 +69,7 @@ DOC);
     data-secret="the-widget-secret"
     src="http://localhost/widget/widget.js"
 ></script>
-DOC);
+DOC, $embedCode);
     }
 
     /** @test */

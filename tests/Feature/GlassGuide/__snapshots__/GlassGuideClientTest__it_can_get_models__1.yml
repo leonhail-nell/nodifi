@@ -62,6 +62,9 @@
     code: PRI
     name: PRIUS
 -
+    code: PRE
+    name: 'PROACE EV'
+-
     code: RAV
     name: RAV4
 -
