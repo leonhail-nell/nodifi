@@ -11,11 +11,12 @@ use App\Nodifi\Enum\Values\EmploymentJobStatus;
 use App\Nodifi\Enum\Values\LoanProduct;
 use App\Nodifi\Enum\Values\ResidentialSituation;
 use App\Nodifi\Enum\Values\SaleType;
+use App\User;
 use DateTimeInterface;
 
 interface CanRunQuotes
 {
-    public function userId(): int;
+    public function quoteUser(): User;
 
     public function name(): string;
 

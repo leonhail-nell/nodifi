@@ -17,6 +17,7 @@ use App\Nodifi\Enum\Values\EmploymentJobStatus;
 use App\Nodifi\Enum\Values\LoanProduct;
 use App\Nodifi\Enum\Values\ResidentialSituation;
 use App\Nodifi\Enum\Values\SaleType;
+use App\User;
 use DateTimeInterface;
 use GuzzleHttp\Psr7\Response;
 use Illuminate\Support\Facades\App;
@@ -50,7 +51,7 @@ class RunQuoteTest extends TenantedTestCase
     {
         $result = App::make(RunQuote::class)->__invoke(
             MockCanRunQuotes::make([
-                'user_id' => $this->resolveActor('admin')->id,
+                'quote_user' => $this->resolveActor('admin'),
                 'name' => 'Test Quote.',
                 'loan_product' => LoanProduct::consumerAsset(),
                 'amount_required' => 30000,
@@ -115,9 +116,9 @@ class MockCanRunQuotes implements CanRunQuotes
     {
     }
 
-    public function userId(): int
+    public function quoteUser(): User
     {
-        return $this->params['user_id'];
+        return $this->params['quote_user'];
     }
 
     public function name(): string

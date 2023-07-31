@@ -11,6 +11,7 @@ use App\Nodifi\Enum\Values\EmploymentJobStatus;
 use App\Nodifi\Enum\Values\LoanProduct;
 use App\Nodifi\Enum\Values\ResidentialSituation;
 use App\Nodifi\Enum\Values\SaleType;
+use App\User;
 use DateTimeInterface;
 use Illuminate\Support\Facades\Date;
 
@@ -21,9 +22,9 @@ trait RunsQuotesFromWidget
 {
     private const QUOTE_NAME = 'MyLeadGenerator Asset Finance Widget';
 
-    public function userId(): int
+    public function quoteUser(): User
     {
-        return $this->user()->id;
+        return $this->user();
     }
 
     public function name(): string

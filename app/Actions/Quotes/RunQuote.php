@@ -23,7 +23,7 @@ class RunQuote
     public function __invoke(CanRunQuotes $request)
     {
         $quoteSetting = QuoteSetting::forceCreate([
-            'user_id' => $request->userId(),
+            'user_id' => $request->quoteUser()->id,
             'active' => 1,
             'name' => $request->name(),
             'loan_product' => $request->loanProduct()->value,
@@ -49,12 +49,18 @@ class RunQuote
             'asset_broker' => 0,
             'template' => 1,
             'date_of_birth' => $request->dateOfBirth(),
-            'customer_discount_rate' => $request->customerDiscountPercentage(),
+            'customer_discount_rate' => $this->customerDiscountPercentage($request),
             'requested_broker_fee' => $request->requestedBrokerFee(),
         ]);
 
         $this->proxy->runQuoteSetting($quoteSetting);
 
         return QuoteSettingData::fromQuoteSetting($quoteSetting);
+    }
+
+    private function customerDiscountPercentage(CanRunQuotes $request): float
+    {
+        return $request->quoteUser()->userSetting?->locked_discount
+            ?: $request->customerDiscountPercentage();
     }
 }

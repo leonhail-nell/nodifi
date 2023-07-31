@@ -68,8 +68,8 @@ final class Secrets
             'User in widget secrets is accessed before tenant initialization.'
         ));
 
-        return $this->user ?: tap(
-            User::findOrFail($this->userId),
+        return $this->user?->load('userSetting') ?: tap(
+            User::with('userSetting')->findOrFail($this->userId),
             fn ($user) => $this->user = $user
         );
     }

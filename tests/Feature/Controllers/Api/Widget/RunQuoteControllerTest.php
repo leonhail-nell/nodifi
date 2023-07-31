@@ -168,6 +168,54 @@ class RunQuoteControllerTest extends WidgetControllerTest
             ->tap(fn ($response) => $this->assertEqualsCanonicalizing($errorFields, $response->json()['fields']));
     }
 
+    /**
+     * @test
+     */
+    public function it_sets_customer_discount_percentage_to_widget_settings_value(): void
+    {
+        $this->user->userSetting->update([
+            'bid' => 0,
+            'locked_discount' => null,
+        ]);
+
+        $group = $this->user->groups->first();
+        $group->settings->widget->customerDiscountRate = 1.2;
+        $group->save();
+
+        $this->postJson($this->route, $this->params, [
+            'Authorization' => 'Bearer '.$this->resolveSecret(
+                tenant()->id,
+                $this->user->groups->first()->id,
+                $this->user->id
+            ),
+        ])
+            ->assertCreated();
+
+        $this->assertEquals(1.2, QuoteSetting::first()->customer_discount_rate);
+    }
+
+    /**
+     * @test
+     */
+    public function it_sets_customer_discount_percentage_to_locked_discount_for_bid(): void
+    {
+        $this->user->userSetting->forceFill([
+            'bid' => 1,
+            'locked_discount' => 2.0,
+        ])->save();
+
+        $this->postJson($this->route, $this->params, [
+            'Authorization' => 'Bearer '.$this->resolveSecret(
+                tenant()->id,
+                $this->user->groups->first()->id,
+                $this->user->id
+            ),
+        ])
+            ->assertCreated();
+
+        $this->assertEquals(2.0, QuoteSetting::first()->customer_discount_rate);
+    }
+
     public function itValidatesAQuoteRequestDataProvider(): iterable
     {
         yield 'Negative Amount' => [
