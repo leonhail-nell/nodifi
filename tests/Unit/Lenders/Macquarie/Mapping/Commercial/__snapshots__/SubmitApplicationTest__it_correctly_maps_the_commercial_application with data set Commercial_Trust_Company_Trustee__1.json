@@ -184,7 +184,8 @@
                 "registration_num": "AA123Z",
                 "retail_value": "0.00",
                 "nvic": "0DCN23",
-                "odometer_reading": 5000
+                "odometer_reading": 5000,
+                "use_glasses_flag": true
             }
         }
     ],
@@ -210,7 +211,7 @@
         "state": "SOUTH_AUSTRALIA",
         "term": "36",
         "trade_in": "550.00",
-        "asset_known": "NO",
+        "asset_known": "YES",
         "property_ownership": "YES",
         "lvr_band": "BAND_A",
         "payout_amount": "1000.00",

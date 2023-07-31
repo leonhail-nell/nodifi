@@ -20,7 +20,7 @@
     "state": "SOUTH_AUSTRALIA",
     "term": "36",
     "trade_in": "550.00",
-    "asset_known": "NO",
+    "asset_known": "YES",
     "property_ownership": "YES",
     "lvr_band": "BAND_A",
     "payout_amount": "1000.00",

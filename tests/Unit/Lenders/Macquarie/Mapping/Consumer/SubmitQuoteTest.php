@@ -8,6 +8,7 @@ use App\Lenders\Integrations\Macquarie\Actions\ApplicationSubmission\Authenticat
 use App\Lenders\Integrations\Macquarie\Actions\ApplicationSubmission\SubmitQuote as SubmitQuoteAction;
 use App\Lenders\Integrations\Macquarie\DataTransferObjects\SubmitQuote;
 use App\Lenders\Integrations\Macquarie\Enum\FinanceType;
+use App\Lenders\Integrations\Macquarie\Enum\YesNo;
 use Spatie\Snapshots\MatchesSnapshots;
 use Tests\Unit\Lenders\Macquarie\ApplicationSubmission;
 
@@ -83,5 +84,31 @@ final class SubmitQuoteTest extends ApplicationSubmission
 
         $this->assertSame(FinanceType::consumerLoan(), FinanceType::fromNodifi($this->application->calculation->application_type));
         $this->assertArrayNotHasKey('effective_rate', $quote);
+    }
+
+    /**
+     * @test
+     *
+     * @dataProvider nvicProvider
+     */
+    public function it_maps_asset_known_correctly(
+        ?string $nvic,
+        string $expected
+    ): void {
+        $this->application->purchases->first()->update([
+            'nvic' => $nvic,
+        ]);
+
+        $this->assertSame($expected, (string) SubmitQuote::fromLoan($this->application->loan)->toArray()['asset_known']);
+    }
+
+    public function nvicProvider(): array
+    {
+        return [
+            'nvic is not empty' => ['0DCN23', (string) YesNo::yes()],
+            'nvic is empty' => ['', (string) YesNo::no()],
+            'nvic is empty-ish' => ['  ', (string) YesNo::no()],
+            'nvic is null' => [null, (string) YesNo::no()],
+        ];
     }
 }

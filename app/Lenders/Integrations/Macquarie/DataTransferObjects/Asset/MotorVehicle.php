@@ -28,6 +28,8 @@ final class MotorVehicle extends DataTransferObject
 
     public ?int $odometerReading;
 
+    public bool $useGlassesFlag;
+
     public function __construct(array $parameters = [])
     {
         parent::__construct(array_merge($parameters, [
@@ -46,6 +48,7 @@ final class MotorVehicle extends DataTransferObject
             'retailValue' => $purchase->retail_value,
             'nvic' => $purchase->nvic,
             'odometerReading' => $purchase->odometer,
+            'useGlassesFlag' => filled($purchase->nvic),
         ]);
     }
 
@@ -55,6 +58,7 @@ final class MotorVehicle extends DataTransferObject
             array_of_strings(parent::toArray(), except: [
                 'retailValue',
                 'odometerReading',
+                'useGlassesFlag',
             ]),
             ['retailValue' => $this->retailValue->toDecimal()]
         ), 'snake');

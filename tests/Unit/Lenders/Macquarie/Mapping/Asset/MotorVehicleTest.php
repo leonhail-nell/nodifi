@@ -50,6 +50,14 @@ final class MotorVehicleTest extends ApplicationSubmission
             'retail_value' => '0.00',
             'nvic' => null,
             'odometer_reading' => null,
+            'use_glasses_flag' => false,
         ], $motorVehicle);
+    }
+
+    /** @test */
+    public function it_maps_glasses_guide_correctly(): void
+    {
+        $this->assertNotEmpty($this->application->purchases->first()->nvic);
+        $this->assertTrue(MotorVehicle::fromPurchase($this->application->purchases->first())->toArray()['use_glasses_flag']);
     }
 }

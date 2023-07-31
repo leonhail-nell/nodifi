@@ -19,7 +19,7 @@
     "state": "WESTERN_AUSTRALIA",
     "term": "36",
     "trade_in": "15000.00",
-    "asset_known": "NO",
+    "asset_known": "YES",
     "property_ownership": "YES",
     "lvr_band": "BAND_A",
     "payout_amount": "2000.00",

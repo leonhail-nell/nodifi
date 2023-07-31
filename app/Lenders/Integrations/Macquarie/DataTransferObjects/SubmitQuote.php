@@ -48,9 +48,7 @@ final class SubmitQuote extends Quote
             'term' => $loan->lender_submission_fields->termMonths,
             'tradeIn' => $purchase->trade_in_amount,
             'customerRateDiscount' => $loan->customer_discount_rate ?? 0.00,
-            'assetKnown' => ($purchase->purchase_known)
-                            ? YesNo::from($purchase->purchase_known)
-                            : YesNo::no(),
+            'assetKnown' => filled($purchase->nvic) ? YesNo::yes() : YesNo::no(),
             'propertyOwnership' => self::hasPropertyOwnership($loan->application) ? YesNo::yes() : YesNo::no(),
             'lvrBand' => $loan->application->purchases->first()->lender->macquarie->lvrBand,
             'bureauScore' => $loan->application->getPrimaryPerson()->comprehensive_credit_score,

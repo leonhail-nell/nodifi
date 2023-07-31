@@ -322,24 +322,12 @@ class SubmitApplicationTest extends ActualSubmissionTest
 
         $purchase->update([
             'condition' => (string) Condition::new(),
-            'nvic' => '0CWJ23',
-            'year_of_manufacture' => 2023,
-            'odometer_reading' => null,
-        ]);
-
-        $this->it_submits_the_application($this->application);
-    }
-
-    /** @test */
-    public function it_can_submit_used_motor_vehicle_with_nvic(): void
-    {
-        $purchase = $this->application->purchases->first();
-
-        $purchase->update([
-            'condition' => (string) Condition::used(),
             'nvic' => '06E719',
             'year_of_manufacture' => 2019,
-            'odometer_reading' => 1000,
+            'odometer' => null,
+            'variant' => null,
+            'model' => null,
+            'make' => null,
         ]);
 
         $this->it_submits_the_application($this->application);
