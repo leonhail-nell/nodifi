@@ -281,6 +281,100 @@ class LenderFlowServiceTest extends TenantedTestCase
             ]);
     }
 
+    /** @test */
+    public function it_resolves_the_application_lender_flow_even_null_value_for_lender_submission_connector_type_id(): void
+    {
+        Passport::actingAs($actor = $this->resolveActor('admin'));
+
+        $application = Application::factory()
+            ->consumerIndividual()
+            ->withLoanSelectedLenderPlentiAsset()
+            ->create([
+                'owner_user_id' => $actor->id,
+            ]);
+
+        Connector::factory()->active()->plentiSecured()->create([
+            'owner_user_id' => $actor->id,
+        ]);
+
+        $application->loan->forceFill([
+            'actual_lender_id' => Lender::where('slug', LenderSlug::Plenti->value)->value('id'),
+        ])->save();
+
+        $application->selectionLenderQuoteAlgorithm()->forceFill([
+            'lender_submission_connector_type_id' => null,
+        ])->save();
+
+        $this
+            ->postJson(route('run-service', 'lender-flow'), [
+                'application' => $application->guid,
+            ])
+            ->assertOk()
+            ->assertJsonFragment([
+                'flow' => 'lender-submission-plenti',
+            ]);
+    }
+
+    /** @test */
+    public function it_handles_no_actual_lender_selected(): void
+    {
+        Event::fake(TriggeredService::class);
+
+        Passport::actingAs($actor = $this->resolveActor('admin'));
+
+        $application = Application::factory()
+            ->consumerIndividual()
+            ->withLoanSelectedLenderPlentiAsset()
+            ->create([
+                'owner_user_id' => $actor->id,
+            ]);
+
+        Connector::factory()->active()->plentiSecured()->create([
+            'owner_user_id' => $actor->id,
+        ]);
+
+        $this
+            ->postJson(route('run-service', 'lender-flow'), [
+                'application' => $application->guid,
+            ])
+            ->assertStatus(422)
+            ->assertJson([
+                'message' => CredentialsException::noLenderSelected()->getMessage(),
+            ]);
+
+        Event::assertDispatched(
+            TriggeredService::class,
+            fn (TriggeredService $event) => $event->eventName === 'run.lenderFlow'
+        );
+    }
+
+    /** @test */
+    public function it_handles_restriction_on_plenti_app_type()
+    {
+        Passport::actingAs($actor = $this->resolveActor('admin'));
+
+        $application = Application::factory()
+            ->targetAssister()
+            ->withCreditOfficer()
+            ->has(Loan::factory([
+                'actual_lender_id' => Lender::where('slug', LenderSlug::Plenti->value)->value('id'),
+            ])->commercial())
+            ->create([
+                'owner_user_id' => $actor->id,
+            ]);
+
+        CalculationEngine::calculateValuesInApplication($application);
+
+        $this
+            ->postJson(route('run-service', 'lender-flow'), [
+                'application' => $application->guid,
+            ])
+            ->assertStatus(422)
+            ->assertJson([
+                'message' => 'The selected lender does not support this application type.',
+            ]);
+    }
+
     public function applicationTargetProvider(): iterable
     {
         yield 'Assister' => ['target-assister'];
