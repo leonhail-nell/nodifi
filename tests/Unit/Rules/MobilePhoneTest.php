@@ -13,24 +13,55 @@ class MobilePhoneTest extends TestsTestCase
      *
      * @dataProvider mobilePhoneProvider
      */
-    public function it_requires_a_valid_mobile_phone(?string $mobile, bool $passes): void
+    public function it_requires_a_valid_mobile_phone(?string $mobile, bool $passes, ?callable $failure = null): void
     {
-        $this->assertSame(
-            $passes,
-            Validator::make(['mobile-phone' => $mobile], ['mobile-phone' => new MobilePhone])->passes()
-        );
+        $rule = Validator::make(['mobile-phone' => $mobile], ['mobile-phone' => new MobilePhone]);
+
+        $this->assertSame($passes, $rule->passes());
+
+        if ($rule->fails()) {
+            $this->assertSame($failure(), $rule->errors()->get('mobile-phone')[0]);
+        }
     }
 
     public function mobilePhoneProvider(): array
     {
         return [
-            'Too short' => ['048437149', false],
-            'Too Long' => ['0484371495353', false],
-            'Not starts with 04' => ['058437149', false],
-            'Has space' => ['04 843 71 494', true],
-            'Has dash' => ['04-843-71-494', true],
-            'Not a string' => [null, false],
-            'Valid' => ['0484371494', true],
+            'Too short' => [
+                '048437149',
+                false,
+                fn () => __(MobilePhone::TOO_SHORT, ['attribute' => 'mobile-phone']),
+            ],
+            'Too Long' => [
+                '0484371495353',
+                false,
+                fn () => __(MobilePhone::TOO_LONG, ['attribute' => 'mobile-phone']),
+            ],
+            'Not starts with 04' => [
+                '0345678901',
+                false,
+                fn () => __(MobilePhone::INVALID, ['attribute' => 'mobile-phone']),
+            ],
+            'Has space' => [
+                '04 843 71 494',
+                true,
+                null,
+            ],
+            'Has dash' => [
+                '04-843-71-494',
+                true,
+                null,
+            ],
+            'Not a string' => [
+                null,
+                false,
+                fn () => __(MobilePhone::TOO_SHORT, ['attribute' => 'mobile-phone']),
+            ],
+            'Valid' => [
+                '0484371494',
+                true,
+                null,
+            ],
         ];
     }
 }

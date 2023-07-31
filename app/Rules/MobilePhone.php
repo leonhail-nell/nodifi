@@ -8,9 +8,11 @@ use Illuminate\Support\Str;
 
 class MobilePhone implements ValidationRule
 {
-    protected const TOO_SHORT = 0;
+    public const TOO_SHORT = 'The :attribute is too short.';
 
-    protected const STARTS_WITH = 1;
+    public const TOO_LONG = 'The :attribute is too long.';
+
+    public const INVALID = 'The :attribute is not a valid mobile phone number.';
 
     protected int $error;
 
@@ -21,21 +23,13 @@ class MobilePhone implements ValidationRule
      */
     public function validate(string $attribute, mixed $value, Closure $fail): void
     {
-        //Format the value
-        $value = preg_replace('/[^\d]+/', '', $value);
+        $value = Str::of(preg_replace('/[^0-9]+/', '', $value));
 
-        // too short or too long
-        if (Str::length($value) !== $this->length) {
-            $fail(self::TOO_SHORT);
-
-            return;
-        }
-
-        // starts with 04
-        if (! preg_match("/^04\d{8}$/", $value)) {
-            $fail(self::STARTS_WITH);
-
-            return;
-        }
+        match (true) {
+            $value->length() > $this->length => $fail(self::TOO_LONG),
+            $value->length() !== $this->length => $fail(self::TOO_SHORT),
+            $value->toMobileNumber->isEmpty() => $fail(self::INVALID),
+            default => null
+        };
     }
 }
