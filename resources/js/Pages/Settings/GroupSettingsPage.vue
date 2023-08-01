@@ -527,7 +527,7 @@ async function onUpdateWidgetSettings() {
                 <div class="col-span-full">
                   <label class="block text-sm font-medium leading-6 text-black">Widget Embed Link</label>
                   <div class="col-span-2 mt-2 flex items-end">
-                    <Textarea class="w-full resize-none" rows="5" readonly />
+                    <Textarea class="w-full resize-none !font-mono" disabled :value="group.widgetScript" rows="5" />
                   </div>
                 </div>
 
