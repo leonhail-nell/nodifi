@@ -12,7 +12,12 @@ class ServeScriptController extends Controller
     public function __invoke()
     {
         return response()
-            ->make(Storage::disk('public')->get('/widget/widget.js'))
+            ->make(
+                Storage::build([
+                    'driver' => 'local',
+                    'root' => public_path(),
+                ])->get('widget/widget.js')
+            )
             ->header('Content-Type', 'text/javascript; charset=UTF-8');
     }
 }
