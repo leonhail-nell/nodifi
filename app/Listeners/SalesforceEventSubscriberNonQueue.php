@@ -20,15 +20,16 @@ class SalesforceEventSubscriberNonQueue
         }
 
         $objectId = data_get($sub->external_data, 'sf-lead');
+        $SalesforceOppId = data_get($sub->external_data, 'sf-opportunity');
 
-        if ((is_null($objectId) && is_null(data_get($sub->external_data, 'sf-case'))) && ! app()->isLocal()) {
-            abort(404, "Application[$application->id] - Sub[$sub->id] doesn't contain sf_lead or sf_scenario");
+        if (is_null($objectId)
+            && is_null($SalesforceOppId)
+            && ! app()->isLocal()
+        ) {
+            abort(404, "Application[$application->id] - Sub[$sub->id] doesn't contain sf_lead or sf_scenario or sf_opportunity");
         }
 
         // * Get SF Opp ID
-
-        $SalesforceOppId = data_get($sub->external_data, 'sf-opportunity');
-
         if ($objectId != null && blank($SalesforceOppId)) {
             $SalesforceOppId = SalesforceDataController::fetchConvertedOpportunityId($objectId);
 
