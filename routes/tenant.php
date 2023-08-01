@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Auth;
 use App\Http\Controllers\Pages\ApplicationController;
+use App\Http\Controllers\Pages\ContactPageController;
 use App\Http\Controllers\Pages\GlassGuidePageController;
 use App\Http\Controllers\Pages\HomePageController;
 use App\Http\Controllers\Pages\IntegrationsPageController;
@@ -50,7 +51,7 @@ Route::middleware(['universal', InitializeTenancyByDomain::class])->group(functi
         Route::name('inertia.')->group(function () {
             Route::get('/home', HomePageController::class)->name('home');
             Route::redirect('/', '/home')->name('index');
-            Route::inertia('/contacts', 'ContactPage')->name('contacts');
+            Route::get('/contacts', ContactPageController::class)->name('contacts');
             Route::resource('scenarios', ScenarioController::class)->only([
                 'index',
             ]);

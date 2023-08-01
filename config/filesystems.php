@@ -61,6 +61,11 @@ return [
             'root' => storage_path('tenant/_tmp'),
         ],
 
+        'shared' => [
+            'driver' => 'local',
+            'root' => storage_path('shared'),
+        ],
+
     ],
 
     /*

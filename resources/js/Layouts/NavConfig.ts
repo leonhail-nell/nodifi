@@ -36,7 +36,7 @@ function navConfig(cloudUrl: string): NavItemType[] {
     { id: '0', href: route('inertia.home'), linkElement: Link, label: 'Home', children: [], icon: HomeIcon },
     {
       id: '1',
-      href: `${cloudUrl}/nodifi/contacts`,
+      href: route('inertia.contacts'),
       linkElement: 'a',
       label: 'Contacts',
       children: [],

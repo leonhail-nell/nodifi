@@ -1,0 +1,148 @@
+[
+  {
+    "team": "Sales Team",
+    "image": "assets/img/staff/Ben Mitchell.jpg",
+    "name": "Ben Mitchell",
+    "role": "National Relationship Manager",
+    "phone": "1300 769 416",
+    "email": "ben.mitchell@lmg.broker",
+    "tenants": [
+      "Nodifi"
+    ]
+  },
+  {
+    "team": "Sales Team",
+    "image": "assets/img/staff/Ali McEvoy.jpg",
+    "name": "Ali McEvoy",
+    "role": "State Manager, SA/NT",
+    "phone": "0455 399 741",
+    "email": "ali.mcevoy@lmg.broker",
+    "tenants": [
+      "Plan",
+      "Choice",
+      "Fast",
+      "Loan Market",
+      "BYOB"
+    ]
+  },
+  {
+    "team": "Sales Team",
+    "image": "assets/img/staff/Peter Fullwood.jpg",
+    "name": "Peter Fullwood",
+    "role": "State Manager, WA",
+    "phone": "0447 981 618",
+    "email": "peter.fullwood@lmg.broker",
+    "tenants": [
+      "Plan",
+      "Choice",
+      "Fast",
+      "Loan Market",
+      "BYOB"
+    ]
+  },
+  {
+    "team": "Sales Team",
+    "image": "assets/img/staff/Zoe Calderbank.jpg",
+    "name": "Zoe Calderbank",
+    "role": "BDM, NSW/ACT",
+    "phone": "0408 867 295",
+    "email": "zoe.calderbank@lmg.broker",
+    "tenants": [
+      "Plan",
+      "Choice",
+      "Fast",
+      "Loan Market",
+      "BYOB"
+    ]
+  },
+  {
+    "team": "Sales Team",
+    "image": "assets/img/staff/Abigael Shepherd.jpg",
+    "name": "Abigael Shepherd",
+    "role": "BDM, QLD",
+    "phone": "0408 867 295",
+    "email": "abigael.shepherd@lmg.broker",
+    "tenants": [
+      "Plan",
+      "Choice",
+      "Fast",
+      "Loan Market",
+      "BYOB"
+    ]
+  },
+  {
+    "team": "Sales Team",
+    "image": "assets/img/staff/Michael Marafiote.jpg",
+    "name": "Michael Marafiote",
+    "role": "BDM, VIC/TAS",
+    "phone": "0418 971 036",
+    "email": "michael.marafiote@lmg.broker",
+    "tenants": [
+      "Plan",
+      "Choice",
+      "Fast",
+      "Loan Market",
+      "BYOB"
+    ]
+  },
+  {
+    "team": "Processing and Partner Support",
+    "image": "assets/img/staff/Jordan Mutton.jpg",
+    "name": "Jordan Mutton",
+    "role": "General Manager, Asset Finance",
+    "email": "jordan.mutton@lmg.broker",
+    "tenants": [
+      "Nodifi",
+      "Plan",
+      "Choice",
+      "Fast",
+      "Loan Market",
+      "BYOB"
+    ]
+  },
+  {
+    "team": "Processing and Partner Support",
+    "image": "assets/img/staff/Daniel Adams.jpg",
+    "name": "Daniel Adams",
+    "role": "Head of Credit",
+    "email": "daniel.adams@lmg.broker",
+    "tenants": [
+      "Nodifi",
+      "Plan",
+      "Choice",
+      "Fast",
+      "Loan Market",
+      "BYOB"
+    ]
+  },
+  {
+    "team": "Processing and Partner Support",
+    "image": "assets/img/staff/Dee Mattaboni.jpg",
+    "name": "Dee Mattaboni",
+    "role": "Head of Settlements",
+    "email": "dee.mattaboni@lmg.broker",
+    "tenants": [
+      "Nodifi",
+      "Plan",
+      "Choice",
+      "Fast",
+      "Loan Market",
+      "BYOB"
+    ]
+  },
+  {
+    "team": "Processing and Partner Support",
+    "image": "assets/img/staff/Liam Sutcliffe.jpg",
+    "name": "Liam Sutcliffe",
+    "role": "Partner Operations Manager",
+    "email": "liam.sutcliffe@lmg.broker",
+    "tenants": [
+      "Nodifi",
+      "Plan",
+      "Choice",
+      "Fast",
+      "Loan Market",
+      "BYOB"
+    ]
+  }
+]

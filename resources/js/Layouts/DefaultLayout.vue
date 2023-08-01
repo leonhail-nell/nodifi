@@ -31,7 +31,7 @@ onMounted(() => {
 </script>
 
 <template>
-  <div class="h-screen w-screen">
+  <div class="h-screen">
     <DynamicDialog></DynamicDialog>
     <Notification />
     <ConfirmDialog :draggable="false">
