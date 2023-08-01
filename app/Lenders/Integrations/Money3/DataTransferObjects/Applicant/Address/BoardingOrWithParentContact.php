@@ -24,13 +24,13 @@ final class BoardingOrWithParentContact extends DataTransferObject
     public function __construct(array $parameters = [])
     {
         parent::__construct(array_merge($parameters, [
-            'phone' => Str::of($parameters['phone'])->toAustralianPhoneNumber(),
+            'phone' => Str::of($parameters['phone'])->toAustralianPhoneNumber(false),
         ]));
     }
 
     public static function fromModel(NodifiAddress $address): ?self
     {
-        if (is_null($reference = $address->reference)) {
+        if (is_null($reference = $address->references->first())) {
             return null;
         }
 
@@ -42,9 +42,18 @@ final class BoardingOrWithParentContact extends DataTransferObject
 
     public static function fromResidentialSituation(Occupancy $occupancy): ?self
     {
+        return self::checkNonMortgageResidentialSituation($occupancy) ? self::fromModel($occupancy->address) : null;
+    }
+
+    private static function checkNonMortgageResidentialSituation(Occupancy $occupancy): bool
+    {
+        if ($occupancy->isPrevious()) {
+            return false;
+        }
+
         return in_array(ResidentialSituation::tryFrom($occupancy->residential_situation), [
             ResidentialSituation::boarder(),
             ResidentialSituation::livingWithParents(),
-        ]) ? self::fromModel($occupancy->address) : null;
+        ]);
     }
 }

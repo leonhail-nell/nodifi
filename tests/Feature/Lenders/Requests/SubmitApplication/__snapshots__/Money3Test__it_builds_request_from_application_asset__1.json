@@ -25,9 +25,6 @@
                     "addressType": "Previous",
                     "isDefaultMailingAddress": true,
                     "isDefaultResidentialAddress": false,
-                    "mortgageContact": {
-                        "financier": "Resimac"
-                    },
                     "postcode": "5070",
                     "property": {
                         "addressStartDate": "2013-01-01",
@@ -166,9 +163,6 @@
                     "addressType": "Previous",
                     "isDefaultMailingAddress": true,
                     "isDefaultResidentialAddress": false,
-                    "mortgageContact": {
-                        "financier": "Resimac"
-                    },
                     "postcode": "5070",
                     "property": {
                         "addressStartDate": "2013-01-01",

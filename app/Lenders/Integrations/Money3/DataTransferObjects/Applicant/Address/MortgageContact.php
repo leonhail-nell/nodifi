@@ -22,7 +22,11 @@ final class MortgageContact extends DataTransferObject
 
     public static function fromResidentialSituation(Occupancy $occupancy): ?self
     {
-        return ResidentialSituation::tryFrom($occupancy->residential_situation)->equals(ResidentialSituation::mortgageOwnerOccupied())
+        if ($occupancy->isPrevious()) {
+            return null;
+        }
+
+        return ResidentialSituation::tryFrom($occupancy->residential_situation)?->equals(ResidentialSituation::mortgageOwnerOccupied())
             ? self::fromModel($occupancy->person)
             : null;
     }
