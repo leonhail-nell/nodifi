@@ -7,7 +7,7 @@ import svgLoader from 'vite-svg-loader';
 
 export default defineConfig({
   build: {
-    outDir: 'storage/app/widget',
+    outDir: 'public/widget',
     sourcemap: true,
     emptyOutDir: true,
     copyPublicDir: false,

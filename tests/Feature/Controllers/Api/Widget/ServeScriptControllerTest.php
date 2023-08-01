@@ -17,8 +17,8 @@ class ServeScriptControllerTest extends TestCase
      */
     public function it_serves_javascript(): void
     {
-        Storage::fake('local');
-        Storage::disk('local')->put('/widget/widget.js', '// This is the script.');
+        Storage::fake('public');
+        Storage::disk('public')->put('/widget/widget.js', '// This is the script.');
 
         $this->get(route('widget.nodificx'))
             ->assertOk()
