@@ -45,7 +45,7 @@ class GenerateEmbedCodeTest extends TenantedTestCase
     data-name="MyLeadGeneratorAssetWidget"
     data-element="#nodifi-widget"
     data-secret="the-widget-secret"
-    src="http://localhost/widget/widget.js"
+    src="http://localhost/widget/nodificx.js"
 ></script>
 DOC, $embedCode);
     }
@@ -67,7 +67,7 @@ DOC, $embedCode);
     data-name="MyLeadGeneratorAssetWidget"
     data-element="#nodifi-widget"
     data-secret="the-widget-secret"
-    src="http://localhost/widget/widget.js"
+    src="http://localhost/widget/nodificx.js"
 ></script>
 DOC, $embedCode);
     }

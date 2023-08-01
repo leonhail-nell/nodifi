@@ -32,6 +32,7 @@ use App\Http\Controllers\Api\ServiceabilityCalculatorController;
 use App\Http\Controllers\Api\TransferApplicationController;
 use App\Http\Controllers\Api\Widget\InitializeController;
 use App\Http\Controllers\Api\Widget\RunQuoteController;
+use App\Http\Controllers\Api\Widget\ServeScriptController;
 use App\Http\Controllers\Api\Widget\SubmitController;
 use App\Http\Controllers\Api\WisrPartnerController;
 use App\Http\Controllers\ApiDocsController;
@@ -55,13 +56,16 @@ use Stancl\Tenancy\Middleware\InitializeTenancyByDomain;
 use Stancl\Tenancy\Middleware\PreventAccessFromCentralDomains;
 
 Route::middleware([
-    InitializeTenancyByWidgetSecret::class,
     PreventAccessFromTenantDomains::class,
-    'throttle:tenant',
+    'throttle',
 ])->prefix('widget')->name('widget.')->group(function () {
-    Route::post('/initialize', InitializeController::class)->name('initialize');
-    Route::post('/run-quote', RunQuoteController::class)->name('run-quote');
-    Route::post('/submit', SubmitController::class)->name('submit');
+    Route::get('/nodificx.js', ServeScriptController::class)->name('nodificx');
+
+    Route::middleware(InitializeTenancyByWidgetSecret::class)->group(function () {
+        Route::post('/initialize', InitializeController::class)->name('initialize');
+        Route::post('/run-quote', RunQuoteController::class)->name('run-quote');
+        Route::post('/submit', SubmitController::class)->name('submit');
+    });
 });
 
 Route::middleware([

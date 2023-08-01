@@ -33,7 +33,7 @@ class GenerateEmbedCode
     data-name="{$this->config->get('widget.name')}"
     data-element="#nodifi-widget"
     data-secret="{$secret->toEncrypted()}"
-    src="{$this->prepareUrl()}/widget/widget.js"
+    src="{$this->prepareUrl()}/widget/nodificx.js"
 ></script>
 DOC;
     }

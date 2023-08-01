@@ -56,4 +56,14 @@ return [
 
     'supports_credentials' => false,
 
+    /**
+     * Routes that are excepted from CORS will be given a response header
+     * Access-Control-Allow-Origin of the request's origin.
+     */
+    'excepted_routes' => [
+        '/widget/nodificx.js',
+        '/widget/initialize',
+        '/widget/run-quote',
+        '/widget/submit',
+    ],
 ];
