@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { GroupLogo, SettingsTabs } from '@/Components/Common';
 import useSharedData from '@/Composables/useSharedData';
+import { UserSettingsPages } from '@/Constants/Settings';
 import { validHex } from '@/Rules/validHex';
 import { isLogo } from '@/Services/logo';
 import { Head, router, useForm } from '@inertiajs/vue3';
@@ -216,7 +217,7 @@ async function onUpdateWidgetSettings() {
       </div>
 
       <div class="col-span-12 mb-10 rounded-md bg-white p-6 drop-shadow-md">
-        <SettingsTabs selected="Group" />
+        <SettingsTabs :selected="UserSettingsPages.Group" />
 
         <div
           class="mx-auto grid max-w-6xl grid-cols-1 gap-x-8 gap-y-10 divide-y divide-gray-100 px-4 pt-6 sm:px-6 md:grid-cols-4 lg:px-8"
@@ -527,7 +528,7 @@ async function onUpdateWidgetSettings() {
                     >Widget Embed Link</label
                   >
                   <div class="col-span-2 mt-2 flex items-end">
-                    <Textarea class="w-full resize-none !font-mono" disabled :value="group.widgetScript" rows="5" />
+                    <Textarea class="w-full resize-none" rows="5" readonly />
                   </div>
                 </div>
 

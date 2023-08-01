@@ -78,6 +78,7 @@ class Kernel extends HttpKernel
         'wildcard.include' => \App\Http\Middleware\WildcardInclude::class,
         'request.identify' => \App\Http\Middleware\IdentifyRequest::class,
         'feature' => FeatureFlag::class,
+        'password.confirm' => \Illuminate\Auth\Middleware\RequirePassword::class,
     ];
 
     /**

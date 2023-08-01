@@ -4,12 +4,15 @@ declare(strict_types=1);
 
 namespace App\Http\Controllers\Pages\Settings;
 
+use Illuminate\Http\Request;
 use Inertia\Inertia;
 
 class UserPageController
 {
-    public function __invoke()
+    public function __invoke(Request $request)
     {
-        return Inertia::render('Settings/UserSettingsPage', []);
+        return Inertia::render('Settings/UserSettingsPage', [
+            'status2FA' => (bool) $request->user()->two_factor_confirmed,
+        ]);
     }
 }

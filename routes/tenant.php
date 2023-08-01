@@ -12,6 +12,7 @@ use App\Http\Controllers\Pages\Settings\GroupPageController;
 use App\Http\Controllers\Pages\Settings\GroupThemeController;
 use App\Http\Controllers\Pages\Settings\GroupTopSixLendersController;
 use App\Http\Controllers\Pages\Settings\GroupWidgetController;
+use App\Http\Controllers\Pages\Settings\TwoFactorPageController;
 use App\Http\Controllers\Pages\Settings\UserDefaultGroupController;
 use App\Http\Controllers\Pages\Settings\UserPageController;
 use App\Http\Controllers\Pages\TickFlickController;
@@ -59,7 +60,6 @@ Route::middleware(['universal', InitializeTenancyByDomain::class])->group(functi
             Route::resource('glasses-guide', GlassGuidePageController::class)->only([
                 'index',
             ]);
-
             Route::middleware([HandlePrecognitiveRequests::class])->group(function () {
                 Route::resource('tickflick', TickFlickController::class)->only([
                     'index',
@@ -74,11 +74,18 @@ Route::middleware(['universal', InitializeTenancyByDomain::class])->group(functi
                 Route::put('settings/user/default-group', UserDefaultGroupController::class)->name('user.default-group.update');
                 Route::get('settings/group', [GroupPageController::class, 'index'])->name('group.index');
                 Route::get('settings/group/{group}', GroupPageController::class)->name('group');
+                Route::get('/settings/user/two-factor-authentication', [TwoFactorPageController::class, 'store'])->middleware(['auth', 'password.confirm'])->name('user.two-factor-authentication');
+                Route::post('/settings/user/verify-two-factor', [TwoFactorPageController::class, 'verify'])->middleware(['auth', 'password.confirm'])->name('user.verify-two-factor');
+                Route::delete('/settings/user/two-factor-authentication', [TwoFactorPageController::class, 'delete'])->middleware(['auth', 'password.confirm'])->name('user.two-factor-authentication.delete');
                 Route::put('settings/group/{group}/widget', [GroupWidgetController::class, 'update'])->name('group.widget.update');
                 Route::put('settings/group/{group}/top-lenders', GroupTopSixLendersController::class)->name('group.top-six-lenders.update');
                 Route::post('/settings/group/{group}/logo', [GroupLogoController::class, 'store'])->name('group.logo.store');
                 Route::delete('/settings/group/{group}/logo', [GroupLogoController::class, 'delete'])->name('group.logo.destroy');
                 Route::put('/settings/group/{group}/theme', [GroupThemeController::class, 'update'])->name('group.theme.update');
+
+                Route::get('settings/user/two-factor-authentication', [TwoFactorPageController::class, 'index'])->name('user.two-factor-authentication.index');
+                Route::post('settings/user/two-factor-authentication', [TwoFactorPageController::class, 'store'])->name('user.two-factor-authentication.store');
+                Route::delete('settings/user/two-factor-authentication', [TwoFactorPageController::class, 'delete'])->name('user.two-factor-authentication.delete');
             });
 
             Route::get('applications/drafts', [ApplicationController::class, 'drafts'])->name('applications.drafts');

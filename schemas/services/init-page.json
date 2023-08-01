@@ -297,6 +297,13 @@
                     },
                     "default-group-id": {
                       "type": "null"
+                    },
+                    "two-factor-confirmed": {
+                        "type": "integer",
+                        "enum": [
+                        1,
+                        0
+                      ]
                     }
                   }
                 }

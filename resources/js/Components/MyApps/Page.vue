@@ -1,11 +1,24 @@
 <script setup lang="ts">
+import { Tabs } from '@/Components/Common';
+import { MyAppsPages } from '@/Constants';
 import { Head } from '@inertiajs/vue3';
-import { Tabs } from '.';
+import { route } from 'momentum-trail';
+import { ref } from 'vue';
 
 defineProps<{
   title: string;
   tab: string;
 }>();
+
+const tabs = ref([
+  { label: MyAppsPages.Scenarios, route: route('inertia.scenarios.index') },
+  { label: MyAppsPages.Quotes, route: route('inertia.quotes.index') },
+  { label: MyAppsPages.Drafts, route: route('inertia.applications.drafts') },
+  { label: MyAppsPages.Submissions, route: route('inertia.applications.submissions') },
+  { label: MyAppsPages.Settled, route: route('inertia.applications.settled') },
+  { label: MyAppsPages.Lost, route: route('inertia.applications.lost') },
+  { label: MyAppsPages.Archived, route: route('inertia.applications.archived') },
+]);
 </script>
 
 <template>
@@ -19,7 +32,7 @@ defineProps<{
           <div class="text-4xl font-bold text-gray-800">{{ title }}</div>
         </div>
         <div class="col-span-12">
-          <Tabs :selected="tab" />
+          <Tabs :tabs="tabs" :selected="tab" />
         </div>
       </div>
     </div>

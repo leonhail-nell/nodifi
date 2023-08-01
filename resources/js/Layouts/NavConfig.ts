@@ -189,7 +189,7 @@ function toolConfig(cloudUrl: string): NavItemType[] {
       id: '9',
       href: `${cloudUrl}/nodifi/simplekyc`,
       linkElement: 'a',
-      label: 'SimplyKYC',
+      label: 'SimpleKYC',
       children: [],
       icon: BookOpenIcon,
     },

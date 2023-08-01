@@ -25,6 +25,7 @@ use Illuminate\Support\Arr;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Date;
+use Laravel\Fortify\TwoFactorAuthenticatable;
 use Laravel\Passport\HasApiTokens;
 use Visanduma\NovaTwoFactor\ProtectWith2FA;
 
@@ -36,6 +37,7 @@ class User extends Authenticatable
     use HasFactory;
     use HasApiTokens, Notifiable;
     use ProtectWith2FA;
+    use TwoFactorAuthenticatable;
 
     // default `type`
     const TYPE = 'users';
@@ -57,7 +59,7 @@ class User extends Authenticatable
      * @var array
      */
     protected $fillable = [
-        'active', 'username', 'email', 'password', 'first_name', 'last_name', 'preferred_name', 'state',
+        'active', 'username', 'email', 'password', 'first_name', 'last_name', 'preferred_name', 'state', 'two_factor_confirmed',
     ];
 
     /**
@@ -243,8 +245,8 @@ class User extends Authenticatable
             ->whereIn('id', Permission::search($actions, $levels, $resources)->select('id'));
 
         $permissionKey = implode('.', is_array($actions) ? $actions : [$actions]).'-'.
-                         implode('.', is_array($resources) ? $resources : [$resources]).'-'.
-                         implode('.', is_array($levels) ? $levels : [$levels]);
+            implode('.', is_array($resources) ? $resources : [$resources]).'-'.
+            implode('.', is_array($levels) ? $levels : [$levels]);
 
         $hasPermission = Cache::store('array')->remember(
             "auth-permissions:{$this->id}:{$permissionKey}",

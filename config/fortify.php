@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Middleware\EncryptCookies;
+use App\Http\Middleware\HandleInertiaRequests;
 use App\Http\Middleware\RedirectWithTokenIfAuthenticated;
 use App\Http\Middleware\VerifyCsrfToken;
 use App\Providers\RouteServiceProvider;
@@ -102,6 +103,7 @@ return [
         VerifyCsrfToken::class,
         'throttle:tenant',
         RedirectWithTokenIfAuthenticated::class,
+        HandleInertiaRequests::class,
     ],
 
     /*
@@ -150,11 +152,11 @@ return [
         // Features::emailVerification(),
         // Features::updateProfileInformation(),
         // Features::updatePasswords(),
-        // Features::twoFactorAuthentication([
-        //     'confirm' => true,
-        //     'confirmPassword' => true,
-        //     'window' => 0,
-        // ]),
+        Features::twoFactorAuthentication([
+            // 'confirm' => true,
+            'confirmPassword' => true,
+            //     'window' => 0,
+        ]),
     ],
 
 ];
