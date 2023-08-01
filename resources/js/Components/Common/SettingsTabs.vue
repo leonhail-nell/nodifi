@@ -15,7 +15,7 @@ const { user } = useSharedData();
 const tabs = ref([
   { label: UserSettingsPages.User, route: route('inertia.settings.user'), can: true },
   {
-    label: UserSettingsPages.Intergrations,
+    label: UserSettingsPages.Integrations,
     route: route('inertia.settings.integrations.index'),
     can: Permissions.canSelectIntegrations(user),
   },

@@ -1,6 +1,6 @@
 export const UserSettingsPages = {
   User: 'User',
-  Intergrations: 'Intergrations',
+  Integrations: 'Integrations',
   Group: 'Group',
 } as const;
 
