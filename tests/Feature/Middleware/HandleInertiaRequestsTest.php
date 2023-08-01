@@ -137,6 +137,7 @@ class HandleInertiaRequestsTest extends TenantedTestCase
                         'widget' => [
                             'originationFee' => null,
                             'customerDiscountRate' => null,
+                            'target' => null,
                         ],
                     ])
                     ->where('userSettings', [

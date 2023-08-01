@@ -4,7 +4,9 @@ declare(strict_types=1);
 
 namespace App\Http\Controllers\Api\Widget;
 
+use App\Actions\Applications\InviteApplicant;
 use App\Actions\Quotes\ConvertToApplication;
+use App\Enums\Widget\Target;
 use App\Events\Lead\Created;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Api\Widget\SubmitRequest;
@@ -18,7 +20,8 @@ class SubmitController extends Controller
     public function __invoke(
         SubmitRequest $request,
         Secrets $secrets,
-        ConvertToApplication $convertToApplication
+        ConvertToApplication $convertToApplication,
+        InviteApplicant $inviteApplicant
     ) {
         $application = $convertToApplication(
             $request->quoteSetting(),
@@ -45,6 +48,9 @@ class SubmitController extends Controller
         ]);
         $application->save();
 
-        Created::dispatch($application->leads->first());
+        match ($secrets->settings()->target) {
+            Target::Invite => $inviteApplicant($application, $request->email),
+            default => Created::dispatch($application->leads->first()),
+        };
     }
 }

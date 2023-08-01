@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Tests\Feature\Controllers\Pages\Settings;
 
+use App\Enums\Widget\Target;
 use App\Models\Application\Group;
 use App\User;
 use Inertia\Testing\AssertableInertia;
@@ -29,16 +30,14 @@ class GroupWidgetControllerTest extends TenantedTestCase
     /** @test */
     public function it_returns_ok_response()
     {
-        $originationFee = 1000;
-        $customerDiscountRate = 1.0;
-
         $this
             ->actingAs($this->user)
             ->from(route('inertia.settings.group', $this->group->id))
             ->followingRedirects()
             ->put(route('inertia.settings.group.widget.update', 1), [
-                'origination_fee' => $originationFee,
-                'customer_discount_rate' => $customerDiscountRate,
+                'origination_fee' => 1000,
+                'customer_discount_rate' => 1.0,
+                'target' => 'Invite Applicant',
             ])
             ->assertOk()
             ->assertInertia(fn (AssertableInertia $page) => $page
@@ -50,23 +49,22 @@ class GroupWidgetControllerTest extends TenantedTestCase
 
         $group = Group::find(1);
 
-        $this->assertEquals($originationFee, $group->settings->widget->originationFee);
-        $this->assertEquals($customerDiscountRate, $group->settings->widget->customerDiscountRate);
+        $this->assertEquals(1000, $group->settings->widget->originationFee);
+        $this->assertEquals(1.0, $group->settings->widget->customerDiscountRate);
+        $this->assertEquals(Target::Invite, $group->settings->widget->target);
     }
 
     /** @test */
     public function it_returns_forbidden_response_if_user_not_authorized()
     {
-        $originationFee = 1000;
-        $customerDiscountRate = 1.0;
-
         $this
             ->actingAs($this->resolveActor('user'))
             ->from(route('inertia.settings.group', $this->group->id))
             ->followingRedirects()
             ->put(route('inertia.settings.group.widget.update', 1), [
-                'origination_fee' => $originationFee,
-                'customer_discount_rate' => $customerDiscountRate,
+                'origination_fee' => 1.0,
+                'customer_discount_rate' => 1000,
+                'target' => 'Invite Applicant',
             ])
             ->assertForbidden();
 
@@ -86,12 +84,16 @@ class GroupWidgetControllerTest extends TenantedTestCase
             ->put(route('inertia.settings.group.widget.update', 1), [
                 'origination_fee' => 9000,
                 'customer_discount_rate' => 2.50,
+                'target' => 'Not a Target',
             ])
             ->assertOk()
             ->assertInertia(fn (AssertableInertia $page) => $page
                 ->component('Settings/GroupSettingsPage')
-                ->where('errors.origination_fee', 'The origination fee must be between 0 and 8000.')
-                ->where('errors.customer_discount_rate', 'The customer discount rate must be between 0 and 2.00.')
+            )
+            ->assertInertiaHasErrors(
+                'origination_fee',
+                'customer_discount_rate',
+                'target',
             );
 
         $group = Group::find(1);

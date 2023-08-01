@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Data\Groups;
 
+use App\Enums\Widget\Target;
 use Spatie\LaravelData\Data;
 
 class GroupWidgetData extends Data
@@ -11,6 +12,7 @@ class GroupWidgetData extends Data
     public function __construct(
         public ?int $originationFee,
         public ?float $customerDiscountRate,
+        public Target $target,
     ) {
     }
 
@@ -19,6 +21,7 @@ class GroupWidgetData extends Data
         return new self(
             $parameters['originationFee'] ?? null,
             $parameters['customerDiscountRate'] ?? null,
+            Target::fromValue($parameters['target'] ?? ''),
         );
     }
 }

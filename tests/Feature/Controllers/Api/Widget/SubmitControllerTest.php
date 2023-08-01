@@ -4,8 +4,11 @@ declare(strict_types=1);
 
 namespace Tests\Feature\Controllers\Api\Widget;
 
+use App\Enums\Widget\Target;
 use App\Enums\YesNo;
+use App\Events\Application\Invited;
 use App\Http\Controllers\SalesforceDataController;
+use App\Mail\SendMail;
 use App\Models\Application\Application;
 use App\Models\Application\QuoteSetting;
 use App\Nodifi\Enum\Kinds\Loan;
@@ -22,7 +25,10 @@ use App\Nodifi\Enum\Values\LeadPurpose;
 use App\Nodifi\Enum\Values\LoanType;
 use App\Nodifi\Enum\Values\ResidentialSituation;
 use App\Nodifi\Enum\Values\SaleType;
+use App\Nodifi\Facades\SmsSender;
 use App\User;
+use Illuminate\Support\Facades\Event;
+use Illuminate\Support\Facades\Mail;
 use Tests\Fakes\Nodifi\Salesforce\FakeSalesforceController;
 
 /**
@@ -57,6 +63,9 @@ class SubmitControllerTest extends WidgetControllerTest
         ];
 
         $this->app->bind(SalesforceDataController::class, fn () => new FakeSalesforceController(true));
+        Mail::fake();
+        SmsSender::fake();
+        Event::fake([TriggeredService::class, Invited::class]);
     }
 
     /**
@@ -152,6 +161,9 @@ class SubmitControllerTest extends WidgetControllerTest
             $this->assertEquals(1, $submission->active);
             $this->assertEquals(1, $submission->assister_id);
         });
+
+        Mail::assertNothingSent();
+        SmsSender::assertNothingSent();
     }
 
     /**
@@ -184,6 +196,31 @@ class SubmitControllerTest extends WidgetControllerTest
         ])
             ->assertBadRequest()
             ->tap(fn ($response) => $this->assertEqualsCanonicalizing($errorFields, $response->json()['fields']));
+    }
+
+    /**
+     * @test
+     */
+    public function it_invites_applicant_if_target_is_invite(): void
+    {
+        $group = $this->user->groups->first();
+        $group->settings->widget->target = Target::Invite;
+        $group->save();
+
+        $this->postJson($this->route, $this->params, [
+            'Authorization' => 'Bearer '.$this->resolveSecret(
+                tenant()->id,
+                $this->user->groups->first()->id,
+                $this->user->id
+            ),
+        ])->assertOk();
+
+        Event::assertDispatched(Invited::class,
+            fn (Invited $e) => $e->application->is(Application::first())
+                && $e->user->is(User::firstWhere('email', 'foo@bar.com'))
+        );
+        Mail::assertSent(SendMail::class);
+        SmsSender::assertNothingSent();
     }
 
     public function itHandlesAnInvalidRequestDataProvider(): iterable

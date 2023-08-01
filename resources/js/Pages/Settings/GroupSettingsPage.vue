@@ -31,11 +31,14 @@ const props = defineProps<{
 const isLoading = ref(false);
 const selectedGroup = ref(props.group.groupData);
 
+const widgetTargets: Array<App.Enums.Widget.Target> = ['Submit as Tick n Flick'];
+
 onBeforeMount(() => {
   setColours(props.group.groupData);
   topSixLendersForm.lenders = props.group.groupData.topSixLenders ?? [];
   widgetForm.origination_fee = props.group.groupData.widget?.originationFee ?? null;
   widgetForm.customer_discount_rate = props.group.groupData.widget?.customerDiscountRate ?? null;
+  widgetForm.target = props.group.groupData.widget?.target ?? 'Invite Applicant';
 });
 
 function onSelectGroup(selectedGroup: App.Data.Groups.GroupData) {
@@ -43,6 +46,7 @@ function onSelectGroup(selectedGroup: App.Data.Groups.GroupData) {
   topSixLendersForm.lenders = selectedGroup.topSixLenders;
   widgetForm.origination_fee = selectedGroup.widget?.originationFee ?? null;
   widgetForm.customer_discount_rate = selectedGroup.widget?.customerDiscountRate ?? null;
+  widgetForm.target = selectedGroup.widget?.target ?? 'Invite Applicant';
 
   router.visit(route('inertia.settings.group', selectedGroup.id), {
     method: 'get',
@@ -109,9 +113,11 @@ const widgetFormRules = {
 const widgetForm = useForm<{
   origination_fee: number | null;
   customer_discount_rate: number | null;
+  target: App.Enums.Widget.Target | null;
 }>({
   origination_fee: null,
   customer_discount_rate: null,
+  target: null,
 });
 
 const vWidget = useVuelidate(widgetFormRules, widgetForm);
@@ -298,9 +304,7 @@ async function onUpdateWidgetSettings() {
             <div class="md:col-span-2">
               <div class="grid grid-cols-1 gap-x-6 gap-y-8 sm:grid-cols-3">
                 <div class="col-span-full">
-                  <label for="current-password" class="block text-sm font-medium leading-6 text-black"
-                    >Primary Colour</label
-                  >
+                  <label class="block text-sm font-medium leading-6 text-black">Primary Colour</label>
                   <div class="col-span-3 mt-2 flex items-end">
                     <div class="flex flex-col">
                       <InputMask
@@ -320,9 +324,7 @@ async function onUpdateWidgetSettings() {
                 </div>
 
                 <div class="col-span-full">
-                  <label for="current-password" class="block text-sm font-medium leading-6 text-black"
-                    >Secondary Colour</label
-                  >
+                  <label class="block text-sm font-medium leading-6 text-black">Secondary Colour</label>
                   <div class="col-span-2 mt-2 flex items-end">
                     <div class="flex flex-col">
                       <InputMask
@@ -342,9 +344,7 @@ async function onUpdateWidgetSettings() {
                 </div>
 
                 <div class="col-span-full">
-                  <label for="current-password" class="block text-sm font-medium leading-6 text-black"
-                    >Tertiary Colour</label
-                  >
+                  <label class="block text-sm font-medium leading-6 text-black">Tertiary Colour</label>
                   <div class="col-span-2 mt-2 flex items-end">
                     <div class="flex flex-col">
                       <InputMask
@@ -401,9 +401,7 @@ async function onUpdateWidgetSettings() {
             <div class="md:col-span-2">
               <div class="grid grid-cols-1 gap-x-6 gap-y-8 sm:grid-cols-3">
                 <div class="col-span-full">
-                  <label for="current-password" class="block text-sm font-medium leading-6 text-black"
-                    >Current Logo</label
-                  >
+                  <label class="block text-sm font-medium leading-6 text-black">Current Logo</label>
                   <div class="mt-4 flex w-52 items-end">
                     <GroupLogo
                       :logo-url="selectedGroup?.logoUrl"
@@ -476,9 +474,7 @@ async function onUpdateWidgetSettings() {
             <div class="md:col-span-2">
               <div class="grid grid-cols-1 gap-x-6 gap-y-8 sm:grid-cols-3">
                 <div class="col-span-full">
-                  <label for="current-password" class="block text-sm font-medium leading-6 text-black"
-                    >Origination Fee</label
-                  >
+                  <label class="block text-sm font-medium leading-6 text-black">Origination Fee</label>
                   <div class="col-span-3 mt-2 flex items-end">
                     <div class="flex flex-col">
                       <InputNumber
@@ -500,10 +496,8 @@ async function onUpdateWidgetSettings() {
                   </div>
                 </div>
 
-                <div v-if="user.userSettings.bid === false" class="col-span-full">
-                  <label for="current-password" class="block text-sm font-medium leading-6 text-black"
-                    >Customer Discount Rate</label
-                  >
+                <div v-if="!Boolean(user.userSettings.lockedDiscount)" class="col-span-full">
+                  <label class="block text-sm font-medium leading-6 text-black">Customer Discount Rate</label>
                   <div class="col-span-2 mt-2 flex items-end">
                     <div class="flex flex-col">
                       <InputNumber
@@ -524,9 +518,14 @@ async function onUpdateWidgetSettings() {
                 </div>
 
                 <div class="col-span-full">
-                  <label for="current-password" class="block text-sm font-medium leading-6 text-black"
-                    >Widget Embed Link</label
-                  >
+                  <label class="block text-sm font-medium leading-6 text-black">Submission Target</label>
+                  <div class="mt-2 w-full">
+                    <Dropdown class="w-full" v-model="widgetForm.target" :options="widgetTargets" />
+                  </div>
+                </div>
+
+                <div class="col-span-full">
+                  <label class="block text-sm font-medium leading-6 text-black">Widget Embed Link</label>
                   <div class="col-span-2 mt-2 flex items-end">
                     <Textarea class="w-full resize-none" rows="5" readonly />
                   </div>

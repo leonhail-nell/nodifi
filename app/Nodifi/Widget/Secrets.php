@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Nodifi\Widget;
 
+use App\Data\Groups\GroupWidgetData;
 use App\Models\Application\Group;
 use App\Nodifi\Concerns\Makeable;
 use App\Tenant;
@@ -84,5 +85,13 @@ final class Secrets
             Group::findOrFail($this->groupId),
             fn ($group) => $this->group = $group
         );
+    }
+
+    public function settings(): GroupWidgetData
+    {
+        return $this
+            ->group()
+            ->settings
+            ->widget;
     }
 }
