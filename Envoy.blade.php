@@ -620,7 +620,7 @@ function logMessage($message) {
 
   echo "DD_ENV=$environment" >> datadog.env
   echo "DD_VERSION=$release" >> datadog.env
-  echo "DD_SERVICE=nodifi_data" >> datadog.env
+  echo "DD_SERVICE=laravel" >> datadog.env
 @endtask
 
 @import('deploy/tenants.blade.php')
