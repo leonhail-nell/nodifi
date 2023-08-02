@@ -55,7 +55,7 @@ final class Employment extends BaseEmployment
             'isPrimaryIncome' => $income->isCurrent(),
             'occupation' => Occupation::from($income->lender_wisr_occupation),
             'startDate' => $income->start_date,
-            'totalMonths' => $income->months,
+            'totalMonths' => $income->months_active,
         ]);
     }
 

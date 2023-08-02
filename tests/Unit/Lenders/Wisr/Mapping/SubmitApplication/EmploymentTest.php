@@ -9,6 +9,7 @@ use App\Nodifi\Enum\Values\IncomeSituation;
 use App\Nodifi\Enum\Values\Lookups\Wisr\Industry;
 use App\Nodifi\Enum\Values\Lookups\Wisr\Occupation;
 use Illuminate\Support\Carbon;
+use Illuminate\Support\Facades\Date;
 use Spatie\Snapshots\MatchesSnapshots;
 use Tests\Unit\Lenders\Wisr\ApplicationSubmission;
 
@@ -71,6 +72,8 @@ final class EmploymentTest extends ApplicationSubmission
     /** @test */
     public function it_includes_centrelink_income_as_the_current_income(): void
     {
+        Date::setTestNow('2023-08-01');
+
         $this->traveler->getApplication()->getPrimaryPerson()->incomes()->delete();
         $this->traveler->getApplication()->getPrimaryPerson()->incomes()->save(
             Income::factory()->centrelink()->make([
@@ -102,7 +105,7 @@ final class EmploymentTest extends ApplicationSubmission
         $this->assertTrue($employment['isCurrent']);
         $this->assertTrue($employment['isPrimaryIncome']);
         $this->assertSame('08/2016', $employment['startDate']);
-        $this->assertSame(11, $employment['totalMonths']);
+        $this->assertSame(84, $employment['totalMonths']);
     }
 
     /** @test */
