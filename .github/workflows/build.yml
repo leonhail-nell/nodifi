@@ -52,7 +52,7 @@ jobs:
         env:
           VITE_APP_VERSION: ${{ env.RELEASE_NAME }}
           VITE_WIDGET_NAME: ${{ vars.WIDGET_NAME }}
-          VITE_WIDGET_DATA_URL: ${{ vars.WIDGET_DATA_URL }}
+          VITE_WIDGET_DATA_URL: ${{ env.WIDGET_DATA_URL }}
         run: |
           npm run pdf
           npm run generate
