@@ -27,6 +27,7 @@ class GenerateEmbedCode
         );
 
         return <<<DOC
+<div id="nodifi-widget"></div>
 <script
     async defer
     type="module"
