@@ -616,6 +616,7 @@ function logMessage($message) {
   fi
 
   release="{{ $releaseName }}"
+  environment="{{ $environment }}"
 
   echo "DD_ENV=$environment" >> datadog.env
   echo "DD_VERSION=$release" >> datadog.env
