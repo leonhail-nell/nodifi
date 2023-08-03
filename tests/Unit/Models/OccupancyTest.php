@@ -44,12 +44,8 @@ class OccupancyTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_identifies_rental_property(): void
+    public function it_correctly_identifies_rental_property(): void
     {
-        tap(Occupancy::factory()->ownerOccupied()->create(), function (Occupancy $occupancy) {
-            $this->assertFalse($occupancy->isRental());
-        });
-
         tap(Occupancy::factory()->rentingAgent()->create(), function (Occupancy $occupancy) {
             $this->assertTrue($occupancy->isRental());
         });
@@ -57,15 +53,25 @@ class OccupancyTest extends TenantedTestCase
         tap(Occupancy::factory()->rentingPrivate()->create(), function (Occupancy $occupancy) {
             $this->assertTrue($occupancy->isRental());
         });
-    }
 
-    /** @test */
-    public function it_ensures_correct_rental_identification(): void
-    {
-        tap(Occupancy::factory()->rentingAgent()->create([
-            'residential_category' => 'Owner Occupied',
-        ]), function (Occupancy $occupancy) {
+        $this->assertTrue(Occupancy::factory()->rentingAgent()->make()->isRental());
+
+        tap(Occupancy::factory()->ownerOccupied()->create(), function (Occupancy $occupancy) {
             $this->assertFalse($occupancy->isRental());
+        });
+
+        tap(Occupancy::factory()->create([
+            'residential_category' => 'Owner Occupied',
+            'residential_situation' => 'Renter - Agent',
+        ]), function (Occupancy $occupancy) {
+            $this->assertTrue($occupancy->isRental());
+        });
+
+        tap(Occupancy::factory()->create([
+            'residential_category' => null,
+            'residential_situation' => 'Renter - Agent',
+        ]), function (Occupancy $occupancy) {
+            $this->assertTrue($occupancy->isRental());
         });
     }
 }

@@ -127,8 +127,8 @@ class Occupancy extends Model
     public function isRental(): bool
     {
         // This is an invalid state, but we should guard against it
-        if (! (ResidentialCategory::tryFrom($this->residential_category)?->equals(ResidentialCategory::renting()) ?: false)) {
-            return false;
+        if (ResidentialCategory::tryFrom($this->residential_category)?->equals(ResidentialCategory::renting()) === true) {
+            return true;
         }
 
         return in_array(ResidentialSituation::tryFrom($this->residential_situation), [
