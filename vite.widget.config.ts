@@ -53,8 +53,6 @@ export default defineConfig({
       },
     },
     cssInjectedByJsPlugin(),
-    svgLoader({
-      defaultImport: 'raw'
-    }),
+    svgLoader(),
   ],
 });

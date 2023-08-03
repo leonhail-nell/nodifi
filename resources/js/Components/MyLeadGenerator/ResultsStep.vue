@@ -85,7 +85,7 @@ function onClickRecalculate() {
       <h1 class="nd-mb-5 nd-text-3xl nd-font-bold nd-leading-10 nd-text-primary-500">
         {{ title }}
       </h1>
-      <div class="nd-grid nd-w-full nd-grid-cols-1 @3xl:nd-grid-cols-3 nd-gap-3 nd-px-8 @3xl:nd-px-28">
+      <div class="nd-grid nd-w-full nd-grid-cols-1 @3xl:nd-grid-cols-3 nd-gap-3 nd-px-8 @3xl:nd-px-22">
         <div class="nd-w-full">
           <div class="nd-mb-3 nd-text-center nd-font-semibold">Amount</div>
           <InputNumber

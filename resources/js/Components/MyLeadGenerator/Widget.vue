@@ -97,7 +97,7 @@ function resetValidatorsAndData() {
   v.value.loanPurpose.assetSubType.$model = null;
   v.value.loanPurpose.assetYear.$model = undefined;
   v.value.loanPurpose.loanAmount.$model = undefined;
-  v.value.loanPurpose.loanTerm.$model = 3;
+  v.value.loanPurpose.loanTerm.$model = 5;
   v.value.loanPurpose.assetCondition.$model = undefined;
   v.value.loanPurpose.vendorType.$model = undefined;
   v.value.residential.moveInDate.$model = undefined;
@@ -250,13 +250,13 @@ onUpdated(() => {
   <div class="nd-widget nd-@container" ref="container">
     <div
       v-if="isMounting"
-      class="nd-max-w-4xl nd-rounded nd-bg-gray-50 nd-px-8 nd-py-6 @3xl:nd-px-28 @3xl:nd-py-12 nd-shadow-md nd-grid nd-place-content-center"
+      class="nd-max-w-4xl nd-min-h-full nd-rounded nd-bg-gray-50 nd-px-8 nd-py-6 @3xl:nd-px-28 @3xl:nd-py-12 nd-shadow-md nd-grid nd-place-content-center"
     >
       <ProgressSpinner />
     </div>
     <div
       v-else
-      class="nd-mx-auto nd-max-w-4xl nd-rounded nd-bg-gray-50 nd-shadow-md nd-flex nd-flex-col"
+      class="nd-mx-auto nd-min-h-full nd-max-w-4xl nd-rounded nd-bg-gray-50 nd-shadow-md nd-flex nd-flex-col"
       :class="[stepper.isCurrent(StepNames.results) ? '' : 'nd-px-8 nd-py-6 @3xl:nd-px-28 @3xl:nd-py-12']"
     >
       <div>

@@ -13,8 +13,8 @@ const props = withDefaults(
   }
 );
 
-function resolveSvg() {
-  const imported = icons[`../../../img/icon/myLeadGenerator/${props.icon.valueOf()}.svg`] as {
+function resolveComponent() {
+  const imported = icons[`../../../img/icon/MyLeadGenerator/${props.icon.valueOf()}.svg`] as {
     default: string;
   };
 
@@ -25,7 +25,7 @@ function resolveSvg() {
 <template>
   <div class="nd-coloured-icon flex justify-center">
     <Suspense>
-      <div v-html="resolveSvg()"></div>
+      <component :key="icon" :is="resolveComponent()" :width="props.size" :height="props.size" viewBox="0 0 50 50" />
     </Suspense>
   </div>
 </template>

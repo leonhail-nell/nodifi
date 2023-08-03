@@ -52,7 +52,7 @@ const assetType = ref<Option>();
 const assetSubType = ref<Option>();
 const assetCondition = ref<ConditionType>();
 const vendorType = ref<SaleTypeType>();
-const loanTerm = ref<number>(3);
+const loanTerm = ref<number>(5);
 const assetYear = ref<string>();
 
 const rules = {
@@ -150,18 +150,18 @@ const loanTermYears = computed(() => (loanTerm.value === 1 ? `${loanTerm.value} 
       <RadioGroup
         v-model="assetType"
         @update:model-value="onSelectAssetType"
-        class="nd-grid nd-grid-cols-1 xs:nd-grid-cols-2 nd-justify-center nd-gap-x-3 nd-gap-y-3 nd-py-6"
+        class="nd-grid nd-grid-cols-1 @2xl:nd-grid-cols-2 @4xl:nd-grid-cols-4 nd-justify-center nd-gap-x-3 nd-gap-y-3 nd-py-6"
       >
         <RadioGroupOption v-for="(type, idx) in assetTypes" :key="idx" v-slot="{ checked }" :value="type">
           <div
-            class="nd-grid nd-h-32 nd-w-52 nd-cursor-pointer nd-place-content-center nd-drop-shadow-md nd-rounded-md nd-bg-white nd-px-3 nd-py-4 nd-transition-all nd-duration-100"
+            class="nd-grid nd-h-30 nd-w-40 nd-cursor-pointer nd-place-content-center nd-drop-shadow-md nd-rounded-md nd-bg-white nd-px-3 nd-py-4 nd-transition-all nd-duration-100"
             :class="[
               checked && '!nd-outline !nd-outline-4 !nd-outline-primary-200 nd-shadow-md',
               v.assetType.$errors.length && 'nd-border nd-border-red-400',
             ]"
           >
             <div class="nd-grid nd-place-content-center">
-              <Icon class="nd-text-primary-500" :icon="type.icon" :size="46" />
+              <Icon class="nd-text-primary-500" :icon="type.icon" :size="42" />
             </div>
             <div class="nd-text-center nd-font-semibold">{{ type.label }}</div>
           </div>
@@ -177,14 +177,14 @@ const loanTermYears = computed(() => (loanTerm.value === 1 ? `${loanTerm.value} 
         <RadioGroup v-model="assetSubType" class="nd-flex nd-flex-wrap nd-justify-center nd-gap-x-3 nd-gap-y-3 nd-py-6">
           <RadioGroupOption v-for="(type, idx) in assetSubTypeOptions" :key="idx" v-slot="{ checked }" :value="type">
             <div
-              class="nd-grid nd-h-32 nd-w-52 nd-cursor-pointer nd-place-content-center nd-rounded-md nd-bg-white nd-px-3 nd-py-4 nd-shadow nd-transition-all nd-duration-100"
+              class="nd-grid nd-h-30 nd-w-40 nd-cursor-pointer nd-place-content-center nd-rounded-md nd-bg-white nd-px-3 nd-py-4 nd-shadow nd-transition-all nd-duration-100"
               :class="[
                 checked && '!nd-outline !nd-outline-4 !nd-outline-primary-200 nd-shadow-md',
                 v.assetSubType.$errors.length && 'nd-border nd-border-red-400',
               ]"
             >
               <div class="nd-grid nd-place-content-center">
-                <Icon class="nd-text-primary-500" :icon="type.icon" :size="46" />
+                <Icon class="nd-text-primary-500" :icon="type.icon" :size="42" />
               </div>
               <div class="nd-mt-2 nd-text-center nd-font-semibold">{{ type.label }}</div>
             </div>
@@ -196,7 +196,7 @@ const loanTermYears = computed(() => (loanTerm.value === 1 ? `${loanTerm.value} 
       </div>
       <div class="nd-w-full nd-flex nd-flex-col nd-leading-6 nd-mt-4">
         <div class="nd-flex nd-flex-col nd-items-center">
-          <div class="nd-text-center nd-text-lg nd-font-semibold nd-leading-5 nd-text-gray-600 nd-mb-6">
+          <div class="nd-text-center nd-text-lg nd-font-semibold nd-leading-5 nd-text-gray-600 nd-mb-2">
             What is the loan amount required?
           </div>
           <div class="nd-w-full @3xl:nd-w-80 nd-text-center">
@@ -220,7 +220,7 @@ const loanTermYears = computed(() => (loanTerm.value === 1 ? `${loanTerm.value} 
           <small class="p-error" id="loan-amount-error">{{ v.loanAmount.$errors[0]?.$message || '&nbsp;' }}</small>
         </div>
         <div class="nd-flex nd-flex-col nd-items-center">
-          <div class="nd-text-lg nd-font-semibold nd-text-gray-600 nd-mb-6">What is the asset condition?</div>
+          <div class="nd-text-lg nd-font-semibold nd-text-gray-600 nd-mb-2">What is the asset condition?</div>
           <div class="nd-w-full @3xl:nd-w-80">
             <Dropdown
               v-model="assetCondition"
@@ -237,7 +237,7 @@ const loanTermYears = computed(() => (loanTerm.value === 1 ? `${loanTerm.value} 
           }}</small>
         </div>
         <div class="nd-flex nd-flex-col nd-items-center">
-          <div class="nd-text-lg nd-font-semibold nd-text-gray-600 nd-mb-6">Who are you buying the asset from?</div>
+          <div class="nd-text-lg nd-font-semibold nd-text-gray-600 nd-mb-2">Who are you buying the asset from?</div>
           <div class="nd-w-full @3xl:nd-w-80">
             <Dropdown
               v-model="vendorType"
@@ -251,7 +251,7 @@ const loanTermYears = computed(() => (loanTerm.value === 1 ? `${loanTerm.value} 
           </div>
           <small class="p-error" id="vendor-type-error">{{ v.vendorType.$errors[0]?.$message || '&nbsp;' }}</small>
         </div>
-        <div class="nd-flex nd-flex-col nd-gap-y-6 nd-items-center">
+        <div class="nd-flex nd-flex-col nd-gap-y-3 nd-items-center">
           <div class="nd-text-lg nd-font-semibold nd-leading-5 nd-text-gray-600">
             What year was the asset manufactured?
           </div>
@@ -274,7 +274,7 @@ const loanTermYears = computed(() => (loanTerm.value === 1 ? `${loanTerm.value} 
           </div>
         </div>
       </div>
-      <div class="nd-mt-6 nd-w-full">
+      <div class="nd-mt-3 nd-w-full">
         <div class="nd-text-lg nd-font-semibold">How many years would you like to pay the loan over?</div>
         <div class="nd-my-4 nd-w-full">
           <Slider v-model="loanTerm" class="" :min="1" :max="7" :step="1" />
