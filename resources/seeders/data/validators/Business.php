@@ -1,5 +1,7 @@
 <?php
 
+use App\Rules\Abn;
+
 /**
  * ! NOTE: If a column/field name is updated,
  * ! CHANGE THE FIELD's VALUE HERE. or
@@ -804,6 +806,18 @@ return [
         'validator' => 'Laravel',
         'data' => [
             'rule' => 'date_format:Y-m-d',
+        ],
+    ],
+    [
+        'id' => '60',
+        'resource' => $resource,
+        'field_id' => '5-2', // abn_number',
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'field',
+        'validator' => 'Rule',
+        'data' => [
+            'rule' => [Abn::class],
         ],
     ],
 ];

@@ -2,7 +2,7 @@
     "type": "incomes",
     @unless (isset($attributes))
     "attributes": {
-        "abn": "1234 5678 90",
+        "abn": "85661663681",
         "additional-notes": "Test Income 2",
         "benefit-amount": "123.45",
         "bonus-monthly-net": "123.67",

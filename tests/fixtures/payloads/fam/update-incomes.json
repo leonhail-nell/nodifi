@@ -3,7 +3,7 @@
     "id": "{{ $id }}",
     @unless (isset($attributes))
     "attributes": {
-        "abn": "1234 5678 90",
+        "abn": "85661663681",
         "additional_notes": "Test Income",
         "benefit_amount": 123.45,
         "bonus_monthly_net": 123.67,

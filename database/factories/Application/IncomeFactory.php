@@ -20,7 +20,7 @@ class IncomeFactory extends Factory
     public function definition(): array
     {
         return [
-            'abn' => $this->faker->ean8(),
+            'abn' => '85661663681',
             'additional_notes' => $this->faker->sentence(),
             'benefit_amount' => $this->faker->randomFloat(),
             'bonus_monthly_net' => $this->faker->randomFloat(),

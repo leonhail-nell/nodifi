@@ -30,7 +30,7 @@ class IncomeResourceTest extends TenantedTestCase
             ->doCreate([
                 'type' => 'incomes',
                 'attributes' => [
-                    'abn' => '1234 5678 90',
+                    'abn' => '85661663681',
                     'additional-notes' => 'Test Income 2',
                     'benefit-amount' => '123.45',
                     'bonus-monthly-net' => '123.67',
@@ -89,7 +89,7 @@ class IncomeResourceTest extends TenantedTestCase
                 'type' => 'incomes',
                 'id' => (string) $income->getKey(),
                 'attributes' => [
-                    'abn' => '1234 5678 90',
+                    'abn' => '85661663681',
                     'additional-notes' => 'Test Income 2',
                     'benefit-amount' => '123.45',
                     'bonus-monthly-net' => '123.67',

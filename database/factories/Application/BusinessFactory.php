@@ -19,7 +19,7 @@ class BusinessFactory extends Factory
     {
         return [
             'business_legal_name' => $this->faker->name(),
-            'abn_number' => $this->faker->numerify('###########'),
+            'abn_number' => '85661663681',
             'acn_number' => $this->faker->numerify('#########'),
             'business_phone_number' => $this->faker->phoneNumber(),
             'registered_business_name' => $this->faker->name(),

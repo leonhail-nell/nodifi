@@ -5,11 +5,16 @@ namespace Tests\Unit\Models;
 use App\Models\Application\Application;
 use App\Models\Application\Income;
 use App\Nodifi\Enum\Kinds\Income as IncomeKind;
+use CloudCreativity\LaravelJsonApi\Testing\MakesJsonApiRequests;
+use Illuminate\Http\Response;
 use Illuminate\Support\Facades\Date;
+use Laravel\Passport\Passport;
 use Tests\TenantedTestCase;
 
 class IncomeTest extends TenantedTestCase
 {
+    use MakesJsonApiRequests;
+
     /** @test */
     public function it_identifies_current_income(): void
     {
@@ -191,6 +196,31 @@ class IncomeTest extends TenantedTestCase
         ]);
 
         $this->assertSame($expectedMonths, $income->months_active);
+    }
+
+    /** @test */
+    public function it_accepts_abn_null_values(): void
+    {
+        Passport::actingAs($this->resolveActor('admin'));
+
+        $application = Application::factory()->create();
+
+        $this
+            ->withResourceType('incomes')
+            ->doCreate([
+                'type' => 'incomes',
+                'attributes' => [
+                    'abn' => null,
+                ],
+                'relationships' => [
+                    'application' => [
+                        'data' => [
+                            'type' => 'applications',
+                            'id' => (string) $application->getKey(),
+                        ],
+                    ],
+                ],
+            ])->assertStatus(Response::HTTP_CREATED);
     }
 
     public function employerContactPhone(): array
