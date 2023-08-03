@@ -156,7 +156,7 @@ const loanTermYears = computed(() => (loanTerm.value === 1 ? `${loanTerm.value} 
           <div
             class="nd-grid nd-h-32 nd-w-52 nd-cursor-pointer nd-place-content-center nd-drop-shadow-md nd-rounded-md nd-bg-white nd-px-3 nd-py-4 nd-transition-all nd-duration-100"
             :class="[
-              checked && 'nd-outline nd-outline-4 nd-outline-primary-200 nd-shadow-md',
+              checked && '!nd-outline !nd-outline-4 !nd-outline-primary-200 nd-shadow-md',
               v.assetType.$errors.length && 'nd-border nd-border-red-400',
             ]"
           >
@@ -179,7 +179,7 @@ const loanTermYears = computed(() => (loanTerm.value === 1 ? `${loanTerm.value} 
             <div
               class="nd-grid nd-h-32 nd-w-52 nd-cursor-pointer nd-place-content-center nd-rounded-md nd-bg-white nd-px-3 nd-py-4 nd-shadow nd-transition-all nd-duration-100"
               :class="[
-                checked && 'nd-outline nd-outline-4 nd-outline-primary-200 nd-shadow-md',
+                checked && '!nd-outline !nd-outline-4 !nd-outline-primary-200 nd-shadow-md',
                 v.assetSubType.$errors.length && 'nd-border nd-border-red-400',
               ]"
             >
