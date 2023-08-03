@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { IconType } from '@/Types/MyLeadGenerator/';
 
-const icons = import.meta.glob('../../../img/icon/MyLeadGenerator/*.svg', { eager: true });
+const icons = import.meta.glob('../../../img/icon/myLeadGenerator/*.svg', { eager: true });
 
 const props = withDefaults(
   defineProps<{
@@ -14,7 +14,7 @@ const props = withDefaults(
 );
 
 function resolveSvg() {
-  const imported = icons[`../../../img/icon/MyLeadGenerator/${props.icon.valueOf()}.svg`] as {
+  const imported = icons[`../../../img/icon/myLeadGenerator/${props.icon.valueOf()}.svg`] as {
     default: string;
   };
 
