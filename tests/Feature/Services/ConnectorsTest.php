@@ -705,23 +705,6 @@ class ConnectorsTest extends TenantedTestCase
 
     public function createWorkingConnectorDataProvider(): iterable
     {
-        yield 'Society One' => [
-            'society-one',
-            fn ($credentials) => [
-                'aggregator-id' => $credentials->aggregatorId,
-                'broker-id' => $credentials->brokerId,
-                'api-key' => $credentials->apiKey,
-            ],
-        ];
-
-        yield 'Plenti - Unsecured' => [
-            'plenti-unsecured',
-            fn ($credentials) => [
-                'partner-id' => $credentials->partnerId,
-                'broker-email' => $credentials->brokerEmail,
-            ],
-        ];
-
         yield 'Plenti - Secured' => [
             'plenti-secured',
             fn ($credentials) => [
@@ -759,6 +742,23 @@ class ConnectorsTest extends TenantedTestCase
             'finance-one',
             fn ($credentials) => [
                 'broker-id' => $credentials->brokerId,
+            ],
+        ];
+
+        yield 'Society One' => [
+            'society-one',
+            fn ($credentials) => [
+                'aggregator-id' => $credentials->aggregatorId,
+                'broker-id' => $credentials->brokerId,
+                'api-key' => $credentials->apiKey,
+            ],
+        ];
+
+        yield 'Plenti - Unsecured' => [
+            'plenti-unsecured',
+            fn ($credentials) => [
+                'partner-id' => $credentials->partnerId,
+                'broker-email' => $credentials->brokerEmail,
             ],
         ];
     }
@@ -1030,13 +1030,6 @@ class ConnectorsTest extends TenantedTestCase
             ['partner_id' => 'updated_test_id', 'experience' => 'Standard', 'broker_email' => 'test_updated@nodifi.com.au'],
         ];
 
-        yield 'Plenti - Unsecured' => [
-            'connector-submission-plenti-unsecured',
-            ['partner-id' => 'test_id', 'broker-email' => 'test@nodifi.com.au'],
-            ['partner-id' => 'updated_test_id', 'broker-email' => 'test_updated@nodifi.com.au'],
-            ['partner_id' => 'updated_test_id', 'experience' => 'PersonalLoanBroker', 'broker_email' => 'test_updated@nodifi.com.au'],
-        ];
-
         yield 'Now Finance' => [
             'connector-submission-now-finance',
             ['token-key' => 'test_key'],
@@ -1064,6 +1057,13 @@ class ConnectorsTest extends TenantedTestCase
             ['loan-writer' => 'test@nodifi.com.au', 'merchant' => '123'],
             ['loan-writer' => 'test_updated@nodifi.com.au', 'merchant' => '1234'],
             ['loan_writer' => 'test_updated@nodifi.com.au', 'merchant' => 1234],
+        ];
+
+        yield 'Plenti - Unsecured' => [
+            'connector-submission-plenti-unsecured',
+            ['partner-id' => 'test_id', 'broker-email' => 'test@nodifi.com.au'],
+            ['partner-id' => 'updated_test_id', 'broker-email' => 'test_updated@nodifi.com.au'],
+            ['partner_id' => 'updated_test_id', 'experience' => 'PersonalLoanBroker', 'broker_email' => 'test_updated@nodifi.com.au'],
         ];
     }
 

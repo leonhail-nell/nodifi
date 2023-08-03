@@ -42,9 +42,9 @@ final class Personal extends DataTransferObject
     {
         parent::__construct(array_merge($parameters, [
             'dateOfBirth' => Date::parse($parameters['dateOfBirth']),
-            'sex' => Gender::fromNodifi($parameters['sex']),
+            'sex' => Gender::from($parameters['sex']),
             'visaType' => VisaType::tryFrom($parameters['visaType']),
-            'maritalStatus' => MaritalStatus::fromNodifi($parameters['maritalStatus']),
+            'maritalStatus' => MaritalStatus::from($parameters['maritalStatus']),
         ]));
     }
 
@@ -57,10 +57,10 @@ final class Personal extends DataTransferObject
             'middleNames' => $person->middle_name,
             'lastName' => $person->last_name,
             'dateOfBirth' => $person->date_of_birth,
-            'sex' => $person->gender,
+            'sex' => Gender::fromNodifi($person->gender),
             'residencyStatus' => ResidencyStatus::citizenship($person->primary_country_of_citizenship),
             'visaType' => VisaType::fromNodifi($person->visa) ?? VisaType::notListed(),
-            'maritalStatus' => $person->marital_status,
+            'maritalStatus' => MaritalStatus::fromNodifi($person->marital_status),
             'contactMethods' => [
                 ContactMethod::fromPerson($person),
             ],

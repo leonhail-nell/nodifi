@@ -74,7 +74,7 @@ class SubmittableCommercialApplicationsTestSeeder extends Seeder
             'owner_user_id' => $user->id,
         ]);
 
-        if ($lenderSlug->value == 'api-asset-finance-one') {
+        if ($lenderSlug == LenderSlug::FinanceOne) {
             $dateOfBirth = '1990-11-10';
             $abn = '85661663681';
             $purchasePrice = 25000;

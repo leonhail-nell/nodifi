@@ -12,7 +12,7 @@ class RoleFactory extends Factory
     public function definition(): array
     {
         return [
-            'id' => sprintf('%s-%s', $this->faker->word(), mt_rand(1, 29) + mt_rand(1, 29)),
+            'id' => sprintf('%s-%s', $this->faker->word(), mt_rand(100000, 999999)),
             'name' => $this->faker->name(),
         ];
     }

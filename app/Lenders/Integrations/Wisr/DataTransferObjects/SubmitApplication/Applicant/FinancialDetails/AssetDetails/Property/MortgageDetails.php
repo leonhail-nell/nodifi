@@ -49,7 +49,7 @@ final class MortgageDetails extends DataTransferObject
                     $item->payment_amount,
                 )->toMonthly()
             ),
-            'repaymentFrequency' => Frequency::fromNodifi(data_get($liability, 'expenses.0.payment_frequency')),
+            'repaymentFrequency' => Frequency::monthly(),
         ]);
     }
 

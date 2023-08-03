@@ -50,7 +50,7 @@
                     "addressSuburb": "Balcatta",
                     "contactPerson": "Abbigail Casper",
                     "contactPhone": "9958757696",
-                    "employerAbn": "98227389",
+                    "employerAbn": "89105230019",
                     "employerName": "Acme Company",
                     "employmentStatus": "Full Time",
                     "endDate": "2022-11-01",
@@ -71,7 +71,7 @@
                     "addressSuburb": "Balcatta",
                     "contactPerson": "Abbigail Casper",
                     "contactPhone": "9958757696",
-                    "employerAbn": "98227389",
+                    "employerAbn": "89105230019",
                     "employerName": "Vianca's Corporation For Company",
                     "employmentStatus": "Full Time",
                     "endDate": "2022-11-01",
@@ -131,7 +131,7 @@
             ],
             "isAustralianPermanentResident": true,
             "lastName": "Change",
-            "maritalStatus": "Single",
+            "maritalStatus": "De Facto",
             "middleName": "FFFPPPFFFPFP RSONE",
             "mobile": "0413688492",
             "references": [],
@@ -188,13 +188,13 @@
                     "addressSuburb": "Balcatta",
                     "contactPerson": "Abbigail Casper",
                     "contactPhone": "9958757696",
-                    "employerAbn": "98227389",
+                    "employerAbn": "89105230019",
                     "employerName": "Vianca's Corporation For Company",
                     "employmentStatus": "Full Time",
                     "endDate": "2022-11-01",
-                    "isCurrentEmployment": false,
+                    "isCurrentEmployment": true,
                     "isOnProbation": false,
-                    "isPrimaryEmployment": false,
+                    "isPrimaryEmployment": true,
                     "jobTitle": "Accountant",
                     "occupation": "Accountant",
                     "seIndustryType": "Accounting",
@@ -227,11 +227,12 @@
             ],
             "isAustralianPermanentResident": true,
             "lastName": "Smith",
-            "maritalStatus": "Single",
+            "maritalStatus": "De Facto",
             "middleName": "FFFPPPFFFPFP RSONE",
             "mobile": "0413688491",
             "references": [],
-            "title": "Mr"
+            "title": "Mr",
+            "workPhone": "1300989493"
         }
     ],
     "assets": [],
@@ -336,7 +337,7 @@
             "amount": 119442,
             "frequency": "Monthly",
             "incomeType": "Salary",
-            "isCurrent": false,
+            "isCurrent": true,
             "netOrGross": "Net"
         }
     ],
@@ -349,7 +350,7 @@
             "noteSubject": "Submission Note"
         }
     ],
-    "purpose": "To purchase 2021, TESLA, MODEL Y",
+    "purpose": "To purchase 2019, TESLA, MODEL S",
     "residentialAssets": [],
     "security": {
         "bodyType": "SUV",
@@ -361,7 +362,7 @@
         "glassValue": 0,
         "isNewVehicle": false,
         "make": "TESLA",
-        "model": "MODEL Y",
+        "model": "MODEL S",
         "ppsrExpiryDate": "2022-11-01",
         "purchaseAmount": 88296,
         "registrationNumber": "AA123Z",
@@ -369,6 +370,6 @@
         "transmission": "Automatic",
         "typeOfSecurity": "Motor Vehicle",
         "vinNumber": "LRWYHCEK4MCR00103",
-        "year": 2021
+        "year": 2019
     }
 }

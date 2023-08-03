@@ -116,6 +116,11 @@ class MacquarieConsumerApplicationTestSeeder extends Seeder
             Purchase::factory()->motorVehicle()->make([
                 'purchase_price' => 45000,
                 'serial_number' => null,
+                'nvic' => '06E719',
+                'make' => 'TESLA',
+                'model' => 'MODEL S',
+                'variant' => 'TESLA MODEL S PERFORMANCE MY19 UPDATE 5D SEDAN NOT APPLICABLE 0000 ELEC 1 SP AUTOMATIC',
+                'year_of_manufacture' => '2019',
                 'lender' => [
                     'macquarie' => [
                         'assetSubtype' => AssetSubtype::motovCarsOtherCarsAu(),

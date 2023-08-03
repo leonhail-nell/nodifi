@@ -36,8 +36,8 @@ final class SubmitQuoteTest extends ApplicationSubmission
 
         $this->assertArrayHasKey('assets', $quote);
         $this->assertEqualsCanonicalizing([
-            'year_of_manufacture' => '2021',
-            'nvic' => '0DCN23',
+            'year_of_manufacture' => '2019',
+            'nvic' => '06E719',
             'odometer_reading' => '5000',
         ], $quote['assets'][0]);
     }
@@ -58,7 +58,7 @@ final class SubmitQuoteTest extends ApplicationSubmission
         $this->assertArrayHasKey('assets', $quote);
 
         $this->assertEqualsCanonicalizing([
-            'year_of_manufacture' => '2021',
+            'year_of_manufacture' => '2019',
             'nvic' => null,
             'odometer_reading' => null,
         ], $quote['assets'][0]);

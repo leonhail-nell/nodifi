@@ -1,5 +1,5 @@
 {
-    "approximateAge": 2,
+    "approximateAge": 4,
     "condition": "used",
     "isKnown": true,
     "odometerReading": 5000,
@@ -7,5 +7,5 @@
     "registrationState": "sa",
     "saleType": "dealer",
     "vin": "LRWYHCEK4MCR00103",
-    "yearOfManufacture": 2021
+    "yearOfManufacture": 2019
 }

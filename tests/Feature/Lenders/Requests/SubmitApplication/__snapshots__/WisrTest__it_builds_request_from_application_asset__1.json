@@ -92,7 +92,7 @@
             "firstName": "Platinum",
             "householdDetails": {
                 "dependents": 12,
-                "maritalStatus": "single"
+                "maritalStatus": "de-facto"
             },
             "identities": {
                 "driverLicence": {
@@ -137,7 +137,7 @@
     "rateDiscount": 2,
     "requestSecuredRate": true,
     "securedAssetDetails": {
-        "approximateAge": 1,
+        "approximateAge": 3,
         "condition": "used",
         "isKnown": true,
         "odometerReading": 5000,
@@ -145,6 +145,6 @@
         "registrationState": "sa",
         "saleType": "dealer",
         "vin": "LRWYHCEK4MCR00103",
-        "yearOfManufacture": 2021
+        "yearOfManufacture": 2019
     }
 }

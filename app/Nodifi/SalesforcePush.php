@@ -196,7 +196,7 @@ abstract class SalesforcePush
         ]);
     }
 
-    private function getSFApplicationNumber(string $sfObjectId, string $salesforceObj = 'Lead'): string
+    private function getSFApplicationNumber(?string $sfObjectId, string $salesforceObj = 'Lead'): string
     {
         switch ($salesforceObj) {
             case 'Opportunity':
@@ -208,7 +208,7 @@ abstract class SalesforcePush
         }
     }
 
-    public function success(string $sfObjectId, string $salesforceObj = 'Lead')
+    public function success(?string $sfObjectId, string $salesforceObj = 'Lead')
     {
         $this->assisterSub->update([
             'external_reference' => $sfObjectId,

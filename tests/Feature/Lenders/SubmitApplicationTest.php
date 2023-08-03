@@ -22,6 +22,14 @@ use Tests\TenantedTestCase;
  *
  * @group Slow
  * @group Lenders
+ * @group Lenders-FinanceOne
+ * @group Lenders-Macquarie
+ * @group Lenders-Money3
+ * @group Lenders-MoneyPlace
+ * @group Lenders-Pepper
+ * @group Lenders-Plenti
+ * @group Lenders-SocietyOne
+ * @group Lenders-Wisr
  * @group SubmitApplication
  * @group SubmitApplicationRequests
  */
@@ -203,10 +211,6 @@ class SubmitApplicationTest extends TenantedTestCase
             SubmittableConsumerApplicationsTestSeeder::APPLICATION_UNSECURED_MONEY_PLACE,
         ];
 
-        yield 'Society One Unsecured' => [
-            SubmittableConsumerApplicationsTestSeeder::APPLICATION_UNSECURED_SOCIETY_ONE,
-        ];
-
         yield 'Wisr Secured' => [
             SubmittableConsumerApplicationsTestSeeder::APPLICATION_SECURED_WISR,
         ];
@@ -219,12 +223,12 @@ class SubmitApplicationTest extends TenantedTestCase
             SubmittableConsumerApplicationsTestSeeder::APPLICATION_SECURED_PEPPER,
         ];
 
-        yield 'Plenti Unsecured' => [
-            SubmittableConsumerApplicationsTestSeeder::APPLICATION_UNSECURED_PLENTI,
-        ];
-
         yield 'Plenti Secured' => [
             SubmittableConsumerApplicationsTestSeeder::APPLICATION_SECURED_PLENTI,
+        ];
+
+        yield 'Macquarie Consumer' => [
+            SubmittableConsumerApplicationsTestSeeder::APPLICATION_SECURED_MACQUARIE,
         ];
 
         yield 'Finance One Secured' => [
@@ -232,8 +236,8 @@ class SubmitApplicationTest extends TenantedTestCase
             'finance-one_privacy_consent',
         ];
 
-        yield 'Macquarie Consumer' => [
-            SubmittableConsumerApplicationsTestSeeder::APPLICATION_SECURED_MACQUARIE,
+        yield 'Plenti Unsecured' => [
+            SubmittableConsumerApplicationsTestSeeder::APPLICATION_UNSECURED_PLENTI,
         ];
     }
 

@@ -124,7 +124,7 @@
             "monthlyRent": "0",
             "mortgageBalance": "198000",
             "ownershipStatus": "OwnAHomeWithMortgage",
-            "propertyValue": "251233"
+            "propertyValue": "127777"
         },
         "income": {
             "employmentStartDate": "2023-02-01T00:00:00",
@@ -141,7 +141,7 @@
             "comprehensiveInsurance": "0",
             "deposit": "25000",
             "financeType": "Purchase",
-            "modelYear": 2021,
+            "modelYear": 2019,
             "purchasedPrice": "88296",
             "saleType": "Private",
             "term": "36",

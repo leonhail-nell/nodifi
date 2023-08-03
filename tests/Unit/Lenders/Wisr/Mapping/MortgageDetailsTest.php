@@ -3,6 +3,7 @@
 namespace Tests\Unit\Lenders\Wisr\Mapping;
 
 use App\Lenders\Integrations\Wisr\DataTransferObjects\SubmitApplication\Applicant\FinancialDetails\AssetDetails\Property\MortgageDetails;
+use App\Nodifi\Enum\Values\Lookups\Wisr\Frequency;
 use Spatie\Snapshots\MatchesSnapshots;
 use Tests\Unit\Lenders\Wisr\ApplicationSubmission;
 
@@ -51,9 +52,9 @@ final class MortgageDetailsTest extends ApplicationSubmission
 
         tap(
             MortgageDetails::fromModel($liability)->toArray(),
-            function (array $serialised) use ($expectedAmount, $expectedFrequency) {
+            function (array $serialised) use ($expectedAmount) {
                 $this->assertEquals($expectedAmount, $serialised['repaymentAmount']);
-                $this->assertSame($expectedFrequency, $serialised['repaymentFrequency']);
+                $this->assertSame(Frequency::monthly()->value, $serialised['repaymentFrequency']);
             }
         );
     }

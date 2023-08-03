@@ -8,7 +8,7 @@
     "glassValue": 0,
     "isNewVehicle": false,
     "make": "TESLA",
-    "model": "MODEL Y",
+    "model": "MODEL S",
     "ppsrExpiryDate": "2022-11-01",
     "purchaseAmount": 88296,
     "registrationNumber": "AA123Z",
@@ -16,5 +16,5 @@
     "transmission": "Automatic",
     "typeOfSecurity": "Motor Vehicle",
     "vinNumber": "LRWYHCEK4MCR00103",
-    "year": 2021
+    "year": 2019
 }

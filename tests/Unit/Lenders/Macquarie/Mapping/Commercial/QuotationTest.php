@@ -22,7 +22,9 @@ final class QuotationTest extends ApplicationSubmission
     /** @test */
     public function it_correctly_maps_the_quotation(): void
     {
-        $this->assertMatchesJsonSnapshot(Quotation::fromLoanQuote($this->application->loan, $this->quoteResponse())->toArray());
+        $this->assertMatchesJsonSnapshot(
+            Quotation::fromLoanQuote($this->application->loan, $this->quoteResponse())->toArray(),
+        );
     }
 
     /** @test */

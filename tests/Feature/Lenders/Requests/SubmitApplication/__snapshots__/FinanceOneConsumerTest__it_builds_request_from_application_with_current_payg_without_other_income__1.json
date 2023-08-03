@@ -23,12 +23,12 @@
             {
                 "motorVehicleType": "suv",
                 "make": "TESLA",
-                "model": "MODEL Y",
-                "year": 2021,
+                "model": "MODEL S",
+                "year": 2019,
                 "hasOdometer": true,
                 "odometer": null,
                 "isUnderFinance": true,
-                "nvic": "0DCN23"
+                "nvic": "06E719"
             }
         ],
         "motorbikes": [],
@@ -59,7 +59,7 @@
                 "sex": "male",
                 "residencyStatus": "citizen",
                 "visaType": "not_listed",
-                "maritalStatus": "single",
+                "maritalStatus": "de_facto",
                 "contactMethods": [
                     {
                         "type": "mobile_phone",
@@ -218,7 +218,7 @@
                 "sex": "male",
                 "residencyStatus": "citizen",
                 "visaType": "not_listed",
-                "maritalStatus": "single",
+                "maritalStatus": "de_facto",
                 "contactMethods": [
                     {
                         "type": "mobile_phone",

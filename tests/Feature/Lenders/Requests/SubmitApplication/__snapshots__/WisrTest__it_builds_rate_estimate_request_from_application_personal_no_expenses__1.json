@@ -92,7 +92,7 @@
             "firstName": "Platinum",
             "householdDetails": {
                 "dependents": 0,
-                "maritalStatus": "single"
+                "maritalStatus": "de-facto"
             },
             "identities": {
                 "driverLicence": {

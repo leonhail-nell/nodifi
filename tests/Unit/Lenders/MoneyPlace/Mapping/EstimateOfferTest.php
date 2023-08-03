@@ -40,7 +40,7 @@ final class EstimateOfferTest extends ApplicationSubmission
         $this->assertMatchesJsonSnapshot(
             Arr::except(
                 EstimateOffer::fromApplication($this->traveler->getApplication())->toArray(),
-                ['email']
+                ['first_name', 'last_name', 'email'] // these need to be random values to avoid MoneyPlace's estimate caching
             )
         );
     }

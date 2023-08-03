@@ -154,6 +154,7 @@ class ConnectorTypesSeeder extends Seeder
                 'slug' => 'connector-submission-finance-one',
                 'lender_submission_flow_slug' => 'lender-submission-finance-one',
                 'features' => ConnectorTypeFeature::ConsumerSecured->value | ConnectorTypeFeature::CommercialSecured->value,
+                'active' => true,
             ],
             [
                 'id' => 13,

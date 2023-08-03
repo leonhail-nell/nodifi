@@ -38,6 +38,7 @@ use App\Nodifi\Enum\Values\IncomeSituation;
 use App\Nodifi\Enum\Values\LoanType;
 use App\Nodifi\Enum\Values\Lookups\Wisr\Industry;
 use App\Nodifi\Enum\Values\Lookups\Wisr\Occupation;
+use App\Nodifi\Enum\Values\MaritalStatus;
 use App\Nodifi\Enum\Values\MedicareColourOfCard;
 use App\Nodifi\Service;
 use App\Nodifi\Services\CalculateService;
@@ -46,6 +47,7 @@ use Database\Seeders\Terms\TermSeeder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\Date;
+use Illuminate\Support\Str;
 
 class SubmittableConsumerApplicationsTestSeeder extends Seeder
 {
@@ -122,7 +124,9 @@ class SubmittableConsumerApplicationsTestSeeder extends Seeder
         $netMonthlyAmount = 119442.0;
         $employmentContactPhone = '1300989493';
         $dateOfBirth = '1945-03-22';
-        $abn = '98227389';
+        $abn = '89105230019';
+        $primaryMaritalStatus = MaritalStatus::single();
+        $secondaryMaritalStatus = null;
 
         // Application
         /** @var \App\Models\Application\Application */
@@ -153,6 +157,8 @@ class SubmittableConsumerApplicationsTestSeeder extends Seeder
             $email = 'api.test@wisr.com.au'; //  Used for credit checks in Wisr uat API
             $otherIncomeState = 'secondarySelfEmployed';
             $saleType = 'Dealer';
+            $primaryMaritalStatus = MaritalStatus::deFacto();
+            $secondaryMaritalStatus = MaritalStatus::deFacto();
         }
 
         if ($lenderSlug == 'api-finance-one') {
@@ -165,12 +171,21 @@ class SubmittableConsumerApplicationsTestSeeder extends Seeder
             $streetType = 'Place';
             $otherPhone = '0233688492';
             $saleType = 'Dealer';
+            $primaryMaritalStatus = MaritalStatus::deFacto();
+            $secondaryMaritalStatus = MaritalStatus::deFacto();
         }
 
+        // As MoneyPlace only allow a person to get one estimate every 30 days,
+        // we must be a little more creative with how we create applications.
         if ($lenderSlug == 'api-money-place') {
+            $firstName = fake()->firstName();
+            $lastName = Str::password(10, numbers: false, symbols: false); // easiest way to generate 10 random letters
             $streetType = 'Place';
             $driversLicenceNumber = 'MP0001';
-            $email = str_replace(' ', '.', Fake()->firstName()).'@nodifi.com.au';
+            $email = vsprintf('%s.%s@nodifi.com.au', [
+                Str::of($firstName)->replace(' ', '.')->lower()->toString(),
+                Str::of($lastName)->lower()->toString(),
+            ]);
             $address = [
                 'street_number' => '10',
                 'street_name' => 'Bourke',
@@ -190,6 +205,11 @@ class SubmittableConsumerApplicationsTestSeeder extends Seeder
         if ($lenderSlug == 'api-personal-plenti' || $lenderSlug == 'nod-asset-plenti') {
             $incomeStartDate = '2023-02-01';
             $incomePrevStartDate = '2012-03-01';
+        }
+
+        if (in_array($lenderSlug, ['nod-asset-macquarie', 'api-secured-money-3'])) {
+            $primaryMaritalStatus = MaritalStatus::deFacto();
+            $secondaryMaritalStatus = MaritalStatus::deFacto();
         }
 
         // Loans
@@ -258,6 +278,7 @@ class SubmittableConsumerApplicationsTestSeeder extends Seeder
                 'drivers_licence_number' => $driversLicenceNumber, //  Used for credit checks in Society One UAT API
                 'middle_name' => 'FFFPPPFFFPFP RSONE', // Used for credit checks in the Plenti uat API.
                 'email' => $email,
+                'marital_status' => $primaryMaritalStatus?->value,
                 'lender_plenti_residency' => 'auPermanentResident',
                 'drivers_licence_card_number' => '7410515',
                 'medicare_colour_of_card' => MedicareColourOfCard::green(),
@@ -312,6 +333,7 @@ class SubmittableConsumerApplicationsTestSeeder extends Seeder
                 'lender_plenti_residency' => 'onVisa',
                 'medicare_colour_of_card' => MedicareColourOfCard::blue(),
                 'bankruptcy_declared_date' => Date::now()->subYears(3),
+                'marital_status' => $secondaryMaritalStatus?->value,
                 'other_phone' => $otherPhone,
                 'mobile_phone' => '0413688491',
                 'lender_pepper_purpose' => 'Purchase the asset',
@@ -396,7 +418,7 @@ class SubmittableConsumerApplicationsTestSeeder extends Seeder
         // Incomes
         $primary->incomes()->save(
             $income1 = Income::factory()->currentPaygEmployment()->create([
-                'abn' => '98227389',
+                'abn' => '89105230019',
                 'employment_contact_person' => 'Abbigail Casper',
                 'contact_person_direct_mobile' => '9958757696',
                 'job_title' => 'Developer',
@@ -519,7 +541,7 @@ class SubmittableConsumerApplicationsTestSeeder extends Seeder
 
         $secondary->incomes()->save(
             $income3 = Income::factory()->currentPaygEmployment()->create([
-                'abn' => '98227389',
+                'abn' => '89105230019',
                 'employment_contact_person' => 'Abbigail Casper',
                 'contact_person_direct_mobile' => '9958757696',
                 'job_title' => 'Developer',
@@ -527,7 +549,7 @@ class SubmittableConsumerApplicationsTestSeeder extends Seeder
                 'employment_contact_phone' => $employmentContactPhone,
                 'estimated_term_in_months' => null,
                 'start_date' => '2018-02-21',
-                'income_situation' => IncomeSituation::previous()->value,
+                'income_situation' => IncomeSituation::current()->value,
                 'lender_wisr_occupation' => Occupation::professional(),
                 'lender_wisr_industry' => Industry::technology(),
                 'lender_pepper_industry' => 'ACCOMMODATION AND FOOD SERVICES',
@@ -603,6 +625,7 @@ class SubmittableConsumerApplicationsTestSeeder extends Seeder
                 'financial_institution' => 'Afterpay',
             ])
         );
+
         $liability2 = $primary->liabilities()->save(
             Liability::factory()->creditCard()->create([
                 'interest_rate' => 5,
@@ -661,14 +684,11 @@ class SubmittableConsumerApplicationsTestSeeder extends Seeder
         );
         $asset1->liabilities()->attach($liability1);
         $asset1->save();
-        $asset2 = $primary->assets()->save(
-            Asset::factory()->investmentProperty()->create()
-        );
-        $asset2->liabilities()->attach($liability1);
-        $asset2->save();
+
         $primary->assets()->save(
             Asset::factory()->personalAccount()->create()
         );
+
         $asset3 = $primary->assets()->save(
             Asset::factory()->ownerOccupied()->create()
         );

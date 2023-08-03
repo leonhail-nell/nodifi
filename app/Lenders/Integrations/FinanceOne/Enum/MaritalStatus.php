@@ -47,6 +47,7 @@ class MaritalStatus extends Enum implements Nodifiable
     protected static function values(): array
     {
         return [
+            'deFacto' => 'de_facto',
             'marriedWithDependentSpouse' => 'married_with_dependent_spouse',
             'deFactoWithDependentSpouse' => 'de_facto_with_dependent_spouse',
         ];

@@ -20,6 +20,7 @@ use Tests\TenantedTestCase;
 
 /**
  * @group Lenders
+ * @group Lenders-Macquarie
  * @group SubmitApplication
  * @group SubmitApplicationRequests
  */

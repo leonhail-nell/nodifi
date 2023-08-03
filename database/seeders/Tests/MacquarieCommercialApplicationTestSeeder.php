@@ -120,6 +120,11 @@ class MacquarieCommercialApplicationTestSeeder extends Seeder
                 'cash_deposit' => 200,
                 'payout_amount' => 1000,
                 'condition' => (string) Condition::new(),
+                'nvic' => '06E719',
+                'make' => 'TESLA',
+                'model' => 'MODEL S',
+                'variant' => 'TESLA MODEL S PERFORMANCE MY19 UPDATE 5D SEDAN NOT APPLICABLE 0000 ELEC 1 SP AUTOMATIC',
+                'year_of_manufacture' => '2019',
                 'lender' => [
                     'macquarie' => [
                         'assetSubtype' => AssetSubtype::motovCarsHireTravellersAu(),

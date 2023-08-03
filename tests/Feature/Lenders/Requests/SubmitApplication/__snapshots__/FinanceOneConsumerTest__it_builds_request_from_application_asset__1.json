@@ -23,12 +23,12 @@
             {
                 "motorVehicleType": "suv",
                 "make": "TESLA",
-                "model": "MODEL Y",
-                "year": 2021,
+                "model": "MODEL S",
+                "year": 2019,
                 "hasOdometer": true,
                 "odometer": null,
                 "isUnderFinance": true,
-                "nvic": "0DCN23"
+                "nvic": "06E719"
             }
         ],
         "motorbikes": [],
@@ -59,7 +59,7 @@
                 "sex": "male",
                 "residencyStatus": "citizen",
                 "visaType": "not_listed",
-                "maritalStatus": "single",
+                "maritalStatus": "de_facto",
                 "contactMethods": [
                     {
                         "type": "mobile_phone",
@@ -266,7 +266,7 @@
                 "sex": "male",
                 "residencyStatus": "citizen",
                 "visaType": "not_listed",
-                "maritalStatus": "single",
+                "maritalStatus": "de_facto",
                 "contactMethods": [
                     {
                         "type": "mobile_phone",
@@ -323,12 +323,6 @@
             },
             "employment": {
                 "current": {
-                    "standard": [],
-                    "self": [],
-                    "unemployed": [],
-                    "benefits": []
-                },
-                "previous": {
                     "standard": [
                         {
                             "duration": 62,
@@ -351,12 +345,25 @@
                     "self": [],
                     "unemployed": [],
                     "benefits": []
+                },
+                "previous": {
+                    "standard": [],
+                    "self": [],
+                    "unemployed": [],
+                    "benefits": []
                 }
             },
             "creditHistory": {
                 "details": "A brief history"
             },
-            "incomes": [],
+            "incomes": [
+                {
+                    "type": "payg_income",
+                    "value": "119442.00",
+                    "frequency": "monthly",
+                    "comment": ""
+                }
+            ],
             "liabilities": {
                 "general": [
                     {
