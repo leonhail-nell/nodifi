@@ -16,3 +16,7 @@
         @apply !nd-font-sans;
     }
 }
+
+:root {
+    font-size: 10px;
+}

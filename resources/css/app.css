@@ -5,3 +5,7 @@
 #app {
     height: calc(100% - 55px);
 }
+
+:root {
+    font-size: 14px;
+}

@@ -11,7 +11,7 @@ import Carousel from 'primevue/carousel';
 import Dropdown from 'primevue/dropdown';
 import InputNumber from 'primevue/inputnumber';
 import ProgressSpinner from 'primevue/progressspinner';
-import { ref, watchEffect } from 'vue';
+import { ref, watch, watchEffect } from 'vue';
 import { Logo } from '..';
 
 const props = defineProps<{
@@ -37,6 +37,12 @@ const { renderComponent, visible } = useCarouselResponsive(props.widgetContainer
 watchEffect(() => {
   resultsLoanAmount.value = props.defaultAmount;
   resultsLoanTerm.value = props.defaultTerm;
+});
+
+// Workaround to re-render carousel and make it re-index when quote length changes
+const carouselKey = ref(0);
+watch(props.quotes, () => {
+  carouselKey.value += 1;
 });
 
 const rules = {
@@ -130,16 +136,21 @@ function onClickRecalculate() {
       <div class="nd-mb-4 nd-px-8 @3xl:nd-px-24">
         <Button @click="onClickRecalculate()" label="Recalculate" :loading="isLoading"></Button>
       </div>
-      <div class="nd-h-full nd-w-full">
-        <div v-if="quotes.length === 0" class="nd-bg-primary-500 nd-rounded-md nd-text-white nd-p-6">
-          No quotes returned for the details provided.
+      <div class="nd-h-full nd-w-full" :class="[quotes.length === 1 && 'nd-px-12']">
+        <div
+          v-if="quotes.length === 0"
+          class="nd-bg-primary-500 nd-rounded-md nd-text-white nd-p-6 nd-mx-6 nd-text-center"
+        >
+          Unfortunately your scenario does not match our quotable lender's criteria.
         </div>
         <Carousel
           v-if="quotes.length > 0 && renderComponent"
           :value="quotes"
+          :key="carouselKey"
+          :page="0"
           :num-visible="visible"
           :num-scroll="1"
-          show-navigators
+          :show-navigators="quotes.length > 1"
         >
           <template #item="{ data }">
             <div
