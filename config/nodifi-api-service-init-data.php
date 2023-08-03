@@ -237,7 +237,7 @@ return [
         ],
 
         'assister-edit-commercial-individual-asset' => [
-            'default' => 'assister-edit-commercial-individual-asset',
+            'default' => 'assister-edit-commercial-individual-asset-2',
         ],
 
         'assister-edit-commercial-individual-funding' => [

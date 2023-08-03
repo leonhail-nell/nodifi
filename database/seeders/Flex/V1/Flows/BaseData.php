@@ -964,6 +964,12 @@ class BaseData
         ],
 
         [
+            'slug' => 'assister-edit-commercial-individual-asset-2',
+            'description' => 'B2B full application for commercial asset loans where primary applicant is an individual (e.g. Sole Trader or PAYG Chattel Mortgage). Assister Edit Flow',
+            'config' => 'assister/assister-edit-commercial-individual-asset-2.json',
+        ],
+
+        [
             'slug' => 'assister-edit-commercial-individual-funding',
             'description' => 'B2B full application for commercial business funding loans where primary applicant is an individual (e.g. Sole Trader or PAYG Chattel Mortgage). Assister Edit Flow',
             'config' => 'assister/assister-edit-commercial-individual-funding.json',
