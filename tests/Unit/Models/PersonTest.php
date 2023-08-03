@@ -8,7 +8,9 @@ use App\Models\Application\Kind;
 use App\Models\Application\Occupancy;
 use App\Models\Application\Part as PartModel;
 use App\Models\Application\Person;
+use App\Models\Application\PrivacyDisclosure;
 use App\Nodifi\Enum\Kinds\Part;
+use Illuminate\Support\Facades\Date;
 use Tests\TenantedTestCase;
 
 class PersonTest extends TenantedTestCase
@@ -242,6 +244,44 @@ class PersonTest extends TenantedTestCase
     public function it_identifies_person_title(array $person, Title $title)
     {
         $this->assertSame(Person::make($person)->title, $title->name);
+    }
+
+    /** @test */
+    public function it_identifies_a_privacy_disclosure()
+    {
+        $person = Person::factory()->create();
+
+        [$current] = $person->privacyDisclosures()->saveMany([
+            PrivacyDisclosure::factory()->current()->make(['person_id' => $person->id]),
+            PrivacyDisclosure::factory()->expired()->make(['person_id' => $person->id]),
+        ]);
+
+        $this->assertTrue($person->privacyDisclosure->is($current));
+    }
+
+    /** @test */
+    public function it_identifies_correct_privacy_disclosure()
+    {
+        $person = Person::factory()->create();
+
+        [$correct, $incorrect] = $person->privacyDisclosures()->saveMany([
+            PrivacyDisclosure::factory()->current()->make([
+                'created_at' => Date::today()->subDays(PrivacyDisclosure::EXPIRATION_DAYS)->addDay(),
+            ]),
+            PrivacyDisclosure::factory()->make([
+                'created_at' => Date::today()->subDays(PrivacyDisclosure::EXPIRATION_DAYS),
+            ]),
+        ]);
+
+        $this->assertTrue($person->privacyDisclosure->is($correct));
+    }
+
+    /** @test */
+    public function it_identifies_no_current_privacy_disclosure()
+    {
+        $this->assertNull(
+            Person::factory()->has(PrivacyDisclosure::factory(4)->expired())->create()->privacyDisclosure
+        );
     }
 
     public function personTitleProvider(): iterable

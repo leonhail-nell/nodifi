@@ -17,6 +17,7 @@ use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Database\Eloquent\Relations\MorphMany;
 use Illuminate\Database\Eloquent\Relations\MorphToMany;
 use Illuminate\Support\Str;
@@ -301,6 +302,16 @@ class Person extends Model implements Nameable
     public function occupancies(): HasMany
     {
         return $this->hasMany(Occupancy::class);
+    }
+
+    public function privacyDisclosure(): HasOne
+    {
+        return $this->hasOne(PrivacyDisclosure::class)->current()->latest();
+    }
+
+    public function privacyDisclosures(): HasMany
+    {
+        return $this->hasMany(PrivacyDisclosure::class);
     }
 
     /**
