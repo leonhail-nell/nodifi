@@ -378,11 +378,12 @@ class ApplicationTest extends TenantedTestCase
         return [
             'Hybrid' => ['Scenario', 1, 'Hybrid'],
             'Tick n Flick' => ['Tick n Flick', null, 'Tick n Flick'],
-            'Co-Pilot' => ['', null, 'Co-Pilot'],
+            'Co-Pilot' => [null, null, 'Co-Pilot'],
             'Empty state' => [null, null, 'Co-Pilot'],
             'Empty hybrid' => [null, 1, 'Hybrid'],
             'Empty Co-Pilot' => [null, 0, 'Co-Pilot'],
             'Agility Referral' => ['Agility Referral', null, 'Tick n Flick'],
+            'NodifiCX' => ['NodifiCX', null, 'Tick n Flick'],
         ];
     }
 

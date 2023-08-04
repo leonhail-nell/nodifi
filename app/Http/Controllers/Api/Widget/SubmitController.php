@@ -34,7 +34,7 @@ class SubmitController extends Controller
         $application->leads()->create([
             'application_type' => ApplicationType::consumerIndividual()->value,
             'loan_type' => LoanType::assetFinance()->value,
-            'form' => Form::myLeadGeneratorAssetFinance()->value,
+            'form' => Form::nodifiCx()->value,
             'finance_for_business_purposes' => $application->loan->finance_for_business_purposes,
             'expanded' => 1,
             'person_1_first_name' => $request->first_name,
@@ -43,7 +43,7 @@ class SubmitController extends Controller
             'person_1_mobile' => $request->mobile_number,
             'name' => sprintf(
                 'Lead Created From %s',
-                config('widget.name')
+                Form::nodifiCx()->value
             ),
         ]);
         $application->save();

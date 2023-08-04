@@ -42,6 +42,8 @@ class ConvertToApplication
             'loan_type' => Values\LoanType::assetFinance(),
             'lead_purpose' => $this->mapLeadPurpose($quoteSetting)->value,
             'finance_for_business_purposes' => $this->mapFinanceForBusinessPurposes($quoteSetting)->value,
+            'lead_loan_amount' => $quoteSetting->amount_required,
+            'requested_required_loan_amount' => $quoteSetting->amount_required,
             'requested_term_months' => $quoteSetting->term_requested,
             'sale_type' => $quoteSetting->vendor_type,
             'quoted_lender_selected' => $quoteResult->name,

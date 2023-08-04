@@ -4,6 +4,7 @@ namespace App\Http\Helpers;
 
 use App\Http\Controllers\SalesforceDataController;
 use App\Models\Application\Application;
+use App\Nodifi\Enum\Values\Form;
 use Illuminate\Support\Facades\Log;
 
 class LeadRelatedDataHelpers
@@ -819,13 +820,13 @@ class LeadRelatedDataHelpers
 
     public static function setSubmissionType($application)
     {
-        $isTickNFlick = $application->leads()->where('form', 'Tick n Flick')->exists();
-        $submissionType = ($isTickNFlick) ? 'Lead' : 'Full Application';
-
-        if ((boolval($application->tnf) || boolval($application->hybrid_tnf)) && $submissionType == 'Full Application') {
-            return 'Lead';
-        } else {
-            return $submissionType;
-        }
+        return (
+            $application->leads->whereIn('form', [
+                Form::tickNFlick()->value,
+                Form::nodifiCx()->value,
+            ])->isNotEmpty()
+            || boolval($application->tnf)
+            || boolval($application->hybrid_tnf)
+        ) ? 'Lead' : 'Full Application';
     }
 }

@@ -117,7 +117,7 @@ class SubmitControllerTest extends WidgetControllerTest
             $this->assertEquals(1, $application->leads->count());
             $this->assertEquals(ApplicationType::consumerIndividual(), $lead->application_type);
             $this->assertEquals(LoanType::assetFinance(), $lead->loan_type);
-            $this->assertEquals(Form::myLeadGeneratorAssetFinance(), $lead->form);
+            $this->assertEquals(Form::nodifiCx(), $lead->form);
             $this->assertEquals(YesNo::No->value, $lead->finance_for_business_purposes);
             $this->assertEquals(1, $lead->expanded);
             $this->assertEquals('Basil', $lead->person_1_first_name);

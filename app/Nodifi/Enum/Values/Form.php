@@ -11,7 +11,7 @@ namespace App\Nodifi\Enum\Values;
  * @method static self carBuyers()
  * @method static self leadify()
  * @method static self agilityReferral()
- * @method static self myLeadGeneratorAssetFinance()
+ * @method static self nodifiCx()
  * @method static bool isTickNFlick(int|string $value = null)
  * @method static bool isScenario(int|string $value = null)
  * @method static bool isPriceMyCar(int|string $value = null)
@@ -19,7 +19,7 @@ namespace App\Nodifi\Enum\Values;
  * @method static bool isCarBuyers(int|string $value = null)
  * @method static bool isLeadify(int|string $value = null)
  * @method static bool isAgilityReferral(int|string $value = null)
- * @method static bool isMyLeadGeneratorAssetFinance(int|string $value = null)
+ * @method static bool isNodifiCx(int|string $value = null)
  */
 class Form extends Value
 {

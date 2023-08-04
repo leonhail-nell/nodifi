@@ -108,6 +108,8 @@ class ConvertToApplicationTest extends TenantedTestCase
             'loan_type',
             'lead_purpose',
             'finance_for_business_purposes',
+            'lead_loan_amount',
+            'requested_required_loan_amount',
             'requested_term_months',
             'sale_type',
             'quoted_lender_selected',

@@ -17,6 +17,7 @@ use Illuminate\Queue\InteractsWithQueue;
 use Illuminate\Queue\SerializesModels;
 use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\View;
 use Throwable;
 
 class LeadCompleted extends SalesforcePush implements ShouldQueue
@@ -61,11 +62,15 @@ class LeadCompleted extends SalesforcePush implements ShouldQueue
                     $this->createFileNote($sfLeadId, $this->getAgilityReferralFilenoteData());
                 }
 
+                $this->createNodifiCxFileNote($sfLeadId);
+
                 $this->createFrontendSubmission();
             } else {
                 data_set($leadData, 'Id', $leadSalesforce);
 
                 $this->updateLeadToSalesforce($leadDataJSON, $leadData);
+
+                $this->createNodifiCxFileNote($leadSalesforce);
             }
 
             if (! Form::tryFrom($this->lead?->form)?->equals(Form::scenario())) {
@@ -165,10 +170,8 @@ class LeadCompleted extends SalesforcePush implements ShouldQueue
     public function leadRelatedData()
     {
         $finalJSONList = [
-
             [
                 'application' => [
-
                     'attributes' => [
                         'type' => 'Application__c',
                     ],
@@ -176,7 +179,6 @@ class LeadCompleted extends SalesforcePush implements ShouldQueue
                     'Primary_Applicant__c' => $this->lead->person_1_first_name.' '.$this->lead->person_1_last_name,
                 ],
             ],
-
         ];
 
         return json_encode($finalJSONList);
@@ -188,7 +190,12 @@ class LeadCompleted extends SalesforcePush implements ShouldQueue
             return 'Nodifi - Unbounce';
         }
 
-        return in_array($lead, [Form::priceMyCar()->value, Form::leadify()->value, Form::carBuyers()->value]) ? $lead : null;
+        return in_array($lead, [
+            Form::priceMyCar()->value,
+            Form::leadify()->value,
+            Form::carBuyers()->value,
+            Form::nodifiCx()->value,
+        ]) ? $lead : null;
     }
 
     private function getSubmissionType()
@@ -209,5 +216,39 @@ class LeadCompleted extends SalesforcePush implements ShouldQueue
             'State: '.data_get($this->application->meta_data, 'form-data.state'),
             'Aggregator: '.data_get($this->application->meta_data, 'form-data.aggregator'),
         ]);
+    }
+
+    private function createNodifiCxFileNote(string $salesforceLeadId)
+    {
+        if ($this->lead?->form?->isNodifiCx()) {
+            $this->createFileNote($salesforceLeadId, $this->nodifiCxFilenoteData());
+        }
+    }
+
+    private function nodifiCxFilenoteData()
+    {
+        $occupancy = $this->application?->occupancies->first();
+        $income = $this->application?->incomes->first();
+
+        return View::make('salesforce.nodifi-cx-file-note', [
+            'assetType' => data_get($this->application, 'loan.lead_purpose'),
+            'requestedAmount' => data_get($this->application, 'loan.lead_loan_amount'),
+            'requestedTerm' => data_get($this->application, 'loan.requested_term_months'),
+            'saleType' => data_get($this->application, 'loan.sale_type'),
+            'residentialSituation' => $occupancy?->residential_situation,
+            'residentialMoveInDate' => $occupancy?->start_date->format('Y-m-d'),
+            'employmentSituation' => $income?->income_situation,
+            'employmentStatus' => $income?->employment_job_status,
+            'employmentStartDate' => $occupancy?->start_date->format('Y-m-d'),
+            'selectedLender' => data_get($this->application, 'loan.quoted_lender_selected'),
+            'quotedTerm' => data_get($this->application, 'loan.quoted_term_months'),
+            'quotedMonthlyRepayments' => data_get($this->application, 'loan.quoted_monthly_payments'),
+            'quotedNaf' => data_get($this->application, 'loan.quoted_naf'),
+            'quotedBalloon' => data_get($this->application, 'loan.quoted_balloon'),
+            'quotedBaseRate' => data_get($this->application, 'loan.quoted_base_rate'),
+            'quotedCustomerRate' => data_get($this->application, 'loan.quoted_customer_rate'),
+            'quotedBankFees' => data_get($this->application, 'loan.quoted_bank_fees'),
+            'quotedBrokerFee' => data_get($this->application, 'loan.quoted_broker_fee'),
+        ])->render();
     }
 }

@@ -69,7 +69,7 @@ class LeadRelatedDataHelpersTest extends TenantedTestCase
     public function it_should_return_correct_submission_type(string $expected, ?string $form, array $applicationData): void
     {
         /** @var \App\Models\Application\Person $application */
-        $application = Application::factory()->make([
+        $application = Application::factory()->create([
             'hybrid_tnf' => data_get($applicationData, 'hybrid-tnf'),
             'tnf' => data_get($applicationData, 'tnf'),
         ]);
@@ -88,7 +88,15 @@ class LeadRelatedDataHelpersTest extends TenantedTestCase
         yield 'Lead Hybrid TnF' => ['Lead', 'Tick n Flick', ['hybrid-tnf' => 1, 'tnf' => 1]];
         yield 'Lead Hybrid TnF w/o form' => ['Lead', null, ['hybrid-tnf' => 1, 'tnf' => 0]];
         yield 'Lead TnF' => ['Lead', 'Tick n Flick', ['hybrid-tnf' => 0, 'tnf' => 1]];
+        yield 'Lead TnF no flags' => ['Lead', 'Tick n Flick', ['hybrid-tnf' => 0, 'tnf' => 0]];
         yield 'Full Application' => ['Full Application', null, ['hybrid-tnf' => 0, 'tnf' => 0]];
+        yield 'Full Application w/ Hybrid is actually a lead' => ['Lead', null, ['hybrid-tnf' => 1, 'tnf' => 0]];
+        yield 'Full Application w/ TnF is actually a lead' => ['Lead', null, ['hybrid-tnf' => 0, 'tnf' => 1]];
+        yield 'Full Application w/ Hybrid TnF is actually a lead' => ['Lead', null, ['hybrid-tnf' => 1, 'tnf' => 1]];
+        yield 'Lead from Widget w/ Hybrid' => ['Lead', 'NodifiCX', ['hybrid-tnf' => 1, 'tnf' => 0]];
+        yield 'Lead from Widget w/ Hybrid TnF' => ['Lead', 'NodifiCX', ['hybrid-tnf' => 1, 'tnf' => 1]];
+        yield 'Lead from Widget w/ TnF' => ['Lead', 'NodifiCX', ['hybrid-tnf' => 0, 'tnf' => 1]];
+        yield 'Lead from Widget no flags' => ['Lead', 'NodifiCX', ['hybrid-tnf' => 0, 'tnf' => 0]];
     }
 
     /**

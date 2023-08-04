@@ -2,6 +2,8 @@ kind_id: 2-2
 loan_type: 'Asset Finance'
 lead_purpose: 'Boat Loan'
 finance_for_business_purposes: 'Yes'
+lead_loan_amount: 4000.0
+requested_required_loan_amount: 4000.0
 requested_term_months: 24
 sale_type: Dealer
 quoted_lender_selected: 'First Mac'
