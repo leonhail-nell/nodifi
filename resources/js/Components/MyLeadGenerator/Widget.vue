@@ -15,7 +15,7 @@ import { useStepper } from '@vueuse/core';
 import { sortBy } from 'lodash';
 import Button from 'primevue/button';
 import ProgressSpinner from 'primevue/progressspinner';
-import { computed, onUpdated, ref } from 'vue';
+import { computed, ref } from 'vue';
 import EmploymentStep from './EmploymentStep.vue';
 import LoanPurposeStep from './LoanPurposeStep.vue';
 import ResidentialStep from './ResidentialStep.vue';
@@ -238,16 +238,10 @@ async function refetchQuotes(loanAmount: number, term: number, balloon: number) 
 const v = useVuelidate();
 
 const container = ref<HTMLElement | null>();
-
-onUpdated(() => {
-  if (!stepper.isFirst.value) {
-    container.value?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-  }
-});
 </script>
 
 <template>
-  <div class="nd-widget nd-@container" ref="container">
+  <div class="nd-widget nd-@container nd-h-full" ref="container">
     <div
       v-if="isMounting"
       class="nd-max-w-4xl nd-min-h-full nd-rounded nd-bg-gray-50 nd-px-8 nd-py-6 @3xl:nd-px-28 @3xl:nd-py-12 nd-shadow-md nd-grid nd-place-content-center"

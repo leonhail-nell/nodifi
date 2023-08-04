@@ -55,7 +55,7 @@ function humanReadableEmploymentStatus(status: App.Nodifi.Enum.Values.Employment
       >
       <RadioGroup
         v-model="employmentJobStatus"
-        class="nd-grid nd-w-full nd-grid-cols-2 nd-justify-center nd-gap-3 nd-py-6"
+        class="nd-grid nd-w-full nd-grid-cols-1 @xl:nd-grid-cols-2 nd-justify-center nd-gap-3 nd-py-6"
       >
         <RadioGroupOption
           v-for="(type, idx) in employmentJobStatusOptions"
