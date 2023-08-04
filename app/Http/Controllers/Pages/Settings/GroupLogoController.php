@@ -14,7 +14,15 @@ class GroupLogoController
 {
     public function store(UpdateGroupLogoRequest $request, Group $group, UpdateGroupLogo $updateGroupLogo)
     {
-        $updateGroupLogo($request, $group);
+        $result = $updateGroupLogo($request, $group);
+
+        if (! $result) {
+            return back()->withNotification(
+                NotificationType::Error,
+                'Group Settings Failed To Update',
+                'Something went wrong, please try again.'
+            );
+        }
 
         return back()->withNotification(
             NotificationType::Success,
@@ -25,7 +33,15 @@ class GroupLogoController
 
     public function delete(Group $group, DeleteGroupLogo $deleteGroupLogo)
     {
-        $deleteGroupLogo($group);
+        $result = $deleteGroupLogo($group);
+
+        if (! $result) {
+            return back()->withNotification(
+                NotificationType::Error,
+                'Group Settings Failed To Update',
+                'Something went wrong, please try again.'
+            );
+        }
 
         return back()->withNotification(
             NotificationType::Success,

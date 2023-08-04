@@ -25,7 +25,6 @@ const props = defineProps<{
   lenders: App.Data.Applications.LenderData[];
   accessibleGroups: App.Data.Groups.GroupData[];
   group: { groupData: App.Data.Groups.GroupData; widgetScript: string };
-  widgetScript?: string;
 }>();
 
 const isLoading = ref(false);
@@ -41,24 +40,19 @@ onBeforeMount(() => {
   widgetForm.target = props.group.groupData.widget?.target ?? 'Invite Applicant';
 });
 
-function onSelectGroup(selectedGroup: App.Data.Groups.GroupData) {
-  setColours(selectedGroup);
-  topSixLendersForm.lenders = selectedGroup.topSixLenders;
-  widgetForm.origination_fee = selectedGroup.widget?.originationFee ?? null;
-  widgetForm.customer_discount_rate = selectedGroup.widget?.customerDiscountRate ?? null;
-  widgetForm.target = selectedGroup.widget?.target ?? 'Invite Applicant';
+function onSelectGroup(group: App.Data.Groups.GroupData) {
+  setColours(group);
+  topSixLendersForm.lenders = group.topSixLenders;
+  widgetForm.origination_fee = group.widget?.originationFee ?? null;
+  widgetForm.customer_discount_rate = group.widget?.customerDiscountRate ?? null;
 
-  router.visit(route('inertia.settings.group', selectedGroup.id), {
-    method: 'get',
-    preserveScroll: true,
-    preserveState: true,
-    only: ['widgetScript'],
-  });
+  router.visit(route('inertia.settings.group', selectedGroup.value.id));
 }
 
 const topSixLendersRules = {
   lenders: {
-    minLength: helpers.withMessage('Please select six lenders', minLength(6)),
+    required: helpers.withMessage('Please select top six lenders', required),
+    minLength: helpers.withMessage('Please select top six lenders', minLength(6)),
   },
 };
 
@@ -164,7 +158,6 @@ async function onUpdateColours() {
   }
   themeForm.put(route('inertia.settings.group.theme.update', selectedGroup.value?.id), {
     preserveScroll: true,
-    only: ['groups'],
     onStart: () => (isLoading.value = true),
     onSuccess: () => (isLoading.value = false),
   });
@@ -205,7 +198,6 @@ async function onUpdateWidgetSettings() {
   }
   widgetForm.put(route('inertia.settings.group.widget.update', selectedGroup.value?.id), {
     preserveScroll: true,
-    only: ['groups'],
     onStart: () => (isLoading.value = true),
     onSuccess: () => (isLoading.value = false),
   });
@@ -243,6 +235,7 @@ async function onUpdateWidgetSettings() {
                 v-model="selectedGroup"
                 :options="accessibleGroups"
                 option-label="name"
+                data-key="id"
                 @update:model-value="onSelectGroup"
               />
             </div>

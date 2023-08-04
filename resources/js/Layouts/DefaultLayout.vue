@@ -2,6 +2,7 @@
 import { NavItem } from '@/Components';
 import { GroupLogo, Notification } from '@/Components/Common';
 import { useDefaultGroupModal } from '@/Composables/useDefaultGroupModal';
+import { useHideNavigation } from '@/Composables/useHideNavigation';
 import useSharedData from '@/Composables/useSharedData';
 import useTheme from '@/Composables/useTheme';
 import { Menu, MenuButton, MenuItem, MenuItems } from '@headlessui/vue';
@@ -13,11 +14,12 @@ import DynamicDialog from 'primevue/dynamicdialog';
 import { onBeforeMount, onMounted, ref } from 'vue';
 import { navConfig, toolConfig, userDropdownConfig } from './NavConfig';
 
-const { tenant, user } = useSharedData();
-const { fallbackLogo, logoUrl, setColours } = useTheme();
-
 const sidebarOpen = ref(true);
 const selectedNavItem = ref<string | null>(null);
+
+const { tenant, user } = useSharedData();
+const { fallbackLogo, logoUrl, setColours } = useTheme();
+useHideNavigation(sidebarOpen);
 
 onBeforeMount(() => {
   setColours();
@@ -31,8 +33,7 @@ onMounted(() => {
 </script>
 
 <template>
-  <div class="h-screen">
-    <DynamicDialog></DynamicDialog>
+  <div class="h-screen w-screen">
     <Notification />
     <ConfirmDialog :draggable="false">
       <template #accepticon><div></div></template>

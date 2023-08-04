@@ -13,17 +13,22 @@ class UpdateGroupLogo
     {
     }
 
-    public function __invoke(UpdateGroupLogoRequest $request, Group $group)
+    public function __invoke(UpdateGroupLogoRequest $request, Group $group): string|false
     {
         if (! is_null($group->settings?->theme->logoPath)) {
             $this->deleteGroupLogo->__invoke($group);
         }
 
-        $path = $request->file('logo')
-            ->storePublicly("groups/{$group->slug}/logos");
+        if ($result = $this->storeLogo($request, $group)) {
+            $group->settings->theme->logoPath = $result;
+            $group->save();
+        }
 
-        $group->settings->theme->logoPath = $path;
+        return $result;
+    }
 
-        $group->save();
+    protected function storeLogo(UpdateGroupLogoRequest $request, Group $group): string|false
+    {
+        return $request->file('logo')->storePublicly("groups/{$group->slug}/logos");
     }
 }

@@ -6,7 +6,7 @@ import { CheckBadgeIcon, DocumentTextIcon } from '@heroicons/vue/24/outline';
 import { ChatBubbleLeftEllipsisIcon } from '@heroicons/vue/24/solid';
 import { Head, router } from '@inertiajs/vue3';
 import Dropdown from 'primevue/dropdown';
-import { ref, watch } from 'vue';
+import { computed, ref } from 'vue';
 
 const { tenant } = useSharedData();
 
@@ -23,36 +23,33 @@ type Period = {
   };
 };
 
-const stats = ref([
-  {
-    name: 'Applications',
-    stat: props.dashboard.metrics.applications.label,
-    color: 'bg-primary-200',
-    icon: DocumentTextIcon,
-  },
-  {
-    name: 'Settlements',
-    stat: props.dashboard.metrics.settlements.label,
-    color: 'bg-primary-400',
-    icon: CheckBadgeIcon,
-  },
-]);
 const selectedPeriod = ref<Period>({ id: 3, label: 'Last 12 Months', value: { interval: 1, unit: 'year' } });
 
-const graphData = ref();
+const graphData = computed(() => {
+  return [
+    Number(props.dashboard.pipeline.review.label),
+    Number(props.dashboard.pipeline.submitted.label),
+    Number(props.dashboard.pipeline.approved.label),
+    Number(props.dashboard.pipeline.committed.label),
+  ];
+});
 
-watch(
-  props,
-  () => {
-    graphData.value = [
-      Number(props.dashboard.pipeline.review.label),
-      Number(props.dashboard.pipeline.submitted.label),
-      Number(props.dashboard.pipeline.approved.label),
-      Number(props.dashboard.pipeline.committed.label),
-    ];
-  },
-  { immediate: true }
-);
+const stats = computed(() => {
+  return [
+    {
+      name: 'Applications',
+      stat: props.dashboard.metrics.applications.label,
+      color: 'bg-primary-200',
+      icon: DocumentTextIcon,
+    },
+    {
+      name: 'Settlements',
+      stat: props.dashboard.metrics.settlements.label,
+      color: 'bg-primary-400',
+      icon: CheckBadgeIcon,
+    },
+  ];
+});
 
 function onChange(event: Period) {
   router.reload({

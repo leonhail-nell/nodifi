@@ -59,7 +59,7 @@ defineEmits<{
               <label for="first-name" class="block select-none text-sm font-medium leading-6 text-gray-900"
                 >Username or Email address</label
               >
-              <div class="field mt-2">
+              <div class="mt-2">
                 <InputText
                   :model-value="email"
                   @update:model-value="$emit('update:email', $event)"
@@ -81,7 +81,7 @@ defineEmits<{
               <label for="first-name" class="block select-none text-sm font-medium leading-6 text-gray-900"
                 >Password</label
               >
-              <div class="field mt-2">
+              <div class="mt-2">
                 <Password
                   :model-value="password"
                   @update:model-value="$emit('update:password', $event)"

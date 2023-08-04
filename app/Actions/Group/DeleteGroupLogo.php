@@ -9,14 +9,18 @@ use Illuminate\Support\Facades\Storage;
 
 class DeleteGroupLogo
 {
-    public function __invoke(Group $group)
+    public function __invoke(Group $group): bool
     {
-        if (! is_null($group->settings->theme->logoPath)) {
-            Storage::delete($group->settings->theme->logoPath);
+        if (is_null($group->settings->theme->logoPath)) {
+            return true;
         }
 
-        $group->settings->theme->logoPath = null;
-
-        $group->save();
+        return tap(
+            Storage::delete($group->settings->theme->logoPath),
+            function () use ($group) {
+                $group->settings->theme->logoPath = null;
+                $group->save();
+            }
+        );
     }
 }

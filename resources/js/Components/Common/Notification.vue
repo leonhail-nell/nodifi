@@ -1,9 +1,10 @@
 <script setup lang="ts">
 import useSharedData from '@/Composables/useSharedData';
 import { router } from '@inertiajs/core';
+import { debounce } from 'lodash';
 import Toast from 'primevue/toast';
 import { useToast } from 'primevue/usetoast';
-import { nextTick, onMounted } from 'vue';
+import { nextTick, onUnmounted } from 'vue';
 
 const severityMap = {
   success: 'success',
@@ -14,9 +15,8 @@ const severityMap = {
 
 const toast = useToast();
 
-function displayToast() {
+const debouncedDisplayToast = debounce(function displayToast() {
   const { notification } = useSharedData();
-
   if (notification && notification.type) {
     nextTick(() => {
       toast.add({
@@ -27,10 +27,15 @@ function displayToast() {
       });
     });
   }
-}
+}, 250);
 
-onMounted(() => displayToast());
-router.on('finish', () => displayToast());
+const removeFinishListener = router.on('finish', () => {
+  debouncedDisplayToast();
+});
+
+onUnmounted(() => {
+  removeFinishListener();
+});
 </script>
 
 <template>

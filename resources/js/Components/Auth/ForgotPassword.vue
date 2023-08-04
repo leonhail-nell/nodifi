@@ -63,7 +63,7 @@ defineEmits<{
               <label for="first-name" class="block select-none text-sm font-medium leading-6 text-gray-900"
                 >Email address</label
               >
-              <div class="field mt-2">
+              <div class="mt-2">
                 <InputText
                   :model-value="email"
                   @update:model-value="$emit('update:email', $event)"
