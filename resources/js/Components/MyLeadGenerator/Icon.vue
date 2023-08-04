@@ -14,7 +14,7 @@ const props = withDefaults(
 );
 
 function resolveComponent() {
-  const imported = icons[`../../../img/icon/MyLeadGenerator/${props.icon.valueOf()}.svg`] as {
+  const imported = icons[`../../../img/icon/myLeadGenerator/${props.icon.valueOf()}.svg`] as {
     default: string;
   };
 

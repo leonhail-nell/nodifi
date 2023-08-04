@@ -161,7 +161,7 @@ const loanTermYears = computed(() => (loanTerm.value === 1 ? `${loanTerm.value} 
             ]"
           >
             <div class="nd-grid nd-place-content-center">
-              <Icon class="nd-text-primary-500" :icon="type.icon" :size="42" />
+              <Icon class="nd-text-primary-500" :icon="type.icon" :size="40" />
             </div>
             <div class="nd-text-center nd-font-semibold">{{ type.label }}</div>
           </div>
@@ -184,7 +184,7 @@ const loanTermYears = computed(() => (loanTerm.value === 1 ? `${loanTerm.value} 
               ]"
             >
               <div class="nd-grid nd-place-content-center">
-                <Icon class="nd-text-primary-500" :icon="type.icon" :size="42" />
+                <Icon class="nd-text-primary-500" :icon="type.icon" :size="40" />
               </div>
               <div class="nd-mt-2 nd-text-center nd-font-semibold">{{ type.label }}</div>
             </div>
