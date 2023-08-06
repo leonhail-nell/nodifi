@@ -30,14 +30,14 @@ const props = defineProps<{
 const isLoading = ref(false);
 const selectedGroup = ref(props.group.groupData);
 
-const widgetTargets: Array<App.Enums.Widget.Target> = ['Submit as Tick n Flick'];
+const widgetTargets: Array<App.Enums.Widget.Target> = ['Submit as Tick n Flick', 'Create Draft in MyApps'];
 
 onBeforeMount(() => {
   setColours(props.group.groupData);
   topSixLendersForm.lenders = props.group.groupData.topSixLenders ?? [];
   widgetForm.origination_fee = props.group.groupData.widget?.originationFee ?? null;
   widgetForm.customer_discount_rate = props.group.groupData.widget?.customerDiscountRate ?? null;
-  widgetForm.target = props.group.groupData.widget?.target ?? 'Invite Applicant';
+  widgetForm.target = props.group.groupData.widget?.target ?? 'Submit as Tick n Flick';
 });
 
 function onSelectGroup(group: App.Data.Groups.GroupData) {

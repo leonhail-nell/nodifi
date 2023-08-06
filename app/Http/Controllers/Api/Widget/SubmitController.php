@@ -4,10 +4,8 @@ declare(strict_types=1);
 
 namespace App\Http\Controllers\Api\Widget;
 
-use App\Actions\Applications\InviteApplicant;
 use App\Actions\Quotes\ConvertToApplication;
-use App\Enums\Widget\Target;
-use App\Events\Lead\Created;
+use App\Actions\Widget\UpdateLeadFromTarget;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Api\Widget\SubmitRequest;
 use App\Nodifi\Enum\Values\ApplicationType;
@@ -21,7 +19,7 @@ class SubmitController extends Controller
         SubmitRequest $request,
         Secrets $secrets,
         ConvertToApplication $convertToApplication,
-        InviteApplicant $inviteApplicant
+        UpdateLeadFromTarget $updateLeadFromTarget
     ) {
         $application = $convertToApplication(
             $request->quoteSetting(),
@@ -31,7 +29,7 @@ class SubmitController extends Controller
         $application->owner()->associate($secrets->user());
         $application->users()->save($secrets->user());
         $application->group()->associate($secrets->group());
-        $application->leads()->create([
+        $lead = $application->leads()->create([
             'application_type' => ApplicationType::consumerIndividual()->value,
             'loan_type' => LoanType::assetFinance()->value,
             'form' => Form::nodifiCx()->value,
@@ -48,9 +46,6 @@ class SubmitController extends Controller
         ]);
         $application->save();
 
-        match ($secrets->settings()->target) {
-            Target::Invite => $inviteApplicant($application, $request->email),
-            default => Created::dispatch($application->leads->first()),
-        };
+        $updateLeadFromTarget($lead, $secrets->settings()->target);
     }
 }

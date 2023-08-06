@@ -11,6 +11,8 @@ enum Target: string
 {
     case Invite = 'Invite Applicant';
 
+    case Draft = 'Create Draft in MyApps';
+
     case Submit = 'Submit as Tick n Flick';
 
     public static function fromValue(string $target): static

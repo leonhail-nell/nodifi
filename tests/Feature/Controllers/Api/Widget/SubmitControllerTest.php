@@ -223,6 +223,30 @@ class SubmitControllerTest extends WidgetControllerTest
         SmsSender::assertNothingSent();
     }
 
+    /**
+     * @test
+     */
+    public function it_saves_as_draft_if_target_is_draft(): void
+    {
+        $group = $this->user->groups->first();
+        $group->settings->widget->target = Target::Draft;
+        $group->save();
+
+        $this->postJson($this->route, $this->params, [
+            'Authorization' => 'Bearer '.$this->resolveSecret(
+                tenant()->id,
+                $this->user->groups->first()->id,
+                $this->user->id
+            ),
+        ])->assertOk();
+
+        Event::assertNotDispatched(Invited::class);
+        Mail::assertSent(function (SendMail $mail) {
+            return $mail->data->template === 'emails/templates/users/applicant/new-nodifi-cx-lead';
+        });
+        SmsSender::assertNothingSent();
+    }
+
     public function itHandlesAnInvalidRequestDataProvider(): iterable
     {
         yield 'Missing Quote' => [
