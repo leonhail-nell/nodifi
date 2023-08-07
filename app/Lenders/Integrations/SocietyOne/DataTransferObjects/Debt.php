@@ -5,8 +5,8 @@ declare(strict_types=1);
 namespace App\Lenders\Integrations\SocietyOne\DataTransferObjects;
 
 use App\Http\Helpers\LeadRelatedDataHelpers;
+use App\Lenders\Integrations\SocietyOne\Enum\DebtRepaymentFrequency;
 use App\Lenders\Integrations\SocietyOne\Enum\Lookups\DebtType;
-use App\Lenders\Integrations\SocietyOne\Enum\Lookups\Frequency;
 use App\Models\Application\Liability;
 use App\Nodifi\Money\Money;
 use Illuminate\Support\Arr;
@@ -26,7 +26,7 @@ class Debt extends FlexibleDataTransferObject
 
     public Money $repaymentAmount;
 
-    public Frequency $repaymentFrequency;
+    public DebtRepaymentFrequency $repaymentFrequency;
 
     public DebtType $type;
 
@@ -36,7 +36,7 @@ class Debt extends FlexibleDataTransferObject
             'amountOwing' => Money::make(Arr::get($parameters, 'amountOwing')),
             'limit' => Money::make(Arr::get($parameters, 'limit')),
             'repaymentAmount' => Money::make(Arr::get($parameters, 'repaymentAmount')),
-            'repaymentFrequency' => Frequency::from(Arr::get($parameters, 'repaymentFrequency')),
+            'repaymentFrequency' => DebtRepaymentFrequency::from(Arr::get($parameters, 'repaymentFrequency')),
             'type' => DebtType::from(Arr::get($parameters, 'type')),
         ]));
     }
@@ -60,7 +60,7 @@ class Debt extends FlexibleDataTransferObject
             'limit' => $liability->credit_limit ?: 0,
             'amountOwing' => $liability->amount_owing ?: 0,
             'repaymentAmount' => $sumClaimedMonthlyRepayment ?: 0,
-            'repaymentFrequency' => Frequency::fromNodifi($frequency),
+            'repaymentFrequency' => DebtRepaymentFrequency::fromNodifi($frequency),
             'jointMortgage' => $jointMortgage,
         ]);
     }

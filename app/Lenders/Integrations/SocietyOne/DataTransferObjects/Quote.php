@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 namespace App\Lenders\Integrations\SocietyOne\DataTransferObjects;
 
-use App\Lenders\Integrations\SocietyOne\Enum\Lookups\Frequency;
 use App\Lenders\Integrations\SocietyOne\Enum\Lookups\LoanType;
+use App\Lenders\Integrations\SocietyOne\Enum\RepaymentFrequency;
 use App\Models\Application\Loan;
 use App\Nodifi\Money\Money;
 use Illuminate\Support\Arr;
@@ -20,7 +20,7 @@ class Quote extends SubmitApplicationRequest
 
     public LoanType $loanType;
 
-    public Frequency $repaymentFrequency;
+    public RepaymentFrequency $repaymentFrequency;
 
     public int $term;
 
@@ -30,7 +30,7 @@ class Quote extends SubmitApplicationRequest
             'amount' => Money::make(Arr::get($parameters, 'amount')),
             'brokerServiceFee' => Money::make(Arr::get($parameters, 'brokerServiceFee')),
             'loanType' => LoanType::from(Arr::get($parameters, 'loanType')),
-            'repaymentFrequency' => Frequency::from(Arr::get($parameters, 'repaymentFrequency')),
+            'repaymentFrequency' => RepaymentFrequency::from(Arr::get($parameters, 'repaymentFrequency')),
         ]));
     }
 
@@ -40,7 +40,7 @@ class Quote extends SubmitApplicationRequest
             'applicationId' => $applicationQuoteId,
             'amount' => data_get($loan, 'requested_required_loan_amount'),
             'term' => static::term(data_get($loan, 'quoted_term_months')),
-            'repaymentFrequency' => Frequency::fromNodifi(data_get($loan, 'requested_payment_frequency')),
+            'repaymentFrequency' => RepaymentFrequency::fromNodifi(data_get($loan, 'requested_payment_frequency')),
             'loanType' => LoanType::fromNodifi(data_get($loan, 'loan_type')),
             'brokerServiceFee' => data_get($loan, 'requested_broker_fee'),
         ]);

@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 namespace App\Lenders\Integrations\SocietyOne\DataTransferObjects;
 
-use App\Lenders\Integrations\SocietyOne\Enum\Lookups\Frequency;
 use App\Lenders\Integrations\SocietyOne\Enum\Lookups\Purpose;
+use App\Lenders\Integrations\SocietyOne\Enum\RepaymentFrequency;
 use App\Models\Application\Loan as LoanModel;
 use App\Nodifi\Money\Money;
 use Illuminate\Support\Arr;
@@ -19,7 +19,7 @@ class Loan extends SubmitApplicationRequest
 
     public Purpose $purpose;
 
-    public Frequency $repaymentFrequency;
+    public RepaymentFrequency $repaymentFrequency;
 
     public int $term;
 
@@ -29,7 +29,7 @@ class Loan extends SubmitApplicationRequest
             'amount' => Money::make(Arr::get($parameters, 'amount')),
             'brokerServiceFee' => Money::make(Arr::get($parameters, 'brokerServiceFee')),
             'purpose' => Purpose::from(Arr::get($parameters, 'purpose')),
-            'repaymentFrequency' => Frequency::from(Arr::get($parameters, 'repaymentFrequency')),
+            'repaymentFrequency' => RepaymentFrequency::from(Arr::get($parameters, 'repaymentFrequency')),
         ]));
     }
 
@@ -39,7 +39,7 @@ class Loan extends SubmitApplicationRequest
             'amount' => $loan->lender_submission_fields->requiredLoanAmount->toDecimal(),
             'purpose' => Purpose::fromNodifi($loan->personal_loan_reason),
             'term' => static::term($loan->lender_submission_fields->termMonths),
-            'repaymentFrequency' => Frequency::fromNodifi($loan->lender_submission_fields->paymentFrequency),
+            'repaymentFrequency' => RepaymentFrequency::fromNodifi($loan->lender_submission_fields->paymentFrequency),
             'brokerServiceFee' => min($loan->lender_submission_fields->brokerFee->toDecimal(), 990),
         ]);
     }
