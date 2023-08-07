@@ -970,6 +970,12 @@ class BaseData
         ],
 
         [
+            'slug' => 'assister-edit-commercial-individual-asset-3',
+            'description' => 'B2B full application for commercial asset loans where primary applicant is an individual (e.g. Sole Trader or PAYG Chattel Mortgage). Assister Edit Flow',
+            'config' => 'assister/assister-edit-commercial-individual-asset-3.json',
+        ],
+
+        [
             'slug' => 'assister-edit-commercial-individual-funding',
             'description' => 'B2B full application for commercial business funding loans where primary applicant is an individual (e.g. Sole Trader or PAYG Chattel Mortgage). Assister Edit Flow',
             'config' => 'assister/assister-edit-commercial-individual-funding.json',
@@ -1098,6 +1104,11 @@ class BaseData
             'slug' => 'b2b-commercial-individual-asset-8',
             'description' => 'B2B full application for commercial individual asset loans with app owner info in sidebar. Updates for Lender Submission from BID Flows relating to Hybrid/Co-pilot',
             'config' => 'b2b/b2b-commercial-individual-asset-8.json',
+        ],
+        [
+            'slug' => 'b2b-commercial-individual-asset-9',
+            'description' => 'B2B full application for commercial individual asset loans with app owner info in sidebar. Updates for Lender Submission from BID Flows relating to Hybrid/Co-pilot',
+            'config' => 'b2b/b2b-commercial-individual-asset-9.json',
         ],
         [
             'slug' => 'b2b-commercial-asset-8',

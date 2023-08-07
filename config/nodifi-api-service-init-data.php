@@ -119,7 +119,7 @@ return [
         ],
 
         'b2b-commercial-individual-asset' => [
-            'default' => 'b2b-commercial-individual-asset-8',
+            'default' => 'b2b-commercial-individual-asset-9',
         ],
 
         'b2b-commercial-funding' => [
@@ -237,7 +237,7 @@ return [
         ],
 
         'assister-edit-commercial-individual-asset' => [
-            'default' => 'assister-edit-commercial-individual-asset-2',
+            'default' => 'assister-edit-commercial-individual-asset-3',
         ],
 
         'assister-edit-commercial-individual-funding' => [
