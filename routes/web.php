@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\BoxController;
+use App\Http\Controllers\PrivacyController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -15,5 +16,7 @@ use Illuminate\Support\Facades\Route;
 */
 
 Route::redirect('/', 'admin/login');
+
+Route::get('/privacy/{hashId}', PrivacyController::class)->name('privacy');
 
 Route::get('/box/{folder}/{token}', [BoxController::class, 'index']);

@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace App\Documents\DataTransferObjects;
 
+use App\Data\Groups\GroupSettingsData;
+
 readonly class Top6
 {
     public function __construct(
@@ -14,6 +16,13 @@ readonly class Top6
         public Lender $lender5,
         public Lender $lender6,
     ) {
+    }
+
+    public static function fromSettings(GroupSettingsData $settings): self
+    {
+        return new static(
+            ...array_map(fn ($lender) => new Lender($lender), $settings->lenders->topSix)
+        );
     }
 
     public static function forAssister(): self

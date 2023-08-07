@@ -4,12 +4,14 @@ declare(strict_types=1);
 
 namespace App\Documents;
 
+use App\Data\Groups\GroupSettingsData;
 use App\Documents\DataTransferObjects\Applicant;
 use App\Documents\DataTransferObjects\Broker;
 use App\Documents\DataTransferObjects\Top6;
 use App\Documents\Document\Document;
 use App\Documents\Enums\Template;
 use App\Models\Application\Person;
+use App\Models\Salesforce\Partner;
 
 class CreditGuideAndQuote extends Document
 {
@@ -51,6 +53,15 @@ class CreditGuideAndQuote extends Document
             'lender_5' => $this->top6->lender5->name,
             'lender_6' => $this->top6->lender6->name,
         ];
+    }
+
+    public static function forDirect(Person $person, Partner $partner, GroupSettingsData $settings): self
+    {
+        return new static(
+            broker: Broker::fromPartner($partner),
+            applicant: Applicant::fromPerson($person),
+            top6: Top6::fromSettings($settings),
+        );
     }
 
     public static function forAssister(Person $person): self

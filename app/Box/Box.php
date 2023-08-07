@@ -6,6 +6,7 @@ namespace App\Box;
 
 use App\Box\DataTransferObjects\File;
 use App\Box\DataTransferObjects\Folder;
+use App\Box\DataTransferObjects\SignRequest;
 use App\Box\Requests\CreateFolder;
 use App\Box\Requests\CreateSignRequest;
 use App\Box\Requests\ListItemsInFolderRequest;
@@ -93,13 +94,13 @@ class Box
         );
     }
 
-    public function createSignRequest(string $email, int $fileId, int $destinationFolderId)
+    public function createSignRequest(string $email, array $fileIds, int $destinationFolderId, array $recipients): ?SignRequest
     {
         return rescue(
-            fn () => CreateSignRequest::make($email, $fileId, $destinationFolderId)->send()->dto(),
+            fn () => (new CreateSignRequest(email: $email, fileIds: $fileIds, destinationFolderId: $destinationFolderId, recipients: $recipients))->send()->dto(),
             null,
-            fn (Throwable $e) => Log::error('Unable to create sign request for file `{fileId}` to `{email}', [
-                'fileId' => $fileId,
+            fn (Throwable $e) => Log::error('Unable to create sign request for files `{fileIds}` to `{email}', [
+                'fileIds' => implode(',', $fileIds),
                 'email' => $email,
                 'exception' => $e->getMessage(),
             ])

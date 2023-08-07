@@ -11,6 +11,7 @@ use Exception;
 use Illuminate\Support\Facades\Log;
 use PhpOffice\PhpWord\TemplateProcessor;
 use Ramsey\Uuid\Uuid;
+use RuntimeException;
 use SplFileInfo;
 
 abstract class Document
@@ -18,6 +19,8 @@ abstract class Document
     protected Template $template;
 
     protected Broker $broker;
+
+    protected SplFileInfo $file;
 
     protected array $availableSections = [
         Section::CreditLicense,
@@ -53,7 +56,7 @@ abstract class Document
 
             $templateProcessor->saveAs("{$filename}");
 
-            return new SplFileInfo(base_path($filename));
+            return $this->file = new SplFileInfo(base_path($filename));
         } catch (Exception $e) {
             Log::error('Unable to generate document {template}: {message}', [
                 'template' => $this->template->name,
@@ -64,6 +67,23 @@ abstract class Document
         return null;
     }
 
+    public function contents(): string|false
+    {
+        return file_get_contents($this->file()->getRealPath());
+    }
+
+    /**
+     * @throws \RuntimeException
+     */
+    public function file(): SplFileInfo
+    {
+        if (! isset($this->file)) {
+            throw new RuntimeException('Document has not yet been generated');
+        }
+
+        return $this->file;
+    }
+
     public function sections(): array
     {
         return array_keys(array_filter([
@@ -72,5 +92,16 @@ abstract class Document
             Section::CreditLicense->value => ($this->broker->acl && ! $this->broker->trust),
             Section::CreditLicenseTrust->value => ($this->broker->acl && $this->broker->trust),
         ]));
+    }
+
+    /**
+     * Whenever this class is destroyed, remove the file if it was created.
+     * Minimises risk of user PII sitting in the app's base path forever.
+     */
+    public function __destruct()
+    {
+        if (isset($this->file)) {
+            unlink($this->file->getRealPath());
+        }
     }
 }

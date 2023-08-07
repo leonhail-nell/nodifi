@@ -18,9 +18,9 @@ readonly class Applicant
     public static function fromPerson(Person $person)
     {
         return new static(
-            name: $person->name(),
-            phone: $person->mobile_phone ?? $person->other_phone,
-            email: $person->email
+            name: $person->privacyDisclosure->name,
+            phone: $person->privacyDisclosure->phone,
+            email: $person->privacyDisclosure->email
         );
     }
 }

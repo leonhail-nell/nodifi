@@ -13,11 +13,20 @@ use App\Documents\DataTransferObjects\Referrer;
 use App\Documents\DataTransferObjects\Top6;
 use App\Documents\PrivacyDisclosure;
 use Ramsey\Uuid\Uuid;
+use RuntimeException;
+use SplFileInfo;
 use Tests\TestCase;
 
+/**
+ * @group DocumentGeneration
+ */
 class DocumentGenerationTest extends TestCase
 {
-    /** @test */
+    /**
+     * @test
+     *
+     * @group DocumentGeneration-PrivacyDisclosure
+     */
     public function it_generates_a_privacy_document()
     {
         $privacy = new PrivacyDisclosure(
@@ -48,10 +57,51 @@ class DocumentGenerationTest extends TestCase
         $filename = Uuid::uuid4().'.docx';
         $privacy->generate($filename);
 
+        $this->assertInstanceOf(SplFileInfo::class, $privacy->file());
+        $this->assertFileExists($privacy->file()->getRealPath());
+        $this->assertIsString($privacy->contents());
+
         $this->assertFileExists($filename);
     }
 
     /** @test */
+    public function it_handles_file_not_yet_generated()
+    {
+        $privacy = new PrivacyDisclosure(
+            broker: new Broker(
+                name: 'Sams Loans',
+                abn: '11 222 333 444',
+                address: 'Level 1, 262 Marion Road, Netley SA 5037',
+                aggregator: new Aggregator(
+                    name: 'Nodifi Pty Ltd',
+                    acl: '518444',
+                    abn: '19 619 419 028',
+                ),
+                email: 'contact@brokerdomain.com.au',
+                phone: '1300 123 456',
+                privacy: 'https://samgreenwood.me/document.pdf',
+                trust: 'Greenwood Family Trust',
+                tradingName: 'The Best Loans',
+                crn: '123 456 789',
+                acn: '555 666 777',
+            ),
+            applicant: new Applicant(
+                name: 'Sam Greenwood',
+                phone: '0423350768',
+                email: 'sam@samgreenwood.me'
+            )
+        );
+
+        $this->expectException(RuntimeException::class);
+
+        $privacy->file();
+    }
+
+    /**
+     * @test
+     *
+     * @group DocumentGeneration-CreditGuide
+     */
     public function it_generates_a_credit_guide_and_quote()
     {
         $creditGuideAndQuote = new CreditGuideAndQuote(
@@ -89,6 +139,10 @@ class DocumentGenerationTest extends TestCase
 
         $filename = Uuid::uuid4().'.docx';
         $creditGuideAndQuote->generate($filename);
+
+        $this->assertInstanceOf(SplFileInfo::class, $creditGuideAndQuote->file());
+        $this->assertFileExists($creditGuideAndQuote->file()->getRealPath());
+        $this->assertIsString($creditGuideAndQuote->contents());
 
         $this->assertFileExists($filename);
     }
@@ -134,6 +188,10 @@ class DocumentGenerationTest extends TestCase
 
         $filename = Uuid::uuid4().'.docx';
         $creditProposalDisclosureDocument->generate($filename);
+
+        $this->assertInstanceOf(SplFileInfo::class, $creditProposalDisclosureDocument->file());
+        $this->assertFileExists($creditProposalDisclosureDocument->file()->getRealPath());
+        $this->assertIsString($creditProposalDisclosureDocument->contents());
 
         $this->assertFileExists($filename);
     }

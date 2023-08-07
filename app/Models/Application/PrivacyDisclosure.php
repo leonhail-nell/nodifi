@@ -6,10 +6,12 @@ namespace App\Models\Application;
 
 use Carbon\CarbonInterface;
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Support\Facades\Date;
+use Illuminate\Support\Str;
 
 /**
  * @property \Carbon\CarbonInterface|null $created_at
@@ -29,6 +31,8 @@ class PrivacyDisclosure extends Model
 
     protected $casts = [
         'person_id' => 'integer',
+        'sent_at' => 'datetime',
+        'signed_at' => 'datetime',
     ];
 
     public function recipient(): BelongsTo
@@ -50,6 +54,11 @@ class PrivacyDisclosure extends Model
         );
     }
 
+    public function isSigned(): bool
+    {
+        return ! is_null($this->signed_at);
+    }
+
     public function scopeCurrent(Builder $query): void
     {
         $query->where('created_at', '>=', static::expiration()->toDateTimeString());
@@ -63,5 +72,12 @@ class PrivacyDisclosure extends Model
     protected static function expiration(): CarbonInterface
     {
         return Date::today()->subDays(static::EXPIRATION_DAYS);
+    }
+
+    protected function name(): Attribute
+    {
+        return Attribute::make(
+            get: fn () => Str::of("{$this->first_name} {$this->last_name}")->squish()->toString()
+        );
     }
 }

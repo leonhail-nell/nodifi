@@ -7,6 +7,10 @@ use Carbon\CarbonInterface;
 use Illuminate\Support\Facades\Date;
 use Tests\TenantedTestCase;
 
+/**
+ * @group DocumentGeneration
+ * @group DocumentGeneration-PrivacyDisclosure
+ */
 class PrivacyDisclosureTest extends TenantedTestCase
 {
     /** @test */
@@ -45,6 +49,22 @@ class PrivacyDisclosureTest extends TenantedTestCase
 
         $this->assertTrue($privacy->is(PrivacyDisclosure::current()->first()));
         $this->assertSame(0, PrivacyDisclosure::expired()->count());
+    }
+
+    /** @test */
+    public function it_identifies_a_signed_privacy_disclosure_document()
+    {
+        $this->assertTrue(PrivacyDisclosure::factory()->signed()->make()->isSigned());
+        $this->assertFalse(PrivacyDisclosure::factory()->unsigned()->make()->isSigned());
+    }
+
+    /** @test */
+    public function it_returns_privacy_disclosure_name()
+    {
+        $this->assertSame('Privacy First', PrivacyDisclosure::factory()->make([
+            'first_name' => 'Privacy',
+            'last_name' => 'First',
+        ])->name);
     }
 
     public function expirationProvider(): array

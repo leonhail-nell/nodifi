@@ -21,7 +21,11 @@ class PrivacyDisclosureFactory extends Factory
     {
         return [
             'person_id' => Person::factory(),
-            'url' => $this->faker->url(),
+            'first_name' => $this->faker->firstName(),
+            'last_name' => $this->faker->lastName(),
+            'phone' => $this->faker->phoneNumber(),
+            'email' => $this->faker->safeEmail(),
+            'url' => null,
             'sent_at' => null,
             'signed_at' => null,
         ];
@@ -38,6 +42,28 @@ class PrivacyDisclosureFactory extends Factory
     {
         return $this->state([
             'created_at' => Date::now()->subDays(PrivacyDisclosure::EXPIRATION_DAYS)->subDay(),
+        ]);
+    }
+
+    public function generated()
+    {
+        return $this->state([
+            'document_id' => $this->faker->uuid(),
+            'url' => $this->faker->url(),
+        ]);
+    }
+
+    public function signed()
+    {
+        return $this->state([
+            'signed_at' => Date::now(),
+        ]);
+    }
+
+    public function unsigned()
+    {
+        return $this->state([
+            'signed_at' => null,
         ]);
     }
 }

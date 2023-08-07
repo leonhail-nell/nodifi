@@ -29,21 +29,6 @@ class CreateSignRequest extends BoxRequest
     ) {
         $this->externalId ??= Uuid::uuid4()->__toString();
     }
-
-    public function withRecipient(string $recipient)
-    {
-        $this->recipients[] = $recipient;
-
-        return $this;
-    }
-
-    public function withExternalId(string $externalId): self
-    {
-        $this->externalId = $externalId;
-
-        return $this;
-    }
-
     public function defineEndpoint(): string
     {
         return '/sign_requests';
@@ -58,10 +43,11 @@ class CreateSignRequest extends BoxRequest
                     'email' => $this->email,
                     'embed_url_external_user_id' => $this->externalId, // we set this so Box sign does not send an email
                 ],
-            ], array_map(fn ($recipient) => [
-                'role' => 'final_copy_reader',
-                'email' => $recipient,
-            ], $this->recipients)),
+            ],
+                array_map(fn ($recipient) => [
+                    'role' => 'final_copy_reader',
+                    'email' => $recipient,
+                ], $this->recipients)),
             'source_files' => array_map(fn ($id) => [
                 'type' => 'file',
                 'id' => (string) $id,

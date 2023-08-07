@@ -46,6 +46,7 @@
         "google/apiclient": "^2.15.0",
         "guzzlehttp/guzzle": "^7.7",
         "inertiajs/inertia-laravel": "^0.6.9",
+        "konnco/pdf-merge": "^2.2",
         "laravel/envoy": "^2.8.6",
         "laravel/fortify": "^1.17",
         "laravel/framework": "^10.11",
@@ -65,6 +66,8 @@
         "ricorocks-digital-agency/soap": "^1.7",
         "rob-lester-jr04/eloquent-sales-force": "^2.15",
         "sammyjo20/saloon-laravel": "^1.7",
+        "setasign/fpdf": "^1.8",
+        "setasign/fpdi": "^2.3",
         "socialiteproviders/okta": "^4.2.1",
         "spatie/array-to-xml": "^3.1",
         "spatie/data-transfer-object": "^2.8.4",
@@ -78,6 +81,7 @@
         "symfony/process": "^6.2.10",
         "symfony/psr-http-message-bridge": "^2.2.0",
         "tightenco/ziggy": "^1.5",
+        "vinkla/hashids": "^11.0",
         "visanduma/nova-two-factor": "^2.2.5"
     },
     "require-dev": {
@@ -88,7 +92,7 @@
         "fakerphp/faker": "^1.22",
         "filp/whoops": "^2.15.2",
         "laracraft-tech/laravel-xhprof": "^1.0.9",
-        "laravel/pint": "^1.10.0",
+        "laravel/pint": "1.10.3",
         "laravel/telescope": "^4.15",
         "mockery/mockery": "^1.5.1",
         "nunomaduro/collision": "^6.4",
