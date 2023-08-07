@@ -223,6 +223,16 @@ class IncomeTest extends TenantedTestCase
             ])->assertStatus(Response::HTTP_CREATED);
     }
 
+    /**
+     * @test
+     *
+     * @dataProvider noIncomeProvider
+     */
+    public function it_identifies_if_no_income(callable $kind, bool $assertion)
+    {
+        $this->assertSame($assertion, Income::make(['kind_id' => $kind()])->isNoIncome());
+    }
+
     public function employerContactPhone(): array
     {
         return [
@@ -257,5 +267,15 @@ class IncomeTest extends TenantedTestCase
     {
         yield 'PAYG Employment' => [fn () => IncomeKind::PAYGEmployment(), '1300989493'];
         yield 'Self Employed' => [fn () => IncomeKind::selfEmployed(), '0413688492'];
+    }
+
+    public function noIncomeProvider(): array
+    {
+        return [
+            'No Income' => [fn () => IncomeKind::noIncome(), true],
+            'Age Pension' => [fn () => IncomeKind::agePension(), false],
+            'Other Income' => [fn () => IncomeKind::otherIncome(), false],
+            'Null' => [fn () => null, false],
+        ];
     }
 }

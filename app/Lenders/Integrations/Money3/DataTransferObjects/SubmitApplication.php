@@ -170,6 +170,7 @@ final class SubmitApplication extends DataTransferObject
     private static function mapIncomes(Application $application)
     {
         return $application->incomes
+            ->reject->isNoIncome()
             ->map(fn (IncomeModel $income) => Income::fromModel($income))
             ->values()
             ->toArray();

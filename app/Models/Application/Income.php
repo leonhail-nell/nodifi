@@ -373,4 +373,9 @@ class Income extends Model
             } ?: '')->toAustralianPhoneNumber(false)->toString() ?: null
         );
     }
+
+    public function isNoIncome(): bool
+    {
+        return IncomeKind::tryFrom($this->income_kind)?->equals(IncomeKind::noIncome()) ?: false;
+    }
 }
