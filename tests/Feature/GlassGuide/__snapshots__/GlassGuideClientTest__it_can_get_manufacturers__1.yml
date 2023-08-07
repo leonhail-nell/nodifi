@@ -197,6 +197,9 @@
     code: TOY
     name: TOYOTA
 -
+    code: VAU
+    name: VAUXHALL
+-
     code: VWN
     name: VOLKSWAGEN
 -
