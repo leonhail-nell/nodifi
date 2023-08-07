@@ -39,7 +39,7 @@ final class Asset extends BaseAsset
 
         return new self([
             'assetCost' => $purchase->purchase_price,
-            'balloonAmount' => $purchase->application->loan->requested_balloon,
+            'balloonAmount' => $purchase->application->loan->lender_submission_fields->balloon,
             'bikeType' => BikeType::tryFrom($purchase->kind_id),
             'category' => $category,
             'class' => AssetClass::from($purchase->condition),

@@ -50,6 +50,8 @@ class SubmitApplication extends DataTransferObject
 
     private static TermsAndConditions $terms;
 
+    public string $messageToCreditAnalyst;
+
     public function __construct(array $parameters = [])
     {
         parent::__construct(array_merge($parameters, [
@@ -74,6 +76,7 @@ class SubmitApplication extends DataTransferObject
             'paymentDetails' => PaymentDetails::fromLoan($application->loan),
             'brokerDeclaration' => static::$terms->brokerDeclaration,
             'privacyFlag' => static::$terms->privacyFlag,
+            'messageToCreditAnalyst' => $application->loan->submission_comments,
         ]);
     }
 
