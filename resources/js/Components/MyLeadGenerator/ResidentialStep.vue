@@ -68,6 +68,7 @@ const v = useVuelidate(
       <div class="nd-text-center nd-text-lg nd-font-semibold nd-leading-5 nd-text-gray-600">When did you move in?</div>
       <div class="nd-w-full @3xl:nd-w-80 nd-text-center nd-place-self-center">
         <Calendar
+          id="nod-calendar"
           v-model="moveInDate"
           show-icon
           class="nd-w-full"

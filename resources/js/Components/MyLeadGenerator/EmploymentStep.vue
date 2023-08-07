@@ -81,6 +81,7 @@ function humanReadableEmploymentStatus(status: App.Nodifi.Enum.Values.Employment
         <div class="nd-text-center nd-text-lg nd-font-semibold nd-leading-5 nd-text-gray-600">When did you start?</div>
         <div class="nd-w-full @3xl:nd-w-80 nd-text-center nd-place-self-center">
           <Calendar
+            id="nod-calendar"
             v-model="employmentStartDate"
             show-icon
             class="nd-w-full"

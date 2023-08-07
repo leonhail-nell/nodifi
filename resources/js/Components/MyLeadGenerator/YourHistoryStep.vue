@@ -49,6 +49,7 @@ const v = useVuelidate(
         </div>
         <div class="nd-w-full @3xl:nd-w-80 nd-place-self-center">
           <Calendar
+            id="nod-calendar"
             v-model="dateOfBirth"
             show-icon
             class="nd-w-full"
