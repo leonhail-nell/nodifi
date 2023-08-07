@@ -241,7 +241,7 @@ const container = ref<HTMLElement | null>();
 </script>
 
 <template>
-  <div class="nd-widget nd-@container nd-h-full" ref="container">
+  <div class="nd-widget nd-max-w-4xl nd-@container nd-h-full nd-mx-auto" ref="container">
     <div
       v-if="isMounting"
       class="nd-max-w-4xl nd-min-h-full nd-rounded nd-bg-gray-50 nd-px-8 nd-py-6 @3xl:nd-px-28 @3xl:nd-py-12 nd-shadow-md nd-grid nd-place-content-center"

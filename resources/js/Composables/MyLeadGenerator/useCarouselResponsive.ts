@@ -8,9 +8,9 @@ export function useCarouselResponsive(containerRef: MaybeComputedElementRef, def
   const { renderComponent, forceRerender } = useForceRerender();
 
   watchEffect(() => {
-    if (width.value >= 1000) {
+    if (width.value >= 535) {
       forceRerender(v, 3);
-    } else if (width.value < 1000 && width.value > 700) {
+    } else if (width.value < 535 && width.value >= 375) {
       forceRerender(v, 2);
     } else {
       forceRerender(v, 1);
