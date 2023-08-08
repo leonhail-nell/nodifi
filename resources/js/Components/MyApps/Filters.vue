@@ -1,8 +1,7 @@
 <script setup lang="ts">
 import { debounce } from 'lodash';
 import Button from 'primevue/button';
-import type { DropdownChangeEvent } from 'primevue/dropdown';
-import Dropdown from 'primevue/dropdown';
+import Dropdown, { type DropdownChangeEvent } from 'primevue/dropdown';
 import InputText from 'primevue/inputtext';
 import { ref } from 'vue';
 

@@ -16,8 +16,7 @@ import {
   UsersIcon,
   XCircleIcon,
 } from '@heroicons/vue/24/outline';
-import type { InertiaLinkProps } from '@inertiajs/vue3';
-import { Link } from '@inertiajs/vue3';
+import { Link, type InertiaLinkProps } from '@inertiajs/vue3';
 import { route } from 'momentum-trail';
 import type { RouteName } from 'momentum-trail/dist/types/router';
 import type { DefineComponent, FunctionalComponent } from 'vue';

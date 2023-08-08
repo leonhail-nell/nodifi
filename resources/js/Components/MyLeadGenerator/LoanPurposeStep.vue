@@ -1,6 +1,14 @@
 <script setup lang="ts" generic="T">
-import type { ConditionType, Option, SaleTypeType } from '@/Types/MyLeadGenerator/';
-import { AssetType, Condition, IconList, SaleType, StepNames } from '@/Types/MyLeadGenerator/';
+import {
+  AssetType,
+  Condition,
+  IconList,
+  SaleType,
+  StepNames,
+  type ConditionType,
+  type Option,
+  type SaleTypeType,
+} from '@/Types/MyLeadGenerator/';
 import { RadioGroup, RadioGroupOption } from '@headlessui/vue';
 import useVuelidate from '@vuelidate/core';
 import { between, helpers, required, requiredIf } from '@vuelidate/validators';

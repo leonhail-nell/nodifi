@@ -1,6 +1,5 @@
 <script setup lang="ts">
-import type { EmploymentJobStatusType } from '@/Types/MyLeadGenerator';
-import { EmploymentJobStatus, StepNames } from '@/Types/MyLeadGenerator';
+import { EmploymentJobStatus, StepNames, type EmploymentJobStatusType } from '@/Types/MyLeadGenerator';
 import { RadioGroup, RadioGroupOption } from '@headlessui/vue';
 import { CalendarIcon } from '@heroicons/vue/24/outline';
 import useVuelidate from '@vuelidate/core';

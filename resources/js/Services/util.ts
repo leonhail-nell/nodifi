@@ -1,5 +1,4 @@
-import type { InjectionKey } from 'vue';
-import { inject } from 'vue';
+import { inject, type InjectionKey } from 'vue';
 
 export function unwrap<T>(data: T | T[], defaultData: T): T {
   if (Array.isArray(data)) {

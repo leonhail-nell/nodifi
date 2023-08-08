@@ -1,8 +1,7 @@
 import { router } from '@inertiajs/vue3';
 import { useUrlSearchParams } from '@vueuse/core';
 import { toPairs } from 'lodash';
-import type { Ref, UnwrapRef } from 'vue';
-import { ref } from 'vue';
+import { ref, type Ref, type UnwrapRef } from 'vue';
 
 export default function useInertiaReloads<T extends Record<string, string | number | undefined>>(
   defaultData: T

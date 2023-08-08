@@ -1,6 +1,5 @@
 import { useWindowSize } from '@vueuse/core';
-import type { Ref } from 'vue';
-import { watchEffect } from 'vue';
+import { watchEffect, type Ref } from 'vue';
 
 const SCREEN_SIZE = {
   SM: 640,

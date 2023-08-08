@@ -2,8 +2,7 @@
 import { router } from '@inertiajs/core';
 import { route } from 'momentum-trail';
 import TabPanel from 'primevue/tabpanel';
-import type { TabViewClickEvent } from 'primevue/tabview';
-import TabView from 'primevue/tabview';
+import TabView, { type TabViewClickEvent } from 'primevue/tabview';
 import { ref } from 'vue';
 
 interface Tabs {

@@ -7,8 +7,7 @@ import Button from 'primevue/button';
 import Dropdown from 'primevue/dropdown';
 import type { DynamicDialogInstance } from 'primevue/dynamicdialogoptions';
 import SelectButton from 'primevue/selectbutton';
-import type { ComputedRef } from 'vue';
-import { ref } from 'vue';
+import { ref, type ComputedRef } from 'vue';
 import { injectStrict } from '../Services/util';
 
 const dialogRef = injectStrict<ComputedRef<DynamicDialogInstance>>('dialogRef');
