@@ -31,11 +31,23 @@ class EstimateOfferException extends Exception
     public static function noOffer(SaloonResponse $response): static
     {
         $mainError = $response->json('contributing_factors')
-            ? 'contributing_factors: '.json_encode($response->json('contributing_factors'))
+            ? 'contributing_factors: '.implode(', ', $response->json('contributing_factors') ?: [])
             : $response->json('result');
 
         return static::fromResponse(
             'Money Place no offer: '.$mainError,
+            $response,
+        );
+    }
+
+    public static function invalidEstimateStatus(SaloonResponse $response): static
+    {
+        $mainError = $response->json('contributing_factors')
+            ? 'contributing_factors: '.implode(', ', $response->json('contributing_factors') ?: [])
+            : $response->json('result');
+
+        return static::fromResponse(
+            'Money Place Invalid Estimate Status: '.$mainError,
             $response,
         );
     }

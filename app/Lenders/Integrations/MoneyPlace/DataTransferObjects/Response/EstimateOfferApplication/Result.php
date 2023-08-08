@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace App\Lenders\Integrations\MoneyPlace\DataTransferObjects\Response\EstimateOfferApplication;
 
-use App\Http\Helpers\DataHelpers;
 use App\Nodifi\Money\Money;
 use Spatie\DataTransferObject\FlexibleDataTransferObject;
 
@@ -47,25 +46,5 @@ final class Result extends FlexibleDataTransferObject
             'repaymentMonthly' => Money::make($parameters['repaymentMonthly'] ?? null),
             'repaymentWeekly' => Money::make($parameters['repaymentWeekly'] ?? null),
         ]));
-    }
-
-    public function toArray(): array
-    {
-        return DataHelpers::arrayKeysToCase(
-            array_merge(
-                array_of_strings(parent::toArray(), only: [
-                    'id',
-                    'url',
-                ]),
-                [
-                    'amount' => $this->amount->toFloat(),
-                    'applicationFee' => $this->applicationFee->toFloat(),
-                    'brokerFee' => $this->brokerFee->toFloat(),
-                    'fundedAmount' => $this->fundedAmount->toFloat(),
-                    'repaymentFortnightly' => $this->repaymentFortnightly->toFloat(),
-                    'repaymentMonthly' => $this->repaymentMonthly->toFloat(),
-                    'repaymentWeekly' => $this->repaymentWeekly->toFloat(),
-                ]
-            ), 'snake');
     }
 }

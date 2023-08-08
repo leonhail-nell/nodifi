@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace App\Lenders\Integrations\MoneyPlace\DataTransferObjects\Response\EstimateOfferApplication;
 
-use App\Http\Helpers\DataHelpers;
 use App\Lenders\Integrations\MoneyPlace\Enum\AddressStatus;
 use App\Lenders\Integrations\MoneyPlace\Enum\AssetPurchaseType;
 use App\Lenders\Integrations\MoneyPlace\Enum\Channel;
@@ -85,35 +84,4 @@ final class Request extends FlexibleDataTransferObject
             'savings' => Money::make($parameters['savings'] ?? null),
         ]));
     }
-
-    public function toArray(): array
-    {
-        return DataHelpers::arrayKeysToCase(
-            array_merge(
-                array_of_strings(parent::toArray(), except: [
-                    'amount',
-                    'assetYear',
-                    'brokerFee',
-                    'creditCardBalance',
-                    'dob',
-                    'dependants',
-                    'employmentMonths',
-                    'equifaxScore',
-                    'netAnnualIncome',
-                    'personalLoanBalance',
-                    'savings',
-                    'term',
-                ]),
-                [
-                    'amount' => $this->amount->toFloat(),
-                    'brokerFee' => $this->brokerFee->toFloat(),
-                    'creditCardBalance' => $this->creditCardBalance->toFloat(),
-                    'dob' => $this->dob->format('Y-m-d'),
-                    'netAnnualIncome' => $this->netAnnualIncome->toFloat(),
-                    'personalLoanBalance' => $this->personalLoanBalance->toFloat(),
-                    'savings' => $this->savings->toFloat(),
-                ]
-            ), 'snake');
-    }
-
 }

@@ -11,10 +11,13 @@ class Application extends DataTransferObject implements BuildsFromAttributes
 {
     public ?string $bankStatementsDocId;
 
+    public ?string $estimateId;
+
     public static function fromAttribute(array $lender, array $parameters): self
     {
         return new static([
             'bankStatementsDocId' => $lender['bankStatementsDocId'] ?? null,
+            'estimateId' => $lender['estimateId'] ?? null,
         ]);
     }
 
@@ -26,6 +29,7 @@ class Application extends DataTransferObject implements BuildsFromAttributes
     {
         return [
             'bank-statements-doc-id' => $this->bankStatementsDocId,
+            'estimate-id' => $this->estimateId,
         ];
     }
 }

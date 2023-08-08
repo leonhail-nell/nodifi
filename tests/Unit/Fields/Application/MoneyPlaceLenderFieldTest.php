@@ -19,6 +19,7 @@ class MoneyPlaceLenderFieldTest extends TenantedTestCase
         ]);
 
         $this->assertNull($application->lender->moneyPlace->bankStatementsDocId);
+        $this->assertNull($application->lender->moneyPlace->estimateId);
     }
 
     /** @test */
@@ -29,11 +30,13 @@ class MoneyPlaceLenderFieldTest extends TenantedTestCase
             'lender' => [
                 'moneyPlace' => [
                     'bankStatementsDocId' => '1111111',
+                    'estimateId' => 'money-place-estimate-id',
                 ],
             ],
         ]);
 
         $this->assertSame('1111111', $application->lender->moneyPlace->bankStatementsDocId);
+        $this->assertSame('money-place-estimate-id', $application->lender->moneyPlace->estimateId);
 
         $this->assertMatchesJsonSnapshot($application->lender->moneyPlace->toArray());
     }
@@ -46,17 +49,21 @@ class MoneyPlaceLenderFieldTest extends TenantedTestCase
             'lender' => [
                 'moneyPlace' => [
                     'bankStatementsDocId' => '1111111',
+                    'estimateId' => 'money-place-estimate-id',
                 ],
             ],
         ]);
 
         $application->lender->moneyPlace->bankStatementsDocId = '22222222';
+        $application->lender->moneyPlace->estimateId = 'update-money-place-estimate-id';
 
         $this->assertSame('22222222', $application->lender->moneyPlace->bankStatementsDocId);
+        $this->assertSame('update-money-place-estimate-id', $application->lender->moneyPlace->estimateId);
 
         $application->save();
 
         $this->assertSame('22222222', $application->fresh()->lender->moneyPlace->bankStatementsDocId);
+        $this->assertSame('update-money-place-estimate-id', $application->lender->moneyPlace->estimateId);
     }
 
     /** @test */
@@ -66,6 +73,7 @@ class MoneyPlaceLenderFieldTest extends TenantedTestCase
             'lender' => [
                 'moneyPlace' => [
                     'bankStatementsDocId' => '1111111',
+                    'estimateId' => 'money-place-estimate-id',
                 ],
             ],
         ]);
@@ -73,12 +81,15 @@ class MoneyPlaceLenderFieldTest extends TenantedTestCase
         $this->assertInstanceOf(LenderApplication::class, $application->lender);
 
         $application->lender->moneyPlace->bankStatementsDocId = null;
+        $application->lender->moneyPlace->estimateId = null;
 
         $this->assertNull($application->lender->moneyPlace->bankStatementsDocId);
+        $this->assertNull($application->lender->moneyPlace->estimateId);
 
         $application->save();
 
         $this->assertNull($application->lender->moneyPlace->bankStatementsDocId);
+        $this->assertNull($application->lender->moneyPlace->estimateId);
     }
 
     /** @test */
@@ -88,6 +99,7 @@ class MoneyPlaceLenderFieldTest extends TenantedTestCase
             'lender' => [
                 'moneyPlace' => [
                     'bankStatementsDocId' => '1111111',
+                    'estimateId' => 'money-place-estimate-id',
                 ],
             ],
         ]);
@@ -100,5 +112,6 @@ class MoneyPlaceLenderFieldTest extends TenantedTestCase
 
         $this->assertInstanceOf(LenderApplication::class, $application->lender);
         $this->assertNull($application->lender->moneyPlace->bankStatementsDocId);
+        $this->assertNull($application->lender->moneyPlace->estimateId);
     }
 }

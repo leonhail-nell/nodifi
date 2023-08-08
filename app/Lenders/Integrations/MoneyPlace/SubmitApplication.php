@@ -5,6 +5,7 @@ namespace App\Lenders\Integrations\MoneyPlace;
 use App\Enums\LenderSlug;
 use App\Lenders\Integrations\MoneyPlace\Actions\ApplicationSubmission\EstimateOfferApplication;
 use App\Lenders\Integrations\MoneyPlace\Actions\ApplicationSubmission\SubmitQuoteApplication;
+use App\Lenders\Integrations\MoneyPlace\Actions\ApplicationSubmission\UpdateEstimateOfferApplication;
 use App\Lenders\Integrations\MoneyPlace\Requests\SubmitApplicationRequest;
 use App\Lenders\Integrations\MoneyPlace\Travelers\SubmissionTraveler;
 use App\Lenders\SubmitApplication as BaseSubmitApplication;
@@ -34,6 +35,7 @@ class SubmitApplication extends BaseSubmitApplication implements SubmitsApplicat
                 ->through([
                     SubmitQuoteApplication::class,
                     EstimateOfferApplication::class,
+                    UpdateEstimateOfferApplication::class,
                 ])
                 ->thenReturn();
 
@@ -64,6 +66,6 @@ class SubmitApplication extends BaseSubmitApplication implements SubmitsApplicat
 
     protected function responseId(SaloonResponse $response): string
     {
-        return $response->json('update_id') ?: '';
+        return $response->json('request.id') ?: '';
     }
 }

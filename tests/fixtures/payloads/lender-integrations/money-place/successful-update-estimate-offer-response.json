@@ -1,0 +1,29 @@
+{
+    "success": true,
+    "result": {
+        "id": "6bfa22ca-3d81-4d88-a851-efcfe9cf04c9",
+        "term": 5,
+        "amount": 50000,
+        "product": "secured",
+        "funded_amount": 51975,
+        "application_fee": 985,
+        "broker_fee": 990,
+        "rate": 8.22,
+        "comparison_rate": 10.96,
+        "repayment_monthly": 1059.35,
+        "repayment_fortnightly": 529.68,
+        "repayment_weekly": 264.84,
+        "asset_year": 2018,
+        "asset_purchase_type": "dealer"
+    },
+    "request": {
+        "partner_code": "Nodifi",
+        "id": "84084a63-1f60-48ac-a08f-7aa429931484",
+        "product": "secured",
+        "amount": 50000,
+        "term": 5,
+        "broker_fee": 990,
+        "asset_purchase_type": "dealer",
+        "asset_year": 2018
+    }
+}
