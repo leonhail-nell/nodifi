@@ -17,14 +17,14 @@ class PrivacyControllerTest extends TenantedTestCase
             ->create();
 
         $this
-            ->get(url('privacy/'.Hashids::encode($person->id)))
+            ->get(route('privacy', Hashids::encode($person->id)))
             ->assertRedirect($person->privacyDisclosure->url);
     }
 
     /** @test */
     public function it_fails_if_person_does_not_exist()
     {
-        $this->get(url('privacy/'.Hashids::encode(1)))->assertNotFound();
+        $this->get(route('privacy', Hashids::encode(1)))->assertNotFound();
     }
 
     /** @test */
@@ -34,7 +34,7 @@ class PrivacyControllerTest extends TenantedTestCase
             ->has(PrivacyDisclosure::factory()->generated()->expired())
             ->create();
 
-        $this->get(url('privacy/'.Hashids::encode($person->id)))->assertBadRequest();
+        $this->get(route('privacy', Hashids::encode($person->id)))->assertBadRequest();
     }
 
     /** @test */
@@ -42,6 +42,6 @@ class PrivacyControllerTest extends TenantedTestCase
     {
         $person = Person::factory()->create();
 
-        $this->get(url('privacy/'.Hashids::encode($person->id)))->assertBadRequest();
+        $this->get(route('privacy', Hashids::encode($person->id)))->assertBadRequest();
     }
 }

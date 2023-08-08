@@ -17,6 +17,7 @@ use App\Http\Controllers\Pages\Settings\TwoFactorPageController;
 use App\Http\Controllers\Pages\Settings\UserDefaultGroupController;
 use App\Http\Controllers\Pages\Settings\UserPageController;
 use App\Http\Controllers\Pages\TickFlickController;
+use App\Http\Controllers\PrivacyController;
 use App\Http\Middleware\EncryptCookies;
 use App\Http\Middleware\VerifyCsrfToken;
 use Illuminate\Foundation\Http\Middleware\HandlePrecognitiveRequests;
@@ -38,6 +39,8 @@ Route::middleware(['universal', InitializeTenancyByDomain::class])->group(functi
     Route::get('login/{provider}/callback', [Auth\ProviderLoginController::class, 'handleProviderCallback'])->name('sso-callback');
 
     Route::post('salesforce/authorise', Auth\AuthoriseSalesForceCanvas::class)->name('authorise-salesforce-canvas');
+
+    Route::get('privacy/{hashId}', PrivacyController::class)->name('privacy');
 
     Route::middleware(
         PreventAccessFromCentralDomains::class,
