@@ -6,7 +6,9 @@ use App\Lenders\Integrations\Wisr\DataTransferObjects\RateEstimate;
 use App\Lenders\Integrations\Wisr\DataTransferObjects\SecuredAssetDetails;
 use App\Lenders\Integrations\Wisr\DataTransferObjects\SubmitApplication;
 use App\Nodifi\Enum\Values\LoanType;
+use App\Nodifi\Enum\Values\Lookups\Wisr\SaleType;
 use App\Nodifi\Enum\Values\Lookups\Wisr\VehicleCondition;
+use App\Nodifi\Enum\Values\SaleType as NodifiSaleType;
 use Spatie\Enum\Phpunit\EnumAssertions;
 use Spatie\Snapshots\MatchesSnapshots;
 use Tests\Unit\Lenders\Wisr\ApplicationSubmission;
@@ -98,6 +100,17 @@ final class SecuredAssetDetailsTest extends ApplicationSubmission
             $this->assertEquals($yearOfManufacture, $serialised['yearOfManufacture']);
             $this->assertEquals($expected, $serialised['approximateAge']);
         });
+    }
+
+    /** @test */
+    public function it_maps_the_sale_type_correctly(): void
+    {
+        $application = $this->traveler->getApplication();
+        $application->loan->update([
+            'sale_type' => (string) NodifiSaleType::privateSale(),
+        ]);
+
+        $this->assertSame(SaleType::private()->value, SecuredAssetDetails::fromModel($application->purchases->first())->saleType->value);
     }
 
     public function yearOfManufactureProvider(): array

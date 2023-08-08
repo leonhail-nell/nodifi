@@ -10,8 +10,10 @@ use Spatie\Enum\Enum;
 /**
  * @method static self dealer()
  * @method static self refinance()
+ * @method static self private()
  * @method static bool isDealer(int|string $value = null)
  * @method static bool isRefinance(int|string $value = null)
+ * @method static bool isPrivate(int|string $value = null)
  */
 class SaleType extends Enum implements Nodifiable
 {
@@ -22,6 +24,7 @@ class SaleType extends Enum implements Nodifiable
         return [
             NodifiSaleType::dealer()->value => static::dealer()->value,
             NodifiSaleType::refinance()->value => static::refinance()->value,
+            NodifiSaleType::privateSale()->value => static::private()->value,
         ];
     }
 
