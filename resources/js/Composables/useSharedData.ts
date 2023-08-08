@@ -1,6 +1,6 @@
 import type { InertiaPage } from '@/Composables/types';
 import { usePage } from '@inertiajs/vue3';
 
-export default function () {
+export function useSharedData() {
   return usePage<InertiaPage>().props;
 }

@@ -1,5 +1,5 @@
-import DefaultGroupModal from '@/Components/DefaultGroupModal.vue';
-import useSharedData from '@/Composables/useSharedData';
+import { DefaultGroupModal } from '@/Components';
+import { useSharedData } from '@/Composables';
 import { router } from '@inertiajs/vue3';
 import { route } from 'momentum-trail';
 import { useDialog } from 'primevue/usedialog';

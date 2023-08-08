@@ -1,7 +1,6 @@
 <script setup lang="ts">
-import { ApplicationCard, Filters, Page } from '@/Components/MyApps';
-import useErrors from '@/Composables/useErrors';
-import useInertiaReloads from '@/Composables/useInertiaReloads';
+import { ApplicationCard, Filters, Page } from '@/Components';
+import { useErrors, useInertiaReloads } from '@/Composables';
 import Badge from 'primevue/badge';
 import Button from 'primevue/button';
 import { computed, onMounted } from 'vue';

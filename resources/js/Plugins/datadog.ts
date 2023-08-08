@@ -1,4 +1,4 @@
-import useSharedData from '@/Composables/useSharedData';
+import { useSharedData } from '@/Composables';
 import { datadogRum } from '@datadog/browser-rum';
 import { router } from '@inertiajs/core';
 import { nextTick } from 'process';

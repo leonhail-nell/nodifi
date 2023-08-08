@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import PlainLayout from '@/Layouts/PlainLayout.vue';
+import { PlainLayout } from '@/Layouts';
 import { router } from '@inertiajs/core';
 import { route } from 'momentum-trail';
 import Button from 'primevue/button';

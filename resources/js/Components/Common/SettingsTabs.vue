@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import { Tabs } from '@/Components/Common';
-import useSharedData from '@/Composables/useSharedData';
+import { Tabs } from '@/Components';
+import { useSharedData } from '@/Composables';
 import { UserSettingsPages } from '@/Constants/Settings';
 import Permissions from '@/Services/permissions';
 import { route } from 'momentum-trail';

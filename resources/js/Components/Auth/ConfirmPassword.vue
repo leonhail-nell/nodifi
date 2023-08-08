@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import { Logo } from '@/Components/index';
-import useSharedData from '@/Composables/useSharedData';
+import { Logo } from '@/Components';
+import { useSharedData } from '@/Composables';
 import { isLogo } from '@/Services/logo';
 import Button from 'primevue/button';
 import Password from 'primevue/password';

@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import useSharedData from '@/Composables/useSharedData';
+import { useSharedData } from '@/Composables';
+import { injectStrict } from '@/Services/util';
 import { router } from '@inertiajs/vue3';
 import { get } from '@vueuse/core';
 import { route } from 'momentum-trail';
@@ -7,8 +8,6 @@ import Button from 'primevue/button';
 import Dropdown from 'primevue/dropdown';
 import type { DynamicDialogInstance } from 'primevue/dynamicdialogoptions';
 import { ref, type ComputedRef } from 'vue';
-
-import { injectStrict } from '../Services/util';
 
 const { user } = useSharedData();
 const dialogRef = injectStrict<ComputedRef<DynamicDialogInstance>>('dialogRef');

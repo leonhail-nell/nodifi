@@ -1,6 +1,5 @@
 <script setup lang="ts">
-import { Logo } from '@/Components';
-import { DropdownMenu } from '@/Components/Common';
+import { DropdownMenu, Logo } from '@/Components';
 import { isLogo } from '@/Services/logo';
 import { InformationCircleIcon } from '@heroicons/vue/24/outline';
 import { ArrowRightIcon } from '@heroicons/vue/24/solid';

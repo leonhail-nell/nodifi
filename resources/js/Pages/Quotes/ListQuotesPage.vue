@@ -1,9 +1,6 @@
 <script setup lang="ts">
-import { DropdownMenu } from '@/Components/Common';
-import { Filters, Page } from '@/Components/MyApps';
-import useErrors from '@/Composables/useErrors';
-import { usePaginatedReloads } from '@/Composables/usePaginatedReloads';
-import useSharedData from '@/Composables/useSharedData';
+import { DropdownMenu, Filters, Page } from '@/Components';
+import { useErrors, usePaginatedReloads, useSharedData } from '@/Composables';
 import { formatDate } from '@/Services/string';
 import type { Paginator } from '@/Types';
 import { router } from '@inertiajs/vue3';

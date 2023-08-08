@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { CarDetailsSkeleton } from '@/Components';
 import type { TradeTableData } from '@/Services/glassGuide';
 import type { Option } from '@/Types';
 import { InformationCircleIcon } from '@heroicons/vue/20/solid';
@@ -8,7 +9,6 @@ import DataTable from 'primevue/datatable';
 import Dropdown from 'primevue/dropdown';
 import InputNumber from 'primevue/inputnumber';
 import Listbox from 'primevue/listbox';
-import { CarDetailsSkeleton } from '.';
 
 defineProps<{
   year: Option | undefined;

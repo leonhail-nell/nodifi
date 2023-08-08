@@ -1,4 +1,4 @@
-import { OwnerAssignmentModal } from '@/Components/';
+import { OwnerAssignmentModal } from '@/Components';
 import Permissions from '@/Services/permissions';
 import type { DynamicDialogCloseOptions } from 'primevue/dynamicdialogoptions';
 import { useDialog } from 'primevue/usedialog';

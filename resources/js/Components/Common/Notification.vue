@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import useSharedData from '@/Composables/useSharedData';
+import { useSharedData } from '@/Composables';
 import { router } from '@inertiajs/core';
 import { debounce } from 'lodash';
 import Toast from 'primevue/toast';

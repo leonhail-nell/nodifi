@@ -1,10 +1,6 @@
 <script setup lang="ts">
-import { NavItem } from '@/Components';
-import { GroupLogo, Notification } from '@/Components/Common';
-import { useDefaultGroupModal } from '@/Composables/useDefaultGroupModal';
-import { useHideNavigation } from '@/Composables/useHideNavigation';
-import useSharedData from '@/Composables/useSharedData';
-import useTheme from '@/Composables/useTheme';
+import { GroupLogo, NavItem, Notification } from '@/Components';
+import { useDefaultGroupModal, useHideNavigation, useSharedData, useTheme } from '@/Composables';
 import { Menu, MenuButton, MenuItem, MenuItems } from '@headlessui/vue';
 import { Bars3Icon } from '@heroicons/vue/24/outline';
 import { ChevronDownIcon, UserCircleIcon } from '@heroicons/vue/24/solid';

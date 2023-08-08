@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import { Logo } from '@/Components';
-import useSharedData from '@/Composables/useSharedData';
+import { CredentialsInputModal, CredentialsModalHeader, Logo } from '@/Components';
+import { useSharedData } from '@/Composables';
 import { fromConnectorSlug, fromLenderSlug } from '@/Services/logo';
 import { Disclosure, DisclosureButton, DisclosurePanel } from '@headlessui/vue';
 import { CheckIcon } from '@heroicons/vue/20/solid';
@@ -11,8 +11,6 @@ import type { DynamicDialogCloseOptions } from 'primevue/dynamicdialogoptions';
 import { useDialog } from 'primevue/usedialog';
 import { v4 as uuidv4 } from 'uuid';
 import { computed, h, ref, watch, type VNode } from 'vue';
-import CredentialsInputModal from './CredentialsInputModal.vue';
-import CredentialsModalHeader from './CredentialsModalHeader.vue';
 import emailExamples from './emailExamples.json';
 
 const dialog = useDialog();

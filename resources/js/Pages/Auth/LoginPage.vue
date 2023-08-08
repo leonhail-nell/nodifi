@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { Login } from '@/Components';
-import useQuery from '@/Composables/useQuery';
-import PlainLayout from '@/Layouts/PlainLayout.vue';
+import { useQuery } from '@/Composables';
+import { PlainLayout } from '@/Layouts';
 import { Head, router, useForm } from '@inertiajs/vue3';
 import { route } from 'momentum-trail';
 

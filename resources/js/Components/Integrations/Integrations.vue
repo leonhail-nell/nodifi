@@ -1,8 +1,7 @@
 <script setup lang="ts">
-import { SettingsTabs } from '@/Components/Common';
+import { ConnectorDisclosure, SettingsTabs } from '@/Components';
 import Message from 'primevue/message';
 import { computed, ref } from 'vue';
-import ConnectorDisclosure from './ConnectorDisclosure.vue';
 
 const props = defineProps<{
   connectorTypes: App.Data.Integrations.ConnectorType[];

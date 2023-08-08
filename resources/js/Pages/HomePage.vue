@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ActivePipelineChart, InformationDisplayBlock, StatCard } from '@/Components';
-import useSharedData from '@/Composables/useSharedData';
+import { useSharedData } from '@/Composables';
 import { DefaultLayout } from '@/Layouts';
 import { CheckBadgeIcon, DocumentTextIcon } from '@heroicons/vue/24/outline';
 import { ChatBubbleLeftEllipsisIcon } from '@heroicons/vue/24/solid';

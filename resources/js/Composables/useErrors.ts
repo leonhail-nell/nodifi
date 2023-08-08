@@ -1,8 +1,8 @@
+import { useSharedData } from '@/Composables';
 import { useToast } from 'primevue/usetoast';
 import { nextTick } from 'process';
-import useSharedData from './useSharedData';
 
-export default function useErrors() {
+export function useErrors() {
   const toast = useToast();
 
   function toastErrors(count = 1) {

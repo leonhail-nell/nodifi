@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Tabs } from '@/Components/Common';
+import { Tabs } from '@/Components';
 import { MyAppsPages } from '@/Constants';
 import { Head } from '@inertiajs/vue3';
 import { route } from 'momentum-trail';

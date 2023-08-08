@@ -1,7 +1,6 @@
 <script setup lang="ts">
-import { Step, Stepper } from '@/Components/Common/Stepper';
-import { useOwnerAssignmentModal } from '@/Composables/useOwnerAssignmentModal';
-import useSharedData from '@/Composables/useSharedData';
+import { CustomerDetailsStep, LoanTypeStep, RequirementsStep, Step, Stepper, SuccessStep } from '@/Components';
+import { useOwnerAssignmentModal, useSharedData } from '@/Composables';
 import type { LoanType } from '@/Types';
 import { useStepper } from '@vueuse/core';
 import { useForm } from 'laravel-precognition-vue-inertia';
@@ -9,7 +8,6 @@ import { route } from 'momentum-trail';
 import Button from 'primevue/button';
 import type { DynamicDialogCloseOptions } from 'primevue/dynamicdialogoptions';
 import { ref } from 'vue';
-import { CustomerDetailsStep, LoanTypeStep, RequirementsStep, SuccessStep } from '.';
 import type { Requirement } from './RequirementsStep.vue';
 
 const { user } = useSharedData();

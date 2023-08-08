@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import { GroupLogo, SettingsTabs } from '@/Components/Common';
-import useSharedData from '@/Composables/useSharedData';
+import { GroupLogo, SettingsTabs } from '@/Components';
+import { useSharedData } from '@/Composables';
 import { UserSettingsPages } from '@/Constants/Settings';
 import { validHex } from '@/Rules/validHex';
 import { isLogo } from '@/Services/logo';

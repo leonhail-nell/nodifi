@@ -6,7 +6,7 @@ const props = defineProps<{
 }>();
 
 // Only works as a relative path :(
-const imageUrl = new URL(`../../img/logos/${props.logo}.png`, import.meta.url).href;
+const imageUrl = new URL(`../../../img/logos/${props.logo}.png`, import.meta.url).href;
 </script>
 
 <template>

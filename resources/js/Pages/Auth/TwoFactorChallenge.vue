@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { TwoFactorAuthentication } from '@/Components';
-import PlainLayout from '@/Layouts/PlainLayout.vue';
+import { PlainLayout } from '@/Layouts';
 import { Head, useForm } from '@inertiajs/vue3';
 
 defineOptions({

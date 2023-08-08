@@ -1,7 +1,6 @@
 <script setup lang="ts">
-import { SettingsTabs } from '@/Components/Common';
-import useSharedData from '@/Composables/useSharedData';
-import useTheme from '@/Composables/useTheme';
+import { SettingsTabs } from '@/Components';
+import { useSharedData, useTheme } from '@/Composables';
 import { UserSettingsPages } from '@/Constants';
 import { Head, useForm } from '@inertiajs/vue3';
 import { route } from 'momentum-trail';

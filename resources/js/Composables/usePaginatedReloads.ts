@@ -1,6 +1,6 @@
+import { useInertiaReloads } from '@/Composables';
 import type { DataTablePageEvent, DataTableSortEvent } from 'primevue/datatable';
 import type { Ref, UnwrapRef } from 'vue';
-import useInertiaReloads from './useInertiaReloads';
 
 type PageData = {
   page: number;

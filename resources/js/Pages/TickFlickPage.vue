@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { TickFlick } from '@/Components/TickFlick';
+import { TickFlick } from '@/Components';
 import { Head } from '@inertiajs/vue3';
 
 defineProps<{ users: App.Data.UserListData[]; success: boolean }>();

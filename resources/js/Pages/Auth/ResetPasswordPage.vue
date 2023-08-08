@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ResetPassword } from '@/Components';
-import PlainLayout from '@/Layouts/PlainLayout.vue';
+import { PlainLayout } from '@/Layouts';
 import { Head, useForm } from '@inertiajs/vue3';
 import { route } from 'momentum-trail';
 

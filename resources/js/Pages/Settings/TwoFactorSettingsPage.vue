@@ -1,6 +1,5 @@
 <script setup lang="ts">
-import { Card, Tabs } from '@/Components/Common';
-import { Title } from '@/Components/Common/Page';
+import { Card, Tabs, Title } from '@/Components';
 import { CopyStatus, TwoFactorPages } from '@/Constants';
 import { DocumentDuplicateIcon } from '@heroicons/vue/24/outline';
 import { Head, useForm } from '@inertiajs/vue3';

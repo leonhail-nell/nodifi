@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import Permissions from '@/Services/permissions';
+import { injectStrict } from '@/Services/util';
 import useVuelidate from '@vuelidate/core';
 import { helpers, required } from '@vuelidate/validators';
 import { sortBy } from 'lodash';
@@ -8,7 +9,6 @@ import Dropdown from 'primevue/dropdown';
 import type { DynamicDialogInstance } from 'primevue/dynamicdialogoptions';
 import SelectButton from 'primevue/selectbutton';
 import { ref, type ComputedRef } from 'vue';
-import { injectStrict } from '../Services/util';
 
 const dialogRef = injectStrict<ComputedRef<DynamicDialogInstance>>('dialogRef');
 

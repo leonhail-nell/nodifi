@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import { GlassesGuide } from '@/Components/GlassesGuide';
-import useInertiaReloads from '@/Composables/useInertiaReloads';
+import { GlassesGuide } from '@/Components';
+import { useInertiaReloads } from '@/Composables';
 import { getTradeValues, getVehicleDetails, getVehicleSpecifications } from '@/Services/glassGuide';
 import type { Option } from '@/Types/types';
 import { Head, router } from '@inertiajs/vue3';

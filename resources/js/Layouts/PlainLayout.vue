@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Notification } from '@/Components/Common';
+import { Notification } from '@/Components';
 </script>
 
 <template>

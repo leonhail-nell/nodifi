@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Integrations } from '@/Components/Integrations';
+import { Integrations } from '@/Components';
 import { Head } from '@inertiajs/vue3';
 
 defineProps<{
