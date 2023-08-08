@@ -3428,11 +3428,6 @@ parameters:
 		-
 			message: "#^File is missing a \"declare\\(strict_types\\=1\\)\" declaration\\.$#"
 			count: 1
-			path: app/Nodifi/Enum/Values/Lookups/Wisr/StreetType.php
-
-		-
-			message: "#^File is missing a \"declare\\(strict_types\\=1\\)\" declaration\\.$#"
-			count: 1
 			path: app/Nodifi/Enum/Values/Lookups/Wisr/Title.php
 
 		-

@@ -9,7 +9,7 @@ use App\Models\Application\Person;
 use App\Nodifi\Enum\Values\Country;
 use App\Nodifi\Enum\Values\Lookups\Wisr\ResidencyStatus;
 use App\Nodifi\Enum\Values\Lookups\Wisr\State;
-use App\Nodifi\Enum\Values\Lookups\Wisr\StreetType;
+use Illuminate\Support\Str;
 use Spatie\DataTransferObject\DataTransferObject;
 
 final class Address extends DataTransferObject
@@ -38,7 +38,7 @@ final class Address extends DataTransferObject
 
     public string $streetNumber;
 
-    public ?StreetType $streetType;
+    public ?string $streetType;
 
     public string $suburb;
 
@@ -49,7 +49,7 @@ final class Address extends DataTransferObject
         parent::__construct(array_merge($parameters, [
             'residencyStatus' => ResidencyStatus::from($parameters['residencyStatus']),
             'state' => State::from($parameters['state']),
-            'streetType' => StreetType::from($parameters['streetType']),
+            'streetType' => Str::lower($parameters['streetType']),
         ]));
     }
 
@@ -77,7 +77,7 @@ final class Address extends DataTransferObject
             'state' => State::fromNodifi($occupancy->address->state),
             'streetName' => $occupancy->address->street_name,
             'streetNumber' => $occupancy->address->street_number,
-            'streetType' => StreetType::from($occupancy->address->street_type),
+            'streetType' => $occupancy->address->street_type,
             'suburb' => $occupancy->address->suburb,
         ]);
     }
