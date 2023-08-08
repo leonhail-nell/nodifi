@@ -7,7 +7,7 @@ import { useStepper } from '@vueuse/core';
 import { useForm } from 'laravel-precognition-vue-inertia';
 import { route } from 'momentum-trail';
 import Button from 'primevue/button';
-import { DynamicDialogCloseOptions } from 'primevue/dynamicdialogoptions';
+import type { DynamicDialogCloseOptions } from 'primevue/dynamicdialogoptions';
 import { ref } from 'vue';
 import { CustomerDetailsStep, LoanTypeStep, RequirementsStep, SuccessStep } from '.';
 import { Requirement } from './RequirementsStep.vue';

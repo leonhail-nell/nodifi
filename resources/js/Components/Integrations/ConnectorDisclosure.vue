@@ -7,7 +7,7 @@ import { CheckIcon } from '@heroicons/vue/20/solid';
 import { ChevronDownIcon } from '@heroicons/vue/24/outline';
 import Button from 'primevue/button';
 import Chip from 'primevue/chip';
-import { DynamicDialogCloseOptions } from 'primevue/dynamicdialogoptions';
+import type { DynamicDialogCloseOptions } from 'primevue/dynamicdialogoptions';
 import { useDialog } from 'primevue/usedialog';
 import { v4 as uuidv4 } from 'uuid';
 import { VNode, computed, h, ref, watch } from 'vue';

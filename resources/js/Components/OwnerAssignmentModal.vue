@@ -5,7 +5,7 @@ import { helpers, required } from '@vuelidate/validators';
 import { sortBy } from 'lodash';
 import Button from 'primevue/button';
 import Dropdown from 'primevue/dropdown';
-import { DynamicDialogInstance } from 'primevue/dynamicdialogoptions';
+import type { DynamicDialogInstance } from 'primevue/dynamicdialogoptions';
 import SelectButton from 'primevue/selectbutton';
 import { ComputedRef, ref } from 'vue';
 import { injectStrict } from '../Services/util';

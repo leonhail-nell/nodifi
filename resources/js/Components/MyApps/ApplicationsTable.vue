@@ -7,7 +7,7 @@ import { formatDate } from '@/Services/string';
 import { Paginator } from '@/Types';
 import Column from 'primevue/column';
 import DataTable from 'primevue/datatable';
-import { MenuItem } from 'primevue/menuitem';
+import type { MenuItem } from 'primevue/menuitem';
 import { onMounted } from 'vue';
 
 withDefaults(

@@ -2,7 +2,7 @@
 import { EllipsisHorizontalIcon } from '@heroicons/vue/24/solid';
 import Button from 'primevue/button';
 import Menu from 'primevue/menu';
-import { MenuItem } from 'primevue/menuitem';
+import type { MenuItem } from 'primevue/menuitem';
 import { ref } from 'vue';
 
 defineProps<{

@@ -5,7 +5,7 @@ import { get } from '@vueuse/core';
 import { route } from 'momentum-trail';
 import Button from 'primevue/button';
 import Dropdown from 'primevue/dropdown';
-import { DynamicDialogInstance } from 'primevue/dynamicdialogoptions';
+import type { DynamicDialogInstance } from 'primevue/dynamicdialogoptions';
 import { ComputedRef, ref } from 'vue';
 import { injectStrict } from '../Services/util';
 

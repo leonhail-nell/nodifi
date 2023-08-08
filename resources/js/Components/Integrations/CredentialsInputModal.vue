@@ -5,7 +5,7 @@ import { Method } from 'axios';
 import { capitalize, lowerCase } from 'lodash';
 import { route } from 'momentum-trail';
 import Button from 'primevue/button';
-import { DynamicDialogOptions } from 'primevue/dynamicdialogoptions';
+import type { DynamicDialogOptions } from 'primevue/dynamicdialogoptions';
 import InputText from 'primevue/inputtext';
 import Message from 'primevue/message';
 import { useConfirm } from 'primevue/useconfirm';
