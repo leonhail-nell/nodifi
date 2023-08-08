@@ -2,7 +2,7 @@
 import { GlassesGuide } from '@/Components/GlassesGuide';
 import useInertiaReloads from '@/Composables/useInertiaReloads';
 import { getTradeValues, getVehicleDetails, getVehicleSpecifications } from '@/Services/glassGuide';
-import { Option } from '@/Types/types';
+import type { Option } from '@/Types/types';
 import { Head, router } from '@inertiajs/vue3';
 import Dialog from 'primevue/dialog';
 import { computed, ref } from 'vue';

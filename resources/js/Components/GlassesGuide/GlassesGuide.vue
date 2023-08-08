@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import { TradeTableData } from '@/Services/glassGuide';
-import { Option } from '@/Types';
+import type { TradeTableData } from '@/Services/glassGuide';
+import type { Option } from '@/Types';
 import { InformationCircleIcon } from '@heroicons/vue/20/solid';
 import Button from 'primevue/button';
 import Column from 'primevue/column';

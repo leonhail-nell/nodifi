@@ -1,6 +1,7 @@
 import useSharedData from '@/Composables/useSharedData';
 import Color from '@/Services/color';
-import { LogoType, isLogo } from '@/Services/logo';
+import type { LogoType } from '@/Services/logo';
+import { isLogo } from '@/Services/logo';
 
 import { ref } from 'vue';
 

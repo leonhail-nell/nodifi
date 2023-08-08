@@ -1,4 +1,5 @@
-import { Ref, nextTick, ref } from 'vue';
+import type { Ref } from 'vue';
+import { nextTick, ref } from 'vue';
 
 export function useForceRerender() {
   const renderComponent = ref(true);

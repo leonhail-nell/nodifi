@@ -1,5 +1,5 @@
 import '@/../css/app.css';
-import { InertiaPage } from '@/Composables/types';
+import type { InertiaPage } from '@/Composables/types';
 import { DefaultLayout } from '@/Layouts';
 import Color from '@/Services/color';
 import routes from '@/routes.json';
@@ -11,7 +11,8 @@ import DialogService from 'primevue/dialogservice';
 import 'primevue/resources/primevue.min.css';
 import ToastService from 'primevue/toastservice';
 import Tooltip from 'primevue/tooltip';
-import { DefineComponent, createApp, h } from 'vue';
+import type { DefineComponent } from 'vue';
+import { createApp, h } from 'vue';
 import '../../public/css/themes/lara-light/theme.css';
 import { datadog } from './Plugins/datadog';
 import http from './Plugins/http';

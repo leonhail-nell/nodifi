@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { LoanType } from '@/Types';
+import type { LoanType } from '@/Types';
 import { ArrowRightIcon, BanknotesIcon, BriefcaseIcon, ShieldCheckIcon, UserIcon } from '@heroicons/vue/24/outline';
 import { useConfirm } from 'primevue/useconfirm';
 

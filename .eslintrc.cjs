@@ -21,6 +21,7 @@ module.exports = {
     '@typescript-eslint/await-thenable': 'error',
     'prettier/prettier': 'error',
     '@typescript-eslint/no-unused-vars': 'error',
+    '@typescript-eslint/consistent-type-imports': 'error',
     'functional/no-let': 'error',
     'no-var': 'error',
     '@typescript-eslint/no-explicit-any': 'error',

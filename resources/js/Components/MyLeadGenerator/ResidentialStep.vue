@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import { ResidentialSituation, ResidentialSituationType, StepNames } from '@/Types/MyLeadGenerator';
+import type { ResidentialSituationType } from '@/Types/MyLeadGenerator';
+import { ResidentialSituation, StepNames } from '@/Types/MyLeadGenerator';
 import { RadioGroup, RadioGroupOption } from '@headlessui/vue';
 import { CalendarIcon } from '@heroicons/vue/24/outline';
 import useVuelidate from '@vuelidate/core';

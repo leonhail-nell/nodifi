@@ -4,7 +4,7 @@ import { Filters, Page } from '@/Components/MyApps';
 import useErrors from '@/Composables/useErrors';
 import { usePaginatedReloads } from '@/Composables/usePaginatedReloads';
 import { formatDate } from '@/Services/string';
-import { Paginator } from '@/Types';
+import type { Paginator } from '@/Types';
 import Column from 'primevue/column';
 import DataTable from 'primevue/datatable';
 import { onMounted } from 'vue';

@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ApplicationsTable, Page } from '@/Components/MyApps';
-import { Paginator } from '@/Types';
+import type { Paginator } from '@/Types';
 
 defineProps<{
   applications: Paginator<App.Data.Applications.ApplicationData>;

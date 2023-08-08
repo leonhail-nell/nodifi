@@ -1,5 +1,6 @@
 import { router } from '@inertiajs/core';
-import axios, { Axios } from 'axios';
+import type { Axios } from 'axios';
+import axios from 'axios';
 import Cookies from 'js-cookie';
 import { route } from 'momentum-trail';
 import type { App } from 'vue';

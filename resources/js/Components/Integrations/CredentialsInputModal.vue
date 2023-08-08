@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { injectStrict } from '@/Services/util';
 import { useForm } from '@inertiajs/vue3';
-import { Method } from 'axios';
+import type { Method } from 'axios';
 import { capitalize, lowerCase } from 'lodash';
 import { route } from 'momentum-trail';
 import Button from 'primevue/button';

@@ -1,4 +1,4 @@
-import { Axios } from 'axios';
+import type { Axios } from 'axios';
 import { getCurrentInstance } from 'vue';
 
 export function useHttp(): Axios {

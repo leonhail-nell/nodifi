@@ -1,4 +1,4 @@
-import { ComputedRef, FunctionalComponent, InjectionKey, Ref } from 'vue';
+import type { ComputedRef, FunctionalComponent, InjectionKey, Ref } from 'vue';
 
 export type Option = {
   id: string | number;

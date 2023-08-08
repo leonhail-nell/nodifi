@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { LogoType } from '@/Services/logo';
+import type { LogoType } from '@/Services/logo';
 
 const props = defineProps<{
   logo: LogoType;

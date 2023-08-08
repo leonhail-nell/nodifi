@@ -1,5 +1,5 @@
 import { createSwatches } from './ColorUtility/createSwatches';
-import { PaletteConfig } from './ColorUtility/types';
+import type { PaletteConfig } from './ColorUtility/types';
 /**
  * Provides global functions for setting CSS color variables.
  */

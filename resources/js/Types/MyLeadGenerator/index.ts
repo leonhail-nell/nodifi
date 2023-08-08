@@ -1,5 +1,6 @@
-import { FunctionalComponent } from 'vue';
-import { LogoList, LogoType } from './../../Services/logo';
+import type { FunctionalComponent } from 'vue';
+import type { LogoType } from './../../Services/logo';
+import { LogoList } from './../../Services/logo';
 
 export const Status = {
   completed: 'completed',

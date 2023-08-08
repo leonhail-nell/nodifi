@@ -1,4 +1,5 @@
-import { MaybeComputedElementRef, useElementSize } from '@vueuse/core';
+import type { MaybeComputedElementRef } from '@vueuse/core';
+import { useElementSize } from '@vueuse/core';
 import { ref, watchEffect } from 'vue';
 import { useForceRerender } from './useForceRerender';
 

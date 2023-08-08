@@ -5,7 +5,7 @@ import useErrors from '@/Composables/useErrors';
 import { usePaginatedReloads } from '@/Composables/usePaginatedReloads';
 import useSharedData from '@/Composables/useSharedData';
 import { formatDate } from '@/Services/string';
-import { Paginator } from '@/Types';
+import type { Paginator } from '@/Types';
 import { router } from '@inertiajs/vue3';
 import { route } from 'momentum-trail';
 import Column from 'primevue/column';

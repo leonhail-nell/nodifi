@@ -4,7 +4,7 @@ import { isLogo } from '@/Services/logo';
 import { LoanTerms, StepNames } from '@/Types/MyLeadGenerator';
 import useVuelidate from '@vuelidate/core';
 import { between, helpers, required } from '@vuelidate/validators';
-import { MaybeComputedElementRef } from '@vueuse/core';
+import type { MaybeComputedElementRef } from '@vueuse/core';
 import currency from 'currency.js';
 import Button from 'primevue/button';
 import Carousel from 'primevue/carousel';

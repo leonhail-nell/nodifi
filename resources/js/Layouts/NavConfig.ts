@@ -16,11 +16,11 @@ import {
   UsersIcon,
   XCircleIcon,
 } from '@heroicons/vue/24/outline';
-import { InertiaLinkProps, Link } from '@inertiajs/vue3';
+import type { InertiaLinkProps } from '@inertiajs/vue3';
+import { Link } from '@inertiajs/vue3';
 import { route } from 'momentum-trail';
-import { RouteName } from 'momentum-trail/dist/types/router';
-import type { FunctionalComponent } from 'vue';
-import { DefineComponent } from 'vue';
+import type { RouteName } from 'momentum-trail/dist/types/router';
+import type { DefineComponent, FunctionalComponent } from 'vue';
 
 export type NavItemType = {
   id: string;

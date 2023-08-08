@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { Logo } from '@/Components';
-import { LogoType } from '@/Services/logo';
+import type { LogoType } from '@/Services/logo';
 
 defineProps<{
   logo: LogoType;

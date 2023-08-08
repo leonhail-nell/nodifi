@@ -1,4 +1,4 @@
-import { ErrorBag, Errors, Page, PageProps } from '@inertiajs/core';
+import type { ErrorBag, Errors, Page, PageProps } from '@inertiajs/core';
 
 export interface InertiaPage extends Page<PageProps> {
   [key: string]: unknown;

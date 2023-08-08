@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { IconType } from '@/Types/MyLeadGenerator/';
+import type { IconType } from '@/Types/MyLeadGenerator/';
 
 const icons = import.meta.glob('../../../img/icon/myLeadGenerator/*.svg', { eager: true });
 

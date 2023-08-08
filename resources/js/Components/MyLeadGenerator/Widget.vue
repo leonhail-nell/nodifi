@@ -1,14 +1,8 @@
 <script setup lang="ts">
 import { useWidgetTheme } from '@/Composables/MyLeadGenerator/useWidgetTheme';
 import { useWidgetFetch } from '@/Services/widget';
-import {
-  ResidentialSituation,
-  Status,
-  StepNames,
-  StepNamesType,
-  StepperType,
-  assetTypeToAssetTypeEnum,
-} from '@/Types/MyLeadGenerator';
+import type { StepNamesType, StepperType } from '@/Types/MyLeadGenerator';
+import { ResidentialSituation, Status, StepNames, assetTypeToAssetTypeEnum } from '@/Types/MyLeadGenerator';
 import { CheckIcon } from '@heroicons/vue/24/outline';
 import useVuelidate from '@vuelidate/core';
 import { useStepper } from '@vueuse/core';

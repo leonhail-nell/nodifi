@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import { BinaryQuestion, CreditStatus, CreditStatusType, StepNames } from '@/Types/MyLeadGenerator';
+import type { CreditStatusType } from '@/Types/MyLeadGenerator';
+import { BinaryQuestion, CreditStatus, StepNames } from '@/Types/MyLeadGenerator';
 import { RadioGroup, RadioGroupOption } from '@headlessui/vue';
 import { CalendarIcon } from '@heroicons/vue/24/outline';
 import useVuelidate from '@vuelidate/core';

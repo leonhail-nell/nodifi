@@ -6,7 +6,8 @@ import { route } from 'momentum-trail';
 import Button from 'primevue/button';
 import Dropdown from 'primevue/dropdown';
 import type { DynamicDialogInstance } from 'primevue/dynamicdialogoptions';
-import { ComputedRef, ref } from 'vue';
+import type { ComputedRef } from 'vue';
+import { ref } from 'vue';
 import { injectStrict } from '../Services/util';
 
 const { user } = useSharedData();
