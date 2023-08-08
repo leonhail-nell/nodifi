@@ -51,4 +51,9 @@ class EstimateOfferException extends Exception
             $response,
         );
     }
+
+    public static function missingEstimateId(): static
+    {
+        return new static('Unable reprocess estimate. `estimateId` is blank.');
+    }
 }

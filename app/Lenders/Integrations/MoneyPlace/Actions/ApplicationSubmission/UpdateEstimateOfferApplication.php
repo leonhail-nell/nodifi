@@ -12,6 +12,18 @@ use Illuminate\Support\Facades\Log;
 final class UpdateEstimateOfferApplication extends ApplicationSubmission
 {
     /**
+     * @throws \App\Lenders\Integrations\Wisr\Exceptions\EstimateOfferException
+     */
+    public function ensureValidAction(): self
+    {
+        if (blank($this->traveler->getMoneyPlaceApplicationId())) {
+            throw EstimateOfferException::missingEstimateId();
+        }
+
+        return $this;
+    }
+
+    /**
      * @throws \App\Lenders\Integrations\MoneyPlace\Exceptions\EstimateOfferException
      */
     public function execute(): void

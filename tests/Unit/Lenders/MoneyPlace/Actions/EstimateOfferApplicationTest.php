@@ -104,8 +104,6 @@ final class EstimateOfferApplicationTest extends ApplicationSubmission
             ],
         ]);
 
-        $this->traveler->setMoneyPlaceApplicationId('pass-through-estimate-id');
-
         $this->invokeAction(EstimateOfferApplication::class);
 
         $this->assertSame('pass-through-estimate-id', $this->traveler->getMoneyPlaceApplicationId());

@@ -69,4 +69,20 @@ final class UpdateEstimateOfferApplicationTest extends ApplicationSubmission
 
         $this->invokeAction(UpdateEstimateOfferApplication::class);
     }
+
+    /** @test */
+    public function it_handles_missing_estimate_id(): void
+    {
+        Saloon::fake([
+            MockResponse::make(
+                [],
+                Response::HTTP_BAD_REQUEST
+            ),
+        ]);
+
+        $this->expectException(EstimateOfferException::class);
+        $this->expectExceptionMessageMatches('/Unable reprocess estimate. `estimateId` is blank./');
+
+        $this->invokeAction(UpdateEstimateOfferApplication::class);
+    }
 }

@@ -59,7 +59,7 @@ final class EstimateOfferApplication extends ApplicationSubmission
      */
     private function makeRequest(): void
     {
-        if (is_null($this->traveler->getApplication()->lender->moneyPlace->estimateId)) {
+        if (is_null($estimateId = $this->traveler->getApplication()->lender->moneyPlace->estimateId)) {
             /** @var \App\Lenders\Integrations\MoneyPlace\DataTransferObjects\Response\EstimateOfferApplication */
             $response = $this->traveler->sendRequest(
                 EstimateOfferApplicationRequest::make($this->traveler->getApplication())
@@ -74,8 +74,10 @@ final class EstimateOfferApplication extends ApplicationSubmission
                 throw EstimateOfferException::unableToEstimate($this->traveler->getLastResponse());
             }
 
-            $this->traveler->setMoneyPlaceApplicationId($this->getEstimateId($response));
+            $estimateId = $this->getEstimateId($response);
         }
+
+        $this->traveler->setMoneyPlaceApplicationId($estimateId);
     }
 
     private function saveEstimateId(string $estimateId): void
