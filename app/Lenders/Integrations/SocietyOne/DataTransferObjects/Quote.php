@@ -38,7 +38,7 @@ class Quote extends SubmitApplicationRequest
     {
         return new static([
             'applicationId' => $applicationQuoteId,
-            'amount' => data_get($loan, 'requested_required_loan_amount'),
+            'amount' => $loan->lender_submission_fields->requiredLoanAmount,
             'term' => static::term(data_get($loan, 'quoted_term_months')),
             'repaymentFrequency' => RepaymentFrequency::fromNodifi(data_get($loan, 'requested_payment_frequency')),
             'loanType' => LoanType::fromNodifi(data_get($loan, 'loan_type')),
