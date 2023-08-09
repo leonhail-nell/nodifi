@@ -1182,6 +1182,13 @@ class Application extends Model
         );
     }
 
+    public function accessibleToUser(User|int $user): bool
+    {
+        $user = $user instanceof User ? $user : new User(['id' => $user]);
+
+        return $this->whereHas('users', fn (Builder $query) => $query->where('id', $user->id))->exists();
+    }
+
     public function isNonBorrowingSpouse(): bool
     {
         return ApplicationType::tryFrom($this->calculation->application_type)?->equals(ApplicationType::consumerIndividualNonBorrowingSpouse()) ?: false;

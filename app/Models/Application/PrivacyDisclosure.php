@@ -4,11 +4,12 @@ declare(strict_types=1);
 
 namespace App\Models\Application;
 
-use Carbon\CarbonInterface;
+use App\Enums\PrivacyDisclosureStatus;
+use App\Models\Application\Contracts\FamResource;
+use App\Models\Model;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
-use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Support\Facades\Date;
 use Illuminate\Support\Str;
@@ -16,8 +17,10 @@ use Illuminate\Support\Str;
 /**
  * @property \Carbon\CarbonInterface|null $created_at
  * @property \Carbon\CarbonInterface|null $updated_at
+ * @property-read \Carbon\CarbonInterface $expiration
+ * @property-read string|null $name
  */
-class PrivacyDisclosure extends Model
+class PrivacyDisclosure extends Model implements FamResource
 {
     use HasFactory;
 
@@ -31,27 +34,45 @@ class PrivacyDisclosure extends Model
 
     protected $casts = [
         'person_id' => 'integer',
+        'status' => PrivacyDisclosureStatus::class,
         'sent_at' => 'datetime',
         'signed_at' => 'datetime',
+        'expires_at' => 'date',
     ];
+
+    public function application(): BelongsTo
+    {
+        return $this->belongsTo(Application::class);
+    }
 
     public function recipient(): BelongsTo
     {
         return $this->belongsTo(Person::class, 'person_id');
     }
 
+    public function expire(): void
+    {
+        if (! $this->isExpiring()) {
+            return;
+        }
+
+        $this->update(['status' => PrivacyDisclosureStatus::Expired]);
+    }
+
     public function isCurrent(): bool
     {
-        return $this->created_at->startOfDay()->gte(
-            static::expiration()
-        );
+        return $this->status === PrivacyDisclosureStatus::Current;
     }
 
     public function isExpired(): bool
     {
-        return $this->created_at->startOfDay()->lt(
-            static::expiration()
-        );
+        return $this->status === PrivacyDisclosureStatus::Expired;
+    }
+
+    public function isExpiring(): bool
+    {
+        return $this->status === PrivacyDisclosureStatus::Current
+            && $this->expires_at->lt(Date::today());
     }
 
     public function isSigned(): bool
@@ -59,19 +80,47 @@ class PrivacyDisclosure extends Model
         return ! is_null($this->signed_at);
     }
 
+    public function void(): void
+    {
+        if ($this->status !== PrivacyDisclosureStatus::Current) {
+            return;
+        }
+
+        $this->update(['status' => PrivacyDisclosureStatus::Void]);
+    }
+
+    public function willBeVoid(array $changes): bool
+    {
+        return (clone $this)->fill($changes)->isDirty([
+            'first_name',
+            'last_name',
+            'phone',
+            'email',
+        ]);
+    }
+
     public function scopeCurrent(Builder $query): void
     {
-        $query->where('created_at', '>=', static::expiration()->toDateTimeString());
+        $query->where('status', PrivacyDisclosureStatus::Current->name);
     }
 
     public function scopeExpired(Builder $query): void
     {
-        $query->where('created_at', '<', static::expiration()->toDateTimeString());
+        $query->where('status', PrivacyDisclosureStatus::Expired->name);
     }
 
-    protected static function expiration(): CarbonInterface
+    public function scopeExpiring(Builder $query): void
     {
-        return Date::today()->subDays(static::EXPIRATION_DAYS);
+        $query
+            ->where('status', PrivacyDisclosureStatus::Current->name)
+            ->where('expires_at', '<', Date::today());
+    }
+
+    protected function expiration(): Attribute
+    {
+        return Attribute::make(
+            get: fn () => $this->expires_at
+        );
     }
 
     protected function name(): Attribute

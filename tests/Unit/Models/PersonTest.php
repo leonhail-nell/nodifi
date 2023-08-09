@@ -284,6 +284,21 @@ class PersonTest extends TenantedTestCase
         );
     }
 
+    /**
+     * @test
+     *
+     * @dataProvider willVoidProvider
+     */
+    public function it_voids_current_privacy_disclosure_if_details_change(array $changes)
+    {
+        /** @var \App\Models\Application\Person */
+        $person = Person::factory()->has(PrivacyDisclosure::factory()->current())->create();
+
+        $person->update($changes);
+
+        $this->assertTrue($person->privacyDisclosure()->doesntExist());
+    }
+
     public function personTitleProvider(): iterable
     {
         yield 'Male - Unmarried' => [
@@ -336,6 +351,17 @@ class PersonTest extends TenantedTestCase
             'No first name' => ['', 'Dyrynda', 'Dyrynda'],
             'Empty name' => ['  ', '  ', null],
             'Extra spaces' => [' Michael    ', '   Dyrynda ', 'Michael Dyrynda'],
+        ];
+    }
+
+    public function willVoidProvider(): array
+    {
+        return [
+            'First Name' => [['first_name' => 'Testing']],
+            'Last Name' => [['last_name' => 'Also-Testing']],
+            'Email' => [['email' => 'testy.test@nodifi.test']],
+            'Mobile' => [['mobile_phone' => '0400123456']],
+            'Other Mobile' => [['other_phone' => '1800123456']],
         ];
     }
 }

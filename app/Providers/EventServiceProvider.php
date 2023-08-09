@@ -18,6 +18,10 @@ use App\Listeners\Tenant\Group\PriceMyCarEventSubscriber;
 use App\Listeners\UserEventSubscriber;
 use App\Listeners\UserLoggedIn;
 use App\Listeners\WebhookEventSubscriber;
+use App\Models\Application\Person;
+use App\Models\Application\PrivacyDisclosure;
+use App\Observers\Application\PersonObserver;
+use App\Observers\PrivacyDisclosureObserver;
 use Illuminate\Foundation\Support\Providers\EventServiceProvider as ServiceProvider;
 use Laravel\Passport\Events\AccessTokenCreated;
 use SocialiteProviders\Manager\SocialiteWasCalled;
@@ -70,6 +74,8 @@ class EventServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
+        Person::observe(PersonObserver::class);
+        PrivacyDisclosure::observe(PrivacyDisclosureObserver::class);
     }
 
     /**

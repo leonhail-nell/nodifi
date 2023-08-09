@@ -1,0 +1,72 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Policies;
+
+use App\Models\Application\Application;
+use App\Nodifi\Enum\RoleName;
+use App\User;
+
+class ApplicationPolicy
+{
+    public function before(User $user, string $ability): bool|null
+    {
+        if ($user->hasRole([RoleName::Admin, RoleName::TenantAppManager])) {
+            return true;
+        }
+
+        return null;
+    }
+
+    public function viewAny(User $user): bool
+    {
+        return false;
+    }
+
+    public function view(User $user, Application $application): bool
+    {
+        if ($user->groups->contains('id', $application->group_id)) {
+            return true;
+        }
+
+        if ($user->id === $application->owner_user_id) {
+            return true;
+        }
+
+        return $application->accessibleToUser($user);
+    }
+
+    public function create(User $user): bool
+    {
+        return false;
+    }
+
+    public function update(User $user, Application $application): bool
+    {
+        if ($user->groups->contains('id', $application->group_id)) {
+            return true;
+        }
+
+        if ($user->id === $application->owner_user_id) {
+            return true;
+        }
+
+        return $application->accessibleToUser($user);
+    }
+
+    public function delete(User $user, Application $application): bool
+    {
+        return false;
+    }
+
+    public function restore(User $user, Application $application): bool
+    {
+        return false;
+    }
+
+    public function forceDelete(User $user, Application $application): bool
+    {
+        return false;
+    }
+}

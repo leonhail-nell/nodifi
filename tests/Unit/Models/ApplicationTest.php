@@ -12,6 +12,7 @@ use App\Models\Application\Part;
 use App\Models\Application\Person;
 use App\Models\Application\Purchase;
 use App\Nodifi\Enum\Values\ApplicationType;
+use App\User;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Str;
 use Ramsey\Uuid\Uuid;
@@ -636,6 +637,32 @@ class ApplicationTest extends TenantedTestCase
         ]);
 
         $this->assertSame($expected, $application->isCommercialIndividual());
+    }
+
+    /** @test */
+    public function it_determines_user_can_access_application()
+    {
+        /** @var \App\Models\Application\Application */
+        $application = Application::factory()->owned()->create();
+
+        /** @var \App\User */
+        $user = $application->users()->create(User::factory()->make()->toArray());
+
+        $this->assertTrue($application->accessibleToUser($user));
+        $this->assertTrue($application->accessibleToUser($user->id));
+    }
+
+    /** @test */
+    public function it_determines_user_cannot_access_application()
+    {
+        /** @var \App\Models\Application\Application */
+        $application = Application::factory()->owned()->create();
+
+        /** @var \App\User */
+        $user = User::factory()->create();
+
+        $this->assertFalse($application->accessibleToUser($user));
+        $this->assertFalse($application->accessibleToUser($user->id));
     }
 
     public function commercialApplicationTypeProvider(): array

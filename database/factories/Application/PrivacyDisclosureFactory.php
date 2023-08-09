@@ -2,10 +2,12 @@
 
 namespace Database\Factories\Application;
 
+use App\Enums\PrivacyDisclosureStatus;
+use App\Models\Application\Application;
 use App\Models\Application\Person;
-use App\Models\Application\PrivacyDisclosure;
 use Illuminate\Database\Eloquent\Factories\Factory;
 use Illuminate\Support\Facades\Date;
+use Illuminate\Support\Str;
 
 /**
  * @extends \Illuminate\Database\Eloquent\Factories\Factory<\App\Models\PrivacyDisclosure>
@@ -20,10 +22,11 @@ class PrivacyDisclosureFactory extends Factory
     public function definition(): array
     {
         return [
+            'application_id' => Application::factory(),
             'person_id' => Person::factory(),
             'first_name' => $this->faker->firstName(),
             'last_name' => $this->faker->lastName(),
-            'phone' => $this->faker->phoneNumber(),
+            'phone' => Str::of($this->faker->phoneNumber())->toAustralianPhoneNumber()->toString(),
             'email' => $this->faker->safeEmail(),
             'url' => null,
             'sent_at' => null,
@@ -34,6 +37,7 @@ class PrivacyDisclosureFactory extends Factory
     public function current()
     {
         return $this->state([
+            'status' => PrivacyDisclosureStatus::Current,
             'created_at' => Date::now(),
         ]);
     }
@@ -41,7 +45,16 @@ class PrivacyDisclosureFactory extends Factory
     public function expired()
     {
         return $this->state([
-            'created_at' => Date::now()->subDays(PrivacyDisclosure::EXPIRATION_DAYS)->subDay(),
+            'status' => PrivacyDisclosureStatus::Expired,
+            'created_at' => Date::today(),
+        ]);
+    }
+
+    public function expiring()
+    {
+        return $this->state([
+            'status' => PrivacyDisclosureStatus::Current,
+            'expires_at' => Date::today(),
         ]);
     }
 
@@ -50,6 +63,13 @@ class PrivacyDisclosureFactory extends Factory
         return $this->state([
             'document_id' => $this->faker->uuid(),
             'url' => $this->faker->url(),
+        ]);
+    }
+
+    public function sent()
+    {
+        return $this->state([
+            'sent_at' => Date::now(),
         ]);
     }
 

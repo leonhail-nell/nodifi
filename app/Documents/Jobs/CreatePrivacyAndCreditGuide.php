@@ -35,7 +35,7 @@ class CreatePrivacyAndCreditGuide implements ShouldQueue
 
     private int $tempFolderId;
 
-    public function __construct(private readonly Application $application)
+    public function __construct(public readonly Application $application)
     {
         $this->tempFolderId = (int) (config('boxapi.temp_folder_id') ?? config('boxapi.folder_id'));
         $this->primaryApplicant = $application->primaryApplicant();

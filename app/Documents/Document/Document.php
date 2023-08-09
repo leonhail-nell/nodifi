@@ -100,8 +100,8 @@ abstract class Document
      */
     public function __destruct()
     {
-        if (isset($this->file)) {
-            unlink($this->file->getRealPath());
+        if (isset($this->file) && ($path = $this->file->getRealPath()) !== false) {
+            unlink($path);
         }
     }
 }

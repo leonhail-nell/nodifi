@@ -23,12 +23,14 @@ class StringableServiceProvider extends ServiceProvider
 
         Stringable::macro('toAustralianPhoneNumber', function (bool $disallowMobile = true): Stringable {
             /** @var \Illuminate\Support\Stringable $this */
-            $phone = (new Stringable($this->value))->toPhoneNumber()->substr(0, 10); // @phpstan-ignore-line
+            $phone = (new Stringable($this->value))->toPhoneNumber(); // @phpstan-ignore-line
 
             return match (true) {
+                $phone->length() < 6 => new Stringable,
                 $phone->startsWith('04') && $disallowMobile => new Stringable,
-                $phone->startsWith('04') && $phone->length() !== 10 => new Stringable,
-                $phone->startsWith('1300') => $phone->substr(0, 10),
+                $phone->startsWith('04') && $phone->length() !== 10 => $phone->substr(0, 10),
+                $phone->startsWith(['02', '03', '07', '08']) => $phone->substr(0, 10),
+                $phone->startsWith(['1300', '1800']) => $phone->substr(0, 10),
                 $phone->startsWith('13') => $phone->substr(0, 6),
                 default => $phone,
             };

@@ -43,6 +43,7 @@ use App\Http\Controllers\JsonApiController;
 use App\Http\Controllers\KycApplicationController;
 use App\Http\Controllers\KycLookupController;
 use App\Http\Controllers\LeadsController;
+use App\Http\Controllers\PrivacyDisclosureController;
 use App\Http\Controllers\QuoteSettingsController;
 use App\Http\Controllers\SimpleKycPdfReport;
 use App\Http\Controllers\SimpleKycTreeReport;
@@ -144,6 +145,9 @@ Route::middleware([
             });
 
             Route::get('applications/{application:guid}/supporting-documents', SupportingDocumentsController::class)->name('applications.supporting-documents');
+            Route::post('applications/{application:guid}/people/{person}/privacy-disclosures', [PrivacyDisclosureController::class, 'store'])->name('applications.people.privacy-disclosures.store');
+            Route::get('applications/{application:guid}/people/{person}/privacy-disclosure', [PrivacyDisclosureController::class, 'show'])->name('applications.people.privacy-disclosures.show');
+            Route::get('applications/{application:guid}/people/{person}/privacy-disclosures', [PrivacyDisclosureController::class, 'index'])->name('applications.people.privacy-disclosures.index');
 
             Route::get('/wisr-partners', WisrPartnerController::class)->name('wisr.partners');
         });
