@@ -7,6 +7,7 @@ import { createApp } from 'vue';
 import WebFont from 'webfontloader';
 import '../../public/css/themes/lara-light/theme.css';
 import Widget from './Components/MyLeadGenerator/Widget.vue';
+import { datadog } from './Plugins/MyLeadGenerator/datadog';
 
 WebFont.load({
   google: {
@@ -14,7 +15,7 @@ WebFont.load({
   },
 });
 
-const app = createApp(Widget).directive('tooltip', Tooltip).use(PrimeVue, { ripple: true });
+const app = createApp(Widget).directive('tooltip', Tooltip).use(PrimeVue, { ripple: true }).use(datadog);
 app.config.globalProperties.window = window;
 
 app.mount(getElementAttribute());
