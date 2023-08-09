@@ -16,6 +16,7 @@ use App\Nodifi\Enum\Kinds\Part;
 use App\Nodifi\Enum\Kinds\Person;
 use App\Nodifi\Enum\Values\ApplicationStage;
 use App\Nodifi\Enum\Values\ApplicationStatus;
+use App\Nodifi\Enum\Values\ApplicationTarget;
 use App\Nodifi\Enum\Values\ApplicationType;
 use App\Nodifi\Enum\Values\CreditStatus;
 use App\Nodifi\Enum\Values\EmploymentJobStatus;
@@ -93,6 +94,7 @@ class SubmitControllerTest extends WidgetControllerTest
             $this->assertEquals($this->user->groups->first()->id, $application->group_id);
             $this->assertEquals(ApplicationStage::applicationReview()->value, $application->stage);
             $this->assertEquals(ApplicationStatus::review()->value, $application->status);
+            $this->assertEquals(ApplicationTarget::assister()->value, $application->target);
 
             // Loan fields.
             $loan = $application->loan;
