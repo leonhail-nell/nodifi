@@ -1,6 +1,6 @@
 <script setup lang="ts">
+import { StepperSymbol } from '@/Components';
 import { injectStrict } from '@/Services/util';
-import { StepperSymbol } from '@/Types';
 import { v4 as uuidv4 } from 'uuid';
 import { nextTick, onMounted, onUnmounted, ref } from 'vue';
 

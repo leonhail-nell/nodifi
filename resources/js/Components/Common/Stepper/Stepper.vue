@@ -1,8 +1,6 @@
 <script setup lang="ts">
-import { StepperSymbol } from '@/Types';
+import { StepperSymbol, type StepperAnimation } from '@/Components';
 import { computed, provide, ref, watch } from 'vue';
-
-export type StepperAnimation = 'stepper-x-reverse-transition' | 'stepper-x-transition';
 
 const props = defineProps<{
   step: number;

@@ -1,7 +1,7 @@
 <script setup lang="ts">
+import type { LoanType } from '@/Components';
 import { CustomerDetailsStep, LoanTypeStep, RequirementsStep, Step, Stepper, SuccessStep } from '@/Components';
 import { useOwnerAssignmentModal, useSharedData } from '@/Composables';
-import type { LoanType } from '@/Types';
 import { useStepper } from '@vueuse/core';
 import { useForm } from 'laravel-precognition-vue-inertia';
 import { route } from 'momentum-trail';

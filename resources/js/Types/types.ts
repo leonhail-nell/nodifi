@@ -1,15 +1,6 @@
-import type { ComputedRef, FunctionalComponent, InjectionKey, Ref } from 'vue';
-
 export type Option = {
   id: string | number;
   value: string;
-};
-
-export type LoanType = {
-  text: 'Consumer Asset' | 'Personal Loan' | 'Commercial Asset' | 'Business Funding';
-  loanType: 'Asset Finance' | 'Unsecured';
-  applicationType: 'Consumer - Individual' | 'Commercial - Sole Trader';
-  icon: FunctionalComponent;
 };
 
 export interface Paginator<T> {
@@ -49,21 +40,5 @@ export interface PaginatorMeta {
   total: number;
   links?: PaginatorLink[];
 }
-
-export type StepperAnimation = 'stepper-x-reverse-transition' | 'stepper-x-transition';
-
-export type StepperProvide = {
-  transition: ComputedRef<undefined | StepperAnimation>;
-  transitionCount: Ref<number>;
-  transitionHeight: Ref<undefined | string>;
-  isReversed: Ref<boolean>;
-  rootRef: Ref<HTMLElement | undefined>;
-  register: (id: string) => void;
-  unregister: (id: string) => void;
-  steps: Ref<string[]>;
-  isActive: (id: string) => boolean;
-};
-
-export const StepperSymbol: InjectionKey<StepperProvide> = Symbol.for('stepper');
 
 export type UnwrapArray<T> = T extends Array<infer U> ? U : T;
