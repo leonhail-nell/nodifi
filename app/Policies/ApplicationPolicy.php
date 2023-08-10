@@ -26,7 +26,11 @@ class ApplicationPolicy
 
     public function view(User $user, Application $application): bool
     {
-        if ($user->groups->contains('id', $application->group_id)) {
+        if ($user->hasRole([
+            RoleName::GroupAppManager,
+            RoleName::GroupAppSupport,
+            RoleName::GroupAppViewer,
+        ]) && $user->groups->contains('id', $application->group_id)) {
             return true;
         }
 
@@ -44,7 +48,10 @@ class ApplicationPolicy
 
     public function update(User $user, Application $application): bool
     {
-        if ($user->groups->contains('id', $application->group_id)) {
+        if ($user->hasRole([
+            RoleName::GroupAppManager,
+            RoleName::GroupAppSupport,
+        ]) && $user->groups->contains('id', $application->group_id)) {
             return true;
         }
 

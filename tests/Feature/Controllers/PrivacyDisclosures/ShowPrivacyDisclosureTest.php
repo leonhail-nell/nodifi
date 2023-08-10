@@ -133,6 +133,28 @@ class ShowPrivacyDisclosureTest extends TenantedTestCase
     }
 
     /** @test */
+    public function it_disallows_regular_group_user()
+    {
+        Passport::actingAs($actor = $this->resolveActor('user'));
+
+        /** @var \App\Models\Application\Person */
+        $person = Person::factory()->for(Application::factory([
+            'group_id' => $actor->groups->first()->id,
+        ]))->create();
+
+        $person->privacyDisclosures()->save(
+            PrivacyDisclosure::factory()->for($person->application)->current()->make()
+        );
+
+        $this
+            ->get(route('applications.people.privacy-disclosures.show', [
+                $person->application,
+                $person,
+            ]))
+            ->assertForbidden();
+    }
+
+    /** @test */
     public function it_allows_application_owner_to_view()
     {
         Passport::actingAs($actor = $this->resolveActor('user'));

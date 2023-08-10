@@ -140,6 +140,34 @@ class StorePrivacyDisclosureTest extends TenantedTestCase
     }
 
     /** @test */
+    public function it_disallows_regular_group_user()
+    {
+        Queue::fake();
+
+        Passport::actingAs($actor = $this->resolveActor('user'));
+
+        /** @var \App\Models\Application\Person */
+        $person = $this->createPersonWithParts();
+        $person->application->forceFill([
+            'group_id' => $actor->groups->first()->id,
+        ])->save();
+
+        $this
+            ->post(route('applications.people.privacy-disclosures.store', [
+                $person->application,
+                $person,
+            ]), [
+                'first_name' => 'Jerry',
+                'last_name' => 'Bruckheimer',
+                'email' => 'jerryb@nodifi.test',
+                'phone' => '0498765432',
+            ])
+            ->assertForbidden();
+
+        $this->assertDatabaseCount(PrivacyDisclosure::class, 0);
+    }
+
+    /** @test */
     public function it_allows_application_owner_to_create_privacy_disclosure()
     {
         Queue::fake();
