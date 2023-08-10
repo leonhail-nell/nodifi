@@ -69,7 +69,11 @@ abstract class Document
 
     public function contents(): string|false
     {
-        return file_get_contents($this->file()->getRealPath());
+        if (! isset($this->file) || ($path = $this->file()->getRealPath()) === false) {
+            return false;
+        }
+
+        return file_get_contents($path);
     }
 
     /**
