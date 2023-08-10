@@ -24,7 +24,7 @@ class GroupData extends Data
         #[MapInputName('can_own_applications')]
         public readonly bool $canOwnApplications,
         #[MapInputName('parent_id')]
-        public readonly ?string $parentId,
+        public readonly ?int $parentId,
         #[MapInputName('organisation_id')]
         public readonly ?int $organisationId,
         public readonly ?string $primaryColour,
