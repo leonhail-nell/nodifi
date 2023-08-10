@@ -10,12 +10,11 @@ import DynamicDialog from 'primevue/dynamicdialog';
 import { onBeforeMount, onMounted, ref } from 'vue';
 import { navConfig, toolConfig, userDropdownConfig } from './NavConfig';
 
-const sidebarOpen = ref(true);
 const selectedNavItem = ref<string | null>(null);
 
 const { tenant, user } = useSharedData();
 const { fallbackLogo, logoUrl, setColours } = useTheme();
-useHideNavigation(sidebarOpen);
+const { sidebarOpen } = useHideNavigation();
 
 onBeforeMount(() => {
   setColours();
@@ -77,9 +76,10 @@ onMounted(() => {
               leave-to-class="transform opacity-0 scale-95"
             >
               <MenuItems
-                class="absolute right-0 z-10 mt-4 w-40 origin-top-right rounded-md bg-white py-2 shadow-lg ring-1 ring-gray-900/5 focus:outline-none"
+                class="absolute right-0 z-10 mt-4 w-44 origin-top-right rounded-md bg-white py-2 shadow-lg ring-1 ring-gray-900/5 focus:outline-none"
               >
-                <MenuItem v-for="item in userDropdownConfig()" :key="item.id" v-slot="{ active }">
+                <!-- v-bind required on <Link> as kebab-case attributes not available to inertia in attrs object -->
+                <MenuItem v-for="item in userDropdownConfig()" :key="item.id" v-slot="{ active, close }">
                   <Link
                     :href="item.href"
                     :class="[
@@ -88,6 +88,7 @@ onMounted(() => {
                     ]"
                     :method="item.href === '/logout' ? 'post' : 'get'"
                     as="button"
+                    v-bind="{ onBefore: close }"
                     >{{ item.label }}</Link
                   >
                 </MenuItem>

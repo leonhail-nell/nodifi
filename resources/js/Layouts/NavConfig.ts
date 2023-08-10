@@ -187,8 +187,10 @@ function toolConfig(cloudUrl: string): NavItemType[] {
 
 function userDropdownConfig() {
   return [
+    { id: '1', href: route('inertia.settings.user'), label: 'User Settings' },
+    { id: '2', href: route('inertia.settings.integrations.index'), label: 'Integration Settings' },
+    { id: '3', href: route('inertia.settings.group.index'), label: 'Group Settings' },
     { id: '0', href: route('logout'), label: 'Logout' },
-    { id: '1', href: route('inertia.settings.user'), label: 'Account Settings' },
   ];
 }
 

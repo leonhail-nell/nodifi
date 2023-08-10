@@ -413,7 +413,7 @@ async function onUpdateWidgetSettings() {
                       custom-upload
                       :multiple="false"
                       :file-limit="1"
-                      accept="image/*"
+                      accept=".png, .jpeg, .jpg"
                       :preview-width="200"
                       :max-file-size="1000000"
                       cancel-label="Reset"

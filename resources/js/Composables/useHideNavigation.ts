@@ -1,19 +1,15 @@
+import { ScreenSize } from '@/Constants';
 import { useWindowSize } from '@vueuse/core';
-import { watchEffect, type Ref } from 'vue';
+import { watchEffect } from 'vue';
+import { useSidebarOpen } from './useSidebarOpen';
 
-const SCREEN_SIZE = {
-  SM: 640,
-  MD: 768,
-  LG: 1024,
-  XL: 1280,
-  TWO_XL: 1536,
-};
-
-export function useHideNavigation(isOpen: Ref<boolean>) {
+export function useHideNavigation() {
+  const { sidebarOpen } = useSidebarOpen();
   const { width } = useWindowSize();
   watchEffect(() => {
-    if (width.value < SCREEN_SIZE.LG) {
-      isOpen.value = false;
+    if (width.value < ScreenSize.LG) {
+      sidebarOpen.value = false;
     }
   });
+  return { sidebarOpen };
 }
