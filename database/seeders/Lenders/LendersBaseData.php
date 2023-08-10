@@ -179,6 +179,7 @@ class LendersBaseData
             'logo' => 'lender-logo-nowfinance',
             'features' => [
                 Enums\LenderFeature::ConsumerUnsecured,
+                Enums\LenderFeature::ConsumerSecured,
             ],
         ],
         [
