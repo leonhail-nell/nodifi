@@ -4,7 +4,6 @@ namespace Tests\Unit\Flex;
 
 use App\Models\Application\Application;
 use App\Models\Application\Income;
-use App\Models\Application\Reference;
 use App\Nodifi\StateMethods\StateMethod;
 use Tests\TenantedTestCase;
 
@@ -24,9 +23,7 @@ class StateMethodTest extends TenantedTestCase
             Income::factory()->currentSelfEmployed()->create()
         )->application()->associate($application)->save();
 
-        $application->references()->save(
-            Reference::factory()->accountant()->create()
-        );
+        $this->assertEmpty($application->references->first->isAccountant());
 
         $this->stateMethodRequest($application, 'doesApplicantHaveAccountantReference', true);
     }

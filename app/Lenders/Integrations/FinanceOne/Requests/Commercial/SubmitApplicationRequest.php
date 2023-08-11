@@ -52,10 +52,10 @@ final class SubmitApplicationRequest extends FinanceOneRequest
     public function defineEndpoint(): string
     {
         return match (ApplicationType::tryFrom($this->application->calculation->application_type)) {
-            ApplicationType::commercialSoleTrader()->value => 'applications/soleTrader',
-            ApplicationType::commercialTrustIndividualTrustee()->value => 'applications/individualTrust',
-            ApplicationType::commercialTrustCompanyTrustee()->value => 'applications/companyTrust',
-            ApplicationType::commercialPartnership()->value => 'applications/partnership',
+            ApplicationType::commercialSoleTrader() => 'applications/soleTrader',
+            ApplicationType::commercialTrustIndividualTrustee() => 'applications/individualTrust',
+            ApplicationType::commercialTrustCompanyTrustee() => 'applications/companyTrust',
+            ApplicationType::commercialPartnership() => 'applications/partnership',
             default => 'applications/company',
         };
     }

@@ -40,8 +40,8 @@ final class HouseholdExpenses extends DataTransferObject
             'minorDependants' => $application->getPrimaryPerson()->number_of_dependants,
             'adultDependants' => 0,
             'expensesIncludeDependants' => true,
-            'sharesLivingExpenses' => $livingExpense->isShared(),
-            'livingExpensePercentage' => ($livingExpense->isShared()) ? 50 : 0,
+            'sharesLivingExpenses' => $livingExpense?->isShared() ?: false,
+            'livingExpensePercentage' => ($livingExpense?->isShared()) ? 50 : 0,
         ]);
     }
 
@@ -54,8 +54,12 @@ final class HouseholdExpenses extends DataTransferObject
             ->toArray();
     }
 
-    private static function sumLivingExpenses(NodifiExpense $expense): float
+    private static function sumLivingExpenses(?NodifiExpense $expense): float
     {
+        if (is_null($expense)) {
+            return 0;
+        }
+
         return collect($expense->only([
             'living_food_and_clothing',
             'living_transport',

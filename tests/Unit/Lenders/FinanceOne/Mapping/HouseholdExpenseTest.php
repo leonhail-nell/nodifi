@@ -79,4 +79,22 @@ final class HouseholdExpenseTest extends ApplicationSubmissionTest
         $this->assertFalse($houseHold['sharesLivingExpenses']);
         $this->assertArrayNotHasKey('livingExpensePercentage', $houseHold);
     }
+
+    /** @test */
+    public function it_maps_the_household_expense_even_without_living_expenses()
+    {
+        /** @var \App\Models\Application\Application */
+        $application = Application::factory()->create();
+
+        $primary = $application->people()->save(
+            Person::factory()->applicant()->create()
+        );
+
+        $primary->expenses()->save(
+            Expense::factory()->mortgageInvestment()->create()
+        );
+
+        $this->assertEmpty($application->expenses->first->isLivingExpenses());
+        $this->assertEquals('0.00', HouseholdExpenses::fromApplication($application)->toArray()['livingExpenses']);
+    }
 }
