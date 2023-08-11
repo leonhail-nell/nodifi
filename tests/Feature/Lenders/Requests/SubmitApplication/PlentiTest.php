@@ -315,6 +315,29 @@ class PlentiTest extends TenantedTestCase
         $this->assertSame('54321', data_get($request->defaultData(), 'Application.income.spouseNetIncome'));
     }
 
+    /**
+     * @test
+     *
+     * @dataProvider balloonDataProvider
+     */
+    public function it_correctly_sets_balloon_payment_percentage(
+        int $termMonths,
+        ?int $actualBalloon,
+        int $loanAmount,
+        int $expected
+    ): void {
+        $application = Application::firstWhere('guid', SubmittableConsumerApplicationsTestSeeder::APPLICATION_SECURED_PLENTI);
+        $application->loan->update([
+            'quoted_term_months' => $termMonths,
+            'actual_balloon' => $actualBalloon,
+            'actual_required_loan_amount' => $loanAmount,
+        ]);
+
+        $request = new SubmitApplicationRequest($application);
+
+        $this->assertSame($expected, data_get($request->defaultData(), 'Application.balloonPayment.balloonPaymentPercentage'));
+    }
+
     private function requestFromApplication($application)
     {
         $request = new SubmitApplicationRequest($application);
@@ -396,5 +419,18 @@ class PlentiTest extends TenantedTestCase
             fn () => ResidentialSituation::boarder(),
             'TenantWithMortgage',
         ];
+    }
+
+    public function balloonDataProvider(): iterable
+    {
+        yield 'Loan term 36 mos and balloon < 50' => [36, 5000, 10000, 50];
+
+        yield 'Loan term != 36 mos' => [48, 5000, 10000, 35];
+
+        yield 'Defaults to 35% if Balloon equal to 0' => [48, 0, 10000, 35];
+
+        yield 'Defaults to 35% if Balloon is null' => [48, null, 10000, 35];
+
+        yield 'Defaults to 35% if Balloon > 50' => [60, 10000, 20000, 35];
     }
 }

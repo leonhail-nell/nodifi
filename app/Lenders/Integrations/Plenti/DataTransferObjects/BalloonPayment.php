@@ -9,6 +9,7 @@ use App\Lenders\Integrations\Plenti\Enum\BalloonPaymentMethod;
 use App\Lenders\Integrations\Plenti\Requests\PlentiSubmitApplicationRequest;
 use App\Models\Application\Loan;
 use App\Nodifi\Money\Money;
+use Brick\Math\RoundingMode;
 use Illuminate\Support\Arr;
 
 class BalloonPayment extends PlentiSubmitApplicationRequest
@@ -58,9 +59,14 @@ class BalloonPayment extends PlentiSubmitApplicationRequest
     private static function balloonPaymentPercentage(Loan $loan): int
     {
         $loanTerm = min($loan->lender_submission_fields->termMonths, 60);
-        $percentage = $loan->lender_submission_fields->balloon->dividedBy(
-            $loan->lender_submission_fields->requiredLoanAmount->toInteger()
-        )->multipliedBy(100)->toDecimal();
+
+        $percentage = $loan->lender_submission_fields->balloon
+            ->multipliedBy(100)
+            ->dividedBy(
+                $loan->lender_submission_fields->requiredLoanAmount->toInteger(),
+                RoundingMode::DOWN
+            )
+            ->toDecimal();
 
         if ($loan->lender_submission_fields->balloon->isEqualTo(Money::make(0))) {
             return 35;
