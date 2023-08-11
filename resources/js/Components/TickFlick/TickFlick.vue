@@ -2,19 +2,29 @@
 import type { LoanType } from '@/Components';
 import { CustomerDetailsStep, LoanTypeStep, RequirementsStep, Step, Stepper, SuccessStep } from '@/Components';
 import { useOwnerAssignmentModal, useSharedData } from '@/Composables';
+import { CustomerDetailsStepValidator } from '@/Constants';
+import { useForm } from '@inertiajs/vue3';
+import useVuelidate from '@vuelidate/core';
 import { useStepper } from '@vueuse/core';
-import { useForm } from 'laravel-precognition-vue-inertia';
 import { route } from 'momentum-trail';
 import Button from 'primevue/button';
 import type { DynamicDialogCloseOptions } from 'primevue/dynamicdialogoptions';
 import { ref } from 'vue';
 import type { Requirement } from './RequirementsStep.vue';
 
-const { user } = useSharedData();
-
-const props = defineProps<{ users: App.Data.UserListData[]; success: boolean }>();
-
-const form = useForm('post', route('inertia.tickflick.store'), {
+const form = useForm<{
+  group_id: string | null;
+  owner_user_id: string | null;
+  loan_type: string;
+  application_type: string;
+  finance_for_business_purposes: 'No' | 'Yes';
+  person_1_first_name: string;
+  person_1_last_name: string;
+  person_1_email: string;
+  person_1_mobile: string;
+  person_1_other_phone: string;
+  notes: string;
+}>({
   group_id: null,
   owner_user_id: null,
   loan_type: '',
@@ -28,16 +38,19 @@ const form = useForm('post', route('inertia.tickflick.store'), {
   notes: '',
 });
 
-form.setValidationTimeout(600);
-
+const v = useVuelidate();
+const { user } = useSharedData();
+const props = defineProps<{ users: App.Data.UserListData[]; success: boolean }>();
 const acceptedRequirements = ref<Requirement[]>([]);
 
-function submit() {
-  form.submit('post', route('inertia.tickflick.store'), {
-    onSuccess: () => {
-      stepper.goTo('success');
-    },
-  });
+async function submit() {
+  if (await v.value.$getResultsForChild(CustomerDetailsStepValidator)?.$validate()) {
+    form.submit('post', route('inertia.tickflick.store'), {
+      onSuccess: () => {
+        stepper.goTo('success');
+      },
+    });
+  }
 }
 
 const stepper = useStepper({
@@ -84,14 +97,16 @@ const stepper = useStepper({
       label: 'Start Again',
       action: () => {
         form.defaults({
-          person_1_first_name: '',
+          group_id: null || '',
+          owner_user_id: form.owner_user_id ?? '',
           loan_type: '',
           application_type: '',
           finance_for_business_purposes: 'No',
+          person_1_first_name: '',
           person_1_last_name: '',
-          person_1_email: '',
           person_1_mobile: '',
           person_1_other_phone: '',
+          person_1_email: '',
           notes: '',
         });
         form.reset();
@@ -153,12 +168,11 @@ function onClickLoanType(loanType: LoanType) {
             </Step>
             <Step class="grow">
               <CustomerDetailsStep
-                :form="form"
-                v-model:first-name="form['person_1_first_name']"
-                v-model:last-name="form['person_1_last_name']"
-                v-model:mobile="form['person_1_mobile']"
-                v-model:other-phone="form['person_1_other_phone']"
-                v-model:email="form['person_1_email']"
+                v-model:firstname="form.person_1_first_name"
+                v-model:lastname="form.person_1_last_name"
+                v-model:mobile="form.person_1_mobile"
+                v-model:other-phone="form.person_1_other_phone"
+                v-model:email="form.person_1_email"
                 v-model:notes="form.notes"
               />
             </Step>

@@ -20,7 +20,6 @@ use App\Http\Controllers\Pages\TickFlickController;
 use App\Http\Controllers\PrivacyController;
 use App\Http\Middleware\EncryptCookies;
 use App\Http\Middleware\VerifyCsrfToken;
-use Illuminate\Foundation\Http\Middleware\HandlePrecognitiveRequests;
 use Illuminate\Routing\Middleware\SubstituteBindings;
 use Illuminate\Support\Facades\Route;
 use Laravel\Sanctum\Http\Controllers\CsrfCookieController;
@@ -64,12 +63,10 @@ Route::middleware(['universal', InitializeTenancyByDomain::class])->group(functi
             Route::resource('glasses-guide', GlassGuidePageController::class)->only([
                 'index',
             ]);
-            Route::middleware([HandlePrecognitiveRequests::class])->group(function () {
-                Route::resource('tickflick', TickFlickController::class)->only([
-                    'index',
-                    'store',
-                ]);
-            });
+            Route::resource('tickflick', TickFlickController::class)->only([
+                'index',
+                'store',
+            ]);
             Route::name('settings.')->group(function () {
                 Route::resource('settings/integrations', IntegrationsPageController::class)
                     ->only(['index', 'destroy', 'update', 'store'])

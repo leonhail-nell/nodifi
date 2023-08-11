@@ -1,16 +1,60 @@
 <script setup lang="ts">
+import { CustomerDetailsStepValidator } from '@/Constants';
+import { validEmail } from '@/Rules/validEmail';
+import { useVuelidate } from '@vuelidate/core';
+import { helpers, maxLength, minLength, required } from '@vuelidate/validators';
 import InputMask from 'primevue/inputmask';
 import InputText from 'primevue/inputtext';
 import Textarea from 'primevue/textarea';
+import { toRefs } from 'vue';
 
-defineProps<{
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  form: any;
+const rules = {
+  firstname: { required: helpers.withMessage('Please enter your firstname.', required) },
+  lastname: { required: helpers.withMessage('Please enter your lastname.', required) },
+  mobile: {
+    required: helpers.withMessage('Please your mobile number.', required),
+    minLength: helpers.withMessage('Please enter a 10 digit mobile number.', minLength(10)),
+    maxLength: helpers.withMessage('Please your mobile number.', maxLength(10)),
+  },
+  otherPhone: [],
+  email: {
+    required: helpers.withMessage('Please your email address.', required),
+    validEmail: helpers.withMessage('Please enter a valid email address.', validEmail),
+  },
+  notes: {
+    required: helpers.withMessage('Please enter submission notes between 100 and 500 characters.', required),
+    minLength: helpers.withMessage('Please enter submission notes between 100 and 500 characters.', minLength(100)),
+    maxLength: helpers.withMessage('Please enter submission notes between 100 and 500 characters.', maxLength(500)),
+  },
+};
+
+const props = defineProps<{
+  firstname?: string;
+  lastname?: string;
+  mobile?: string;
+  otherPhone?: string;
+  email?: string;
+  notes?: string;
 }>();
 
+const { firstname, lastname, mobile, otherPhone, email, notes } = toRefs(props);
+
+const v = useVuelidate(
+  rules,
+  {
+    firstname,
+    lastname,
+    mobile,
+    otherPhone,
+    email,
+    notes,
+  },
+  { $registerAs: CustomerDetailsStepValidator }
+);
+
 defineEmits<{
-  (e: 'update:firstName', value: string): void;
-  (e: 'update:lastName', value: string): void;
+  (e: 'update:firstname', value: string): void;
+  (e: 'update:lastname', value: string): void;
   (e: 'update:mobile', value: string): void;
   (e: 'update:otherPhone', value: string): void;
   (e: 'update:email', value: string): void;
@@ -27,31 +71,31 @@ defineEmits<{
           <label class="font-medium" for="person_1_first_name">First Name</label>
           <div class="mt-2">
             <InputText
+              :model-value="firstname"
+              @update:model-value="$emit('update:firstname', $event)"
               class="w-full"
-              :class="[form.errors['person_1_first_name'] && 'p-invalid']"
+              :class="[v.firstname.$errors.length && 'p-invalid']"
               id="person-1-first-name"
               type="text"
-              :model-value="form['person_1_first_name']"
-              @update:model-value="$emit('update:firstName', $event)"
-              @blur="form.validate('person_1_first_name')"
+              @blur="v.firstname.$touch()"
             />
-            <small class="p-error" id="input-error">{{ form.errors['person_1_first_name'] || '&nbsp;' }}</small>
+            <small class="p-error" id="input-error">{{ v.firstname.$errors[0]?.$message || '&nbsp;' }}</small>
           </div>
         </div>
         <div class="col-span-6">
           <label class="font-medium" for="person_1_last_name">Last Name</label>
           <div class="mt-2">
             <InputText
+              :model-value="lastname"
+              @update:model-value="$emit('update:lastname', $event)"
               class="w-full"
-              :class="[form.errors['person_1_last_name'] && 'p-invalid']"
+              :class="[v.lastname.$errors.length && 'p-invalid']"
               id="person-1-last-name"
               type="text"
-              :model-value="form['person_1_last_name']"
-              @update:model-value="$emit('update:lastName', $event)"
-              @blur="form.validate('person_1_last_name')"
+              @blur="v.lastname.$touch()"
             />
             <small class="p-error" id="person-1-last-name-error">{{
-              form.errors['person_1_last_name'] || '&nbsp;'
+              v.lastname.$errors[0]?.$message || '&nbsp;'
             }}</small>
           </div>
         </div>
@@ -59,35 +103,35 @@ defineEmits<{
           <label class="font-medium" for="person-1-mobile">Mobile Number</label>
           <div class="mt-2">
             <InputMask
+              :model-value="mobile"
+              @update:model-value="$emit('update:mobile', $event)"
               class="w-full"
-              :class="[form.errors['person_1_mobile'] && 'p-invalid']"
+              :class="[v.mobile.$errors.length && 'p-invalid']"
               id="last-name"
               mask="9999 999 999"
               :unmask="true"
               slot-char=""
               placeholder="04xx xxx xxx"
               :auto-clear="false"
-              :model-value="form['person_1_mobile']"
-              @update:model-value="$emit('update:mobile', $event)"
-              @blur="form.validate('person_1_mobile')"
+              @blur="v.mobile.$touch()"
             />
-            <small class="p-error" id="person-1-mobile-error">{{ form.errors['person_1_mobile'] || '&nbsp;' }}</small>
+            <small class="p-error" id="person-1-mobile-error">{{ v.mobile.$errors[0]?.$message || '&nbsp;' }}</small>
           </div>
         </div>
         <div class="col-span-6">
           <label class="font-medium" for="person-1-other-phone">Other Contact Number</label>
           <div class="mt-2">
             <InputText
+              :model-value="otherPhone"
+              @update:model-value="$emit('update:otherPhone', $event)"
+              :class="[v.otherPhone.$errors.length && 'p-invalid']"
               class="w-full"
-              :class="[form.errors['person_1_other_phone'] && 'p-invalid']"
               id="person-1-other-phone"
               type="text"
-              :model-value="form['person_1_other_phone']"
-              @update:model-value="$emit('update:otherPhone', $event)"
-              @blur="form.validate('person_1_other_phone')"
+              @blur="v.otherPhone.$touch()"
             />
             <small class="p-error" id="person-1-other-phone-error">{{
-              form.errors['person_1_other_phone'] || '&nbsp;'
+              v.otherPhone.$errors[0]?.$message || '&nbsp;'
             }}</small>
           </div>
         </div>
@@ -95,36 +139,34 @@ defineEmits<{
           <label class="font-medium" for="person-1-email">Email</label>
           <div class="mt-2">
             <InputText
+              :model-value="email"
+              @update:model-value="$emit('update:email', $event)"
               class="w-full"
-              :class="[form.errors['person_1_email'] && 'p-invalid']"
+              :class="[v.email.$errors.length && 'p-invalid']"
               id="person-1-email"
               type="text"
-              :model-value="form['person_1_email']"
-              @update:model-value="$emit('update:email', $event)"
-              @blur="form.validate('person_1_email')"
+              @blur="v.email.$touch()"
             />
-            <small class="p-error" id="person-1-email-error">{{ form.errors['person_1_email'] || '&nbsp;' }}</small>
+            <small class="p-error" id="person-1-email-error">{{ v.email.$errors[0]?.$message || '&nbsp;' }}</small>
           </div>
         </div>
         <div class="col-span-12">
           <label class="font-medium" for="notes">Submission Notes</label>
           <div class="mt-2">
             <Textarea
-              class="w-full"
-              :class="[form.errors['notes'] && 'p-invalid']"
+              :model-value="notes"
+              @update:model-value="$emit('update:notes', $event)"
+              class="w-full resize-none"
+              :class="[v.notes.$errors.length && 'p-invalid']"
               id="notes"
               type="text"
-              auto-resize
+              :auto-resize="false"
               rows="4"
-              :model-value="form.notes"
-              @update:model-value="$emit('update:notes', $event)"
-              @blur="form.validate('notes')"
+              @blur="v.notes.$touch()"
             />
             <div class="flex">
-              <small class="p-error" id="notes-error">{{ form.errors.notes || '&nbsp;' }}</small>
-              <small class="ml-auto" id="submission-notes-counter"
-                >{{ form.notes ? form.notes.length : 0 }} / 100</small
-              >
+              <small class="p-error" id="notes-error">{{ v.notes.$errors[0]?.$message || '&nbsp;' }}</small>
+              <small class="ml-auto" id="submission-notes-counter">{{ notes ? notes.length : 0 }} / 100</small>
             </div>
           </div>
         </div>
