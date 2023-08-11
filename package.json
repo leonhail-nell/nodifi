@@ -6,7 +6,7 @@
     "build": "vite build",
     "lint": "eslint resources/js --ext .ts,.vue",
     "typecheck": "vue-tsc",
-    "generate": "php artisan typescript:transform --force --no-interaction && php artisan trail:generate && npm run lint -- --fix",
+    "generate": "php artisan app:generate-typescript && php artisan trail:generate && npm run lint -- --fix",
     "widget:build": "vite build --config=vite.widget.config.ts",
     "widget:dev": "vite dev --config=vite.widget.config.ts"
   },

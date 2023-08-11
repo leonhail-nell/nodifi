@@ -6,9 +6,10 @@
 .idea/
 .DS_Store
 box_private_key.pem
-generated.d.ts
-routes.d.ts
 resources/js/routes.json
+resources/js/Types/routes.d.ts
+resources/js/Types/generated.d.ts
+resources/js/Types/enums.ts
 
 /coverage
 /node_modules

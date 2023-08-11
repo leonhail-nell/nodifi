@@ -1,0 +1,8 @@
+export const TestsUnitTypeScriptTransformerTestBackedEnum = {'FooIsAStr': 'Foo', 'BarISAStr': 'Bar'} as const;
+export type KeyOfTestsUnitTypeScriptTransformerTestBackedEnum = keyof typeof TestsUnitTypeScriptTransformerTestBackedEnum;
+export type TypeOfTestsUnitTypeScriptTransformerTestBackedEnum = (typeof TestsUnitTypeScriptTransformerTestBackedEnum)[KeyOfTestsUnitTypeScriptTransformerTestBackedEnum];
+
+export const TestsUnitTypeScriptTransformerTestSpatieEnum = {'Foo': 'foo', 'Bar': 'bar'} as const;
+export type KeyOfTestsUnitTypeScriptTransformerTestSpatieEnum = keyof typeof TestsUnitTypeScriptTransformerTestSpatieEnum;
+export type TypeOfTestsUnitTypeScriptTransformerTestSpatieEnum = (typeof TestsUnitTypeScriptTransformerTestSpatieEnum)[KeyOfTestsUnitTypeScriptTransformerTestSpatieEnum];
+

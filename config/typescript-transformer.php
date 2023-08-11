@@ -52,17 +52,25 @@ return [
 
     /*
      * The package will write the generated TypeScript to this file.
+     *
+     * This functionality is managed elsewhere in Nodifi.
+     *
+     * @see \App\Console\Commands\GenerateTypeScript
      */
 
-    'output_file' => resource_path('js/Types/generated.d.ts'),
+    'output_file' => '',
 
     /*
      * When the package is writing types to the output file, a writer is used to
      * determine the format. By default, this is the `TypeDefinitionWriter`.
      * But you can also use the `ModuleWriter` or implement your own.
+     *
+     * This functionality is managed elsewhere in Nodifi.
+     *
+     * @see \App\Console\Commands\GenerateTypeScript
      */
 
-    'writer' => Spatie\TypeScriptTransformer\Writers\TypeDefinitionWriter::class,
+    'writer' => '',
 
     /*
      * The generated TypeScript file can be formatted. We ship a Prettier formatter

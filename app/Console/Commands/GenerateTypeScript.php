@@ -1,0 +1,41 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Console\Commands;
+
+use Illuminate\Console\Command;
+use Spatie\TypeScriptTransformer\TypeScriptTransformer;
+use Spatie\TypeScriptTransformer\TypeScriptTransformerConfig;
+use Throwable;
+
+class GenerateTypeScript extends Command
+{
+    protected $signature = 'app:generate-typescript';
+
+    protected $description = 'Generates TypeScript types from PHP DTOs and enums.';
+
+    public function handle(TypeScriptTransformerConfig $config)
+    {
+        $this->info('Transforming PHP types to TypeScript typedefs.');
+        $config->outputFile(resource_path('js/Types/generated.d.ts'));
+        $config->writer(\App\TypeScriptTransformer\TypeWriter::class);
+        $this->runTransformer($config);
+
+        $this->info('Transforming PHP enums to TypeScript constants.');
+        $config->outputFile(resource_path('js/Types/enums.ts'));
+        $config->writer(\App\TypeScriptTransformer\EnumWriter::class);
+        $this->runTransformer($config);
+    }
+
+    private function runTransformer(TypeScriptTransformerConfig $config): void
+    {
+        $transformer = new TypeScriptTransformer($config);
+
+        try {
+            $transformer->transform();
+        } catch (Throwable $exception) {
+            $this->error($exception->getMessage());
+        }
+    }
+}

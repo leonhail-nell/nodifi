@@ -1,0 +1,6 @@
+declare namespace Tests.Unit.TypeScriptTransformer {
+export type TestData = {
+foo: any;
+bar: any;
+};
+}
