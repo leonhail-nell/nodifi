@@ -11,6 +11,7 @@ use App\Models\Application\Loan;
 use App\Models\Application\Part;
 use App\Models\Application\Person;
 use App\Models\Application\Purchase;
+use App\Nodifi\Enum\Values\ApplicationStatus;
 use App\Nodifi\Enum\Values\ApplicationType;
 use App\User;
 use Illuminate\Database\Eloquent\Model;
@@ -663,6 +664,36 @@ class ApplicationTest extends TenantedTestCase
 
         $this->assertFalse($application->accessibleToUser($user));
         $this->assertFalse($application->accessibleToUser($user->id));
+    }
+
+    /**
+     * @test
+     */
+    public function it_fetches_draft_applications(): void
+    {
+        $isDraft = Application::factory()->owned()->withLoan()->create([
+            'status' => ApplicationStatus::draft(),
+        ]);
+        Application::factory()->withLoan()->create([
+            'status' => ApplicationStatus::draft(),
+            'owner_user_id' => User::factory()->inactive()->create()->id,
+        ]);
+        Application::factory()->owned()->withLoan()->archived()->create([
+            'status' => ApplicationStatus::draft(),
+        ]);
+        Application::factory()->owned()->create([
+            'status' => ApplicationStatus::draft(),
+        ]);
+        Application::factory()->withLoan()->create([
+            'status' => ApplicationStatus::draft(),
+        ]);
+        Application::factory()->owned()->withLoan()->review()->create([
+            'status' => ApplicationStatus::draft(),
+        ]);
+
+        $applications = Application::drafts()->get();
+        $this->assertCount(1, $applications);
+        $this->assertEquals($isDraft->id, $applications->first()?->id);
     }
 
     public function commercialApplicationTypeProvider(): array

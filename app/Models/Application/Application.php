@@ -834,23 +834,6 @@ class Application extends Model
         return false;
     }
 
-    /*
-     * FE REQUEST QUERY
-     - filter[]=[archived-at=null;sub.sf-lead=null;loan!=null;users.active=1]
-     */
-    public function scopeDrafts($query)
-    {
-        $noSfLead = function ($query) {
-            $query->whereNull('sf_lead');
-        };
-
-        $activeUsers = function ($query) {
-            $query->where('active', 1);
-        };
-
-        return $query->whereNull('archived_at')->has('loan')->whereHas('sub', $noSfLead)->whereHas('users', $activeUsers);
-    }
-
     public function scopeGuestApps($query)
     {
         // $authUser = Auth::user();
@@ -885,6 +868,15 @@ class Application extends Model
             ->whereNull('status')
             ->whereNull('stage')
             ->doesntHave('loan');
+    }
+
+    public function scopeDrafts($query)
+    {
+        $query
+            ->where('status', ApplicationStatus::draft())
+            ->whereNull('archived_at')
+            ->has('loan')
+            ->whereHas('owner', fn ($query) => $query->active());
     }
 
     public function scopeSubmissions(Builder $query): void

@@ -48,9 +48,15 @@ class FLEX5775_5497Seeder extends Seeder
     private function makeNewFlowStatuses($oldFlow, $newFlow)
     {
         $oldFlow = $this->flows::where('slug', $oldFlow)->first();
-        $applications = Resources::getClass('applications')::drafts()->whereHas('flowStatuses', function ($query) use ($oldFlow) {
-            $query->where('flow_id', $oldFlow->id)->where('completed', 0);
-        })->get();
+        $applications = Resources::getClass('applications')::query()
+            ->whereNull('archived_at')
+            ->has('loan')
+            ->whereHas('sub', fn ($query) => $query->whereNull('sf_lead'))
+            ->whereHas('users', fn ($query) => $query->active())
+            ->whereHas('flowStatuses', function ($query) use ($oldFlow) {
+                $query->where('flow_id', $oldFlow->id)->where('completed', 0);
+            })
+            ->get();
 
         if ($applications->isEmpty()) {
             $this->command->info(
