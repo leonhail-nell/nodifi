@@ -96,7 +96,7 @@ class IncomeTest extends TenantedTestCase
             'employer_name' => null,
         ]);
 
-        $this->assertNull($income->entityName());
+        $this->assertSame(IncomeKind::PAYGEmployment()->label, $income->entityName());
     }
 
     /**
@@ -130,6 +130,30 @@ class IncomeTest extends TenantedTestCase
 
         $this->assertSame($expected, $application->incomes->first->isCurrent()->contact_phone);
 
+    }
+
+    /** @test */
+    public function it_identifies_centrelink_entity_name(): void
+    {
+        $income = Income::factory()->centrelink()->make();
+
+        $this->assertSame(IncomeKind::centrelink()->label, $income->entityName());
+    }
+
+    /** @test */
+    public function it_identifies_entity_name_if_income_is_not_centrelink(): void
+    {
+        $income = Income::factory()->secondarySuperannuation()->make();
+
+        $this->assertSame($income->employer_name, $income->entityName());
+    }
+
+    /** @test */
+    public function it_uses_the_person_name_if_self_employed_and_no_business_name(): void
+    {
+        $income = Income::factory()->selfEmployed()->make(['business_name' => null, 'employer_name' => null]);
+
+        $this->assertEquals($income->people->first->name, $income->entityName());
     }
 
     public function centreLinksProvider(): array

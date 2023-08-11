@@ -98,7 +98,7 @@ final class EmploymentTest extends ApplicationSubmission
             $this->traveler->getApplication()->getPrimaryPerson()->incomes->first()
         )->toArray();
 
-        $this->assertSame('Temporary Employer Name', $employment['employerName']);
+        $this->assertSame(IncomeKind::centrelink()->label, $employment['employerName']);
         $this->assertSame('unemployed', $employment['employmentStatus']);
         $this->assertSame('50442', $employment['incomeAmount']);
         $this->assertSame('monthly', $employment['incomeFrequency']);

@@ -247,9 +247,9 @@ class Income extends Model
     public function entityName(): ?string
     {
         return match (true) {
-            is_null($this->kind_id) => $this->employer_name,
-            ($this->income_kind?->equals(IncomeKind::selfEmployed()) ?: false) => $this->business_name,
-            default => $this->employer_name,
+            $this->isCentrelink() => IncomeKind::centrelink()->label,
+            $this->isSelfEmployed() => $this->business_name,
+            default => $this->employer_name ?: $this->income_kind?->label,
         };
     }
 
