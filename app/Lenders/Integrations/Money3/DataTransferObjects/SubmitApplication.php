@@ -135,6 +135,7 @@ final class SubmitApplication extends DataTransferObject
     private static function mapResidentialAssets(Application $application)
     {
         return $application->assets
+            ->reject->isOutsideAustalia()
             ->filter->isOwnerOccupied()
             ->map(fn (AssetModel $asset) => ResidentialAsset::fromModel($asset))
             ->values()

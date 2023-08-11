@@ -5,6 +5,7 @@ namespace Tests\Unit\Models;
 use App\Models\Application\Address;
 use App\Models\Application\Asset;
 use App\Nodifi\Enum\Kinds\Asset as AssetKind;
+use App\Nodifi\Enum\Values\State;
 use Tests\TenantedTestCase;
 
 class AssetTest extends TenantedTestCase
@@ -81,6 +82,16 @@ class AssetTest extends TenantedTestCase
         ]))->create();
 
         $this->assertSame('Owner Occupied - 262 Marion Road', $asset->name());
+    }
+
+    /** @test */
+    public function it_identifies_the_address_is_outside_australia()
+    {
+        $asset = Asset::factory()->ownerOccupied()->for(Address::factory()->new([
+            'state' => (string) State::outsideAustralia(),
+        ]))->create();
+
+        $this->assertTrue($asset->isOutsideAustalia());
     }
 
     public function savingsAssetProvider(): array

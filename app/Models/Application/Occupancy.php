@@ -7,6 +7,7 @@ use App\Models\Concerns\CalculatesAge;
 use App\Models\Model;
 use App\Nodifi\Enum\Values\ResidentialCategory;
 use App\Nodifi\Enum\Values\ResidentialSituation;
+use App\Nodifi\Enum\Values\State;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -180,5 +181,10 @@ class Occupancy extends Model
                 'lender' => $value ? json_encode((array) $value) : $value,
             ]
         );
+    }
+
+    public function isOutsideAustalia(): bool
+    {
+        return State::tryFrom($this->address?->state)?->value === State::outsideAustralia()->value;
     }
 }

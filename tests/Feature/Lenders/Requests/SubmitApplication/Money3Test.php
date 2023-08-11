@@ -70,6 +70,7 @@ class Money3Test extends TenantedTestCase
                 'incomes.1.employmentId', 'incomes.1.owners',
                 'incomes.2.employmentId', 'incomes.2.owners',
                 'incomes.3.employmentId', 'incomes.3.owners',
+                'residentialAssets.0.owners',
             ]
         );
 

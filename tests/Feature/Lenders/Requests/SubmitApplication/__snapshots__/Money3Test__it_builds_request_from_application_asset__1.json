@@ -351,7 +351,19 @@
         }
     ],
     "purpose": "To purchase 2019, TESLA, MODEL S",
-    "residentialAssets": [],
+    "residentialAssets": [
+        {
+            "addressPostcode": "5070",
+            "addressState": "S.A",
+            "addressStreetName": "Haydn",
+            "addressStreetNumber": "111",
+            "addressStreetType": "Road",
+            "addressSuburb": "Payneham South",
+            "estimatedAmount": 4321,
+            "proprietorName": "Kenneth Change",
+            "purchasedDate": "2013-01-01"
+        }
+    ],
     "security": {
         "bodyType": "SUV",
         "color": "white",

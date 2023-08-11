@@ -7,6 +7,7 @@ use App\Lenders\Integrations\Money3\Enum\LoanType;
 use App\Nodifi\Enum\Kinds\Purchase as PurchaseKind;
 use App\Nodifi\Enum\Values\LoanType as NodifiLoanType;
 use App\Nodifi\Enum\Values\PersonalLoanReason;
+use App\Nodifi\Enum\Values\State;
 use Tests\Unit\Lenders\Money3\ApplicationSubmissionTest;
 
 /**
@@ -88,6 +89,17 @@ final class SubmitApplicationTest extends ApplicationSubmissionTest
         $submitApp = SubmitApplication::fromModel($this->application);
 
         $this->assertTrue($submitApp->loanType->equals($expected));
+    }
+
+    /** @test */
+    public function it_removes_address_if_state_outside_australia()
+    {
+        $asset = $this->application->primaryApplicant()->assets->first->isOwnerOccupied();
+        $asset->address->update([
+            'state' => (string) State::outsideAustralia(),
+        ]);
+
+        $this->assertEmpty(SubmitApplication::fromModel($this->application)->residentialAssets);
     }
 
     /** @test */

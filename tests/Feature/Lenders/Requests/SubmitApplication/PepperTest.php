@@ -65,6 +65,7 @@ class PepperTest extends TenantedTestCase
                 'serviceability.income.0.incomeId',
                 'serviceability.income.1.incomeId',
                 'serviceability.income.2.incomeId',
+                'serviceability.applicantAssets.0.applicantAssetId',
             ]
         );
 

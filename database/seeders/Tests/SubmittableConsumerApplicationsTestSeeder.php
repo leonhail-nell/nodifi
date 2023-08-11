@@ -694,6 +694,7 @@ class SubmittableConsumerApplicationsTestSeeder extends Seeder
         );
         $asset3->liabilities()->attach($liability3);
         $asset3->save();
+        $application->assets()->save($asset3);
 
         $previousAddress->assets()->save($asset3);
 

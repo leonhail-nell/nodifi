@@ -86,6 +86,7 @@ final class Address extends DataTransferObject
     public static function fromPerson(Person $person): array
     {
         return $person->occupancies
+            ->reject->isOutsideAustalia()
             ->sortByDesc('start_date')
             ->map(fn (Occupancy $occupancy) => self::fromModel($occupancy))
             ->filter()

@@ -270,7 +270,12 @@
     },
     "riskTier": "A",
     "serviceability": {
-        "applicantAssets": [],
+        "applicantAssets": [
+            {
+                "type": "Residential Property",
+                "value": 4321
+            }
+        ],
         "basicExpenses": [
             {
                 "type": "Basic",

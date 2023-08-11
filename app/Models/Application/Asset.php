@@ -6,6 +6,7 @@ use App\Contracts\Nameable;
 use App\Models\Concerns\CastsEnums;
 use App\Models\Model;
 use App\Nodifi\Enum\Kinds\Asset as AssetKind;
+use App\Nodifi\Enum\Values\State;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\MorphMany;
@@ -264,5 +265,10 @@ class Asset extends Model implements Nameable
     public function isOwnerOccupied(): bool
     {
         return $this->kind_id === AssetKind::ownerOccupied()->value;
+    }
+
+    public function isOutsideAustalia(): bool
+    {
+        return State::tryFrom($this->address?->state)?->value === State::outsideAustralia()->value;
     }
 }

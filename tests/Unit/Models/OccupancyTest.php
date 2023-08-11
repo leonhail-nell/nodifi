@@ -2,7 +2,9 @@
 
 namespace Tests\Unit\Models;
 
+use App\Models\Application\Address;
 use App\Models\Application\Occupancy;
+use App\Nodifi\Enum\Values\State;
 use Tests\TenantedTestCase;
 
 class OccupancyTest extends TenantedTestCase
@@ -73,5 +75,18 @@ class OccupancyTest extends TenantedTestCase
         ]), function (Occupancy $occupancy) {
             $this->assertTrue($occupancy->isRental());
         });
+    }
+
+    /** @test */
+    public function it_identifies_the_address_is_outside_australia()
+    {
+        /** @var \App\Models\Application\Occupancy $current */
+        $occupancy = Occupancy::factory()->current()->create();
+
+        Address::factory()->create([
+            'state' => (string) State::outsideAustralia(),
+        ])->occupancies()->save($occupancy);
+
+        $this->assertTrue($occupancy->isOutsideAustalia());
     }
 }
