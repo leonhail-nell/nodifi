@@ -43,7 +43,12 @@
         "vendor-phone": "0899997777",
         "vendor-email": "test@example.com",
         "build-date": null,
-        "compliance-date": null
+        "compliance-date": null,
+        "trade-low": 25000.31,
+        "trade-value": 23300.31,
+        "retail-value": 25000.31,
+        "vehicle-rrp": 25000.31,
+        "dealer_retail": 15000.31
       },
       "relationships": {
         "application": {
@@ -398,6 +403,36 @@
             "null"
           ],
           "maxLength": 255
+        },
+        "trade-low": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "trade-value": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "retail-value": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "vehicle-rrp": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "dealer-retail": {
+          "type": [
+            "number",
+            "null"
+          ]
         }
       }
     },

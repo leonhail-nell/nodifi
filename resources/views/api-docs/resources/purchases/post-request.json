@@ -36,7 +36,12 @@
             "vendor-name": "Some Vendor",
             "vendor-phone": "0811112222",
             "vendor-email": "test@example.com",
-            "compliance-date": "2021-02-01"
+            "compliance-date": "2021-02-01",
+            "trade-low": 25000.31,
+            "trade-value": 23300.31,
+            "retail-value": 25000.31,
+            "vehicle-rrp": 25000.31,
+            "dealer_retail": 15000.31
         },
         "relationships": {
             "application": {

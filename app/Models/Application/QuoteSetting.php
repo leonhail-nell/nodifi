@@ -78,6 +78,7 @@ class QuoteSetting extends Model
         'customer_discount_rate',
         'template',
         'asset_broker',
+        'dealer_retail',
     ];
 
     /**
@@ -141,6 +142,7 @@ class QuoteSetting extends Model
         'customer_discount_rate' => 'string',
         'template' => 'integer',
         'asset_broker' => 'string',
+        'dealer_retail' => 'double',
         'created_at' => 'datetime',
         'updated_at' => 'datetime',
     ];

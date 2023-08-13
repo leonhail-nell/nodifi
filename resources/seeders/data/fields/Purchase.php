@@ -167,4 +167,29 @@ return [
         'active' => 1,
         'name' => 'vendor_email',
     ],
+    [
+        'id' => '34',
+        'active' => 1,
+        'name' => 'trade_low',
+    ],
+    [
+        'id' => '35',
+        'active' => 1,
+        'name' => 'trade_value',
+    ],
+    [
+        'id' => '36',
+        'active' => 1,
+        'name' => 'retail_value',
+    ],
+    [
+        'id' => '37',
+        'active' => 1,
+        'name' => 'vehicle_rrp',
+    ],
+    [
+        'id' => '38',
+        'active' => 1,
+        'name' => 'dealer_retail',
+    ],
 ];

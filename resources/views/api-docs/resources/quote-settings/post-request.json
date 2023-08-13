@@ -53,7 +53,8 @@
             "credit-score-range": "4",
             "payment-terms": "In Arrears",
             "customer-discount-rate": "29",
-            "asset-broker": "No"
+            "asset-broker": "No",
+            "dealer-retail": 29000
         }
     }
 }

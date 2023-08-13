@@ -1688,4 +1688,124 @@ return [
             'rule' => 'email',
         ],
     ],
+    [
+        'id' => '123',
+        'resource' => $resource,
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '9-34', // trade_low
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'nullable',
+        ],
+    ],
+    [
+        'id' => '124',
+        'resource' => "$resource",
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '9-34', // trade_low
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'numeric',
+        ],
+    ],
+    [
+        'id' => '125',
+        'resource' => $resource,
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '9-35', // trade_value
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'nullable',
+        ],
+    ],
+    [
+        'id' => '126',
+        'resource' => "$resource",
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '9-35', // trade_value
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'numeric',
+        ],
+    ],
+    [
+        'id' => '127',
+        'resource' => $resource,
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '9-36', // retail_value
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'nullable',
+        ],
+    ],
+    [
+        'id' => '128',
+        'resource' => "$resource",
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '9-36', // retail_value
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'numeric',
+        ],
+    ],
+    [
+        'id' => '129',
+        'resource' => $resource,
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '9-37', // vehicle_rrp
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'nullable',
+        ],
+    ],
+    [
+        'id' => '130',
+        'resource' => "$resource",
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '9-37', // vehicle_rrp
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'numeric',
+        ],
+    ],
+    [
+        'id' => '131',
+        'resource' => $resource,
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '9-38', // dealer_retail
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'nullable',
+        ],
+    ],
+    [
+        'id' => '132',
+        'resource' => "$resource",
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '9-38', // dealer_retail
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'numeric',
+        ],
+    ],
 ];
