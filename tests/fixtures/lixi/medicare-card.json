@@ -1,6 +1,7 @@
 {
     "@DocumentNumber": "12345678",
     "@DocumentType": "Medicare Card",
+    "@ExpiryDate": "2022-09-07",
     "MedicareCard": {
         "@IndividualReferenceNumber": 1
     }

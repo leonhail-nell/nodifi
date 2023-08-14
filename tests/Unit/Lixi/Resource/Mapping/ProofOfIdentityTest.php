@@ -52,6 +52,8 @@ class ProofOfIdentityTest extends Mapping
         Assert::assertArraySubset([
             'passport_number' => '987665',
             'passport_expiry' => '2022-09-07',
+            'passport_issue_date' => '2015-05-21',
+            'passport_country_of_issue' => 'Australia',
         ], $proof->toNodifi());
     }
 
@@ -66,6 +68,8 @@ class ProofOfIdentityTest extends Mapping
         Assert::assertArraySubset([
             'passport_number' => '987665',
             'passport_expiry' => '2022-09-07',
+            'passport_issue_date' => '2015-05-21',
+            'passport_country_of_issue' => 'Australia',
         ], $proof->toNodifi());
     }
 
@@ -78,6 +82,7 @@ class ProofOfIdentityTest extends Mapping
 
         Assert::assertArraySubset([
             'medicare_number' => '12345678 1',
+            'medicare_expiry' => '2022-09-07',
         ], $proof->toNodifi());
     }
 
@@ -94,6 +99,7 @@ class ProofOfIdentityTest extends Mapping
 
         Assert::assertArraySubset([
             'medicare_number' => '12345678',
+            'medicare_expiry' => '2022-09-07',
         ], $proof->toNodifi());
     }
 

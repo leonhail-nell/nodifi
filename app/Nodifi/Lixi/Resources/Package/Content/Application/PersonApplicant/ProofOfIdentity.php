@@ -169,6 +169,8 @@ class ProofOfIdentity extends LixiDataTransferObject
         return [
             'passport_number' => $this->documentNumber,
             'passport_expiry' => $this->expiryDate?->toDateString(),
+            'passport_issue_date' => $this->dateOfIssue?->toDateString(),
+            'passport_country_of_issue' => $this->countryOfIssue?->toNodifi(),
         ];
     }
 
@@ -179,6 +181,7 @@ class ProofOfIdentity extends LixiDataTransferObject
                 $this->documentNumber,
                 $this->medicareCard?->individualReferenceNumber,
             ])),
+            'medicare_expiry' => $this->expiryDate?->toDateString(),
         ];
     }
 }
