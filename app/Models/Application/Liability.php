@@ -228,4 +228,11 @@ class Liability extends Model
     {
         return $this->assets()->exists();
     }
+
+    protected function financialInstitution(): Attribute
+    {
+        return Attribute::make(
+            get: fn ($value) => $value === 'Other' ? $this->other_institution : $value
+        );
+    }
 }

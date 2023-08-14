@@ -38,6 +38,22 @@ class LiabilityTest extends TenantedTestCase
         $this->assertFalse(Liability::make(['to_be_paid_out' => 'No'])->isToBePaidOut());
     }
 
+    /**
+     * @test
+     *
+     * @dataProvider financialInstitutionProvider
+     */
+    public function it_identifies_financial_institution_correctly(
+        ?string $financialInst,
+        ?string $otherInst,
+        ?string $expected
+    ): void {
+        $this->assertSame($expected, Liability::factory()->make([
+            'financial_institution' => $financialInst,
+            'other_institution' => $otherInst,
+        ])->financial_institution);
+    }
+
     public function creditCardProvider(): array
     {
         return [
@@ -53,6 +69,15 @@ class LiabilityTest extends TenantedTestCase
             'Unsecured Personal Loan' => [fn () => LiabilityKind::unsecuredPersonalLoan(), true],
             'Other Loan' => [fn () => LiabilityKind::otherLoan(), false],
             'Null' => [fn () => null, false],
+        ];
+    }
+
+    public function financialInstitutionProvider(): array
+    {
+        return [
+            'Financial Institution is not Other' => ['AMP', null, 'AMP'],
+            'Financial Institution is Other' => ['Other', 'AMP', 'AMP'],
+            'Both are empty' => [null, null, null],
         ];
     }
 }

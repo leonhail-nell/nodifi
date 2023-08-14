@@ -54,6 +54,7 @@ class LiabilityTest extends TenantedTestCase
         /** @var \App\Models\Application\Liability */
         $liability = Liability::factory()->withApplication()->create([
             'financial_institution' => $financialInstitution,
+            'other_institution' => null,
         ]);
 
         $this
