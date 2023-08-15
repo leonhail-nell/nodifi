@@ -278,6 +278,16 @@ class Application extends Model
         return $this->hasOne(Box::class);
     }
 
+    public function creditProposalDisclosure(): HasOne
+    {
+        return $this->hasOne(CreditProposalDisclosure::class)->current()->latest();
+    }
+
+    public function creditProposalDisclosures(): HasMany
+    {
+        return $this->hasMany(CreditProposalDisclosure::class);
+    }
+
     /**
      * Return purchases attached.
      */

@@ -30,6 +30,7 @@ class StorePrivacyDisclosureTest extends TenantedTestCase
 
         return $person;
     }
+
     /** @test */
     public function it_can_create_a_privacy_disclosure_for_a_person()
     {
@@ -40,7 +41,7 @@ class StorePrivacyDisclosureTest extends TenantedTestCase
         Passport::actingAs($this->resolveActor('admin'));
 
         $this
-            ->post(route('applications.people.privacy-disclosures.store', [
+            ->postJson(route('applications.people.privacy-disclosures.store', [
                 $person->application,
                 $person,
             ]), [
@@ -72,7 +73,7 @@ class StorePrivacyDisclosureTest extends TenantedTestCase
         Passport::actingAs($this->resolveActor('admin'));
 
         $this
-            ->post(route('applications.people.privacy-disclosures.store', [
+            ->postJson(route('applications.people.privacy-disclosures.store', [
                 Application::factory()->create(),
                 $person,
             ]), [
@@ -99,7 +100,7 @@ class StorePrivacyDisclosureTest extends TenantedTestCase
         Passport::actingAs($this->resolveActor($user));
 
         $this
-            ->post(route('applications.people.privacy-disclosures.store', [
+            ->postJson(route('applications.people.privacy-disclosures.store', [
                 $person->application,
                 $person,
             ]), [
@@ -125,7 +126,7 @@ class StorePrivacyDisclosureTest extends TenantedTestCase
         ])->save();
 
         $this
-            ->post(route('applications.people.privacy-disclosures.store', [
+            ->postJson(route('applications.people.privacy-disclosures.store', [
                 $person->application,
                 $person,
             ]), [
@@ -153,7 +154,7 @@ class StorePrivacyDisclosureTest extends TenantedTestCase
         ])->save();
 
         $this
-            ->post(route('applications.people.privacy-disclosures.store', [
+            ->postJson(route('applications.people.privacy-disclosures.store', [
                 $person->application,
                 $person,
             ]), [
@@ -181,7 +182,7 @@ class StorePrivacyDisclosureTest extends TenantedTestCase
         ])->save();
 
         $this
-            ->post(route('applications.people.privacy-disclosures.store', [
+            ->postJson(route('applications.people.privacy-disclosures.store', [
                 $person->application,
                 $person,
             ]), [
@@ -207,7 +208,7 @@ class StorePrivacyDisclosureTest extends TenantedTestCase
         $person->application->users()->attach($actor);
 
         $this
-            ->post(route('applications.people.privacy-disclosures.store', [
+            ->postJson(route('applications.people.privacy-disclosures.store', [
                 $person->application,
                 $person,
             ]), [
@@ -230,7 +231,7 @@ class StorePrivacyDisclosureTest extends TenantedTestCase
         $person = Person::factory()->for(Application::factory()->owned())->create();
 
         $this
-            ->post(route('applications.people.privacy-disclosures.store', [
+            ->postJson(route('applications.people.privacy-disclosures.store', [
                 $person->application,
                 $person,
             ]), [
@@ -277,7 +278,7 @@ class StorePrivacyDisclosureTest extends TenantedTestCase
         );
 
         $this
-            ->post(route('applications.people.privacy-disclosures.store', [
+            ->postJson(route('applications.people.privacy-disclosures.store', [
                 $person->application,
                 $person,
             ]), $new = array_merge([
@@ -330,7 +331,7 @@ class StorePrivacyDisclosureTest extends TenantedTestCase
         );
 
         $this
-            ->post(route('applications.people.privacy-disclosures.store', [
+            ->postJson(route('applications.people.privacy-disclosures.store', [
                 $person->application,
                 $person,
             ]), $disclosure->only(['first_name', 'last_name', 'email', 'phone']))

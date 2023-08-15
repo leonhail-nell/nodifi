@@ -1897,4 +1897,148 @@ return [
             'rule' => 'exists:lenders,slug',
         ],
     ],
+    [
+        'id' => '155',
+        'resource' => "$resource",
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '2-65', // quoted_ppsr_fee
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'nullable',
+        ],
+    ],
+    [
+        'id' => '156',
+        'resource' => "$resource",
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '2-65', // quoted_ppsr_fee
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'numeric',
+        ],
+    ],
+    [
+        'id' => '157',
+        'resource' => "$resource",
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '2-65', // quoted_ppsr_fee
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'min:0',
+        ],
+    ],
+    [
+        'id' => '158',
+        'resource' => "$resource",
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '2-66', // quoted_risk_fee
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'nullable',
+        ],
+    ],
+    [
+        'id' => '159',
+        'resource' => "$resource",
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '2-66', // quoted_risk_fee
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'numeric',
+        ],
+    ],
+    [
+        'id' => '160',
+        'resource' => "$resource",
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '2-66', // quoted_risk_fee
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'min:0',
+        ],
+    ],
+    [
+        'id' => '161',
+        'resource' => "$resource",
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '2-67', // actual_ppsr_fee
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'nullable',
+        ],
+    ],
+    [
+        'id' => '162',
+        'resource' => "$resource",
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '2-67', // actual_ppsr_fee
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'numeric',
+        ],
+    ],
+    [
+        'id' => '163',
+        'resource' => "$resource",
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '2-67', // actual_ppsr_fee
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'min:0',
+        ],
+    ],
+    [
+        'id' => '164',
+        'resource' => "$resource",
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '2-68', // actual_risk_fee
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'nullable',
+        ],
+    ],
+    [
+        'id' => '165',
+        'resource' => "$resource",
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '2-68', // actual_risk_fee
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'numeric',
+        ],
+    ],
+    [
+        'id' => '166',
+        'resource' => "$resource",
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '2-68', // actual_risk_fee
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'min:0',
+        ],
+    ],
 ];

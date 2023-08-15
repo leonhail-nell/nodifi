@@ -2,11 +2,19 @@
 
 namespace App\Observers\Application;
 
-use App\Models\Application\Loan;
+use App\Documents\DataTransferObjects\Loan;
+use App\Models\Application as Models;
 
 class LoanObserver
 {
-    public function updating(Loan $loan): void
+    public function updated(Models\Loan $loan): void
+    {
+        if ($loan->application?->creditProposalDisclosure?->willBeVoid($loan->actualLender, Loan::fromLoan($loan))) {
+            $loan->application->creditProposalDisclosure->void();
+        }
+    }
+
+    public function updating(Models\Loan $loan): void
     {
         if (! $loan->isDirty(['actual_lender_quote_algorithm_slug', 'selected_lender_quote_algorithm_slug'])) {
             return;

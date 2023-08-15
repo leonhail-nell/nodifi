@@ -323,4 +323,24 @@ return [
         'active' => 1,
         'name' => 'actual_lender',
     ],
+    [
+        'id' => '65',
+        'active' => 1,
+        'name' => 'quoted_ppsr_fee',
+    ],
+    [
+        'id' => '66',
+        'active' => 1,
+        'name' => 'quoted_risk_fee',
+    ],
+    [
+        'id' => '67',
+        'active' => 1,
+        'name' => 'actual_ppsr_fee',
+    ],
+    [
+        'id' => '68',
+        'active' => 1,
+        'name' => 'actual_risk_fee',
+    ],
 ];

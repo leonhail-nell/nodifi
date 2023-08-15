@@ -33,7 +33,7 @@ class ShowPrivacyDisclosureTest extends TenantedTestCase
         Passport::actingAs($this->resolveActor('admin'));
 
         $this
-            ->get(route('applications.people.privacy-disclosures.show', [
+            ->getJson(route('applications.people.privacy-disclosures.show', [
                 $person->application,
                 $person,
             ]))
@@ -63,7 +63,7 @@ class ShowPrivacyDisclosureTest extends TenantedTestCase
         Passport::actingAs($this->resolveActor('admin'));
 
         $this
-            ->get(route('applications.people.privacy-disclosures.show', [
+            ->getJson(route('applications.people.privacy-disclosures.show', [
                 $person->application,
                 $person,
             ]))
@@ -79,7 +79,7 @@ class ShowPrivacyDisclosureTest extends TenantedTestCase
         Passport::actingAs($this->resolveActor('admin'));
 
         $this
-            ->get(route('applications.people.privacy-disclosures.show', [
+            ->getJson(route('applications.people.privacy-disclosures.show', [
                 Application::factory()->create(),
                 $person,
             ]))
@@ -103,7 +103,7 @@ class ShowPrivacyDisclosureTest extends TenantedTestCase
         Passport::actingAs($this->resolveActor($user));
 
         $this
-            ->get(route('applications.people.privacy-disclosures.show', [
+            ->getJson(route('applications.people.privacy-disclosures.show', [
                 $person->application,
                 $person,
             ]))
@@ -125,7 +125,7 @@ class ShowPrivacyDisclosureTest extends TenantedTestCase
         );
 
         $this
-            ->get(route('applications.people.privacy-disclosures.show', [
+            ->getJson(route('applications.people.privacy-disclosures.show', [
                 $person->application,
                 $person,
             ]))
@@ -147,7 +147,7 @@ class ShowPrivacyDisclosureTest extends TenantedTestCase
         );
 
         $this
-            ->get(route('applications.people.privacy-disclosures.show', [
+            ->getJson(route('applications.people.privacy-disclosures.show', [
                 $person->application,
                 $person,
             ]))
@@ -169,7 +169,7 @@ class ShowPrivacyDisclosureTest extends TenantedTestCase
         );
 
         $this
-            ->get(route('applications.people.privacy-disclosures.show', [
+            ->getJson(route('applications.people.privacy-disclosures.show', [
                 $person->application,
                 $person,
             ]))
@@ -190,7 +190,7 @@ class ShowPrivacyDisclosureTest extends TenantedTestCase
         );
 
         $this
-            ->get(route('applications.people.privacy-disclosures.show', [
+            ->getJson(route('applications.people.privacy-disclosures.show', [
                 $person->application,
                 $person,
             ]))

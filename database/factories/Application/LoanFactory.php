@@ -2,9 +2,11 @@
 
 namespace Database\Factories\Application;
 
+use App\Enums\LenderSlug;
 use App\Enums\YesNo;
 use App\Models\Application\Application;
 use App\Models\Application\Business;
+use App\Models\Application\Lender;
 use App\Models\Application\Loan;
 use App\Models\Application\Part;
 use App\Models\Application\Person;
@@ -61,6 +63,7 @@ class LoanFactory extends Factory
             'finance_for_business_purposes' => $this->faker->randomElement(config('values.boolean')),
             'actual_payment_frequency' => $this->faker->randomElement(config('values.limited_frequencies')),
             'actual_payment_terms' => $this->faker->randomElement(config('values.payment_terms')),
+            'actual_term_months' => $this->faker->randomElement(config('values.preferred_loan_terms')),
             'selected_lender_quote_algorithm_slug' => 'nod-asset-angle',
             'actual_lender_reference' => $this->faker->word(),
             'other_lender_name' => $this->faker->word(),
@@ -519,5 +522,12 @@ class LoanFactory extends Factory
                 $loan->setAttribute($attribute, null);
             }
         });
+    }
+
+    public function pepper()
+    {
+        return $this->state([
+            'actual_lender_id' => Lender::where('slug', LenderSlug::Pepper)->value('id'),
+        ]);
     }
 }

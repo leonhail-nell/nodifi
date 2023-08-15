@@ -2,7 +2,10 @@
 
 namespace Tests\Unit\Models;
 
+use App\Documents\DataTransferObjects\Loan as DataTransferObjectsLoan;
+use App\Enums\LenderSlug;
 use App\Models\Application\Application;
+use App\Models\Application\CreditProposalDisclosure;
 use App\Models\Application\Lender;
 use App\Models\Application\LenderQuoteAlgorithm;
 use App\Models\Application\Loan;
@@ -306,6 +309,87 @@ class LoanTest extends TenantedTestCase
         $this->assertSame($expected, (string) $loan->loan_purpose);
     }
 
+    /** @test */
+    public function it_voids_current_credit_proposal_disclosure_if_lender_changes()
+    {
+        $lender = Lender::where('slug', LenderSlug::Pepper)->value('id');
+
+        $loan = Loan::factory()->for(
+            Application::factory()->has(CreditProposalDisclosure::factory([
+                'lender_id' => $lender,
+            ])->current())
+        )->create([
+            'actual_lender_id' => $lender,
+        ]);
+
+        $loan->actualLender()->associate(
+            Lender::firstWhere('slug', LenderSlug::Money3)
+        )->save();
+
+        $this->assertTrue($loan->application->creditProposalDisclosure()->doesntExist());
+        $this->assertSame(1, $loan->application->creditProposalDisclosures()->count());
+    }
+
+    /**
+     * @test
+     *
+     * @dataProvider willVoidCpdProvider
+     */
+    public function it_voids_current_credit_proposal_disclosure_if_details_change(array $changes)
+    {
+        $lender = Lender::firstWhere('slug', LenderSlug::Pepper);
+
+        $loan = Loan::factory()->for(
+            Application::factory()->has(CreditProposalDisclosure::factory()->current([
+                'lender_id' => $lender->id,
+            ]))
+        )->create([
+            'actual_lender_id' => $lender->id,
+            'actual_total_amount_financed' => 40_000,
+            'quoted_bank_fees' => 250,
+            'quoted_risk_fee' => 100,
+            'quoted_ppsr_fee' => 125,
+            'quoted_term_months' => 72,
+            'quoted_broker_fee' => 200,
+        ]);
+
+        $loan->update($changes);
+
+        $this->assertTrue($loan->application->creditProposalDisclosure()->doesntExist());
+        $this->assertSame(0, $loan->application->creditProposalDisclosures()->current()->count());
+        $this->assertSame(1, $loan->application->creditProposalDisclosures()->void()->count());
+    }
+
+    /** @test */
+    public function it_does_not_void_credit_proposal_disclosure_if_other_details_change()
+    {
+        $loan = Loan::factory()->for(Application::factory())->create([
+            'actual_lender_id' => $lender = Lender::where('slug', LenderSlug::Pepper)->value('id'),
+            'actual_total_amount_financed' => 40_000,
+            'quoted_bank_fees' => 250,
+            'quoted_risk_fee' => 100,
+            'quoted_ppsr_fee' => 125,
+            'quoted_term_months' => 72,
+            'quoted_broker_fee' => 200,
+        ]);
+
+        $loan->application->creditProposalDisclosures()->save(
+            CreditProposalDisclosure::factory([
+                'lender_id' => $lender,
+                'fingerprint' => DataTransferObjectsLoan::fromLoan($loan)->fingerprint(),
+            ])->current()->make()
+        );
+
+        $loan->update([
+            'quoted_balloon' => 123,
+            'submission_comments' => 'no change',
+        ]);
+
+        $this->assertTrue($loan->application->creditProposalDisclosure()->exists());
+        $this->assertSame(1, $loan->application->creditProposalDisclosures()->current()->count());
+        $this->assertSame(0, $loan->application->creditProposalDisclosures()->void()->count());
+    }
+
     public function totalAmountFinancedProvider(): iterable
     {
         yield 'null' => [null, 1000];
@@ -344,6 +428,30 @@ class LoanTest extends TenantedTestCase
             fn () => LoanType::assetFinance(),
             fn () => null,
             'Motor or Leisure Vehicle',
+        ];
+    }
+
+    public function willVoidCpdProvider(): array
+    {
+        return [
+            'Total amount financed' => [
+                ['actual_total_amount_financed' => 20_000],
+            ],
+            'Establishment fee' => [
+                ['quoted_bank_fees' => 200],
+            ],
+            'Risk fee' => [
+                ['quoted_risk_fee' => 125],
+            ],
+            'PPSR fee' => [
+                ['quoted_ppsr_fee' => 150],
+            ],
+            'Term' => [
+                ['quoted_term_months' => 84],
+            ],
+            'Origination fee' => [
+                ['quoted_broker_fee' => 250],
+            ],
         ];
     }
 }

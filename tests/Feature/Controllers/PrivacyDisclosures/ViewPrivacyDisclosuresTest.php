@@ -36,7 +36,7 @@ class ViewPrivacyDisclosuresTest extends TenantedTestCase
         Passport::actingAs($this->resolveActor('admin'));
 
         $response = $this
-            ->get(route('applications.people.privacy-disclosures.index', [
+            ->getJson(route('applications.people.privacy-disclosures.index', [
                 $person->application,
                 $person,
             ]))
@@ -57,7 +57,7 @@ class ViewPrivacyDisclosuresTest extends TenantedTestCase
         Passport::actingAs($this->resolveActor('admin'));
 
         $this
-            ->get(route('applications.people.privacy-disclosures.index', [
+            ->getJson(route('applications.people.privacy-disclosures.index', [
                 Application::factory()->create(),
                 $person,
             ]))
@@ -81,7 +81,7 @@ class ViewPrivacyDisclosuresTest extends TenantedTestCase
         Passport::actingAs($this->resolveActor($user));
 
         $this
-            ->get(route('applications.people.privacy-disclosures.index', [
+            ->getJson(route('applications.people.privacy-disclosures.index', [
                 $person->application,
                 $person,
             ]))
@@ -103,7 +103,7 @@ class ViewPrivacyDisclosuresTest extends TenantedTestCase
         );
 
         $this
-            ->get(route('applications.people.privacy-disclosures.index', [
+            ->getJson(route('applications.people.privacy-disclosures.index', [
                 $person->application,
                 $person,
             ]))
@@ -125,7 +125,7 @@ class ViewPrivacyDisclosuresTest extends TenantedTestCase
         );
 
         $this
-            ->get(route('applications.people.privacy-disclosures.index', [
+            ->getJson(route('applications.people.privacy-disclosures.index', [
                 $person->application,
                 $person,
             ]))
@@ -147,7 +147,7 @@ class ViewPrivacyDisclosuresTest extends TenantedTestCase
         );
 
         $this
-            ->get(route('applications.people.privacy-disclosures.index', [
+            ->getJson(route('applications.people.privacy-disclosures.index', [
                 $person->application,
                 $person,
             ]))
@@ -168,7 +168,7 @@ class ViewPrivacyDisclosuresTest extends TenantedTestCase
         );
 
         $this
-            ->get(route('applications.people.privacy-disclosures.index', [
+            ->getJson(route('applications.people.privacy-disclosures.index', [
                 $person->application,
                 $person,
             ]))

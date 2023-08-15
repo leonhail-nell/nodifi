@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace App\Observers;
+namespace App\Observers\Application;
 
 use App\Enums\PrivacyDisclosureStatus;
 use App\Models\Application\PrivacyDisclosure;

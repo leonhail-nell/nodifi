@@ -10,7 +10,7 @@ use Illuminate\Support\Facades\Date;
 use Illuminate\Support\Str;
 
 /**
- * @extends \Illuminate\Database\Eloquent\Factories\Factory<\App\Models\PrivacyDisclosure>
+ * @extends \Illuminate\Database\Eloquent\Factories\Factory<\App\Models\Application\PrivacyDisclosure>
  */
 class PrivacyDisclosureFactory extends Factory
 {

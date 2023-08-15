@@ -4,6 +4,7 @@ namespace Tests\Unit\Models;
 
 use App\Models\Application\Application;
 use App\Models\Application\Business;
+use App\Models\Application\CreditProposalDisclosure;
 use App\Models\Application\Kind;
 use App\Models\Application\Lead;
 use App\Models\Application\LenderQuoteAlgorithm;
@@ -15,6 +16,7 @@ use App\Nodifi\Enum\Values\ApplicationStatus;
 use App\Nodifi\Enum\Values\ApplicationType;
 use App\User;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Facades\Date;
 use Illuminate\Support\Str;
 use Ramsey\Uuid\Uuid;
 use Spatie\Enum\Phpunit\EnumAssertions;
@@ -694,6 +696,44 @@ class ApplicationTest extends TenantedTestCase
         $applications = Application::drafts()->get();
         $this->assertCount(1, $applications);
         $this->assertEquals($isDraft->id, $applications->first()?->id);
+    }
+
+    /** @test */
+    public function it_identifies_a_credit_proposal_disclosure()
+    {
+        $application = Application::factory()->create();
+
+        [$current] = $application->creditProposalDisclosures()->saveMany([
+            CreditProposalDisclosure::factory()->current()->make(['application_id' => $application->id]),
+            CreditProposalDisclosure::factory()->void()->make(['application_id' => $application->id]),
+        ]);
+
+        $this->assertTrue($application->creditProposalDisclosure->is($current));
+    }
+
+    /** @test */
+    public function it_identifies_correct_credit_proposal_disclosure()
+    {
+        $application = Application::factory()->create();
+
+        [$correct, $incorrect] = $application->creditProposalDisclosures()->saveMany([
+            CreditProposalDisclosure::factory()->current()->make([
+                'created_at' => Date::today()->subDays(10),
+            ]),
+            CreditProposalDisclosure::factory()->current()->make([
+                'created_at' => Date::today()->subDays(20),
+            ]),
+        ]);
+
+        $this->assertTrue($application->creditProposalDisclosure->is($correct));
+    }
+
+    /** @test */
+    public function it_identifies_no_current_credit_proposal_disclosure()
+    {
+        $this->assertNull(
+            Application::factory()->has(CreditProposalDisclosure::factory(4)->void())->create()->creditProposalDisclosure
+        );
     }
 
     public function commercialApplicationTypeProvider(): array

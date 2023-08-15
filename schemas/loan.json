@@ -218,6 +218,24 @@
                     "format": "double",
                     "example": 199.11
                 },
+                "quoted-ppsr-fee": {
+                    "type": [
+                        "number",
+                        "null"
+                    ],
+                    "format": "double",
+                    "minimum": 0,
+                    "example": 199.11
+                },
+                "quoted-risk-fee": {
+                    "type": [
+                        "number",
+                        "null"
+                    ],
+                    "format": "double",
+                    "minimum": 0,
+                    "example": 199.11
+                },
                 "submission-comments": {
                     "type": [
                         "string",
@@ -581,6 +599,24 @@
                         "null"
                     ],
                     "format": "double",
+                    "example": 39000.01
+                },
+                "actual-ppsr-fee": {
+                    "type": [
+                        "number",
+                        "null"
+                    ],
+                    "format": "double",
+                    "minimum": 0,
+                    "example": 39000.01
+                },
+                "actual-risk-fee": {
+                    "type": [
+                        "number",
+                        "null"
+                    ],
+                    "format": "double",
+                    "minimum": 0,
                     "example": 39000.01
                 },
                 "structured-payment-amount": {

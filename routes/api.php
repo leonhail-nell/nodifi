@@ -38,6 +38,7 @@ use App\Http\Controllers\Api\WisrPartnerController;
 use App\Http\Controllers\ApiDocsController;
 use App\Http\Controllers\ApplicationsController;
 use App\Http\Controllers\BoxController;
+use App\Http\Controllers\CreditProposalDisclosureController;
 use App\Http\Controllers\FlowStatusController;
 use App\Http\Controllers\JsonApiController;
 use App\Http\Controllers\KycApplicationController;
@@ -145,9 +146,14 @@ Route::middleware([
             });
 
             Route::get('applications/{application:guid}/supporting-documents', SupportingDocumentsController::class)->name('applications.supporting-documents');
+
             Route::post('applications/{application:guid}/people/{person}/privacy-disclosures', [PrivacyDisclosureController::class, 'store'])->name('applications.people.privacy-disclosures.store');
             Route::get('applications/{application:guid}/people/{person}/privacy-disclosure', [PrivacyDisclosureController::class, 'show'])->name('applications.people.privacy-disclosures.show');
             Route::get('applications/{application:guid}/people/{person}/privacy-disclosures', [PrivacyDisclosureController::class, 'index'])->name('applications.people.privacy-disclosures.index');
+
+            Route::post('applications/{application:guid}/credit-proposal-disclosures', [CreditProposalDisclosureController::class, 'store'])->name('applications.credit-proposal-disclosures.store');
+            Route::get('applications/{application:guid}/credit-proposal-disclosures', [CreditProposalDisclosureController::class, 'index'])->name('applications.credit-proposal-disclosures.index');
+            Route::get('applications/{application:guid}/credit-proposal-disclosure', [CreditProposalDisclosureController::class, 'show'])->name('applications.credit-proposal-disclosures.show');
 
             Route::get('/wisr-partners', WisrPartnerController::class)->name('wisr.partners');
         });
