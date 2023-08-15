@@ -3,6 +3,8 @@ import { DropdownMenu, Logo } from '@/Components';
 import { isLogo } from '@/Services/logo';
 import { InformationCircleIcon } from '@heroicons/vue/24/outline';
 import { ArrowRightIcon } from '@heroicons/vue/24/solid';
+import { router } from '@inertiajs/core';
+import { route } from 'momentum-trail';
 import Avatar from 'primevue/avatar';
 import Chip from 'primevue/chip';
 import { computed } from 'vue';
@@ -49,6 +51,12 @@ const applicationOwnerInitials = computed(() => {
           />
           <DropdownMenu
             :items="[
+              {
+                label: 'View',
+                command: () => {
+                  router.visit(route('inertia.applications.people', { application: application.guid }));
+                },
+              },
               {
                 label: 'Withdraw',
               },

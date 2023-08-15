@@ -54,7 +54,7 @@ defineEmits<{
             },
           }"
           ><template #icon>
-            <component class="mr-2 h-5 w-5" :is="secondaryIcon" v-if="secondaryIcon"></component></template
+            <component v-if="secondaryIcon" class="mr-2 h-5 w-5" :is="secondaryIcon"></component></template
         ></Button>
         <Button
           :label="primaryText"

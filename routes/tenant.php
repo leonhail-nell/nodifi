@@ -94,6 +94,7 @@ Route::middleware(['universal', InitializeTenancyByDomain::class])->group(functi
             Route::get('applications/settled', [ApplicationController::class, 'settled'])->name('applications.settled');
             Route::get('applications/lost', [ApplicationController::class, 'lost'])->name('applications.lost');
             Route::get('applications/archived', [ApplicationController::class, 'archived'])->name('applications.archived');
+            Route::get('applications/{application:guid}/people', [ApplicationController::class, 'people'])->name('applications.people');
         });
 
         // Sanctum API routes.

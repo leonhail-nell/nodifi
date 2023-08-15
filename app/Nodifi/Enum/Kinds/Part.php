@@ -2,6 +2,10 @@
 
 namespace App\Nodifi\Enum\Kinds;
 
+use App\TypeScriptTransformer\AsConstEnumTransformer;
+use Spatie\TypeScriptTransformer\Attributes\TypeScript;
+use Spatie\TypeScriptTransformer\Attributes\TypeScriptTransformer;
+
 /**
  * @method static self part()
  * @method static self applicant()
@@ -30,6 +34,8 @@ namespace App\Nodifi\Enum\Kinds;
  * @method static bool isReferencePersonal(int|string $value = null)
  * @method static bool isTrustee(int|string $value = null)
  */
+#[TypeScript]
+#[TypeScriptTransformer(AsConstEnumTransformer::class)]
 class Part extends Kind
 {
     protected static function values(): array

@@ -222,6 +222,19 @@ class PersonTest extends TenantedTestCase
         );
     }
 
+    /**
+     * @test
+     *
+     * @dataProvider personFullnameProvider
+     */
+    public function it_identifies_person_full_name(?string $firstName, ?string $middleName, ?string $lastName, ?string $fullname)
+    {
+        $this->assertSame(
+            $fullname,
+            Person::make(['first_name' => $firstName, 'middle_name' => $middleName, 'last_name' => $lastName])->fullname()
+        );
+    }
+
     /** @test */
     public function it_identifies_person_with_other_citizenship()
     {
@@ -351,6 +364,19 @@ class PersonTest extends TenantedTestCase
             'No first name' => ['', 'Dyrynda', 'Dyrynda'],
             'Empty name' => ['  ', '  ', null],
             'Extra spaces' => [' Michael    ', '   Dyrynda ', 'Michael Dyrynda'],
+        ];
+    }
+
+    public function personFullnameProvider(): array
+    {
+        return [
+            'No name' => ['', '', '', null],
+            'Null name' => [null, null, null, null],
+            'Full name' => ['John', 'Johnson', 'McJohnson', 'John Johnson McJohnson'],
+            'No last name' => ['John', 'Johnson', '', 'John Johnson'],
+            'No first name' => ['', 'Johnson', 'McJohnson', 'Johnson McJohnson'],
+            'Empty name' => ['  ', '  ', '  ', null],
+            'Extra spaces' => [' John    ', '', '  McJohnson ', 'John McJohnson'],
         ];
     }
 

@@ -2,6 +2,8 @@
 
 namespace App\Nodifi\Enum\Values;
 
+use Spatie\TypeScriptTransformer\Attributes\TypeScript;
+
 /**
  * @method static self green()
  * @method static self blue()
@@ -10,6 +12,7 @@ namespace App\Nodifi\Enum\Values;
  * @method static bool isBlue(int|string $value = null)
  * @method static bool isYellow(int|string $value = null)
  */
+#[TypeScript]
 class MedicareColourOfCard extends Value
 {
 }

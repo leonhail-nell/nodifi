@@ -3,11 +3,13 @@ import { router } from '@inertiajs/core';
 import { route } from 'momentum-trail';
 import TabPanel from 'primevue/tabpanel';
 import TabView, { type TabViewClickEvent } from 'primevue/tabview';
-import { ref } from 'vue';
+import { ref, type FunctionalComponent } from 'vue';
 
 interface Tabs {
   label: string;
-  route: string;
+  icon?: FunctionalComponent;
+  route?: string;
+  callback?: () => void;
 }
 
 const props = defineProps<{
@@ -18,19 +20,29 @@ const props = defineProps<{
 const selectedIndex = ref(props.tabs.findIndex((tab) => tab.label === props.selected));
 
 function onTabChange(event: TabViewClickEvent) {
-  if (props.tabs[event.index] !== undefined) {
-    router.visit(props.tabs[event.index]?.route ?? route('inertia.home'));
+  const tab = props.tabs[event.index];
+  const tabRoute = tab?.route;
+  const tabCallback = tab?.callback;
+
+  if (tab && tabRoute) {
+    router.visit(tabRoute ?? route('inertia.home'));
+  }
+
+  if (tab && tabCallback) {
+    tabCallback();
   }
 }
 </script>
 
 <template>
-  <TabView
-    @tab-change="onTabChange"
-    v-model:active-index="selectedIndex"
-    :model="tabs"
-    :pt="{ panelContainer: { class: 'hidden' } }"
-  >
-    <TabPanel v-for="(tab, index) in tabs" :key="index" :header="tab.label"></TabPanel>
+  <TabView @tab-change="onTabChange" v-model:active-index="selectedIndex" :model="tabs">
+    <TabPanel v-for="tab in tabs" :key="tab.label">
+      <template #header>
+        <div class="flex items-center space-x-2">
+          <component v-if="tab.icon" :is="tab.icon" class="h-6 w-6" />
+          <span class="whitespace-nowrap">{{ tab.label }}</span>
+        </div>
+      </template>
+    </TabPanel>
   </TabView>
 </template>

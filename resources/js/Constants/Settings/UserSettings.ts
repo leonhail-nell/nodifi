@@ -3,5 +3,3 @@ export const UserSettingsPages = {
   Integrations: 'Integrations',
   Group: 'Group',
 } as const;
-
-export type UserSettingsPagesType = keyof typeof UserSettingsPages;

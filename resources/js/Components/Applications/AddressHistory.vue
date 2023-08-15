@@ -1,0 +1,54 @@
+<script setup lang="ts">
+import { convertMonthsToYearsAndMonths, formatAddress, formatDate } from '@/Services/string';
+import Column from 'primevue/column';
+import ColumnGroup from 'primevue/columngroup';
+import DataTable from 'primevue/datatable';
+import Row from 'primevue/row';
+
+defineProps<{
+  person: App.Data.Applications.PersonData;
+}>();
+
+const OccupancySituation = {
+  Current: 'Current',
+  Previous: 'Previous',
+} as const;
+</script>
+
+<template>
+  <div class="mt-12">
+    <p class="mb-6 text-2xl font-bold">Address History</p>
+
+    <DataTable :value="person.occupancies">
+      <Column field="residentialSituation" header="Situation"></Column>
+      <Column field="address" header="Address">
+        <template #body="{ data }">
+          {{ formatAddress(data.address) }}
+        </template>
+      </Column>
+      <Column field="startDate" header="Start Date">
+        <template #body="{ data }">
+          {{ formatDate('dd/MM/yyyy', data.startDate) }}
+        </template>
+      </Column>
+      <Column field="endDate" header="End Date">
+        <template #body="{ data }">
+          {{
+            data.occupancySituation === OccupancySituation.Current
+              ? OccupancySituation.Current
+              : formatDate('dd/MM/yyyy', data.endDate)
+          }}
+        </template>
+      </Column>
+      <Column field="estimatedTermInMonths" header="Time">
+        <template #body="{ data }"> {{ convertMonthsToYearsAndMonths(data.estimatedTermInMonths) }}</template>
+      </Column>
+      <ColumnGroup type="footer">
+        <Row>
+          <Column footer="Total:" :colspan="4" footer-style="text-align: right" />
+          <Column :footer="convertMonthsToYearsAndMonths(person.totalOccupancyTerm)" />
+        </Row>
+      </ColumnGroup>
+    </DataTable>
+  </div>
+</template>

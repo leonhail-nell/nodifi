@@ -16,6 +16,7 @@ class ApplicationData extends Data
 {
     public function __construct(
         public int $id,
+        public string $guid,
         public string $user,
         public string $ownerFirstname,
         public string $ownerLastname,
@@ -41,6 +42,7 @@ class ApplicationData extends Data
     {
         return new self(
             $application->id,
+            $application->guid,
             $application->owner?->username ?: '',
             $application->owner?->first_name ?: '',
             $application->owner?->last_name ?: '',

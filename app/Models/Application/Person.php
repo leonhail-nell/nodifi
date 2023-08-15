@@ -397,6 +397,11 @@ class Person extends Model implements Nameable
         return Str::of("{$this->first_name} {$this->last_name}")->squish()->toString() ?: null;
     }
 
+    public function fullname(): ?string
+    {
+        return Str::of("{$this->first_name} {$this->middle_name} {$this->last_name}")->squish()->toString() ?: null;
+    }
+
     public function getCurrentOccupancyAttribute(): Occupancy
     {
         return $this->occupancies->first->isCurrent() ?: Occupancy::make();

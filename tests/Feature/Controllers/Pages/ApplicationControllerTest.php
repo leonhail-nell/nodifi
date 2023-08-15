@@ -201,6 +201,59 @@ class ApplicationControllerTest extends TenantedTestCase
             ->assertRedirectToRoute('login');
     }
 
+    /** @test **/
+    public function it_returns_ok_response_for_people_page()
+    {
+        $application = Application::factory()->consumerJoint()->withOccupancies()->create();
+
+        $this->actingAs($this->resolveActor('admin'))
+            ->get(route('inertia.applications.people', [
+                'application' => $application->guid,
+            ]))
+            ->assertOk();
+    }
+
+    public function it_returns_people_on_initial_load()
+    {
+        $application = Application::factory()->consumerJoint()->withOccupancies()->create();
+
+        $this->actingAs($this->resolveActor('admin'))
+            ->get(route('inertia.applications.people', [
+                'application' => $application->guid,
+            ]))
+            ->assertOk()
+            ->assertInertia(fn (AssertableInertia $page) => $page
+                ->component('Applications/PeoplePage')
+                ->has('people')
+            );
+    }
+
+    public function it_returns_application_on_initial_load()
+    {
+        $application = Application::factory()->consumerJoint()->withOccupancies()->create();
+
+        $this->actingAs($this->resolveActor('admin'))
+            ->get(route('inertia.applications.people', [
+                'application' => $application->guid,
+            ]))
+            ->assertOk()
+            ->assertInertia(fn (AssertableInertia $page) => $page
+                ->component('Applications/PeoplePage')
+                ->has('application')
+            );
+    }
+
+    public function it_will_fail_without_occupancy_data()
+    {
+        $application = Application::factory()->consumerJoint()->create();
+
+        $this->actingAs($this->resolveActor('admin'))
+            ->get(route('inertia.applications.people', [
+                'application' => $application->guid,
+            ]))
+            ->assertInertiaHasErrors('application');
+    }
+
     public function listDataProvider(): iterable
     {
         yield 'Drafts' => [

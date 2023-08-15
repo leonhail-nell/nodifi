@@ -1,3 +1,4 @@
+export * from '@/Components/Applications';
 export * from '@/Components/Auth';
 export * from '@/Components/Common';
 export * from '@/Components/Contacts';

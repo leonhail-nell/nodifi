@@ -2,6 +2,10 @@
 
 namespace App\Nodifi\Enum\Kinds;
 
+use App\TypeScriptTransformer\AsConstEnumTransformer;
+use Spatie\TypeScriptTransformer\Attributes\TypeScript;
+use Spatie\TypeScriptTransformer\Attributes\TypeScriptTransformer;
+
 /**
  * @method static self income()
  * @method static self centrelink()
@@ -64,6 +68,8 @@ namespace App\Nodifi\Enum\Kinds;
  * @method static self isSelfEmployed(int|string $value = null)
  * @method static self isBusinessIncome(int|string $value = null)
  */
+#[TypeScript]
+#[TypeScriptTransformer(AsConstEnumTransformer::class)]
 class Income extends Kind
 {
     public function isProperty(): bool

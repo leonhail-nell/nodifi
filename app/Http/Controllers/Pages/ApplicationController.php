@@ -8,6 +8,8 @@ use App\Actions\Applications\GetSubmissions;
 use App\Actions\Applications\GetTotalSubmissions;
 use App\Actions\Applications\ListApplications;
 use App\Actions\Users\GetAccessibleUsers;
+use App\Data\Applications\ApplicationData;
+use App\Data\Applications\PersonData;
 use App\Enums\Applications\ApplicationList;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Pages\Applications\ListArchivedRequest;
@@ -15,6 +17,7 @@ use App\Http\Requests\Pages\Applications\ListDraftsRequest;
 use App\Http\Requests\Pages\Applications\ListLostRequest;
 use App\Http\Requests\Pages\Applications\ListSettledRequest;
 use App\Http\Requests\Pages\Applications\ListSubmissionsRequest;
+use App\Models\Application\Application;
 use App\Nodifi\Enum\Values\ApplicationStatus;
 use Illuminate\Support\Facades\Auth;
 use Inertia\Inertia;
@@ -81,6 +84,21 @@ class ApplicationController extends Controller
         return Inertia::render('Applications/ListArchivedPage', [
             'applications' => fn () => $listApplications($request, ApplicationList::archived),
             'users' => fn () => $getAccessibleUsers(Auth::user()),
+        ]);
+    }
+
+    public function people(Application $application)
+    {
+        $application->load([
+            'people.kind',
+            'people.parentParts.kind',
+            'people.incomes.kind',
+            'people.occupancies.address',
+        ]);
+
+        return Inertia::render('Applications/PeoplePage', [
+            'people' => PersonData::collection($application->people),
+            'application' => ApplicationData::from($application),
         ]);
     }
 }
