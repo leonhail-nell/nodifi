@@ -75,7 +75,7 @@ class PersonFactory extends Factory
             'kind_id' => (string) PersonKind::individual(),
             'first_name' => 'Jane',
             'last_name' => 'Smith',
-            'date_of_birth' => '1990_05_05',
+            'date_of_birth' => '1990-05-05',
             'marital_status' => (string) MaritalStatus::single(),
             'number_of_dependants' => '0',
             'mobile_phone' => '0413688492',

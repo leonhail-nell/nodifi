@@ -27,9 +27,9 @@ class OccupancyData extends Data
     {
         return new self(
             $occupancy->id,
-            OccupancySituation::from($occupancy->occupancy_situation) ?: null,
+            OccupancySituation::tryFrom($occupancy->occupancy_situation),
             ResidentialSituation::from($occupancy->residential_situation),
-            AddressData::from($occupancy->address) ?: null,
+            $occupancy->address ? AddressData::from($occupancy->address) : null,
             $occupancy->start_date ?: null,
             $occupancy->end_date ?: null,
             $occupancy->estimated_term_in_months ?: null,
