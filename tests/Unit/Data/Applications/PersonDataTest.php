@@ -16,6 +16,8 @@ class PersonDataTest extends TenantedTestCase
         $person = Person::factory()->consumerIndividual()->applicant()->create([
             'gender' => 'Lizard',
             'marital_status' => null,
+            'medicare_position_on_card' => null,
+            'comprehensive_credit_score' => null,
         ]);
 
         $personTest = PersonData::from($person);

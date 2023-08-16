@@ -19,7 +19,7 @@ export function formatDate(format: string, date?: string | null): string {
 }
 
 export function convertMonthsToYearsAndMonths(m?: number | null): string {
-  if (!m) return '';
+  if (!m) return '-';
 
   const startDate = new Date();
   const endDate = addMonths(startDate, m);

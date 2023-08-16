@@ -16,6 +16,7 @@ class IncomeDataTest extends TenantedTestCase
         $income = Income::factory()->consumerIndividual()->create([
             'income_situation' => null,
             'employment_on_probation' => null,
+            'estimated_term_in_months' => null,
         ]);
 
         $incomeTest = IncomeData::from($income);
