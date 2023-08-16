@@ -21,8 +21,17 @@ class PersonDataTest extends TenantedTestCase
             'medicare_colour_of_card' => null,
         ]);
 
-        $personTest = PersonData::from($person);
+        $personData = PersonData::from($person);
 
-        $this->assertInstanceOf(PersonData::class, $personTest);
+        $this->assertInstanceOf(PersonData::class, $personData);
+    }
+
+    /** @test */
+    public function it_creates_person_data_with_incomplete_identification()
+    {
+        $person = Person::factory()->consumerIndividual()->withoutIdentification()->create([]);
+        $personData = PersonData::from($person);
+
+        $this->assertInstanceOf(PersonData::class, $personData);
     }
 }
