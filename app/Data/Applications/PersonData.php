@@ -68,7 +68,7 @@ class PersonData extends Data
         return new self(
             $person->id,
             KindData::from($person->kind),
-            KindData::from($person->parentParts()?->first()?->kind) ?: null,
+            KindData::tryFrom($person->parentParts()?->first()?->kind),
             $person->fullname() ?: '',
             $person->mobile_phone ?: '',
             $person->other_phone ?: '',
