@@ -93,7 +93,7 @@ class IncomeData extends Data
             $income->employment_contact_person ?: '',
             $income->employment_contact_phone ?: '',
             $income->contact_person_direct_mobile ?: '',
-            $income->self_employed_date_registered_gst ?: '',
+            $income->self_employed_date_registered_gst ?: null,
             $income->self_employed_gst_registered ?: '',
             $income->income_verification_method ?: '',
             $income->reporting_period ?: '',

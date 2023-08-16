@@ -17,6 +17,7 @@ class IncomeDataTest extends TenantedTestCase
             'income_situation' => null,
             'employment_on_probation' => null,
             'estimated_term_in_months' => null,
+            'self_employed_date_registered_gst' => null,
         ]);
 
         $incomeTest = IncomeData::from($income);
