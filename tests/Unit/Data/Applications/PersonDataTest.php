@@ -18,6 +18,7 @@ class PersonDataTest extends TenantedTestCase
             'marital_status' => null,
             'medicare_position_on_card' => null,
             'comprehensive_credit_score' => null,
+            'medicare_colour_of_card' => null,
         ]);
 
         $personTest = PersonData::from($person);
