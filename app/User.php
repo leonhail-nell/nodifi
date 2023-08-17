@@ -372,7 +372,7 @@ class User extends Authenticatable
     public function name(): Attribute
     {
         return Attribute::make(
-            get: fn ($value) => $this->preferred_name ?? sprintf('%s %s', $this->first_name, $this->last_name)
+            get: fn ($value) => $this->preferred_name ?? trim(sprintf('%s %s', $this->first_name, $this->last_name))
         );
     }
 

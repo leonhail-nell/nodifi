@@ -2,8 +2,8 @@
 
 namespace Tests\Unit\Data;
 
-use App\Nodifi\ModelStore;
 use App\Models\Application\Asset;
+use App\Nodifi\ModelStore;
 use Tests\TestCase;
 
 class ModelStoreTest extends TestCase

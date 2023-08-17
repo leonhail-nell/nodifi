@@ -31,7 +31,7 @@ class UserData extends Data
 
         return new self(
             $user->id,
-            $user->name,
+            $user->name ?: $user->username,
             $user->username,
             $user->email,
             $groups,
