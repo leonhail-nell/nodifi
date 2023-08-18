@@ -46,12 +46,12 @@ class LiabilityTest extends TenantedTestCase
     public function it_identifies_financial_institution_correctly(
         ?string $financialInst,
         ?string $otherInst,
-        ?string $expected
+        string $expected
     ): void {
         $this->assertSame($expected, Liability::factory()->make([
             'financial_institution' => $financialInst,
             'other_institution' => $otherInst,
-        ])->financial_institution);
+        ])->financial_institution_name);
     }
 
     public function creditCardProvider(): array
@@ -75,9 +75,31 @@ class LiabilityTest extends TenantedTestCase
     public function financialInstitutionProvider(): array
     {
         return [
-            'Financial Institution is not Other' => ['AMP', null, 'AMP'],
-            'Financial Institution is Other' => ['Other', 'AMP', 'AMP'],
-            'Both are empty' => [null, null, null],
+            'Financial Institution is not Other' => [
+                'AMP',
+                null,
+                'AMP',
+            ],
+            'Financial Institution is Other' => [
+                'Other',
+                'AMP',
+                'AMP',
+            ],
+            'Financial Institution is Other and not an Enum Value' => [
+                'Other',
+                'Some Obscure Institution',
+                'Some Obscure Institution',
+            ],
+            'Financial Institution is not Other with a Non-empty Other Field' => [
+                'ANZ',
+                'Some Obscure Institution',
+                'ANZ',
+            ],
+            'Both are empty' => [
+                null,
+                null,
+                '',
+            ],
         ];
     }
 }

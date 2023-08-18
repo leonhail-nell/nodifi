@@ -42,7 +42,7 @@ class HandleInertiaRequestsTest extends TenantedTestCase
                 )
                 ->has('user', fn (Assert $user) => $user
                     ->where('id', 1)
-                    ->where('name', ' ')
+                    ->where('name', 'testing.admin')
                     ->where('username', 'testing.admin')
                     ->where('email', 'testing.admin@nodifi.com.au')
                     ->where('groups.0.id', 1)

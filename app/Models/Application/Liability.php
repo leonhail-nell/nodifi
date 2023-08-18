@@ -7,6 +7,7 @@ use App\Models\Application\Concerns\ExternallyIdentifiable;
 use App\Models\Concerns\CastsEnums;
 use App\Models\Model;
 use App\Nodifi\Enum\Kinds\Liability as LiabilityKind;
+use App\Nodifi\Enum\Values\FinancialInstitution;
 use App\Nodifi\Enum\Values\Frequency;
 use App\Nodifi\Support\NormalisePaymentFrequency;
 use Illuminate\Database\Eloquent\Casts\Attribute;
@@ -229,10 +230,12 @@ class Liability extends Model
         return $this->assets()->exists();
     }
 
-    protected function financialInstitution(): Attribute
+    protected function financialInstitutionName(): Attribute
     {
-        return Attribute::make(
-            get: fn ($value) => $value === 'Other' ? $this->other_institution : $value
-        );
+        return Attribute::make(fn ($value) => (
+            $this->financial_institution === FinancialInstitution::other()->value
+                ? $this->other_institution
+                : $this->financial_institution
+        ) ?: '');
     }
 }

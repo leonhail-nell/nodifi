@@ -12,6 +12,7 @@
         "description-other": "Eos amet consequatur et vero libero qui.",
         "end-date": "2014-04-10",
         "financial-institution": "AMP",
+        "financial-institution-name": "AMP",
         "interest-rate": 247539773.34,
         "liability-description": "Laborum votibus necessitatibus.",
         "loan-account-number": "45025204",
@@ -121,6 +122,12 @@
             "The Rock",
             "Westpac",
             null
+          ],
+          "maxLength": 255
+        },
+        "financial-institution-name": {
+          "type": [
+            "string"
           ],
           "maxLength": 255
         },
