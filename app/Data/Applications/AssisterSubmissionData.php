@@ -6,7 +6,6 @@ namespace App\Data\Applications;
 
 use App\Models\Application\AssisterSubmission;
 use DateTimeImmutable;
-use Illuminate\Support\Facades\Date;
 use Spatie\LaravelData\Data;
 
 class AssisterSubmissionData extends Data
@@ -18,8 +17,8 @@ class AssisterSubmissionData extends Data
         public bool $active,
         public string $number,
         public AssisterData $assister,
-        public DateTimeImmutable $createdAt,
-        public DateTimeImmutable $updatedAt,
+        public ?DateTimeImmutable $createdAt,
+        public ?DateTimeImmutable $updatedAt,
     ) {
     }
 
@@ -32,8 +31,8 @@ class AssisterSubmissionData extends Data
             $assisterSubmission->active === 1,
             $assisterSubmission->external_data['sf-application-number'] ?? '',
             AssisterData::from($assisterSubmission->assister),
-            $assisterSubmission->created_at ?: Date::create(1970),
-            $assisterSubmission->updated_at ?: Date::create(1970),
+            $assisterSubmission->created_at,
+            $assisterSubmission->updated_at,
         );
     }
 }

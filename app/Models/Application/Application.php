@@ -1174,6 +1174,11 @@ class Application extends Model
         return $this->assisterSubmissions()?->active()->first();
     }
 
+    public function getActiveLenderSubmission(): ?LenderSubmission
+    {
+        return $this->lenderSubmissions()?->active()->first();
+    }
+
     protected function lender(): Attribute
     {
         return Attribute::make(

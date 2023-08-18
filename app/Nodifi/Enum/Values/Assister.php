@@ -4,6 +4,7 @@ namespace App\Nodifi\Enum\Values;
 
 use App\Jobs\Salesforce\FlowCompleted;
 use App\Jobs\Salesforce\Nectar\FlowCompleted as NectarFlowCompleted;
+use Spatie\TypeScriptTransformer\Attributes\TypeScript;
 
 /**
  * @method static self nectarReferralHub()
@@ -11,6 +12,7 @@ use App\Jobs\Salesforce\Nectar\FlowCompleted as NectarFlowCompleted;
  * @method static self isNectarReferralHub(int|string $value = null)
  * @method static self isNodifiReferralHub(int|string $value = null)
  */
+#[TypeScript]
 class Assister extends Value
 {
     public function flowCompletedClass(): string

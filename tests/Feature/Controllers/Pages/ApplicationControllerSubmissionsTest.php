@@ -15,10 +15,16 @@ class ApplicationControllerSubmissionsTest extends TenantedTestCase
 {
     private array $paginatedDataFields = [
         'id',
-        'user',
+        'ownerUsername',
+        'ownerFirstName',
+        'ownerLastName',
+        'ownerName',
         'name',
         'type',
         'referralType',
+        'referralNumber',
+        'activeLender',
+        'edited',
         'status',
         'stage',
         'target',
@@ -28,8 +34,6 @@ class ApplicationControllerSubmissionsTest extends TenantedTestCase
         'submittedToAssisterAt',
         'submittedToLenderAt',
         'settledAt',
-        'activeAssisterSubmission',
-        'activeLenderSubmission',
     ];
 
     private string $route = 'inertia.applications.submissions';

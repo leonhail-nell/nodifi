@@ -10,6 +10,9 @@ use App\Models\Application\AssisterSubmission;
 use App\Nodifi\Enum\Values\Assister as ValuesAssister;
 use Tests\TestCase;
 
+/**
+ * @group Data
+ */
 class AssisterSubmissionDataTest extends TestCase
 {
     /**

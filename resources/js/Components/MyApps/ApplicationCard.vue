@@ -24,8 +24,8 @@ const indicatorClass = computed(() => {
 });
 
 const applicationOwnerInitials = computed(() => {
-  const initials = props.application.ownerFirstname.charAt(0) + props.application.ownerLastname.charAt(0);
-  return initials === '' ? props.application.user.charAt(0).toUpperCase() : initials;
+  const initials = props.application.ownerFirstName.charAt(0) + props.application.ownerLastName.charAt(0);
+  return initials.length ? initials : props.application.ownerUsername.charAt(0).toUpperCase();
 });
 </script>
 
@@ -84,8 +84,8 @@ const applicationOwnerInitials = computed(() => {
     <div class="pb-4">
       <div class="mb-4 flex items-center justify-between">
         <div class="flex items-center">
-          <div v-if="application.activeAssisterSubmission?.number" class="text-sm text-gray-700">
-            {{ application.activeAssisterSubmission.number }}
+          <div v-if="application.referralNumber" class="text-sm text-gray-700">
+            {{ application.referralNumber }}
           </div>
         </div>
       </div>
@@ -99,18 +99,11 @@ const applicationOwnerInitials = computed(() => {
             alt="sent icon"
           />
           <Logo v-if="application.target === 'Assister'" class="h-6" logo="nodifi_logo" />
-          <ArrowRightIcon
-            v-if="application.activeAssisterSubmission && application.activeLenderSubmission"
-            class="mx-1 h-4 w-4"
-          />
-          <div v-if="application.activeLenderSubmission" class="flex h-6 w-16 items-center">
+          <ArrowRightIcon v-if="application.activeLender && application.referralNumber" class="mx-1 h-4 w-4" />
+          <div v-if="application.activeLender" class="flex h-6 w-16 items-center">
             <Logo
-              v-if="application.activeLenderSubmission"
-              :logo="
-                isLogo(application.activeLenderSubmission.lender.slug)
-                  ? application.activeLenderSubmission.lender.slug
-                  : 'nodifi'
-              "
+              v-if="application.activeLender"
+              :logo="isLogo(application.activeLender) ? application.activeLender : 'nodifi'"
             />
           </div>
         </div>

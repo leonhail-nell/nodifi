@@ -114,4 +114,14 @@ class UserFactory extends Factory
             );
         });
     }
+
+    public function withDefaultGroup()
+    {
+        return $this->afterCreating(function (User $user) {
+            tap(Group::factory()->create(), function ($group) use ($user) {
+                $user->groups()->attach($group);
+                $user->defaultGroup()->associate($group);
+            });
+        });
+    }
 }

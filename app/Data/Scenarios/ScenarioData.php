@@ -6,7 +6,6 @@ namespace App\Data\Scenarios;
 
 use App\Models\Application\Application;
 use DateTimeImmutable;
-use Illuminate\Support\Facades\Date;
 use Spatie\LaravelData\Data;
 
 class ScenarioData extends Data
@@ -15,8 +14,8 @@ class ScenarioData extends Data
         public int $id,
         public string $user,
         public string $name,
-        public DateTimeImmutable $createdAt,
-        public DateTimeImmutable $updatedAt
+        public ?DateTimeImmutable $createdAt,
+        public ?DateTimeImmutable $updatedAt
     ) {
     }
 
@@ -26,8 +25,8 @@ class ScenarioData extends Data
             $application->id,
             $application->owner?->username ?: '',
             $application->leads?->first()?->name ?: '',
-            $application->created_at ?: Date::create(1970),
-            $application->updated_at ?: Date::create(1970)
+            $application->created_at,
+            $application->updated_at
         );
     }
 }

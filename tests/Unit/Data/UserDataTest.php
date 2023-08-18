@@ -28,4 +28,19 @@ class UserDataTest extends TenantedTestCase
             UserData::from($user)->name,
         );
     }
+
+    /**
+     * @test
+     */
+    public function it_creates_a_user_with_group_data(): void
+    {
+        $user = User::factory()
+            ->grouped()
+            ->withDefaultGroup()
+            ->create();
+
+        $this->assertInstanceOf(UserData::class, $data = UserData::from($user));
+        $this->assertCount(2, $data->groups);
+        $this->assertEquals($user->defaultGroup->id, $data->defaultGroup->id);
+    }
 }

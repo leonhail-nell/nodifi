@@ -8,6 +8,7 @@ use App\Models\Application\CreditProposalDisclosure;
 use App\Models\Application\Kind;
 use App\Models\Application\Lead;
 use App\Models\Application\LenderQuoteAlgorithm;
+use App\Models\Application\LenderSubmission;
 use App\Models\Application\Loan;
 use App\Models\Application\Part;
 use App\Models\Application\Person;
@@ -623,6 +624,29 @@ class ApplicationTest extends TenantedTestCase
             'active' => 1,
         ]);
         $this->assertNotNull($application->getActiveAssisterSubmission());
+    }
+
+    /**
+     * @test
+     */
+    public function it_correctly_fetches_the_active_lender_submission(): void
+    {
+        $application = Application::factory()->create();
+        $application->lenderSubmissions()->save(
+            LenderSubmission::factory()->active()->create()
+        );
+
+        $this->assertInstanceOf(LenderSubmission::class, $application->getActiveLenderSubmission());
+    }
+
+    /**
+     * @test
+     */
+    public function it_returns_no_active_lender_submission(): void
+    {
+        $application = Application::factory()->create();
+
+        $this->assertNull($application->getActiveLenderSubmission());
     }
 
     /**

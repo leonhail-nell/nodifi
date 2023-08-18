@@ -6,27 +6,39 @@ namespace Tests\Unit\Data\Applications;
 
 use App\Data\Applications\ApplicationData;
 use App\Models\Application\Application;
-use App\Models\Application\LenderSubmission;
 use Tests\TenantedTestCase;
 
+/**
+ * @group Data
+ */
 class ApplicationDataTest extends TenantedTestCase
 {
     /**
      * @test
      */
-    public function it_creates_data_with_no_active_submissions()
+    public function it_creates_the_data_object(): void
     {
-        $application = Application::factory()
-            ->create();
+        $this->assertInstanceOf(
+            ApplicationData::class,
+            ApplicationData::from(
+                Application::factory()
+                    ->consumerIndividual()
+                    ->settled()
+                    ->create()
+            )
+        );
+    }
 
-        $application->lenderSubmissions()
-            ->save(LenderSubmission::factory()->create());
-
-        $application->assisterSubmissions()
-            ->save(LenderSubmission::factory()->create());
-
-        $data = ApplicationData::from($application);
-
-        $this->assertInstanceOf(ApplicationData::class, $data);
+    /**
+     * @test
+     */
+    public function it_creates_from_empty_model(): void
+    {
+        $this->assertInstanceOf(
+            ApplicationData::class,
+            ApplicationData::from(
+                Application::factory()->create()
+            )
+        );
     }
 }

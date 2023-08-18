@@ -17,10 +17,16 @@ class ApplicationControllerTest extends TenantedTestCase
 
     protected array $paginatedDataFields = [
         'id',
-        'user',
+        'ownerUsername',
+        'ownerFirstName',
+        'ownerLastName',
+        'ownerName',
         'name',
         'type',
         'referralType',
+        'referralNumber',
+        'activeLender',
+        'edited',
         'status',
         'stage',
         'target',
@@ -30,8 +36,6 @@ class ApplicationControllerTest extends TenantedTestCase
         'submittedToAssisterAt',
         'submittedToLenderAt',
         'settledAt',
-        'activeAssisterSubmission',
-        'activeLenderSubmission',
     ];
 
     public function setUp(): void
