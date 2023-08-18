@@ -2,7 +2,7 @@
 
 namespace Tests\Unit\Models;
 
-use App\Enum\Person\Title;
+use App\Enums\Person\Title;
 use App\Models\Application\Application;
 use App\Models\Application\Kind;
 use App\Models\Application\Occupancy;

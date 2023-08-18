@@ -4,7 +4,7 @@ namespace App\Models\Application;
 
 use App\Contracts\Nameable;
 use App\DataTransferObjects\Lender\Person as LenderPerson;
-use App\Enum\Person\Title;
+use App\Enums\Person\Title;
 use App\Models\Concerns\CastsEnums;
 use App\Models\Flex\FlowStatus;
 use App\Models\Model;

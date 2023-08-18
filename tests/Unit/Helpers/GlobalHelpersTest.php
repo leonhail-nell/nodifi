@@ -2,7 +2,7 @@
 
 namespace Tests\Unit\Helpers;
 
-use App\Enum\Person\Title;
+use App\Enums\Person\Title;
 use App\Lenders\Integrations\Westpac\Enum\ApplicantRole;
 use App\Nodifi\Enum\Values\Assister;
 use Illuminate\Support\Str;
