@@ -17,7 +17,7 @@ class PreventAccessFromTenantDomains
 
     public function handle(Request $request, Closure $next): Response
     {
-        if (! in_array($request->getHost(), config('tenancy.central_domains'))) {
+        if (! in_array($request->getHost(), config('tenancy.central_domains')) && ! $request->routeIs('passport.*')) {
             /** @var callable(\Illuminate\Http\Request, \Closure) */
             $abortRequest = static::$abortRequest ?? function ($request, $next) {
                 abort(404);
