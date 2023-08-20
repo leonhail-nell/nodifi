@@ -1,13 +1,16 @@
 <?php
 
 use App\Http\Controllers\Auth;
+use App\Http\Controllers\Pages\AbnLookupController;
 use App\Http\Controllers\Pages\ApplicationController;
+use App\Http\Controllers\Pages\BrokerHubController;
 use App\Http\Controllers\Pages\ContactPageController;
 use App\Http\Controllers\Pages\GlassGuidePageController;
 use App\Http\Controllers\Pages\HomePageController;
 use App\Http\Controllers\Pages\IntegrationsPageController;
 use App\Http\Controllers\Pages\QuoteController;
 use App\Http\Controllers\Pages\ScenarioController;
+use App\Http\Controllers\Pages\ServicingCalculatorController;
 use App\Http\Controllers\Pages\Settings\GroupLogoController;
 use App\Http\Controllers\Pages\Settings\GroupPageController;
 use App\Http\Controllers\Pages\Settings\GroupThemeController;
@@ -16,6 +19,7 @@ use App\Http\Controllers\Pages\Settings\GroupWidgetController;
 use App\Http\Controllers\Pages\Settings\TwoFactorPageController;
 use App\Http\Controllers\Pages\Settings\UserDefaultGroupController;
 use App\Http\Controllers\Pages\Settings\UserPageController;
+use App\Http\Controllers\Pages\SimpleKycController;
 use App\Http\Controllers\Pages\TickFlickController;
 use App\Http\Controllers\PrivacyController;
 use App\Http\Middleware\EncryptCookies;
@@ -51,22 +55,31 @@ Route::middleware(['universal', InitializeTenancyByDomain::class])->group(functi
     )->group(function () {
         // Inertia page routes.
         Route::name('inertia.')->group(function () {
+            // Dashboards.
             Route::get('/home', HomePageController::class)->name('home');
             Route::redirect('/', '/home')->name('index');
             Route::get('/contacts', ContactPageController::class)->name('contacts');
+
+            // Applications.
             Route::resource('scenarios', ScenarioController::class)->only([
                 'index',
             ]);
             Route::resource('quotes', QuoteController::class)->only([
                 'index', 'destroy',
             ]);
-            Route::resource('glasses-guide', GlassGuidePageController::class)->only([
-                'index',
-            ]);
             Route::resource('tickflick', TickFlickController::class)->only([
                 'index',
                 'store',
             ]);
+            Route::get('applications/drafts', [ApplicationController::class, 'drafts'])->name('applications.drafts');
+            Route::get('applications/submissions', [ApplicationController::class, 'submissions'])->name('applications.submissions');
+            Route::get('applications/settled', [ApplicationController::class, 'settled'])->name('applications.settled');
+            Route::get('applications/lost', [ApplicationController::class, 'lost'])->name('applications.lost');
+            Route::get('applications/archived', [ApplicationController::class, 'archived'])->name('applications.archived');
+            Route::get('applications/{application:guid}/people', [ApplicationController::class, 'people'])->name('applications.people');
+            Route::get('applications/{application:guid}', [ApplicationController::class, 'show'])->name('applications.show');
+
+            // Settings.
             Route::name('settings.')->group(function () {
                 Route::resource('settings/integrations', IntegrationsPageController::class)
                     ->only(['index', 'destroy', 'update', 'store'])
@@ -89,12 +102,12 @@ Route::middleware(['universal', InitializeTenancyByDomain::class])->group(functi
                 Route::delete('settings/user/two-factor-authentication', [TwoFactorPageController::class, 'delete'])->name('user.two-factor-authentication.delete');
             });
 
-            Route::get('applications/drafts', [ApplicationController::class, 'drafts'])->name('applications.drafts');
-            Route::get('applications/submissions', [ApplicationController::class, 'submissions'])->name('applications.submissions');
-            Route::get('applications/settled', [ApplicationController::class, 'settled'])->name('applications.settled');
-            Route::get('applications/lost', [ApplicationController::class, 'lost'])->name('applications.lost');
-            Route::get('applications/archived', [ApplicationController::class, 'archived'])->name('applications.archived');
-            Route::get('applications/{application:guid}/people', [ApplicationController::class, 'people'])->name('applications.people');
+            // Tools.
+            Route::get('glass-guide', GlassGuidePageController::class)->name('glass-guide');
+            Route::get('abn-lookup', AbnLookupController::class)->name('abn-lookup');
+            Route::get('broker-hub', BrokerHubController::class)->name('broker-hub');
+            Route::get('servicing-calculator', ServicingCalculatorController::class)->name('servicing-calculator');
+            Route::get('simplekyc', SimpleKycController::class)->name('simplekyc');
         });
 
         // Sanctum API routes.

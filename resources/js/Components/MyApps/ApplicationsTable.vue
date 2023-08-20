@@ -1,18 +1,16 @@
 <script setup lang="ts">
-import { DropdownMenu, Filters } from '@/Components';
+import { Filters } from '@/Components';
 import { useErrors, usePaginatedReloads } from '@/Composables';
 import { formatDate } from '@/Services/string';
 import type { Paginator } from '@/Types';
 import Column from 'primevue/column';
 import DataTable from 'primevue/datatable';
-import type { MenuItem } from 'primevue/menuitem';
 import { onMounted } from 'vue';
 
 withDefaults(
   defineProps<{
     applications: Paginator<App.Data.Applications.ApplicationData>;
     users: Array<App.Data.UserListData>;
-    items: Array<MenuItem>;
     hideSubmitted?: boolean;
     hideArchived?: boolean;
   }>(),
@@ -105,9 +103,9 @@ function onClearFilter() {
       <template #body="slotProps">{{ formatDate('dd / MM / yy', slotProps.data.archivedAt) }}</template>
     </Column>
     <Column>
-      <template #body>
+      <template #body="slotProps">
         <div class="flex justify-end">
-          <DropdownMenu :items="items" />
+          <slot name="menu" :application="slotProps.data"></slot>
         </div>
       </template>
     </Column>

@@ -205,7 +205,9 @@ class ApplicationControllerTest extends TenantedTestCase
             ->assertRedirectToRoute('login');
     }
 
-    /** @test **/
+    /**
+     * @test
+     */
     public function it_returns_ok_response_for_people_page()
     {
         $application = Application::factory()->consumerJoint()->withOccupancies()->create();
@@ -217,6 +219,9 @@ class ApplicationControllerTest extends TenantedTestCase
             ->assertOk();
     }
 
+    /**
+     * @test
+     */
     public function it_returns_people_on_initial_load()
     {
         $application = Application::factory()->consumerJoint()->withOccupancies()->create();
@@ -232,6 +237,9 @@ class ApplicationControllerTest extends TenantedTestCase
             );
     }
 
+    /**
+     * @test
+     */
     public function it_returns_application_on_initial_load()
     {
         $application = Application::factory()->consumerJoint()->withOccupancies()->create();
@@ -247,7 +255,10 @@ class ApplicationControllerTest extends TenantedTestCase
             );
     }
 
-    public function it_will_fail_without_occupancy_data()
+    /**
+     * @test
+     */
+    public function it_will_not_fail_without_occupancy_data()
     {
         $application = Application::factory()->consumerJoint()->create();
 
@@ -255,7 +266,31 @@ class ApplicationControllerTest extends TenantedTestCase
             ->get(route('inertia.applications.people', [
                 'application' => $application->guid,
             ]))
-            ->assertInertiaHasErrors('application');
+            ->assertOk()
+            ->assertInertia(fn (AssertableInertia $page) => $page
+                ->component('Applications/PeoplePage')
+                ->has('application')
+            );
+    }
+
+    /**
+     * @test
+     */
+    public function it_renders_application_edit_page(): void
+    {
+        $application = Application::factory()
+            ->consumerIndividual()
+            ->draft()
+            ->create();
+
+        $this->actingAs($this->resolveActor('admin'))
+            ->get(route('inertia.applications.show', $application->guid))
+            ->assertOk()
+            ->assertInertia(fn (AssertableInertia $page) => $page
+                ->component('Applications/ApplicationPage')
+                ->where('guid', $application->guid)
+                ->has('nodifiCloudAccessToken')
+            );
     }
 
     public function listDataProvider(): iterable

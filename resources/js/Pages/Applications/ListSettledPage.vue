@@ -10,11 +10,6 @@ defineProps<{
 
 <template>
   <Page title="Settled Applications" tab="Settled">
-    <ApplicationsTable
-      hide-archived
-      :applications="applications"
-      :users="users"
-      :items="[{ label: 'Print' }, { label: 'Copy' }, { label: 'Files' }, { label: 'Archive' }, { label: 'Messages' }]"
-    />
+    <ApplicationsTable hide-archived :applications="applications" :users="users" />
   </Page>
 </template>

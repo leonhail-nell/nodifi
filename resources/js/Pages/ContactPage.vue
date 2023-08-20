@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import { ContactCard } from '@/Components';
 import { DefaultLayout } from '@/Layouts';
 import { Head } from '@inertiajs/vue3';
 

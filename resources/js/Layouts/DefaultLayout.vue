@@ -124,7 +124,7 @@ onMounted(() => {
                   <NavItem
                     @clicked="({ id }) => (selectedNavItem = id)"
                     :item="item"
-                    v-for="item in toolConfig(tenant.nodifiCloudUrl)"
+                    v-for="item in toolConfig()"
                     :key="item.label"
                     :selected="selectedNavItem"
                   />

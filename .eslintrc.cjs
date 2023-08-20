@@ -32,5 +32,7 @@ module.exports = {
     'vue/multi-word-component-names': 'off', // Low risk and prevents short component names
     'vue/no-multiple-template-root': 'off', // Not compatible with Inertia.
     'no-undef': 'off', // Not needed as typechecks pick this up.
+    'padded-blocks': ['error', 'never'],
+    'brace-style': ['error', '1tbs']
   },
 };

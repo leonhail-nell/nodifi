@@ -140,11 +140,11 @@ function navConfig(cloudUrl: string): NavItemType[] {
   ];
 }
 
-function toolConfig(cloudUrl: string): NavItemType[] {
+function toolConfig(): NavItemType[] {
   return [
     {
       id: '5',
-      href: route('inertia.glasses-guide.index'),
+      href: route('inertia.glass-guide'),
       linkElement: Link,
       label: "Glass's Guide",
       children: [],
@@ -152,32 +152,32 @@ function toolConfig(cloudUrl: string): NavItemType[] {
     },
     {
       id: '6',
-      href: `${cloudUrl}/nodifi/abn-lookup`,
-      linkElement: 'a',
+      href: route('inertia.abn-lookup'),
+      linkElement: Link,
       label: 'ABN Lookup',
       children: [],
       icon: MagnifyingGlassIcon,
     },
     {
       id: '7',
-      href: `${cloudUrl}/nodifi/bible`,
-      linkElement: 'a',
-      label: 'Nodifi Knowledge',
+      href: route('inertia.broker-hub'),
+      linkElement: Link,
+      label: 'Broker Hub',
       children: [],
       icon: AcademicCapIcon,
     },
     {
       id: '8',
-      href: `${cloudUrl}/nodifi/servicing-calculator`,
-      linkElement: 'a',
+      href: route('inertia.servicing-calculator'),
+      linkElement: Link,
       label: 'Servicing Calculator',
       children: [],
       icon: CalculatorIcon,
     },
     {
       id: '9',
-      href: `${cloudUrl}/nodifi/simplekyc`,
-      linkElement: 'a',
+      href: route('inertia.simplekyc'),
+      linkElement: Link,
       label: 'SimpleKYC',
       children: [],
       icon: BookOpenIcon,

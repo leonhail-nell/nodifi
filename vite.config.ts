@@ -13,6 +13,11 @@ export default defineConfig({
       '~': '/node_modules',
     },
   },
+  test: {
+    include: [
+      'resources/test/**/*.{test,spec}.?(c|m)[jt]s?(x)',
+    ],
+  },
   plugins: [
     laravel({
       publicDirectory: './public',

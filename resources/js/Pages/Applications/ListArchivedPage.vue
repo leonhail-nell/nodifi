@@ -10,6 +10,6 @@ defineProps<{
 
 <template>
   <Page title="Archived Applications" tab="Archived">
-    <ApplicationsTable :applications="applications" :users="users" :items="[{ label: 'Unarchive' }]" />
+    <ApplicationsTable :applications="applications" :users="users" />
   </Page>
 </template>

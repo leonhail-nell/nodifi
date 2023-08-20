@@ -23,17 +23,19 @@
     "noEmit": true,
     "types": ["unplugin-vue-define-options/macros-global", "vite/client", "@types/node", "@types/ziggy-js"],
     "paths": {
-      "@/*": ["./resources/js/*"]
+      "@/*": ["./resources/js/*"],
+      "@test/*": ["./resources/test/*"]
     },
     "baseUrl": ".",
-    "rootDir": "./resources/js/",
+    "rootDir": "./resources/",
     "outDir": "./public/js"
   },
-  "typeRoots": ["./node_modules/@types", "resources/ts/types"],
+  "typeRoots": ["./node_modules/@types", "resources/js/Types"],
   "include": [
     "resources/js/**/*.ts",
     "resources/js/**/*.d.ts",
-    "resources/js/**/*.vue"
+    "resources/js/**/*.vue",
+    "resources/test/**/*.ts"
   ],
   "exclude": ["node_modules", "public"]
 }

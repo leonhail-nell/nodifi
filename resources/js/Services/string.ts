@@ -41,3 +41,42 @@ export function formatAddress(address: App.Data.Applications.AddressData): strin
     address.suburb + ','
   } ${address.state + ','} ${address.country + ','} ${address.postcode}`;
 }
+
+/**
+ * Returns the characters after the first occurrence of a string.
+ */
+export function after(str: string, search: string): string {
+  if (str.indexOf(search) < 0) {
+    return '';
+  }
+
+  return str.substring(str.indexOf(search) + search.length);
+}
+
+/**
+ * Returns the characters before the first occurrence of a string.
+ */
+export function before(str: string, search: string): string {
+  if (str.indexOf(search) < 0) {
+    return str;
+  }
+
+  return str.substring(0, str.indexOf(search));
+}
+
+/**
+ * Trims the characters from the beginning and end of a string.
+ */
+export function trim(str: string, ...characters: string[]): string {
+  for (const character of characters) {
+    if (str.indexOf(character) === 0) {
+      return trim(after(str, character), ...characters);
+    }
+
+    if (str.indexOf(character) === str.length - character.length) {
+      return trim(str.substring(0, str.length - character.length), ...characters);
+    }
+  }
+
+  return str;
+}

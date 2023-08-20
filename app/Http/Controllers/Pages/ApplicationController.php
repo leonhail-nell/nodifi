@@ -19,11 +19,20 @@ use App\Http\Requests\Pages\Applications\ListSettledRequest;
 use App\Http\Requests\Pages\Applications\ListSubmissionsRequest;
 use App\Models\Application\Application;
 use App\Nodifi\Enum\Values\ApplicationStatus;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Inertia\Inertia;
 
 class ApplicationController extends Controller
 {
+    public function show(Request $request, Application $application)
+    {
+        return Inertia::render('Applications/ApplicationPage', [
+            'nodifiCloudAccessToken' => $request->user()->createToken('embed')->accessToken,
+            'guid' => $application->guid,
+        ]);
+    }
+
     public function submissions(
         ListSubmissionsRequest $request,
         GetSubmissions $getSubmissions,
