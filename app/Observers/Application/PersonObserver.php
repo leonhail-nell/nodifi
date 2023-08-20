@@ -11,7 +11,10 @@ class PersonObserver
     public function updated(Person $person): void
     {
         $changed = $person->getDirty();
-        $changed['phone'] = $changed['mobile_phone'] ?? $changed['other_phone'] ?? null;
+
+        if (isset($changed['mobile_phone']) || isset($changed['other_phone'])) {
+            $changed['phone'] = isset($changed['mobile_phone']) ? $changed['mobile_phone'] : $changed['other_phone'];
+        }
 
         if ($person->privacyDisclosure?->willBeVoid($changed)) {
             $person->privacyDisclosure->void();

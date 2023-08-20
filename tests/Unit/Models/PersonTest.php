@@ -312,6 +312,18 @@ class PersonTest extends TenantedTestCase
         $this->assertTrue($person->privacyDisclosure()->doesntExist());
     }
 
+    /** @test */
+    public function it_will_not_void_privacy_disclosure_if_other_details_change()
+    {
+        $person = Person::factory()->has(PrivacyDisclosure::factory()->current())->create();
+
+        $person->update([
+            'date_of_birth' => '1970-01-01',
+        ]);
+
+        $this->assertTrue($person->privacyDisclosure()->exists());
+    }
+
     public function personTitleProvider(): iterable
     {
         yield 'Male - Unmarried' => [
