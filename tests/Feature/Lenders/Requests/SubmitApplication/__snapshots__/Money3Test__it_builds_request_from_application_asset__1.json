@@ -245,30 +245,6 @@
     },
     "expenses": [
         {
-            "amount": 2000,
-            "expenseType": "Mortgage\/Rent",
-            "frequency": "Weekly",
-            "isCurrent": true
-        },
-        {
-            "amount": 5860,
-            "expenseType": "Credit Cards",
-            "frequency": "Monthly",
-            "isCurrent": true
-        },
-        {
-            "amount": 800,
-            "expenseType": "Mortgage\/Rent",
-            "frequency": "Fortnightly",
-            "isCurrent": true
-        },
-        {
-            "amount": 2000,
-            "expenseType": "Mortgage\/Rent",
-            "frequency": "Weekly",
-            "isCurrent": true
-        },
-        {
             "amount": 300,
             "expenseType": "Food and Entertainment",
             "frequency": "Monthly",
@@ -308,6 +284,30 @@
             "amount": 200,
             "expenseType": "Other Expenses",
             "frequency": "Monthly",
+            "isCurrent": true
+        },
+        {
+            "amount": 2000,
+            "expenseType": "Mortgage\/Rent",
+            "frequency": "Weekly",
+            "isCurrent": true
+        },
+        {
+            "amount": 5860,
+            "expenseType": "Credit Cards",
+            "frequency": "Monthly",
+            "isCurrent": true
+        },
+        {
+            "amount": 800,
+            "expenseType": "Mortgage\/Rent",
+            "frequency": "Fortnightly",
+            "isCurrent": true
+        },
+        {
+            "amount": 2000,
+            "expenseType": "Mortgage\/Rent",
+            "frequency": "Weekly",
             "isCurrent": true
         }
     ],

@@ -4,6 +4,7 @@ namespace Tests\Unit\Lenders\Money3\Mapping;
 
 use App\Lenders\Integrations\Money3\DataTransferObjects\SubmitApplication;
 use App\Lenders\Integrations\Money3\Enum\LoanType;
+use App\Models\Application\Expense;
 use App\Nodifi\Enum\Kinds\Purchase as PurchaseKind;
 use App\Nodifi\Enum\Values\LoanType as NodifiLoanType;
 use App\Nodifi\Enum\Values\PersonalLoanReason;
@@ -112,6 +113,21 @@ final class SubmitApplicationTest extends ApplicationSubmissionTest
         $submitApp = SubmitApplication::fromModel($this->application)->toArray();
 
         $this->assertArrayNotHasKey('security', $submitApp);
+    }
+
+    /** @test */
+    public function it_should_return_expenses_even_having_living_expenses_only()
+    {
+        $this->application->expenses()->delete();
+
+        $expense = $this->application->primaryApplicant()->expenses()->save(
+            Expense::factory()->livingExpenses()->create()
+        );
+        $this->application->expenses()->save($expense);
+
+        $submitApp = SubmitApplication::fromModel($this->application)->toArray();
+
+        $this->assertNotEmpty($submitApp['expenses']);
     }
 
     public function loanTypeProvider(): iterable

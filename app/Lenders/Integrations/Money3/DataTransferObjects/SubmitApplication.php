@@ -81,7 +81,7 @@ final class SubmitApplication extends DataTransferObject
             'assets' => self::mapAssets($application),
             'liabilities' => self::mapLiabilities($application),
             'incomes' => self::mapIncomes($application),
-            'expenses' => self::mapExpenses($application),
+            'expenses' => self::mapLivingExpenses($application),
             'security' => ! $purchase->isOtherEquipment()
                     ? SecurityVehicle::fromModel($purchase)
                     : null,
@@ -186,7 +186,6 @@ final class SubmitApplication extends DataTransferObject
             ->reject->isLivingExpenses()
             ->map(fn (ExpenseModel $expense) => Expense::fromModel($expense))
             ->values()
-            ->merge(static::mapLivingExpenses($application))
             ->toArray();
     }
 
@@ -214,6 +213,7 @@ final class SubmitApplication extends DataTransferObject
                 ->setId($livingExpense->id, $type)
                 ->setAmount($amounts->filter()->bcsum())
                 ->setExpenseType($type))
+            ->merge(static::mapExpenses($application))
             ->values()
             ->toArray();
     }
