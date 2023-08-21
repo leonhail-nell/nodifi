@@ -8,7 +8,9 @@ use Spatie\Enum\Enum;
 
 /**
  * @method static self entity()
+ * @method static self individual()
  * @method static bool isEntity(int|string $value = null)
+ * @method static bool isIndividual(int|string $value = null)
  */
 class ApplicantType extends Enum
 {
@@ -16,6 +18,7 @@ class ApplicantType extends Enum
     {
         return [
             'entity' => 'Entity',
+            'individual' => 'Individual',
         ];
     }
 }

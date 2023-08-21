@@ -5,6 +5,8 @@ declare(strict_types=1);
 namespace App\Lenders\Integrations\Pepper\DataTransferObjects\Commercial\Fields;
 
 use App\DataTransferObjects\Lender\Contracts\BuildsFromAttributes;
+use App\Lenders\Integrations\Pepper\Enum\Commercial\Title;
+use App\Lenders\Integrations\Pepper\Enum\Commercial\YesNo;
 use App\Lenders\Integrations\Pepper\Enum\IndustryType;
 use Spatie\DataTransferObject\DataTransferObject;
 
@@ -16,12 +18,30 @@ class Business extends DataTransferObject implements BuildsFromAttributes
 
     public ?IndustryType $previousIndustry;
 
+    public ?Title $title;
+
+    public ?string $firstName;
+
+    public ?string $lastName;
+
+    public ?string $mobile;
+
+    public ?string $email;
+
+    public ?YesNo $isAuthorisedSignatory;
+
     public static function fromAttribute(mixed $lender, array $parameters): self
     {
         return new static([
             'industry' => IndustryType::tryFrom($lender['industry'] ?? null),
             'mainBusinessActivity' => $parameters['nature_of_business'] ?? null,
             'previousIndustry' => IndustryType::tryFrom($lender['previousIndustry'] ?? null),
+            'isAuthorisedSignatory' => ($lender['isAuthorisedSignatory'] ?? null) ? YesNo::tryFrom($lender['isAuthorisedSignatory']) : null,
+            'title' => ($lender['title'] ?? null) ? Title::tryFrom($lender['title']) : null,
+            'firstName' => $lender['firstName'] ?? null,
+            'lastName' => $lender['lastName'] ?? null,
+            'mobile' => $lender['mobile'] ?? null,
+            'email' => $lender['email'] ?? null,
         ]);
     }
 
@@ -31,9 +51,11 @@ class Business extends DataTransferObject implements BuildsFromAttributes
      */
     public function toArray(): array
     {
-        return array_of_strings(parent::toArray(), only: [
-            'industry',
-            'previousIndustry',
-        ]);
+        return [
+            'isAuthorisedSignatory' => $this->isAuthorisedSignatory->value,
+            'industry' => (string) $this->industry,
+            'previousIndustry' => (string) $this->previousIndustry,
+            'title' => $this->title->value,
+        ];
     }
 }

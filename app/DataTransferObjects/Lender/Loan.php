@@ -9,6 +9,7 @@ use App\Lenders\Integrations\FinanceOne\DataTransferObjects\Fields\Loan as Finan
 use App\Lenders\Integrations\Macquarie\DataTransferObjects\Fields\Loan as MacquarieLoan;
 use App\Lenders\Integrations\Money3\DataTransferObjects\Fields\Loan as Money3Loan;
 use App\Lenders\Integrations\MoneyPlace\DataTransferObjects\Fields\Loan as MoneyPlaceLoan;
+use App\Lenders\Integrations\Pepper\DataTransferObjects\Commercial\Fields\Loan as PepperLoan;
 
 /**
  * @see \App\Models\Application\Loan
@@ -22,4 +23,6 @@ class Loan extends Lender
     public Money3Loan $money3;
 
     public MoneyPlaceLoan $moneyPlace;
+
+    public PepperLoan $pepper;
 }

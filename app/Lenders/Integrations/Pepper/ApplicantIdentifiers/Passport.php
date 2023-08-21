@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace App\Lenders\Integrations\Pepper\DataTransferObjects\Consumer\Applicant;
+namespace App\Lenders\Integrations\Pepper\ApplicantIdentifiers;
 
 use App\Lenders\Integrations\Pepper\DataTransferObjects\DataTransferObject;
 use App\Models\Application\Person;

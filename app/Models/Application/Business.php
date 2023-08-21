@@ -274,4 +274,9 @@ class Business extends Model
     {
         return $this->parentParts?->contains('kind_id', PartKind::partner());
     }
+
+    public function hasABNorACN(): bool
+    {
+        return Str::of($this->abn_number)->isNotEmpty() || Str::of($this->acn_number)->isNotEmpty();
+    }
 }

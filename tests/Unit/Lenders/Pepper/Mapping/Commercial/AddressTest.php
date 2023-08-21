@@ -27,8 +27,8 @@ class AddressTest extends TenantedTestCase
     {
         $addressModel = AddressModel::factory()->for(Application::factory())->business()->create();
 
-        tap(Address::fromAddress($addressModel), function (Address $address) use ($addressModel) {
-            $this->assertSame($addressModel->external_identifier, $address->addressId);
+        tap(Address::fromAddress($addressModel), function (Address $address) {
+            $this->assertNotEmpty($address->addressId);
             $this->assertTrue($address->postalAddressSameAsTrading);
             $this->assertTrue($address->registeredAddressSameAsTrading);
             $this->assertTrue(Str::of('Australia')->toCountryCode()->is($address->countryCode));
@@ -46,8 +46,8 @@ class AddressTest extends TenantedTestCase
     {
         $addressModel = AddressModel::factory()->for(Application::factory())->newZealand()->create();
 
-        tap(Address::fromAddress($addressModel), function (Address $address) use ($addressModel) {
-            $this->assertSame($addressModel->external_identifier, $address->addressId);
+        tap(Address::fromAddress($addressModel), function (Address $address) {
+            $this->assertNotEmpty($address->addressId);
             $this->assertTrue(Str::of('New Zealand')->toCountryCode()->is($address->countryCode));
 
             EnumAssertions::assertSameEnum(State::INT(), $address->state);
@@ -67,8 +67,8 @@ class AddressTest extends TenantedTestCase
 
         $this->assertNull($addressModel->country);
 
-        tap(Address::fromAddress($addressModel), function (Address $address) use ($addressModel) {
-            $this->assertSame($addressModel->external_identifier, $address->addressId);
+        tap(Address::fromAddress($addressModel), function (Address $address) {
+            $this->assertNotEmpty($address->addressId);
             $this->assertTrue(Str::of('Australia')->toCountryCode()->is($address->countryCode));
 
             $this->assertMatchesJsonSnapshot(Arr::except($address->toArray(), [

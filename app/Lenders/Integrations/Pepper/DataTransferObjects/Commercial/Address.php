@@ -7,6 +7,7 @@ namespace App\Lenders\Integrations\Pepper\DataTransferObjects\Commercial;
 use App\Lenders\Integrations\Pepper\DataTransferObjects\Address as BaseAddress;
 use App\Lenders\Integrations\Pepper\Enum\State;
 use App\Models\Application\Address as AddressModel;
+use Illuminate\Support\Str;
 
 class Address extends BaseAddress
 {
@@ -17,7 +18,7 @@ class Address extends BaseAddress
     public static function fromAddress(AddressModel $address): static
     {
         return new static([
-            'addressId' => $address->external_identifier,
+            'addressId' => Str::ulid()->toBase58(),
             'addressLine1' => $address->address_line1,
             'countryCode' => $address->country,
             'postcode' => $address->postcode,

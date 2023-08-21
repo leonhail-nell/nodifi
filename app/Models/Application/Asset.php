@@ -3,6 +3,7 @@
 namespace App\Models\Application;
 
 use App\Contracts\Nameable;
+use App\Models\Application\Concerns\ExternallyIdentifiable;
 use App\Models\Concerns\CastsEnums;
 use App\Models\Model;
 use App\Nodifi\Enum\Kinds\Asset as AssetKind;
@@ -15,6 +16,7 @@ use Illuminate\Database\Eloquent\Relations\MorphToMany;
 class Asset extends Model implements Nameable
 {
     use CastsEnums;
+    use ExternallyIdentifiable;
     use HasFactory;
 
     // foreign key name

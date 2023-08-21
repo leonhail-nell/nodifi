@@ -23,8 +23,6 @@ final class Liability extends DataTransferObject
 
     public ?string $financier;
 
-    public string $liabilityId;
-
     public Money $limit;
 
     public Money $outstandingAmount;
@@ -44,7 +42,7 @@ final class Liability extends DataTransferObject
         ]));
     }
 
-    public static function fromModel(NodifiLiability $liability): self
+    public static function fromLiability(NodifiLiability $liability): self
     {
         return new self([
             'description' => $liability->liability_description,
@@ -54,9 +52,9 @@ final class Liability extends DataTransferObject
                     $expense->payment_amount ?: 0,
                 )->toMonthly()
             ),
-            'expenseFrequency' => Frequency::fromNodifi($liability->expenses->first()->payment_frequency),
+            'expenseFrequency' => Frequency::fromNodifi($liability->expenses->first()?->payment_frequency),
             'financier' => $liability->financial_institution,
-            'liabilityId' => $liability->id,
+            'liabilityId' => $liability->external_identifier,
             'limit' => $liability->credit_limit,
             'outstandingAmount' => $liability->amount_owing,
             'type' => LiabilityType::fromNodifi($liability->liability_kind),

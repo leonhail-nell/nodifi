@@ -13,6 +13,7 @@ use App\Lenders\Integrations\Pepper\Enum\SupplierType;
 use App\Models\Application\Application;
 use App\Models\Application\Asset as AssetModel;
 use App\Models\Application\Business;
+use App\Models\Application\Part;
 use App\Models\Application\Purchase;
 
 class SubmitApplication extends DataTransferObject
@@ -44,6 +45,9 @@ class SubmitApplication extends DataTransferObject
     /** @var \App\Lenders\Integrations\Pepper\DataTransferObjects\Commercial\Asset[]|null */
     public ?array $assets;
 
+    /** @var \App\Lenders\Integrations\Pepper\DataTransferObjects\Commercial\AdditionalApplicant[]|null */
+    public ?array $additionalApplicants;
+
     public bool $brokerDeclaration;
 
     public bool $privacyFlag;
@@ -69,9 +73,11 @@ class SubmitApplication extends DataTransferObject
             'brokersReference' => $application->guid,
             'applicationNo' => static::getApplicationNo($application),
             'supplierType' => SupplierType::fromNodifi($application->loan->sale_type),
+            'applicationType' => $application->loan->lender->pepper->applicationType,
             'riskTier' => RiskTier::tryFrom($application->loan->lender_pepper_risk_tier),
             'primaryApplicant' => PrimaryApplicant::fromApplication($application),
-            'assets' => static::getAssets($application),
+            'additionalApplicants' => static::getEntities($application),
+            'assets' => [Asset::fromPurchase($application->purchases->first())],
             'financialDetails' => FinancialDetails::fromLoan($application->loan),
             'paymentDetails' => PaymentDetails::fromLoan($application->loan),
             'brokerDeclaration' => static::$terms->brokerDeclaration,
@@ -130,12 +136,15 @@ class SubmitApplication extends DataTransferObject
         return $application->lenderSubmissions->last()?->external_reference;
     }
 
-    private static function getAssets(Application $application): array
+    private static function getEntities(Application $application): ?array
     {
-        return $application
-            ->purchases
-            ->map(fn (Purchase $purchase) => Asset::fromPurchase($purchase))
-            ->values()
-            ->toArray();
+        return $application->isCommercialIndividual()
+            ? [AdditionalApplicant::fromPerson($application->primaryApplicant())]
+            : $application
+                ->parts
+                ->reject->isIndividualApplicant()
+                ->map(fn (Part $part) => AdditionalApplicant::fromPart($part))
+                ->values()
+                ->toArray();
     }
 }

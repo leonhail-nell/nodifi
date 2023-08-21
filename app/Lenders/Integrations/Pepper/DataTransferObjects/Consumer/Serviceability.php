@@ -189,7 +189,7 @@ final class Serviceability extends DataTransferObject
     {
         return $application
             ->assets
-            ->map(fn (Asset $asset) => ApplicantAsset::fromModel($asset))
+            ->map(fn (Asset $asset) => ApplicantAsset::fromAsset($asset))
             ->values()
             ->toArray();
     }
@@ -201,7 +201,7 @@ final class Serviceability extends DataTransferObject
     {
         return $application
             ->liabilities
-            ->map(fn (Liability $liability) => PepperLiability::fromModel($liability))
+            ->map(fn (Liability $liability) => PepperLiability::fromLiability($liability))
             ->values()
             ->toArray();
     }

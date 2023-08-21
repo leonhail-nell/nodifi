@@ -28,12 +28,12 @@ final class ApplicantAsset extends DataTransferObject
         ]));
     }
 
-    public static function fromModel(Asset $asset): self
+    public static function fromAsset(Asset $asset): self
     {
         $type = ApplicantAssetType::fromNodifi($asset->asset_kind);
 
         return new self([
-            'applicantAssetId' => $asset->id,
+            'applicantAssetId' => $asset->external_identifier,
             'type' => $type,
             'value' => $asset->asset_value,
             'description' => $type?->isOther() ? $asset->asset_kind->label : null,

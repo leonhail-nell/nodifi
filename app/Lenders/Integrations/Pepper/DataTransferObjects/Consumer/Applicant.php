@@ -4,12 +4,12 @@ declare(strict_types=1);
 
 namespace App\Lenders\Integrations\Pepper\DataTransferObjects\Consumer;
 
+use App\Lenders\Integrations\Pepper\ApplicantIdentifiers\DriversLicence;
+use App\Lenders\Integrations\Pepper\ApplicantIdentifiers\IdCard;
+use App\Lenders\Integrations\Pepper\ApplicantIdentifiers\OtherName;
+use App\Lenders\Integrations\Pepper\ApplicantIdentifiers\Passport;
 use App\Lenders\Integrations\Pepper\DataTransferObjects\Consumer\Applicant\ApplicantNccp;
-use App\Lenders\Integrations\Pepper\DataTransferObjects\Consumer\Applicant\DriversLicence;
 use App\Lenders\Integrations\Pepper\DataTransferObjects\Consumer\Applicant\Employment;
-use App\Lenders\Integrations\Pepper\DataTransferObjects\Consumer\Applicant\IdCard;
-use App\Lenders\Integrations\Pepper\DataTransferObjects\Consumer\Applicant\OtherName;
-use App\Lenders\Integrations\Pepper\DataTransferObjects\Consumer\Applicant\Passport;
 use App\Lenders\Integrations\Pepper\DataTransferObjects\DataTransferObject;
 use App\Lenders\Integrations\Pepper\Enum\Gender;
 use App\Lenders\Integrations\Pepper\Enum\MaritalStatus;

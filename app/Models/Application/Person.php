@@ -5,6 +5,7 @@ namespace App\Models\Application;
 use App\Contracts\Nameable;
 use App\DataTransferObjects\Lender\Person as LenderPerson;
 use App\Enums\Person\Title;
+use App\Models\Application\Concerns\ExternallyIdentifiable;
 use App\Models\Concerns\CastsEnums;
 use App\Models\Flex\FlowStatus;
 use App\Models\Model;
@@ -25,6 +26,7 @@ use Illuminate\Support\Str;
 class Person extends Model implements Nameable
 {
     use CastsEnums;
+    use ExternallyIdentifiable;
     use HasFactory;
 
     // foreign key name

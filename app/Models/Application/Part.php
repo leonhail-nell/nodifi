@@ -4,6 +4,7 @@ namespace App\Models\Application;
 
 use App\Models\Concerns\CastsEnums;
 use App\Models\Model;
+use App\Nodifi\Enum\ApplicantType;
 use App\Nodifi\Enum\Kinds\Part as PartKind;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -90,5 +91,27 @@ class Part extends Model
     public function getKindTypeAttribute(): ?PartKind
     {
         return $this->getEnum(PartKind::class, $this->kind_id);
+    }
+
+    public function isPeople(): bool
+    {
+        return $this->child_partable_type === ApplicantType::person()->value;
+    }
+
+    public function isBusiness(): bool
+    {
+        return $this->child_partable_type === ApplicantType::business()->value;
+    }
+
+    public function isIndividualApplicant(): bool
+    {
+        return in_array(
+            $this->kind_type,
+            [
+                PartKind::beneficialOwner(),
+                PartKind::applicant(),
+                PartKind::nonBorrowingSpouse(),
+            ]
+        );
     }
 }

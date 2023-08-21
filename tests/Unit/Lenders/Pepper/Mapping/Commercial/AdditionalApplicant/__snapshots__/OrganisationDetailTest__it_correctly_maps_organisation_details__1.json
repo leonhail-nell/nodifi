@@ -1,0 +1,13 @@
+{
+    "abn": "85661663681",
+    "acn": "280127683",
+    "industry": "FINANCIAL AND INSURANCE SERVICES",
+    "mainBusinessActivity": "Test Business",
+    "authorisedSignatoryDetails": {
+        "firstName": "The First Name",
+        "lastName": "The Last Name",
+        "title": "Director",
+        "mobile": "0498765432",
+        "email": "the.email@test.com"
+    }
+}

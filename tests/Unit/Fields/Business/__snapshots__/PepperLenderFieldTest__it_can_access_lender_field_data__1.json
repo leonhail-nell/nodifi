@@ -1,5 +1,6 @@
 {
+    "isAuthorisedSignatory": "Yes",
     "industry": "FINANCIAL AND INSURANCE SERVICES",
-    "mainBusinessActivity": "testing things",
-    "previousIndustry": "ACCOMMODATION AND FOOD SERVICES"
+    "previousIndustry": "ACCOMMODATION AND FOOD SERVICES",
+    "title": "Director"
 }
