@@ -35,8 +35,6 @@ abstract class HemsLookup extends TestCase
      * @test
      *
      * @dataProvider hemsLookupProvider
-     *
-     * @param  class-string<\App\Nodifi\Serviceability\Calculator\Calculator>  $calculator
      */
     public function it_runs_through_the_entire_hems_table(
         int $applicants,

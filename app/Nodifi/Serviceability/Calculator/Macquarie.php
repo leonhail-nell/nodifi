@@ -25,6 +25,6 @@ class Macquarie extends MacquarieHems
 
     public function mortgageMultiplier(): string
     {
-        return '0.061';
+        return '0.052';
     }
 }

@@ -2,5 +2,5 @@ lender: AFS
 logo: lender-logo-afs
 serviceable: true
 surplus:
-    raw: '780.00'
-    formatted: $780.00
+    raw: '774.00'
+    formatted: $774.00

@@ -1,0 +1,9 @@
+{
+    "lender": "ACL",
+    "logo": "lender-logo-afs",
+    "serviceable": false,
+    "surplus": {
+        "raw": "-689.00",
+        "formatted": "-$689.00"
+    }
+}

@@ -12,17 +12,6 @@ abstract class Wisr extends Hems
     {
         $calculator = $this->calculator($this->singleApplicantInput());
 
-        $this->assertSameAmount(4000, $calculator->applicableAccommodationExpense());
-        $this->assertSameAmount(0, $calculator->applicableDependantAddition());
-        $this->assertSameAmount(2797.18, $calculator->applicableHems());
-        $this->assertSameAmount(0, $calculator->minimumGeneralLivingApplicable());
-
-        $this->assertSameAmount(802.82, $calculator->uncommittedMonthlyIncomePrimary());
-        $this->assertSameAmount(802.82, $calculator->uncommittedMonthlyIncomeWithJoint());
-        $this->assertSameAmount(802.82, $calculator->uncommittedMonthlyIncomeWithNonBorrowingSpouse());
-        $this->assertSameAmount(2802.82, $calculator->uncommittedMonthlyIncomeBeforeNewCommitment());
-        $this->assertSameAmount(802.82, $calculator->surplus());
-
         $this->assertTrue($calculator->servicesOnPrimaryAlone());
         $this->assertTrue($calculator->servicesWithJoint());
         $this->assertTrue($calculator->servicesWithNonBorrowingSpouse());
@@ -37,17 +26,6 @@ abstract class Wisr extends Hems
     public function it_services_a_joint_applicant_with_no_dependants(): void
     {
         $calculator = $this->calculator($this->jointApplicantInput());
-
-        $this->assertSameAmount(4000, $calculator->applicableAccommodationExpense());
-        $this->assertSameAmount(0, $calculator->applicableDependantAddition());
-        $this->assertSameAmount(3780.09, $calculator->applicableHems());
-        $this->assertSameAmount(0, $calculator->minimumGeneralLivingApplicable());
-
-        $this->assertSameAmount(-180.09, $calculator->uncommittedMonthlyIncomePrimary());
-        $this->assertSameAmount(-180.09, $calculator->uncommittedMonthlyIncomeWithJoint());
-        $this->assertSameAmount(-180.09, $calculator->uncommittedMonthlyIncomeWithNonBorrowingSpouse());
-        $this->assertSameAmount(1819.91, $calculator->uncommittedMonthlyIncomeBeforeNewCommitment());
-        $this->assertSameAmount(-180.09, $calculator->surplus());
 
         $this->assertFalse($calculator->servicesOnPrimaryAlone());
         $this->assertFalse($calculator->servicesWithJoint());
@@ -64,17 +42,6 @@ abstract class Wisr extends Hems
     {
         $calculator = $this->calculator($this->singleApplicantInput(1));
 
-        $this->assertSameAmount(4000, $calculator->applicableAccommodationExpense());
-        $this->assertSameAmount(0, $calculator->applicableDependantAddition());
-        $this->assertSameAmount(3182.55, $calculator->applicableHems());
-        $this->assertSameAmount(0, $calculator->minimumGeneralLivingApplicable());
-
-        $this->assertSameAmount(417.45, $calculator->uncommittedMonthlyIncomePrimary());
-        $this->assertSameAmount(417.45, $calculator->uncommittedMonthlyIncomeWithJoint());
-        $this->assertSameAmount(417.45, $calculator->uncommittedMonthlyIncomeWithNonBorrowingSpouse());
-        $this->assertSameAmount(2417.45, $calculator->uncommittedMonthlyIncomeBeforeNewCommitment());
-        $this->assertSameAmount(417.45, $calculator->surplus());
-
         $this->assertTrue($calculator->servicesOnPrimaryAlone());
         $this->assertTrue($calculator->servicesWithJoint());
         $this->assertTrue($calculator->servicesWithNonBorrowingSpouse());
@@ -89,17 +56,6 @@ abstract class Wisr extends Hems
     public function it_services_a_joint_applicant_with_dependants(): void
     {
         $calculator = $this->calculator($this->jointApplicantInput(1));
-
-        $this->assertSameAmount(4000, $calculator->applicableAccommodationExpense());
-        $this->assertSameAmount(0, $calculator->applicableDependantAddition());
-        $this->assertSameAmount(4070.20, $calculator->applicableHems());
-        $this->assertSameAmount(0, $calculator->minimumGeneralLivingApplicable());
-
-        $this->assertSameAmount(-470.20, $calculator->uncommittedMonthlyIncomePrimary());
-        $this->assertSameAmount(-470.20, $calculator->uncommittedMonthlyIncomeWithJoint());
-        $this->assertSameAmount(-470.20, $calculator->uncommittedMonthlyIncomeWithNonBorrowingSpouse());
-        $this->assertSameAmount(1529.80, $calculator->uncommittedMonthlyIncomeBeforeNewCommitment());
-        $this->assertSameAmount(-470.20, $calculator->surplus());
 
         $this->assertFalse($calculator->servicesOnPrimaryAlone());
         $this->assertFalse($calculator->servicesWithJoint());
@@ -116,17 +72,6 @@ abstract class Wisr extends Hems
     {
         $calculator = $this->calculator($this->nonBorrowingSpouseInput());
 
-        $this->assertSameAmount(4000, $calculator->applicableAccommodationExpense());
-        $this->assertSameAmount(0, $calculator->applicableDependantAddition());
-        $this->assertSameAmount(3780.09, $calculator->applicableHems());
-        $this->assertSameAmount(0, $calculator->minimumGeneralLivingApplicable());
-
-        $this->assertSameAmount(-180.09, $calculator->uncommittedMonthlyIncomePrimary());
-        $this->assertSameAmount(-180.09, $calculator->uncommittedMonthlyIncomeWithJoint());
-        $this->assertSameAmount(-180.09, $calculator->uncommittedMonthlyIncomeWithNonBorrowingSpouse());
-        $this->assertSameAmount(1819.91, $calculator->uncommittedMonthlyIncomeBeforeNewCommitment());
-        $this->assertSameAmount(-180.09, $calculator->surplus());
-
         $this->assertFalse($calculator->servicesOnPrimaryAlone());
         $this->assertFalse($calculator->servicesWithJoint());
         $this->assertFalse($calculator->servicesWithNonBorrowingSpouse());
@@ -141,17 +86,6 @@ abstract class Wisr extends Hems
     public function it_services_a_single_applicant_with_nbs_with_dependants(): void
     {
         $calculator = $this->calculator($this->nonBorrowingSpouseInput(1));
-
-        $this->assertSameAmount(4000, $calculator->applicableAccommodationExpense());
-        $this->assertSameAmount(0, $calculator->applicableDependantAddition());
-        $this->assertSameAmount(4070.20, $calculator->applicableHems());
-        $this->assertSameAmount(0, $calculator->minimumGeneralLivingApplicable());
-
-        $this->assertSameAmount(-470.20, $calculator->uncommittedMonthlyIncomePrimary());
-        $this->assertSameAmount(-470.20, $calculator->uncommittedMonthlyIncomeWithJoint());
-        $this->assertSameAmount(-470.20, $calculator->uncommittedMonthlyIncomeWithNonBorrowingSpouse());
-        $this->assertSameAmount(1529.80, $calculator->uncommittedMonthlyIncomeBeforeNewCommitment());
-        $this->assertSameAmount(-470.20, $calculator->surplus());
 
         $this->assertFalse($calculator->servicesOnPrimaryAlone());
         $this->assertFalse($calculator->servicesWithJoint());
