@@ -5,7 +5,6 @@ namespace App\Http\Helpers;
 use App\Http\Controllers\EmailController;
 use App\Models\Application\Application;
 use App\Traits\EmailData;
-use Illuminate\Support\Arr;
 use Illuminate\Support\Collection;
 
 class LenderHelpers
@@ -56,11 +55,7 @@ class LenderHelpers
         $nodifiURL = self::getApplicationURL($data['application']);
 
         $emailData = [
-            'to' => array_merge(
-                Arr::wrap(config('mail.to.web_dev_support.address')),
-                Arr::wrap(config('mail.to.product_owner.address')),
-                Arr::wrap(config('mail.to.sales_support.address'))
-            ),
+            'to' => config('mail.to.platform_errors.address'),
             'subject' => ucfirst(config('app.env')).' - Lender Submission Error',
             'body' => [
                 'url' => $nodifiURL,

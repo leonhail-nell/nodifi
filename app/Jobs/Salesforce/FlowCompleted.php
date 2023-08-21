@@ -134,9 +134,7 @@ class FlowCompleted extends SalesforcePush implements ShouldQueue
         $fileNoteData['Application_Id'] = $this->application->id;
 
         $emailData = [
-            'to' => [
-                config('mail.to.salesforce_support.0.address'),
-            ],
+            'to' => config('mail.to.platform_errors.address'),
             'subject' => ucfirst(config('app.env')).' - File Note Error',
             'body' => $this->getErrorFileNoteBody((object) $fileNoteData),
             'template' => 'emails/templates/bits/error-file-note',

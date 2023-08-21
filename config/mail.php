@@ -4,10 +4,6 @@ return [
 
     'enabled' => env('MAIL_ENABLED', 'true'),
 
-    'test' => [
-        'address' => env('MAIL_TEST_ADDRESS', 'dev.positivegroup@gmail.com'),
-    ],
-
     /*
     |--------------------------------------------------------------------------
     | Default Mailer
@@ -157,21 +153,6 @@ return [
             'name' => env('MAIL_FROM_LM1_NAME', 'Loan Market'),
         ],
 
-        'medezi' => [
-            'address' => env('MAIL_FROM_ADDRESS', 'medezi@nodifi.com.au'),
-            'name' => env('MAIL_FROM_NAME', 'Medezi'),
-        ],
-
-        'money3' => [
-            'address' => env('MAIL_FROM_M3_ADDRESS', 'money3@nodifi.com.au'),
-            'name' => env('MAIL_FROM_M3_NAME', 'Money3'),
-        ],
-
-        'nectar' => [
-            'address' => env('MAIL_FROM_ADDRESS', 'nectar@nodifi.com.au'),
-            'name' => env('MAIL_FROM_NAME', 'Nectar'),
-        ],
-
         'nodifi' => [
             'address' => env('MAIL_FROM_ADDRESS', 'nodifi@nodifi.com.au'),
             'name' => env('MAIL_FROM_NAME', 'Nodifi'),
@@ -187,68 +168,20 @@ return [
             'name' => env('MAIL_FROM_PLAN_NAME', 'Plan'),
         ],
 
-        'pls' => [
-            'address' => env('MAIL_FROM_ADDRESS', 'positivelendingsolutions@nodifi.com.au'),
-            'name' => env('MAIL_FROM_NAME', 'Positive Lending Solutions'),
-        ],
-
         'address' => env('MAIL_FROM_ADDRESS', 'hello@example.com'),
         'name' => env('MAIL_FROM_NAME', 'Example'),
     ],
 
     'to' => [
-
         'override' => [
             'on' => env('MAIL_TO_OVERRIDE_ON', false),
             'address' => env('MAIL_TO_OVERRIDE_ADDRESS', 'dev.positivegroup@gmail.com'),
         ],
-        'admin' => [
-            [
-                'address' => 'dave.longbottom+test.admin@positive.group.com.au',
-                'name' => 'Test Admin',
-            ],
-        ],
-        'sales_support' => [
-            'address' => explode(',', (string) env('MAIL_SALES_SUPPORT_ADDRESS')),
-            'name' => 'Sales Support',
-        ],
-        'web_support' => [
-            [
-                'address' => 'dave.longbottom+test.web@positive.group.com.au',
-                'name' => 'Test Web',
-            ],
-        ],
-        'salesforce_support' => [
-            [
-                'address' => 'dave.longbottom+test.salesforce@positive.group.com.au',
-                'name' => 'Test Salesforce',
-            ],
-        ],
-
-        'web_dev_support' => [
-            'address' => env('MAIL_TO_WEB_DEV_SUPPORT_ADDRESS', [
-                'dave.longbottom@nodifi.com.au',
-                'vianca.aquino@positivegroup.com.au',
-                'joy.tapar@nodifi.com.au',
-                'felix.notarte@nodifi.com.au',
-                'chris.sims@positivegroup.com.au',
-            ]),
-            'name' => 'Devs',
-        ],
-
-        'product_owner' => [
-            'address' => explode(',', (string) env('MAIL_PRODUCT_OWNER_ADDRESS')),
-            'name' => 'Product Owner',
+        'platform_errors' => [
+            'address' => explode(',', (string) env('MAIL_PLATFORM_ERRORS', 'platformsupport@nodifi.com.au')),
+            'name' => 'Nodifi Platform Error',
         ],
     ],
-
-    'bcc' => [
-        'web_support' => [
-            'address' => ['vianca.aquino@positivegroup.com.au', 'mary.tapar@positivelendingsolutions.com.au'],
-            'name' => 'Devs',
-        ],
-    ],
-
     /*
     |--------------------------------------------------------------------------
     | Markdown Mail Settings

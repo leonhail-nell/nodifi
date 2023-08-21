@@ -634,19 +634,10 @@ class SalesforceDataController extends Controller
 
     public static function sendEmailSFError($error, $action)
     {
-        $to = [
-            config('mail.to.salesforce_support.0.address'),
-        ];
-        $bcc = config('mail.bcc.web_support.address');
         $env = ucfirst(config('app.env'));
 
-        if ($env == 'Production') {
-            $to = ['chris.sims@positivegroup.com.au', 'tim.wells@positivegroup.com.au'];
-        }
-
         $emailData = [
-            'to' => $to,
-            'bcc' => $bcc,
+            'to' => config('mail.to.platform_errors.address'),
             'subject' => $env.' - '.getCurrentTenant().' - '.$action.' Salesforce Data Error',
             'body' => self::getErrorPushtoSF((object) $error),
             'template' => 'emails/templates/bits/error-sf-push',
