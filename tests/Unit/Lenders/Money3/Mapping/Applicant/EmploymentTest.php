@@ -44,7 +44,7 @@ final class EmploymentTest extends ApplicationSubmissionTest
     ) {
         $this->application->primaryApplicant()->incomes()->delete();
         $income = $this->application->primaryApplicant()->incomes()->save(
-            Income::factory()->{$state}()->make($employerDetails)
+            Income::factory()->for($this->application)->{$state}()->make($employerDetails)
         );
 
         $employment = Employment::fromModel($income)->toArray();
@@ -57,7 +57,7 @@ final class EmploymentTest extends ApplicationSubmissionTest
     {
         $this->application->primaryApplicant()->incomes()->delete();
         $income = $this->application->primaryApplicant()->incomes()->save(
-            Income::factory()->currentPaygEmployment()->make([
+            Income::factory()->for($this->application)->currentPaygEmployment()->make([
                 'lender' => [
                     'money3' => [
                         'industry' => 'Accounting',
@@ -77,7 +77,7 @@ final class EmploymentTest extends ApplicationSubmissionTest
     {
         $this->application->primaryApplicant()->incomes()->delete();
         $income = $this->application->primaryApplicant()->incomes()->save(
-            Income::factory()->currentSelfEmployed()->make([
+            Income::factory()->for($this->application)->currentSelfEmployed()->make([
                 'lender' => [
                     'money3' => [
                         'industry' => 'Accounting',
@@ -97,7 +97,7 @@ final class EmploymentTest extends ApplicationSubmissionTest
     {
         $this->application->primaryApplicant()->incomes()->delete();
         $income = $this->application->primaryApplicant()->incomes()->save(
-            Income::factory()->currentPaygEmployment()->make([
+            Income::factory()->for($this->application)->currentPaygEmployment()->make([
                 'lender' => [
                     'money3' => [
                         'industry' => 'Accounting',
@@ -115,7 +115,7 @@ final class EmploymentTest extends ApplicationSubmissionTest
     {
         $this->application->primaryApplicant()->incomes()->delete();
         $income = $this->application->primaryApplicant()->incomes()->save(
-            Income::factory()->currentPaygEmployment()->make([
+            Income::factory()->for($this->application)->currentPaygEmployment()->make([
                 'lender' => [
                     'money3' => [
                         'industry' => 'Design, Direction and Creative Management',

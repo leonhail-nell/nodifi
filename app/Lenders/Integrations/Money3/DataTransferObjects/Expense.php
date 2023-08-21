@@ -50,7 +50,7 @@ final class Expense extends DataTransferObject
     public static function fromModel(NodifiExpense $expense): self
     {
         return new self([
-            'id' => '{'.$expense->id.'}',
+            'id' => '{'.$expense->external_identifier.'}',
             'owners' => self::setOwner($expense->people),
             'expenseType' => ExpenseType::fromNodifi($expense->expense_kind),
             'frequency' => Frequency::fromNodifi($expense->payment_frequency),
@@ -64,9 +64,7 @@ final class Expense extends DataTransferObject
         return new self([
             'frequency' => Frequency::monthly(),
             'isCurrent' => true,
-            'owners' => $livingExpense->people->pluck('id')
-                ->map(fn ($item) => '{'.$item.'}')
-                ->toArray(),
+            'owners' => self::setOwner($livingExpense->people),
         ]);
     }
 

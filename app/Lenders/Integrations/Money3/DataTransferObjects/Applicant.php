@@ -99,7 +99,7 @@ final class Applicant extends DataTransferObject
     public static function fromModel(Person $person): self
     {
         return new self([
-            'id' => '{'.$person->id.'}',
+            'id' => '{'.$person->external_identifier.'}',
             'title' => $person->title,
             'firstName' => $person->first_name,
             'middleName' => $person->middle_name,

@@ -3,6 +3,7 @@
 namespace App\Models\Application;
 
 use App\DataTransferObjects\Lender\Expense as LenderExpense;
+use App\Models\Application\Concerns\ExternallyIdentifiable;
 use App\Models\Concerns\CastsEnums;
 use App\Models\Model;
 use App\Nodifi\Enum\Kinds\Expense as ExpenseEnum;
@@ -18,6 +19,7 @@ use Illuminate\Database\Eloquent\Relations\MorphToMany;
 class Expense extends Model
 {
     use CastsEnums;
+    use ExternallyIdentifiable;
     use HasFactory;
 
     // foreign key name

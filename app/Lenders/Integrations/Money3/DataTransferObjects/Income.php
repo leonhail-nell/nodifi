@@ -46,7 +46,7 @@ final class Income extends DataTransferObject
     public static function fromModel(IncomeModel $income): self
     {
         return new self([
-            'employmentId' => $income->isPAYGEmployment() ? '{'.$income->id.'}' : null,
+            'employmentId' => $income->isPAYGEmployment() ? '{'.$income->external_identifier.'}' : null,
             'owners' => self::setOwner($income->people),
             'incomeType' => IncomeType::fromNodifi($income->income_kind),
             'frequency' => Frequency::monthly(),

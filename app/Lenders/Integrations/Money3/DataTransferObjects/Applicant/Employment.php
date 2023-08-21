@@ -115,7 +115,7 @@ final class Employment extends DataTransferObject
     public static function fromModel(Income $income): self
     {
         return new self([
-            'id' => '{'.$income->id.'}',
+            'id' => '{'.$income->external_identifier.'}',
             'employerName' => $income->entityName(),
             'occupation' => $jobTitle = Occupation::from($income->lender->money3->occupation),
             'employmentStatus' => EmploymentStatus::fromNodifi($income->employment_job_status),

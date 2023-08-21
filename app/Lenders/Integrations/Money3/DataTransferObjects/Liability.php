@@ -46,7 +46,7 @@ final class Liability extends DataTransferObject
     public static function fromModel(NodifiLiability $liability): self
     {
         return new self([
-            'expenseId' => $liability->expenses->pluck('id')->implode(fn ($item) => '{'.$item.'}', ','),
+            'expenseId' => $liability->expenses->pluck('external_identifier')->implode(fn ($item) => '{'.$item.'}', ','),
             'owners' => self::setOwner($liability->people),
             'liabilityType' => LiabilityType::fromNodifi($liability->liability_kind),
             'balanceAmount' => $liability->amount_owing,
