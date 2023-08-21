@@ -61,7 +61,7 @@ class StorePrivacyDisclosureTest extends TenantedTestCase
 
         $this->assertDatabaseCount(PrivacyDisclosure::class, 1);
 
-        Queue::assertPushed(fn (CreatePrivacyAndCreditGuide $job) => $job->application->is($person->application));
+        Queue::assertPushed(fn (CreatePrivacyAndCreditGuide $job) => $job->person->is($person));
     }
 
     /** @test */
@@ -306,7 +306,7 @@ class StorePrivacyDisclosureTest extends TenantedTestCase
 
         $this->assertDatabaseCount(PrivacyDisclosure::class, 2);
 
-        Queue::assertPushed(fn (CreatePrivacyAndCreditGuide $job) => $job->application->is($person->application));
+        Queue::assertPushed(fn (CreatePrivacyAndCreditGuide $job) => $job->person->is($person));
     }
 
     /** @test */

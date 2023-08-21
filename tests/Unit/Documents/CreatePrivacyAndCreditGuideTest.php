@@ -37,33 +37,33 @@ class CreatePrivacyAndCreditGuideTest extends TenantedTestCase
             PrivacyDisclosure::factory()->current()->make()
         );
 
+        $primaryApplicant = $application->primaryApplicant()->refresh();
+
         $signRequest = new SignRequest(
             id: $this->faker->uuid,
             url: $this->faker->url,
             status: 'successful'
         );
 
-        $this->mock(Box::class, function (MockInterface $mock) use ($application, $signRequest) {
-            $mock->shouldReceive('uploadFromContent')->once()->withSomeOfArgs("Privacy-{$application->id}.docx")->once()->andReturn(new File(['id' => 'privacy-file-id', 'name' => "Privacy-{$application->id}.docx"]));
-            $mock->shouldReceive('uploadFromContent')->once()->withSomeOfArgs("CreditGuideAndQuote-{$application->id}.docx")->once()->andReturn(new File(['id' => 'pccg-file-id', 'name' => "CreditGuideAndQuote-{$application->id}.docx"]));
+        $this->mock(Box::class, function (MockInterface $mock) use ($application, $primaryApplicant, $signRequest) {
+            $mock->shouldReceive('uploadFromContent')->once()->withSomeOfArgs("Privacy-{$application->id}-{$primaryApplicant->id}.docx")->once()->andReturn(new File(['id' => 'privacy-file-id', 'name' => "Privacy-{$application->id}->{$primaryApplicant->id}.docx"]));
+            $mock->shouldReceive('uploadFromContent')->once()->withSomeOfArgs("CreditGuideAndQuote-{$application->id}-{$primaryApplicant->id}.docx")->once()->andReturn(new File(['id' => 'pccg-file-id', 'name' => "CreditGuideAndQuote-{$application->id}-{$primaryApplicant->id}.docx"]));
             $mock->shouldReceive('createSignRequest')->once()->withSomeOfArgs($application->primaryApplicant()->privacyDisclosure->email, ['privacy-file-id', 'pccg-file-id'])->andReturn($signRequest);
         });
 
-        CreatePrivacyAndCreditGuide::dispatch($application);
+        CreatePrivacyAndCreditGuide::dispatch($application->primaryApplicant());
 
-        $primaryApplicant = $application->primaryApplicant()->refresh();
+        tap($privacyDisclosure->fresh(), function (PrivacyDisclosure $privacyDisclosure) use ($signRequest) {
+            $this->assertEquals($signRequest->id, $privacyDisclosure->document_id);
+            $this->assertEquals($signRequest->url, $privacyDisclosure->url);
 
-        $this->assertEquals($signRequest->id, $primaryApplicant->privacyDisclosure->document_id);
-        $this->assertEquals($signRequest->url, $primaryApplicant->privacyDisclosure->url);
-
-        tap($privacyDisclosure->fresh(), function (PrivacyDisclosure $privacyDisclosure) {
             $this->assertSame($privacyDisclosure->sent_at->toDateTimeString(), Date::now()->toDateTimeString());
             $this->assertNull($privacyDisclosure->signed_at);
             $this->assertFalse($privacyDisclosure->isSigned());
         });
 
-        $this->assertFileDoesNotExist(base_path("Privacy-{$application->id}.docx"));
-        $this->assertFileDoesNotExist(base_path("CreditGuideAndQuote-{$application->id}.docx"));
+        $this->assertFileDoesNotExist(base_path("Privacy-{$application->id}-{$primaryApplicant->id}.docx"));
+        $this->assertFileDoesNotExist(base_path("CreditGuideAndQuote-{$application->id}-{$primaryApplicant->id}.docx"));
     }
 
     /** @test */
@@ -72,7 +72,7 @@ class CreatePrivacyAndCreditGuideTest extends TenantedTestCase
         $this->expectException(Exception::class);
 
         CreatePrivacyAndCreditGuide::dispatch(
-            Application::factory()->consumerIndividual()->targetAssister()->create(),
+            Application::factory()->consumerIndividual()->targetAssister()->create()->primaryApplicant(),
         );
     }
 
@@ -88,6 +88,6 @@ class CreatePrivacyAndCreditGuideTest extends TenantedTestCase
             PrivacyDisclosure::factory()->expired()->make()
         );
 
-        CreatePrivacyAndCreditGuide::dispatch($application);
+        CreatePrivacyAndCreditGuide::dispatch($application->primaryApplicant());
     }
 }

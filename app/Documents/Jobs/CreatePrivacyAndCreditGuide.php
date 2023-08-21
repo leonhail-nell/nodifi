@@ -7,7 +7,6 @@ namespace App\Documents\Jobs;
 use App\Box\Box;
 use App\Documents\CreditGuideAndQuote;
 use App\Documents\PrivacyDisclosure;
-use App\Models\Application\Application;
 use App\Models\Application as Models;
 use App\Models\Salesforce\Partner;
 use App\Models\Salesforce\Relationship;
@@ -27,19 +26,19 @@ class CreatePrivacyAndCreditGuide implements ShouldQueue
         Queueable,
         SerializesModels;
 
-    private ?Partner $partner;
+    private readonly Models\Application $application;
 
-    private readonly Models\Person $primaryApplicant;
+    private ?Partner $partner;
 
     private readonly ?Models\PrivacyDisclosure $privacyDisclosure;
 
     private int $tempFolderId;
 
-    public function __construct(public readonly Application $application)
+    public function __construct(public readonly Models\Person $person)
     {
         $this->tempFolderId = (int) (config('boxapi.temp_folder_id') ?? config('boxapi.folder_id'));
-        $this->primaryApplicant = $application->primaryApplicant();
-        $this->privacyDisclosure = $this->primaryApplicant?->privacyDisclosure;
+        $this->application = $person->application;
+        $this->privacyDisclosure = $this->person?->privacyDisclosure;
     }
 
     public function handle(Box $box)
@@ -63,13 +62,13 @@ class CreatePrivacyAndCreditGuide implements ShouldQueue
 
         // Upload both files to our box working directory
         $privacyFile = $box->uploadFromContent(
-            "Privacy-{$this->application->id}.docx",
+            "Privacy-{$this->application->id}-{$this->person->id}.docx",
             $privacy->contents(),
             $this->tempFolderId
         );
 
         $creditGuideAndQuoteFile = $box->uploadFromContent(
-            "CreditGuideAndQuote-{$this->application->id}.docx",
+            "CreditGuideAndQuote-{$this->application->id}-{$this->person->id}.docx",
             $creditGuide->contents(),
             $this->tempFolderId
         );
@@ -92,16 +91,16 @@ class CreatePrivacyAndCreditGuide implements ShouldQueue
     private function preparePrivacyDocument(): PrivacyDisclosure
     {
         return tap(match ($this->application->target) {
-            ApplicationTarget::assister() => PrivacyDisclosure::forAssister($this->primaryApplicant),
-            default => PrivacyDisclosure::forDirect($this->primaryApplicant, $this->partner)
+            ApplicationTarget::assister() => PrivacyDisclosure::forAssister($this->person),
+            default => PrivacyDisclosure::forDirect($this->person, $this->partner)
         })->generate();
     }
 
     private function prepareCreditGuideAndQuote(): CreditGuideAndQuote
     {
         return tap(match ($this->application->target) {
-            ApplicationTarget::assister() => CreditGuideAndQuote::forAssister($this->primaryApplicant),
-            default => CreditGuideAndQuote::forDirect($this->primaryApplicant, $this->partner, $this->application->group->settings)
+            ApplicationTarget::assister() => CreditGuideAndQuote::forAssister($this->person),
+            default => CreditGuideAndQuote::forDirect($this->person, $this->partner, $this->application->group->settings)
         })->generate();
     }
 }
