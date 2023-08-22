@@ -3,7 +3,7 @@ import { router } from '@inertiajs/core';
 import { route } from 'momentum-trail';
 import TabPanel from 'primevue/tabpanel';
 import TabView, { type TabViewClickEvent } from 'primevue/tabview';
-import { ref, type FunctionalComponent } from 'vue';
+import { computed, type FunctionalComponent } from 'vue';
 
 interface Tabs {
   label: string;
@@ -17,7 +17,7 @@ const props = defineProps<{
   selected: string;
 }>();
 
-const selectedIndex = ref(props.tabs.findIndex((tab) => tab.label === props.selected));
+const selectedIndex = computed(() => props.tabs.findIndex((tab) => tab.label === props.selected));
 
 function onTabChange(event: TabViewClickEvent) {
   const tab = props.tabs[event.index];

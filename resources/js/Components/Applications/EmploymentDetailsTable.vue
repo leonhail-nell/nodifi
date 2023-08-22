@@ -28,7 +28,7 @@ const showRowItem = (kind: IncomeConfigurationType, item: string) => {
 
 const showDetailItem = (kind: IncomeConfigurationType, item: string) => {
   const configObj = IncomeConfiguration[kind];
-  const config: string[] = configObj ? configObj.details : [];
+  const config: string[] = (configObj?.details as string[]) || [];
 
   return config.includes(item);
 };

@@ -7,7 +7,9 @@ use App\Models\Application\Concerns\ExternallyIdentifiable;
 use App\Models\Concerns\CastsEnums;
 use App\Models\Model;
 use App\Nodifi\Enum\Kinds\Asset as AssetKind;
+use App\Nodifi\Enum\Values\Frequency;
 use App\Nodifi\Enum\Values\State;
+use App\Nodifi\Support\NormalisePaymentFrequency;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\MorphMany;
@@ -272,5 +274,15 @@ class Asset extends Model implements Nameable
     public function isOutsideAustalia(): bool
     {
         return State::tryFrom($this->address?->state)?->value === State::outsideAustralia()->value;
+    }
+
+    public function monthlyExpensePayment(): float
+    {
+        return $this->expenses->bcsum(
+            fn (Expense $expense) => NormalisePaymentFrequency::make(
+                Frequency::tryFrom($expense->payment_frequency),
+                $expense->payment_amount ?: 0,
+            )->toMonthly()
+        );
     }
 }

@@ -6,4 +6,5 @@ export interface InertiaPage extends Page<PageProps> {
   tenant: App.Data.TenantData;
   user: App.Data.UserData;
   notification: App.Data.NotificationData;
+  route: string;
 }

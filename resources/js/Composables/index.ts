@@ -1,3 +1,4 @@
+export * from './Applications';
 export * from './useDefaultGroupModal';
 export * from './useErrors';
 export * from './useHideNavigation';

@@ -2,6 +2,10 @@
 
 namespace App\Nodifi\Enum\Kinds;
 
+use App\TypeScriptTransformer\AsConstEnumTransformer;
+use Spatie\TypeScriptTransformer\Attributes\TypeScript;
+use Spatie\TypeScriptTransformer\Attributes\TypeScriptTransformer;
+
 /**
  * @method static self liability()
  * @method static self cardsCredit()
@@ -54,6 +58,8 @@ namespace App\Nodifi\Enum\Kinds;
  * @method static bool isOtherLiability(int|string $value = null)
  * @method static bool isOutstandingTaxation(int|string $value = null)
  */
+#[TypeScript]
+#[TypeScriptTransformer(AsConstEnumTransformer::class)]
 class Liability extends Kind
 {
     //

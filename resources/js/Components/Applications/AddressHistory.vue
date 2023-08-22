@@ -6,7 +6,10 @@ import DataTable from 'primevue/datatable';
 import Row from 'primevue/row';
 
 defineProps<{
-  person: App.Data.Applications.PersonData;
+  person: App.Data.Applications.PersonData & {
+    incomes: App.Data.Applications.IncomeData[];
+    occupancies: App.Data.Applications.OccupancyData[];
+  };
 }>();
 
 const OccupancySituation = {

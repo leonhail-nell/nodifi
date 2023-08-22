@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Data\Applications;
 
+use App\Data\MoneyData;
 use App\Models\Application\Application;
 use App\Nodifi\Enum\Values\ApplicationStage;
 use App\Nodifi\Enum\Values\ApplicationStatus;
@@ -34,7 +35,10 @@ class ApplicationData extends Data
         public ?DateTimeImmutable $archivedAt,
         public ?DateTimeImmutable $submittedToAssisterAt,
         public ?DateTimeImmutable $submittedToLenderAt,
-        public ?DateTimeImmutable $settledAt
+        public ?DateTimeImmutable $settledAt,
+        public MoneyData $totalAssetValue,
+        public MoneyData $totalBorrowed,
+        public MoneyData $totalOwing,
     ) {
     }
 
@@ -62,6 +66,9 @@ class ApplicationData extends Data
             $application->submitted_to_assister_date,
             $application->submitted_to_lender_date,
             $application->settlement_date,
+            MoneyData::from($application->assets->sum('asset_value')),
+            MoneyData::from($application->liabilities->sum('amount_financed')),
+            MoneyData::from($application->liabilities->sum('amount_owing')),
         );
     }
 }

@@ -309,7 +309,7 @@ class ApplicationFactory extends Factory
     {
         return $this->afterCreating(function (Application $application) {
             $application->occupancies()->save(
-                Occupancy::factory()->make()
+                Occupancy::factory()->withAddress()->withPerson()->make()
             );
         });
     }
@@ -813,6 +813,7 @@ class ApplicationFactory extends Factory
                 Liability::factory()->mortgageInvestment()->make()
             );
 
+            $liability1->assets()->attach($asset1);
             $liability1->people()->attach($primaryPerson);
             $liability1->people()->attach($secondaryPerson);
             $liability1->save();
@@ -832,6 +833,7 @@ class ApplicationFactory extends Factory
 
             $expense1->people()->attach($primaryPerson);
             $expense1->people()->attach($secondaryPerson);
+            $expense1->assets()->attach($asset1);
             $expense1->liabilities()->attach($liability1);
             $expense1->save();
 

@@ -2,6 +2,10 @@
 
 namespace App\Nodifi\Enum\Kinds;
 
+use App\TypeScriptTransformer\AsConstEnumTransformer;
+use Spatie\TypeScriptTransformer\Attributes\TypeScript;
+use Spatie\TypeScriptTransformer\Attributes\TypeScriptTransformer;
+
 /**
  * @method static self asset()
  * @method static self cashInBank()
@@ -102,6 +106,8 @@ namespace App\Nodifi\Enum\Kinds;
  * @method static self isLightTrailer(int|string $value = null)
  * @method static self isHorseFloat(int|string $value = null)
  */
+#[TypeScript]
+#[TypeScriptTransformer(AsConstEnumTransformer::class)]
 class Asset extends Kind
 {
     //

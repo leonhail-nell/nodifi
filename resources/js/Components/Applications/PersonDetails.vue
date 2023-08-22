@@ -5,7 +5,10 @@ import type { TypeOfNodifiEnumKindsPart } from '@/Types';
 import { computed } from 'vue';
 
 const props = defineProps<{
-  person: App.Data.Applications.PersonData;
+  person: App.Data.Applications.PersonData & {
+    incomes: App.Data.Applications.IncomeData[];
+    occupancies: App.Data.Applications.OccupancyData[];
+  };
 }>();
 
 const partsGroups = [

@@ -12,9 +12,7 @@ use App\Nodifi\Enum\Values\Gender;
 use App\Nodifi\Enum\Values\MaritalStatus;
 use App\Nodifi\Enum\Values\MedicareColourOfCard;
 use DateTimeImmutable;
-use Spatie\LaravelData\Attributes\DataCollectionOf;
 use Spatie\LaravelData\Data;
-use Spatie\LaravelData\DataCollection;
 
 class PersonData extends Data
 {
@@ -55,11 +53,9 @@ class PersonData extends Data
         public int $totalOccupancyTerm,
         public int $totalEmploymentTerm,
         public MoneyData $totalMonthlyIncome,
-        #[DataCollectionOf(OccupancyData::class)]
-        public DataCollection $occupancies,
-        #[DataCollectionOf(IncomeData::class)]
-        public DataCollection $incomes,
-
+        public MoneyData $totalAssetValue,
+        public MoneyData $totalBorrowed,
+        public MoneyData $totalOwing,
     ) {
     }
 
@@ -102,8 +98,9 @@ class PersonData extends Data
             $person->occupancies->sum('estimated_term_in_months'),
             $person->incomes->sum('estimated_term_in_months'),
             MoneyData::from($person->incomes->sum('net_monthly_amount')),
-            OccupancyData::collection($person->occupancies),
-            IncomeData::collection($person->incomes),
+            MoneyData::from($person->assets->sum('asset_value')),
+            MoneyData::from($person->liabilities->sum('amount_financed')),
+            MoneyData::from($person->liabilities->sum('amount_owing')),
         );
     }
 }

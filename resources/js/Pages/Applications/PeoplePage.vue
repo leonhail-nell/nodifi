@@ -1,57 +1,41 @@
 <script setup lang="ts">
 import { AddressHistory, EmploymentDetails, PersonDetails, Tabs, Title } from '@/Components';
-import { ApplicationTabs, PeopleSubTabs } from '@/Constants';
-import type { PeopleSubTabsType } from '@/Types';
-import {
-  BriefcaseIcon,
-  IdentificationIcon,
-  InboxIcon,
-  ShoppingCartIcon,
-  Squares2X2Icon,
-  UserIcon,
-  WalletIcon,
-} from '@heroicons/vue/24/outline';
+import { useApplicationTabs } from '@/Composables';
+import { ApplicationPages, PeopleSubTabs } from '@/Constants';
+import { type KeyOfPeopleSubTabs } from '@/Types';
 import { Head } from '@inertiajs/vue3';
-import { route } from 'momentum-trail';
 import Badge from 'primevue/badge';
 import Button from 'primevue/button';
 import Card from 'primevue/card';
 import { ref } from 'vue';
 
 const props = defineProps<{
-  people: Array<App.Data.Applications.PersonData>;
+  people: Array<
+    App.Data.Applications.PersonData & {
+      incomes: App.Data.Applications.IncomeData[];
+      occupancies: App.Data.Applications.OccupancyData[];
+    }
+  >;
   application: App.Data.Applications.ApplicationData;
 }>();
 
 const DEFAULT_INDEX = 0;
 
-const selectedTab = ref<PeopleSubTabsType>(PeopleSubTabs.Details);
+const { applicationTabs, selectedTab } = useApplicationTabs(props.application.guid);
 
-const tabs = ref([
-  {
-    icon: UserIcon,
-    label: ApplicationTabs.People,
-    route: route('inertia.applications.people', props.application.guid),
-  },
-  { icon: BriefcaseIcon, label: ApplicationTabs.AssetsLiabilities, route: '' },
-  { icon: ShoppingCartIcon, label: ApplicationTabs.GeneralExpenses, route: '' },
-  { icon: WalletIcon, label: ApplicationTabs.Purchases, route: '' },
-  { icon: IdentificationIcon, label: ApplicationTabs.References, route: '' },
-  { icon: Squares2X2Icon, label: ApplicationTabs.Servicing, route: '' },
-  { icon: InboxIcon, label: ApplicationTabs.LoanDetails, route: '' },
-]);
+const selectedPeoplePageTab = ref<KeyOfPeopleSubTabs>(PeopleSubTabs.Details);
 
-const subTabs = [
+const peoplePageTabs = [
   {
     label: PeopleSubTabs.Details,
     callback: () => {
-      selectedTab.value = PeopleSubTabs.Details;
+      selectedPeoplePageTab.value = PeopleSubTabs.Details;
     },
   },
   {
     label: PeopleSubTabs.Employment,
     callback: () => {
-      selectedTab.value = PeopleSubTabs.Employment;
+      selectedPeoplePageTab.value = PeopleSubTabs.Employment;
     },
   },
 ];
@@ -61,7 +45,7 @@ const selectedPerson = ref(props.people[DEFAULT_INDEX]);
 
 <template>
   <div>
-    <Head title="People" />
+    <Head :title="ApplicationPages.People" />
 
     <div class="grid grid-cols-6 gap-6 md:grid-cols-12">
       <Title page="My App" :sub-page="application.name">
@@ -74,7 +58,7 @@ const selectedPerson = ref(props.people[DEFAULT_INDEX]);
       </Title>
 
       <div class="col-span-12 mb-8 flex flex-col rounded-md bg-white p-6 pb-12 drop-shadow-md">
-        <Tabs :tabs="tabs" :selected="ApplicationTabs.People" />
+        <Tabs :tabs="applicationTabs" :selected="selectedTab.label" />
 
         <div class="col-span-12 grid grid-cols-6 gap-6 md:grid-cols-12">
           <Card
@@ -95,7 +79,9 @@ const selectedPerson = ref(props.people[DEFAULT_INDEX]);
               <div class="flex flex-row justify-between">
                 <div class="flex flex-col">
                   <p class="text-lg text-gray-500">{{ person.mobileNumber }}</p>
-                  <p v-if="person.otherNumber" class="mt-2 text-lg text-gray-500">{{ person.otherNumber }}</p>
+                  <p v-if="person.otherNumber" class="mt-2 text-lg text-gray-500">
+                    {{ person.otherNumber }}
+                  </p>
                 </div>
                 <div class="flex-2 text-lg text-gray-500">
                   {{ person.email }}
@@ -106,14 +92,14 @@ const selectedPerson = ref(props.people[DEFAULT_INDEX]);
         </div>
 
         <div v-if="selectedPerson" class="col-span-4 mt-6">
-          <Tabs :tabs="subTabs" :selected="selectedTab" />
+          <Tabs :tabs="peoplePageTabs" :selected="selectedPeoplePageTab" />
 
-          <div v-if="selectedTab === PeopleSubTabs.Details">
+          <div v-if="selectedPeoplePageTab === PeopleSubTabs.Details">
             <PersonDetails :person="selectedPerson" />
             <AddressHistory :person="selectedPerson" />
           </div>
 
-          <div v-if="selectedTab === PeopleSubTabs.Employment">
+          <div v-if="selectedPeoplePageTab === PeopleSubTabs.Employment">
             <EmploymentDetails :person="selectedPerson" />
           </div>
         </div>

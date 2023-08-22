@@ -78,6 +78,7 @@ Route::middleware(['universal', InitializeTenancyByDomain::class])->group(functi
             Route::get('applications/archived', [ApplicationController::class, 'archived'])->name('applications.archived');
             Route::get('applications/{application:guid}/people', [ApplicationController::class, 'people'])->name('applications.people');
             Route::get('applications/{application:guid}', [ApplicationController::class, 'show'])->name('applications.show');
+            Route::get('applications/{application:guid}/assets', [ApplicationController::class, 'assets'])->name('applications.assets');
 
             // Settings.
             Route::name('settings.')->group(function () {

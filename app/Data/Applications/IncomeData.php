@@ -17,7 +17,7 @@ class IncomeData extends Data
 {
     public function __construct(
         public int $id,
-        public KindData $kind,
+        public ?KindData $kind,
         public ?EmploymentJobStatus $employmentJobStatus,
         public string $jobTitle,
         public string $employerName,
@@ -62,8 +62,8 @@ class IncomeData extends Data
     {
         return new self(
             $income->id,
-            KindData::from($income->kind),
-            EmploymentJobStatus::from($income->employment_job_status) ?: null,
+            $income->kind ? KindData::from($income->kind) : null,
+            EmploymentJobStatus::tryFrom($income->employment_job_status),
             $income->job_title ?: '',
             $income->employer_name ?: '',
             $income->start_date ?: null,

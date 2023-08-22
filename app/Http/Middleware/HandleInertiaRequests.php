@@ -8,6 +8,7 @@ use App\Data\TenantData;
 use App\Data\UserData;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Route;
 use Inertia\Middleware;
 
 class HandleInertiaRequests extends Middleware
@@ -21,6 +22,7 @@ class HandleInertiaRequests extends Middleware
                 'user' => Auth::check()
                     ? UserData::fromUser(Auth::user())
                     : UserData::empty(),
+                'route' => Route::currentRouteName(),
             ])
             ->toArray();
     }

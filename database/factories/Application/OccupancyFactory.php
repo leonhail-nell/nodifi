@@ -2,8 +2,10 @@
 
 namespace Database\Factories\Application;
 
+use App\Models\Application\Address;
 use App\Models\Application\Application;
 use App\Models\Application\Occupancy;
+use App\Models\Application\Person;
 use Illuminate\Database\Eloquent\Factories\Factory;
 use Illuminate\Support\Facades\Date;
 
@@ -76,6 +78,20 @@ class OccupancyFactory extends Factory
     {
         return $this->state(fn () => [
             'application_id' => Application::factory(),
+        ]);
+    }
+
+    public function withAddress()
+    {
+        return $this->state(fn () => [
+            'address_id' => Address::factory(),
+        ]);
+    }
+
+    public function withPerson()
+    {
+        return $this->state(fn () => [
+            'person_id' => Person::factory(),
         ]);
     }
 

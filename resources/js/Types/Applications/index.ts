@@ -1,17 +1,31 @@
-import type {
-  ApplicationTabs,
-  BasicDetailsParts,
-  FullDetailsParts,
-  IncomeConfiguration,
-  IncomeDetails,
-  IncomeRows,
-  PeopleSubTabs,
+import {
+  type ApplicationPages,
+  type AssetParent,
+  type AssetsConfiguration,
+  type BasicDetailsParts,
+  type FullDetailsParts,
+  type IncomeConfiguration,
+  type IncomeDetails,
+  type IncomeRows,
+  type PeopleSubTabs,
 } from '@/Constants';
+
+export interface ApplicationConfiguration {
+  [key: string]: {
+    rows: string[];
+    details: ApplicationConfiguration | string[];
+  };
+}
 
 export type IncomeRowsType = keyof typeof IncomeRows;
 export type IncomeDetailsType = keyof typeof IncomeDetails;
 export type IncomeConfigurationType = keyof typeof IncomeConfiguration;
-export type ApplicationTabsType = keyof typeof ApplicationTabs;
-export type PeopleSubTabsType = keyof typeof PeopleSubTabs;
+export type AssetsConfigurationType = keyof typeof AssetsConfiguration;
+export type KeyOfApplicationPages = keyof typeof ApplicationPages;
+export type TypeOfApplicationPages = (typeof ApplicationPages)[KeyOfApplicationPages];
+export type KeyOfPeopleSubTabs = keyof typeof PeopleSubTabs;
+export type TypeOfPeopleSubTabs = (typeof PeopleSubTabs)[KeyOfPeopleSubTabs];
 export type FullDetailsPartsType = keyof typeof FullDetailsParts;
 export type BasicDetailsPartsType = keyof typeof BasicDetailsParts;
+export type KeyOfAssetParent = keyof typeof AssetParent;
+export type TypeOfAssetParent = (typeof AssetParent)[KeyOfAssetParent];

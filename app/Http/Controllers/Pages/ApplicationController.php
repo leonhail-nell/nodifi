@@ -9,6 +9,11 @@ use App\Actions\Applications\GetTotalSubmissions;
 use App\Actions\Applications\ListApplications;
 use App\Actions\Users\GetAccessibleUsers;
 use App\Data\Applications\ApplicationData;
+use App\Data\Applications\AssetData;
+use App\Data\Applications\ExpenseData;
+use App\Data\Applications\IncomeData;
+use App\Data\Applications\LiabilityData;
+use App\Data\Applications\OccupancyData;
 use App\Data\Applications\PersonData;
 use App\Enums\Applications\ApplicationList;
 use App\Http\Controllers\Controller;
@@ -106,8 +111,43 @@ class ApplicationController extends Controller
         ]);
 
         return Inertia::render('Applications/PeoplePage', [
-            'people' => PersonData::collection($application->people),
+            'people' => $application->people->map(function ($person) {
+                return collect(PersonData::from($person))
+                    ->put('incomes', IncomeData::collection($person->incomes))
+                    ->put('occupancies', OccupancyData::collection($person->occupancies))
+                    ->all();
+            }),
             'application' => ApplicationData::from($application),
+        ]);
+    }
+
+    public function assets(Application $application)
+    {
+        $application->load([
+            'people.kind',
+            'people.parentParts.kind',
+            'people.assets.kind',
+            'people.liabilities.kind',
+            'people.liabilities.expenses',
+            'people.expenses.kind',
+            'assets.kind',
+            'liabilities.kind',
+            'expenses.kind',
+        ]);
+
+        return Inertia::render('Applications/AssetsPage', [
+            'people' => $application->people->map(function ($person) {
+                return collect(PersonData::from($person))
+                    ->put('assets', AssetData::collection($person->assets))
+                    ->put('liabilities', LiabilityData::collection($person->liabilities))
+                    ->put('expenses', ExpenseData::collection($person->expenses))
+                    ->all();
+            }),
+            'application' => collect(ApplicationData::from($application))
+                ->put('assets', AssetData::collection($application->assets))
+                ->put('liabilities', LiabilityData::collection($application->liabilities))
+                ->put('expenses', ExpenseData::collection($application->expenses))
+                ->all(),
         ]);
     }
 }

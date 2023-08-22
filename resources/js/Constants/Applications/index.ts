@@ -1,1 +1,13 @@
-export * from './Applications';
+export const ApplicationPages = {
+  People: 'People',
+  AssetsLiabilities: 'Assets+Liabilities',
+  GeneralExpenses: 'General Expenses',
+  Purchases: 'Purchases',
+  References: 'References',
+  Servicing: 'Servicing',
+  LoanDetails: 'Loan Details',
+} as const;
+
+export * from './asset';
+export * from './income';
+export * from './people';

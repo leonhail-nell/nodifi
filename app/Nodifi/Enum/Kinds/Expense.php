@@ -2,6 +2,10 @@
 
 namespace App\Nodifi\Enum\Kinds;
 
+use App\TypeScriptTransformer\AsConstEnumTransformer;
+use Spatie\TypeScriptTransformer\Attributes\TypeScript;
+use Spatie\TypeScriptTransformer\Attributes\TypeScriptTransformer;
+
 /**
  * @method static self expense()
  * @method static self accommodationExpense()
@@ -71,6 +75,8 @@ namespace App\Nodifi\Enum\Kinds;
  * @method static bool isHECSHelp(int|string $value = null)
  * @method static bool isOtherExpense(int|string $value = null)
  */
+#[TypeScript]
+#[TypeScriptTransformer(AsConstEnumTransformer::class)]
 class Expense extends Kind
 {
     //

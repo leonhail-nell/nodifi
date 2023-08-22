@@ -8,15 +8,17 @@ type PageData = {
   order?: number;
 };
 
+interface UsePaginatedReloads<T> {
+  data: Ref<UnwrapRef<T & PageData>>;
+  reload: (only: string[], after?: () => void) => void;
+  onPageChanged: (event: DataTablePageEvent) => void;
+  onSortChanged: (event: DataTableSortEvent) => void;
+}
+
 export function usePaginatedReloads<T extends Record<string, string | number | undefined>>(
   prop: string,
   defaultData: T
-): {
-  reload: (only: string[], after?: () => void) => void;
-  data: Ref<UnwrapRef<T & PageData>>;
-  onPageChanged: (event: DataTablePageEvent) => void;
-  onSortChanged: (event: DataTableSortEvent) => void;
-} {
+): UsePaginatedReloads<T> {
   const { reload, data } = useInertiaReloads<T & PageData>({
     ...defaultData,
     page: 1,

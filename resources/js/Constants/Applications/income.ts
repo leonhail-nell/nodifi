@@ -1,34 +1,9 @@
-import { NodifiEnumKindsIncome, NodifiEnumKindsPart } from '@/Types';
-
-export const ApplicationTabs = {
-  People: 'People',
-  AssetsLiabilities: 'Assets+Liabilities',
-  GeneralExpenses: 'General Expenses',
-  Purchases: 'Purchases',
-  References: 'References',
-  Servicing: 'Servicing',
-  LoanDetails: 'Loan Details',
-} as const;
-
-export const PeopleSubTabs = {
-  Details: 'Details',
-  Employment: 'Employment',
-} as const;
+import { NodifiEnumKindsIncome, type ApplicationConfiguration } from '@/Types';
 
 export const IncomeSituations = {
   Current: 'Current',
   Secondary: 'Secondary',
 } as const;
-
-export const FullDetailsParts = [
-  NodifiEnumKindsPart.Applicant,
-  NodifiEnumKindsPart.Director,
-  NodifiEnumKindsPart.Guarantor,
-  NodifiEnumKindsPart.NonBorrowingSpouse,
-  NodifiEnumKindsPart.Partner,
-  NodifiEnumKindsPart.Trustee,
-];
-export const BasicDetailsParts = [NodifiEnumKindsPart.BeneficialOwner];
 
 export const IncomeRows = {
   Defaults: 'defaults',
@@ -60,7 +35,7 @@ export const IncomeDetails = {
   Abn: 'abn',
   EmployerAddress: 'employer-address',
   EmploymentContactPerson: 'employment-contact-person',
-  EmploymentContactPhone: 'emploument-contact-phone',
+  EmploymentContactPhone: 'employment-contact-phone',
   ContactPersonDirectMobile: 'contact-person-direct-mobile',
   NetStandardPay: 'net-standard-pay',
   GrossAnnualIncome: 'gross-annual-income',
@@ -92,7 +67,7 @@ export const IncomeDisplayType = {
   Details: 'details',
 } as const;
 
-export const IncomeConfiguration = {
+export const IncomeConfiguration: ApplicationConfiguration = {
   [NodifiEnumKindsIncome.Income]: {
     rows: [],
     details: [],
