@@ -3,18 +3,6 @@
         {
             "employments": [
                 {
-                    "employerName": "Kramerica Industries",
-                    "occupation": "professional",
-                    "employerAreaCode": null,
-                    "employerMobile": null,
-                    "employerPhone": "0413688492",
-                    "employerPhoneExtension": null,
-                    "employmentStatus": "full-time",
-                    "endDate": null,
-                    "industry": "technology",
-                    "startDate": "01\/2018"
-                },
-                {
                     "employerName": "Vianca's Corporation For Company",
                     "occupation": "professional",
                     "employerAreaCode": null,
