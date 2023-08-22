@@ -6,8 +6,10 @@ use App\Lenders\Integrations\Wisr\DataTransferObjects\RateEstimate\Employment;
 use App\Models\Application\Income;
 use App\Nodifi\Enum\Kinds\Income as IncomeKind;
 use App\Nodifi\Enum\Values\IncomeSituation;
+use App\Nodifi\Enum\Values\Lookups\Wisr\EmploymentStatus;
 use App\Nodifi\Enum\Values\Lookups\Wisr\Industry;
 use App\Nodifi\Enum\Values\Lookups\Wisr\Occupation;
+use Spatie\Enum\Phpunit\EnumAssertions;
 use Spatie\Snapshots\MatchesSnapshots;
 use Tests\Unit\Lenders\Wisr\ApplicationSubmission;
 
@@ -142,5 +144,27 @@ final class EmploymentTest extends ApplicationSubmission
         )->toArray();
 
         $this->assertSame('0212345678', $employment['employerPhone']);
+    }
+
+    /** @test */
+    public function it_sets_other_income_as_unemployed(): void
+    {
+        $this->traveler->getApplication()->getPrimaryPerson()->incomes()->delete();
+        $this->traveler->getApplication()->getPrimaryPerson()->incomes()->save(
+            Income::factory()->make([
+                'kind_id' => (string) IncomeKind::superannuation(),
+                'income_situation' => (string) IncomeSituation::current(),
+                'start_date' => '2016-08-01',
+                'end_date' => null,
+                'employment_job_status' => 'Other Income',
+                'gross_annual_income' => null,
+            ])
+        )->application()->associate($this->traveler->getApplication());
+
+        $employment = Employment::fromModel(
+            $this->traveler->getApplication()->getPrimaryPerson()->incomes->first()
+        );
+
+        EnumAssertions::assertSameEnum(EmploymentStatus::unemployed(), $employment->employmentStatus);
     }
 }

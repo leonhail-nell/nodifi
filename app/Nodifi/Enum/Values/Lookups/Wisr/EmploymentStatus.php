@@ -41,7 +41,7 @@ class EmploymentStatus extends Enum implements Nodifiable
             EmploymentJobStatus::selfEmployedCompany()->value => static::selfEmployed()->value,
             EmploymentJobStatus::selfEmployedOther()->value => static::selfEmployed()->value,
             EmploymentJobStatus::notGainFullyEmployed()->value => static::unemployed()->value,
-            EmploymentJobStatus::otherIncome()->value => static::casual()->value,
+            EmploymentJobStatus::otherIncome()->value => static::unemployed()->value,
         ];
     }
 
