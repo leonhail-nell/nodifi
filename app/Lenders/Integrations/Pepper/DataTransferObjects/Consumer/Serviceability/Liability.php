@@ -23,6 +23,8 @@ final class Liability extends DataTransferObject
 
     public ?string $financier;
 
+    public string $liabilityId;
+
     public Money $limit;
 
     public Money $outstandingAmount;
