@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Documents\DataTransferObjects;
 
 use App\Models\Application\Person;
+use App\Models\Application\PrivacyDisclosure;
 
 readonly class Applicant
 {
@@ -15,12 +16,21 @@ readonly class Applicant
     ) {
     }
 
-    public static function fromPerson(Person $person)
+    public static function fromPerson(Person $person): self
     {
         return new static(
-            name: $person->privacyDisclosure->name,
-            phone: $person->privacyDisclosure->phone,
-            email: $person->privacyDisclosure->email
+            name: $person->name(),
+            phone: $person->mobile_phone ?: $person->other_phone,
+            email: $person->email
+        );
+    }
+
+    public static function fromPrivacyDisclosure(PrivacyDisclosure $privacyDisclosure): self
+    {
+        return new static(
+            name: $privacyDisclosure->name,
+            phone: $privacyDisclosure->phone,
+            email: $privacyDisclosure->email
         );
     }
 }

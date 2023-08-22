@@ -49,7 +49,7 @@ class PrivacyDisclosure extends Document
     {
         return new static(
             broker: Broker::fromPartner($partner),
-            applicant: Applicant::fromPerson($person)
+            applicant: Applicant::fromPrivacyDisclosure($person->privacyDisclosure)
         );
     }
 
@@ -57,7 +57,7 @@ class PrivacyDisclosure extends Document
     {
         return new static(
             broker: Broker::forAssister(),
-            applicant: Applicant::fromPerson($person)
+            applicant: Applicant::fromPrivacyDisclosure($person->privacyDisclosure)
         );
     }
 }

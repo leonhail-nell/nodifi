@@ -6,6 +6,7 @@ namespace App\Documents\DataTransferObjects;
 
 use App\Concerns\Cloneable;
 use App\Models\Application as Models;
+use Illuminate\Support\Arr;
 
 readonly class Loan
 {
@@ -29,7 +30,7 @@ readonly class Loan
             establishmentFee: (int) $loan->quoted_bank_fees,
             riskFee: (int) $loan->quoted_risk_fee,
             ppsrFee: (int) $loan->quoted_ppsr_fee,
-            totalComission: 0,
+            totalComission: (int) $loan->quoted_broker_commission_inc_gst,
             term: $loan->quoted_term_months,
             originationFee: (int) $loan->quoted_broker_fee
         );
@@ -42,7 +43,9 @@ readonly class Loan
 
     public function fingerprint(): string
     {
-        return sha1(json_encode((array) $this));
+        return sha1(json_encode(Arr::except((array) $this, [
+            'amountFinanced',
+        ])));
     }
 
     public function totalFees(): int

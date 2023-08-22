@@ -7,10 +7,10 @@ namespace Tests\Unit\Documents;
 use App\Box\Box;
 use App\Box\DataTransferObjects\File;
 use App\Box\DataTransferObjects\SignRequest;
+use App\Documents\Exceptions\DocumentGenerationFailed;
 use App\Documents\Jobs\CreatePrivacyAndCreditGuide;
 use App\Models\Application\Application;
 use App\Models\Application\PrivacyDisclosure;
-use Exception;
 use Illuminate\Foundation\Testing\WithFaker;
 use Illuminate\Support\Facades\Date;
 use Mockery\MockInterface;
@@ -69,7 +69,7 @@ class CreatePrivacyAndCreditGuideTest extends TenantedTestCase
     /** @test */
     public function it_will_error_if_there_is_no_privacy_disclosure()
     {
-        $this->expectException(Exception::class);
+        $this->expectException(DocumentGenerationFailed::class);
 
         CreatePrivacyAndCreditGuide::dispatch(
             Application::factory()->consumerIndividual()->targetAssister()->create()->primaryApplicant(),
@@ -79,7 +79,7 @@ class CreatePrivacyAndCreditGuideTest extends TenantedTestCase
     /** @test */
     public function it_will_error_if_there_is_no_current_privacy_disclosure()
     {
-        $this->expectException(Exception::class);
+        $this->expectException(DocumentGenerationFailed::class);
 
         /** @var \App\Models\Application\Application */
         $application = Application::factory()->consumerIndividual()->targetAssister()->create();

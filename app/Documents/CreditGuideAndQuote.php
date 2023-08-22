@@ -59,7 +59,7 @@ class CreditGuideAndQuote extends Document
     {
         return new static(
             broker: Broker::fromPartner($partner),
-            applicant: Applicant::fromPerson($person),
+            applicant: Applicant::fromPrivacyDisclosure($person->privacyDisclosure),
             top6: Top6::fromSettings($settings),
         );
     }
@@ -68,7 +68,7 @@ class CreditGuideAndQuote extends Document
     {
         return new static(
             broker: Broker::forAssister(),
-            applicant: Applicant::fromPerson($person),
+            applicant: Applicant::fromPrivacyDisclosure($person->privacyDisclosure),
             top6: Top6::forAssister(),
         );
     }

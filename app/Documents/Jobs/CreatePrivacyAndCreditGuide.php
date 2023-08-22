@@ -6,12 +6,12 @@ namespace App\Documents\Jobs;
 
 use App\Box\Box;
 use App\Documents\CreditGuideAndQuote;
+use App\Documents\Exceptions\DocumentGenerationFailed;
 use App\Documents\PrivacyDisclosure;
 use App\Models\Application as Models;
 use App\Models\Salesforce\Partner;
 use App\Models\Salesforce\Relationship;
 use App\Nodifi\Enum\Values\ApplicationTarget;
-use Exception;
 use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Bus\Dispatchable;
@@ -43,16 +43,17 @@ class CreatePrivacyAndCreditGuide implements ShouldQueue
 
     public function handle(Box $box)
     {
-        $partner = Relationship::firstWhere('Nodifi_Username__c', $this->application->owner?->username);
-        $this->partner = Partner::find($partner?->Partner__c);
+        if (! $this->application->target?->isAssister()) {
+            $partner = Relationship::firstWhere('Nodifi_Username__c', $this->application->owner?->username);
+            $this->partner = Partner::find($partner?->Partner__c);
 
-        if (! $this->partner && ! $this->application->target?->isAssister()) {
-            throw new Exception("No Partner for Application {$this->application->guid}");
+            throw_if(is_null($this->partner), DocumentGenerationFailed::noPartner($this->application));
         }
 
-        if (! $this->privacyDisclosure) {
-            throw new Exception("There is no current privacy disclosure for Application {$this->application->guid}");
-        }
+        throw_if(
+            is_null($this->privacyDisclosure),
+            DocumentGenerationFailed::noDocument(Models\PrivacyDisclosure::class, $this->application),
+        );
 
         // Fill the privacy docx template
         $privacy = $this->preparePrivacyDocument();

@@ -8,6 +8,10 @@ use App\Enums\LenderSlug;
 use App\Models\Application as Models;
 use Tests\TenantedTestCase;
 
+/**
+ * @group DocumentGeneration
+ * @group DocumentGeneration-CreditProposalDisclosure
+ */
 class CreditProposalDisclosureTest extends TenantedTestCase
 {
     /** @test */
@@ -110,16 +114,85 @@ class CreditProposalDisclosureTest extends TenantedTestCase
         );
     }
 
+    /**
+     * @test
+     *
+     * @dataProvider creditProposalDisclosureChangeProvider
+     *
+     * @param  array<string, mixed>  $changes
+     */
+    public function it_determines_record_will_be_void_if_credit_proposal_disclosure_changes(array $changes)
+    {
+        /** @var \App\Models\Application\Application */
+        $application = Models\Application::factory()->has(Models\Loan::factory()->pepper())->create();
+
+        $disclosure = $application->creditProposalDisclosures()->save(
+            Models\CreditProposalDisclosure::factory()->current()->make([
+                'lender_id' => $application->loan->actual_lender_id,
+                'fingerprint' => ($loan = Loan::fromLoan($application->loan))->fingerprint(),
+                'tmd_client_fit' => true,
+                'tmd_client_recommendation_reason' => null,
+                'referral_payment' => true,
+                'referral_partner_name' => 'EB Finance',
+                'referral_fee_estimate' => 250.00,
+            ])
+        );
+
+        $this->assertTrue(
+            $disclosure->willBeVoid($application->loan->actualLender, $loan, $changes)
+        );
+    }
+
+    /** @test */
+    public function it_determines_record_will_not_be_void_if_credit_proposal_disclosure_has_no_changes()
+    {
+        /** @var \App\Models\Application\Application */
+        $application = Models\Application::factory()->has(Models\Loan::factory()->pepper())->create();
+
+        $disclosure = $application->creditProposalDisclosures()->save(
+            Models\CreditProposalDisclosure::factory()->current()->make([
+                'lender_id' => $application->loan->actual_lender_id,
+                'fingerprint' => ($loan = Loan::fromLoan($application->loan))->fingerprint(),
+                'tmd_client_fit' => true,
+                'tmd_client_recommendation_reason' => null,
+                'referral_payment' => true,
+                'referral_partner_name' => 'EB Finance',
+                'referral_fee_estimate' => 250.00,
+            ])
+        );
+
+        $this->assertFalse(
+            $disclosure->willBeVoid($application->loan->actualLender, $loan, [
+                'tmd_client_fit' => true,
+                'tmd_client_recommendation_reason' => null,
+                'referral_payment' => true,
+                'referral_partner_name' => 'EB Finance',
+                'referral_fee_estimate' => 250.00,
+            ])
+        );
+    }
+
     public function loanChangeProvider(): array
     {
         return [
-            'Amount financed' => [fn (Loan $loan) => $loan->with(amountFinanced: 20_000)],
             'Establishment fee' => [fn (Loan $loan) => $loan->with(establishmentFee: 200)],
             'Risk fee' => [fn (Loan $loan) => $loan->with(riskFee: 150)],
             'PPSR fee' => [fn (Loan $loan) => $loan->with(ppsrFee: 125)],
             'Total comission' => [fn (Loan $loan) => $loan->with(totalComission: 275)],
             'Term' => [fn (Loan $loan) => $loan->with(term: 72)],
             'Origination fee' => [fn (Loan $loan) => $loan->with(originationFee: 50)],
+        ];
+    }
+
+    public function creditProposalDisclosureChangeProvider(): array
+    {
+        return [
+            'Lender' => [['lender_id' => 1]],
+            'Client fit' => [['tmd_client_fit' => false]],
+            'Client recommendation reason' => [['tmd_client_recommendation_reason' => 'Why not this loan? Why not this lender?']],
+            'Referral payment' => [['referral_payment' => false]],
+            'Referral partner' => [['referral_partner_name' => null]],
+            'Referral fee' => [['referral_fee_estimate' => 0.00]],
         ];
     }
 }

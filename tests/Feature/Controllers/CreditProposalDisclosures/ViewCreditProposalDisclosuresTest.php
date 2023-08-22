@@ -16,7 +16,7 @@ use Tests\TenantedTestCase;
 class ViewCreditProposalDisclosuresTest extends TenantedTestCase
 {
     /** @test */
-    public function it_lists_all_privacy_disclosures_for_an_application()
+    public function it_lists_all_credit_proposal_disclosures_for_an_application()
     {
         /** @var \App\Models\Application\Application */
         $application = Models\Application::factory()->has(Models\Loan::factory()->pepper())->create();

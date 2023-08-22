@@ -11,6 +11,8 @@ use App\Documents\DataTransferObjects\Loan;
 use App\Documents\DataTransferObjects\Referrer;
 use App\Documents\Document\Document;
 use App\Documents\Enums\Template;
+use App\Models\Application as Models;
+use App\Models\Salesforce\Partner;
 use App\Nodifi\Money\Money;
 
 class CreditProposalDisclosureDocument extends Document
@@ -63,5 +65,33 @@ class CreditProposalDisclosureDocument extends Document
             'referral_partner_name' => $this->referrer->name,
             'total_comission_payable' => $this->loan->totalComission,
         ];
+    }
+
+    /**
+     * @param  \App\Documents\DataTransferObjects\Applicant[]  $applicants
+     */
+    public static function forAssister(Models\Application $application, array $applicants): self
+    {
+        return new static(
+            broker: Broker::forAssister(),
+            applicants: $applicants,
+            lender: new Lender($application->creditProposalDisclosure->lender->name),
+            loan: Loan::fromLoan($application->loan),
+            referrer: Referrer::fromCreditProposalDisclosure($application->creditProposalDisclosure)
+        );
+    }
+
+    /**
+     * @param  \App\Documents\DataTransferObjects\Applicant[]  $applicants
+     */
+    public static function forDirect(Models\Application $application, Partner $partner, array $applicants): self
+    {
+        return new static(
+            broker: Broker::fromPartner($partner),
+            applicants: $applicants,
+            lender: new Lender($application->creditProposalDisclosure->lender->name ?: ''),
+            loan: Loan::fromLoan($application->loan),
+            referrer: Referrer::fromCreditProposalDisclosure($application->creditProposalDisclosure)
+        );
     }
 }

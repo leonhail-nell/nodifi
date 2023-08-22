@@ -9,7 +9,10 @@ class LoanObserver
 {
     public function updated(Models\Loan $loan): void
     {
-        if ($loan->application?->creditProposalDisclosure?->willBeVoid($loan->actualLender, Loan::fromLoan($loan))) {
+        if ($loan->application?->creditProposalDisclosure?->willBeVoid(
+            $loan->actualLender ?: new Models\Lender,
+            Loan::fromLoan($loan))
+        ) {
             $loan->application->creditProposalDisclosure->void();
         }
     }

@@ -18,6 +18,7 @@ class LoanDocumentTest extends TenantedTestCase
             'quoted_bank_fees' => 250,
             'quoted_risk_fee' => 100,
             'quoted_ppsr_fee' => 125,
+            'quoted_broker_commission_inc_gst' => 100,
             'quoted_term_months' => 84,
             'quoted_broker_fee' => 200,
         ]);
@@ -27,14 +28,14 @@ class LoanDocumentTest extends TenantedTestCase
             $this->assertSame(250, $loan->establishmentFee);
             $this->assertSame(100, $loan->riskFee);
             $this->assertSame(125, $loan->ppsrFee);
-            $this->assertSame(0, $loan->totalComission);
+            $this->assertSame(100, $loan->totalComission);
             $this->assertSame(84, $loan->term);
             $this->assertSame(200, $loan->originationFee);
 
             $this->assertSame(475, $loan->totalFees());
             $this->assertSame(39_525, $loan->creditAfterFees());
 
-            $this->assertSame('d5f51af3c15e327a3702224fd2ef7e82e037ebb3', $loan->fingerprint());
+            $this->assertSame('77f5aaab96ef3400a8d2f0442210f8551ada4363', $loan->fingerprint());
         });
     }
 }

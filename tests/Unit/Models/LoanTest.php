@@ -2,7 +2,7 @@
 
 namespace Tests\Unit\Models;
 
-use App\Documents\DataTransferObjects\Loan as DataTransferObjectsLoan;
+use App\Documents\DataTransferObjects\Loan as LoanDTO;
 use App\Enums\LenderSlug;
 use App\Models\Application\Application;
 use App\Models\Application\CreditProposalDisclosure;
@@ -339,9 +339,20 @@ class LoanTest extends TenantedTestCase
     {
         $lender = Lender::firstWhere('slug', LenderSlug::Pepper);
 
+        $fingerprint = (new LoanDTO(
+            amountFinanced: 40_000,
+            establishmentFee: 250,
+            riskFee: 100,
+            ppsrFee: 125,
+            totalComission: 0,
+            term: 72,
+            originationFee: 200
+        ))->fingerprint();
+
         $loan = Loan::factory()->for(
             Application::factory()->has(CreditProposalDisclosure::factory()->current([
                 'lender_id' => $lender->id,
+                'fingerprint' => $fingerprint,
             ]))
         )->create([
             'actual_lender_id' => $lender->id,
@@ -349,6 +360,7 @@ class LoanTest extends TenantedTestCase
             'quoted_bank_fees' => 250,
             'quoted_risk_fee' => 100,
             'quoted_ppsr_fee' => 125,
+            'quoted_broker_commission_inc_gst' => 300,
             'quoted_term_months' => 72,
             'quoted_broker_fee' => 200,
         ]);
@@ -358,6 +370,46 @@ class LoanTest extends TenantedTestCase
         $this->assertTrue($loan->application->creditProposalDisclosure()->doesntExist());
         $this->assertSame(0, $loan->application->creditProposalDisclosures()->current()->count());
         $this->assertSame(1, $loan->application->creditProposalDisclosures()->void()->count());
+    }
+
+    /** @test */
+    public function it_does_not_void_credit_proposal_disclosure_if_loan_amount_goes_down()
+    {
+        $lender = Lender::firstWhere('slug', LenderSlug::Pepper);
+
+        $fingerprint = (new LoanDTO(
+            amountFinanced: 40_000,
+            establishmentFee: 250,
+            riskFee: 100,
+            ppsrFee: 125,
+            totalComission: 300,
+            term: 72,
+            originationFee: 200
+        ))->fingerprint();
+
+        $loan = Loan::factory()->for(
+            Application::factory()->has(CreditProposalDisclosure::factory([
+                'lender_id' => $lender->id,
+                'fingerprint' => $fingerprint,
+            ])->current())
+        )->create([
+            'actual_lender_id' => $lender->id,
+            'actual_total_amount_financed' => 40_000,
+            'quoted_bank_fees' => 250,
+            'quoted_risk_fee' => 100,
+            'quoted_ppsr_fee' => 125,
+            'quoted_broker_commission_inc_gst' => 300,
+            'quoted_term_months' => 72,
+            'quoted_broker_fee' => 200,
+        ]);
+
+        $loan->update([
+            'actual_total_amount_financed' => 39_999,
+        ]);
+
+        $this->assertTrue($loan->application->creditProposalDisclosure()->exists());
+        $this->assertSame(1, $loan->application->creditProposalDisclosures()->current()->count());
+        $this->assertSame(0, $loan->application->creditProposalDisclosures()->void()->count());
     }
 
     /** @test */
@@ -376,7 +428,7 @@ class LoanTest extends TenantedTestCase
         $loan->application->creditProposalDisclosures()->save(
             CreditProposalDisclosure::factory([
                 'lender_id' => $lender,
-                'fingerprint' => DataTransferObjectsLoan::fromLoan($loan)->fingerprint(),
+                'fingerprint' => LoanDTO::fromLoan($loan)->fingerprint(),
             ])->current()->make()
         );
 
@@ -435,7 +487,7 @@ class LoanTest extends TenantedTestCase
     {
         return [
             'Total amount financed' => [
-                ['actual_total_amount_financed' => 20_000],
+                ['actual_total_amount_financed' => 40_001],
             ],
             'Establishment fee' => [
                 ['quoted_bank_fees' => 200],
@@ -445,6 +497,9 @@ class LoanTest extends TenantedTestCase
             ],
             'PPSR fee' => [
                 ['quoted_ppsr_fee' => 150],
+            ],
+            'Broker commission' => [
+                ['quoted_broker_commission_inc_gst' => 350],
             ],
             'Term' => [
                 ['quoted_term_months' => 84],

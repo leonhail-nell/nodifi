@@ -19,7 +19,7 @@ use Tests\TenantedTestCase;
 class ShowCreditProposalDisclosureTest extends TenantedTestCase
 {
     /** @test */
-    public function it_shows_the_current_privacy_disclosure_for_a_person()
+    public function it_shows_the_current_credit_proposal_disclosure_for_a_person()
     {
         Date::setTestNow('2023-08-11 16:15:00');
 
@@ -74,7 +74,7 @@ class ShowCreditProposalDisclosureTest extends TenantedTestCase
             });
     }
     /** @test */
-    public function it_returns_not_found_if_there_is_no_current_privacy_disclosure()
+    public function it_returns_not_found_if_there_is_no_current_credit_proposal_disclosure()
     {
         /** @var \App\Models\Application\Application */
         $application = Models\Application::factory()

@@ -15,6 +15,15 @@ class CreditProposalDisclosure extends Model
 {
     use HasFactory;
 
+    public const VOIDABLE_FIELDS = [
+        'lender_id',
+        'tmd_client_fit',
+        'tmd_client_recommendation_reason',
+        'referral_payment',
+        'referral_partner_name',
+        'referral_fee_estimate',
+    ];
+
     protected $guarded = [];
 
     protected $casts = [
@@ -23,7 +32,7 @@ class CreditProposalDisclosure extends Model
         'status' => CreditProposalDisclosureStatus::class,
         'tmd_client_fit' => 'boolean',
         'referral_payment' => 'boolean',
-        'referral_fee_estimate' => 'decimal:2',
+        'referral_fee_estimate' => 'integer',
         'sent_at' => 'datetime',
     ];
 
@@ -52,13 +61,24 @@ class CreditProposalDisclosure extends Model
         $this->update(['status' => CreditProposalDisclosureStatus::Void]);
     }
 
-    public function willBeVoid(Lender $lender, Loan $loan): bool
+    /**
+     * @param  array<string, mixed>  $changes
+     */
+    public function willBeVoid(Lender $lender, Loan $loan, array $changes = []): bool
     {
         if ($lender->id !== $this->lender_id) {
             return true;
         }
 
+        if (($amount = $changes['actual_total_amount_financed'] ?? null) && $amount > $loan->amountFinanced) {
+            return true;
+        }
+
         if ($loan->fingerprint() !== $this->fingerprint) {
+            return true;
+        }
+
+        if (filled($changes) && (clone $this)->fill($changes)->isDirty(static::VOIDABLE_FIELDS)) {
             return true;
         }
 
