@@ -46,7 +46,7 @@ class PrimaryIncome extends SubmitApplicationRequest
             'name' => $currentIncome->employer_name ?? 'N/A',
             'amount' => static::netMonthlyAmount($primaryPerson, $primaryBusiness),
             'frequency' => Frequency::monthly(),
-            'partnerIncome' => static::sumSpouseMonthlyNetIncome($application),
+            'partnerIncome' => static::spouseGrossAnnualIncome($application),
         ]);
     }
 
@@ -69,13 +69,13 @@ class PrimaryIncome extends SubmitApplicationRequest
         return Money::make($primaryPerson->incomes->reject->isPrevious()->sum('net_monthly_amount'));
     }
 
-    private static function sumSpouseMonthlyNetIncome(Application $application): int
+    private static function spouseGrossAnnualIncome(Application $application): int
     {
         if (is_null($spouse = static::getNonBorrowerSpouse($application))) {
             return 0;
         }
 
-        return $spouse->incomes->filter->isCurrent()->sum('net_monthly_amount');
+        return intval($spouse->incomes->filter->isCurrent()->first()->gross_annual_income);
     }
 
     private static function getNonBorrowerSpouse(Application $application): ?Person
