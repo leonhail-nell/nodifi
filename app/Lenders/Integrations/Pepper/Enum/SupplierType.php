@@ -40,6 +40,7 @@ class SupplierType extends Enum implements Nodifiable
         return [
             'assetSupplier' => 'AssetSupplier',
             'privateSale' => 'PrivateSale',
+            'refinance' => 'Refinance',
         ];
     }
 }
