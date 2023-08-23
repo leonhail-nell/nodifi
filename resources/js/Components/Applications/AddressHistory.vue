@@ -48,7 +48,7 @@ const OccupancySituation = {
       </Column>
       <ColumnGroup type="footer">
         <Row>
-          <Column footer="Total:" :colspan="4" footer-style="text-align: right" />
+          <Column footer="Total: " :colspan="4" footer-style="text-align: right" />
           <Column :footer="convertMonthsToYearsAndMonths(person.totalOccupancyTerm)" />
         </Row>
       </ColumnGroup>

@@ -8,9 +8,7 @@ use App\Data\KindData;
 use App\Data\MoneyData;
 use App\Models\Application\Asset;
 use App\Nodifi\Enum\Values\FinancialInstitution;
-use Spatie\LaravelData\Attributes\DataCollectionOf;
 use Spatie\LaravelData\Data;
-use Spatie\LaravelData\DataCollection;
 
 class AssetData extends Data
 {
@@ -29,26 +27,11 @@ class AssetData extends Data
         public MoneyData $amountFinanced,
         public MoneyData $amountOwing,
         public MoneyData $monthlyExpense,
-        #[DataCollectionOf(PersonData::class)]
-        public DataCollection $owners,
-        #[DataCollectionOf(LiabilityData::class)]
-        public DataCollection $liabilities,
-        #[DataCollectionOf(ExpenseData::class)]
-        public DataCollection $expenses,
     ) {
     }
 
     public static function fromAsset(Asset $asset): AssetData
     {
-        /** @var \Spatie\LaravelData\DataCollection<\App\Data\Applications\LiabilityData> */
-        $liabilities = LiabilityData::collection($asset->liabilities);
-
-        /** @var \Spatie\LaravelData\DataCollection<\App\Data\Applications\ExpenseData> */
-        $expenses = ExpenseData::collection($asset->expenses);
-
-        /** @var \Spatie\LaravelData\DataCollection<\App\Data\Applications\PersonData> */
-        $people = PersonData::collection($asset->people);
-
         return new self(
             $asset->id,
             $asset->kind ? KindData::from($asset->kind) : null,
@@ -64,9 +47,6 @@ class AssetData extends Data
             MoneyData::from($asset->liabilities->sum('amouint_financed')),
             MoneyData::from($asset->liabilities->sum('amount_owing')),
             MoneyData::from($asset->monthlyExpensePayment()),
-            $people,
-            $liabilities,
-            $expenses,
         );
     }
 }

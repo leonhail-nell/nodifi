@@ -47,7 +47,7 @@ export function useApplicationTabs(guid: string): UseApplicationTabs {
     {
       icon: ShoppingCartIcon,
       label: ApplicationPages.GeneralExpenses,
-      route: route('inertia.applications.assets', guid),
+      route: route('inertia.applications.expenses', guid),
     },
     {
       icon: WalletIcon,

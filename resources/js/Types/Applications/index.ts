@@ -3,6 +3,7 @@ import {
   type AssetParent,
   type AssetsConfiguration,
   type BasicDetailsParts,
+  type ExpenseCategory,
   type FullDetailsParts,
   type IncomeConfiguration,
   type IncomeDetails,
@@ -29,3 +30,5 @@ export type FullDetailsPartsType = keyof typeof FullDetailsParts;
 export type BasicDetailsPartsType = keyof typeof BasicDetailsParts;
 export type KeyOfAssetParent = keyof typeof AssetParent;
 export type TypeOfAssetParent = (typeof AssetParent)[KeyOfAssetParent];
+export type KeyOfExpenseCategory = keyof typeof ExpenseCategory;
+export type TypeOfExpenseCategory = (typeof ExpenseCategory)[KeyOfExpenseCategory];

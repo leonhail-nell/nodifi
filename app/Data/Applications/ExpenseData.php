@@ -10,9 +10,7 @@ use App\Enums\YesNo;
 use App\Models\Application\Expense;
 use App\Nodifi\Enum\Values\FinancialInstitution;
 use App\Nodifi\Enum\Values\Frequency;
-use Spatie\LaravelData\Attributes\DataCollectionOf;
 use Spatie\LaravelData\Data;
-use Spatie\LaravelData\DataCollection;
 
 class ExpenseData extends Data
 {
@@ -26,16 +24,11 @@ class ExpenseData extends Data
         public bool $toBePaidOut,
         public MoneyData $amountFinanced,
         public MoneyData $amountOwing,
-        #[DataCollectionOf(PersonData::class)]
-        public DataCollection $owners,
     ) {
     }
 
     public static function fromExpense(Expense $expense): ExpenseData
     {
-        /** @var \Spatie\LaravelData\DataCollection<\App\Data\Applications\PersonData> */
-        $people = PersonData::collection($expense->people);
-
         return new self(
             $expense->id,
             $expense->kind ? KindData::from($expense->kind) : null,
@@ -46,7 +39,6 @@ class ExpenseData extends Data
             YesNo::from($expense->to_be_paid_out ?: YesNo::Yes->value)->toBoolean(),
             MoneyData::from($expense->liabilities->sum('amount_financed')),
             MoneyData::from($expense->liabilities->sum('amount_owing')),
-            $people,
         );
     }
 }

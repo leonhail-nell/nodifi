@@ -15,6 +15,7 @@ use App\Data\Applications\IncomeData;
 use App\Data\Applications\LiabilityData;
 use App\Data\Applications\OccupancyData;
 use App\Data\Applications\PersonData;
+use App\Data\Applications\TotalExpensesData;
 use App\Enums\Applications\ApplicationList;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Pages\Applications\ListArchivedRequest;
@@ -111,12 +112,10 @@ class ApplicationController extends Controller
         ]);
 
         return Inertia::render('Applications/PeoplePage', [
-            'people' => $application->people->map(function ($person) {
-                return collect(PersonData::from($person))
-                    ->put('incomes', IncomeData::collection($person->incomes))
-                    ->put('occupancies', OccupancyData::collection($person->occupancies))
-                    ->all();
-            }),
+            'people' => $application->people->map(fn ($person) => collect(PersonData::from($person))
+                ->put('incomes', IncomeData::collection($person->incomes))
+                ->put('occupancies', OccupancyData::collection($person->occupancies))
+            ),
             'application' => ApplicationData::from($application),
         ]);
     }
@@ -131,23 +130,57 @@ class ApplicationController extends Controller
             'people.liabilities.expenses',
             'people.expenses.kind',
             'assets.kind',
+            'assets.people.kind',
+            'assets.liabilities.kind',
+            'assets.expenses.kind',
             'liabilities.kind',
+            'liabilities.people.kind',
+            'liabilities.expenses.kind',
             'expenses.kind',
+            'expenses.people.kind',
         ]);
 
         return Inertia::render('Applications/AssetsPage', [
-            'people' => $application->people->map(function ($person) {
-                return collect(PersonData::from($person))
-                    ->put('assets', AssetData::collection($person->assets))
-                    ->put('liabilities', LiabilityData::collection($person->liabilities))
-                    ->put('expenses', ExpenseData::collection($person->expenses))
-                    ->all();
-            }),
+            'people' => $application->people->map(fn ($person) => collect(PersonData::from($person))
+                ->put('assets', $person->assets->map(fn ($asset) => collect(AssetData::from($asset))
+                    ->put('people', PersonData::collection($asset->people))
+                    ->put('liabilities', LiabilityData::collection($asset->liabilities))
+                    ->put('expenses', ExpenseData::collection($asset->expenses))
+                ))
+                ->put('liabilities', $person->liabilities->map(fn ($liability) => collect(LiabilityData::from($liability))
+                    ->put('people', PersonData::collection($liability->people))
+                    ->put('expenses', ExpenseData::collection($liability->expenses))
+                ))
+                ->put('expenses', $person->expenses->map(fn ($expense) => collect(ExpenseData::from($expense))
+                    ->put('people', PersonData::collection($expense->people))
+                ))
+            ),
             'application' => collect(ApplicationData::from($application))
-                ->put('assets', AssetData::collection($application->assets))
-                ->put('liabilities', LiabilityData::collection($application->liabilities))
+                ->put('assets', $application->assets->map(fn ($asset) => collect(AssetData::from($asset))
+                    ->put('people', PersonData::collection($asset->people))
+                    ->put('liabilities', LiabilityData::collection($asset->liabilities))
+                    ->put('expenses', ExpenseData::collection($asset->expenses))
+                ))
+                ->put('liabilities', $application->liabilities->map(fn ($liability) => collect(LiabilityData::from($liability))
+                    ->put('people', PersonData::collection($liability->people))
+                    ->put('expenses', ExpenseData::collection($liability->expenses))
+                ))
+                ->put('expenses', $application->expenses->map(fn ($expense) => collect(ExpenseData::from($expense))
+                    ->put('people', PersonData::collection($expense->people))
+                )),
+        ]);
+    }
+
+    public function expenses(Application $application)
+    {
+        $application->load([
+            'expenses.kind',
+        ]);
+
+        return Inertia::render('Applications/ExpensesPage', [
+            'application' => collect(ApplicationData::from($application))
                 ->put('expenses', ExpenseData::collection($application->expenses))
-                ->all(),
+                ->put('totalExpenses', TotalExpensesData::from($application)),
         ]);
     }
 }

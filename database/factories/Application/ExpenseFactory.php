@@ -79,12 +79,30 @@ class ExpenseFactory extends Factory
         ]);
     }
 
+    public function boarder()
+    {
+        return $this->state(fn () => [
+            'kind_id' => (string) ExpenseKind::boarder(),
+            'payment_frequency' => (string) Frequency::monthly(),
+            'payment_amount' => 900,
+        ]);
+    }
+
     public function renterAgent()
     {
         return $this->state(fn () => [
             'kind_id' => (string) ExpenseKind::renterAgent(),
             'payment_frequency' => (string) Frequency::fortnightly(),
             'payment_amount' => 800,
+        ]);
+    }
+
+    public function renterPrivate()
+    {
+        return $this->state(fn () => [
+            'kind_id' => (string) ExpenseKind::renterPrivate(),
+            'payment_frequency' => (string) Frequency::fortnightly(),
+            'payment_amount' => 450,
         ]);
     }
 

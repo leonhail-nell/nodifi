@@ -1,9 +1,4 @@
-import {
-  NodifiEnumKindsAsset,
-  NodifiEnumKindsExpense,
-  NodifiEnumKindsLiability,
-  type ApplicationConfiguration,
-} from '@/Types';
+import { NodifiEnumKindsAsset, NodifiEnumKindsLiability, type ApplicationConfiguration } from '@/Types';
 
 export const AssetRows = {
   Address: 'address',
@@ -361,39 +356,6 @@ export const AssetsConfiguration: ApplicationConfiguration = {
       },
       [NodifiEnumKindsLiability.OutstandingTaxation]: {
         rows: OtherLiabilityRows,
-        details: [],
-      },
-    },
-  },
-  [AssetParent.AccommodationExpenses]: {
-    rows: [],
-    details: {
-      [NodifiEnumKindsExpense.Boarder]: {
-        rows: [ExpenseRows.Total],
-        details: [],
-      },
-      [NodifiEnumKindsExpense.EmployerProvided]: {
-        rows: [ExpenseRows.Total],
-        details: [],
-      },
-      [NodifiEnumKindsExpense.LivingWithParents]: {
-        rows: [ExpenseRows.Total],
-        details: [],
-      },
-      [NodifiEnumKindsExpense.MortgageOwnerOccupied]: {
-        rows: [ExpenseRows.Total],
-        details: [],
-      },
-      [NodifiEnumKindsExpense.OwnOutright]: {
-        rows: [ExpenseRows.Total],
-        details: [],
-      },
-      [NodifiEnumKindsExpense.RenterAgent]: {
-        rows: [ExpenseRows.Total],
-        details: [],
-      },
-      [NodifiEnumKindsExpense.RenterPrivate]: {
-        rows: [ExpenseRows.Total],
         details: [],
       },
     },

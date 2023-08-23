@@ -9,6 +9,7 @@ use App\Models\Application\Application;
 use App\Nodifi\Enum\Values\ApplicationStage;
 use App\Nodifi\Enum\Values\ApplicationStatus;
 use App\Nodifi\Enum\Values\ApplicationTarget;
+use App\Nodifi\Support\SumOfExpenses;
 use DateTimeImmutable;
 use Spatie\LaravelData\Data;
 
@@ -39,6 +40,7 @@ class ApplicationData extends Data
         public MoneyData $totalAssetValue,
         public MoneyData $totalBorrowed,
         public MoneyData $totalOwing,
+        public MoneyData $totalMonthlyExpenses,
     ) {
     }
 
@@ -69,6 +71,7 @@ class ApplicationData extends Data
             MoneyData::from($application->assets->sum('asset_value')),
             MoneyData::from($application->liabilities->sum('amount_financed')),
             MoneyData::from($application->liabilities->sum('amount_owing')),
+            MoneyData::from(SumOfExpenses::make($application->expenses)->monthlyHouseholdExpenses()),
         );
     }
 }

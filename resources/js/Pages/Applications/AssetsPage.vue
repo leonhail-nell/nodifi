@@ -246,6 +246,9 @@ const showChildRowItem = (category: AssetsConfigurationType, kind: string, item:
                       : 'Asset Value'
                   }`"
                   class="w-1/6"
+                  :pt="{
+                    headerContent: { class: 'justify-end' },
+                  }"
                 >
                   <template #body="{ data }">
                     <ColumnItem
@@ -264,9 +267,12 @@ const showChildRowItem = (category: AssetsConfigurationType, kind: string, item:
                       AssetParent.AccommodationExpenses,
                     ].includes(item.data.title)
                       ? ''
-                      : 'Amount Financed'
+                      : 'Amt Financed'
                   }`"
                   class="w-1/6"
+                  :pt="{
+                    headerContent: { class: 'justify-end' },
+                  }"
                 >
                   <template #body="{ data }">
                     <ColumnItem
@@ -280,9 +286,12 @@ const showChildRowItem = (category: AssetsConfigurationType, kind: string, item:
                   :header="`${
                     [AssetParent.CashInBank, AssetParent.AccommodationExpenses].includes(item.data.title)
                       ? ''
-                      : 'Amount Owing'
+                      : 'Amt Owing'
                   }`"
                   class="w-1/6"
+                  :pt="{
+                    headerContent: { class: 'justify-end' },
+                  }"
                 >
                   <template #body="{ data }">
                     <ColumnItem
@@ -293,18 +302,17 @@ const showChildRowItem = (category: AssetsConfigurationType, kind: string, item:
                   </template>
                 </Column>
                 <Column
-                  :header="`${
-                    [AssetParent.CashInBank, AssetParent.AccommodationExpenses].includes(item.data.title)
-                      ? ''
-                      : 'Monthly Expense'
-                  }`"
+                  :header="`${[AssetParent.CashInBank].includes(item.data.title) ? '' : 'Monthly Exp'}`"
                   class="w-1/6"
+                  :pt="{
+                    headerContent: { class: 'justify-end' },
+                  }"
                 >
                   <template #body="{ data }">
                     <ColumnItem
                       v-if="showChildRowItem(item.data.title, data.kind.id, ExpenseRows.Total)"
                       class="text-right"
-                      :value="data.monthlyExpense.currency"
+                      :value="data.monthlyExpense?.currency || data.amount?.currency"
                     />
                   </template>
                 </Column>
@@ -312,7 +320,7 @@ const showChildRowItem = (category: AssetsConfigurationType, kind: string, item:
                   :header="`${
                     [AssetParent.CashInBank, AssetParent.AccommodationExpenses].includes(item.data.title) ? '' : 'TBPO'
                   }`"
-                  class="w-1/12"
+                  class="w-1/6"
                 >
                   <template #body="{ data }">
                     <Checkbox
