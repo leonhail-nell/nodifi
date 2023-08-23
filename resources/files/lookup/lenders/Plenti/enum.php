@@ -52,7 +52,7 @@ return [
         'Contract' => 'Contract',
         'Self-Employed - Other' => 'SelfEmployed',
         'Self-Employed - Company' => 'SelfEmployed',
-        'Self-Employed - Sole-Trader' => 'CurrentlyUnemployed',
+        'Self-Employed - Sole-Trader' => 'SelfEmployed',
         'Not Gainfully Employed' => 'CurrentlyUnemployed',
         'Casual' => 'Casual',
         'Other Income' => 'Contract',

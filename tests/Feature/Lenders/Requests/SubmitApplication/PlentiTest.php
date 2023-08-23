@@ -9,6 +9,7 @@ use App\Models\Application\Income;
 use App\Models\Application\Liability;
 use App\Models\Application\Person;
 use App\Nodifi\Enum\Kinds\Part as PartKind;
+use App\Nodifi\Enum\Values\Lookups\Plenti\EmploymentType;
 use App\Nodifi\Enum\Values\ResidentialSituation;
 use Database\Seeders\Tests\SubmittableConsumerApplicationsTestSeeder;
 use Illuminate\Support\Carbon;
@@ -336,6 +337,23 @@ class PlentiTest extends TenantedTestCase
         $request = new SubmitApplicationRequest($application);
 
         $this->assertSame($expected, data_get($request->defaultData(), 'Application.balloonPayment.balloonPaymentPercentage'));
+    }
+
+    /** @test */
+    public function it_builds_request_from_application_self_employed(): void
+    {
+        $application = Application::firstWhere('guid', SubmittableConsumerApplicationsTestSeeder::APPLICATION_UNSECURED_PLENTI);
+
+        $application->getPrimaryPerson()->incomes->first->isCurrent()->update([
+            'employment_job_status' => 'Self-Employed - Sole-Trader',
+        ]);
+
+        $request = new SubmitApplicationRequest($application);
+
+        $this->assertSame(
+            (string) EmploymentType::selfEmployed(),
+            data_get($request->defaultData(), 'Application.employment.0.type')
+        );
     }
 
     private function requestFromApplication($application)
