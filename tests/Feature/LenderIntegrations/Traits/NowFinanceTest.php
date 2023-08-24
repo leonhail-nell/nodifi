@@ -6,8 +6,10 @@ use App\Lenders\Integrations\NowFinance\NowFinance;
 use App\Models\Application\Application;
 use App\Models\Application\Income;
 use App\Models\Application\Liability as NodifiLiability;
+use App\Models\Application\Occupancy;
 use Illuminate\Database\Eloquent\Factories\Sequence;
 use Illuminate\Support\Carbon;
+use Illuminate\Support\Facades\Date;
 use Tests\TenantedTestCase;
 
 /**
@@ -219,6 +221,31 @@ class NowFinanceTest extends TenantedTestCase
         $this->assertSame('123456.10', $nfDebts['debt_amount_2']);
         $this->assertSame('Credit Card', $nfDebts['debt_payee_3']);
         $this->assertSame('123456.12', $nfDebts['debt_amount_3']);
+    }
+
+    /** @test */
+    public function it_returns_current_months_only_for_length_residence(): void
+    {
+        Carbon::setTestNow('2023-06-20');
+        $application = Application::factory()->consumerIndividual()->create();
+        $application->incomes()->delete();
+        $application->occupancies()->delete();
+
+        // Occupancies
+        $application->primaryApplicant()->occupancies()->save(
+            Occupancy::factory()->ownerOccupied()->current()->create([
+                'start_date' => Date::parse('2022-01-01'),
+            ])
+        )->application()->associate($application);
+
+        $application->primaryApplicant()->occupancies()->save(
+            Occupancy::factory()->ownerOccupied()->previous()->create([
+                'start_date' => Date::parse('2013-01-01'),
+                'end_date' => Date::parse('2020-03-01'),
+            ])
+        )->application()->associate($application);
+
+        $this->assertSame(17, $this->getLengthResidence($application->primaryApplicant()->occupancies()));
     }
 
     public function monthlyFrequencyValueProvider(): iterable

@@ -48,9 +48,8 @@ trait NowFinance
         return $applicants->map(function ($applicant) use ($enums) {
             $prefix = (! $applicant->isPrimaryApplicant()) ? 'partner_' : '';
 
-            $occupancies = $applicant->occupancies()->get()->sortByDesc('start_date');
-            $curr_occupancy = $this->getCurrentOccupancy($applicant->occupancies()->get());
-            $curr_income = $this->getCurrentIncome($applicant->incomes()->get());
+            $currOccupancy = $this->getCurrentOccupancy($occupancies = $applicant->occupancies());
+            $currIncome = $this->getCurrentIncome($applicant->incomes()->get());
             $addresses = $this->getAddresses($occupancies, $enums, $prefix);
 
             $details = [
@@ -62,10 +61,10 @@ trait NowFinance
                 $prefix.'mobile_phone' => $applicant->mobile_phone,
                 $prefix.'email' => $applicant->email,
 
-                $prefix.'residential_status' => data_get($enums, "residential_status.{$curr_occupancy->residential_situation}"),
+                $prefix.'residential_status' => data_get($enums, "residential_status.{$currOccupancy->residential_situation}"),
                 $prefix.'marital_status' => data_get($enums, "marital_status.{$applicant->marital_status}"),
                 $prefix.'dependents' => $applicant->number_of_dependants,
-                $prefix.'employment_status' => data_get($enums, "employment_status.{$curr_income->employment_job_status}") ?? 'other',
+                $prefix.'employment_status' => data_get($enums, "employment_status.{$currIncome->employment_job_status}") ?? 'other',
                 $prefix.'primary_id_type' => $this->getPrimaryIdType($applicant),
                 $prefix.'passport_number' => $applicant->passport_number,
                 $prefix.'passport_expiry_date' => (! empty($applicant->passport_expiry)) ? $applicant->passport_expiry->format('Y-m-d') : '',
@@ -334,10 +333,7 @@ trait NowFinance
 
     public function getLengthResidence($occupancies)
     {
-        $termCurrentResidential = ProxyHelpers::getTermCurrentResidential($occupancies);
-        $termPreviousResidential = ProxyHelpers::getTermPreviousResidential($occupancies);
-
-        return $termCurrentResidential + $termPreviousResidential;
+        return $occupancies->current()->first()->monthsActive;
     }
 
     public function getMonthlyPayment($repaymentFrequency, $repaymentAmount)
