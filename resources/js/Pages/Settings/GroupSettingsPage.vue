@@ -30,7 +30,11 @@ const props = defineProps<{
 const isLoading = ref(false);
 const selectedGroup = ref(props.group.groupData);
 
-const widgetTargets: Array<App.Enums.Widget.Target> = ['Submit as Tick n Flick', 'Create Draft in MyApps'];
+const widgetTargets: Array<App.Enums.Widget.Target> = [
+  'Submit as Tick n Flick',
+  'Create Draft in MyApps',
+  'Invite Applicant',
+];
 
 onBeforeMount(() => {
   setColours(props.group.groupData);

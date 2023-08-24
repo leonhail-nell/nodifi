@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { GroupLogo, Logo } from '@/Components/Common';
+import { type LogoType } from '@/Services/logo';
 import { StepNames } from '@/Types/MyLeadGenerator';
 import useVuelidate from '@vuelidate/core';
 import { helpers, email as isValidEmail, maxLength, minLength, required } from '@vuelidate/validators';
@@ -10,6 +12,8 @@ import { ref } from 'vue';
 defineProps<{
   title: string;
   isComplete: boolean;
+  logoFallback: LogoType;
+  logoUrl?: string;
   loanPurpose?: string;
 }>();
 
@@ -104,10 +108,22 @@ const v = useVuelidate(
           <div class="nd-mb-10 nd-text-5xl nd-font-bold nd-leading-10 nd-text-primary-500 nd-text-center">
             Thank You, {{ firstName }}!
           </div>
-          <div class="nd-text-center nd-flex nd-flex-col nd-space-y-5 nd-max-w-lg">
+          <div class="nd-text-left nd-flex nd-flex-col nd-space-y-5 nd-max-w-lg">
             <div>We'll get to work on helping you secure those funds.</div>
             <div>
-              A member from our trusted {{ loanPurpose?.toLowerCase() }} finance team will reach out to you shortly.
+              A member from our trusted {{ loanPurpose?.toLowerCase() }} finance team, LMG Asset Finance, will reach out
+              to you shortly.
+            </div>
+            <div>
+              <div class="nd-overflow-hidden nd-w-32 nd-flex">
+                <GroupLogo :fallback="logoFallback" :logo-url="logoUrl" />
+              </div>
+            </div>
+            <div>
+              <div>powered by</div>
+              <div class="nd-overflow-hidden nd-w-32 nd-flex">
+                <Logo logo="lmgaf" />
+              </div>
             </div>
           </div>
         </div>

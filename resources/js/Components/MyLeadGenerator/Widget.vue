@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { useWidgetTheme } from '@/Composables/MyLeadGenerator/useWidgetTheme';
+import { getFallbackLogo } from '@/Services/tenant';
 import { useWidgetFetch } from '@/Services/widget';
 import {
   ResidentialSituation,
@@ -23,7 +24,7 @@ import ResultsStep from './ResultsStep.vue';
 import YourDetailsStep from './YourDetailsStep.vue';
 import YourHistoryStep from './YourHistoryStep.vue';
 
-const { isMounting } = useWidgetTheme();
+const { isMounting, initializeData } = useWidgetTheme();
 
 async function validateStep(stepName: StepNamesType) {
   // Step will always be an instance of Step as calls to get() are typed
@@ -358,6 +359,8 @@ const container = ref<HTMLElement | null>();
                   :title="stepper.current.value.title"
                   :is-complete="isComplete"
                   :loan-purpose="v.loanPurpose?.assetType?.$model?.label"
+                  :logo-url="initializeData?.user?.defaultGroup?.logoUrl"
+                  :logo-fallback="getFallbackLogo(initializeData.tenant)"
                   @on-click-start-new-quote="resetForm"
                 />
               </KeepAlive>

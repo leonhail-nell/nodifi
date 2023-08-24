@@ -4,6 +4,7 @@ import { onMounted, ref } from 'vue';
 
 export function useWidgetTheme() {
   const isMounting = ref(true);
+  const initializeData = ref();
 
   onMounted(async () => {
     const { data } = await useWidgetFetch('initialize').post().json();
@@ -18,8 +19,9 @@ export function useWidgetTheme() {
       });
 
       isMounting.value = false;
+      initializeData.value = data.value;
     }
   });
 
-  return { isMounting };
+  return { isMounting, initializeData };
 }

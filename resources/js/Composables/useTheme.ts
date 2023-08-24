@@ -1,12 +1,13 @@
 import { useSharedData } from '@/Composables';
 import Color from '@/Services/color';
-import { isLogo, type LogoType } from '@/Services/logo';
+import { type LogoType } from '@/Services/logo';
+import { getFallbackLogo } from '@/Services/tenant';
 
 import { ref } from 'vue';
 
 export function useTheme() {
   const { tenant, user } = useSharedData();
-  const fallbackLogo = ref<LogoType>(isLogo(tenant.theme.logo) ? tenant.theme.logo : 'nodifi');
+  const fallbackLogo = ref<LogoType>(getFallbackLogo(tenant));
   const logoUrl = ref<string | null>(null);
 
   function setColours() {
