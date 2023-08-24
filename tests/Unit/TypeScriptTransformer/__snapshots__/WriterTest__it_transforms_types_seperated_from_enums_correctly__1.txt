@@ -1,6 +1,8 @@
 declare namespace Tests.Unit.TypeScriptTransformer {
 export type TestData = {
-foo: any;
-bar: any;
+foo: string;
+bar: number;
+testSpatieEnum: import("./enums").TypeOfTestsUnitTypeScriptTransformerTestSpatieEnum;
+testBackedEnum: import("./enums").TypeOfTestsUnitTypeScriptTransformerTestBackedEnum;
 };
 }

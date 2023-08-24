@@ -2,6 +2,8 @@
 
 namespace App\Nodifi\Enum\Values;
 
+use Spatie\TypeScriptTransformer\Attributes\TypeScript;
+
 /**
  * @method static self adelaidebank()
  * @method static self afterpay()
@@ -76,6 +78,7 @@ namespace App\Nodifi\Enum\Values;
  * @method static bool isTheRock(int|string $value = null)
  * @method static bool isWestpac(int|string $value = null)
  */
+#[TypeScript]
 class FinancialInstitution extends Value
 {
 }

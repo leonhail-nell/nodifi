@@ -9,6 +9,7 @@ use App\Models\Application\Application;
 use App\Nodifi\Enum\Values\ApplicationStage;
 use App\Nodifi\Enum\Values\ApplicationStatus;
 use App\Nodifi\Enum\Values\ApplicationTarget;
+use App\Nodifi\Enum\Values\AppLoanType;
 use App\Nodifi\Support\SumOfExpenses;
 use DateTimeImmutable;
 use Spatie\LaravelData\Data;
@@ -23,14 +24,14 @@ class ApplicationData extends Data
         public string $ownerLastName,
         public string $ownerName,
         public string $name,
-        public string $type,
+        public ?AppLoanType $type,
         public string $referralType,
         public string $referralNumber,
         public string $activeLender,
         public bool $edited,
         public ApplicationStatus $status,
         public ApplicationStage $stage,
-        public ApplicationTarget $target,
+        public ?ApplicationTarget $target,
         public ?DateTimeImmutable $createdAt,
         public ?DateTimeImmutable $updatedAt,
         public ?DateTimeImmutable $archivedAt,
@@ -54,14 +55,14 @@ class ApplicationData extends Data
             $application->owner?->last_name ?: '',
             $application->owner?->name ?: '',
             $application->applicationName() ?: sprintf('Application #%s', $application->id),
-            $application->applicationType() ?: 'No Loan Type',
+            $application->calculation?->app_loan_type,
             $application->getSalesforceReferralTypeAttribute(),
             $application->getActiveAssisterSubmission()?->referralNumber ?: '',
             $application->getActiveLenderSubmission()?->lender?->slug ?: '',
             boolval($application->edited),
             $application->status ?: ApplicationStatus::draft(),
             $application->stage ?: ApplicationStage::active(),
-            $application->target ?: ApplicationTarget::other(),
+            $application->target,
             $application->created_at,
             $application->updated_at,
             $application->archived_at,

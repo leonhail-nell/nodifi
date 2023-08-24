@@ -2,6 +2,10 @@
 
 namespace App\Nodifi\Enum\Values;
 
+use App\TypeScriptTransformer\AsConstEnumTransformer;
+use Spatie\TypeScriptTransformer\Attributes\TypeScript;
+use Spatie\TypeScriptTransformer\Attributes\TypeScriptTransformer;
+
 /**
  * @method static self commercialAsset()
  * @method static self consumerAsset()
@@ -12,6 +16,8 @@ namespace App\Nodifi\Enum\Values;
  * @method static bool isBusinessFunding(int|string $value = null)
  * @method static bool isPersonalLoan(int|string $value = null)
  */
+#[TypeScript]
+#[TypeScriptTransformer(AsConstEnumTransformer::class)]
 class AppLoanType extends Value
 {
     public function toNectar(): ?string

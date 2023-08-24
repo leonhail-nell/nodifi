@@ -60,4 +60,9 @@ class AsConstTransformedType extends TransformedType
             ->map(fn (string $type) => implode('', [$type, ($this->trailingSemicolon ? ';' : '')]))
             ->implode(PHP_EOL);
     }
+
+    public function getTypeScriptName($fullyQualified = true): string
+    {
+        return sprintf('import("./enums").TypeOf%s', $this->name);
+    }
 }

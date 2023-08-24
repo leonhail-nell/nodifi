@@ -11,6 +11,7 @@ use ReflectionClass;
 use Spatie\Enum\Enum;
 use Spatie\LaravelData\Data;
 use Spatie\Snapshots\MatchesSnapshots;
+use Spatie\TypeScriptTransformer\Actions\ReplaceSymbolsInCollectionAction;
 use Spatie\TypeScriptTransformer\Structures\TypesCollection;
 use Spatie\TypeScriptTransformer\Transformers\DtoTransformer;
 use Tests\TestCase;
@@ -28,6 +29,11 @@ class WriterTest extends TestCase
         $collection[TestData::class] = $this->app->make(DtoTransformer::class)->transform(new ReflectionClass(TestData::class), 'TestData');
         $collection[TestSpatieEnum::class] = $this->app->make(AsConstEnumTransformer::class)->transform(new ReflectionClass(TestSpatieEnum::class), 'TestSpatieData');
         $collection[TestBackedEnum::class] = $this->app->make(AsConstEnumTransformer::class)->transform(new ReflectionClass(TestBackedEnum::class), 'TestBackedData');
+
+        (new ReplaceSymbolsInCollectionAction())->execute(
+            $collection,
+            (new TypeWriter)->replacesSymbolsWithFullyQualifiedIdentifiers()
+        );
 
         $this->assertMatchesTextSnapshot((new TypeWriter)->format($collection));
         $this->assertMatchesTextSnapshot((new EnumWriter)->format($collection));
@@ -47,8 +53,10 @@ class WriterTest extends TestCase
 class TestData extends Data
 {
     public function __construct(
-        public $foo,
-        public $bar
+        public string $foo,
+        public int $bar,
+        public TestSpatieEnum $testSpatieEnum,
+        public TestBackedEnum $testBackedEnum
     ) {
     }
 }

@@ -98,7 +98,7 @@ const applicationOwnerInitials = computed(() => {
             src="../../../img/icon/direct-icon.png"
             alt="sent icon"
           />
-          <Logo v-if="application.target === 'Assister'" class="h-6" logo="nodifi_logo" />
+          <Logo v-if="!application.target || application.target === 'Assister'" class="h-6" logo="nodifi_logo" />
           <ArrowRightIcon v-if="application.activeLender && application.referralNumber" class="mx-1 h-4 w-4" />
           <div v-if="application.activeLender" class="flex h-6 w-16 items-center">
             <Logo
@@ -109,7 +109,7 @@ const applicationOwnerInitials = computed(() => {
         </div>
         <div class="flex max-w-[180px] flex-col gap-y-2">
           <Chip class="!justify-center !bg-gray-200 !px-3 !py-1">
-            <div class="truncate text-xs font-bold text-gray-700">{{ application.type }}</div>
+            <div class="truncate text-xs font-bold text-gray-700">{{ application.type ?? 'No Loan Type' }}</div>
           </Chip>
           <Chip class="!justify-center !bg-gray-200 !px-3 !py-1">
             <div class="truncate text-xs font-bold text-gray-700">{{ application.stage }}</div>
