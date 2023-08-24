@@ -44,6 +44,7 @@ const LogoList = {
   moula: 'moula',
   moula_white: 'moula_white',
   multipli: 'multipli',
+  mycrm: 'mycrm',
   nab: 'nab',
   nectar: 'nectar',
   nodifi: 'nodifi',

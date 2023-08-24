@@ -38,6 +38,10 @@ defineEmits<{
   (e: 'update:password', password: string): void;
   (e: 'update:remember-me', checked: boolean): void;
 }>();
+
+function oAuthLogin(provider: string) {
+  window.location.href = `/login/${provider}`;
+}
 </script>
 
 <template>
@@ -125,6 +129,27 @@ defineEmits<{
               <Button type="submit" label="Sign In" :disabled="disabled" @click.prevent="$emit('submit-clicked')" />
             </div>
           </form>
+
+          <div>
+            <div class="relative mt-10">
+              <div class="absolute inset-0 flex items-center" aria-hidden="true">
+                <div class="w-full border-t border-gray-200" />
+              </div>
+              <div class="relative flex justify-center text-sm font-medium leading-6">
+                <span class="bg-white px-6 text-gray-900">Or continue with</span>
+              </div>
+            </div>
+
+            <div class="mt-6 grid grid-cols-1 gap-4 text-xs">
+              <Button severity="info" text raised label="MyCRM" @click.prevent="oAuthLogin('okta')">
+                <div class="flex w-full items-center justify-center">
+                  <div class="w-24">
+                    <Logo logo="mycrm" />
+                  </div>
+                </div>
+              </Button>
+            </div>
+          </div>
         </div>
       </div>
     </div>
