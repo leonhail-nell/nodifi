@@ -76,6 +76,26 @@ final class CredentialsTesterTest extends ApplicationSubmissionTest
         ConnectorType::firstWhere('slug', ConnectorType::FINANCE_ONE)->makeCredentials($actualCredentials);
     }
 
+    /**
+     * @test
+     *
+     * @dataProvider brokerProvider
+     */
+    public function it_identifies_invalid_broker_id(
+        ?string $brokerId,
+        bool $expected
+    ): void {
+        $connectorType = ConnectorType::firstWhere('slug', ConnectorType::FINANCE_ONE);
+        $credentials = $connectorType->makeCredentials([
+            'aggregator' => 'nodifi',
+            'broker-id' => $brokerId,
+        ]);
+
+        $this->assertSame($expected, App::make(CredentialsTester::class, [
+            'credentials' => $credentials,
+        ])->test());
+    }
+
     public function accessTokenProvider(): iterable
     {
         yield 'Valid Broker Id using Nodifi' => [
@@ -84,8 +104,8 @@ final class CredentialsTesterTest extends ApplicationSubmissionTest
             true,
         ];
         yield 'Valid Broker Id using LMG' => [
-            ['aggregator' => 'lmg', 'broker-id' => 'BE-JJOHN'],
-            ['aggregator' => 'lmg', 'broker-id' => 'BE-JJOHN'],
+            ['aggregator' => 'lmg', 'broker-id' => 'BE-ATHO'],
+            ['aggregator' => 'lmg', 'broker-id' => 'BE-ATHO'],
             true,
         ];
         yield 'Empty string Aggregator' => [
@@ -113,7 +133,7 @@ final class CredentialsTesterTest extends ApplicationSubmissionTest
             true,
         ];
         yield 'LMG' => [
-            ['aggregator' => 'lmg', 'broker-id' => 'BE-JJOHN'],
+            ['aggregator' => 'lmg', 'broker-id' => 'BE-ATHO'],
             Aggregator::LMG,
             true,
         ];
@@ -147,5 +167,11 @@ final class CredentialsTesterTest extends ApplicationSubmissionTest
             '/The broker ID must be a string./',
             ['aggregator' => 'nodifi', 'broker-id' => 1234],
         ];
+    }
+
+    public function brokerProvider(): iterable
+    {
+        yield 'Valid Broker' => ['BE-JJOHN', true];
+        yield 'Invalid Broker' => ['BE-MAY', false];
     }
 }

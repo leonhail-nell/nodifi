@@ -1,0 +1,17 @@
+{
+    "message": "The request was successful",
+    "data": [
+        {
+            "name": "",
+            "brokerId": "BE-JJOHN"
+        },
+        {
+            "name": "",
+            "brokerId": "BE-MJOHN"
+        },
+        {
+            "name": "",
+            "brokerId": "BE-SJOHN"
+        }
+    ]
+}
