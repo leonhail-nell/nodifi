@@ -49,6 +49,8 @@ class PrivacyDisclosureController
             ...$request->validated(),
         ]);
 
+        $person->setRelation('privacyDisclosure', $disclosure);
+
         CreatePrivacyAndCreditGuide::dispatchIf($disclosure->wasRecentlyCreated, $person);
 
         return PrivacyDisclosureResource::make($disclosure);

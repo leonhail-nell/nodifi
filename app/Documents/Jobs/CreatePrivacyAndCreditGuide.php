@@ -87,6 +87,8 @@ class CreatePrivacyAndCreditGuide implements ShouldQueue
             'url' => $signRequest->url,
             'sent_at' => Date::now(),
         ]);
+
+        SendPrivacyAndCreditGuideNotification::dispatch($this->person);
     }
 
     private function preparePrivacyDocument(): PrivacyDisclosure

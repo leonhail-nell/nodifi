@@ -54,9 +54,9 @@ abstract class Document
                 ->each(fn ($section) => $templateProcessor->setValue($section, ''))
                 ->each(fn ($section) => $templateProcessor->setValue("/{$section}", ''));
 
-            $templateProcessor->saveAs("{$filename}");
+            $templateProcessor->saveAs($path = base_path($filename));
 
-            return $this->file = new SplFileInfo(base_path($filename));
+            return $this->file = new SplFileInfo($path);
         } catch (Exception $e) {
             Log::error('Unable to generate document {template}: {message}', [
                 'template' => $this->template->name,
