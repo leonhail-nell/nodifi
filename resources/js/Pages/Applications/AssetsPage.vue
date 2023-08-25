@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ColumnItem, Tabs, Title } from '@/Components';
+import { ApplicationActions, ColumnItem, PersonCards, Tabs, Title } from '@/Components';
 import { useApplicationTabs } from '@/Composables';
 import {
   ApplicationPages,
@@ -16,9 +16,8 @@ import { formatAddress } from '@/Services/string';
 import { type ApplicationConfiguration, type AssetsConfigurationType } from '@/Types';
 import { Head } from '@inertiajs/vue3';
 import Badge from 'primevue/badge';
-import Button from 'primevue/button';
-import Card from 'primevue/card';
 import Checkbox from 'primevue/checkbox';
+import Chip from 'primevue/chip';
 import Column from 'primevue/column';
 import ColumnGroup from 'primevue/columngroup';
 import DataTable from 'primevue/datatable';
@@ -73,58 +72,20 @@ const showChildRowItem = (category: AssetsConfigurationType, kind: string, item:
     <div class="grid grid-cols-6 gap-6 md:grid-cols-12">
       <Title page="My App" :sub-page="application.name">
         <template #actions>
-          <Button class="!mx-1" label="Invite" @click="() => ''" />
-          <Button class="!mx-1" label="View" @click="() => ''" />
-          <Button class="!mx-1" label="Edit" @click="() => ''" />
-          <Button class="!mx-1" label="Submit" @click="() => ''" />
+          <ApplicationActions />
         </template>
       </Title>
 
       <div class="col-span-12 mb-8 flex flex-col rounded-md bg-white p-6 pb-12 drop-shadow-md">
         <Tabs :tabs="applicationTabs" :selected="selectedTab.label" />
 
-        <div class="col-span-12 grid grid-cols-6 gap-6 md:grid-cols-12">
-          <Card
-            v-if="people.length > 1"
-            class="col-span-4 transition-all hover:cursor-pointer hover:drop-shadow-md"
-            :class="selectedPerson.id === application.id && '!bg-gray-50 drop-shadow-md'"
-            @click="selectedPerson = application as typeof props.application"
-          >
-            <template #title>
-              <p>Household</p>
-            </template>
-          </Card>
-
-          <Card
-            v-for="person in people"
-            :key="person.id"
-            class="col-span-4 transition-all hover:cursor-pointer hover:drop-shadow-md"
-            :class="selectedPerson.id === person.id && '!bg-gray-50 drop-shadow-lg'"
-            @click="selectedPerson = person as typeof props.people.person"
-          >
-            <template #title>
-              <div class="flex flex-row items-center justify-between">
-                <div class="text-xl font-medium text-gray-900">
-                  {{ person.fullname }}
-                </div>
-                <Badge v-if="person.parentPartKind" :value="person.parentPartKind.name"></Badge>
-              </div>
-            </template>
-            <template #content>
-              <div class="flex flex-row justify-between">
-                <div class="flex flex-col">
-                  <p class="text-lg text-gray-500">{{ person.mobileNumber }}</p>
-                  <p v-if="person.otherNumber" class="mt-2 text-lg text-gray-500">
-                    {{ person.otherNumber }}
-                  </p>
-                </div>
-                <div class="flex-2 text-lg text-gray-500">
-                  {{ person.email }}
-                </div>
-              </div>
-            </template>
-          </Card>
-        </div>
+        <PersonCards
+          :people="people"
+          :application="application"
+          :selected="selectedPerson as typeof selectedPerson"
+          @select="selected => (selectedPerson = selected as typeof selectedPerson)"
+          grouped
+        />
 
         <div class="col-span-4 mt-6">
           <DataTable
@@ -132,6 +93,12 @@ const showChildRowItem = (category: AssetsConfigurationType, kind: string, item:
             :value="parseAssetsData(selectedPerson).filter((data) => data.items.length > 0)"
             data-key="id"
           >
+            <template #empty>
+              <div class="flex justify-center">
+                <Chip label="No assets or liabilities found" />
+              </div>
+            </template>
+
             <ColumnGroup type="header">
               <Row>
                 <Column />
@@ -139,7 +106,7 @@ const showChildRowItem = (category: AssetsConfigurationType, kind: string, item:
                 <Column>
                   <template #header>
                     <div class="flex grow flex-col">
-                      <p class="text-base font-bold text-current">Total Asset Value</p>
+                      <p class="text-right text-base font-bold text-current">Total Asset Value</p>
                       <p class="text-right text-base font-bold text-current">
                         {{ selectedPerson?.totalAssetValue.currency }}
                       </p>
@@ -149,7 +116,7 @@ const showChildRowItem = (category: AssetsConfigurationType, kind: string, item:
                 <Column>
                   <template #header>
                     <div class="flex grow flex-col">
-                      <p class="text-base font-bold text-current">Total Borrowed</p>
+                      <p class="text-right text-base font-bold text-current">Total Borrowed</p>
                       <p class="text-right text-base font-bold text-current">
                         {{ selectedPerson?.totalBorrowed.currency }}
                       </p>
@@ -159,7 +126,7 @@ const showChildRowItem = (category: AssetsConfigurationType, kind: string, item:
                 <Column>
                   <template #header>
                     <div class="flex grow flex-col">
-                      <p class="text-base font-bold text-current">Total Owing</p>
+                      <p class="text-right text-base font-bold text-current">Total Owing</p>
                       <p class="text-right text-base font-bold text-current">
                         {{ selectedPerson?.totalOwing.currency }}
                       </p>
@@ -168,7 +135,6 @@ const showChildRowItem = (category: AssetsConfigurationType, kind: string, item:
                 </Column>
               </Row>
             </ColumnGroup>
-            <template #empty></template>
             <Column expander />
             <Column>
               <template #body="{ data }">
@@ -236,12 +202,7 @@ const showChildRowItem = (category: AssetsConfigurationType, kind: string, item:
                 </Column>
                 <Column
                   :header="`${
-                    [
-                      AssetParent.Cards,
-                      AssetParent.OtherLoans,
-                      AssetParent.OtherLiabilities,
-                      AssetParent.AccommodationExpenses,
-                    ].includes(item.data.title)
+                    [AssetParent.Cards, AssetParent.OtherLoans, AssetParent.OtherLiabilities].includes(item.data.title)
                       ? ''
                       : 'Asset Value'
                   }`"
@@ -260,12 +221,9 @@ const showChildRowItem = (category: AssetsConfigurationType, kind: string, item:
                 </Column>
                 <Column
                   :header="`${
-                    [
-                      AssetParent.CashInBank,
-                      AssetParent.Investments,
-                      AssetParent.OtherLiabilities,
-                      AssetParent.AccommodationExpenses,
-                    ].includes(item.data.title)
+                    [AssetParent.CashInBank, AssetParent.Investments, AssetParent.OtherLiabilities].includes(
+                      item.data.title
+                    )
                       ? ''
                       : 'Amt Financed'
                   }`"
@@ -283,11 +241,7 @@ const showChildRowItem = (category: AssetsConfigurationType, kind: string, item:
                   </template>
                 </Column>
                 <Column
-                  :header="`${
-                    [AssetParent.CashInBank, AssetParent.AccommodationExpenses].includes(item.data.title)
-                      ? ''
-                      : 'Amt Owing'
-                  }`"
+                  :header="`${[AssetParent.CashInBank].includes(item.data.title) ? '' : 'Amt Owing'}`"
                   class="w-1/6"
                   :pt="{
                     headerContent: { class: 'justify-end' },
@@ -316,12 +270,7 @@ const showChildRowItem = (category: AssetsConfigurationType, kind: string, item:
                     />
                   </template>
                 </Column>
-                <Column
-                  :header="`${
-                    [AssetParent.CashInBank, AssetParent.AccommodationExpenses].includes(item.data.title) ? '' : 'TBPO'
-                  }`"
-                  class="w-1/6"
-                >
+                <Column :header="`${[AssetParent.CashInBank].includes(item.data.title) ? '' : 'TBPO'}`" class="w-1/6">
                   <template #body="{ data }">
                     <Checkbox
                       v-if="showChildRowItem(item.data.title, data.kind.id, LiabilityRows.ToBePaidOut)"

@@ -297,6 +297,16 @@ class PersonTest extends TenantedTestCase
         );
     }
 
+    /** @test */
+    public function it_identifies_an_orphaned_person()
+    {
+        $person1 = Person::factory()->create();
+        $person2 = Person::factory()->director()->create();
+
+        $this->assertTrue($person1->isOrphan());
+        $this->assertFalse($person2->isOrphan());
+    }
+
     /**
      * @test
      *

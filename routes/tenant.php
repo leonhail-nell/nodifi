@@ -80,6 +80,7 @@ Route::middleware(['universal', InitializeTenancyByDomain::class])->group(functi
             Route::get('applications/{application:guid}/people', [ApplicationController::class, 'people'])->name('applications.people');
             Route::get('applications/{application:guid}/assets', [ApplicationController::class, 'assets'])->name('applications.assets');
             Route::get('applications/{application:guid}/expenses', [ApplicationController::class, 'expenses'])->name('applications.expenses');
+            Route::get('applications/{application:guid}/purchases', [ApplicationController::class, 'purchases'])->name('applications.purchases');
 
             // Settings.
             Route::name('settings.')->group(function () {

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Tabs, Title } from '@/Components';
+import { ApplicationActions, Tabs, Title } from '@/Components';
 import { useApplicationTabs } from '@/Composables';
 import { ApplicationPages, ExpenseCategory } from '@/Constants';
 import { type KeyOfExpenseCategory } from '@/Types';
@@ -26,10 +26,7 @@ const { applicationTabs, selectedTab } = useApplicationTabs(props.application.gu
     <div class="grid grid-cols-6 gap-6 md:grid-cols-12">
       <Title page="My App" :sub-page="application.name">
         <template #actions>
-          <Button class="!mx-1" label="Invite" @click="() => ''" />
-          <Button class="!mx-1" label="View" @click="() => ''" />
-          <Button class="!mx-1" label="Edit" @click="() => ''" />
-          <Button class="!mx-1" label="Submit" @click="() => ''" />
+          <ApplicationActions />
         </template>
       </Title>
 

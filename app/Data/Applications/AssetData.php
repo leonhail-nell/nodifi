@@ -34,8 +34,8 @@ class AssetData extends Data
     {
         return new self(
             $asset->id,
-            $asset->kind ? KindData::from($asset->kind) : null,
-            $asset->address ? AddressData::from($asset->address) : null,
+            KindData::tryFrom($asset->kind),
+            AddressData::tryFrom($asset->address),
             $asset->description ?: '',
             $asset->description_other ?: '',
             FinancialInstitution::tryFrom($asset->financial_institution),

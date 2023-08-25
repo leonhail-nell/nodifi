@@ -29,7 +29,7 @@ class OccupancyData extends Data
             $occupancy->id,
             OccupancySituation::tryFrom($occupancy->occupancy_situation),
             ResidentialSituation::from($occupancy->residential_situation),
-            $occupancy->address ? AddressData::from($occupancy->address) : null,
+            AddressData::tryFrom($occupancy->address),
             $occupancy->start_date ?: null,
             $occupancy->end_date ?: null,
             $occupancy->estimated_term_in_months ?: null,

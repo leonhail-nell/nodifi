@@ -260,6 +260,43 @@ class ApplicationControllerTest extends TenantedTestCase
     /**
      * @test
      */
+    public function it_returns_ok_and_renders_expenses_page_on_initial_load()
+    {
+        $application = Application::factory()->consumerJoint()->withExpenses()->create();
+
+        $this->actingAs($this->resolveActor('admin'))
+            ->get(route('inertia.applications.expenses', [
+                'application' => $application->guid,
+            ]))
+            ->assertOk()
+            ->assertInertia(fn (AssertableInertia $page) => $page
+                ->component('Applications/ExpensesPage')
+                ->has('application')
+            );
+    }
+
+    /**
+     * @test
+     */
+    public function it_returns_ok_and_renders_purchases_page_on_initial_load()
+    {
+        $application = Application::factory()->consumerJoint()->withOccupancies()->create();
+
+        $this->actingAs($this->resolveActor('admin'))
+            ->get(route('inertia.applications.purchases', [
+                'application' => $application->guid,
+            ]))
+            ->assertOk()
+            ->assertInertia(fn (AssertableInertia $page) => $page
+                ->component('Applications/PurchasesPage')
+                ->has('purchases')
+                ->has('application')
+            );
+    }
+
+    /**
+     * @test
+     */
     public function it_returns_application_on_initial_load()
     {
         $application = Application::factory()->consumerJoint()->withOccupancies()->create();

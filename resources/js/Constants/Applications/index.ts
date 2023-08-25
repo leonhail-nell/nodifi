@@ -12,3 +12,4 @@ export * from './asset';
 export * from './expense';
 export * from './income';
 export * from './people';
+export * from './purchase';

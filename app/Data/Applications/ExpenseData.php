@@ -31,7 +31,7 @@ class ExpenseData extends Data
     {
         return new self(
             $expense->id,
-            $expense->kind ? KindData::from($expense->kind) : null,
+            KindData::tryFrom($expense->kind),
             MoneyData::from($expense->payment_amount),
             Frequency::tryFrom($expense->payment_frequency),
             FinancialInstitution::tryFrom($expense->financial_institution),

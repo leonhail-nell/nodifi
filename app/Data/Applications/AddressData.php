@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 namespace App\Data\Applications;
 
+use App\Data\Data;
 use App\Models\Application\Address;
-use Spatie\LaravelData\Data;
 
 class AddressData extends Data
 {

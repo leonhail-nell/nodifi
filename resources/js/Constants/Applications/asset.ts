@@ -35,7 +35,6 @@ export const AssetParent = {
   OtherLoans: 'Other Unsecured Loans',
   StockEquipment: 'Stock & Equipment',
   OtherLiabilities: 'Other Liabilities',
-  AccommodationExpenses: 'Accommodation Expenses',
   HomeContents: 'Home Contents',
 } as const;
 

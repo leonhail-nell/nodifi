@@ -9,6 +9,9 @@ import {
   type IncomeDetails,
   type IncomeRows,
   type PeopleSubTabs,
+  type PurchaseConfiguration,
+  type PurchaseDetails,
+  type PurchaseRows,
 } from '@/Constants';
 
 export interface ApplicationConfiguration {
@@ -32,3 +35,9 @@ export type KeyOfAssetParent = keyof typeof AssetParent;
 export type TypeOfAssetParent = (typeof AssetParent)[KeyOfAssetParent];
 export type KeyOfExpenseCategory = keyof typeof ExpenseCategory;
 export type TypeOfExpenseCategory = (typeof ExpenseCategory)[KeyOfExpenseCategory];
+export type KeyOfPurchaseConfiguration = keyof typeof PurchaseConfiguration;
+export type TypeOfPurchaseConfiguration = (typeof PurchaseConfiguration)[KeyOfPurchaseConfiguration];
+export type KeyOfPurchaseDetails = keyof typeof PurchaseDetails;
+export type TypeOfPurchaseDetails = (typeof PurchaseDetails)[KeyOfPurchaseDetails];
+export type KeyOfPurchaseRows = keyof typeof PurchaseRows;
+export type TypeOfPurchaseRows = (typeof PurchaseRows)[KeyOfPurchaseRows];

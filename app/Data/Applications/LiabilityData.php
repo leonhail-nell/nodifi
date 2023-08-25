@@ -30,7 +30,7 @@ class LiabilityData extends Data
     {
         return new self(
             $liability->id,
-            $liability->kind ? KindData::from($liability->kind) : null,
+            KindData::tryFrom($liability->kind),
             MoneyData::from($liability->amount_financed),
             MoneyData::from($liability->amount_owing),
             MoneyData::from($liability->credit_limit),

@@ -15,6 +15,7 @@ use App\Data\Applications\IncomeData;
 use App\Data\Applications\LiabilityData;
 use App\Data\Applications\OccupancyData;
 use App\Data\Applications\PersonData;
+use App\Data\Applications\PurchaseData;
 use App\Data\Applications\TotalExpensesData;
 use App\Enums\Applications\ApplicationList;
 use App\Http\Controllers\Controller;
@@ -112,7 +113,7 @@ class ApplicationController extends Controller
         ]);
 
         return Inertia::render('Applications/PeoplePage', [
-            'people' => $application->people->map(fn ($person) => collect(PersonData::from($person))
+            'people' => $application->people->filter(fn ($person) => ! $person->isOrphan())->values()->map(fn ($person) => collect(PersonData::from($person))
                 ->put('incomes', IncomeData::collection($person->incomes))
                 ->put('occupancies', OccupancyData::collection($person->occupancies))
             ),
@@ -141,7 +142,7 @@ class ApplicationController extends Controller
         ]);
 
         return Inertia::render('Applications/AssetsPage', [
-            'people' => $application->people->map(fn ($person) => collect(PersonData::from($person))
+            'people' => $application->people->filter(fn ($person) => ! $person->isOrphan())->values()->map(fn ($person) => collect(PersonData::from($person))
                 ->put('assets', $person->assets->map(fn ($asset) => collect(AssetData::from($asset))
                     ->put('people', PersonData::collection($asset->people))
                     ->put('liabilities', LiabilityData::collection($asset->liabilities))
@@ -181,6 +182,18 @@ class ApplicationController extends Controller
             'application' => collect(ApplicationData::from($application))
                 ->put('expenses', ExpenseData::collection($application->expenses))
                 ->put('totalExpenses', TotalExpensesData::from($application)),
+        ]);
+    }
+
+    public function purchases(Application $application)
+    {
+        $application->load([
+            'purchases.kind',
+        ]);
+
+        return Inertia::render('Applications/PurchasesPage', [
+            'purchases' => PurchaseData::collection($application->purchases),
+            'application' => ApplicationData::from($application),
         ]);
     }
 }

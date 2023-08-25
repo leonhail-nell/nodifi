@@ -4,6 +4,7 @@ import { IncomeConfiguration, IncomeDetails, IncomeRows, IncomeSituations } from
 import { convertMonthsToYearsAndMonths, formatAddress, formatDate } from '@/Services/string';
 import type { IncomeConfigurationType } from '@/Types';
 import { NodifiEnumKindsIncome } from '@/Types';
+import Chip from 'primevue/chip';
 import Column from 'primevue/column';
 import DataTable from 'primevue/datatable';
 import { ref } from 'vue';
@@ -36,6 +37,12 @@ const showDetailItem = (kind: IncomeConfigurationType, item: string) => {
 
 <template>
   <DataTable v-model:expandedRows="expandedRows" :value="items" data-key="id">
+    <template #empty>
+      <div class="flex justify-center">
+        <Chip label="No employment history found" />
+      </div>
+    </template>
+
     <Column expander />
     <Column field="kind" header="Source" style="min-width: 200px">
       <template #body="{ data }">

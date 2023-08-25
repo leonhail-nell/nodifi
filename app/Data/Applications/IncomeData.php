@@ -62,7 +62,7 @@ class IncomeData extends Data
     {
         return new self(
             $income->id,
-            $income->kind ? KindData::from($income->kind) : null,
+            KindData::tryFrom($income->kind),
             EmploymentJobStatus::tryFrom($income->employment_job_status),
             $income->job_title ?: '',
             $income->employer_name ?: '',

@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace App\Data;
 
 use App\Models\Application\Kind;
-use Spatie\LaravelData\Data;
 
 class KindData extends Data
 {

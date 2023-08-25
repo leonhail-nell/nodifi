@@ -52,7 +52,7 @@ export function useApplicationTabs(guid: string): UseApplicationTabs {
     {
       icon: WalletIcon,
       label: ApplicationPages.Purchases,
-      route: route('inertia.applications.assets', guid),
+      route: route('inertia.applications.purchases', guid),
     },
     {
       icon: IdentificationIcon,

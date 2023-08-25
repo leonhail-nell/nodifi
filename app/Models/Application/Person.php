@@ -560,6 +560,11 @@ class Person extends Model implements Nameable
         })->isNotEmpty();
     }
 
+    public function isOrphan(): bool
+    {
+        return $this->parentParts?->isEmpty() ?: false;
+    }
+
     public function isGuarantor(): bool
     {
         return $this->parentParts?->contains('kind_id', PartKind::guarantor());

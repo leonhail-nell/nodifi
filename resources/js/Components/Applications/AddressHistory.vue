@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { convertMonthsToYearsAndMonths, formatAddress, formatDate } from '@/Services/string';
+import Chip from 'primevue/chip';
 import Column from 'primevue/column';
 import ColumnGroup from 'primevue/columngroup';
 import DataTable from 'primevue/datatable';
@@ -52,6 +53,11 @@ const OccupancySituation = {
           <Column :footer="convertMonthsToYearsAndMonths(person.totalOccupancyTerm)" />
         </Row>
       </ColumnGroup>
+      <template #empty>
+        <div class="flex justify-center">
+          <Chip label="No address history found" />
+        </div>
+      </template>
     </DataTable>
   </div>
 </template>

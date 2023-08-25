@@ -2,6 +2,10 @@
 
 namespace App\Nodifi\Enum\Kinds;
 
+use App\TypeScriptTransformer\AsConstEnumTransformer;
+use Spatie\TypeScriptTransformer\Attributes\TypeScript;
+use Spatie\TypeScriptTransformer\Attributes\TypeScriptTransformer;
+
 /**
  * @method static self purchase()
  * @method static self motorVehicle()
@@ -66,6 +70,8 @@ namespace App\Nodifi\Enum\Kinds;
  * @method static bool isPOSSystems(int|string $value = null)
  * @method static bool isSolarEquipment(int|string $value = null)
  */
+#[TypeScript]
+#[TypeScriptTransformer(AsConstEnumTransformer::class)]
 class Purchase extends Kind
 {
     protected static function values(): array

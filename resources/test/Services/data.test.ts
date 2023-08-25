@@ -207,29 +207,6 @@ const ExpectedData = [
   },
   {
     id: 10,
-    title: 'Accommodation Expenses',
-    value: 2000,
-    financed: 0,
-    owing: 0,
-    items: [
-      {
-        kind: {
-          id: '11-8',
-        },
-        amount: {
-          value: '2000.00',
-        },
-        amountFinanced: {
-          value: '0.00',
-        },
-        amountOwing: {
-          value: '0.00',
-        },
-      },
-    ],
-  },
-  {
-    id: 11,
     title: 'Home Contents',
     value: 0,
     financed: 0,

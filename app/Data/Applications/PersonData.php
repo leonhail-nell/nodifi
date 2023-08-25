@@ -18,7 +18,7 @@ class PersonData extends Data
 {
     public function __construct(
         public int $id,
-        public KindData $kind,
+        public ?KindData $kind,
         public ?KindData $parentPartKind,
         public string $fullname,
         public string $mobileNumber,
@@ -63,8 +63,8 @@ class PersonData extends Data
     {
         return new self(
             $person->id,
-            KindData::from($person->kind),
-            $person->parentParts()?->first()?->kind ? KindData::from($person->parentParts()->first()->kind) : null,
+            KindData::tryFrom($person->kind),
+            KindData::tryFrom($person->parentParts()?->first()?->kind),
             $person->fullname() ?: '',
             $person->mobile_phone ?: '',
             $person->other_phone ?: '',
@@ -85,7 +85,7 @@ class PersonData extends Data
             $person->medicare_number ?: '',
             $person->medicare_position_on_card ?: null,
             $person->medicare_expiry ?: null,
-            MedicareColourOfCard::tryFrom($person->medicare_colour_of_card) ?: null,
+            MedicareColourOfCard::tryFrom($person->medicare_colour_of_card),
             $person->passport_number ?: '',
             $person->passport_country_of_issue ?: null,
             $person->passport_expiry ?: null,
