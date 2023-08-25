@@ -1,0 +1,13 @@
+{
+    "response": true,
+    "message": "OK. New application created successfully",
+    "applicationId": "2828-2526-3970-9520",
+    "responseCode": "SKYC-200",
+    "data": {
+        "applicationId": "2828-2526-3970-9520",
+        "treeUrl": "https:\/\/purple-uat.simplekyc.com\/autologin\/16?expires=2323639773&path=S-QQBF0Ut0EVjBzTEpkQRVVRtM1LpBXYtUWZyR3L-S&signature=4f4e9d051d52aaf5fdd4ce940acc02024f67fffcd40f256a1bb8cb8e6da503e4",
+        "reportUrl": "https:\/\/purple-uat.simplekyc.com\/autologin\/16?expires=2323639773&path=S-QQBF0Ut0EVjBzTEpkQRVVRtM1L0J3bwVmctkGch9SZyVHdjVnc0N3L-S&signature=1a700d8618b51305ad9ce4b778b1828d1cdd6d400051abda6f0f3e2d2d709f08",
+        "guestUrl": "https:\/\/purple-uat.simplekyc.com\/autologin\/16?expires=2323639773&path=S-QQBFUes52bkFWZy9zUt0EVjBzTEpkQRVVRtM1LpBXYtUWZyR3L-S&signature=0a2e93773936049fabc05774378468e38c4b86ed3c3cc5d86a14a5306732bbf2",
+        "pdfUrl": "https:\/\/purple-uat.simplekyc.com\/structure\/preview-report\/download\/L-eyJpdiI6IlpqbkJYZTl4b3hiL3Bmc1RacjE4dmc9PSIsInZhbHVlIjoiVm0ybkp3NTE3ZEFxdkx3MUZJcS9JZz09IiwibWFjIjoiYTYzNzFhMGFiMGMxM2QxZTBhMzgzNzA3YWEwMjE2ODk3Njk4NjM1M2M5YjE0NWM3NWM5MjAyNDQxNWIwMzJiYiIsInRhZyI6IiJ9-L?token=431951157"
+    }
+}

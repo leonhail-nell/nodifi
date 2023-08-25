@@ -52,39 +52,6 @@ class FillApplicationRolesTest extends TenantedTestCase
     /**
      * @test
      *
-     * @group Slow
-     */
-    public function it_fills_roles_using_integration(): void
-    {
-        Config::set('services.simplekyc.polling_attempts', 6);
-        Config::set('services.simplekyc.polling_interval', 1000 * 20);
-
-        $application = $this->makeApplication(false);
-
-        rescue(fn () => $this
-            ->postJson(route('fill-application-roles'), [
-                'application-guid' => $application->guid,
-                'abn' => '12608580829',
-            ], $this->authenticateAsActor())
-            ->assertOk(),
-            fn () => $this->markTestSkipped('SimpleKYC is likely not responding at this time.'),
-            report: false
-        );
-
-        $this->assertApplication($application->refresh());
-
-        // The request was logged.
-        $event = EventLog::whereHas('event', fn ($query) => $query->where('name', SimpleKycRequestSent::NAME))->first();
-        $this->assertNotNull($event);
-        $this->assertTrue($event->meta['success']);
-        $this->assertEquals($application->id, $event->application_id);
-        $this->assertEquals($this->actor->id, $event->user_id);
-        $this->assertEquals($application->group_id, $event->group_id);
-    }
-
-    /**
-     * @test
-     *
      * @dataProvider itFillsRolesForApplicationsDataProvider
      */
     public function it_fills_roles_for_application(string $fixtureName, array $companyIdentifier, bool $hasExistingBusiness): void

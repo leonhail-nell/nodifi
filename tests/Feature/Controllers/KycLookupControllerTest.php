@@ -454,6 +454,11 @@ class KycLookupControllerTest extends TenantedTestCase
 
         Bus::fake(CheckSimpleKycApplicationStatus::class);
 
+        Saloon::fake([
+            MockResponse::make($this->fixture('simplekyc-verify-api-response-login-ok'), 200),
+            MockResponse::make($this->fixture('simplekyc-verify-api-response-createApplication-a-fine-balance'), 200),
+        ]);
+
         Passport::actingAs($actor = $this->resolveActor('user'));
 
         $actor->ownedConnectors()->save(

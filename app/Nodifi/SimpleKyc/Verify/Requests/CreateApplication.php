@@ -48,6 +48,7 @@ class CreateApplication extends Request
     public function defaultData(): array
     {
         return [
+            'force' => 'yes',
             'bn' => $this->abn,
             'cn' => $this->acn,
             'pcn' => (string) $this->pcn,
