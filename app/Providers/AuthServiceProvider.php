@@ -39,7 +39,7 @@ class AuthServiceProvider extends ServiceProvider
         Passport::loadKeysFrom(storage_path('/'));
 
         // expiry
-        Passport::tokensExpireIn(now()->addDay());
+        Passport::tokensExpireIn(now()->addMinutes(5));
 
         Route::group([
             'as' => 'passport.',
