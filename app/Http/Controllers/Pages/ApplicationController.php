@@ -16,6 +16,7 @@ use App\Data\Applications\LiabilityData;
 use App\Data\Applications\OccupancyData;
 use App\Data\Applications\PersonData;
 use App\Data\Applications\PurchaseData;
+use App\Data\Applications\ReferenceData;
 use App\Data\Applications\TotalExpensesData;
 use App\Enums\Applications\ApplicationList;
 use App\Http\Controllers\Controller;
@@ -196,4 +197,17 @@ class ApplicationController extends Controller
             'application' => ApplicationData::from($application),
         ]);
     }
+
+    public function references(Application $application)
+    {
+        $application->load([
+            'references.address',
+        ]);
+
+        return Inertia::render('Applications/ReferencesPage', [
+            'application' => collect(ApplicationData::from($application))
+                ->put('references', ReferenceData::collection($application->references)),
+        ]);
+    }
+
 }

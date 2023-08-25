@@ -20,6 +20,16 @@ class AddressTest extends TestCase
         $this->assertEquals($expected, $address->street);
     }
 
+    /**
+     * @test
+     *
+     * @dataProvider itReturnsFullAddressProvider
+     */
+    public function it_returns_full_address(Address $address, string $expected): void
+    {
+        $this->assertEquals($expected, $address->fullAddress());
+    }
+
     public function itReturnsStreetProvider(): iterable
     {
         yield 'Happy path' => [
@@ -64,5 +74,39 @@ class AddressTest extends TestCase
             ]),
             'Avenue',
         ];
+    }
+
+    public function itReturnsFullAddressProvider(): iterable
+    {
+        yield 'Happy' => [
+            new Address([
+                'street_number' => '266',
+                'street_name' => 'Marion',
+                'street_type' => 'Road',
+                'suburb' => 'Netley',
+                'state' => 'SA',
+                'country' => 'Australia',
+                'postcode' => '5000',
+
+            ]),
+            '266 Marion Road, Netley, SA, Australia, 5000',
+        ];
+
+        yield 'Empty street' => [
+            new Address([
+                'street_number' => '266',
+                'suburb' => 'Netley',
+                'state' => 'SA',
+                'country' => 'Australia',
+                'postcode' => '5000',
+
+            ]),
+            '266, Netley, SA, Australia, 5000',
+        ];
+
+        yield 'Sad' => [
+            new Address(), '',
+        ];
+
     }
 }

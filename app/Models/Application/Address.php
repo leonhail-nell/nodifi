@@ -10,6 +10,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\MorphMany;
 use Illuminate\Database\Eloquent\Relations\MorphToMany;
+use Illuminate\Support\Str;
 
 class Address extends Model
 {
@@ -152,6 +153,28 @@ class Address extends Model
     public function getAddressLine1Attribute(): string
     {
         return sprintf('%s %s %s', $this->street_number, $this->street_name, $this->street_type);
+    }
+
+    public function fullAddress(): string
+    {
+        return Str::of(collect([
+            collect([
+                $this->street_number,
+                $this->street_name,
+                $this->street_type,
+            ])
+                ->filter(fn ($str) => filled($str))
+                ->implode(' '),
+            $this->suburb,
+            $this->state,
+            $this->country,
+            $this->postcode,
+        ])
+            ->filter(fn ($str) => filled($str))
+            ->implode(', '))
+            ->squish()
+            ->toString();
+
     }
 
     public function complete(): Attribute

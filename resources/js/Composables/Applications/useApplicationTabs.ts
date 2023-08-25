@@ -57,7 +57,7 @@ export function useApplicationTabs(guid: string): UseApplicationTabs {
     {
       icon: IdentificationIcon,
       label: ApplicationPages.References,
-      route: route('inertia.applications.assets', guid),
+      route: route('inertia.applications.references', guid),
     },
     {
       icon: Squares2X2Icon,
