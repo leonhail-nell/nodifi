@@ -3,6 +3,7 @@
 namespace App\Nodifi\Serviceability\Calculator\Concerns;
 
 use App\Nodifi\Money\Money;
+use Brick\Math\RoundingMode;
 
 trait HasAccommodationExpenses
 {
@@ -39,6 +40,6 @@ trait HasAccommodationExpenses
         return $this
             ->input->ownerOccupiedMortgageBalance
             ->multipliedBy($this->mortgageMultiplier())
-            ->dividedBy(12);
+            ->dividedBy(12, RoundingMode::DOWN);
     }
 }

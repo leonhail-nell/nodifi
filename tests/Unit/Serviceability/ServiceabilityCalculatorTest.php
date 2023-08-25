@@ -177,10 +177,16 @@ class ServiceabilityCalculatorTest extends TestCase
         $this->assertSameAmount($applicableAccommodationExpense, $calculator->applicableAccommodationExpense());
     }
 
-    /** @test */
-    public function it_correctly_identifies_mortgage_percentage_as_accommodation_expense(): void
-    {
-        $calculator = new class($this->serviceabilityInput(['accommodation_expense' => 1000])) extends Calculator
+    /**
+     * @test
+     *
+     * @dataProvider mortgageBalanceProvider
+     */
+    public function it_correctly_identifies_mortgage_percentage_as_accommodation_expense(
+        float $mortgageBalance,
+        float $expectedAmount
+    ): void {
+        $calculator = new class($this->serviceabilityInput(['accommodation_expense' => 1000, 'owner_occupied_mortgage_balance' => $mortgageBalance])) extends Calculator
         {
             public function mortgageMultiplier(): string
             {
@@ -188,8 +194,8 @@ class ServiceabilityCalculatorTest extends TestCase
             }
         };
 
-        $this->assertSameAmount(3625, $calculator->mortgagePercentage());
-        $this->assertSameAmount(3625, $calculator->applicableAccommodationExpense());
+        $this->assertSameAmount($expectedAmount, $calculator->mortgagePercentage());
+        $this->assertSameAmount($expectedAmount, $calculator->applicableAccommodationExpense());
     }
 
     /**
@@ -402,6 +408,12 @@ class ServiceabilityCalculatorTest extends TestCase
         yield 'Plenti' => [Plenti::class, LenderIdentifier::plenti()];
         yield 'Society One' => [SocietyOne::class, LenderIdentifier::societyOne()];
         yield 'WISR' => [Wisr::class, LenderIdentifier::wisr()];
+    }
+
+    public function mortgageBalanceProvider(): iterable
+    {
+        yield 'Exact amount' => [600000, 3625];
+        yield 'With round off' => [400000, 2416.66];
     }
 }
 
