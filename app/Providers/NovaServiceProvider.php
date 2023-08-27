@@ -2,11 +2,12 @@
 
 namespace App\Providers;
 
+use App\Http\Middleware\PreventAccessFromTenantDomains;
+use App\Nova\Application;
 use App\Nova\Dashboards\Main;
 use App\Nova\Lender;
 use App\Nova\Tenant;
 use App\Nova\User;
-use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Gate;
 use Laravel\Nova\Menu\MenuItem;
 use Laravel\Nova\Menu\MenuSection;
@@ -23,8 +24,9 @@ class NovaServiceProvider extends NovaApplicationServiceProvider
     {
         parent::boot();
 
-        Nova::mainMenu(function (Request $request) {
-            return [
+        Nova::mainMenu(function () {
+
+            $admin = [
                 MenuSection::dashboard(Main::class)->icon('chart-bar'),
 
                 MenuSection::make('Lenders', [
@@ -35,15 +37,29 @@ class NovaServiceProvider extends NovaApplicationServiceProvider
                     MenuItem::resource(User::class),
                     MenuItem::resource(Tenant::class),
                 ])->icon('briefcase'),
+
+                MenuSection::make(config('nova-two-factor.menu_text'))
+                    ->path('/nova-two-factor')
+                    ->icon(config('nova-two-factor.menu_icon')),
+            ];
+
+            $tenant = [
+                MenuSection::resource(Application::class)->icon('cash'),
+
+            ];
+
+            $base = [
                 MenuSection::make('Docs', [
                     MenuItem::make('Developer')->path('/docs/1.0/setup')->external()->openInNewTab(),
                     MenuItem::make('API')->path('https://nodifi.nodifidata.com/api/docs/v1/')->external()->openInNewTab(),
                 ])->icon('library'),
-                MenuSection::make(config('nova-two-factor.menu_text'))
-                    ->path('/nova-two-factor')
-                    ->icon(config('nova-two-factor.menu_icon')),
-
             ];
+
+            if (tenancy()->initialized) {
+                return array_merge($tenant, $base);
+            }
+
+            return array_merge($admin, $base);
         });
 
         Nova::withBreadcrumbs();
@@ -55,8 +71,7 @@ class NovaServiceProvider extends NovaApplicationServiceProvider
     protected function routes(): void
     {
         Nova::routes()
-            ->withAuthenticationRoutes()
-            ->withPasswordResetRoutes()
+            ->withAuthenticationRoutes([PreventAccessFromTenantDomains::class, 'universal', 'web', 'nova'])
             ->register();
     }
 
@@ -68,7 +83,7 @@ class NovaServiceProvider extends NovaApplicationServiceProvider
     protected function gate(): void
     {
         Gate::define('viewNova', function ($user) {
-            return true;
+            return tenancy()->initialized ? $user->hasRole('admin') : true;
         });
     }
 
@@ -97,6 +112,5 @@ class NovaServiceProvider extends NovaApplicationServiceProvider
      */
     public function register(): void
     {
-        //
     }
 }

@@ -8,7 +8,7 @@ use Symfony\Component\HttpFoundation\Response;
 
 class ForceTwoFa
 {
-    private array $except = ['admin/nova-two-factor', '/', 'admin', 'admin/login'];
+    private array $except = ['admin/nova-two-factor', '/', 'admin', 'admin/login', 'admin/password/reset', 'admin/password/email'];
 
     public function handle(Request $request, Closure $next): Response
     {

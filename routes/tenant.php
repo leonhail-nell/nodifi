@@ -22,13 +22,9 @@ use App\Http\Controllers\Pages\Settings\UserPageController;
 use App\Http\Controllers\Pages\SimpleKycController;
 use App\Http\Controllers\Pages\TickFlickController;
 use App\Http\Controllers\PrivacyController;
-use App\Http\Middleware\EncryptCookies;
-use App\Http\Middleware\VerifyCsrfToken;
-use Illuminate\Routing\Middleware\SubstituteBindings;
 use Illuminate\Support\Facades\Route;
 use Laravel\Sanctum\Http\Controllers\CsrfCookieController;
 use Laravel\Sanctum\Http\Middleware\EnsureFrontendRequestsAreStateful;
-use Stancl\Tenancy\Middleware\InitializeTenancyByDomain;
 use Stancl\Tenancy\Middleware\PreventAccessFromCentralDomains;
 
 /*
@@ -37,7 +33,7 @@ use Stancl\Tenancy\Middleware\PreventAccessFromCentralDomains;
 |--------------------------------------------------------------------------
 */
 
-Route::middleware(['universal', InitializeTenancyByDomain::class])->group(function () {
+Route::middleware(['universal', 'tenant', 'web'])->group(function () {
     Route::get('login/{provider}', [Auth\ProviderLoginController::class, 'redirectToProvider'])->name('sso-login');
     Route::get('login/{provider}/callback', [Auth\ProviderLoginController::class, 'handleProviderCallback'])->name('sso-callback');
 
@@ -47,9 +43,6 @@ Route::middleware(['universal', InitializeTenancyByDomain::class])->group(functi
 
     Route::middleware(
         PreventAccessFromCentralDomains::class,
-        EncryptCookies::class,
-        VerifyCsrfToken::class,
-        SubstituteBindings::class,
         'auth',
         'throttle:tenant'
     )->group(function () {

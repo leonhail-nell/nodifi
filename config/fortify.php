@@ -1,12 +1,9 @@
 <?php
 
-use App\Http\Middleware\EncryptCookies;
 use App\Http\Middleware\HandleInertiaRequests;
 use App\Http\Middleware\RedirectWithTokenIfAuthenticated;
-use App\Http\Middleware\VerifyCsrfToken;
 use App\Providers\RouteServiceProvider;
 use Laravel\Fortify\Features;
-use Stancl\Tenancy\Middleware\InitializeTenancyByDomain;
 use Stancl\Tenancy\Middleware\PreventAccessFromCentralDomains;
 
 return [
@@ -97,10 +94,9 @@ return [
 
     'middleware' => [
         'universal',
-        InitializeTenancyByDomain::class,
+        'web',
+        'tenant',
         PreventAccessFromCentralDomains::class,
-        EncryptCookies::class,
-        VerifyCsrfToken::class,
         'throttle:tenant',
         RedirectWithTokenIfAuthenticated::class,
         HandleInertiaRequests::class,

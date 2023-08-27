@@ -3457,17 +3457,17 @@
         },
         {
             "name": "laravel/nova",
-            "version": "4.27.7",
+            "version": "4.27.12",
             "source": {
                 "type": "git",
                 "url": "git@github.com:laravel/nova.git",
-                "reference": "a1ae2195dcd156eb642038c34c7c147ff4cee6f3"
+                "reference": "6303d03443ed006a97df02b3e0e5cd35d388c27a"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://nova.laravel.com/dist/laravel/nova/laravel-nova-a1ae2195dcd156eb642038c34c7c147ff4cee6f3-zip-0d4ec7.zip",
-                "reference": "a1ae2195dcd156eb642038c34c7c147ff4cee6f3",
-                "shasum": "2e63da323082ddb8cc0fedc80dc9c653378b04cc"
+                "url": "https://nova.laravel.com/dist/laravel/nova/laravel-nova-6303d03443ed006a97df02b3e0e5cd35d388c27a-zip-1ea826.zip",
+                "reference": "6303d03443ed006a97df02b3e0e5cd35d388c27a",
+                "shasum": "871cb7680ed8a0ef4dc89c2316740570b659d6a9"
             },
             "require": {
                 "brick/money": "^0.5.0|^0.6.0|^0.7.0|^0.8.0",
@@ -3565,9 +3565,9 @@
                 "laravel"
             ],
             "support": {
-                "source": "https://github.com/laravel/nova/tree/v4.27.7"
+                "source": "https://github.com/laravel/nova/tree/v4.27.12"
             },
-            "time": "2023-08-10T02:51:47+00:00"
+            "time": "2023-08-13T04:33:30+00:00"
         },
         {
             "name": "laravel/passport",

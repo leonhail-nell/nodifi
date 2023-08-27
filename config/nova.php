@@ -7,6 +7,7 @@ use Laravel\Nova\Http\Middleware\Authorize;
 use Laravel\Nova\Http\Middleware\BootTools;
 use Laravel\Nova\Http\Middleware\DispatchServingNovaEvent;
 use Laravel\Nova\Http\Middleware\HandleInertiaRequests;
+use Stancl\Tenancy\Middleware\InitializeTenancyByDomain;
 use Visanduma\NovaTwoFactor\Http\Middleware\TwoFa;
 
 return [
@@ -102,6 +103,9 @@ return [
 
     'middleware' => [
         'web',
+        'tenant',
+        'universal',
+        InitializeTenancyByDomain::class,
         HandleInertiaRequests::class,
         DispatchServingNovaEvent::class,
         BootTools::class,
@@ -111,6 +115,8 @@ return [
 
     'api_middleware' => [
         'nova',
+        'tenant',
+        'universal',
         Authenticate::class,
         Authorize::class,
     ],

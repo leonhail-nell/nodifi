@@ -17,7 +17,5 @@ use Illuminate\Support\Facades\Route;
 | which results in duplicate route names across all domains.
 |
 */
-
 Route::redirect('/', 'admin/login');
-
 Route::get('/box/{folder}/{token}', [BoxController::class, 'index']);

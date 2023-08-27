@@ -8,6 +8,13 @@ use Laravel\Nova\Resource as NovaResource;
 abstract class Resource extends NovaResource
 {
     /**
+     * The visual style used for the table. Available options are 'tight' and 'default'.
+     *
+     * @var string
+     */
+    public static $tableStyle = 'tight';
+
+    /**
      * Build an "index" query for the given resource.
      *
      * @param  \Illuminate\Database\Eloquent\Builder  $query

@@ -15,7 +15,7 @@ class HandleInertiaRequests extends Middleware
 {
     public function share(Request $request): array
     {
-        return collect(parent::share($request))
+        return tenancy()->initialized ? collect(parent::share($request))
             ->merge([
                 'notification' => $request->session()->get('notification'),
                 'tenant' => TenantData::fromTenant(tenant()),
@@ -24,6 +24,6 @@ class HandleInertiaRequests extends Middleware
                     : UserData::empty(),
                 'route' => Route::currentRouteName(),
             ])
-            ->toArray();
+            ->toArray() : [];
     }
 }
