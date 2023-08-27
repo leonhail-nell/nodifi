@@ -6,6 +6,7 @@ use App\Models\Application\CreditProposalDisclosure;
 use App\Models\Application\Loan;
 use App\Models\Application\Person;
 use App\Models\Application\PrivacyDisclosure;
+use App\Models\Flex\FlowStatus;
 use App\Observers;
 use App\User;
 use Illuminate\Support\ServiceProvider;
@@ -20,5 +21,6 @@ class ModelObserverProvider extends ServiceProvider
         Person::observe(Observers\Application\PersonObserver::class);
         PrivacyDisclosure::observe(Observers\Application\PrivacyDisclosureObserver::class);
         CreditProposalDisclosure::observe(Observers\Application\CreditProposalDisclosureObserver::class);
+        FlowStatus::observe(Observers\Application\FlowStatusObserver::class);
     }
 }

@@ -11,6 +11,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasManyThrough;
 use Illuminate\Database\Eloquent\Relations\HasOne;
+use Illuminate\Support\Str;
 
 class Flow extends FlexModel
 {
@@ -332,5 +333,10 @@ class Flow extends FlexModel
     public function hasInviteTag(): bool
     {
         return $this->tags?->contains('name', 'invite');
+    }
+
+    public function isB2CFlow(): bool
+    {
+        return Str::startsWith($this->attributes['slug'], 'b2c-');
     }
 }

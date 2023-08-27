@@ -2,6 +2,7 @@
 
 namespace App\Nodifi\Salesforce;
 
+use App\Models\Application\Application;
 use Exception;
 use Symfony\Component\HttpKernel\Exception\HttpException;
 
@@ -33,6 +34,11 @@ class SalesforceException extends Exception
     public static function relationshipNotFound(): self
     {
         return new static('Salesforce relationship not found for user.', static::HTTP_CODE_NOT_FOUND);
+    }
+
+    public static function unableToUpdateLead(string $reason, string $lead, Application $application): self
+    {
+        return new static("Unable to update Salesforce Lead record {$lead} for application {$application->guid}. Reason: {$reason}");
     }
 
     public function getHttpCode(): int
