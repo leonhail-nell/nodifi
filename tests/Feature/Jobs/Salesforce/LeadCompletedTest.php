@@ -553,7 +553,7 @@ class LeadCompletedTest extends TenantedTestCase
         yield 'Price My Car' => ['Price My Car', 1];
         yield 'Leadify' => ['Leadify', 1];
         yield 'Car Buyers' => ['Car Buyers', 1];
-        yield 'Dealercell' => ['Dealercell', 1];
+        yield 'Dealercell' => ['Dealercell', 0];
         yield 'Agility Referral' => ['Agility Referral', 1];
         yield 'Scenario' => ['Scenario', 0];
     }
