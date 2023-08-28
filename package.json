@@ -3,7 +3,7 @@
   "scripts": {
     "lint": "eslint resources/js --ext .ts,.vue",
     "typecheck": "vue-tsc",
-    "test": "vitest",
+    "test": "vitest run",
     "pdf": "npx mix",
     "generate": "php artisan app:generate-typescript && php artisan trail:generate && npm run lint -- --fix",
     "build": "vite build",

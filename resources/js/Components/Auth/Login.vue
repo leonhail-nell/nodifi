@@ -120,13 +120,20 @@ function oAuthLogin(provider: string) {
                   href=""
                   @click.prevent="$emit('forgot-password-clicked')"
                   class="cursor-pointer select-none font-semibold text-primary-700 transition-all hover:text-primary-500 focus-visible:outline-offset-2 focus-visible:outline-primary-600"
+                  id="forgotPasswordLink"
                   >Forgot your password?</a
                 >
               </div>
             </div>
 
             <div class="grid text-xs">
-              <Button type="submit" label="Sign In" :disabled="disabled" @click.prevent="$emit('submit-clicked')" />
+              <Button
+                type="submit"
+                label="Sign In"
+                :disabled="disabled"
+                @click.prevent="$emit('submit-clicked')"
+                id="submitLoginButton"
+              />
             </div>
           </form>
 

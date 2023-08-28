@@ -92,6 +92,7 @@
         "fakerphp/faker": "^1.22",
         "filp/whoops": "^2.15.2",
         "laracraft-tech/laravel-xhprof": "^1.0.9",
+        "laravel/dusk": "^7.9",
         "laravel/pint": "1.10.3",
         "laravel/telescope": "^4.15",
         "mockery/mockery": "^1.5.1",

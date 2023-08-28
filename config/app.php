@@ -3,6 +3,7 @@
 use App\Providers\BladeDirectivesProvider;
 use App\Providers\BoxApiServiceProvider;
 use App\Providers\CollectionServiceProvider;
+use App\Providers\DuskServiceProvider;
 use App\Providers\FortifyServiceProvider;
 use App\Providers\GoogleDriveServiceProvider;
 use App\Providers\InertiaServiceProvider;
@@ -253,6 +254,7 @@ return [
         BladeDirectivesProvider::class,
         FortifyServiceProvider::class,
         InertiaServiceProvider::class,
+        DuskServiceProvider::class,
     ],
 
     /*

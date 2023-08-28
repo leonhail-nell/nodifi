@@ -14,6 +14,7 @@ import Tooltip from 'primevue/tooltip';
 import { createApp, h, type DefineComponent } from 'vue';
 import '../../public/css/themes/lara-light/theme.css';
 import { datadog } from './Plugins/datadog';
+import eventCounter from './Plugins/eventCounter';
 import http from './Plugins/http';
 
 // Use relative paths due to tenancy.
@@ -34,6 +35,7 @@ createInertiaApp({
       .use(plugin)
       .use(http)
       .use(datadog)
+      .use(eventCounter)
       .use(ToastService)
       .use(ConfirmationService)
       .directive('tooltip', Tooltip)

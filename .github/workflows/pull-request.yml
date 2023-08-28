@@ -11,8 +11,31 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  changed-files:
+    runs-on: ubuntu-20.04
+    outputs:
+      frontend-files: ${{ steps.frontend-files.outputs.any_changed }}
+      backend-files: ${{ steps.backend-files.outputs.any_changed }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v3
+        with:
+          fetch-depth: 0
+      - name: Get Changed Frontend Files
+        id: frontend-files
+        uses: tj-actions/changed-files@v37
+        with:
+          files: 'resources/**/*'
+      - name: Get Changed Backend Files
+        id: backend-files
+        uses: tj-actions/changed-files@v37
+        with:
+          files: 'app/**/*'
+
   php-security:
     runs-on: ubuntu-20.04
+    needs: ['changed-files']
+    if: needs.changed-files.outputs.backend-files == 'true'
     steps:
       - uses: actions/checkout@v2
       - uses: symfonycorp/security-checker-action@v4
@@ -24,10 +47,11 @@ jobs:
       matrix:
         php-versions: ['8.2']
     runs-on: ubuntu-20.04
+    needs: ['changed-files']
+    if: needs.changed-files.outputs.backend-files == 'true'
     steps:
       - name: Checkout
         uses: actions/checkout@v3
-        #Docs: https://github.com/shivammathur/setup-php
       - name: Setup PHP
         uses: shivammathur/setup-php@v2
         with:
@@ -60,10 +84,11 @@ jobs:
       matrix:
         php-versions: ['8.2']
     runs-on: ubuntu-20.04
+    needs: ['changed-files']
+    if: needs.changed-files.outputs.backend-files == 'true'
     steps:
       - name: Checkout
         uses: actions/checkout@v3
-        #Docs: https://github.com/shivammathur/setup-php
       - name: Setup PHP
         uses: shivammathur/setup-php@v2
         with:
@@ -101,10 +126,11 @@ jobs:
           - '--parallel tests/Feature --group FAM,Slow'
           - '--parallel tests/Feature --group Lixi,Serviceability'
           - '--parallel tests/Feature --group Lenders'
-          - '--parallel tests/Feature --exclude-group FAM,Slow,Lixi,Serviceability,Lenders,ExcludeParallel'
+          - '--parallel tests/Feature --exclude-group FAM,Slow,Lixi,Serviceability,Lenders,ExcludeParallel,Browser'
           - 'tests/Feature --group ExcludeParallel'
     runs-on: ubuntu-20.04
-    if: ${{ github.ref != 'refs/heads/master' && github.event.pull_request.draft == false }}
+    needs: ['changed-files']
+    if: needs.changed-files.outputs.backend-files == 'true' && github.ref != 'refs/heads/master' && github.event.pull_request.draft == false
     # Docs: https://docs.github.com/en/actions/using-containerized-services
     services:
       mysql:
@@ -208,6 +234,8 @@ jobs:
           php artisan test --verbose ${{ matrix.test-group }} -c phpunit.parallel.xml
   typecheck:
     runs-on: ubuntu-20.04
+    needs: ['changed-files']
+    if: needs.changed-files.outputs.frontend-files == 'true'
     steps:
       - uses: actions/checkout@v3
       - name: Setup PHP
@@ -231,17 +259,183 @@ jobs:
       - uses: actions/setup-node@v3
         with:
           node-version: 18
-      - run: echo "//npm.pkg.github.com/:_authToken=${{secrets.NPM_TOKEN}}" > ~/.npmrc
       - run: npm ci
       - run: npm run generate
       - run: npm run typecheck
+  vitest:
+    runs-on: ubuntu-20.04
+    needs: ['changed-files']
+    if: needs.changed-files.outputs.frontend-files == 'true' && github.ref != 'refs/heads/master' && github.event.pull_request.draft == false
+    steps:
+      - uses: actions/checkout@v3
+      - name: Setup PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php-versions }}
+          extensions: gd
+      - name: Get composer cache directory
+        id: composer-cache
+        run: echo "dir=$(composer config cache-files-dir)" >> $GITHUB_OUTPUT
+      - name: Cache composer dependencies
+        uses: actions/cache@v3
+        with:
+          path: ${{ steps.composer-cache.outputs.dir }}
+          key: ${{ runner.os }}-composer-${{ hashFiles('**/composer.lock') }}
+          restore-keys: ${{ runner.os }}-composer-
+      - name: Install dependencies
+        run: |
+          cp .env.example .env
+          composer config http-basic.nova.laravel.com ${{secrets.NOVA_USERNAME}} ${{secrets.NOVA_LICENSE_KEY}}
+          composer install --no-progress --prefer-dist --optimize-autoloader
+      - uses: actions/setup-node@v3
+        with:
+          node-version: 18
+      - run: npm ci
+      - run: npm run generate
+      # https://github.com/laravel/vite-plugin/issues/164
+      - name: Run Vitest
+        env:
+          LARAVEL_BYPASS_ENV_CHECK: 1
+        run: npm run test
   lint:
     runs-on: ubuntu-20.04
+    needs: ['changed-files']
+    if: needs.changed-files.outputs.frontend-files == 'true'
     steps:
       - uses: actions/checkout@v3
       - uses: actions/setup-node@v3
         with:
           node-version: 18
-      - run: echo "//npm.pkg.github.com/:_authToken=${{secrets.NPM_TOKEN}}" > ~/.npmrc
       - run: npm ci
       - run: npm run lint
+  dusk:
+    runs-on: ubuntu-20.04
+    needs: ['changed-files']
+    if: needs.changed-files.outputs.frontend-files == 'true' && github.ref != 'refs/heads/master' && github.event.pull_request.draft == false
+    services:
+      mysql:
+        image: mysql:8.0
+        env:
+          MYSQL_DATABASE: test_central
+          MYSQL_ALLOW_EMPTY_PASSWORD: true
+        options: --health-cmd="mysqladmin ping" --health-interval=10s --health-timeout=5s --health-retries=3
+        ports: ['3306:3306']
+    env:
+      APP_ENV: browser-testing
+      APP_URL: http://127.0.0.1:8000
+      DB_HOST: 127.0.0.1
+      CENTRAL_DB_HOST: 127.0.0.1
+      CENTRAL_DB_DATABASE: test_central
+      TENANT_DATABASE_PREFIX: test_
+      MAIL_DRIVER: log
+      MAIL_MAILER: log
+      MAIL_ENABLED: false
+      NOWFINANCE_URL: https://nowfinance.lender.test
+      NOWFINANCE_TOKEN_KEY: default-token-key
+      PLENTI_MODE: development
+      PLENTI_URL: https://api.test.plenti.cloud
+      PLENTI_EMAIL: ${{secrets.PLENTI_EMAIL_UAT}}
+      PLENTI_PERSONAL_PARTNER_ID: ${{secrets.PLENTI_PERSONAL_PARTNER_ID_UAT}}
+      PLENTI_ASSET_PARTNER_ID: ${{secrets.PLENTI_ASSET_PARTNER_ID_UAT}}
+      SOCIETYONE_MODE: development
+      SOCIETYONE_URL: https://uat-partner-api.societyone.com.au
+      SOCIETYONE_AGGREGATOR_ID: ${{secrets.SOCIETYONE_AGGREGATOR_ID_UAT}}
+      SOCIETYONE_BROKER_ID: ${{secrets.SOCIETYONE_BROKER_ID_UAT}}
+      SOCIETYONE_API_KEY: ${{secrets.SOCIETYONE_API_KEY_UAT}}
+      WKHTML_TO_PDF: /usr/bin/wkhtmltopdf
+      WISR_URL: https://apis.sandbox.wisr.tech/apply/v2
+      WISR_SUBSCRIPTION_KEY: ${{secrets.WISR_SUBSCRIPTION_KEY}}
+      WISR_PARTNER_COMPANY_ID: ${{secrets.WISR_PARTNER_COMPANY_ID}}
+      WISR_PARTNER_ID: ${{secrets.WISR_PARTNER_ID}}
+      PEPPER_BASE_URL: https://api-test.pepper.com.au/uat/v3
+      PEPPER_CLIENT_ID: ${{secrets.PEPPER_CLIENT_ID}}
+      PEPPER_CLIENT_SECRET: ${{secrets.PEPPER_CLIENT_SECRET}}
+      PEPPER_LOAN_WRITER: ${{secrets.PEPPER_LOAN_WRITER}}
+      PEPPER_MERCHANT: ${{secrets.PEPPER_MERCHANT}}
+      SIMPLEKYC_API_BASE_URL: https://sandbox-aus-api.simplekyc.com
+      SIMPLEKYC_OCP_APIM_SUBSCRIPTION_KEY: ${{secrets.SIMPLEKYC_OCP_APIM_SUBSCRIPTION_KEY}}
+      SIMPLEKYC_API_USERNAME: '${{secrets.SIMPLEKYC_API_USERNAME}}'
+      SIMPLEKYC_API_PASSWORD: ${{secrets.SIMPLEKYC_API_PASSWORD}}
+      SIMPLEKYC_VERIFY_API_BASE_URL: https://api-uat.simplekyc.com/nodifi/verify/v1
+      SIMPLEKYC_VERIFY_API_USERNAME: '${{secrets.SIMPLEKYC_VERIFY_API_USERNAME}}'
+      SIMPLEKYC_VERIFY_API_PASSWORD: ${{secrets.SIMPLEKYC_VERIFY_API_PASSWORD}}
+      SIMPLEKYC_VERIFY_API_SUBSCRIPTION_KEY: ${{secrets.SIMPLEKYC_VERIFY_API_SUBSCRIPTION_KEY}}
+      MONEY3_URL: https://brokerapi-qa.money3.com.au/api/v1
+      MONEY3_COMPANY_ID: ${{secrets.MONEY3_COMPANY_ID}}
+      MONEY3_COMPANY_NAME: ${{secrets.MONEY3_COMPANY_NAME}}
+      MONEY3_BROKER_ID: ${{secrets.MONEY3_BROKER_ID}}
+      MONEY3_BROKER_FIRST_NAME: ${{secrets.MONEY3_BROKER_FIRST_NAME}}
+      MONEY3_BROKER_LAST_NAME: ${{secrets.MONEY3_BROKER_LAST_NAME}}
+      MONEY_PLACE_URL: ${{secrets.MONEY_PLACE_URL}}
+      MONEY_PLACE_API_KEY: ${{secrets.MONEY_PLACE_API_KEY}}
+      MONEY_PLACE_PARTNER_CODE: ${{secrets.MONEY_PLACE_PARTNER_CODE}}
+      MONEY_PLACE_BROKER_CODE: ${{secrets.MONEY_PLACE_BROKER_CODE}}
+      GLASS_GUIDE_API_URL: https://www.eurotaxglasswebservices.com.au/GeneralGGWebService.asmx?WSDL
+      GLASS_GUIDE_API_USERNAME: ${{secrets.GLASS_GUIDE_API_USERNAME}}
+      GLASS_GUIDE_API_PASSWORD: ${{secrets.GLASS_GUIDE_API_PASSWORD}}
+      FINANCE_ONE_URL: https://sandbox.api.financeone.com.au/api/v1
+      FINANCE_ONE_API_KEY_NODIFI: ${{secrets.FINANCE_ONE_API_KEY_NODIFI}}
+      FINANCE_ONE_API_KEY_LMG: ${{secrets.FINANCE_ONE_API_KEY_LMG}}
+      FINANCE_ONE_BROKER_ID: ${{secrets.FINANCE_ONE_BROKER_ID}}
+      MACQUARIE_URL: https://beta.api.macquarieleasing.io
+      MACQUARIE_API_KEY: ${{secrets.MACQUARIE_API_KEY}}
+      MACQUARIE_API_SECRET: ${{secrets.MACQUARIE_API_SECRET}}
+      MACQUARIE_ACCESS_TOKEN: ${{secrets.MACQUARIE_ACCESS_TOKEN}}
+      SALESFORCE_URL: https://test.salesforce.com
+      SALESFORCE_API_URL: https://test.salesforce.com/services
+      SALESFORCE_USERNAME: ${{secrets.SALESFORCE_USERNAME}}
+      SALESFORCE_PASSWORD: '${{secrets.SALESFORCE_PASSWORD}}'
+      SALESFORCE_API_CLIENT_ID: '${{secrets.SALESFORCE_API_CLIENT_ID}}'
+      SALESFORCE_API_CLIENT_SECRET: ${{secrets.SALESFORCE_API_CLIENT_SECRET}}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v3
+      - name: Setup PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.2'
+      - name: Get composer cache directory
+        id: composer-cache
+        run: echo "dir=$(composer config cache-files-dir)" >> $GITHUB_OUTPUT
+      - name: Cache composer dependencies
+        uses: actions/cache@v3
+        with:
+          path: ${{ steps.composer-cache.outputs.dir }}
+          key: ${{ runner.os }}-composer-${{ hashFiles('**/composer.lock') }}
+          restore-keys: ${{ runner.os }}-composer-
+      - name: Install dependencies
+        run: |
+          cp .env.example .env
+          composer config http-basic.nova.laravel.com ${{secrets.NOVA_USERNAME}} ${{secrets.NOVA_LICENSE_KEY}}
+          composer install --no-progress --prefer-dist --optimize-autoloader
+      - name: Generate keys
+        run: |
+          php artisan key:generate
+          php artisan passport:key
+      - name: Install Node
+        uses: actions/setup-node@v3
+        with:
+          node-version: 18
+      - name: Build Frontend
+        run: |
+          npm ci
+          npm run generate
+          npm run build
+      - name: Upgrade Chrome Driver
+        run: php artisan dusk:chrome-driver --detect
+      - name: Start Chrome Driver
+        run: ./vendor/laravel/dusk/bin/chromedriver-linux &
+      - name: Run Laravel Server
+        run: |
+          php artisan serve --no-reload &
+      - name: Test With Dusk
+        run: |
+          sudo apt-get update
+          sudo apt-get install wkhtmltopdf -y
+          php artisan dusk
+      - name: Upload Screenshots
+        if: failure()
+        uses: actions/upload-artifact@v2
+        with:
+          name: screenshots
+          path: tests/Browser/screenshots

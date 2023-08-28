@@ -1,3 +1,11 @@
+declare global {
+  interface Window {
+    inertiaEventCounter: {
+      routerFinish: number;
+    };
+  }
+}
+
 export type Option = {
   id: string | number;
   value: string;

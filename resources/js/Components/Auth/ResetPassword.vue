@@ -118,7 +118,7 @@ defineEmits<{
                     'p-invalid': confirmPasswordError,
                   }"
                   :disabled="disabled"
-                  id="password"
+                  id="confirm"
                   toggle-mask
                   :feedback="false"
                   autocomplete="current-password"
@@ -134,6 +134,7 @@ defineEmits<{
                 label="Reset Password"
                 :disabled="disabled"
                 @click.prevent="$emit('submit-clicked')"
+                id="resetButton"
               />
             </div>
           </form>
