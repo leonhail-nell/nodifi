@@ -94,7 +94,7 @@ class AppServiceProvider extends ServiceProvider
                 $body = json_decode($event->job->getRawBody());
 
                 $emailData = [
-                    'to' => config('mail.to.web_dev_support.address'),
+                    'to' => config('mail.to.platform_errors.address'),
                     'subject' => $env.' - Queue Failing',
                     'body' => [
                         'job_name' => $body->displayName ?? 'No Display Name',
