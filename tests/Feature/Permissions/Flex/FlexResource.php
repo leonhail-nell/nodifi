@@ -22,7 +22,6 @@ abstract class FlexResource extends TenantedTestCase
         parent::setUp();
 
         $this->withoutEvents();
-
         Passport::actingAs($this->actor());
     }
 

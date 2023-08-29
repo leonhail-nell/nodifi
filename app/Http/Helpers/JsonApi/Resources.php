@@ -40,8 +40,14 @@ class Resources
     ];
 
     const FLEX = [
-        'blocks', 'components', 'flows',
-        'layouts', 'settings', 'spaces', 'steps', 'subscriptions',
+        'blocks',
+        'components',
+        'flows',
+        'layouts',
+        'settings',
+        'spaces',
+        'steps',
+        'subscriptions',
     ];
 
     public static function getConfig($name)

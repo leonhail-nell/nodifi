@@ -2,22 +2,22 @@
 
 namespace App\JsonApi\V1;
 
-/**
- * note:
- * * Fam resources almost have the same processes. They extend this class.
- */
 class FlexAuthorizer extends BaseAuthorizer
 {
     protected $resourceType;
 
     public function index($type, $request): void
     {
-        $this->accessible();
+        $this->authUser();
+
+        $this->authUser ? $this->accessible() : false;
     }
 
     public function read($record, $request): void
     {
-        $this->accessible();
+        $this->authUser();
+
+        $this->authUser ? $this->accessible() : false;
     }
 
     public function create($type, $request): void
