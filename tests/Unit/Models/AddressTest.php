@@ -30,6 +30,20 @@ class AddressTest extends TestCase
         $this->assertEquals($expected, $address->fullAddress());
     }
 
+    /**
+     * @test
+     *
+     * @dataProvider unitStreetNumberProvider
+     */
+    public function it_splits_unit_number_and_street_number(
+        Address $address,
+        ?string $expectedUnitNumber,
+        ?string $expectedStreetNumber
+    ) {
+        $this->assertSame($expectedUnitNumber, $address->unit_number);
+        $this->assertSame($expectedStreetNumber, $address->street_number);
+    }
+
     public function itReturnsStreetProvider(): iterable
     {
         yield 'Happy path' => [
@@ -107,6 +121,62 @@ class AddressTest extends TestCase
         yield 'Sad' => [
             new Address(), '',
         ];
+    }
 
+    public function unitStreetNumberProvider(): iterable
+    {
+        yield 'Valid - no spaces' => [
+            new Address([
+                'street_number' => '5/266',
+            ]),
+            '5',
+            '266',
+        ];
+
+        yield 'Valid - spaces' => [
+            new Address([
+                'street_number' => '5 / 266',
+            ]),
+            '5',
+            '266',
+        ];
+
+        yield 'Valid - spaces after unit number' => [
+            new Address([
+                'street_number' => '5 /266',
+            ]),
+            '5',
+            '266',
+        ];
+
+        yield 'Valid - spaces before street number' => [
+            new Address([
+                'street_number' => '5/ 266',
+            ]),
+            '5',
+            '266',
+        ];
+
+        yield 'Empty unit number' => [
+            new Address([
+                'street_number' => '262',
+            ]),
+            null,
+            '262',
+        ];
+
+        yield 'Empty street number' => [
+            new Address([
+                'street_number' => '',
+            ]),
+            null,
+            '',
+        ];
+
+        yield 'No address data' => [
+            new Address(),
+            null,
+            null,
+        ];
     }
 }

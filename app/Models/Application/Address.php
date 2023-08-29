@@ -174,7 +174,6 @@ class Address extends Model
             ->implode(', '))
             ->squish()
             ->toString();
-
     }
 
     public function complete(): Attribute
@@ -189,6 +188,20 @@ class Address extends Model
                 $this->postcode,
                 $this->country,
             ]))
+        );
+    }
+
+    public function streetNumber(): Attribute
+    {
+        return Attribute::make(
+            get: fn (?string $value) => Str::contains($value, '/') ? Str::of($value)->split('/[\s\/]+/')->last() : $value,
+        );
+    }
+
+    public function unitNumber(): Attribute
+    {
+        return Attribute::make(
+            get: fn ($value) => Str::contains($streetNumber = data_get($this->attributes, 'street_number'), '/') ? Str::of($streetNumber)->split('/[\s\/]+/')->first() : null
         );
     }
 }

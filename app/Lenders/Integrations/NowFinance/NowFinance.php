@@ -295,7 +295,7 @@ trait NowFinance
 
                 $currAddresses = [
                     $prefix.'address' => $fullAddress,
-                    $prefix.'current_unit_number' => '',
+                    $prefix.'current_unit_number' => $address->unit_number,
                     $prefix.'current_street_number' => $address->street_number,
                     $prefix.'current_street_name' => $address->street_name,
                     $prefix.'current_street_type' => $street_type,
@@ -314,7 +314,7 @@ trait NowFinance
 
                 $prevAddresses = [
                     $prefix.'previous_address' => $fullAddress,
-                    $prefix.'previous_unit_number' => '',
+                    $prefix.'previous_unit_number' => $address->unit_number,
                     $prefix.'previous_street_number' => $address->street_number,
                     $prefix.'previous_street_name' => $address->street_name,
                     $prefix.'previous_street_type' => $street_type,
