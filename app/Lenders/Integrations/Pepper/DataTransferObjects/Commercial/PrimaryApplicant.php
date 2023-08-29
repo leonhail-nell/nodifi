@@ -65,7 +65,7 @@ class PrimaryApplicant extends DataTransferObject
     private static function fromPerson(Person $person): static
     {
         /** @var \App\Models\Application\Income */
-        $income = $person->current_income;
+        $income = $person->currentIncome();
 
         return new static([
             'abnContinuity' => ($income)

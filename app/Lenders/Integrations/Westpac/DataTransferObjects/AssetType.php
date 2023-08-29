@@ -5,12 +5,12 @@ declare(strict_types=1);
 namespace App\Lenders\Integrations\Westpac\DataTransferObjects;
 
 use App\Lenders\Integrations\Westpac\Enum;
+use App\Models\Application\Asset;
+use App\Nodifi\ModelStore;
 use App\Nodifi\Money\Money;
 
 final class AssetType extends DataTransferObject
 {
-    public string $UniqueID;
-
     public ?Enum\Asset\AssetType $assetType;
 
     public ?string $description;
@@ -29,19 +29,19 @@ final class AssetType extends DataTransferObject
         ]));
     }
 
-    public function attributes(): array
+    public static function fromAsset(Asset $asset): static
     {
-        return [
-            'UniqueID',
-        ];
+        return new self([
+            'UniqueID' => ModelStore::remember($asset),
+            'assetType' => Enum\Asset\AssetType::fromNodifi($asset->kind_id),
+            'description' => $asset->asset_description,
+            'ownership' => OwnershipType::fromAsset($asset),
+            'value' => $asset->asset_value,
+        ]);
     }
 
     public function toArray(): array
     {
-        return array_merge(parent::toArray(), [
-            'AssetType' => $this->assetType?->value,
-            'RentalIncomeMonthly' => $this->rentalIncomeMonthly?->toDecimal(),
-            'Value' => $this->value?->toDecimal(),
-        ]);
+        return array_filter(array_of_strings(parent::toArray()));
     }
 }

@@ -8,8 +8,6 @@ use App\Enums\YesNo;
 
 final class RapidDecisionSmallTicketType extends DataTransferObject
 {
-    public string $UniqueID;
-
     public ?string $customerType;
 
     public ?YesNo $lessThan55k;
@@ -27,11 +25,4 @@ final class RapidDecisionSmallTicketType extends DataTransferObject
     public ?YesNo $ownresidencialProperty;
 
     public ?string $exposureapproved;
-
-    public function attributes(): array
-    {
-        return [
-            'UniqueID',
-        ];
-    }
 }

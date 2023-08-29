@@ -6,10 +6,15 @@ namespace App\Lenders\Integrations\Westpac\Enum\MotorVehicleCarExistLoan;
 
 use App\Concerns\Enum\Labellable;
 use App\Contracts\Enum\HasLabel;
+use App\Lenders\Integrations\Westpac\Contracts\SubFinancedGoodType as SubFinancedGoodTypeContract;
+use App\Nodifi\Enum\Concerns\MapsToLender;
+use App\Nodifi\Enum\Contracts\Nodifiable;
+use App\Nodifi\Enum\Kinds\Purchase;
 
-enum SubFinancedGoodType: string implements HasLabel
+enum SubFinancedGoodType: string implements HasLabel, Nodifiable, SubFinancedGoodTypeContract
 {
     use Labellable;
+    use MapsToLender;
 
     case Car = 'Car';
 
@@ -38,6 +43,31 @@ enum SubFinancedGoodType: string implements HasLabel
     case RailCars = 'RailCars';
 
     case OtherMotorVehicleAndTransport = 'OtherMotorVehicleAndTransport';
+
+    public static function map(): array
+    {
+        return [
+            Purchase::motorVehicle()->value => self::Car->value,
+            Purchase::boatMoared()->value => self::Watercraft->value,
+            Purchase::boatTrailered()->value => self::Watercraft->value,
+            Purchase::camperTrailer()->value => self::Trailer->value,
+            Purchase::caravan()->value => self::Caravan->value,
+            Purchase::horseFloat()->value => self::OtherMotorVehicleAndTransport->value,
+            Purchase::jetski()->value => self::Watercraft->value,
+            Purchase::lightTrailer()->value => self::Trailer->value,
+            Purchase::marineEngine()->value => self::OtherMotorVehicleAndTransport->value,
+            Purchase::motorbikeRoadRegistered()->value => self::Motorcycle->value,
+            Purchase::motorhome()->value => self::Trailer->value,
+            Purchase::trailBikeUnregistered()->value => self::Motorcycle->value,
+            Purchase::bus()->value => self::BusCoachOrSpecialPurpose->value,
+            Purchase::trailerTruck()->value => self::Truck->value,
+        ];
+    }
+
+    public function nodifiEnum(): string
+    {
+        return Purchase::class;
+    }
 
     public function label(): string
     {

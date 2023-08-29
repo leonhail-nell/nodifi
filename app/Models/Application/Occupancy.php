@@ -3,6 +3,7 @@
 namespace App\Models\Application;
 
 use App\DataTransferObjects\Lender\Occupancy as LenderOccupancy;
+use App\Models\Application\Concerns\ExternallyIdentifiable;
 use App\Models\Concerns\CalculatesAge;
 use App\Models\Model;
 use App\Nodifi\Enum\Values\ResidentialCategory;
@@ -16,6 +17,7 @@ use Illuminate\Support\Facades\Date;
 
 class Occupancy extends Model
 {
+    use ExternallyIdentifiable;
     use HasFactory;
     use CalculatesAge;
 

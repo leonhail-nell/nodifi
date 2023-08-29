@@ -6,8 +6,9 @@ namespace App\Lenders\Integrations\Westpac\Enum\OtherFinancedGood;
 
 use App\Concerns\Enum\Labellable;
 use App\Contracts\Enum\HasLabel;
+use App\Lenders\Integrations\Westpac\Contracts\SubFinancedGoodType as SubFinancedGoodTypeContract;
 
-enum SubFinancedGoodType: string implements HasLabel
+enum SubFinancedGoodType: string implements HasLabel, SubFinancedGoodTypeContract
 {
     use Labellable;
 

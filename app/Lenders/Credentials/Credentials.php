@@ -21,6 +21,7 @@ use App\Lenders\Integrations\Plenti\Credentials\Secured as PlentiSecured;
 use App\Lenders\Integrations\Plenti\Credentials\Unsecured as PlentiUnsecured;
 use App\Lenders\Integrations\SimpleKyc\Credentials\SimpleKyc;
 use App\Lenders\Integrations\SocietyOne\Credentials\SocietyOne;
+use App\Lenders\Integrations\Westpac\Credentials\Westpac;
 use App\Lenders\Integrations\Wisr\Credentials\Wisr;
 use App\Models\Application\Application;
 use App\Models\Application\Connector;
@@ -131,6 +132,8 @@ abstract class Credentials implements Arrayable, Jsonable, Stringable
             ConnectorType::MONEY3 => Money3::class,
             ConnectorType::FINANCE_ONE => FinanceOne::class,
             ConnectorType::MACQUARIE => Macquarie::class,
+            ConnectorType::WESTPAC => Westpac::class,
+            ConnectorType::CAPITAL => Westpac::class,
             default => throw CredentialsException::unhandledConnectorType($connectorType)
         };
     }

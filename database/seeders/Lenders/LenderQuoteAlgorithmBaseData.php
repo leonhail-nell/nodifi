@@ -185,5 +185,15 @@ class LenderQuoteAlgorithmBaseData
             'lender_slug' => 'alex-bank',
             'lender_submission_connector_type_id' => null,
         ],
+        [
+            'slug' => 'api-westpac',
+            'lender_slug' => 'westpac',
+            'lender_submission_connector_type_id' => 14,
+        ],
+        [
+            'slug' => 'api-capital',
+            'lender_slug' => 'capital',
+            'lender_submission_connector_type_id' => 15,
+        ],
     ];
 }

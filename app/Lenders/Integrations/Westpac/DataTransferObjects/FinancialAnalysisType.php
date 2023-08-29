@@ -9,8 +9,6 @@ use Carbon\CarbonInterface;
 
 final class FinancialAnalysisType extends DataTransferObject
 {
-    public string $UniqueID;
-
     public ?ReferencesType $aggregateReferences;
 
     public ?CarbonInterface $latestPeriodEndDate;
@@ -152,11 +150,4 @@ final class FinancialAnalysisType extends DataTransferObject
     public ?float $latestDSCR;
 
     public ?string $commentaryOnFinancials;
-
-    public function attributes(): array
-    {
-        return [
-            'UniqueID',
-        ];
-    }
 }

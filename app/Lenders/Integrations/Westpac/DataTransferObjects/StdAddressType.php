@@ -8,8 +8,6 @@ use App\Lenders\Integrations\Westpac\Enum;
 
 final class StdAddressType extends DataTransferObject
 {
-    public string $UniqueID;
-
     public ?string $buildingName;
 
     public ?string $floorNo;
@@ -21,11 +19,4 @@ final class StdAddressType extends DataTransferObject
     public ?string $streetName;
 
     public ?Enum\StreetType $streetType;
-
-    public function attributes(): array
-    {
-        return [
-            'UniqueID',
-        ];
-    }
 }

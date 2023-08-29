@@ -10,8 +10,6 @@ use Carbon\CarbonInterface;
 
 final class StructuredPaymentScheduleSummaryType extends DataTransferObject
 {
-    public string $UniqueID;
-
     public ?int $noOfPayments;
 
     public ?Enum\PaymentInstruction\Frequency $frequency;
@@ -27,11 +25,4 @@ final class StructuredPaymentScheduleSummaryType extends DataTransferObject
     public ?CarbonInterface $commencingDate;
 
     public ?CarbonInterface $upToAndIncludingDate;
-
-    public function attributes(): array
-    {
-        return [
-            'UniqueID',
-        ];
-    }
 }

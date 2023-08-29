@@ -10,8 +10,6 @@ use App\Nodifi\Money\Money;
 
 final class PartyType extends DataTransferObject
 {
-    public string $UniqueID;
-
     public ?string $applicationType;
 
     public ?YesNo $primaryApplicant;
@@ -81,11 +79,4 @@ final class PartyType extends DataTransferObject
     public ?YesNo $isBorrowerTrustee;
 
     public ?string $trustName;
-
-    public function attributes(): array
-    {
-        return [
-            'UniqueID',
-        ];
-    }
 }

@@ -779,6 +779,11 @@ class BaseData
             'description' => 'Lender submission flows for Macquarie lender',
             'config' => 'common/lender-submission-macquarie-1.json',
         ],
+        [
+            'slug' => 'lender-submission-westpac-1',
+            'description' => 'Lender submission flows for Westpac lender',
+            'config' => 'common/lender-submission-westpac-1.json',
+        ],
 
         // version 5 flows
         [

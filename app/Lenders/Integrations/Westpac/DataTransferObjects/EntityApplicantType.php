@@ -10,8 +10,6 @@ use App\Nodifi\Money\Money;
 
 final class EntityApplicantType extends DataTransferObject
 {
-    public string $UniqueID;
-
     public ?int $applicantIndex;
 
     public ?Enum\ApplicantRole $applicantRole;
@@ -93,11 +91,4 @@ final class EntityApplicantType extends DataTransferObject
     public ?string $trustName;
 
     public ?VerificationType $verification;
-
-    public function attributes(): array
-    {
-        return [
-            'UniqueID',
-        ];
-    }
 }

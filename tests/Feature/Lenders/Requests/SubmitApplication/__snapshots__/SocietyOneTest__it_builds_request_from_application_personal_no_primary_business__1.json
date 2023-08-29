@@ -11,7 +11,7 @@
         {
             "amountOwing": 99000,
             "consolidate": true,
-            "financialInstitution": "Afterpay",
+            "financialInstitution": "Resimac",
             "jointMortgage": false,
             "limit": 12345,
             "repaymentAmount": 1000,

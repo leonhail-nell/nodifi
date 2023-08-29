@@ -39,6 +39,10 @@ class ConnectorType extends Model
 
     public const MACQUARIE = 'connector-submission-macquarie';
 
+    public const WESTPAC = 'connector-submission-westpac';
+
+    public const CAPITAL = 'connector-submission-capital';
+
     protected $fillable = [
         'name',
         'description',

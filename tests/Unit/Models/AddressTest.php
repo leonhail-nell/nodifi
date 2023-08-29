@@ -3,12 +3,12 @@
 namespace Tests\Unit\Models;
 
 use App\Models\Application\Address;
-use PHPUnit\Framework\TestCase;
+use Tests\TenantedTestCase;
 
 /**
  * @group Models
  */
-class AddressTest extends TestCase
+class AddressTest extends TenantedTestCase
 {
     /**
      * @test
@@ -42,6 +42,36 @@ class AddressTest extends TestCase
     ) {
         $this->assertSame($expectedUnitNumber, $address->unit_number);
         $this->assertSame($expectedStreetNumber, $address->street_number);
+    }
+
+    /** @test */
+    public function it_handles_unit_number_for_line_one()
+    {
+        $this->assertSame('1A/262 Marion Road', Address::make([
+            'street_number' => '1A/262',
+            'street_name' => 'Marion',
+            'street_type' => 'Road',
+        ])->address_line1);
+    }
+
+    /** @test */
+    public function it_handles_no_unit_number_for_line_one()
+    {
+        $this->assertSame('262 Marion Road', Address::make([
+            'street_number' => '262',
+            'street_name' => 'Marion',
+            'street_type' => 'Road',
+        ])->address_line1);
+    }
+
+    /** @test */
+    public function it_handles_no_street_number_for_line_one()
+    {
+        $this->assertSame('1A/ Marion Road', Address::make([
+            'street_number' => '1A/',
+            'street_name' => 'Marion',
+            'street_type' => 'Road',
+        ])->address_line1);
     }
 
     public function itReturnsStreetProvider(): iterable

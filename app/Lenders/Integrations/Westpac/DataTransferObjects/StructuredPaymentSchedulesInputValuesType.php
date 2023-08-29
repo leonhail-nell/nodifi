@@ -10,8 +10,6 @@ use Carbon\CarbonInterface;
 
 final class StructuredPaymentSchedulesInputValuesType extends DataTransferObject
 {
-    public string $UniqueID;
-
     public ?int $terms;
 
     public ?YesNo $repaymentsIn;
@@ -29,11 +27,4 @@ final class StructuredPaymentSchedulesInputValuesType extends DataTransferObject
     public ?Money $totalAmountFinanced;
 
     public ?StructuredPaymentFeesType $structuredPaymentFees;
-
-    public function attributes(): array
-    {
-        return [
-            'UniqueID',
-        ];
-    }
 }

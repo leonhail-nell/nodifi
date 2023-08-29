@@ -10,8 +10,6 @@ use Carbon\CarbonInterface;
 
 final class AdditionalSecurityType extends DataTransferObject
 {
-    public string $UniqueID;
-
     public ?Enum\AdditionalSecurity\SecurityType $securityType;
 
     public ?Enum\AdditionalSecurity\SubType $subType;
@@ -39,11 +37,4 @@ final class AdditionalSecurityType extends DataTransferObject
     public ?BankAccountType $accountNumber;
 
     public ?string $otherFinancier;
-
-    public function attributes(): array
-    {
-        return [
-            'UniqueID',
-        ];
-    }
 }

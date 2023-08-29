@@ -184,6 +184,30 @@ return [
         'broker-id' => env('FINANCE_ONE_BROKER_ID'),
     ],
 
+    'westpac' => [
+        'url' => env('WESTPAC_API_URL'),
+        'api_key' => env('WESTPAC_API_KEY'),
+        'api_secret' => env('WESTPAC_API_SECRET'),
+        // base, not storage, path as this is for all tenants
+        'api_cert' => env('WESTPAC_API_CERT') ?: base_path('storage/westpac_api_cert.pem'),
+        // Default client credentials
+        'client_id' => env('WESTPAC_API_CLIENT_ID'),
+        'client_password' => env('WESTPAC_API_CLIENT_PASSWORD'),
+        'user_id' => env('WESTPAC_API_USER_ID'),
+    ],
+
+    'capital' => [
+        'url' => env('WESTPAC_API_URL'),
+        'api_key' => env('WESTPAC_API_KEY'),
+        'api_secret' => env('WESTPAC_API_SECRET'),
+        // base, not storage, path as this is for all tenants
+        'api_cert' => env('WESTPAC_API_CERT') ?: base_path('storage/westpac_api_cert.pem'),
+        // Default client credentials
+        'client_id' => env('CAPITAL_API_CLIENT_ID'),
+        'client_password' => env('CAPITAL_API_CLIENT_PASSWORD'),
+        'user_id' => env('CAPITAL_API_USER_ID'),
+    ],
+
     'glassguide' => [
         'base_url' => env('GLASS_GUIDE_API_URL'),
         'username' => env('GLASS_GUIDE_API_USERNAME'),

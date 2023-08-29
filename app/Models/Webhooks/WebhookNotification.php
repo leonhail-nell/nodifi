@@ -7,7 +7,7 @@ namespace App\Models\Webhooks;
 use Illuminate\Database\Eloquent\Casts\AsArrayObject;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
-use Laravel\Nova\Fields\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class WebhookNotification extends Model
 {
@@ -22,7 +22,7 @@ class WebhookNotification extends Model
         'tags' => AsArrayObject::class,
     ];
 
-    public function subscription(): BelongsTo
+    public function subscription(): HasMany
     {
         return $this->hasMany(WebhookSubscription::class);
     }

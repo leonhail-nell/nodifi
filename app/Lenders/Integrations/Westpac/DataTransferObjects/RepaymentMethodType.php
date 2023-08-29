@@ -8,8 +8,6 @@ use Carbon\CarbonInterface;
 
 final class RepaymentMethodType extends DataTransferObject
 {
-    public string $UniqueID;
-
     public ?string $repaymentMethodType;
 
     public ?string $description;
@@ -19,11 +17,4 @@ final class RepaymentMethodType extends DataTransferObject
     public ?CarbonInterface $startDate;
 
     public ?PeriodType $preferredPeriod;
-
-    public function attributes(): array
-    {
-        return [
-            'UniqueID',
-        ];
-    }
 }

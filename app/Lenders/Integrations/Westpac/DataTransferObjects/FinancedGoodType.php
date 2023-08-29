@@ -6,12 +6,14 @@ namespace App\Lenders\Integrations\Westpac\DataTransferObjects;
 
 use App\Enums\YesNo;
 use App\Lenders\Integrations\Westpac\Enum;
+use App\Models\Application\Purchase;
+use App\Nodifi\Enum\NullNodifiable;
+use App\Nodifi\ModelStore;
 use App\Nodifi\Money\Money;
+use Illuminate\Support\Arr;
 
-final class FinancedGoodType extends DataTransferObject
+abstract class FinancedGoodType extends DataTransferObject
 {
-    public string $UniqueID;
-
     public ?Money $amountFinanced;
 
     public ?string $assetDesc;
@@ -122,8 +124,6 @@ final class FinancedGoodType extends DataTransferObject
 
     public ?Money $stampDuty;
 
-    public ?Enum\Agricultural\SubFinancedGoodType $subFinancedGoodType;
-
     public ?AddressType $supplierAddress;
 
     public ?string $supplierName;
@@ -148,10 +148,66 @@ final class FinancedGoodType extends DataTransferObject
 
     public ?int $year;
 
-    public function attributes(): array
+    public function __construct(array $parameters = [])
     {
-        return [
-            'UniqueID',
-        ];
+        // Remove the `kind_id` from the `$parameters` array, which will otherwise fail to map
+        $kind = Arr::pull($parameters, 'kind_id');
+
+        parent::__construct(array_merge($parameters, [
+            'financedGoodType' => $parameters['financedGoodType'] ?? Enum\FinancedGoodType::fromNodifi($kind),
+            // If we have been provided the `subFinancedGoodType` i.e. from lender-specific mapping, use it,
+            // otherwise, we want to map the relevant enum based on the FinancedGoodType object we're in.
+            'subFinancedGoodType' => $parameters['subFinancedGoodType'] ?? call_user_func([match (static::class) {
+                AgriculturalType::class => Enum\Agricultural\SubFinancedGoodType::class,
+                CleaningFinancedGoodType::class => Enum\CleaningFinancedGood\SubFinancedGoodType::class,
+                EarthMovingFinancedGoodType::class => Enum\EarthMovingFinancedGood\SubFinancedGoodType::class,
+                FinancialAssetFinancedGoodType::class => Enum\FinancialAssetFinancedGood\SubFinancedGoodType::class,
+                GeneralPlantEquipmentType::class => Enum\GeneralPlantEquipment\SubFinancedGoodType::class,
+                HospitalityFinancedGoodType::class => Enum\HospitalityFinancedGood\SubFinancedGoodType::class,
+                ITandAVFinancedGoodType::class => Enum\ITandAVFinancedGood\SubFinancedGoodType::class,
+                MaterialHandlingFinancedGoodType::class => Enum\MaterialHandlingFinancedGood\SubFinancedGoodType::class,
+                MedicalFinancedGoodType::class => Enum\MedicalFinancedGood\SubFinancedGoodType::class,
+                MobileComputingFinancedGoodType::class => Enum\MobileComputingFinancedGood\SubFinancedGoodType::class,
+                MotorVehicleType::class => Enum\MotorVehicleCarExistLoan\SubFinancedGoodType::class,
+                OfficeEquipmentFinancedGoodType::class => Enum\OfficeEquipmentFinancedGood\SubFinancedGoodType::class,
+                OtherFinancedGoodType::class => Enum\OtherFinancedGood\SubFinancedGoodType::class,
+                ToolsOfTradeFinancedGoodType::class => Enum\ToolsOfTradeFinancedGood\SubFinancedGoodType::class,
+                default => NullNodifiable::class,
+            }, 'fromNodifi'], $kind),
+        ]));
+    }
+
+    public static function fromPurchase(Purchase $purchase): static
+    {
+        return new static([
+            'kind_id' => $purchase->kind_id,
+            'UniqueID' => ModelStore::remember($purchase),
+            'assetDesc' => $purchase->description,
+            'condition' => Enum\Condition::fromNodifi($purchase->condition),
+            'deposit' => Money::make($purchase->cash_deposit),
+            'financedGoodType' => $purchase->lender->westpac->financedGoodType,
+            'make' => $purchase->make,
+            'model' => $purchase->model,
+            'ownership' => OwnershipType::fromPurchase($purchase),
+            'quantity' => 1, // always one, seeing as we have multiple purchase resources
+            'serialNumber' => $purchase->serial_number,
+            'subFinancedGoodType' => $purchase->lender->westpac->subFinancedGoodType,
+            'supplierType' => Enum\SupplierType::fromNodifi($purchase->application->loan->sale_type),
+            'tradeIn' => Money::make($purchase->trade_in_amount),
+            'value' => $value = Money::make($purchase->purchase_price),
+            'GST' => $value->dividedBy(11),
+        ]);
+    }
+
+    public function toArray(): array
+    {
+        return array_filter(array_of_strings(parent::toArray(), except: [
+            'BuyBackParty',
+            'GoodToBeUsedAddress',
+            'Ownership',
+            'SupplierAddress',
+            'TaxInvoiceInformation',
+            'ThirdPartyAddress',
+        ]), fn ($value) => filled($value));
     }
 }

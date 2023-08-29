@@ -622,7 +622,7 @@ class SubmittableConsumerApplicationsTestSeeder extends Seeder
             Liability::factory()->mortgageInvestment()->create([
                 'interest_rate' => 3.75,
                 'to_be_paid_out' => 'Yes',
-                'financial_institution' => 'Afterpay',
+                'financial_institution' => 'Resimac',
             ])
         );
 

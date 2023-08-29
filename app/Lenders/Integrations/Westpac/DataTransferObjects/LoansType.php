@@ -4,17 +4,19 @@ declare(strict_types=1);
 
 namespace App\Lenders\Integrations\Westpac\DataTransferObjects;
 
+use App\Models\Application\Application;
+
 final class LoansType extends DataTransferObject
 {
-    public string $UniqueID;
-
     /** @var \App\Lenders\Integrations\Westpac\DataTransferObjects\LoanType[]|null */
     public ?array $loan;
 
-    public function attributes(): array
+    public static function fromApplication(Application $application): self
     {
-        return [
-            'UniqueID',
-        ];
+        return new self([
+            'loan' => [
+                LoanType::fromLoan($application->loan),
+            ],
+        ]);
     }
 }

@@ -10,6 +10,7 @@ use App\Lenders\Integrations\Macquarie\DataTransferObjects\Fields\Loan as Macqua
 use App\Lenders\Integrations\Money3\DataTransferObjects\Fields\Loan as Money3Loan;
 use App\Lenders\Integrations\MoneyPlace\DataTransferObjects\Fields\Loan as MoneyPlaceLoan;
 use App\Lenders\Integrations\Pepper\DataTransferObjects\Commercial\Fields\Loan as PepperLoan;
+use App\Lenders\Integrations\Westpac\DataTransferObjects\Fields\Loan as WestpacLoan;
 
 /**
  * @see \App\Models\Application\Loan
@@ -25,4 +26,6 @@ class Loan extends Lender
     public MoneyPlaceLoan $moneyPlace;
 
     public PepperLoan $pepper;
+
+    public WestpacLoan $westpac;
 }

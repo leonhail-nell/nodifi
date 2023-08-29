@@ -10,8 +10,6 @@ use Carbon\CarbonInterface;
 
 final class IPFFinancedPolicyType extends DataTransferObject
 {
-    public string $UniqueID;
-
     public ?string $classificationCode;
 
     public ?string $classification;
@@ -39,11 +37,4 @@ final class IPFFinancedPolicyType extends DataTransferObject
     public ?Money $value;
 
     public ?Money $valueOfPriorPremium;
-
-    public function attributes(): array
-    {
-        return [
-            'UniqueID',
-        ];
-    }
 }

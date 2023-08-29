@@ -4,17 +4,20 @@ declare(strict_types=1);
 
 namespace App\Lenders\Integrations\Westpac\DataTransferObjects;
 
+use App\Models\Application\Application;
+use App\Models\Application\Person;
+
 final class PersonApplicantsType extends DataTransferObject
 {
-    public string $UniqueID;
-
     /** @var \App\Lenders\Integrations\Westpac\DataTransferObjects\PersonApplicantType[]|null */
     public ?array $personApplicant;
 
-    public function attributes(): array
+    public static function fromApplication(Application $application): self
     {
-        return [
-            'UniqueID',
-        ];
+        return new self([
+            'personApplicant' => $application->people->map(
+                fn (Person $person) => PersonApplicantType::fromPerson($person)
+            )->values()->all(),
+        ]);
     }
 }

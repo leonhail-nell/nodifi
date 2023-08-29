@@ -6,10 +6,15 @@ namespace App\Lenders\Integrations\Westpac\Enum\MedicalFinancedGood;
 
 use App\Concerns\Enum\Labellable;
 use App\Contracts\Enum\HasLabel;
+use App\Lenders\Integrations\Westpac\Contracts\SubFinancedGoodType as SubFinancedGoodTypeContract;
+use App\Nodifi\Enum\Concerns\MapsToLender;
+use App\Nodifi\Enum\Contracts\Nodifiable;
+use App\Nodifi\Enum\Kinds\Purchase;
 
-enum SubFinancedGoodType: string implements HasLabel
+enum SubFinancedGoodType: string implements Nodifiable, HasLabel, SubFinancedGoodTypeContract
 {
     use Labellable;
+    use MapsToLender;
 
     case DiagnosticEquipment = 'DiagnosticEquipment';
 
@@ -20,6 +25,18 @@ enum SubFinancedGoodType: string implements HasLabel
     case ImagingEquipment = 'ImagingEquipment';
 
     case OtherMedical = 'OtherMedical';
+
+    public static function map(): array
+    {
+        return [
+            Purchase::medicalEquipment()->value => self::OtherMedical->value,
+        ];
+    }
+
+    public function nodifiEnum(): string
+    {
+        return Purchase::class;
+    }
 
     public function label(): string
     {

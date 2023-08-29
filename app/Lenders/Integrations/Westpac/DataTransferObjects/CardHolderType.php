@@ -9,8 +9,6 @@ use App\Nodifi\Money\Money;
 
 final class CardHolderType extends DataTransferObject
 {
-    public string $UniqueID;
-
     public ?string $reference;
 
     public ?YesNo $principal;
@@ -26,11 +24,4 @@ final class CardHolderType extends DataTransferObject
     public ?string $dailyLimit;
 
     public ?BranchType $branch;
-
-    public function attributes(): array
-    {
-        return [
-            'UniqueID',
-        ];
-    }
 }

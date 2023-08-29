@@ -6,12 +6,14 @@ namespace App\Lenders\Integrations\Westpac\DataTransferObjects;
 
 use App\Enums\YesNo;
 use App\Lenders\Integrations\Westpac\Enum;
+use App\Lenders\Integrations\Westpac\Enum\ApplicantRole;
+use App\Lenders\Integrations\Westpac\Enum\ApplicantType;
+use App\Models\Application\Business;
+use App\Nodifi\ModelStore;
 use App\Nodifi\Money\Money;
 
 final class CompanyApplicantType extends DataTransferObject
 {
-    public string $UniqueID;
-
     public ?int $applicantIndex;
 
     public ?Enum\ApplicantRole $applicantRole;
@@ -58,7 +60,7 @@ final class CompanyApplicantType extends DataTransferObject
 
     public ?YesNo $hasFinancialAnalysis;
 
-    public ?string $industry;
+    public ?Enum\Industry $industry;
 
     public ?YesNo $insuredParty;
 
@@ -100,10 +102,31 @@ final class CompanyApplicantType extends DataTransferObject
 
     public ?VerificationType $verification;
 
-    public function attributes(): array
+    public static function fromBusiness(Business $business): self
     {
-        return [
-            'UniqueID',
-        ];
+        return new self([
+            'UniqueID' => ModelStore::remember($business),
+            'applicantRole' => ApplicantRole::fromNodifi(
+                $business->parentParts->firstWhere('priority', 1)?->kind_id,
+            ),
+            'applicantType' => ApplicantType::Company,
+            'companyName' => CompanyNameType::fromBusiness($business),
+            'companyNumber' => CompanyNumberType::fromBusiness($business),
+            'contactDetails' => ContactDetailsType::fromBusiness($business),
+            'contactName' => $business->application->getPrimaryPerson()->name(),
+            'contactJobPosition' => $business->application->getPrimaryPerson()->parentParts->first()->kind->name,
+            'directors' => DirectorsType::fromBusiness($business),
+            'hasAssetsLiabilities' => YesNo::No,
+            'hasFinancialAnalysis' => YesNo::No,
+            'industry' => $business->lender->westpac->industry,
+            'natureOfBusiness' => $business->nature_of_business,
+            'ApraRegulated' => YesNo::No,
+            'verification' => VerificationType::fromBusiness($business),
+        ]);
+    }
+
+    public function toArray(): array
+    {
+        return array_filter(array_of_strings(parent::toArray()));
     }
 }

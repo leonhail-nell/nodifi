@@ -166,6 +166,26 @@ class ConnectorTypesSeeder extends Seeder
                 'features' => ConnectorTypeFeature::ConsumerSecured->value | ConnectorTypeFeature::CommercialSecured->value,
                 'active' => true,
             ],
+            [
+                'id' => 14,
+                'lender_id' => Lender::where('slug', LenderSlug::Westpac->value)->value('id'),
+                'name' => 'Westpac Submission',
+                'description' => 'Submit a Westpac finance application.',
+                'slug' => 'connector-submission-westpac',
+                'lender_submission_flow_slug' => 'lender-submission-westpac',
+                'features' => ConnectorTypeFeature::CommercialSecured->value | ConnectorTypeFeature::CommercialUnsecured->value,
+                'active' => true,
+            ],
+            [
+                'id' => 15,
+                'lender_id' => Lender::where('slug', LenderSlug::Capital->value)->value('id'),
+                'name' => 'Capital Submission',
+                'description' => 'Submit a Capital finance application.',
+                'slug' => 'connector-submission-capital',
+                'lender_submission_flow_slug' => 'lender-submission-capital',
+                'features' => ConnectorTypeFeature::CommercialSecured->value | ConnectorTypeFeature::CommercialUnsecured->value,
+                'active' => true,
+            ],
         ]);
     }
 }

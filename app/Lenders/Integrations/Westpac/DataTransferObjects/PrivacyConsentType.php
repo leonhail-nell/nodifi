@@ -9,18 +9,16 @@ use Carbon\CarbonInterface;
 
 final class PrivacyConsentType extends DataTransferObject
 {
-    public string $UniqueID;
-
-    public ?Enum\PrivacyConsentType $privacyConsentType;
+    public Enum\PrivacyConsentType $privacyConsentType = Enum\PrivacyConsentType::Electronic;
 
     public ?Enum\AdditionalSecurity\Status $status;
 
     public ?CarbonInterface $timeStamp;
 
-    public function attributes(): array
+    public function toArray(): array
     {
-        return [
-            'UniqueID',
-        ];
+        return array_filter(array_of_strings(array_merge(parent::toArray(), [
+            'TimeStamp' => $this->timeStamp?->format('j/n/Y'),
+        ])));
     }
 }

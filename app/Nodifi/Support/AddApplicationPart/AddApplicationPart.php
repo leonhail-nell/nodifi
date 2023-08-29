@@ -75,6 +75,13 @@ class AddApplicationPart
         return $this;
     }
 
+    public function withPriority(?int $priority): self
+    {
+        $this->priority = $priority;
+
+        return $this;
+    }
+
     public function asPrimaryApplicant(): self
     {
         $this->kind = Kinds\Part::applicant();

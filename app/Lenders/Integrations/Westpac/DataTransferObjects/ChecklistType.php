@@ -10,8 +10,6 @@ use Carbon\CarbonInterface;
 
 final class ChecklistType extends DataTransferObject
 {
-    public string $UniqueID;
-
     public ?YesNo $replacementCheckPoint1;
 
     public ?YesNo $replacementCheckPoint2;
@@ -333,11 +331,4 @@ final class ChecklistType extends DataTransferObject
     public ?CFALReplacementType $CFALReplacement;
 
     public ?YesNo $policyMet;
-
-    public function attributes(): array
-    {
-        return [
-            'UniqueID',
-        ];
-    }
 }

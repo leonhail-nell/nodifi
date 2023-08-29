@@ -8,18 +8,9 @@ use App\Enums\YesNo;
 
 final class AppCreditBureauResultType extends DataTransferObject
 {
-    public string $UniqueID;
-
     public ?string $decisionCode;
 
     public ?YesNo $hasError;
 
     public ?string $errorMessage;
-
-    public function attributes(): array
-    {
-        return [
-            'UniqueID',
-        ];
-    }
 }

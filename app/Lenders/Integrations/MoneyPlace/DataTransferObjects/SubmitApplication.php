@@ -151,54 +151,66 @@ class SubmitApplication extends DataTransferObject
 
     public static function fromApplication(Application $application): self
     {
+        /** @var \App\Models\Application\Person */
+        $applicant = $application->primaryApplicant();
+
+        /** @var \App\Models\Application\Income */
+        $employment = $applicant->currentIncome();
+
+        /** @var \App\Models\Application\Occupancy */
+        $occupancy = $applicant->current_occupancy;
+
+        /** @var \App\Models\Application\Purchase */
+        $purchase = $application->purchases->first();
+
         return new static([
-            'primaryEmploymentStatus' => $application->primaryApplicant()->isUnemployed()
+            'primaryEmploymentStatus' => $applicant->isUnemployed()
                 ? Employment::unemployed()
-                : Employment::fromNodifi($application->primaryApplicant()->current_income->employment_job_status),
+                : Employment::fromNodifi($employment->employment_job_status),
             'covidImpact' => [CovidImpact::noImpact()],
-            'covidWfh' => $application->primaryApplicant()->current_income->lender->moneyPlace->covidWfh,
-            'primaryPermanent' => $application->primaryApplicant()->current_income->lender->moneyPlace->primaryPermanent,
-            'primaryHours' => $application->primaryApplicant()->current_income->lender->moneyPlace->primaryHours,
-            'primaryIndustry' => $application->primaryApplicant()->current_income->lender->moneyPlace->primaryIndustry,
-            'primaryOccupation' => $application->primaryApplicant()->current_income->occupation,
-            'primaryBusinessName' => $application->primaryApplicant()->current_income->entityName(),
-            'primaryContactName' => $application->primaryApplicant()->current_income->employment_contact_person,
-            'primaryContactNumber' => $application->primaryApplicant()->current_income->employment_contact_phone,
-            'primaryEmployedYears' => $application->primaryApplicant()->current_income->years,
-            'primaryEmployedMonths' => $application->primaryApplicant()->current_income->months,
+            'covidWfh' => $employment->lender->moneyPlace->covidWfh,
+            'primaryPermanent' => $employment->lender->moneyPlace->primaryPermanent,
+            'primaryHours' => $employment->lender->moneyPlace->primaryHours,
+            'primaryIndustry' => $employment->lender->moneyPlace->primaryIndustry,
+            'primaryOccupation' => $employment->occupation,
+            'primaryBusinessName' => $employment->entityName(),
+            'primaryContactName' => $employment->employment_contact_person,
+            'primaryContactNumber' => $employment->employment_contact_phone,
+            'primaryEmployedYears' => $employment->years,
+            'primaryEmployedMonths' => $employment->months,
             'previousIndustry' => $application->primaryApplicant()->previous_employment?->lender->moneyPlace->previousIndustry,
             'previousOccupation' => $application->primaryApplicant()->previous_employment?->occupation,
             'previousEmploymentStatus' => Employment::fromNodifi($application->primaryApplicant()->previous_employment?->employment_job_status),
             'previousBusinessName' => $application->primaryApplicant()->previous_employment?->entityName(),
             'previousEmployedYears' => $application->primaryApplicant()->previous_employment?->years,
             'previousEmployedMonths' => $application->primaryApplicant()->previous_employment?->months,
-            'incomes' => self::mapIncomes($application->primaryApplicant()),
-            'assetsSavings' => $application->primaryApplicant()->assets->filter->isSavings()->sum('asset_value'),
-            'assetsProperty' => $application->primaryApplicant()->assets->filter->isProperty()->sum('asset_value'),
-            'assetsSuperannuation' => $application->primaryApplicant()->assets->filter->isSuperannuation()->sum('asset_value'),
-            'assetsVehicles' => $application->primaryApplicant()->assets->filter->isVehicle()->sum('asset_value'),
-            'assetsInvestments' => $application->primaryApplicant()->assets->filter->isOtherInvestment()->sum('asset_value'),
-            'assetsHomeContents' => $application->primaryApplicant()->assets->filter->isHomeContents()->sum('asset_value'),
+            'incomes' => self::mapIncomes($applicant),
+            'assetsSavings' => $applicant->assets->filter->isSavings()->sum('asset_value'),
+            'assetsProperty' => $applicant->assets->filter->isProperty()->sum('asset_value'),
+            'assetsSuperannuation' => $applicant->assets->filter->isSuperannuation()->sum('asset_value'),
+            'assetsVehicles' => $applicant->assets->filter->isVehicle()->sum('asset_value'),
+            'assetsInvestments' => $applicant->assets->filter->isOtherInvestment()->sum('asset_value'),
+            'assetsHomeContents' => $applicant->assets->filter->isHomeContents()->sum('asset_value'),
             'assetType' => $application->loan->isSecured() ? 'Car' : null,
-            'assetYear' => (string) $application->purchases->first()?->year_of_manufacture,
-            'assetRegistrationNumber' => $application->purchases->first()?->registration_number,
-            'assetRegistrationState' => State::fromNodifi($application->purchases->first()?->registration_state),
-            'assetPrice' => $application->purchases->first()?->purchase_price,
-            'assetStoredAddress' => $application->primaryApplicant()->current_occupancy->address->complete,
-            'assetSellerCompany' => $application->purchases->first()?->lender->moneyPlace->assetSellerCompany,
-            'assetSellerName' => $application->purchases->first()?->isVendorKnown()
-                ? $application->purchases->first()?->vendor_name
+            'assetYear' => (string) $purchase?->year_of_manufacture,
+            'assetRegistrationNumber' => $purchase?->registration_number,
+            'assetRegistrationState' => State::fromNodifi($purchase?->registration_state),
+            'assetPrice' => $purchase?->purchase_price,
+            'assetStoredAddress' => $occupancy->address->complete,
+            'assetSellerCompany' => $purchase?->lender->moneyPlace->assetSellerCompany,
+            'assetSellerName' => $purchase?->isVendorKnown()
+                ? $purchase?->vendor_name
                 : null,
-            'assetSellerPhone' => $application->purchases->first()?->vendor_phone,
-            'assetSellerEmail' => $application->purchases->first()?->isVendorKnown()
-                ? $application->purchases->first()?->vendor_email
+            'assetSellerPhone' => $purchase?->vendor_phone,
+            'assetSellerEmail' => $purchase?->isVendorKnown()
+                ? $purchase?->vendor_email
                 : null,
-            'dependants' => $application->primaryApplicant()->number_of_dependants,
-            'expensesFixed' => self::sumLivingExpenses($application->primaryApplicant()->expenses->first->isLivingExpenses()),
-            'rentFrequency' => Frequency::fromNodifi($application->primaryApplicant()->expenses->first->isRental()?->payment_frequency),
-            'rent' => $application->primaryApplicant()->expenses->first->isRental()?->payment_amount,
-            'loans' => self::mapLoans($application->primaryApplicant()),
-            'creditCards' => self::mapCreditCards($application->primaryApplicant()),
+            'dependants' => $applicant->number_of_dependants,
+            'expensesFixed' => self::sumLivingExpenses($applicant->expenses->first->isLivingExpenses()),
+            'rentFrequency' => Frequency::fromNodifi($applicant->expenses->first->isRental()?->payment_frequency),
+            'rent' => $applicant->expenses->first->isRental()?->payment_amount,
+            'loans' => self::mapLoans($applicant),
+            'creditCards' => self::mapCreditCards($applicant),
             'bankStatementsDocId' => $application->lender->moneyPlace->bankStatementsDocId,
             'handover' => false,
             'editApplication' => false,

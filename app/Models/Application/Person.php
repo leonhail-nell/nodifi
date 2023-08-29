@@ -9,7 +9,7 @@ use App\Models\Application\Concerns\ExternallyIdentifiable;
 use App\Models\Concerns\CastsEnums;
 use App\Models\Flex\FlowStatus;
 use App\Models\Model;
-use App\Nodifi\Enum\Kinds\Part as PartKind;
+use App\Nodifi\Enum\Kinds;
 use App\Nodifi\Enum\Values\Country;
 use App\Nodifi\Enum\Values\Gender;
 use App\Nodifi\Enum\Values\MaritalStatus;
@@ -21,6 +21,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Database\Eloquent\Relations\MorphMany;
 use Illuminate\Database\Eloquent\Relations\MorphToMany;
+use Illuminate\Support\Collection;
 use Illuminate\Support\Str;
 
 class Person extends Model implements Nameable
@@ -355,7 +356,7 @@ class Person extends Model implements Nameable
     public function isPrimaryApplicant()
     {
         return $this->parentParts->filter(function (Part $part) {
-            return $part->kind_id === (string) PartKind::applicant()
+            return $part->kind_id === (string) Kinds\Part::applicant()
                 && $part->priority === 1;
         })->isNotEmpty();
     }
@@ -363,7 +364,7 @@ class Person extends Model implements Nameable
     public function isNonPrimaryApplicant()
     {
         return $this->parentParts->filter(function (Part $part) {
-            return $part->kind_id === (string) PartKind::applicant()
+            return $part->kind_id === (string) Kinds\Part::applicant()
                 && $part->priority !== 1;
         })->isNotEmpty();
     }
@@ -371,18 +372,18 @@ class Person extends Model implements Nameable
     public function isNonBorrower()
     {
         return $this->parentParts
-            ->filter(fn (Part $part) => $part->kind_id === (string) PartKind::nonBorrowingSpouse())
+            ->filter(fn (Part $part) => $part->kind_id === (string) Kinds\Part::nonBorrowingSpouse())
             ->isNotEmpty();
     }
 
     public function isBorrower(): bool
     {
-        return ($this->parentParts->first()->kind_id ?? null) !== PartKind::nonBorrowingSpouse()->value;
+        return ($this->parentParts->first()->kind_id ?? null) !== Kinds\Part::nonBorrowingSpouse()->value;
     }
 
     public function isApplicant(): bool
     {
-        return $this->parentParts->contains('kind_id', PartKind::applicant());
+        return $this->parentParts->contains('kind_id', Kinds\Part::applicant());
     }
 
     public function scopePrimaryApplicant($query)
@@ -446,6 +447,15 @@ class Person extends Model implements Nameable
             && Str::of((string) $this->passport_country_of_issue)->isNotEmpty();
     }
 
+    public function currentIncome(?Kinds\Income $kind = null): ?Income
+    {
+        return $this
+            ->incomes
+            ->when($kind, fn (Collection $incomes) => $incomes->where('kind_id', (string) $kind))
+            ->sortBy('created_at')
+            ->first->isCurrent();
+    }
+
     public function hasOtherCitizenship(): bool
     {
         if (Str::of($this->primary_country_of_citizenship)->trim()->isEmpty()) {
@@ -458,18 +468,9 @@ class Person extends Model implements Nameable
         ]);
     }
 
-    protected function currentIncome(): Attribute
-    {
-        return Attribute::make(
-            get: fn ($value) => $this->isUnemployed()
-                ? $this->incomes->filter(fn (Income $income) => $income->isCurrent() && ! $income->isEmployed())->first()
-                : $this->incomes->filter(fn (Income $income) => $income->isCurrent() && $income->isEmployed())->first(),
-        );
-    }
-
     public function hasCreditCard(): bool
     {
-        return $this->liabilities->filter->isCardsCredit()->isNotEmpty();
+        return $this->liabilities->filter->isCreditCard()->isNotEmpty();
     }
 
     public function hasPersonalLoan(): bool
@@ -514,17 +515,17 @@ class Person extends Model implements Nameable
 
     public function isDirector(): bool
     {
-        return $this->parentParts?->contains('kind_id', PartKind::director()) ?: false;
+        return $this->parentParts?->contains('kind_id', Kinds\Part::director()) ?: false;
     }
 
     public function isTrustee(): bool
     {
-        return $this->parentParts?->contains('kind_id', PartKind::trustee()) ?: false;
+        return $this->parentParts?->contains('kind_id', Kinds\Part::trustee()) ?: false;
     }
 
     public function isPartnership(): bool
     {
-        return $this->parentParts->contains('kind_id', PartKind::partner());
+        return $this->parentParts->contains('kind_id', Kinds\Part::partner());
     }
 
     protected function lender(): Attribute
@@ -544,18 +545,18 @@ class Person extends Model implements Nameable
 
     public function isBeneficialOwner(): bool
     {
-        return $this->parentParts?->contains('kind_id', PartKind::beneficialOwner()) ?: false;
+        return $this->parentParts?->contains('kind_id', Kinds\Part::beneficialOwner()) ?: false;
     }
 
     public function isPartner(): bool
     {
-        return $this->parentParts?->contains('kind_id', PartKind::partner()) ?: false;
+        return $this->parentParts?->contains('kind_id', Kinds\Part::partner()) ?: false;
     }
 
     public function isSecondaryApplicant(): bool
     {
         return $this->parentParts->filter(function (Part $part) {
-            return $part->kind_id === (string) PartKind::applicant()
+            return $part->kind_id === (string) Kinds\Part::applicant()
                 && $part->priority === 2;
         })->isNotEmpty();
     }
@@ -567,7 +568,23 @@ class Person extends Model implements Nameable
 
     public function isGuarantor(): bool
     {
-        return $this->parentParts?->contains('kind_id', PartKind::guarantor());
+        return $this->parentParts?->contains('kind_id', Kinds\Part::guarantor());
     }
 
+    protected function currentUnemployedIncome(): Attribute
+    {
+        return Attribute::make(
+            get: fn ($value) => $this->incomes->filter(fn (Income $income) => $income->isCurrent() && ! $income->isEmployed())->first(),
+        );
+    }
+
+    public function hasAssetsOrLiabilities(): bool
+    {
+        return $this->assets->isNotEmpty() || $this->liabilities->isNotEmpty();
+    }
+
+    public function ownsProperty(): bool
+    {
+        return $this->assets->filter->isProperty()->isNotEmpty();
+    }
 }

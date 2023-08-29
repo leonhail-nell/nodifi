@@ -6,12 +6,11 @@ namespace App\Lenders\Integrations\Westpac\DataTransferObjects;
 
 use App\Enums\YesNo;
 use App\Lenders\Integrations\Westpac\Enum;
+use App\Models\Application\Loan;
 use App\Nodifi\Money\Money;
 
 final class InterestRateType extends DataTransferObject
 {
-    public string $UniqueID;
-
     public ?string $backSolving;
 
     public ?float $customerRate;
@@ -56,10 +55,18 @@ final class InterestRateType extends DataTransferObject
 
     public ?float $westpacEffectiveRate;
 
-    public function attributes(): array
+    public static function fromLoan(Loan $loan): self
     {
-        return [
-            'UniqueID',
-        ];
+        return new self([
+            'customerRate' => (float) $loan->customer_discount_rate,
+            'lenderRate' => (float) $loan->lender_submission_fields->interestRate,
+            'brokerageFeeAmount' => $loan->lender_submission_fields->brokerFee,
+            'brokerageFeeNetGST' => $loan->lender_submission_fields->brokerFee->dividedBy('1.1'),
+        ]);
+    }
+
+    public function toArray(): array
+    {
+        return array_filter(array_of_strings(parent::toArray()));
     }
 }

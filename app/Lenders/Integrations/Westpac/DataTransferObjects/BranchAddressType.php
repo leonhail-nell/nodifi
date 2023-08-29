@@ -6,8 +6,6 @@ namespace App\Lenders\Integrations\Westpac\DataTransferObjects;
 
 final class BranchAddressType extends DataTransferObject
 {
-    public string $UniqueID;
-
     public ?string $addressLine1;
 
     public ?string $addressLine2;
@@ -19,11 +17,4 @@ final class BranchAddressType extends DataTransferObject
     public ?string $state;
 
     public ?string $countryCode;
-
-    public function attributes(): array
-    {
-        return [
-            'UniqueID',
-        ];
-    }
 }

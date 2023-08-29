@@ -62,22 +62,12 @@ final class SubmitApplicationRequest extends FinanceOneRequest
 
     public function payload(): array
     {
-        return match (ApplicationType::tryFrom($this->application->calculation->application_type)) {
-            ApplicationType::commercialSoleTrader() => SoleTrader::fromApplication($this->application)
-                ->withDocumentId($this->documentId)
-                ->toArray(),
-            ApplicationType::commercialTrustIndividualTrustee() => TrustIndividual::fromApplication($this->application)
-                ->withDocumentId($this->documentId)
-                ->toArray(),
-            ApplicationType::commercialTrustCompanyTrustee() => TrustCompany::fromApplication($this->application)
-                ->withDocumentId($this->documentId)
-                ->toArray(),
-            ApplicationType::commercialPartnership() => Partnership::fromApplication($this->application)
-                ->withDocumentId($this->documentId)
-                ->toArray(),
+        return (match (ApplicationType::tryFrom($this->application->calculation->application_type)) {
+            ApplicationType::commercialSoleTrader() => SoleTrader::fromApplication($this->application),
+            ApplicationType::commercialTrustIndividualTrustee() => TrustIndividual::fromApplication($this->application),
+            ApplicationType::commercialTrustCompanyTrustee() => TrustCompany::fromApplication($this->application),
+            ApplicationType::commercialPartnership() => Partnership::fromApplication($this->application),
             default => Company::fromApplication($this->application)
-                ->withDocumentId($this->documentId)
-                ->toArray(),
-        };
+        })->withDocumentId($this->documentId)->toArray();
     }
 }

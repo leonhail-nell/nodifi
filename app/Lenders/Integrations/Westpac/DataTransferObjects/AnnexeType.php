@@ -6,8 +6,6 @@ namespace App\Lenders\Integrations\Westpac\DataTransferObjects;
 
 final class AnnexeType extends DataTransferObject
 {
-    public string $UniqueID;
-
     public ?ChecklistType $checklist;
 
     public ?FastTrackPoliciesType $fastTrackPolicies;
@@ -37,11 +35,4 @@ final class AnnexeType extends DataTransferObject
     public ?string $brokerGroupName;
 
     public ?string $brokerGroupCompanyName;
-
-    public function attributes(): array
-    {
-        return [
-            'UniqueID',
-        ];
-    }
 }

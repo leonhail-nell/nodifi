@@ -8,8 +8,6 @@ use Carbon\CarbonInterface;
 
 final class CompanyOrgIdResultType extends DataTransferObject
 {
-    public string $UniqueID;
-
     public ?string $organisationName;
 
     public ?string $organisation;
@@ -33,11 +31,4 @@ final class CompanyOrgIdResultType extends DataTransferObject
     public ?string $natureOfBusiness;
 
     public ?string $vedaBusinessNameId;
-
-    public function attributes(): array
-    {
-        return [
-            'UniqueID',
-        ];
-    }
 }

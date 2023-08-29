@@ -6,6 +6,8 @@ namespace App\Lenders\Integrations\Westpac\Enum\Application;
 
 use App\Concerns\Enum\Labellable;
 use App\Contracts\Enum\HasLabel;
+use App\Enums\LenderSlug;
+use App\Models\Application\Loan;
 
 enum LenderName: string implements HasLabel
 {
@@ -20,6 +22,15 @@ enum LenderName: string implements HasLabel
     case StGeorge = 'StGeorge';
 
     case CapitalFinance = 'CapitalFinance';
+
+    public static function fromLoan(Loan $loan): ?self
+    {
+        return match ($loan->actualLender?->slug) {
+            LenderSlug::Capital->value => self::CapitalFinance,
+            LenderSlug::Westpac->value => self::Westpac,
+            default => null,
+        };
+    }
 
     public function label(): string
     {

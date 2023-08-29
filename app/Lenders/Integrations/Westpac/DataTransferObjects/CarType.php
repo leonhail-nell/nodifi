@@ -11,8 +11,6 @@ use Carbon\CarbonInterface;
 
 final class CarType extends DataTransferObject
 {
-    public string $UniqueID;
-
     public ?Money $amountFinanced;
 
     public ?string $assetDesc;
@@ -182,11 +180,4 @@ final class CarType extends DataTransferObject
     public ?string $variant;
 
     public ?int $year;
-
-    public function attributes(): array
-    {
-        return [
-            'UniqueID',
-        ];
-    }
 }

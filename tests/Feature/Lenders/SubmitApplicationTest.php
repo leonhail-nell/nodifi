@@ -8,6 +8,9 @@ use App\Nodifi\Enum\Values\ApplicationStage;
 use App\Nodifi\Enum\Values\ApplicationStatus;
 use App\Nodifi\Enum\Values\ApplicationTarget;
 use App\Nodifi\Enum\Values\LenderSubmissionStatus;
+use Database\Seeders\Scenarios\IndividualPartnershipWithPrivateToolsOfTradeSale;
+use Database\Seeders\Scenarios\IndividualTrusteeWithYellowGoods;
+use Database\Seeders\Scenarios\SubmissionScenarioSeeder;
 use Database\Seeders\Tests\SubmittableCommercialApplicationsTestSeeder;
 use Database\Seeders\Tests\SubmittableConsumerApplicationsTestSeeder;
 use Illuminate\Http\UploadedFile;
@@ -166,7 +169,15 @@ class SubmitApplicationTest extends TenantedTestCase
         string $applicationGuid,
         ?string $fileName = null
     ): void {
-        $application = Application::firstWhere('guid', $applicationGuid);
+        if (is_subclass_of($applicationGuid, SubmissionScenarioSeeder::class)) {
+            if (blank(config('services.westpac.url'))) {
+                $this->markTestSkipped('Westpac is not configured to submit applications in this environment.');
+            }
+
+            $application = $this->seedScenario($applicationGuid);
+        } else {
+            $application = Application::firstWhere('guid', $applicationGuid);
+        }
 
         if ($fileName) {
             Storage::putFileAs("files/{$application->guid}", UploadedFile::fake()->create("$fileName.pdf", $fileName), "$fileName.pdf");
@@ -271,6 +282,14 @@ class SubmitApplicationTest extends TenantedTestCase
 
     public function commercialLenderProvider(): iterable
     {
+        yield 'Capital Secured' => [
+            IndividualTrusteeWithYellowGoods::class,
+        ];
+
+        yield 'Westpac Secured' => [
+            IndividualPartnershipWithPrivateToolsOfTradeSale::class,
+        ];
+
         yield 'Pepper Commercial Secured' => [
             SubmittableCommercialApplicationsTestSeeder::APPLICATION_SECURED_PEPPER,
         ];

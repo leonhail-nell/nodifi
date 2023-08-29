@@ -9,8 +9,6 @@ use App\Nodifi\Money\Money;
 
 final class EligibilityType extends DataTransferObject
 {
-    public string $UniqueID;
-
     public ?YesNo $hasConnectionId;
 
     public ?string $CISKey;
@@ -22,11 +20,4 @@ final class EligibilityType extends DataTransferObject
     public ?Money $businessOverdraftLimit;
 
     public ?string $CIGSStatus;
-
-    public function attributes(): array
-    {
-        return [
-            'UniqueID',
-        ];
-    }
 }

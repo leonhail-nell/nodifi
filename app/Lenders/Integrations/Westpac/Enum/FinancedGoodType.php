@@ -6,10 +6,14 @@ namespace App\Lenders\Integrations\Westpac\Enum;
 
 use App\Concerns\Enum\Labellable;
 use App\Contracts\Enum\HasLabel;
+use App\Nodifi\Enum\Concerns\MapsToLender;
+use App\Nodifi\Enum\Contracts\Nodifiable;
+use App\Nodifi\Enum\Kinds\Purchase;
 
-enum FinancedGoodType: string implements HasLabel
+enum FinancedGoodType: string implements HasLabel, Nodifiable
 {
     use Labellable;
+    use MapsToLender;
 
     case Agricultural = 'Agricultural';
 
@@ -40,6 +44,42 @@ enum FinancedGoodType: string implements HasLabel
     case ToolsOfTrade = 'ToolsOfTrade';
 
     case Other = 'Other';
+
+    public static function map(): array
+    {
+        return [
+            Purchase::motorVehicle()->value => self::MotorVehicleAndTransport->value,
+            Purchase::boatMoared()->value => self::MotorVehicleAndTransport->value,
+            Purchase::boatTrailered()->value => self::MotorVehicleAndTransport->value,
+            Purchase::camperTrailer()->value => self::MotorVehicleAndTransport->value,
+            Purchase::caravan()->value => self::MotorVehicleAndTransport->value,
+            Purchase::horseFloat()->value => self::MotorVehicleAndTransport->value,
+            Purchase::jetski()->value => self::MotorVehicleAndTransport->value,
+            Purchase::marineEngine()->value => self::MotorVehicleAndTransport->value,
+            Purchase::motorbikeRoadRegistered()->value => self::MotorVehicleAndTransport->value,
+            Purchase::motorhome()->value => self::MotorVehicleAndTransport->value,
+            Purchase::trailBikeUnregistered()->value => self::MotorVehicleAndTransport->value,
+            Purchase::bus()->value => self::MotorVehicleAndTransport->value,
+            Purchase::crane()->value => self::MaterialsHandlingAndLifting->value,
+            Purchase::primeMover()->value => self::EarthMovingMiningAndConstruction->value,
+            Purchase::rigidTruck45t()->value => self::EarthMovingMiningAndConstruction->value,
+            Purchase::trailerTruck()->value => self::MotorVehicleAndTransport->value,
+            Purchase::agriculturalMachinery()->value => self::Agricultural->value,
+            Purchase::yellowGoods()->value => self::EarthMovingMiningAndConstruction->value,
+            Purchase::computerHardware()->value => self::ITAndAVEquipment->value,
+            Purchase::industrialPlantLathesEtc()->value => self::PlantEquipmentAndIndustrial->value,
+            Purchase::materialHandlingForkLiftsEtc()->value => self::MaterialsHandlingAndLifting->value,
+            Purchase::medicalEquipment()->value => self::Medical->value,
+            Purchase::officeEquipmentCopiersEtc()->value => self::OfficeEquipment->value,
+            Purchase::POSSystems()->value => self::ITAndAVEquipment->value,
+            Purchase::solarEquipment()->value => self::PlantEquipmentAndIndustrial->value,
+        ];
+    }
+
+    public function nodifiEnum(): string
+    {
+        return Purchase::class;
+    }
 
     public function label(): string
     {

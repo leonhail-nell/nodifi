@@ -40,6 +40,7 @@
         "barryvdh/laravel-snappy": "^1.0.2",
         "based/momentum-trail": "^0.2.2",
         "binarytorch/larecipe": "^2.6.1",
+        "brick/phonenumber": "^0.5.0",
         "cloudcreativity/laravel-json-api": "dev-1.x-php81",
         "doctrine/dbal": "^3.6.2",
         "dompdf/dompdf": "^2.0",
@@ -148,8 +149,8 @@
         "post-create-project-cmd": [
             "@php artisan key:generate --ansi"
         ],
-        "check-style": "./vendor/bin/pint --test",
-        "fix-style": "./vendor/bin/pint",
+        "check-style": "./vendor/bin/pint --test app database tests",
+        "fix-style": "./vendor/bin/pint app database tests",
         "test-fast": [
             "Composer\\Config::disableProcessTimeout",
             "php -d memory_limit=-1 vendor/bin/phpunit --exclude-group FAM,Slow"
@@ -163,20 +164,6 @@
             "mysql < database/reset-parallel.sql",
             "Composer\\Config::disableProcessTimeout",
             "php artisan test -p -c phpunit.parallel.xml --recreate-databases --verbose"
-        ],
-        "test-chunk": [
-            "Composer\\Config::disableProcessTimeout",
-            "vendor/bin/phpunit tests/Unit",
-            "vendor/bin/phpunit tests/Feature/*.php",
-            "vendor/bin/phpunit tests/Feature/Api",
-            "vendor/bin/phpunit tests/Feature/Filtering",
-            "vendor/bin/phpunit tests/Feature/Initialisers",
-            "vendor/bin/phpunit tests/Feature/Permissions",
-            "vendor/bin/phpunit tests/Feature/Postman",
-            "vendor/bin/phpunit tests/Feature/Quotes",
-            "vendor/bin/phpunit tests/Feature/Regression",
-            "vendor/bin/phpunit tests/Feature/Services",
-            "vendor/bin/phpunit tests/Feature/SimpleKyc"
         ],
         "helpers": [
             "@php artisan tenants:run ide-helper:generate",

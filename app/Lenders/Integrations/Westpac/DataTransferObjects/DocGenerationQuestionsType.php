@@ -9,8 +9,6 @@ use Carbon\CarbonInterface;
 
 final class DocGenerationQuestionsType extends DataTransferObject
 {
-    public string $UniqueID;
-
     public ?YesNo $isMasterFacilityAgreement;
 
     public ?string $isExistingMasterFacilityAgreement;
@@ -38,11 +36,4 @@ final class DocGenerationQuestionsType extends DataTransferObject
     public ?YesNo $isWaiverOfLegalAdviceRequired;
 
     public ?YesNo $isCustomerSecurityAgreementRequired;
-
-    public function attributes(): array
-    {
-        return [
-            'UniqueID',
-        ];
-    }
 }

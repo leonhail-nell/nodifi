@@ -1,0 +1,19 @@
+<?xml version="1.0"?>
+<root>
+  <Employment>
+    <EmploymentType>SelfEmployed</EmploymentType>
+    <EmployerName>Jane Doe and John Doe</EmployerName>
+    <EmployerAddress>
+      <NonStdAddress>
+        <NonStdAddressDetail>1/2A Marion Road</NonStdAddressDetail>
+      </NonStdAddress>
+      <TownCity>Netley</TownCity>
+      <State>SA</State>
+      <Postcode>5037</Postcode>
+      <Country>AU</Country>
+    </EmployerAddress>
+    <StartAndEndDates>
+      <StartDate>1/1/2020</StartDate>
+    </StartAndEndDates>
+  </Employment>
+</root>

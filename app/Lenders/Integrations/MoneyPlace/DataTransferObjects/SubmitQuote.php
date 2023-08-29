@@ -94,6 +94,18 @@ class SubmitQuote extends DataTransferObject
 
     public static function fromApplication(Application $application): self
     {
+        /** @var \App\Models\Application\Person */
+        $applicant = $application->primaryApplicant();
+
+        /** @var \App\Models\Application\Income */
+        $employment = $applicant->currentIncome();
+
+        /** @var \App\Models\Application\Occupancy */
+        $occupancy = $applicant->current_occupancy;
+
+        /** @var \App\Models\Application\Purchase */
+        $purchase = $application->purchases->first();
+
         return new static([
             'channel' => Channel::broker(),
             'product' => $application->loan->isSecured()
@@ -102,35 +114,35 @@ class SubmitQuote extends DataTransferObject
             'amount' => $application->loan->lender_submission_fields->requiredLoanAmount,
             'term' => $application->loan->lender->moneyPlace->term,
             'purpose' => $application->loan->isSecured()
-                ? Purpose::fromPurchaseKind($application->purchases->first()->get_kind, $application->purchases->first()->isNew())
+                ? Purpose::fromPurchaseKind($purchase->get_kind, $purchase->isNew())
                 : ($application->loan->isOtherPersonalLoanReason()
                     ? $application->loan->lender->moneyPlace->purpose
                     : Purpose::fromNodifi($application->loan->personal_loan_reason)),
-            'dob' => $application->primaryApplicant()->date_of_birth,
-            'mobile' => $application->primaryApplicant()->mobile_phone,
-            'email' => $application->primaryApplicant()->email,
-            'maritalStatus' => MaritalStatus::fromNodifi($application->primaryApplicant()->marital_status),
-            'dependants' => $application->primaryApplicant()->number_of_dependants,
-            'employment' => $application->primaryApplicant()->isUnemployed()
+            'dob' => $applicant->date_of_birth,
+            'mobile' => $applicant->mobile_phone,
+            'email' => $applicant->email,
+            'maritalStatus' => MaritalStatus::fromNodifi($applicant->marital_status),
+            'dependants' => $applicant->number_of_dependants,
+            'employment' => $applicant->isUnemployed()
                 ? Employment::unemployed()
-                : Employment::fromNodifi($application->primaryApplicant()->current_income->employment_job_status),
-            'employmentMonths' => $application->primaryApplicant()->current_income->months_active,
+                : Employment::fromNodifi($employment->employment_job_status),
+            'employmentMonths' => $employment->months_active,
             'netAnnualIncome' => NormalisePaymentFrequency::make(
                 Frequency::monthly(),
-                $application->primaryApplicant()->current_income->net_monthly_amount
+                $employment->net_monthly_amount
             )->toAnnual(),
-            'savings' => $application->primaryApplicant()->assets->filter->isSavings()->sum('asset_value'),
-            'creditCardBalance' => $application->primaryApplicant()->liabilities->filter->isCardsCredit()->sum('amount_owing'),
-            'personalLoanBalance' => $application->primaryApplicant()->liabilities->filter->isUnsecuredPersonalLoan()->sum('amount_owing'),
-            'addressStatus' => AddressStatus::fromNodifi($application->primaryApplicant()->current_occupancy->residential_situation),
+            'savings' => $applicant->assets->filter->isSavings()->sum('asset_value'),
+            'creditCardBalance' => $applicant->liabilities->filter->isCreditCard()->sum('amount_owing'),
+            'personalLoanBalance' => $applicant->liabilities->filter->isUnsecuredPersonalLoan()->sum('amount_owing'),
+            'addressStatus' => AddressStatus::fromNodifi($applicant->current_occupancy->residential_situation),
             'brokerFee' => $application->loan->lender_submission_fields->brokerFee,
             'assetPurchaseType' => $application->loan->isSecured()
                 ? AssetPurchaseType::fromNodifi($application->loan->sale_type)
                 : null,
             'assetYear' => $application->loan->isSecured()
-                ? min(2021, max(2000, (int) $application->purchases->first()->year_of_manufacture))
+                ? min(2021, max(2000, (int) $purchase->year_of_manufacture))
                 : null,
-            'equifaxScore' => $application->primaryApplicant()->comprehensive_credit_score,
+            'equifaxScore' => $applicant->comprehensive_credit_score,
         ]);
     }
 

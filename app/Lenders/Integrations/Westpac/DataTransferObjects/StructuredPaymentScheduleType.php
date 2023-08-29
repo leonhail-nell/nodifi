@@ -9,8 +9,6 @@ use Carbon\CarbonInterface;
 
 final class StructuredPaymentScheduleType extends DataTransferObject
 {
-    public string $UniqueID;
-
     public ?CarbonInterface $paymentDate;
 
     public ?Money $netAmount;
@@ -20,11 +18,4 @@ final class StructuredPaymentScheduleType extends DataTransferObject
     public ?Money $gst;
 
     public ?Money $maintenanceFee;
-
-    public function attributes(): array
-    {
-        return [
-            'UniqueID',
-        ];
-    }
 }

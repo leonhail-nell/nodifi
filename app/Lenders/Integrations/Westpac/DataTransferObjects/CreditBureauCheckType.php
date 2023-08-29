@@ -8,8 +8,6 @@ use App\Enums\YesNo;
 
 final class CreditBureauCheckType extends DataTransferObject
 {
-    public string $UniqueID;
-
     public ?VedaApplicationIDType $vedaApplicationIDs;
 
     public ?CreditBureauCheckInputType $input;
@@ -19,11 +17,4 @@ final class CreditBureauCheckType extends DataTransferObject
     public ?YesNo $hasError;
 
     public ?string $errorMessage;
-
-    public function attributes(): array
-    {
-        return [
-            'UniqueID',
-        ];
-    }
 }

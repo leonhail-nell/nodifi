@@ -6,8 +6,6 @@ namespace App\Lenders\Integrations\Westpac\DataTransferObjects;
 
 final class BrokerDetailsType extends DataTransferObject
 {
-    public string $UniqueID;
-
     public ?string $brokerID;
 
     public ?string $firstName;
@@ -25,11 +23,4 @@ final class BrokerDetailsType extends DataTransferObject
     public ?string $email;
 
     public ?BranchAddressType $address;
-
-    public function attributes(): array
-    {
-        return [
-            'UniqueID',
-        ];
-    }
 }

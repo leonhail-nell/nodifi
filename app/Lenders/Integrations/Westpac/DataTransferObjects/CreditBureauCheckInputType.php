@@ -10,8 +10,6 @@ use Carbon\CarbonInterface;
 
 final class CreditBureauCheckInputType extends DataTransferObject
 {
-    public string $UniqueID;
-
     public ?Enum\ApplicantRole $applicantRole;
 
     public ?Enum\DealType $dealType;
@@ -33,11 +31,4 @@ final class CreditBureauCheckInputType extends DataTransferObject
     public ?PartnershipType $partnership;
 
     public ?PrincipalsType $principals;
-
-    public function attributes(): array
-    {
-        return [
-            'UniqueID',
-        ];
-    }
 }

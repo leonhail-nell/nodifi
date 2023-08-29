@@ -6,6 +6,7 @@ use App\Models\Application\Address;
 use App\Models\Application\Application;
 use App\Models\Application\Occupancy;
 use App\Models\Application\Person;
+use Carbon\CarbonInterface;
 use Illuminate\Database\Eloquent\Factories\Factory;
 use Illuminate\Support\Facades\Date;
 
@@ -55,10 +56,10 @@ class OccupancyFactory extends Factory
         ]);
     }
 
-    public function current()
+    public function current(?CarbonInterface $start = null)
     {
         return $this->state(fn () => [
-            'start_date' => Date::now()->subDays(30),
+            'start_date' => $start ?: Date::now()->subDays(30),
             'end_date' => null,
             'occupancy_situation' => 'Current',
             'residential_situation' => 'Mortgage - Owner Occupied',

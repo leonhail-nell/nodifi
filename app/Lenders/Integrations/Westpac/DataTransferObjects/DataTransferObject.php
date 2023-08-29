@@ -6,6 +6,8 @@ namespace App\Lenders\Integrations\Westpac\DataTransferObjects;
 
 use App\Nodifi\Concerns\Makeable;
 use App\Nodifi\Money\Money;
+use BackedEnum;
+use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Str;
 use Spatie\ArrayToXml\ArrayToXml;
 use Spatie\DataTransferObject\FlexibleDataTransferObject;
@@ -14,9 +16,22 @@ abstract class DataTransferObject extends FlexibleDataTransferObject
 {
     use Makeable;
 
+    public string $UniqueID;
+
+    public function __construct(array $parameters = [])
+    {
+        $this->validateParameters($parameters);
+
+        parent::__construct(array_merge([
+            'UniqueID' => Str::ulid()->toBase58(),
+        ], $parameters));
+    }
+
     public function attributes(): array
     {
-        return [];
+        return [
+            'UniqueID',
+        ];
     }
 
     public function element(): string
@@ -27,6 +42,16 @@ abstract class DataTransferObject extends FlexibleDataTransferObject
     public function makeMoney(Money|string|int|float|null $input): ?Money
     {
         return is_null($input) ? null : Money::make($input);
+    }
+
+    public function messages(): array
+    {
+        return [];
+    }
+
+    public function rules(): array
+    {
+        return [];
     }
 
     public function toArray(): array
@@ -48,5 +73,23 @@ abstract class DataTransferObject extends FlexibleDataTransferObject
             ->dropXmlDeclaration()
             ->prettify()
             ->toXml();
+    }
+
+    /**
+     * @throws \Illuminate\Validation\ValidationException
+     */
+    protected function validateParameters(array $parameters): void
+    {
+        Validator::validate(collect($parameters)->mapWithKeys(fn ($parameter, $name) => [
+            $name => $this->prepareForValidation($parameter),
+        ])->all(), $this->rules(), $this->messages());
+    }
+
+    protected function prepareForValidation(mixed $parameter): mixed
+    {
+        return match (true) {
+            $parameter instanceof BackedEnum => $parameter->value,
+            default => $parameter,
+        };
     }
 }

@@ -6,8 +6,6 @@ namespace App\Lenders\Integrations\Westpac\DataTransferObjects;
 
 final class CIGSAccountType extends DataTransferObject
 {
-    public string $UniqueID;
-
     public ?string $accountType;
 
     public ?EFContractType $EFContract;
@@ -15,11 +13,4 @@ final class CIGSAccountType extends DataTransferObject
     public ?BankAccountType $bankAccount;
 
     public ?string $CIGSStatus;
-
-    public function attributes(): array
-    {
-        return [
-            'UniqueID',
-        ];
-    }
 }

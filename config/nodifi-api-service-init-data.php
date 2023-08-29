@@ -187,6 +187,10 @@ return [
             'default' => 'lender-submission-macquarie-1',
         ],
 
+        'lender-submission-westpac' => [
+            'default' => 'lender-submission-westpac-1',
+        ],
+
         // ASSISTER FLOW
         'assister-view-consumer-asset' => [
             'default' => 'assister-view-consumer-asset',

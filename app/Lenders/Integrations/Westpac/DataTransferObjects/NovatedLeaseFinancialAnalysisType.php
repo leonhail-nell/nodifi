@@ -8,8 +8,6 @@ use App\Nodifi\Money\Money;
 
 final class NovatedLeaseFinancialAnalysisType extends DataTransferObject
 {
-    public string $UniqueID;
-
     public ?Money $salary;
 
     public ?string $salaryFrequency;
@@ -59,11 +57,4 @@ final class NovatedLeaseFinancialAnalysisType extends DataTransferObject
     public ?Money $discountedMonthlySurplus;
 
     public ?float $cashCoverRatio;
-
-    public function attributes(): array
-    {
-        return [
-            'UniqueID',
-        ];
-    }
 }

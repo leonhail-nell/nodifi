@@ -189,6 +189,10 @@ class BaseData
         ['name' => 'MacquariePurchase1'],
         ['name' => 'MacquarieLivingExpense1'],
         ['name' => 'MacquarieDisclaimer1'],
+        ['name' => 'WestpacCustomisations1'],
+        ['name' => 'WestpacEntities1'],
+        ['name' => 'WestpacSecurity1'],
+        ['name' => 'WestpacSubmit1'],
     ];
 
     // !! IMPORTANT : ALWAYS PUT NEW RECORDS ON THE END OF THE SUBSCRIPTIONS ARRAY.

@@ -4,12 +4,15 @@ namespace Tests\Unit\Models;
 
 use App\Enums\Person\Title;
 use App\Models\Application\Application;
+use App\Models\Application\Asset;
+use App\Models\Application\Income;
 use App\Models\Application\Kind;
+use App\Models\Application\Liability;
 use App\Models\Application\Occupancy;
 use App\Models\Application\Part as PartModel;
 use App\Models\Application\Person;
 use App\Models\Application\PrivacyDisclosure;
-use App\Nodifi\Enum\Kinds\Part;
+use App\Nodifi\Enum\Kinds as Kinds;
 use Illuminate\Support\Facades\Date;
 use Tests\TenantedTestCase;
 
@@ -21,7 +24,7 @@ class PersonTest extends TenantedTestCase
         /** @var \App\Models\Application\Application $application */
         $application = Application::factory()->create();
 
-        $kind = Kind::make()->forceFill(['id' => (string) Part::applicant()]);
+        $kind = Kind::make()->forceFill(['id' => (string) Kinds\Part::applicant()]);
 
         $primary = tap($application->people()->create(['first_name' => 'John']), function (Person $person) use ($kind) {
             /** @var \App\Models\Application\Part $part */
@@ -334,6 +337,102 @@ class PersonTest extends TenantedTestCase
         $this->assertTrue($person->privacyDisclosure()->exists());
     }
 
+    public function it_identifies_current_income()
+    {
+        $person = Person::factory()->create();
+        [, $current] = $person->incomes()->saveMany([
+            Income::factory()->previousPaygEmployment()->make([
+                'employer_name' => 'My Previous Employer',
+            ]),
+            Income::factory()->currentPaygEmployment()->make([
+                'employer_name' => 'My Current Employer',
+            ]),
+        ]);
+
+        $this->assertTrue($person->currentIncome()->is($current));
+    }
+
+    /** @test */
+    public function it_identifies_oldest_current_income_as_current()
+    {
+        $person = Person::factory()->create();
+        [$current] = $person->incomes()->saveMany([
+            Income::factory()->currentPaygEmployment()->make([
+                'employer_name' => 'My Oldest Current Employer',
+                'created_at' => Date::now()->subYear(1),
+            ]),
+            Income::factory()->currentPaygEmployment()->make([
+                'employer_name' => 'My Current Employer',
+                'created_at' => Date::now()->subMonths(6),
+            ]),
+        ]);
+
+        $this->assertTrue($person->currentIncome()->is($current));
+    }
+
+    /** @test */
+    public function it_identifies_oldest_current_income_as_current_when_specifying_kind()
+    {
+        $person = Person::factory()->create();
+        [$payg, $selfEmployed] = $person->incomes()->saveMany([
+            Income::factory()->currentPaygEmployment()->make([
+                'kind_id' => (string) Kinds\Income::PAYGEmployment(),
+                'employer_name' => 'My Oldest Current Employer',
+                'created_at' => Date::now()->subYear(1),
+            ]),
+            Income::factory()->currentPaygEmployment()->make([
+                'kind_id' => (string) Kinds\Income::selfEmployed(),
+                'employer_name' => 'My Current Employer',
+                'created_at' => Date::now()->subYear(1),
+            ]),
+        ]);
+
+        $this->assertTrue($person->currentIncome(Kinds\Income::PAYGEmployment())->is($payg));
+        $this->assertTrue($person->currentIncome(Kinds\Income::selfEmployed())->is($selfEmployed));
+    }
+
+    /** @test */
+    public function it_identifies_person_has_assets_or_liabilities()
+    {
+        $this->assertTrue(
+            Person::factory()->has(Asset::factory())->create()->hasAssetsOrLiabilities()
+        );
+
+        $this->assertTrue(
+            Person::factory()->has(Liability::factory())->create()->hasAssetsOrLiabilities()
+        );
+
+        $this->assertFalse(
+            Person::factory()->create()->hasAssetsOrLiabilities()
+        );
+    }
+
+    /**
+     * @test
+     *
+     * @dataProvider propertyOwnershipProvider
+     */
+    public function it_identifies_person_owns_property(callable $kind)
+    {
+        $this->assertTrue(
+            Person::factory()->has(Asset::factory([
+                'kind_id' => (string) $kind(),
+            ]))->create()->ownsProperty()
+        );
+    }
+
+    /** @test */
+    public function it_identifies_a_person_does_not_own_property()
+    {
+        $this->assertFalse(
+            Person::factory()->create()->ownsProperty()
+        );
+
+        $this->assertFalse(
+            Person::factory()->has(Asset::factory()->personalAccount())->create()->ownsProperty()
+        );
+    }
+
     public function personTitleProvider(): iterable
     {
         yield 'Male - Unmarried' => [
@@ -399,6 +498,14 @@ class PersonTest extends TenantedTestCase
             'No first name' => ['', 'Johnson', 'McJohnson', 'Johnson McJohnson'],
             'Empty name' => ['  ', '  ', '  ', null],
             'Extra spaces' => [' John    ', '', '  McJohnson ', 'John McJohnson'],
+        ];
+    }
+
+    public function propertyOwnershipProvider(): array
+    {
+        return [
+            'Owner occupied' => [fn () => Kinds\Asset::ownerOccupied()],
+            'Investment property' => [fn () => Kinds\Asset::investmentProperty()],
         ];
     }
 

@@ -8,7 +8,7 @@ use App\Concerns\Enum\Labellable;
 use App\Contracts\Enum\HasLabel;
 use App\Nodifi\Enum\Concerns\MapsToLender;
 use App\Nodifi\Enum\Contracts\Nodifiable;
-use App\Nodifi\Enum\Kinds\Loan;
+use App\Nodifi\Enum\Kinds;
 
 enum ApplicantType: string implements HasLabel, Nodifiable
 {
@@ -26,16 +26,15 @@ enum ApplicantType: string implements HasLabel, Nodifiable
     public static function map(): array
     {
         return [
-            Loan::company()->value => self::Company->value,
-            Loan::trust()->value => self::Trust->value,
-            Loan::individual()->value => self::Individual->value,
-            Loan::soleTrader()->value => self::Individual->value,
+            Kinds\Loan::individual()->value => self::Individual->value,
+            Kinds\Loan::company()->value => self::Company->value,
+            Kinds\Loan::trust()->value => self::Trust->value,
         ];
     }
 
     public function nodifiEnum(): string
     {
-        return Loan::class;
+        return Kinds\Loan::class;
     }
 
     public function label(): string

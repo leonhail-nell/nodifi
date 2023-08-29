@@ -48,7 +48,7 @@ class Money extends AbstractMoney
         }, $this->getAmount()));
     }
 
-    public function dividedBy(BigNumber|int|float|string $that, int $roundingMode = RoundingMode::UNNECESSARY): Money
+    public function dividedBy(BigNumber|int|float|string $that, int $roundingMode = RoundingMode::HALF_UP): Money
     {
         return static::make($this->money->dividedBy($that, $roundingMode));
     }
@@ -68,7 +68,7 @@ class Money extends AbstractMoney
         return $this->money;
     }
 
-    public function multipliedBy(BigNumber|int|float|string $that, int $roundingMode = RoundingMode::UNNECESSARY): Money
+    public function multipliedBy(BigNumber|int|float|string $that, int $roundingMode = RoundingMode::HALF_UP): Money
     {
         return static::make($this->money->multipliedBy($that, $roundingMode));
     }

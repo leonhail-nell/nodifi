@@ -4,17 +4,17 @@ declare(strict_types=1);
 
 namespace App\Lenders\Integrations\Westpac\DataTransferObjects;
 
+use App\Lenders\Integrations\Westpac\Concerns\HasFinancedGoods;
+
 final class ITandAVFinancedGoodsType extends DataTransferObject
 {
-    public string $UniqueID;
+    use HasFinancedGoods;
 
     /** @var \App\Lenders\Integrations\Westpac\DataTransferObjects\ITandAVFinancedGoodType[]|null */
     public ?array $ITandAVFinancedGood;
 
-    public function attributes(): array
+    protected static function purchaseKey(): string
     {
-        return [
-            'UniqueID',
-        ];
+        return 'ITandAVFinancedGood';
     }
 }

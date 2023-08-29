@@ -3,7 +3,7 @@
 namespace Tests\Unit\Models;
 
 use App\Models\Application\Liability;
-use App\Nodifi\Enum\Kinds\Liability as LiabilityKind;
+use App\Nodifi\Enum\Kinds;
 use Tests\TenantedTestCase;
 
 /**
@@ -54,11 +54,26 @@ class LiabilityTest extends TenantedTestCase
         ])->financial_institution_name);
     }
 
+    /**
+     * @test
+     *
+     * @dataProvider propertyProvider
+     */
+    public function it_identifies_property_liabilities(callable $kind)
+    {
+        $this->assertTrue(
+            Liability::make(['kind_id' => $kind()])->isProperty()
+        );
+    }
+
     public function creditCardProvider(): array
     {
         return [
-            'Credit Card' => [fn () => LiabilityKind::creditCard(), true],
-            'Fuel Card' => [fn () => LiabilityKind::fuelCard(), false],
+            'Credit Card' => [fn () => Kinds\Liability::creditCard(), true],
+            'Fuel Card' => [fn () => Kinds\Liability::fuelCard(), true],
+            'Line of credit' => [fn () => Kinds\Liability::lineOfCreditUnsecured(), true],
+            'Overdraft' => [fn () => Kinds\Liability::overdraft(), true],
+            'Store card' => [fn () => Kinds\Liability::storeCard(), true],
             'Null' => [fn () => null, false],
         ];
     }
@@ -66,8 +81,8 @@ class LiabilityTest extends TenantedTestCase
     public function personalLoanProvider(): array
     {
         return [
-            'Unsecured Personal Loan' => [fn () => LiabilityKind::unsecuredPersonalLoan(), true],
-            'Other Loan' => [fn () => LiabilityKind::otherLoan(), false],
+            'Unsecured Personal Loan' => [fn () => Kinds\Liability::unsecuredPersonalLoan(), true],
+            'Other Loan' => [fn () => Kinds\Liability::otherLoan(), false],
             'Null' => [fn () => null, false],
         ];
     }
@@ -100,6 +115,14 @@ class LiabilityTest extends TenantedTestCase
                 null,
                 '',
             ],
+        ];
+    }
+
+    public function propertyProvider(): array
+    {
+        return [
+            'Owner occupied' => [fn () => Kinds\Liability::mortgageOwnerOccupied()],
+            'Investment property' => [fn () => Kinds\Liability::mortgageInvestment()],
         ];
     }
 }

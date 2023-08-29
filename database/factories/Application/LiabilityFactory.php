@@ -89,6 +89,13 @@ class LiabilityFactory extends Factory
         ]);
     }
 
+    public function unsecuredPersonalLoan()
+    {
+        return $this->state(fn () => [
+            'kind_id' => (string) LiabilityKind::unsecuredPersonalLoan(),
+        ]);
+    }
+
     public function null()
     {
         return $this->afterMaking(function (Liability $liability) {

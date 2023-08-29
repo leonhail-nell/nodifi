@@ -4,17 +4,12 @@ declare(strict_types=1);
 
 namespace App\Lenders\Integrations\Westpac\DataTransferObjects;
 
+use App\Lenders\Integrations\Westpac\Concerns\HasFinancedGoods;
+
 final class MotorVehiclesType extends DataTransferObject
 {
-    public string $UniqueID;
+    use HasFinancedGoods;
 
     /** @var \App\Lenders\Integrations\Westpac\DataTransferObjects\MotorVehicleType[]|null */
     public ?array $motorVehicle;
-
-    public function attributes(): array
-    {
-        return [
-            'UniqueID',
-        ];
-    }
 }

@@ -30,7 +30,7 @@ final class Liability extends DataTransferObject
     {
         return $business
             ->liabilities
-            ->reject->isCardsCredit()
+            ->reject->isCreditCard()
             ->map(fn (NodifiLiability $liability) => General::fromLiability($liability))
             ->values()
             ->toArray();
@@ -40,7 +40,7 @@ final class Liability extends DataTransferObject
     {
         return $business
             ->liabilities
-            ->filter->isCardsCredit()
+            ->filter->isCreditCard()
             ->map(fn (NodifiLiability $liability) => CreditFacilities::fromLiability($liability))
             ->values()
             ->toArray();

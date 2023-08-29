@@ -146,6 +146,8 @@ class EstimateOffer extends DataTransferObject
 
         $applicantHasDriversLicence = self::hasDriversLicence($primaryApplicant);
 
+        $currentIncome = $primaryApplicant->currentIncome() ?: Income::make();
+
         return new static([
             'channel' => Channel::broker(),
             'product' => $application->loan->isSecured()
@@ -168,11 +170,11 @@ class EstimateOffer extends DataTransferObject
             'dependants' => $primaryApplicant->number_of_dependants,
             'employment' => $primaryApplicant->isUnemployed()
                 ? Employment::unemployed()
-                : Employment::fromNodifi($primaryApplicant->current_income->employment_job_status),
-            'employmentMonths' => $primaryApplicant->current_income->months_active,
+                : Employment::fromNodifi($currentIncome->employment_job_status),
+            'employmentMonths' => $currentIncome->months_active,
             'netAnnualIncome' => NormalisePaymentFrequency::make(
                 Frequency::monthly(),
-                $primaryApplicant->current_income->net_monthly_amount
+                $currentIncome->net_monthly_amount
             )->toAnnual(),
             'spouseAnnualIncome' => ($spouse = $application->people->first->isSpouse())
                 ? $spouse->incomes->filter->isCurrent()->bcsum(
@@ -185,7 +187,7 @@ class EstimateOffer extends DataTransferObject
             'savings' => $primaryApplicant->assets->filter->isSavings()->sum('asset_value'),
             'hasCreditCard' => $primaryApplicant->hasCreditCard(),
             'creditCardBalance' => $primaryApplicant->hasCreditCard()
-                ? $primaryApplicant->liabilities->filter->isCardsCredit()->sum('amount_owing')
+                ? $primaryApplicant->liabilities->filter->isCreditCard()->sum('amount_owing')
                 : null,
             'creditCardPayments' => $primaryApplicant->liabilities->first->isCreditCard()?->lender->moneyPlace->creditCardPayments,
             'hasPersonalLoan' => $primaryApplicant->hasPersonalLoan(),
@@ -214,7 +216,7 @@ class EstimateOffer extends DataTransferObject
                 ? AssetPurchaseType::fromNodifi($application->loan->sale_type)
                 : null,
             'assetYear' => $application->loan->isSecured()
-                ? min(2021, max(2000, $application->purchases->first()->year_of_manufacture))
+                ? min(2021, max(2000, $purchase->year_of_manufacture))
                 : null,
         ]);
     }

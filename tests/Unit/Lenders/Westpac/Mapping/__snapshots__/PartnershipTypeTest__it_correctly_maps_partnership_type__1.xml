@@ -1,0 +1,10 @@
+<?xml version="1.0"?>
+<root>
+  <PartnershipName>A Test Business</PartnershipName>
+  <CompanyNumber>
+    <ABN>12345678901</ABN>
+    <ACN>345678901</ACN>
+    <DateABNRegistered>1/1/2023</DateABNRegistered>
+  </CompanyNumber>
+  <OrgRegisteredForGST>No</OrgRegisteredForGST>
+</root>

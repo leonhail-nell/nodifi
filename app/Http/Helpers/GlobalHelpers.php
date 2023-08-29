@@ -1,6 +1,7 @@
 <?php
 
 use App\Nodifi\Enum\Values\Assister;
+use App\Nodifi\Money\Money;
 use GuzzleHttp\Psr7\Utils;
 use Illuminate\Support\Arr;
 
@@ -176,6 +177,7 @@ if (! function_exists('array_of_strings')) {
             ->mapWithKeys(fn (mixed $value, string $key): mixed => [$key => match (true) {
                 ! empty($only) && ! in_array($key, $only) => $value,
                 ! empty($except) && in_array($key, $except) => $value,
+                $value instanceof Money => $value->toDecimal(),
                 $value instanceof Stringable => (string) $value,
                 $value instanceof BackedEnum => $value->value,
                 $value instanceof UnitEnum => $value->name,

@@ -6,44 +6,18 @@ namespace App\Lenders\Integrations\Westpac\DataTransferObjects;
 
 use App\Enums\YesNo;
 use App\Lenders\Integrations\Westpac\Enum;
+use App\Models\Application as Models;
+use App\Nodifi\ModelStore;
 use App\Nodifi\Money\Money;
 use Carbon\CarbonInterface;
 
-final class MotorVehicleType extends DataTransferObject
+final class MotorVehicleType extends FinancedGoodType
 {
-    public string $UniqueID;
-
-    public ?Money $amountFinanced;
-
-    public ?string $assetDesc;
-
-    public ?float $autoRV;
-
-    public ?string $badge;
-
-    public ?YesNo $balloonInputPattern;
-
     public ?string $body;
-
-    public ?string $buyBack;
-
-    public ?Money $buyBackAmount;
-
-    public ?Enum\BuyBackParty $buyBackParty;
-
-    public ?string $buyBackPartyName;
-
-    public ?YesNo $collateralType;
 
     public ?string $colour;
 
-    public ?Enum\Condition $condition;
-
     public ?Enum\Cylinders $cylinders;
-
-    public ?Money $deposit;
-
-    public ?string $documentationDescription;
 
     public ?Enum\Doors $doors;
 
@@ -51,142 +25,67 @@ final class MotorVehicleType extends DataTransferObject
 
     public ?string $engineNumber;
 
-    public ?Enum\FinancedGoodType $financedGoodType;
-
     public ?Enum\FuelType $fuelType;
-
-    public ?int $GGResult;
-
-    public ?AddressType $goodToBeUsedAddress;
-
-    public ?Money $GST;
-
-    public ?YesNo $GSTInclusive;
-
-    public ?YesNo $GSTOverwritten;
-
-    public ?Money $inputTaxCredit;
-
-    public ?Money $insurance;
-
-    public ?YesNo $isBuyBack;
-
-    public ?YesNo $isManualRVFromBrokerOrBanker;
 
     public ?int $kilometres;
 
-    public ?Money $luxuryCarTax;
-
-    public ?string $make;
-
-    public ?string $makeDropDown;
-
-    public ?string $makeOther;
-
-    public ?Money $manualRV;
-
-    public ?Money $minimumResidualValue;
-
-    public ?string $model;
-
-    public ?Money $netTradeIn;
-
-    public ?Money $nonClaimableGST;
-
-    public ?string $NVIC;
-
-    public ?Money $onRoadCosts;
-
     public ?string $options;
-
-    public ?Money $otherCost;
-
-    public ?string $otherInformation;
-
-    public ?OwnershipType $ownership;
-
-    public ?YesNo $PMSI;
-
-    public ?YesNo $PPSR1;
-
-    public ?YesNo $PPSR2;
-
-    public ?YesNo $PPSR3;
-
-    public ?string $PPSR4;
-
-    public ?YesNo $PPSR5;
-
-    public ?string $PPSR6;
-
-    public ?YesNo $PPSR7;
-
-    public ?string $PPSR8;
-
-    public ?Money $priceExcludeGst;
-
-    public ?Money $priceIncludeGst;
-
-    public ?int $quantity;
-
-    public ?Money $registerationCost;
 
     public ?string $registration;
 
     public ?CarbonInterface $registrationExpiryDate;
 
-    public ?Money $residualPayment;
-
-    public ?Money $residualPaymentInclGST;
-
-    public ?float $residualPaymentPercent;
-
     public ?string $retail;
 
     public ?string $RRP;
 
-    public ?string $RVNotes;
-
-    public ?string $serialNumber;
-
     public ?string $series;
 
-    public ?Money $stampDuty;
-
-    public ?Enum\Agricultural\SubFinancedGoodType $subFinancedGoodType;
-
-    public ?AddressType $supplierAddress;
-
-    public ?string $supplierName;
-
-    public ?Enum\SupplierType $supplierType;
-
-    public ?float $taxDepreciationRate;
-
-    public ?TaxInvoiceInformationType $taxInvoiceInformation;
-
-    public ?string $thirdPartyABNACN;
-
-    public ?AddressType $thirdPartyAddress;
-
-    public ?Money $totalCost;
-
-    public ?Money $tradeIn;
-
-    public ?Money $tradeInExistingFinance;
+    public ?Enum\MotorVehicleCarExistLoan\SubFinancedGoodType $subFinancedGoodType;
 
     public ?Enum\Transmission $transmission;
 
-    public ?Money $value;
-
     public ?string $variant;
 
-    public ?int $year;
+    public static function fromPurchase(Models\Purchase $purchase): static
+    {
+        return new self([
+            'kind_id' => $purchase->kind_id,
+            'UniqueID' => ModelStore::remember($purchase),
+            'assetDesc' => $purchase->description,
+            'supplierType' => Enum\SupplierType::fromNodifi($purchase->application->loan->sale_type),
+            'make' => $purchase->make,
+            'model' => $purchase->model,
+            'condition' => Enum\Condition::fromNodifi($purchase->condition),
+            'value' => $value = Money::make($purchase->purchase_price),
+            'GST' => $gst = $value->dividedBy(11),
+            'quantity' => 1, // always one, seeing as we have multiple purchase resources
+            'deposit' => Money::make($purchase->cash_deposit),
+            'tradeIn' => Money::make($purchase->trade_in_amount),
+            'serialNumber' => $purchase->serial_number,
+            'engineNumber' => $purchase->engine_number,
+            'registration' => $purchase->registration_number,
+            'ownership' => OwnershipType::fromPurchase($purchase),
+            'supplierName' => $purchase->vendor_name,
+            'year' => $purchase->year_of_manufacture,
+            'priceIncludeGst' => $value,
+            'priceExcludeGst' => $value->minus($gst),
+            'GSTInclusive' => YesNo::Yes,
+            'colour' => $purchase->colour,
+            'kilometres' => $purchase->odometer,
+            'NVIC' => $purchase->nvic,
+        ]);
+    }
 
     public function attributes(): array
     {
         return [
             'UniqueID',
         ];
+    }
+
+    public function toArray(): array
+    {
+        return array_filter(array_of_strings(parent::toArray()), fn ($value) => filled($value));
     }
 }

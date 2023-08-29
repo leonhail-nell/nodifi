@@ -4,13 +4,17 @@ declare(strict_types=1);
 
 namespace App\Lenders\Integrations\Westpac\DataTransferObjects;
 
+use App\Concerns\Enum\ResolvesEnum;
 use App\Enums\YesNo;
 use App\Lenders\Integrations\Westpac\Enum;
+use App\Models\Application\Application;
 use Carbon\CarbonInterface;
+use Illuminate\Support\Arr;
+use Illuminate\Validation\Rule;
 
 final class ApplicationType extends DataTransferObject
 {
-    public string $UniqueID;
+    use ResolvesEnum;
 
     public ?string $XmlAppVersion;
 
@@ -108,19 +112,69 @@ final class ApplicationType extends DataTransferObject
 
     public ?YesNo $withdrawnUsingCancelApp;
 
+    public ?YesNo $businessUse;
+
     public function __construct(array $parameters = [])
     {
+        $lenderName = $this->toEnum(data_get($parameters, 'lenderName'), Enum\Application\LenderName::class);
+
         parent::__construct(array_merge($parameters, [
-            'dealType' => ($parameters['lenderName'] ?? null) === Enum\Application\LenderName::Westpac
+            'lenderName' => $lenderName,
+            'dealType' => $parameters['dealType'] ?? ($lenderName === Enum\Application\LenderName::Westpac
                 ? Enum\DealType::DriveXpress
-                : Enum\DealType::RapidDecisioningMotorVehicle,
+                : Enum\DealType::RapidDecisioningMotorVehicle),
+            'ownerType' => 'Broker', // hardcoded; there is no enum but we always set it to Broker
+            'isVariationExistingContract' => YesNo::No,
+            'printDocument' => YesNo::No,
         ]));
     }
 
-    public function attributes(): array
+    public static function fromApplication(Application $application): static
+    {
+        return new self([
+            'UniqueID' => $application->guid,
+            'brokerApplicationId' => $application->guid,
+            'dealType' => $application->loan->lender?->westpac->dealType,
+            'lenderName' => Enum\Application\LenderName::fromLoan($application->loan),
+            'drawdownAproved' => YesNo::No,
+            'personApplicants' => PersonApplicantsType::fromApplication($application),
+            'companyApplicants' => CompanyApplicantsType::fromApplication($application),
+            'partnerships' => PartnershipsType::fromApplication($application),
+            'assets' => AssetsType::fromApplication($application),
+            'liabilities' => LiabilitiesType::fromApplication($application),
+            'financedGoods' => FinancedGoodsType::fromPurchases($application->purchases),
+            'loanDetail' => LoanDetailType::fromApplication($application),
+            'businessUse' => YesNo::fromBooleanValue($application->loan->finance_for_business_purposes),
+        ]);
+    }
+
+    public function messages(): array
     {
         return [
-            'UniqueID',
+            'lenderName' => sprintf('lenderName must be one of `%s`', Arr::join([
+                Enum\Application\LenderName::Westpac->value,
+                Enum\Application\LenderName::CapitalFinance->value,
+            ], '`, `', ', or `')),
         ];
+    }
+
+    public function rules(): array
+    {
+        return [
+            'nullable',
+            'lenderName' => [
+                Rule::in([
+                    Enum\Application\LenderName::Westpac->value,
+                    Enum\Application\LenderName::CapitalFinance->value,
+                ]),
+            ],
+        ];
+    }
+
+    public function toArray(): array
+    {
+        return array_filter(array_of_strings(array_merge(parent::toArray(), [
+            'DateOfAssetFacility' => $this->dateOfAssetFacility?->format('d/m/Y'),
+        ])));
     }
 }

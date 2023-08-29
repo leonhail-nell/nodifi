@@ -508,6 +508,20 @@ class LoanFactory extends Factory
         ]);
     }
 
+    public function capital()
+    {
+        return $this->state(fn () => [
+            'actual_lender_id' => Lender::where('slug', LenderSlug::Capital->value)->value('id'),
+        ]);
+    }
+
+    public function westpac()
+    {
+        return $this->state(fn () => [
+            'actual_lender_id' => Lender::where('slug', LenderSlug::Westpac->value)->value('id'),
+        ]);
+    }
+
     public function withApplication(Application $application = null)
     {
         return $this->state(fn () => [

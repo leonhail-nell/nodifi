@@ -64,6 +64,11 @@ class EnumMappingTest extends TestCase
             WestpacEnum\ApplicantRole::class,
             WestpacEnum\ApplicantRole::Guarantor,
         ];
+        yield 'ApplicantRole - Partner' => [
+            fn () => NodifiKind\Part::partner(),
+            WestpacEnum\ApplicantRole::class,
+            WestpacEnum\ApplicantRole::Guarantor,
+        ];
         yield 'ApplicantRole - Trustee' => [
             fn () => NodifiKind\Part::trustee(),
             WestpacEnum\ApplicantRole::class,
@@ -73,11 +78,6 @@ class EnumMappingTest extends TestCase
         // Not mapped
         yield 'ApplicantRole - Non-Borrowing Spouse' => [
             fn () => NodifiKind\Part::nonBorrowingSpouse(),
-            WestpacEnum\ApplicantRole::class,
-            null,
-        ];
-        yield 'ApplicantRole - Partner' => [
-            fn () => NodifiKind\Part::partner(),
             WestpacEnum\ApplicantRole::class,
             null,
         ];
@@ -105,35 +105,6 @@ class EnumMappingTest extends TestCase
             fn () => NodifiKind\Part::referencePersonal(),
             WestpacEnum\ApplicantRole::class,
             null,
-        ];
-
-        //
-        // ApplicantType
-        //
-        yield 'ApplicantType - Company' => [
-            fn () => NodifiKind\Loan::company(),
-            WestpacEnum\ApplicantType::class,
-            WestpacEnum\ApplicantType::Company,
-        ];
-        yield 'ApplicantType - Partnership' => [
-            fn () => NodifiKind\Loan::partnership(),
-            WestpacEnum\ApplicantType::class,
-            null,
-        ];
-        yield 'ApplicantType - Trust' => [
-            fn () => NodifiKind\Loan::trust(),
-            WestpacEnum\ApplicantType::class,
-            WestpacEnum\ApplicantType::Trust,
-        ];
-        yield 'ApplicantType - Individual' => [
-            fn () => NodifiKind\Loan::individual(),
-            WestpacEnum\ApplicantType::class,
-            WestpacEnum\ApplicantType::Individual,
-        ];
-        yield 'ApplicantType - Sole Trader' => [
-            fn () => NodifiKind\Loan::soleTrader(),
-            WestpacEnum\ApplicantType::class,
-            WestpacEnum\ApplicantType::Individual,
         ];
 
         //

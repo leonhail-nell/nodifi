@@ -9,18 +9,9 @@ use Carbon\CarbonInterface;
 
 final class PeriodType extends DataTransferObject
 {
-    public string $UniqueID;
-
     public ?CarbonInterface $startDate;
 
     public ?CarbonInterface $endDate;
 
     public ?Enum\PaymentPeriod\PeriodUnit $periodUnit;
-
-    public function attributes(): array
-    {
-        return [
-            'UniqueID',
-        ];
-    }
 }

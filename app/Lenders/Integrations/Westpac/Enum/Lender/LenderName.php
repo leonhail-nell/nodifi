@@ -58,6 +58,7 @@ enum LenderName: string implements HasLabel, Nodifiable
             FinancialInstitution::bankOfMelbourne()->value => self::BankOfMelbourne->value,
             FinancialInstitution::bankOfQueensland()->value => self::BankOfQueensland->value,
             FinancialInstitution::bankOfSouthAustralia()->value => self::BankSA->value,
+            FinancialInstitution::CBA()->value => self::CommonwealthBank->value,
             FinancialInstitution::macquarie()->value => self::MacquarieBank->value,
             FinancialInstitution::NAB()->value => self::NationalAustraliaBank->value,
             FinancialInstitution::other()->value => self::Other->value,

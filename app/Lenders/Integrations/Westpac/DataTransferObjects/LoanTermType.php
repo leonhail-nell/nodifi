@@ -4,12 +4,11 @@ declare(strict_types=1);
 
 namespace App\Lenders\Integrations\Westpac\DataTransferObjects;
 
+use App\Models\Application\Loan;
 use Carbon\CarbonInterface;
 
 final class LoanTermType extends DataTransferObject
 {
-    public string $UniqueID;
-
     public ?string $paymentType;
 
     public ?int $length;
@@ -18,10 +17,15 @@ final class LoanTermType extends DataTransferObject
 
     public ?CarbonInterface $date;
 
-    public function attributes(): array
+    public static function fromLoan(Loan $loan): self
     {
-        return [
-            'UniqueID',
-        ];
+        return new self([
+            'length' => $loan->lender_submission_fields->termMonths,
+        ]);
+    }
+
+    public function toArray(): array
+    {
+        return array_filter(array_of_strings(parent::toArray()));
     }
 }

@@ -8,8 +8,6 @@ use App\Enums\YesNo;
 
 final class CFALReplacementType extends DataTransferObject
 {
-    public string $UniqueID;
-
     public ?string $customerType;
 
     public ?YesNo $financeGoodUnderFinance;
@@ -33,11 +31,4 @@ final class CFALReplacementType extends DataTransferObject
     public ?string $creditBureauSatisfactory;
 
     public ?YesNo $ownResidentialProperty;
-
-    public function attributes(): array
-    {
-        return [
-            'UniqueID',
-        ];
-    }
 }

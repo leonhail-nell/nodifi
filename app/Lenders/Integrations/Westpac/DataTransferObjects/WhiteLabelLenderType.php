@@ -8,8 +8,6 @@ use App\Enums\YesNo;
 
 final class WhiteLabelLenderType extends DataTransferObject
 {
-    public string $UniqueID;
-
     public ?YesNo $offPlatformDocs;
 
     public ?string $whiteLabelLenderName;
@@ -41,11 +39,4 @@ final class WhiteLabelLenderType extends DataTransferObject
     public ?BranchAddressType $lenderAddress;
 
     public ?BranchAddressType $mailAddress;
-
-    public function attributes(): array
-    {
-        return [
-            'UniqueID',
-        ];
-    }
 }

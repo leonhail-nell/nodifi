@@ -9,8 +9,6 @@ use Carbon\CarbonInterface;
 
 final class VendorProgramType extends DataTransferObject
 {
-    public string $UniqueID;
-
     public ?string $vendorProgramName;
 
     public ?string $code;
@@ -26,11 +24,4 @@ final class VendorProgramType extends DataTransferObject
     public ?string $whiteLabelLender;
 
     public ?YesNo $isApplicableKeepingFee;
-
-    public function attributes(): array
-    {
-        return [
-            'UniqueID',
-        ];
-    }
 }

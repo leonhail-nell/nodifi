@@ -4,6 +4,7 @@ namespace App\Console\Commands\Concerns;
 
 use App\Tenant;
 use Stancl\Tenancy\Facades\Tenancy;
+use function Laravel\Prompts\select;
 
 trait InteractsWithTenants
 {
@@ -14,7 +15,7 @@ trait InteractsWithTenants
     {
         $tenants = Tenancy::model()->all();
 
-        $choice = $this->choice(
+        $choice = select(
             $question,
             $tenants->pluck('name', 'id')->toArray()
         );

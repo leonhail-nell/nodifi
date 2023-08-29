@@ -12,6 +12,7 @@ use Exception;
 use Illuminate\Database\Eloquent\Factories\Factory;
 use Illuminate\Database\Eloquent\Relations\Relation;
 use Illuminate\Queue\Events\JobFailed;
+use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\Date;
 use Illuminate\Support\Facades\URL;
 use Illuminate\Support\ServiceProvider;
@@ -113,6 +114,19 @@ class AppServiceProvider extends ServiceProvider
             return new SObjects();
         });
 
+        Arr::macro('forgetRecursive', function (array &$array, array|string $unwanted) {
+            $unwanted = Arr::wrap($unwanted);
+
+            Arr::forget($array, $unwanted);
+
+            foreach ($array as &$value) {
+                if (is_array($value)) {
+                    $value = Arr::forgetRecursive($value, $unwanted);
+                }
+            }
+
+            return $array;
+        });
     }
 
     /*

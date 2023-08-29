@@ -11,8 +11,6 @@ use Carbon\CarbonInterface;
 
 final class AircraftType extends DataTransferObject
 {
-    public string $UniqueID;
-
     public ?int $airFrameHours;
 
     public ?Money $amountFinanced;
@@ -164,11 +162,4 @@ final class AircraftType extends DataTransferObject
     public ?Money $value;
 
     public ?int $year;
-
-    public function attributes(): array
-    {
-        return [
-            'UniqueID',
-        ];
-    }
 }

@@ -2,8 +2,12 @@
 
 namespace App\Enums;
 
+use ArchTech\Enums\Options;
+
 enum LenderSlug: string
 {
+    use Options;
+
     case AFS = 'afs';
 
     case AlexBank = 'alex-bank';

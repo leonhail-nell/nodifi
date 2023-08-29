@@ -8,8 +8,6 @@ use Carbon\CarbonInterface;
 
 final class OrgIdDirectorType extends DataTransferObject
 {
-    public string $UniqueID;
-
     public ?string $familyName;
 
     public ?string $firstGivenName;
@@ -19,11 +17,4 @@ final class OrgIdDirectorType extends DataTransferObject
     public ?OrgIdAddressType $orgIdAddress;
 
     public ?string $orgIdDirectorReference;
-
-    public function attributes(): array
-    {
-        return [
-            'UniqueID',
-        ];
-    }
 }

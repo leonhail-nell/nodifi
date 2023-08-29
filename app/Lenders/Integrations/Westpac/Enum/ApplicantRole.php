@@ -38,6 +38,7 @@ enum ApplicantRole: string implements HasLabel, Nodifiable
             Part::beneficialOwner()->value => self::BeneficialOwner->value,
             Part::director()->value => self::Director->value,
             Part::guarantor()->value => self::Guarantor->value,
+            Part::partner()->value => self::Guarantor->value,
             Part::trustee()->value => self::Trustee->value,
         ];
     }

@@ -55,7 +55,7 @@ class Unsecured extends Debt
             'interestRate' => (float) $this->interestRate,
             'isClosed' => $this->isClosed,
             'isConsolidated' => $this->isConsolidated,
-            'provider' => (string) $this->provider,
+            'provider' => (string) $this->provider?->value,
         ]), fn ($value) => ! blank($value));
     }
 

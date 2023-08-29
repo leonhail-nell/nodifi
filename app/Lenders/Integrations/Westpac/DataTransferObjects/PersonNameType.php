@@ -5,11 +5,11 @@ declare(strict_types=1);
 namespace App\Lenders\Integrations\Westpac\DataTransferObjects;
 
 use App\Lenders\Integrations\Westpac\Enum;
+use App\Models\Application\Person;
+use Illuminate\Support\Str;
 
 final class PersonNameType extends DataTransferObject
 {
-    public string $UniqueID;
-
     public ?Enum\PersonName\Title $title;
 
     public ?string $otherTitle;
@@ -24,10 +24,23 @@ final class PersonNameType extends DataTransferObject
 
     public ?string $alsoKnownAs;
 
-    public function attributes(): array
+    public static function fromPerson(Person $person): self
     {
-        return [
-            'UniqueID',
-        ];
+        return new self([
+            'title' => Enum\PersonName\Title::fromPerson($person),
+            'firstName' => $person->first_name,
+            'middleName' => $person->middle_name,
+            'surname' => $person->last_name,
+            'otherName' => Str::of(implode(' ', [
+                $person->other_first_name,
+                $person->other_middle_name,
+                $person->other_last_name,
+            ]))->squish()->toString() ?: null,
+        ]);
+    }
+
+    public function toArray(): array
+    {
+        return array_filter(array_of_strings(parent::toArray()));
     }
 }

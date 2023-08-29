@@ -1,0 +1,65 @@
+<?php
+
+namespace Tests\Feature\LenderIntegrations\Westpac;
+
+use App\Lenders\Integrations\Westpac\Requests\SubmitApplicationRequest;
+use App\Lenders\Integrations\Westpac\Responses\SendApplicationRequestResponse;
+use Database\Seeders\Scenarios;
+use Tests\TenantedTestCase;
+
+/**
+ * @group Lenders
+ * @group Lenders-Westpac
+ */
+class SubmitApplicationTest extends TenantedTestCase
+{
+    /**
+     * @test
+     *
+     * @dataProvider submissionScenarioProvider
+     *
+     * @param  class-string<\Database\Seeders\Tests\Lenders\SubmissionScenarioSeeder>  $seeder
+     */
+    public function it_submits_application_to_westpac(string $seeder)
+    {
+        if (blank(config('services.westpac.url'))) {
+            $this->markTestSkipped('Westpac is not configured to submit applications in this environment.');
+        }
+
+        $application = $this->seedScenario($seeder);
+
+        $request = SubmitApplicationRequest::forApplication($application);
+
+        $response = $request->send();
+
+        $this->assertTrue($response->ok());
+        $this->assertInstanceOf(SendApplicationRequestResponse::class, $response);
+    }
+
+    public function submissionScenarioProvider(): array
+    {
+        return [
+            // Capital submissions
+            'Capital - Sole Trader - Motor Vehicle - 404533' => [
+                Scenarios\SoleTraderWithDealerMotorVehicleSale::class,
+            ],
+
+            'Capital - Company Trustee - Industrial Bending Machine' => [
+                Scenarios\CompanyTrusteeApplicantWithAnIndustrialBendingMachine::class,
+            ],
+
+            'Capital - Individual Trustee - Yellow Goods' => [
+                Scenarios\IndividualTrusteeWithYellowGoods::class,
+            ],
+
+            // Westpac submissions
+            'Westpac - Company - Motor Vehicle - 399988' => [
+                Scenarios\CompanyWithPrivateMotorVehicleSale::class,
+            ],
+
+            'Westpac - Self Employed Partnership - Computer Hardware - 404549' => [
+                Scenarios\IndividualPartnershipWithPrivateToolsOfTradeSale::class,
+            ],
+        ];
+    }
+}

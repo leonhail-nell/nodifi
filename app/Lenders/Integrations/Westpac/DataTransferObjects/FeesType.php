@@ -10,8 +10,6 @@ use App\Nodifi\Money\Money;
 
 final class FeesType extends DataTransferObject
 {
-    public string $UniqueID;
-
     public ?Enum\FeesType $feesType;
 
     public ?Money $amount;
@@ -36,10 +34,21 @@ final class FeesType extends DataTransferObject
 
     public ?AccountType $account;
 
-    public function attributes(): array
+    public static function establishmentFee(float $fee): self
     {
-        return [
-            'UniqueID',
-        ];
+        return self::ofType(Enum\FeesType::EstablishmentFee, $fee);
+    }
+
+    public static function ofType(Enum\FeesType $type, float $amount): self
+    {
+        return new self([
+            'feesType' => $type,
+            'amount' => Money::make($amount),
+        ]);
+    }
+
+    public function toArray(): array
+    {
+        return array_filter(array_of_strings(parent::toArray()));
     }
 }

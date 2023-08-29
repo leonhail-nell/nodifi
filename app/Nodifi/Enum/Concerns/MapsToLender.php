@@ -52,7 +52,7 @@ trait MapsToLender
             $value instanceof BackedEnum => $value->value,
             $value instanceof UnitEnum => $value->name,
             $value instanceof BaseEnum => (string) $value,
-            default => $value
+            default => $value ?: ''
         };
     }
 }

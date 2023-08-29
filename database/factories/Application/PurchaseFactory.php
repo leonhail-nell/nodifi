@@ -4,7 +4,7 @@ namespace Database\Factories\Application;
 
 use App\Models\Application\Application;
 use App\Models\Application\Purchase;
-use App\Nodifi\Enum\Kinds\Purchase as PurchaseKind;
+use App\Nodifi\Enum\Kinds;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 class PurchaseFactory extends Factory
@@ -57,7 +57,7 @@ class PurchaseFactory extends Factory
     public function motorVehicle()
     {
         return $this->state(fn () => [
-            'kind_id' => (string) PurchaseKind::motorVehicle(),
+            'kind_id' => (string) Kinds\Purchase::motorVehicle(),
             'purchase_price' => 88296,
             'cash_deposit' => 10000,
             'trade_in_amount' => 15000,
@@ -89,7 +89,7 @@ class PurchaseFactory extends Factory
     public function heavyVehicle()
     {
         return $this->state(fn () => [
-            'kind_id' => (string) PurchaseKind::heavyVehicles(),
+            'kind_id' => (string) Kinds\Purchase::heavyVehicles(),
             'purchase_price' => 88296,
             'cash_deposit' => 10000,
             'trade_in_amount' => 15000,
@@ -121,6 +121,55 @@ class PurchaseFactory extends Factory
     {
         return $this->state(fn () => [
             'application_id' => $application ?: Application::factory(),
+        ]);
+    }
+
+    public function crane()
+    {
+        return $this->state([
+            'kind_id' => Kinds\Purchase::crane(),
+        ]);
+    }
+
+    public function primeMover()
+    {
+        return $this->state([
+            'kind_id' => Kinds\Purchase::primeMover(),
+        ]);
+    }
+
+    public function agriculturalMachinery()
+    {
+        return $this->state([
+            'kind_id' => Kinds\Purchase::agriculturalMachinery(),
+        ]);
+    }
+
+    public function computerHardware()
+    {
+        return $this->state([
+            'kind_id' => Kinds\Purchase::computerHardware(),
+        ]);
+    }
+
+    public function industrialPlant()
+    {
+        return $this->state([
+            'kind_id' => Kinds\Purchase::industrialPlantLathesEtc(),
+        ]);
+    }
+
+    public function medicalEquipment()
+    {
+        return $this->state([
+            'kind_id' => Kinds\Purchase::medicalEquipment(),
+        ]);
+    }
+
+    public function officeEquipment()
+    {
+        return $this->state([
+            'kind_id' => Kinds\Purchase::officeEquipmentCopiersEtc(),
         ]);
     }
 

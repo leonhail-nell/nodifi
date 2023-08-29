@@ -10,8 +10,6 @@ use Carbon\CarbonInterface;
 
 final class ExistLoanType extends DataTransferObject
 {
-    public string $UniqueID;
-
     public ?Enum\FinancedGoodType $financedGoodType;
 
     public ?Enum\Agricultural\SubFinancedGoodType $subFinancedGoodType;
@@ -33,11 +31,4 @@ final class ExistLoanType extends DataTransferObject
     public ?Enum\ExistLoan\RepaidStatus $repaidStatus;
 
     public ?CarbonInterface $repaidDate;
-
-    public function attributes(): array
-    {
-        return [
-            'UniqueID',
-        ];
-    }
 }

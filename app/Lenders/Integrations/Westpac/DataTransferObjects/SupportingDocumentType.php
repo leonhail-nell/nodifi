@@ -9,8 +9,6 @@ use Carbon\CarbonInterface;
 
 final class SupportingDocumentType extends DataTransferObject
 {
-    public string $UniqueID;
-
     public ?string $filePath;
 
     public ?string $fileName;
@@ -32,11 +30,4 @@ final class SupportingDocumentType extends DataTransferObject
     public ?string $attachmentType;
 
     public ?YesNo $filePresent;
-
-    public function attributes(): array
-    {
-        return [
-            'UniqueID',
-        ];
-    }
 }

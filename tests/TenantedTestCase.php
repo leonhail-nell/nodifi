@@ -2,8 +2,11 @@
 
 namespace Tests;
 
+use App\Enums\LenderSlug;
+use App\Models\Application\Application;
 use App\Tenant;
 use Database\Seeders\DatabaseSeeder;
+use Database\Seeders\Scenarios\SubmissionScenarioSeeder;
 use Database\Seeders\Tests\TestingSeeder;
 use Illuminate\Foundation\Testing\DatabaseTransactions;
 use Illuminate\Routing\Middleware\ThrottleRequests;
@@ -184,5 +187,15 @@ abstract class TenantedTestCase extends TestCase
 
             $tenant->refresh();
         });
+    }
+
+    /**
+     * @param  class-string<\Database\Seeders\Tests\Lenders\SubmissionScenarioSeeder>  $seeder
+     */
+    protected function seedScenario(string $seeder, ?LenderSlug $target = null): Application
+    {
+        return tap(new $seeder, function (SubmissionScenarioSeeder $seeder) use ($target) {
+            $seeder->__invoke([$target]);
+        })->application();
     }
 }

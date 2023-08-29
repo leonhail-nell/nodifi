@@ -8,18 +8,9 @@ use App\Lenders\Integrations\Westpac\Enum;
 
 final class PoBoxAddressType extends DataTransferObject
 {
-    public string $UniqueID;
-
     public ?Enum\PoBoxType $poBoxType;
 
     public ?string $poBoxNumber;
 
     public ?string $poExchange;
-
-    public function attributes(): array
-    {
-        return [
-            'UniqueID',
-        ];
-    }
 }

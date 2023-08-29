@@ -8,8 +8,6 @@ use App\Enums\YesNo;
 
 final class FinalisationType extends DataTransferObject
 {
-    public string $UniqueID;
-
     public ?string $risks;
 
     public ?string $mitigants;
@@ -25,11 +23,4 @@ final class FinalisationType extends DataTransferObject
     public ?YesNo $documentProduction;
 
     public ?YesNo $areStatutoryPaymentsUpdated;
-
-    public function attributes(): array
-    {
-        return [
-            'UniqueID',
-        ];
-    }
 }

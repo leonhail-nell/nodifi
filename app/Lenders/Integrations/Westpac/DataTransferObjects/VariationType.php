@@ -9,8 +9,6 @@ use Carbon\CarbonInterface;
 
 final class VariationType extends DataTransferObject
 {
-    public string $UniqueID;
-
     public ?string $agreementType;
 
     public ?string $contractNumber;
@@ -34,11 +32,4 @@ final class VariationType extends DataTransferObject
     public ?Money $variationAmountNonGST;
 
     public ?Money $variationGST;
-
-    public function attributes(): array
-    {
-        return [
-            'UniqueID',
-        ];
-    }
 }

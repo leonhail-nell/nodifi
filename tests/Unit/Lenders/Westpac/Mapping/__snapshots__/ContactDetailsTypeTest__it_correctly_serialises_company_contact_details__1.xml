@@ -1,0 +1,20 @@
+<?xml version="1.0"?>
+<root>
+  <WorkPhone>
+    <CountryCode>61</CountryCode>
+    <AreaCode>08</AreaCode>
+    <PhoneNumber>80000000</PhoneNumber>
+  </WorkPhone>
+  <Addresses>
+    <Address>
+      <AddressPurposeType>Business</AddressPurposeType>
+      <NonStdAddress>
+        <NonStdAddressDetail>2/262 Marion Road</NonStdAddressDetail>
+      </NonStdAddress>
+      <TownCity>Netley</TownCity>
+      <State>SA</State>
+      <Postcode>5037</Postcode>
+      <Country>AU</Country>
+    </Address>
+  </Addresses>
+</root>

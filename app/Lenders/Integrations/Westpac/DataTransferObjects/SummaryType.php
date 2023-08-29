@@ -5,13 +5,12 @@ declare(strict_types=1);
 namespace App\Lenders\Integrations\Westpac\DataTransferObjects;
 
 use App\Enums\YesNo;
+use App\Models\Application\Loan;
 use App\Nodifi\Money\Money;
 use Carbon\CarbonInterface;
 
 final class SummaryType extends DataTransferObject
 {
-    public string $UniqueID;
-
     public ?Money $adValoremStampDuty;
 
     public ?Money $totalAmountFinanced;
@@ -108,10 +107,23 @@ final class SummaryType extends DataTransferObject
 
     public ?YesNo $structuredPaymentsRequireRegenerate;
 
-    public function attributes(): array
+    public static function fromLoan(Loan $loan): self
     {
-        return [
-            'UniqueID',
-        ];
+        return new self([
+            'totalAmountFinanced' => $loan->lender_submission_fields->requiredLoanAmount,
+            'totalCostOfGoods' => $totalPurchasePrice = Money::make($loan->application->purchases->sum('purchase_price')),
+            'totalAmountPayable' => $loan->lender_submission_fields->requiredLoanAmount,
+            'totalDeposit' => Money::make($loan->application->purchases->sum('cash_deposit')),
+            'totalNetTradeIn' => Money::make($loan->application->purchases->sum('trade_in_amount')),
+            'paymentsSummary' => PaymentsSummaryType::fromLoan($loan),
+            'totalPurchasePrice' => $totalPurchasePrice,
+            'totalPurchasePriceExcGST' => $totalPurchasePrice->dividedBy('1.1'),
+            'totalGST' => $totalPurchasePrice->dividedBy('11'),
+        ]);
+    }
+
+    public function toArray(): array
+    {
+        return array_filter(array_of_strings(parent::toArray()));
     }
 }

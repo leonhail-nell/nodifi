@@ -6,13 +6,15 @@ namespace App\Lenders\Integrations\Westpac\DataTransferObjects;
 
 use App\Enums\YesNo;
 use App\Lenders\Integrations\Westpac\Enum;
+use App\Lenders\Integrations\Westpac\Enum\ApplicantRole;
+use App\Lenders\Integrations\Westpac\Enum\ApplicantType;
+use App\Models\Application as Models;
+use App\Nodifi\ModelStore;
 use App\Nodifi\Money\Money;
 use Carbon\CarbonInterface;
 
 final class TrustApplicantType extends DataTransferObject
 {
-    public string $UniqueID;
-
     public ?int $applicantIndex;
 
     public ?Enum\ApplicantRole $applicantRole;
@@ -105,10 +107,44 @@ final class TrustApplicantType extends DataTransferObject
 
     public ?VerificationType $verification;
 
-    public function attributes(): array
+    public static function fromBusiness(Models\Business $business): static
     {
-        return [
-            'UniqueID',
-        ];
+        $contact = $business->application->getPrimaryPerson();
+
+        return new self([
+            'UniqueID' => ModelStore::remember($business),
+            'applicantRole' => ApplicantRole::fromNodifi(
+                $business->parentParts->firstWhere('priority', 1)?->kind_id
+            ),
+            'applicantType' => ApplicantType::fromNodifi($business->application->loan->kind_id),
+            'companyNumber' => CompanyNumberType::fromBusiness($business),
+            'contactDetails' => ContactDetailsType::fromBusinessPerson($contact),
+            'contactName' => $contact?->name(),
+            'contactJobPosition' => $contact->parentParts->first()?->kind?->name,
+            'hasAssetsLiabilities' => YesNo::fromBooleanValue(
+                $business->liabilities->isNotEmpty() || $business->assets->isNotEmpty()
+            ),
+            'hasFinancialAnalysis' => YesNo::No,
+            'natureOfBusiness' => $business->nature_of_business,
+            'primaryApplicant' => YesNo::fromBooleanValue(
+                $business->application->primaryBusiness()?->is($business)
+            ),
+            'trustees' => TrusteesType::fromBusiness($business),
+            'trustName' => $business->business_legal_name,
+            'trustType' => $business->lender?->westpac->trustType,
+            'verification' => VerificationType::fromBusiness($business),
+            'ApraRegulated' => YesNo::No,
+        ]);
+    }
+
+    public function toArray(): array
+    {
+        return array_of_strings(parent::toArray(), except: [
+            'applicantType',
+            'companyName',
+            'companyNumber',
+            'contactDetails',
+            'verification',
+        ]);
     }
 }

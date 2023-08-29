@@ -8,8 +8,6 @@ use Carbon\CarbonInterface;
 
 final class OrgIdAddressType extends DataTransferObject
 {
-    public string $UniqueID;
-
     public ?string $unitNumber;
 
     public ?string $streetNumber;
@@ -29,11 +27,4 @@ final class OrgIdAddressType extends DataTransferObject
     public ?CarbonInterface $startDate;
 
     public ?string $orgIdAddressReference;
-
-    public function attributes(): array
-    {
-        return [
-            'UniqueID',
-        ];
-    }
 }

@@ -7,8 +7,7 @@ use App\Models\Application\Concerns\ExternallyIdentifiable;
 use App\Models\Concerns\CalculatesAge;
 use App\Models\Flex\FlowStatus;
 use App\Models\Model;
-use App\Nodifi\Enum\Kinds\Business as BusinessKind;
-use App\Nodifi\Enum\Kinds\Part as PartKind;
+use App\Nodifi\Enum\Kinds;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -208,11 +207,18 @@ class Business extends Model
         return $this->morphMany(Part::class, 'parent_partable');
     }
 
+    public function directors(): MorphMany
+    {
+        return $this->childParts()->where([
+            'kind_id' => Kinds\Part::director(),
+        ]);
+    }
+
     public function isPrimaryBusiness()
     {
         return $this->parentParts->contains(function (Part $part) {
             return $part->priority === 1
-                && $part->kind_type->equals(PartKind::applicant());
+                && $part->kind_type->equals(Kinds\Part::applicant());
         });
     }
 
@@ -230,7 +236,7 @@ class Business extends Model
     {
         $query->whereHas('parentParts', function ($query) {
             $query->where([
-                'kind_id' => (string) PartKind::applicant(),
+                'kind_id' => (string) Kinds\Part::applicant(),
                 'priority' => 1,
             ]);
         });
@@ -262,17 +268,17 @@ class Business extends Model
 
     public function isTrust(): bool
     {
-        return BusinessKind::tryFrom($this->kind_id)?->equals(BusinessKind::trust()) ?: false;
+        return Kinds\Business::tryFrom($this->kind_id)?->equals(Kinds\Business::trust()) ?: false;
     }
 
     public function isTrustee(): bool
     {
-        return $this->parentParts?->contains('kind_id', PartKind::trustee());
+        return $this->parentParts?->contains('kind_id', Kinds\Part::trustee());
     }
 
     public function isPartner(): bool
     {
-        return $this->parentParts?->contains('kind_id', PartKind::partner());
+        return $this->parentParts?->contains('kind_id', Kinds\Part::partner());
     }
 
     public function hasABNorACN(): bool

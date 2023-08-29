@@ -6,10 +6,15 @@ namespace App\Lenders\Integrations\Westpac\Enum\Agricultural;
 
 use App\Concerns\Enum\Labellable;
 use App\Contracts\Enum\HasLabel;
+use App\Lenders\Integrations\Westpac\Contracts\SubFinancedGoodType as SubFinancedGoodTypeContract;
+use App\Nodifi\Enum\Concerns\MapsToLender;
+use App\Nodifi\Enum\Contracts\Nodifiable;
+use App\Nodifi\Enum\Kinds\Purchase;
 
-enum SubFinancedGoodType: string implements HasLabel
+enum SubFinancedGoodType: string implements HasLabel, Nodifiable, SubFinancedGoodTypeContract
 {
     use Labellable;
+    use MapsToLender;
 
     case AllTerrainVehicle = 'AllTerrainVehicle';
 
@@ -42,6 +47,18 @@ enum SubFinancedGoodType: string implements HasLabel
     case TractorFrontAttachments = 'TractorFrontAttachments';
 
     case OtherAgricultural = 'OtherAgricultural';
+
+    public static function map(): array
+    {
+        return [
+            Purchase::agriculturalMachinery()->value => self::OtherAgricultural->value,
+        ];
+    }
+
+    public function nodifiEnum(): string
+    {
+        return Purchase::class;
+    }
 
     public function label(): string
     {

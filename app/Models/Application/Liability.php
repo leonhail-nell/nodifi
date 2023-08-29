@@ -6,7 +6,7 @@ use App\DataTransferObjects\Lender\Liability as LenderLiability;
 use App\Models\Application\Concerns\ExternallyIdentifiable;
 use App\Models\Concerns\CastsEnums;
 use App\Models\Model;
-use App\Nodifi\Enum\Kinds\Liability as LiabilityKind;
+use App\Nodifi\Enum\Kinds;
 use App\Nodifi\Enum\Values\FinancialInstitution;
 use App\Nodifi\Enum\Values\Frequency;
 use App\Nodifi\Support\NormalisePaymentFrequency;
@@ -172,17 +172,27 @@ class Liability extends Model
 
     public function isCreditCard(): bool
     {
-        return LiabilityKind::tryFrom($this->kind_id)?->equals(LiabilityKind::creditCard()) ?: false;
+        return Kinds\Liability::tryFrom($this->kind?->parent?->name)?->equals(
+            Kinds\Liability::cardsCredit()
+        ) ?: false;
     }
 
     public function isUnsecuredPersonalLoan(): bool
     {
-        return LiabilityKind::tryFrom($this->kind_id)?->equals(LiabilityKind::unsecuredPersonalLoan()) ?: false;
+        return Kinds\Liability::tryFrom($this->kind_id)?->equals(Kinds\Liability::unsecuredPersonalLoan()) ?: false;
     }
 
-    public function getLiabilityKindAttribute(): ?LiabilityKind
+    public function isProperty(): bool
     {
-        return $this->getEnum(LiabilityKind::class, $this->kind_id);
+        return in_array($this->liability_kind, [
+            Kinds\Liability::mortgageOwnerOccupied(),
+            Kinds\Liability::mortgageInvestment(),
+        ]);
+    }
+
+    public function getLiabilityKindAttribute(): ?Kinds\Liability
+    {
+        return $this->getEnum(Kinds\Liability::class, $this->kind_id);
     }
 
     protected function lender(): Attribute
@@ -193,16 +203,6 @@ class Liability extends Model
                 'lender' => $value ? json_encode((array) $value) : $value,
             ]
         );
-    }
-
-    public function isCardsCredit(): bool
-    {
-        return LiabilityKind::tryFrom($this->kind?->parent?->name)?->equals(LiabilityKind::cardsCredit()) ?: false;
-    }
-
-    public function isProperty(): bool
-    {
-        return LiabilityKind::tryFrom($this->kind_id)?->equals(LiabilityKind::mortgageOwnerOccupied()) ?: false;
     }
 
     public function monthlyExpensePayment(): float
@@ -217,7 +217,7 @@ class Liability extends Model
 
     public function isMortgageInvestment(): bool
     {
-        return LiabilityKind::tryFrom($this->kind_id)?->equals(LiabilityKind::mortgageInvestment()) ?: false;
+        return Kinds\Liability::tryFrom($this->kind_id)?->equals(Kinds\Liability::mortgageInvestment()) ?: false;
     }
 
     public function isToBePaidOut(): bool

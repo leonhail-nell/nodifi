@@ -6,12 +6,11 @@ namespace App\Lenders\Integrations\Westpac\DataTransferObjects;
 
 use App\Enums\YesNo;
 use App\Lenders\Integrations\Westpac\Enum;
+use App\Models\Application\Person;
 use Carbon\CarbonInterface;
 
 final class DriversLicenceType extends DataTransferObject
 {
-    public string $UniqueID;
-
     public ?YesNo $licenceHeld;
 
     public ?string $driversLicenceNumber;
@@ -20,10 +19,19 @@ final class DriversLicenceType extends DataTransferObject
 
     public ?CarbonInterface $expiryDate;
 
-    public function attributes(): array
+    public static function fromPerson(Person $person): static
     {
-        return [
-            'UniqueID',
-        ];
+        return new self([
+            'driversLicenceNumber' => $person->drivers_licence_number,
+            'expiryDate' => $person->drivers_licence_expiry,
+            'state' => Enum\State::fromNodifi($person->drivers_licence_state),
+        ]);
+    }
+
+    public function toArray(): array
+    {
+        return array_filter(array_of_strings(array_merge(parent::toArray(), [
+            'ExpiryDate' => $this->expiryDate?->format('j/n/Y'),
+        ])));
     }
 }

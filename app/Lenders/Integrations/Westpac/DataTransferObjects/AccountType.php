@@ -8,8 +8,6 @@ use App\Enums\YesNo;
 
 final class AccountType extends DataTransferObject
 {
-    public string $UniqueID;
-
     public ?string $accountType;
 
     public ?string $bsbNumber;
@@ -23,11 +21,4 @@ final class AccountType extends DataTransferObject
     public ?YesNo $existingOverdraft;
 
     public ?string $productType;
-
-    public function attributes(): array
-    {
-        return [
-            'UniqueID',
-        ];
-    }
 }

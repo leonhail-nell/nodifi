@@ -10,8 +10,6 @@ use App\Nodifi\Money\Money;
 
 final class PaymentInstructionType extends DataTransferObject
 {
-    public string $UniqueID;
-
     public ?Money $amountPayable;
 
     public ?string $commencing;
@@ -23,11 +21,4 @@ final class PaymentInstructionType extends DataTransferObject
     public ?Enum\PaymentInstruction\Frequency $frequency;
 
     public ?YesNo $requiresValidation;
-
-    public function attributes(): array
-    {
-        return [
-            'UniqueID',
-        ];
-    }
 }

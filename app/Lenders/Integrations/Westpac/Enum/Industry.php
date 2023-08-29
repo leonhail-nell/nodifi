@@ -2,10 +2,11 @@
 
 declare(strict_types=1);
 
-namespace App\Lenders\Integrations\Westpac\Enum\CompanyApplicant;
+namespace App\Lenders\Integrations\Westpac\Enum;
 
 use App\Concerns\Enum\Labellable;
 use App\Contracts\Enum\HasLabel;
+use Illuminate\Support\Str;
 
 enum Industry: string implements HasLabel
 {
@@ -994,6 +995,11 @@ enum Industry: string implements HasLabel
     case WasteDisposalServices = '9634P';
 
     case PrivateHouseholdsEmployingStaff = '9700P';
+
+    public function asEmployment(): string
+    {
+        return Str::of($this->value)->substr(0, -1)->append('Q')->toString();
+    }
 
     public function label(): string
     {

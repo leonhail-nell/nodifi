@@ -4,17 +4,28 @@ declare(strict_types=1);
 
 namespace App\Lenders\Integrations\Westpac\DataTransferObjects;
 
+use App\Models\Application as Models;
+use App\Nodifi\Enum\Kinds;
+use App\Nodifi\ModelStore;
+
 final class TrusteesType extends DataTransferObject
 {
-    public string $UniqueID;
-
     /** @var \App\Lenders\Integrations\Westpac\DataTransferObjects\TrusteeType[]|null */
     public ?array $trustee;
 
-    public function attributes(): array
+    public static function fromBusiness(Models\Business $business): self
     {
-        return [
-            'UniqueID',
-        ];
+        return new self([
+            'trustee' => $business->childParts
+                ->where('kind_id', Kinds\Part::trustee())
+                ->map(fn (Models\Part $part) => [
+                    'references' => [
+                        'reference' => [
+                            ModelStore::remember($part->parent),
+                        ],
+                    ],
+                ])
+                ->all(),
+        ]);
     }
 }

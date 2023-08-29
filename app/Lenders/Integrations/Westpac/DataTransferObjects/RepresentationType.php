@@ -8,16 +8,7 @@ use App\Enums\YesNo;
 
 final class RepresentationType extends DataTransferObject
 {
-    public string $UniqueID;
-
     public ?YesNo $self;
 
     public ?string $reference;
-
-    public function attributes(): array
-    {
-        return [
-            'UniqueID',
-        ];
-    }
 }

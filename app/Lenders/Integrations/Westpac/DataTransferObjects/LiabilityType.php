@@ -6,12 +6,13 @@ namespace App\Lenders\Integrations\Westpac\DataTransferObjects;
 
 use App\Enums\YesNo;
 use App\Lenders\Integrations\Westpac\Enum;
+use App\Models\Application\Expense;
+use App\Models\Application\Liability;
+use App\Nodifi\ModelStore;
 use App\Nodifi\Money\Money;
 
 final class LiabilityType extends DataTransferObject
 {
-    public string $UniqueID;
-
     public ?YesNo $clearingFromThisLoan;
 
     public ?string $conduct;
@@ -20,7 +21,8 @@ final class LiabilityType extends DataTransferObject
 
     public ?Money $existingFinancePayout;
 
-    public ?ExpenseType $expense;
+    /** @var \App\Lenders\Integrations\Westpac\DataTransferObjects\ExpenseType[]|null */
+    public ?array $expense;
 
     public ?LoanTermType $fixedRateTerm;
 
@@ -50,10 +52,28 @@ final class LiabilityType extends DataTransferObject
 
     public ?Money $value;
 
-    public function attributes(): array
+    public static function fromLiability(Liability $liability): static
     {
-        return [
-            'UniqueID',
-        ];
+        return new self([
+            'UniqueID' => ModelStore::remember($liability),
+            'clearingFromThisLoan' => YesNo::fromBooleanValue($liability->to_be_paid_out),
+            'description' => $liability->liability_description,
+            'lender' => LenderType::fromLiability($liability),
+            'liabilityType' => Enum\Liability\LiabilityType::fromNodifi($liability->kind_id),
+            'liabilityStatus' => Enum\Liability\LiabilityStatus::Ongoing,
+            'unpaidBalance' => Money::make($liability->amount_owing),
+            'value' => Money::make(
+                $liability->isCreditCard() ? $liability->credit_limit : $liability->amount_financed,
+            ),
+            'expense' => $liability->expenses->map(
+                fn (Expense $expense) => ExpenseType::fromExpense($expense),
+            )->values()->all(),
+            'ownership' => OwnershipType::fromLiability($liability),
+        ]);
+    }
+
+    public function toArray(): array
+    {
+        return array_filter(array_of_strings(parent::toArray()));
     }
 }

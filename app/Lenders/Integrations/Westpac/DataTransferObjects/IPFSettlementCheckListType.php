@@ -8,8 +8,6 @@ use App\Enums\YesNo;
 
 final class IPFSettlementCheckListType extends DataTransferObject
 {
-    public string $UniqueID;
-
     public ?YesNo $isInsuredParty;
 
     public ?string $reason;
@@ -21,11 +19,4 @@ final class IPFSettlementCheckListType extends DataTransferObject
     public ?YesNo $isContractStartDateMatchCommencementDate;
 
     public ?string $taxInvoiceStatus;
-
-    public function attributes(): array
-    {
-        return [
-            'UniqueID',
-        ];
-    }
 }

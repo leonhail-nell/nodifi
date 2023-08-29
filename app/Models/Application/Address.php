@@ -2,6 +2,7 @@
 
 namespace App\Models\Application;
 
+use App\DataTransferObjects\Lender\Address as LenderAddress;
 use App\Models\Application\Concerns\ExternallyIdentifiable;
 use App\Models\Model;
 use Illuminate\Database\Eloquent\Casts\Attribute;
@@ -11,7 +12,13 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\MorphMany;
 use Illuminate\Database\Eloquent\Relations\MorphToMany;
 use Illuminate\Support\Str;
+use Illuminate\Support\Stringable;
 
+/**
+ * @property \App\DataTransferObjects\Lender\Address $lender
+ * @property string|null $street_number
+ * @property string|null $unit_number
+ */
 class Address extends Model
 {
     use ExternallyIdentifiable;
@@ -35,6 +42,7 @@ class Address extends Model
         'postcode',
         'country',
         'location_id',
+        'lender',
     ];
 
     /**
@@ -59,6 +67,7 @@ class Address extends Model
         'postcode' => 'string',
         'country' => 'string',
         'location_id' => 'integer',
+        'lender' => 'array',
         'created_at' => 'datetime',
         'updated_at' => 'datetime',
     ];
@@ -152,7 +161,12 @@ class Address extends Model
 
     public function getAddressLine1Attribute(): string
     {
-        return sprintf('%s %s %s', $this->street_number, $this->street_name, $this->street_type);
+        return (new Stringable)
+            ->when(filled($this->unit_number), fn (Stringable $string) => $string->append("{$this->unit_number}/"))
+            ->when(filled($this->street_number), fn (Stringable $string) => $string->append($this->street_number))
+            ->append(" {$this->street_name} {$this->street_type}")
+            ->squish()
+            ->toString();
     }
 
     public function fullAddress(): string
@@ -191,17 +205,31 @@ class Address extends Model
         );
     }
 
-    public function streetNumber(): Attribute
+    protected function streetNumber(): Attribute
     {
         return Attribute::make(
-            get: fn (?string $value) => Str::contains($value, '/') ? Str::of($value)->split('/[\s\/]+/')->last() : $value,
+            get: fn (?string $value) => Str::contains($value ?: '', '/')
+                ? Str::of($value)->split('/[\s\/]+/')->last()
+                : $value,
         );
     }
 
-    public function unitNumber(): Attribute
+    protected function unitNumber(): Attribute
     {
         return Attribute::make(
-            get: fn ($value) => Str::contains($streetNumber = data_get($this->attributes, 'street_number'), '/') ? Str::of($streetNumber)->split('/[\s\/]+/')->first() : null
+            get: fn ($value) => Str::contains(($streetNumber = data_get($this->attributes, 'street_number') ?: ''), '/')
+                ? Str::of($streetNumber)->split('/[\s\/]+/')->first()
+                : null
+        );
+    }
+
+    protected function lender(): Attribute
+    {
+        return Attribute::make(
+            get: fn (mixed $value, array $attributes): LenderAddress => LenderAddress::fromLenderField($attributes),
+            set: fn (LenderAddress|array|null $value) => [
+                'lender' => $value ? json_encode((array) $value) : $value,
+            ]
         );
     }
 }

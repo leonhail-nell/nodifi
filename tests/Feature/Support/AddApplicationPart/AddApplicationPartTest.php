@@ -236,6 +236,30 @@ class AddApplicationPartTest extends TenantedTestCase
             ->save();
     }
 
+    /**
+     * @test
+     */
+    public function it_can_set_the_part_priority(): void
+    {
+        $child = Person::factory()->create();
+        $part = AddApplicationPart::make($this->application)
+            ->add($child)
+            ->toLoan()
+            ->as(Kinds\Part::referencePersonal())
+            ->withPriority(999)
+            ->save();
+
+        $this->assertPart(
+            $part,
+            'loans',
+            $this->application->loan->id,
+            'people',
+            $child->id,
+            Kinds\Part::referencePersonal(),
+            999
+        );
+    }
+
     private function assertPart(
         Part $part,
         string $parentType,

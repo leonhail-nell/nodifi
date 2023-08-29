@@ -14,6 +14,7 @@ use App\Lenders\Integrations\Plenti\Credentials\Secured as PlentiSecured;
 use App\Lenders\Integrations\Plenti\Credentials\Unsecured as PlentiUnsecured;
 use App\Lenders\Integrations\SimpleKyc\Credentials\SimpleKyc;
 use App\Lenders\Integrations\SocietyOne\Credentials\SocietyOne;
+use App\Lenders\Integrations\Westpac\Credentials\Westpac;
 use App\Lenders\Integrations\Wisr\Credentials\Wisr;
 use App\Models\Application\Connector;
 use App\Models\Application\ConnectorType;
@@ -83,6 +84,30 @@ class ConnectorFactory extends Factory
                 'username' => Config::get('services.simplekyc.verify_api.username'),
                 'password' => Config::get('services.simplekyc.verify_api.password'),
                 'subscription-key' => Config::get('services.simplekyc.verify_api.subscription_key'),
+            ]),
+        ]);
+    }
+
+    public function westpac()
+    {
+        return $this->state(fn () => [
+            'connector_type_id' => ConnectorType::where('slug', ConnectorType::WESTPAC)->value('id'),
+            'settings' => Westpac::make([
+                'client-id' => Config::get('services.westpac.client_id'),
+                'client-password' => Config::get('services.westpac.client_password'),
+                'user-id' => Config::get('services.westpac.user_id'),
+            ]),
+        ]);
+    }
+
+    public function capital()
+    {
+        return $this->state(fn () => [
+            'connector_type_id' => ConnectorType::where('slug', ConnectorType::CAPITAL)->value('id'),
+            'settings' => Westpac::make([
+                'client-id' => Config::get('services.capital.client_id'),
+                'client-password' => Config::get('services.capital.client_password'),
+                'user-id' => Config::get('services.capital.user_id'),
             ]),
         ]);
     }

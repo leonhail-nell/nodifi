@@ -6,11 +6,15 @@ namespace App\Lenders\Integrations\Westpac\DataTransferObjects;
 
 use App\Enums\YesNo;
 use App\Lenders\Integrations\Westpac\Enum;
+use App\Models\Application\Address;
+use App\Models\Application\Income;
+use App\Models\Application\Occupancy;
+use App\Nodifi\ModelStore;
+use Illuminate\Support\Str;
+use League\ISO3166\ISO3166;
 
 final class AddressType extends DataTransferObject
 {
-    public string $UniqueID;
-
     public ?Enum\Address\AddressPurposeType $addressPurposeType;
 
     public ?Enum\Address\ResidentialStatus $residentialStatus;
@@ -41,10 +45,59 @@ final class AddressType extends DataTransferObject
 
     public ?YesNo $preferredContactMethod;
 
-    public function attributes(): array
+    public static function fromAddress(
+        Address $address,
+        ?Enum\Address\AddressPurposeType $addressPurpose = null,
+        ?Enum\Address\ResidentialStatus $residentialStatus = null,
+        ?StartAndEndDatesType $startAndEndDates = null,
+        ?string $uniqueId = null
+    ): static {
+        return new self([
+            'UniqueID' => $uniqueId ?: ModelStore::remember($address),
+            'addressPurposeType' => $address->lender?->westpac->addressType ?: $addressPurpose,
+            'residentialStatus' => $residentialStatus,
+            'businessPremisesStatus' => $address->lender?->westpac->businessPremisesStatus,
+            'nonStdAddress' => NonStdAddressType::fromAddress($address),
+            'townCity' => $address->suburb,
+            'state' => Enum\State::fromNodifi($address->state),
+            'postcode' => $address->postcode,
+            'country' => Enum\Country::tryFrom(
+                Str::of($address->country)->toCountryCode(ISO3166::KEY_ALPHA2)->toString(),
+            ) ?: Enum\Country::AU,
+            'startAndEndDates' => $startAndEndDates,
+        ]);
+    }
+
+    public static function fromIncome(Income $income): ?static
     {
-        return [
-            'UniqueID',
-        ];
+        if (! $income->address) {
+            return null;
+        }
+
+        return static::fromAddress(
+            address: $income->address,
+            uniqueId: Str::ulid()->toBase58(),
+        );
+    }
+
+    public static function fromOccupancy(Occupancy $occupancy): ?static
+    {
+        if (! $occupancy->address) {
+            return null;
+        }
+
+        return static::fromAddress(
+            address: $occupancy->address,
+            addressPurpose: $occupancy->address->lender->westpac->addressType ?: Enum\Address\AddressPurposeType::Residential,
+            residentialStatus: Enum\Address\ResidentialStatus::fromNodifi($occupancy->residential_situation),
+            startAndEndDates: StartAndEndDatesType::fromOccupancy($occupancy)
+        );
+    }
+
+    public function toArray(): array
+    {
+        return array_filter(array_of_strings(parent::toArray(), except: [
+            'StartAndEndDates',
+        ]));
     }
 }

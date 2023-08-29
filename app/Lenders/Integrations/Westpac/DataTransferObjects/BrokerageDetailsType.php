@@ -9,8 +9,6 @@ use App\Lenders\Integrations\Westpac\Enum;
 
 final class BrokerageDetailsType extends DataTransferObject
 {
-    public string $UniqueID;
-
     public ?string $brokerageName;
 
     public ?Enum\BrokerageDetails\FirmType $firmType;
@@ -32,11 +30,4 @@ final class BrokerageDetailsType extends DataTransferObject
     public ?PrivacyOfficerType $privacyOfficer;
 
     public ?CRBType $CRB;
-
-    public function attributes(): array
-    {
-        return [
-            'UniqueID',
-        ];
-    }
 }

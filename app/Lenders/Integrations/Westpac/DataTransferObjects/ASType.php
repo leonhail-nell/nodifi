@@ -10,8 +10,6 @@ use Carbon\CarbonInterface;
 
 final class ASType extends DataTransferObject
 {
-    public string $UniqueID;
-
     public ?YesNo $guarantor;
 
     public ?YesNo $guarantorSecurityProvided;
@@ -25,11 +23,4 @@ final class ASType extends DataTransferObject
     public ?CarbonInterface $dateOfAllMonies;
 
     public ?Money $limitOfAllMonies;
-
-    public function attributes(): array
-    {
-        return [
-            'UniqueID',
-        ];
-    }
 }

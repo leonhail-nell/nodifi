@@ -16,6 +16,7 @@ use App\Lenders\Integrations\Pepper\Commercial\SubmitApplication as SubmitPepper
 use App\Lenders\Integrations\Pepper\Consumer\SubmitApplication as SubmitPepperConsumer;
 use App\Lenders\Integrations\Plenti\SubmitApplication as SubmitPlenti;
 use App\Lenders\Integrations\SocietyOne\SubmitApplicationFactory as SubmitSocietyOne;
+use App\Lenders\Integrations\Westpac\SubmitApplication as SubmitWestpac;
 use App\Lenders\Integrations\Wisr\SubmitApplication as SubmitWisr;
 use App\Models\Application\Application;
 use App\Models\Application\Lender;
@@ -105,6 +106,7 @@ class PendingSubmission
             LenderSlug::MoneyPlace => SubmitMoneyPlace::class,
             LenderSlug::Money3 => SubmitMoney3::class,
             LenderSlug::Macquarie => SubmitMacquarie::class,
+            LenderSlug::Westpac, LenderSlug::Capital => SubmitWestpac::class,
             default => throw LenderSubmissionException::unhandledLender($this->lender->name),
         };
     }
@@ -123,6 +125,7 @@ class PendingSubmission
             LenderSlug::Wisr => SubmitWisr::class,
             LenderSlug::MoneyPlace => SubmitMoneyPlace::class,
             LenderSlug::Macquarie => SubmitMacquarie::class,
+            LenderSlug::Westpac, LenderSlug::Capital => SubmitWestpac::class,
             default => throw LenderSubmissionException::unhandledLender($this->lender->name),
         };
     }

@@ -6,13 +6,13 @@ namespace App\Lenders\Integrations\Westpac\DataTransferObjects;
 
 use App\Enums\YesNo;
 use App\Lenders\Integrations\Westpac\Enum;
+use App\Models\Application\Loan;
+use App\Nodifi\ModelStore;
 use App\Nodifi\Money\Money;
 use Carbon\CarbonInterface;
 
 final class LoanType extends DataTransferObject
 {
-    public string $UniqueID;
-
     public ?Enum\Loan\FinanceType $financeType;
 
     public ?string $deedOfNovation;
@@ -97,10 +97,21 @@ final class LoanType extends DataTransferObject
 
     public ?YesNo $isBuyBack;
 
-    public function attributes(): array
+    public static function fromLoan(Loan $loan): self
     {
-        return [
-            'UniqueID',
-        ];
+        return new self([
+            'UniqueID' => ModelStore::remember($loan),
+            'financeType' => $loan->lender?->westpac->financeType ?: Enum\Loan\FinanceType::fromNodifi($loan->loan_type),
+            'totalLoanTerm' => LoanTermType::fromLoan($loan),
+            'interestRate' => InterestRateType::fromLoan($loan),
+            'paymentPeriod' => PaymentPeriodType::fromLoan($loan),
+            'summary' => SummaryType::fromLoan($loan),
+            'feesList' => FeesListType::fromLoan($loan),
+        ]);
+    }
+
+    public function toArray(): array
+    {
+        return array_filter(array_of_strings(parent::toArray()));
     }
 }
