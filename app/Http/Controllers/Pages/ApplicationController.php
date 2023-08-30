@@ -13,6 +13,7 @@ use App\Data\Applications\AssetData;
 use App\Data\Applications\ExpenseData;
 use App\Data\Applications\IncomeData;
 use App\Data\Applications\LiabilityData;
+use App\Data\Applications\LoanData;
 use App\Data\Applications\OccupancyData;
 use App\Data\Applications\PersonData;
 use App\Data\Applications\PurchaseData;
@@ -207,6 +208,47 @@ class ApplicationController extends Controller
         return Inertia::render('Applications/ReferencesPage', [
             'application' => collect(ApplicationData::from($application))
                 ->put('references', ReferenceData::collection($application->references)),
+        ]);
+    }
+
+    public function services(Application $application)
+    {
+        $application->load([
+            'assets.kind',
+            'assets.people',
+            'assets.liabilities.kind',
+            'assets.expenses.kind',
+            'incomes.kind',
+            'expenses.kind',
+            'expenses.people',
+
+        ]);
+
+        return Inertia::render('Applications/ServicesPage', [
+            'application' => collect(ApplicationData::from($application))
+                ->put('assets', $application->assets->map(fn ($asset) => collect(AssetData::from($asset))
+                    ->put('liabilities', LiabilityData::collection($asset->liabilities))
+                    ->put('expenses', ExpenseData::collection($asset->expenses))
+                ))
+                ->put('incomes', $application->incomes->map(fn ($income) => collect(IncomeData::from($income))
+                    ->put('people', PersonData::collection($income->people))
+                ))
+                ->put('expenses', $application->expenses->map(fn ($expense) => collect(ExpenseData::from($expense))
+                    ->put('people', PersonData::collection($expense->people))
+                    ->put('totalExpenses', TotalExpensesData::from($application))
+                )),
+        ]);
+    }
+
+    public function loanDetails(Application $application)
+    {
+        $application->load([
+            'loan.kind',
+        ]);
+
+        return Inertia::render('Applications/LoanDetailsPage', [
+            'application' => collect(ApplicationData::from($application))
+                ->put('loan', LoanData::from($application->loan)),
         ]);
     }
 

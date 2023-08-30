@@ -62,12 +62,12 @@ export function useApplicationTabs(guid: string): UseApplicationTabs {
     {
       icon: Squares2X2Icon,
       label: ApplicationPages.Servicing,
-      route: route('inertia.applications.assets', guid),
+      route: route('inertia.applications.services', guid),
     },
     {
       icon: InboxIcon,
       label: ApplicationPages.LoanDetails,
-      route: route('inertia.applications.assets', guid),
+      route: route('inertia.applications.loan-details', guid),
     },
   ]);
 

@@ -3,6 +3,7 @@ import { ApplicationActions, ColumnItem, Tabs, Title } from '@/Components';
 import { useApplicationTabs } from '@/Composables';
 import { ApplicationPages } from '@/Constants';
 import { Head } from '@inertiajs/vue3';
+import Chip from 'primevue/chip';
 import Column from 'primevue/column';
 import DataTable from 'primevue/datatable';
 
@@ -31,6 +32,12 @@ const { applicationTabs, selectedTab } = useApplicationTabs(props.application.gu
 
         <div class="col-span-4 mt-6">
           <DataTable :value="application.references">
+            <template #empty>
+              <div class="flex justify-center">
+                <Chip label="No references found" />
+              </div>
+            </template>
+
             <Column header="Relationship">
               <template #body="{ data }">
                 <ColumnItem :value="data.relationship" />

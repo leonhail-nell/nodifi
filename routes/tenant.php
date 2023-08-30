@@ -77,6 +77,8 @@ Route::middleware(['universal', 'tenant', 'web'])->group(function () {
             Route::get('applications/{application:guid}/expenses', [ApplicationController::class, 'expenses'])->name('applications.expenses');
             Route::get('applications/{application:guid}/purchases', [ApplicationController::class, 'purchases'])->name('applications.purchases');
             Route::get('applications/{application:guid}/references', [ApplicationController::class, 'references'])->name('applications.references');
+            Route::get('applications/{application:guid}/services', [ApplicationController::class, 'services'])->name('applications.services');
+            Route::get('applications/{application:guid}/loan-details', [ApplicationController::class, 'loanDetails'])->name('applications.loan-details');
 
             // Settings.
             Route::name('settings.')->group(function () {

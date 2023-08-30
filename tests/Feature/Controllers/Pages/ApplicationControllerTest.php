@@ -294,6 +294,39 @@ class ApplicationControllerTest extends TenantedTestCase
             );
     }
 
+    /** @test */
+    public function it_returns_ok_and_renders_references_page_on_initial_load()
+    {
+        $application = Application::factory()->consumerJoint()->create();
+
+        $this->actingAs($this->resolveActor('admin'))
+            ->get(route('inertia.applications.references', [
+                'application' => $application->guid,
+            ]))
+            ->assertOk()
+            ->assertInertia(fn (AssertableInertia $page) => $page
+                ->component('Applications/ReferencesPage')
+                ->has('application')
+                ->has('application.references'));
+    }
+
+    /** @test */
+    public function it_returns_ok_and_renders_loan_details_page_on_initial_load()
+    {
+        $application = Application::factory()->consumerJoint()->withLoan()->create();
+
+        $this->actingAs($this->resolveActor('admin'))
+            ->get(route('inertia.applications.loan-details', [
+                'application' => $application->guid,
+            ]))
+            ->assertOk()
+            ->assertInertia(fn (AssertableInertia $page) => $page
+                ->component('Applications/LoanDetailsPage')
+                ->has('application')
+                ->has('application.loan')
+            );
+    }
+
     /**
      * @test
      */

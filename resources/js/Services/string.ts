@@ -34,14 +34,6 @@ export function convertMonthsToYearsAndMonths(m?: number | null): string {
   );
 }
 
-export function formatAddress(address: App.Data.Applications.AddressData): string {
-  if (!address) return '-';
-
-  return `${address.streetNumber ? address.streetNumber : ''} ${address.streetName ? address.streetName : ''} ${
-    address.suburb + ','
-  } ${address.state + ','} ${address.country + ','} ${address.postcode}`;
-}
-
 /**
  * Returns the characters after the first occurrence of a string.
  */

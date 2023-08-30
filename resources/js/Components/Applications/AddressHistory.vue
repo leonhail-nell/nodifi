@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { convertMonthsToYearsAndMonths, formatAddress, formatDate } from '@/Services/string';
+import { convertMonthsToYearsAndMonths, formatDate } from '@/Services/string';
 import Chip from 'primevue/chip';
 import Column from 'primevue/column';
 import ColumnGroup from 'primevue/columngroup';
@@ -27,7 +27,7 @@ const OccupancySituation = {
       <Column field="residentialSituation" header="Situation"></Column>
       <Column field="address" header="Address">
         <template #body="{ data }">
-          {{ formatAddress(data.address) }}
+          {{ data.address }}
         </template>
       </Column>
       <Column field="startDate" header="Start Date">

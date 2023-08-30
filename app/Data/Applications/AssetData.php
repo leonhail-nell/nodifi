@@ -15,7 +15,7 @@ class AssetData extends Data
     public function __construct(
         public int $id,
         public ?KindData $kind,
-        public ?AddressData $address,
+        public string $address,
         public string $description,
         public string $descriptionOther,
         public ?FinancialInstitution $financialInstitution,
@@ -35,7 +35,7 @@ class AssetData extends Data
         return new self(
             $asset->id,
             KindData::tryFrom($asset->kind),
-            AddressData::tryFrom($asset->address),
+            $asset->address?->fullAddress() ?: '',
             $asset->description ?: '',
             $asset->description_other ?: '',
             FinancialInstitution::tryFrom($asset->financial_institution),

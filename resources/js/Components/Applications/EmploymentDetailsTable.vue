@@ -1,9 +1,8 @@
 <script setup lang="ts">
 import { ColumnItem, GridItem } from '@/Components';
 import { IncomeConfiguration, IncomeDetails, IncomeRows, IncomeSituations } from '@/Constants';
-import { convertMonthsToYearsAndMonths, formatAddress, formatDate } from '@/Services/string';
-import type { IncomeConfigurationType } from '@/Types';
-import { NodifiEnumKindsIncome } from '@/Types';
+import { convertMonthsToYearsAndMonths, formatDate } from '@/Services/string';
+import { NodifiEnumKindsIncome, type KeyOfIncomeConfiguration } from '@/Types';
 import Chip from 'primevue/chip';
 import Column from 'primevue/column';
 import DataTable from 'primevue/datatable';
@@ -20,15 +19,15 @@ const expandedRows = ref([]);
 const isPrevious =
   props.items[DEFAULT_INDEX]?.endDate && props.items[DEFAULT_INDEX]?.incomeSituation !== IncomeSituations.Current;
 
-const showRowItem = (kind: IncomeConfigurationType, item: string) => {
-  const configObj = IncomeConfiguration[kind];
+const showRowItem = (key: KeyOfIncomeConfiguration, item: string) => {
+  const configObj = IncomeConfiguration[key];
   const config: string[] = configObj?.rows || [];
 
   return config.includes(item);
 };
 
-const showDetailItem = (kind: IncomeConfigurationType, item: string) => {
-  const configObj = IncomeConfiguration[kind];
+const showDetailItem = (key: KeyOfIncomeConfiguration, item: string) => {
+  const configObj = IncomeConfiguration[key];
   const config: string[] = (configObj?.details as string[]) || [];
 
   return config.includes(item);
@@ -174,7 +173,7 @@ const showDetailItem = (kind: IncomeConfigurationType, item: string) => {
           <GridItem
             v-if="showDetailItem(income.data.kind.id, IncomeDetails.IncomeAddress)"
             title="Business Address"
-            :value="formatAddress(income.data.address)"
+            :value="income.data.address"
           />
           <GridItem
             v-if="showDetailItem(income.data.kind.id, IncomeDetails.NetIncome)"
@@ -199,7 +198,7 @@ const showDetailItem = (kind: IncomeConfigurationType, item: string) => {
           <GridItem
             v-if="showDetailItem(income.data.kind.id, IncomeDetails.IncomeAddress)"
             title="Address"
-            :value="formatAddress(income.data.address)"
+            :value="income.data.address"
           />
           <GridItem
             v-if="showDetailItem(income.data.kind.id, IncomeDetails.EmploymentContactPerson) && !isPrevious"

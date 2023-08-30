@@ -43,7 +43,7 @@ const isSelected = (personId: number) => props.selected.id === personId;
           </div>
           <Badge
             v-if="person.parentPartKind"
-            class="border border-white"
+            class="border border-white !leading-5"
             :class="isSelected(person.id) && 'border border-white'"
             :value="person.parentPartKind?.name"
           ></Badge>

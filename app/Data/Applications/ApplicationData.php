@@ -9,7 +9,9 @@ use App\Models\Application\Application;
 use App\Nodifi\Enum\Values\ApplicationStage;
 use App\Nodifi\Enum\Values\ApplicationStatus;
 use App\Nodifi\Enum\Values\ApplicationTarget;
+use App\Nodifi\Enum\Values\ApplicationType;
 use App\Nodifi\Enum\Values\AppLoanType;
+use App\Nodifi\Money\Money;
 use App\Nodifi\Support\SumOfExpenses;
 use DateTimeImmutable;
 use Spatie\LaravelData\Data;
@@ -25,6 +27,8 @@ class ApplicationData extends Data
         public string $ownerName,
         public string $name,
         public ?AppLoanType $type,
+        public ?ApplicationType $applicationType,
+        public bool $isCommercial,
         public string $referralType,
         public string $referralNumber,
         public string $activeLender,
@@ -42,6 +46,8 @@ class ApplicationData extends Data
         public MoneyData $totalBorrowed,
         public MoneyData $totalOwing,
         public MoneyData $totalMonthlyExpenses,
+        public MoneyData $totalMonthlyIncome,
+        public MoneyData $totalMonthlySurplus,
     ) {
     }
 
@@ -56,6 +62,8 @@ class ApplicationData extends Data
             $application->owner?->name ?: '',
             $application->applicationName() ?: sprintf('Application #%s', $application->id),
             $application->calculation?->app_loan_type,
+            $application->calculation?->application_type,
+            $application->isCommercial(),
             $application->getSalesforceReferralTypeAttribute(),
             $application->getActiveAssisterSubmission()?->referralNumber ?: '',
             $application->getActiveLenderSubmission()?->lender?->slug ?: '',
@@ -73,6 +81,12 @@ class ApplicationData extends Data
             MoneyData::from($application->liabilities->sum('amount_financed')),
             MoneyData::from($application->liabilities->sum('amount_owing')),
             MoneyData::from(SumOfExpenses::make($application->expenses)->monthlyHouseholdExpenses()),
+            MoneyData::from($application->incomes->sum('net_monthly_amount')),
+            MoneyData::from(
+                Money::make($application->incomes->sum('net_monthly_amount'), 'AUD')
+                    ->minus(SumOfExpenses::make($application->expenses)->monthlyHouseholdExpenses())
+                    ->toFloat()
+            )
         );
     }
 }

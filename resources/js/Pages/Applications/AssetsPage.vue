@@ -12,8 +12,7 @@ import {
 } from '@/Constants';
 import { currencyFormat } from '@/Services/currency';
 import { parseAssetsData } from '@/Services/data';
-import { formatAddress } from '@/Services/string';
-import { type ApplicationConfiguration, type AssetsConfigurationType } from '@/Types';
+import { type ApplicationConfiguration, type KeyOfAssetsConfiguration } from '@/Types';
 import { Head } from '@inertiajs/vue3';
 import Badge from 'primevue/badge';
 import Checkbox from 'primevue/checkbox';
@@ -24,19 +23,23 @@ import DataTable from 'primevue/datatable';
 import Row from 'primevue/row';
 import { ref } from 'vue';
 
+type PersonData = App.Data.Applications.PersonData & {
+  assets: App.Data.Applications.AssetData[];
+  liabilities: App.Data.Applications.LiabilityData[];
+  expenses: App.Data.Applications.ExpenseData[];
+};
+
+type PeopleData = PersonData[];
+
+type ApplicationData = App.Data.Applications.ApplicationData & {
+  assets: App.Data.Applications.AssetData[];
+  liabilities: App.Data.Applications.LiabilityData[];
+  expenses: App.Data.Applications.ExpenseData[];
+};
+
 const props = defineProps<{
-  people: Array<
-    App.Data.Applications.PersonData & {
-      assets: App.Data.Applications.AssetData[];
-      liabilities: App.Data.Applications.LiabilityData[];
-      expenses: App.Data.Applications.ExpenseData[];
-    }
-  >;
-  application: App.Data.Applications.ApplicationData & {
-    assets: App.Data.Applications.AssetData[];
-    liabilities: App.Data.Applications.LiabilityData[];
-    expenses: App.Data.Applications.ExpenseData[];
-  };
+  people: PeopleData;
+  application: ApplicationData;
 }>();
 
 const DEFAULT_INDEX = 0;
@@ -45,20 +48,20 @@ const { applicationTabs, selectedTab } = useApplicationTabs(props.application.gu
 
 const expandedRows = ref([]);
 
-const selectedPerson = ref(props.application || props.people[DEFAULT_INDEX]);
+const selectedPerson = ref(props.people.length > 1 ? props.application : (props.people[DEFAULT_INDEX] as PersonData));
 
 const checkPaidOut = (liabilities: App.Data.Applications.LiabilityData[]): boolean =>
   liabilities?.some((l) => !l.toBePaidOut);
 
-const showRowItem = (kind: AssetsConfigurationType, item: string) => {
-  const configObj = AssetsConfiguration[kind];
+const showRowItem = (key: KeyOfAssetsConfiguration, item: string) => {
+  const configObj = AssetsConfiguration[key];
   const config: string[] = configObj?.rows || [];
 
   return config.includes(item);
 };
 
-const showChildRowItem = (category: AssetsConfigurationType, kind: string, item: string) => {
-  const configObj = AssetsConfiguration[category]?.details as ApplicationConfiguration;
+const showChildRowItem = (key: KeyOfAssetsConfiguration, kind: string, item: string) => {
+  const configObj = AssetsConfiguration[key]?.details as ApplicationConfiguration;
   const config: string[] = configObj[kind]?.rows || [];
 
   return config.includes(item);
@@ -178,7 +181,7 @@ const showChildRowItem = (category: AssetsConfigurationType, kind: string, item:
                     <ColumnItem :value="data.kind.name" />
                     <ColumnItem
                       v-if="data.address && showChildRowItem(item.data.title, data.kind.id, AssetRows.Address)"
-                      :value="formatAddress(data.address)"
+                      :value="data.address"
                     />
                     <ColumnItem
                       v-if="showChildRowItem(item.data.title, data.kind.id, AssetRows.Make)"
