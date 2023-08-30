@@ -42,6 +42,7 @@ abstract class SubmissionScenarioSeeder extends Seeder
             $this->owner = $user ?: $this->createUserWithConnector($target);
             $this->application = tap($this->createApplication(), function (Models\Application $application) {
                 $application->owner()->associate($this->owner->id)->save();
+                $application->users()->attach($this->owner);
             });
             $this->loan = tap($this->createLoan(), function (Models\Loan $loan) {
                 $loan->actualLender()->associate($this->lender)->save();

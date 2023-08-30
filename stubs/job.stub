@@ -4,11 +4,12 @@ declare(strict_types=1);
 
 namespace {{ namespace }};
 
+use App\Jobs\Concerns\TagsJobs;
 use Illuminate\Foundation\Bus\Dispatchable;
 
 class {{ class }}
 {
-    use Dispatchable;
+    use Dispatchable, TagsJobs;
 
     public function __construct()
     {

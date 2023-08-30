@@ -11,9 +11,13 @@ abstract class BasePolicy
 
     protected array $superUsers = [
         'michael.dyrynda@nodifi.com.au',
+        'michael.dyrynda@lmg.broker',
         'sam.greenwood@nodifi.com.au',
+        'sam.greenwood@lmg.broker',
         'admin.developer@nodifi.com.au',
+        'admin.developer@lmg.broker',
         'dave.longbottom@nodifi.com.au',
+        'dave.longbottom@lmg.broker',
     ];
 
     /**

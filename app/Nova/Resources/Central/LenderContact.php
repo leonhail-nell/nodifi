@@ -1,8 +1,11 @@
 <?php
 
-namespace App\Nova;
+declare(strict_types=1);
+
+namespace App\Nova\Resources\Central;
 
 use App\Models\Central\LenderContact as LenderContactModel;
+use App\Nova\Resource;
 use Laravel\Nova\Fields\BelongsTo;
 use Laravel\Nova\Fields\Email;
 use Laravel\Nova\Fields\FormData;

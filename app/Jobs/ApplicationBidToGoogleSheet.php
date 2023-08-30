@@ -2,6 +2,7 @@
 
 namespace App\Jobs;
 
+use App\Jobs\Concerns\TagsJobs;
 use App\Models\Application\Application;
 use Google\Client;
 use Google\Service\Sheets;
@@ -15,7 +16,7 @@ use Illuminate\Support\Facades\App;
 
 class ApplicationBidToGoogleSheet implements ShouldQueue
 {
-    use Dispatchable, InteractsWithQueue, Queueable, SerializesModels;
+    use Dispatchable, InteractsWithQueue, Queueable, SerializesModels, TagsJobs;
 
     public Application $application;
 

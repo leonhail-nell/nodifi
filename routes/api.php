@@ -105,7 +105,7 @@ Route::middleware([
                 Route::post('abn-lookup', [AbnController::class, 'run'])->name('run-abn-lookup');
 
                 Route::middleware('feature:broker_bible')->prefix('broker-bible')->group(function () {
-                    Route::get('/{appendix?}', BrokerBibleController::class)->name('run-broker-bible');
+                    Route::get('/{appendix?}/{for?}', BrokerBibleController::class)->name('run-broker-bible');
                 });
 
                 Route::resource('connector-types', ConnectorTypesController::class)->only('index');

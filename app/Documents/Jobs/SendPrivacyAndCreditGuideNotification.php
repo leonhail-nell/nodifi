@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Documents\Jobs;
 
+use App\Jobs\Concerns\TagsJobs;
 use App\Models\Application as Models;
 use App\SMS\SMS;
 use Illuminate\Bus\Queueable;
@@ -17,10 +18,7 @@ use Vinkla\Hashids\Facades\Hashids;
 
 class SendPrivacyAndCreditGuideNotification implements ShouldQueue
 {
-    use Dispatchable,
-        InteractsWithQueue,
-        Queueable,
-        SerializesModels;
+    use Dispatchable, InteractsWithQueue, Queueable, SerializesModels, TagsJobs;
 
     private readonly ?Models\PrivacyDisclosure $privacyDisclosure;
 

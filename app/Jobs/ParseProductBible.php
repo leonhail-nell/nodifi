@@ -2,6 +2,7 @@
 
 namespace App\Jobs;
 
+use App\Jobs\Concerns\TagsJobs;
 use App\Models\Central\Lender;
 use App\Nodifi\BrokerBible\Parser;
 use Illuminate\Bus\Queueable;
@@ -13,7 +14,7 @@ use Illuminate\Support\Arr;
 
 class ParseProductBible implements ShouldQueue
 {
-    use Dispatchable, InteractsWithQueue, Queueable, SerializesModels;
+    use Dispatchable, InteractsWithQueue, Queueable, SerializesModels, TagsJobs;
 
     protected Parser $parser;
 

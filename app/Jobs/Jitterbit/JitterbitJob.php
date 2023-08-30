@@ -3,6 +3,7 @@
 namespace App\Jobs\Jitterbit;
 
 use App\Jitterbit;
+use App\Jobs\Concerns\TagsJobs;
 use Config;
 use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldQueue;
@@ -12,10 +13,7 @@ use Illuminate\Queue\SerializesModels;
 
 class JitterbitJob implements ShouldQueue
 {
-    use Dispatchable,
-        InteractsWithQueue,
-        Queueable,
-        SerializesModels;
+    use Dispatchable, InteractsWithQueue, Queueable, SerializesModels, TagsJobs;
 
     public $timeout = 300;
 

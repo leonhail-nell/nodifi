@@ -4,6 +4,7 @@ namespace App\Jobs\Salesforce;
 
 use App\Http\Helpers\DataHelpers;
 use App\Http\Helpers\LeadRelatedDataHelpers as Helpers;
+use App\Jobs\Concerns\TagsJobs;
 use App\Models\Application\Lead;
 use App\Nodifi\Enum\Values\Form;
 use App\Nodifi\SalesforcePush;
@@ -22,7 +23,7 @@ use Throwable;
 
 class LeadCompleted extends SalesforcePush implements ShouldQueue
 {
-    use Dispatchable, InteractsWithQueue, Queueable, SerializesModels;
+    use Dispatchable, InteractsWithQueue, Queueable, SerializesModels, TagsJobs;
 
     public function __construct($event)
     {

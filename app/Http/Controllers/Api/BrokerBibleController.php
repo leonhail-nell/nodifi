@@ -18,10 +18,14 @@ class BrokerBibleController
             'You do not have permission to access this resource.'
         );
 
-        EventLog::log('knowledge.view', ['appendices' => $request->appendix]);
+        EventLog::log('knowledge.view', [
+            'appendices' => $request->appendix,
+            'for' => $request->for,
+        ]);
 
         return LenderResource::collection(
             Lender::active()
+                ->filterFor($request->for)
                 ->forAppendices($request->appendix)
                 ->orderBy('name')
                 ->get()

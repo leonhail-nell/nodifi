@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Jobs\Salesforce;
 
+use App\Jobs\Concerns\TagsJobs;
 use App\Models\Application\AssisterSubmission;
 use App\Models\Flex\FlowStatus;
 use App\Models\Salesforce\Lead;
@@ -19,10 +20,7 @@ use RuntimeException;
 
 class UpdateSalesforceLeadFields implements ShouldQueue
 {
-    use Dispatchable,
-        InteractsWithQueue,
-        Queueable,
-        SerializesModels;
+    use Dispatchable, InteractsWithQueue, Queueable, SerializesModels, TagsJobs;
 
     private readonly ?AssisterSubmission $assisterSubmission;
 

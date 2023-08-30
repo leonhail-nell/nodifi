@@ -8,6 +8,7 @@ use App\Box\Box;
 use App\Documents\CreditProposalDisclosureDocument;
 use App\Documents\DataTransferObjects\Applicant;
 use App\Documents\Exceptions\DocumentGenerationFailed;
+use App\Jobs\Concerns\TagsJobs;
 use App\Models\Application as Models;
 use App\Models\Salesforce\Partner;
 use App\Models\Salesforce\Relationship;
@@ -21,7 +22,7 @@ use Illuminate\Support\Facades\Date;
 
 class CreateCreditProposalDisclosure implements ShouldQueue
 {
-    use Dispatchable, InteractsWithQueue, Queueable, SerializesModels;
+    use Dispatchable, InteractsWithQueue, Queueable, SerializesModels, TagsJobs;
 
     /** @var \App\Documents\DataTransferObjects\Applicant[] */
     public readonly array $applicants;

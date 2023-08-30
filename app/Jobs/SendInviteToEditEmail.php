@@ -3,6 +3,7 @@
 namespace App\Jobs;
 
 use App\Http\Controllers\EmailController;
+use App\Jobs\Concerns\TagsJobs;
 use App\Traits\EmailData;
 use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldQueue;
@@ -14,8 +15,7 @@ use Illuminate\Support\Facades\Log;
 
 class SendInviteToEditEmail implements ShouldQueue
 {
-    use Dispatchable, InteractsWithQueue, Queueable, SerializesModels;
-    use EmailData;
+    use Dispatchable, InteractsWithQueue, Queueable, SerializesModels, EmailData, TagsJobs;
 
     const DEFAULT_TEMPLATE_PATH = 'emails.templates.users.applicant.invite-to-edit';
 

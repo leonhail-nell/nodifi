@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Jobs;
 
+use App\Jobs\Concerns\TagsJobs;
 use App\Models\Application\KycLookup;
 use App\Nodifi\Enum\Kyc\LookupStatus;
 use App\Nodifi\Enum\Kyc\SimpleKyc\ApplicationResponseType;
@@ -17,7 +18,7 @@ use Illuminate\Support\Facades\Date;
 
 class CreateSimpleKycApplication implements ShouldQueue
 {
-    use Dispatchable, InteractsWithQueue, Queueable, SerializesModels;
+    use Dispatchable, InteractsWithQueue, Queueable, SerializesModels, TagsJobs;
 
     public function __construct(
         public KycLookup $kycLookup

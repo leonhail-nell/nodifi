@@ -8,6 +8,7 @@ use App\Box\Box;
 use App\Documents\CreditGuideAndQuote;
 use App\Documents\Exceptions\DocumentGenerationFailed;
 use App\Documents\PrivacyDisclosure;
+use App\Jobs\Concerns\TagsJobs;
 use App\Models\Application as Models;
 use App\Models\Salesforce\Partner;
 use App\Models\Salesforce\Relationship;
@@ -21,10 +22,7 @@ use Illuminate\Support\Facades\Date;
 
 class CreatePrivacyAndCreditGuide implements ShouldQueue
 {
-    use Dispatchable,
-        InteractsWithQueue,
-        Queueable,
-        SerializesModels;
+    use Dispatchable, InteractsWithQueue, Queueable, SerializesModels, TagsJobs;
 
     private readonly Models\Application $application;
 

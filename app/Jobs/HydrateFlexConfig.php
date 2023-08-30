@@ -2,6 +2,7 @@
 
 namespace App\Jobs;
 
+use App\Jobs\Concerns\TagsJobs;
 use App\Models\Flex\Flow;
 use App\Tenant;
 use Database\Seeders\Flex\V1\FlexSeeder;
@@ -15,7 +16,7 @@ use Illuminate\Support\Facades\Artisan;
 
 class HydrateFlexConfig implements ShouldQueue
 {
-    use Dispatchable, InteractsWithQueue, Queueable, SerializesModels;
+    use Dispatchable, InteractsWithQueue, Queueable, SerializesModels, TagsJobs;
 
     public function __construct(public Tenant $tenant)
     {

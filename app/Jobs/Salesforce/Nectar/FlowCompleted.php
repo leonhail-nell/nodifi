@@ -3,6 +3,7 @@
 namespace App\Jobs\Salesforce\Nectar;
 
 use App\Events\Application\Submitted as AppSubmitted;
+use App\Jobs\Concerns\TagsJobs;
 use App\Nodifi\Salesforce\DataTransferObjects\Nectar\SalesforceOpportunity;
 use App\Nodifi\SalesforcePush;
 use App\Traits\EmailData;
@@ -17,7 +18,7 @@ use Throwable;
 
 class FlowCompleted extends SalesforcePush implements ShouldQueue
 {
-    use Dispatchable, EmailData, InteractsWithQueue, Queueable, SerializesModels;
+    use Dispatchable, EmailData, InteractsWithQueue, Queueable, SerializesModels, TagsJobs;
 
     protected SalesforceOpportunity $opportunity;
 

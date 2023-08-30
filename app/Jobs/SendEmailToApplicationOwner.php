@@ -3,6 +3,7 @@
 namespace App\Jobs;
 
 use App\Http\Controllers\EmailController;
+use App\Jobs\Concerns\TagsJobs;
 use App\Models\Application\Application;
 use App\Models\Flex\Flow;
 use App\User;
@@ -16,7 +17,7 @@ use Illuminate\Support\Facades\Auth;
 
 class SendEmailToApplicationOwner implements ShouldQueue
 {
-    use Dispatchable, InteractsWithQueue, Queueable, SerializesModels;
+    use Dispatchable, InteractsWithQueue, Queueable, SerializesModels, TagsJobs;
 
     /**
      * Create a new job instance.

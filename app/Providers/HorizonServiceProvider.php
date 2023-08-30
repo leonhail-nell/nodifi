@@ -7,11 +7,6 @@ use Laravel\Horizon\HorizonApplicationServiceProvider;
 
 class HorizonServiceProvider extends HorizonApplicationServiceProvider
 {
-    protected array $superUsers = [
-        'michael.dyrynda@nodifi.com.au',
-        'sam.greenwood@nodifi.com.au',
-    ];
-
     /**
      * Bootstrap any application services.
      */
@@ -27,6 +22,6 @@ class HorizonServiceProvider extends HorizonApplicationServiceProvider
      */
     protected function gate(): void
     {
-        Gate::define('viewHorizon', fn ($user) => in_array($user->email, $this->superUsers));
+        Gate::define('viewHorizon', fn ($user) => $user->hasRole('admin'));
     }
 }

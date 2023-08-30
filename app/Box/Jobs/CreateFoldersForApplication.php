@@ -3,6 +3,7 @@
 namespace App\Box\Jobs;
 
 use App\Box\Box;
+use App\Jobs\Concerns\TagsJobs;
 use App\Models\Application\Application;
 use App\Models\Application\Box as BoxModel;
 use Exception;
@@ -16,10 +17,7 @@ use Illuminate\Support\Str;
 
 class CreateFoldersForApplication implements ShouldQueue
 {
-    use Dispatchable,
-        InteractsWithQueue,
-        Queueable,
-        SerializesModels;
+    use Dispatchable, InteractsWithQueue, Queueable, SerializesModels, TagsJobs;
 
     public function __construct(
         protected Application $application,

@@ -1,8 +1,11 @@
 <?php
 
-namespace App\Nova;
+declare(strict_types=1);
+
+namespace App\Nova\Resources\Central;
 
 use App\Models\Central\Lender as LenderModel;
+use App\Nova\Resource;
 use Laravel\Nova\Fields\Boolean;
 use Laravel\Nova\Fields\BooleanGroup;
 use Laravel\Nova\Fields\Date;
@@ -62,9 +65,11 @@ class Lender extends Resource
                 'Prime' => 'Prime',
             ]),
             Text::make('Box Folder ID')->help('The ID of the Box Folder for Lender Hub Documents.'),
-            HasMany::make('Lender Contacts', 'contacts'),
-            HasMany::make('Facets'),
+            HasMany::make('Lender Contacts', 'contacts', LenderContact::class),
+            HasMany::make('Facets', resource: Facet::class),
             Boolean::make('Centrelink Only'),
+            Boolean::make('Show in Knowledge'),
+            Boolean::make('Show in Lender Hub'),
             Date::make('Active From'),
             Date::make('Active To'),
         ];

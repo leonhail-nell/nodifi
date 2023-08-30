@@ -3,11 +3,12 @@
 namespace App\Providers;
 
 use App\Http\Middleware\PreventAccessFromTenantDomains;
-use App\Nova\Application;
 use App\Nova\Dashboards\Main;
-use App\Nova\Lender;
-use App\Nova\Tenant;
+use App\Nova\Resources\Central\Lender;
+use App\Nova\Resources\Central\Tenant;
+use App\Nova\Resources\Tenant\Application;
 use App\Nova\User;
+use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Gate;
 use Laravel\Nova\Menu\MenuItem;
 use Laravel\Nova\Menu\MenuSection;
@@ -45,7 +46,6 @@ class NovaServiceProvider extends NovaApplicationServiceProvider
 
             $tenant = [
                 MenuSection::resource(Application::class)->icon('cash'),
-
             ];
 
             $base = [
@@ -102,9 +102,11 @@ class NovaServiceProvider extends NovaApplicationServiceProvider
      */
     public function tools(): array
     {
-        return [
-            new NovaTwoFactor(),
-        ];
+        return collect()
+            ->unless(tenancy()->initialized, fn (Collection $tools) => $tools->merge([
+                new NovaTwoFactor(),
+            ]))
+            ->all();
     }
 
     /**
@@ -112,5 +114,17 @@ class NovaServiceProvider extends NovaApplicationServiceProvider
      */
     public function register(): void
     {
+    }
+
+    protected function resources()
+    {
+        Nova::resourcesIn(match (true) {
+            tenancy()->initialized => app_path('Nova/Resources/Tenant'),
+            default => app_path('Nova/Resources/Central'),
+        });
+
+        Nova::resources([
+            User::class,
+        ]);
     }
 }

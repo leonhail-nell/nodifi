@@ -1,8 +1,11 @@
 <?php
 
-namespace App\Nova;
+declare(strict_types=1);
+
+namespace App\Nova\Resources\Central;
 
 use App\Models\Central\LenderFacet as LenderFacetModel;
+use App\Nova\Resource;
 use Illuminate\Support\Str;
 use Laravel\Nova\Fields\BelongsTo;
 use Laravel\Nova\Fields\Select;
@@ -46,7 +49,7 @@ class Facet extends Resource
     public function fields(NovaRequest $request): array
     {
         return [
-            BelongsTo::make('Lender'),
+            BelongsTo::make('Lender', resource: Lender::class),
             Select::make('Applicant Type')->options([
                 'Consumer' => 'Consumer',
                 'Commercial' => 'Commercial',

@@ -247,10 +247,40 @@ class LenderTest extends TestCase
         });
     }
 
+    /**
+     * @test
+     *
+     * @dataProvider filterForProvider
+     **/
+    public function it_filters_for_knowledge(string $key, ?string $filter, bool $show, bool $expected)
+    {
+        /** @var \App\Models\Central\Lender */
+        $lender = Lender::factory()->create([
+            $key => $show,
+        ]);
+
+        $this->assertSame($expected, Lender::filterFor($filter)->where('id', $lender->id)->exists());
+    }
+
     public function loanCategoryProvider(): iterable
     {
         yield 'prime' => ['prime', 'isPrime'];
         yield 'midprime' => ['midprime', 'isMidPrime'];
         yield 'subprime' => ['subprime', 'isSubPrime'];
+    }
+
+    public function filterForProvider(): array
+    {
+        return [
+            'Show - Knowledge' => ['show_in_knowledge', 'knowledge', true, true],
+            'Show - Knowledge (null filter)' => ['show_in_knowledge', null, true, true],
+            'Hide - Knowledge' => ['show_in_knowledge', 'knowledge', false, false],
+            'Hide - Knowledge (null filter)' => ['show_in_knowledge', null, false, false],
+
+            'Show - Lender Hub' => ['show_in_lender_hub', 'lender_hub', true, true],
+            'Show - Lender Hub (null filter)' => ['show_in_lender_hub', null, true, true],
+            'Hide - Lender Hub' => ['show_in_lender_hub', 'lender_hub', false, false],
+            'Hide - Lender Hub (null filter)' => ['show_in_lender_hub', null, false, false],
+        ];
     }
 }

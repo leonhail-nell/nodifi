@@ -2,36 +2,34 @@
 
 declare(strict_types=1);
 
-namespace App\Nova;
+namespace App\Nova\Resources\Central;
 
-use App\Models\Application\Application as ApplicationModel;
-use Laravel\Nova\Fields\Date;
+use App\Nova\Actions\Tenants\Delete;
+use App\Nova\Actions\Tenants\Flex;
+use App\Nova\Actions\Tenants\Migrate;
+use App\Nova\Actions\Tenants\Refresh;
+use App\Nova\Actions\Tenants\Seed;
+use App\Nova\Resource;
+use Laravel\Nova\Fields\HasMany;
 use Laravel\Nova\Fields\ID;
 use Laravel\Nova\Fields\Text;
 use Laravel\Nova\Http\Requests\NovaRequest;
 
-class Application extends Resource
+class Tenant extends Resource
 {
     /**
      * The model the resource corresponds to.
      *
-     * @var class-string<ApplicationModel>
+     * @var class-string<\App\Tenant>
      */
-    public static $model = ApplicationModel::class;
+    public static $model = \App\Tenant::class;
 
     /**
      * The single value that should be used to represent the resource when being displayed.
      *
      * @var string
      */
-    public static $title = 'application';
-
-    /**
-     * Indicates if the resource should be displayed in the sidebar.
-     *
-     * @var bool
-     */
-    public static $displayInNavigation = true;
+    public static $title = 'name';
 
     /**
      * The columns that should be searched.
@@ -39,25 +37,18 @@ class Application extends Resource
      * @var array
      */
     public static $search = [
-        'id', 'guid', 'owner',
+        'id', 'name',
     ];
 
     /**
      * Get the fields displayed by the resource.
-     *
-     * @param  \Laravel\Nova\Http\Requests\NovaRequest  $requests
      */
     public function fields(NovaRequest $request): array
     {
         return [
             ID::make()->sortable(),
-            Text::make('GUID')->readonly(),
-            Text::make('Owner', fn ($a) => $a->owner->name)->readonly()->filterable(),
-            Text::make('Status')->readonly(),
-            Text::make('Target')->readonly(),
-            Text::make('External Reference', 'source_external_reference'),
-            Date::make('Created At')->readonly()->filterable(),
-            Date::make('Updated At')->readonly()->filterable(),
+            Text::make('Name'),
+            HasMany::make('Domains', resource: Domain::class),
         ];
     }
 
@@ -90,6 +81,12 @@ class Application extends Resource
      */
     public function actions(NovaRequest $request): array
     {
-        return [];
+        return [
+            Migrate::make(),
+            Seed::make(),
+            Flex::make(),
+            Refresh::make(),
+            Delete::make(),
+        ];
     }
 }

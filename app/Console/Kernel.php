@@ -7,6 +7,7 @@ use App\Console\Commands\ExpirePrivacyDisclosures;
 use App\Console\Commands\SynchroniseProductBible;
 use Illuminate\Console\Scheduling\Schedule;
 use Illuminate\Foundation\Console\Kernel as ConsoleKernel;
+use Laravel\Horizon\Console\SnapshotCommand;
 
 class Kernel extends ConsoleKernel
 {
@@ -20,6 +21,8 @@ class Kernel extends ConsoleKernel
         $schedule->command(SynchroniseProductBible::class)->dailyAt('00:07')->timezone('Australia/Adelaide');
 
         $schedule->command(ExpirePrivacyDisclosures::class)->dailyAt('00:11')->timezone('Australia/Adelaide');
+
+        $schedule->command(SnapshotCommand::class)->everyFiveMinutes();
     }
 
     /**

@@ -3,6 +3,7 @@
 namespace App\Jobs\Salesforce\Nectar;
 
 use App\Events\Application\Submitted as AppSubmitted;
+use App\Jobs\Concerns\TagsJobs;
 use App\Nodifi\Salesforce\DataTransferObjects\Nectar\SalesforceLead;
 use App\Nodifi\SalesforcePush;
 use Illuminate\Bus\Queueable;
@@ -16,7 +17,7 @@ use Throwable;
 
 class LeadCompleted extends SalesforcePush implements ShouldQueue
 {
-    use Dispatchable, InteractsWithQueue, Queueable, SerializesModels;
+    use Dispatchable, InteractsWithQueue, Queueable, SerializesModels, TagsJobs;
 
     public function __construct($event)
     {

@@ -6,6 +6,7 @@ namespace App\Documents\Jobs;
 
 use App\Box\Box;
 use App\Box\DataTransferObjects\SignRequest;
+use App\Jobs\Concerns\TagsJobs;
 use App\Models\Application\Person;
 use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldQueue;
@@ -15,10 +16,7 @@ use Illuminate\Queue\SerializesModels;
 
 class MoveDocumentToPartnerFolder implements ShouldQueue
 {
-    use Dispatchable,
-        InteractsWithQueue,
-        Queueable,
-        SerializesModels;
+    use Dispatchable, InteractsWithQueue, Queueable, SerializesModels, TagsJobs;
 
     public function __construct(private readonly Person $person, private readonly SignRequest $request)
     {

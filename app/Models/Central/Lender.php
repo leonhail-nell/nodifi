@@ -32,6 +32,8 @@ class Lender extends Model
         'centrelink_only' => 'boolean',
         'applicant_types' => 'array',
         'loan_types' => 'array',
+        'show_in_knowledge' => 'boolean',
+        'show_in_lender_hub' => 'boolean',
         'active_from' => 'datetime',
         'active_to' => 'datetime',
     ];
@@ -94,6 +96,17 @@ class Lender extends Model
                         $query->whereRaw('? between `active_from` and `active_to`', [Date::now()]);
                     });
             });
+    }
+
+    public function scopeFilterFor(Builder $query, ?string $for = null): void
+    {
+        $query
+            ->when($for === 'knowledge', fn ($query) => $query->where('show_in_knowledge', true))
+            ->when($for === 'lender_hub', fn ($query) => $query->where('show_in_lender_hub', true))
+            ->when(
+                is_null($for),
+                fn ($query) => $query->where('show_in_knowledge', true)->orWhere('show_in_lender_hub', true),
+            );
     }
 
     public function scopeForAppendices(Builder $query, ?string $appendix = null): void

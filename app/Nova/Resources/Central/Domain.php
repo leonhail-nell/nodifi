@@ -1,8 +1,11 @@
 <?php
 
-namespace App\Nova;
+declare(strict_types=1);
+
+namespace App\Nova\Resources\Central;
 
 use App\Models\Main\Domain as DomainModel;
+use App\Nova\Resource;
 use Laravel\Nova\Fields\ID;
 use Laravel\Nova\Fields\Text;
 use Laravel\Nova\Http\Requests\NovaRequest;

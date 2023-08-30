@@ -5,6 +5,7 @@ namespace App\Jobs\Salesforce;
 use App\Events\Application\Submitted as AppSubmitted;
 use App\Http\Controllers\EmailController;
 use App\Http\Helpers\DataHelpers;
+use App\Jobs\Concerns\TagsJobs;
 use App\Nodifi\SalesforcePush;
 use App\Nodifi\Services\MappingService;
 use App\Traits\EmailData;
@@ -20,7 +21,7 @@ use Throwable;
 
 class FlowCompleted extends SalesforcePush implements ShouldQueue
 {
-    use Dispatchable, EmailData, InteractsWithQueue, Queueable, SerializesModels;
+    use Dispatchable, EmailData, InteractsWithQueue, Queueable, SerializesModels, TagsJobs;
 
     /**
      * Execute the job.

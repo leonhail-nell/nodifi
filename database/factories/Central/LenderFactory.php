@@ -88,7 +88,7 @@ class LenderFactory extends Factory
         return $this->state(fn () => [
             'active_from' => Date::now()->subSecond(),
             'active_to' => null,
-        ]);
+        ])->showInKnowledge()->showInLenderHub();
     }
 
     public function inactive()
@@ -96,7 +96,7 @@ class LenderFactory extends Factory
         return $this->state(fn () => [
             'active_from' => Date::now()->subWeek(),
             'active_to' => Date::now()->subDay(),
-        ]);
+        ])->hideFromKnowledge()->hideFromLenderHub();
     }
 
     public function withFacets()
@@ -115,5 +115,33 @@ class LenderFactory extends Factory
                 'lender_id' => $lender->id,
             ]));
         });
+    }
+
+    public function showInKnowledge()
+    {
+        return $this->state([
+            'show_in_knowledge' => true,
+        ]);
+    }
+
+    public function hideFromKnowledge()
+    {
+        return $this->state([
+            'show_in_knowledge' => false,
+        ]);
+    }
+
+    public function showInLenderHub()
+    {
+        return $this->state([
+            'show_in_lender_hub' => true,
+        ]);
+    }
+
+    public function hideFromLenderHub()
+    {
+        return $this->state([
+            'show_in_lender_hub' => false,
+        ]);
     }
 }
