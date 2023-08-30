@@ -87,6 +87,7 @@ abstract class Credentials implements Arrayable, Jsonable, Stringable
             LenderSlug::Money3 => Money3::class,
             LenderSlug::FinanceOne => FinanceOne::class,
             LenderSlug::Macquarie => Macquarie::class,
+            LenderSlug::Westpac, LenderSlug::Capital => Westpac::class,
             default => throw CredentialsException::noDefaults($lender->name)
         };
 

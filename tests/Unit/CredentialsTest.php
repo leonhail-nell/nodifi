@@ -15,6 +15,7 @@ use App\Lenders\Integrations\Plenti\Credentials\Secured as PlentiSecured;
 use App\Lenders\Integrations\Plenti\Credentials\Unsecured as PlentiUnsecured;
 use App\Lenders\Integrations\SimpleKyc\Credentials\SimpleKyc;
 use App\Lenders\Integrations\SocietyOne\Credentials\SocietyOne;
+use App\Lenders\Integrations\Westpac\Credentials\Westpac;
 use App\Lenders\Integrations\Wisr\Credentials\Secured;
 use App\Lenders\Integrations\Wisr\Credentials\Wisr;
 use App\Models\Application\Application;
@@ -569,6 +570,38 @@ class CredentialsTest extends TenantedTestCase
             [
                 'broker-id' => 'the broker id',
                 'aggregator' => 'nodifi',
+            ],
+        ];
+
+        yield 'Westpac' => [
+            LenderSlug::Westpac,
+            false,
+            Westpac::class,
+            'westpac',
+            [
+                'client_id' => 'the client id',
+                'client_password' => 'the client password',
+            ],
+            [
+                'client-id' => 'the client id',
+                'client-password' => 'the client password',
+                'user-id' => 'the client id',
+            ],
+        ];
+
+        yield 'Capital' => [
+            LenderSlug::Capital,
+            false,
+            Westpac::class,
+            'westpac',
+            [
+                'client_id' => 'the client id',
+                'client_password' => 'the client password',
+            ],
+            [
+                'client-id' => 'the client id',
+                'client-password' => 'the client password',
+                'user-id' => 'the client id',
             ],
         ];
     }
