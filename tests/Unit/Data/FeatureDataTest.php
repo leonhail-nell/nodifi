@@ -1,0 +1,87 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Tests\Unit\Data;
+
+use App\Data\FeatureData;
+use Tests\TestCase;
+
+/**
+ * @group Data
+ */
+class FeatureDataTest extends TestCase
+{
+    /**
+     * @test
+     *
+     * @dataProvider itBuildsFeatureDataFromConfigDataProvider
+     */
+    public function it_builds_feature_data_from_config(array $featureConfig, array $expected): void
+    {
+        config(['features' => $featureConfig]);
+
+        $data = FeatureData::fromConfig();
+
+        $this->assertEquals($expected['brokerBible'], $data->brokerBible);
+        $this->assertEquals($expected['serviceabilityCalculator'], $data->serviceabilityCalculator);
+        $this->assertEquals($expected['fillApplication'], $data->fillApplication);
+        $this->assertEquals($expected['loginWithMyCrm'], $data->loginWithMyCrm);
+    }
+
+    public function itBuildsFeatureDataFromConfigDataProvider(): iterable
+    {
+        yield 'false values' => [
+            [
+                'broker_bible' => [
+                    'enabled' => false,
+                ],
+                'serviceability_calculator' => [
+                    'enabled' => false,
+                ],
+                'fill_application' => [
+                    'enabled' => false,
+                ],
+                'login_with_mycrm' => [
+                    'enabled' => false,
+                ],
+            ], [
+                'brokerBible' => false,
+                'serviceabilityCalculator' => false,
+                'fillApplication' => false,
+                'loginWithMyCrm' => false,
+            ],
+        ];
+
+        yield 'true values' => [
+            [
+                'broker_bible' => [
+                    'enabled' => true,
+                ],
+                'serviceability_calculator' => [
+                    'enabled' => true,
+                ],
+                'fill_application' => [
+                    'enabled' => true,
+                ],
+                'login_with_mycrm' => [
+                    'enabled' => true,
+                ],
+            ], [
+                'brokerBible' => true,
+                'serviceabilityCalculator' => true,
+                'fillApplication' => true,
+                'loginWithMyCrm' => true,
+            ],
+        ];
+
+        yield 'missing values' => [
+            [], [
+                'brokerBible' => false,
+                'serviceabilityCalculator' => false,
+                'fillApplication' => false,
+                'loginWithMyCrm' => true,
+            ],
+        ];
+    }
+}

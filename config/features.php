@@ -16,4 +16,8 @@ return [
     'fill_application' => [
         'enabled' => env('FEATURE_FILL_APPLICATION_ENABLED', false),
     ],
+
+    'login_with_mycrm' => [
+        'enabled' => env('FEATURE_LOGIN_WITH_MYCRM_ENABLED', true),
+    ],
 ];
