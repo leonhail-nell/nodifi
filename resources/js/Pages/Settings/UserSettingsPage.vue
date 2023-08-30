@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { SettingsTabs } from '@/Components';
+import { Title } from '@/Components/Common/Page';
 import { useSharedData, useTheme } from '@/Composables';
 import { UserSettingsPages } from '@/Constants';
 import { Head, useForm } from '@inertiajs/vue3';
@@ -44,10 +45,7 @@ function onDisable2FA() {
     <Head title="User Settings" />
 
     <div class="grid grid-cols-6 gap-6 md:grid-cols-12">
-      <div class="col-span-12">
-        <div class="text-xl font-bold uppercase tracking-widest text-primary-400">Settings</div>
-        <div class="text-4xl font-bold text-gray-800">User</div>
-      </div>
+      <Title page="Settings" sub-page="User" />
 
       <div class="col-span-12 rounded-md bg-white p-6 drop-shadow-md">
         <SettingsTabs :selected="UserSettingsPages.User" />

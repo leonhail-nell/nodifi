@@ -64,15 +64,17 @@ provide(StepperSymbol, {
 </script>
 
 <template>
-  <div ref="rootRef" class="h-full overflow-hidden">
+  <div ref="rootRef" class="h-full w-full">
     <div
-      class="relative flex h-full flex-col"
+      class="relative flex h-full w-full flex-col"
       :style="{
         height: transitionHeight,
         transition: '0.3s cubic-bezier(0.25, 0.8, 0.5, 1)',
       }"
     >
-      <slot></slot>
+      <div class="flex w-full grow items-center justify-center self-start">
+        <slot></slot>
+      </div>
     </div>
   </div>
 </template>

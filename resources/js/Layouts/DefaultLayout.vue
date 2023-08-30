@@ -140,7 +140,7 @@ onMounted(() => {
     <!-- PAGE CONTENT -->
     <main class="h-full pt-16">
       <div
-        class="flex h-full flex-col p-6 px-4 transition-all ease-in-out sm:px-6 lg:px-8"
+        class="mx-0 flex min-h-full grow flex-col p-6 transition-all ease-in-out"
         :class="[sidebarOpen ? 'lg:ml-64' : 'lg:ml-0']"
       >
         <slot></slot>

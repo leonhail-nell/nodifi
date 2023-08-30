@@ -56,6 +56,8 @@ Route::middleware(['universal', 'tenant', 'web'])->group(function () {
             // Applications.
             Route::resource('scenarios', ScenarioController::class)->only([
                 'index',
+                'create',
+                'store',
             ]);
             Route::resource('quotes', QuoteController::class)->only([
                 'index', 'destroy',

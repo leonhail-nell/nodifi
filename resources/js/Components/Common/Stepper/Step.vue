@@ -75,7 +75,9 @@ onUnmounted(() => {
     @leave-cancelled="onAfterTransition"
     @enter="onEnterTransition"
   >
-    <slot></slot>
+    <div class="flex h-full w-full grow items-center justify-center self-start">
+      <slot></slot>
+    </div>
   </Transition>
 </template>
 

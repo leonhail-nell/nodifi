@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Policies;
 
 use App\Models\Application\Application;
+use App\Models\Application\Group;
 use App\Nodifi\Enum\RoleName;
 use App\User;
 
@@ -41,8 +42,20 @@ class ApplicationPolicy
         return $application->accessibleToUser($user);
     }
 
-    public function create(User $user): bool
+    public function create(User $user, User $owner, Group $group): bool
     {
+        if ($user->hasRole([
+            RoleName::GroupAppManager,
+            RoleName::GroupAppSupport,
+        ]) && $user->groups->contains('id', $group->id)) {
+            return true;
+        }
+
+        if ($user->id === $owner->id
+            && $user->groups->contains('id', $group->id)) {
+            return true;
+        }
+
         return false;
     }
 

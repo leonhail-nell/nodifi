@@ -2,14 +2,18 @@ import { OwnerAssignmentModal } from '@/Components';
 import Permissions from '@/Services/permissions';
 import type { DynamicDialogCloseOptions } from 'primevue/dynamicdialogoptions';
 import { useDialog } from 'primevue/usedialog';
-import { computed } from 'vue';
+import { computed, ref } from 'vue';
 
 export function useOwnerAssignmentModal(
   currentUser: App.Data.UserData,
   users: App.Data.UserListData[],
-  onClose: (options: DynamicDialogCloseOptions) => void
+  onClose?: (options: DynamicDialogCloseOptions) => void
 ) {
   const dialog = useDialog();
+
+  const onSubmitHandler = ref<(options: { group: App.Data.Groups.GroupData; user: App.Data.UserData }) => void>(() => {
+    // noop
+  });
 
   const hasMultipleGroups = computed(() => {
     if (currentUser.groups && currentUser.groups.length > 1) {
@@ -18,21 +22,31 @@ export function useOwnerAssignmentModal(
     return false;
   });
 
+  function onSubmit(callback: (options: { group: App.Data.Groups.GroupData; user: App.Data.UserData }) => void) {
+    onSubmitHandler.value = callback;
+  }
+
   function open() {
     if (
       !Permissions.canSelectAppOwnerOthers(currentUser) &&
       Permissions.canSelectAppOwnerOwn(currentUser) &&
       !hasMultipleGroups.value
     ) {
-      onClose({
-        data: {
-          // A user always has a group
-          group: currentUser.groups[0] as App.Data.Groups.GroupData,
-          success: true,
-          user: currentUser,
-        },
-        type: 'config-close',
+      onSubmitHandler.value({
+        group: currentUser.groups[0] as App.Data.Groups.GroupData,
+        user: currentUser,
       });
+
+      onClose &&
+        onClose({
+          data: {
+            // A user always has a group
+            group: currentUser.groups[0] as App.Data.Groups.GroupData,
+            success: true,
+            user: currentUser,
+          },
+          type: 'config-close',
+        });
       return;
     }
 
@@ -42,7 +56,7 @@ export function useOwnerAssignmentModal(
         user: currentUser,
       },
       props: {
-        header: 'Select Application Details',
+        header: 'Select Owner and Group',
         style: {
           width: '50vw',
         },
@@ -54,9 +68,25 @@ export function useOwnerAssignmentModal(
         draggable: false,
         closable: false,
       },
-      onClose,
+      onClose: (options) => {
+        options && onClose && onClose(options);
+
+        if (
+          options?.type === 'dialog-close' ||
+          !options?.data?.success ||
+          !options?.data.user ||
+          !options?.data.group
+        ) {
+          return;
+        }
+
+        onSubmitHandler.value({
+          group: options?.data.group,
+          user: options?.data.user,
+        });
+      },
     });
   }
 
-  return { open };
+  return { open, onSubmit };
 }

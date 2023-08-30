@@ -10,6 +10,7 @@ import { route } from 'momentum-trail';
 import Button from 'primevue/button';
 import type { DynamicDialogCloseOptions } from 'primevue/dynamicdialogoptions';
 import { ref } from 'vue';
+import { Title } from '../Common/Page';
 import type { Requirement } from './RequirementsStep.vue';
 
 const form = useForm<{
@@ -148,38 +149,33 @@ function onClickLoanType(loanType: LoanType) {
 </script>
 
 <template>
-  <div class="col-span-12 mb-6">
-    <div class="text-xl font-bold uppercase tracking-widest text-primary-400">Submit</div>
-    <div class="text-4xl font-bold text-gray-800">Tick n Flick</div>
-  </div>
-  <div class="h-fit rounded-xl bg-white p-6 shadow-md sm:h-1 sm:min-h-2xl">
+  <Title page="New" sub-page="Tick n Flick" />
+  <div class="mt-6 h-fit rounded-xl bg-white p-6 shadow-md sm:h-1 sm:min-h-2xl">
     <div class="flex h-full flex-col">
       <div class="grow">
         <Stepper :step="stepper.index.value">
-          <div class="flex h-full justify-center">
-            <Step>
-              <RequirementsStep :requirements="requirements" v-model:accepted-requirements="acceptedRequirements" />
-            </Step>
-            <Step>
-              <LoanTypeStep
-                @clicked="onClickLoanType"
-                @confirm-business-use="form['finance_for_business_purposes'] = 'Yes'"
-              />
-            </Step>
-            <Step class="grow">
-              <CustomerDetailsStep
-                v-model:firstname="form.person_1_first_name"
-                v-model:lastname="form.person_1_last_name"
-                v-model:mobile="form.person_1_mobile"
-                v-model:other-phone="form.person_1_other_phone"
-                v-model:email="form.person_1_email"
-                v-model:notes="form.notes"
-              />
-            </Step>
-            <Step class="flex grow items-center justify-center self-start">
-              <SuccessStep class="self-start" :form="form" />
-            </Step>
-          </div>
+          <Step>
+            <RequirementsStep :requirements="requirements" v-model:accepted-requirements="acceptedRequirements" />
+          </Step>
+          <Step>
+            <LoanTypeStep
+              @clicked="onClickLoanType"
+              @confirm-business-use="form['finance_for_business_purposes'] = 'Yes'"
+            />
+          </Step>
+          <Step class="grow">
+            <CustomerDetailsStep
+              v-model:firstname="form.person_1_first_name"
+              v-model:lastname="form.person_1_last_name"
+              v-model:mobile="form.person_1_mobile"
+              v-model:other-phone="form.person_1_other_phone"
+              v-model:email="form.person_1_email"
+              v-model:notes="form.notes"
+            />
+          </Step>
+          <Step class="flex grow items-center justify-center self-start">
+            <SuccessStep class="self-start" :form="form" />
+          </Step>
         </Stepper>
       </div>
       <div class="flex justify-between gap-x-2">

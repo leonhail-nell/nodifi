@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { GroupLogo, SettingsTabs } from '@/Components';
+import { Title } from '@/Components/Common/Page';
 import { useSharedData } from '@/Composables';
 import { UserSettingsPages } from '@/Constants/Settings';
 import { validHex } from '@/Rules/validHex';
@@ -213,10 +214,7 @@ async function onUpdateWidgetSettings() {
     <Head title="Group Settings" />
 
     <div class="grid grid-cols-6 gap-6 md:grid-cols-12">
-      <div class="col-span-12">
-        <div class="text-xl font-bold uppercase tracking-widest text-primary-400">Settings</div>
-        <div class="text-4xl font-bold text-gray-800">User</div>
-      </div>
+      <Title page="Settings" sub-page="Group" />
 
       <div class="col-span-12 mb-10 rounded-md bg-white p-6 drop-shadow-md">
         <SettingsTabs :selected="UserSettingsPages.Group" />

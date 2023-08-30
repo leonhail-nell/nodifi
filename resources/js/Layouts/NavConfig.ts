@@ -63,8 +63,8 @@ function navConfig(cloudUrl: string): NavItemType[] {
         },
         {
           id: '2-3',
-          href: `${cloudUrl}/nodifi/scenario`,
-          linkElement: 'a',
+          href: route('inertia.scenarios.create'),
+          linkElement: Link,
           label: 'Scenario',
           children: [],
           icon: DocumentTextIcon,

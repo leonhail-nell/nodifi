@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { Title } from '@/Components/Common/Page';
 import { DefaultLayout } from '@/Layouts';
 import { Head } from '@inertiajs/vue3';
 
@@ -13,12 +14,9 @@ defineOptions({ layout: DefaultLayout });
 <template>
   <Head title="Contacts" />
 
-  <div class="grid grid-cols-6 gap-6 md:grid-cols-12">
-    <div class="col-span-12 mb-8">
-      <div class="text-4xl font-bold text-gray-800">Contact Us</div>
-    </div>
-  </div>
-  <div class="col-span-12 mb-10 rounded-md bg-white p-6 drop-shadow-md">
+  <Title page="Home" sub-page="Contact Us" />
+
+  <div class="col-span-12 mb-10 mt-6 rounded-md bg-white p-6 drop-shadow-md">
     <div class="mx-auto mt-8 text-center">
       <p class="text-lg leading-8 text-gray-600">
         <b>Referral Hub Support - </b> <a href="tel:{{referralHubPhoneNumber}}">{{ referralHubPhoneNumber }}</a>

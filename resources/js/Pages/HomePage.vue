@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { ActivePipelineChart, InformationDisplayBlock, StatCard } from '@/Components';
+import { Title } from '@/Components/Common/Page';
 import { useSharedData } from '@/Composables';
 import { DefaultLayout } from '@/Layouts';
 import { CheckBadgeIcon, DocumentTextIcon } from '@heroicons/vue/24/outline';
@@ -72,9 +73,7 @@ function onClickStartApp() {
   <div>
     <Head title="Home" />
     <div class="grid grid-cols-6 gap-6 md:grid-cols-12">
-      <div class="col-span-6 md:col-span-12">
-        <div class="text-4xl font-bold text-gray-800">{{ dashboard.greeting }}</div>
-      </div>
+      <Title :sub-page="dashboard.greeting" page="Home" />
       <div class="col-span-6 md:col-span-6">
         <div class="mb-2 flex">
           <h3 class="bold h-fit self-end text-2xl text-gray-600 drop-shadow-md">Overview</h3>

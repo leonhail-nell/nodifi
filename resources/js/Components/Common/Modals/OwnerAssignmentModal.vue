@@ -20,7 +20,7 @@ const rules = {
 };
 
 const selectedUser = ref<App.Data.UserData | undefined>(Permissions.canSelectAppOwnerOthers(user) ? user : undefined);
-const selectedGroup = ref<App.Data.Groups.GroupData | undefined>();
+const selectedGroup = ref(selectedUser.value?.defaultGroup || undefined);
 const ownerSubmission = ref(Permissions.canSelectAppOwnerOwn(user) ? true : false);
 const ownerSubmissionOptions = ref([
   { label: 'Me', value: true },

@@ -6,7 +6,7 @@ defineProps<{ users: App.Data.UserListData[]; success: boolean }>();
 </script>
 
 <template>
-  <Head title="Tick N Flick" />
+  <Head title="New Tick n Flick" />
   <div>
     <TickFlick :users="users" :success="success"></TickFlick>
   </div>

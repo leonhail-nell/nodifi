@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { GlassesGuide } from '@/Components';
+import { Title } from '@/Components/Common/Page';
 import { useInertiaReloads } from '@/Composables';
 import { getTradeValues, getVehicleDetails, getVehicleSpecifications } from '@/Services/glassGuide';
 import type { Option } from '@/Types/types';
@@ -139,9 +140,7 @@ function onUpdateKilometers() {
   <div>
     <Head title="Glass's Guide" />
     <div class="grid grid-cols-6 gap-4 md:grid-cols-12">
-      <div class="col-span-12">
-        <div class="text-3xl font-bold text-gray-800">Glass's Guide</div>
-      </div>
+      <Title page="Tools" sub-page="Glass's Guide" />
       <section class="col-span-12">
         <Dialog
           class="!bg-white !p-6"
