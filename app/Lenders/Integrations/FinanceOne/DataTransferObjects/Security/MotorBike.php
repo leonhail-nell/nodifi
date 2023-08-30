@@ -10,19 +10,19 @@ use App\Nodifi\Enum\Kinds\Purchase as PurchaseKind;
 
 final class MotorBike extends Vehicle
 {
-    public MotorBikeType $motorBikeType;
+    public MotorBikeType $motorbikeType;
 
     public function __construct(array $parameters = [])
     {
         parent::__construct(array_merge($parameters, [
-            'motorBikeType' => MotorBikeType::tryFrom($parameters['motorBikeType']),
+            'motorbikeType' => MotorBikeType::tryFrom($parameters['motorbikeType']),
         ]));
     }
 
     public static function fromPurchase(Purchase $purchase): ?self
     {
         return new self([
-            'motorBikeType' => MotorBikeType::fromNodifi(PurchaseKind::tryFrom($purchase->kind_id)),
+            'motorbikeType' => MotorBikeType::fromNodifi(PurchaseKind::tryFrom($purchase->kind_id)),
             'make' => $purchase->make,
             'model' => $purchase->model,
             'year' => $purchase->year_of_manufacture,
@@ -35,7 +35,7 @@ final class MotorBike extends Vehicle
     public function toArray(): array
     {
         return array_merge(parent::toArray(), [
-            'motorBikeType' => (string) $this->motorBikeType,
+            'motorbikeType' => (string) $this->motorbikeType,
         ]);
     }
 }
