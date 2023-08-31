@@ -12,13 +12,18 @@ class GetAccessibleUsers
     /**
      * @return \Spatie\LaravelData\DataCollection<array-key, \App\Data\UserListData>
      */
-    public function __invoke(User $user)
+    public function __invoke(User $user, string $nameFilter = null)
     {
-        return UserListData::collection(User::query()
+        $query = User::query()
             ->active()
             ->accessible($user)
-            ->orderBy('username')
-            ->get()
-        );
+            ->orderByDesc('updated_at')
+            ->limit(20);
+
+        if (filled($nameFilter)) {
+            $query->whereNameLike($nameFilter);
+        }
+
+        return UserListData::collection($query->get());
     }
 }

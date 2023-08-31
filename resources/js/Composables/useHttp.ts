@@ -1,7 +1,12 @@
 import type { Axios } from 'axios';
+import { route } from 'momentum-trail';
 import { getCurrentInstance } from 'vue';
 
-export function useHttp(): Axios {
+export function useHttp(): {
+  http: Axios;
+  getAccessibleUsers: (filter?: string) => Promise<App.Data.UserListData[]>;
+  getAccessibleGroups: (user?: number, filter?: string) => Promise<App.Data.Groups.GroupListData[]>;
+} {
   const vm = getCurrentInstance();
   const http = vm?.appContext.config.globalProperties.$http;
 
@@ -9,5 +14,30 @@ export function useHttp(): Axios {
     throw new Error('Failed to initialise http client!');
   }
 
-  return http;
+  const getAccessibleUsers = async (filter = '') => {
+    return (
+      await http.get(route('api.v2.accessible-users'), {
+        params: {
+          filter,
+        },
+      })
+    ).data;
+  };
+
+  const getAccessibleGroups = async (user?: number, filter?: string) => {
+    return (
+      await http.get(route('api.v2.accessible-groups'), {
+        params: {
+          user,
+          filter,
+        },
+      })
+    ).data;
+  };
+
+  return {
+    http,
+    getAccessibleUsers,
+    getAccessibleGroups,
+  };
 }

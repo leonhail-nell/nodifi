@@ -75,7 +75,7 @@ watch(
   <div class="w-full max-w-2xl">
     <div class="col-span-12 grid w-full gap-x-6 px-6 md:grid-cols-12">
       <div class="col-span-12">
-        <label class="font-medium" for="person_1_first_name">Scenario Name</label>
+        <label class="font-medium" for="scenarioName">Scenario Name</label>
         <div class="mt-2">
           <InputText
             v-model="form.name"
@@ -105,7 +105,7 @@ watch(
       </div>
 
       <div class="col-span-6" v-if="scenarioType === EnumsScenariosScenarioType.Commercial">
-        <label class="font-medium" for="scenarioAbn">Registered for GST?</label>
+        <label class="font-medium" for="scenarioGst">Registered for GST?</label>
         <div class="mt-2">
           <SelectButton
             @change="(value) => onGstChanged(value.value)"
@@ -126,32 +126,32 @@ watch(
       </div>
 
       <div class="col-span-12" v-if="scenarioType === EnumsScenariosScenarioType.Commercial">
-        <label class="font-medium" for="scenarioFinancials">Finances Available</label>
+        <label class="font-medium" for="scenarioFinances">Finances Available</label>
         <div class="mt-2">
           <Textarea
             v-model="form.financialsAvailable"
             class="w-full resize-none"
             :class="[v.financialsAvailable.$errors.length && 'p-invalid']"
-            id="scenarioFinancials"
+            id="scenarioFinances"
             type="text"
             :auto-resize="false"
             rows="4"
             @blur="v.financialsAvailable.$touch()"
           />
-          <small class="p-error" id="scenarioFinancialsError">{{
+          <small class="p-error" id="scenarioFinancesError">{{
             v.financialsAvailable.$errors[0]?.$message || '&nbsp;'
           }}</small>
         </div>
       </div>
 
       <div class="col-span-6">
-        <label class="font-medium" for="scenarioNotes">Description</label>
+        <label class="font-medium" for="scenarioDescription">Description</label>
         <div class="mt-2">
           <Textarea
             v-model="form.description"
             class="w-full resize-none"
             :class="[v.description.$errors.length && 'p-invalid']"
-            id="scenarioNotes"
+            id="scenarioDescription"
             type="text"
             :auto-resize="false"
             rows="4"
@@ -170,7 +170,7 @@ watch(
             v-model="form.strengths"
             class="w-full resize-none"
             :class="[v.strengths.$errors.length && 'p-invalid']"
-            id="notes"
+            id="scenarioStrengths"
             type="text"
             :auto-resize="false"
             rows="4"
@@ -187,7 +187,7 @@ watch(
             v-model="form.concerns"
             class="w-full resize-none"
             :class="[v.concerns.$errors.length && 'p-invalid']"
-            id="notes"
+            id="scenarioConcerns"
             type="text"
             :auto-resize="false"
             rows="4"
@@ -204,7 +204,7 @@ watch(
             v-model="form.notes"
             class="w-full resize-none"
             :class="[v.notes.$errors.length && 'p-invalid']"
-            id="notes"
+            id="scenarioNotes"
             type="text"
             :auto-resize="false"
             rows="4"

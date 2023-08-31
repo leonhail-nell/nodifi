@@ -30,5 +30,12 @@ class DuskServiceProvider extends ServiceProvider
                     'Waited %s seconds for Inertia.js to finish navigation.'
                 );
         });
+
+        Browser::macro('waitForTransition', function (): Browser {
+            $browser = DuskServiceProvider::browser($this);
+
+            // Assume CSS transitions do not exceed 500ms.
+            return $browser->pause(500);
+        });
     }
 }

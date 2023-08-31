@@ -2,12 +2,12 @@
 import { TickFlick } from '@/Components';
 import { Head } from '@inertiajs/vue3';
 
-defineProps<{ users: App.Data.UserListData[]; success: boolean }>();
+defineProps<{ success: boolean }>();
 </script>
 
 <template>
   <Head title="New Tick n Flick" />
   <div>
-    <TickFlick :users="users" :success="success"></TickFlick>
+    <TickFlick :success="success"></TickFlick>
   </div>
 </template>

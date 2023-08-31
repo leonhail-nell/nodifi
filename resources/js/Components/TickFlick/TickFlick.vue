@@ -1,14 +1,13 @@
 <script setup lang="ts">
 import type { LoanType } from '@/Components';
 import { CustomerDetailsStep, LoanTypeStep, RequirementsStep, Step, Stepper, SuccessStep } from '@/Components';
-import { useOwnerAssignmentModal, useSharedData } from '@/Composables';
+import { useOwnerAssignmentModal } from '@/Composables';
 import { CustomerDetailsStepValidator } from '@/Constants';
 import { useForm } from '@inertiajs/vue3';
 import useVuelidate from '@vuelidate/core';
 import { useStepper } from '@vueuse/core';
 import { route } from 'momentum-trail';
 import Button from 'primevue/button';
-import type { DynamicDialogCloseOptions } from 'primevue/dynamicdialogoptions';
 import { ref } from 'vue';
 import { Title } from '../Common/Page';
 import type { Requirement } from './RequirementsStep.vue';
@@ -40,8 +39,7 @@ const form = useForm<{
 });
 
 const v = useVuelidate();
-const { user } = useSharedData();
-const props = defineProps<{ users: App.Data.UserListData[]; success: boolean }>();
+defineProps<{ success: boolean }>();
 const acceptedRequirements = ref<Requirement[]>([]);
 
 async function submit() {
@@ -118,19 +116,12 @@ const stepper = useStepper({
   },
 });
 
-function onClose(options: DynamicDialogCloseOptions) {
-  if (options.type === 'dialog-close' || !options.data?.success || !options.data.user || !options.data.group) {
-    return;
-  }
-
-  if (options.data.success) {
-    form.owner_user_id = options.data.user.id;
-    form.group_id = options.data.group.id;
-    stepper.goToNext();
-  }
-}
-
-const { open } = useOwnerAssignmentModal(user, props.users, onClose);
+const { open, onSubmit } = useOwnerAssignmentModal();
+onSubmit((data) => {
+  form.owner_user_id = String(data.user.id);
+  form.group_id = String(data.group.id);
+  stepper.goToNext();
+});
 
 const requirements = ref<Requirement[]>([
   {

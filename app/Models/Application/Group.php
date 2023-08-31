@@ -4,7 +4,9 @@ namespace App\Models\Application;
 
 use App\Data\Groups\GroupSettingsData;
 use App\Models\Model;
+use App\Nodifi\Enum\RoleName;
 use App\User;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
@@ -147,5 +149,22 @@ class Group extends Model
     public function canOwnApps()
     {
         return $this->can_own_applications === 1;
+    }
+
+    public function scopeAccessible(Builder $query, User|int|null $user): void
+    {
+        if ($user->hasRole([RoleName::Admin, RoleName::TenantAppManager])) {
+            return;
+        }
+
+        $query->whereHas('users', fn ($query) => $query->where('id', $user->id));
+    }
+
+    public function scopeWhereNameLike(Builder $query, string $name): void
+    {
+        $query->where(fn ($query) => $query
+            ->where('name', 'like', '%'.$name.'%')
+            ->orWhere('slug', 'like', '%'.$name.'%')
+        );
     }
 }

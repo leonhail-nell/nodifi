@@ -64,7 +64,7 @@ provide(StepperSymbol, {
 </script>
 
 <template>
-  <div ref="rootRef" class="h-full w-full">
+  <div ref="rootRef" class="h-full w-full overflow-hidden">
     <div
       class="relative flex h-full w-full flex-col"
       :style="{

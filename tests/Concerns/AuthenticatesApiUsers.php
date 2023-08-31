@@ -9,16 +9,9 @@ use Laravel\Passport\ClientRepository;
 
 trait AuthenticatesApiUsers
 {
+    use ResolvesTestingActors;
+
     protected ?User $actor;
-
-    public function resolveActor(string $actor, bool $testing = true): ?User
-    {
-        if ($testing) {
-            $actor = "testing.{$actor}";
-        }
-
-        return User::firstWhere('username', $actor);
-    }
 
     public function b2cUser(array $attributes = []): ?User
     {

@@ -26,12 +26,9 @@ class ScenarioController
         ]);
     }
 
-    public function create(
-        GetAccessibleUsers $getAccessibleUsers
-    ) {
-        return Inertia::render('Scenarios/CreateScenarioPage', [
-            'accessibleUsers' => fn () => $getAccessibleUsers(Auth::user()),
-        ]);
+    public function create()
+    {
+        return Inertia::render('Scenarios/CreateScenarioPage');
     }
 
     public function store(

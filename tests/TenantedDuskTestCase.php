@@ -4,18 +4,22 @@ declare(strict_types=1);
 
 namespace Tests;
 
+use App\Models\Application\Group;
 use App\Tenant;
+use App\User;
 use Database\Seeders\DatabaseSeeder;
 use Database\Seeders\Tests\TestingSeeder;
 use Tests\Concerns\CleansUpTenants;
 use Tests\Concerns\CreatesTenants;
 use Tests\Concerns\HasPayloads;
+use Tests\Concerns\ResolvesTestingActors;
 
 abstract class TenantedDuskTestCase extends DuskTestCase
 {
     use HasPayloads;
     use CreatesTenants;
     use CleansUpTenants;
+    use ResolvesTestingActors;
 
     protected function setUp(): void
     {
@@ -110,6 +114,10 @@ abstract class TenantedDuskTestCase extends DuskTestCase
     private function initialiseTenant(): self
     {
         tenancy()->initialize(TenantDatabaseState::$tenant);
+
+        User::query()->update([
+            'default_group_id' => Group::firstWhere('slug', 'testing-group')->id,
+        ]);
 
         return $this;
     }

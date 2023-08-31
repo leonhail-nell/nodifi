@@ -15,6 +15,7 @@ const selectedNavItem = ref<string | null>(null);
 const { tenant, user } = useSharedData();
 const { fallbackLogo, logoUrl, setColours } = useTheme();
 const { sidebarOpen } = useHideNavigation();
+const { open } = useDefaultGroupModal();
 
 onBeforeMount(() => {
   setColours();
@@ -22,7 +23,7 @@ onBeforeMount(() => {
 
 onMounted(() => {
   if (!user.defaultGroup) {
-    useDefaultGroupModal();
+    open();
   }
 });
 </script>

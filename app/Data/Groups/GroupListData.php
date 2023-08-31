@@ -1,0 +1,27 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Data\Groups;
+
+use App\Models\Application\Group;
+use Spatie\LaravelData\Data;
+
+class GroupListData extends Data
+{
+    public function __construct(
+        public readonly int $id,
+        public readonly string $name,
+        public readonly string $slug,
+    ) {
+    }
+
+    public static function fromGroup(Group $group): self
+    {
+        return new static(
+            $group->id,
+            $group->name,
+            $group->slug,
+        );
+    }
+}

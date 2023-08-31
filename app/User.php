@@ -359,6 +359,14 @@ class User extends Authenticatable
         $query->where('active', 0);
     }
 
+    public function scopeWhereNameLike(Builder $query, string $name): void
+    {
+        $query->where(fn ($query) => $query
+            ->where('username', 'like', '%'.$name.'%')
+            ->orWhere('email', 'like', '%'.$name.'%')
+        );
+    }
+
     public function isB2b(): bool
     {
         return ($this->userSetting->b2b ?? 0) === 1;

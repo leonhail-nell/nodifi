@@ -1,5 +1,5 @@
 import { router } from '@inertiajs/core';
-import { nextTick, onUnmounted } from 'vue';
+import { nextTick } from 'vue';
 
 window.inertiaEventCounter = {
   routerFinish: 0,
@@ -8,12 +8,8 @@ window.inertiaEventCounter = {
 export default {
   install: async () => {
     nextTick(() => {
-      const removeListener = router.on('finish', () => {
+      router.on('finish', () => {
         window.inertiaEventCounter.routerFinish++;
-      });
-
-      onUnmounted(() => {
-        removeListener();
       });
     });
   },

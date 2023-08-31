@@ -48,16 +48,6 @@ class TickFlickControllerTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_returns_accessible_users_on_initial_load()
-    {
-        $this
-            ->actingAs($this->resolveActor('tickflick-2'))
-            ->get(route('inertia.tickflick.index'))
-            ->assertOk()
-            ->assertInertia(fn (AssertableInertia $page) => $page->has('users'));
-    }
-
-    /** @test */
     public function it_fails_with_bad_request()
     {
         $user = $this->resolveActor('tickflick-2');

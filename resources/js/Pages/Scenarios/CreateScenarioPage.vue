@@ -4,7 +4,7 @@ import { Title } from '@/Components/Common/Page';
 import CompletedStep from '@/Components/Scenarios/CompletedStep.vue';
 import DetailsStep from '@/Components/Scenarios/DetailsStep.vue';
 import TypeStep from '@/Components/Scenarios/TypeStep.vue';
-import { useErrors, useOwnerAssignmentModal, useSharedData } from '@/Composables';
+import { useErrors, useOwnerAssignmentModal } from '@/Composables';
 import { SCENARIO_DETAILS_VALIDATOR_NAME } from '@/Constants/Scenarios';
 import {
   EnumsScenariosScenarioType,
@@ -19,16 +19,11 @@ import { route } from 'momentum-trail';
 import Button from 'primevue/button';
 import { onMounted, ref } from 'vue';
 
-const props = defineProps<{
-  accessibleUsers: App.Data.UserListData[];
-}>();
-
 const loading = ref(false);
 
 const v = useVuelidate();
-const { user } = useSharedData();
 const { toastErrors } = useErrors();
-const { open, onSubmit } = useOwnerAssignmentModal(user, props.accessibleUsers);
+const { open, onSubmit } = useOwnerAssignmentModal();
 const stepper = useStepper({
   type: {
     title: 'Select Scenario Type',
@@ -123,6 +118,7 @@ async function onDetailsStepCompleted() {
       <div class="flex h-32 items-end justify-between gap-x-2 rounded-b-xl bg-primary-100 p-6">
         <div>
           <Button
+            id="createScenarioPreviousStep"
             v-if="!stepper.isFirst.value && stepper.current.value.back"
             @click="stepper.current.value.back?.action && stepper.current.value.back.action()"
             :disabled="loading"
@@ -133,6 +129,7 @@ async function onDetailsStepCompleted() {
 
         <div>
           <Button
+            id="createScenarioNextStep"
             v-if="stepper.current.value.next"
             @click="stepper.current.value.next && stepper.current.value.next.action()"
             :disabled="loading"

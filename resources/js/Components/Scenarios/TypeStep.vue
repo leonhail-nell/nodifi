@@ -10,6 +10,7 @@ defineEmits<{
 <template>
   <div class="grid grid-cols-1 justify-items-center gap-6 p-6 sm:grid-cols-2">
     <div
+      id="createScenarioConsumerButton"
       class="group flex h-60 w-60 cursor-pointer flex-col rounded-xl bg-primary-500 p-6 font-bold tracking-wider text-white transition-all"
       @click="$emit('completed', EnumsScenariosScenarioType.Consumer)"
     >
@@ -25,6 +26,7 @@ defineEmits<{
     </div>
 
     <div
+      id="createScenarioCommercialButton"
       class="group flex h-60 w-60 cursor-pointer flex-col rounded-xl bg-primary-500 p-6 font-bold tracking-wider text-white transition-all"
       @click="$emit('completed', EnumsScenariosScenarioType.Commercial)"
     >

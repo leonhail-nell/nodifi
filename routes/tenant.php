@@ -1,5 +1,7 @@
 <?php
 
+use App\Http\Controllers\Api\AccessibleGroupsController;
+use App\Http\Controllers\Api\AccessibleUsersController;
 use App\Http\Controllers\Auth;
 use App\Http\Controllers\Pages\AbnLookupController;
 use App\Http\Controllers\Pages\ApplicationController;
@@ -112,8 +114,11 @@ Route::middleware(['universal', 'tenant', 'web'])->group(function () {
         });
 
         // Sanctum API routes.
-        Route::prefix('api/v2')->group(function () {
-            Route::get('/csrf-cookie', [CsrfCookieController::class, 'show'])->name('api.v2.csrf-cookie');
+        Route::prefix('api/v2')->name('api.v2.')->group(function () {
+            Route::get('/csrf-cookie', [CsrfCookieController::class, 'show'])->name('csrf-cookie');
+
+            Route::get('accessible-users', AccessibleUsersController::class)->name('accessible-users');
+            Route::get('accessible-groups', AccessibleGroupsController::class)->name('accessible-groups');
         })->middleware(EnsureFrontendRequestsAreStateful::class);
     });
 });

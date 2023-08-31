@@ -181,7 +181,6 @@ class ScenarioControllerTest extends TenantedTestCase
             ->assertOk()
             ->assertInertia(fn (AssertableInertia $page) => $page
                 ->component('Scenarios/CreateScenarioPage')
-                ->has('accessibleUsers')
             );
     }
 

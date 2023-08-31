@@ -4,14 +4,21 @@ declare(strict_types=1);
 
 namespace App\Http\Requests\Pages\Settings;
 
+use App\Http\Requests\Concerns\AuthorizesAfterValidation;
+use App\Models\Application\Group;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 
 class UpdateUserDefaultGroupRequest extends FormRequest
 {
-    public function authorize()
+    use AuthorizesAfterValidation;
+
+    public function authorizeValidated(): bool
     {
-        return true;
+        return $this->user()->can('view', [
+            Group::class,
+            Group::find($this->default_group_id),
+        ]);
     }
 
     public function rules()
@@ -20,7 +27,7 @@ class UpdateUserDefaultGroupRequest extends FormRequest
             'default_group_id' => [
                 'required',
                 'integer',
-                Rule::in($this->user()->groups()->pluck('id')->all()),
+                Rule::exists('groups', 'id'),
             ],
             'with_notification' => [
                 'boolean',

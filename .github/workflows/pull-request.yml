@@ -336,6 +336,7 @@ jobs:
       MAIL_DRIVER: log
       MAIL_MAILER: log
       MAIL_ENABLED: false
+      QUEUE_CONNECTION: "null"
       NOWFINANCE_URL: https://nowfinance.lender.test
       NOWFINANCE_TOKEN_KEY: default-token-key
       PLENTI_MODE: development
