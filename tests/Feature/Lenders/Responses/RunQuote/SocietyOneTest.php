@@ -40,12 +40,13 @@ class SocietyOneTest extends TestCase
         $this->assertSame(60, $dto->actualPayment->termInMonths);
         $this->assertSame(476.47, $dto->actualPayment->monthlyPayment);
         $this->assertSame(0.00, $dto->actualPayment->commissionIncGst);
-        $this->assertSame(0.00, $dto->actualPayment->bankFees);
+        $this->assertSame(500.00, $dto->actualPayment->bankFees);
         $this->assertSame(300.00, $dto->actualPayment->brokerFee);
         $this->assertSame(16100.00, $dto->actualPayment->naf);
         $this->assertSame(0.00, $dto->actualPayment->balloon);
         $this->assertSame(0.00, $dto->actualPayment->accountFee);
         $this->assertSame(25.41, $dto->actualPayment->comparisonRate);
+        $this->assertSame(0.00, $dto->actualPayment->accountFee);
 
         $this->assertNull($dto->variables);
 

@@ -40,6 +40,7 @@ class RunQuoteResponse extends BaseRunQuoteResponse
                 'brokerFee' => (float) data_get($parameters, 'rateRequest.brokerServiceFee'),
                 'naf' => $naf->toFloat(),
                 'comparisonRate' => ComparisonRate::make($loanTerm, $monthlyPayment, $naf, 0)->toFloat(),
+                'bankFees' => (float) data_get($estimate, 'establishmentFee'),
             ],
         ]);
     }

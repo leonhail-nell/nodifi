@@ -14,7 +14,7 @@
             "repaymentAmount": 219.91,
             "interestRate": 11.99,
             "totalLoanAmount": 16100,
-            "establishmentFee": 0
+            "establishmentFee": 500
         },
         {
             "rateEstimateId": "804759ea-d5d2-4b30-b79d-98dd4bfaf053",
@@ -22,7 +22,7 @@
             "repaymentAmount": 219.91,
             "interestRate": 11.99,
             "totalLoanAmount": 16100,
-            "establishmentFee": 0,
+            "establishmentFee": 500,
             "minSecurityValue": 5000
         }
     ]

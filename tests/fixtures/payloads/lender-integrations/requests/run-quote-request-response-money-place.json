@@ -5,7 +5,7 @@
         "url": "https://moneyplace.com.au/start/q-8bb49edc-62fd-47ff-a112-3b2e9878883f",
         "term": 5,
         "amount": 35000,
-        "application_fee": 0,
+        "application_fee": 500,
         "broker_fee": 990,
         "funded_amount": 35990,
         "rate": 8.74,

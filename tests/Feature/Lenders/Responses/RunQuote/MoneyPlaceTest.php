@@ -48,7 +48,7 @@ class MoneyPlaceTest extends TestCase
         $this->assertSame(60, $dto->actualPayment->termInMonths);
         $this->assertSame(742.56, $dto->actualPayment->monthlyPayment);
         $this->assertSame(0.00, $dto->actualPayment->commissionIncGst);
-        $this->assertSame(0.00, $dto->actualPayment->bankFees);
+        $this->assertSame(500.00, $dto->actualPayment->bankFees);
         $this->assertSame(990.0, $dto->actualPayment->brokerFee);
         $this->assertSame(35990.00, $dto->actualPayment->naf);
         $this->assertSame(0.00, $dto->actualPayment->balloon);
