@@ -316,4 +316,22 @@ trait NowFinance
             return ($repaymentAmount * 26) / 12;
         }
     }
+
+    public function getAdditionalLoanPurpose($loan, $liabilities)
+    {
+        $totalDebtAmount = collect($this->getDebtsDetails($liabilities))->sum(fn ($value) => is_numeric($value) ? $value : 0);
+
+        if ($this->getNumberOfDebts($loan->personal_loan_reason, $liabilities) > 0
+            && $totalDebtAmount < $loan->actual_required_loan_amount
+        ) {
+
+            return [
+                'loan_amount' => $loan->lender->nowFinance->additionalLoanAmount,
+                'loan_purpose' => $loan->lender->nowFinance->additionalLoanPurpose,
+                'description' => $loan->lender->nowFinance->additionalDescription,
+            ];
+        }
+
+        return [];
+    }
 }

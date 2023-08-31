@@ -252,6 +252,7 @@ class BaseData
         ['side' => 'server', 'name' => 'doesApplicantHaveCreditCardOrPersonalLoanMethod'],
         ['side' => 'server', 'name' => 'IsApplicationTypeCommercial'],
         ['side' => 'server', 'name' => 'IsApplicationTypeConsumer'],
+        ['side' => 'server', 'name' => 'isDebtConsolidationMethod'],
     ];
 
     // !! IMPORTANT : ALWAYS PUT NEW RECORDS ON THE END OF THE METHOD TYPES ARRAY.

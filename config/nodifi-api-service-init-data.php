@@ -142,7 +142,7 @@ return [
         // LENDER SUBMISSION
 
         'lender-submission-now-finance' => [
-            'default' => 'lender-submission-now-finance-3',
+            'default' => 'lender-submission-now-finance-4',
             'medezi' => 'lender-submission-now-finance-2',
         ],
 

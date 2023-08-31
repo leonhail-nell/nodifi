@@ -2,11 +2,15 @@
 
 namespace Tests\Feature\LenderIntegrations\Traits;
 
+use App\Http\Helpers\LenderHelpers;
+use App\Lenders\Integrations\MoneyPlace\Enum\CreditCardPayment;
+use App\Lenders\Integrations\NowFinance\AccessSeeker;
 use App\Lenders\Integrations\NowFinance\NowFinance;
 use App\Models\Application\Application;
 use App\Models\Application\Income;
 use App\Models\Application\Liability as NodifiLiability;
 use App\Models\Application\Occupancy;
+use App\Nodifi\Money\Money;
 use Database\Seeders\Tests\SubmittableConsumerApplicationsTestSeeder;
 use Illuminate\Database\Eloquent\Factories\Sequence;
 use Illuminate\Support\Carbon;
@@ -284,6 +288,71 @@ class NowFinanceTest extends TenantedTestCase
 
         $this->assertSame('3', $details['current_unit_number']);
         $this->assertSame('45', $details['current_street_number']);
+    }
+
+    /** @test */
+    public function it_correctly_returns_value_of_lender_specific_field(): void
+    {
+        Carbon::setTestNow('2023-06-20');
+        $application = Application::factory()->consumerIndividual()->create();
+
+        $application->loan->update([
+            'lender' => [
+                'nowFinance' => [
+                    'additionalLoanAmount' => Money::make(5000),
+                    'additionalLoanPurpose' => 'Other',
+                    'additionalDescription' => 'Education',
+                ],
+            ],
+            'personal_loan_reason' => 'Debt Consolidation',
+        ]);
+
+        // Occupancies
+        $application->primaryApplicant()->liabilities()->save(
+            NodifiLiability::factory()->creditCard()->create([
+                'interest_rate' => 5,
+                'to_be_paid_out' => 'Yes',
+                'financial_institution' => 'Latitude',
+                'lender' => [
+                    'moneyPlace' => [
+                        'creditCardPayments' => CreditCardPayment::ahead(),
+                    ],
+                ],
+            ])
+        )->application()->associate($application);
+
+        $accessSeeker = new AccessSeeker($application, LenderHelpers::getEnumValues(str_replace(' ', '', 'Now Finance')));
+        $payload = $accessSeeker->setPayload();
+
+        $this->assertSame($payload['additional_loan_purpose']['loan_amount'], $application->loan->lender->nowFinance->additionalLoanAmount);
+        $this->assertSame($payload['additional_loan_purpose']['loan_purpose'], $application->loan->lender->nowFinance->additionalLoanPurpose);
+        $this->assertSame($payload['additional_loan_purpose']['description'], $application->loan->lender->nowFinance->additionalDescription);
+    }
+
+    /** @test */
+    public function it_does_not_return_additional_loan_purpose_if_conditions_arent_met(): void
+    {
+        Carbon::setTestNow('2023-06-20');
+        $application = Application::factory()->consumerIndividual()->create();
+
+        // Liabilities
+        $application->primaryApplicant()->liabilities()->save(
+            NodifiLiability::factory()->creditCard()->create([
+                'interest_rate' => 5,
+                'to_be_paid_out' => 'No',
+                'financial_institution' => 'Latitude',
+                'lender' => [
+                    'moneyPlace' => [
+                        'creditCardPayments' => CreditCardPayment::ahead(),
+                    ],
+                ],
+            ])
+        )->application()->associate($application);
+
+        $accessSeeker = new AccessSeeker($application, LenderHelpers::getEnumValues(str_replace(' ', '', 'Now Finance')));
+        $payload = $accessSeeker->setPayload();
+
+        $this->assertEmpty($payload['additional_loan_purpose']);
     }
 
     public function monthlyFrequencyValueProvider(): iterable
