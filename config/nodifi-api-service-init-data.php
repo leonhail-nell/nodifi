@@ -191,6 +191,10 @@ return [
             'default' => 'lender-submission-westpac-1',
         ],
 
+        'lender-submission-capital' => [
+            'default' => 'lender-submission-capital-1',
+        ],
+
         // ASSISTER FLOW
         'assister-view-consumer-asset' => [
             'default' => 'assister-view-consumer-asset',

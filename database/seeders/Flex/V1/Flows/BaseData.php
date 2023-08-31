@@ -784,6 +784,11 @@ class BaseData
             'description' => 'Lender submission flows for Westpac lender',
             'config' => 'common/lender-submission-westpac-1.json',
         ],
+        [
+            'slug' => 'lender-submission-capital-1',
+            'description' => 'Lender submission flows for Capital lender',
+            'config' => 'common/lender-submission-capital-1.json',
+        ],
 
         // version 5 flows
         [
