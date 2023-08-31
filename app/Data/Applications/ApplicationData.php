@@ -77,14 +77,14 @@ class ApplicationData extends Data
             $application->submitted_to_assister_date,
             $application->submitted_to_lender_date,
             $application->settlement_date,
-            MoneyData::from($application->assets->sum('asset_value')),
-            MoneyData::from($application->liabilities->sum('amount_financed')),
-            MoneyData::from($application->liabilities->sum('amount_owing')),
-            MoneyData::from(SumOfExpenses::make($application->expenses)->monthlyHouseholdExpenses()),
-            MoneyData::from($application->incomes->sum('net_monthly_amount')),
+            MoneyData::from($application->assets()->whereNotOrphaned()->sum('asset_value')),
+            MoneyData::from($application->liabilities()->whereNotOrphaned()->sum('amount_financed')),
+            MoneyData::from($application->liabilities()->whereNotOrphaned()->sum('amount_owing')),
+            MoneyData::from(SumOfExpenses::make($application->expenses()->whereNotOrphaned()->get())->monthlyHouseholdExpenses()),
+            MoneyData::from($application->incomes()->whereNotOrphaned()->sum('net_monthly_amount')),
             MoneyData::from(
-                Money::make($application->incomes->sum('net_monthly_amount'), 'AUD')
-                    ->minus(SumOfExpenses::make($application->expenses)->monthlyHouseholdExpenses())
+                Money::make($application->incomes()->whereNotOrphaned()->sum('net_monthly_amount'), 'AUD')
+                    ->minus(SumOfExpenses::make($application->expenses()->whereNotOrphaned()->get())->monthlyHouseholdExpenses())
                     ->toFloat()
             )
         );

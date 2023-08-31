@@ -34,6 +34,26 @@ export const LoanRows = {
   FinancedPremium: 'financed-premium',
 } as const;
 
+export const RequirementRows = {
+  SaleType: 'Sale Type',
+  PurchasePrice: 'Purchase Price',
+  Deposit: 'Deposit',
+  TradeInAmount: 'Trade In Amount',
+  PayoutAmount: 'Payout Amount',
+  RequiredLoanAmount: 'Required Loan Amount',
+} as const;
+
+export const FeesAndInsuranceRows = {
+  OriginationFee: 'Origination Fee',
+  EstablishmentFee: 'Establishment Fee',
+  RiskFee: 'Risk Fee',
+  PPSRFee: 'PPSR Fee',
+  TotalBankFees: 'Total Bank Fees',
+  BankFeesFinanced: 'Bank Fees Financed',
+  NAFBeforeInsurance: 'NAF Before Insurance',
+  FinancedPremium: 'Financed Premium',
+} as const;
+
 export const LoanDetailsConfiguration: ApplicationConfiguration = {
   [NodifiEnumValuesAppLoanType.CommercialAsset]: {
     rows: [

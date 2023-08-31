@@ -5,5 +5,5 @@ defineProps<{
 </script>
 
 <template>
-  <p class="text-sm text-gray-500">{{ value }}</p>
+  <p class="text-md text-gray-500">{{ value }}</p>
 </template>

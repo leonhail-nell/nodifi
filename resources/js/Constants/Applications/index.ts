@@ -14,3 +14,4 @@ export * from './income';
 export * from './loan';
 export * from './people';
 export * from './purchase';
+export * from './service';

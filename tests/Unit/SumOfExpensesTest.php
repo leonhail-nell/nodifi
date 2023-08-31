@@ -9,64 +9,96 @@ use Tests\TenantedTestCase;
 
 class SumOfExpensesTest extends TenantedTestCase
 {
-    /**
-     * @test
-     */
+    protected $applicationWithExpenses;
+    protected $applicationWithoutExpenses;
+
+    protected function setUp(): void
+    {
+        parent::setUp();
+
+        $this->applicationWithoutExpenses = Application::factory()->create();
+        $this->applicationWithExpenses = Application::factory()->create();
+
+        $this->applicationWithExpenses->expenses()->saveMany([
+            Expense::factory()->boarder()->make(),
+            Expense::factory()->renterAgent()->make(),
+            Expense::factory()->renterPrivate()->make(),
+            Expense::factory()->mortgageInvestment()->make(),
+            Expense::factory()->livingExpenses()->make(),
+            Expense::factory()->employerProvided()->make(),
+            Expense::factory()->otherAssetLoan()->make(),
+            Expense::factory()->unsecuredPersonalLoan()->make(),
+            Expense::factory()->otherExpense()->make(),
+            Expense::factory()->creditCard()->make(),
+            Expense::factory()->fuelCard()->make(),
+            Expense::factory()->carLoan()->make(),
+        ]);
+    }
+
+    /** @test */
     public function it_handles_no_input()
     {
-        $application = Application::factory()->create();
-
-        $this->assertSame(0.0, SumOfExpenses::make($application->expenses)->monthlyHouseholdExpenses());
-        $this->assertSame(0.0, SumOfExpenses::make($application->expenses)->monthlyAccommodationExpenses());
+        $this->assertSame(0.0, SumOfExpenses::make($this->applicationWithoutExpenses->expenses)->monthlyHouseholdExpenses());
+        $this->assertSame(0.0, SumOfExpenses::make($this->applicationWithoutExpenses->expenses)->monthlyAccommodationExpenses());
     }
 
-    /**
-     * @test
-     */
+    /** @test */
     public function it_returns_sum_of_monthly_accommodation_expenses()
     {
-        $application = Application::factory()->create();
-
-        $application->expenses()->save(
-            Expense::factory()->boarder()->make()
-        );
-
-        $application->expenses()->save(
-            Expense::factory()->renterAgent()->make()
-        );
-
-        $application->expenses()->save(
-            Expense::factory()->renterPrivate()->make()
-        );
-
-        $this->assertSame(3608.33, SumOfExpenses::make($application->expenses)->monthlyAccommodationExpenses());
+        $this->assertSame(8955.66, SumOfExpenses::make($this->applicationWithExpenses->expenses)->monthlyAccommodationExpenses());
     }
 
-    /**
-     * @test
-     */
+    /** @test */
     public function it_returns_sum_of_monthly_household_expenses(): void
     {
-        $application = Application::factory()->create();
+        $this->assertSame(9955.66, SumOfExpenses::make($this->applicationWithExpenses->expenses)->monthlyHouseholdExpenses());
+    }
 
-        $application->expenses()->save(
-            Expense::factory()
-                ->livingExpenses()
-                ->make()
-        );
+    /** @test */
+    public function it_returns_sum_of_monthly_living_expenses(): void
+    {
+        $this->assertSame(1000.0, SumOfExpenses::make($this->applicationWithExpenses->expenses)->monthlyLivingExpenses());
+    }
 
-        $application->expenses()->save(
-            Expense::factory()->boarder()->make()
-        );
+    /** @test */
+    public function it_returns_sum_of_monthly_property_expenses(): void
+    {
+        $this->assertSame(8666.67, SumOfExpenses::make($this->applicationWithExpenses->expenses)->monthlyPropertyExpenses());
+    }
 
-        $application->expenses()->save(
-            Expense::factory()->renterAgent()->make()
-        );
+    /** @test */
+    public function it_returns_sum_of_monthly_asset_expenses(): void
+    {
+        $this->assertSame(567.0, SumOfExpenses::make($this->applicationWithExpenses->expenses)->monthlyAssetExpenses());
+    }
 
-        $application->expenses()->save(
-            Expense::factory()->renterPrivate()->make()
-        );
+    /** @test */
+    public function it_returns_sum_of_monthly_unsecured_expenses(): void
+    {
+        $this->assertSame(1950.0, SumOfExpenses::make($this->applicationWithExpenses->expenses)->monthlyUnsecuredExpenses());
+    }
 
-        $this->assertSame(4608.33, SumOfExpenses::make($application->expenses)->monthlyHouseholdExpenses());
+    /** @test */
+    public function it_returns_sum_of_monthly_card_expenses(): void
+    {
+        $this->assertSame(10193.33, SumOfExpenses::make($this->applicationWithExpenses->expenses)->monthlyCardsExpenses());
+    }
+
+    /** @test */
+    public function it_returns_sum_of_monthly_other_expenses(): void
+    {
+        $this->assertSame(130.0, SumOfExpenses::make($this->applicationWithExpenses->expenses)->monthlyOtherExpenses());
+    }
+
+    /** @test */
+    public function it_returns_sum_of_monthly_financial_expenses(): void
+    {
+        $this->assertSame(21507.0, SumOfExpenses::make($this->applicationWithExpenses->expenses)->monthlyFinancialExpenses());
+    }
+
+    /** @test */
+    public function it_returns_sum_of_monthly_total_expenses(): void
+    {
+        $this->assertSame(31462.66, SumOfExpenses::make($this->applicationWithExpenses->expenses)->monthlyTotalExpenses());
     }
 }

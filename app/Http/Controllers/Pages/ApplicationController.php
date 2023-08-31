@@ -159,16 +159,16 @@ class ApplicationController extends Controller
                 ))
             ),
             'application' => collect(ApplicationData::from($application))
-                ->put('assets', $application->assets->map(fn ($asset) => collect(AssetData::from($asset))
+                ->put('assets', $application->assets()->whereNotOrphaned()->get()->map(fn ($asset) => collect(AssetData::from($asset))
                     ->put('people', PersonData::collection($asset->people))
                     ->put('liabilities', LiabilityData::collection($asset->liabilities))
                     ->put('expenses', ExpenseData::collection($asset->expenses))
                 ))
-                ->put('liabilities', $application->liabilities->map(fn ($liability) => collect(LiabilityData::from($liability))
+                ->put('liabilities', $application->liabilities()->whereNotOrphaned()->get()->map(fn ($liability) => collect(LiabilityData::from($liability))
                     ->put('people', PersonData::collection($liability->people))
                     ->put('expenses', ExpenseData::collection($liability->expenses))
                 ))
-                ->put('expenses', $application->expenses->map(fn ($expense) => collect(ExpenseData::from($expense))
+                ->put('expenses', $application->expenses()->whereNotOrphaned()->get()->map(fn ($expense) => collect(ExpenseData::from($expense))
                     ->put('people', PersonData::collection($expense->people))
                 )),
         ]);
@@ -182,7 +182,7 @@ class ApplicationController extends Controller
 
         return Inertia::render('Applications/ExpensesPage', [
             'application' => collect(ApplicationData::from($application))
-                ->put('expenses', ExpenseData::collection($application->expenses))
+                ->put('expenses', ExpenseData::collection($application->expenses()->whereNotOrphaned()->get()))
                 ->put('totalExpenses', TotalExpensesData::from($application)),
         ]);
     }
@@ -213,12 +213,11 @@ class ApplicationController extends Controller
 
     public function services(Application $application)
     {
+
         $application->load([
-            'assets.kind',
-            'assets.people',
-            'assets.liabilities.kind',
-            'assets.expenses.kind',
-            'incomes.kind',
+            'people.kind',
+            'people.parentParts.kind',
+            'people.incomes.kind',
             'expenses.kind',
             'expenses.people',
 
@@ -226,17 +225,11 @@ class ApplicationController extends Controller
 
         return Inertia::render('Applications/ServicesPage', [
             'application' => collect(ApplicationData::from($application))
-                ->put('assets', $application->assets->map(fn ($asset) => collect(AssetData::from($asset))
-                    ->put('liabilities', LiabilityData::collection($asset->liabilities))
-                    ->put('expenses', ExpenseData::collection($asset->expenses))
-                ))
-                ->put('incomes', $application->incomes->map(fn ($income) => collect(IncomeData::from($income))
-                    ->put('people', PersonData::collection($income->people))
-                ))
-                ->put('expenses', $application->expenses->map(fn ($expense) => collect(ExpenseData::from($expense))
-                    ->put('people', PersonData::collection($expense->people))
-                    ->put('totalExpenses', TotalExpensesData::from($application))
-                )),
+                ->put('expenses', ExpenseData::collection($application->expenses()->whereNotOrphaned()->get()))
+                ->put('totalExpenses', TotalExpensesData::from($application)),
+            'people' => $application->people->filter(fn ($person) => ! $person->isOrphan())->values()->map(fn ($person) => collect(PersonData::from($person))
+                ->put('incomes', IncomeData::collection($person->incomes))
+            ),
         ]);
     }
 

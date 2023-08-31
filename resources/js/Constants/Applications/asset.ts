@@ -74,7 +74,6 @@ const OtherInvestmentRows = [
   LiabilityRows.FinancialInstitution,
   LiabilityRows.OtherInstitution,
   AssetRows.AssetValue,
-  LiabilityRows.AmountFinanced,
   LiabilityRows.AmountOwing,
   ExpenseRows.Total,
   LiabilityRows.ToBePaidOut,

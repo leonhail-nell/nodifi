@@ -49,6 +49,97 @@ class SumOfExpenses
 
     }
 
+    public function monthlyLivingExpenses()
+    {
+        return $this->toMonthly([
+            ExpenseKind::livingExpenses(),
+        ]);
+    }
+
+    public function monthlyPropertyExpenses()
+    {
+        return $this->toMonthly([
+            ExpenseKind::mortgageOwnerOccupied(),
+            ExpenseKind::mortgageInvestment(),
+        ]);
+    }
+
+    public function monthlyAssetExpenses()
+    {
+        return $this->toMonthly([
+            ExpenseKind::otherAssetLoan(),
+        ]);
+    }
+
+    public function monthlyUnsecuredExpenses()
+    {
+        return $this->toMonthly([
+            ExpenseKind::unsecuredPersonalLoan(),
+        ]);
+    }
+
+    public function monthlyCardsExpenses()
+    {
+        return $this->toMonthly([
+            ExpenseKind::creditCard(),
+            ExpenseKind::fuelCard(),
+            ExpenseKind::lineOfCreditUnsecured(),
+            ExpenseKind::overdraft(),
+            ExpenseKind::storeCard(),
+        ]);
+    }
+
+    public function monthlyOtherExpenses()
+    {
+        return $this->toMonthly([
+            ExpenseKind::HECSHelp(),
+            ExpenseKind::otherExpense(),
+            ExpenseKind::outstandingTaxation(),
+        ]);
+    }
+
+    public function monthlyFinancialExpenses()
+    {
+        return $this->toMonthly([
+            ExpenseKind::mortgageOwnerOccupied(),
+            ExpenseKind::mortgageInvestment(),
+            ExpenseKind::otherAssetLoan(),
+            ExpenseKind::unsecuredPersonalLoan(),
+            ExpenseKind::creditCard(),
+            ExpenseKind::fuelCard(),
+            ExpenseKind::lineOfCreditUnsecured(),
+            ExpenseKind::overdraft(),
+            ExpenseKind::storeCard(),
+            ExpenseKind::HECSHelp(),
+            ExpenseKind::otherExpense(),
+            ExpenseKind::outstandingTaxation(),
+        ]);
+    }
+
+    public function monthlyTotalExpenses()
+    {
+        return $this->toMonthly([
+            ExpenseKind::boarder(),
+            ExpenseKind::employerProvided(),
+            ExpenseKind::livingWithParents(),
+            ExpenseKind::renterAgent(),
+            ExpenseKind::renterPrivate(),
+            ExpenseKind::livingExpenses(),
+            ExpenseKind::mortgageOwnerOccupied(),
+            ExpenseKind::mortgageInvestment(),
+            ExpenseKind::otherAssetLoan(),
+            ExpenseKind::unsecuredPersonalLoan(),
+            ExpenseKind::creditCard(),
+            ExpenseKind::fuelCard(),
+            ExpenseKind::lineOfCreditUnsecured(),
+            ExpenseKind::overdraft(),
+            ExpenseKind::storeCard(),
+            ExpenseKind::HECSHelp(),
+            ExpenseKind::otherExpense(),
+            ExpenseKind::outstandingTaxation(),
+        ]);
+    }
+
     private function toMonthly(array $expenseKinds): float
     {
 

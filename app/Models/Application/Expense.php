@@ -7,6 +7,7 @@ use App\Models\Application\Concerns\ExternallyIdentifiable;
 use App\Models\Concerns\CastsEnums;
 use App\Models\Model;
 use App\Nodifi\Enum\Kinds\Expense as ExpenseEnum;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -292,5 +293,10 @@ class Expense extends Model
     public function isMortgageInvestment(): bool
     {
         return ExpenseEnum::tryFrom($this->kind_id)?->equals(ExpenseEnum::mortgageInvestment()) ?: false;
+    }
+
+    public function scopeWhereNotOrphaned(Builder $query)
+    {
+        $query->where(fn ($query) => $query->whereHas('people', fn ($query) => $query->has('parentParts')));
     }
 }

@@ -142,6 +142,42 @@ class ExpenseFactory extends Factory
         ]);
     }
 
+    public function employerProvided()
+    {
+        return $this->state(fn () => [
+            'kind_id' => (string) ExpenseKind::employerProvided(),
+            'payment_frequency' => (string) Frequency::weekly(),
+            'payment_amount' => 1234,
+        ]);
+    }
+
+    public function otherAssetLoan()
+    {
+        return $this->state(fn () => [
+            'kind_id' => (string) ExpenseKind::otherAssetLoan(),
+            'payment_frequency' => (string) Frequency::monthly(),
+            'payment_amount' => 567,
+        ]);
+    }
+
+    public function unsecuredPersonalLoan()
+    {
+        return $this->state(fn () => [
+            'kind_id' => (string) ExpenseKind::unsecuredPersonalLoan(),
+            'payment_frequency' => (string) Frequency::fortnightly(),
+            'payment_amount' => 900,
+        ]);
+    }
+
+    public function otherExpense()
+    {
+        return $this->state(fn () => [
+            'kind_id' => (string) ExpenseKind::otherExpense(),
+            'payment_frequency' => (string) Frequency::weekly(),
+            'payment_amount' => 30,
+        ]);
+    }
+
     public function null()
     {
         return $this->afterMaking(function (Expense $expense) {

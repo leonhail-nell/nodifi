@@ -1,11 +1,19 @@
 <script setup lang="ts">
 import { ApplicationActions, GridItem, Logo, Tabs, Title } from '@/Components';
 import { useApplicationTabs } from '@/Composables';
-import { ApplicationPages, LoanDetailsConfiguration, LoanRows } from '@/Constants';
+import {
+  ApplicationPages,
+  FeesAndInsuranceRows,
+  LoanDetailsConfiguration,
+  LoanRows,
+  RequirementRows,
+} from '@/Constants';
 import { type LogoType } from '@/Services/logo';
 import { type KeyOfLoanDetailsConfiguration } from '@/Types';
 import { Head } from '@inertiajs/vue3';
-import Divider from 'primevue/divider';
+import Column from 'primevue/column';
+import DataTable from 'primevue/datatable';
+import { computed } from 'vue';
 
 const props = defineProps<{
   application: App.Data.Applications.ApplicationData & {
@@ -23,6 +31,80 @@ const showRowItem = (key: KeyOfLoanDetailsConfiguration | null, item: string) =>
 
   return config.includes(item);
 };
+
+const Requirements = computed(() => [
+  ...(showRowItem(props.application.type, LoanRows.SaleType)
+    ? [
+        {
+          title: RequirementRows.SaleType,
+          value: props.application.loan.saleType,
+        },
+      ]
+    : []),
+  ...(showRowItem(props.application.type, LoanRows.PurchasePrice)
+    ? [
+        {
+          title: RequirementRows.PurchasePrice,
+          value: props.application.loan.purchasePrice?.currency,
+        },
+      ]
+    : []),
+  ...(showRowItem(props.application.type, LoanRows.Deposit)
+    ? [
+        {
+          title: RequirementRows.Deposit,
+          value: props.application.loan.cashDeposit?.currency,
+        },
+      ]
+    : []),
+  ...(showRowItem(props.application.type, LoanRows.TradeInAmount)
+    ? [
+        {
+          title: RequirementRows.TradeInAmount,
+          value: props.application.loan.tradeInAmount?.currency,
+        },
+      ]
+    : []),
+  ...(showRowItem(props.application.type, LoanRows.PayoutAmount)
+    ? [
+        {
+          title: RequirementRows.PayoutAmount,
+          value: props.application.loan.payoutAmount?.currency,
+        },
+      ]
+    : []),
+  {
+    title: RequirementRows.RequiredLoanAmount,
+    value: props.application.loan.requiredLoanAmount?.currency,
+  },
+]);
+
+const FeesAndInsurance = computed(() => [
+  {
+    title: FeesAndInsuranceRows.OriginationFee,
+    value: props.application.loan.originationFee?.currency,
+  },
+  {
+    title: FeesAndInsuranceRows.EstablishmentFee,
+    value: props.application.loan.establishmentFee?.currency,
+  },
+  {
+    title: FeesAndInsuranceRows.RiskFee,
+    value: props.application.loan.riskFee?.currency,
+  },
+  ...(showRowItem(props.application.type, LoanRows.PPSRFee)
+    ? [
+        {
+          title: FeesAndInsuranceRows.PPSRFee,
+          value: props.application.loan.ppsrFee?.currency,
+        },
+      ]
+    : []),
+  {
+    title: FeesAndInsuranceRows.TotalBankFees,
+    value: props.application.loan.totalBankFees?.currency,
+  },
+]);
 </script>
 
 <template>
@@ -39,166 +121,110 @@ const showRowItem = (key: KeyOfLoanDetailsConfiguration | null, item: string) =>
       <div class="col-span-12 mb-8 flex flex-col rounded-md bg-white p-6 pb-12 drop-shadow-md">
         <Tabs :tabs="applicationTabs" :selected="selectedTab.label" />
 
-        <div class="grid grid-cols-12 gap-5">
-          <div class="col-span-12 rounded-md border border-gray-200 py-8 text-center md:col-span-4">
-            <p class="text-2xl font-bold">{{ application.type }}</p>
-            <p class="text-2xl font-bold">{{ application.loan.saleType }}</p>
-            <p class="text-2xl font-bold">{{ application.loan.purchasePrice?.currency }}</p>
+        <div class="grid grid-cols-1 gap-5 md:grid-cols-3">
+          <div class="flex items-center justify-between rounded-md border border-gray-200 p-4">
+            <div class="flex flex-col text-primary-500">
+              <p class="text-lg font-bold leading-3">{{ application.type }}</p>
+              <p class="text-lg font-bold">{{ application.loan.saleType }}</p>
+            </div>
+            <p class="text-3xl font-bold">{{ application.loan.purchasePrice?.currency }}</p>
           </div>
-          <div class="col-span-12 rounded-md border border-gray-200 py-8 text-center md:col-span-4">
+          <div class="flex items-center justify-between rounded-md border border-gray-200 p-4">
             <Logo
               v-if="application.loan.lender?.slug"
               :logo="application.loan.lender?.slug as LogoType"
-              class="mb-2 w-2/6"
+              class="mb-2 w-1/4"
             />
-            <p v-if="application.loan.lenderReference" class="text-2xl font-bold">
-              {{ application.loan.lenderReference }}
-            </p>
-            <p v-if="application.loan.actualCustomerRate" class="text-2xl font-bold">
-              {{ application.loan.actualCustomerRate }}%
-            </p>
+            <div class="flex flex-col text-right">
+              <p v-if="application.loan.lenderReference" class="text-xl font-bold text-primary-500">
+                {{ application.loan.lenderReference }}
+              </p>
+              <p v-if="application.loan.actualCustomerRate" class="text-3xl font-bold">
+                {{ application.loan.actualCustomerRate }}
+              </p>
+            </div>
           </div>
-          <div class="col-span-12 rounded-md border border-gray-200 py-8 text-center md:col-span-4">
-            <p class="text-2xl font-bold">{{ application.loan.actualMonthlyPayments?.currency }} /mth</p>
-            <p class="text-2xl font-bold">{{ application.loan.actualTermMonths }} months</p>
-            <p v-if="showRowItem(application.type, LoanRows.Balloon)" class="text-2xl font-bold">
-              <span class="text-lg font-light italic">Balloon: </span>{{ application.loan.actualBalloon?.currency }}
-            </p>
+          <div
+            :class="showRowItem(application.type, LoanRows.Balloon) ? 'md:grid-cols-3' : 'md:grid-cols-2'"
+            class="grid grid-cols-1 gap-2 rounded-md border border-gray-200 p-4"
+          >
+            <div class="flex flex-col">
+              <p class="text-lg font-bold text-primary-500">Monthly Payment</p>
+              <p class="text-xl font-bold">{{ application.loan.actualMonthlyPayments?.currency }} /mth</p>
+            </div>
+            <div v-if="application.loan.actualTermMonths" class="flex flex-col">
+              <p class="text-lg font-bold text-primary-500">Loan Term</p>
+              <p class="text-xl font-bold">{{ application.loan.actualTermMonths }}</p>
+            </div>
+            <div v-if="showRowItem(application.type, LoanRows.Balloon)" class="flex flex-col">
+              <p class="text-lg font-bold text-primary-500">Balloon</p>
+              <p class="text-xl font-bold">{{ application.loan.actualBalloon?.currency }}</p>
+            </div>
           </div>
         </div>
 
-        <div class="mt-10 flex justify-between">
-          <div class="flex-1">
-            <div class="flex w-full flex-row justify-between">
-              <p class="text-3xl font-bold">Loan Specific Details</p>
-              <div class="flex flex-col rounded-md border border-gray-200 p-4 text-right">
-                <p class="text-lg">Total Commissions</p>
-                <p class="text-lg font-bold">{{ application.loan.actualBrokerCommission?.currency }}</p>
-              </div>
-            </div>
-
-            <div class="mt-8 grid grid-cols-1 gap-6 md:grid-cols-2">
-              <GridItem title="Lender" :value="application.loan.lender?.name" />
-              <GridItem title="Loan Reference" :value="application.loan.lenderReference || '-'" />
-
-              <GridItem title="" class="col-span-2" />
-
-              <GridItem
-                title="Finance for Business Purpose"
-                :value="application.loan.financeForBusiness ? 'Yes' : 'No'"
-              />
-              <GridItem title="Loan Type" :value="application.loan.loanType" />
-
-              <GridItem title="" class="col-span-2" />
-
-              <GridItem
-                v-if="showRowItem(application.type, LoanRows.LoanReason)"
-                title="Personal Loan Reason"
-                :value="application.loan.personalLoanReason || '-'"
-              />
-
-              <GridItem title="" class="col-span-2" />
-
-              <GridItem title="Loan Term" :value="application.loan.actualTermMonths || '-'" />
-              <GridItem
-                v-if="showRowItem(application.type, LoanRows.Balloon)"
-                title="Balloon"
-                :value="application.loan.actualBalloon?.currency || '-'"
-              />
-
-              <GridItem title="" class="col-span-2" />
-
-              <GridItem title="Loan Rate" :value="application.loan.actualCustomerRate || '-'" />
-              <GridItem title="Base Rate" :value="application.loan.actualBaseRate || '-'" />
-
-              <GridItem title="" class="col-span-2" />
-
-              <GridItem title="Brokerage Inc Gst" :value="application.loan.actualBrokerCommission?.currency" />
-              <GridItem title="Brokerage Financed" :value="application.loan.actualBrokerFee?.currency" />
-              <GridItem title="" class="col-span-2" />
-              <GridItem title="Payment Frequency" :value="application.loan.actualPaymentFrequency || '-'" />
-              <GridItem
-                v-if="showRowItem(application.type, LoanRows.PaymentTerms)"
-                title="Payment Terms"
-                :value="application.loan.actualPaymentTerms || '-'"
-              />
-
-              <GridItem title="" class="col-span-2" />
-
-              <GridItem title="Regular Monthly Payment inc" :value="application.loan.actualMonthlyPayments?.currency" />
-              <GridItem
-                title="Monthly Account Keeping Fees (AKF)"
-                :value="application.loan.actualAccountFee?.currency"
-              />
+        <div class="mt-10">
+          <div class="flex w-full flex-row justify-between">
+            <p class="text-3xl font-bold">Loan Specific Details</p>
+            <div class="flex w-1/6 flex-col rounded-md border border-gray-200 p-4 text-right">
+              <p class="text-lg text-gray-400">Total Commissions</p>
+              <p class="text-lg font-bold">{{ application.loan.actualBrokerCommission?.currency }}</p>
             </div>
           </div>
-          <div class="flex-2 hidden px-6 md:flex">
-            <Divider layout="vertical" />
-          </div>
-          <div class="flex-1">
-            <div class="flex w-full flex-row justify-between">
-              <p class="text-3xl font-bold">Funding Position</p>
-              <div class="flex flex-col rounded-md border border-gray-200 p-4 text-right">
-                <p class="text-lg">Total Amount Financed</p>
-                <p class="text-lg font-bold">{{ application.loan.actualTotalAmountFinanced?.currency }}</p>
-              </div>
-            </div>
 
-            <div class="my-8 grid grid-cols-1 gap-6 md:grid-cols-2">
-              <GridItem title="Sale Type" :value="application.loan.saleType as string" />
-              <GridItem
-                v-if="showRowItem(application.type, LoanRows.PurchasePrice)"
-                title="Purchase Price"
-                :value="application.loan.purchasePrice?.currency"
-                class="text-right"
-              />
-              <GridItem
-                v-if="showRowItem(application.type, LoanRows.Deposit)"
-                title="Deposit"
-                :value="application.loan.cashDeposit?.currency"
-                class="col-span-2 text-right"
-              />
-              <GridItem
-                v-if="showRowItem(application.type, LoanRows.TradeInAmount)"
-                title="Trade In Amount"
-                :value="application.loan.tradeInAmount?.currency"
-                class="col-span-2 text-right"
-              />
-              <GridItem
-                v-if="showRowItem(application.type, LoanRows.PayoutAmount)"
-                title="Payout Amount"
-                :value="application.loan.payoutAmount?.currency"
-                class="col-span-2 text-right"
-              />
-              <GridItem
-                v-if="showRowItem(application.type, LoanRows.RequiredLoanAmount)"
-                title="Required Loan Amount"
-                :value="application.loan.requiredLoanAmount?.currency"
-                class="col-span-2 text-right"
-              />
-              <GridItem
-                title="Origination Fee"
-                :value="application.loan.originationFee?.currency"
-                class="col-span-2 text-right"
-              />
-              <GridItem
-                title="Establishment Fee"
-                :value="application.loan.establishmentFee?.currency"
-                class="col-span-2 text-right"
-              />
-              <GridItem title="Risk Fee" :value="application.loan.riskFee?.currency" class="col-span-2 text-right" />
-              <GridItem
-                v-if="showRowItem(application.type, LoanRows.PPSRFee)"
-                title="PPSR Fee"
-                :value="application.loan.ppsrFee?.currency"
-                class="col-span-2 text-right"
-              />
-              <GridItem
-                title="Total Bank Fees"
-                :value="application.loan.totalBankFees?.currency"
-                class="col-span-2 text-right"
-              />
+          <div class="mt-8 grid grid-cols-3 gap-6 md:grid-cols-6">
+            <GridItem title="Lender" :value="application.loan.lender?.name" />
+            <GridItem title="Loan Reference" :value="application.loan.lenderReference || '-'" />
+            <GridItem
+              title="Finance for Business Purpose"
+              :value="application.loan.financeForBusiness ? 'Yes' : 'No'"
+            />
+            <GridItem title="Loan Type" :value="application.loan.loanType" />
+            <GridItem
+              v-if="showRowItem(application.type, LoanRows.LoanReason)"
+              title="Personal Loan Reason"
+              :value="application.loan.personalLoanReason || '-'"
+            />
+            <GridItem title="Loan Term" :value="application.loan.actualTermMonths || '-'" />
+            <GridItem
+              v-if="showRowItem(application.type, LoanRows.Balloon)"
+              title="Balloon"
+              :value="application.loan.actualBalloon?.currency || '-'"
+            />
+            <GridItem title="Loan Rate" :value="application.loan.actualCustomerRate || '-'" />
+            <GridItem title="Base Rate" :value="application.loan.actualBaseRate || '-'" />
+            <GridItem title="Brokerage Inc Gst" :value="application.loan.actualBrokerCommission?.currency" />
+            <GridItem title="Brokerage Financed" :value="application.loan.actualBrokerFee?.currency" />
+            <GridItem title="" class="col-span-2" />
+            <GridItem title="Payment Frequency" :value="application.loan.actualPaymentFrequency || '-'" />
+            <GridItem
+              v-if="showRowItem(application.type, LoanRows.PaymentTerms)"
+              title="Payment Terms"
+              :value="application.loan.actualPaymentTerms || '-'"
+            />
+            <GridItem title="Regular Monthly Payment inc" :value="application.loan.actualMonthlyPayments?.currency" />
+            <GridItem title="Monthly Account Keeping Fees (AKF)" :value="application.loan.actualAccountFee?.currency" />
+          </div>
+        </div>
+
+        <div class="mt-10">
+          <div class="flex w-full flex-row justify-between">
+            <p class="text-3xl font-bold">Funding Position</p>
+            <div class="flex w-1/6 flex-col rounded-md border border-gray-200 p-4 text-right">
+              <p class="text-lg text-gray-400">Total Amount Financed</p>
+              <p class="text-lg font-bold">{{ application.loan.actualTotalAmountFinanced?.currency }}</p>
             </div>
+          </div>
+
+          <div class="my-8 grid grid-cols-1 gap-6 md:grid-cols-2">
+            <DataTable :value="Requirements">
+              <Column header="Requirements" field="title" />
+              <Column field="value" class="!text-right" />
+            </DataTable>
+            <DataTable :value="FeesAndInsurance">
+              <Column header="Fees and Insurance" field="title" />
+              <Column field="value" class="!text-right" />
+            </DataTable>
           </div>
         </div>
       </div>

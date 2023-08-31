@@ -9,6 +9,7 @@ use App\Models\Concerns\CastsEnums;
 use App\Models\Model;
 use App\Nodifi\Enum\Kinds\Income as IncomeKind;
 use App\Nodifi\Enum\Values\IncomeSituation;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -377,5 +378,10 @@ class Income extends Model
     public function isNoIncome(): bool
     {
         return IncomeKind::tryFrom($this->income_kind)?->equals(IncomeKind::noIncome()) ?: false;
+    }
+
+    public function scopeWhereNotOrphaned(Builder $query)
+    {
+        $query->where(fn ($query) => $query->whereHas('people', fn ($query) => $query->has('parentParts')));
     }
 }

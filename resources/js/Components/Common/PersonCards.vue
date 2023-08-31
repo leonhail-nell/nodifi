@@ -17,10 +17,10 @@ const isSelected = (personId: number) => props.selected.id === personId;
 </script>
 
 <template>
-  <div class="col-span-12 grid grid-cols-6 gap-6 md:grid-cols-12">
+  <div class="grid grid-cols-1 gap-6 md:grid-cols-2">
     <Card
       v-if="grouped && people.length > 1"
-      class="col-span-4 transition-all hover:cursor-pointer hover:drop-shadow-md"
+      class="col-span-1 transition-all hover:cursor-pointer hover:drop-shadow-md"
       :class="isSelected(application?.id as number) && '!bg-primary-500'"
       @click="emit('select', application)"
     >
@@ -32,7 +32,7 @@ const isSelected = (personId: number) => props.selected.id === personId;
     <Card
       v-for="person in people"
       :key="person.id"
-      class="col-span-6 transition-all hover:cursor-pointer hover:drop-shadow-md xl:col-span-4"
+      class="col-span-1 transition-all hover:cursor-pointer hover:drop-shadow-md"
       :class="isSelected(person.id) && '!bg-primary-500'"
       @click="emit('select', person)"
     >

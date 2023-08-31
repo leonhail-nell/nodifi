@@ -10,6 +10,7 @@ use App\Nodifi\Enum\Kinds;
 use App\Nodifi\Enum\Values\FinancialInstitution;
 use App\Nodifi\Enum\Values\Frequency;
 use App\Nodifi\Support\NormalisePaymentFrequency;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -237,5 +238,10 @@ class Liability extends Model
                 ? $this->other_institution
                 : $this->financial_institution
         ) ?: '');
+    }
+
+    public function scopeWhereNotOrphaned(Builder $query)
+    {
+        $query->where(fn ($query) => $query->whereHas('people', fn ($query) => $query->has('parentParts')));
     }
 }

@@ -3,7 +3,10 @@ import {
   type AssetParent,
   type AssetsConfiguration,
   type BasicDetailsParts,
+  type ExpenseCategories,
   type ExpenseCategory,
+  type ExpenseItems,
+  type FeesAndInsuranceRows,
   type FullDetailsParts,
   type IncomeConfiguration,
   type IncomeDetails,
@@ -14,6 +17,7 @@ import {
   type PurchaseConfiguration,
   type PurchaseDetails,
   type PurchaseRows,
+  type RequirementRows,
 } from '@/Constants';
 
 export interface ApplicationConfiguration {
@@ -64,3 +68,15 @@ export type TypeOfLoanDetailsConfiguration = (typeof LoanDetailsConfiguration)[K
 
 export type KeyOfLoanRows = keyof typeof LoanRows;
 export type TypeOfLoanRows = (typeof LoanRows)[KeyOfLoanRows];
+
+export type KeyOfExpenseItems = keyof typeof ExpenseItems;
+export type TypeOfExpenseItems = (typeof ExpenseItems)[KeyOfExpenseItems];
+
+export type KeyOfExpensesCategories = keyof typeof ExpenseCategories;
+export type TypeOfExpenseCategories = (typeof ExpenseCategories)[KeyOfExpensesCategories];
+
+export type KeyOfRequirementRows = keyof typeof RequirementRows;
+export type TypeofRequurementRows = (typeof RequirementRows)[KeyOfRequirementRows];
+
+export type KeyOfFeesAndInsuranceRows = keyof typeof FeesAndInsuranceRows;
+export type TypeOfFeesAndInsuranceRows = (typeof FeesAndInsuranceRows)[KeyOfFeesAndInsuranceRows];

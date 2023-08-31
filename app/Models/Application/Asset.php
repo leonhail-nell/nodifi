@@ -10,6 +10,7 @@ use App\Nodifi\Enum\Kinds\Asset as AssetKind;
 use App\Nodifi\Enum\Values\Frequency;
 use App\Nodifi\Enum\Values\State;
 use App\Nodifi\Support\NormalisePaymentFrequency;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\MorphMany;
@@ -284,5 +285,10 @@ class Asset extends Model implements Nameable
                 $expense->payment_amount ?: 0,
             )->toMonthly()
         );
+    }
+
+    public function scopeWhereNotOrphaned(Builder $query)
+    {
+        $query->where(fn ($query) => $query->whereHas('people', fn ($query) => $query->has('parentParts')));
     }
 }

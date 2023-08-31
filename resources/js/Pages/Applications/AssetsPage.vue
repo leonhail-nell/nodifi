@@ -200,7 +200,7 @@ const showChildRowItem = (key: KeyOfAssetsConfiguration, kind: string, item: str
                 </Column>
                 <Column header="Owners" class="w-1/6">
                   <template #body="{ data }">
-                    <ColumnItem v-for="owner in data.owners" :key="owner.id" :value="owner.fullname" />
+                    <ColumnItem v-for="owner in data.people" :key="owner.id" :value="owner.fullname" />
                   </template>
                 </Column>
                 <Column

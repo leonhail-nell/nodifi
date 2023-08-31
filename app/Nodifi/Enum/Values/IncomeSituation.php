@@ -2,6 +2,10 @@
 
 namespace App\Nodifi\Enum\Values;
 
+use App\TypeScriptTransformer\AsConstEnumTransformer;
+use Spatie\TypeScriptTransformer\Attributes\TypeScript;
+use Spatie\TypeScriptTransformer\Attributes\TypeScriptTransformer;
+
 /**
  * @method static self current()
  * @method static self secondary()
@@ -10,6 +14,8 @@ namespace App\Nodifi\Enum\Values;
  * @method static bool isSecondary(int|string $value = nullj)
  * @method static bool isPrevious(int|string $value = nullj)
  */
+#[TypeScript]
+#[TypeScriptTransformer(AsConstEnumTransformer::class)]
 class IncomeSituation extends Value
 {
 }
