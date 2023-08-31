@@ -5,6 +5,7 @@ namespace App\Lenders\Integrations\NowFinance;
 use App\Http\Helpers\Nodifi\Api\ProxyHelpers;
 use App\Lenders\CommonHelper;
 use App\Models\Application\Liability;
+use App\Models\Application\Occupancy;
 use App\Nodifi\Enum\Kinds\Income;
 use App\Nodifi\Enum\Values\Frequency;
 use App\Nodifi\Enum\Values\IncomeSituation;
@@ -48,7 +49,7 @@ trait NowFinance
         return $applicants->map(function ($applicant) use ($enums) {
             $prefix = (! $applicant->isPrimaryApplicant()) ? 'partner_' : '';
 
-            $currOccupancy = $this->getCurrentOccupancy($occupancies = $applicant->occupancies());
+            $currOccupancy = $this->getCurrentOccupancy($occupancies = $applicant->occupancies);
             $currIncome = $this->getCurrentIncome($applicant->incomes()->get());
             $addresses = $this->getAddresses($occupancies, $enums, $prefix);
 
@@ -280,60 +281,31 @@ trait NowFinance
 
     public function getAddresses($occupancies, $enums, $prefix)
     {
-        $excludedFields = ['id', 'application_id', 'location_id', 'created_at', 'updated_at'];
-
         $addresses[$prefix.'length_residence'] = $this->getLengthResidence($occupancies);
 
-        $occupancies = $occupancies->take(2);
+        return array_merge($addresses, $occupancies->take(2)
+            ->mapWithKeys(function (Occupancy $occupancy) use ($prefix, $enums) {
+                $situation = Str::lower($occupancy->occupancy_situation);
+                $fullAddress = $occupancy->isCurrent()
+                    ? [$prefix.'address' => $occupancy->address->fullAddress()]
+                    : [$prefix.'previous_address' => $occupancy->address->fullAddress()];
 
-        foreach ($occupancies as $occupancy) {
-            if ($occupancy->occupancy_situation == 'Current') {
-                $address = $occupancy->address->makeHidden($excludedFields);
-                $fullAddress = implode(' ', $address->toArray());
-                $street_type = in_array(strtoupper($address->street_type), $enums['street']) ? strtoupper($address->street_type) : 'STREET';
-                $country = ! empty($enums['state'][$address->state]) ? 'australia' : null;
-
-                $currAddresses = [
-                    $prefix.'address' => $fullAddress,
-                    $prefix.'current_unit_number' => $address->unit_number,
-                    $prefix.'current_street_number' => $address->street_number,
-                    $prefix.'current_street_name' => $address->street_name,
-                    $prefix.'current_street_type' => $street_type,
-                    $prefix.'current_postcode' => $address->postcode,
-                    $prefix.'current_suburb' => $address->suburb,
-                    $prefix.'current_state' => $enums['state'][$address->state],
-                    $prefix.'current_country' => $country,
-                ];
-
-                $addresses = array_merge($addresses, $currAddresses);
-            } else {
-                // NOTE: gets the recently previous address
-                $address = $occupancy->address->makeHidden($excludedFields);
-                $fullAddress = implode(' ', $address->toArray());
-                $street_type = in_array(strtoupper($address->street_type), $enums['street']) ? strtoupper($address->street_type) : 'STREET';
-
-                $prevAddresses = [
-                    $prefix.'previous_address' => $fullAddress,
-                    $prefix.'previous_unit_number' => $address->unit_number,
-                    $prefix.'previous_street_number' => $address->street_number,
-                    $prefix.'previous_street_name' => $address->street_name,
-                    $prefix.'previous_street_type' => $street_type,
-                    $prefix.'previous_postcode' => $address->postcode,
-                    $prefix.'previous_suburb' => $address->suburb,
-                    $prefix.'previous_state' => $enums['state'][$address->state],
-                    $prefix.'previous_country' => $address->country,
-                ];
-
-                $addresses = array_merge($addresses, $prevAddresses);
-            }
-        }
-
-        return $addresses;
+                return array_merge($fullAddress, [
+                    $prefix.$situation.'_unit_number' => $occupancy->address->unit_number,
+                    $prefix.$situation.'_street_number' => $occupancy->address->street_number,
+                    $prefix.$situation.'_street_name' => $occupancy->address->street_name,
+                    $prefix.$situation.'_street_type' => Str::upper(data_get($enums, "street.{$occupancy->address->street_type}", 'street')),
+                    $prefix.$situation.'_postcode' => $occupancy->address->postcode,
+                    $prefix.$situation.'_suburb' => $occupancy->address->suburb,
+                    $prefix.$situation.'_state' => $state = data_get($enums, "state.{$occupancy->address->state}"),
+                    $prefix.$situation.'_country' => Str::of($state)->isNotEmpty() ? 'australia' : null,
+                ]);
+            })->all());
     }
 
     public function getLengthResidence($occupancies)
     {
-        return $occupancies->current()->first()->monthsActive;
+        return $occupancies->first->isCurrent()->monthsActive;
     }
 
     public function getMonthlyPayment($repaymentFrequency, $repaymentAmount)

@@ -7,9 +7,11 @@ use App\Models\Application\Application;
 use App\Models\Application\Income;
 use App\Models\Application\Liability as NodifiLiability;
 use App\Models\Application\Occupancy;
+use Database\Seeders\Tests\SubmittableConsumerApplicationsTestSeeder;
 use Illuminate\Database\Eloquent\Factories\Sequence;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Date;
+use Spatie\Snapshots\MatchesSnapshots;
 use Tests\TenantedTestCase;
 
 /**
@@ -19,7 +21,8 @@ use Tests\TenantedTestCase;
  */
 class NowFinanceTest extends TenantedTestCase
 {
-    use NowFinance;
+    use NowFinance,
+        MatchesSnapshots;
 
     /**
      * @test
@@ -245,7 +248,42 @@ class NowFinanceTest extends TenantedTestCase
             ])
         )->application()->associate($application);
 
-        $this->assertSame(17, $this->getLengthResidence($application->primaryApplicant()->occupancies()));
+        $this->assertSame(17, $this->getLengthResidence($application->primaryApplicant()->occupancies));
+    }
+
+    /** @test */
+    public function it_correctly_maps_address_details(): void
+    {
+        Carbon::setTestNow('2023-06-20');
+
+        $this->seed(SubmittableConsumerApplicationsTestSeeder::class);
+        $application = Application::firstWhere('guid', SubmittableConsumerApplicationsTestSeeder::APPLICATION_UNSECURED_NOW_FINANCE);
+
+        $this->assertMatchesJsonSnapshot($this->getAddresses($application->primaryApplicant()->occupancies, [
+            'state' => ['Western Australia' => 'WA', 'South Australia' => 'SA'],
+            'street' => ['ALLEY'],
+        ], ''));
+    }
+
+    /** @test */
+    public function it_correctly_sets_address_unit_number(): void
+    {
+        Carbon::setTestNow('2023-06-20');
+
+        $this->seed(SubmittableConsumerApplicationsTestSeeder::class);
+        $application = Application::firstWhere('guid', SubmittableConsumerApplicationsTestSeeder::APPLICATION_UNSECURED_NOW_FINANCE);
+
+        $application->primaryApplicant()->occupancies->first->isCurrent()->address->update([
+            'street_number' => '3/45',
+        ]);
+
+        $details = $this->getAddresses($application->primaryApplicant()->occupancies, [
+            'state' => ['Western Australia' => 'WA', 'South Australia' => 'SA'],
+            'street' => ['ALLEY'],
+        ], '');
+
+        $this->assertSame('3', $details['current_unit_number']);
+        $this->assertSame('45', $details['current_street_number']);
     }
 
     public function monthlyFrequencyValueProvider(): iterable
