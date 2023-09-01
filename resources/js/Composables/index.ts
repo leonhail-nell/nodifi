@@ -1,5 +1,6 @@
 export * from './Applications';
 export * from './useDefaultGroupModal';
+export * from './useEmbed';
 export * from './useErrors';
 export * from './useHideNavigation';
 export * from './useHttp';
