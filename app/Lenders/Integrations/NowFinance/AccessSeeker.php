@@ -42,7 +42,6 @@ class AccessSeeker
         $debtsDetails = ($numOfDebts > 0) ? $this->getDebtsDetails($liabilities) : [];
         $isJointApplication = $this->isJointApplication($this->calculation->application_type);
         $applicants = $isJointApplication ? $this->people : collect([$this->primaryApplicant]);
-        $additionalLoanPurpose = $this->getAdditionalLoanPurpose($this->loan, $this->primaryApplicant?->liabilities);
 
         $applicantDetails = $this->getApplicantDetails($applicants, $this->enums);
 
@@ -54,8 +53,6 @@ class AccessSeeker
             'joint_application' => (int) $isJointApplication,
 
             'no_of_debts' => $numOfDebts,
-
-            'additional_loan_purpose' => $additionalLoanPurpose,
 
             'secured_application' => '0',
 

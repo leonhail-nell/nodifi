@@ -18,7 +18,6 @@ use App\Nodifi\StateMethods\Traits\IsApplicationLoanTypeSecuredMethod;
 use App\Nodifi\StateMethods\Traits\IsApplicationTypeCommercialMethod;
 use App\Nodifi\StateMethods\Traits\IsApplicationTypeConsumerIndividualNonBorrowingSpouseMethod;
 use App\Nodifi\StateMethods\Traits\IsApplicationTypeConsumerMethod;
-use App\Nodifi\StateMethods\Traits\IsDebtConsolidationMethod;
 
 class StateMethod
 {
@@ -37,7 +36,6 @@ class StateMethod
     use DoesApplicantHaveCreditCardOrPersonalLoanMethod;
     use IsApplicationTypeCommercialMethod;
     use IsApplicationTypeConsumerMethod;
-    use IsDebtConsolidationMethod;
 
     const VALID_RESULTS = [0, 1];
 

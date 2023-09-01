@@ -710,11 +710,6 @@ class BaseData
             'config' => 'common/lender-submission-now-finance-3.json',
         ],
         [
-            'slug' => 'lender-submission-now-finance-4',
-            'description' => 'Lender submission flows for now-finance lender w/ theme support. Added states on last step',
-            'config' => 'common/lender-submission-now-finance-4.json',
-        ],
-        [
             'slug' => 'lender-submission-society-one-3',
             'description' => 'Lender submission flows for society-one lender w/ theme support. Added states on last step',
             'config' => 'common/lender-submission-society-one-3.json',

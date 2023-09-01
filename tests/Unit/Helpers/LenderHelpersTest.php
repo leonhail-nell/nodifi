@@ -20,7 +20,7 @@ class LenderHelpersTest extends TestCase
     public function flowSlugProvider(): iterable
     {
         yield 'Now Finance' => [
-            'lender-submission-now-finance-4', 'lender-submission-now-finance',
+            'lender-submission-now-finance-3', 'lender-submission-now-finance',
             'lender-submission-now-finance-2', 'lender-submission-now-finance',
         ];
 
