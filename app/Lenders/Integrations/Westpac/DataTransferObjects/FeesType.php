@@ -34,12 +34,12 @@ final class FeesType extends DataTransferObject
 
     public ?AccountType $account;
 
-    public static function establishmentFee(float $fee): self
+    public static function establishmentFee(?float $fee): self
     {
         return self::ofType(Enum\FeesType::EstablishmentFee, $fee);
     }
 
-    public static function ofType(Enum\FeesType $type, float $amount): self
+    public static function ofType(Enum\FeesType $type, ?float $amount): self
     {
         return new self([
             'feesType' => $type,

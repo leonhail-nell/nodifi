@@ -38,6 +38,12 @@ class FeesTypeTest extends TenantedTestCase
         );
     }
 
+    /** @test */
+    public function it_handles_a_null_fee_value()
+    {
+        $this->assertEquals(Money::make(0), FeesType::ofType(Enum\FeesType::EstablishmentFee, null)->amount);
+    }
+
     public function feeTypeProvider(): array
     {
         return [
