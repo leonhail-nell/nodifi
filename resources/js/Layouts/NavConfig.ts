@@ -26,7 +26,7 @@ function navConfig(cloudUrl: string): NavItemType[] {
     {
       id: '1',
       href: route('inertia.contacts'),
-      linkElement: 'a',
+      linkElement: Link,
       label: 'Contacts',
       children: [],
       icon: UsersIcon,

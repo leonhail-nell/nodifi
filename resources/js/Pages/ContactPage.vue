@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Title } from '@/Components/Common/Page';
+import { ContactCard, Title } from '@/Components';
 import { DefaultLayout } from '@/Layouts';
 import { Head } from '@inertiajs/vue3';
 
