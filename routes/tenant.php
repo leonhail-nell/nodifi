@@ -62,12 +62,15 @@ Route::middleware(['universal', 'tenant', 'web'])->group(function () {
                 'store',
             ]);
             Route::resource('quotes', QuoteController::class)->only([
-                'index', 'destroy',
+                'index',
+                'destroy',
+                'create',
             ]);
             Route::resource('tickflick', TickFlickController::class)->only([
                 'index',
                 'store',
             ]);
+            Route::get('applications/create', [ApplicationController::class, 'create'])->name('applications.create');
             Route::get('applications/drafts', [ApplicationController::class, 'drafts'])->name('applications.drafts');
             Route::get('applications/submissions', [ApplicationController::class, 'submissions'])->name('applications.submissions');
             Route::get('applications/settled', [ApplicationController::class, 'settled'])->name('applications.settled');

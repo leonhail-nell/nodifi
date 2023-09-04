@@ -39,16 +39,16 @@ function navConfig(cloudUrl: string): NavItemType[] {
       children: [
         {
           id: '2-0',
-          href: `${cloudUrl}/nodifi/quote`,
-          linkElement: 'a',
+          href: route('inertia.quotes.create'),
+          linkElement: Link,
           label: 'Quote',
           children: [],
           icon: ChatBubbleLeftEllipsisIcon,
         },
         {
           id: '2-1',
-          href: `${cloudUrl}/nodifi/startapp`,
-          linkElement: 'a',
+          href: route('inertia.applications.create'),
+          linkElement: Link,
           label: 'Application',
           children: [],
           icon: PencilSquareIcon,

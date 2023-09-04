@@ -11,6 +11,7 @@ use App\Enums\NotificationType;
 use App\Http\Requests\Pages\Quotes\ListQuotesRequest;
 use App\Models\Application\QuoteSetting;
 use Auth;
+use Illuminate\Http\Request;
 use Inertia\Inertia;
 
 class QuoteController
@@ -23,6 +24,13 @@ class QuoteController
         return Inertia::render('Quotes/ListQuotesPage', [
             'quotes' => fn () => $listQuotes($request),
             'users' => fn () => $getAccessibleUsers(Auth::user()),
+        ]);
+    }
+
+    public function create(Request $request)
+    {
+        return Inertia::render('Quotes/CreateQuotePage', [
+            'nodifiCloudAccessToken' => $request->user()->createToken('embed')->accessToken,
         ]);
     }
 
