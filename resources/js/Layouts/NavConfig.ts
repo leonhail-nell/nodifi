@@ -20,7 +20,7 @@ import {
 import { Link } from '@inertiajs/vue3';
 import { route } from 'momentum-trail';
 
-function navConfig(cloudUrl: string): NavItemType[] {
+function navConfig(): NavItemType[] {
   return [
     { id: '0', href: route('inertia.home'), linkElement: Link, label: 'Home', children: [], icon: HomeIcon },
     {

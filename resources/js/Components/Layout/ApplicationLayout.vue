@@ -10,7 +10,7 @@ import { onBeforeMount, onMounted, ref } from 'vue';
 
 const selectedNavItem = ref<string | null>(null);
 
-const { tenant, user } = useSharedData();
+const { user } = useSharedData();
 const { fallbackLogo, logoUrl, setColours } = useTheme();
 const { sidebarOpen } = useHideNavigation();
 const { open } = useDefaultGroupModal();
@@ -106,7 +106,7 @@ onMounted(() => {
                   <NavItem
                     @clicked="({ id }) => (selectedNavItem = id)"
                     :item="item"
-                    v-for="item in navConfig(tenant.nodifiCloudUrl)"
+                    v-for="item in navConfig()"
                     :key="item.label"
                     :selected="selectedNavItem"
                   />
