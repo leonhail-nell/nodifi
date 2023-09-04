@@ -4,7 +4,12 @@ namespace Tests\Feature\LenderIntegrations\Westpac;
 
 use App\Lenders\Integrations\Westpac\Requests\SubmitApplicationRequest;
 use App\Lenders\Integrations\Westpac\Responses\SendApplicationRequestResponse;
+use App\Nodifi\Enum\Values\ApplicationStage;
+use App\Nodifi\Enum\Values\ApplicationStatus;
 use Database\Seeders\Scenarios;
+use Sammyjo20\Saloon\Http\MockResponse;
+use Sammyjo20\SaloonLaravel\Facades\Saloon;
+use Spatie\Enum\Phpunit\EnumAssertions;
 use Tests\TenantedTestCase;
 
 /**
@@ -13,6 +18,15 @@ use Tests\TenantedTestCase;
  */
 class SubmitApplicationTest extends TenantedTestCase
 {
+    protected function setUp(): void
+    {
+        parent::setUp();
+
+        if (blank(config('services.westpac.url'))) {
+            $this->markTestSkipped('Westpac is not configured to submit applications in this environment.');
+        }
+    }
+
     /**
      * @test
      *
@@ -22,10 +36,6 @@ class SubmitApplicationTest extends TenantedTestCase
      */
     public function it_submits_application_to_westpac(string $seeder)
     {
-        if (blank(config('services.westpac.url'))) {
-            $this->markTestSkipped('Westpac is not configured to submit applications in this environment.');
-        }
-
         $application = $this->seedScenario($seeder);
 
         $request = SubmitApplicationRequest::forApplication($application);
@@ -34,6 +44,31 @@ class SubmitApplicationTest extends TenantedTestCase
 
         $this->assertTrue($response->ok());
         $this->assertInstanceOf(SendApplicationRequestResponse::class, $response);
+    }
+
+    /** @test */
+    public function it_handles_failure_with_invalid_response_xml()
+    {
+        $application = $this->seedScenario(Scenarios\SoleTraderWithDealerMotorVehicleSale::class);
+
+        Saloon::fake([
+            MockResponse::make('', 500, [
+                'Content-Type' => 'application/xml',
+            ]),
+        ]);
+
+        $response = $this->postJson(route('run-service', 'lender-submit'), [
+            'data' => [
+                'application' => $application->guid,
+            ],
+        ], $this->authenticateAs($this->resolveActor('admin')))
+            ->assertOk()
+            ->assertJsonFragment([
+                'message' => 'Lender Submission Failed',
+            ]);
+
+        EnumAssertions::assertSameEnum(ApplicationStatus::draft(), $application->fresh()->status);
+        EnumAssertions::assertSameEnum(ApplicationStage::submissionToTargetFailed(), $application->fresh()->stage);
     }
 
     public function submissionScenarioProvider(): array

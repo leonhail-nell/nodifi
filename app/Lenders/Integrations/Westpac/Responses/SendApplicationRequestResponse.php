@@ -19,7 +19,11 @@ class SendApplicationRequestResponse extends SaloonResponse
 
     public function json($key = null, $default = null)
     {
-        $response = $this->xml()
+        if (($response = $this->xml()) === false) {
+            return $this->body();
+        }
+
+        $response = $response
             ->xpath('//s:Envelope/s:Body')[0]
             ->SendApplicationRequestResponse
             ->SendApplicationRequestResult;
