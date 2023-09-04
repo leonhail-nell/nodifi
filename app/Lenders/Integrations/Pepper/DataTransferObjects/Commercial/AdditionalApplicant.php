@@ -118,7 +118,7 @@ class AdditionalApplicant extends DataTransferObject
     private static function getRelatedApplicants(Person $person): array
     {
         return $person->application->isCommercialIndividual()
-            ? [(string) $person->application->primaryApplicant()->current_income->external_identifier]
+            ? [(string) $person->application->primaryApplicant()->currentIncome()->external_identifier]
             : [(string) $person->parentParts->first()->parent->external_identifier];
     }
 
