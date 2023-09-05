@@ -1,12 +1,12 @@
 <script setup lang="ts">
-import { SettingsTabs } from '@/Components';
+import { GroupSelect, SettingsTabs } from '@/Components';
 import { Title } from '@/Components/Common/Page';
 import { useSharedData, useTheme } from '@/Composables';
 import { UserSettingsPages } from '@/Constants';
 import { Head, useForm } from '@inertiajs/vue3';
 import { route } from 'momentum-trail';
 import Button from 'primevue/button';
-import Dropdown from 'primevue/dropdown';
+import { ref } from 'vue';
 
 withDefaults(
   defineProps<{
@@ -23,8 +23,15 @@ const { setColours } = useTheme();
 const defaultGroupForm = useForm({ default_group_id: user.defaultGroup?.id });
 const authenticationForm = useForm({});
 
+const defaultGroup = ref<App.Data.Groups.GroupListData | undefined>(user.defaultGroup ?? undefined);
+
 function onChangeDefaultGroup() {
-  return defaultGroupForm
+  if (defaultGroupForm.default_group_id === defaultGroup.value?.id) {
+    return;
+  }
+
+  defaultGroupForm.default_group_id = defaultGroup.value?.id;
+  defaultGroupForm
     .transform((data) => ({ ...data, redirect: true }))
     .put(route('inertia.settings.user.default-group.update'), {
       onSuccess: setColours,
@@ -79,17 +86,17 @@ function onDisable2FA() {
               <dl class="divide-y divide-gray-100">
                 <div class="px-4 py-6 sm:grid sm:grid-cols-3 sm:gap-4 sm:px-0">
                   <div class="col-span-2 flex items-end">
-                    <div class="w-full">
-                      <div class="text-sm font-medium leading-6 text-gray-900">Select Default Group</div>
+                    <div class="block w-full">
+                      <div class="mb-6 text-sm font-medium leading-6 text-gray-900">
+                        Current default group: <span id="userSettingsDefaultGroup">{{ defaultGroup?.name }}</span>
+                      </div>
+                      <div class="text-sm font-medium leading-6 text-gray-900">Select a new default group:</div>
                       <div class="mt-2 w-full">
-                        <Dropdown
-                          class="w-full"
-                          v-model="defaultGroupForm.default_group_id"
-                          :options="user.groups"
-                          option-label="name"
-                          option-value="id"
-                          @change="onChangeDefaultGroup"
-                        ></Dropdown>
+                        <GroupSelect
+                          id="userSettingsDefaultGroupInput"
+                          v-model="defaultGroup"
+                          @update:model-value="onChangeDefaultGroup"
+                        />
                       </div>
                     </div>
                   </div>

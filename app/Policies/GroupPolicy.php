@@ -11,11 +11,24 @@ class GroupPolicy
 {
     public function view(User $user, Group $group): bool
     {
-        return filled(
-            Group::query()
-                ->accessible($user)
-                ->where('id', $group->id)
-                ->exists()
-        );
+        return Group::query()
+            ->accessible($user)
+            ->where('id', $group->id)
+            ->exists();
+    }
+
+    public function create(User $user, Group $group): bool
+    {
+        return false;
+    }
+
+    public function update(User $user, Group $group): bool
+    {
+        return $this->view($user, $group);
+    }
+
+    public function delete(User $user, Group $group): bool
+    {
+        return true;
     }
 }

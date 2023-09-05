@@ -190,4 +190,21 @@ class GroupLogoControllerTest extends TenantedTestCase
 
         Storage::assertDirectoryEmpty("groups/{$user->groups->first()->slug}/logos");
     }
+
+    /**
+     * @test
+     */
+    public function it_forbids_if_user_cannot_update_group(): void
+    {
+        Storage::fake();
+
+        $file = UploadedFile::fake()->create('group_logo.png', 500);
+
+        $this
+            ->actingAs($this->resolveActor('user'))
+            ->post(route('inertia.settings.group.logo.store', Group::factory()->create()->id), [
+                'logo' => $file,
+            ])
+            ->assertForbidden();
+    }
 }

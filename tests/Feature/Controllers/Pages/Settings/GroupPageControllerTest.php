@@ -24,11 +24,9 @@ class GroupPageControllerTest extends TenantedTestCase
             ->assertInertia(fn (AssertableInertia $page) => $page
                 ->component('Settings/GroupSettingsPage')
                 ->has('lenders')
-                ->has('accessibleGroups')
-                ->has('group', fn (AssertableInertia $page) => $page
-                    ->where('groupData.id', $user->groups->first()->id)
-                    ->has('widgetScript')
-                )
+                ->has('widgetScript')
+                ->has('group')
+                ->where('group.id', $user->groups->first()->id)
             );
     }
 
@@ -48,9 +46,9 @@ class GroupPageControllerTest extends TenantedTestCase
     public function it_redirects_to_default_group()
     {
         $user = $this->resolveActor('user');
-        $group = Group::factory()->count(1)->create();
-        $user->groups()->sync($group);
-        $user->defaultGroup()->associate($group->first())->save();
+        $groups = Group::factory()->count(3)->create();
+        $user->groups()->sync($groups->first());
+        $user->defaultGroup()->associate($groups->first())->save();
 
         $this
             ->actingAs($user)
@@ -59,11 +57,9 @@ class GroupPageControllerTest extends TenantedTestCase
             ->assertInertia(fn (AssertableInertia $page) => $page
                 ->component('Settings/GroupSettingsPage')
                 ->has('lenders')
-                ->has('accessibleGroups')
-                ->has('group', fn (AssertableInertia $page) => $page
-                    ->where('groupData.id', $user->groups->first()->id)
-                    ->has('widgetScript')
-                )
+                ->has('widgetScript')
+                ->has('group')
+                ->where('group.id', $groups->first()->id)
             );
     }
 
@@ -81,16 +77,14 @@ class GroupPageControllerTest extends TenantedTestCase
             ->assertInertia(fn (AssertableInertia $page) => $page
                 ->component('Settings/GroupSettingsPage')
                 ->has('lenders')
-                ->has('accessibleGroups')
-                ->has('group', fn (AssertableInertia $page) => $page
-                    ->where('groupData.id', $user->groups->first()->id)
-                    ->has('widgetScript')
-                )
+                ->has('widgetScript')
+                ->has('group')
+                ->where('group.id', $groups->first()->id)
             );
     }
 
     /** @test */
-    public function it_returns_forbidden_if_user_has_no_groups()
+    public function it_returns_not_found_if_user_has_no_default_or_first_group()
     {
         $user = $this->resolveActor('user');
         $user->groups()->sync(null);
@@ -99,6 +93,6 @@ class GroupPageControllerTest extends TenantedTestCase
             ->actingAs($user)
             ->followingRedirects()
             ->get(route('inertia.settings.group.index'))
-            ->assertForbidden();
+            ->assertNotFound();
     }
 }

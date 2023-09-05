@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { GroupLogo, SettingsTabs } from '@/Components';
+import { GroupLogo, GroupSelect, SettingsTabs } from '@/Components';
 import { Title } from '@/Components/Common/Page';
 import { useSharedData } from '@/Composables';
 import { UserSettingsPages } from '@/Constants/Settings';
@@ -24,12 +24,12 @@ const { user, tenant } = useSharedData();
 
 const props = defineProps<{
   lenders: App.Data.Applications.LenderData[];
-  accessibleGroups: App.Data.Groups.GroupData[];
-  group: { groupData: App.Data.Groups.GroupData; widgetScript: string };
+  group: App.Data.Groups.GroupData;
+  widgetScript: string;
 }>();
 
 const isLoading = ref(false);
-const selectedGroup = ref(props.group.groupData);
+const selectedGroup = ref<App.Data.Groups.GroupListData>(props.group);
 
 const widgetTargets: Array<App.Enums.Widget.Target> = [
   'Submit as Tick n Flick',
@@ -38,20 +38,17 @@ const widgetTargets: Array<App.Enums.Widget.Target> = [
 ];
 
 onBeforeMount(() => {
-  setColours(props.group.groupData);
-  topSixLendersForm.lenders = props.group.groupData.topSixLenders ?? [];
-  widgetForm.origination_fee = props.group.groupData.widget?.originationFee ?? null;
-  widgetForm.customer_discount_rate = props.group.groupData.widget?.customerDiscountRate ?? null;
-  widgetForm.target = props.group.groupData.widget?.target ?? 'Submit as Tick n Flick';
+  setColours(props.group);
+  topSixLendersForm.lenders = props.group.topSixLenders ?? [];
+  widgetForm.origination_fee = props.group.widget?.originationFee ?? null;
+  widgetForm.customer_discount_rate = props.group.widget?.customerDiscountRate ?? null;
+  widgetForm.target = props.group.widget?.target ?? 'Submit as Tick n Flick';
 });
 
-function onSelectGroup(group: App.Data.Groups.GroupData) {
-  setColours(group);
-  topSixLendersForm.lenders = group.topSixLenders;
-  widgetForm.origination_fee = group.widget?.originationFee ?? null;
-  widgetForm.customer_discount_rate = group.widget?.customerDiscountRate ?? null;
-
-  router.visit(route('inertia.settings.group', selectedGroup.value.id));
+function onSelectGroup() {
+  if (selectedGroup.value && selectedGroup.value.id !== props.group.id) {
+    router.visit(route('inertia.settings.group', selectedGroup.value.id));
+  }
 }
 
 const topSixLendersRules = {
@@ -135,7 +132,7 @@ function setColours(group?: App.Data.Groups.GroupData): void {
   }
 }
 
-function setTenantColours() {
+function setTenantColours(): void {
   themeForm.primary_colour = tenant.theme.primaryColour;
   themeForm.secondary_colour = tenant.theme.secondaryColour;
   themeForm.tertiary_colour = tenant.theme.tertiaryColour;
@@ -188,7 +185,7 @@ async function onUploadLogo(event: FileUploadUploaderEvent) {
 }
 
 function onResetLogo() {
-  if (selectedGroup.value?.logoUrl) {
+  if (props.group.logoUrl) {
     router.delete(route('inertia.settings.group.logo.destroy', selectedGroup.value?.id), {
       preserveScroll: true,
       onStart: () => (isLoading.value = true),
@@ -231,13 +228,14 @@ async function onUpdateWidgetSettings() {
               </p>
             </div>
 
-            <div class="md:col-span-1">
-              <Dropdown
-                class="w-full"
+            <div class="md:col-span-2">
+              <div class="mb-6 text-sm font-medium leading-6 text-gray-900">
+                Currently selected group: <span id="groupSettingsSelectedGroup">{{ group.name }}</span>
+              </div>
+              <div class="mb-2 text-sm font-medium leading-6 text-gray-900">Select a different group:</div>
+              <GroupSelect
+                id="groupSettingsSelectGroupInput"
                 v-model="selectedGroup"
-                :options="accessibleGroups"
-                option-label="name"
-                data-key="id"
                 @update:model-value="onSelectGroup"
               />
             </div>
@@ -399,7 +397,7 @@ async function onUpdateWidgetSettings() {
                   <label class="block text-sm font-medium leading-6 text-black">Current Logo</label>
                   <div class="mt-4 flex w-52 items-end">
                     <GroupLogo
-                      :logo-url="selectedGroup?.logoUrl"
+                      :logo-url="group?.logoUrl"
                       :fallback="isLogo(tenant.theme.logo) ? tenant.theme.logo : 'nodifi'"
                     />
                   </div>
@@ -522,7 +520,7 @@ async function onUpdateWidgetSettings() {
                 <div class="col-span-full">
                   <label class="block text-sm font-medium leading-6 text-black">Widget Embed Link</label>
                   <div class="col-span-2 mt-2 flex items-end">
-                    <Textarea class="w-full resize-none !font-mono" disabled :value="group.widgetScript" rows="5" />
+                    <Textarea class="w-full resize-none !font-mono" disabled :value="widgetScript" rows="5" />
                   </div>
                 </div>
 

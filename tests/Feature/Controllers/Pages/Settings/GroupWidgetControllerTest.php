@@ -57,18 +57,16 @@ class GroupWidgetControllerTest extends TenantedTestCase
     /** @test */
     public function it_returns_forbidden_response_if_user_not_authorized()
     {
+        $group = Group::factory()->create();
+
         $this
             ->actingAs($this->resolveActor('user'))
-            ->from(route('inertia.settings.group', $this->group->id))
-            ->followingRedirects()
-            ->put(route('inertia.settings.group.widget.update', 1), [
-                'origination_fee' => 1.0,
-                'customer_discount_rate' => 1000,
+            ->put(route('inertia.settings.group.widget.update', $group->id), [
+                'origination_fee' => 100,
+                'customer_discount_rate' => 1.00,
                 'target' => 'Invite Applicant',
             ])
             ->assertForbidden();
-
-        $group = Group::find(1);
 
         $this->assertNull($group->settings->widget->originationFee);
         $this->assertNull($group->settings->widget->customerDiscountRate);

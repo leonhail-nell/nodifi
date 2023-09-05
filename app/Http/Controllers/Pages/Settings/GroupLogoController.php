@@ -7,13 +7,16 @@ namespace App\Http\Controllers\Pages\Settings;
 use App\Actions\Group\DeleteGroupLogo;
 use App\Actions\Group\UpdateGroupLogo;
 use App\Enums\NotificationType;
+use App\Http\Controllers\Controller;
 use App\Http\Requests\Pages\Settings\UpdateGroupLogoRequest;
 use App\Models\Application\Group;
 
-class GroupLogoController
+class GroupLogoController extends Controller
 {
     public function store(UpdateGroupLogoRequest $request, Group $group, UpdateGroupLogo $updateGroupLogo)
     {
+        $this->authorize('update', $group);
+
         $result = $updateGroupLogo($request, $group);
 
         if (! $result) {
@@ -33,6 +36,8 @@ class GroupLogoController
 
     public function delete(Group $group, DeleteGroupLogo $deleteGroupLogo)
     {
+        $this->authorize('update', $group);
+
         $result = $deleteGroupLogo($group);
 
         if (! $result) {

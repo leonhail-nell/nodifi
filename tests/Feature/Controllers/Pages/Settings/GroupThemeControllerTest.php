@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Tests\Feature\Controllers\Pages\Settings;
 
+use App\Enums\NotificationType;
 use App\Models\Application\Group;
 use App\User;
 use Illuminate\Http\UploadedFile;
@@ -43,10 +44,8 @@ class GroupThemeControllerTest extends TenantedTestCase
             ->assertOk()
             ->assertInertia(fn (AssertableInertia $page) => $page
                 ->component('Settings/GroupSettingsPage')
-                ->where('notification.type', 'success')
-                ->where('notification.title', 'Group Settings Updated')
-                ->where('notification.message', 'The group settings were successfully updated')
-            );
+            )
+            ->assertInertiaHasNotification(NotificationType::Success);
 
         $group = Group::find(1);
 
@@ -58,18 +57,17 @@ class GroupThemeControllerTest extends TenantedTestCase
     /** @test */
     public function it_returns_forbidden_response_if_user_not_authorized()
     {
+        $group = Group::factory()->create();
+
         $this
             ->actingAs($this->resolveActor('user'))
-            ->from(route('inertia.settings.group', $this->group->id))
             ->followingRedirects()
-            ->put(route('inertia.settings.group.theme.update', 1), [
+            ->put(route('inertia.settings.group.theme.update', $group->id), [
                 'primary_colour' => '#A0A0A0',
                 'secondary_colour' => '#A0A0A0',
                 'tertiary_colour' => '#A0A0A0',
             ])
             ->assertForbidden();
-
-        $group = Group::find(1);
 
         $this->assertNull($group->settings->theme->primaryColour);
         $this->assertNull($group->settings->theme->secondaryColour);
@@ -118,10 +116,8 @@ class GroupThemeControllerTest extends TenantedTestCase
             ->assertOk()
             ->assertInertia(fn (AssertableInertia $page) => $page
                 ->component('Settings/GroupSettingsPage')
-                ->where('notification.type', 'success')
-                ->where('notification.title', 'Group Settings Updated')
-                ->where('notification.message', 'The group settings were successfully updated')
-            );
+            )
+            ->assertInertiaHasNotification(NotificationType::Success);
 
         $group = Group::find(1);
 
@@ -148,10 +144,8 @@ class GroupThemeControllerTest extends TenantedTestCase
             ->assertOk()
             ->assertInertia(fn (AssertableInertia $page) => $page
                 ->component('Settings/GroupSettingsPage')
-                ->where('notification.type', 'success')
-                ->where('notification.title', 'Group Settings Updated')
-                ->where('notification.message', 'The group settings were successfully updated')
-            );
+            )
+            ->assertInertiaHasNotification(NotificationType::Success);
 
         // Update theme
         $this
@@ -166,10 +160,8 @@ class GroupThemeControllerTest extends TenantedTestCase
             ->assertOk()
             ->assertInertia(fn (AssertableInertia $page) => $page
                 ->component('Settings/GroupSettingsPage')
-                ->where('notification.type', 'success')
-                ->where('notification.title', 'Group Settings Updated')
-                ->where('notification.message', 'The group settings were successfully updated')
-            );
+            )
+            ->assertInertiaHasNotification(NotificationType::Success);
 
         $group = Group::find(1);
 

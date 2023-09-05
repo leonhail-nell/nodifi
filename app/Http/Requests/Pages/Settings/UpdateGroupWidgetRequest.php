@@ -12,8 +12,7 @@ class UpdateGroupWidgetRequest extends FormRequest
 {
     public function authorize()
     {
-        return $this->user()->hasPermission('create', 'applications', ['group', 'all']) ||
-            $this->user()->groups()->where('id', $this->group)->exists();
+        return true;
     }
 
     public function rules()

@@ -123,4 +123,29 @@ class GroupTopSixLendersTest extends TenantedTestCase
 
         $this->assertEmpty(Group::find(1)->settings->lenders->topSix);
     }
+
+    /**
+     * @test
+     */
+    public function it_returns_forbidden_response_if_user_not_authorized()
+    {
+        $group = Group::factory()->create();
+
+        $this
+            ->actingAs($this->resolveActor('user'))
+            ->followingRedirects()
+            ->put(route('inertia.settings.group.top-six-lenders.update', $group->id), [
+                'lenders' => [
+                    ['id' => 2],
+                    ['id' => 3],
+                    ['id' => 4],
+                    ['id' => 5],
+                    ['id' => 6],
+                    ['id' => 7],
+                ],
+            ])
+            ->assertForbidden();
+
+        $this->assertEmpty($group->settings->lenders->topSix);
+    }
 }
