@@ -123,7 +123,8 @@ abstract class SalesforcePush
 
     public function updateCaseToSalesforce($caseDataJSON)
     {
-        $sf_object_id = $this->salesforce->updateSalesforceObj('Case', $caseDataJSON, $this->application);
+        $this->salesforce->updateSalesforceObj('Case', $caseDataJSON, $this->application);
+        $sf_object_id = data_get($caseDataJSON, 'Id');
 
         if (is_array($sf_object_id)) {
             $this->failed('Update Salesforce Data Error');
