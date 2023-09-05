@@ -68,7 +68,7 @@ abstract class SubmissionScenarioSeeder extends Seeder
     {
         return match ($target) {
             LenderSlug::Westpac => 'westpac',
-            LenderSLug::Capital => 'capital',
+            LenderSlug::Capital => 'capital',
             default => throw new InvalidArgumentException("Unable to map lender slug `{$target->name}` to connector factory state.")
         };
     }

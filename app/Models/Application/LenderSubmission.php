@@ -28,6 +28,7 @@ class LenderSubmission extends Model
     public $baseRoute = 'lender_submissions';
 
     protected $fillable = [
+        'connector_id',
         'other_lender_name',
         'external_reference',
         'active',
@@ -45,6 +46,7 @@ class LenderSubmission extends Model
         'id' => 'integer',
         'application_id' => 'integer',
         'lender_id' => 'integer',
+        'connector_id' => 'integer',
         'other_lender_name' => 'string',
         'active' => 'integer',
         'status' => 'string',
@@ -67,6 +69,7 @@ class LenderSubmission extends Model
             'application' => null,
             'lender' => null,
             'validations' => null,
+            'connector' => null,
         ];
     }
 
@@ -93,6 +96,11 @@ class LenderSubmission extends Model
     public function application(): BelongsTo
     {
         return $this->belongsTo(Application::class);
+    }
+
+    public function connector(): BelongsTo
+    {
+        return $this->belongsTo(Connector::class);
     }
 
     public function lender(): BelongsTo

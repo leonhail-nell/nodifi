@@ -66,7 +66,12 @@ class PendingSubmission
             'status' => LenderSubmissionStatus::lenderSubmissionDispatched(),
         ]));
 
-        LenderSubmitApplication::dispatch($this->application, $this->submissionClass, $this->user);
+        LenderSubmitApplication::dispatch(
+            $this->application,
+            $this->submissionClass,
+            $this->user,
+            $this->lenderSubmission,
+        );
     }
 
     public function withLenderSubmission(LenderSubmission $lenderSubmission): self

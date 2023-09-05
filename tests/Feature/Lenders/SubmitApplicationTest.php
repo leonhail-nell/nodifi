@@ -3,6 +3,8 @@
 namespace Tests\Feature\Lenders;
 
 use App\Models\Application\Application;
+use App\Models\Application\Connector;
+use App\Models\Application\ConnectorType;
 use App\Models\Application\LenderSubmission;
 use App\Nodifi\Enum\Values\ApplicationStage;
 use App\Nodifi\Enum\Values\ApplicationStatus;
@@ -55,6 +57,7 @@ class SubmitApplicationTest extends TenantedTestCase
      */
     public function it_submits_a_consumer_application(
         string $applicationGuid,
+        string $connectorTypeSlug,
         ?string $fileName = null
     ): void {
         $application = Application::firstWhere('guid', $applicationGuid);
@@ -82,12 +85,19 @@ class SubmitApplicationTest extends TenantedTestCase
         );
 
         // The submission is recorded in the DB.
-        tap($application->fresh(), function (Application $application) {
+        tap($application->fresh(), function (Application $application) use ($connectorTypeSlug) {
             EnumAssertions::assertSameEnum(ApplicationTarget::lender(), $application->target);
             EnumAssertions::assertSameEnum(ApplicationStatus::submitted(), $application->status);
             EnumAssertions::assertSameEnum(ApplicationStage::submittedToLender(), $application->stage);
             EnumAssertions::assertSameEnum(LenderSubmissionStatus::lenderSubmissionSuccessful(), $application->lenderSubmissions->last()->status);
             $this->assertNotNull($application->submitted_to_lender_date);
+
+            $this->assertSame(
+                $application->owner->ownedConnectors->first(
+                    fn (Connector $connector) => $connector->type->slug === $connectorTypeSlug
+                )->id,
+                $application->lenderSubmissions->last()->connector_id
+            );
         });
     }
 
@@ -218,37 +228,45 @@ class SubmitApplicationTest extends TenantedTestCase
 
     public function consumerLenderProvider(): iterable
     {
-        yield 'Money Place Unsecured' => [
-            SubmittableConsumerApplicationsTestSeeder::APPLICATION_UNSECURED_MONEY_PLACE,
-        ];
-
         yield 'Wisr Secured' => [
             SubmittableConsumerApplicationsTestSeeder::APPLICATION_SECURED_WISR,
+            ConnectorType::WISR,
         ];
 
         yield 'Wisr Unsecured' => [
             SubmittableConsumerApplicationsTestSeeder::APPLICATION_UNSECURED_WISR,
+            ConnectorType::WISR,
         ];
 
         yield 'Pepper Consumer Secured' => [
             SubmittableConsumerApplicationsTestSeeder::APPLICATION_SECURED_PEPPER,
+            ConnectorType::PEPPER,
         ];
 
         yield 'Plenti Secured' => [
             SubmittableConsumerApplicationsTestSeeder::APPLICATION_SECURED_PLENTI,
+            ConnectorType::PLENTI_SECURED,
         ];
 
         yield 'Macquarie Consumer' => [
             SubmittableConsumerApplicationsTestSeeder::APPLICATION_SECURED_MACQUARIE,
+            ConnectorType::MACQUARIE,
         ];
 
         yield 'Finance One Secured' => [
             SubmittableConsumerApplicationsTestSeeder::APPLICATION_SECURED_FINANCE_ONE,
+            ConnectorType::FINANCE_ONE,
             'finance-one_privacy_consent',
         ];
 
         yield 'Plenti Unsecured' => [
             SubmittableConsumerApplicationsTestSeeder::APPLICATION_UNSECURED_PLENTI,
+            ConnectorType::PLENTI_UNSECURED,
+        ];
+
+        yield 'Money Place Unsecured' => [
+            SubmittableConsumerApplicationsTestSeeder::APPLICATION_UNSECURED_MONEY_PLACE,
+            ConnectorType::MONEY_PLACE,
         ];
     }
 

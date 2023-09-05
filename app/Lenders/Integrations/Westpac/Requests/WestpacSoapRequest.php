@@ -7,15 +7,14 @@ namespace App\Lenders\Integrations\Westpac\Requests;
 use App\Lenders\Credentials\Credentials;
 use App\Lenders\Credentials\Soap\WsSecurityHeaders;
 use App\Lenders\Integrations\Westpac\Connectors\WestpacConnector;
-use App\Lenders\Integrations\Westpac\Credentials\Westpac;
+use App\Lenders\Requests\AuthenticatedLenderRequest;
 use App\Models\Application\Application;
 use Sammyjo20\Saloon\Clients\MockClient;
 use Sammyjo20\Saloon\Constants\Saloon;
-use Sammyjo20\Saloon\Http\SaloonRequest;
 use Sammyjo20\Saloon\Http\SaloonResponse;
 use Spatie\ArrayToXml\ArrayToXml;
 
-abstract class WestpacSoapRequest extends SaloonRequest
+abstract class WestpacSoapRequest extends AuthenticatedLenderRequest
 {
     public const NS_ENVELOPE = 'http://schemas.xmlsoap.org/soap/envelope/';
 
@@ -25,23 +24,27 @@ abstract class WestpacSoapRequest extends SaloonRequest
 
     protected ?string $connector = WestpacConnector::class;
 
-    protected Westpac $credentials;
+    /** @var \App\Lenders\Integrations\Westpac\Credentials\Westpac */
+    protected Credentials $credentials;
 
     protected WsSecurityHeaders $header;
 
     protected ?string $method = Saloon::POST;
 
-    public function __construct()
-    {
+    public function __construct(
+        Application $application
+    ) {
         $this->header = WsSecurityHeaders::fromCredentials(
             config('services.westpac.api_key'),
             config('services.westpac.api_secret')
         );
+
+        parent::__construct($application);
     }
 
     public static function forApplication(Application $application): self
     {
-        return (new static)->withApplication($application);
+        return new static($application);
     }
 
     abstract public function soapAction(): string;
@@ -73,13 +76,5 @@ abstract class WestpacSoapRequest extends SaloonRequest
         $this->addConfig('body', $this->defineXMLBody());
 
         return parent::send(...func_get_args());
-    }
-
-    public function withApplication(Application $application): self
-    {
-        $this->application = $application;
-        $this->credentials = Credentials::forApplication($application);
-
-        return $this;
     }
 }

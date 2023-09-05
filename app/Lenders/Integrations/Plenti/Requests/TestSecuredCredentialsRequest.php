@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Lenders\Integrations\Plenti\Requests;
 
+use App\Lenders\Integrations\Plenti\Connectors\PlentiConnector;
 use App\Lenders\Requests\TestCredentialsRequest as BaseTestCredentialsRequest;
 use Sammyjo20\Saloon\Constants\Saloon;
 use Sammyjo20\Saloon\Traits\Plugins\HasJsonBody;

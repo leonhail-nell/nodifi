@@ -4,7 +4,9 @@ namespace App\Lenders;
 
 use App\Enums\LenderSlug;
 use App\Http\Helpers\LenderHelpers;
+use App\Lenders\Credentials\Credentials;
 use App\Models\Application\Application;
+use App\Models\Application\Connector;
 use App\Models\Application\Lender;
 use App\Models\Application\LenderSubmission;
 use App\Nodifi\Encryption\Encrypter;
@@ -28,9 +30,11 @@ use RuntimeException;
 
 abstract class BaseApi
 {
-    public string $endpoint;
+    public string $endpoint = '';
 
-    protected ?LenderSubmission $lenderSubmission;
+    protected ?Connector $connector;
+
+    protected Credentials $credentials;
 
     protected array $enums;
 
@@ -38,26 +42,13 @@ abstract class BaseApi
 
     protected ?Lender $lender;
 
-    protected array $request = [];
+    protected array $payload = [];
 
     protected string $prefix;
 
-    /**
-     * List of endpoints you want to send a notification.
-     */
-    protected array $notifyEndpoints = [
-        'lenderApplication',
-        'lenderApplication?version=v2',
-        'get-quote',
-        'submit-application',
-        'customerApplicationSubmission',
-        'getCustomerAccessSeekerEligibility',
-        'applications/consumer',
-    ];
-
-    protected array $payload = [];
-
     protected array $quoteResponse;
+
+    protected array $request = [];
 
     protected ?string $url;
 
@@ -66,11 +57,12 @@ abstract class BaseApi
         ?string $lenderSlug = null,
         protected ?Encrypter $encrypter = null,
         protected ?User $authenticatedUser = null,
+        protected ?LenderSubmission $lenderSubmission = null
     ) {
         $this->encrypter ??= App::make(Encrypter::class);
 
         $this->lender = $this->application->loan->actualLender ?: Lender::fromQuoteAlgorithmSlug($lenderSlug);
-        $this->lenderSubmission = $this->application->getActiveLenderSubmissionFromLender($this->lender);
+        $this->lenderSubmission ??= $this->application->getActiveLenderSubmissionFromLender($this->lender);
 
         //* Load all the enums
         $this->loadRelatedEnums();
@@ -101,7 +93,7 @@ abstract class BaseApi
 
     protected function failed(string $reason, array $context = []): void
     {
-        $externalData = $this->lenderSubmission->external_data ?? [];
+        $externalData = $this->lenderSubmission?->external_data ?? [];
 
         if ($this->lender->slug === LenderSlug::SocietyOne->value) {
             $externalData['message'] = 'Applicant does not meet lending criteria, please find an alternate lender';
@@ -272,7 +264,7 @@ abstract class BaseApi
     protected function saveResponse(array $response, string $responseId): void
     {
         if (! empty($response)) {
-            $this->lenderSubmission->update([
+            $this->lenderSubmission?->update([
                 'status' => LenderSubmissionStatus::lenderSubmissionSuccessful(),
                 'external_reference' => $responseId,
                 'external_data' => $response,

@@ -7,6 +7,7 @@ use App\Models\Model;
 use App\User;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
 class Connector extends Model
@@ -29,6 +30,11 @@ class Connector extends Model
     public function owner(): BelongsTo
     {
         return $this->belongsTo(User::class, 'owner_user_id', 'id');
+    }
+
+    public function lenderSubmissions(): HasMany
+    {
+        return $this->hasMany(LenderSubmission::class);
     }
 
     public function type(): BelongsTo

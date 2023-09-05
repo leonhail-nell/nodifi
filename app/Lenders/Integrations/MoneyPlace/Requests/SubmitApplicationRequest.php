@@ -6,12 +6,12 @@ namespace App\Lenders\Integrations\MoneyPlace\Requests;
 
 use App\Lenders\Integrations\MoneyPlace\Connectors\MoneyPlaceConnector;
 use App\Lenders\Integrations\MoneyPlace\DataTransferObjects\SubmitApplication;
-use App\Lenders\Requests\SubmitApplicationRequest as BaseSubmitApplicationRequest;
+use App\Lenders\Requests\LenderRequest;
 use App\Models\Application\Application;
 use Sammyjo20\Saloon\Constants\Saloon;
 use Sammyjo20\Saloon\Traits\Plugins\HasJsonBody;
 
-final class SubmitApplicationRequest extends BaseSubmitApplicationRequest
+final class SubmitApplicationRequest extends LenderRequest
 {
     use HasJsonBody;
 
@@ -21,9 +21,8 @@ final class SubmitApplicationRequest extends BaseSubmitApplicationRequest
 
     public function __construct(
         Application $application,
-        private string $estimateOfferId
+        protected string $estimateOfferId
     ) {
-        $this->estimateOfferId = $estimateOfferId;
         parent::__construct($application);
     }
 

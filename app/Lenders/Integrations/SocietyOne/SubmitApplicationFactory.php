@@ -5,10 +5,10 @@ declare(strict_types=1);
 namespace App\Lenders\Integrations\SocietyOne;
 
 use App\Enums\LenderSlug;
+use App\Lenders\Contracts\SubmitsApplications;
 use App\Lenders\Integrations\SocietyOne\Requests\SubmitApplicationQuoteRequest;
 use App\Lenders\Integrations\SocietyOne\Requests\SubmitApplicationRequest;
 use App\Lenders\SubmitApplication as BaseSubmitApplication;
-use App\Lenders\SubmitsApplications;
 use App\Models\Application\Lender;
 use Sammyjo20\Saloon\Http\SaloonResponse;
 

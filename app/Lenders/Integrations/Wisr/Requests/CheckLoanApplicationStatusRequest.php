@@ -4,27 +4,31 @@ declare(strict_types=1);
 
 namespace App\Lenders\Integrations\Wisr\Requests;
 
+use App\Lenders\Credentials\Credentials;
 use App\Lenders\Integrations\Wisr\Connectors\WisrConnector;
 use App\Lenders\Integrations\Wisr\DataTransferObjects\Response\CheckLoanApplicationStatus;
-use App\Lenders\Requests\SubmitApplicationRequest;
+use App\Lenders\Requests\AuthenticatedLenderRequest;
 use App\Models\Application\Application;
 use Sammyjo20\Saloon\Constants\Saloon;
 use Sammyjo20\Saloon\Http\SaloonResponse;
 use Sammyjo20\Saloon\Traits\Plugins\CastsToDto;
 use Sammyjo20\Saloon\Traits\Plugins\HasJsonBody;
 
-final class CheckLoanApplicationStatusRequest extends SubmitApplicationRequest
+final class CheckLoanApplicationStatusRequest extends AuthenticatedLenderRequest
 {
     use CastsToDto;
     use HasJsonBody;
 
     protected ?string $connector = WisrConnector::class;
 
+    /** @var \App\Lenders\Integrations\Wisr\Credentials\Wisr */
+    protected Credentials $credentials;
+
     protected ?string $method = Saloon::GET;
 
     public function __construct(
         Application $application,
-        private string $wisrApplicationId
+        protected string $wisrApplicationId
     ) {
         parent::__construct($application);
     }

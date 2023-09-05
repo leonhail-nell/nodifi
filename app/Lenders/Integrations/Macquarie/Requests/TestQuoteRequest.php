@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 namespace App\Lenders\Integrations\Macquarie\Requests;
 
-use App\Lenders\Credentials\Credentials;
 use App\Lenders\Integrations\Macquarie\Connectors\MacquarieConnector;
+use App\Lenders\Integrations\Macquarie\Credentials\Macquarie;
 use Sammyjo20\Saloon\Constants\Saloon;
 use Sammyjo20\Saloon\Http\SaloonRequest;
 use Sammyjo20\Saloon\Traits\AuthenticatesRequests;
@@ -21,7 +21,7 @@ class TestQuoteRequest extends SaloonRequest
     protected ?string $method = Saloon::POST;
 
     public function __construct(
-        protected Credentials $credentials,
+        protected Macquarie $credentials,
         protected string $accessToken,
     ) {
     }

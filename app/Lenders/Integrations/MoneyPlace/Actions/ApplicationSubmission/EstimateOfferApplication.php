@@ -39,8 +39,11 @@ final class EstimateOfferApplication extends ApplicationSubmission
 
         if (is_string($errors = $errorResponse->json('errors'))) {
             $applicantEmail = $this->traveler->getApplication()->primaryApplicant()->email;
-            if (Str::contains($errors, 'Customer has already received a rate estimate') && Cache::has("moneyplace.estimate.email:{$applicantEmail}")) {
-                $this->saveEstimateId($estimateId = Cache::get("moneyplace.estimate.email:{$applicantEmail}"));
+
+            if (Str::contains($errors, 'Customer has already received a rate estimate')
+                && filled($estimateId = (string) Cache::get("moneyplace.estimate.email:{$applicantEmail}"))
+            ) {
+                $this->saveEstimateId($estimateId);
 
                 return $estimateId;
             }

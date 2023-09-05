@@ -2,11 +2,11 @@
 
 namespace App\Lenders\Integrations\FinanceOne\Commercial;
 
+use App\Lenders\Contracts\SubmitsApplications;
 use App\Lenders\Integrations\FinanceOne\Actions\ApplicationSubmission\SubmitDocument;
 use App\Lenders\Integrations\FinanceOne\Requests\Commercial\SubmitApplicationRequest;
 use App\Lenders\Integrations\FinanceOne\Travelers\SubmissionTraveler;
 use App\Lenders\SubmitApplication as BaseSubmitApplication;
-use App\Lenders\SubmitsApplications;
 use App\Models\Application\Lender;
 use Illuminate\Pipeline\Pipeline;
 use Illuminate\Support\Facades\App;

@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Lenders\Integrations\Money3\DataTransferObjects;
 
+use App\Lenders\Integrations\Money3\Credentials\Money3;
 use App\Lenders\Integrations\Money3\Enum\ExpenseType;
 use App\Lenders\Integrations\Money3\Enum\LoanType;
 use App\Models\Application\Application;
@@ -14,6 +15,7 @@ use App\Models\Application\Liability as LiabilityModel;
 use App\Models\Application\Person;
 use App\Models\Application\Purchase;
 use App\Nodifi\Money\Money;
+use App\User;
 use Illuminate\Support\Collection;
 
 final class SubmitApplication extends DataTransferObject
@@ -91,15 +93,9 @@ final class SubmitApplication extends DataTransferObject
         ]);
     }
 
-    public function withBroker(
-        Application $application,
-        array $credentials
-    ): static {
-        $this->broker = Broker::fromModel($application)
-            ->withBrokerId($credentials['broker_id'])
-            ->withBrokerName($credentials['broker_firstname'], $credentials['broker_lastname'])
-            ->withCompanyId($credentials['company_id'])
-            ->withCompanyName($credentials['company_name']);
+    public function withBroker(User $broker, Money3 $credentials): static
+    {
+        $this->broker = Broker::fromUser($broker)->withCredentials($credentials);
 
         return $this;
     }

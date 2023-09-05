@@ -4,33 +4,30 @@ declare(strict_types=1);
 
 namespace App\Lenders\Integrations\Wisr\Requests;
 
+use App\Lenders\Credentials\Credentials;
 use App\Lenders\Integrations\Wisr\Connectors\WisrConnector;
 use App\Lenders\Integrations\Wisr\DataTransferObjects\SubmitApplication;
-use App\Lenders\Requests\SubmitApplicationRequest;
+use App\Lenders\Requests\AuthenticatedLenderRequest;
 use App\Models\Application\Application;
 use Sammyjo20\Saloon\Constants\Saloon;
 use Sammyjo20\Saloon\Traits\Plugins\HasJsonBody;
 
-final class DraftLoanApplicationRequest extends SubmitApplicationRequest
+final class DraftLoanApplicationRequest extends AuthenticatedLenderRequest
 {
     use HasJsonBody;
 
     protected ?string $connector = WisrConnector::class;
 
+    /** @var \App\Lenders\Integrations\Wisr\Credentials\Wisr */
+    protected Credentials $credentials;
+
     protected ?string $method = Saloon::PUT;
-
-    private string $wisrApplicationId;
-
-    private string $offerId;
 
     public function __construct(
         Application $application,
-        string $wisrApplicationId,
-        string $offerId
+        protected string $wisrApplicationId,
+        protected string $offerId
     ) {
-        $this->wisrApplicationId = $wisrApplicationId;
-        $this->offerId = $offerId;
-
         parent::__construct($application);
     }
 

@@ -6,16 +6,15 @@ namespace App\Lenders\Integrations\Macquarie\Requests;
 
 use App\Lenders\Integrations\Macquarie\Connectors\MacquarieConnector;
 use App\Lenders\Integrations\Macquarie\DataTransferObjects\Response\Authenticate;
-use App\Lenders\Requests\SubmitApplicationRequest;
-use App\Models\Application\Application;
 use Sammyjo20\Saloon\Constants\Saloon;
 use Sammyjo20\Saloon\Http\Auth\BasicAuthenticator;
+use Sammyjo20\Saloon\Http\SaloonRequest;
 use Sammyjo20\Saloon\Http\SaloonResponse;
 use Sammyjo20\Saloon\Interfaces\AuthenticatorInterface;
 use Sammyjo20\Saloon\Traits\Plugins\CastsToDto;
 use Sammyjo20\Saloon\Traits\Plugins\HasJsonBody;
 
-final class AuthenticateRequest extends SubmitApplicationRequest
+final class AuthenticateRequest extends SaloonRequest
 {
     use HasJsonBody;
     use CastsToDto;
@@ -23,11 +22,6 @@ final class AuthenticateRequest extends SubmitApplicationRequest
     protected ?string $connector = MacquarieConnector::class;
 
     protected ?string $method = Saloon::POST;
-
-    public function __construct(Application $application)
-    {
-        parent::__construct($application);
-    }
 
     public function defaultAuth(): ?AuthenticatorInterface
     {

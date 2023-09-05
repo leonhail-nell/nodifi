@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace App\Lenders\Integrations\FinanceOne\Requests\Commercial;
 
-use App\Lenders\Credentials\Credentials;
 use App\Lenders\Integrations\FinanceOne\Connectors\FinanceOneConnector;
 use App\Lenders\Integrations\FinanceOne\DataTransferObjects\Commercial\Company;
 use App\Lenders\Integrations\FinanceOne\DataTransferObjects\Commercial\Partnership;
@@ -21,22 +20,16 @@ final class SubmitApplicationRequest extends FinanceOneRequest
 {
     use HasJsonBody;
 
-    /** @var \App\Lenders\Integrations\FinanceOne\Credentials\FinanceOne */
-    protected Credentials $credentials;
-
     protected ?string $connector = FinanceOneConnector::class;
 
     protected ?string $method = Saloon::POST;
-
-    protected string $documentId;
 
     protected $class;
 
     public function __construct(
         Application $application,
-        string $documentId,
+        protected string $documentId,
     ) {
-        $this->documentId = $documentId;
         parent::__construct($application);
     }
 

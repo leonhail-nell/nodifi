@@ -4,22 +4,26 @@ declare(strict_types=1);
 
 namespace App\Lenders\Integrations\Macquarie\Requests;
 
+use App\Lenders\Credentials\Credentials;
 use App\Lenders\Integrations\Macquarie\Connectors\MacquarieConnector;
 use App\Lenders\Integrations\Macquarie\DataTransferObjects\Response\Quote;
 use App\Lenders\Integrations\Macquarie\DataTransferObjects\SubmitQuote;
-use App\Lenders\Requests\SubmitApplicationRequest;
+use App\Lenders\Requests\AuthenticatedLenderRequest;
 use App\Models\Application\Application;
 use Sammyjo20\Saloon\Constants\Saloon;
 use Sammyjo20\Saloon\Http\SaloonResponse;
 use Sammyjo20\Saloon\Traits\Plugins\CastsToDto;
 use Sammyjo20\Saloon\Traits\Plugins\HasJsonBody;
 
-final class SubmitQuoteRequest extends SubmitApplicationRequest
+final class SubmitQuoteRequest extends AuthenticatedLenderRequest
 {
     use HasJsonBody;
     use CastsToDto;
 
     protected ?string $connector = MacquarieConnector::class;
+
+    /** @var \App\Lenders\Integrations\Macquarie\Credentials\Macquarie */
+    protected Credentials $credentials;
 
     protected ?string $method = Saloon::POST;
 
@@ -45,10 +49,7 @@ final class SubmitQuoteRequest extends SubmitApplicationRequest
 
     public function payload(): array
     {
-        // dd(SubmitQuote::fromLoan($this->application->loan)
-        //     ->toArray());
-        return SubmitQuote::fromLoan($this->application->loan)
-            ->toArray();
+        return SubmitQuote::fromLoan($this->application->loan)->toArray();
     }
 
     protected function castToDto(SaloonResponse $response): Quote

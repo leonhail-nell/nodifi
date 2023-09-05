@@ -5,12 +5,12 @@ declare(strict_types=1);
 namespace App\Lenders\Integrations\Macquarie;
 
 use App\Enums\LenderSlug;
+use App\Lenders\Contracts\SubmitsApplications;
 use App\Lenders\Integrations\Macquarie\Actions\ApplicationSubmission\AuthenticateApplication;
 use App\Lenders\Integrations\Macquarie\Actions\ApplicationSubmission\SubmitQuote;
 use App\Lenders\Integrations\Macquarie\Requests\SubmitApplicationRequest;
 use App\Lenders\Integrations\Macquarie\Travelers\SubmissionTraveler;
 use App\Lenders\SubmitApplication as BaseSubmitApplication;
-use App\Lenders\SubmitsApplications;
 use App\Models\Application\Lender;
 use Illuminate\Pipeline\Pipeline;
 use Illuminate\Support\Facades\App;

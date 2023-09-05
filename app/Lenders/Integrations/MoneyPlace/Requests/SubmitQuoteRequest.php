@@ -6,23 +6,17 @@ namespace App\Lenders\Integrations\MoneyPlace\Requests;
 
 use App\Lenders\Integrations\MoneyPlace\Connectors\MoneyPlaceConnector;
 use App\Lenders\Integrations\MoneyPlace\DataTransferObjects\SubmitQuote;
-use App\Lenders\Requests\SubmitApplicationRequest;
-use App\Models\Application\Application;
+use App\Lenders\Requests\LenderRequest;
 use Sammyjo20\Saloon\Constants\Saloon;
 use Sammyjo20\Saloon\Traits\Plugins\HasJsonBody;
 
-final class SubmitQuoteRequest extends SubmitApplicationRequest
+final class SubmitQuoteRequest extends LenderRequest
 {
     use HasJsonBody;
 
     protected ?string $connector = MoneyPlaceConnector::class;
 
     protected ?string $method = Saloon::POST;
-
-    public function __construct(Application $application)
-    {
-        parent::__construct($application);
-    }
 
     public function defaultHeaders(): array
     {

@@ -4,17 +4,22 @@ declare(strict_types=1);
 
 namespace App\Lenders\Integrations\Plenti\Requests;
 
+use App\Lenders\Credentials\Credentials;
+use App\Lenders\Integrations\Plenti\Connectors\PlentiConnector;
 use App\Lenders\Integrations\Plenti\DataTransferObjects\PlentiSecured;
 use App\Lenders\Integrations\Plenti\DataTransferObjects\PlentiUnsecured;
-use App\Lenders\Requests\SubmitApplicationRequest as BaseSubmitApplicationRequest;
+use App\Lenders\Requests\AuthenticatedLenderRequest;
 use Sammyjo20\Saloon\Constants\Saloon;
 use Sammyjo20\Saloon\Traits\Plugins\HasJsonBody;
 
-class SubmitApplicationRequest extends BaseSubmitApplicationRequest
+class SubmitApplicationRequest extends AuthenticatedLenderRequest
 {
     use HasJsonBody;
 
     protected ?string $connector = PlentiConnector::class;
+
+    /** @var \App\Lenders\Integrations\Plenti\Credentials\Plenti */
+    protected Credentials $credentials;
 
     protected ?string $method = Saloon::POST;
 

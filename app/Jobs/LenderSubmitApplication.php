@@ -4,6 +4,7 @@ namespace App\Jobs;
 
 use App\Jobs\Concerns\TagsJobs;
 use App\Models\Application\Application;
+use App\Models\Application\LenderSubmission;
 use App\User;
 use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldQueue;
@@ -19,7 +20,8 @@ class LenderSubmitApplication implements ShouldQueue
     public function __construct(
         public Application $application,
         public string $lenderClass,
-        public ?User $authenticatedUser
+        public ?User $authenticatedUser,
+        public ?LenderSubmission $lenderSubmission
     ) {
     }
 
@@ -28,6 +30,7 @@ class LenderSubmitApplication implements ShouldQueue
         App::make($this->lenderClass, [
             'application' => $this->application,
             'authenticatedUser' => $this->authenticatedUser,
+            'lenderSubmission' => $this->lenderSubmission,
         ])->run();
     }
 }

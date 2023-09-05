@@ -7,14 +7,14 @@ namespace App\Lenders\Integrations\MoneyPlace\Requests;
 use App\Lenders\Integrations\MoneyPlace\Connectors\MoneyPlaceConnector;
 use App\Lenders\Integrations\MoneyPlace\DataTransferObjects\Response\UpdateEstimateOfferApplication as UpdateEstimateOfferApplicationResponse;
 use App\Lenders\Integrations\MoneyPlace\DataTransferObjects\UpdateEstimateOffer;
-use App\Lenders\Requests\SubmitApplicationRequest;
+use App\Lenders\Requests\LenderRequest;
 use App\Models\Application\Application;
 use Sammyjo20\Saloon\Constants\Saloon;
 use Sammyjo20\Saloon\Http\SaloonResponse;
 use Sammyjo20\Saloon\Traits\Plugins\CastsToDto;
 use Sammyjo20\Saloon\Traits\Plugins\HasJsonBody;
 
-final class UpdateEstimateOfferApplication extends SubmitApplicationRequest
+final class UpdateEstimateOfferApplication extends LenderRequest
 {
     use CastsToDto;
     use HasJsonBody;
@@ -25,10 +25,8 @@ final class UpdateEstimateOfferApplication extends SubmitApplicationRequest
 
     public function __construct(
         Application $application,
-        private string $moneyApplicationId
+        protected string $moneyApplicationId
     ) {
-        $this->moneyApplicationId = $moneyApplicationId;
-
         parent::__construct($application);
     }
 

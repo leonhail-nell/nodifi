@@ -3,13 +3,13 @@
 namespace App\Lenders\Integrations\MoneyPlace;
 
 use App\Enums\LenderSlug;
+use App\Lenders\Contracts\SubmitsApplications;
 use App\Lenders\Integrations\MoneyPlace\Actions\ApplicationSubmission\EstimateOfferApplication;
 use App\Lenders\Integrations\MoneyPlace\Actions\ApplicationSubmission\SubmitQuoteApplication;
 use App\Lenders\Integrations\MoneyPlace\Actions\ApplicationSubmission\UpdateEstimateOfferApplication;
 use App\Lenders\Integrations\MoneyPlace\Requests\SubmitApplicationRequest;
 use App\Lenders\Integrations\MoneyPlace\Travelers\SubmissionTraveler;
 use App\Lenders\SubmitApplication as BaseSubmitApplication;
-use App\Lenders\SubmitsApplications;
 use App\Models\Application\Lender;
 use Illuminate\Pipeline\Pipeline;
 use Illuminate\Support\Facades\App;

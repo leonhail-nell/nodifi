@@ -10,12 +10,9 @@ use Sammyjo20\Saloon\Http\SaloonRequest;
 
 abstract class LenderRequest extends SaloonRequest
 {
-    protected Application $application;
-
-    public function __construct(Application $application)
-    {
-        $this->application = $application;
-
+    public function __construct(
+        protected Application $application
+    ) {
         $this->validate();
     }
 

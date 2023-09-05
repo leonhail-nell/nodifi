@@ -6,6 +6,8 @@ namespace App\Lenders\Integrations\Plenti\Requests;
 
 use App\Lenders\Credentials\Credentials;
 use App\Lenders\DataTransferObjects\RunQuoteResponse;
+use App\Lenders\Integrations\Plenti\Connectors\PlentiConnector;
+use App\Lenders\Requests\LenderQuoteRequest;
 use App\Models\Application\ConnectorType;
 use App\Nodifi\Enum\Values\Lookups\Plenti\EmploymentType;
 use App\Nodifi\Enum\Values\Lookups\Plenti\OwnershipStatus;
@@ -17,7 +19,7 @@ use Sammyjo20\Saloon\Http\SaloonResponse;
 use Sammyjo20\Saloon\Traits\Plugins\CastsToDto;
 use Sammyjo20\Saloon\Traits\Plugins\HasJsonBody;
 
-class RunQuoteRequest extends \App\Lenders\Requests\LenderQuoteRequest
+class RunQuoteRequest extends LenderQuoteRequest
 {
     use CastsToDto;
     use HasJsonBody;

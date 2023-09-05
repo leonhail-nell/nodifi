@@ -4,8 +4,8 @@ namespace App\Lenders\Integrations\NowFinance;
 
 use App\Http\Helpers\DataHelpers;
 use App\Lenders\BaseApi;
+use App\Lenders\Contracts\SubmitsApplications;
 use App\Lenders\Credentials\Credentials;
-use App\Lenders\SubmitsApplications;
 use Exception;
 use Illuminate\Support\Arr;
 

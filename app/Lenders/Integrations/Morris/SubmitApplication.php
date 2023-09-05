@@ -6,11 +6,11 @@ use App\Box\Box;
 use App\Http\Controllers\EmailController;
 use App\Http\Controllers\GeneratePDFController;
 use App\Http\Helpers\DataHelpers;
-use App\Lenders\BaseApi;
 use App\Lenders\CommonHelper;
+use App\Lenders\Contracts\SubmitsApplications;
 use App\Lenders\Credentials\Credentials;
-use App\Lenders\Integrations\Morris\Credentials\Morris as MorrisCredentials;
-use App\Lenders\SubmitsApplications;
+use App\Lenders\SubmitApplication as BaseSubmitApplication;
+use App\Models\Application\Lender;
 use App\Nodifi\Enum\ApplicantType;
 use App\Nodifi\MakeFile\pdf\ApplicationPdf;
 use Exception;
@@ -18,8 +18,10 @@ use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
+use Sammyjo20\Saloon\Http\SaloonRequest;
+use Sammyjo20\Saloon\Http\SaloonResponse;
 
-class SubmitApplication extends BaseApi implements SubmitsApplications
+class SubmitApplication extends BaseSubmitApplication implements SubmitsApplications
 {
     use CommonHelper;
 
@@ -27,13 +29,34 @@ class SubmitApplication extends BaseApi implements SubmitsApplications
 
     protected array $request = [];
 
-    private MorrisCredentials $credentials;
+    /** @var \App\Lenders\Integrations\Morris\Credentials\Morris */
+    protected Credentials $credentials;
+
+    /**
+     * We implement these three methods to adhere to the LenderSubmitApplication contract,
+     * however, Morris is a special situation where we send a manual PDF to the lender.
+     * This does affords us consistency of connector and lender submission handling.
+     */
+    protected function lender(): ?Lender
+    {
+        return new Lender;
+    }
+
+    protected function makeRequest(): ?SaloonRequest
+    {
+        return new class extends SaloonRequest
+        {
+        };
+    }
+
+    protected function responseId(SaloonResponse $response): string
+    {
+        return '';
+    }
 
     protected function runLender()
     {
         try {
-            $this->credentials = Credentials::forApplication($this->application);
-
             $this->application->load(['calculation', 'purchases', 'loan']);
 
             $this->setRequest();

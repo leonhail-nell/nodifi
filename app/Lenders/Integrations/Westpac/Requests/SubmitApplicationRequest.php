@@ -14,6 +14,11 @@ class SubmitApplicationRequest extends WestpacSoapRequest
 {
     protected ?string $response = SendApplicationRequestResponse::class;
 
+    protected function payload(): array
+    {
+        return [];
+    }
+
     public function defaultData(): array
     {
         return [

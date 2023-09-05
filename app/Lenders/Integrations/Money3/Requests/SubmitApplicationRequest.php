@@ -8,8 +8,7 @@ use App\Lenders\Credentials\Credentials;
 use App\Lenders\Integrations\Money3\Connectors\Money3Connector;
 use App\Lenders\Integrations\Money3\DataTransferObjects\Response\SubmitLoanApplication;
 use App\Lenders\Integrations\Money3\DataTransferObjects\SubmitApplication;
-use App\Lenders\Requests\SubmitApplicationRequest as BaseSubmitApplicationRequest;
-use App\Models\Application\Application;
+use App\Lenders\Requests\AuthenticatedLenderRequest;
 use Sammyjo20\Saloon\Constants\Saloon;
 use Sammyjo20\Saloon\Http\Auth\TokenAuthenticator;
 use Sammyjo20\Saloon\Http\SaloonResponse;
@@ -17,22 +16,17 @@ use Sammyjo20\Saloon\Interfaces\AuthenticatorInterface;
 use Sammyjo20\Saloon\Traits\Plugins\CastsToDto;
 use Sammyjo20\Saloon\Traits\Plugins\HasJsonBody;
 
-final class SubmitApplicationRequest extends BaseSubmitApplicationRequest
+final class SubmitApplicationRequest extends AuthenticatedLenderRequest
 {
     use CastsToDto;
     use HasJsonBody;
 
+    protected ?string $connector = Money3Connector::class;
+
     /** @var \App\Lenders\Integrations\Money3\Credentials\Money3 */
     protected Credentials $credentials;
 
-    protected ?string $connector = Money3Connector::class;
-
     protected ?string $method = Saloon::POST;
-
-    public function __construct(Application $application)
-    {
-        parent::__construct($application);
-    }
 
     protected function castToDto(SaloonResponse $response): SubmitLoanApplication
     {
@@ -54,9 +48,7 @@ final class SubmitApplicationRequest extends BaseSubmitApplicationRequest
     public function payload(): array
     {
         return SubmitApplication::fromModel($this->application)
-            ->withBroker(
-                $this->application,
-                $this->credentials->toArray()
-            )->toArray();
+            ->withBroker($this->application->userConnector, $this->credentials)
+            ->toArray();
     }
 }

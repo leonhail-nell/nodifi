@@ -4,11 +4,10 @@ declare(strict_types=1);
 
 namespace App\Lenders\Integrations\Money3\Requests;
 
-use App\Lenders\Credentials\Credentials;
 use App\Lenders\Integrations\Money3\Connectors\Money3Connector;
 use App\Lenders\Integrations\Money3\DataTransferObjects\Response\UploadDocument as UploadDocumentResponse;
 use App\Lenders\Integrations\Money3\DataTransferObjects\SubmitDocument;
-use App\Lenders\Requests\SubmitApplicationRequest as BaseSubmitApplicationRequest;
+use App\Lenders\Requests\LenderRequest;
 use App\Models\Application\Application;
 use Sammyjo20\Saloon\Constants\Saloon;
 use Sammyjo20\Saloon\Http\Auth\TokenAuthenticator;
@@ -17,13 +16,10 @@ use Sammyjo20\Saloon\Interfaces\AuthenticatorInterface;
 use Sammyjo20\Saloon\Traits\Plugins\CastsToDto;
 use Sammyjo20\Saloon\Traits\Plugins\HasMultipartBody;
 
-final class SubmitDocumentRequest extends BaseSubmitApplicationRequest
+final class SubmitDocumentRequest extends LenderRequest
 {
     use CastsToDto;
     use HasMultipartBody;
-
-    /** @var \App\Lenders\Integrations\Money3\Credentials\Money3 */
-    protected Credentials $credentials;
 
     protected ?string $connector = Money3Connector::class;
 
@@ -34,8 +30,6 @@ final class SubmitDocumentRequest extends BaseSubmitApplicationRequest
         protected string $path,
         protected string $loanId
     ) {
-        $this->loanId = $loanId;
-
         parent::__construct($application);
     }
 

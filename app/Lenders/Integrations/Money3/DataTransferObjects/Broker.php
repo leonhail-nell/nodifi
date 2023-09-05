@@ -4,7 +4,8 @@ declare(strict_types=1);
 
 namespace App\Lenders\Integrations\Money3\DataTransferObjects;
 
-use App\Models\Application\Application;
+use App\Lenders\Integrations\Money3\Credentials\Money3;
+use App\User;
 
 final class Broker extends DataTransferObject
 {
@@ -33,14 +34,21 @@ final class Broker extends DataTransferObject
      */
     public string $lastName;
 
-    public static function fromModel(Application $application): self
+    public static function fromUser(User $user): self
     {
-        $user = $application->userConnector()->first();
-
         return new self([
             'firstName' => $user->first_name,
             'lastName' => $user->last_name,
         ]);
+    }
+
+    public function withCredentials(Money3 $credentials): static
+    {
+        return $this
+            ->withBrokerId($credentials->brokerId)
+            ->withBrokerName($credentials->brokerFirstname, $credentials->brokerLastname)
+            ->withCompanyId($credentials->companyId)
+            ->withCompanyName($credentials->companyName);
     }
 
     public function withBrokerId(int $brokerId): static

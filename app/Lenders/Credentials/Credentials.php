@@ -50,6 +50,8 @@ abstract class Credentials implements Arrayable, Jsonable, Stringable
      */
     private array $credentials;
 
+    private static ?Connector $connector;
+
     abstract public static function default(): self;
 
     public function __construct(array $credentials = [])
@@ -64,6 +66,11 @@ abstract class Credentials implements Arrayable, Jsonable, Stringable
     public static function attributes(): array
     {
         return [];
+    }
+
+    public static function getConnector(): ?Connector
+    {
+        return static::$connector;
     }
 
     /**
@@ -106,7 +113,7 @@ abstract class Credentials implements Arrayable, Jsonable, Stringable
 
     public static function forApplication(Application $application): self
     {
-        if ($application->target?->equals(ApplicationTarget::assister()) ?: false) {
+        if ($application->target?->equals(ApplicationTarget::assister()) === true) {
             return static::forAssisterApplication($application);
         }
 
@@ -161,8 +168,8 @@ abstract class Credentials implements Arrayable, Jsonable, Stringable
     {
         $application->load('creditOfficer.ownedConnectors', 'loan.actualLender');
 
-        if ($application->creditOfficer && ($connector = static::credentialsForUser($application->creditOfficer, $application))) {
-            return $connector->settings;
+        if ($application->creditOfficer && static::credentialsForUser($application->creditOfficer, $application)) {
+            return static::$connector->settings;
         }
 
         return static::defaultFor($application->loan->actualLender->slug, $application->loan->isSecured());
@@ -179,11 +186,11 @@ abstract class Credentials implements Arrayable, Jsonable, Stringable
         );
 
         throw_if(
-            is_null($connector = static::credentialsForUser($application->owner, $application)),
+            is_null(static::credentialsForUser($application->owner, $application)),
             CredentialsException::noActiveCredentials()
         );
 
-        return $connector->settings;
+        return static::$connector->settings;
     }
 
     private static function credentialsForUser(User $user, Application $application): ?Connector
@@ -201,7 +208,7 @@ abstract class Credentials implements Arrayable, Jsonable, Stringable
             CredentialsException::noSupportedConnectors(),
         );
 
-        return $user->ownedConnectors
+        return static::$connector = $user->ownedConnectors
             ->reject(fn (Connector $connector) => is_null($connector->type->lender))
             ?->first(fn (Connector $connector) => $connector->type->lender->is($application->loan->actualLender) && $connector->type->supports($features));
     }

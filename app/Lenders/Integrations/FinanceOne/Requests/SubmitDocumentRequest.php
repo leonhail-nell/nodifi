@@ -4,11 +4,9 @@ declare(strict_types=1);
 
 namespace App\Lenders\Integrations\FinanceOne\Requests;
 
-use App\Lenders\Credentials\Credentials;
 use App\Lenders\Integrations\FinanceOne\Connectors\FinanceOneConnector;
 use App\Lenders\Integrations\FinanceOne\DataTransferObjects\Response\Document;
 use App\Lenders\Integrations\FinanceOne\DataTransferObjects\SubmitDocument;
-use App\Models\Application\Application;
 use Sammyjo20\Saloon\Constants\Saloon;
 use Sammyjo20\Saloon\Http\SaloonResponse;
 use Sammyjo20\Saloon\Traits\Plugins\CastsToDto;
@@ -19,17 +17,10 @@ final class SubmitDocumentRequest extends FinanceOneRequest
     use HasMultipartBody;
     use CastsToDto;
 
-    protected Credentials $credentials;
-
     protected ?string $connector = FinanceOneConnector::class;
 
     protected ?string $method = Saloon::POST;
 
-    public function __construct(
-        Application $application
-    ) {
-        parent::__construct($application);
-    }
     public function defineEndpoint(): string
     {
         return '/documents';

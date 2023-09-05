@@ -3,6 +3,7 @@
 namespace App\Lenders\Integrations\Wisr;
 
 use App\Enums\LenderSlug;
+use App\Lenders\Contracts\SubmitsApplications;
 use App\Lenders\Integrations\Wisr\Actions\ApplicationSubmission\CheckLoanApplicationStatus;
 use App\Lenders\Integrations\Wisr\Actions\ApplicationSubmission\CheckRateEstimateStatus;
 use App\Lenders\Integrations\Wisr\Actions\ApplicationSubmission\DraftLoanApplication;
@@ -11,7 +12,6 @@ use App\Lenders\Integrations\Wisr\Actions\ApplicationSubmission\SubmitLoanApplic
 use App\Lenders\Integrations\Wisr\Requests\CheckLoanApplicationStatusRequest;
 use App\Lenders\Integrations\Wisr\Travelers\SubmissionTraveler;
 use App\Lenders\SubmitApplication as BaseSubmitApplication;
-use App\Lenders\SubmitsApplications;
 use App\Models\Application\Lender;
 use Illuminate\Pipeline\Pipeline;
 use Illuminate\Support\Facades\App;

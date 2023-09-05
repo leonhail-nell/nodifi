@@ -3,6 +3,7 @@
 namespace Tests\Unit\Lenders\Money3\Mapping;
 
 use App\Lenders\Integrations\Money3\DataTransferObjects\Broker;
+use App\User;
 use Spatie\Snapshots\MatchesSnapshots;
 use Tests\Unit\Lenders\Money3\ApplicationSubmissionTest;
 
@@ -20,17 +21,25 @@ final class BrokerTest extends ApplicationSubmissionTest
     public function it_correctly_maps_a_broker()
     {
         $this->assertMatchesJsonSnapshot(
-            Broker::fromModel($this->application)
+            Broker::fromUser(new User([
+                'first_name' => 'Testing',
+                'last_name' => 'Admin',
+            ]))
                 ->withBrokerId(123456)
-                ->withCompanyId(789123)->toArray()
+                ->withCompanyId(789123)
+                ->toArray()
         );
     }
 
     /** @test */
     public function it_correctly_sets_broker_id()
     {
-        $broker = Broker::fromModel($this->application)
-            ->withBrokerId(123456)->toArray();
+        $broker = Broker::fromUser(new User([
+            'first_name' => 'Testing',
+            'last_name' => 'Admin',
+        ]))
+            ->withBrokerId(123456)
+            ->toArray();
 
         $this->assertSame(123456, $broker['id']);
     }
@@ -38,7 +47,10 @@ final class BrokerTest extends ApplicationSubmissionTest
     /** @test */
     public function it_correctly_sets_company_id()
     {
-        $broker = Broker::fromModel($this->application)
+        $broker = Broker::fromUser(new User([
+            'first_name' => 'Testing',
+            'last_name' => 'Admin',
+        ]))
             ->withCompanyId(789123)->toArray();
 
         $this->assertSame(789123, $broker['companyId']);
@@ -47,7 +59,10 @@ final class BrokerTest extends ApplicationSubmissionTest
     /** @test */
     public function it_correctly_sets_company_name()
     {
-        $broker = Broker::fromModel($this->application)
+        $broker = Broker::fromUser(new User([
+            'first_name' => 'Testing',
+            'last_name' => 'Admin',
+        ]))
             ->withCompanyName('Test Company Name')->toArray();
 
         $this->assertSame('Test Company Name', $broker['company']);
@@ -56,7 +71,10 @@ final class BrokerTest extends ApplicationSubmissionTest
     /** @test */
     public function it_correctly_overwrite_broker_name()
     {
-        $broker = Broker::fromModel($this->application)
+        $broker = Broker::fromUser(new User([
+            'first_name' => 'Testing',
+            'last_name' => 'Admin',
+        ]))
             ->withBrokerName('Onitsuka', 'Tiger')->toArray();
 
         $this->assertSame('Onitsuka', $broker['firstName']);
@@ -71,12 +89,11 @@ final class BrokerTest extends ApplicationSubmissionTest
             'target' => 'Assister',
         ])->save();
 
-        $this->application->creditOfficer()->first()->update([
+        $user = tap($this->application->creditOfficer()->first())->update([
             'first_name' => 'Credit',
             'last_name' => 'Officer',
         ]);
-        $broker = Broker::fromModel($this->application
-        )->withBrokerName(null, null)->toArray();
+        $broker = Broker::fromUser($user)->withBrokerName(null, null)->toArray();
 
         $this->assertSame('Credit', $broker['firstName']);
         $this->assertSame('Officer', $broker['lastName']);

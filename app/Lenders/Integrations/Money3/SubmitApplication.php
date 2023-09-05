@@ -5,13 +5,13 @@ declare(strict_types=1);
 namespace App\Lenders\Integrations\Money3;
 
 use App\Enums\LenderSlug;
+use App\Lenders\Contracts\SubmitsApplications;
 use App\Lenders\Integrations\Money3\Actions\ApplicationSubmission\SubmitLoanApplication;
 use App\Lenders\Integrations\Money3\Actions\ApplicationSubmission\UploadMultipleDocument;
 use App\Lenders\Integrations\Money3\Requests\SubmitApplicationRequest;
 use App\Lenders\Integrations\Money3\Requests\SubmitDocumentRequest;
 use App\Lenders\Integrations\Money3\Travelers\SubmissionTraveler;
 use App\Lenders\SubmitApplication as BaseSubmitApplication;
-use App\Lenders\SubmitsApplications;
 use App\Models\Application\Lender;
 use Illuminate\Pipeline\Pipeline;
 use Illuminate\Support\Collection;

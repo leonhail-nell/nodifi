@@ -4,6 +4,7 @@ namespace App\Lenders\Integrations\SocietyOne\Requests;
 
 use App\Lenders\Credentials\Credentials;
 use App\Lenders\DataTransferObjects\RunQuoteResponse;
+use App\Lenders\Integrations\SocietyOne\Connectors\SocietyOneConnector;
 use App\Lenders\Integrations\SocietyOne\Enum\Lookups\MaritalStatus;
 use App\Lenders\Integrations\SocietyOne\Enum\Lookups\Purpose;
 use App\Lenders\Integrations\SocietyOne\Enum\Lookups\ResidenceType;
@@ -22,7 +23,7 @@ class RunQuoteRequest extends LenderQuoteRequest
     use CastsToDto;
     use HasJsonBody;
 
-    protected ?string $connector = Connector::class;
+    protected ?string $connector = SocietyOneConnector::class;
 
     protected ?string $method = Saloon::POST;
 

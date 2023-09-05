@@ -4,28 +4,29 @@ declare(strict_types=1);
 
 namespace App\Lenders\Integrations\SocietyOne\Requests;
 
+use App\Lenders\Credentials\Credentials;
+use App\Lenders\Integrations\SocietyOne\Connectors\SocietyOneConnector;
 use App\Lenders\Integrations\SocietyOne\DataTransferObjects\SubmitApplication;
-use App\Lenders\Requests\SubmitApplicationRequest as BaseSubmitApplicationRequest;
+use App\Lenders\Requests\AuthenticatedLenderRequest;
 use App\Models\Application\Application;
 use Sammyjo20\Saloon\Constants\Saloon;
 use Sammyjo20\Saloon\Traits\Plugins\HasJsonBody;
 
-class SubmitApplicationRequest extends BaseSubmitApplicationRequest
+class SubmitApplicationRequest extends AuthenticatedLenderRequest
 {
     use HasJsonBody;
 
-    protected ?string $connector = Connector::class;
+    protected ?string $connector = SocietyOneConnector::class;
+
+    /** @var \App\Lenders\Integrations\SocietyOne\Credentials\SocietyOne */
+    protected Credentials $credentials;
 
     protected ?string $method = Saloon::POST;
 
-    private string $applicationQuoteId;
-
     public function __construct(
         Application $application,
-        string $applicationQuoteId
+        protected string $applicationQuoteId
     ) {
-        $this->applicationQuoteId = $applicationQuoteId;
-
         parent::__construct($application);
     }
 

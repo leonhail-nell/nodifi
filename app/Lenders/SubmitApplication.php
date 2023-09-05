@@ -2,9 +2,15 @@
 
 namespace App\Lenders;
 
+use App\Lenders\Credentials\Credentials;
+use App\Models\Application\Application;
 use App\Models\Application\Lender;
+use App\Models\Application\LenderSubmission;
+use App\Nodifi\Encryption\Encrypter;
 use App\Nodifi\Enum\Values\ApplicationStage;
 use App\Nodifi\Enum\Values\ApplicationStatus;
+use App\Nodifi\Enum\Values\LenderSubmissionStatus;
+use App\User;
 use Illuminate\Validation\ValidationException;
 use Sammyjo20\Saloon\Http\SaloonRequest;
 use Sammyjo20\Saloon\Http\SaloonResponse;
@@ -18,12 +24,23 @@ abstract class SubmitApplication extends BaseApi
 
     abstract protected function responseId(SaloonResponse $response): string;
 
+    public function __construct(
+        protected Application $application,
+        ?string $lenderSlug = null,
+        protected ?Encrypter $encrypter = null,
+        protected ?User $authenticatedUser = null,
+        protected ?LenderSubmission $lenderSubmission = null
+    ) {
+        parent::__construct(...func_get_args());
+
+        $this->credentials = Credentials::forApplication($this->application);
+        $this->connector = Credentials::getConnector();
+    }
+
     protected function runLender()
     {
         try {
-
             $request = $this->makeRequest();
-
         } catch (ValidationException $e) {
             $this->failed('Unable to build application submission request.', [
                 'error' => $e->validator->errors()->messages(),
@@ -56,6 +73,14 @@ abstract class SubmitApplication extends BaseApi
         if (is_null($response)) {
             return false;
         }
+
+        $this->lenderSubmission?->update([
+            'status' => LenderSubmissionStatus::lenderSubmissionSuccessful(),
+            'external_reference' => $this->responseId($response),
+            'external_data' => $response->json(),
+            'connector_id' => $this->connector?->id,
+            'lender_quote_algorithm_slug' => $this->application->selectionLenderQuoteAlgorithm()?->slug,
+        ]);
 
         $this->saveResponse($response->json(), $this->responseId($response));
 
