@@ -22,7 +22,7 @@ class DataTransferObject extends BaseDataTransferObject
      */
     protected static function setOwner(Collection $people): array
     {
-        return $people->pluck('external_identifier')
+        return $people->filter->isApplicant()->pluck('external_identifier')
             ->map(fn ($id) => '{'.$id.'}')
             ->toArray();
     }

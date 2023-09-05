@@ -85,8 +85,8 @@ final class SubmitApplication extends DataTransferObject
             'incomes' => self::mapIncomes($application),
             'expenses' => self::mapLivingExpenses($application),
             'security' => ! $purchase->isOtherEquipment()
-                    ? SecurityVehicle::fromModel($purchase)
-                    : null,
+                ? SecurityVehicle::fromModel($purchase)
+                : null,
             'notes' => [
                 Note::fromModel($application->loan),
             ],
@@ -167,6 +167,7 @@ final class SubmitApplication extends DataTransferObject
     private static function mapIncomes(Application $application)
     {
         return $application->incomes
+            ->filter->isApplicantOwner()
             ->reject->isNoIncome()
             ->map(fn (IncomeModel $income) => Income::fromModel($income))
             ->values()

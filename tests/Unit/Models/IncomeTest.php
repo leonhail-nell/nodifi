@@ -4,6 +4,7 @@ namespace Tests\Unit\Models;
 
 use App\Models\Application\Application;
 use App\Models\Application\Income;
+use App\Models\Application\Person;
 use App\Nodifi\Enum\Kinds\Income as IncomeKind;
 use CloudCreativity\LaravelJsonApi\Testing\MakesJsonApiRequests;
 use Illuminate\Http\Response;
@@ -129,7 +130,6 @@ class IncomeTest extends TenantedTestCase
         ]);
 
         $this->assertSame($expected, $application->incomes->first->isCurrent()->contact_phone);
-
     }
 
     /** @test */
@@ -257,6 +257,20 @@ class IncomeTest extends TenantedTestCase
         $this->assertSame($assertion, Income::make(['kind_id' => $kind()])->isNoIncome());
     }
 
+    /**
+     * @test
+     *
+     * @dataProvider applicantTypeProvider
+     */
+    public function it_identifies_owner_if_person_is_applicant(string $applicantType, bool $assertion): void
+    {
+        $income = Income::factory()->centrelink()
+            ->has(Person::factory()->{$applicantType}())
+            ->create();
+
+        $this->assertSame($assertion, $income->isApplicantOwner());
+    }
+
     public function employerContactPhone(): array
     {
         return [
@@ -300,6 +314,15 @@ class IncomeTest extends TenantedTestCase
             'Age Pension' => [fn () => IncomeKind::agePension(), false],
             'Other Income' => [fn () => IncomeKind::otherIncome(), false],
             'Null' => [fn () => null, false],
+        ];
+    }
+
+    public function applicantTypeProvider(): array
+    {
+        return [
+            'Primary Applicant' => ['applicant', true],
+            'NBS' => ['nonBorrowingSpouse', false],
+            'Secondary Applicant' => ['nonPrimaryApplicant', true],
         ];
     }
 }

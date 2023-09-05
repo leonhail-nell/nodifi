@@ -371,7 +371,8 @@ class Income extends Model
             get: fn () => Str::of(match (true) {
                 $this->isSelfEmployed() => $this->people->first->isPrimaryApplicant()?->mobile_phone,
                 default => $this->employer_contact_phone
-            } ?: '')->toAustralianPhoneNumber(false)->toString() ?: null
+            }
+                ?: '')->toAustralianPhoneNumber(false)->toString() ?: null
         );
     }
 
@@ -383,5 +384,10 @@ class Income extends Model
     public function scopeWhereNotOrphaned(Builder $query)
     {
         $query->where(fn ($query) => $query->whereHas('people', fn ($query) => $query->has('parentParts')));
+    }
+
+    public function isApplicantOwner(): bool
+    {
+        return $this->people->filter->isApplicant()->isNotEmpty();
     }
 }
