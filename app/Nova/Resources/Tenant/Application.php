@@ -55,8 +55,8 @@ class Application extends Resource
         return [
             ID::make()->sortable(),
             Text::make('GUID')->readonly()->filterable(),
-            Text::make('Owner', fn (ApplicationModel $a) => $a->owner->name)->readonly()->filterable(),
-            Text::make('Group', fn (ApplicationModel $a) => $a->group->name)->readonly()->filterable(),
+            Text::make('Owner', fn (ApplicationModel $a) => $a->owner?->name)->readonly()->filterable(),
+            Text::make('Group', fn (ApplicationModel $a) => $a->group?->name)->readonly()->filterable(),
             Text::make('Status')->readonly()->filterable(),
             Text::make('Target')->readonly()->filterable(),
             Text::make('External Reference', 'source_external_reference')->readonly(),
