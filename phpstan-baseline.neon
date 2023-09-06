@@ -763,11 +763,6 @@ parameters:
 		-
 			message: "#^File is missing a \"declare\\(strict_types\\=1\\)\" declaration\\.$#"
 			count: 1
-			path: app/Http/Middleware/ForceTwoFa.php
-
-		-
-			message: "#^File is missing a \"declare\\(strict_types\\=1\\)\" declaration\\.$#"
-			count: 1
 			path: app/Http/Middleware/GroupTenants.php
 
 		-

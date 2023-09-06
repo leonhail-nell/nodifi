@@ -1,14 +1,16 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Http\Middleware;
 
 use Closure;
 use Illuminate\Http\Request;
 use Symfony\Component\HttpFoundation\Response;
 
-class ForceTwoFa
+class NovaForceTwoFa
 {
-    private array $except = ['admin/nova-two-factor', '/', 'admin', 'admin/login', 'admin/password/reset', 'admin/password/email'];
+    private array $except = ['admin/nova-two-factor', '/', 'admin', 'admin/login', 'admin/password/reset', 'admin/password/email', 'admin/logout'];
 
     public function handle(Request $request, Closure $next): Response
     {

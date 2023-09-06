@@ -1,14 +1,13 @@
 <?php
 
-use App\Http\Middleware\ForceTwoFa;
-use Laravel\Nova\Actions\ActionResource;
+use App\Http\Middleware\NovaForceTwoFa;
+use App\Http\Middleware\NovaTwoFa;
 use Laravel\Nova\Http\Middleware\Authenticate;
 use Laravel\Nova\Http\Middleware\Authorize;
 use Laravel\Nova\Http\Middleware\BootTools;
 use Laravel\Nova\Http\Middleware\DispatchServingNovaEvent;
 use Laravel\Nova\Http\Middleware\HandleInertiaRequests;
 use Stancl\Tenancy\Middleware\InitializeTenancyByDomain;
-use Visanduma\NovaTwoFactor\Http\Middleware\TwoFa;
 
 return [
 
@@ -109,8 +108,8 @@ return [
         HandleInertiaRequests::class,
         DispatchServingNovaEvent::class,
         BootTools::class,
-        TwoFa::class,
-        ForceTwoFa::class,
+        NovaTwoFa::class,
+        NovaForceTwoFa::class,
     ],
 
     'api_middleware' => [
@@ -194,7 +193,6 @@ return [
     */
 
     'actions' => [
-        //'resource' => ActionResource::class,
     ],
 
     /*
