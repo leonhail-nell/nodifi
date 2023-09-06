@@ -9,8 +9,10 @@ use App\Models\Application\Income;
 use App\Models\Application\Liability;
 use App\Models\Application\Person;
 use App\Nodifi\Enum\Kinds\Part as PartKind;
+use App\Nodifi\Enum\Values\Country;
 use App\Nodifi\Enum\Values\Lookups\Plenti\EmploymentType;
 use App\Nodifi\Enum\Values\ResidentialSituation;
+use App\Nodifi\Enum\Values\State;
 use Database\Seeders\Tests\SubmittableConsumerApplicationsTestSeeder;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Storage;
@@ -354,6 +356,22 @@ class PlentiTest extends TenantedTestCase
             (string) EmploymentType::selfEmployed(),
             data_get($request->defaultData(), 'Application.employment.0.type')
         );
+    }
+
+    /** @test */
+    public function it_correctly_set_address_state_when_previous_address_country_is_outside_au(): void
+    {
+        $application = Application::firstWhere('guid', SubmittableConsumerApplicationsTestSeeder::APPLICATION_SECURED_PLENTI);
+        $application->primaryApplicant()->current_occupancy->address->update([
+            'state' => (string) State::southAustralia(),
+        ]);
+        $application->primaryApplicant()->previous_occupancy->address->update([
+            'country' => (string) Country::philippines(),
+        ]);
+
+        $request = new SubmitApplicationRequest($application);
+
+        $this->assertSame('SA', data_get($request->defaultData(), 'Application.address.previousAddress.state'));
     }
 
     private function requestFromApplication($application)

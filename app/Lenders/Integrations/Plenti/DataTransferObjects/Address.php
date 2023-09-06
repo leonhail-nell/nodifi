@@ -6,6 +6,7 @@ namespace App\Lenders\Integrations\Plenti\DataTransferObjects;
 
 use App\Http\Helpers\DataHelpers;
 use App\Models\Application\Occupancy;
+use App\Nodifi\Enum\Values\Country;
 use App\Nodifi\Enum\Values\Lookups\Plenti\State;
 use Illuminate\Support\Arr;
 use Spatie\DataTransferObject\FlexibleDataTransferObject;
@@ -45,7 +46,7 @@ class Address extends FlexibleDataTransferObject
             'street' => $occupancy->address->street,
             'suburb' => $occupancy->address->suburb,
             'postCode' => $occupancy->address->postcode,
-            'state' => State::fromNodifi($occupancy->address->state),
+            'state' => State::fromNodifi(static::getState($occupancy)),
             'yearsAtAddress' => $occupancy->years,
         ]);
     }
@@ -63,5 +64,14 @@ class Address extends FlexibleDataTransferObject
     private function yearsAtAddress(int $years): int
     {
         return DataHelpers::getTheNearestNumber([0, 1, 2, 3, 4, 5, 10], $years);
+    }
+
+    private static function getState(Occupancy $occupancy)
+    {
+        if ($occupancy->isPrevious() && Country::outsideAustralia($occupancy->address->country)) {
+            return $occupancy->application->primaryApplicant()->current_occupancy->address->state;
+        }
+
+        return $occupancy->address->state;
     }
 }
