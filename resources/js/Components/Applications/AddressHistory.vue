@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { convertMonthsToYearsAndMonths, formatDate } from '@/Services/string';
+import { NodifiEnumValuesOccupancySituation } from '@/Types';
 import Chip from 'primevue/chip';
 import Column from 'primevue/column';
 import ColumnGroup from 'primevue/columngroup';
@@ -10,13 +11,9 @@ defineProps<{
   person: App.Data.Applications.PersonData & {
     incomes: App.Data.Applications.IncomeData[];
     occupancies: App.Data.Applications.OccupancyData[];
+    details?: App.Data.Applications.RoleData;
   };
 }>();
-
-const OccupancySituation = {
-  Current: 'Current',
-  Previous: 'Previous',
-} as const;
 </script>
 
 <template>
@@ -38,8 +35,8 @@ const OccupancySituation = {
       <Column field="endDate" header="End Date">
         <template #body="{ data }">
           {{
-            data.occupancySituation === OccupancySituation.Current
-              ? OccupancySituation.Current
+            data.occupancySituation === NodifiEnumValuesOccupancySituation.Current
+              ? NodifiEnumValuesOccupancySituation.Current
               : formatDate('dd/MM/yyyy', data.endDate)
           }}
         </template>

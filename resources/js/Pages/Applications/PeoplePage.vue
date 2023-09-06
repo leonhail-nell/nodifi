@@ -26,7 +26,7 @@ const props = defineProps<{
 
 const DEFAULT_INDEX = 0;
 
-const { applicationTabs, selectedTab } = useApplicationTabs(props.application.guid);
+const { applicationTabs, selectedTab } = useApplicationTabs(props.application);
 
 const selectedPeoplePageTab = ref<KeyOfPeopleSubTabs>(PeopleSubTabs.Details);
 
@@ -55,7 +55,7 @@ const selectedPerson = ref(props.people[DEFAULT_INDEX]);
     <div class="grid grid-cols-6 gap-6 md:grid-cols-12">
       <Title page="My App" :sub-page="application.name">
         <template #actions>
-          <ApplicationActions />
+          <ApplicationActions :guid="application.guid" />
         </template>
       </Title>
 

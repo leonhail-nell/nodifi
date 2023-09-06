@@ -1,10 +1,10 @@
 <script setup lang="ts">
 import { DropdownMenu, Logo } from '@/Components';
+import { useApplicationTabs } from '@/Composables';
 import { isLogo } from '@/Services/logo';
 import { InformationCircleIcon } from '@heroicons/vue/24/outline';
 import { ArrowRightIcon } from '@heroicons/vue/24/solid';
 import { router } from '@inertiajs/core';
-import { route } from 'momentum-trail';
 import Avatar from 'primevue/avatar';
 import Chip from 'primevue/chip';
 import { computed } from 'vue';
@@ -12,6 +12,8 @@ import { computed } from 'vue';
 const props = defineProps<{
   application: App.Data.Applications.ApplicationData;
 }>();
+
+const { applicationRoot } = useApplicationTabs(props.application);
 
 const indicatorClass = computed(() => {
   if (props.application.target === 'Assister') {
@@ -53,9 +55,7 @@ const applicationOwnerInitials = computed(() => {
             :items="[
               {
                 label: 'View',
-                command: () => {
-                  router.visit(route('inertia.applications.people', { application: application.guid }));
-                },
+                command: () => router.visit(applicationRoot),
               },
               {
                 label: 'Withdraw',

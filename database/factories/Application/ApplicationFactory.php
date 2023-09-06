@@ -907,6 +907,24 @@ class ApplicationFactory extends Factory
                 Person::factory()->make()
             );
 
+            $asset1 = $application->assets()->save(
+                Asset::factory()->make()
+            );
+            $asset1->people()->save($person1);
+            $asset1->businesses()->save($business1);
+
+            $liability1 = $application->liabilities()->save(
+                Liability::factory()->make()
+            );
+            $liability1->people()->save($person1);
+            $liability1->businesses()->save($business1);
+
+            $expense1 = $application->expenses()->save(
+                Expense::factory()->make()
+            );
+            $expense1->people()->save($person1);
+            $expense1->businesses()->save($business1);
+
             $part2 = $application->parts()->save(
                 Part::factory()->director()->make()
             );

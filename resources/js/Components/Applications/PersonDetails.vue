@@ -8,6 +8,7 @@ const props = defineProps<{
   person: App.Data.Applications.PersonData & {
     incomes: App.Data.Applications.IncomeData[];
     occupancies: App.Data.Applications.OccupancyData[];
+    details?: App.Data.Applications.RoleData;
   };
 }>();
 

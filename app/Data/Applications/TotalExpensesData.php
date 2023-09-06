@@ -5,8 +5,8 @@ declare(strict_types=1);
 namespace App\Data\Applications;
 
 use App\Data\MoneyData;
-use App\Models\Application\Application;
 use App\Nodifi\Support\SumOfExpenses;
+use Illuminate\Support\Collection;
 use Spatie\LaravelData\Data;
 
 class TotalExpensesData extends Data
@@ -35,11 +35,12 @@ class TotalExpensesData extends Data
     ) {
     }
 
-    public static function fromApplication(Application $application): TotalExpensesData
+    /**
+     * @param \Illuminate\Support\Collection<array-key>, \App\Models\Application\Expenses> $expenses
+     */
+    public static function fromExpenses(Collection $expenses): self
     {
-        $expenses = $application->expenses()->whereNotOrphaned()->get();
-
-        return new self(
+        return new static(
             MoneyData::from($expenses->sum('living_food_and_clothing')),
             MoneyData::from($expenses->sum('living_transport')),
             MoneyData::from($expenses->sum('living_utilities_and_rates')),

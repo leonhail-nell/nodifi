@@ -13,7 +13,9 @@ class TotalExpensesDataTest extends TenantedTestCase
     /** @test */
     public function it_creates_and_returns_the_correct_total_expenses_data()
     {
-        $totalExpenses = TotalExpensesData::from(Application::factory()->withExpenses()->create());
+        $application = Application::factory()->withExpenses()->create();
+
+        $totalExpenses = TotalExpensesData::from($application->expenses);
 
         $this->assertInstanceOf(TotalExpensesData::class, $totalExpenses);
     }

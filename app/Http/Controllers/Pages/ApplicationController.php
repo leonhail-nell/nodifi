@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Http\Controllers\Pages;
 
+use App\Actions\Applications\GetSelectedRole;
 use App\Actions\Applications\GetSubmissions;
 use App\Actions\Applications\GetTotalSubmissions;
 use App\Actions\Applications\ListApplications;
@@ -18,6 +19,7 @@ use App\Data\Applications\OccupancyData;
 use App\Data\Applications\PersonData;
 use App\Data\Applications\PurchaseData;
 use App\Data\Applications\ReferenceData;
+use App\Data\Applications\RoleData;
 use App\Data\Applications\TotalExpensesData;
 use App\Enums\Applications\ApplicationList;
 use App\Http\Controllers\Controller;
@@ -26,6 +28,7 @@ use App\Http\Requests\Pages\Applications\ListDraftsRequest;
 use App\Http\Requests\Pages\Applications\ListLostRequest;
 use App\Http\Requests\Pages\Applications\ListSettledRequest;
 use App\Http\Requests\Pages\Applications\ListSubmissionsRequest;
+use App\Http\Requests\Pages\Applications\RolesPageRequest;
 use App\Models\Application\Application;
 use App\Nodifi\Enum\Values\ApplicationStatus;
 use Illuminate\Http\Request;
@@ -130,6 +133,40 @@ class ApplicationController extends Controller
         ]);
     }
 
+    public function roles(RolesPageRequest $request, GetSelectedRole $getSelectedRole, Application $application)
+    {
+        $application->load([
+            'loan.kind',
+            'expenses.kind',
+            'expenses.people.kind',
+            'people.kind',
+            'people.incomes.kind',
+            'people.occupancies',
+            'people.expenses.kind',
+            'people.assets.kind',
+            'assets.kind',
+            'assets.people',
+            'assets.liabilities',
+            'assets.expenses',
+            'liabilities.people',
+            'liabilities.expenses',
+        ]);
+
+        return Inertia::render('Applications/RolesPage', [
+            'application' => collect(ApplicationData::from($application))
+                ->put('loan', LoanData::from($application->loan))
+                ->put('roles', RoleData::from($application->loan->childParts->first()))
+                ->put('expenses', ExpenseData::collection($application->expenses()->whereNotOrphaned()->get()))
+                ->put('people', $application->people->filter(fn ($person) => ! $person->isOrphan())
+                    ->values()
+                    ->map(fn ($person) => collect(PersonData::from($person))
+                        ->put('occupancies', OccupancyData::collection($person->occupancies))
+                    ))
+                ->put('totalExpenses', TotalExpensesData::from($application->expenses()->whereNotOrphaned()->get())),
+            'selected' => $getSelectedRole($request, $application),
+        ]);
+    }
+
     public function assets(Application $application)
     {
         $application->load([
@@ -190,7 +227,7 @@ class ApplicationController extends Controller
         return Inertia::render('Applications/ExpensesPage', [
             'application' => collect(ApplicationData::from($application))
                 ->put('expenses', ExpenseData::collection($application->expenses()->whereNotOrphaned()->get()))
-                ->put('totalExpenses', TotalExpensesData::from($application)),
+                ->put('totalExpenses', TotalExpensesData::from($application->expenses()->whereNotOrphaned()->get())),
         ]);
     }
 
@@ -233,7 +270,7 @@ class ApplicationController extends Controller
         return Inertia::render('Applications/ServicesPage', [
             'application' => collect(ApplicationData::from($application))
                 ->put('expenses', ExpenseData::collection($application->expenses()->whereNotOrphaned()->get()))
-                ->put('totalExpenses', TotalExpensesData::from($application)),
+                ->put('totalExpenses', TotalExpensesData::from($application->expenses()->whereNotOrphaned()->get())),
             'people' => $application->people->filter(fn ($person) => ! $person->isOrphan())->values()->map(fn ($person) => collect(PersonData::from($person))
                 ->put('incomes', IncomeData::collection($person->incomes))
             ),

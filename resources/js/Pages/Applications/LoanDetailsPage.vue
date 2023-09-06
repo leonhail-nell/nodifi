@@ -9,7 +9,7 @@ import {
   RequirementRows,
 } from '@/Constants';
 import { type LogoType } from '@/Services/logo';
-import { type KeyOfLoanDetailsConfiguration } from '@/Types';
+import { NodifiEnumValuesAppLoanType, type KeyOfLoanDetailsConfiguration } from '@/Types';
 import { Head } from '@inertiajs/vue3';
 import Column from 'primevue/column';
 import DataTable from 'primevue/datatable';
@@ -21,7 +21,7 @@ const props = defineProps<{
   };
 }>();
 
-const { applicationTabs, selectedTab } = useApplicationTabs(props.application.guid);
+const { applicationTabs, selectedTab } = useApplicationTabs(props.application);
 
 const showRowItem = (key: KeyOfLoanDetailsConfiguration | null, item: string) => {
   if (!key) return false;
@@ -114,7 +114,7 @@ const FeesAndInsurance = computed(() => [
     <div class="grid grid-cols-6 gap-6 md:grid-cols-12">
       <Title page="My App" :sub-page="application.name">
         <template #actions>
-          <ApplicationActions />
+          <ApplicationActions :guid="application.guid" />
         </template>
       </Title>
 
@@ -125,9 +125,23 @@ const FeesAndInsurance = computed(() => [
           <div class="flex items-center justify-between rounded-md border border-gray-200 p-4">
             <div class="flex flex-col text-primary-500">
               <p class="text-lg font-bold leading-3">{{ application.type }}</p>
-              <p class="text-lg font-bold">{{ application.loan.saleType }}</p>
+              <p
+                v-if="
+                  application.type === NodifiEnumValuesAppLoanType.CommercialAsset ||
+                  application.type === NodifiEnumValuesAppLoanType.ConsumerAsset
+                "
+                class="text-lg font-bold"
+              >
+                {{ application.loan.saleType }}
+              </p>
+              <p v-if="application.type === NodifiEnumValuesAppLoanType.PersonalLoan" class="text-lg font-bold">
+                {{ application.loan.personalLoanReason }}
+              </p>
             </div>
-            <p class="text-3xl font-bold">{{ application.loan.purchasePrice?.currency }}</p>
+            <p v-if="application.type !== NodifiEnumValuesAppLoanType.PersonalLoan" class="text-3xl font-bold">
+              {{ application.loan.purchasePrice?.currency }}
+            </p>
+            <p v-else class="text-3xl font-bold">{{ application.loan.requiredLoanAmount?.currency }}</p>
           </div>
           <div class="flex items-center justify-between rounded-md border border-gray-200 p-4">
             <Logo

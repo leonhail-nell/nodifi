@@ -15,7 +15,7 @@ const props = defineProps<{
   application: App.Data.Applications.ApplicationData;
 }>();
 
-const { applicationTabs, selectedTab } = useApplicationTabs(props.application.guid);
+const { applicationTabs, selectedTab } = useApplicationTabs(props.application);
 
 const expandedRows = ref([]);
 
@@ -41,7 +41,7 @@ const showDetailItem = (kind: KeyOfPurchaseConfiguration, item: string) => {
     <div class="grid grid-cols-6 gap-6 md:grid-cols-12">
       <Title page="My App" :sub-page="application.name">
         <template #actions>
-          <ApplicationActions />
+          <ApplicationActions :guid="application.guid" />
         </template>
       </Title>
 
@@ -92,7 +92,7 @@ const showDetailItem = (kind: KeyOfPurchaseConfiguration, item: string) => {
             </Column>
             <template #expansion="purchase">
               <div>
-                <h2 class="text-2xl font-bold">Purchase Details</h2>
+                <h2 class="text-2xl font-bold">Security Details</h2>
 
                 <div class="mb-10 mt-4 grid grid-cols-4 gap-6">
                   <GridItem title="Type" :value="purchase.data.kind?.name" />

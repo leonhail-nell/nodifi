@@ -25,7 +25,7 @@ const props = defineProps<{
 
 const expandedRows = ref([]);
 
-const { applicationTabs, selectedTab } = useApplicationTabs(props.application.guid);
+const { applicationTabs, selectedTab } = useApplicationTabs(props.application);
 
 const expenseMap = computed(() => ({
   [ExpenseCategories.GeneralExpenses]: generalExpenses.value,
@@ -82,7 +82,7 @@ const generalExpenses = computed(() => [
     <div class="grid grid-cols-6 gap-6 md:grid-cols-12">
       <Title page="My App" :sub-page="application.name">
         <template #actions>
-          <ApplicationActions />
+          <ApplicationActions :guid="application.guid" />
         </template>
       </Title>
 

@@ -1,10 +1,11 @@
-import { ApplicationPages } from '@/Constants';
+import { ApplicationInertia, ApplicationPages } from '@/Constants';
 import {
   BriefcaseIcon,
   IdentificationIcon,
   InboxIcon,
   ShoppingCartIcon,
   Squares2X2Icon,
+  UserGroupIcon,
   UserIcon,
   WalletIcon,
 } from '@heroicons/vue/24/outline';
@@ -22,9 +23,10 @@ type ApplicationTab = {
 interface UseApplicationTabs {
   selectedTab: ApplicationTab;
   applicationTabs: Ref<ApplicationTab[]>;
+  applicationRoot: Ref<string>;
 }
 
-export function useApplicationTabs(guid: string): UseApplicationTabs {
+export function useApplicationTabs(application: App.Data.Applications.ApplicationData): UseApplicationTabs {
   const props = useSharedData();
 
   const currentRoute = computed(() => {
@@ -34,42 +36,71 @@ export function useApplicationTabs(guid: string): UseApplicationTabs {
   });
 
   const applicationTabs: Ref<ApplicationTab[]> = ref([
-    {
-      icon: UserIcon,
-      label: ApplicationPages.People,
-      route: route('inertia.applications.people', guid),
-    },
-    {
-      icon: BriefcaseIcon,
-      label: ApplicationPages.AssetsLiabilities,
-      route: route('inertia.applications.assets', guid),
-    },
-    {
-      icon: ShoppingCartIcon,
-      label: ApplicationPages.GeneralExpenses,
-      route: route('inertia.applications.expenses', guid),
-    },
+    ...(application.isCommercial
+      ? [
+          {
+            icon: UserGroupIcon,
+            label: ApplicationPages.Roles,
+            route: route(ApplicationInertia.Roles, application.guid),
+          },
+        ]
+      : []),
+    ...(!application.isCommercial
+      ? [
+          {
+            icon: UserIcon,
+            label: ApplicationPages.People,
+            route: route(ApplicationInertia.People, application.guid),
+          },
+        ]
+      : []),
+    ...(!application.isCommercial
+      ? [
+          {
+            icon: BriefcaseIcon,
+            label: ApplicationPages.AssetsLiabilities,
+            route: route(ApplicationInertia.AssetsLiabilities, application.guid),
+          },
+        ]
+      : []),
+    ...(!application.isCommercial
+      ? [
+          {
+            icon: ShoppingCartIcon,
+            label: ApplicationPages.GeneralExpenses,
+            route: route(ApplicationInertia.GeneralExpenses, application.guid),
+          },
+        ]
+      : []),
     {
       icon: WalletIcon,
       label: ApplicationPages.Purchases,
-      route: route('inertia.applications.purchases', guid),
+      route: route(ApplicationInertia.Purchases, application.guid),
     },
     {
       icon: IdentificationIcon,
       label: ApplicationPages.References,
-      route: route('inertia.applications.references', guid),
+      route: route(ApplicationInertia.References, application.guid),
     },
-    {
-      icon: Squares2X2Icon,
-      label: ApplicationPages.Servicing,
-      route: route('inertia.applications.services', guid),
-    },
+    ...(!application.isCommercial
+      ? [
+          {
+            icon: Squares2X2Icon,
+            label: ApplicationPages.Servicing,
+            route: route(ApplicationInertia.Servicing, application.guid),
+          },
+        ]
+      : []),
     {
       icon: InboxIcon,
       label: ApplicationPages.LoanDetails,
-      route: route('inertia.applications.loan-details', guid),
+      route: route(ApplicationInertia.LoanDetails, application.guid),
     },
   ]);
+
+  const applicationRoot = computed(() =>
+    route(application.isCommercial ? ApplicationInertia.Roles : ApplicationInertia.People, application.guid)
+  );
 
   const selectedTab = applicationTabs.value.find((t) =>
     t.route.includes(currentRoute.value as string)
@@ -78,5 +109,6 @@ export function useApplicationTabs(guid: string): UseApplicationTabs {
   return {
     selectedTab,
     applicationTabs,
+    applicationRoot,
   };
 }

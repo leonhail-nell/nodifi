@@ -1,12 +1,26 @@
+import { type RouterGlobal } from 'momentum-trail';
+
 export const ApplicationPages = {
+  Roles: 'Roles',
   People: 'People',
   AssetsLiabilities: 'Assets+Liabilities',
   GeneralExpenses: 'General Expenses',
-  Purchases: 'Purchases',
+  Purchases: 'Security',
   References: 'References',
   Servicing: 'Servicing',
   LoanDetails: 'Loan Details',
 } as const;
+
+export const ApplicationInertia: Record<keyof typeof ApplicationPages, keyof RouterGlobal['routes']> = {
+  Roles: 'inertia.applications.roles',
+  People: 'inertia.applications.people',
+  AssetsLiabilities: 'inertia.applications.assets',
+  GeneralExpenses: 'inertia.applications.expenses',
+  Purchases: 'inertia.applications.purchases',
+  References: 'inertia.applications.references',
+  Servicing: 'inertia.applications.services',
+  LoanDetails: 'inertia.applications.loan-details',
+};
 
 export * from './asset';
 export * from './expense';
