@@ -36,6 +36,9 @@ use Illuminate\Database\Eloquent\Relations\MorphOne;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\Crypt;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 
 class Application extends Model
@@ -1207,5 +1210,13 @@ class Application extends Model
             ApplicationType::commercialSoleTrader(),
             ApplicationType::commercialPAYGChattelMortgage(),
         ]);
+    }
+
+    public function lixiPayload(): string
+    {
+        return rescue(
+            fn () => Cache::rememberForever("lixi:{$this->guid}:{$this->lixiId()}", fn () => Crypt::decryptString(Storage::get("lixi-request-{$this->lixiId()}"))),
+            ''
+        );
     }
 }

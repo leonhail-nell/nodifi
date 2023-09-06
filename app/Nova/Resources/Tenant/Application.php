@@ -6,7 +6,9 @@ namespace App\Nova\Resources\Tenant;
 
 use App\Models\Application\Application as ApplicationModel;
 use App\Nova\Resource;
+use Laravel\Nova\Fields\Code;
 use Laravel\Nova\Fields\Date;
+use Laravel\Nova\Fields\HasMany;
 use Laravel\Nova\Fields\ID;
 use Laravel\Nova\Fields\Text;
 use Laravel\Nova\Http\Requests\NovaRequest;
@@ -25,7 +27,7 @@ class Application extends Resource
      *
      * @var string
      */
-    public static $title = 'application';
+    public static $title = 'guid';
 
     /**
      * Indicates if the resource should be displayed in the sidebar.
@@ -52,13 +54,17 @@ class Application extends Resource
     {
         return [
             ID::make()->sortable(),
-            Text::make('GUID')->readonly(),
-            Text::make('Owner', fn ($a) => $a->owner->name)->readonly()->filterable(),
-            Text::make('Status')->readonly(),
-            Text::make('Target')->readonly(),
-            Text::make('External Reference', 'source_external_reference'),
+            Text::make('GUID')->readonly()->filterable(),
+            Text::make('Owner', fn (ApplicationModel $a) => $a->owner->name)->readonly()->filterable(),
+            Text::make('Group', fn (ApplicationModel $a) => $a->group->name)->readonly()->filterable(),
+            Text::make('Status')->readonly()->filterable(),
+            Text::make('Target')->readonly()->filterable(),
+            Text::make('External Reference', 'source_external_reference')->readonly(),
+            Text::make('Lead Source', fn (ApplicationModel $a) => $a->lead?->form),
+            Code::make('Lixi', fn (ApplicationModel $a) => json_encode(json_decode($a->lixiPayload()), JSON_PRETTY_PRINT))->showOnDetail(fn () => ! is_null($this->resource->lixiId()))->readonly()->json(),
             Date::make('Created At')->readonly()->filterable(),
             Date::make('Updated At')->readonly()->filterable(),
+            HasMany::make('Lender Submissions'),
         ];
     }
 

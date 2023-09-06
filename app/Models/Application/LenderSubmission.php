@@ -4,10 +4,13 @@ namespace App\Models\Application;
 
 use App\Models\Concerns\CastsEnums;
 use App\Models\Model;
+use App\Nodifi\Encryption\Encrypter;
 use App\Nodifi\Enum\Values\LenderSubmissionStatus;
 use App\Traits\PatchesJsonAttribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\Storage;
 
 class LenderSubmission extends Model
 {
@@ -141,5 +144,13 @@ class LenderSubmission extends Model
     public function scopeActive($query)
     {
         return $query->where('active', 1);
+    }
+
+    public function payload(string $direction = 'request'): string
+    {
+        return rescue(
+            fn () => Cache::rememberForever("lendersubmission:{$this->application->guid}:{$this->id}:{$direction}", fn () => app(Encrypter::class)->decryptString(Storage::get("traces/{$this->application->guid}-{$this->id}-{$direction}"))),
+            ''
+        );
     }
 }
