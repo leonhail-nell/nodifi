@@ -190,10 +190,12 @@ const loanTermYears = computed(() => (loanTerm.value === 1 ? `${loanTerm.value} 
           <small class="p-error" id="input-error">{{ v.assetSubType.$errors[0]?.$message || '&nbsp;' }}</small>
         </div>
       </div>
-      <div class="nd-w-full nd-flex nd-flex-col nd-leading-6 nd-mt-4">
+      <div
+        class="nd-w-full nd-flex-col xl:nd-grid xl:nd-grid-cols-2 nd-leading-6 nd-mt-4 nd-place-items-center xl:nd-gap-y-2"
+      >
         <div class="nd-flex nd-flex-col nd-items-center">
           <div class="nd-text-center nd-text-lg nd-font-semibold nd-leading-5 nd-text-gray-600 nd-mb-2">
-            What is the loan amount required?
+            Loan amount required?
           </div>
           <div class="nd-w-full @3xl:nd-w-80 nd-text-center">
             <InputNumber
@@ -216,7 +218,7 @@ const loanTermYears = computed(() => (loanTerm.value === 1 ? `${loanTerm.value} 
           <small class="p-error" id="loan-amount-error">{{ v.loanAmount.$errors[0]?.$message || '&nbsp;' }}</small>
         </div>
         <div class="nd-flex nd-flex-col nd-items-center">
-          <div class="nd-text-lg nd-font-semibold nd-text-gray-600 nd-mb-2">What is the asset condition?</div>
+          <div class="nd-text-lg nd-font-semibold nd-text-gray-600 nd-mb-2">Asset condition?</div>
           <div class="nd-w-full @3xl:nd-w-80">
             <Dropdown
               v-model="assetCondition"
@@ -233,7 +235,7 @@ const loanTermYears = computed(() => (loanTerm.value === 1 ? `${loanTerm.value} 
           }}</small>
         </div>
         <div class="nd-flex nd-flex-col nd-items-center">
-          <div class="nd-text-lg nd-font-semibold nd-text-gray-600 nd-mb-2">Who are you buying the asset from?</div>
+          <div class="nd-text-lg nd-font-semibold nd-text-gray-600 nd-mb-2">Where is the asset from?</div>
           <div class="nd-w-full @3xl:nd-w-80">
             <Dropdown
               v-model="vendorType"
@@ -248,9 +250,7 @@ const loanTermYears = computed(() => (loanTerm.value === 1 ? `${loanTerm.value} 
           <small class="p-error" id="vendor-type-error">{{ v.vendorType.$errors[0]?.$message || '&nbsp;' }}</small>
         </div>
         <div class="nd-flex nd-flex-col nd-gap-y-3 nd-items-center">
-          <div class="nd-text-lg nd-font-semibold nd-leading-5 nd-text-gray-600">
-            What year was the asset manufactured?
-          </div>
+          <div class="nd-text-lg nd-font-semibold nd-leading-5 nd-text-gray-600">Year of manufacture?</div>
           <div class="nd-w-full @3xl:nd-w-80">
             <InputMask
               v-model="assetYear"
@@ -271,7 +271,9 @@ const loanTermYears = computed(() => (loanTerm.value === 1 ? `${loanTerm.value} 
         </div>
       </div>
       <div class="nd-mt-3 nd-w-full">
-        <div class="nd-text-lg nd-font-semibold">How many years would you like to pay the loan over?</div>
+        <div class="nd-text-lg nd-font-semibold nd-text-center">
+          How many years would you like to pay the loan over?
+        </div>
         <div class="nd-my-4 nd-w-full">
           <Slider v-model="loanTerm" class="" :min="1" :max="7" :step="1" />
           <div class="nd-mt-2 nd-text-center nd-text-lg">{{ loanTermYears }}</div>
