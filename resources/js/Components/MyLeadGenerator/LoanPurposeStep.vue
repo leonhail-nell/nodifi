@@ -150,7 +150,7 @@ const loanTermYears = computed(() => (loanTerm.value === 1 ? `${loanTerm.value} 
       <RadioGroup
         v-model="assetType"
         @update:model-value="onSelectAssetType"
-        class="nd-grid nd-grid-cols-1 @2xl:nd-grid-cols-2 @4xl:nd-grid-cols-4 nd-justify-center nd-gap-x-3 nd-gap-y-3 nd-py-6"
+        class="nd-grid nd-grid-cols-2 @4xl:nd-grid-cols-4 nd-justify-center nd-gap-x-3 nd-gap-y-3 nd-py-6"
       >
         <RadioGroupOption v-for="(type, idx) in assetTypes" :key="idx" v-slot="{ checked }" :value="type">
           <div
@@ -183,10 +183,7 @@ const loanTermYears = computed(() => (loanTerm.value === 1 ? `${loanTerm.value} 
                 v.assetSubType.$errors.length && 'nd-border nd-border-red-400',
               ]"
             >
-              <div class="nd-grid nd-place-content-center">
-                <Icon class="nd-text-primary-500" :icon="type.icon" :size="40" />
-              </div>
-              <div class="nd-mt-2 nd-text-center nd-font-semibold">{{ type.label }}</div>
+              <div class="nd-text-center nd-font-semibold">{{ type.label }}</div>
             </div>
           </RadioGroupOption>
         </RadioGroup>

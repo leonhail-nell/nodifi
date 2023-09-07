@@ -171,7 +171,6 @@ function onClickRecalculate() {
               </div>
               <div class="nd-m-2 nd-rounded-lg nd-bg-primary-100 nd-p-2 fixed">
                 <div class="nd-font-bold">${{ data.monthlyPayment }} per month</div>
-                <div class="nd-font-light">over {{ data.termInMonths }} months</div>
               </div>
               <div>
                 <div class="nd-my-4">
@@ -185,10 +184,6 @@ function onClickRecalculate() {
                 <div class="nd-my-4">
                   <div class="nd-mb-1 nd-text-sm nd-font-thin nd-tracking-wide">Loan Amount</div>
                   <div class="nd-mb-1 nd-font-light">{{ currency(data.loanAmount).format() }}</div>
-                </div>
-                <div class="nd-my-4">
-                  <div class="nd-mb-1 nd-text-sm nd-font-thin nd-tracking-wide">Origination Fee</div>
-                  <div class="nd-mb-1 nd-font-light">{{ currency(data.originationFee).format() }}</div>
                 </div>
                 <div class="nd-my-4">
                   <div class="nd-mb-1 nd-text-sm nd-font-thin nd-tracking-wide">Bank Setup Fees</div>
@@ -208,7 +203,7 @@ function onClickRecalculate() {
           </template>
         </Carousel>
       </div>
-      <div class="nd-mt-2 nd-mb-6">
+      <div class="nd-mt-2 nd-mb-2">
         <small class="p-error" id="input-error">{{ v.quote.$errors[0]?.$message || '&nbsp;' }}</small>
       </div>
     </div>

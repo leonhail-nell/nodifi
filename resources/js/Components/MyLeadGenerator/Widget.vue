@@ -16,7 +16,7 @@ import { useStepper } from '@vueuse/core';
 import { sortBy } from 'lodash';
 import Button from 'primevue/button';
 import ProgressSpinner from 'primevue/progressspinner';
-import { computed, ref } from 'vue';
+import { computed, ref, watch } from 'vue';
 import EmploymentStep from './EmploymentStep.vue';
 import LoanPurposeStep from './LoanPurposeStep.vue';
 import ResidentialStep from './ResidentialStep.vue';
@@ -140,10 +140,11 @@ function resetStepperStatuses() {
 }
 
 async function onSubmit() {
+  if (!(await validateStep(StepNames.yourDetails))) {
+    return;
+  }
+
   isLoading.value = true;
-
-  await validateStep(StepNames.yourDetails);
-
   const { statusCode } = await useWidgetFetch('submit')
     .post({
       quote_id: quoteData.value?.id,
@@ -239,10 +240,14 @@ async function refetchQuotes(loanAmount: number, term: number, balloon: number) 
 const v = useVuelidate();
 
 const container = ref<HTMLElement | null>();
+
+watch(stepper.index, () => {
+  container.value?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+});
 </script>
 
 <template>
-  <div class="nd-widget nd-max-w-4xl nd-@container nd-h-full nd-mx-auto" ref="container">
+  <div class="nd-widget nd-max-w-4xl nd-@container nd-h-auto xl:nd-h-full nd-mx-auto" ref="container">
     <div
       v-if="isMounting"
       class="nd-max-w-4xl nd-min-h-full nd-rounded nd-bg-gray-50 nd-px-8 nd-py-6 @3xl:nd-px-28 @3xl:nd-py-12 nd-shadow-md nd-grid nd-place-content-center"
@@ -322,7 +327,7 @@ const container = ref<HTMLElement | null>();
         </nav>
 
         <div>
-          <div class="nd-mt-2 nd-flex nd-flex-col nd-justify-center">
+          <div class="nd-mt-2 nd-flex nd-flex-col nd-justify-center nd-text-black">
             <div>
               <KeepAlive>
                 <LoanPurposeStep v-if="stepper.isCurrent(StepNames.loanPurpose)" :title="stepper.current.value.title" />
@@ -370,18 +375,18 @@ const container = ref<HTMLElement | null>();
       </div>
       <div
         v-if="!isComplete"
-        class="nd-flex nd-flex-col xs:nd-flex-row nd-space-y-4 xs:nd-space-y-0 nd-justify-between nd-w-full nd-mt-auto"
+        class="nd-flex nd-flex-row nd-justify-between nd-w-full nd-mt-auto"
         :class="[stepper.isCurrent(StepNames.results) ? 'nd-px-8 nd-pb-6 @3xl:nd-px-28 @3xl:nd-pb-12' : '']"
       >
         <Button
           v-show="!stepper.isFirst.value"
-          class="xs:nd-w-48 nd-flex-1 xs:nd-flex-none"
+          class="xs:nd-w-48 nd-w-44"
           severity="secondary"
           label="Back"
           @click="stepper.goToPrevious"
           :disabled="isLoading"
         />
-        <div class="xs:nd-w-48 nd-flex-1 xs:nd-flex-none" :class="[stepper.isFirst.value && 'xs:!nd-ml-auto']">
+        <div class="xs:nd-w-48 nd-w-44" :class="[stepper.isFirst.value && '!nd-ml-auto']">
           <Button
             class="nd-w-full"
             :label="stepper.isLast.value ? 'Submit' : 'Next'"
