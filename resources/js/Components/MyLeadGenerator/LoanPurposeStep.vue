@@ -146,7 +146,6 @@ const loanTermYears = computed(() => (loanTerm.value === 1 ? `${loanTerm.value} 
       <h1 class="nd-mb-5 nd-text-3xl nd-font-bold nd-leading-10 nd-text-primary-500">
         {{ title }}
       </h1>
-      <span class="nd-text-lg nd-font-semibold nd-leading-5 nd-text-gray-600">What are you looking to purchase?</span>
       <RadioGroup
         v-model="assetType"
         @update:model-value="onSelectAssetType"
