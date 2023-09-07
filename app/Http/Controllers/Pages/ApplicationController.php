@@ -124,8 +124,10 @@ class ApplicationController extends Controller
             'people.occupancies.address',
         ]);
 
+        $people = $application->people->filter(fn ($person) => ! $person->isOrphan())->values();
+
         return Inertia::render('Applications/PeoplePage', [
-            'people' => $application->people->filter(fn ($person) => ! $person->isOrphan())->values()->map(fn ($person) => collect(PersonData::from($person))
+            'people' => $people->map(fn ($person) => collect(PersonData::from($person))
                 ->put('incomes', IncomeData::collection($person->incomes))
                 ->put('occupancies', OccupancyData::collection($person->occupancies))
             ),
@@ -152,17 +154,19 @@ class ApplicationController extends Controller
             'liabilities.expenses',
         ]);
 
+        $expenses = $application->expenses()->whereNotOrphaned()->get();
+
         return Inertia::render('Applications/RolesPage', [
             'application' => collect(ApplicationData::from($application))
                 ->put('loan', LoanData::from($application->loan))
                 ->put('roles', RoleData::from($application->loan->childParts->first()))
-                ->put('expenses', ExpenseData::collection($application->expenses()->whereNotOrphaned()->get()))
+                ->put('expenses', ExpenseData::collection($expenses))
                 ->put('people', $application->people->filter(fn ($person) => ! $person->isOrphan())
                     ->values()
                     ->map(fn ($person) => collect(PersonData::from($person))
                         ->put('occupancies', OccupancyData::collection($person->occupancies))
                     ))
-                ->put('totalExpenses', TotalExpensesData::from($application->expenses()->whereNotOrphaned()->get())),
+                ->put('totalExpenses', TotalExpensesData::from($expenses)),
             'selected' => $getSelectedRole($request, $application),
         ]);
     }
@@ -187,8 +191,13 @@ class ApplicationController extends Controller
             'expenses.people.kind',
         ]);
 
+        $people = $application->people->filter(fn ($person) => ! $person->isOrphan())->values();
+        $assets = $application->assets()->whereNotOrphaned()->get();
+        $liabilities = $application->liabilities()->whereNotOrphaned()->get();
+        $expenses = $application->expenses()->whereNotOrphaned()->get();
+
         return Inertia::render('Applications/AssetsPage', [
-            'people' => $application->people->filter(fn ($person) => ! $person->isOrphan())->values()->map(fn ($person) => collect(PersonData::from($person))
+            'people' => $people->map(fn ($person) => collect(PersonData::from($person))
                 ->put('assets', $person->assets->map(fn ($asset) => collect(AssetData::from($asset))
                     ->put('people', PersonData::collection($asset->people))
                     ->put('liabilities', LiabilityData::collection($asset->liabilities))
@@ -203,16 +212,16 @@ class ApplicationController extends Controller
                 ))
             ),
             'application' => collect(ApplicationData::from($application))
-                ->put('assets', $application->assets()->whereNotOrphaned()->get()->map(fn ($asset) => collect(AssetData::from($asset))
+                ->put('assets', $assets->map(fn ($asset) => collect(AssetData::from($asset))
                     ->put('people', PersonData::collection($asset->people))
                     ->put('liabilities', LiabilityData::collection($asset->liabilities))
                     ->put('expenses', ExpenseData::collection($asset->expenses))
                 ))
-                ->put('liabilities', $application->liabilities()->whereNotOrphaned()->get()->map(fn ($liability) => collect(LiabilityData::from($liability))
+                ->put('liabilities', $liabilities->map(fn ($liability) => collect(LiabilityData::from($liability))
                     ->put('people', PersonData::collection($liability->people))
                     ->put('expenses', ExpenseData::collection($liability->expenses))
                 ))
-                ->put('expenses', $application->expenses()->whereNotOrphaned()->get()->map(fn ($expense) => collect(ExpenseData::from($expense))
+                ->put('expenses', $expenses->map(fn ($expense) => collect(ExpenseData::from($expense))
                     ->put('people', PersonData::collection($expense->people))
                 )),
         ]);
@@ -224,10 +233,12 @@ class ApplicationController extends Controller
             'expenses.kind',
         ]);
 
+        $expenses = $application->expenses()->whereNotOrphaned()->get();
+
         return Inertia::render('Applications/ExpensesPage', [
             'application' => collect(ApplicationData::from($application))
-                ->put('expenses', ExpenseData::collection($application->expenses()->whereNotOrphaned()->get()))
-                ->put('totalExpenses', TotalExpensesData::from($application->expenses()->whereNotOrphaned()->get())),
+                ->put('expenses', ExpenseData::collection($expenses))
+                ->put('totalExpenses', TotalExpensesData::from($expenses)),
         ]);
     }
 
@@ -267,10 +278,12 @@ class ApplicationController extends Controller
 
         ]);
 
+        $expenses = $application->expenses()->whereNotOrphaned()->get();
+
         return Inertia::render('Applications/ServicesPage', [
             'application' => collect(ApplicationData::from($application))
-                ->put('expenses', ExpenseData::collection($application->expenses()->whereNotOrphaned()->get()))
-                ->put('totalExpenses', TotalExpensesData::from($application->expenses()->whereNotOrphaned()->get())),
+                ->put('expenses', ExpenseData::collection($expenses))
+                ->put('totalExpenses', TotalExpensesData::from($expenses)),
             'people' => $application->people->filter(fn ($person) => ! $person->isOrphan())->values()->map(fn ($person) => collect(PersonData::from($person))
                 ->put('incomes', IncomeData::collection($person->incomes))
             ),
