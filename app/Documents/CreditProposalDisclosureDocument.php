@@ -13,6 +13,7 @@ use App\Documents\Document\Document;
 use App\Documents\Enums\Template;
 use App\Models\Application as Models;
 use App\Models\Salesforce\Partner;
+use App\Models\Salesforce\Relationship;
 use App\Nodifi\Money\Money;
 
 class CreditProposalDisclosureDocument extends Document
@@ -84,10 +85,14 @@ class CreditProposalDisclosureDocument extends Document
     /**
      * @param  \App\Documents\DataTransferObjects\Applicant[]  $applicants
      */
-    public static function forDirect(Models\Application $application, Partner $partner, array $applicants): self
-    {
+    public static function forDirect(
+        Models\Application $application,
+        Partner $partner,
+        array $applicants,
+        Relationship $relationship,
+    ): self {
         return new static(
-            broker: Broker::fromPartner($partner),
+            broker: Broker::fromPartner($partner, $relationship),
             applicants: $applicants,
             lender: new Lender($application->creditProposalDisclosure->lender->name ?: ''),
             loan: Loan::fromLoan($application->loan),

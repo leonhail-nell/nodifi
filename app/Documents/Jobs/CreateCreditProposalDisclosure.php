@@ -31,6 +31,8 @@ class CreateCreditProposalDisclosure implements ShouldQueue
 
     public ?Partner $partner;
 
+    public ?Relationship $relationship;
+
     private int $tempFolderId;
 
     public function __construct(public readonly Models\Application $application)
@@ -43,8 +45,8 @@ class CreateCreditProposalDisclosure implements ShouldQueue
     public function handle(Box $box): void
     {
         if (! $this->application->target?->isAssister()) {
-            $partner = Relationship::firstWhere('Nodifi_Username__c', $this->application->owner?->username);
-            $this->partner = Partner::find($partner?->Partner__c);
+            $this->relationship = Relationship::firstWhere('Nodifi_Username__c', $this->application->owner?->username);
+            $this->partner = Partner::find($this->relationship?->Partner__c);
 
             throw_unless($this->partner, DocumentGenerationFailed::noPartner($this->application));
         }
@@ -79,8 +81,16 @@ class CreateCreditProposalDisclosure implements ShouldQueue
     private function prepareCreditProposalDisclosure(): CreditProposalDisclosureDocument
     {
         return tap(match ($this->application->target) {
-            ApplicationTarget::assister() => CreditProposalDisclosureDocument::forAssister($this->application, $this->applicants),
-            default => CreditProposalDisclosureDocument::forDirect($this->application, $this->partner, $this->applicants)
+            ApplicationTarget::assister() => CreditProposalDisclosureDocument::forAssister(
+                $this->application,
+                $this->applicants,
+            ),
+            default => CreditProposalDisclosureDocument::forDirect(
+                $this->application,
+                $this->partner,
+                $this->applicants,
+                $this->relationship,
+            )
         })->generate();
     }
 }

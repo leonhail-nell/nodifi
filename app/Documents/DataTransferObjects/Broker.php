@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Documents\DataTransferObjects;
 
 use App\Models\Salesforce\Partner;
+use App\Models\Salesforce\Relationship;
 
 readonly class Broker
 {
@@ -24,19 +25,19 @@ readonly class Broker
     ) {
     }
 
-    public static function fromPartner(Partner $partner): self
+    public static function fromPartner(Partner $partner, Relationship $relationship): self
     {
         return new static(
             name: $partner->Name,
             abn: $partner->Partner_ABN1__c,
             address: $partner->Full_Address__c,
             aggregator: Aggregator::lmg(),
-            email: $partner->Authorised_Officer_Email__c,
-            phone: $partner->Partner_Phone__c ?? 'No Phone Provided',
+            email: $relationship->Contact_Email__c ?? 'No Email Provided',
+            phone: $relationship->Contact_Mobile1__c ?? 'No Phone Provided',
             privacy: 'https://www.example.com/privacy.pdf',
             trust: '',
             tradingName: $partner->Name,
-            crn: $partner->crn(),
+            crn: $partner->isCreditRepresentitive() ? $relationship->ACR_License_number__c : null,
             acl: $partner->acl()
         );
     }

@@ -10,6 +10,7 @@ use App\Documents\Document\Document;
 use App\Documents\Enums\Template;
 use App\Models\Application\Person;
 use App\Models\Salesforce\Partner;
+use App\Models\Salesforce\Relationship;
 
 class PrivacyDisclosure extends Document
 {
@@ -45,10 +46,10 @@ class PrivacyDisclosure extends Document
             'customer_name' => $this->applicant->name,
         ];
     }
-    public static function forDirect(Person $person, Partner $partner): self
+    public static function forDirect(Person $person, Partner $partner, Relationship $relationship): self
     {
         return new static(
-            broker: Broker::fromPartner($partner),
+            broker: Broker::fromPartner($partner, $relationship),
             applicant: Applicant::fromPrivacyDisclosure($person->privacyDisclosure)
         );
     }

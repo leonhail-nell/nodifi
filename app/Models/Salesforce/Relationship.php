@@ -12,5 +12,8 @@ class Relationship extends Model
         'Id',
         'Partner__c',
         'Nodifi_Username__c',
+        'Contact_Email__c',
+        'Contact_Mobile1__c',
+        'ACR_License_number__c',
     ];
 }

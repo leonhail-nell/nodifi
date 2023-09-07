@@ -28,6 +28,8 @@ class CreatePrivacyAndCreditGuide implements ShouldQueue
 
     private ?Partner $partner;
 
+    private ?Relationship $relationship;
+
     private readonly ?Models\PrivacyDisclosure $privacyDisclosure;
 
     private int $tempFolderId;
@@ -42,8 +44,8 @@ class CreatePrivacyAndCreditGuide implements ShouldQueue
     public function handle(Box $box)
     {
         if (! $this->application->target?->isAssister()) {
-            $partner = Relationship::firstWhere('Nodifi_Username__c', $this->application->owner?->username);
-            $this->partner = Partner::find($partner?->Partner__c);
+            $this->relationship = Relationship::firstWhere('Nodifi_Username__c', $this->application->owner?->username);
+            $this->partner = Partner::find($this->relationship?->Partner__c);
 
             throw_if(is_null($this->partner), DocumentGenerationFailed::noPartner($this->application));
         }
@@ -93,7 +95,7 @@ class CreatePrivacyAndCreditGuide implements ShouldQueue
     {
         return tap(match ($this->application->target) {
             ApplicationTarget::assister() => PrivacyDisclosure::forAssister($this->person),
-            default => PrivacyDisclosure::forDirect($this->person, $this->partner)
+            default => PrivacyDisclosure::forDirect($this->person, $this->partner, $this->relationship)
         })->generate();
     }
 
@@ -101,7 +103,12 @@ class CreatePrivacyAndCreditGuide implements ShouldQueue
     {
         return tap(match ($this->application->target) {
             ApplicationTarget::assister() => CreditGuideAndQuote::forAssister($this->person),
-            default => CreditGuideAndQuote::forDirect($this->person, $this->partner, $this->application->group->settings)
+            default => CreditGuideAndQuote::forDirect(
+                $this->person,
+                $this->partner,
+                $this->application->group->settings,
+                $this->relationship,
+            )
         })->generate();
     }
 }

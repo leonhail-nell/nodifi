@@ -7,6 +7,10 @@ use App\Models\Application\PrivacyDisclosure;
 use Tests\TenantedTestCase;
 use Vinkla\Hashids\Facades\Hashids;
 
+/**
+ * @group DocumentGeneration
+ * @group DocumentGeneration-PrivacyDisclosure
+ */
 class PrivacyControllerTest extends TenantedTestCase
 {
     /** @test */

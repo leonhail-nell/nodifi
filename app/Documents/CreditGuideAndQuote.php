@@ -12,6 +12,7 @@ use App\Documents\Document\Document;
 use App\Documents\Enums\Template;
 use App\Models\Application\Person;
 use App\Models\Salesforce\Partner;
+use App\Models\Salesforce\Relationship;
 
 class CreditGuideAndQuote extends Document
 {
@@ -55,10 +56,14 @@ class CreditGuideAndQuote extends Document
         ];
     }
 
-    public static function forDirect(Person $person, Partner $partner, GroupSettingsData $settings): self
-    {
+    public static function forDirect(
+        Person $person,
+        Partner $partner,
+        GroupSettingsData $settings,
+        Relationship $relationship,
+    ): self {
         return new static(
-            broker: Broker::fromPartner($partner),
+            broker: Broker::fromPartner($partner, $relationship),
             applicant: Applicant::fromPrivacyDisclosure($person->privacyDisclosure),
             top6: Top6::fromSettings($settings),
         );
