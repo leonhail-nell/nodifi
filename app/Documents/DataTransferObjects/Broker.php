@@ -37,7 +37,7 @@ readonly class Broker
             privacy: 'https://www.example.com/privacy.pdf',
             trust: '',
             tradingName: $partner->Name,
-            crn: $partner->isCreditRepresentitive() ? $relationship->ACR_License_number__c : null,
+            crn: $partner->isCreditRepresentitive() ? $relationship->ACR_number__c : null,
             acl: $partner->acl()
         );
     }
