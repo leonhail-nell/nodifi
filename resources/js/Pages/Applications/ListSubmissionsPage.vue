@@ -6,10 +6,10 @@ import Button from 'primevue/button';
 import { computed, onMounted } from 'vue';
 
 const props = defineProps<{
-  reviewApplications: Array<App.Data.Applications.ApplicationData>;
-  submittedApplications: Array<App.Data.Applications.ApplicationData>;
-  approvedApplications: Array<App.Data.Applications.ApplicationData>;
-  committedApplications: Array<App.Data.Applications.ApplicationData>;
+  reviewApplications: Array<App.Data.Applications.ApplicationListData>;
+  submittedApplications: Array<App.Data.Applications.ApplicationListData>;
+  approvedApplications: Array<App.Data.Applications.ApplicationListData>;
+  committedApplications: Array<App.Data.Applications.ApplicationListData>;
   totalReviewApplications: number;
   totalSubmittedApplications: number;
   totalApprovedApplications: number;

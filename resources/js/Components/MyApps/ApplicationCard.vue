@@ -10,7 +10,7 @@ import Chip from 'primevue/chip';
 import { computed } from 'vue';
 
 const props = defineProps<{
-  application: App.Data.Applications.ApplicationData;
+  application: App.Data.Applications.ApplicationListData;
 }>();
 
 const { applicationRoot } = useApplicationTabs(props.application);

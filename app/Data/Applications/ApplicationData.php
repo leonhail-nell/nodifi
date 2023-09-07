@@ -53,7 +53,12 @@ class ApplicationData extends Data
 
     public static function fromApplication(Application $application): self
     {
-        return new self(
+        $assets = $application->assets()->whereNotOrphaned()->get();
+        $liabilities = $application->liabilities()->whereNotOrphaned()->get();
+        $expenses = $application->expenses()->whereNotOrphaned()->get();
+        $incomes = $application->incomes()->whereNotOrphaned()->get();
+
+        return new static(
             $application->id,
             $application->guid,
             $application->owner?->username ?: '',
@@ -77,14 +82,14 @@ class ApplicationData extends Data
             $application->submitted_to_assister_date,
             $application->submitted_to_lender_date,
             $application->settlement_date,
-            MoneyData::from($application->assets()->whereNotOrphaned()->sum('asset_value')),
-            MoneyData::from($application->liabilities()->whereNotOrphaned()->sum('amount_financed')),
-            MoneyData::from($application->liabilities()->whereNotOrphaned()->sum('amount_owing')),
-            MoneyData::from(SumOfExpenses::make($application->expenses()->whereNotOrphaned()->get())->monthlyHouseholdExpenses()),
-            MoneyData::from($application->incomes()->whereNotOrphaned()->sum('net_monthly_amount')),
+            MoneyData::from($assets->sum('asset_value')),
+            MoneyData::from($liabilities->sum('amount_financed')),
+            MoneyData::from($liabilities->sum('amount_owing')),
+            MoneyData::from(SumOfExpenses::make($expenses)->monthlyHouseholdExpenses()),
+            MoneyData::from($incomes->sum('net_monthly_amount')),
             MoneyData::from(
-                Money::make($application->incomes()->whereNotOrphaned()->sum('net_monthly_amount'), 'AUD')
-                    ->minus(SumOfExpenses::make($application->expenses()->whereNotOrphaned()->get())->monthlyHouseholdExpenses())
+                Money::make($incomes->sum('net_monthly_amount'), 'AUD')
+                    ->minus(SumOfExpenses::make($expenses)->monthlyHouseholdExpenses())
                     ->toFloat()
             )
         );

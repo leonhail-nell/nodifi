@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace App\Actions\Applications;
 
-use App\Data\Applications\ApplicationData;
+use App\Data\Applications\ApplicationListData;
 use App\Http\Requests\Contracts\HasApplicationFilters;
 use App\Http\Requests\Contracts\HasSorting;
 use App\Models\Application\Application;
@@ -15,7 +15,7 @@ use Illuminate\Support\Collection;
 class GetSubmissions
 {
     /**
-     * @return \Illuminate\Support\Collection<array-key, \App\Data\Applications\ApplicationData>
+     * @return \Illuminate\Support\Collection<array-key, \App\Data\Applications\ApplicationListData>
      */
     public function __invoke(Request&HasSorting&HasApplicationFilters $request, ApplicationStatus $status, int $limit): Collection
     {
@@ -42,7 +42,7 @@ class GetSubmissions
             $query->where('owner_user_id', $request->userFilter());
         }
 
-        return ApplicationData::collection($query->get())
+        return ApplicationListData::collection($query->get())
             ->toCollection();
     }
 }

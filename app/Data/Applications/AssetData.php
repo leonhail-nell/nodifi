@@ -30,9 +30,11 @@ class AssetData extends Data
     ) {
     }
 
-    public static function fromAsset(Asset $asset): AssetData
+    public static function fromAsset(Asset $asset): self
     {
-        return new self(
+        $liabilities = $asset->liabilities()->get();
+
+        return new static(
             $asset->id,
             KindData::tryFrom($asset->kind),
             $asset->address?->fullAddress() ?: '',
@@ -44,8 +46,8 @@ class AssetData extends Data
             $asset->make ?: '',
             $asset->model ?: '',
             $asset->year_of_manufacture ?: '',
-            MoneyData::from($asset->liabilities->sum('amouint_financed')),
-            MoneyData::from($asset->liabilities->sum('amount_owing')),
+            MoneyData::from($liabilities->sum('amouint_financed')),
+            MoneyData::from($liabilities->sum('amount_owing')),
             MoneyData::from($asset->monthlyExpensePayment()),
         );
     }

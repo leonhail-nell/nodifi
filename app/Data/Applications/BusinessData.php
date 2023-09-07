@@ -36,6 +36,11 @@ class BusinessData extends Data
 
     public static function fromBusiness(Business $business): self
     {
+        $incomes = $business->incomes()->get();
+        $assets = $business->assets()->get();
+        $liabilities = $business->liabilities()->get();
+        $expenses = $business->expenses()->get();
+
         return new static(
             $business->id,
             KindData::tryFrom($business->kind),
@@ -46,14 +51,14 @@ class BusinessData extends Data
             $business->nature_of_business ?: '',
             $business->date_registered_abn ?: null,
             $business->date_registered_gst ?: null,
-            MoneyData::from($business->incomes->sum('net_monthly_amount')),
-            MoneyData::from($business->assets->sum('asset_value')),
-            MoneyData::from($business->liabilities->sum('amount_financed')),
-            MoneyData::from($business->liabilities->sum('amount_owing')),
-            MoneyData::from(SumOfExpenses::make($business->expenses)->monthlyHouseholdExpenses()),
-            MoneyData::from($business->incomes->sum('revenue')),
-            MoneyData::from($business->incomes->sum('depreciation')),
-            MoneyData::from($business->incomes->sum('profit_before_tax_annual'))
+            MoneyData::from($incomes->sum('net_monthly_amount')),
+            MoneyData::from($assets->sum('asset_value')),
+            MoneyData::from($liabilities->sum('amount_financed')),
+            MoneyData::from($liabilities->sum('amount_owing')),
+            MoneyData::from(SumOfExpenses::make($expenses)->monthlyHouseholdExpenses()),
+            MoneyData::from($incomes->sum('revenue')),
+            MoneyData::from($incomes->sum('depreciation')),
+            MoneyData::from($incomes->sum('profit_before_tax_annual'))
         );
     }
 }

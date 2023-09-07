@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace App\Actions\Applications;
 
-use App\Data\Applications\ApplicationData;
+use App\Data\Applications\ApplicationListData;
 use App\Enums\Applications\ApplicationList;
 use App\Http\Requests\Pages\ListApplicationsRequest;
 use App\Models\Application\Application;
@@ -38,7 +38,7 @@ class ListApplications
 
         $this->filterByApplicationList($applications, $list);
 
-        return ApplicationData::collection($applications
+        return ApplicationListData::collection($applications
             ->orderBy($request->sortField('created_at'), $request->sortOrder())
             ->paginate(
                 perPage: $request->rowsPerPage(),

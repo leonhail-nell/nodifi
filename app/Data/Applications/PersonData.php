@@ -64,9 +64,15 @@ class PersonData extends Data
     ) {
     }
 
-    public static function fromPerson(Person $person): PersonData
+    public static function fromPerson(Person $person): self
     {
-        return new self(
+        $incomes = $person->incomes()->get();
+        $assets = $person->assets()->get();
+        $liabilities = $person->liabilities()->get();
+        $expenses = $person->expenses()->get();
+        $occupancies = $person->occupancies()->get();
+
+        return new static(
             $person->id,
             KindData::tryFrom($person->kind),
             KindData::tryFrom($person->parentParts()?->first()?->kind),
@@ -100,16 +106,16 @@ class PersonData extends Data
             $person->bankruptcy_status ?: '',
             $person->bankruptcy_declared_date ?: null,
             $person->bankruptcy_discharge_date ?: null,
-            $person->occupancies->sum('estimated_term_in_months'),
-            $person->incomes->sum('estimated_term_in_months'),
-            MoneyData::from($person->incomes->sum('net_monthly_amount')),
-            MoneyData::from($person->assets->sum('asset_value')),
-            MoneyData::from($person->liabilities->sum('amount_financed')),
-            MoneyData::from($person->liabilities->sum('amount_owing')),
-            MoneyData::from(SumOfExpenses::make($person->expenses)->monthlyHouseholdExpenses()),
-            MoneyData::from($person->incomes->sum('revenue')),
-            MoneyData::from($person->incomes->sum('depreciation')),
-            MoneyData::from($person->incomes->sum('profit_before_tax_annual')),
+            $occupancies->sum('estimated_term_in_months'),
+            $incomes->sum('estimated_term_in_months'),
+            MoneyData::from($incomes->sum('net_monthly_amount')),
+            MoneyData::from($assets->sum('asset_value')),
+            MoneyData::from($liabilities->sum('amount_financed')),
+            MoneyData::from($liabilities->sum('amount_owing')),
+            MoneyData::from(SumOfExpenses::make($expenses)->monthlyHouseholdExpenses()),
+            MoneyData::from($incomes->sum('revenue')),
+            MoneyData::from($incomes->sum('depreciation')),
+            MoneyData::from($incomes->sum('profit_before_tax_annual')),
         );
     }
 }

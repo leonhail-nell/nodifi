@@ -295,7 +295,7 @@ class Expense extends Model
         return ExpenseEnum::tryFrom($this->kind_id)?->equals(ExpenseEnum::mortgageInvestment()) ?: false;
     }
 
-    public function scopeWhereNotOrphaned(Builder $query)
+    public function scopeWhereNotOrphaned(Builder $query): void
     {
         $query->where(fn ($query) => $query->whereHas('people', fn ($query) => $query->has('parentParts')));
     }

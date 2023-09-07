@@ -49,9 +49,11 @@ class LoanData extends Data
     ) {
     }
 
-    public static function fromLoan(Loan $loan): LoanData
+    public static function fromLoan(Loan $loan): self
     {
-        return new self(
+        $purchases = $loan->application->purchases()->get();
+
+        return new static(
             $loan->id,
             KindData::tryFrom($loan->kind),
             MoneyData::from($loan->sum_purchase_price),
@@ -71,10 +73,10 @@ class LoanData extends Data
             MoneyData::from($loan->actual_account_fee),
             SaleType::tryFrom($loan->sale_type),
             MoneyData::from($loan->actual_total_amount_financed),
-            MoneyData::from($loan->application->purchases->sum('cash_deposit')),
-            MoneyData::from($loan->application->purchases->sum('trade_in_amount')),
-            MoneyData::from($loan->application->purchases->sum('payout_amount')),
-            MoneyData::from($loan->application->purchases->sum('required_loan_amount')),
+            MoneyData::from($purchases->sum('cash_deposit')),
+            MoneyData::from($purchases->sum('trade_in_amount')),
+            MoneyData::from($purchases->sum('payout_amount')),
+            MoneyData::from($purchases->sum('required_loan_amount')),
             MoneyData::from($loan->actual_broker_fee),
             MoneyData::from($loan->actual_bank_fees),
             MoneyData::from($loan->actual_risk_fee),

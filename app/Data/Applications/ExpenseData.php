@@ -29,6 +29,8 @@ class ExpenseData extends Data
 
     public static function fromExpense(Expense $expense): ExpenseData
     {
+        $liabilities = $expense->liabilities()->get();
+
         return new self(
             $expense->id,
             KindData::tryFrom($expense->kind),
@@ -37,8 +39,8 @@ class ExpenseData extends Data
             FinancialInstitution::tryFrom($expense->financial_institution),
             $expense->other_institution ?: '',
             YesNo::from($expense->to_be_paid_out ?: YesNo::Yes->value)->toBoolean(),
-            MoneyData::from($expense->liabilities->sum('amount_financed')),
-            MoneyData::from($expense->liabilities->sum('amount_owing')),
+            MoneyData::from($liabilities->sum('amount_financed')),
+            MoneyData::from($liabilities->sum('amount_owing')),
         );
     }
 }

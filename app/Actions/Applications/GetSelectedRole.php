@@ -47,7 +47,7 @@ class GetSelectedRole
             ->put('occupancies', OccupancyData::collection($person->occupancies))
             ->put('details', RoleData::from($person->parentParts()?->first()))
             ->put('assets', $person->assets->map(fn ($asset) => collect(AssetData::from($asset))
-                ->put('people', persondata::collection($asset->people))
+                ->put('people', PersonData::collection($asset->people))
                 ->put('liabilities', LiabilityData::collection($asset->liabilities))
                 ->put('expenses', ExpenseData::collection($asset->expenses))
             ))

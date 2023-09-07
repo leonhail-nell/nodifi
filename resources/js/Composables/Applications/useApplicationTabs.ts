@@ -26,7 +26,7 @@ interface UseApplicationTabs {
   applicationRoot: Ref<string>;
 }
 
-export function useApplicationTabs(application: App.Data.Applications.ApplicationData): UseApplicationTabs {
+export function useApplicationTabs(application: Partial<App.Data.Applications.ApplicationData>): UseApplicationTabs {
   const props = useSharedData();
 
   const currentRoute = computed(() => {
