@@ -20,7 +20,6 @@ use App\Nodifi\Support\NormalisePaymentFrequency;
 use Carbon\CarbonInterface;
 use Illuminate\Support\Facades\Date;
 use Illuminate\Support\Str;
-use Illuminate\Support\Stringable;
 
 class SubmitQuote extends DataTransferObject
 {
@@ -52,7 +51,7 @@ class SubmitQuote extends DataTransferObject
 
     public MaritalStatus $maritalStatus;
 
-    public ?Stringable $mobile;
+    public ?string $mobile;
 
     public Money $netAnnualIncome;
 
@@ -83,7 +82,7 @@ class SubmitQuote extends DataTransferObject
             'dob' => Date::parse($parameters['dob']),
             'employment' => Employment::from($parameters['employment']),
             'maritalStatus' => MaritalStatus::from($parameters['maritalStatus']),
-            'mobile' => Str::of($parameters['mobile'])->toMobileNumber(),
+            'mobile' => Str::of($parameters['mobile'])->toMobileNumber()->toString(),
             'netAnnualIncome' => Money::make($parameters['netAnnualIncome'] ?? null),
             'personalLoanBalance' => Money::make($parameters['personalLoanBalance'] ?? null),
             'product' => Product::from($parameters['product']),
@@ -142,7 +141,7 @@ class SubmitQuote extends DataTransferObject
             'assetYear' => $application->loan->isSecured()
                 ? min(2021, max(2000, (int) $purchase->year_of_manufacture))
                 : null,
-            'equifaxScore' => $applicant->comprehensive_credit_score,
+            'equifaxScore' => $applicant->comprehensive_credit_score ?: 0,
         ]);
     }
 
