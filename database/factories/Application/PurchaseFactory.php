@@ -173,6 +173,13 @@ class PurchaseFactory extends Factory
         ]);
     }
 
+    public function otherNotListed()
+    {
+        return $this->state([
+            'kind_id' => Kinds\Purchase::otherNotListed(),
+        ]);
+    }
+
     public function null()
     {
         return $this->afterMaking(function (Purchase $purchase) {

@@ -7,10 +7,14 @@ namespace App\Lenders\Integrations\Westpac\Enum\OtherFinancedGood;
 use App\Concerns\Enum\Labellable;
 use App\Contracts\Enum\HasLabel;
 use App\Lenders\Integrations\Westpac\Contracts\SubFinancedGoodType as SubFinancedGoodTypeContract;
+use App\Nodifi\Enum\Concerns\MapsToLender;
+use App\Nodifi\Enum\Contracts\Nodifiable;
+use App\Nodifi\Enum\Kinds\Purchase;
 
-enum SubFinancedGoodType: string implements HasLabel, SubFinancedGoodTypeContract
+enum SubFinancedGoodType: string implements Nodifiable, HasLabel, SubFinancedGoodTypeContract
 {
     use Labellable;
+    use MapsToLender;
 
     case ArtWorks = 'ArtWorks';
 
@@ -23,6 +27,18 @@ enum SubFinancedGoodType: string implements HasLabel, SubFinancedGoodTypeContrac
     case StockAndInventory = 'StockAndInventory';
 
     case OtherOther = 'OtherOther';
+
+    public static function map(): array
+    {
+        return [
+            Purchase::otherNotListed()->value => self::OtherOther->value,
+        ];
+    }
+
+    public function nodifiEnum(): string
+    {
+        return Purchase::class;
+    }
 
     public function label(): string
     {

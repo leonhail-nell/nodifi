@@ -63,6 +63,7 @@ final class FinancedGoodsType extends DataTransferObject
                 Enum\FinancedGoodType::PlantEquipmentAndIndustrial => GeneralPlantEquipmentsType::class,
                 Enum\FinancedGoodType::Medical => MedicalFinancedGoodsType::class,
                 Enum\FinancedGoodType::OfficeEquipment => OfficeEquipmentFinancedGoodsType::class,
+                Enum\FinancedGoodType::Other => OtherFinancedGoodsType::class,
             }
         )->mapWithKeys(fn (Collection $purchases, string $key) => [
             self::resolveProperty($key) => $key::fromPurchases($purchases),

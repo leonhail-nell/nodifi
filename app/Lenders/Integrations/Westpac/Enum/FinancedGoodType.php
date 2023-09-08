@@ -73,6 +73,7 @@ enum FinancedGoodType: string implements HasLabel, Nodifiable
             Purchase::officeEquipmentCopiersEtc()->value => self::OfficeEquipment->value,
             Purchase::POSSystems()->value => self::ITAndAVEquipment->value,
             Purchase::solarEquipment()->value => self::PlantEquipmentAndIndustrial->value,
+            Purchase::otherNotListed()->value => self::Other->value,
         ];
     }
 

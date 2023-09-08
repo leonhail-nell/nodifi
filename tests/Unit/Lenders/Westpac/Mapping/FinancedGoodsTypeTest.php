@@ -12,6 +12,7 @@ use App\Lenders\Integrations\Westpac\DataTransferObjects\MaterialHandlingFinance
 use App\Lenders\Integrations\Westpac\DataTransferObjects\MedicalFinancedGoodType;
 use App\Lenders\Integrations\Westpac\DataTransferObjects\MotorVehicleType;
 use App\Lenders\Integrations\Westpac\DataTransferObjects\OfficeEquipmentFinancedGoodType;
+use App\Lenders\Integrations\Westpac\DataTransferObjects\OtherFinancedGoodType;
 use App\Models\Application as Models;
 use App\Nodifi\ModelStore;
 use Database\Seeders\Scenarios\CompanyWithPrivateMotorVehicleSale;
@@ -120,6 +121,12 @@ class FinancedGoodsTypeTest extends TenantedTestCase
                 'officeEquipmentFinancedGoods',
                 'officeEquipmentFinancedGood',
                 OfficeEquipmentFinancedGoodType::class,
+            ],
+            'Other' => [
+                fn () => Models\Purchase::factory()->otherNotListed(),
+                'otherFinancedGoods',
+                'otherFinancedGood',
+                OtherFinancedGoodType::class,
             ],
         ];
     }
