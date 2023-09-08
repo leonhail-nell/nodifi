@@ -90,7 +90,8 @@ final class AddressType extends DataTransferObject
             address: $occupancy->address,
             addressPurpose: $occupancy->address->lender->westpac->addressType ?: Enum\Address\AddressPurposeType::Residential,
             residentialStatus: Enum\Address\ResidentialStatus::fromNodifi($occupancy->residential_situation),
-            startAndEndDates: StartAndEndDatesType::fromOccupancy($occupancy)
+            startAndEndDates: StartAndEndDatesType::fromOccupancy($occupancy),
+            uniqueId: Str::ulid()->toBase58(),
         );
     }
 

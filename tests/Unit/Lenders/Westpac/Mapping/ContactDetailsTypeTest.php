@@ -8,7 +8,6 @@ use App\Lenders\Integrations\Westpac\DataTransferObjects\ContactDetailsType;
 use App\Lenders\Integrations\Westpac\Enum;
 use App\Models\Application\Business;
 use App\Models\Application\Person;
-use App\Nodifi\ModelStore;
 use Database\Seeders\Scenarios\CompanyWithPrivateMotorVehicleSale;
 use Illuminate\Support\Facades\Date;
 use Tests\Concerns\MatchesSnapshots;
@@ -92,13 +91,10 @@ class ContactDetailsTypeTest extends TenantedTestCase
     /** @test */
     public function it_correctly_serialises_sole_trader_contact_details()
     {
-        /** @var \App\Models\Application\Person */
-        $person = Person::first();
-
-        tap(ContactDetailsType::fromPerson($person)->toArray(), function (array $dto) use ($person) {
+        tap(ContactDetailsType::fromPerson(Person::first())->toArray(), function (array $dto) {
             $this->assertValidUlid($dto['Addresses']['_attributes']['UniqueID']);
             $this->assertCount(1, $dto['Addresses']['Address']);
-            $this->assertSame(ModelStore::get($person->occupancies->first()->address), $dto['Addresses']['Address'][0]['_attributes']['UniqueID']);
+            $this->assertValidUlid($dto['Addresses']['Address'][0]['_attributes']['UniqueID']);
             $this->assertSame('Residential', $dto['Addresses']['Address'][0]['AddressPurposeType']);
             $this->assertSame('LivesWithParents', $dto['Addresses']['Address'][0]['ResidentialStatus']);
             $this->assertValidUlid($dto['Addresses']['Address'][0]['NonStdAddress']['_attributes']['UniqueID']);
