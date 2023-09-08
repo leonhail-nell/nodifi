@@ -54,4 +54,8 @@ abstract class RunQuote extends BaseApi
     protected function setPayload()
     {
     }
+
+    protected function failed(string $reason, array $context = []): void
+    {
+    }
 }
