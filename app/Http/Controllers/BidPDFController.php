@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Nodifi\MakeFile\pdf\Concerns\GeneratesPdfUrl;
 use App\Traits\BidPDF;
+use Illuminate\Http\Response;
 use Illuminate\Support\Facades\Storage;
 use PDF;
 
@@ -54,6 +55,8 @@ class BidPDFController extends Controller
 
         $pdfData['broker'] = self::getBrokerDetails($application);
         $pdfData['loan_product'] = self::getLoanProductName($application);
+
+        abort_if(is_null($pdfData['broker']['licensee'] ?? null), Response::HTTP_UNPROCESSABLE_ENTITY, 'No licensee configured for Broker');
 
         //    dd($pdfData); // for checking the data
 
