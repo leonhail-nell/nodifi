@@ -30,9 +30,11 @@ class HandleEmbedding
     public function handle(Request $request, Closure $next): Response
     {
         if ($this->isEmbeddedRequest() && $this->requiresSsoAuth()) {
-            return redirect()->route('sso-login', [
-                'provider' => static::SSO_PROVIDER,
-            ]);
+            return redirect()
+                ->setIntendedUrl($request->fullUrl())
+                ->route('sso-login', [
+                    'provider' => static::SSO_PROVIDER,
+                ]);
         }
 
         return $next($request);

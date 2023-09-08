@@ -6,6 +6,7 @@ namespace Tests\Feature\Middleware;
 
 use App\Http\Middleware\HandleEmbedding;
 use Illuminate\Support\Facades\Route;
+use Illuminate\Support\Facades\Session;
 use Tests\TenantedTestCase;
 
 /**
@@ -28,6 +29,39 @@ class HandleEmbeddingTest extends TenantedTestCase
             ->assertRedirectToRoute('sso-login', [
                 'okta',
             ]);
+    }
+
+    /**
+     * @test
+     */
+    public function it_redirects_to_sso_using_full_middleware_stack(): void
+    {
+        config(['features.login_with_mycrm.enabled' => true]);
+
+        $this
+            ->get(route('inertia.home').'?embed=mycrm')
+            ->assertRedirectToRoute('sso-login', [
+                'okta',
+            ]);
+    }
+
+    /**
+     * @test
+     */
+    public function it_stores_redirect_url_in_session(): void
+    {
+        Route::get('/test-route', fn () => 'All good!')
+            ->middleware(HandleEmbedding::class);
+
+        config(['features.login_with_mycrm.enabled' => true]);
+
+        $this
+            ->get('/test-route?embed=mycrm')
+            ->assertRedirectToRoute('sso-login', [
+                'okta',
+            ]);
+
+        $this->assertEquals('http://nodifi.testing.localhost/test-route?embed=mycrm', Session::get('url.intended'));
     }
 
     /**

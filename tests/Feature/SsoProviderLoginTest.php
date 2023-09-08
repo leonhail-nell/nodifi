@@ -138,6 +138,46 @@ class SsoProviderLoginTest extends TenantedTestCase
         ])->exists());
     }
 
+    /**
+     * @test
+     */
+    public function it_redirects_to_intended_url_when_provided(): void
+    {
+        $user = User::factory()->active()->create();
+
+        /** @var \Mockery\MockInterface $socialiteUser */
+        $socialiteUser = m::mock('Laravel\Socialite\Two\User');
+        $socialiteUser->shouldReceive('getEmail')->andReturn($user->email);
+
+        Socialite::shouldReceive('driver->user')->andReturn($socialiteUser);
+
+        redirect()->setIntendedUrl(route('inertia.home'));
+
+        $this
+            ->get(route('sso-callback', 'okta'))
+            ->assertRedirectContains(route('inertia.home'));
+    }
+
+    /**
+     * @test
+     */
+    public function it_throws_auth_exception_when_redirect_url_provided_on_failure(): void
+    {
+        $user = User::factory()->inactive()->create();
+
+        /** @var \Mockery\MockInterface $socialiteUser */
+        $socialiteUser = m::mock('Laravel\Socialite\Two\User');
+        $socialiteUser->shouldReceive('getEmail')->andReturn($user->email);
+
+        Socialite::shouldReceive('driver->user')->andReturn($socialiteUser);
+
+        redirect()->setIntendedUrl(route('inertia.home'));
+
+        $this
+            ->get(route('sso-callback', 'okta'))
+            ->assertUnauthorized();
+    }
+
     public function validProvidersProvider(): array
     {
         return [

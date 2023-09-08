@@ -4,9 +4,12 @@ namespace App\Http\Controllers\Auth;
 
 use App\User;
 use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Response;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Log;
 use Laravel\Socialite\AbstractUser;
 use Laravel\Socialite\Facades\Socialite;
+use Symfony\Component\HttpKernel\Exception\HttpException;
 
 class ProviderLoginController
 {
@@ -41,14 +44,10 @@ class ProviderLoginController
         $this->configureProvider($provider);
 
         if (! $localUser = $this->getLocalUser(Socialite::driver($provider)->user())) {
-            return redirect()->away(getNodifiCloudUrl('/error', ['type' => 'user_not_configured']));
+            return $this->loginFailed();
         }
 
-        return redirect()->away(
-            getNodifiCloudUrl("/login/{$provider}/redirect", [
-                'access_token' => $this->getAccessToken($localUser, $provider),
-            ])
-        );
+        return $this->login($localUser, $provider);
     }
 
     /**
@@ -120,5 +119,29 @@ class ProviderLoginController
     private function getAccessToken(User $localUser, string $provider): string
     {
         return $localUser->createToken("{$provider} authentication")->accessToken;
+    }
+
+    private function login(User $user, string $provider)
+    {
+        if (redirect()->getIntendedUrl()) {
+            Auth::login($user);
+
+            return redirect()->intended();
+        }
+
+        return redirect()->away(
+            getNodifiCloudUrl("/login/{$provider}/redirect", [
+                'access_token' => $this->getAccessToken($user, $provider),
+            ])
+        );
+    }
+
+    private function loginFailed()
+    {
+        if (redirect()->getIntendedUrl()) {
+            throw new HttpException(Response::HTTP_UNAUTHORIZED);
+        }
+
+        return redirect()->away(getNodifiCloudUrl('/error', ['type' => 'user_not_configured']));
     }
 }
