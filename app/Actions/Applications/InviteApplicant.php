@@ -17,7 +17,7 @@ class InviteApplicant
                 'application' => $application->guid,
                 'email' => $email,
                 'email-template' => 'tenant-default',
-                'url-redirect' => getNodifiCloudUrl("{$application->group->slug}/applications/invite-landing"),
+                'redirect-url' => getNodifiCloudUrl("{$application->group->slug}/applications/invite-landing"),
             ],
         ], false))->run();
 

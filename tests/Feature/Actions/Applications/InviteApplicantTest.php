@@ -36,7 +36,14 @@ class InviteApplicantTest extends TenantedTestCase
             fn (Invited $e) => $e->application->is($application)
                 && $e->user->is(User::firstWhere('email', 'applicant@email.com'))
         );
-        Mail::assertSent(SendMail::class);
+
+        Mail::assertSent(SendMail::class, function ($mail) use ($application) {
+            return $mail
+                ->assertSeeInHtml('Please click the button below to get started. The link will expire in 48 hours.')
+                ->assertSeeInHtml($application->guid);
+
+        });
+
         SmsSender::assertNothingSent();
     }
 }
