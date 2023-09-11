@@ -16,6 +16,7 @@ class OccupancyDataTest extends TenantedTestCase
 
         $occupancy = Occupancy::factory()->withApplication()->ownerOccupied()->create([
             'occupancy_situation' => null,
+            'residential_situation' => null,
         ]);
 
         $occupancyTest = OccupancyData::from($occupancy);

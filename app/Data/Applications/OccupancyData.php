@@ -15,7 +15,7 @@ class OccupancyData extends Data
     public function __construct(
         public int $id,
         public ?OccupancySituation $occupancySituation,
-        public ResidentialSituation $residentialSituation,
+        public ?ResidentialSituation $residentialSituation,
         public string $address,
         public ?DateTimeImmutable $startDate,
         public ?DateTimeImmutable $endDate,
@@ -28,7 +28,7 @@ class OccupancyData extends Data
         return new self(
             $occupancy->id,
             OccupancySituation::tryFrom($occupancy->occupancy_situation),
-            ResidentialSituation::from($occupancy->residential_situation),
+            ResidentialSituation::tryFrom($occupancy->residential_situation),
             $occupancy->address?->fullAddress() ?: '',
             $occupancy->start_date ?: null,
             $occupancy->end_date ?: null,
