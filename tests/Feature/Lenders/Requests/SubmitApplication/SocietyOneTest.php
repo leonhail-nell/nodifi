@@ -56,7 +56,7 @@ class SocietyOneTest extends TenantedTestCase
     public function it_builds_request_from_application_personal_no_primary_business(): void
     {
         $application = Application::firstWhere('guid', SubmittableConsumerApplicationsTestSeeder::APPLICATION_UNSECURED_SOCIETY_ONE);
-        $application->primaryBusiness()->delete();
+        $application->lenderSubmission->application->primaryBusiness()->delete();
 
         $this->applicationRequestFromApplication($application);
         $this->applicationQuoteRequestFromApplication($application);
@@ -87,20 +87,20 @@ class SocietyOneTest extends TenantedTestCase
         $this->applicationQuoteRequestFromApplication($application);
     }
 
-    private function applicationRequestFromApplication($application)
+    private function applicationRequestFromApplication(Application $application)
     {
         $request = new SocietyOneSubmitApplicationRequest(
-            $application,
+            $application->lenderSubmission,
             'test-quote-id'
         );
 
         $this->assertMatchesJsonSnapshot($request->defaultData());
     }
 
-    private function applicationQuoteRequestFromApplication($application)
+    private function applicationQuoteRequestFromApplication(Application $application)
     {
         $request = new SubmitApplicationQuoteRequest(
-            $application
+            $application->lenderSubmission
         );
 
         $this->assertMatchesJsonSnapshot($request->defaultData());

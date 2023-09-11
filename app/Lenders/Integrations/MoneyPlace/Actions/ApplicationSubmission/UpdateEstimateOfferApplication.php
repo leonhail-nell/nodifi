@@ -31,7 +31,7 @@ final class UpdateEstimateOfferApplication extends ApplicationSubmission
         /** @var \App\Lenders\Integrations\MoneyPlace\DataTransferObjects\Response\EstimateOfferApplication */
         $response = $this->traveler->sendRequest(
             UpdateEstimateOfferApplicationRequest::make(
-                $this->traveler->getApplication(),
+                $this->traveler->getLenderSubmission(),
                 $this->traveler->getMoneyPlaceApplicationId()
             )
         );

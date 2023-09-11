@@ -4,14 +4,15 @@ declare(strict_types=1);
 
 namespace App\Lenders\Integrations\Wisr\Requests;
 
+use App\Lenders\Contracts\ShouldTraceRequest;
 use App\Lenders\Credentials\Credentials;
 use App\Lenders\Integrations\Wisr\Connectors\WisrConnector;
 use App\Lenders\Requests\AuthenticatedLenderRequest;
-use App\Models\Application\Application;
+use App\Models\Application\LenderSubmission;
 use Sammyjo20\Saloon\Constants\Saloon;
 use Sammyjo20\Saloon\Traits\Plugins\HasJsonBody;
 
-final class SubmitLoanApplicationRequest extends AuthenticatedLenderRequest
+final class SubmitLoanApplicationRequest extends AuthenticatedLenderRequest implements ShouldTraceRequest
 {
     use HasJsonBody;
 
@@ -23,10 +24,10 @@ final class SubmitLoanApplicationRequest extends AuthenticatedLenderRequest
     protected ?string $method = Saloon::POST;
 
     public function __construct(
-        Application $application,
+        LenderSubmission $submission,
         protected string $wisrApplicationId
     ) {
-        parent::__construct($application);
+        parent::__construct($submission);
     }
 
     public function defaultHeaders(): array

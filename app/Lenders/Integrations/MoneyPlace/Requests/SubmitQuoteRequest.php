@@ -4,13 +4,14 @@ declare(strict_types=1);
 
 namespace App\Lenders\Integrations\MoneyPlace\Requests;
 
+use App\Lenders\Contracts\ShouldTraceRequest;
 use App\Lenders\Integrations\MoneyPlace\Connectors\MoneyPlaceConnector;
 use App\Lenders\Integrations\MoneyPlace\DataTransferObjects\SubmitQuote;
 use App\Lenders\Requests\LenderRequest;
 use Sammyjo20\Saloon\Constants\Saloon;
 use Sammyjo20\Saloon\Traits\Plugins\HasJsonBody;
 
-final class SubmitQuoteRequest extends LenderRequest
+final class SubmitQuoteRequest extends LenderRequest implements ShouldTraceRequest
 {
     use HasJsonBody;
 

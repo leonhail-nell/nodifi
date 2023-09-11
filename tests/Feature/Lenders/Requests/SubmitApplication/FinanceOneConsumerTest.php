@@ -219,10 +219,10 @@ class FinanceOneConsumerTest extends TenantedTestCase
         $this->applicationRequestFromApplication($application);
     }
 
-    private function applicationRequestFromApplication($application)
+    private function applicationRequestFromApplication(Application $application)
     {
         $request = new SubmitApplicationRequest(
-            $application,
+            $application->lenderSubmission,
             'fc9ff1c5-c188-4b97-ab0d-2294d9c14d2b'
         );
 
@@ -244,7 +244,7 @@ class FinanceOneConsumerTest extends TenantedTestCase
         $application = Application::firstWhere('guid', SubmittableConsumerApplicationsTestSeeder::APPLICATION_SECURED_FINANCE_ONE);
 
         $request = new SubmitApplicationRequest(
-            $application,
+            $application->lenderSubmission,
             'fdbe8593-959d-45a8-b686-7578a53ee966',
         );
 

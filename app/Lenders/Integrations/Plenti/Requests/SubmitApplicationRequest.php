@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Lenders\Integrations\Plenti\Requests;
 
+use App\Lenders\Contracts\ShouldTraceRequest;
 use App\Lenders\Credentials\Credentials;
 use App\Lenders\Integrations\Plenti\Connectors\PlentiConnector;
 use App\Lenders\Integrations\Plenti\DataTransferObjects\PlentiSecured;
@@ -12,7 +13,7 @@ use App\Lenders\Requests\AuthenticatedLenderRequest;
 use Sammyjo20\Saloon\Constants\Saloon;
 use Sammyjo20\Saloon\Traits\Plugins\HasJsonBody;
 
-class SubmitApplicationRequest extends AuthenticatedLenderRequest
+class SubmitApplicationRequest extends AuthenticatedLenderRequest implements ShouldTraceRequest
 {
     use HasJsonBody;
 

@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Lenders\Integrations\MoneyPlace\Requests;
 
+use App\Lenders\Contracts\ShouldTraceRequest;
 use App\Lenders\DataTransferObjects\RunQuoteResponse;
 use App\Lenders\Integrations\MoneyPlace\Connectors\MoneyPlaceConnector;
 use App\Lenders\Integrations\MoneyPlace\DataTransferObjects\RunQuote;
@@ -21,7 +22,7 @@ use Sammyjo20\Saloon\Http\SaloonResponse;
 use Sammyjo20\Saloon\Traits\Plugins\CastsToDto;
 use Sammyjo20\Saloon\Traits\Plugins\HasJsonBody;
 
-class RunQuoteRequest extends LenderQuoteRequest
+class RunQuoteRequest extends LenderQuoteRequest implements ShouldTraceRequest
 {
     use CastsToDto;
     use HasJsonBody;

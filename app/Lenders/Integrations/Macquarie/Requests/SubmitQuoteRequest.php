@@ -4,18 +4,19 @@ declare(strict_types=1);
 
 namespace App\Lenders\Integrations\Macquarie\Requests;
 
+use App\Lenders\Contracts\ShouldTraceRequest;
 use App\Lenders\Credentials\Credentials;
 use App\Lenders\Integrations\Macquarie\Connectors\MacquarieConnector;
 use App\Lenders\Integrations\Macquarie\DataTransferObjects\Response\Quote;
 use App\Lenders\Integrations\Macquarie\DataTransferObjects\SubmitQuote;
 use App\Lenders\Requests\AuthenticatedLenderRequest;
-use App\Models\Application\Application;
+use App\Models\Application\LenderSubmission;
 use Sammyjo20\Saloon\Constants\Saloon;
 use Sammyjo20\Saloon\Http\SaloonResponse;
 use Sammyjo20\Saloon\Traits\Plugins\CastsToDto;
 use Sammyjo20\Saloon\Traits\Plugins\HasJsonBody;
 
-final class SubmitQuoteRequest extends AuthenticatedLenderRequest
+final class SubmitQuoteRequest extends AuthenticatedLenderRequest implements ShouldTraceRequest
 {
     use HasJsonBody;
     use CastsToDto;
@@ -28,10 +29,10 @@ final class SubmitQuoteRequest extends AuthenticatedLenderRequest
     protected ?string $method = Saloon::POST;
 
     public function __construct(
-        Application $application,
+        LenderSubmission $submission,
         protected string $accessToken
     ) {
-        parent::__construct($application);
+        parent::__construct($submission);
     }
 
     public function defaultHeaders(): array

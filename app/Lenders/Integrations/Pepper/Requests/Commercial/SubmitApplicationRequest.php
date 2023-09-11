@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Lenders\Integrations\Pepper\Requests\Commercial;
 
+use App\Lenders\Contracts\ShouldTraceRequest;
 use App\Lenders\Credentials\Credentials;
 use App\Lenders\Integrations\Pepper\Connectors\PepperConnector;
 use App\Lenders\Integrations\Pepper\DataTransferObjects\Commercial\SubmitApplication;
@@ -17,7 +18,7 @@ use Sammyjo20\Saloon\Interfaces\AuthenticatorInterface;
 use Sammyjo20\Saloon\Traits\Plugins\CastsToDto;
 use Sammyjo20\Saloon\Traits\Plugins\HasJsonBody;
 
-final class SubmitApplicationRequest extends AuthenticatedLenderRequest
+final class SubmitApplicationRequest extends AuthenticatedLenderRequest implements ShouldTraceRequest
 {
     use CastsToDto;
     use HasJsonBody;

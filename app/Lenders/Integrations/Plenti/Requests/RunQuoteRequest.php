@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Lenders\Integrations\Plenti\Requests;
 
+use App\Lenders\Contracts\ShouldTraceRequest;
 use App\Lenders\Credentials\Credentials;
 use App\Lenders\DataTransferObjects\RunQuoteResponse;
 use App\Lenders\Integrations\Plenti\Connectors\PlentiConnector;
@@ -19,7 +20,7 @@ use Sammyjo20\Saloon\Http\SaloonResponse;
 use Sammyjo20\Saloon\Traits\Plugins\CastsToDto;
 use Sammyjo20\Saloon\Traits\Plugins\HasJsonBody;
 
-class RunQuoteRequest extends LenderQuoteRequest
+class RunQuoteRequest extends LenderQuoteRequest implements ShouldTraceRequest
 {
     use CastsToDto;
     use HasJsonBody;

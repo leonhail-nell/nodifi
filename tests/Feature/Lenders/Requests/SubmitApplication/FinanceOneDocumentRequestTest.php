@@ -37,7 +37,7 @@ class FinanceOneDocumentRequestTest extends TenantedTestCase
     {
         $application = Application::firstWhere('guid', SubmittableConsumerApplicationsTestSeeder::APPLICATION_SECURED_FINANCE_ONE);
 
-        $request = new SubmitDocumentRequest($application);
+        $request = new SubmitDocumentRequest($application->lenderSubmission);
 
         $this->assertSame($request->defaultHeaders()['x-api-key'], config('services.finance-one.nodifi.x-api-key'));
     }

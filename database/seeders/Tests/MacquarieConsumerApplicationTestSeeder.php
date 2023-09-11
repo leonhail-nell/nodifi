@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Database\Seeders\Tests;
 
+use App\Enums\LenderSlug;
 use App\Lenders\Integrations\Macquarie\Enum\AssetSubtype;
 use App\Lenders\Integrations\Macquarie\Enum\BeneficiaryType;
 use App\Lenders\Integrations\Macquarie\Enum\BodyType;
@@ -75,10 +76,14 @@ class MacquarieConsumerApplicationTestSeeder extends Seeder
 
         // Application
         /** @var \App\Models\Application\Application */
-        $application = Application::factory()->withCommitments()->withFlowStatuses()->create([
-            'guid' => $guid,
-            'owner_user_id' => $user->id,
-        ]);
+        $application = Application::factory()
+            ->withCommitments()
+            ->withFlowStatuses()
+            ->withActiveLenderSubmission(LenderSlug::Macquarie)
+            ->create([
+                'guid' => $guid,
+                'owner_user_id' => $user->id,
+            ]);
 
         // User
         $user->update([

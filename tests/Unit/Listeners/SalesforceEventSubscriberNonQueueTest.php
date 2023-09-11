@@ -1,6 +1,6 @@
 <?php
 
-namespace Tests\Unit;
+namespace Tests\Unit\Listeners;
 
 use App\Http\Controllers\SalesforceDataController;
 use App\Models\Application\Application;

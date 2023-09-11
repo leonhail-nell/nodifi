@@ -92,6 +92,8 @@ class WisrTest extends TenantedTestCase
             'first_name' => 'Platinum',
         ]);
         $application
+            ->lenderSubmission
+            ->application
             ->getPrimaryPerson()
             ->occupancies
             ->sortBy('start_date')
@@ -114,10 +116,10 @@ class WisrTest extends TenantedTestCase
         $this->rateEstimateRequestFromApplication($application);
     }
 
-    private function applicationRequestFromApplication($application)
+    private function applicationRequestFromApplication(Application $application)
     {
         $request = new DraftLoanApplicationRequest(
-            $application,
+            $application->lenderSubmission,
             'test-wisr-application-id',
             'test-offer-id'
         );
@@ -125,9 +127,9 @@ class WisrTest extends TenantedTestCase
         $this->assertMatchesJsonSnapshot($request->defaultData());
     }
 
-    private function rateEstimateRequestFromApplication($application)
+    private function rateEstimateRequestFromApplication(Application $application)
     {
-        $request = new RequestRateEstimateRequest($application);
+        $request = new RequestRateEstimateRequest($application->lenderSubmission);
 
         $this->assertMatchesJsonSnapshot($request->defaultData());
     }

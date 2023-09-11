@@ -4,23 +4,20 @@ declare(strict_types=1);
 
 namespace App\Lenders\Integrations\Westpac\Requests;
 
+use App\Lenders\Contracts\ShouldTraceRequest;
 use App\Lenders\Credentials\Credentials;
 use App\Lenders\Credentials\Soap\WsSecurityHeaders;
 use App\Lenders\Integrations\Westpac\Connectors\WestpacConnector;
 use App\Lenders\Requests\AuthenticatedLenderRequest;
-use App\Models\Application\Application;
-use Sammyjo20\Saloon\Clients\MockClient;
+use App\Models\Application\LenderSubmission;
 use Sammyjo20\Saloon\Constants\Saloon;
-use Sammyjo20\Saloon\Http\SaloonResponse;
 use Spatie\ArrayToXml\ArrayToXml;
 
-abstract class WestpacSoapRequest extends AuthenticatedLenderRequest
+abstract class WestpacSoapRequest extends AuthenticatedLenderRequest implements ShouldTraceRequest
 {
     public const NS_ENVELOPE = 'http://schemas.xmlsoap.org/soap/envelope/';
 
     public const NS_INTEGRATION = 'http://ef.infinitive.com.au/pub/integrationservice/2012/06';
-
-    protected Application $application;
 
     protected ?string $connector = WestpacConnector::class;
 
@@ -32,19 +29,21 @@ abstract class WestpacSoapRequest extends AuthenticatedLenderRequest
     protected ?string $method = Saloon::POST;
 
     public function __construct(
-        Application $application
+        LenderSubmission $submission
     ) {
         $this->header = WsSecurityHeaders::fromCredentials(
             config('services.westpac.api_key'),
             config('services.westpac.api_secret')
         );
 
-        parent::__construct($application);
+        parent::__construct($submission);
     }
 
-    public static function forApplication(Application $application): self
+    public static function forSubmission(LenderSubmission $submission): self
     {
-        return new static($application);
+        return tap(new static($submission), function (WestpacSoapRequest $request) {
+            $request->addConfig('body', $request->defineXMLBody());
+        });
     }
 
     abstract public function soapAction(): string;
@@ -69,12 +68,5 @@ abstract class WestpacSoapRequest extends AuthenticatedLenderRequest
             ->dropXmlDeclaration()
             ->prettify()
             ->toXml();
-    }
-
-    public function send(?MockClient $mockClient = null, bool $asynchronous = false): SaloonResponse
-    {
-        $this->addConfig('body', $this->defineXMLBody());
-
-        return parent::send(...func_get_args());
     }
 }

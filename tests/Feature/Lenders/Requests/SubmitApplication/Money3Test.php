@@ -41,9 +41,9 @@ class Money3Test extends TenantedTestCase
         $this->applicationRequestFromApplication($application);
     }
 
-    private function applicationRequestFromApplication($application)
+    private function applicationRequestFromApplication(Application $application)
     {
-        $request = new SubmitApplicationRequest($application);
+        $request = new SubmitApplicationRequest($application->lenderSubmission);
 
         $data = Arr::except(
             $request->defaultData(),

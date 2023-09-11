@@ -14,9 +14,7 @@ final class AuthenticateApplication extends ApplicationSubmission
     public function execute(): void
     {
         /** @var \App\Lenders\Integrations\Macquarie\DataTransferObjects\Response\Authenticate */
-        $response = $this->traveler->sendRequest(
-            AuthenticateRequest::make($this->traveler->getApplication())
-        );
+        $response = $this->traveler->sendRequest(AuthenticateRequest::make());
 
         if (($error = $this->traveler->getLastResponse())->failed()) {
 

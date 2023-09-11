@@ -18,21 +18,23 @@ abstract class ActualSubmissionTest extends TenantedTestCase
     public function it_submits_the_application(
         Application $application,
     ): void {
-        rescue(
-            function () use ($application) {
-                $response = $this
-                    ->postJson(route('run-service', 'lender-submit'), [
-                        'data' => [
-                            'application' => $application->guid,
-                        ],
-                    ], $this->authenticateAs($this->resolveActor('admin')))
-                    ->assertOk()
-                    ->json('message');
+        $application->lenderSubmissions()->delete();
 
-                // The run-service route doesn't do failure http codes so
-                // we have to check the message instead :(
-                $this->assertNotEquals('Lender Submission Failed', $response);
-            },
+        rescue(function () use ($application) {
+            $response = $this
+                ->postJson(route('run-service', 'lender-submit'), [
+                    'data' => [
+                        'application' => $application->guid,
+                    ],
+                ], $this->authenticateAs($this->resolveActor('admin')))
+                ->tap(fn ($r) => ray($r->json()))
+                ->assertOk()
+                ->json('message');
+
+            // The run-service route doesn't do failure http codes so
+            // we have to check the message instead :(
+            $this->assertNotEquals('Lender Submission Failed', $response);
+        },
             fn () => $this->markTestSkipped("{$application->lenderSubmissions->last()->lender->name} is likely not responding at this time."),
             report: false
         );

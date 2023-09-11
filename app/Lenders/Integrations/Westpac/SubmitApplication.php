@@ -20,7 +20,7 @@ class SubmitApplication extends BaseSubmitApplication
 
     protected function makeRequest(): ?SaloonRequest
     {
-        return SubmitApplicationRequest::forApplication($this->application);
+        return SubmitApplicationRequest::forSubmission($this->lenderSubmission);
     }
 
     protected function responseId(SaloonResponse $response): string

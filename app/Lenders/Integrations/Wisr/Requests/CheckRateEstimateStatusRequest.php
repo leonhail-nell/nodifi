@@ -8,7 +8,7 @@ use App\Lenders\Credentials\Credentials;
 use App\Lenders\Integrations\Wisr\Connectors\WisrConnector;
 use App\Lenders\Integrations\Wisr\DataTransferObjects\Response\CheckRateEstimateStatus;
 use App\Lenders\Requests\AuthenticatedLenderRequest;
-use App\Models\Application\Application;
+use App\Models\Application\LenderSubmission;
 use Sammyjo20\Saloon\Constants\Saloon;
 use Sammyjo20\Saloon\Http\SaloonResponse;
 use Sammyjo20\Saloon\Traits\Plugins\CastsToDto;
@@ -27,10 +27,10 @@ final class CheckRateEstimateStatusRequest extends AuthenticatedLenderRequest
     protected ?string $method = Saloon::GET;
 
     public function __construct(
-        Application $application,
+        LenderSubmission $submission,
         protected string $wisrApplicationId
     ) {
-        parent::__construct($application);
+        parent::__construct($submission);
     }
 
     protected function castToDto(SaloonResponse $response): CheckRateEstimateStatus

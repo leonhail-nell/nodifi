@@ -20,9 +20,7 @@ class SubmitApplication extends BaseSubmitApplication implements SubmitsApplicat
 
     protected function makeRequest(): ?SubmitApplicationRequest
     {
-        return SubmitApplicationRequest::make(
-            $this->application
-        );
+        return SubmitApplicationRequest::make($this->lenderSubmission);
     }
 
     protected function responseId(SaloonResponse $response): string

@@ -31,7 +31,7 @@ class SubmitApplication extends BaseSubmitApplication implements SubmitsApplicat
 
     protected function makeRequest(): ?SubmitDocumentRequest
     {
-        $traveler = SubmissionTraveler::make($this->application);
+        $traveler = SubmissionTraveler::make($this->lenderSubmission);
 
         try {
             /** @var \App\Lenders\Integrations\Money3\Travelers\SubmissionTraveler */
@@ -44,7 +44,7 @@ class SubmitApplication extends BaseSubmitApplication implements SubmitsApplicat
                 ->thenReturn();
 
             return SubmitDocumentRequest::make(
-                $this->application,
+                $this->lenderSubmission,
                 $traveler->getLastFile(),
                 $traveler->getLoanId()
             );

@@ -55,10 +55,10 @@ class MacquarieTest extends TenantedTestCase
         $this->requestFromApplication($application);
     }
 
-    private function requestFromApplication($application)
+    private function requestFromApplication(Application $application)
     {
         $request = new SubmitApplicationRequest(
-            $application,
+            $application->lenderSubmission,
             'test-access-token',
             new Quote(
                 [

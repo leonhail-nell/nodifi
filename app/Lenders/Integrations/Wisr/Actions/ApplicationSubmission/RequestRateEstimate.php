@@ -18,7 +18,7 @@ final class RequestRateEstimate extends ApplicationSubmission
     {
         /** @var \App\Lenders\Integrations\Wisr\DataTransferObjects\Response\StartLoanApplication */
         $response = $this->traveler->sendRequest(
-            RequestRateEstimateRequest::make($this->traveler->getApplication())
+            RequestRateEstimateRequest::make($this->traveler->getLenderSubmission())
         );
 
         if (($error = $this->traveler->getLastResponse())->failed()) {

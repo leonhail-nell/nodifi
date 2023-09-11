@@ -60,7 +60,7 @@ final class CheckLoanApplicationStatus extends ApplicationSubmission
         /** @var \App\Lenders\Integrations\Wisr\DataTransferObjects\Response\CheckLoanApplicationStatus */
         $response = $this->traveler->sendRequest(
             CheckLoanApplicationStatusRequest::make(
-                $this->traveler->getApplication(),
+                $this->traveler->getLenderSubmission(),
                 $this->traveler->getWisrApplicationId()
             )
         );

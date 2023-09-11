@@ -32,7 +32,7 @@ abstract class ApplicationSubmission extends TenantedTestCase
         Carbon::setTestNow('2023-07-03');
 
         $this->traveler = SubmissionTraveler::make(
-            Application::firstWhere('guid', SubmittableConsumerApplicationsTestSeeder::APPLICATION_UNSECURED_MONEY_PLACE)
+            Application::firstWhere('guid', SubmittableConsumerApplicationsTestSeeder::APPLICATION_UNSECURED_MONEY_PLACE)->lenderSubmission
         );
     }
 }

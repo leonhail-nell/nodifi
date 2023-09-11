@@ -42,7 +42,7 @@ final class DraftLoanApplication extends ApplicationSubmission
     {
         $this->traveler->sendRequest(
             DraftLoanApplicationRequest::make(
-                $this->traveler->getApplication(),
+                $this->traveler->getLenderSubmission(),
                 $this->traveler->getWisrApplicationId(),
                 $this->traveler->getWisrOfferId(),
             )

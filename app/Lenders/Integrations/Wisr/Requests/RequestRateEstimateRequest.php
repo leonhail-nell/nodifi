@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Lenders\Integrations\Wisr\Requests;
 
+use App\Lenders\Contracts\ShouldTraceRequest;
 use App\Lenders\Credentials\Credentials;
 use App\Lenders\Integrations\Wisr\Connectors\WisrConnector;
 use App\Lenders\Integrations\Wisr\DataTransferObjects\RateEstimate;
@@ -14,7 +15,7 @@ use Sammyjo20\Saloon\Http\SaloonResponse;
 use Sammyjo20\Saloon\Traits\Plugins\CastsToDto;
 use Sammyjo20\Saloon\Traits\Plugins\HasJsonBody;
 
-final class RequestRateEstimateRequest extends AuthenticatedLenderRequest
+final class RequestRateEstimateRequest extends AuthenticatedLenderRequest implements ShouldTraceRequest
 {
     use CastsToDto;
     use HasJsonBody;

@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Lenders\Integrations\Wisr\Travelers;
 
 use App\Models\Application\Application;
+use App\Models\Application\LenderSubmission;
 use App\Nodifi\Concerns\Makeable;
 use Sammyjo20\Saloon\Http\SaloonRequest;
 use Sammyjo20\Saloon\Http\SaloonResponse;
@@ -13,6 +14,8 @@ use Spatie\DataTransferObject\DataTransferObject;
 final class SubmissionTraveler
 {
     use Makeable;
+
+    protected Application $application;
 
     protected ?SaloonRequest $lastRequest = null;
 
@@ -23,9 +26,9 @@ final class SubmissionTraveler
     protected ?string $wisrOfferId = null;
 
     public function __construct(
-        protected Application $application,
+        protected LenderSubmission $submission,
     ) {
-        //
+        $this->application = $submission->application;
     }
 
     public function getApplication(): Application
@@ -41,6 +44,11 @@ final class SubmissionTraveler
     public function getLastResponse(): ?SaloonResponse
     {
         return $this->lastResponse;
+    }
+
+    public function getLenderSubmission(): LenderSubmission
+    {
+        return $this->submission;
     }
 
     public function getWisrApplicationId(): ?string

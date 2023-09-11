@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Lenders\Integrations\MoneyPlace\Requests;
 
+use App\Lenders\Contracts\ShouldTraceRequest;
 use App\Lenders\Credentials\Credentials;
 use App\Lenders\Integrations\MoneyPlace\Connectors\MoneyPlaceConnector;
 use App\Lenders\Integrations\MoneyPlace\DataTransferObjects\EstimateOffer;
@@ -14,7 +15,7 @@ use Sammyjo20\Saloon\Http\SaloonResponse;
 use Sammyjo20\Saloon\Traits\Plugins\CastsToDto;
 use Sammyjo20\Saloon\Traits\Plugins\HasJsonBody;
 
-final class EstimateOfferApplication extends AuthenticatedLenderRequest
+final class EstimateOfferApplication extends AuthenticatedLenderRequest implements ShouldTraceRequest
 {
     use CastsToDto;
     use HasJsonBody;

@@ -5,8 +5,10 @@ namespace Tests\Feature\Quotes;
 use App\Models\Application\Application;
 use App\Models\Application\Asset;
 use App\Models\Application\Income;
+use App\Models\Application\LenderSubmission;
 use App\Nodifi\Enum\Kinds\Income as IncomeKind;
 use GuzzleHttp\Psr7\Response;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Testing\TestResponse;
 use Sammyjo20\Saloon\Http\MockResponse;
 use Sammyjo20\SaloonLaravel\Facades\Saloon;
@@ -35,12 +37,18 @@ class LenderQuoteTest extends TenantedTestCase
      */
     public function it_runs_a_quote(string $lender, string $response, array $assertions): void
     {
+        Storage::fake();
+
         Saloon::fake([
             MockResponse::make($this->fixture($response), 200),
         ]);
 
         /** @var \App\Models\Application\Application $application */
-        $application = Application::factory()->consumerIndividual()->owned()->create();
+        $application = Application::factory()
+            ->consumerIndividual()
+            ->owned()
+            ->has(LenderSubmission::factory()->active())
+            ->create();
 
         if ($lender == 'api-money-place') {
             $application->loan()->update([
@@ -113,6 +121,8 @@ class LenderQuoteTest extends TenantedTestCase
                 }
             })
             ->assertOk();
+
+        $this->assertNotEmpty(Storage::files("traces/{$application->guid}"));
     }
 
     public function assertLender(string $lender, object $lenders, string $key, $value)

@@ -28,7 +28,7 @@ class SubmitApplication extends BaseSubmitApplication implements SubmitsApplicat
 
     protected function makeRequest(): ?CheckLoanApplicationStatusRequest
     {
-        $traveler = SubmissionTraveler::make($this->application);
+        $traveler = SubmissionTraveler::make($this->lenderSubmission);
 
         try {
             /** @var \App\Lenders\Integrations\Wisr\Travelers\SubmissionTraveler */
@@ -44,8 +44,8 @@ class SubmitApplication extends BaseSubmitApplication implements SubmitsApplicat
                 ->thenReturn();
 
             return CheckLoanApplicationStatusRequest::make(
-                $this->application,
-                $traveler->getWisrApplicationId(),
+                $this->lenderSubmission,
+                $traveler->getWisrApplicationId()
             );
         } catch (Throwable $e) {
             if ($e instanceof ValidationException) {

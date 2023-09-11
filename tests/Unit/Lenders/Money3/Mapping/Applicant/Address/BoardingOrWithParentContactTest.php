@@ -1,6 +1,6 @@
 <?php
 
-namespace Tests\Unit\Lenders\Money3\Mapping\Applicant;
+namespace Tests\Unit\Lenders\Money3\Mapping\Applicant\Address;
 
 use App\Lenders\Integrations\Money3\DataTransferObjects\Applicant\Address\BoardingOrWithParentContact;
 use App\Models\Application\Address;

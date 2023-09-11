@@ -91,6 +91,8 @@ abstract class SubmitApplication extends BaseApi
     {
         $response = $request->send();
 
+        $this->saveLenderData('response', $response->body(), $request);
+
         if ($response->failed()) {
             $this->failed('Lender submission request failed', [
                 'response' => $response->json() ?: $response->body(),

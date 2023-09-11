@@ -135,7 +135,7 @@ class FinanceOneCommercialTest extends TenantedTestCase
         Application $application
     ) {
         $request = new SubmitApplicationRequest(
-            $application,
+            $application->lenderSubmission,
             'fdbe8593-959d-45a8-b686-7578a53ee966',
         );
 
@@ -160,7 +160,7 @@ class FinanceOneCommercialTest extends TenantedTestCase
         $application = Application::firstWhere('guid', FinanceOneCommercialApplicationTestSeeder::APPLICATION_SECURED_FINANCE_ONE);
 
         $request = new SubmitApplicationRequest(
-            $application,
+            $application->lenderSubmission,
             'fdbe8593-959d-45a8-b686-7578a53ee966',
         );
 
@@ -186,7 +186,7 @@ class FinanceOneCommercialTest extends TenantedTestCase
         $application = Application::firstWhere('guid', FinanceOneCommercialApplicationTestSeeder::APPLICATION_SECURED_FINANCE_ONE);
 
         $request = new SubmitApplicationRequest(
-            $application,
+            $application->lenderSubmission,
             'fdbe8593-959d-45a8-b686-7578a53ee966',
         );
 

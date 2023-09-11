@@ -9,6 +9,7 @@ use App\Lenders\Integrations\Macquarie\Enum\LvrBand;
 use App\Lenders\Integrations\Macquarie\Enum\PaymentFrequency;
 use App\Lenders\Integrations\Macquarie\Travelers\SubmissionTraveler;
 use App\Models\Application\Application;
+use App\Models\Application\LenderSubmission;
 use App\Nodifi\Money\Money;
 use Database\Seeders\Tests\MacquarieCommercialApplicationTestSeeder;
 use Illuminate\Support\Carbon;
@@ -26,6 +27,8 @@ abstract class ApplicationSubmission extends TenantedTestCase
 
     protected Application $application;
 
+    protected LenderSubmission $submission;
+
     /** @var \App\Lenders\Integrations\Macquarie\Travelers\SubmissionTraveler */
     protected $traveler;
 
@@ -38,10 +41,9 @@ abstract class ApplicationSubmission extends TenantedTestCase
         $this->seed(MacquarieCommercialApplicationTestSeeder::class);
 
         $this->application = Application::firstWhere('guid', MacquarieCommercialApplicationTestSeeder::APPLICATION_SECURED_MACQUARIE);
+        $this->submission = $this->application->lenderSubmissions()->latest()->first();
 
-        $this->traveler = SubmissionTraveler::make(
-            $this->application
-        );
+        $this->traveler = SubmissionTraveler::make($this->submission);
     }
 
     public function quoteResponse()

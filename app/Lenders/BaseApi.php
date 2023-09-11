@@ -26,7 +26,10 @@ use Illuminate\Support\Facades\Date;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Facades\Validator;
+use Illuminate\Support\Str;
 use RuntimeException;
+use Sammyjo20\Saloon\Http\SaloonRequest;
+use Throwable;
 
 abstract class BaseApi
 {
@@ -115,10 +118,6 @@ abstract class BaseApi
             $this->sendNotification($this->endpoint, $reason);
         }
 
-        if (! empty($this->payload)) {
-            $this->saveLenderData('request', json_encode($this->payload));
-        }
-
         Log::error('Failed to submit application to lender', array_merge([
             'application' => $this->application->guid,
             'lender' => $this->lender->slug,
@@ -159,16 +158,16 @@ abstract class BaseApi
         }
     }
 
-    private function saveLenderData(string $direction, string $data): void
+    protected function saveLenderData(string $direction, string $data, SaloonRequest $request): void
     {
         try {
+            $localIdentifier = Str::of($request::class)->classBasename()->snake()->toString();
+
             Storage::put(
-                "traces/{$this->application->guid}-{$this->lenderSubmission->id}-{$direction}",
-                $this->encrypter->encryptString(
-                    $data
-                )
+                "traces/{$this->lenderSubmission->external_identifier}/submission-{$localIdentifier}-{$direction}",
+                $this->encrypter->encryptString($data)
             );
-        } catch (Exception $e) {
+        } catch (Throwable $e) {
             // We want to log but not stop processing
             Log::error($e->getMessage());
         }
@@ -179,15 +178,9 @@ abstract class BaseApi
         $client = App::make(Client::class);
         $url = "{$this->url}/{$endpoint}";
 
-        $this->saveLenderData('request',
-            json_encode($request['json'] ?? $request['form_params'] ?? null)
-        );
-
         try {
             $response = $client->request('POST', $url, $request);
             $response = $response->getBody()->getContents();
-
-            $this->saveLenderData('response', $response);
 
             Log::info('Lender POST request succeeded.', [
                 'application' => $this->application->guid,
@@ -199,11 +192,6 @@ abstract class BaseApi
                     'errors' => $exception->getMessage(),
                 ],
             ]);
-
-            if ($exception instanceof ClientException) {
-                /** @var \GuzzleHttp\Exception\ClientException $exception */
-                $this->saveLenderData('response', (string) $exception->getResponse()->getBody());
-            }
 
             $this->sendNotification($endpoint, $exception->getMessage());
 
@@ -312,7 +300,7 @@ abstract class BaseApi
                 'submitted_to_lender_date' => Date::now(),
             ])
                 ->when(
-                    $this->application->target?->equals(ApplicationTarget::lender()) ?: false,
+                    $this->application->target?->equals(ApplicationTarget::lender()) === true,
                     fn (Collection $fields) => $fields->merge([
                         'status' => ApplicationStatus::submitted(),
                         'stage' => ApplicationStage::submittedToLender(),

@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Lenders\Integrations\Pepper\Requests\Consumer;
 
+use App\Lenders\Contracts\ShouldTraceRequest;
 use App\Lenders\Credentials\Credentials;
 use App\Lenders\Integrations\Pepper\Connectors\PepperConnector;
 use App\Lenders\Integrations\Pepper\DataTransferObjects\Consumer\SubmitApplication;
@@ -13,7 +14,7 @@ use Sammyjo20\Saloon\Http\Auth\BasicAuthenticator;
 use Sammyjo20\Saloon\Interfaces\AuthenticatorInterface;
 use Sammyjo20\Saloon\Traits\Plugins\HasJsonBody;
 
-final class SubmitApplicationRequest extends AuthenticatedLenderRequest
+final class SubmitApplicationRequest extends AuthenticatedLenderRequest implements ShouldTraceRequest
 {
     use HasJsonBody;
 

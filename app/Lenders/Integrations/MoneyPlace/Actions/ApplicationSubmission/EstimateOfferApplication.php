@@ -65,7 +65,7 @@ final class EstimateOfferApplication extends ApplicationSubmission
         if (is_null($estimateId = $this->traveler->getApplication()->lender->moneyPlace->estimateId)) {
             /** @var \App\Lenders\Integrations\MoneyPlace\DataTransferObjects\Response\EstimateOfferApplication */
             $response = $this->traveler->sendRequest(
-                EstimateOfferApplicationRequest::make($this->traveler->getApplication())
+                EstimateOfferApplicationRequest::make($this->traveler->getLenderSubmission())
             );
 
             if (($error = $this->traveler->getLastResponse())->failed()) {

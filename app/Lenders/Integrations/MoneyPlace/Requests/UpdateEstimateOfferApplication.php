@@ -4,17 +4,18 @@ declare(strict_types=1);
 
 namespace App\Lenders\Integrations\MoneyPlace\Requests;
 
+use App\Lenders\Contracts\ShouldTraceRequest;
 use App\Lenders\Integrations\MoneyPlace\Connectors\MoneyPlaceConnector;
 use App\Lenders\Integrations\MoneyPlace\DataTransferObjects\Response\UpdateEstimateOfferApplication as UpdateEstimateOfferApplicationResponse;
 use App\Lenders\Integrations\MoneyPlace\DataTransferObjects\UpdateEstimateOffer;
 use App\Lenders\Requests\LenderRequest;
-use App\Models\Application\Application;
+use App\Models\Application\LenderSubmission;
 use Sammyjo20\Saloon\Constants\Saloon;
 use Sammyjo20\Saloon\Http\SaloonResponse;
 use Sammyjo20\Saloon\Traits\Plugins\CastsToDto;
 use Sammyjo20\Saloon\Traits\Plugins\HasJsonBody;
 
-final class UpdateEstimateOfferApplication extends LenderRequest
+final class UpdateEstimateOfferApplication extends LenderRequest implements ShouldTraceRequest
 {
     use CastsToDto;
     use HasJsonBody;
@@ -24,10 +25,10 @@ final class UpdateEstimateOfferApplication extends LenderRequest
     protected ?string $method = Saloon::POST;
 
     public function __construct(
-        Application $application,
+        LenderSubmission $submission,
         protected string $moneyApplicationId
     ) {
-        parent::__construct($application);
+        parent::__construct($submission);
     }
 
     protected function castToDto(SaloonResponse $response): UpdateEstimateOfferApplicationResponse

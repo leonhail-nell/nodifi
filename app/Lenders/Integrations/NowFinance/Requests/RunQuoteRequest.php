@@ -2,8 +2,10 @@
 
 namespace App\Lenders\Integrations\NowFinance\Requests;
 
+use App\Lenders\Contracts\ShouldTraceRequest;
 use App\Lenders\Credentials\Credentials;
 use App\Lenders\DataTransferObjects\RunQuoteResponse;
+use App\Lenders\Integrations\NowFinance\Connectors\NowFinanceConnector;
 use App\Lenders\Requests\LenderQuoteRequest;
 use App\Models\Application\ConnectorType;
 use App\Nodifi\Enum\Values\Lookups\NowFinance\BillingFrequency;
@@ -15,7 +17,7 @@ use Sammyjo20\Saloon\Interfaces\AuthenticatorInterface;
 use Sammyjo20\Saloon\Traits\Plugins\CastsToDto;
 use Sammyjo20\Saloon\Traits\Plugins\HasJsonBody;
 
-class RunQuoteRequest extends LenderQuoteRequest
+class RunQuoteRequest extends LenderQuoteRequest implements ShouldTraceRequest
 {
     use CastsToDto;
     use HasJsonBody;

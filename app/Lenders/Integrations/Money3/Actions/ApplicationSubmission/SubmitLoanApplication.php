@@ -27,7 +27,7 @@ final class SubmitLoanApplication extends ApplicationSubmission
         /** @var \App\Lenders\Integrations\Money3\DataTransferObjects\Response\SubmitLoanApplication */
         $response = $this->traveler->sendRequest(
             SubmitApplicationRequest::make(
-                $this->traveler->getApplication()
+                $this->traveler->getLenderSubmission()
             )
         );
 

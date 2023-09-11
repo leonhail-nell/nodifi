@@ -760,6 +760,19 @@ class ApplicationTest extends TenantedTestCase
         );
     }
 
+    /** @test */
+    public function it_returns_active_lender_submission()
+    {
+        $application = Application::factory()
+            ->has(LenderSubmission::factory()->active())
+            ->has(LenderSubmission::factory(2)->inactive())
+            ->create();
+
+        $this->assertTrue($application->lenderSubmission->is(
+            $application->lenderSubmissions()->active()->latest()->first()
+        ));
+    }
+
     public function commercialApplicationTypeProvider(): array
     {
         return [

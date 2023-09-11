@@ -46,7 +46,7 @@ abstract class ApplicationSubmission extends TenantedTestCase
         ]);
 
         $this->traveler = SubmissionTraveler::make(
-            Application::firstWhere('guid', SubmittableConsumerApplicationsTestSeeder::APPLICATION_SECURED_WISR)
+            Application::firstWhere('guid', SubmittableConsumerApplicationsTestSeeder::APPLICATION_SECURED_WISR)->lenderSubmission
         );
     }
 }

@@ -45,7 +45,7 @@ final class SubmitLoanApplication extends ApplicationSubmission
     {
         $this->traveler->sendRequest(
             SubmitLoanApplicationRequest::make(
-                $this->traveler->getApplication(),
+                $this->traveler->getLenderSubmission(),
                 $this->traveler->getWisrApplicationId()
             )
         );

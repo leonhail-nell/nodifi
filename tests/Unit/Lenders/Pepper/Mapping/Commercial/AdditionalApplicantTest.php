@@ -1,6 +1,6 @@
 <?php
 
-namespace Tests\Unit\Lenders\Pepper\Mapping;
+namespace Tests\Unit\Lenders\Pepper\Mapping\Commercial;
 
 use App\Lenders\Integrations\Pepper\DataTransferObjects\Commercial\AdditionalApplicant;
 use App\Lenders\Integrations\Pepper\Enum\Commercial\ApplicantType;

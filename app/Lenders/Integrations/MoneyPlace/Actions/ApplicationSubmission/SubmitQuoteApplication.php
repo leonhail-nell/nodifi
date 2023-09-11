@@ -17,7 +17,7 @@ final class SubmitQuoteApplication extends ApplicationSubmission
     public function execute(): void
     {
         $this->traveler->sendRequest(
-            SubmitQuoteRequest::make($this->traveler->getApplication())
+            SubmitQuoteRequest::make($this->traveler->getLenderSubmission())
         );
 
         if (($error = $this->traveler->getLastResponse())->failed()) {

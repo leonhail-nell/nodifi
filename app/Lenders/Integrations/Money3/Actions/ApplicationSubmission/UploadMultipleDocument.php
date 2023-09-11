@@ -49,7 +49,7 @@ final class UploadMultipleDocument extends ApplicationSubmission
 
         $files->each(fn (string $path) => $this->traveler->sendRequest(
             SubmitDocumentRequest::make(
-                $this->traveler->getApplication(),
+                $this->traveler->getLenderSubmission(),
                 $path,
                 $this->traveler->getLoanId()
             )

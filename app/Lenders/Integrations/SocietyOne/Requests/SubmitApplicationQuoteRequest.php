@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Lenders\Integrations\SocietyOne\Requests;
 
+use App\Lenders\Contracts\ShouldTraceRequest;
 use App\Lenders\Credentials\Credentials;
 use App\Lenders\Integrations\SocietyOne\Connectors\SocietyOneConnector;
 use App\Lenders\Integrations\SocietyOne\DataTransferObjects\SubmitApplicationQuote;
@@ -11,7 +12,7 @@ use App\Lenders\Requests\AuthenticatedLenderRequest;
 use Sammyjo20\Saloon\Constants\Saloon;
 use Sammyjo20\Saloon\Traits\Plugins\HasJsonBody;
 
-class SubmitApplicationQuoteRequest extends AuthenticatedLenderRequest
+class SubmitApplicationQuoteRequest extends AuthenticatedLenderRequest implements ShouldTraceRequest
 {
     use HasJsonBody;
 

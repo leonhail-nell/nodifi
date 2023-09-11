@@ -458,6 +458,11 @@ class Application extends Model
         return $this->hasMany(AssisterSubmission::class);
     }
 
+    public function lenderSubmission(): HasOne
+    {
+        return $this->lenderSubmissions()->active()->latest()->one();
+    }
+
     public function lenderSubmissions(): HasMany
     {
         return $this->hasMany(LenderSubmission::class);

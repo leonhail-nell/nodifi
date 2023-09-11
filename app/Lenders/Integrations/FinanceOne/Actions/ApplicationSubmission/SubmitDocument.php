@@ -20,7 +20,7 @@ final class SubmitDocument extends ApplicationSubmission
     {
         /** @var \App\Lenders\Integrations\FinanceOne\DataTransferObjects\Response\Document */
         $response = $this->traveler->sendRequest(
-            SubmitDocumentRequest::make($this->traveler->getApplication())
+            SubmitDocumentRequest::make($this->traveler->getLenderSubmission())
         );
 
         if (($error = $this->traveler->getLastResponse())->failed()) {

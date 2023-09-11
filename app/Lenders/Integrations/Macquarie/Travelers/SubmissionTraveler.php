@@ -6,6 +6,7 @@ namespace App\Lenders\Integrations\Macquarie\Travelers;
 
 use App\Lenders\Integrations\Macquarie\DataTransferObjects\Response\Quote;
 use App\Models\Application\Application;
+use App\Models\Application\LenderSubmission;
 use App\Nodifi\Concerns\Makeable;
 use Sammyjo20\Saloon\Http\SaloonRequest;
 use Sammyjo20\Saloon\Http\SaloonResponse;
@@ -14,6 +15,8 @@ use Spatie\DataTransferObject\DataTransferObject;
 final class SubmissionTraveler
 {
     use Makeable;
+
+    protected Application $application;
 
     protected ?SaloonRequest $lastRequest = null;
 
@@ -26,9 +29,9 @@ final class SubmissionTraveler
     protected ?Quote $macquarieQuote = null;
 
     public function __construct(
-        protected Application $application,
+        protected LenderSubmission $submission,
     ) {
-        //
+        $this->application = $submission->application;
     }
 
     public function getApplication(): Application
@@ -44,6 +47,11 @@ final class SubmissionTraveler
     public function getLastResponse(): ?SaloonResponse
     {
         return $this->lastResponse;
+    }
+
+    public function getLenderSubmission(): LenderSubmission
+    {
+        return $this->submission;
     }
 
     public function getMacquarieApplicationId(): ?string

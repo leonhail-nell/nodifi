@@ -7,15 +7,19 @@ use App\Models\Model;
 use App\Nodifi\Encryption\Encrypter;
 use App\Nodifi\Enum\Values\LenderSubmissionStatus;
 use App\Traits\PatchesJsonAttribute;
+use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Storage;
 
+/**
+ * @property-read string $external_identifier
+ */
 class LenderSubmission extends Model
 {
-    use HasFactory;
-    use CastsEnums, PatchesJsonAttribute;
+    use HasFactory, CastsEnums, PatchesJsonAttribute;
 
     const EVENTS = [
         'submitted' => 'run.lenderSubmit',
@@ -149,8 +153,30 @@ class LenderSubmission extends Model
     public function payload(string $direction = 'request'): string
     {
         return rescue(
-            fn () => Cache::rememberForever("lendersubmission:{$this->application->guid}:{$this->id}:{$direction}", fn () => app(Encrypter::class)->decryptString(Storage::get("traces/{$this->application->guid}-{$this->id}-{$direction}"))),
+            fn () => Cache::rememberForever("lendersubmission:{$this->external_identifier}:{$direction}", fn () => app(Encrypter::class)->decryptString(Storage::get("traces/{$this->external_identifier}-{$direction}"))),
             ''
+        );
+    }
+
+    public function traces(): Collection
+    {
+        $traces = collect(Storage::files("traces/{$this->external_identifier}"));
+
+        // Handle legacy traces
+        if ($traces->isEmpty()) {
+            $traces = collect([
+                "traces/{$this->external_identifier}-request",
+                "traces/{$this->external_identifier}-response",
+            ]);
+        }
+
+        return $traces;
+    }
+
+    protected function externalIdentifier(): Attribute
+    {
+        return Attribute::make(
+            get: fn () => "{$this->application?->guid}-{$this->id}"
         );
     }
 }

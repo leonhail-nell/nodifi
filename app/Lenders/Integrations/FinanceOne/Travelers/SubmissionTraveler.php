@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Lenders\Integrations\FinanceOne\Travelers;
 
 use App\Models\Application\Application;
+use App\Models\Application\LenderSubmission;
 use App\Nodifi\Concerns\Makeable;
 use Sammyjo20\Saloon\Http\SaloonRequest;
 use Sammyjo20\Saloon\Http\SaloonResponse;
@@ -14,6 +15,8 @@ final class SubmissionTraveler
 {
     use Makeable;
 
+    protected Application $application;
+
     protected ?SaloonRequest $lastRequest = null;
 
     protected ?SaloonResponse $lastResponse = null;
@@ -21,14 +24,19 @@ final class SubmissionTraveler
     protected ?string $financeOneDocumentId = null;
 
     public function __construct(
-        protected Application $application,
+        protected LenderSubmission $submission,
     ) {
-        //
+        $this->application = $submission->application;
     }
 
     public function getApplication(): Application
     {
         return $this->application;
+    }
+
+    public function getFinanceOneDocumentId(): ?string
+    {
+        return $this->financeOneDocumentId;
     }
 
     public function getLastRequest(): ?SaloonRequest
@@ -41,9 +49,9 @@ final class SubmissionTraveler
         return $this->lastResponse;
     }
 
-    public function getFinanceOneDocumentId(): ?string
+    public function getLenderSubmission(): LenderSubmission
     {
-        return $this->financeOneDocumentId;
+        return $this->submission;
     }
 
     public function sendRequest(SaloonRequest $request): ?DataTransferObject

@@ -13,7 +13,8 @@ class CredentialsTester extends BaseCredentialsTester
     public function auth(): string
     {
         return TestAuthRequest::make($this->credentials)
-            ->send()->json('access_token');
+            ->send()
+            ->json('access_token');
     }
 
     public function test(): bool

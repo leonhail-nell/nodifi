@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Lenders\Integrations\FinanceOne\Requests\Commercial;
 
+use App\Lenders\Contracts\ShouldTraceRequest;
 use App\Lenders\Integrations\FinanceOne\Connectors\FinanceOneConnector;
 use App\Lenders\Integrations\FinanceOne\DataTransferObjects\Commercial\Company;
 use App\Lenders\Integrations\FinanceOne\DataTransferObjects\Commercial\Partnership;
@@ -11,12 +12,12 @@ use App\Lenders\Integrations\FinanceOne\DataTransferObjects\Commercial\SoleTrade
 use App\Lenders\Integrations\FinanceOne\DataTransferObjects\Commercial\TrustCompany;
 use App\Lenders\Integrations\FinanceOne\DataTransferObjects\Commercial\TrustIndividual;
 use App\Lenders\Integrations\FinanceOne\Requests\FinanceOneRequest;
-use App\Models\Application\Application;
+use App\Models\Application\LenderSubmission;
 use App\Nodifi\Enum\Values\ApplicationType;
 use Sammyjo20\Saloon\Constants\Saloon;
 use Sammyjo20\Saloon\Traits\Plugins\HasJsonBody;
 
-final class SubmitApplicationRequest extends FinanceOneRequest
+final class SubmitApplicationRequest extends FinanceOneRequest implements ShouldTraceRequest
 {
     use HasJsonBody;
 
@@ -27,15 +28,15 @@ final class SubmitApplicationRequest extends FinanceOneRequest
     protected $class;
 
     public function __construct(
-        Application $application,
+        LenderSubmission $submission,
         protected string $documentId,
     ) {
-        parent::__construct($application);
+        parent::__construct($submission);
     }
 
     public function defaultQuery(): array
     {
-        if ($this->application->loan->isUnsecured()) {
+        if ($this->submission->loan->isUnsecured()) {
             return [];
         }
 
@@ -44,7 +45,7 @@ final class SubmitApplicationRequest extends FinanceOneRequest
 
     public function defineEndpoint(): string
     {
-        return match (ApplicationType::tryFrom($this->application->calculation->application_type)) {
+        return match (ApplicationType::tryFrom($this->submission->calculation->application_type)) {
             ApplicationType::commercialSoleTrader() => 'applications/soleTrader',
             ApplicationType::commercialTrustIndividualTrustee() => 'applications/individualTrust',
             ApplicationType::commercialTrustCompanyTrustee() => 'applications/companyTrust',

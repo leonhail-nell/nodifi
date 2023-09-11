@@ -4,14 +4,15 @@ declare(strict_types=1);
 
 namespace App\Lenders\Integrations\MoneyPlace\Requests;
 
+use App\Lenders\Contracts\ShouldTraceRequest;
 use App\Lenders\Integrations\MoneyPlace\Connectors\MoneyPlaceConnector;
 use App\Lenders\Integrations\MoneyPlace\DataTransferObjects\SubmitApplication;
 use App\Lenders\Requests\LenderRequest;
-use App\Models\Application\Application;
+use App\Models\Application\LenderSubmission;
 use Sammyjo20\Saloon\Constants\Saloon;
 use Sammyjo20\Saloon\Traits\Plugins\HasJsonBody;
 
-final class SubmitApplicationRequest extends LenderRequest
+final class SubmitApplicationRequest extends LenderRequest implements ShouldTraceRequest
 {
     use HasJsonBody;
 
@@ -20,10 +21,10 @@ final class SubmitApplicationRequest extends LenderRequest
     protected ?string $method = Saloon::POST;
 
     public function __construct(
-        Application $application,
+        LenderSubmission $submission,
         protected string $estimateOfferId
     ) {
-        parent::__construct($application);
+        parent::__construct($submission);
     }
 
     public function defaultHeaders(): array

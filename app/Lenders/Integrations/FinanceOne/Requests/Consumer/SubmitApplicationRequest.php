@@ -4,14 +4,15 @@ declare(strict_types=1);
 
 namespace App\Lenders\Integrations\FinanceOne\Requests\Consumer;
 
+use App\Lenders\Contracts\ShouldTraceRequest;
 use App\Lenders\Integrations\FinanceOne\Connectors\FinanceOneConnector;
 use App\Lenders\Integrations\FinanceOne\DataTransferObjects\SubmitApplication;
 use App\Lenders\Integrations\FinanceOne\Requests\FinanceOneRequest;
-use App\Models\Application\Application;
+use App\Models\Application\LenderSubmission;
 use Sammyjo20\Saloon\Constants\Saloon;
 use Sammyjo20\Saloon\Traits\Plugins\HasJsonBody;
 
-final class SubmitApplicationRequest extends FinanceOneRequest
+final class SubmitApplicationRequest extends FinanceOneRequest implements ShouldTraceRequest
 {
     use HasJsonBody;
 
@@ -20,10 +21,10 @@ final class SubmitApplicationRequest extends FinanceOneRequest
     protected ?string $method = Saloon::POST;
 
     public function __construct(
-        Application $application,
+        LenderSubmission $submission,
         protected string $documentId
     ) {
-        parent::__construct($application);
+        parent::__construct($submission);
     }
 
     public function defaultQuery(): array

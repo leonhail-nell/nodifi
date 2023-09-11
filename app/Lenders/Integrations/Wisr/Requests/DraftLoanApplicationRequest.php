@@ -8,7 +8,7 @@ use App\Lenders\Credentials\Credentials;
 use App\Lenders\Integrations\Wisr\Connectors\WisrConnector;
 use App\Lenders\Integrations\Wisr\DataTransferObjects\SubmitApplication;
 use App\Lenders\Requests\AuthenticatedLenderRequest;
-use App\Models\Application\Application;
+use App\Models\Application\LenderSubmission;
 use Sammyjo20\Saloon\Constants\Saloon;
 use Sammyjo20\Saloon\Traits\Plugins\HasJsonBody;
 
@@ -24,11 +24,11 @@ final class DraftLoanApplicationRequest extends AuthenticatedLenderRequest
     protected ?string $method = Saloon::PUT;
 
     public function __construct(
-        Application $application,
+        LenderSubmission $submission,
         protected string $wisrApplicationId,
         protected string $offerId
     ) {
-        parent::__construct($application);
+        parent::__construct($submission);
     }
 
     public function defaultHeaders(): array

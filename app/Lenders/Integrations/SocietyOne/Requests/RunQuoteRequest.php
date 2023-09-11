@@ -2,6 +2,7 @@
 
 namespace App\Lenders\Integrations\SocietyOne\Requests;
 
+use App\Lenders\Contracts\ShouldTraceRequest;
 use App\Lenders\Credentials\Credentials;
 use App\Lenders\DataTransferObjects\RunQuoteResponse;
 use App\Lenders\Integrations\SocietyOne\Connectors\SocietyOneConnector;
@@ -18,7 +19,7 @@ use Sammyjo20\Saloon\Http\SaloonResponse;
 use Sammyjo20\Saloon\Traits\Plugins\CastsToDto;
 use Sammyjo20\Saloon\Traits\Plugins\HasJsonBody;
 
-class RunQuoteRequest extends LenderQuoteRequest
+class RunQuoteRequest extends LenderQuoteRequest implements ShouldTraceRequest
 {
     use CastsToDto;
     use HasJsonBody;

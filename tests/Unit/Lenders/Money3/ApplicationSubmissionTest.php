@@ -4,6 +4,7 @@ namespace Tests\Unit\Lenders\Money3;
 
 use App\Lenders\Integrations\Money3\Travelers\SubmissionTraveler;
 use App\Models\Application\Application;
+use App\Models\Application\LenderSubmission;
 use Database\Seeders\Tests\SubmittableConsumerApplicationsTestSeeder;
 use Illuminate\Support\Carbon;
 use Tests\Concerns\InvokesActions;
@@ -20,6 +21,8 @@ abstract class ApplicationSubmissionTest extends TenantedTestCase
 
     protected Application $application;
 
+    protected LenderSubmission $submission;
+
     /** @var \App\Lenders\Integrations\Money3\Travelers\SubmissionTraveler */
     protected $traveler;
 
@@ -32,9 +35,8 @@ abstract class ApplicationSubmissionTest extends TenantedTestCase
         $this->seed(SubmittableConsumerApplicationsTestSeeder::class);
 
         $this->application = Application::firstWhere('guid', SubmittableConsumerApplicationsTestSeeder::APPLICATION_SECURED_MONEY_3);
+        $this->submission = $this->application->lenderSubmission;
 
-        $this->traveler = SubmissionTraveler::make(
-            $this->application
-        );
+        $this->traveler = SubmissionTraveler::make($this->submission);
     }
 }

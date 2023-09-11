@@ -15,7 +15,7 @@ final class SubmitQuote extends ApplicationSubmission
     {
         /** @var \App\Lenders\Integrations\Macquarie\DataTransferObjects\Response\Quote */
         $response = $this->traveler->sendRequest(
-            SubmitQuoteRequest::make($this->traveler->getApplication(), $this->traveler->getMacquarieAccessTokenId())
+            SubmitQuoteRequest::make($this->traveler->getLenderSubmission(), $this->traveler->getMacquarieAccessTokenId())
         );
 
         if (($error = $this->traveler->getLastResponse())->failed()) {

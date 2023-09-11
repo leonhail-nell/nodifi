@@ -53,14 +53,28 @@ class SubmitApplicationTest extends TenantedTestCase
     /**
      * @test
      *
+     * @param  (callable(): \App\Nodifi\Enum\Values\ApplicationTarget)  $target
+     *
      * @dataProvider consumerLenderProvider
      */
     public function it_submits_a_consumer_application(
         string $applicationGuid,
         string $connectorTypeSlug,
+        callable $target,
+        string $credentialOwner,
         ?string $fileName = null
     ): void {
         $application = Application::firstWhere('guid', $applicationGuid);
+
+        // When submitting to lender, we need to use the application owner's credentials.
+        // If submitting to assister, we need to use the credit officer's credentials.
+        // Removing the alternate ensures the correct owner details are being used.
+        $application->forceFill([
+            'target' => $target(),
+            'owner_user_id' => $credentialOwner === 'owner' ? $application->owner_user_id : null,
+            'credit_officer_user_id' => $credentialOwner === 'credit_officer' ? $application->owner_user_id : null,
+        ])->save();
+        $application->lenderSubmissions()->delete();
 
         if ($fileName) {
             Storage::putFileAs("files/{$application->guid}", UploadedFile::fake()->create("$fileName.pdf", $fileName), "$fileName.pdf");
@@ -84,21 +98,36 @@ class SubmitApplicationTest extends TenantedTestCase
             report: false
         );
 
+        /** @var \App\Models\Application\LenderSubmission */
+        $submission = $application->lenderSubmissions()->latest()->first();
+
         // The submission is recorded in the DB.
-        tap($application->fresh(), function (Application $application) use ($connectorTypeSlug) {
-            EnumAssertions::assertSameEnum(ApplicationTarget::lender(), $application->target);
-            EnumAssertions::assertSameEnum(ApplicationStatus::submitted(), $application->status);
-            EnumAssertions::assertSameEnum(ApplicationStage::submittedToLender(), $application->stage);
+        tap($application->fresh(), function (Application $application) use ($target, $connectorTypeSlug, $submission) {
+            $isLenderSubmission = $target()->equals(ApplicationTarget::lender());
+
+            // Application status is only updated for lender-direct submissions
+            if ($isLenderSubmission) {
+                EnumAssertions::assertSameEnum(ApplicationStatus::submitted(), $application->status);
+                EnumAssertions::assertSameEnum(ApplicationStage::submittedToLender(), $application->stage);
+            }
+
             EnumAssertions::assertSameEnum(LenderSubmissionStatus::lenderSubmissionSuccessful(), $application->lenderSubmissions->last()->status);
+
             $this->assertNotNull($application->submitted_to_lender_date);
 
+            // When application target is is assister, we need to look at the credit officer's credentials
+            $owner = $isLenderSubmission ? 'owner' : 'creditOfficer';
+
+            // Ensure that we have recorded the correct connector against the lender submission
             $this->assertSame(
-                $application->owner->ownedConnectors->first(
+                $application->{$owner}->ownedConnectors->first(
                     fn (Connector $connector) => $connector->type->slug === $connectorTypeSlug
                 )->id,
-                $application->lenderSubmissions->last()->connector_id
+                $submission->connector_id
             );
         });
+
+        $this->assertNotEmpty(Storage::files("traces/{$submission->external_identifier}/"));
     }
 
     /**
@@ -109,6 +138,7 @@ class SubmitApplicationTest extends TenantedTestCase
     public function it_fails_with_invalid_request(string $applicationGuid, string $validationError): void
     {
         $application = Application::firstWhere('guid', $applicationGuid);
+        $application->lenderSubmissions()->delete();
         $application->getPrimaryPerson()->update([
             'first_name' => '',
         ]);
@@ -143,6 +173,7 @@ class SubmitApplicationTest extends TenantedTestCase
     public function it_fails_when_sent_with_invalid_request(string $applicationGuid): void
     {
         $application = Application::firstWhere('guid', $applicationGuid);
+        $application->lenderSubmissions()->delete();
         Saloon::fake([
             MockResponse::make('', 400),
             MockResponse::make('', 400),
@@ -228,45 +259,118 @@ class SubmitApplicationTest extends TenantedTestCase
 
     public function consumerLenderProvider(): iterable
     {
-        yield 'Wisr Secured' => [
+        yield 'Wisr Secured - Direct - Owner' => [
             SubmittableConsumerApplicationsTestSeeder::APPLICATION_SECURED_WISR,
             ConnectorType::WISR,
+            fn () => ApplicationTarget::lender(),
+            'owner',
         ];
 
-        yield 'Wisr Unsecured' => [
+        yield 'Wisr Secured - Assister - Credit Officer' => [
+            SubmittableConsumerApplicationsTestSeeder::APPLICATION_SECURED_WISR,
+            ConnectorType::WISR,
+            fn () => ApplicationTarget::assister(),
+            'credit_officer',
+        ];
+
+        yield 'Wisr Unsecured - Direct - Owner' => [
             SubmittableConsumerApplicationsTestSeeder::APPLICATION_UNSECURED_WISR,
             ConnectorType::WISR,
+            fn () => ApplicationTarget::lender(),
+            'owner',
         ];
 
-        yield 'Pepper Consumer Secured' => [
+        yield 'Wisr Unsecured - Assister - Credit Officer' => [
+            SubmittableConsumerApplicationsTestSeeder::APPLICATION_UNSECURED_WISR,
+            ConnectorType::WISR,
+            fn () => ApplicationTarget::assister(),
+            'credit_officer',
+        ];
+
+        yield 'Pepper Consumer Secured - Direct - Owner' => [
             SubmittableConsumerApplicationsTestSeeder::APPLICATION_SECURED_PEPPER,
             ConnectorType::PEPPER,
+            fn () => ApplicationTarget::lender(),
+            'owner',
         ];
 
-        yield 'Plenti Secured' => [
+        yield 'Pepper Consumer Secured - Assister - Credit Officer' => [
+            SubmittableConsumerApplicationsTestSeeder::APPLICATION_SECURED_PEPPER,
+            ConnectorType::PEPPER,
+            fn () => ApplicationTarget::assister(),
+            'credit_officer',
+        ];
+
+        yield 'Plenti Secured - Direct - Owner' => [
             SubmittableConsumerApplicationsTestSeeder::APPLICATION_SECURED_PLENTI,
             ConnectorType::PLENTI_SECURED,
+            fn () => ApplicationTarget::lender(),
+            'owner',
         ];
 
-        yield 'Macquarie Consumer' => [
+        yield 'Plenti Secured - Assister - Credit Officer' => [
+            SubmittableConsumerApplicationsTestSeeder::APPLICATION_SECURED_PLENTI,
+            ConnectorType::PLENTI_SECURED,
+            fn () => ApplicationTarget::assister(),
+            'credit_officer',
+        ];
+
+        yield 'Macquarie Consumer - Direct - Owner' => [
             SubmittableConsumerApplicationsTestSeeder::APPLICATION_SECURED_MACQUARIE,
             ConnectorType::MACQUARIE,
+            fn () => ApplicationTarget::lender(),
+            'owner',
         ];
 
-        yield 'Finance One Secured' => [
+        yield 'Macquarie Consumer - Assister - Credit Officer' => [
+            SubmittableConsumerApplicationsTestSeeder::APPLICATION_SECURED_MACQUARIE,
+            ConnectorType::MACQUARIE,
+            fn () => ApplicationTarget::assister(),
+            'credit_officer',
+        ];
+
+        yield 'Finance One Secured - Direct - Owner' => [
             SubmittableConsumerApplicationsTestSeeder::APPLICATION_SECURED_FINANCE_ONE,
             ConnectorType::FINANCE_ONE,
+            fn () => ApplicationTarget::lender(),
+            'owner',
             'finance-one_privacy_consent',
         ];
 
-        yield 'Plenti Unsecured' => [
-            SubmittableConsumerApplicationsTestSeeder::APPLICATION_UNSECURED_PLENTI,
-            ConnectorType::PLENTI_UNSECURED,
+        yield 'Finance One Secured - Assister - Credit Officer' => [
+            SubmittableConsumerApplicationsTestSeeder::APPLICATION_SECURED_FINANCE_ONE,
+            ConnectorType::FINANCE_ONE,
+            fn () => ApplicationTarget::assister(),
+            'credit_officer',
+            'finance-one_privacy_consent',
         ];
 
-        yield 'Money Place Unsecured' => [
+        yield 'Plenti Unsecured - Direct - Owner' => [
+            SubmittableConsumerApplicationsTestSeeder::APPLICATION_UNSECURED_PLENTI,
+            ConnectorType::PLENTI_UNSECURED,
+            fn () => ApplicationTarget::lender(),
+            'owner',
+        ];
+
+        yield 'Plenti Unsecured - Assister - Credit Officer' => [
+            SubmittableConsumerApplicationsTestSeeder::APPLICATION_UNSECURED_PLENTI,
+            ConnectorType::PLENTI_UNSECURED,
+            fn () => ApplicationTarget::assister(),
+            'credit_officer',
+        ];
+
+        yield 'Money Place Unsecured - Direct - Owner' => [
             SubmittableConsumerApplicationsTestSeeder::APPLICATION_UNSECURED_MONEY_PLACE,
             ConnectorType::MONEY_PLACE,
+            fn () => ApplicationTarget::lender(),
+            'owner',
+        ];
+
+        yield 'Money Place Unsecured - Assister - Credit Officer' => [
+            SubmittableConsumerApplicationsTestSeeder::APPLICATION_UNSECURED_MONEY_PLACE,
+            ConnectorType::MONEY_PLACE,
+            fn () => ApplicationTarget::assister(),
+            'credit_officer',
         ];
     }
 

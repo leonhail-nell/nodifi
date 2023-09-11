@@ -26,7 +26,7 @@ class SubmitApplication extends BaseSubmitApplication implements SubmitsApplicat
 
     protected function makeRequest(): ?SubmitApplicationRequest
     {
-        $traveler = SubmissionTraveler::make($this->application);
+        $traveler = SubmissionTraveler::make($this->lenderSubmission);
 
         try {
             /** @var \App\Lenders\Integrations\Macquarie\Travelers\SubmissionTraveler */
@@ -39,7 +39,7 @@ class SubmitApplication extends BaseSubmitApplication implements SubmitsApplicat
                 ->thenReturn();
 
             return SubmitApplicationRequest::make(
-                $this->application,
+                $this->lenderSubmission,
                 $traveler->getMacquarieAccessTokenId(),
                 $traveler->getMacquarieQuote(),
             );

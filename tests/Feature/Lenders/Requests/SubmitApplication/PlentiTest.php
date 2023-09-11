@@ -88,7 +88,7 @@ class PlentiTest extends TenantedTestCase
     public function it_builds_request_from_application_personal_no_primary_business(): void
     {
         $application = Application::firstWhere('guid', SubmittableConsumerApplicationsTestSeeder::APPLICATION_UNSECURED_PLENTI);
-        $application->primaryBusiness()->delete();
+        $application->lenderSubmission->application->primaryBusiness()->delete();
 
         $this->requestFromApplication($application);
     }
@@ -156,7 +156,7 @@ class PlentiTest extends TenantedTestCase
     {
         $application = Application::firstWhere('guid', SubmittableConsumerApplicationsTestSeeder::APPLICATION_UNSECURED_PLENTI);
 
-        $request = new SubmitApplicationRequest($application);
+        $request = new SubmitApplicationRequest($application->lenderSubmission);
 
         $this->assertEquals('Factory consumer application', data_get($request->defaultData(), 'Application.termsAndConditions.additionalComments'));
     }
@@ -167,7 +167,7 @@ class PlentiTest extends TenantedTestCase
         $application = Application::firstWhere('guid', SubmittableConsumerApplicationsTestSeeder::APPLICATION_SECURED_PLENTI);
         $application->loan->update(['bank_bsb_number' => null, 'bank_account_number' => 'ABC123']);
 
-        $request = new SubmitApplicationRequest($application);
+        $request = new SubmitApplicationRequest($application->lenderSubmission);
 
         $this->assertEmpty(data_get($request->defaultData(), 'Application.bank.accountNumber'));
         $this->assertEmpty(data_get($request->defaultData(), 'Application.bank.bsb.inputString'));
@@ -179,7 +179,7 @@ class PlentiTest extends TenantedTestCase
         $application = Application::firstWhere('guid', SubmittableConsumerApplicationsTestSeeder::APPLICATION_UNSECURED_PLENTI);
         $application->loan->update(['bank_bsb_number' => null, 'bank_account_number' => 'ABC123']);
 
-        $request = new SubmitApplicationRequest($application);
+        $request = new SubmitApplicationRequest($application->lenderSubmission);
 
         $this->assertEmpty('', data_get($request->defaultData(), 'Application.bank.accountNumber'));
         $this->assertEmpty('', data_get($request->defaultData(), 'Application.bank.bsb.inputString'));
@@ -191,7 +191,7 @@ class PlentiTest extends TenantedTestCase
         $application = Application::firstWhere('guid', SubmittableConsumerApplicationsTestSeeder::APPLICATION_UNSECURED_PLENTI);
         $application->loan->update(['bank_bsb_number' => '000000', 'bank_account_number' => 'ABC123']);
 
-        $request = new SubmitApplicationRequest($application);
+        $request = new SubmitApplicationRequest($application->lenderSubmission);
 
         $this->assertEmpty('', data_get($request->defaultData(), 'Application.bank.accountNumber'));
         $this->assertEmpty('', data_get($request->defaultData(), 'Application.bank.bsb.inputString'));
@@ -203,7 +203,7 @@ class PlentiTest extends TenantedTestCase
         $application = Application::firstWhere('guid', SubmittableConsumerApplicationsTestSeeder::APPLICATION_SECURED_PLENTI);
         $application->loan->update(['bank_bsb_number' => null, 'bank_account_number' => null]);
 
-        $request = new SubmitApplicationRequest($application);
+        $request = new SubmitApplicationRequest($application->lenderSubmission);
 
         $this->assertNull(data_get($request->defaultData(), 'Application.bank'));
     }
@@ -214,7 +214,7 @@ class PlentiTest extends TenantedTestCase
         $application = Application::firstWhere('guid', SubmittableConsumerApplicationsTestSeeder::APPLICATION_UNSECURED_PLENTI);
         $application->loan->update(['bank_bsb_number' => null, 'bank_account_number' => null]);
 
-        $request = new SubmitApplicationRequest($application);
+        $request = new SubmitApplicationRequest($application->lenderSubmission);
 
         $this->assertNull(data_get($request->defaultData(), 'Application.bank'));
     }
@@ -235,7 +235,7 @@ class PlentiTest extends TenantedTestCase
             'residential_situation' => (string) $residentialSituation(),
         ]);
 
-        $request = new SubmitApplicationRequest($application);
+        $request = new SubmitApplicationRequest($application->lenderSubmission);
 
         $this->assertSame($expected, data_get($request->defaultData(), 'Application.housing.ownershipStatus'));
     }
@@ -265,7 +265,7 @@ class PlentiTest extends TenantedTestCase
             'residential_situation' => (string) $residentialSituation(),
         ]);
 
-        $request = new SubmitApplicationRequest($application);
+        $request = new SubmitApplicationRequest($application->lenderSubmission);
 
         $this->assertSame($expected, data_get($request->defaultData(), 'Application.housing.ownershipStatus'));
     }
@@ -283,7 +283,7 @@ class PlentiTest extends TenantedTestCase
             ])
         )->application()->associate($application)->save();
 
-        $request = new SubmitApplicationRequest($application);
+        $request = new SubmitApplicationRequest($application->lenderSubmission);
 
         $this->assertSame('12345', data_get($request->defaultData(), 'Application.income.netIncome'));
     }
@@ -312,7 +312,7 @@ class PlentiTest extends TenantedTestCase
             ])
         )->application()->associate($application)->save();
 
-        $request = new SubmitApplicationRequest($application);
+        $request = new SubmitApplicationRequest($application->lenderSubmission);
 
         $this->assertSame('12345', data_get($request->defaultData(), 'Application.income.netIncome'));
         $this->assertSame('54321', data_get($request->defaultData(), 'Application.income.spouseNetIncome'));
@@ -336,7 +336,7 @@ class PlentiTest extends TenantedTestCase
             'actual_required_loan_amount' => $loanAmount,
         ]);
 
-        $request = new SubmitApplicationRequest($application);
+        $request = new SubmitApplicationRequest($application->lenderSubmission);
 
         $this->assertSame($expected, data_get($request->defaultData(), 'Application.balloonPayment.balloonPaymentPercentage'));
     }
@@ -350,7 +350,7 @@ class PlentiTest extends TenantedTestCase
             'employment_job_status' => 'Self-Employed - Sole-Trader',
         ]);
 
-        $request = new SubmitApplicationRequest($application);
+        $request = new SubmitApplicationRequest($application->lenderSubmission);
 
         $this->assertSame(
             (string) EmploymentType::selfEmployed(),
@@ -369,14 +369,14 @@ class PlentiTest extends TenantedTestCase
             'country' => (string) Country::philippines(),
         ]);
 
-        $request = new SubmitApplicationRequest($application);
+        $request = new SubmitApplicationRequest($application->lenderSubmission);
 
         $this->assertSame('SA', data_get($request->defaultData(), 'Application.address.previousAddress.state'));
     }
 
-    private function requestFromApplication($application)
+    private function requestFromApplication(Application $application)
     {
-        $request = new SubmitApplicationRequest($application);
+        $request = new SubmitApplicationRequest($application->lenderSubmission);
 
         $this->assertMatchesJsonSnapshot($request->defaultData());
     }

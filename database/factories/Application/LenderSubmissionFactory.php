@@ -57,6 +57,14 @@ class LenderSubmissionFactory extends Factory
         ]);
     }
 
+    public function activeLender(LenderSlug $lender)
+    {
+        return $this->state(fn () => [
+            'lender_id' => Lender::where('slug', $lender->value)->value('id'),
+            'status' => LenderSubmissionStatus::lenderSubmissionSuccessful(),
+        ])->active();
+    }
+
     public function submissionFailedActiveLenderNowFinance()
     {
         return $this->state(fn () => [

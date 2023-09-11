@@ -2,6 +2,7 @@
 
 namespace Database\Seeders\Tests;
 
+use App\Enums\LenderSlug;
 use App\Lenders\Integrations\FinanceOne\Enum\LicenceClass;
 use App\Lenders\Integrations\FinanceOne\Enum\ProductType;
 use App\Lenders\Integrations\Macquarie\Enum\AssetSubtype;
@@ -81,23 +82,24 @@ class SubmittableConsumerApplicationsTestSeeder extends Seeder
 
         $this->setupLenderConnectors($user);
 
-        $this->seedApplication($user, static::APPLICATION_UNSECURED_PLENTI, 'api-personal-plenti');
-        $this->seedApplication($user, static::APPLICATION_SECURED_PLENTI, 'nod-asset-plenti', LoanType::assetFinance());
-        $this->seedApplication($user, static::APPLICATION_UNSECURED_SOCIETY_ONE, 'api-personal-society-one');
-        $this->seedApplication($user, static::APPLICATION_UNSECURED_NOW_FINANCE, 'api-personal-now-finance');
-        $this->seedApplication($user, static::APPLICATION_SECURED_WISR, 'nod-asset-wisr-auto', LoanType::assetFinance());
-        $this->seedApplication($user, static::APPLICATION_UNSECURED_WISR, 'nod-personal-wisr');
-        $this->seedApplication($user, static::APPLICATION_SECURED_PEPPER, 'nod-asset-pepper-consumer', LoanType::assetFinance());
-        $this->seedApplication($user, static::APPLICATION_SECURED_MONEY_3, 'api-secured-money-3', LoanType::assetFinance());
-        $this->seedApplication($user, static::APPLICATION_SECURED_FINANCE_ONE, 'api-finance-one', LoanType::assetFinance());
-        $this->seedApplication($user, static::APPLICATION_UNSECURED_MONEY_PLACE, 'api-money-place');
-        $this->seedApplication($user, static::APPLICATION_SECURED_MACQUARIE, 'nod-asset-macquarie', LoanType::assetFinance());
+        $this->seedApplication($user, static::APPLICATION_UNSECURED_PLENTI, 'api-personal-plenti', LenderSlug::Plenti);
+        $this->seedApplication($user, static::APPLICATION_SECURED_PLENTI, 'nod-asset-plenti', LenderSlug::Plenti, LoanType::assetFinance());
+        $this->seedApplication($user, static::APPLICATION_UNSECURED_SOCIETY_ONE, 'api-personal-society-one', LenderSlug::SocietyOne);
+        $this->seedApplication($user, static::APPLICATION_UNSECURED_NOW_FINANCE, 'api-personal-now-finance', LenderSlug::NowFinance);
+        $this->seedApplication($user, static::APPLICATION_SECURED_WISR, 'nod-asset-wisr-auto', LenderSlug::Wisr, LoanType::assetFinance());
+        $this->seedApplication($user, static::APPLICATION_UNSECURED_WISR, 'nod-personal-wisr', LenderSlug::Wisr);
+        $this->seedApplication($user, static::APPLICATION_SECURED_PEPPER, 'nod-asset-pepper-consumer', LenderSlug::Pepper, LoanType::assetFinance());
+        $this->seedApplication($user, static::APPLICATION_SECURED_MONEY_3, 'api-secured-money-3', LenderSlug::Money3, LoanType::assetFinance());
+        $this->seedApplication($user, static::APPLICATION_SECURED_FINANCE_ONE, 'api-finance-one', LenderSlug::FinanceOne, LoanType::assetFinance());
+        $this->seedApplication($user, static::APPLICATION_UNSECURED_MONEY_PLACE, 'api-money-place', LenderSlug::MoneyPlace);
+        $this->seedApplication($user, static::APPLICATION_SECURED_MACQUARIE, 'nod-asset-macquarie', LenderSlug::Macquarie, LoanType::assetFinance());
     }
 
     private function seedApplication(
         User $user,
         string $guid,
         string $lenderSlug,
+        LenderSlug $lender,
         ?LoanType $loanType = null
     ): void {
         $loanType ??= LoanType::unsecured();
@@ -130,15 +132,19 @@ class SubmittableConsumerApplicationsTestSeeder extends Seeder
 
         // Application
         /** @var \App\Models\Application\Application */
-        $application = Application::factory()->withCommitments()->withFlowStatuses()->create([
-            'guid' => $guid,
-            'owner_user_id' => $user->id,
-            'lender' => [
-                'moneyPlace' => [
-                    'bankStatementsDocId' => '111111111',
+        $application = Application::factory()
+            ->withCommitments()
+            ->withFlowStatuses()
+            ->withActiveLenderSubmission($lender)
+            ->create([
+                'guid' => $guid,
+                'owner_user_id' => $user->id,
+                'lender' => [
+                    'moneyPlace' => [
+                        'bankStatementsDocId' => '111111111',
+                    ],
                 ],
-            ],
-        ]);
+            ]);
 
         // User
         $user->update([

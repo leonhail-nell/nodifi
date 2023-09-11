@@ -21,15 +21,11 @@ class SubmitApplicationFactory extends BaseSubmitApplication implements SubmitsA
 
     protected function makeRequest(): ?SubmitApplicationRequest
     {
-        $applicationQuoteId = $this->applicationQuoteId();
-        if (blank($applicationQuoteId)) {
+        if (blank($applicationQuoteId = $this->applicationQuoteId())) {
             return null;
         }
 
-        return SubmitApplicationRequest::make(
-            $this->application,
-            $applicationQuoteId
-        );
+        return SubmitApplicationRequest::make($this->lenderSubmission, $applicationQuoteId);
     }
 
     protected function responseId(SaloonResponse $response): string
@@ -40,7 +36,7 @@ class SubmitApplicationFactory extends BaseSubmitApplication implements SubmitsA
     private function applicationQuoteId(): string
     {
         $response = $this->runRequest(
-            SubmitApplicationQuoteRequest::make($this->application)
+            SubmitApplicationQuoteRequest::make($this->lenderSubmission)
         );
 
         if (is_null($response)) {

@@ -88,7 +88,7 @@ final class CheckRateEstimateStatus extends ApplicationSubmission
         $response = retry(3, function () {
             $response = $this->traveler->sendRequest(
                 CheckRateEstimateStatusRequest::make(
-                    $this->traveler->getApplication(),
+                    $this->traveler->getLenderSubmission(),
                     $this->traveler->getWisrApplicationId()
                 )
             );

@@ -71,10 +71,14 @@ class FinanceOneConsumerApplicationTestSeeder extends Seeder
 
         // Application
         /** @var \App\Models\Application\Application */
-        $application = Application::factory()->withCommitments()->withFlowStatuses()->create([
-            'guid' => $guid,
-            'owner_user_id' => $user->id,
-        ]);
+        $application = Application::factory()
+            ->withCommitments()
+            ->withFlowStatuses()
+            ->withActiveLenderSubmission(LenderSlug::FinanceOne)
+            ->create([
+                'guid' => $guid,
+                'owner_user_id' => $user->id,
+            ]);
 
         // User
         $user->update([

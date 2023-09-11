@@ -420,6 +420,15 @@ class ApplicationFactory extends Factory
         });
     }
 
+    public function withActiveLenderSubmission(LenderSlug $lender)
+    {
+        return $this->afterCreating(function (Application $application) use ($lender) {
+            $application->lenderSubmissions()->save(
+                LenderSubmission::factory()->activeLender($lender)->make()
+            );
+        });
+    }
+
     public function withActiveLenderSubmissionsNotNowFinance()
     {
         return $this->afterCreating(function (Application $application) {

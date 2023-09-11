@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Lenders\Integrations\FinanceOne\Requests;
 
+use App\Lenders\Contracts\ShouldTraceRequest;
 use App\Lenders\Integrations\FinanceOne\Connectors\FinanceOneConnector;
 use App\Lenders\Integrations\FinanceOne\DataTransferObjects\Response\Document;
 use App\Lenders\Integrations\FinanceOne\DataTransferObjects\SubmitDocument;
@@ -12,7 +13,7 @@ use Sammyjo20\Saloon\Http\SaloonResponse;
 use Sammyjo20\Saloon\Traits\Plugins\CastsToDto;
 use Sammyjo20\Saloon\Traits\Plugins\HasMultipartBody;
 
-final class SubmitDocumentRequest extends FinanceOneRequest
+final class SubmitDocumentRequest extends FinanceOneRequest implements ShouldTraceRequest
 {
     use HasMultipartBody;
     use CastsToDto;

@@ -1,6 +1,6 @@
 <?php
 
-namespace Tests\Unit\Lenders\Pepper\Mapping;
+namespace Tests\Unit\Lenders\Pepper\Mapping\Commercial\AdditionalApplicant;
 
 use App\Lenders\Integrations\Pepper\DataTransferObjects\Commercial\AdditionalApplicants\OrganisationDetail;
 use App\Lenders\Integrations\Pepper\Enum\Commercial\Title;
