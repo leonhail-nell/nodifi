@@ -7,6 +7,8 @@ namespace Tests\Feature\Controllers\Pages;
 use App\Enums\NotificationType;
 use App\Models\Application\Application;
 use App\Models\Application\Group;
+use App\Nodifi\Enum\Values\ApplicationStage;
+use App\Nodifi\Enum\Values\ApplicationStatus;
 use Illuminate\Support\Facades\Event;
 use Inertia\Testing\AssertableInertia;
 use Tests\TenantedTestCase;
@@ -41,6 +43,7 @@ class ScenarioControllerTest extends TenantedTestCase
     public function it_returns_scenarios_data()
     {
         $this
+            ->withoutExceptionHandling()
             ->actingAs($this->resolveActor('admin'))
             ->get(route('inertia.scenarios.index'))
             ->assertOk()
@@ -342,6 +345,96 @@ class ScenarioControllerTest extends TenantedTestCase
             ->assertForbidden();
     }
 
+    /**
+     * @test
+     */
+    public function it_converts_a_scenario_to_an_application(): void
+    {
+        $scenario = Application::factory()->scenario()->create();
+
+        $this
+            ->actingAs($this->resolveActor('admin'))
+            ->from(route('inertia.scenarios.convert.show', [
+                'application' => $scenario->guid,
+            ]))
+            ->followingRedirects()
+            ->put(route('inertia.scenarios.convert.update', [
+                'application' => $scenario->guid,
+            ]), [
+                'first_name' => 'Barney',
+                'last_name' => 'Rubble',
+                'mobile' => '0412 345 678',
+                'email' => 'barney@rubble.test',
+                'application_type' => 'Commercial - Company',
+                'person_part_kind' => '3-3',
+            ])
+            ->assertOk()
+            ->assertInertiaHasNotification(NotificationType::Success)
+            ->assertInertia(fn (AssertableInertia $page) => $page
+                ->component('Applications/ListDraftsPage')
+            );
+
+        $scenario->refresh();
+        $this->assertEquals(ApplicationStage::active()->value, $scenario->stage);
+        $this->assertEquals(ApplicationStatus::draft()->value, $scenario->status);
+        $this->assertNotNull($scenario->loan);
+    }
+
+    /**
+     * @test
+     */
+    public function it_fails_to_convert_scenario_if_unauthorized(): void
+    {
+        $scenario = Application::factory()->scenario()->create();
+
+        $this
+            ->actingAs($this->resolveActor('user'))
+            ->put(route('inertia.scenarios.convert.update', [
+                'application' => $scenario->guid,
+            ]), [
+                'first_name' => 'Barney',
+                'last_name' => 'Rubble',
+                'mobile' => '0412 345 678',
+                'email' => 'barney@rubble.test',
+                'application_type' => 'Commercial - Company',
+                'person_part_kind' => '3-3',
+            ])
+            ->assertForbidden();
+
+        $scenario->refresh();
+        $this->assertNull($scenario->stage);
+        $this->assertNull($scenario->status);
+        $this->assertNull($scenario->loan);
+    }
+
+    /**
+     * @test
+     *
+     * @dataProvider itFailsToConvertApplicationIfBadRequestDataProvider
+     */
+    public function it_fails_to_convert_application_if_bad_request(array $payload, array $errors): void
+    {
+        $scenario = Application::factory()->scenario()->create();
+
+        $this
+            ->actingAs($this->resolveActor('admin'))
+            ->from(route('inertia.scenarios.index'))
+            ->followingRedirects()
+            ->put(route('inertia.scenarios.convert.update', [
+                'application' => $scenario->guid,
+            ]), $payload)
+            ->assertOk()
+            ->assertInertia(fn (AssertableInertia $page) => $page
+                ->component('Scenarios/ListScenariosPage')
+            )
+            ->assertInertiaHasErrors(...$errors);
+
+        $scenario->refresh();
+        $this->assertNull($scenario->stage);
+        $this->assertNull($scenario->status);
+        $this->assertNull($scenario->loan);
+    }
+
     public function itReturnsValidationErrorsWhenStoringAScenario(): iterable
     {
         yield 'invalid name' => [
@@ -606,6 +699,171 @@ class ScenarioControllerTest extends TenantedTestCase
                 'gst' => true,
             ], [
                 'type',
+            ],
+        ];
+    }
+
+    public function itFailsToConvertApplicationIfBadRequestDataProvider(): iterable
+    {
+        yield 'Invalid First Name' => [
+            [
+                'first_name' => '',
+                'last_name' => 'Rubble',
+                'mobile' => '0412 345 678',
+                'email' => 'barney@rubble.test',
+                'application_type' => 'Commercial - Company',
+                'person_part_kind' => '3-3',
+            ],
+            [
+                'first_name',
+            ],
+        ];
+
+        yield 'No First Name' => [
+            [
+                'last_name' => 'Rubble',
+                'mobile' => '0412 345 678',
+                'email' => 'barney@rubble.test',
+                'application_type' => 'Commercial - Company',
+                'person_part_kind' => '3-3',
+            ],
+            [
+                'first_name',
+            ],
+        ];
+
+        yield 'Invalid Last Name' => [
+            [
+                'first_name' => 'Barney',
+                'last_name' => '',
+                'mobile' => '0412 345 678',
+                'email' => 'barney@rubble.test',
+                'application_type' => 'Commercial - Company',
+                'person_part_kind' => '3-3',
+            ],
+            [
+                'last_name',
+            ],
+        ];
+
+        yield 'No Last Name' => [
+            [
+                'first_name' => 'Barney',
+                'mobile' => '0412 345 678',
+                'email' => 'barney@rubble.test',
+                'application_type' => 'Commercial - Company',
+                'person_part_kind' => '3-3',
+            ],
+            [
+                'last_name',
+            ],
+        ];
+
+        yield 'Invalid Mobile' => [
+            [
+                'first_name' => 'Barney',
+                'last_name' => 'Rubble',
+                'mobile' => 'asdfasdf',
+                'email' => 'barney@rubble.test',
+                'application_type' => 'Commercial - Company',
+                'person_part_kind' => '3-3',
+            ],
+            [
+                'mobile',
+            ],
+        ];
+
+        yield 'No Mobile' => [
+            [
+                'first_name' => 'Barney',
+                'last_name' => 'Rubble',
+                'email' => 'barney@rubble.test',
+                'application_type' => 'Commercial - Company',
+                'person_part_kind' => '3-3',
+            ],
+            [
+                'mobile',
+            ],
+        ];
+
+        yield 'Invalid Email' => [
+            [
+                'first_name' => 'Barney',
+                'last_name' => 'Rubble',
+                'mobile' => '0412 345 678',
+                'email' => 'notanemail',
+                'application_type' => 'Commercial - Company',
+                'person_part_kind' => '3-3',
+            ],
+            [
+                'email',
+            ],
+        ];
+
+        yield 'No Email' => [
+            [
+                'first_name' => 'Barney',
+                'last_name' => 'Rubble',
+                'mobile' => '0412 345 678',
+                'application_type' => 'Commercial - Company',
+                'person_part_kind' => '3-3',
+            ],
+            [
+                'email',
+            ],
+        ];
+
+        yield 'Invalid Application Type' => [
+            [
+                'first_name' => 'Barney',
+                'last_name' => 'Rubble',
+                'mobile' => '0412 345 678',
+                'email' => 'barney@rubble.test',
+                'application_type' => 'A Special Loan',
+                'person_part_kind' => '3-3',
+            ],
+            [
+                'application_type',
+            ],
+        ];
+
+        yield 'No Application Type' => [
+            [
+                'first_name' => 'Barney',
+                'last_name' => 'Rubble',
+                'mobile' => '0412 345 678',
+                'email' => 'barney@rubble.test',
+                'person_part_kind' => '3-3',
+            ],
+            [
+                'application_type',
+            ],
+        ];
+
+        yield 'No Part Kind' => [
+            [
+                'first_name' => 'Barney',
+                'last_name' => 'Rubble',
+                'mobile' => '0412 345 678',
+                'email' => 'barney@rubble.test',
+                'application_type' => 'Commercial - Company',
+            ],
+            [
+                'person_part_kind',
+            ],
+        ];
+
+        yield 'Invalid Part Kind' => [
+            [
+                'first_name' => 'Barney',
+                'last_name' => 'Rubble',
+                'mobile' => '0412 345 678',
+                'email' => 'barney@rubble.test',
+                'application_type' => 'Commercial - Company',
+                'person_part_kind' => '3-5',
+            ],
+            [
+                'person_part_kind',
             ],
         ];
     }

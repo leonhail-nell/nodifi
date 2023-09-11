@@ -4,12 +4,16 @@ declare(strict_types=1);
 
 namespace App\Http\Controllers\Pages;
 
+use App\Actions\Scenarios\ConvertToApplication;
 use App\Actions\Scenarios\ListScenarios;
 use App\Actions\Scenarios\StoreScenario;
 use App\Actions\Users\GetAccessibleUsers;
+use App\Data\Scenarios\ScenarioData;
 use App\Enums\NotificationType;
+use App\Http\Requests\Pages\Scenarios\ConvertToApplicationRequest;
 use App\Http\Requests\Pages\Scenarios\ListScenariosRequest;
 use App\Http\Requests\Pages\Scenarios\StoreScenarioRequest;
+use App\Models\Application\Application;
 use Auth;
 use Inertia\Inertia;
 
@@ -39,6 +43,28 @@ class ScenarioController
             NotificationType::Success,
             sprintf('Scenario "%s" Created', $storeScenario($request)->leads->first()->name),
             'Your new scenario will be visible in MyApps.'
+        );
+    }
+
+    public function showConvert(Application $application)
+    {
+        return Inertia::render('Scenarios/ConvertToApplicationPage', [
+            'scenario' => ScenarioData::from($application),
+        ]);
+    }
+
+    public function convert(
+        ConvertToApplicationRequest $request,
+        Application $application,
+        ConvertToApplication $convertToApplication
+    ) {
+        return redirect(route('inertia.applications.drafts'))->withNotification(
+            NotificationType::Success,
+            sprintf(
+                'Scenario "%s" Converted to Application',
+                $convertToApplication($request, $application)->leads->first()->name
+            ),
+            'Your new application will be visible in MyApps Drafts.'
         );
     }
 }

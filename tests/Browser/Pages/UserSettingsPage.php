@@ -41,8 +41,8 @@ class UserSettingsPage extends Page
             ->click('@default-group-input .group-select-input')
             ->waitForTransition()
             ->type('.p-dropdown-panel .group-select-filter-input', $group)
-            ->waitUntilGroupsNotLoading()
-            ->waitForTransition();
+            ->waitForTransition()
+            ->waitUntilGroupsNotLoading();
 
         $browser
             ->element('.p-dropdown-panel .p-dropdown-items li:first-child')

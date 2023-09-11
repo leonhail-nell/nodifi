@@ -230,7 +230,7 @@ class ApplicationFactory extends Factory
     {
         return $this->afterCreating(function (Application $application) {
             $application->owner()->associate(
-                User::factory()->create()
+                User::factory()->active()->create()
             );
         });
     }

@@ -56,6 +56,8 @@ Route::middleware(['universal', 'tenant', 'web'])->group(function () {
             Route::get('/contacts', ContactPageController::class)->name('contacts');
 
             // Applications.
+            Route::get('scenarios/{application:guid}/convert', [ScenarioController::class, 'showConvert'])->name('scenarios.convert.show');
+            Route::put('scenarios/{application:guid}/convert', [ScenarioController::class, 'convert'])->name('scenarios.convert.update');
             Route::resource('scenarios', ScenarioController::class)->only([
                 'index',
                 'create',

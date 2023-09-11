@@ -2,6 +2,10 @@
 
 namespace App\Nodifi\Enum\Values;
 
+use App\TypeScriptTransformer\AsConstEnumTransformer;
+use Spatie\TypeScriptTransformer\Attributes\TypeScript;
+use Spatie\TypeScriptTransformer\Attributes\TypeScriptTransformer;
+
 /**
  * @method static self consumerIndividual()
  * @method static self consumerIndividualNonBorrowingSpouse()
@@ -22,6 +26,8 @@ namespace App\Nodifi\Enum\Values;
  * @method static bool isCommercialTrustIndividualTrustee(int|string $value = null)
  * @method static bool isCommercialTrustCompanyTrustee(int|string $value = null)
  */
+#[TypeScript]
+#[TypeScriptTransformer(AsConstEnumTransformer::class)]
 class ApplicationType extends Value
 {
     public function toNectar(): ?string

@@ -28,10 +28,10 @@ class StoreScenario
             'strengths' => $request->input('strengths'),
             'concerns' => $request->input('concerns'),
             'notes' => $request->input('notes'),
-            'finance_for_business_purposes' => YesNo::fromBooleanValue($request->isCommercial()),
+            'finance_for_business_purposes' => YesNo::fromBooleanValue($request->isCommercial())->value,
             'financials_available' => $request->isCommercial() ? $request->input('financialsAvailable') : null,
             'business_1_abn_number' => $request->isCommercial() ? $request->input('abn') : null,
-            'business_1_gst_registered' => $request->isCommercial() ? YesNo::fromBooleanValue($request->boolean('gst')) : null,
+            'business_1_gst_registered' => $request->isCommercial() ? YesNo::fromBooleanValue($request->boolean('gst'))->value : null,
         ]);
 
         event(new ApplicationCreated($application));

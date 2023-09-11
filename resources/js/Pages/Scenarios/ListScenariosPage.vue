@@ -3,6 +3,8 @@ import { DropdownMenu, Filters, Page } from '@/Components';
 import { useErrors, usePaginatedReloads } from '@/Composables';
 import { formatDate } from '@/Services/string';
 import type { Paginator } from '@/Types';
+import { router } from '@inertiajs/core';
+import { route } from 'momentum-trail';
 import Column from 'primevue/column';
 import DataTable from 'primevue/datatable';
 import { onMounted } from 'vue';
@@ -90,9 +92,20 @@ function onClearFilter() {
         </template>
       </Column>
       <Column>
-        <template #body>
+        <template #body="scenario">
           <div class="flex justify-end">
-            <DropdownMenu :items="[{ label: 'Messages' }, { label: 'Convert to Application' }]" />
+            <DropdownMenu
+              :id="`listScenarioActions_${scenario.data.guid}`"
+              :items="[
+                { label: 'Messages' },
+                {
+                  label: 'Convert to Application',
+                  command: () => {
+                    router.visit(route('inertia.scenarios.convert.show', { application: scenario.data.guid }));
+                  },
+                },
+              ]"
+            />
           </div>
         </template>
       </Column>

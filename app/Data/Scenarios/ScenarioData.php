@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Data\Scenarios;
 
+use App\Enums\YesNo;
 use App\Models\Application\Application;
 use DateTimeImmutable;
 use Spatie\LaravelData\Data;
@@ -12,8 +13,10 @@ class ScenarioData extends Data
 {
     public function __construct(
         public int $id,
+        public string $guid,
         public string $user,
         public string $name,
+        public bool $financeForBusinessPurposes,
         public ?DateTimeImmutable $createdAt,
         public ?DateTimeImmutable $updatedAt
     ) {
@@ -23,8 +26,10 @@ class ScenarioData extends Data
     {
         return new self(
             $application->id,
+            $application->guid,
             $application->owner?->username ?: '',
             $application->leads?->first()?->name ?: '',
+            YesNo::fromBooleanValue($application->leads?->first()?->finance_for_business_purposes)?->toBoolean() ?: false,
             $application->created_at,
             $application->updated_at
         );
