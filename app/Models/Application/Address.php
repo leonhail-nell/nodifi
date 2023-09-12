@@ -68,6 +68,7 @@ class Address extends Model
         'country' => 'string',
         'location_id' => 'integer',
         'lender' => 'array',
+        'address_line_1' => 'string',
         'created_at' => 'datetime',
         'updated_at' => 'datetime',
     ];

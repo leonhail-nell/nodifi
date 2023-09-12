@@ -72,6 +72,24 @@ class AddressTest extends TenantedTestCase
             ->assertJsonSchema('schemas/address.show.json');
     }
 
+    /** @test */
+    public function it_returns_complete_address_details_for_address_line_1(): void
+    {
+        /** @var \App\Models\Application\Address $address */
+        $address = Address::factory()->create([
+            'street_number' => '9/586',
+            'street_name' => 'Sherwood',
+            'street_type' => 'Road',
+        ]);
+
+        $this
+            ->withResourceType('addresses')
+            ->doRead($address->getKey())
+            ->assertOk()
+            ->assertFetchedOne($address)
+            ->assertJsonSchema('schemas/address.show.json');
+    }
+
     public function stateProvider(): iterable
     {
         yield 'Australian Capital Territory' => ['Australian Capital Territory'];
