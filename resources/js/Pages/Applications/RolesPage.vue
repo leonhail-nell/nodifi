@@ -8,6 +8,7 @@ import {
   ExpensesTable,
   FinancialDetails,
   KeyPeopleTable,
+  PageContainer,
   PersonDetails,
   RoleCard,
   ShareholdersTable,
@@ -120,84 +121,82 @@ const rolesPageTabs = [
   <div>
     <Head :title="ApplicationPages.Roles" />
 
-    <div class="grid grid-cols-6 gap-6 md:grid-cols-12">
-      <Title page="My App" :sub-page="application.name">
-        <template #actions>
-          <ApplicationActions :guid="application.guid" />
+    <Title page="My App" :sub-page="application.name">
+      <template #actions>
+        <ApplicationActions :guid="application.guid" />
+      </template>
+    </Title>
+
+    <PageContainer>
+      <Tabs :tabs="applicationTabs" :selected="selectedTab.label" />
+
+      <OrganizationChart
+        v-if="!selectedRole"
+        :value="application.roles"
+        :pt="{ node: { class: '!border-none !p-0 min-w-52' } }"
+      >
+        <template #default="item">
+          <RoleCard
+            :role="item.node"
+            @select="
+              (selected) =>
+                router.get(route(ApplicationInertia.Roles, application.guid), { selected }, { only: ['selected'] })
+            "
+          />
         </template>
-      </Title>
+      </OrganizationChart>
 
-      <div class="col-span-12 mb-8 rounded-md bg-white p-6 pb-12 drop-shadow-md">
-        <Tabs :tabs="applicationTabs" :selected="selectedTab.label" />
+      <div v-if="selectedRole">
+        <div class="flex justify-start">
+          <div class="flex cursor-pointer items-center rounded-md rounded-r-none bg-gray-200 p-4" @click="handleBack">
+            <component :is="ChevronLeftIcon" class="h-6 w-6" />
+          </div>
+          <RoleCard :role="selectedRole.details" />
+        </div>
 
-        <OrganizationChart
-          v-if="!selectedRole"
-          :value="application.roles"
-          :pt="{ node: { class: '!border-none !p-0 min-w-52' } }"
-        >
-          <template #default="item">
-            <RoleCard
-              :role="item.node"
-              @select="
-                (selected) =>
-                  router.get(route(ApplicationInertia.Roles, application.guid), { selected }, { only: ['selected'] })
-              "
-            />
-          </template>
-        </OrganizationChart>
+        <div class="mt-4">
+          <Tabs :tabs="rolesPageTabs" :selected="selectedRolePageTab" />
 
-        <div v-if="selectedRole">
-          <div class="flex justify-start">
-            <div class="flex cursor-pointer items-center rounded-md rounded-r-none bg-gray-200 p-4" @click="handleBack">
-              <component :is="ChevronLeftIcon" class="h-6 w-6" />
+          <div v-if="selectedRolePageTab === RolesSubTabs.Details">
+            <div v-if="isCompany">
+              <CompanyDetails :application="application" :company="selectedRole" />
+              <KeyPeopleTable
+                :people="
+                  application.people.filter((person) => person.parentPartKind?.id === NodifiEnumKindsPart.Director)
+                "
+              />
+              <ShareholdersTable
+                :people="
+                  application.people.filter(
+                    (person) => person.parentPartKind?.id === NodifiEnumKindsPart.BeneficialOwner
+                  )
+                "
+              />
             </div>
-            <RoleCard :role="selectedRole.details" />
+
+            <div v-else>
+              <PersonDetails :person="selectedRole" />
+              <AddressHistory :person="selectedRole" />
+            </div>
           </div>
 
-          <div class="mt-4">
-            <Tabs :tabs="rolesPageTabs" :selected="selectedRolePageTab" />
+          <div v-if="selectedRolePageTab === RolesSubTabs.Employment">
+            <EmploymentDetails :person="selectedRole" />
+          </div>
 
-            <div v-if="selectedRolePageTab === RolesSubTabs.Details">
-              <div v-if="isCompany">
-                <CompanyDetails :application="application" :company="selectedRole" />
-                <KeyPeopleTable
-                  :people="
-                    application.people.filter((person) => person.parentPartKind?.id === NodifiEnumKindsPart.Director)
-                  "
-                />
-                <ShareholdersTable
-                  :people="
-                    application.people.filter(
-                      (person) => person.parentPartKind?.id === NodifiEnumKindsPart.BeneficialOwner
-                    )
-                  "
-                />
-              </div>
+          <div v-if="selectedRolePageTab === RolesSubTabs.Financals">
+            <FinancialDetails :company="selectedRole" />
+          </div>
 
-              <div v-else>
-                <PersonDetails :person="selectedRole" />
-                <AddressHistory :person="selectedRole" />
-              </div>
-            </div>
+          <div v-if="selectedRolePageTab === RolesSubTabs.AssetsLiabilities">
+            <AssetsTable :person="selectedRole" />
+          </div>
 
-            <div v-if="selectedRolePageTab === RolesSubTabs.Employment">
-              <EmploymentDetails :person="selectedRole" />
-            </div>
-
-            <div v-if="selectedRolePageTab === RolesSubTabs.Financals">
-              <FinancialDetails :company="selectedRole" />
-            </div>
-
-            <div v-if="selectedRolePageTab === RolesSubTabs.AssetsLiabilities">
-              <AssetsTable :person="selectedRole" />
-            </div>
-
-            <div v-if="selectedRolePageTab === RolesSubTabs.GeneralExpenses">
-              <ExpensesTable :person="selectedRole" />
-            </div>
+          <div v-if="selectedRolePageTab === RolesSubTabs.GeneralExpenses">
+            <ExpensesTable :person="selectedRole" />
           </div>
         </div>
       </div>
-    </div>
+    </PageContainer>
   </div>
 </template>

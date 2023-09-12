@@ -25,17 +25,11 @@ const tabs = ref([
 <template>
   <Head :title="title" />
 
-  <div class="flex h-full flex-col">
-    <div class="flex-initial">
-      <div class="grid grid-cols-6 gap-6 md:grid-cols-12">
-        <Title page="MyApps" :sub-page="title" />
-        <div class="col-span-12">
-          <Tabs :tabs="tabs" :selected="tab" />
-        </div>
-      </div>
-    </div>
-    <div class="flex-auto overflow-auto">
-      <slot />
-    </div>
+  <div class="flex flex-col">
+    <Title page="MyApps" :sub-page="title" />
+    <Tabs :tabs="tabs" :selected="tab" />
+  </div>
+  <div class="flex-auto overflow-auto">
+    <slot />
   </div>
 </template>

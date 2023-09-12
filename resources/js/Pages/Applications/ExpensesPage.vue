@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ApplicationActions, Tabs, Title } from '@/Components';
+import { ApplicationActions, PageContainer, Tabs, Title } from '@/Components';
 import { useApplicationTabs } from '@/Composables';
 import { ApplicationPages, ExpenseCategory } from '@/Constants';
 import { type KeyOfExpenseCategory } from '@/Types';
@@ -20,51 +20,44 @@ const { applicationTabs, selectedTab } = useApplicationTabs(props.application);
 </script>
 
 <template>
-  <div>
-    <Head :title="ApplicationPages.GeneralExpenses" />
+  <Head :title="ApplicationPages.GeneralExpenses" />
+  <PageContainer>
+    <Title page="My App" :sub-page="application.name">
+      <template #actions>
+        <ApplicationActions :guid="application.guid" />
+      </template>
+    </Title>
 
-    <div class="grid grid-cols-6 gap-6 md:grid-cols-12">
-      <Title page="My App" :sub-page="application.name">
-        <template #actions>
-          <ApplicationActions :guid="application.guid" />
+    <Tabs :tabs="applicationTabs" :selected="selectedTab.label" />
+
+    <DataTable :value="Object.keys(ExpenseCategory)">
+      <Column header="General Household Expenses" class="w-10/12">
+        <template #body="{ data }">
+          <p>{{ ExpenseCategory[data as KeyOfExpenseCategory] }}</p>
         </template>
-      </Title>
-
-      <div class="col-span-12 mb-8 flex flex-col rounded-md bg-white p-6 pb-12 drop-shadow-md">
-        <Tabs :tabs="applicationTabs" :selected="selectedTab.label" />
-
-        <div class="col-span-4 mt-6">
-          <DataTable :value="Object.keys(ExpenseCategory)">
-            <Column header="General Household Expenses" class="w-10/12">
-              <template #body="{ data }">
-                <p>{{ ExpenseCategory[data as KeyOfExpenseCategory] }}</p>
-              </template>
-            </Column>
-            <Column
-              header="Monthly Expense"
-              class="!text-right"
-              :pt="{
-                headerContent: { class: 'justify-end' },
-              }"
-            >
-              <template #body="{ data }">
-                <p>
-                  {{ application.totalExpenses?.[data as keyof App.Data.Applications.TotalExpensesData].currency }}
-                </p>
-              </template>
-            </Column>
-            <ColumnGroup type="footer">
-              <Row>
-                <Column
-                  :footer="`Total Monthly General Expenses: ${application.totalMonthlyExpenses.currency}`"
-                  :colspan="2"
-                  class="!text-right"
-                />
-              </Row>
-            </ColumnGroup>
-          </DataTable>
-        </div>
-      </div>
-    </div>
-  </div>
+      </Column>
+      <Column
+        header="Monthly Expense"
+        class="!text-right"
+        :pt="{
+          headerContent: { class: 'justify-end' },
+        }"
+      >
+        <template #body="{ data }">
+          <p>
+            {{ application.totalExpenses?.[data as keyof App.Data.Applications.TotalExpensesData].currency }}
+          </p>
+        </template>
+      </Column>
+      <ColumnGroup type="footer">
+        <Row>
+          <Column
+            :footer="`Total Monthly General Expenses: ${application.totalMonthlyExpenses.currency}`"
+            :colspan="2"
+            class="!text-right"
+          />
+        </Row>
+      </ColumnGroup>
+    </DataTable>
+  </PageContainer>
 </template>

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ApplicationActions, AssetsTable, PersonCards, Tabs, Title } from '@/Components';
+import { ApplicationActions, AssetsTable, PageContainer, PersonCards, Tabs, Title } from '@/Components';
 import { useApplicationTabs } from '@/Composables';
 import { ApplicationPages } from '@/Constants';
 import { Head } from '@inertiajs/vue3';
@@ -32,31 +32,27 @@ const selectedPerson = ref(props.people.length > 1 ? props.application : (props.
 </script>
 
 <template>
-  <div>
-    <Head :title="ApplicationPages.AssetsLiabilities" />
+  <Head :title="ApplicationPages.AssetsLiabilities" />
 
-    <div class="grid grid-cols-6 gap-6 md:grid-cols-12">
-      <Title page="My App" :sub-page="application.name">
-        <template #actions>
-          <ApplicationActions :guid="application.guid" />
-        </template>
-      </Title>
+  <PageContainer>
+    <Title page="My App" :sub-page="application.name">
+      <template #actions>
+        <ApplicationActions :guid="application.guid" />
+      </template>
+    </Title>
 
-      <div class="col-span-12 mb-8 flex flex-col rounded-md bg-white p-6 pb-12 drop-shadow-md">
-        <Tabs :tabs="applicationTabs" :selected="selectedTab.label" />
+    <Tabs :tabs="applicationTabs" :selected="selectedTab.label" />
 
-        <PersonCards
-          :people="people"
-          :application="application"
-          :selected="selectedPerson as typeof selectedPerson"
-          @select="selected => (selectedPerson = selected as typeof selectedPerson)"
-          grouped
-        />
+    <PersonCards
+      :people="people"
+      :application="application"
+      :selected="selectedPerson as typeof selectedPerson"
+      @select="selected => (selectedPerson = selected as typeof selectedPerson)"
+      grouped
+    />
 
-        <div class="col-span-4 mt-6">
-          <AssetsTable :person="selectedPerson" />
-        </div>
-      </div>
+    <div class="mt-6">
+      <AssetsTable :person="selectedPerson" />
     </div>
-  </div>
+  </PageContainer>
 </template>

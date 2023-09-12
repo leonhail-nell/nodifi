@@ -49,38 +49,34 @@ const selectedPerson = ref(props.people[DEFAULT_INDEX]);
 </script>
 
 <template>
-  <div>
-    <Head :title="ApplicationPages.People" />
+  <Head :title="ApplicationPages.People" />
 
-    <div class="grid grid-cols-6 gap-6 md:grid-cols-12">
-      <Title page="My App" :sub-page="application.name">
-        <template #actions>
-          <ApplicationActions :guid="application.guid" />
-        </template>
-      </Title>
+  <PageContainer>
+    <Title page="My App" :sub-page="application.name">
+      <template #actions>
+        <ApplicationActions :guid="application.guid" />
+      </template>
+    </Title>
 
-      <div class="col-span-12 mb-8 flex flex-col rounded-md bg-white p-6 pb-12 drop-shadow-md">
-        <Tabs :tabs="applicationTabs" :selected="selectedTab.label" />
+    <Tabs :tabs="applicationTabs" :selected="selectedTab.label" />
 
-        <PersonCards
-          :people="people"
-          :selected="selectedPerson as App.Data.Applications.PersonData"
-          @select="selected => (selectedPerson = selected as typeof selectedPerson)"
-        />
+    <PersonCards
+      :people="people"
+      :selected="selectedPerson as App.Data.Applications.PersonData"
+      @select="selected => (selectedPerson = selected as typeof selectedPerson)"
+    />
 
-        <div v-if="selectedPerson" class="col-span-4 mt-6">
-          <Tabs :tabs="peoplePageTabs" :selected="selectedPeoplePageTab" />
+    <div v-if="selectedPerson" class="mt-6">
+      <Tabs :tabs="peoplePageTabs" :selected="selectedPeoplePageTab" />
 
-          <div v-if="selectedPeoplePageTab === PeopleSubTabs.Details">
-            <PersonDetails :person="selectedPerson" />
-            <AddressHistory :person="selectedPerson" />
-          </div>
+      <div v-if="selectedPeoplePageTab === PeopleSubTabs.Details">
+        <PersonDetails :person="selectedPerson" />
+        <AddressHistory :person="selectedPerson" />
+      </div>
 
-          <div v-if="selectedPeoplePageTab === PeopleSubTabs.Employment">
-            <EmploymentDetails :person="selectedPerson" />
-          </div>
-        </div>
+      <div v-if="selectedPeoplePageTab === PeopleSubTabs.Employment">
+        <EmploymentDetails :person="selectedPerson" />
       </div>
     </div>
-  </div>
+  </PageContainer>
 </template>

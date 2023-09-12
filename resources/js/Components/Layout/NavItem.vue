@@ -35,7 +35,7 @@ defineExpose({
       v-ripple
     >
       <component
-        :class="['h-5 w-5 shrink-0 text-gray-400 group-hover:text-primary-500']"
+        :class="['h-7 w-7 shrink-0 text-gray-400 group-hover:text-primary-500']"
         :is="item.icon"
         v-if="item.icon"
       ></component>
@@ -53,12 +53,12 @@ defineExpose({
       as="div"
     >
       <component
-        :class="['h-5 w-5 shrink-0 text-gray-400 group-hover:text-primary-500']"
+        :class="['h-7 w-7 shrink-0 text-gray-400 group-hover:text-primary-500']"
         :is="item.icon"
         v-if="item.icon"
       ></component>
       <span class="flex-1">{{ item.label }}</span>
-      <ChevronDownIcon :class="['h-6 w-6 shrink-0 text-gray-800 transition-all', open ? '-rotate-180' : '']" />
+      <ChevronDownIcon :class="['h-10 w-10 shrink-0 text-gray-400 transition-all', open ? '-rotate-180' : '']" />
     </DisclosureButton>
 
     <Transition
