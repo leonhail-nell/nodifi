@@ -41,7 +41,7 @@ class PersonNameTypeTest extends TenantedTestCase
         $this->assertSame('Raymone', $dto->middleName);
         $this->assertSame('James', $dto->surname);
         $this->assertNull($dto->otherTitle);
-        $this->assertNull($dto->otherName);
+        $this->assertSame('NIL', $dto->otherName);
 
         $this->assertMatchesXmlSnapshot(
             $this->xmlWithoutUniqueIdentifiers($dto->toArray())
@@ -67,7 +67,7 @@ class PersonNameTypeTest extends TenantedTestCase
             $this->assertSame('Raymone', $dto['MiddleName']);
             $this->assertSame('James', $dto['Surname']);
             $this->assertSame('Mr', $dto['Title']);
-            $this->assertArrayNotHasKey('OtherName', $dto);
+            $this->assertSame('NIL', $dto['OtherName']);
         });
     }
 

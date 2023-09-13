@@ -9,7 +9,6 @@ use App\Lenders\Integrations\Westpac\Enum;
 use App\Models\Application\Address;
 use App\Models\Application\Income;
 use App\Models\Application\Occupancy;
-use App\Nodifi\ModelStore;
 use Illuminate\Support\Str;
 use League\ISO3166\ISO3166;
 
@@ -49,11 +48,9 @@ final class AddressType extends DataTransferObject
         Address $address,
         ?Enum\Address\AddressPurposeType $addressPurpose = null,
         ?Enum\Address\ResidentialStatus $residentialStatus = null,
-        ?StartAndEndDatesType $startAndEndDates = null,
-        ?string $uniqueId = null
+        ?StartAndEndDatesType $startAndEndDates = null
     ): static {
         return new self([
-            'UniqueID' => $uniqueId ?: ModelStore::remember($address),
             'addressPurposeType' => $address->lender?->westpac->addressType ?: $addressPurpose,
             'residentialStatus' => $residentialStatus,
             'businessPremisesStatus' => $address->lender?->westpac->businessPremisesStatus,
@@ -74,10 +71,7 @@ final class AddressType extends DataTransferObject
             return null;
         }
 
-        return static::fromAddress(
-            address: $income->address,
-            uniqueId: Str::ulid()->toBase58(),
-        );
+        return static::fromAddress(address: $income->address);
     }
 
     public static function fromOccupancy(Occupancy $occupancy): ?static
@@ -90,8 +84,7 @@ final class AddressType extends DataTransferObject
             address: $occupancy->address,
             addressPurpose: $occupancy->address->lender->westpac->addressType ?: Enum\Address\AddressPurposeType::Residential,
             residentialStatus: Enum\Address\ResidentialStatus::fromNodifi($occupancy->residential_situation),
-            startAndEndDates: StartAndEndDatesType::fromOccupancy($occupancy),
-            uniqueId: Str::ulid()->toBase58(),
+            startAndEndDates: StartAndEndDatesType::fromOccupancy($occupancy)
         );
     }
 

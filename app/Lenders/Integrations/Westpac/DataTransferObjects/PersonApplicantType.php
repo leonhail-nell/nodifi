@@ -131,7 +131,7 @@ final class PersonApplicantType extends DataTransferObject
 
     public static function fromPerson(Models\Person $person): self
     {
-        $employment = $person->currentIncome(Kinds\Income::selfEmployed());
+        $employment = $person->currentIncome();
 
         return new self([
             'UniqueID' => ModelStore::remember($person),

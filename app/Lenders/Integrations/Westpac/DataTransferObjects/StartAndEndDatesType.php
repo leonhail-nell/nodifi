@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Lenders\Integrations\Westpac\DataTransferObjects;
 
 use App\Enums\YesNo;
+use App\Models\Application\Business;
 use App\Models\Application\Income;
 use App\Models\Application\Occupancy;
 use Carbon\CarbonInterface;
@@ -16,6 +17,14 @@ final class StartAndEndDatesType extends DataTransferObject
     public ?CarbonInterface $endDate;
 
     public ?YesNo $currentDate;
+
+    public static function fromBusiness(Business $business): self
+    {
+        return new self([
+            'startDate' => $business->date_registered_abn,
+            'currentDate' => filled($business->date_registered_abn) ? YesNo::Yes : null,
+        ]);
+    }
 
     public static function fromIncome(Income $income): self
     {

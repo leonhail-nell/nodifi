@@ -34,7 +34,7 @@ final class AssetType extends DataTransferObject
         return new self([
             'UniqueID' => ModelStore::remember($asset),
             'assetType' => Enum\Asset\AssetType::fromNodifi($asset->kind_id),
-            'description' => $asset->asset_description,
+            'description' => $asset->description,
             'ownership' => OwnershipType::fromAsset($asset),
             'value' => $asset->asset_value,
         ]);

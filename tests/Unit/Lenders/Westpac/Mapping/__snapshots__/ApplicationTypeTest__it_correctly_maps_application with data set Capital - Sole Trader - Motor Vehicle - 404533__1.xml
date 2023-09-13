@@ -73,6 +73,7 @@
         <FirstName>John</FirstName>
         <MiddleName>Test</MiddleName>
         <Surname>Doe</Surname>
+        <OtherName>NIL</OtherName>
       </PersonName>
       <PropertyValue>500000</PropertyValue>
       <Sex>Male</Sex>
@@ -207,10 +208,9 @@
           <Length>60</Length>
         </TotalLoanTerm>
         <InterestRate>
-          <CustomerRate>11.71</CustomerRate>
-          <LenderRate>10</LenderRate>
-          <BrokerageFeeAmount>4020.00</BrokerageFeeAmount>
-          <BrokerageFeeNetGST>3654.55</BrokerageFeeNetGST>
+          <BrokerageInputPattern>Yes</BrokerageInputPattern>
+          <BrokerageFeeAmount>3654.55</BrokerageFeeAmount>
+          <BrokerageFeeNetGST>365.45</BrokerageFeeNetGST>
         </InterestRate>
         <FeesList>
           <Fees>

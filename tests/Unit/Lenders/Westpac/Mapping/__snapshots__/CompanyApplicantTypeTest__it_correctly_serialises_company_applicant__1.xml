@@ -12,12 +12,23 @@
     <ACN>619419028</ACN>
     <DateABNRegistered>1/2/2015</DateABNRegistered>
   </CompanyNumber>
+  <Company>
+    <CompanyTypeName>PtyLtd</CompanyTypeName>
+  </Company>
   <ContactDetails>
     <WorkPhone>
       <CountryCode>61</CountryCode>
       <AreaCode>08</AreaCode>
       <PhoneNumber>80000000</PhoneNumber>
     </WorkPhone>
+    <MobilePhone>
+      <CountryCode>61</CountryCode>
+      <PhoneNumber>433333333</PhoneNumber>
+    </MobilePhone>
+    <Email>
+      <EmailAddress>john.test+scenario1@nodifi.test</EmailAddress>
+      <ConfirmEmailAddress>john.test+scenario1@nodifi.test</ConfirmEmailAddress>
+    </Email>
     <Addresses>
       <Address>
         <AddressPurposeType>Business</AddressPurposeType>
@@ -28,6 +39,10 @@
         <State>SA</State>
         <Postcode>5037</Postcode>
         <Country>AU</Country>
+        <StartAndEndDates>
+          <StartDate>1/2/2015</StartDate>
+          <CurrentDate>Yes</CurrentDate>
+        </StartAndEndDates>
       </Address>
     </Addresses>
   </ContactDetails>

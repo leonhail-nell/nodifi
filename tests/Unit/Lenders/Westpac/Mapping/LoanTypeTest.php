@@ -40,9 +40,11 @@ class LoanTypeTest extends TenantedTestCase
 
         $this->assertSame(60, $dto->totalLoanTerm->length);
 
-        $this->assertSame(18.0, $dto->interestRate->customerRate);
+        $this->assertNull($dto->interestRate->customerRate);
         $this->assertNull($dto->interestRate->rate);
-        $this->assertEquals(Money::make(0), $dto->interestRate->brokerageFeeAmount);
+        $this->assertSame(YesNo::Yes, $dto->interestRate->brokerageInputPattern);
+        $this->assertEquals(Money::make(1_090.91), $dto->interestRate->brokerageFeeAmount);
+        $this->assertEquals(Money::make(109.09), $dto->interestRate->brokerageFeeNetGST);
 
         $this->assertSame(PeriodUnit::Monthly, $dto->paymentPeriod->periodUnit);
         $this->assertSame(RepaymentIn::Arrears, $dto->paymentPeriod->repaymentIn);

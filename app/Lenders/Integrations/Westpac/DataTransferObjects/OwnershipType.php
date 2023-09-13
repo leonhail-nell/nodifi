@@ -12,7 +12,6 @@ use App\Models\Application\Person;
 use App\Models\Application\Purchase;
 use App\Nodifi\ModelStore;
 use Illuminate\Support\Collection;
-use Illuminate\Support\Str;
 
 final class OwnershipType extends DataTransferObject
 {
@@ -46,7 +45,6 @@ final class OwnershipType extends DataTransferObject
 
         return new self([
             'percentOwned' => $ownership->map(fn (Person|Business|Loan $owner) => PercentOwnedType::make([
-                'UniqueID' => Str::ulid()->toBase58(),
                 'reference' => ModelStore::remember($owner),
                 'percent' => $percentageSplit,
             ]))->values()->all(),

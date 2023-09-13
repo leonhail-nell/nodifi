@@ -6,6 +6,7 @@ use App\Enums\LenderSlug;
 use App\Lenders\Integrations\Westpac\DataTransferObjects\AddressType;
 use App\Lenders\Integrations\Westpac\DataTransferObjects\ContactDetailsType;
 use App\Lenders\Integrations\Westpac\Enum;
+use App\Lenders\Integrations\Westpac\Enum\State;
 use App\Models\Application\Business;
 use App\Models\Application\Person;
 use Database\Seeders\Scenarios\CompanyWithPrivateMotorVehicleSale;
@@ -42,6 +43,13 @@ class ContactDetailsTypeTest extends TenantedTestCase
         $this->assertSame('61', $dto->workPhone->countryCode);
         $this->assertSame('08', $dto->workPhone->areaCode);
         $this->assertSame('80000000', $dto->workPhone->phoneNumber);
+        $this->assertSame('61', $dto->mobilePhone->countryCode);
+        $this->assertSame('433333333', $dto->mobilePhone->phoneNumber);
+        $this->assertSame('john.test+scenario1@nodifi.test', $dto->email->emailAddress);
+        $this->assertSame('2/262 Marion Road', $dto->addresses->address[0]->nonStdAddress->nonStdAddressDetail);
+        $this->assertSame('Netley', $dto->addresses->address[0]->townCity);
+        $this->assertSame(State::SA, $dto->addresses->address[0]->state);
+        $this->assertSame('5037', $dto->addresses->address[0]->postcode);
     }
 
     /** @test */
@@ -54,6 +62,15 @@ class ContactDetailsTypeTest extends TenantedTestCase
             $this->assertSame('61', $dto['WorkPhone']['CountryCode']);
             $this->assertSame('08', $dto['WorkPhone']['AreaCode']);
             $this->assertSame('80000000', $dto['WorkPhone']['PhoneNumber']);
+            $this->assertSame('61', $dto['MobilePhone']['CountryCode']);
+            $this->assertSame('433333333', $dto['MobilePhone']['PhoneNumber']);
+            $this->assertSame('john.test+scenario1@nodifi.test', $dto['Email']['EmailAddress']);
+            $this->assertSame('2/262 Marion Road', $dto['Addresses']['Address'][0]['NonStdAddress']['NonStdAddressDetail']);
+            $this->assertSame('Netley', $dto['Addresses']['Address'][0]['TownCity']);
+            $this->assertSame('SA', $dto['Addresses']['Address'][0]['State']);
+            $this->assertSame('5037', $dto['Addresses']['Address'][0]['Postcode']);
+            $this->assertSame('1/2/2015', $dto['Addresses']['Address'][0]['StartAndEndDates']['StartDate']);
+            $this->assertSame('Yes', $dto['Addresses']['Address'][0]['StartAndEndDates']['CurrentDate']);
         });
 
         $this->assertMatchesXmlSnapshot(

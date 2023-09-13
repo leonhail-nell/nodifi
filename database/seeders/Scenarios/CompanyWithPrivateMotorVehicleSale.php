@@ -4,6 +4,7 @@ namespace Database\Seeders\Scenarios;
 
 use App\Enums\LenderSlug;
 use App\Enums\YesNo;
+use App\Lenders\Integrations\Westpac\Enum\CompanyType\CompanyTypeName;
 use App\Lenders\Integrations\Westpac\Enum\Industry;
 use App\Models\Application as Models;
 use App\Nodifi\Enum\Kinds;
@@ -32,8 +33,9 @@ class CompanyWithPrivateMotorVehicleSale extends SubmissionScenarioSeeder
                 'quoted_broker_fee' => 0,
                 'requested_payment_frequency' => (string) Values\Frequency::monthly(),
                 'requested_required_loan_amount' => 80_000,
-                'quoted_bank_fees' => 450,
+                'actual_bank_fees' => 450,
                 'quoted_monthly_payments' => 1_333.33,
+                'actual_broker_commission_inc_gst' => 1_200.00,
             ])
         );
     }
@@ -101,6 +103,7 @@ class CompanyWithPrivateMotorVehicleSale extends SubmissionScenarioSeeder
             'lender' => [
                 'westpac' => [
                     'industry' => Industry::ConstructionServicesNec,
+                    'companyType' => CompanyTypeName::PtyLtd,
                 ],
             ],
         ])->application()->associate($this->application))->save();

@@ -72,6 +72,7 @@
         <FirstName>Veronica</FirstName>
         <MiddleName>Bonita</MiddleName>
         <Surname>Morar</Surname>
+        <OtherName>NIL</OtherName>
       </PersonName>
       <PropertyValue>1235000</PropertyValue>
       <Sex>Female</Sex>
@@ -119,6 +120,7 @@
     </Asset>
     <Asset>
       <AssetType>RealEstate</AssetType>
+      <Description>Owner Occupied</Description>
       <Ownership>
         <PercentOwned>
           <Percent>100</Percent>
@@ -128,6 +130,7 @@
     </Asset>
     <Asset>
       <AssetType>RealEstateInvestment</AssetType>
+      <Description>Investment Property</Description>
       <Ownership>
         <PercentOwned>
           <Percent>100</Percent>
@@ -253,9 +256,9 @@
           <Length>60</Length>
         </TotalLoanTerm>
         <InterestRate>
-          <CustomerRate>18</CustomerRate>
-          <BrokerageFeeAmount>990.00</BrokerageFeeAmount>
-          <BrokerageFeeNetGST>900.00</BrokerageFeeNetGST>
+          <BrokerageInputPattern>Yes</BrokerageInputPattern>
+          <BrokerageFeeAmount>2484.00</BrokerageFeeAmount>
+          <BrokerageFeeNetGST>248.40</BrokerageFeeNetGST>
         </InterestRate>
         <FeesList>
           <Fees>

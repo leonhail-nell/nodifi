@@ -35,8 +35,9 @@ class IndividualPartnershipWithPrivateToolsOfTradeSale extends SubmissionScenari
                 'quoted_broker_fee' => 0,
                 'requested_payment_frequency' => (string) Values\Frequency::monthly(),
                 'requested_required_loan_amount' => 80_000,
-                'quoted_bank_fees' => 450,
+                'actual_bank_fees' => 450,
                 'quoted_monthly_payments' => 1_333.33,
+                'actual_broker_commission_inc_gst' => 1_200.00,
             ])
         );
     }

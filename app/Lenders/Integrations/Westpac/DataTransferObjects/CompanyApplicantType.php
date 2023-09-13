@@ -110,6 +110,7 @@ final class CompanyApplicantType extends DataTransferObject
                 $business->parentParts->firstWhere('priority', 1)?->kind_id,
             ),
             'applicantType' => ApplicantType::Company,
+            'company' => CompanyTypeType::fromBusiness($business),
             'companyName' => CompanyNameType::fromBusiness($business),
             'companyNumber' => CompanyNumberType::fromBusiness($business),
             'contactDetails' => ContactDetailsType::fromBusiness($business),

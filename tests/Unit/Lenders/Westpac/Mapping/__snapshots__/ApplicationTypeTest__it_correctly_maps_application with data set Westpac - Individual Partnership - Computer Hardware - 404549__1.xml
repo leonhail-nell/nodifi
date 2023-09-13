@@ -79,6 +79,7 @@
         <FirstName>Jane</FirstName>
         <MiddleName>Test</MiddleName>
         <Surname>Doe</Surname>
+        <OtherName>NIL</OtherName>
       </PersonName>
       <Sex>Female</Sex>
       <Verification>
@@ -152,6 +153,7 @@
         <FirstName>John</FirstName>
         <MiddleName>Test</MiddleName>
         <Surname>Doe</Surname>
+        <OtherName>NIL</OtherName>
       </PersonName>
       <Sex>Male</Sex>
       <Verification>
@@ -250,8 +252,9 @@
           <Length>60</Length>
         </TotalLoanTerm>
         <InterestRate>
-          <BrokerageFeeAmount>0.00</BrokerageFeeAmount>
-          <BrokerageFeeNetGST>0.00</BrokerageFeeNetGST>
+          <BrokerageInputPattern>Yes</BrokerageInputPattern>
+          <BrokerageFeeAmount>1090.91</BrokerageFeeAmount>
+          <BrokerageFeeNetGST>109.09</BrokerageFeeNetGST>
         </InterestRate>
         <FeesList>
           <Fees>

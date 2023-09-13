@@ -58,10 +58,11 @@ final class InterestRateType extends DataTransferObject
     public static function fromLoan(Loan $loan): self
     {
         return new self([
-            'customerRate' => (float) $loan->customer_discount_rate,
-            'lenderRate' => (float) $loan->lender_submission_fields->interestRate,
-            'brokerageFeeAmount' => $loan->lender_submission_fields->brokerFee,
-            'brokerageFeeNetGST' => $loan->lender_submission_fields->brokerFee->dividedBy('1.1'),
+            // This is set as "Input Brokerage As" in DriveOnline. Yes is Amount, No is Percentage
+            'brokerageInputPattern' => YesNo::Yes,
+            'lenderRate' => (float) $loan->actual_base_rate,
+            'brokerageFeeAmount' => ($brokerageFee = Money::make($loan->actual_broker_commission_inc_gst))->dividedBy('1.1'),
+            'brokerageFeeNetGST' => $brokerageFee->dividedBy('11'),
         ]);
     }
 

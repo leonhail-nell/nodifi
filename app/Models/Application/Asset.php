@@ -6,16 +6,22 @@ use App\Contracts\Nameable;
 use App\Models\Application\Concerns\ExternallyIdentifiable;
 use App\Models\Concerns\CastsEnums;
 use App\Models\Model;
-use App\Nodifi\Enum\Kinds\Asset as AssetKind;
+use App\Nodifi\Enum\Kinds;
 use App\Nodifi\Enum\Values\Frequency;
 use App\Nodifi\Enum\Values\State;
 use App\Nodifi\Support\NormalisePaymentFrequency;
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\MorphMany;
 use Illuminate\Database\Eloquent\Relations\MorphToMany;
+use Illuminate\Support\Str;
+use Illuminate\Support\Stringable;
 
+/**
+ * @property-read string $description
+ */
 class Asset extends Model implements Nameable
 {
     use CastsEnums;
@@ -187,55 +193,55 @@ class Asset extends Model implements Nameable
         return $this->morphMany(Validation::class, 'validatable');
     }
 
-    public function getAssetKindAttribute(): ?AssetKind
+    public function getAssetKindAttribute(): ?Kinds\Asset
     {
-        return $this->getEnum(AssetKind::class, $this->kind_id);
+        return $this->getEnum(Kinds\Asset::class, $this->kind_id);
     }
 
     public function isSavings(): bool
     {
         return in_array($this->kind_id, [
-            AssetKind::businessAccount(),
-            AssetKind::personalAccount(),
-            AssetKind::termDeposit(),
+            Kinds\Asset::businessAccount(),
+            Kinds\Asset::personalAccount(),
+            Kinds\Asset::termDeposit(),
         ]);
     }
 
     public function isShares(): bool
     {
         return in_array($this->kind_id, [
-            AssetKind::shares(),
-            AssetKind::businessEquity(),
-            AssetKind::managedFunds(),
-            AssetKind::goodwillOfBusiness(),
+            Kinds\Asset::shares(),
+            Kinds\Asset::businessEquity(),
+            Kinds\Asset::managedFunds(),
+            Kinds\Asset::goodwillOfBusiness(),
         ]);
     }
 
     public function isSuperannuation(): bool
     {
-        return $this->kind_id === AssetKind::superannuation()->value;
+        return $this->kind_id === Kinds\Asset::superannuation()->value;
     }
 
     public function isVehicle(): bool
     {
-        return in_array(AssetKind::tryFrom($this->kind?->parent?->name), [
-            AssetKind::vehicleMotor(),
-            AssetKind::vehicleOther(),
-            AssetKind::heavyVehicles(),
+        return in_array(Kinds\Asset::tryFrom($this->kind?->parent?->name), [
+            Kinds\Asset::vehicleMotor(),
+            Kinds\Asset::vehicleOther(),
+            Kinds\Asset::heavyVehicles(),
         ]);
     }
 
     public function isHomeContents(): bool
     {
-        return $this->kind_id === AssetKind::homeContents()->value;
+        return $this->kind_id === Kinds\Asset::homeContents()->value;
     }
 
     public function isProperty(): bool
     {
-        return in_array(AssetKind::tryFrom($this->kind_id), [
-            AssetKind::investmentProperty(),
-            AssetKind::ownerOccupied(),
-            AssetKind::propertyOwnerOccupied(),
+        return in_array(Kinds\Asset::tryFrom($this->kind_id), [
+            Kinds\Asset::investmentProperty(),
+            Kinds\Asset::ownerOccupied(),
+            Kinds\Asset::propertyOwnerOccupied(),
         ]);
     }
 
@@ -252,10 +258,10 @@ class Asset extends Model implements Nameable
     public function isOtherInvestment(): bool
     {
         return in_array($this->kind_id, [
-            AssetKind::businessEquity(),
-            AssetKind::goodwillOfBusiness(),
-            AssetKind::managedFunds(),
-            AssetKind::shares(),
+            Kinds\Asset::businessEquity(),
+            Kinds\Asset::goodwillOfBusiness(),
+            Kinds\Asset::managedFunds(),
+            Kinds\Asset::shares(),
         ]);
     }
 
@@ -269,7 +275,7 @@ class Asset extends Model implements Nameable
 
     public function isOwnerOccupied(): bool
     {
-        return $this->kind_id === AssetKind::ownerOccupied()->value;
+        return $this->kind_id === Kinds\Asset::ownerOccupied()->value;
     }
 
     public function isOutsideAustalia(): bool
@@ -290,5 +296,22 @@ class Asset extends Model implements Nameable
     public function scopeWhereNotOrphaned(Builder $query)
     {
         $query->where(fn ($query) => $query->whereHas('people', fn ($query) => $query->has('parentParts')));
+    }
+
+    protected function description(): Attribute
+    {
+        return Attribute::make(
+            get: fn () => match (true) {
+                filled($this->asset_description) => $this->asset_description,
+                $this->asset_kind?->equals(Kinds\Asset::motorVehicle()) => Str::of("{$this->year_of_manufacture} {$this->make} {$this->model}")
+                    ->squish()
+                    ->trim()
+                    ->toString(),
+                $this->isSavings() => Str::of('Savings account')
+                    ->when(filled($this->financial_institution), fn (Stringable $string) => $string->append(" ({$this->financial_institution})"))
+                    ->toString(),
+                default => $this->asset_kind?->label,
+            }
+        );
     }
 }

@@ -20,7 +20,8 @@ final class AddressesType extends DataTransferObject
         return new self([
             'address' => $business->addresses->map(fn (Address $address) => AddressType::fromAddress(
                 $address,
-                Enum\Address\AddressPurposeType::Business
+                Enum\Address\AddressPurposeType::Business,
+                startAndEndDates: $business->date_registered_abn ? StartAndEndDatesType::fromBusiness($business) : null,
             ))->values()->all(),
         ]);
     }

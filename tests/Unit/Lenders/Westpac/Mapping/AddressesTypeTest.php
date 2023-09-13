@@ -8,6 +8,7 @@ use App\Models\Application\Business;
 use App\Models\Application\Occupancy;
 use App\Models\Application\Person;
 use App\Nodifi\Enum\Values;
+use Illuminate\Support\Facades\Date;
 use Tests\Concerns\MatchesSnapshots;
 use Tests\TenantedTestCase;
 
@@ -24,18 +25,22 @@ class AddressesTypeTest extends TenantedTestCase
     /** @test */
     public function it_correctly_maps_addresses_for_a_business()
     {
-        $this->assertMatchesXmlSnapshot($this->xmlWithoutUniqueIdentifiers(
-            AddressesType::fromBusiness(
-                Business::factory()->hasAttached(Address::factory([
-                    'street_number' => '1A/262',
-                    'street_name' => 'Marion',
-                    'street_type' => 'Road',
-                    'suburb' => 'Netley',
-                    'state' => Values\State::southAustralia(),
-                    'postcode' => '5037',
-                ]))->create()
-            )->toArray()
-        ));
+        $dto = AddressesType::fromBusiness(
+            $business = Business::factory([
+                'date_registered_abn' => '2023-01-01',
+            ])->hasAttached(Address::factory([
+                'street_number' => '1A/262',
+                'street_name' => 'Marion',
+                'street_type' => 'Road',
+                'suburb' => 'Netley',
+                'state' => Values\State::southAustralia(),
+                'postcode' => '5037',
+            ]))->create()
+        );
+
+        $this->assertTrue(Date::parse('2023-01-01')->equalTo($dto->address[0]->startAndEndDates->startDate));
+
+        $this->assertMatchesXmlSnapshot($this->xmlWithoutUniqueIdentifiers($dto->toArray()));
     }
 
     /** @test */

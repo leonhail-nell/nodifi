@@ -6,6 +6,7 @@ namespace App\Lenders\Integrations\Westpac\DataTransferObjects;
 
 use App\Lenders\Integrations\Westpac\Enum;
 use App\Models\Application\Person;
+use Arr;
 use Illuminate\Support\Str;
 
 final class PersonNameType extends DataTransferObject
@@ -23,6 +24,13 @@ final class PersonNameType extends DataTransferObject
     public ?string $otherName;
 
     public ?string $alsoKnownAs;
+
+    public function __construct(array $parameters = [])
+    {
+        parent::__construct(array_merge($parameters, [
+            'otherName' => trim(Arr::get($parameters, 'otherName') ?: '') ?: 'NIL',
+        ]));
+    }
 
     public static function fromPerson(Person $person): self
     {

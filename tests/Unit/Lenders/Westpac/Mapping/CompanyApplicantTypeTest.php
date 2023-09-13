@@ -7,6 +7,7 @@ use App\Enums\YesNo;
 use App\Lenders\Integrations\Westpac\DataTransferObjects\CompanyApplicantType;
 use App\Lenders\Integrations\Westpac\Enum\ApplicantRole;
 use App\Lenders\Integrations\Westpac\Enum\ApplicantType;
+use App\Lenders\Integrations\Westpac\Enum\CompanyType\CompanyTypeName;
 use App\Models\Application\Business;
 use App\Nodifi\ModelStore;
 use Database\Seeders\Scenarios\CompanyWithPrivateMotorVehicleSale;
@@ -46,6 +47,8 @@ class CompanyApplicantTypeTest extends TenantedTestCase
         $this->assertSame('John Scenarioone', $dto->contactName);
         $this->assertSame('Director', $dto->contactJobPosition);
 
+        $this->assertSame(CompanyTypeName::PtyLtd, $dto->company->companyTypeName);
+
         $this->assertValidUlid($dto->verification->UniqueID);
         $this->assertSame(YesNo::No, $dto->verification->businessCustomer);
     }
@@ -59,6 +62,9 @@ class CompanyApplicantTypeTest extends TenantedTestCase
             $this->assertSame(ModelStore::get($business), $dto['_attributes']['UniqueID']);
             $this->assertSame('Borrower', $dto['ApplicantRole']);
             $this->assertSame('Company', $dto['ApplicantType']);
+            $this->assertSame('PtyLtd', $dto['Company']['CompanyTypeName']);
+            $this->assertSame('1/2/2015', $dto['ContactDetails']['Addresses']['Address'][0]['StartAndEndDates']['StartDate']);
+            $this->assertSame('Yes', $dto['ContactDetails']['Addresses']['Address'][0]['StartAndEndDates']['CurrentDate']);
         });
 
         $this->assertMatchesXmlSnapshot(

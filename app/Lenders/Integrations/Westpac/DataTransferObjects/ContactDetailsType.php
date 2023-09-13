@@ -45,8 +45,15 @@ final class ContactDetailsType extends DataTransferObject
 
     public static function fromBusiness(Business $business): self
     {
+        /** @var \App\Models\Application\Person|null */
+        $director = $business->directors->first()?->child;
+
         return new self([
-            'workPhone' => $business->business_phone_number ? FixedPhoneType::fromPhone($business->business_phone_number) : null,
+            'workPhone' => filled($phone = $business->business_phone_number ?: $director?->other_phone)
+                ? FixedPhoneType::fromPhone($phone)
+                : null,
+            'mobilePhone' => $director?->mobile_phone ? MobilePhoneType::fromPhone($director->mobile_phone) : null,
+            'email' => $director?->email ? EmailType::fromPerson($director) : null,
             'addresses' => $business->addresses->isNotEmpty() ? AddressesType::fromBusiness($business) : null,
         ]);
     }

@@ -15,7 +15,7 @@ final class FeesListType extends DataTransferObject
     {
         return new self([
             'fees' => [
-                FeesType::establishmentFee($loan->quoted_bank_fees),
+                FeesType::establishmentFee($loan->actual_bank_fees),
             ],
         ]);
     }

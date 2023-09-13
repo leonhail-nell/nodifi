@@ -6,10 +6,9 @@
       <Length>60</Length>
     </TotalLoanTerm>
     <InterestRate>
-      <CustomerRate>18</CustomerRate>
-      <LenderRate>18</LenderRate>
-      <BrokerageFeeAmount>0.00</BrokerageFeeAmount>
-      <BrokerageFeeNetGST>0.00</BrokerageFeeNetGST>
+      <BrokerageInputPattern>Yes</BrokerageInputPattern>
+      <BrokerageFeeAmount>1090.91</BrokerageFeeAmount>
+      <BrokerageFeeNetGST>109.09</BrokerageFeeNetGST>
     </InterestRate>
     <FeesList>
       <Fees>

@@ -28,9 +28,8 @@ class UpdateBrandForTenantTest extends TestCase
             'tenancy.delete_database_after_tenant_deletion' => true,
         ]);
 
-        $this->tenant = Tenant::create([
+        $this->tenant = Tenant::firstOrCreate([
             'id' => 'testing'.ParallelTesting::token(),
-            'name' => 'Tenant Key',
         ]);
 
         $this->beforeApplicationDestroyed(fn () => $this->tenant->delete());

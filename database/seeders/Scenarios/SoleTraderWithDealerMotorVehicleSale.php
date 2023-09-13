@@ -28,11 +28,11 @@ class SoleTraderWithDealerMotorVehicleSale extends SubmissionScenarioSeeder
                 'quoted_term_months' => 60,
                 'customer_discount_rate' => 11.70751209,
                 'actual_writing_rate' => 10,
-                'quoted_broker_fee' => 4020,
+                'actual_broker_commission_inc_gst' => 4020,
                 'requested_payment_frequency' => Frequency::monthly(),
                 'requested_required_loan_amount' => 100_500,
-                'quoted_bank_fees' => 450,
-                'quoted_monthly_payments' => 2220.74111322,
+                'actual_bank_fees' => 450,
+                'quoted_monthly_payments' => 2220.74,
             ])
         );
     }

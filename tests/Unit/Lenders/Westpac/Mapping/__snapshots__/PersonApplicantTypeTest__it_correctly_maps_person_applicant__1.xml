@@ -75,6 +75,7 @@
     <FirstName>Jane</FirstName>
     <MiddleName>Test</MiddleName>
     <Surname>Doe</Surname>
+    <OtherName>NIL</OtherName>
   </PersonName>
   <Sex>Female</Sex>
   <Verification>

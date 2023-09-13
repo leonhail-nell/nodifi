@@ -25,18 +25,18 @@ class IndividualTrusteeWithYellowGoods extends SubmissionScenarioSeeder
                 'sale_type' => (string) Values\SaleType::dealer(),
                 'finance_for_business_purposes' => YesNo::Yes->value,
                 'customer_discount_rate' => 18,
-                'quoted_broker_fee' => 990,
+                'actual_broker_commission_inc_gst' => 990,
                 'quoted_term_months' => 60,
-                'quoted_bank_fees' => 482,
+                'actual_bank_fees' => 482,
                 'quoted_monthly_payments' => 441.28,
                 'quoted_payment_terms' => (string) Values\PaymentTerm::inArrears(),
                 'quoted_naf' => 18_199,
                 'quoted_balloon' => 0,
                 'quoted_base_rate' => 8.94,
                 'quoted_customer_rate' => 14.94,
-                'quoted_broker_commission_inc_gst' => 2728.86,
                 'quoted_account_fee' => 8.9,
                 'requested_payment_frequency' => (string) Values\Frequency::monthly(),
+                'actual_broker_commission_inc_gst' => 2_732.4,
             ])
         );
     }
