@@ -7,9 +7,7 @@ use App\Models\Application\Income;
 use App\Models\Application\Person;
 use App\Nodifi\Enum\Kinds\Income as IncomeKind;
 use CloudCreativity\LaravelJsonApi\Testing\MakesJsonApiRequests;
-use Illuminate\Http\Response;
 use Illuminate\Support\Facades\Date;
-use Laravel\Passport\Passport;
 use Tests\TenantedTestCase;
 
 class IncomeTest extends TenantedTestCase
@@ -222,31 +220,6 @@ class IncomeTest extends TenantedTestCase
         $this->assertSame($expectedMonths, $income->months_active);
     }
 
-    /** @test */
-    public function it_accepts_abn_null_values(): void
-    {
-        Passport::actingAs($this->resolveActor('admin'));
-
-        $application = Application::factory()->create();
-
-        $this
-            ->withResourceType('incomes')
-            ->doCreate([
-                'type' => 'incomes',
-                'attributes' => [
-                    'abn' => null,
-                ],
-                'relationships' => [
-                    'application' => [
-                        'data' => [
-                            'type' => 'applications',
-                            'id' => (string) $application->getKey(),
-                        ],
-                    ],
-                ],
-            ])->assertStatus(Response::HTTP_CREATED);
-    }
-
     /**
      * @test
      *
@@ -269,6 +242,28 @@ class IncomeTest extends TenantedTestCase
             ->create();
 
         $this->assertSame($assertion, $income->isApplicantOwner());
+    }
+
+    /**
+     * @test
+     *
+     * @dataProvider abnProvider
+     */
+    public function it_correctly_sets_abn(string $abn)
+    {
+        $this->assertSame('89105230019', Income::factory()->create(['abn' => $abn])->abn);
+    }
+
+    /**
+     * @test
+     *
+     * @dataProvider abnProvider
+     */
+    public function it_formats_existing_abn_records(string $abn)
+    {
+        $this->assertSame('89105230019', Income::make()->setRawAttributes([
+            'abn' => $abn,
+        ])->abn);
     }
 
     public function employerContactPhone(): array
@@ -324,5 +319,14 @@ class IncomeTest extends TenantedTestCase
             'NBS' => ['nonBorrowingSpouse', false],
             'Secondary Applicant' => ['nonPrimaryApplicant', true],
         ];
+    }
+
+    public function abnProvider(): iterable
+    {
+        yield 'No spaces' => ['89105230019'];
+        yield 'With spaces in between' => ['89 105 230 019'];
+        yield 'With front spaces' => [' 89 105230019'];
+        yield 'With back spaces' => ['89 105230 019 '];
+        yield 'With non-numeric values' => [' ab89 cde 105 fg230 019hi j'];
     }
 }

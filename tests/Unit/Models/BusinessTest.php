@@ -7,9 +7,7 @@ use App\Models\Application\Business;
 use App\Models\Application\Part;
 use App\Models\Application\Person;
 use CloudCreativity\LaravelJsonApi\Testing\MakesJsonApiRequests;
-use Illuminate\Http\Response;
 use Illuminate\Support\Collection;
-use Laravel\Passport\Passport;
 use Tests\TenantedTestCase;
 
 class BusinessTest extends TenantedTestCase
@@ -40,31 +38,6 @@ class BusinessTest extends TenantedTestCase
         $this->assertNull(
             Business::primaryBusiness()->firstWhere('id', $business->id)
         );
-    }
-
-    /** @test */
-    public function it_accepts_abn_null_values(): void
-    {
-        Passport::actingAs($this->resolveActor('admin'));
-
-        $application = Application::factory()->create();
-
-        $this
-            ->withResourceType('businesses')
-            ->doCreate([
-                'type' => 'businesses',
-                'attributes' => [
-                    'abn-number' => null,
-                ],
-                'relationships' => [
-                    'application' => [
-                        'data' => [
-                            'type' => 'applications',
-                            'id' => (string) $application->getKey(),
-                        ],
-                    ],
-                ],
-            ])->assertStatus(Response::HTTP_CREATED);
     }
 
     /** @test */
@@ -101,5 +74,46 @@ class BusinessTest extends TenantedTestCase
                 return $part->child_partable->name() === 'Daniella Pick';
             }));
         });
+    }
+
+    /**
+     * @test
+     *
+     * @dataProvider abnProvider
+     */
+    public function it_correctly_sets_abn_number(string $abn)
+    {
+        $this->assertSame('89105230019', Business::factory()->create(['abn_number' => $abn])->abn_number);
+    }
+
+    /**
+     * @test
+     *
+     * @dataProvider abnProvider
+     */
+    public function it_correctly_sets_previous_abn(string $abn)
+    {
+        $this->assertSame('89105230019', Business::factory()->create(['previous_abn' => $abn])->previous_abn);
+    }
+
+    /** @test */
+    public function it_formats_existing_abn_records()
+    {
+        $business = Business::make()->setRawAttributes([
+            'abn_number' => '89 105 230 019',
+            'previous_abn' => ' 89 abc105 230def 019 ',
+        ]);
+
+        $this->assertSame('89105230019', $business->abn_number);
+        $this->assertSame('89105230019', $business->previous_abn);
+    }
+
+    public function abnProvider(): iterable
+    {
+        yield 'No spaces' => ['89105230019'];
+        yield 'With spaces in between' => ['89 105 230 019'];
+        yield 'With front spaces' => [' 89 105230019'];
+        yield 'With back spaces' => ['89 105230 019 '];
+        yield 'With non-numeric values' => [' ab89 cde 105 fg230 019hi j'];
     }
 }

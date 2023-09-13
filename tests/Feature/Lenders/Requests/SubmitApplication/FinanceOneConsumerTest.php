@@ -69,7 +69,7 @@ class FinanceOneConsumerTest extends TenantedTestCase
                 'end_date' => null,
                 'business_name' => 'Buss',
                 'nature_of_business' => 'IT',
-                'abn' => '44519056',
+                'abn' => '89105230019',
             ])
         )->application()->associate($application)->save();
 

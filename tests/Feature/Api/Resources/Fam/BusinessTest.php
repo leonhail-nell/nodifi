@@ -165,4 +165,29 @@ class BusinessTest extends TenantedTestCase
             EnumAssertions::assertSameEnum(IndustryType::mining(), $business->lender->pepper->industry);
         });
     }
+
+    /** @test */
+    public function it_accepts_abn_null_values(): void
+    {
+        Passport::actingAs($this->resolveActor('admin'));
+
+        $application = Application::factory()->create();
+
+        $this
+            ->withResourceType('businesses')
+            ->doCreate([
+                'type' => 'businesses',
+                'attributes' => [
+                    'abn-number' => null,
+                ],
+                'relationships' => [
+                    'application' => [
+                        'data' => [
+                            'type' => 'applications',
+                            'id' => (string) $application->getKey(),
+                        ],
+                    ],
+                ],
+            ])->assertStatus(Response::HTTP_CREATED);
+    }
 }

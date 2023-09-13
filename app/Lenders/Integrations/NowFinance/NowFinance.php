@@ -163,7 +163,7 @@ trait NowFinance
                 $details[$prefix.$situation.'employment_status'] = $employmentStatus;
 
                 if ($employmentStatus == 'self_employed') {
-                    $details[$prefix.$situation.'employer_australian_business_number'] = Str::replace(' ', '', $income->abn);
+                    $details[$prefix.$situation.'employer_australian_business_number'] = $income->abn;
                     $details[$prefix.$situation.'job_description'] = $income->nature_of_business ?: '';
                     $details[$prefix.$situation.'employer_name'] = $income->business_name ?: '';
                 } else {

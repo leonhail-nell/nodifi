@@ -28,8 +28,8 @@ class PartnershipTypesTest extends TenantedTestCase
                     Business::factory([
                         'kind_id' => Kinds\Business::partnership(),
                         'business_legal_name' => 'A Test Business',
-                        'abn_number' => '12345678901',
-                        'acn_number' => '345678901',
+                        'abn_number' => '89105230019',
+                        'acn_number' => '105230019',
                         'date_registered_abn' => '2023-01-01',
                         'gst_registered' => 'No',
                     ])
@@ -47,8 +47,8 @@ class PartnershipTypesTest extends TenantedTestCase
                     Business::factory([
                         'kind_id' => Kinds\Business::partnership(),
                         'business_legal_name' => 'A Test Partnership',
-                        'abn_number' => '12345678901',
-                        'acn_number' => '345678901',
+                        'abn_number' => '89105230019',
+                        'acn_number' => '105230019',
                         'date_registered_abn' => '2023-01-01',
                         'gst_registered' => 'No',
                     ])
@@ -57,8 +57,8 @@ class PartnershipTypesTest extends TenantedTestCase
                     Business::factory([
                         'kind_id' => Kinds\Business::company(),
                         'business_legal_name' => 'A Test Company',
-                        'abn_number' => '23456789012',
-                        'acn_number' => '456789012',
+                        'abn_number' => '70671015857',
+                        'acn_number' => '671015857',
                         'date_registered_abn' => '2022-01-01',
                         'gst_registered' => 'No',
                     ])
@@ -69,8 +69,8 @@ class PartnershipTypesTest extends TenantedTestCase
         $this->assertCount(1, $dto['Partnership']);
 
         $this->assertSame('A Test Partnership', $dto['Partnership'][0]['PartnershipName']);
-        $this->assertSame('12345678901', $dto['Partnership'][0]['CompanyNumber']['ABN']);
-        $this->assertSame('345678901', $dto['Partnership'][0]['CompanyNumber']['ACN']);
+        $this->assertSame('89105230019', $dto['Partnership'][0]['CompanyNumber']['ABN']);
+        $this->assertSame('105230019', $dto['Partnership'][0]['CompanyNumber']['ACN']);
         $this->assertSame('1/1/2023', $dto['Partnership'][0]['CompanyNumber']['DateABNRegistered']);
         $this->assertSame('No', $dto['Partnership'][0]['OrgRegisteredForGST']);
     }

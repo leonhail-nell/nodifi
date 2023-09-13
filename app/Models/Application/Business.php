@@ -16,6 +16,8 @@ use Illuminate\Database\Eloquent\Relations\MorphToMany;
 use Illuminate\Support\Str;
 
 /**
+ * @property string|null $abn_number
+ * @property string|null $previous_abn
  * @property \App\DataTransferObjects\Lender\Business $lender
  */
 class Business extends Model
@@ -283,6 +285,22 @@ class Business extends Model
 
     public function hasABNorACN(): bool
     {
-        return Str::of($this->abn_number)->isNotEmpty() || Str::of($this->acn_number)->isNotEmpty();
+        return Str::of(data_get($this->attributes, 'abn_number'))->isNotEmpty() || Str::of($this->acn_number)->isNotEmpty();
+    }
+
+    protected function abnNumber(): Attribute
+    {
+        return Attribute::make(
+            get: fn ($abn) => Str::of($abn)->toAbn()->toString() ?: null,
+            set: fn ($abn) => Str::of($abn)->toAbn()->toString() ?: null
+        );
+    }
+
+    protected function previousAbn(): Attribute
+    {
+        return Attribute::make(
+            get: fn ($abn) => Str::of($abn)->toAbn()->toString() ?: null,
+            set: fn ($abn) => Str::of($abn)->toAbn()->toString() ?: null
+        );
     }
 }

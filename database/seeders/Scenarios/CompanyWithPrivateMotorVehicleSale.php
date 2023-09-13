@@ -191,7 +191,7 @@ class CompanyWithPrivateMotorVehicleSale extends SubmissionScenarioSeeder
             'employment_job_status' => (string) Values\EmploymentJobStatus::selfEmployedSoleTrader(),
             'income_situation' => (string) Values\IncomeSituation::current(),
             'business_name' => 'Johns Construction',
-            'abn' => '45654345654',
+            'abn' => '89105230019',
             'job_title' => 'Accommodation',
             'start_date' => '2018-03-01',
             'end_date' => null,

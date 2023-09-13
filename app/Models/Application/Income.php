@@ -19,6 +19,7 @@ use Illuminate\Support\Facades\Date;
 use Illuminate\Support\Str;
 
 /**
+ * @property string|null $abn
  * @property \App\DataTransferObjects\Lender\Income $lender
  */
 class Income extends Model
@@ -389,5 +390,13 @@ class Income extends Model
     public function isApplicantOwner(): bool
     {
         return $this->people->filter->isApplicant()->isNotEmpty();
+    }
+
+    protected function abn(): Attribute
+    {
+        return Attribute::make(
+            get: fn ($abn) => Str::of($abn)->toAbn()->toString() ?: null,
+            set: fn ($abn) => Str::of($abn)->toAbn()->toString() ?: null
+        );
     }
 }

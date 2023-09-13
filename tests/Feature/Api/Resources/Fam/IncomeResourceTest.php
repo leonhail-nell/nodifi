@@ -5,6 +5,7 @@ namespace Tests\Feature\Api\Resources\Fam;
 use App\Models\Application\Application;
 use App\Models\Application\Income;
 use CloudCreativity\LaravelJsonApi\Testing\MakesJsonApiRequests;
+use Illuminate\Http\Response;
 use Laravel\Passport\Passport;
 use Tests\TenantedTestCase;
 
@@ -137,5 +138,30 @@ class IncomeResourceTest extends TenantedTestCase
             ->withResourceType('incomes')
             ->doDelete($income->getKey())
             ->assertStatus(204);
+    }
+
+    /** @test */
+    public function it_accepts_abn_null_values(): void
+    {
+        Passport::actingAs($this->resolveActor('admin'));
+
+        $application = Application::factory()->create();
+
+        $this
+            ->withResourceType('incomes')
+            ->doCreate([
+                'type' => 'incomes',
+                'attributes' => [
+                    'abn' => null,
+                ],
+                'relationships' => [
+                    'application' => [
+                        'data' => [
+                            'type' => 'applications',
+                            'id' => (string) $application->getKey(),
+                        ],
+                    ],
+                ],
+            ])->assertStatus(Response::HTTP_CREATED);
     }
 }

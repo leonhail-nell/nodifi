@@ -23,8 +23,8 @@ class PartnershipTypeTest extends TenantedTestCase
         $this->assertMatchesXmlSnapshot($this->xmlWithoutUniqueIdentifiers(
             PartnershipType::fromBusiness(Business::factory()->make([
                 'business_legal_name' => 'A Test Business',
-                'abn_number' => '12345678901',
-                'acn_number' => '345678901',
+                'abn_number' => '89105230019',
+                'acn_number' => '105230019',
                 'date_registered_abn' => '2023-01-01',
                 'gst_registered' => 'No',
             ]))->toArray()
@@ -36,14 +36,14 @@ class PartnershipTypeTest extends TenantedTestCase
     {
         $dto = PartnershipType::fromBusiness(Business::factory()->make([
             'business_legal_name' => 'A Test Business',
-            'abn_number' => '12345678901',
-            'acn_number' => '345678901',
+            'abn_number' => '89105230019',
+            'acn_number' => '105230019',
             'date_registered_abn' => '2023-01-01',
         ]))->toArray();
 
         $this->assertSame('A Test Business', $dto['PartnershipName']);
-        $this->assertSame('12345678901', $dto['CompanyNumber']['ABN']);
-        $this->assertSame('345678901', $dto['CompanyNumber']['ACN']);
+        $this->assertSame('89105230019', $dto['CompanyNumber']['ABN']);
+        $this->assertSame('105230019', $dto['CompanyNumber']['ACN']);
         $this->assertSame('1/1/2023', $dto['CompanyNumber']['DateABNRegistered']);
     }
 }

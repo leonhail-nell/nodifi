@@ -98,6 +98,23 @@ class StringableTest extends TestCase
         $this->assertSame('AUS', $string->toCountryCode()->__toString());
     }
 
+    /** @test */
+    public function it_handles_abn_conversion()
+    {
+        $this->assertSame('89105230019', Str::of('89 105 230 019')->toAbn()->toString());
+        $this->assertSame('89105230019', Str::of('89105230019')->toAbn()->toString());
+        $this->assertSame('89105230019', Str::of(' 89 105 230 019 ')->toAbn()->toString());
+        $this->assertSame('89105230019', Str::of('89 105 230 019 ')->toAbn()->toString());
+        $this->assertSame('89105230019', Str::of('abc89 105 230 019 xyz')->toAbn()->toString());
+        $this->assertSame('89105230019', Str::of('89 abc 105 230  xyz 019')->toAbn()->toString());
+
+        $this->assertSame('', Str::of('abc123')->toAbn()->toString());
+        $this->assertSame('', Str::of('90 105 230 019')->toAbn()->toString());
+        $this->assertSame('', Str::of('105 230 019')->toAbn()->toString());
+        $this->assertSame('', Str::of(' 90 105 230 019 ')->toAbn()->toString());
+        $this->assertSame('', Str::of('ab 90 cd105 ef 230 019g hi')->toAbn()->toString());
+    }
+
     public function phoneNumberProvider(): array
     {
         return [
