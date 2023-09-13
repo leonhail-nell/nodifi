@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Documents\DataTransferObjects;
 
 use App\Data\Groups\GroupSettingsData;
+use Illuminate\Http\Response;
 
 readonly class Top6
 {
@@ -20,6 +21,12 @@ readonly class Top6
 
     public static function fromSettings(GroupSettingsData $settings): self
     {
+        abort_unless(
+            count($settings->lenders->topSix) === 6,
+            Response::HTTP_UNPROCESSABLE_ENTITY,
+            'Top 6 lenders have not been set.',
+        );
+
         return new static(
             ...array_map(fn ($lender) => new Lender($lender), $settings->lenders->topSix)
         );

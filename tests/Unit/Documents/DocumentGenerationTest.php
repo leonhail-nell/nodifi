@@ -2,6 +2,7 @@
 
 namespace Tests\Unit\Documents;
 
+use App\Data\Groups\GroupSettingsData;
 use App\Documents\CreditGuideAndQuote;
 use App\Documents\CreditProposalDisclosureDocument;
 use App\Documents\DataTransferObjects\Aggregator;
@@ -15,6 +16,7 @@ use App\Documents\PrivacyDisclosure;
 use Ramsey\Uuid\Uuid;
 use RuntimeException;
 use SplFileInfo;
+use Symfony\Component\HttpKernel\Exception\HttpException;
 use Tests\TestCase;
 
 /**
@@ -194,5 +196,28 @@ class DocumentGenerationTest extends TestCase
         $this->assertIsString($creditProposalDisclosureDocument->contents());
 
         $this->assertFileExists($filename);
+    }
+
+    /**
+     * @test
+     *
+     * @dataProvider top6LendersProvider
+     */
+    public function it_throws_exception_if_top_6_lenders_are_not_set(array $lenders)
+    {
+        $this->expectException(HttpException::class);
+
+        Top6::fromSettings(GroupSettingsData::fromArray([
+            'lenders' => $lenders,
+        ]));
+    }
+
+    public function top6LendersProvider(): array
+    {
+        return [
+            'Empty set' => [[]],
+            'Not enough' => [['First', 'Second', 'Third']],
+            'Too many' => [['First', 'Second', 'Third', 'Fourth', 'Fifth', 'Sixth', 'Sevent']],
+        ];
     }
 }
