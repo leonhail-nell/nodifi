@@ -11,6 +11,9 @@ use App\Models\Application\Application;
 use Illuminate\Support\Collection;
 use Tests\TenantedTestCase;
 
+/**
+ * @group Applications
+ */
 class GetSelectedRoleTest extends TenantedTestCase
 {
     private GetSelectedRole $action;

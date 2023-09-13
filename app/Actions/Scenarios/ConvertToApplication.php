@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Actions\Scenarios;
 
+use App\Exceptions\ScenarioException;
 use App\Http\Requests\Pages\Scenarios\ConvertToApplicationRequest;
 use App\Models\Application\Application;
 use App\Nodifi\Enum\Kinds\Part;

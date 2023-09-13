@@ -268,7 +268,6 @@ class ApplicationController extends Controller
 
     public function services(Application $application)
     {
-
         $application->load([
             'people.kind',
             'people.parentParts.kind',
@@ -301,5 +300,4 @@ class ApplicationController extends Controller
                 ->put('loan', LoanData::from($application->loan)),
         ]);
     }
-
 }

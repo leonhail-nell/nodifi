@@ -5,8 +5,8 @@ declare(strict_types=1);
 namespace Tests\Feature\Actions\Scenarios;
 
 use App\Actions\Scenarios\ConvertToApplication;
-use App\Actions\Scenarios\ScenarioException;
 use App\Enums\YesNo;
+use App\Exceptions\ScenarioException;
 use App\Http\Requests\Pages\Scenarios\ConvertToApplicationRequest;
 use App\Models\Application\Application;
 use App\Nodifi\Enum\Kinds\Business;

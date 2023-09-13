@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ApplicationsTable, Page } from '@/Components';
+import { ApplicationDropdownMenu, ApplicationsTable, Page } from '@/Components';
 import type { Paginator } from '@/Types';
 
 defineProps<{
@@ -10,6 +10,10 @@ defineProps<{
 
 <template>
   <Page title="Lost Applications" tab="Lost">
-    <ApplicationsTable hide-archived :applications="applications" :users="users" />
+    <ApplicationsTable hide-archived :applications="applications" :users="users">
+      <template #menu="data">
+        <ApplicationDropdownMenu :application="data.application" />
+      </template>
+    </ApplicationsTable>
   </Page>
 </template>

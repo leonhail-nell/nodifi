@@ -1,5 +1,6 @@
 import AddressHistory from './AddressHistory.vue';
 import ApplicationActions from './ApplicationActions.vue';
+import ApplicationDropdownMenu from './ApplicationDropdownMenu.vue';
 import AssetsTable from './AssetsTable.vue';
 import BasicDetails from './BasicDetails.vue';
 import CompanyDetails from './CompanyDetails.vue';
@@ -28,4 +29,5 @@ export {
   ShareholdersTable,
   CompanyDetails,
   RoleCard,
+  ApplicationDropdownMenu,
 };

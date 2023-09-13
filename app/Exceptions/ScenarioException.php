@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace App\Actions\Scenarios;
+namespace App\Exceptions;
 
 use App\Models\Application\Application;
 use Exception;
