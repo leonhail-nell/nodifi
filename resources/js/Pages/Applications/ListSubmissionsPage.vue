@@ -1,9 +1,11 @@
 <script setup lang="ts">
-import { ApplicationCard, Filters, Page } from '@/Components';
+import { ApplicationCard, Filters, PageContainer, Tabs, Title } from '@/Components';
 import { useErrors, useInertiaReloads } from '@/Composables';
+import { MyAppsPages } from '@/Constants';
+import { route } from 'momentum-trail';
 import Badge from 'primevue/badge';
 import Button from 'primevue/button';
-import { computed, onMounted } from 'vue';
+import { computed, onMounted, ref } from 'vue';
 
 const props = defineProps<{
   reviewApplications: Array<App.Data.Applications.ApplicationListData>;
@@ -72,6 +74,16 @@ const { reload, data } = useInertiaReloads<{
   user: undefined,
 });
 
+const tabs = ref([
+  { label: MyAppsPages.Scenarios, route: route('inertia.scenarios.index') },
+  { label: MyAppsPages.Quotes, route: route('inertia.quotes.index') },
+  { label: MyAppsPages.Drafts, route: route('inertia.applications.drafts') },
+  { label: MyAppsPages.Submissions, route: route('inertia.applications.submissions') },
+  { label: MyAppsPages.Settled, route: route('inertia.applications.settled') },
+  { label: MyAppsPages.Lost, route: route('inertia.applications.lost') },
+  { label: MyAppsPages.Archived, route: route('inertia.applications.archived') },
+]);
+
 onMounted(() => toastErrors());
 
 function onFilterName(name: string) {
@@ -97,49 +109,44 @@ function onLoadMore(column: 'review' | 'submitted' | 'approved' | 'committed') {
 </script>
 
 <template>
-  <Page title="Submissions" tab="Submissions">
+  <Head title="Submissions" />
+
+  <PageContainer>
+    <Title page="MyApps" sub-page="Submissions" />
+
+    <Tabs :tabs="tabs" selected="Submissions" />
+
     <div class="flex h-full flex-col">
-      <div class="flex-initial">
-        <div class="grid grid-cols-6 gap-6 md:grid-cols-12">
-          <div class="col-span-12">
-            <div class="border-y border-gray-200 bg-gray-50 p-4">
-              <Filters
-                :users="users"
-                :default-name-filter="data.filter"
-                :default-user-filter="data.user"
-                @filtered-name="onFilterName"
-                @filtered-user="onFilterUser"
-                @filters-cleared="onClearFilter"
-              />
+      <Filters
+        :users="users"
+        :default-name-filter="data.filter"
+        :default-user-filter="data.user"
+        @filtered-name="onFilterName"
+        @filtered-user="onFilterUser"
+        @filters-cleared="onClearFilter"
+      />
+
+      <div class="grid h-full grid-cols-4 gap-4">
+        <div v-for="(column, name) in columns" :key="name">
+          <div class="mt-5 flex flex-col gap-y-4 rounded-md bg-slate-200 p-4">
+            <div class="flex items-center justify-between">
+              <p class="font-bold">{{ column.title }}</p>
+              <Badge class="ml-1" severity="primary" :value="column.total" />
             </div>
-            <div
-              class="mb-4 grid grid-cols-4 items-center justify-center gap-4 border-y border-gray-200 bg-gray-50 py-6 text-center text-xl font-bold"
-            >
-              <div v-for="(column, name) in columns" :key="name" class="flex items-center justify-center">
-                {{ column.title }}
-                <Badge class="ml-1" severity="primary" :value="column.total" />
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div class="flex-auto overflow-auto">
-        <div class="grid grid-cols-4 gap-4">
-          <div v-for="(column, name) in columns" class="grid grid-cols-1 gap-4" :key="name">
-            <div class="">
+            <div class="h-full overflow-auto">
               <ApplicationCard
                 class="mb-4"
                 v-for="application in column.data"
                 :application="application"
                 :key="application.id"
               />
-              <div v-if="Number(data[name]) < column.total" class="my-8 flex justify-center">
-                <Button @click="() => onLoadMore(name)" rounded raised size="small" label="Load More" />
-              </div>
             </div>
+          </div>
+          <div v-if="Number(data[name]) < column.total" class="my-8 flex justify-center">
+            <Button @click="() => onLoadMore(name)" rounded raised size="small" label="Load More" />
           </div>
         </div>
       </div>
     </div>
-  </Page>
+  </PageContainer>
 </template>

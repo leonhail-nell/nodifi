@@ -31,7 +31,7 @@ defineEmits<{
 
 <template>
   <div
-    class="group relative mt-7 min-h-64 min-w-72 cursor-pointer rounded-xl bg-white px-6 pb-6 pt-8 text-white shadow-md transition-all"
+    class="group relative mt-7 min-h-64 min-w-72 cursor-pointer rounded-xl border border-gray-200 px-6 pb-6 pt-8 text-white transition-all"
   >
     <div class="flex h-full select-none flex-col">
       <div class="p-4">

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { GroupLogo, GroupSelect, SettingsTabs } from '@/Components';
+import { GroupLogo, GroupSelect, PageContainer, SettingsTabs } from '@/Components';
 import { Title } from '@/Components/Common/Page';
 import { useSharedData } from '@/Composables';
 import { UserSettingsPages } from '@/Constants/Settings';
@@ -207,66 +207,313 @@ async function onUpdateWidgetSettings() {
 </script>
 
 <template>
-  <div>
-    <Head title="Group Settings" />
+  <Head title="Group Settings" />
 
-    <div class="grid grid-cols-6 gap-6 md:grid-cols-12">
-      <Title page="Settings" sub-page="Group" />
+  <PageContainer>
+    <Title page="Settings" sub-page="Group" />
 
-      <div class="col-span-12 mb-10 rounded-md bg-white p-6 drop-shadow-md">
-        <SettingsTabs :selected="UserSettingsPages.Group" />
+    <SettingsTabs :selected="UserSettingsPages.Group" />
 
-        <div
-          class="mx-auto grid max-w-6xl grid-cols-1 gap-x-8 gap-y-10 divide-y divide-gray-100 px-4 pt-6 sm:px-6 md:grid-cols-4 lg:px-8"
-        >
-          <!-- SELECT A GROUP -->
-          <div class="col-span-4 grid max-w-7xl grid-cols-1 gap-x-8 gap-y-6 px-4 py-12 sm:px-6 md:grid-cols-3 lg:px-8">
-            <div>
-              <h2 class="text-base font-semibold leading-7 text-black">Select Group</h2>
-              <p class="mt-1 text-sm leading-6 text-gray-400">
-                The settings will be applied for all users associated with the group.
-              </p>
-            </div>
+    <div class="mx-auto grid grid-cols-1 gap-y-6 divide-y divide-gray-100 md:grid-cols-4">
+      <!-- SELECT A GROUP -->
+      <div class="col-span-4 grid max-w-7xl grid-cols-1 gap-x-8 gap-y-6 px-4 py-12 sm:px-6 md:grid-cols-3 lg:px-8">
+        <div>
+          <h2 class="text-base font-semibold leading-7 text-black">Select Group</h2>
+          <p class="mt-1 text-sm leading-6 text-gray-400">
+            The settings will be applied for all users associated with the group.
+          </p>
+        </div>
 
-            <div class="md:col-span-2">
-              <div class="mb-6 text-sm font-medium leading-6 text-gray-900">
-                Currently selected group: <span id="groupSettingsSelectedGroup">{{ group.name }}</span>
-              </div>
-              <div class="mb-2 text-sm font-medium leading-6 text-gray-900">Select a different group:</div>
-              <GroupSelect
-                id="groupSettingsSelectGroupInput"
-                v-model="selectedGroup"
-                @update:model-value="onSelectGroup"
+        <div class="md:col-span-2">
+          <div class="mb-6 text-sm font-medium leading-6 text-gray-900">
+            Currently selected group: <span id="groupSettingsSelectedGroup">{{ group.name }}</span>
+          </div>
+          <div class="mb-2 text-sm font-medium leading-6 text-gray-900">Select a different group:</div>
+          <GroupSelect id="groupSettingsSelectGroupInput" v-model="selectedGroup" @update:model-value="onSelectGroup" />
+        </div>
+      </div>
+
+      <!-- TOP SIX LENDERS -->
+      <div class="col-span-4 grid max-w-7xl grid-cols-1 gap-x-8 gap-y-6 px-4 py-12 sm:px-6 md:grid-cols-3 lg:px-8">
+        <div>
+          <h2 class="text-base font-semibold leading-7 text-black">Top Six Lenders</h2>
+          <p class="mt-1 text-sm leading-6 text-gray-400">
+            Pick your top six lenders to be displayed on compliance documents.
+          </p>
+        </div>
+
+        <div class="md:col-span-2">
+          <MultiSelect
+            filter
+            v-model="topSixLendersForm.lenders"
+            display="chip"
+            :options="sortBy(lenders, ['name'])"
+            option-label="name"
+            placeholder="Select Lender"
+            :max-selected-labels="6"
+            :selection-limit="6"
+            :show-toggle-all="false"
+            class="w-full"
+            :class="[vTopSixLendersForm.lenders.$errors[0]?.$message && 'p-invalid']"
+          />
+          <small class="p-error mt-2" id="preferred-lenders-error">{{
+            vTopSixLendersForm.lenders.$errors[0]?.$message || '&nbsp;'
+          }}</small>
+        </div>
+
+        <div class="col-span-full">
+          <div class="col-span-3 flex flex-row-reverse">
+            <div class="flex gap-x-4">
+              <Button
+                :disabled="isLoading"
+                class="!ml-auto"
+                outline
+                plain
+                label="Save Lenders"
+                @click="onSaveLenders"
               />
             </div>
           </div>
+        </div>
+      </div>
 
-          <!-- TOP SIX LENDERS -->
-          <div class="col-span-4 grid max-w-7xl grid-cols-1 gap-x-8 gap-y-6 px-4 py-12 sm:px-6 md:grid-cols-3 lg:px-8">
-            <div>
-              <h2 class="text-base font-semibold leading-7 text-black">Top Six Lenders</h2>
-              <p class="mt-1 text-sm leading-6 text-gray-400">
-                Pick your top six lenders to be displayed on compliance documents.
-              </p>
+      <!-- GROUP COLOUR SETTINGS -->
+      <div class="col-span-4 grid max-w-7xl grid-cols-1 gap-x-8 gap-y-6 px-4 py-12 sm:px-6 md:grid-cols-3 lg:px-8">
+        <div>
+          <h2 class="text-base font-semibold leading-7 text-black">Colour Settings</h2>
+          <p class="mt-1 text-sm leading-6 text-gray-400">
+            Update your theme colours for all users associated with the selected group.
+          </p>
+        </div>
+
+        <div class="md:col-span-2">
+          <div class="grid grid-cols-1 gap-x-6 gap-y-8 sm:grid-cols-3">
+            <div class="col-span-full">
+              <label class="block text-sm font-medium leading-6 text-black">Primary Colour</label>
+              <div class="col-span-3 mt-2 flex items-end">
+                <div class="flex flex-col">
+                  <InputMask
+                    v-model="themeForm.primary_colour"
+                    :class="[vTheme.primary_colour.$errors[0]?.$message && 'p-invalid']"
+                    mask="#******"
+                    slot-char=" "
+                    :auto-clear="false"
+                    @blur="vTheme.primary_colour.$touch"
+                  ></InputMask>
+                  <small class="p-error" id="select-group-error">{{
+                    vTheme.primary_colour.$errors[0]?.$message || '&nbsp;'
+                  }}</small>
+                </div>
+                <ColorPicker class="ml-4 mt-2 self-start" v-model="themeForm.primary_colour" />
+              </div>
             </div>
 
-            <div class="md:col-span-2">
-              <MultiSelect
-                filter
-                v-model="topSixLendersForm.lenders"
-                display="chip"
-                :options="sortBy(lenders, ['name'])"
-                option-label="name"
-                placeholder="Select Lender"
-                :max-selected-labels="6"
-                :selection-limit="6"
-                :show-toggle-all="false"
-                class="w-full"
-                :class="[vTopSixLendersForm.lenders.$errors[0]?.$message && 'p-invalid']"
-              />
-              <small class="p-error mt-2" id="preferred-lenders-error">{{
-                vTopSixLendersForm.lenders.$errors[0]?.$message || '&nbsp;'
-              }}</small>
+            <div class="col-span-full">
+              <label class="block text-sm font-medium leading-6 text-black">Secondary Colour</label>
+              <div class="col-span-2 mt-2 flex items-end">
+                <div class="flex flex-col">
+                  <InputMask
+                    v-model="themeForm.secondary_colour"
+                    :class="[vTheme.secondary_colour.$errors[0]?.$message && 'p-invalid']"
+                    mask="#******"
+                    slot-char=" "
+                    :auto-clear="false"
+                    @blur="vTheme.secondary_colour.$touch"
+                  ></InputMask>
+                  <small class="p-error" id="select-group-error">{{
+                    vTheme.secondary_colour.$errors[0]?.$message || '&nbsp;'
+                  }}</small>
+                </div>
+                <ColorPicker class="ml-4 mt-2 self-start" v-model="themeForm.secondary_colour" />
+              </div>
+            </div>
+
+            <div class="col-span-full">
+              <label class="block text-sm font-medium leading-6 text-black">Tertiary Colour</label>
+              <div class="col-span-2 mt-2 flex items-end">
+                <div class="flex flex-col">
+                  <InputMask
+                    v-model="themeForm.tertiary_colour"
+                    :class="[vTheme.tertiary_colour.$errors[0]?.$message && 'p-invalid']"
+                    mask="#******"
+                    slot-char=" "
+                    :auto-clear="false"
+                    @blur="vTheme.tertiary_colour.$touch"
+                  ></InputMask>
+                  <small class="p-error" id="select-group-error">{{
+                    vTheme.tertiary_colour.$errors[0]?.$message || '&nbsp;'
+                  }}</small>
+                </div>
+                <ColorPicker class="ml-4 mt-2 self-start" v-model="themeForm.tertiary_colour" />
+              </div>
+            </div>
+
+            <div class="col-span-full">
+              <div class="col-span-3 flex flex-row-reverse">
+                <div class="flex gap-x-4">
+                  <Button
+                    :disabled="isLoading"
+                    class="!ml-auto"
+                    severity="secondary"
+                    outlined
+                    label="Reset"
+                    @click="onResetColours"
+                  />
+                  <Button
+                    :disabled="isLoading"
+                    class="!ml-auto"
+                    outline
+                    plain
+                    label="Save Colours"
+                    @click="onUpdateColours"
+                  />
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- GROUP LOGO SETTINGS -->
+      <div class="col-span-4 grid max-w-7xl grid-cols-1 gap-x-8 gap-y-6 px-4 py-12 sm:px-6 md:grid-cols-3 lg:px-8">
+        <div>
+          <h2 class="text-base font-semibold leading-7 text-black">Change Logo</h2>
+          <p class="mt-1 text-sm leading-6 text-gray-400">
+            Update your logo to all users associated with the selected group.
+          </p>
+        </div>
+
+        <div class="md:col-span-2">
+          <div class="grid grid-cols-1 gap-x-6 gap-y-8 sm:grid-cols-3">
+            <div class="col-span-full">
+              <label class="block text-sm font-medium leading-6 text-black">Current Logo</label>
+              <div class="mt-4 flex w-52 items-end">
+                <GroupLogo
+                  :logo-url="group?.logoUrl"
+                  :fallback="isLogo(tenant.theme.logo) ? tenant.theme.logo : 'nodifi'"
+                />
+              </div>
+            </div>
+
+            <div class="col-span-full">
+              <label class="block text-sm font-medium leading-6 text-black">Upload Logo</label>
+              <div class="mt-2 flex items-end">
+                <FileUpload
+                  name="logo"
+                  url="./upload.php"
+                  @uploader="onUploadLogo"
+                  custom-upload
+                  :multiple="false"
+                  :file-limit="1"
+                  accept=".png, .jpeg, .jpg"
+                  :preview-width="200"
+                  :max-file-size="1000000"
+                  cancel-label="Reset"
+                  :pt="{
+                    root: {
+                      class: 'w-full',
+                    },
+                  }"
+                >
+                  <template #header="slotProps">
+                    <Button
+                      :disabled="isLoading"
+                      class="min-w-32"
+                      label="Choose"
+                      @click="slotProps.chooseCallback"
+                    ></Button>
+                    <Button
+                      :disabled="isLoading"
+                      class="min-w-32"
+                      label="Upload"
+                      @click="slotProps.uploadCallback"
+                    ></Button>
+                    <Button
+                      :disabled="isLoading"
+                      class="!ml-0 min-w-32 sm:!ml-auto"
+                      label="Reset"
+                      severity="secondary"
+                      outlined
+                      @click="onResetLogo"
+                    ></Button>
+                  </template>
+                  <template #empty>
+                    <p>Drag and drop files to here to upload.</p>
+                  </template>
+                </FileUpload>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- WIDGET SETTINGS -->
+      <div class="col-span-4 grid max-w-7xl grid-cols-1 gap-x-8 gap-y-6 px-4 py-12 sm:px-6 md:grid-cols-3 lg:px-8">
+        <div>
+          <h2 class="text-base font-semibold leading-7 text-black">Widget Settings</h2>
+          <p class="mt-1 text-sm leading-6 text-gray-400">
+            Update the settings to change the behavior of your site widget.
+          </p>
+        </div>
+
+        <div class="md:col-span-2">
+          <div class="grid grid-cols-1 gap-x-6 gap-y-8 sm:grid-cols-3">
+            <div class="col-span-full">
+              <label class="block text-sm font-medium leading-6 text-black">Origination Fee</label>
+              <div class="col-span-3 mt-2 flex items-end">
+                <div class="flex flex-col">
+                  <InputNumber
+                    class="w-80"
+                    v-model="widgetForm.origination_fee"
+                    input-id="currency-us"
+                    mode="currency"
+                    currency="USD"
+                    locale="en-US"
+                    :min-fraction-digits="0"
+                    :max="8000"
+                    :min="0"
+                    placeholder="$"
+                  />
+                  <small class="p-error" id="select-group-error">{{
+                    vWidget.origination_fee.$errors[0]?.$message || '&nbsp;'
+                  }}</small>
+                </div>
+              </div>
+            </div>
+
+            <div v-if="!Boolean(user.userSettings.lockedDiscount)" class="col-span-full">
+              <label class="block text-sm font-medium leading-6 text-black">Customer Discount Rate</label>
+              <div class="col-span-2 mt-2 flex items-end">
+                <div class="flex flex-col">
+                  <InputNumber
+                    class="w-80"
+                    v-model="widgetForm.customer_discount_rate"
+                    input-id="percent"
+                    suffix="%"
+                    :min-fraction-digits="2"
+                    :max="2"
+                    :min="0"
+                    placeholder="%"
+                  />
+                  <small class="p-error" id="select-group-error">{{
+                    vWidget.customer_discount_rate.$errors[0]?.$message || '&nbsp;'
+                  }}</small>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-span-full">
+              <label class="block text-sm font-medium leading-6 text-black">Submission Target</label>
+              <div class="mt-2 w-full">
+                <Dropdown class="w-full" v-model="widgetForm.target" :options="widgetTargets" />
+              </div>
+            </div>
+
+            <div class="col-span-full">
+              <label class="block text-sm font-medium leading-6 text-black">Widget Embed Link</label>
+              <div class="col-span-2 mt-2 flex items-end">
+                <Textarea class="w-full resize-none !font-mono" disabled :value="widgetScript" rows="5" />
+              </div>
             </div>
 
             <div class="col-span-full">
@@ -277,266 +524,9 @@ async function onUpdateWidgetSettings() {
                     class="!ml-auto"
                     outline
                     plain
-                    label="Save Lenders"
-                    @click="onSaveLenders"
+                    label="Save Settings"
+                    @click="onUpdateWidgetSettings"
                   />
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- GROUP COLOUR SETTINGS -->
-          <div class="col-span-4 grid max-w-7xl grid-cols-1 gap-x-8 gap-y-6 px-4 py-12 sm:px-6 md:grid-cols-3 lg:px-8">
-            <div>
-              <h2 class="text-base font-semibold leading-7 text-black">Colour Settings</h2>
-              <p class="mt-1 text-sm leading-6 text-gray-400">
-                Update your theme colours for all users associated with the selected group.
-              </p>
-            </div>
-
-            <div class="md:col-span-2">
-              <div class="grid grid-cols-1 gap-x-6 gap-y-8 sm:grid-cols-3">
-                <div class="col-span-full">
-                  <label class="block text-sm font-medium leading-6 text-black">Primary Colour</label>
-                  <div class="col-span-3 mt-2 flex items-end">
-                    <div class="flex flex-col">
-                      <InputMask
-                        v-model="themeForm.primary_colour"
-                        :class="[vTheme.primary_colour.$errors[0]?.$message && 'p-invalid']"
-                        mask="#******"
-                        slot-char=" "
-                        :auto-clear="false"
-                        @blur="vTheme.primary_colour.$touch"
-                      ></InputMask>
-                      <small class="p-error" id="select-group-error">{{
-                        vTheme.primary_colour.$errors[0]?.$message || '&nbsp;'
-                      }}</small>
-                    </div>
-                    <ColorPicker class="ml-4 mt-2 self-start" v-model="themeForm.primary_colour" />
-                  </div>
-                </div>
-
-                <div class="col-span-full">
-                  <label class="block text-sm font-medium leading-6 text-black">Secondary Colour</label>
-                  <div class="col-span-2 mt-2 flex items-end">
-                    <div class="flex flex-col">
-                      <InputMask
-                        v-model="themeForm.secondary_colour"
-                        :class="[vTheme.secondary_colour.$errors[0]?.$message && 'p-invalid']"
-                        mask="#******"
-                        slot-char=" "
-                        :auto-clear="false"
-                        @blur="vTheme.secondary_colour.$touch"
-                      ></InputMask>
-                      <small class="p-error" id="select-group-error">{{
-                        vTheme.secondary_colour.$errors[0]?.$message || '&nbsp;'
-                      }}</small>
-                    </div>
-                    <ColorPicker class="ml-4 mt-2 self-start" v-model="themeForm.secondary_colour" />
-                  </div>
-                </div>
-
-                <div class="col-span-full">
-                  <label class="block text-sm font-medium leading-6 text-black">Tertiary Colour</label>
-                  <div class="col-span-2 mt-2 flex items-end">
-                    <div class="flex flex-col">
-                      <InputMask
-                        v-model="themeForm.tertiary_colour"
-                        :class="[vTheme.tertiary_colour.$errors[0]?.$message && 'p-invalid']"
-                        mask="#******"
-                        slot-char=" "
-                        :auto-clear="false"
-                        @blur="vTheme.tertiary_colour.$touch"
-                      ></InputMask>
-                      <small class="p-error" id="select-group-error">{{
-                        vTheme.tertiary_colour.$errors[0]?.$message || '&nbsp;'
-                      }}</small>
-                    </div>
-                    <ColorPicker class="ml-4 mt-2 self-start" v-model="themeForm.tertiary_colour" />
-                  </div>
-                </div>
-
-                <div class="col-span-full">
-                  <div class="col-span-3 flex flex-row-reverse">
-                    <div class="flex gap-x-4">
-                      <Button
-                        :disabled="isLoading"
-                        class="!ml-auto"
-                        severity="secondary"
-                        outlined
-                        label="Reset"
-                        @click="onResetColours"
-                      />
-                      <Button
-                        :disabled="isLoading"
-                        class="!ml-auto"
-                        outline
-                        plain
-                        label="Save Colours"
-                        @click="onUpdateColours"
-                      />
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- GROUP LOGO SETTINGS -->
-          <div class="col-span-4 grid max-w-7xl grid-cols-1 gap-x-8 gap-y-6 px-4 py-12 sm:px-6 md:grid-cols-3 lg:px-8">
-            <div>
-              <h2 class="text-base font-semibold leading-7 text-black">Change Logo</h2>
-              <p class="mt-1 text-sm leading-6 text-gray-400">
-                Update your logo to all users associated with the selected group.
-              </p>
-            </div>
-
-            <div class="md:col-span-2">
-              <div class="grid grid-cols-1 gap-x-6 gap-y-8 sm:grid-cols-3">
-                <div class="col-span-full">
-                  <label class="block text-sm font-medium leading-6 text-black">Current Logo</label>
-                  <div class="mt-4 flex w-52 items-end">
-                    <GroupLogo
-                      :logo-url="group?.logoUrl"
-                      :fallback="isLogo(tenant.theme.logo) ? tenant.theme.logo : 'nodifi'"
-                    />
-                  </div>
-                </div>
-
-                <div class="col-span-full">
-                  <label class="block text-sm font-medium leading-6 text-black">Upload Logo</label>
-                  <div class="mt-2 flex items-end">
-                    <FileUpload
-                      name="logo"
-                      url="./upload.php"
-                      @uploader="onUploadLogo"
-                      custom-upload
-                      :multiple="false"
-                      :file-limit="1"
-                      accept=".png, .jpeg, .jpg"
-                      :preview-width="200"
-                      :max-file-size="1000000"
-                      cancel-label="Reset"
-                      :pt="{
-                        root: {
-                          class: 'w-full',
-                        },
-                      }"
-                    >
-                      <template #header="slotProps">
-                        <Button
-                          :disabled="isLoading"
-                          class="min-w-32"
-                          label="Choose"
-                          @click="slotProps.chooseCallback"
-                        ></Button>
-                        <Button
-                          :disabled="isLoading"
-                          class="min-w-32"
-                          label="Upload"
-                          @click="slotProps.uploadCallback"
-                        ></Button>
-                        <Button
-                          :disabled="isLoading"
-                          class="!ml-0 min-w-32 sm:!ml-auto"
-                          label="Reset"
-                          severity="secondary"
-                          outlined
-                          @click="onResetLogo"
-                        ></Button>
-                      </template>
-                      <template #empty>
-                        <p>Drag and drop files to here to upload.</p>
-                      </template>
-                    </FileUpload>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- WIDGET SETTINGS -->
-          <div class="col-span-4 grid max-w-7xl grid-cols-1 gap-x-8 gap-y-6 px-4 py-12 sm:px-6 md:grid-cols-3 lg:px-8">
-            <div>
-              <h2 class="text-base font-semibold leading-7 text-black">Widget Settings</h2>
-              <p class="mt-1 text-sm leading-6 text-gray-400">
-                Update the settings to change the behavior of your site widget.
-              </p>
-            </div>
-
-            <div class="md:col-span-2">
-              <div class="grid grid-cols-1 gap-x-6 gap-y-8 sm:grid-cols-3">
-                <div class="col-span-full">
-                  <label class="block text-sm font-medium leading-6 text-black">Origination Fee</label>
-                  <div class="col-span-3 mt-2 flex items-end">
-                    <div class="flex flex-col">
-                      <InputNumber
-                        class="w-80"
-                        v-model="widgetForm.origination_fee"
-                        input-id="currency-us"
-                        mode="currency"
-                        currency="USD"
-                        locale="en-US"
-                        :min-fraction-digits="0"
-                        :max="8000"
-                        :min="0"
-                        placeholder="$"
-                      />
-                      <small class="p-error" id="select-group-error">{{
-                        vWidget.origination_fee.$errors[0]?.$message || '&nbsp;'
-                      }}</small>
-                    </div>
-                  </div>
-                </div>
-
-                <div v-if="!Boolean(user.userSettings.lockedDiscount)" class="col-span-full">
-                  <label class="block text-sm font-medium leading-6 text-black">Customer Discount Rate</label>
-                  <div class="col-span-2 mt-2 flex items-end">
-                    <div class="flex flex-col">
-                      <InputNumber
-                        class="w-80"
-                        v-model="widgetForm.customer_discount_rate"
-                        input-id="percent"
-                        suffix="%"
-                        :min-fraction-digits="2"
-                        :max="2"
-                        :min="0"
-                        placeholder="%"
-                      />
-                      <small class="p-error" id="select-group-error">{{
-                        vWidget.customer_discount_rate.$errors[0]?.$message || '&nbsp;'
-                      }}</small>
-                    </div>
-                  </div>
-                </div>
-
-                <div class="col-span-full">
-                  <label class="block text-sm font-medium leading-6 text-black">Submission Target</label>
-                  <div class="mt-2 w-full">
-                    <Dropdown class="w-full" v-model="widgetForm.target" :options="widgetTargets" />
-                  </div>
-                </div>
-
-                <div class="col-span-full">
-                  <label class="block text-sm font-medium leading-6 text-black">Widget Embed Link</label>
-                  <div class="col-span-2 mt-2 flex items-end">
-                    <Textarea class="w-full resize-none !font-mono" disabled :value="widgetScript" rows="5" />
-                  </div>
-                </div>
-
-                <div class="col-span-full">
-                  <div class="col-span-3 flex flex-row-reverse">
-                    <div class="flex gap-x-4">
-                      <Button
-                        :disabled="isLoading"
-                        class="!ml-auto"
-                        outline
-                        plain
-                        label="Save Settings"
-                        @click="onUpdateWidgetSettings"
-                      />
-                    </div>
-                  </div>
                 </div>
               </div>
             </div>
@@ -544,5 +534,5 @@ async function onUpdateWidgetSettings() {
         </div>
       </div>
     </div>
-  </div>
+  </PageContainer>
 </template>

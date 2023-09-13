@@ -36,28 +36,30 @@ function onClearFilter() {
 </script>
 
 <template>
-  <div class="flex flex-col justify-between md:flex-row">
-    <div class="flex flex-col items-center md:flex-row">
-      <div class="mb-2 md:mb-0">
-        <Dropdown
-          show-clear
-          filter
-          input-class="w-32"
-          placeholder="Filter users..."
-          v-model="userFilter"
-          :options="users"
-          option-label="username"
-          class="md:mr-1"
-          @change="onFilterUser"
-        />
+  <div class="border-y border-gray-200 bg-gray-50 p-4">
+    <div class="flex flex-col justify-between md:flex-row">
+      <div class="flex flex-col items-center md:flex-row">
+        <div class="mb-2 md:mb-0">
+          <Dropdown
+            show-clear
+            filter
+            input-class="w-32"
+            placeholder="Filter users..."
+            v-model="userFilter"
+            :options="users"
+            option-label="username"
+            class="md:mr-1"
+            @change="onFilterUser"
+          />
+        </div>
+        <div class="mb-2 md:mb-0">
+          <InputText class="h-full" @keyup="onFilterNameDebounced" v-model="nameFilter" placeholder="Filter name..." />
+        </div>
       </div>
-      <div class="mb-2 md:mb-0">
-        <InputText class="h-full" @keyup="onFilterNameDebounced" v-model="nameFilter" placeholder="Filter name..." />
-      </div>
-    </div>
-    <div class="flex flex-col items-center md:flex-row">
-      <div class="mb-2 md:mb-0">
-        <Button label="Clear Filters" severity="secondary" rounded raised size="small" @click="onClearFilter()" />
+      <div class="flex flex-col items-center md:flex-row">
+        <div class="mb-2 md:mb-0">
+          <Button label="Clear Filters" severity="secondary" rounded raised size="small" @click="onClearFilter()" />
+        </div>
       </div>
     </div>
   </div>

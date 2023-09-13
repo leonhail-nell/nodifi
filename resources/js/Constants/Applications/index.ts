@@ -1,6 +1,7 @@
 import { type RouterGlobal } from 'momentum-trail';
 
 export const ApplicationPages = {
+  MyApp: 'MyAPP',
   Roles: 'Roles',
   People: 'People',
   AssetsLiabilities: 'Assets+Liabilities',
@@ -12,6 +13,7 @@ export const ApplicationPages = {
 } as const;
 
 export const ApplicationInertia: Record<keyof typeof ApplicationPages, keyof RouterGlobal['routes']> = {
+  MyApp: 'inertia.applications.show',
   Roles: 'inertia.applications.roles',
   People: 'inertia.applications.people',
   AssetsLiabilities: 'inertia.applications.assets',

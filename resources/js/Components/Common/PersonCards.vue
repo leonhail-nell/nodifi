@@ -17,7 +17,7 @@ const isSelected = (personId: number) => props.selected.id === personId;
 </script>
 
 <template>
-  <div class="grid grid-cols-1 gap-6 md:grid-cols-2">
+  <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 md:grid-cols-3">
     <Card
       v-if="grouped && people.length > 1"
       class="col-span-1 transition-all hover:cursor-pointer hover:drop-shadow-md"

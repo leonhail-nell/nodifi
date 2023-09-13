@@ -20,7 +20,7 @@ const { applicationTabs, selectedTab } = useApplicationTabs(props.application);
   <Head :title="ApplicationPages.References" />
 
   <PageContainer>
-    <Title page="My App" :sub-page="application.name">
+    <Title :page="ApplicationPages.MyApp" :sub-page="application.name">
       <template #actions>
         <ApplicationActions :guid="application.guid" />
       </template>

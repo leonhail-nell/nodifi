@@ -27,15 +27,15 @@ defineExpose({
     <component
       :is="item.linkElement"
       :class="[
-        'p-ripple group flex w-full items-center gap-x-3 rounded-l-md px-2 py-2 text-base text-gray-800 transition-all',
+        'p-ripple group flex w-full items-center gap-x-3 rounded-md p-3 text-base text-gray-800 transition-all',
         'hover:bg-gray-200 hover:text-primary-500',
-        selected === item.id ? 'bg-gray-200' : '',
+        selected === item.id ? 'bg-gray-300' : '',
       ]"
       :href="item.href"
       v-ripple
     >
       <component
-        :class="['h-7 w-7 shrink-0 text-gray-400 group-hover:text-primary-500']"
+        :class="['h-6 w-6 shrink-0 text-gray-400 group-hover:text-primary-500']"
         :is="item.icon"
         v-if="item.icon"
       ></component>
@@ -46,19 +46,19 @@ defineExpose({
   <Disclosure v-else v-slot="{ open }" :default-open="true">
     <DisclosureButton
       :class="[
-        'p-ripple group flex w-full items-center gap-x-3 rounded-md py-2 pl-2 pr-4 text-left text-base text-gray-800 transition-all',
+        'p-ripple group flex w-full items-center gap-x-3 rounded-md p-3 text-left text-base text-gray-800 transition-all',
         'hover:bg-gray-200 hover:text-primary-500',
       ]"
       v-ripple
       as="div"
     >
       <component
-        :class="['h-7 w-7 shrink-0 text-gray-400 group-hover:text-primary-500']"
+        :class="['h-6 w-6 shrink-0 text-gray-400 group-hover:text-primary-500']"
         :is="item.icon"
         v-if="item.icon"
       ></component>
       <span class="flex-1">{{ item.label }}</span>
-      <ChevronDownIcon :class="['h-10 w-10 shrink-0 text-gray-400 transition-all', open ? '-rotate-180' : '']" />
+      <ChevronDownIcon :class="['h-8 w-8 shrink-0 text-gray-400 transition-all', open ? '-rotate-180' : '']" />
     </DisclosureButton>
 
     <Transition

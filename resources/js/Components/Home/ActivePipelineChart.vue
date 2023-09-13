@@ -38,30 +38,26 @@ const setChartData = () => {
 </script>
 
 <template>
-  <div>
-    <h2 class="text-lg text-gray-800">Active Pipeline</h2>
-    <div class="flex flex-col rounded-xl">
-      <div class="grid grid-cols-4 flex-row items-center gap-4">
-        <div class="relative col-span-2">
-          <Chart type="pie" class="h-64" :data="chartData" :options="chartOptions" />
-          <div
-            v-if="!dataAvailable"
-            class="absolute left-0 top-0 flex h-full w-full items-center justify-center rounded-lg bg-white/75"
-          >
-            <div class="mt-2 rounded-md bg-white p-2 text-center text-xl font-semibold text-gray-600 xl:text-xl">
-              No Data Available
-            </div>
+  <div class="my-8 flex grow flex-col">
+    <h2 class="text-2xl font-bold text-gray-800">Active Pipeline</h2>
+    <div class="grid grid-cols-1 gap-6 md:grid-cols-2">
+      <div class="relative flex-1">
+        <Chart type="pie" class="h-64" :data="chartData" :options="chartOptions" />
+        <div
+          v-if="!dataAvailable"
+          class="absolute left-0 top-0 flex h-full w-full items-center justify-center rounded-lg bg-white/75"
+        >
+          <div class="mt-2 rounded-md bg-white p-2 text-center text-xl font-semibold text-gray-600 xl:text-xl">
+            No Data Available
           </div>
         </div>
-        <div class="col-span-2">
-          <div class="flex flex-col gap-4">
-            <div v-for="(d, idx) in data" :key="LABEL[idx]" class="overflow-hidden">
-              <div class="truncate text-sm font-medium text-gray-500">
-                {{ LABEL[idx] }}<span class="ml-1 inline-block rounded-3xl p-1" :class="[BACKGROUND_COLOR[idx]]" />
-              </div>
-              <dd class="mt-1 text-2xl font-semibold tracking-tight text-gray-900">{{ d }}</dd>
-            </div>
+      </div>
+      <div class="flex w-full flex-row gap-4 self-start rounded-md bg-secondary-500 p-4">
+        <div v-for="(d, idx) in data" :key="LABEL[idx]" class="overflow-hidden">
+          <div class="truncate text-sm font-medium text-white">
+            {{ LABEL[idx] }}<span class="ml-1 inline-block rounded-3xl p-1" :class="[BACKGROUND_COLOR[idx]]" />
           </div>
+          <dd class="mt-1 text-2xl font-semibold tracking-tight text-white">{{ d }}</dd>
         </div>
       </div>
     </div>

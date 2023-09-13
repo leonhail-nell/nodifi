@@ -4,7 +4,7 @@ defineProps<{ name: string; value: string; icon: FunctionalComponent }>();
 </script>
 
 <template>
-  <div class="col-span-2 flex overflow-hidden rounded-lg bg-secondary-500 p-4 shadow-md">
+  <div class="flex overflow-hidden rounded-lg bg-secondary-500 p-4">
     <div>
       <div class="truncate text-sm font-light text-white">{{ name }}</div>
       <div class="mt-1 text-4xl font-semibold tracking-tight text-white">{{ value }}</div>
