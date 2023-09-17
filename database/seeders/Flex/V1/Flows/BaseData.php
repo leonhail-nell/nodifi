@@ -789,6 +789,11 @@ class BaseData
             'description' => 'Lender submission flows for Capital lender',
             'config' => 'common/lender-submission-capital-1.json',
         ],
+        [
+            'slug' => 'lender-submission-macquarie-2',
+            'description' => 'Lender submission flows for Macquarie lender',
+            'config' => 'common/lender-submission-macquarie-2.json',
+        ],
 
         // version 5 flows
         [

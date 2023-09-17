@@ -182,6 +182,7 @@ class BaseData
         ['name' => 'Money3Entities1'],
         ['name' => 'AppSubmitter5'],
         ['name' => 'MacquarieCustomisations1'],
+        ['name' => 'MacquarieEntities1'],
         ['name' => 'MacquarieSecurity1'],
         ['name' => 'MacquarieFinancialExpense1'],
         ['name' => 'MacquarieApplicant1'],

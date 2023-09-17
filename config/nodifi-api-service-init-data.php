@@ -184,7 +184,7 @@ return [
         ],
 
         'lender-submission-macquarie' => [
-            'default' => 'lender-submission-macquarie-1',
+            'default' => 'lender-submission-macquarie-2',
         ],
 
         'lender-submission-westpac' => [
