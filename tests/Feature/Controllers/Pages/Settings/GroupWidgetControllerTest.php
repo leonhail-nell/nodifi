@@ -123,4 +123,35 @@ class GroupWidgetControllerTest extends TenantedTestCase
         $this->assertNull($group->settings->widget->originationFee);
         $this->assertNull($group->settings->widget->customerDiscountRate);
     }
+
+    /** @test */
+    public function it_hides_submit_invite_if_user_is_not_internal()
+    {
+        $user = $this->resolveActor('user');
+
+        $this
+            ->actingAs($user)
+            ->get(route('inertia.settings.group', $user->groups->first()->id))
+            ->assertInertia(fn (AssertableInertia $page) => $page
+                ->component('Settings/GroupSettingsPage')
+                ->whereNot('widgetTargets', Target::SubmitInvite->value)
+            );
+    }
+
+    /** @test */
+    public function it_shows_submit_invite_if_user_is_internal()
+    {
+        $user = $this->resolveActor('user');
+        $user->email = 'test@nodifi.com.au';
+        $user->save();
+
+        $this
+            ->actingAs($user)
+            ->get(route('inertia.settings.group', $user->groups->first()->id))
+            ->assertInertia(fn (AssertableInertia $page) => $page
+                ->component('Settings/GroupSettingsPage')
+                ->whereContains('widgetTargets', Target::SubmitInvite->value)
+            );
+    }
+
 }

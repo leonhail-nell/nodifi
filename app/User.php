@@ -25,6 +25,7 @@ use Illuminate\Support\Arr;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Date;
+use Illuminate\Support\Str;
 use Laravel\Fortify\TwoFactorAuthenticatable;
 use Laravel\Passport\HasApiTokens;
 use Visanduma\NovaTwoFactor\ProtectWith2FA;
@@ -403,5 +404,10 @@ class User extends Authenticatable
     public function attachToUsersOnApplicationCreated(): bool
     {
         return $this->userSetting?->attach_to_users_on_applications_created === 1;
+    }
+
+    public function isInternal(): bool
+    {
+        return Str::of($this->email)->contains(['@nodifi.com.au', '@positivelendingsolutions.com.au']);
     }
 }

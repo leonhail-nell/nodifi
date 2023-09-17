@@ -48,6 +48,7 @@ class UpdateSalesforceLeadFields implements ShouldQueue
                     'B2C_Flow_Name__c' => $this->flowStatus->flow->slug,
                     'Current_Flow_Step__c' => $this->flowStatus->current_step,
                     'Max_Flow_Step__c' => $this->flowStatus->highest_step,
+                    'Flow__Completed__c' => $this->flowStatus->completed,
                     'Updated_At__c' => Date::parse($this->flowStatus->updated_at),
                 ]);
         } catch (Exception $e) {

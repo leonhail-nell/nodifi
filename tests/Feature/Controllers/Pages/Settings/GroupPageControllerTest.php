@@ -87,7 +87,9 @@ class GroupPageControllerTest extends TenantedTestCase
     public function it_returns_not_found_if_user_has_no_default_or_first_group()
     {
         $user = $this->resolveActor('user');
+        $user->email = 'external@test.local';
         $user->groups()->sync(null);
+        $user->save();
 
         $this
             ->actingAs($user)
@@ -95,4 +97,5 @@ class GroupPageControllerTest extends TenantedTestCase
             ->get(route('inertia.settings.group.index'))
             ->assertNotFound();
     }
+
 }

@@ -26,16 +26,11 @@ const props = defineProps<{
   lenders: App.Data.Applications.LenderData[];
   group: App.Data.Groups.GroupData;
   widgetScript: string;
+  widgetTargets: App.Enums.Widget.Target[];
 }>();
 
 const isLoading = ref(false);
 const selectedGroup = ref<App.Data.Groups.GroupListData>(props.group);
-
-const widgetTargets: Array<App.Enums.Widget.Target> = [
-  'Submit as Tick n Flick',
-  'Create Draft in MyApps',
-  'Invite Applicant',
-];
 
 onBeforeMount(() => {
   setColours(props.group);

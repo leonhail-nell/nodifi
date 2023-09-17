@@ -15,6 +15,8 @@ enum Target: string
 
     case Submit = 'Submit as Tick n Flick';
 
+    case SubmitInvite = 'Submit as Tick n Flick then Invite';
+
     public static function fromValue(string $target): static
     {
         return self::tryFrom($target) ?: self::Submit;

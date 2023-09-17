@@ -24,6 +24,7 @@ class UpdateLeadFromTarget
         match ($target) {
             Target::Invite => $this->expandLead($lead)->inviteApplicant($lead),
             Target::Draft => $this->expandLead($lead)->sendNewLeadEmail($lead),
+            Target::SubmitInvite => $this->expandLead($lead)->submitToReferralHub($lead)->inviteApplicant($lead),
             default => $this->submitToReferralHub($lead),
         };
     }
