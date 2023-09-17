@@ -85,9 +85,8 @@
       </Verification>
     </PersonApplicant>
   </PersonApplicants>
-  <CompanyApplicants>
-    <CompanyApplicant/>
-  </CompanyApplicants>
+  <CompanyApplicants/>
+  <TrustApplicants/>
   <Assets>
     <Asset>
       <AssetType>CashInvestments</AssetType>

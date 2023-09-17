@@ -6,6 +6,7 @@ use App\Models\Application\Application;
 use App\Models\Application\Business;
 use App\Models\Application\Part;
 use App\Models\Application\Person;
+use App\Nodifi\Enum\Kinds;
 use CloudCreativity\LaravelJsonApi\Testing\MakesJsonApiRequests;
 use Illuminate\Support\Collection;
 use Tests\TenantedTestCase;
@@ -106,6 +107,102 @@ class BusinessTest extends TenantedTestCase
 
         $this->assertSame('89105230019', $business->abn_number);
         $this->assertSame('89105230019', $business->previous_abn);
+    }
+
+    /** @test */
+    public function it_determines_a_business_is_a_trust()
+    {
+        $this->assertTrue(Business::make([
+            'kind_id' => (string) Kinds\Business::trust(),
+        ])->isTrust());
+
+        $this->assertFalse(Business::make([
+            'kind_id' => (string) Kinds\Business::company(),
+        ])->isTrust());
+    }
+
+    /** @test */
+    public function it_determines_a_business_is_an_applicant()
+    {
+        $this->assertTrue(Business::make()->setRelation('parentParts', collect([
+            Part::make()->forceFill([
+                'kind_id' => (string) Kinds\Part::applicant(),
+            ]),
+        ]))->isApplicant());
+
+        $this->assertFalse(Business::make()->setRelation('parentParts', collect([
+            Part::make()->forceFill([
+                'kind_id' => (string) Kinds\Part::trustee(),
+            ]),
+        ]))->isApplicant());
+    }
+
+    /** @test */
+    public function it_determines_a_business_is_a_trustee()
+    {
+        $this->assertTrue(Business::make()->setRelation('parentParts', collect([
+            Part::make()->forceFill([
+                'kind_id' => (string) Kinds\Part::trustee(),
+            ]),
+        ]))->isTrustee());
+
+        $this->assertFalse(Business::make()->setRelation('parentParts', collect([
+            Part::make()->forceFill([
+                'kind_id' => (string) Kinds\Part::applicant(),
+            ]),
+        ]))->isTrustee());
+    }
+
+    /** @test */
+    public function it_determines_a_business_is_a_company()
+    {
+        $this->assertTrue(Business::make([
+            'kind_id' => (string) Kinds\Business::company(),
+        ])->isCompany());
+
+        $this->assertFalse(Business::make([
+            'kind_id' => (string) Kinds\Business::trust(),
+        ])->isCompany());
+    }
+
+    /** @test */
+    public function it_determines_a_business_is_a_company_applicant()
+    {
+        $this->assertTrue(Business::make()->forceFill([
+            'kind_id' => (string) Kinds\Business::company(),
+        ])->setRelation('parentParts', collect([
+            Part::make()->forceFill([
+                'kind_id' => (string) Kinds\Part::applicant(),
+            ]),
+        ]))->isCompanyApplicant());
+
+        $this->assertFalse(Business::make()->forceFill([
+            'kind_id' => (string) Kinds\Business::trust(),
+        ])->setRelation('parentParts', collect([
+            Part::make()->forceFill([
+                'kind_id' => (string) Kinds\Part::applicant(),
+            ]),
+        ]))->isCompanyApplicant());
+    }
+
+    /** @test */
+    public function it_determines_a_business_is_a_trust_applicant()
+    {
+        $this->assertTrue(Business::make()->forceFill([
+            'kind_id' => (string) Kinds\Business::trust(),
+        ])->setRelation('parentParts', collect([
+            Part::make()->forceFill([
+                'kind_id' => (string) Kinds\Part::applicant(),
+            ]),
+        ]))->isTrustApplicant());
+
+        $this->assertFalse(Business::make()->forceFill([
+            'kind_id' => (string) Kinds\Business::company(),
+        ])->setRelation('parentParts', collect([
+            Part::make()->forceFill([
+                'kind_id' => (string) Kinds\Part::applicant(),
+            ]),
+        ]))->isTrustApplicant());
     }
 
     public function abnProvider(): iterable

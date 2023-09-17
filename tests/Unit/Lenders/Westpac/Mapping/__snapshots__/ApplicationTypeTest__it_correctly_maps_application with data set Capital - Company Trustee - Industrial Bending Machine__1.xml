@@ -142,6 +142,97 @@
       </Verification>
     </CompanyApplicant>
   </CompanyApplicants>
+  <TrustApplicants>
+    <TrustApplicant>
+      <ApplicantIndex/>
+      <ApplicantRole>Borrower</ApplicantRole>
+      <ApplicantType>Trust</ApplicantType>
+      <ApplicationType/>
+      <ApraRegulated>No</ApraRegulated>
+      <BeneficialOwnerships/>
+      <CIGSStatus/>
+      <CISKey/>
+      <CompanyName>
+        <BusinessName>The Trustee for Tank Inspection and Maintenance Services Unit Trust</BusinessName>
+        <CompanyFullName>Tanklogix</CompanyFullName>
+      </CompanyName>
+      <CompanyNumber>
+        <ABN>53464863211</ABN>
+        <DateABNRegistered>18/7/2018</DateABNRegistered>
+      </CompanyNumber>
+      <ConnectionID/>
+      <ContactDetails>
+        <WorkPhone>
+          <CountryCode>61</CountryCode>
+          <AreaCode>07</AreaCode>
+          <PhoneNumber>25730627</PhoneNumber>
+        </WorkPhone>
+        <MobilePhone>
+          <CountryCode>61</CountryCode>
+          <PhoneNumber>431336493</PhoneNumber>
+        </MobilePhone>
+        <Email>
+          <EmailAddress>terrill.homenick@nodifi.test</EmailAddress>
+          <ConfirmEmailAddress>terrill.homenick@nodifi.test</ConfirmEmailAddress>
+        </Email>
+        <Addresses>
+          <Address>
+            <AddressPurposeType>Residential</AddressPurposeType>
+            <ResidentialStatus>Mortgage</ResidentialStatus>
+            <NonStdAddress>
+              <NonStdAddressDetail>Level 1C, 262 Marion Road</NonStdAddressDetail>
+            </NonStdAddress>
+            <TownCity>Netley</TownCity>
+            <State>SA</State>
+            <Postcode>5037</Postcode>
+            <Country>AU</Country>
+            <StartAndEndDates>
+              <StartDate>28/8/2020</StartDate>
+            </StartAndEndDates>
+          </Address>
+        </Addresses>
+      </ContactDetails>
+      <ContactJobPosition>Director</ContactJobPosition>
+      <ContactName>Terrill Homenick</ContactName>
+      <CreditBureauCheck/>
+      <EntitySubType/>
+      <EntityType/>
+      <FinancialAnalysis/>
+      <HasAssetsLiabilities>Yes</HasAssetsLiabilities>
+      <HasFinancialAnalysis>No</HasFinancialAnalysis>
+      <Industry/>
+      <InsuredParty/>
+      <IsBorrowerTrustee/>
+      <IsCompanyListed/>
+      <IsPropertyOwner/>
+      <MortgageBalance/>
+      <NatureOfBusiness>water tank manufacturing</NatureOfBusiness>
+      <OrgIdResult/>
+      <OrgIdUpdated/>
+      <OrgRegisteredForGST/>
+      <PrimaryApplicant>Yes</PrimaryApplicant>
+      <PropertyValue/>
+      <PurposeOfBusinessRelationship/>
+      <RiskGrade/>
+      <SettlorOfTrust/>
+      <SourceOfFund/>
+      <SourceOfWealth/>
+      <TrustBeneficiaries/>
+      <TrustDeed/>
+      <Trustees>
+        <Trustee>
+          <References/>
+        </Trustee>
+      </Trustees>
+      <TrusteesInformation/>
+      <TrustName>The Trustee for Tank Inspection and Maintenance Services Unit Trust</TrustName>
+      <TrustType/>
+      <TrustVariations/>
+      <Verification>
+        <BusinessCustomer>No</BusinessCustomer>
+      </Verification>
+    </TrustApplicant>
+  </TrustApplicants>
   <Assets>
     <Asset>
       <AssetType>RealEstateInvestment</AssetType>

@@ -84,9 +84,93 @@
       </Verification>
     </PersonApplicant>
   </PersonApplicants>
-  <CompanyApplicants>
-    <CompanyApplicant/>
-  </CompanyApplicants>
+  <CompanyApplicants/>
+  <TrustApplicants>
+    <TrustApplicant>
+      <ApplicantIndex/>
+      <ApplicantRole>Borrower</ApplicantRole>
+      <ApplicantType>Trust</ApplicantType>
+      <ApplicationType/>
+      <ApraRegulated>No</ApraRegulated>
+      <BeneficialOwnerships/>
+      <CIGSStatus/>
+      <CISKey/>
+      <CompanyName>
+        <BusinessName>The Trustee for T &amp; N CURTIS FAMILY TRUST</BusinessName>
+        <CompanyFullName>Chuckwood Carpentry</CompanyFullName>
+      </CompanyName>
+      <CompanyNumber>
+        <ABN>26577365221</ABN>
+        <DateABNRegistered>28/1/2009</DateABNRegistered>
+      </CompanyNumber>
+      <ConnectionID/>
+      <ContactDetails>
+        <MobilePhone>
+          <CountryCode>61</CountryCode>
+          <PhoneNumber>493307118</PhoneNumber>
+        </MobilePhone>
+        <Email>
+          <EmailAddress>veronica.morar@nodifi.test</EmailAddress>
+          <ConfirmEmailAddress>veronica.morar@nodifi.test</ConfirmEmailAddress>
+        </Email>
+        <Addresses>
+          <Address>
+            <AddressPurposeType>Residential</AddressPurposeType>
+            <ResidentialStatus>Mortgage</ResidentialStatus>
+            <NonStdAddress>
+              <NonStdAddressDetail>Level 1B, 262 Marion Road</NonStdAddressDetail>
+            </NonStdAddress>
+            <TownCity>Netley</TownCity>
+            <State>SA</State>
+            <Postcode>5037</Postcode>
+            <Country>AU</Country>
+            <StartAndEndDates>
+              <StartDate>20/4/2018</StartDate>
+            </StartAndEndDates>
+          </Address>
+        </Addresses>
+      </ContactDetails>
+      <ContactJobPosition>Trustee</ContactJobPosition>
+      <ContactName>Veronica Morar</ContactName>
+      <CreditBureauCheck/>
+      <EntitySubType/>
+      <EntityType/>
+      <FinancialAnalysis/>
+      <HasAssetsLiabilities>Yes</HasAssetsLiabilities>
+      <HasFinancialAnalysis>No</HasFinancialAnalysis>
+      <Industry/>
+      <InsuredParty/>
+      <IsBorrowerTrustee/>
+      <IsCompanyListed/>
+      <IsPropertyOwner/>
+      <MortgageBalance/>
+      <NatureOfBusiness>Carpentry</NatureOfBusiness>
+      <OrgIdResult/>
+      <OrgIdUpdated/>
+      <OrgRegisteredForGST/>
+      <PrimaryApplicant>Yes</PrimaryApplicant>
+      <PropertyValue/>
+      <PurposeOfBusinessRelationship/>
+      <RiskGrade/>
+      <SettlorOfTrust/>
+      <SourceOfFund/>
+      <SourceOfWealth/>
+      <TrustBeneficiaries/>
+      <TrustDeed/>
+      <Trustees>
+        <Trustee>
+          <References/>
+        </Trustee>
+      </Trustees>
+      <TrusteesInformation/>
+      <TrustName>The Trustee for T &amp; N CURTIS FAMILY TRUST</TrustName>
+      <TrustType/>
+      <TrustVariations/>
+      <Verification>
+        <BusinessCustomer>No</BusinessCustomer>
+      </Verification>
+    </TrustApplicant>
+  </TrustApplicants>
   <Assets>
     <Asset>
       <AssetType>CashInvestments</AssetType>

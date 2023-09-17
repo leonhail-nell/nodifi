@@ -6,7 +6,6 @@ namespace App\Lenders\Integrations\Westpac\DataTransferObjects;
 
 use App\Models\Application\Application;
 use App\Models\Application\Business;
-use App\Nodifi\Enum\Kinds;
 
 final class CompanyApplicantsType extends DataTransferObject
 {
@@ -17,12 +16,15 @@ final class CompanyApplicantsType extends DataTransferObject
     {
         return new self([
             'companyApplicant' => $application->businesses
-                ->filter(function (Business $business) {
-                    return Kinds\Business::tryFrom($business->kind_id)?->equals(Kinds\Business::company());
-                })
+                ->filter->isCompany()
                 ->map(fn (Business $business) => CompanyApplicantType::fromBusiness($business))
                 ->values()
                 ->all(),
         ]);
+    }
+
+    public function toArray(): array
+    {
+        return array_filter(parent::toArray());
     }
 }

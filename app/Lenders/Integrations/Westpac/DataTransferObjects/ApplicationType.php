@@ -139,6 +139,7 @@ final class ApplicationType extends DataTransferObject
             'drawdownAproved' => YesNo::No,
             'personApplicants' => PersonApplicantsType::fromApplication($application),
             'companyApplicants' => CompanyApplicantsType::fromApplication($application),
+            'trustApplicants' => TrustApplicantsType::fromApplication($application),
             'partnerships' => PartnershipsType::fromApplication($application),
             'assets' => AssetsType::fromApplication($application),
             'liabilities' => LiabilitiesType::fromApplication($application),

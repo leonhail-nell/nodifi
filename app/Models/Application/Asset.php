@@ -303,13 +303,18 @@ class Asset extends Model implements Nameable
         return Attribute::make(
             get: fn () => match (true) {
                 filled($this->asset_description) => $this->asset_description,
+
                 $this->asset_kind?->equals(Kinds\Asset::motorVehicle()) => Str::of("{$this->year_of_manufacture} {$this->make} {$this->model}")
                     ->squish()
                     ->trim()
                     ->toString(),
+
                 $this->isSavings() => Str::of('Savings account')
                     ->when(filled($this->financial_institution), fn (Stringable $string) => $string->append(" ({$this->financial_institution})"))
                     ->toString(),
+
+                $this->asset_kind?->equals(Kinds\Asset::otherNotListed()) && filled($this->description_other) => $this->description_other,
+
                 default => $this->asset_kind?->label,
             }
         );

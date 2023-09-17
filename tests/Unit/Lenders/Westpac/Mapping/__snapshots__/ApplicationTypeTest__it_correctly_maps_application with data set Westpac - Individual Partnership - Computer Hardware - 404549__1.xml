@@ -164,9 +164,8 @@
       </Verification>
     </PersonApplicant>
   </PersonApplicants>
-  <CompanyApplicants>
-    <CompanyApplicant/>
-  </CompanyApplicants>
+  <CompanyApplicants/>
+  <TrustApplicants/>
   <Assets>
     <Asset>
       <AssetType>Vehicle</AssetType>

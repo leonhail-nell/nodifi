@@ -36,12 +36,12 @@ class ApplicationTypeTest extends TenantedTestCase
 
         $dto = ApplicationType::fromApplication(
             Application::firstWhere('guid', $application->guid)
-        )->toArray();
+        );
 
         $this->assertMatchesXmlSnapshot(
             // Given that UniqueIDs and References to them can change between test runs
             // we should exclude those keys from anywhere in the generated DTO array.
-            $this->xmlWithoutKeys($dto, [
+            $this->xmlWithoutKeys($dto->toArray(), [
                 'UniqueID',
                 'Reference',
                 'BrokerApplicationId',
@@ -124,6 +124,10 @@ class ApplicationTypeTest extends TenantedTestCase
 
             'Capital - Individual Trustee - Yellow Goods' => [
                 Scenarios\IndividualTrusteeWithYellowGoods::class,
+            ],
+
+            'Capital - Company Trustee - Motor Vehicle' => [
+                Scenarios\TrustApplicantWithPrivateMotorVehicle::class,
             ],
 
             // Westpac submissions

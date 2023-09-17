@@ -268,9 +268,29 @@ class Business extends Model
         );
     }
 
+    public function isApplicant(): bool
+    {
+        return $this->parentParts->contains('kind_id', Kinds\Part::applicant());
+    }
+
+    public function isCompany(): bool
+    {
+        return Kinds\Business::tryFrom($this->kind_id)?->equals(Kinds\Business::company()) === true;
+    }
+
+    public function isCompanyApplicant(): bool
+    {
+        return $this->isCompany() && $this->isApplicant();
+    }
+
     public function isTrust(): bool
     {
         return Kinds\Business::tryFrom($this->kind_id)?->equals(Kinds\Business::trust()) ?: false;
+    }
+
+    public function isTrustApplicant(): bool
+    {
+        return $this->isTrust() && $this->isApplicant();
     }
 
     public function isTrustee(): bool

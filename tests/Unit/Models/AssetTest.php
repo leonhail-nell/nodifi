@@ -139,6 +139,16 @@ class AssetTest extends TenantedTestCase
             'Home Contents' => ['Home Contents', fn () => [
                 'kind_id' => Kinds\Asset::homeContents()->value,
             ]],
+
+            'Other description' => ['The other description', fn () => [
+                'kind_id' => Kinds\Asset::otherNotListed()->value,
+                'description_other' => 'The other description',
+            ]],
+
+            'Other description (no description)' => ['Other (Not Listed)', fn () => [
+                'kind_id' => Kinds\Asset::otherNotListed()->value,
+                'description_other' => null,
+            ]],
         ];
     }
 

@@ -92,6 +92,10 @@ class SubmitApplicationTest extends TenantedTestCase
                 Scenarios\IndividualTrusteeWithYellowGoods::class,
             ],
 
+            'Capital - Company Trustee - Motor Vehicle' => [
+                Scenarios\TrustApplicantWithPrivateMotorVehicle::class,
+            ],
+
             // Westpac submissions
             'Westpac - Company - Motor Vehicle - 399988' => [
                 Scenarios\CompanyWithPrivateMotorVehicleSale::class,

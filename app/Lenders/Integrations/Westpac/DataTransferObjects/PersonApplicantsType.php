@@ -20,4 +20,9 @@ final class PersonApplicantsType extends DataTransferObject
             )->values()->all(),
         ]);
     }
+
+    public function toArray(): array
+    {
+        return array_filter(parent::toArray());
+    }
 }

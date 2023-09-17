@@ -21,7 +21,7 @@ final class TrusteesType extends DataTransferObject
                 ->map(fn (Models\Part $part) => [
                     'references' => [
                         'reference' => [
-                            ModelStore::remember($part->parent),
+                            ModelStore::remember($part->child),
                         ],
                     ],
                 ])

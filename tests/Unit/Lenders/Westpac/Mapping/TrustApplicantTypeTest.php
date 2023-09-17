@@ -29,7 +29,6 @@ class TrustApplicantTypeTest extends TenantedTestCase
         $this->seedScenario(CompanyTrusteeApplicantWithAnIndustrialBendingMachine::class, LenderSlug::Capital);
 
         $dto = TrustApplicantType::fromBusiness($business = Business::first());
-        $trustee = Business::latest()->first();
 
         $this->assertSame(ModelStore::get($business), $dto->UniqueID);
         $this->assertSame(ApplicantRole::Borrower, $dto->applicantRole);
@@ -38,8 +37,9 @@ class TrustApplicantTypeTest extends TenantedTestCase
         $this->assertSame('The Trustee for Tank Inspection and Maintenance Services Unit Trust', $dto->trustName);
         $this->assertSame('53464863211', $dto->companyNumber->ABN);
         $this->assertNull($dto->companyNumber->ACN);
-        $this->assertSame('terrill.homenick@nodifi.test', $dto->contactDetails->email->emailAddress);
+        $this->assertSame('Tanklogix', $dto->companyName->companyFullName);
 
+        $this->assertSame('terrill.homenick@nodifi.test', $dto->contactDetails->email->emailAddress);
         $this->assertSame('61', $dto->contactDetails->workPhone->countryCode);
         $this->assertSame('07', $dto->contactDetails->workPhone->areaCode);
         $this->assertSame('25730627', $dto->contactDetails->workPhone->phoneNumber);
@@ -56,7 +56,10 @@ class TrustApplicantTypeTest extends TenantedTestCase
 
         $this->assertSame('water tank manufacturing', $dto->natureOfBusiness);
         $this->assertSame(YesNo::No, $dto->ApraRegulated);
-        $this->assertSame(ModelStore::get($trustee), $dto->trustees->trustee[0]->references->reference[0]);
+        $this->assertSame(
+            ModelStore::get(Business::firstWhere('acn_number', '627554947')),
+            $dto->trustees->trustee[0]->references->reference[0]
+        );
 
         $this->assertSame(YesNo::No, $dto->verification->businessCustomer);
     }

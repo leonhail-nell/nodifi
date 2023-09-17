@@ -117,6 +117,7 @@ final class TrustApplicantType extends DataTransferObject
                 $business->parentParts->firstWhere('priority', 1)?->kind_id
             ),
             'applicantType' => ApplicantType::fromNodifi($business->application->loan->kind_id),
+            'companyName' => CompanyNameType::fromBusiness($business),
             'companyNumber' => CompanyNumberType::fromBusiness($business),
             'contactDetails' => ContactDetailsType::fromBusinessPerson($contact),
             'contactName' => $contact?->name(),
