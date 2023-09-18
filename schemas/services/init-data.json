@@ -35,6 +35,7 @@
                                     "submitted-to-lender-date": null,
                                     "approval-condition": null,
                                     "settlement-docs-req": null,
+                                    "notes": null,
                                     "lender": {
                                         "moneyPlace": {
                                             "bankStatementsDocId": "111111111"
@@ -1540,6 +1541,9 @@
                                                             1
                                                         ],
                                                         "readOnly": true
+                                                    },
+                                                    "notes": {
+                                                        "type": ["string", "null"]
                                                     },
                                                     "target": {
                                                         "type": [
