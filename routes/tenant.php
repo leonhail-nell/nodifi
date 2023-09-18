@@ -9,6 +9,7 @@ use App\Http\Controllers\Pages\Applications\ApplicationFilesController;
 use App\Http\Controllers\Pages\Applications\ArchiveApplicationController;
 use App\Http\Controllers\Pages\Applications\CloneApplicationController;
 use App\Http\Controllers\Pages\Applications\InviteApplicantController;
+use App\Http\Controllers\Pages\Applications\NotesApplicationController;
 use App\Http\Controllers\Pages\Applications\PrintApplicationController;
 use App\Http\Controllers\Pages\Applications\SubmitApplicationController;
 use App\Http\Controllers\Pages\Applications\UnarchiveApplicationController;
@@ -102,6 +103,8 @@ Route::middleware(['universal', 'tenant', 'web'])->group(function () {
             Route::get('applications/{application:guid}/files', ApplicationFilesController::class)->name('applications.files');
             Route::put('applications/{application:guid}/invite', InviteApplicantController::class)->name('applications.invite');
             Route::put('applications/{application:guid}/submit', SubmitApplicationController::class)->name('applications.submit');
+            Route::get('applications/{application:guid}/notes', [NotesApplicationController::class, 'index'])->name('applications.notes');
+            Route::put('applications/{application:guid}/notes', [NotesApplicationController::class, 'update'])->name('applications.notes.update');
 
             // Settings.
             Route::name('settings.')->group(function () {

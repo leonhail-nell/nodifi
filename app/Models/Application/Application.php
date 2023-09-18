@@ -88,6 +88,7 @@ class Application extends Model
         'submitted_to_assister_date',
         'submitted_to_lender_date',
         'lender',
+        'notes',
     ];
 
     /**
@@ -129,6 +130,7 @@ class Application extends Model
         'submitted_to_lender_date' => 'date:Y-m-d',
         'closed_reason' => 'string',
         'lender' => 'array',
+        'notes' => 'string',
         'created_at' => 'datetime',
         'updated_at' => 'datetime',
         'archived_at' => 'datetime',

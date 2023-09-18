@@ -48,6 +48,7 @@ class ApplicationData extends Data
         public MoneyData $totalMonthlyExpenses,
         public MoneyData $totalMonthlyIncome,
         public MoneyData $totalMonthlySurplus,
+        public string $notes,
     ) {
     }
 
@@ -91,7 +92,8 @@ class ApplicationData extends Data
                 Money::make($incomes->sum('net_monthly_amount'), 'AUD')
                     ->minus(SumOfExpenses::make($expenses)->monthlyHouseholdExpenses())
                     ->toFloat()
-            )
+            ),
+            $application->notes ?: '',
         );
     }
 }

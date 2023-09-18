@@ -19,6 +19,9 @@
             "type": "object",
             "additionalProperties": false,
             "properties": {
+                "notes": {
+                    "type": ["string", "null"]
+                },
                 "guid": {
                     "type": "string",
                     "format": "uuid",
