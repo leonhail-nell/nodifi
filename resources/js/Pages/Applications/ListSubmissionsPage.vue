@@ -2,6 +2,7 @@
 import { ApplicationCard, Filters, PageContainer, Tabs, Title } from '@/Components';
 import { useErrors, useInertiaReloads } from '@/Composables';
 import { MyAppsPages } from '@/Constants';
+import { Head } from '@inertiajs/vue3';
 import { route } from 'momentum-trail';
 import Badge from 'primevue/badge';
 import Button from 'primevue/button';

@@ -38,6 +38,12 @@ createInertiaApp({
       .use(ConfirmationService)
       .directive('tooltip', Tooltip)
       .use(DialogService)
+      .component('router-link', {
+        // We pipe the props of router-link to inertia-link as we use Inertia
+        // instead of vue-router.
+        props: ['to', 'custom'],
+        template: `<inertia-link :href="to"><slot/></inertia-link>`,
+      })
       .use(PrimeVue, { ripple: true })
       .use(trail, { routes });
     app.config.globalProperties.window = window;
