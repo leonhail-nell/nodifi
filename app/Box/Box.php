@@ -9,6 +9,7 @@ use App\Box\DataTransferObjects\Folder;
 use App\Box\DataTransferObjects\SignRequest;
 use App\Box\Requests\CreateFolder;
 use App\Box\Requests\CreateSignRequest;
+use App\Box\Requests\DownscopeTokenRequest;
 use App\Box\Requests\ListItemsInFolderRequest;
 use App\Box\Requests\TokenRequest;
 use App\Box\Requests\UploadFile;
@@ -24,6 +25,22 @@ class Box
         return rescue(
             fn () => TokenRequest::make()->send()->dto(),
             report: fn (Throwable $e) => Log::error('Unable to retrieve Box token - {exception}', [
+                'exception' => $e->getMessage(),
+            ])
+        );
+    }
+
+    public function scopedToken(string $folderId = '', array $scopes = []): ?string
+    {
+        if (empty($folderId) && empty($scopes)) {
+            return $this->token();
+        }
+
+        return rescue(
+            fn () => DownscopeTokenRequest::make($this->token(), $folderId, $scopes)->send()->dto(),
+            report: fn (Throwable $e) => Log::error('Unable to downscope token using folder id `{folder}` and scope `{scope}` - {exception}', [
+                'folder' => $folderId,
+                'scope' => collect($scopes)->map->value->implode(' '),
                 'exception' => $e->getMessage(),
             ])
         );

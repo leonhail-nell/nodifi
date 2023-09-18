@@ -3,6 +3,7 @@
 namespace Tests\Feature\Box;
 
 use App\Box\Box;
+use App\Box\Enums\BoxScope;
 use App\Box\Jobs\CreateFoldersForApplication;
 use App\Box\Requests\CancelSignRequest;
 use App\Box\Requests\CreateSignRequest;
@@ -102,6 +103,35 @@ class BoxTest extends TenantedTestCase
 
         $this->assertTrue($cancelResponse->successful());
         $this->assertEquals('cancelled', $cancelResponse->dto()->status);
+    }
 
+    /**
+     * @test
+     */
+    public function it_downscopes_a_token(): void
+    {
+        /** @var Box $box */
+        $box = app(Box::class);
+
+        $token = $box->scopedToken(self::BOX_TEST_FOLDER, [
+            BoxScope::BaseExplorer,
+            BoxScope::ItemUpload,
+            BoxScope::ItemDownload,
+        ]);
+
+        $this->assertNotNull($token);
+    }
+
+    /**
+     * @test
+     */
+    public function it_downscopes_a_token_with_empty_values(): void
+    {
+        /** @var Box $box */
+        $box = app(Box::class);
+
+        $token = $box->scopedToken();
+
+        $this->assertNotNull($token);
     }
 }

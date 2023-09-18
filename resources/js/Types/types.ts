@@ -1,5 +1,10 @@
 declare global {
   interface Window {
+    Box: {
+      ContentExplorer: new () => {
+        show: (boxfolder: string, boxToken: string, config: object) => void;
+      };
+    };
     inertiaEventCounter: {
       routerFinish: number;
     };

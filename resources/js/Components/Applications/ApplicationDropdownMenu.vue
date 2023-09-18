@@ -17,6 +17,7 @@ const items = ref<MenuItem[] & { available?: () => boolean }>([
   { label: 'Edit', command: () => edit(), available: () => isDraft.value && !isArchived.value },
   { label: 'Print', command: () => print(), available: () => !isArchived.value },
   { label: 'Clone', command: () => clone(), available: () => !isArchived.value },
+  { label: 'Files', command: () => files(), available: () => !isArchived.value },
   { label: 'Archive', command: () => archive(), available: () => !isArchived.value },
 ]);
 
@@ -40,6 +41,10 @@ function print() {
 
 function clone() {
   router.post(route(`inertia.applications.clone`, props.application.guid));
+}
+
+function files() {
+  router.visit(route('inertia.applications.files', props.application.guid));
 }
 
 function archive() {

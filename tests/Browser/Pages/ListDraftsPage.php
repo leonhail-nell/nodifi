@@ -23,4 +23,12 @@ class ListDraftsPage extends Page
     {
         return [];
     }
+
+    public function clickActionOnApplication(Browser $browser, string $guid, string $actionName)
+    {
+        $browser
+            ->click(sprintf('#listDraftActions_%s > button', $guid))
+            ->waitForTransition()
+            ->clickLink($actionName);
+    }
 }

@@ -5,6 +5,7 @@ use App\Http\Controllers\Api\AccessibleUsersController;
 use App\Http\Controllers\Auth;
 use App\Http\Controllers\Pages\AbnLookupController;
 use App\Http\Controllers\Pages\ApplicationController;
+use App\Http\Controllers\Pages\Applications\ApplicationFilesController;
 use App\Http\Controllers\Pages\Applications\ArchiveApplicationController;
 use App\Http\Controllers\Pages\Applications\CloneApplicationController;
 use App\Http\Controllers\Pages\Applications\PrintApplicationController;
@@ -93,6 +94,7 @@ Route::middleware(['universal', 'tenant', 'web'])->group(function () {
             Route::post('applications/{application:guid}/clone', CloneApplicationController::class)->name('applications.clone');
             Route::post('applications/{application:guid}/archive', ArchiveApplicationController::class)->name('applications.archive');
             Route::get('applications/{application:guid}/print', PrintApplicationController::class)->name('applications.print');
+            Route::get('applications/{application:guid}/files', ApplicationFilesController::class)->name('applications.files');
 
             // Settings.
             Route::name('settings.')->group(function () {

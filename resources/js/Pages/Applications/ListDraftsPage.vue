@@ -12,7 +12,7 @@ defineProps<{
   <Page title="Drafts" tab="Drafts">
     <ApplicationsTable hide-submitted hide-archived :applications="applications" :users="users">
       <template #menu="data">
-        <ApplicationDropdownMenu :application="data.application" />
+        <ApplicationDropdownMenu :id="`listDraftActions_${data.application.guid}`" :application="data.application" />
       </template>
     </ApplicationsTable>
   </Page>

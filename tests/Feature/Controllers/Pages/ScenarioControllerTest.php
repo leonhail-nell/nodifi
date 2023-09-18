@@ -43,7 +43,6 @@ class ScenarioControllerTest extends TenantedTestCase
     public function it_returns_scenarios_data()
     {
         $this
-            ->withoutExceptionHandling()
             ->actingAs($this->resolveActor('admin'))
             ->get(route('inertia.scenarios.index'))
             ->assertOk()
