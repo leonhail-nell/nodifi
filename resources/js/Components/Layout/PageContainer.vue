@@ -1,5 +1,5 @@
 <template>
-  <div class="mb-8 w-full pb-12">
+  <div class="flex h-full w-full flex-col">
     <slot></slot>
   </div>
 </template>

@@ -8,7 +8,9 @@ use App\Http\Controllers\Pages\ApplicationController;
 use App\Http\Controllers\Pages\Applications\ApplicationFilesController;
 use App\Http\Controllers\Pages\Applications\ArchiveApplicationController;
 use App\Http\Controllers\Pages\Applications\CloneApplicationController;
+use App\Http\Controllers\Pages\Applications\InviteApplicantController;
 use App\Http\Controllers\Pages\Applications\PrintApplicationController;
+use App\Http\Controllers\Pages\Applications\SubmitApplicationController;
 use App\Http\Controllers\Pages\Applications\UnarchiveApplicationController;
 use App\Http\Controllers\Pages\BrokerHubController;
 use App\Http\Controllers\Pages\ContactPageController;
@@ -84,6 +86,7 @@ Route::middleware(['universal', 'tenant', 'web'])->group(function () {
             Route::get('applications/lost', [ApplicationController::class, 'lost'])->name('applications.lost');
             Route::get('applications/archived', [ApplicationController::class, 'archived'])->name('applications.archived');
             Route::get('applications/{application:guid}', [ApplicationController::class, 'show'])->name('applications.show');
+            Route::get('applications/{application:guid}/edit', [ApplicationController::class, 'show'])->name('applications.edit');
             Route::get('applications/{application:guid}/people', [ApplicationController::class, 'people'])->name('applications.people');
             Route::get('applications/{application:guid}/roles', [ApplicationController::class, 'roles'])->name('applications.roles');
             Route::get('applications/{application:guid}/assets', [ApplicationController::class, 'assets'])->name('applications.assets');
@@ -97,6 +100,8 @@ Route::middleware(['universal', 'tenant', 'web'])->group(function () {
             Route::post('applications/{application:guid}/unarchive', UnarchiveApplicationController::class)->name('applications.unarchive');
             Route::get('applications/{application:guid}/print', PrintApplicationController::class)->name('applications.print');
             Route::get('applications/{application:guid}/files', ApplicationFilesController::class)->name('applications.files');
+            Route::put('applications/{application:guid}/invite', InviteApplicantController::class)->name('applications.invite');
+            Route::put('applications/{application:guid}/submit', SubmitApplicationController::class)->name('applications.submit');
 
             // Settings.
             Route::name('settings.')->group(function () {

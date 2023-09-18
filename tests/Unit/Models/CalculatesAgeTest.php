@@ -18,12 +18,23 @@ class CalculatesAgeTest extends TestCase
     /**
      * @test
      *
-     * @dataProvider itReturnsDateDiffProvider
+     * @dataProvider itReturnsDateDiffRemainingProvider
      */
-    public function it_returns_date_diff(CarbonInterface $start, CarbonInterface $end, int $expectedYears, int $expectedMonths): void
+    public function it_returns_date_diff_remaining_months(CarbonInterface $start, CarbonInterface $end, int $expectedYears, int $expectedMonths): void
     {
         $this->assertEquals($expectedYears, $this->diffDates($start, $end));
         $this->assertEquals($expectedMonths, $this->diffDates($start, $end, true));
+    }
+
+    /**
+     * @test
+     *
+     * @dataProvider itReturnsDateDiffProvider
+     */
+    public function it_returns_date_diff_months(CarbonInterface $start, CarbonInterface $end, int $expectedYears, int $expectedMonths): void
+    {
+        $this->assertEquals($expectedYears, $this->diffDates($start, $end, false, true));
+        $this->assertEquals($expectedMonths, $this->diffDates($start, $end, true, true));
     }
 
     /** @test */
@@ -40,7 +51,7 @@ class CalculatesAgeTest extends TestCase
         $this->assertEquals(0, $this->diffDates(null, null, true));
     }
 
-    public function itReturnsDateDiffProvider(): iterable
+    public function itReturnsDateDiffRemainingProvider(): iterable
     {
         yield 'Happy path' => [
             Date::parse('2020-01-01'),
@@ -68,6 +79,37 @@ class CalculatesAgeTest extends TestCase
             Date::parse('2019-10-01'),
             1,
             3,
+        ];
+    }
+
+    public function itReturnsDateDiffProvider(): iterable
+    {
+        yield 'Happy path' => [
+            Date::parse('2020-01-01'),
+            Date::parse('2022-11-01'),
+            2,
+            34,
+        ];
+
+        yield 'Zero years' => [
+            Date::parse('2020-01-01'),
+            Date::parse('2020-07-01'),
+            0,
+            6,
+        ];
+
+        yield 'Zero months' => [
+            Date::parse('2020-01-01'),
+            Date::parse('2021-01-01'),
+            1,
+            12,
+        ];
+
+        yield 'Negative time' => [
+            Date::parse('2021-01-01'),
+            Date::parse('2019-10-01'),
+            1,
+            15,
         ];
     }
 }

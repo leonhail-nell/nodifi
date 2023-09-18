@@ -28,4 +28,9 @@ final class ApplicationException extends Exception
     {
         return new self(sprintf('Application %s is not archived.', $application->guid), 4);
     }
+
+    public static function cannotFindFlowStatus(Application $application): self
+    {
+        return new self(sprintf('Cannot find flow status for application %s.', $application->guid), 3);
+    }
 }

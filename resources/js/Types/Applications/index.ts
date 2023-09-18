@@ -1,4 +1,5 @@
 import {
+  type ApplicationActions,
   type ApplicationPages,
   type AssetParent,
   type AssetsConfiguration,
@@ -18,6 +19,7 @@ import {
   type PurchaseDetails,
   type PurchaseRows,
   type RequirementRows,
+  type RolesSubTabs,
 } from '@/Constants';
 
 export interface ApplicationConfiguration {
@@ -80,3 +82,11 @@ export type TypeofRequurementRows = (typeof RequirementRows)[KeyOfRequirementRow
 
 export type KeyOfFeesAndInsuranceRows = keyof typeof FeesAndInsuranceRows;
 export type TypeOfFeesAndInsuranceRows = (typeof FeesAndInsuranceRows)[KeyOfFeesAndInsuranceRows];
+
+export type KeyOfRolesSubTabs = keyof typeof RolesSubTabs;
+export type TypeOfRolesSubTabs = (typeof RolesSubTabs)[KeyOfRolesSubTabs];
+export type ValuesOfRolesSubTabs = (typeof RolesSubTabs)[keyof typeof RolesSubTabs];
+
+export type KeyOfApplicationActions = keyof typeof ApplicationActions;
+export type TypeOfApplicationActions = (typeof ApplicationActions)[KeyOfApplicationActions];
+export type ValuesOfApplicationActions = (typeof ApplicationActions)[keyof typeof ApplicationActions];

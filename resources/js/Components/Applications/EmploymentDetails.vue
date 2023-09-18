@@ -19,6 +19,10 @@ const currentIncomes = computed(() =>
 const previousIncomes = computed(() =>
   props.person.incomes.filter((i) => i.endDate && i.incomeSituation !== IncomeSituations.Current)
 );
+
+const totalEmploymentTerm = computed(() => {
+  return props.person.incomes.reduce((acc, curr) => acc + (curr.estimatedTermInMonths || 0), 0);
+});
 </script>
 
 <template>
@@ -28,7 +32,7 @@ const previousIncomes = computed(() =>
       <div class="flex flex-1 items-center justify-end">
         <div class="mx-2 rounded border border-gray-200 p-2">
           <p class="text-md font-light text-gray-800">Total Employment:</p>
-          <p class="font-bold">{{ convertMonthsToYearsAndMonths(person.totalEmploymentTerm) }}</p>
+          <p class="font-bold">{{ convertMonthsToYearsAndMonths(totalEmploymentTerm) }}</p>
         </div>
         <div class="mx-2 rounded border border-gray-200 p-2">
           <p class="text-md font-light">Total Monthly Income:</p>

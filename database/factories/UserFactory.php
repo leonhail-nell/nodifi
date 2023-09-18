@@ -83,6 +83,18 @@ class UserFactory extends Factory
         });
     }
 
+    public function assister()
+    {
+        return $this->afterCreating(function (User $user) {
+            $user->userSetting()->update([
+                'assister' => 1,
+                'can_submit_app_own' => 1,
+                'can_submit_app_others' => 1,
+            ]);
+            $user->refresh();
+        });
+    }
+
     public function b2b()
     {
         return $this->afterCreating(function (User $user) {

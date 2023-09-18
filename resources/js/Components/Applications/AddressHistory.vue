@@ -6,14 +6,19 @@ import Column from 'primevue/column';
 import ColumnGroup from 'primevue/columngroup';
 import DataTable from 'primevue/datatable';
 import Row from 'primevue/row';
+import { computed } from 'vue';
 
-defineProps<{
+const props = defineProps<{
   person: App.Data.Applications.PersonData & {
     incomes: App.Data.Applications.IncomeData[];
     occupancies: App.Data.Applications.OccupancyData[];
     details?: App.Data.Applications.RoleData;
   };
 }>();
+
+const totalOccupancyTerm = computed(() => {
+  return props.person.occupancies.reduce((acc, curr) => acc + (curr.estimatedTermInMonths || 0), 0);
+});
 </script>
 
 <template>
@@ -47,7 +52,7 @@ defineProps<{
       <ColumnGroup type="footer">
         <Row>
           <Column footer="Total: " :colspan="4" footer-style="text-align: right" />
-          <Column :footer="convertMonthsToYearsAndMonths(person.totalOccupancyTerm)" />
+          <Column :footer="convertMonthsToYearsAndMonths(totalOccupancyTerm)" />
         </Row>
       </ColumnGroup>
       <template #empty>

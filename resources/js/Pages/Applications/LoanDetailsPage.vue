@@ -13,7 +13,7 @@ import { NodifiEnumValuesAppLoanType, type KeyOfLoanDetailsConfiguration } from 
 import { Head } from '@inertiajs/vue3';
 import Column from 'primevue/column';
 import DataTable from 'primevue/datatable';
-import { computed } from 'vue';
+import { computed, toRefs } from 'vue';
 
 const props = defineProps<{
   application: App.Data.Applications.ApplicationData & {
@@ -21,7 +21,9 @@ const props = defineProps<{
   };
 }>();
 
-const { applicationTabs, selectedTab } = useApplicationTabs(props.application);
+const { application } = toRefs(props);
+
+const { applicationTabs, selectedTab } = useApplicationTabs(application.value);
 
 const showRowItem = (key: KeyOfLoanDetailsConfiguration | null, item: string) => {
   if (!key) return false;
@@ -33,78 +35,92 @@ const showRowItem = (key: KeyOfLoanDetailsConfiguration | null, item: string) =>
 };
 
 const Requirements = computed(() => [
-  ...(showRowItem(props.application.type, LoanRows.SaleType)
+  ...(showRowItem(application.value.type, LoanRows.SaleType)
     ? [
         {
           title: RequirementRows.SaleType,
-          value: props.application.loan.saleType,
+          value: application.value.loan.saleType,
         },
       ]
     : []),
-  ...(showRowItem(props.application.type, LoanRows.PurchasePrice)
+  ...(showRowItem(application.value.type, LoanRows.PurchasePrice)
     ? [
         {
           title: RequirementRows.PurchasePrice,
-          value: props.application.loan.purchasePrice?.currency,
+          value: application.value.loan.purchasePrice?.currency,
         },
       ]
     : []),
-  ...(showRowItem(props.application.type, LoanRows.Deposit)
+  ...(showRowItem(application.value.type, LoanRows.Deposit)
     ? [
         {
           title: RequirementRows.Deposit,
-          value: props.application.loan.cashDeposit?.currency,
+          value: application.value.loan.cashDeposit?.currency,
         },
       ]
     : []),
-  ...(showRowItem(props.application.type, LoanRows.TradeInAmount)
+  ...(showRowItem(application.value.type, LoanRows.TradeInAmount)
     ? [
         {
           title: RequirementRows.TradeInAmount,
-          value: props.application.loan.tradeInAmount?.currency,
+          value: application.value.loan.tradeInAmount?.currency,
         },
       ]
     : []),
-  ...(showRowItem(props.application.type, LoanRows.PayoutAmount)
+  ...(showRowItem(application.value.type, LoanRows.PayoutAmount)
     ? [
         {
           title: RequirementRows.PayoutAmount,
-          value: props.application.loan.payoutAmount?.currency,
+          value: application.value.loan.payoutAmount?.currency,
         },
       ]
     : []),
   {
     title: RequirementRows.RequiredLoanAmount,
-    value: props.application.loan.requiredLoanAmount?.currency,
+    value: application.value.loan.requiredLoanAmount?.currency,
   },
 ]);
 
 const FeesAndInsurance = computed(() => [
   {
     title: FeesAndInsuranceRows.OriginationFee,
-    value: props.application.loan.originationFee?.currency,
+    value: application.value.loan.originationFee?.currency,
   },
   {
     title: FeesAndInsuranceRows.EstablishmentFee,
-    value: props.application.loan.establishmentFee?.currency,
+    value: application.value.loan.establishmentFee?.currency,
   },
   {
     title: FeesAndInsuranceRows.RiskFee,
-    value: props.application.loan.riskFee?.currency,
+    value: application.value.loan.riskFee?.currency,
   },
-  ...(showRowItem(props.application.type, LoanRows.PPSRFee)
+  ...(showRowItem(application.value.type, LoanRows.PPSRFee)
     ? [
         {
           title: FeesAndInsuranceRows.PPSRFee,
-          value: props.application.loan.ppsrFee?.currency,
+          value: application.value.loan.ppsrFee?.currency,
         },
       ]
     : []),
   {
     title: FeesAndInsuranceRows.TotalBankFees,
-    value: props.application.loan.totalBankFees?.currency,
+    value: application.value.loan.totalBankFees?.currency,
   },
 ]);
+
+const LoanDetails = computed(() => ({
+  [NodifiEnumValuesAppLoanType.CommercialAsset]: application.value.loan.saleType,
+  [NodifiEnumValuesAppLoanType.ConsumerAsset]: application.value.loan.saleType,
+  [NodifiEnumValuesAppLoanType.BusinessFunding]: null,
+  [NodifiEnumValuesAppLoanType.PersonalLoan]: application.value.loan.personalLoanReason,
+}));
+
+const LoanAmount = computed(() => ({
+  [NodifiEnumValuesAppLoanType.CommercialAsset]: application.value.loan.purchasePrice?.currency,
+  [NodifiEnumValuesAppLoanType.ConsumerAsset]: application.value.loan.purchasePrice?.currency,
+  [NodifiEnumValuesAppLoanType.BusinessFunding]: application.value.loan.requiredLoanAmount?.currency,
+  [NodifiEnumValuesAppLoanType.PersonalLoan]: application.value.loan.requiredLoanAmount?.currency,
+}));
 </script>
 
 <template>
@@ -113,33 +129,23 @@ const FeesAndInsurance = computed(() => [
   <PageContainer>
     <Title :page="ApplicationPages.MyApp" :sub-page="application.name">
       <template #actions>
-        <ApplicationActions :guid="application.guid" />
+        <ApplicationActions :application="application" />
       </template>
     </Title>
 
     <Tabs :tabs="applicationTabs" :selected="selectedTab.label" />
 
-    <div class="grid grid-cols-1 gap-5 md:grid-cols-3">
+    <div class="grid grid-cols-2 gap-5 md:grid-cols-3">
       <div class="flex items-center justify-between rounded-md border border-gray-200 p-4">
         <div class="flex flex-col text-primary-500">
           <p class="text-lg font-bold leading-3">{{ application.type }}</p>
-          <p
-            v-if="
-              application.type === NodifiEnumValuesAppLoanType.CommercialAsset ||
-              application.type === NodifiEnumValuesAppLoanType.ConsumerAsset
-            "
-            class="text-lg font-bold"
-          >
-            {{ application.loan.saleType }}
-          </p>
-          <p v-if="application.type === NodifiEnumValuesAppLoanType.PersonalLoan" class="text-lg font-bold">
-            {{ application.loan.personalLoanReason }}
+          <p v-if="application.type && LoanDetails[application.type]" class="text-lg font-bold">
+            {{ LoanDetails[application.type] }}
           </p>
         </div>
-        <p v-if="application.type !== NodifiEnumValuesAppLoanType.PersonalLoan" class="text-3xl font-bold">
-          {{ application.loan.purchasePrice?.currency }}
+        <p v-if="application.type && LoanAmount[application.type]" class="text-3xl font-bold">
+          {{ LoanAmount[application.type] }}
         </p>
-        <p v-else class="text-3xl font-bold">{{ application.loan.requiredLoanAmount?.currency }}</p>
       </div>
       <div class="flex items-center justify-between rounded-md border border-gray-200 p-4">
         <Logo

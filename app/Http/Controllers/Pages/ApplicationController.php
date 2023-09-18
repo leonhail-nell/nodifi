@@ -165,6 +165,7 @@ class ApplicationController extends Controller
                     ->values()
                     ->map(fn ($person) => collect(PersonData::from($person))
                         ->put('occupancies', OccupancyData::collection($person->occupancies))
+                        ->put('incomes', IncomeData::collection($person->incomes))
                     ))
                 ->put('totalExpenses', TotalExpensesData::from($expenses)),
             'selected' => $getSelectedRole($request, $application),
@@ -282,7 +283,8 @@ class ApplicationController extends Controller
         return Inertia::render('Applications/ServicesPage', [
             'application' => collect(ApplicationData::from($application))
                 ->put('expenses', ExpenseData::collection($expenses))
-                ->put('totalExpenses', TotalExpensesData::from($expenses)),
+                ->put('totalExpenses', TotalExpensesData::from($expenses))
+                ->put('loan', LoanData::from($application->loan)),
             'people' => $application->people->filter(fn ($person) => ! $person->isOrphan())->values()->map(fn ($person) => collect(PersonData::from($person))
                 ->put('incomes', IncomeData::collection($person->incomes))
             ),

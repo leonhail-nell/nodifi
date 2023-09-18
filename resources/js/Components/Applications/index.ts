@@ -12,6 +12,7 @@ import FullDetails from './FullDetails.vue';
 import KeyPeopleTable from './KeyPeopleTable.vue';
 import PersonDetails from './PersonDetails.vue';
 import RoleCard from './RoleCard.vue';
+import RoleDetails from './RoleDetails.vue';
 import ShareholdersTable from './ShareholdersTable.vue';
 
 export {
@@ -30,4 +31,5 @@ export {
   CompanyDetails,
   RoleCard,
   ApplicationDropdownMenu,
+  RoleDetails,
 };

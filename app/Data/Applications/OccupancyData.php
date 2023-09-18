@@ -23,16 +23,16 @@ class OccupancyData extends Data
     ) {
     }
 
-    public static function fromOccupancy(Occupancy $occupancy): OccupancyData
+    public static function fromOccupancy(Occupancy $occupancy): self
     {
-        return new self(
+        return new static(
             $occupancy->id,
             OccupancySituation::tryFrom($occupancy->occupancy_situation),
             ResidentialSituation::tryFrom($occupancy->residential_situation),
             $occupancy->address?->fullAddress() ?: '',
             $occupancy->start_date ?: null,
             $occupancy->end_date ?: null,
-            $occupancy->estimated_term_in_months ?: null,
+            $occupancy->total_months ?: null,
         );
     }
 }

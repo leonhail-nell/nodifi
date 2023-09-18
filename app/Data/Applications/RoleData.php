@@ -20,8 +20,7 @@ class RoleData extends Data
         public RoleType $type,
         public ?KindData $kind,
         public ?KindData $parentKind,
-        public string $title,
-        public string $subtitle,
+        public ?string $title,
         public ?string $primaryDetail,
         public ?string $secondaryDetail,
         #[DataCollectionOf(RoleData::class)]
@@ -49,7 +48,6 @@ class RoleData extends Data
             KindData::tryFrom($part->child->parentParts()?->first()?->kind),
             $part->child->fullname(),
             $part->child->mobile_phone,
-            $part->child->mobile_phone,
             $part->child->email,
             $children,
         );
@@ -65,8 +63,7 @@ class RoleData extends Data
             RoleType::Business,
             KindData::tryFrom($part->child->kind),
             KindData::tryFrom($part->child->parentParts()?->first()?->kind),
-            $part->child->business_legal_name,
-            $part->child->abn_number,
+            $part->child->business_legal_name ?: RoleType::Business->value,
             $part->child->abn_number ? sprintf('ABN: %s', $part->child->abn_number) : null,
             $part->child->acn_number ? sprintf('ACN: %s', $part->child->acn_number) : null,
             $children,

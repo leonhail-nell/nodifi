@@ -2,7 +2,9 @@
 
 namespace App\Nodifi\Enum\Values;
 
+use App\TypeScriptTransformer\AsConstEnumTransformer;
 use Spatie\TypeScriptTransformer\Attributes\TypeScript;
+use Spatie\TypeScriptTransformer\Attributes\TypeScriptTransformer;
 
 /**
  * @method static self lender()
@@ -13,6 +15,7 @@ use Spatie\TypeScriptTransformer\Attributes\TypeScript;
  * @method static bool isOther(int|string $value = null)
  */
 #[TypeScript]
+#[TypeScriptTransformer(AsConstEnumTransformer::class)]
 class ApplicationTarget extends Value
 {
 }

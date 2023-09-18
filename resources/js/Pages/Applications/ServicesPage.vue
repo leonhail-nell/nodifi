@@ -14,6 +14,7 @@ const props = defineProps<{
   application: App.Data.Applications.ApplicationData & {
     expenses: App.Data.Applications.ExpenseData[];
     totalExpenses: App.Data.Applications.TotalExpensesData;
+    loan: App.Data.Applications.LoanData;
   };
   people: Array<
     App.Data.Applications.PersonData & {
@@ -81,7 +82,7 @@ const generalExpenses = computed(() => [
   <PageContainer>
     <Title :page="ApplicationPages.MyApp" :sub-page="application.name">
       <template #actions>
-        <ApplicationActions :guid="application.guid" />
+        <ApplicationActions :application="application" />
       </template>
     </Title>
 

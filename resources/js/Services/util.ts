@@ -1,3 +1,4 @@
+import { NodifiEnumKindsBusiness, type TypeOfNodifiEnumKindsBusiness } from '@/Types';
 import { inject, type InjectionKey } from 'vue';
 
 export function unwrap<T>(data: T | T[], defaultData: T): T {
@@ -15,4 +16,13 @@ export function injectStrict<T>(key: InjectionKey<T> | string, fallback?: T) {
   }
 
   return resolved;
+}
+
+export function isCompany(kindId?: string): boolean {
+  return [
+    NodifiEnumKindsBusiness.Business,
+    NodifiEnumKindsBusiness.Company,
+    NodifiEnumKindsBusiness.Partnership,
+    NodifiEnumKindsBusiness.Trust,
+  ].includes(kindId as TypeOfNodifiEnumKindsBusiness);
 }

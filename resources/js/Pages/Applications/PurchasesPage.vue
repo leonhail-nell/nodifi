@@ -40,7 +40,7 @@ const showDetailItem = (kind: KeyOfPurchaseConfiguration, item: string) => {
   <PageContainer>
     <Title :page="ApplicationPages.MyApp" :sub-page="application.name">
       <template #actions>
-        <ApplicationActions :guid="application.guid" />
+        <ApplicationActions :application="application" />
       </template>
     </Title>
 

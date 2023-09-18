@@ -68,7 +68,7 @@ class IncomeData extends Data
             $income->employer_name ?: '',
             $income->start_date ?: null,
             $income->end_date ?: null,
-            $income->estimated_term_in_months ?: null,
+            $income->total_months ?: null,
             MoneyData::from($income->net_monthly_amount),
             $income->other_benefit_description ?: '',
             $income->income_additional_comments ?: '',

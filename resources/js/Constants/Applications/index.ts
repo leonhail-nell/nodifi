@@ -1,7 +1,19 @@
 import { type RouterGlobal } from 'momentum-trail';
 
+export const ApplicationActions = {
+  Invite: 'Invite',
+  Edit: 'Edit',
+  SubmitToHub: 'SubmitToHub',
+  SubmitToLender: 'SubmitToLender',
+} as const;
+
 export const ApplicationPages = {
   MyApp: 'MyAPP',
+  View: 'View',
+  Edit: 'Edit',
+  Invite: 'Invite',
+  SubmitToHub: 'Submit to Hub',
+  SubmitToLender: 'Submit to Lender',
   Roles: 'Roles',
   People: 'People',
   AssetsLiabilities: 'Assets+Liabilities',
@@ -14,6 +26,11 @@ export const ApplicationPages = {
 
 export const ApplicationInertia: Record<keyof typeof ApplicationPages, keyof RouterGlobal['routes']> = {
   MyApp: 'inertia.applications.show',
+  View: 'inertia.applications.show',
+  Invite: 'inertia.applications.invite',
+  Edit: 'inertia.applications.edit',
+  SubmitToHub: 'inertia.applications.submit',
+  SubmitToLender: 'inertia.applications.submit',
   Roles: 'inertia.applications.roles',
   People: 'inertia.applications.people',
   AssetsLiabilities: 'inertia.applications.assets',
@@ -30,4 +47,5 @@ export * from './income';
 export * from './loan';
 export * from './people';
 export * from './purchase';
+export * from './roles';
 export * from './service';

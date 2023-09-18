@@ -22,7 +22,7 @@ const { applicationTabs, selectedTab } = useApplicationTabs(props.application);
   <PageContainer>
     <Title :page="ApplicationPages.MyApp" :sub-page="application.name">
       <template #actions>
-        <ApplicationActions :guid="application.guid" />
+        <ApplicationActions :application="application" />
       </template>
     </Title>
 

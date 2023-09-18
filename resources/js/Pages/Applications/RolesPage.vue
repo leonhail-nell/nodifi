@@ -1,28 +1,25 @@
 <script setup lang="ts">
 import {
-  AddressHistory,
   ApplicationActions,
   AssetsTable,
-  CompanyDetails,
   EmploymentDetails,
   ExpensesTable,
   FinancialDetails,
-  KeyPeopleTable,
   PageContainer,
-  PersonDetails,
   RoleCard,
-  ShareholdersTable,
+  RoleDetails,
   Tabs,
   Title,
 } from '@/Components';
 import { useApplicationTabs } from '@/Composables';
-import { ApplicationInertia, ApplicationPages } from '@/Constants';
-import { NodifiEnumKindsBusiness, NodifiEnumKindsPart, type TypeOfNodifiEnumKindsBusiness } from '@/Types';
+import { ApplicationInertia, ApplicationPages, RolesSubTabs } from '@/Constants';
+import { isCompany } from '@/Services/util';
+import { type ValuesOfRolesSubTabs } from '@/Types';
 import { ChevronLeftIcon } from '@heroicons/vue/24/solid';
 import { Head, router } from '@inertiajs/vue3';
 import { route } from 'momentum-trail';
 import OrganizationChart from 'primevue/organizationchart';
-import { computed, onMounted, ref, toRefs } from 'vue';
+import { computed, ref, toRefs } from 'vue';
 import { type ApplicationData } from './AssetsPage.vue';
 
 const props = defineProps<{
@@ -34,7 +31,7 @@ const props = defineProps<{
     liabilities: App.Data.Applications.LiabilityData[];
     expenses: App.Data.Applications.ExpenseData[];
   };
-  selected?: (App.Data.Applications.PersonData & App.Data.Applications.BusinessData) & {
+  selected: (App.Data.Applications.PersonData & App.Data.Applications.BusinessData) & {
     incomes: App.Data.Applications.IncomeData[];
     occupancies: App.Data.Applications.OccupancyData[];
     details: App.Data.Applications.RoleData;
@@ -49,154 +46,106 @@ const props = defineProps<{
 const { application, selected } = toRefs(props);
 const { applicationTabs, selectedTab } = useApplicationTabs(application.value);
 
-const selectedRole = ref(selected?.value);
-
-const isCompany = computed(() =>
-  [NodifiEnumKindsBusiness.Company, NodifiEnumKindsBusiness.Partnership, NodifiEnumKindsBusiness.Trust].includes(
-    selectedRole?.value?.kind?.id as Exclude<TypeOfNodifiEnumKindsBusiness, '5-1'>
-  )
-);
-
-const handleBack = () => router.get(route(ApplicationInertia.Roles, application.value.guid));
-
-onMounted(() => (selectedRole.value = selected?.value));
-
-const RolesSubTabs = {
-  Details: 'Details',
-  Financals: 'Financials',
-  Employment: 'Employment',
-  AssetsLiabilities: 'Assets & Liabilities',
-  GeneralExpenses: 'General Expenses',
-} as const;
-
-const selectedRolePageTab = ref<string>(RolesSubTabs.Details);
+const selectedRolePageTab = ref<ValuesOfRolesSubTabs>(RolesSubTabs.Details);
+const isCompanyType = computed(() => isCompany(selected?.value?.kind?.id));
 
 const rolesPageTabs = [
-  {
-    label: RolesSubTabs.Details,
-    callback: () => {
-      selectedRolePageTab.value = RolesSubTabs.Details;
-    },
-  },
-  ...(isCompany.value
-    ? [
-        {
-          label: RolesSubTabs.Financals,
-          callback: () => {
-            selectedRolePageTab.value = RolesSubTabs.Financals;
-          },
-        },
-      ]
-    : []),
-  ...(!isCompany.value
-    ? [
-        {
-          label: RolesSubTabs.Employment,
-          callback: () => {
-            selectedRolePageTab.value = RolesSubTabs.Employment;
-          },
-        },
-      ]
-    : []),
-  {
-    label: RolesSubTabs.AssetsLiabilities,
-    callback: () => {
-      selectedRolePageTab.value = RolesSubTabs.AssetsLiabilities;
-    },
-  },
-  ...(!isCompany.value
-    ? [
-        {
-          label: RolesSubTabs.GeneralExpenses,
-          callback: () => {
-            selectedRolePageTab.value = RolesSubTabs.GeneralExpenses;
-          },
-        },
-      ]
-    : []),
+  ...getTab(RolesSubTabs.Details),
+  ...(isCompanyType.value ? getTab(RolesSubTabs.Financals) : []),
+  ...(!isCompanyType.value ? getTab(RolesSubTabs.Employment) : []),
+  ...(!isCompanyType.value ? getTab(RolesSubTabs.GeneralExpenses) : []),
+  ...getTab(RolesSubTabs.AssetsLiabilities),
 ];
+
+const RoleSections = {
+  [RolesSubTabs.Details]: {
+    component: RoleDetails,
+    props: {
+      application: application.value,
+      data: selected.value,
+    },
+  },
+  [RolesSubTabs.Financals]: {
+    component: FinancialDetails,
+    props: {
+      company: selected.value,
+    },
+  },
+  [RolesSubTabs.Employment]: {
+    component: EmploymentDetails,
+    props: {
+      person: selected.value,
+    },
+  },
+  [RolesSubTabs.AssetsLiabilities]: {
+    component: AssetsTable,
+    props: {
+      person: selected.value,
+    },
+  },
+  [RolesSubTabs.GeneralExpenses]: {
+    component: ExpensesTable,
+    props: {
+      person: selected.value,
+    },
+  },
+} as const;
+
+function getTab(label: ValuesOfRolesSubTabs) {
+  return [
+    {
+      label: label,
+      callback: () => {
+        selectedRolePageTab.value = label;
+      },
+    },
+  ];
+}
+
+function handleBack() {
+  return router.get(route(ApplicationInertia.Roles, application.value.guid));
+}
 </script>
 
 <template>
-  <div>
-    <Head :title="ApplicationPages.Roles" />
+  <Head :title="ApplicationPages.Roles" />
 
-    <Title :page="ApplicationPages.MyApp" :sub-page="application.name">
-      <template #actions>
-        <ApplicationActions :guid="application.guid" />
+  <Title :page="ApplicationPages.MyApp" :sub-page="application.name">
+    <template #actions>
+      <ApplicationActions :application="application" />
+    </template>
+  </Title>
+
+  <PageContainer>
+    <Tabs :tabs="applicationTabs" :selected="selectedTab.label" />
+
+    <OrganizationChart
+      v-if="!selected"
+      :value="application.roles"
+      :pt="{ node: { class: '!border-none !p-0 min-w-52' } }"
+    >
+      <template #default="item">
+        <RoleCard
+          :role="item.node"
+          @select="
+            (selected) =>
+              router.get(route(ApplicationInertia.Roles, application.guid), { selected }, { only: ['selected'] })
+          "
+        />
       </template>
-    </Title>
+    </OrganizationChart>
 
-    <PageContainer>
-      <Tabs :tabs="applicationTabs" :selected="selectedTab.label" />
-
-      <OrganizationChart
-        v-if="!selectedRole"
-        :value="application.roles"
-        :pt="{ node: { class: '!border-none !p-0 min-w-52' } }"
-      >
-        <template #default="item">
-          <RoleCard
-            :role="item.node"
-            @select="
-              (selected) =>
-                router.get(route(ApplicationInertia.Roles, application.guid), { selected }, { only: ['selected'] })
-            "
-          />
-        </template>
-      </OrganizationChart>
-
-      <div v-if="selectedRole">
-        <div class="flex justify-start">
-          <div class="flex cursor-pointer items-center rounded-md rounded-r-none bg-gray-200 p-4" @click="handleBack">
-            <component :is="ChevronLeftIcon" class="h-6 w-6" />
-          </div>
-          <RoleCard :role="selectedRole.details" />
+    <div v-if="selected">
+      <div class="flex justify-start">
+        <div class="flex cursor-pointer items-center rounded-md rounded-r-none bg-gray-200 p-4" @click="handleBack">
+          <component :is="ChevronLeftIcon" class="h-6 w-6" />
         </div>
-
-        <div class="mt-4">
-          <Tabs :tabs="rolesPageTabs" :selected="selectedRolePageTab" />
-
-          <div v-if="selectedRolePageTab === RolesSubTabs.Details">
-            <div v-if="isCompany">
-              <CompanyDetails :application="application" :company="selectedRole" />
-              <KeyPeopleTable
-                :people="
-                  application.people.filter((person) => person.parentPartKind?.id === NodifiEnumKindsPart.Director)
-                "
-              />
-              <ShareholdersTable
-                :people="
-                  application.people.filter(
-                    (person) => person.parentPartKind?.id === NodifiEnumKindsPart.BeneficialOwner
-                  )
-                "
-              />
-            </div>
-
-            <div v-else>
-              <PersonDetails :person="selectedRole" />
-              <AddressHistory :person="selectedRole" />
-            </div>
-          </div>
-
-          <div v-if="selectedRolePageTab === RolesSubTabs.Employment">
-            <EmploymentDetails :person="selectedRole" />
-          </div>
-
-          <div v-if="selectedRolePageTab === RolesSubTabs.Financals">
-            <FinancialDetails :company="selectedRole" />
-          </div>
-
-          <div v-if="selectedRolePageTab === RolesSubTabs.AssetsLiabilities">
-            <AssetsTable :person="selectedRole" />
-          </div>
-
-          <div v-if="selectedRolePageTab === RolesSubTabs.GeneralExpenses">
-            <ExpensesTable :person="selectedRole" />
-          </div>
-        </div>
+        <RoleCard :role="selected.details" />
       </div>
-    </PageContainer>
-  </div>
+      <div class="mt-4">
+        <Tabs :tabs="rolesPageTabs" :selected="selectedRolePageTab" />
+        <component :is="RoleSections[selectedRolePageTab].component" v-bind="RoleSections[selectedRolePageTab].props" />
+      </div>
+    </div>
+  </PageContainer>
 </template>

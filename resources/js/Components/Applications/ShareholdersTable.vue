@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import Chip from 'primevue/chip';
 import Column from 'primevue/column';
 import DataTable from 'primevue/datatable';
 

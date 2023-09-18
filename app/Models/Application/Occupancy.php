@@ -157,7 +157,12 @@ class Occupancy extends Model
 
     public function getMonthsAttribute(): int
     {
-        return $this->diffDates($this->start_date, $this->end_date, true);
+        return $this->diffDates($this->start_date, $this->end_date ?: Date::now(), true);
+    }
+
+    public function getTotalMonthsAttribute(): int
+    {
+        return $this->diffDatesAsMonths($this->start_date, $this->end_date ?: Date::now());
     }
 
     public function monthsActive(): Attribute
