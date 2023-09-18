@@ -9,6 +9,7 @@ use App\Http\Controllers\Pages\Applications\ApplicationFilesController;
 use App\Http\Controllers\Pages\Applications\ArchiveApplicationController;
 use App\Http\Controllers\Pages\Applications\CloneApplicationController;
 use App\Http\Controllers\Pages\Applications\PrintApplicationController;
+use App\Http\Controllers\Pages\Applications\UnarchiveApplicationController;
 use App\Http\Controllers\Pages\BrokerHubController;
 use App\Http\Controllers\Pages\ContactPageController;
 use App\Http\Controllers\Pages\GlassGuidePageController;
@@ -93,6 +94,7 @@ Route::middleware(['universal', 'tenant', 'web'])->group(function () {
             Route::get('applications/{application:guid}/loan-details', [ApplicationController::class, 'loanDetails'])->name('applications.loan-details');
             Route::post('applications/{application:guid}/clone', CloneApplicationController::class)->name('applications.clone');
             Route::post('applications/{application:guid}/archive', ArchiveApplicationController::class)->name('applications.archive');
+            Route::post('applications/{application:guid}/unarchive', UnarchiveApplicationController::class)->name('applications.unarchive');
             Route::get('applications/{application:guid}/print', PrintApplicationController::class)->name('applications.print');
             Route::get('applications/{application:guid}/files', ApplicationFilesController::class)->name('applications.files');
 

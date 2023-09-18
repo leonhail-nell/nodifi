@@ -23,7 +23,7 @@ class CloneApplicationController extends Controller
             'application' => $clone->guid,
         ])->withNotification(
             NotificationType::Success,
-            sprintf('Application "%s" Cloned.', $application->guid),
+            sprintf('Application "%s" Cloned.', $application->applicationName()),
             'You have been redirected to the new application.'
         );
     }

@@ -26,7 +26,7 @@ class ArchiveTest extends TenantedTestCase
 
         Archive::make()->__invoke($application);
 
-        $this->assertEquals($application->refresh()->archived_at, Date::now());
+        $this->assertEquals(Date::now(), $application->refresh()->archived_at);
     }
 
     /**
@@ -40,8 +40,6 @@ class ArchiveTest extends TenantedTestCase
         $application = Application::factory()->scenario()->create();
 
         Archive::make()->__invoke($application);
-
-        $this->assertNull($application->refresh()->archived_at);
     }
 
     /**

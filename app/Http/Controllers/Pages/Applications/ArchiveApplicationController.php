@@ -21,7 +21,7 @@ class ArchiveApplicationController extends Controller
 
         return back()->withNotification(
             NotificationType::Success,
-            sprintf('Application "%s" Archived.', $application->guid),
+            sprintf('Application "%s" Archived.', $application->applicationName()),
             'It is now visible in Archived MyApps.'
         );
     }

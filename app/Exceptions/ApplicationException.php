@@ -18,4 +18,14 @@ final class ApplicationException extends Exception
     {
         return new self(sprintf('Cannot archive application %s as it is already archived.', $application->guid), 2);
     }
+
+    public static function cannotUnarchiveScenario(Application $application): self
+    {
+        return new self(sprintf('Cannot unarchive application %s as it is already archived.', $application->guid), 3);
+    }
+
+    public static function notArchived(Application $application): self
+    {
+        return new self(sprintf('Application %s is not archived.', $application->guid), 4);
+    }
 }

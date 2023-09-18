@@ -19,6 +19,7 @@ const items = ref<MenuItem[] & { available?: () => boolean }>([
   { label: 'Clone', command: () => clone(), available: () => !isArchived.value },
   { label: 'Files', command: () => files(), available: () => !isArchived.value },
   { label: 'Archive', command: () => archive(), available: () => !isArchived.value },
+  { label: 'Unarchive', command: () => unarchive(), available: () => isArchived.value },
 ]);
 
 const availableItems = computed<MenuItem[]>(() => items.value.filter((item) => item?.available()));
@@ -49,6 +50,10 @@ function files() {
 
 function archive() {
   router.post(route(`inertia.applications.archive`, props.application.guid));
+}
+
+function unarchive() {
+  router.post(route(`inertia.applications.unarchive`, props.application.guid));
 }
 </script>
 
