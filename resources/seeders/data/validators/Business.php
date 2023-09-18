@@ -1,6 +1,7 @@
 <?php
 
 use App\Rules\Abn;
+use App\Rules\Acn;
 
 /**
  * ! NOTE: If a column/field name is updated,
@@ -818,6 +819,66 @@ return [
         'validator' => 'Rule',
         'data' => [
             'rule' => [Abn::class],
+        ],
+    ],
+    [
+        'id' => '61',
+        'resource' => $resource,
+        'field_id' => '5-2', // previous_abn',
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'field',
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'string',
+        ],
+    ],
+    [
+        'id' => '62',
+        'resource' => $resource,
+        'field_id' => '5-2', // previous_abn',
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'field',
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'max:30',
+        ],
+    ],
+    [
+        'id' => '63',
+        'resource' => $resource,
+        'field_id' => '5-2', // previous_abn',
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'field',
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'nullable',
+        ],
+    ],
+    [
+        'id' => '64',
+        'resource' => $resource,
+        'field_id' => '5-2', // previous_abn',
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'field',
+        'validator' => 'Rule',
+        'data' => [
+            'rule' => [Abn::class],
+        ],
+    ],
+    [
+        'id' => '65',
+        'resource' => $resource,
+        'field_id' => '5-3', // acn_number',
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'field',
+        'validator' => 'Rule',
+        'data' => [
+            'rule' => [Acn::class],
         ],
     ],
 ];

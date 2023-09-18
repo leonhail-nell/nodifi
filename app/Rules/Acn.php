@@ -1,0 +1,49 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Rules;
+
+use Closure;
+use Illuminate\Contracts\Validation\ValidationRule;
+
+/**
+ * @link https://asic.gov.au/for-business/registering-a-company/steps-to-register-a-company/australian-company-numbers/australian-company-number-digit-check/#:~:text=The%20Australian%20Company%20Number%20(ACN,block%20separated%20by%20a%20blank.
+ */
+class Acn implements ValidationRule
+{
+    protected const WEIGHTS = [8, 7, 6, 5, 4, 3, 2, 1, 0];
+
+    /**
+     * Run the validation rule.
+     *
+     * @param  \Closure(string): \Illuminate\Translation\PotentiallyTranslatedString  $fail
+     */
+    public function validate(?string $attribute, mixed $value, Closure $fail): void
+    {
+        if (is_null($value)) {
+            return;
+        }
+
+        $value = preg_replace('/[^0-9]+/', '', $value);
+
+        if (strlen($value) !== 9) {
+            $fail(':attribute must be 9 digits.');
+
+            return;
+        }
+
+        $nums = array_map('intval', str_split($value, 1));
+
+        $remainder = collect($nums)->map(fn ($num, $pos) => $num * static::WEIGHTS[$pos])->sum() % 10;
+        $complement = 10 - $remainder;
+
+        if ($complement === 10) {
+            $complement = 0;
+        }
+
+        if ($nums[8] !== $complement) {
+            $fail(':attribute is invalid.');
+        }
+    }
+}

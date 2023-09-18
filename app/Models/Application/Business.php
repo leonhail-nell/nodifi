@@ -8,6 +8,8 @@ use App\Models\Concerns\CalculatesAge;
 use App\Models\Flex\FlowStatus;
 use App\Models\Model;
 use App\Nodifi\Enum\Kinds;
+use App\Values\Abn;
+use App\Values\Acn;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -17,6 +19,7 @@ use Illuminate\Support\Str;
 
 /**
  * @property string|null $abn_number
+ * @property string|null $acn_number
  * @property string|null $previous_abn
  * @property \App\DataTransferObjects\Lender\Business $lender
  */
@@ -311,8 +314,16 @@ class Business extends Model
     protected function abnNumber(): Attribute
     {
         return Attribute::make(
-            get: fn ($abn) => Str::of($abn)->toAbn()->toString() ?: null,
-            set: fn ($abn) => Str::of($abn)->toAbn()->toString() ?: null
+            get: fn ($abn) => rescue(fn () => Abn::make($abn)->toString(), report: false),
+            set: fn ($abn) => rescue(fn () => Abn::make($abn)->toString(), report: false)
+        );
+    }
+
+    protected function acnNumber(): Attribute
+    {
+        return Attribute::make(
+            get: fn ($acn) => rescue(fn () => Acn::make($acn)->toString(), report: false),
+            set: fn ($acn) => rescue(fn () => Acn::make($acn)->toString(), report: false)
         );
     }
 

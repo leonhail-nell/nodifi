@@ -222,7 +222,7 @@ class PepperCommercialApplicationTestSeeder extends Seeder
         $primaryBusiness = $application->businesses()->save(
             Business::factory()->primaryCompanyBusiness()->create([
                 'abn_number' => '85661663681',
-                'acn_number' => '280127682',
+                'acn_number' => '280127684',
                 'nature_of_business' => 'Test Business',
                 'registered_business_name' => 'Quantum Inc',
                 'business_phone_number' => '0298765432',

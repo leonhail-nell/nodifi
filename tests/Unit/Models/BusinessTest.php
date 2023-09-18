@@ -90,6 +90,24 @@ class BusinessTest extends TenantedTestCase
     /**
      * @test
      *
+     * @dataProvider acnProvider
+     */
+    public function it_correctly_sets_acn_number(string $acn)
+    {
+        $this->assertSame('105230019', Business::factory()->make(['acn_number' => $acn])->acn_number);
+    }
+
+    /** @test */
+    public function it_handles_setting_invalid_acn_number()
+    {
+        $this->assertNull(Business::factory()->make([
+            'acn_number' => '123456789',
+        ])->acn_number);
+    }
+
+    /**
+     * @test
+     *
      * @dataProvider abnProvider
      */
     public function it_correctly_sets_previous_abn(string $abn)
@@ -107,6 +125,14 @@ class BusinessTest extends TenantedTestCase
 
         $this->assertSame('89105230019', $business->abn_number);
         $this->assertSame('89105230019', $business->previous_abn);
+    }
+
+    /** @test */
+    public function it_formats_existing_acn_records()
+    {
+        $this->assertSame('105230019', Business::make()->setRawAttributes([
+            'acn_number' => '105 230 019',
+        ])->acn_number);
     }
 
     /** @test */
@@ -212,5 +238,14 @@ class BusinessTest extends TenantedTestCase
         yield 'With front spaces' => [' 89 105230019'];
         yield 'With back spaces' => ['89 105230 019 '];
         yield 'With non-numeric values' => [' ab89 cde 105 fg230 019hi j'];
+    }
+
+    public function acnProvider(): iterable
+    {
+        yield 'No spaces' => ['105230019'];
+        yield 'With spaces in between' => ['105 230 019'];
+        yield 'With front spaces' => [' 105230019'];
+        yield 'With back spaces' => [' 105230 019 '];
+        yield 'With non-numeric values' => [' cde 105 fg230 019hi j'];
     }
 }

@@ -3,6 +3,7 @@
 namespace App\Providers;
 
 use App\Rules\Abn;
+use App\Rules\Acn;
 use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\ServiceProvider;
@@ -73,6 +74,15 @@ class StringableServiceProvider extends ServiceProvider
             return (new Stringable(preg_replace('/[^0-9]+/', '', $this->value))) // @phpstan-ignore-line
                 ->when(
                     Validator::make(['abn' => $this->value], ['abn' => new Abn])->fails(), // @phpstan-ignore-line
+                    fn () => new Stringable
+                );
+        });
+
+        Stringable::macro('toAcn', function (): Stringable {
+            /** @var \Illuminate\Support\Stringable $this */
+            return (new Stringable(preg_replace('/[^0-9]+/', '', $this->value))) // @phpstan-ignore-line
+                ->when(
+                    Validator::make(['acn' => $this->value], ['acn' => new Acn])->fails(), // @phpstan-ignore-line
                     fn () => new Stringable
                 );
         });

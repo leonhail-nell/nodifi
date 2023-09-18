@@ -28,7 +28,7 @@ final class OrganisationDetailTest extends TenantedTestCase
         $business = Business::factory()->create([
             'kind_id' => (string) BusinessKind::trust(),
             'abn_number' => '85661663681',
-            'acn_number' => '280127683',
+            'acn_number' => '661663681',
             'nature_of_business' => 'Test Business',
             'registered_business_name' => 'Quantum and Time Inc',
             'business_phone_number' => '0298765432',
