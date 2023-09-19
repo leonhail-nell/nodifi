@@ -167,4 +167,37 @@ final class EmploymentTest extends ApplicationSubmission
 
         EnumAssertions::assertSameEnum(EmploymentStatus::unemployed(), $employment->employmentStatus);
     }
+
+    /** @test */
+    public function it_excludes_no_income(): void
+    {
+        $this->traveler->getApplication()->primaryApplicant()->incomes()->delete();
+        $this->traveler->getApplication()->primaryApplicant()->incomes()->save(
+            Income::factory()->make([
+                'kind_id' => (string) IncomeKind::superannuation(),
+                'income_situation' => (string) IncomeSituation::current(),
+                'start_date' => '2016-08-01',
+                'end_date' => null,
+                'employment_job_status' => 'Other Income',
+                'gross_annual_income' => null,
+            ])
+        )->application()->associate($this->traveler->getApplication());
+
+        $this->traveler->getApplication()->primaryApplicant()->incomes()->save(
+            Income::factory()->make([
+                'kind_id' => (string) IncomeKind::noIncome(),
+                'income_situation' => (string) IncomeSituation::previous(),
+                'start_date' => '2016-08-02',
+                'end_date' => '2014-08-01',
+                'employment_job_status' => 'Other Income',
+                'gross_annual_income' => null,
+            ])
+        )->application()->associate($this->traveler->getApplication());
+
+        $employments = Employment::fromPerson(
+            $this->traveler->getApplication()->primaryApplicant()
+        );
+
+        $this->assertEquals(1, count($employments));
+    }
 }

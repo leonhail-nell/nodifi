@@ -46,6 +46,7 @@ abstract class Employment extends DataTransferObject
     {
         return $person->incomes
             ->sortByDesc('start_date')
+            ->reject->isNoIncome()
             ->reject->isSecondary()
             ->map(fn (Income $income) => static::fromModel($income))
             ->values()
