@@ -87,7 +87,7 @@ Route::middleware(['universal', 'tenant', 'web'])->group(function () {
             Route::get('applications/lost', [ApplicationController::class, 'lost'])->name('applications.lost');
             Route::get('applications/archived', [ApplicationController::class, 'archived'])->name('applications.archived');
             Route::get('applications/{application:guid}', [ApplicationController::class, 'show'])->name('applications.show');
-            Route::get('applications/{application:guid}/edit', [ApplicationController::class, 'show'])->name('applications.edit');
+            Route::get('applications/{application:guid}/edit', [ApplicationController::class, 'edit'])->name('applications.edit');
             Route::get('applications/{application:guid}/people', [ApplicationController::class, 'people'])->name('applications.people');
             Route::get('applications/{application:guid}/roles', [ApplicationController::class, 'roles'])->name('applications.roles');
             Route::get('applications/{application:guid}/assets', [ApplicationController::class, 'assets'])->name('applications.assets');

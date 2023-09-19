@@ -67,7 +67,7 @@ const ApplicationActionMap: Record<string, ButtonProps> = {
   [ApplicationActions.Edit]: {
     label: ApplicationPages.Edit,
     route: ApplicationInertia.Edit,
-    callback: () => router.visit(route(ApplicationInertia.Edit)),
+    callback: () => router.visit(route(ApplicationInertia.Edit, { application: props.application.guid })),
   },
   ...(showSubmit(ApplicationPages.SubmitToHub) && {
     [ApplicationActions.SubmitToHub]: {

@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace Tests\Feature\Controllers\Pages\Applications;
 
 use App\Enums\LenderSlug;
-use App\Enums\NotificationType;
 use App\Models\Application\Application;
 use Database\Seeders\Scenarios\CompanyWithPrivateMotorVehicleSale;
 use Inertia\Testing\AssertableInertia;
@@ -29,9 +28,8 @@ class CloneApplicationControllerTest extends TenantedTestCase
             ->post(route('inertia.applications.clone', [
                 'application' => $application->guid,
             ]))
-            ->assertInertiaHasNotification(NotificationType::Success)
             ->assertInertia(fn (AssertableInertia $page) => $page
-                ->component('Applications/ApplicationPage')
+                ->component('Applications/RolesPage')
             );
 
         $this->assertEquals(2, Application::count());

@@ -37,7 +37,15 @@ use Inertia\Inertia;
 
 class ApplicationController extends Controller
 {
-    public function show(Request $request, Application $application)
+    public function show(Application $application)
+    {
+        return match ($application->isCommercial()) {
+            true => redirect()->route('inertia.applications.roles', $application),
+            false => redirect()->route('inertia.applications.people', $application),
+        };
+    }
+
+    public function edit(Request $request, Application $application)
     {
         return Inertia::render('Applications/ApplicationPage', [
             'nodifiCloudAccessToken' => $request->user()->createToken('embed')->accessToken,

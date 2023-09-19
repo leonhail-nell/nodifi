@@ -208,6 +208,38 @@ class ApplicationControllerTest extends TenantedTestCase
     /**
      * @test
      */
+    public function it_redirects_to_people_page_on_consumer_application_from_base_route()
+    {
+        $application = Application::factory()->consumerJoint()->withOccupancies()->create();
+
+        $this->actingAs($this->resolveActor('admin'))
+            ->get(route('inertia.applications.show', [
+                'application' => $application->guid,
+            ]))
+            ->assertRedirectToRoute('inertia.applications.people', [
+                'application' => $application->guid,
+            ]);
+    }
+
+    /**
+     * @test
+     */
+    public function it_redirects_to_roles_page_on_commercial_application_from_base_route()
+    {
+        $application = Application::factory()->commercialIndividual()->withOccupancies()->create();
+
+        $this->actingAs($this->resolveActor('admin'))
+            ->get(route('inertia.applications.show', [
+                'application' => $application->guid,
+            ]))
+            ->assertRedirectToRoute('inertia.applications.roles', [
+                'application' => $application->guid,
+            ]);
+    }
+
+    /**
+     * @test
+     */
     public function it_returns_ok_response_for_people_page()
     {
         $application = Application::factory()->consumerJoint()->withOccupancies()->create();
@@ -393,7 +425,7 @@ class ApplicationControllerTest extends TenantedTestCase
             ->create();
 
         $this->actingAs($this->resolveActor('admin'))
-            ->get(route('inertia.applications.show', $application->guid))
+            ->get(route('inertia.applications.edit', $application->guid))
             ->assertOk()
             ->assertInertia(fn (AssertableInertia $page) => $page
                 ->component('Applications/ApplicationPage')
