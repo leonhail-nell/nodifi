@@ -15,6 +15,8 @@ use Tests\TenantedTestCase;
  */
 class ResetPasswordTest extends TenantedTestCase
 {
+    const PASSWORD = 'ze9hie0Cuw6eiw5i*';
+
     /** @test */
     public function an_applicant_can_reset_their_password(): void
     {
@@ -41,8 +43,8 @@ class ResetPasswordTest extends TenantedTestCase
                     'attributes' => [
                         'email' => $user->email,
                         'token' => $token,
-                        'password' => 'secret',
-                        'password-confirmation' => 'secret',
+                        'password' => self::PASSWORD,
+                        'password-confirmation' => self::PASSWORD,
                     ],
                 ],
             ], $this->authenticateAsGuest())
@@ -101,7 +103,7 @@ class ResetPasswordTest extends TenantedTestCase
                     'attributes' => [
                         'email' => $user->email,
                         'token' => $token,
-                        'password' => 'secret',
+                        'password' => self::PASSWORD,
                         'password-confirmation' => 'not-secret',
                     ],
                 ],
@@ -131,8 +133,8 @@ class ResetPasswordTest extends TenantedTestCase
                     'attributes' => [
                         'email' => $user->email,
                         'token' => 'not-the-actual-token',
-                        'password' => 'secret',
-                        'password-confirmation' => 'secret',
+                        'password' => self::PASSWORD,
+                        'password-confirmation' => self::PASSWORD,
                     ],
                 ],
             ], $this->authenticateAsGuest())
@@ -159,8 +161,8 @@ class ResetPasswordTest extends TenantedTestCase
                 'data' => [
                     'attributes' => [
                         'email' => $user->email,
-                        'password' => 'secret',
-                        'password-confirmation' => 'secret',
+                        'password' => self::PASSWORD,
+                        'password-confirmation' => self::PASSWORD,
                     ],
                 ],
             ], $this->authenticateAsGuest())
@@ -192,8 +194,8 @@ class ResetPasswordTest extends TenantedTestCase
                     'attributes' => [
                         'email' => $user->email,
                         'token' => $token,
-                        'password' => 'secret',
-                        'password-confirmation' => 'secret',
+                        'password' => self::PASSWORD,
+                        'password-confirmation' => self::PASSWORD,
                     ],
                 ],
             ], $this->authenticateAsGuest())
@@ -240,8 +242,8 @@ class ResetPasswordTest extends TenantedTestCase
                         'attributes' => [
                             'email' => $user->email,
                             'token' => $token,
-                            'password' => 'secret',
-                            'password-confirmation' => 'secret',
+                            'password' => self::PASSWORD,
+                            'password-confirmation' => self::PASSWORD,
                         ],
                     ],
                 ], $this->authenticateAsGuest())
@@ -270,8 +272,8 @@ class ResetPasswordTest extends TenantedTestCase
                     'attributes' => [
                         'email' => $user->email,
                         'token' => 'irrelevant',
-                        'password' => 'secret',
-                        'password-confirmation' => 'secret',
+                        'password' => self::PASSWORD,
+                        'password-confirmation' => self::PASSWORD,
                     ],
                 ],
             ], $this->authenticateAsGuest())
@@ -292,8 +294,8 @@ class ResetPasswordTest extends TenantedTestCase
                     'attributes' => [
                         'email' => 'notevenhere@domain.com',
                         'token' => 'irrelevant',
-                        'password' => 'secret',
-                        'password-confirmation' => 'secret',
+                        'password' => self::PASSWORD,
+                        'password-confirmation' => self::PASSWORD,
                     ],
                 ],
             ], $this->authenticateAsGuest())
@@ -314,8 +316,8 @@ class ResetPasswordTest extends TenantedTestCase
                     'attributes' => [
                         'email' => 'not-an-email',
                         'token' => 'irrelevant',
-                        'password' => 'secret',
-                        'password-confirmation' => 'secret',
+                        'password' => self::PASSWORD,
+                        'password-confirmation' => self::PASSWORD,
                     ],
                 ],
             ], $this->authenticateAsGuest())

@@ -13,6 +13,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Password;
 use Illuminate\Support\Facades\Validator;
+use Illuminate\Validation\Rules\Password as PasswordRule;
 
 class ResetPasswordController extends Controller
 {
@@ -61,7 +62,11 @@ class ResetPasswordController extends Controller
         Validator::make($input, [
             'token' => ['required'],
             'email' => ['required', 'email'],
-            'password' => ['required', 'confirmed', 'min:6'],
+            'password' => [
+                'required',
+                'confirmed',
+                PasswordRule::defaults(),
+            ],
         ])->validate();
 
         try {
