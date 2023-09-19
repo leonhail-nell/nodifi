@@ -122,6 +122,30 @@ class SalesForceCanvasTest extends TenantedTestCase
     }
 
     /** @test */
+    public function it_redirects_to_enablement_pages_when_specified(): void
+    {
+        $this->createClient(null, true);
+
+        $payload = $this->payload('salesforce-canvas-context', [
+            'tenant' => 'some tenant',
+            'username' => ($user = User::factory()->active()->grouped()->create())->username,
+            'guid' => ($application = Application::factory()->create())->guid,
+            'active' => 'true',
+            'enablement' => true,
+        ]);
+
+        $this
+            ->withSalesforceSecret('super-secret')
+            ->postJson(route('authorise-salesforce-canvas', [
+                'signed_request' => $this->signedContext($payload),
+            ]))
+            ->assertRedirectToRoute('inertia.applications.show', ['application' => $application, 'embed' => 'salesforce']);
+
+        $this->assertAuthenticatedAs($user);
+
+    }
+
+    /** @test */
     public function it_only_authorises_an_active_user(): void
     {
         $payload = $this->payload('salesforce-canvas-context', [

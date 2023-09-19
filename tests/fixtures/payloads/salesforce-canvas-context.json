@@ -6,7 +6,8 @@
           "organisationId": "{{ $organisation ?? 'organisation-id' }}",
           "tenant": "{{ $tenant ?? ''}}",
           "nodifiUsername": "{{ $username ?? ''}}",
-          "active": {{ $active ?? 'false'}}
+          "active": {{ $active ?? 'false'}},
+          "enablement": {{ $enablement ?? 'false'}}
         },
         "opportunityData": {
           "Nodifi_Application_GUID__c": "{{ $guid ?? ''}}",
