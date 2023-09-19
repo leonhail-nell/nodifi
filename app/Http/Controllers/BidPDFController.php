@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Salesforce\CreditAuthorityType;
 use App\Nodifi\MakeFile\pdf\Concerns\GeneratesPdfUrl;
 use App\Traits\BidPDF;
 use Illuminate\Http\Response;
@@ -56,7 +57,7 @@ class BidPDFController extends Controller
         $pdfData['broker'] = self::getBrokerDetails($application);
         $pdfData['loan_product'] = self::getLoanProductName($application);
 
-        abort_if(is_null($pdfData['broker']['licensee'] ?? null), Response::HTTP_UNPROCESSABLE_ENTITY, 'No licensee configured for Broker');
+        abort_if(self::creditRepresentativeHasNoLicensee($pdfData['broker']['licensee'], $pdfData['broker']['creditType']), Response::HTTP_UNPROCESSABLE_ENTITY, 'No licensee configured for Broker');
 
         //    dd($pdfData); // for checking the data
 
@@ -90,5 +91,10 @@ class BidPDFController extends Controller
         // Only store a reference to the path, as a signed/temporary URL must be generated using this url as a path.
         $bid->file_url = $filepath;
         $bid->save();
+    }
+
+    private static function creditRepresentativeHasNoLicensee(?array $licensee, ?string $creditAuthorityType): bool
+    {
+        return empty($licensee) && ($creditAuthorityType === CreditAuthorityType::CreditRepresentitive);
     }
 }

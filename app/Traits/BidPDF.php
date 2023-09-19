@@ -118,10 +118,11 @@ trait BidPDF
 
         $returnData = array_merge($livingExpenses, $nonLivingExpenses);
 
-        $returnData['Monthly Total'] = Money::make(collect($returnData)
-            ->pluck('Amount')
-            ->map(fn (string $amount) => Str::replace(['$', ','], '', $amount))
-            ->sum()
+        $returnData['Monthly Total'] = Money::make(
+            collect($returnData)
+                ->pluck('Amount')
+                ->map(fn (string $amount) => Str::replace(['$', ','], '', $amount))
+                ->sum()
         )->toDollars();
 
         return $returnData;
@@ -348,17 +349,17 @@ trait BidPDF
                     }
 
                     $borrower[$name]['employment_history'][$income->income_situation][] =
-                    [
-                        'record_type' => Helpers::getKindNames($income),
-                        'job_title' => $income->job_title,
-                        'employer_name' => $income->employer_name,
-                        'from' => $from,
-                        'employment_situation' => $income->income_situation,
-                        'employer_job_status' => $income->employment_job_status,
-                        // 'address' => [
-                        //         (!empty($address)) ? self::getAddress($address) : null // NOTE: PAYG Income has no address
-                        //     ]
-                    ];
+                        [
+                            'record_type' => Helpers::getKindNames($income),
+                            'job_title' => $income->job_title,
+                            'employer_name' => $income->employer_name,
+                            'from' => $from,
+                            'employment_situation' => $income->income_situation,
+                            'employer_job_status' => $income->employment_job_status,
+                            // 'address' => [
+                            //         (!empty($address)) ? self::getAddress($address) : null // NOTE: PAYG Income has no address
+                            //     ]
+                        ];
                 }
             }
         }
@@ -442,6 +443,7 @@ trait BidPDF
                         'abn' => isset($partner->Partner_ABN1__c) ? $partner->Partner_ABN1__c : null,
                     ],
                     'licensee' => $licensee,
+                    'creditType' => data_get($partner, 'Credit_Authority_Type__c'),
                     'legal_entity_name' => isset($legal_entity_name) ? $legal_entity_name[0]->Name : null,
                     'branding_color' => isset($partner->BrandingColour_Primary__c) ? $partner->BrandingColour_Primary__c : config("tenants.$tenant.bid.primary_color"),
                     'logo_url' => isset($partner->LogoURL__c) ? $partner->LogoURL__c : config("tenants.$tenant.bid.logo_url"),
