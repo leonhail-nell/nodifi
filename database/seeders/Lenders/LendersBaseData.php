@@ -65,6 +65,7 @@ class LendersBaseData
             'logo' => 'lender-logo-metro',
             'features' => [
                 Enums\LenderFeature::CommercialSecured,
+                Enums\LenderFeature::ConsumerSecured,
             ],
         ],
         [
