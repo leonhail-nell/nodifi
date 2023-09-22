@@ -43,7 +43,7 @@ const applicationOwnerInitials = computed(() => {
           size="normal"
           shape="circle"
         />
-        <ApplicationDropdownMenu :application="application" />
+        <ApplicationDropdownMenu :id="`applicationActions_${application.guid}`" :application="application" />
         <Avatar
           v-if="props.application.target === 'Assister' && props.application.edited"
           class="col-start-2 !bg-yellow-300"

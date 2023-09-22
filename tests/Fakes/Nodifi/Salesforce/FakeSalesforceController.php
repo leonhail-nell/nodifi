@@ -22,6 +22,15 @@ class FakeSalesforceController extends SalesforcePush
         self::$leadLoanAmount = $leadLoanAmount;
     }
 
+    public static function fetchConvertedOpportunityId($lead_id)
+    {
+        if (! self::$success) {
+            return null;
+        }
+
+        return 'xxxx';
+    }
+
     public static function insertSalesforceObj(string $sf_object, array $lead_data, ?Application $application = null)
     {
         if (! self::$success) {

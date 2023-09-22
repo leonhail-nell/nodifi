@@ -456,6 +456,18 @@ class ApplicationFactory extends Factory
         });
     }
 
+    public function withActiveAssisterSubmissions()
+    {
+        return $this->afterCreating(function (Application $application) {
+            $application->assisterSubmissions()->save(
+                AssisterSubmission::factory()
+                    ->active()
+                    ->withExternalData()
+                    ->make()
+            );
+        });
+    }
+
     public function withSetOpportunityIdActiveAssisterSubmissions()
     {
         return $this->afterCreating(function (Application $application) {

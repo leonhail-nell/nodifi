@@ -4,11 +4,16 @@ declare(strict_types=1);
 
 namespace App\Providers;
 
+use App\Http\Controllers\SalesforceDataController;
+use Illuminate\Support\Facades\App;
 use Illuminate\Support\ServiceProvider;
 use Laravel\Dusk\Browser;
+use Tests\Fakes\Nodifi\Salesforce\FakeSalesforceController;
 
 class DuskServiceProvider extends ServiceProvider
 {
+    public const DUSK_ENVIRONMENT = 'browser-testing';
+
     public static function browser($browser): Browser
     {
         return $browser;
@@ -16,6 +21,10 @@ class DuskServiceProvider extends ServiceProvider
 
     public function boot(): void
     {
+        if (App::environment(self::DUSK_ENVIRONMENT)) {
+            App::bind(SalesforceDataController::class, fn () => new FakeSalesforceController(true));
+        }
+
         Browser::macro('waitForInertia', function ($seconds = 5): Browser {
             $browser = DuskServiceProvider::browser($this);
             $driver = $browser->driver;

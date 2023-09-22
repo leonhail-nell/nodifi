@@ -8,11 +8,13 @@ use App\Http\Controllers\Pages\ApplicationController;
 use App\Http\Controllers\Pages\Applications\ApplicationFilesController;
 use App\Http\Controllers\Pages\Applications\ArchiveApplicationController;
 use App\Http\Controllers\Pages\Applications\CloneApplicationController;
+use App\Http\Controllers\Pages\Applications\CloseApplicationController;
 use App\Http\Controllers\Pages\Applications\InviteApplicantController;
 use App\Http\Controllers\Pages\Applications\NotesApplicationController;
 use App\Http\Controllers\Pages\Applications\PrintApplicationController;
 use App\Http\Controllers\Pages\Applications\SubmitApplicationController;
 use App\Http\Controllers\Pages\Applications\UnarchiveApplicationController;
+use App\Http\Controllers\Pages\Applications\WithdrawApplicationController;
 use App\Http\Controllers\Pages\BrokerHubController;
 use App\Http\Controllers\Pages\ContactPageController;
 use App\Http\Controllers\Pages\GlassGuidePageController;
@@ -105,6 +107,9 @@ Route::middleware(['universal', 'tenant', 'web'])->group(function () {
             Route::put('applications/{application:guid}/submit', SubmitApplicationController::class)->name('applications.submit');
             Route::get('applications/{application:guid}/notes', [NotesApplicationController::class, 'index'])->name('applications.notes');
             Route::put('applications/{application:guid}/notes', [NotesApplicationController::class, 'update'])->name('applications.notes.update');
+            Route::get('applications/{application:guid}/withdraw', [WithdrawApplicationController::class, 'show'])->name('applications.withdraw.show');
+            Route::post('applications/{application:guid}/withdraw', WithdrawApplicationController::class)->name('applications.withdraw');
+            Route::post('applications/{application:guid}/close', CloseApplicationController::class)->name('applications.close');
 
             // Settings.
             Route::name('settings.')->group(function () {

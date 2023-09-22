@@ -21,7 +21,7 @@ final class ApplicationException extends Exception
 
     public static function cannotUnarchiveScenario(Application $application): self
     {
-        return new self(sprintf('Cannot unarchive application %s as it is already archived.', $application->guid), 3);
+        return new self(sprintf('Cannot unarchive application %s as it is not archived.', $application->guid), 3);
     }
 
     public static function notArchived(Application $application): self
@@ -31,6 +31,11 @@ final class ApplicationException extends Exception
 
     public static function cannotFindFlowStatus(Application $application): self
     {
-        return new self(sprintf('Cannot find flow status for application %s.', $application->guid), 3);
+        return new self(sprintf('Cannot find flow status for application %s.', $application->guid), 5);
+    }
+
+    public static function noAssisterSubmission(Application $application): self
+    {
+        return new self(sprintf('An assister submission is required for application %s.', $application->guid), 6);
     }
 }

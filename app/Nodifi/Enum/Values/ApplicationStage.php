@@ -2,7 +2,9 @@
 
 namespace App\Nodifi\Enum\Values;
 
+use App\TypeScriptTransformer\AsConstEnumTransformer;
 use Spatie\TypeScriptTransformer\Attributes\TypeScript;
+use Spatie\TypeScriptTransformer\Attributes\TypeScriptTransformer;
 
 /**
  * @method static self active()
@@ -115,6 +117,7 @@ use Spatie\TypeScriptTransformer\Attributes\TypeScript;
  * @method static bool isClosedWon(int|string $value = null)
  */
 #[TypeScript]
+#[TypeScriptTransformer(AsConstEnumTransformer::class)]
 class ApplicationStage extends Value
 {
 }

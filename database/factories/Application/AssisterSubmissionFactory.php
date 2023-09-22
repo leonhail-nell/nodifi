@@ -43,6 +43,18 @@ class AssisterSubmissionFactory extends Factory
         ]);
     }
 
+    public function withExternalData()
+    {
+        return $this->state(fn () => [
+            'external_data' => [
+                'sf-case' => 'xxxx',
+                'sf-application-number' => 'xxxx',
+                'sf-frontend-submission' => 'xxxx',
+                'sf-opportunity' => 'xxxx',
+            ],
+        ]);
+    }
+
     public function inactive()
     {
         return $this->state(fn () => [

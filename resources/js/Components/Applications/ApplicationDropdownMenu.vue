@@ -1,5 +1,10 @@
 <script setup lang="ts">
 import { useApplicationTabs } from '@/Composables';
+import {
+  NodifiEnumValuesApplicationStage,
+  NodifiEnumValuesApplicationStatus,
+  NodifiEnumValuesApplicationTarget,
+} from '@/Types';
 import { router } from '@inertiajs/core';
 import { route } from 'momentum-trail';
 import type { MenuItem } from 'primevue/menuitem';
@@ -18,6 +23,9 @@ const items = ref<MenuItem[] & { available?: () => boolean }>([
   { label: 'Print', command: () => print(), available: () => !isArchived.value },
   { label: 'Clone', command: () => clone(), available: () => !isArchived.value },
   { label: 'Files', command: () => files(), available: () => !isArchived.value },
+  { label: 'Withdraw', command: () => withdraw(), available: () => !isArchived.value && isAssisterSubmission.value },
+  { label: 'Close as Won', command: () => close(true), available: () => !isArchived.value && isSubmission.value },
+  { label: 'Close as Lost', command: () => close(false), available: () => !isArchived.value && isSubmission.value },
   { label: 'Archive', command: () => archive(), available: () => !isArchived.value },
   { label: 'Unarchive', command: () => unarchive(), available: () => isArchived.value },
 ]);
@@ -27,6 +35,21 @@ const availableItems = computed<MenuItem[]>(() => items.value.filter((item) => i
 const isDraft = computed(() => props.application.status === 'Draft');
 
 const isArchived = computed(() => Boolean(props.application.archivedAt));
+
+const isSubmission = computed(() =>
+  (
+    [
+      NodifiEnumValuesApplicationStatus.Review,
+      NodifiEnumValuesApplicationStatus.Approved,
+      NodifiEnumValuesApplicationStatus.Submitted,
+      NodifiEnumValuesApplicationStatus.Committed,
+    ] as string[]
+  ).includes(props.application.status)
+);
+
+const isAssisterSubmission = computed(
+  () => isSubmission.value && props.application.target === NodifiEnumValuesApplicationTarget.Assister
+);
 
 function show() {
   router.visit(applicationRoot.value);
@@ -54,6 +77,16 @@ function archive() {
 
 function unarchive() {
   router.post(route(`inertia.applications.unarchive`, props.application.guid));
+}
+
+function close(isWon: boolean) {
+  router.post(route(`inertia.applications.close`, props.application.guid), {
+    stage: isWon ? NodifiEnumValuesApplicationStage.Won : NodifiEnumValuesApplicationStage.Lost,
+  });
+}
+
+function withdraw() {
+  router.visit(route(`inertia.applications.withdraw.show`, props.application.guid));
 }
 </script>
 

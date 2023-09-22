@@ -5,12 +5,14 @@ namespace App\Listeners;
 use App\Events\FileNote\Created as FileNoteCreated;
 use App\Http\Controllers\SalesforceDataController;
 use Illuminate\Events\Dispatcher;
+use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\Log;
 
 class SalesforceEventSubscriberNonQueue
 {
     public function sendFileNoteToSalesforce($event)
     {
+        $salesforce = App::make(SalesforceDataController::class);
         $fileNote = $event->fileNote;
         $application = $event->application;
         $sub = $event->assisterSub;
@@ -31,7 +33,7 @@ class SalesforceEventSubscriberNonQueue
 
         // * Get SF Opp ID
         if ($objectId != null && blank($SalesforceOppId)) {
-            $SalesforceOppId = SalesforceDataController::fetchConvertedOpportunityId($objectId);
+            $SalesforceOppId = $salesforce->fetchConvertedOpportunityId($objectId);
 
             Log::info('Fetch Opportunity ID. Application ID: '.$application->id.', SF Object ID: '.$SalesforceOppId);
         }
@@ -45,7 +47,7 @@ class SalesforceEventSubscriberNonQueue
             'PathNotes__c' => true,
         ];
 
-        $fileNoteId = SalesforceDataController::insertSalesforceObj('File_Note__c', $fileNoteData, $application);
+        $fileNoteId = $salesforce->insertSalesforceObj('File_Note__c', $fileNoteData, $application);
 
         if (! is_array($fileNoteId)) {
             Log::info('Created File Note Record. Application ID: '.$application->id.', SF Object ID: '.$fileNoteId);
