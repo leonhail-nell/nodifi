@@ -1,5 +1,6 @@
 <?php
 
+use App\Csp\NodifiPolicy;
 use App\Features\Integration;
 use App\Features\Quote;
 use App\Features\Scenario;
@@ -43,6 +44,7 @@ use Illuminate\Support\Facades\Route;
 use Laravel\Pennant\Middleware\EnsureFeaturesAreActive;
 use Laravel\Sanctum\Http\Controllers\CsrfCookieController;
 use Laravel\Sanctum\Http\Middleware\EnsureFrontendRequestsAreStateful;
+use Spatie\Csp\AddCspHeaders;
 use Stancl\Tenancy\Middleware\PreventAccessFromCentralDomains;
 
 /*
@@ -62,7 +64,8 @@ Route::middleware(['universal', 'tenant', 'web'])->group(function () {
     Route::middleware(
         PreventAccessFromCentralDomains::class,
         'auth',
-        'throttle:tenant'
+        'throttle:tenant',
+        AddCspHeaders::class.':'.NodifiPolicy::class,
     )->group(function () {
         // Inertia page routes.
         Route::name('inertia.')->group(function () {
