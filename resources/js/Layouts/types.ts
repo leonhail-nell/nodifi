@@ -9,4 +9,5 @@ export type NavItemType = {
   label: string;
   children: NavItemType[];
   icon: FunctionalComponent | null;
+  visible?: boolean;
 };

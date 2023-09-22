@@ -17,6 +17,10 @@ class IntegrationsControllerTest extends TenantedTestCase
     public function setUp(): void
     {
         parent::setUp();
+
+        $this->resolveActor('admin')->userSetting()->update([
+            'can_select_integrations' => 1,
+        ]);
     }
 
     /** @test */
@@ -26,6 +30,67 @@ class IntegrationsControllerTest extends TenantedTestCase
             ->actingAs($this->resolveActor('admin'))
             ->get(route('inertia.settings.integrations.index'))
             ->assertOk();
+    }
+
+    /** @test */
+    public function it_returns_403_when_feature_flag_not_enabled()
+    {
+        $this
+            ->actingAs($this->resolveActor('user_manager'))
+            ->get(route('inertia.settings.integrations.index'))
+            ->assertForbidden();
+    }
+
+    /** @test */
+    public function it_returns_403_on_creation_when_feature_flag_not_enabled()
+    {
+        $user = $this->resolveActor('user_manager');
+
+        $this
+            ->actingAs($user)
+            ->post(route('inertia.settings.integrations.store'), [
+                'connector-type' => ConnectorType::NOW_FINANCE,
+                'users' => [$user->id],
+                'settings' => [
+                    'token-key' => 'abc',
+                ],
+            ])
+            ->assertForbidden();
+    }
+
+    /** @test */
+    public function it_returns_403_on_update_when_feature_flag_not_enabled()
+    {
+        $fields = ['owner_user_id' => $this->resolveActor('user_manager')->id];
+
+        ConnectorModel::factory()->nowFinance()->active()->create($fields);
+
+        $this
+            ->actingAs($this->resolveActor('user_manager'))
+            ->put(route('inertia.settings.integrations.update', [
+                'connector' => ConnectorModel::first()->id,
+                'settings' => ['token-key' => 'def'],
+            ]))
+            ->assertForbidden();
+
+        $this->assertEquals(ConnectorModel::first()->settings->tokenKey, 'now-finance-factory-key');
+    }
+
+    /** @test */
+    public function it_returns_403_on_delete_when_feature_flag_not_enabled()
+    {
+        $fields = ['owner_user_id' => $this->resolveActor('user_manager')->id];
+
+        ConnectorModel::factory()->nowFinance()->active()->create($fields);
+
+        $this
+            ->actingAs($this->resolveActor('user_manager'))
+            ->delete(route('inertia.settings.integrations.destroy', [
+                'connector' => $connectorId = ConnectorModel::first()->id,
+            ]))
+            ->assertForbidden();
+
+        $this->assertNotSoftDeleted(ConnectorModel::class, ['id' => $connectorId]);
     }
 
     /** @test */

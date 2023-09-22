@@ -2,7 +2,7 @@
 import { injectStrict } from '@/Services/util';
 import { useForm } from '@inertiajs/vue3';
 import type { Method } from 'axios';
-import { capitalize, lowerCase } from 'lodash';
+import { camelCase, capitalize, lowerCase } from 'lodash';
 import { route } from 'momentum-trail';
 import Button from 'primevue/button';
 import type { DynamicDialogOptions } from 'primevue/dynamicdialogoptions';
@@ -110,11 +110,11 @@ function deleteCredentials() {
       <div class="mt-2 grid grid-cols-4">
         <div class="col-span-3">
           <InputText class="w-full" v-model="fieldRefs[field]" />
-          <small class="p-error" :id="`input-error-${field}`">{{ form.errors[field] || '&nbsp;' }}</small>
+          <small class="p-error" :id="`inputError${camelCase(field)}`">{{ form.errors[field] || '&nbsp;' }}</small>
         </div>
       </div>
     </div>
-    <small class="p-error" :id="`input-error-settings`">{{ form.errors.settings || '&nbsp;' }}</small>
+    <small class="p-error" id="inputErrorSettings">{{ form.errors.settings || '&nbsp;' }}</small>
   </div>
   <div class="flex w-full space-x-4 pt-4">
     <Button v-if="isEditable" label="Delete" severity="danger" text @click="onClick('delete')" />

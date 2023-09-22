@@ -1,4 +1,5 @@
 import { type NavItemType } from '@/Layouts';
+import { features } from '@/Services/features';
 import {
   AcademicCapIcon,
   ArchiveBoxIcon,
@@ -20,7 +21,7 @@ import {
 import { Link } from '@inertiajs/vue3';
 import { route } from 'momentum-trail';
 
-function navConfig(): NavItemType[] {
+function navConfig(user: App.Data.UserData): NavItemType[] {
   return [
     { id: '0', href: route('inertia.home'), linkElement: Link, label: 'Home', children: [], icon: HomeIcon },
     {
@@ -44,6 +45,7 @@ function navConfig(): NavItemType[] {
           label: 'Quote',
           children: [],
           icon: ChatBubbleLeftEllipsisIcon,
+          visible: features.selectQuote(user),
         },
         {
           id: '2-1',
@@ -60,6 +62,7 @@ function navConfig(): NavItemType[] {
           label: 'Tick n Flick',
           children: [],
           icon: CheckBadgeIcon,
+          visible: features.selectTickNFlick(user),
         },
         {
           id: '2-3',
@@ -68,6 +71,7 @@ function navConfig(): NavItemType[] {
           label: 'Scenario',
           children: [],
           icon: DocumentTextIcon,
+          visible: features.selectScenario(user),
         },
       ],
       icon: HomeIcon,
@@ -85,6 +89,7 @@ function navConfig(): NavItemType[] {
           label: 'Scenarios',
           children: [],
           icon: DocumentTextIcon,
+          visible: features.selectScenario(user),
         },
         {
           id: '3-1',
@@ -93,6 +98,7 @@ function navConfig(): NavItemType[] {
           label: 'Quotes',
           children: [],
           icon: ChatBubbleLeftEllipsisIcon,
+          visible: features.selectQuote(user),
         },
         {
           id: '3-2',
@@ -185,10 +191,15 @@ function toolConfig(): NavItemType[] {
   ];
 }
 
-function userDropdownConfig() {
+function userDropdownConfig(user: App.Data.UserData) {
   return [
     { id: '1', href: route('inertia.settings.user'), label: 'User Settings' },
-    { id: '2', href: route('inertia.settings.integrations.index'), label: 'Integration Settings' },
+    {
+      id: '2',
+      href: route('inertia.settings.integrations.index'),
+      label: 'Integration Settings',
+      visible: features.selectIntegrations(user),
+    },
     { id: '3', href: route('inertia.settings.group.index'), label: 'Group Settings' },
     { id: '0', href: route('logout'), label: 'Logout' },
   ];

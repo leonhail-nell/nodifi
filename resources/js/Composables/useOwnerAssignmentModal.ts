@@ -1,5 +1,5 @@
 import { OwnerAssignmentModal } from '@/Components';
-import Permissions from '@/Services/permissions';
+import { features } from '@/Services/features';
 import { type DynamicDialogOptions } from 'primevue/dynamicdialogoptions';
 import { useDialog } from 'primevue/usedialog';
 import { ref } from 'vue';
@@ -13,7 +13,7 @@ type SubmitData = {
 function canOnlyCreateApplicationsForSelf(user: App.Data.UserData): boolean {
   const hasMultipleGroups = user.groups && user.groups.length !== 1;
 
-  return !Permissions.canSelectAppOwnerOthers(user) && Permissions.canSelectAppOwnerOwn(user) && !hasMultipleGroups;
+  return !features.selectAppOwnerOthers(user) && features.selectAppOwnerOwn(user) && !hasMultipleGroups;
 }
 
 function modalWasClosed(options?: DynamicDialogOptions): boolean {

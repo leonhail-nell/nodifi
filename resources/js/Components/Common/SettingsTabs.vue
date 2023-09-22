@@ -2,7 +2,7 @@
 import { Tabs } from '@/Components';
 import { useSharedData } from '@/Composables';
 import { UserSettingsPages } from '@/Constants/Settings';
-import Permissions from '@/Services/permissions';
+import { features } from '@/Services/features';
 import { route } from 'momentum-trail';
 import { computed, ref } from 'vue';
 
@@ -17,7 +17,7 @@ const tabs = ref([
   {
     label: UserSettingsPages.Integrations,
     route: route('inertia.settings.integrations.index'),
-    can: Permissions.canSelectIntegrations(user),
+    can: features.selectIntegrations(user),
   },
   { label: UserSettingsPages.Group, route: route('inertia.settings.group.index'), can: true },
 ]);

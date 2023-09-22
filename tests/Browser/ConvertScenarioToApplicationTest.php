@@ -22,6 +22,10 @@ class ConvertScenarioToApplicationTest extends TenantedDuskTestCase
      */
     public function it_can_convert_a_consumer_scenario_to_an_application(): void
     {
+        $this->resolveActor('admin')->userSetting()->update([
+            'can_select_scenario' => 1,
+        ]);
+
         $scenario = Application::factory()->withOwner()->scenario()->create();
         $scenario->leads->first()->update([
             'name' => 'Test Scenario',
@@ -36,6 +40,7 @@ class ConvertScenarioToApplicationTest extends TenantedDuskTestCase
             $browser
                 ->loginAs($this->resolveActor('admin'))
                 ->visit(new ListScenariosPage)
+                ->pause(50000)
                 ->clickConvertScenario($scenario->guid)
                 ->on(new ConvertScenarioPage($scenario))
                 ->clickConvert()
@@ -71,6 +76,10 @@ class ConvertScenarioToApplicationTest extends TenantedDuskTestCase
      */
     public function it_can_convert_a_commercial_scenario_to_an_application(): void
     {
+        $this->resolveActor('admin')->userSetting()->update([
+            'can_select_scenario' => 1,
+        ]);
+
         $scenario = Application::factory()->withOwner()->scenario()->create();
         $scenario->leads->first()->update([
             'name' => 'Test Scenario',

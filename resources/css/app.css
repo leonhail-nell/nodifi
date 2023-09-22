@@ -2,6 +2,12 @@
 @tailwind components;
 @tailwind utilities;
 
+@layer base {
+    html {
+        line-height: 1;
+    }
+}
+
 #app {
     height: calc(100% - 55px);
 }

@@ -19,6 +19,14 @@ class QuoteControllerTest extends TenantedTestCase
     {
         parent::setUp();
 
+        $this->resolveActor('admin')->userSetting()->update([
+            'can_select_quote' => 1,
+        ]);
+
+        $this->resolveActor('user')->userSetting()->update([
+            'can_select_quote' => 1,
+        ]);
+
         QuoteSetting::factory()->create([
             'user_id' => User::factory()->inactive(),
         ]);
@@ -218,6 +226,39 @@ class QuoteControllerTest extends TenantedTestCase
             ->followingRedirects()
             ->delete(route('inertia.quotes.destroy', $quote->id))
             ->assertStatus(403);
+
+        $this->assertNotNull(QuoteSetting::find($quote->id));
+    }
+
+    /** @test */
+    public function it_returns_403_for_index_page_when_feature_not_enabled()
+    {
+        $this
+            ->actingAs($this->resolveActor('user_manager'))
+            ->get(route('inertia.quotes.index'))
+            ->assertForbidden();
+    }
+
+    /** @test */
+    public function it_returns_403_for_create_page_when_feature_not_enabled()
+    {
+        $this
+            ->actingAs($this->resolveActor('user_manager'))
+            ->get(route('inertia.quotes.create'))
+            ->assertForbidden();
+    }
+
+    /** @test */
+    public function it_returns_403_when_deleting_a_quote_when_feature_not_enabled()
+    {
+        $quote = QuoteSetting::factory()->create([
+            'user_id' => $this->resolveActor('user_manager')->id,
+        ]);
+
+        $this
+            ->actingAs($this->resolveActor('user_manager'))
+            ->delete(route('inertia.quotes.destroy', $quote->id))
+            ->assertForbidden();
 
         $this->assertNotNull(QuoteSetting::find($quote->id));
     }

@@ -1,13 +1,18 @@
 <script setup lang="ts">
 import { useHttp } from '@/Composables';
-import { debounce } from 'lodash';
+import { camelCase, debounce } from 'lodash';
 import Dropdown from 'primevue/dropdown';
 import InputText from 'primevue/inputtext';
-import { onMounted, ref } from 'vue';
+import { onMounted, ref, watch } from 'vue';
 
-defineProps<{
-  modelValue?: App.Data.Groups.GroupListData;
-}>();
+const props = withDefaults(
+  defineProps<{
+    modelValue?: App.Data.Groups.GroupListData;
+    user?: number;
+    disabled?: boolean;
+  }>(),
+  { modelValue: undefined, user: undefined, disabled: false }
+);
 
 const emits = defineEmits<{
   (e: 'update:modelValue', group: App.Data.Groups.GroupListData): void;
@@ -22,11 +27,17 @@ const groupsFilter = ref('');
 
 async function getGroups() {
   loading.value = true;
-  groups.value = await getAccessibleGroups(undefined, groupsFilter.value ?? undefined);
+  groups.value = await getAccessibleGroups(props.user, groupsFilter.value ?? undefined);
   loading.value = false;
 }
 
+watch(
+  () => props.user,
+  async () => await getGroups()
+);
+
 onMounted(() => getGroups());
+
 const onFilterGroups = debounce(() => getGroups(), 300);
 </script>
 
@@ -35,7 +46,7 @@ const onFilterGroups = debounce(() => getGroups(), 300);
     <Dropdown
       :loading="loading"
       class="group-select-input w-full"
-      :disabled="loading"
+      :disabled="disabled || loading"
       :options="groups"
       option-label="name"
       aria-describedby="select-group-error"
@@ -53,10 +64,10 @@ const onFilterGroups = debounce(() => getGroups(), 300);
           />
         </div>
       </template>
-      <template #option="slotProps">
-        <div class="w-52">
-          <div class="font-bold">{{ slotProps.option.name }}</div>
-          <div class="w-full truncate font-extralight">{{ slotProps.option.slug }}</div>
+      <template #option="{ option }">
+        <div class="w-52" :id="`${camelCase(option.slug)}Option`">
+          <div class="font-bold">{{ option.name }}</div>
+          <div class="w-full truncate font-extralight">{{ option.slug }}</div>
         </div>
       </template>
     </Dropdown>

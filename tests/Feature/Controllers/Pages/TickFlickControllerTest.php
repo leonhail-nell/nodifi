@@ -256,4 +256,42 @@ class TickFlickControllerTest extends TenantedTestCase
         $this->assertDatabaseCount(Application::class, 0);
         $this->assertDatabaseCount(Lead::class, 0);
     }
+
+    /** @test */
+    public function it_returns_403_when_feature_not_enabled()
+    {
+        $user = $this->resolveActor('tickflick-5');
+
+        $this
+            ->actingAs($user)
+            ->get(route('inertia.tickflick.index'))
+            ->assertForbidden();
+
+        $this->assertDatabaseCount(Application::class, 0);
+        $this->assertDatabaseCount(Lead::class, 0);
+    }
+
+    /** @test */
+    public function it_returns_403_for_store_when_feature_not_enabled()
+    {
+        $user = $this->resolveActor('tickflick-5');
+
+        $this
+            ->actingAs($user)
+            ->post(route('inertia.tickflick.store'), [
+                'group_id' => $user->groups->first()->id,
+                'owner_user_id' => $user->id,
+                'loan_type' => 'unsecured',
+                'application_type' => 'consumer',
+                'finance_for_business_purposes' => 'No',
+                'person_1_first_name' => 'Basil',
+                'person_1_last_name' => 'Fawlty',
+                'person_1_email' => 'a@a.com',
+                'person_1_mobile' => '0400000000',
+                'notes' => str_pad('', 100, 'z'),
+            ]);
+
+        $this->assertDatabaseCount(Application::class, 0);
+        $this->assertDatabaseCount(Lead::class, 0);
+    }
 }

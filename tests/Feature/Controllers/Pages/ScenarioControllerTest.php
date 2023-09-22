@@ -24,6 +24,14 @@ class ScenarioControllerTest extends TenantedTestCase
 
         Event::fake();
 
+        $this->resolveActor('admin')->userSetting()->update([
+            'can_select_scenario' => 1,
+        ]);
+
+        $this->resolveActor('user')->userSetting()->update([
+            'can_select_scenario' => 1,
+        ]);
+
         Application::factory()->owned()->count(5)->create();
         Application::factory()->scenario()->owned()->count(5)->create();
         Application::factory()->scenario()->owned()->create()
@@ -37,6 +45,15 @@ class ScenarioControllerTest extends TenantedTestCase
             ->create([
                 'owner_user_id' => $this->resolveActor('admin')->id,
             ]);
+    }
+
+    /** @test */
+    public function it_returns_403_when_feature_not_enabled()
+    {
+        $this
+            ->actingAs($this->resolveActor('user_manager'))
+            ->get(route('inertia.scenarios.index'))
+            ->assertForbidden();
     }
 
     /** @test */
@@ -189,6 +206,16 @@ class ScenarioControllerTest extends TenantedTestCase
     /**
      * @test
      */
+    public function it_returns_403_for_create_when_feature_not_enabled(): void
+    {
+        $this->actingAs($this->resolveActor('user_manager'))
+            ->get(route('inertia.scenarios.create'))
+            ->assertForbidden();
+    }
+
+    /**
+     * @test
+     */
     public function it_stores_a_consumer_scenario(): void
     {
         $user = $this->resolveActor('user');
@@ -213,6 +240,27 @@ class ScenarioControllerTest extends TenantedTestCase
             );
 
         $this->assertCount(8, Application::scenarios()->get());
+    }
+
+    /**
+     * @test
+     */
+    public function it_returns_403_for_store_when_feature_flag_not_enabled(): void
+    {
+        $user = $this->resolveActor('user_manager');
+
+        $this->actingAs($user)
+            ->post(route('inertia.scenarios.store'), [
+                'type' => 'Consumer',
+                'owner' => $user->id,
+                'group' => $user->groups->first()->id,
+                'name' => 'Test Consumer Scenario',
+                'description' => 'This is the desciption for a test scenario.',
+                'strengths' => 'The strengths for a test scenario.',
+                'concerns' => 'Concerns for a test scenario.',
+                'notes' => 'Notes for a test scenario.',
+            ])
+            ->assertForbidden();
     }
 
     /**

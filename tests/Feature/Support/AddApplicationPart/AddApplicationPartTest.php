@@ -4,12 +4,12 @@ declare(strict_types=1);
 
 use App\Models\Application\Application;
 use App\Models\Application\Business;
-use App\Models\Application\Part;
 use App\Models\Application\Person;
 use App\Models\Application\Reference;
 use App\Nodifi\Enum\Kinds;
 use App\Nodifi\Support\AddApplicationPart\AddApplicationPart;
 use App\Nodifi\Support\AddApplicationPart\AddApplicationPartException;
+use Tests\Concerns\AssertsApplications;
 use Tests\TenantedTestCase;
 
 /**
@@ -17,6 +17,8 @@ use Tests\TenantedTestCase;
  */
 class AddApplicationPartTest extends TenantedTestCase
 {
+    use AssertsApplications;
+
     private Application $application;
 
     protected function setUp(): void
@@ -39,6 +41,7 @@ class AddApplicationPartTest extends TenantedTestCase
             ->save();
 
         $this->assertPart(
+            $this->application,
             $part,
             'loans',
             $this->application->loan->id,
@@ -61,6 +64,7 @@ class AddApplicationPartTest extends TenantedTestCase
             ->save();
 
         $this->assertPart(
+            $this->application,
             $part,
             'loans',
             $this->application->loan->id,
@@ -83,6 +87,7 @@ class AddApplicationPartTest extends TenantedTestCase
             ->save();
 
         $this->assertPart(
+            $this->application,
             $part,
             'loans',
             $this->application->loan->id,
@@ -134,6 +139,7 @@ class AddApplicationPartTest extends TenantedTestCase
             ->save();
 
         $this->assertPart(
+            $this->application,
             $this->application->loan->childParts->first(),
             'loans',
             $this->application->loan->id,
@@ -143,6 +149,7 @@ class AddApplicationPartTest extends TenantedTestCase
         );
 
         $this->assertPart(
+            $this->application,
             $this->application->loan->childParts->first()->child->childParts->first(),
             'businesses',
             $applicant->id,
@@ -152,6 +159,7 @@ class AddApplicationPartTest extends TenantedTestCase
         );
 
         $this->assertPart(
+            $this->application,
             $this->application->loan->childParts->first()->child->childParts[1],
             'businesses',
             $applicant->id,
@@ -161,6 +169,7 @@ class AddApplicationPartTest extends TenantedTestCase
         );
 
         $this->assertPart(
+            $this->application,
             $this->application->loan->childParts->first()->child->childParts[2],
             'businesses',
             $applicant->id,
@@ -170,6 +179,7 @@ class AddApplicationPartTest extends TenantedTestCase
         );
 
         $this->assertPart(
+            $this->application,
             $this->application->loan->childParts->first()->child->childParts[2]->child->childParts->first(),
             'businesses',
             $trustee->id,
@@ -193,6 +203,7 @@ class AddApplicationPartTest extends TenantedTestCase
             ->save();
 
         $this->assertPart(
+            $this->application,
             $this->application->loan->childParts->first(),
             'loans',
             $this->application->loan->id,
@@ -250,6 +261,7 @@ class AddApplicationPartTest extends TenantedTestCase
             ->save();
 
         $this->assertPart(
+            $this->application,
             $part,
             'loans',
             $this->application->loan->id,
@@ -258,24 +270,5 @@ class AddApplicationPartTest extends TenantedTestCase
             Kinds\Part::referencePersonal(),
             999
         );
-    }
-
-    private function assertPart(
-        Part $part,
-        string $parentType,
-        int $parentId,
-        string $childType,
-        int $childId,
-        Kinds\Part $kind,
-        ?int $priority = null
-    ): void {
-        $this->assertInstanceOf(Part::class, $part);
-        $this->assertEquals($childType, $part->child_partable_type);
-        $this->assertEquals($parentType, $part->parent_partable_type);
-        $this->assertEquals($childId, $part->child_partable_id);
-        $this->assertEquals($parentId, $part->parent_partable_id);
-        $this->assertEquals($this->application->id, $part->application_id);
-        $this->assertEquals($kind->value, $part->kind_id);
-        $this->assertEquals($priority, $part->priority);
     }
 }

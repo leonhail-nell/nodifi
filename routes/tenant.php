@@ -1,5 +1,9 @@
 <?php
 
+use App\Features\Integration;
+use App\Features\Quote;
+use App\Features\Scenario;
+use App\Features\TickNFlick;
 use App\Http\Controllers\Api\AccessibleGroupsController;
 use App\Http\Controllers\Api\AccessibleUsersController;
 use App\Http\Controllers\Auth;
@@ -17,6 +21,7 @@ use App\Http\Controllers\Pages\Applications\UnarchiveApplicationController;
 use App\Http\Controllers\Pages\Applications\WithdrawApplicationController;
 use App\Http\Controllers\Pages\BrokerHubController;
 use App\Http\Controllers\Pages\ContactPageController;
+use App\Http\Controllers\Pages\CreateApplicationController;
 use App\Http\Controllers\Pages\GlassGuidePageController;
 use App\Http\Controllers\Pages\HomePageController;
 use App\Http\Controllers\Pages\IntegrationsPageController;
@@ -35,6 +40,7 @@ use App\Http\Controllers\Pages\SimpleKycController;
 use App\Http\Controllers\Pages\TickFlickController;
 use App\Http\Controllers\PrivacyController;
 use Illuminate\Support\Facades\Route;
+use Laravel\Pennant\Middleware\EnsureFeaturesAreActive;
 use Laravel\Sanctum\Http\Controllers\CsrfCookieController;
 use Laravel\Sanctum\Http\Middleware\EnsureFrontendRequestsAreStateful;
 use Stancl\Tenancy\Middleware\PreventAccessFromCentralDomains;
@@ -66,23 +72,29 @@ Route::middleware(['universal', 'tenant', 'web'])->group(function () {
             Route::get('/contacts', ContactPageController::class)->name('contacts');
 
             // Applications.
-            Route::get('scenarios/{application:guid}/convert', [ScenarioController::class, 'showConvert'])->name('scenarios.convert.show');
-            Route::put('scenarios/{application:guid}/convert', [ScenarioController::class, 'convert'])->name('scenarios.convert.update');
+            Route::get('scenarios/{application:guid}/convert', [ScenarioController::class, 'showConvert'])
+                ->name('scenarios.convert.show')
+                ->middleware(EnsureFeaturesAreActive::using(Scenario::class));
+            Route::put('scenarios/{application:guid}/convert', [ScenarioController::class, 'convert'])
+                ->name('scenarios.convert.update')
+                ->middleware(EnsureFeaturesAreActive::using(Scenario::class));
             Route::resource('scenarios', ScenarioController::class)->only([
                 'index',
                 'create',
                 'store',
-            ]);
+            ])->middleware(EnsureFeaturesAreActive::using(Scenario::class));
             Route::resource('quotes', QuoteController::class)->only([
                 'index',
                 'destroy',
                 'create',
-            ]);
+            ])->middleware(EnsureFeaturesAreActive::using(Quote::class));
             Route::resource('tickflick', TickFlickController::class)->only([
                 'index',
                 'store',
-            ]);
-            Route::get('applications/create', [ApplicationController::class, 'create'])->name('applications.create');
+            ])->middleware(EnsureFeaturesAreActive::using(TickNFlick::class));
+
+            Route::get('applications/create', [CreateApplicationController::class, 'create'])->name('applications.create');
+            Route::post('applications/create', [CreateApplicationController::class, 'store'])->name('applications.store');
             Route::get('applications/drafts', [ApplicationController::class, 'drafts'])->name('applications.drafts');
             Route::get('applications/submissions', [ApplicationController::class, 'submissions'])->name('applications.submissions');
             Route::get('applications/settled', [ApplicationController::class, 'settled'])->name('applications.settled');
@@ -115,7 +127,8 @@ Route::middleware(['universal', 'tenant', 'web'])->group(function () {
             Route::name('settings.')->group(function () {
                 Route::resource('settings/integrations', IntegrationsPageController::class)
                     ->only(['index', 'destroy', 'update', 'store'])
-                    ->parameter('integrations', 'connector');
+                    ->parameter('integrations', 'connector')
+                    ->middleware(EnsureFeaturesAreActive::using(Integration::class));
                 Route::get('settings/user', UserPageController::class)->name('user');
                 Route::put('settings/user/default-group', UserDefaultGroupController::class)->name('user.default-group.update');
                 Route::get('settings/group', [GroupPageController::class, 'index'])->name('group.index');

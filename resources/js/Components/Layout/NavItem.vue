@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { Disclosure, DisclosureButton, DisclosurePanel } from '@headlessui/vue';
 import { ChevronDownIcon } from '@heroicons/vue/20/solid';
+import { isBoolean } from 'lodash';
 import { usePrimeVue } from 'primevue/config';
 import { default as vRipple } from 'primevue/ripple';
 
@@ -77,6 +78,7 @@ defineExpose({
           :item="child"
           :key="child.href"
           :link-element="item.linkElement"
+          v-show="isBoolean(child.visible) ? child.visible : true"
         />
       </DisclosurePanel>
     </Transition>

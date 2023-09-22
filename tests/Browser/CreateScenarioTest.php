@@ -23,6 +23,7 @@ class CreateScenarioTest extends TenantedDuskTestCase
     {
         $this->resolveActor('user')->userSetting()->update([
             'can_select_app_owner_own' => 1,
+            'can_select_scenario' => 1,
         ]);
 
         $this->browse(function (Browser $browser) {
@@ -73,6 +74,7 @@ class CreateScenarioTest extends TenantedDuskTestCase
         $user->userSetting()->update([
             'can_select_app_owner_own' => 1,
             'can_select_app_owner_others' => 1,
+            'can_select_scenario' => 1,
         ]);
         $user->groups()->save(Group::factory()->create([
             'name' => 'Second Group',

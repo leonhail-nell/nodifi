@@ -9,6 +9,7 @@ import Notification from './Notification.vue';
 import PersonCards from './PersonCards.vue';
 import SettingsTabs from './SettingsTabs.vue';
 import Tabs from './Tabs.vue';
+import UserSelect from './UserSelect.vue';
 
 export * from './Modals';
 export * from './Page';
@@ -25,4 +26,5 @@ export {
   Tabs,
   GroupLogo,
   Logo,
+  UserSelect,
 };

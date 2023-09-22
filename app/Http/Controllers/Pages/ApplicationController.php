@@ -53,13 +53,6 @@ class ApplicationController extends Controller
         ]);
     }
 
-    public function create(Request $request)
-    {
-        return Inertia::render('Applications/CreateApplicationPage', [
-            'nodifiCloudAccessToken' => $request->user()->createToken('embed')->accessToken,
-        ]);
-    }
-
     public function submissions(
         ListSubmissionsRequest $request,
         GetSubmissions $getSubmissions,

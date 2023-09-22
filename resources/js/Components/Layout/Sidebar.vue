@@ -1,11 +1,14 @@
 <script setup lang="ts">
 import { NavItem } from '@/Components';
+import { useSharedData } from '@/Composables';
 import { navConfig, toolConfig } from '@/Layouts/NavConfig';
 import { ref } from 'vue';
 
 defineProps<{
   open: boolean;
 }>();
+
+const { user } = useSharedData();
 
 const selectedNavItem = ref<string | null>(null);
 </script>
@@ -24,7 +27,7 @@ const selectedNavItem = ref<string | null>(null);
               <NavItem
                 @clicked="({ id }) => (selectedNavItem = id)"
                 :item="item"
-                v-for="item in navConfig()"
+                v-for="item in navConfig(user)"
                 :key="item.label"
                 :selected="selectedNavItem"
               />

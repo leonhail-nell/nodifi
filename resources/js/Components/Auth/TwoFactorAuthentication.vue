@@ -58,7 +58,7 @@ const authenticateSwitchLabel = computed(() =>
             <div class="sm:col-span-3">
               <label
                 v-if="authenticateWithKey"
-                for="recovery_code"
+                for="recoveryCode"
                 class="block select-none text-sm font-medium leading-6 text-gray-900"
                 >Authenticate using one of your saved recovery codes</label
               >
@@ -70,7 +70,7 @@ const authenticateSwitchLabel = computed(() =>
                 <InputText
                   toggle-mask
                   class="w-full"
-                  :id="!authenticateWithKey ? 'code' : 'recovery_code'"
+                  :id="!authenticateWithKey ? 'code' : 'recoveryCode'"
                   :model-value="!authenticateWithKey ? code : recoveryCode"
                   :class="{
                     'p-invalid': !authenticateWithKey ? codeError : recoveryCodeError,

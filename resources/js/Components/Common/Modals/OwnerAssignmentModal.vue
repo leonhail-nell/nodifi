@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { useHttp, useSharedData } from '@/Composables';
-import Permissions from '@/Services/permissions';
+import { features } from '@/Services/features';
 import { injectStrict } from '@/Services/util';
 import useVuelidate from '@vuelidate/core';
 import { helpers, required } from '@vuelidate/validators';
@@ -28,12 +28,12 @@ const rules = {
 
 const loading = ref(false);
 const users = ref<User[]>([]);
-const selectedUser = ref<User | undefined>(Permissions.canSelectAppOwnerOwn(user) ? user : undefined);
+const selectedUser = ref<User | undefined>(features.selectAppOwnerOwn(user) ? user : undefined);
 const usersFilter = ref('');
 const groups = ref<Group[]>([]);
 const selectedGroup = ref<Group | undefined>(user.defaultGroup || undefined);
 const groupsFilter = ref('');
-const ownerSubmission = ref(Permissions.canSelectAppOwnerOwn(user));
+const ownerSubmission = ref(features.selectAppOwnerOwn(user));
 const ownerSubmissionOptions = ref([
   { label: 'Me', value: true },
   { label: 'Another User', value: false },
@@ -94,14 +94,14 @@ async function onConfirm() {
 
 <template>
   <div id="ownerAssignmentModal">
-    <div v-if="Permissions.canSelectAppOwnerOthers(user)">
+    <div v-if="features.selectAppOwnerOthers(user)">
       <div class="mt-2 grid grid-cols-3 gap-4">
         <div class="col-span-2">
           <div
             class="w-fit"
             v-tooltip.top="{
               value: 'You can only create applications for other users',
-              disabled: Permissions.canSelectAppOwnerOthers(user) && Permissions.canSelectAppOwnerOwn(user),
+              disabled: features.selectAppOwnerOthers(user) && features.selectAppOwnerOwn(user),
             }"
           >
             <SelectButton
@@ -111,7 +111,7 @@ async function onConfirm() {
               :options="ownerSubmissionOptions"
               option-label="label"
               option-value="value"
-              :disabled="!Permissions.canSelectAppOwnerOwn(user) ? true : false"
+              :disabled="!features.selectAppOwnerOwn(user) ? true : false"
               unselectable
             />
           </div>
@@ -162,7 +162,7 @@ async function onConfirm() {
         </div>
       </div>
     </div>
-    <div class="pb-4" v-if="!Permissions.canSelectAppOwnerOthers(user)">
+    <div class="pb-4" v-if="!features.selectAppOwnerOthers(user)">
       <InlineMessage severity="info">You can only assign to yourself.</InlineMessage>
     </div>
     <div>

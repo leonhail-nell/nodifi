@@ -9,6 +9,7 @@ use App\Providers\GoogleDriveServiceProvider;
 use App\Providers\InertiaServiceProvider;
 use App\Providers\IntegrationsProvider;
 use App\Providers\ModelObserverProvider;
+use App\Providers\PennantServiceProvider;
 use App\Providers\StringableServiceProvider;
 use App\Providers\TenancyServiceProvider;
 use App\Providers\TenantEncryptionProvider;
@@ -255,6 +256,7 @@ return [
         FortifyServiceProvider::class,
         InertiaServiceProvider::class,
         DuskServiceProvider::class,
+        PennantServiceProvider::class,
     ],
 
     /*
