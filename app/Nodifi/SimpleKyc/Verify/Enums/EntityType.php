@@ -19,6 +19,7 @@ use Spatie\Enum\Enum;
  * @method static self Unknown()
  * @method static self Trust()
  * @method static self Partnership()
+ * @method static self UnknownEntity()
  */
 class EntityType extends Enum
 {
@@ -37,6 +38,7 @@ class EntityType extends Enum
             'Unknown' => 'Unknown',
             'Trust' => 'Trust',
             'Partnership' => 'Partnership',
+            'UnknownEntity' => 'Unknown Entity',
         ];
     }
 }
