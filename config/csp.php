@@ -38,6 +38,7 @@ return [
      */
     'frame_ancestors_sources' => array_merge([
         'https://positive-group.lightning.force.com',
+        'https://positive-group.my.salesforce.com',
         'https://mycrm.finance',
         'https://qa.mycrm.finance',
     ], explode(',', env('CSP_FRAME_ANCESTORS_SOURCES', ''))),
