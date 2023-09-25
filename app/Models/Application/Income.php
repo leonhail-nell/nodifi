@@ -399,4 +399,9 @@ class Income extends Model
             set: fn ($abn) => Str::of($abn)->toAbn()->toString() ?: null
         );
     }
+
+    public function isSecondaryCentrelink(): bool
+    {
+        return $this->isCentrelink() && $this->isSecondary();
+    }
 }

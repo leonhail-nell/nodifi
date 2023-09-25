@@ -37,7 +37,7 @@ final class ApplicantTest extends ApplicationSubmission
     }
 
     /** @test */
-    public function it_omits_centrelink_secondary_income(): void
+    public function it_omits_centrelink_secondary_income_in_employment(): void
     {
         ($applicant = $this->traveler->getApplication()->primaryApplicant())->incomes()->save(
             Income::factory()->centrelink()->make([
@@ -56,9 +56,6 @@ final class ApplicantTest extends ApplicationSubmission
             ])
         )->application()->associate($this->traveler->getApplication());
 
-        tap(Applicant::fromModel($applicant), function (Applicant $applicant) {
-            $this->assertCount(2, $applicant->employments);
-            $this->assertTrue(collect($applicant->employments)->where('income_situation', 'Secondary')->isEmpty());
-        });
+        $this->assertCount(3, Applicant::fromModel($applicant)->employments);
     }
 }

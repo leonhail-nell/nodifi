@@ -266,6 +266,14 @@ class IncomeTest extends TenantedTestCase
         ])->abn);
     }
 
+    /** @test */
+    public function it_identifies_centrelink_secondary_incomes(): void
+    {
+        $income = Income::factory()->centrelink()->make(['income_situation' => 'Secondary']);
+
+        $this->assertTrue($income->isSecondaryCentrelink());
+    }
+
     public function employerContactPhone(): array
     {
         return [

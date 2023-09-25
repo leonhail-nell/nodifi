@@ -12,6 +12,23 @@
             },
             "employments": [
                 {
+                    "employerName": "Kramerica Industries",
+                    "incomeAmount": "12123",
+                    "incomeFrequency": "annual",
+                    "isCurrent": false,
+                    "isPrimaryIncome": false,
+                    "occupation": "professional",
+                    "totalMonths": 58,
+                    "employerAreaCode": null,
+                    "employerMobile": null,
+                    "employerPhone": "0413688492",
+                    "employerPhoneExtension": null,
+                    "employmentStatus": "full-time",
+                    "endDate": null,
+                    "industry": "technology",
+                    "startDate": "01\/2018"
+                },
+                {
                     "employerName": "Vianca's Corporation For Company",
                     "incomeAmount": "678910",
                     "incomeFrequency": "annual",
