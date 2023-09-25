@@ -36,7 +36,7 @@ final class SubmitApplicationRequest extends FinanceOneRequest implements Should
 
     public function defaultQuery(): array
     {
-        if ($this->submission->loan->isUnsecured()) {
+        if ($this->application->loan->isUnsecured()) {
             return [];
         }
 

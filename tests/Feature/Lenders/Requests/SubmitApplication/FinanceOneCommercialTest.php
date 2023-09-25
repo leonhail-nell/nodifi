@@ -131,6 +131,20 @@ class FinanceOneCommercialTest extends TenantedTestCase
         $this->applicationRequestFromApplication($application);
     }
 
+    /** @test */
+    public function it_set_the_broker_id_correctly()
+    {
+        $application = Application::firstWhere('guid', FinanceOneCommercialApplicationTestSeeder::APPLICATION_SECURED_FINANCE_ONE);
+
+        $request = new SubmitApplicationRequest(
+            $application->lenderSubmission,
+            'fdbe8593-959d-45a8-b686-7578a53ee966',
+        );
+
+        $this->assertNotEmpty($request->defaultQuery());
+        $this->assertSame('BE-SJOHN', $request->defaultQuery()['brokerId']);
+    }
+
     private function applicationRequestFromApplication(
         Application $application
     ) {
