@@ -37,8 +37,8 @@ return [
      * FrameAncestors policy is used. URLs should omit the protocol.
      */
     'frame_ancestors_sources' => array_merge([
-        'positive-group.lightning.force.com',
-        'mycrm.finance',
-        'qa.mycrm.finance',
+        'https://positive-group.lightning.force.com',
+        'https://mycrm.finance',
+        'https://qa.mycrm.finance',
     ], explode(',', env('CSP_FRAME_ANCESTORS_SOURCES', ''))),
 ];
