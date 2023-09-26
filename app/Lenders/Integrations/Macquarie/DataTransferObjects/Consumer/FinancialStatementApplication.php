@@ -12,7 +12,7 @@ use Spatie\DataTransferObject\DataTransferObject;
 
 final class FinancialStatementApplication extends DataTransferObject
 {
-    public ApplicationType $applicationType;
+    public ?ApplicationType $applicationType;
 
     public MaritalStatus $maritalStatus;
 
@@ -21,14 +21,14 @@ final class FinancialStatementApplication extends DataTransferObject
     public function __construct(array $parameters = [])
     {
         parent::__construct(array_merge($parameters, [
-            'applicationType' => ApplicationType::from($parameters['applicationType']),
+            'applicationType' => ApplicationType::tryFrom($parameters['applicationType']),
             'maritalStatus' => MaritalStatus::from($parameters['maritalStatus']),
         ]));
     }
 
     public static function fromApplication(Application $application): self
     {
-        $person = $application->primaryApplicant();
+        $person = $application->getPrimaryPerson();
 
         return new self([
             'applicationType' => ApplicationType::fromNodifi($application->calculation->application_type),

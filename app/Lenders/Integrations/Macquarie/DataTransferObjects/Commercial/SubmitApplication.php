@@ -11,6 +11,8 @@ use App\Lenders\Integrations\Macquarie\DataTransferObjects\Commercial\Applicant\
 use App\Lenders\Integrations\Macquarie\DataTransferObjects\Commercial\Applicant\Base\CompanyTrustee;
 use App\Lenders\Integrations\Macquarie\DataTransferObjects\Commercial\Applicant\Base\IndividualTrustee;
 use App\Lenders\Integrations\Macquarie\DataTransferObjects\Commercial\Applicant\Base\Partner;
+use App\Lenders\Integrations\Macquarie\DataTransferObjects\Consumer\Applicant;
+use App\Lenders\Integrations\Macquarie\DataTransferObjects\Consumer\FinancialStatementApplication;
 use App\Lenders\Integrations\Macquarie\DataTransferObjects\Quotation;
 use App\Lenders\Integrations\Macquarie\DataTransferObjects\Response\Quote;
 use App\Lenders\Integrations\Macquarie\DataTransferObjects\SubmitApplication as BaseSubmitApplication;
@@ -18,6 +20,7 @@ use App\Lenders\Integrations\Macquarie\Enum\FinanceType;
 use App\Lenders\Integrations\Macquarie\Enum\YesNo;
 use App\Models\Application\Application;
 use App\Nodifi\Enum\Values\ApplicationType;
+use Illuminate\Support\Collection;
 
 final class SubmitApplication extends BaseSubmitApplication
 {
@@ -28,9 +31,10 @@ final class SubmitApplication extends BaseSubmitApplication
 
     public StreamlineProcessing $streamlineProcessing;
 
+    public FinancialStatementApplication $financialStatementApplication;
+
     public static function fromApplicationQuote(Application $application, Quote $quote): self
     {
-
         $purchase = $application->purchases->first();
 
         return new self([
@@ -49,19 +53,29 @@ final class SubmitApplication extends BaseSubmitApplication
                 CommentTexts::fromLoan($application->loan),
             ],
             'decisionDisclosure' => YesNo::yes(),
-            'streamlineProcessing' => StreamlineProcessing::fromBusiness($application->primaryBusiness()),
+            'streamlineProcessing' => StreamlineProcessing::fromLoan($application->loan),
+            'financialStatementApplication' => FinancialStatementApplication::fromApplication($application),
         ]);
     }
 
     public function toArray(): array
     {
-        return DataHelpers::arrayKeysToCase(array_merge(array_of_strings(parent::toArray(), except: [
-            'applicants',
-            'financialStatementApplication',
-            'assets',
-            'quotation',
-            'commentTexts',
-        ])), 'snake');
+        return collect(
+            DataHelpers::arrayKeysToCase(array_merge(array_of_strings(parent::toArray(), except: [
+                'applicants',
+                'financialStatementApplication',
+                'assets',
+                'quotation',
+                'commentTexts',
+            ])),
+                'snake'
+            )
+        )
+            ->unless(
+                data_get($this->applicants, '0.individual_applicant.sole_trader') === (string) YesNo::yes(),
+                fn (Collection $fields) => $fields->except('financial_statement_application')
+            )
+            ->toArray();
     }
 
     private static function mapApplicants(Application $application): array
@@ -71,7 +85,8 @@ final class SubmitApplication extends BaseSubmitApplication
             ApplicationType::commercialTrustCompanyTrustee()->value => CompanyTrustee::fromBusiness($application->primaryBusiness())->toArray(),
             ApplicationType::commercialTrustIndividualTrustee()->value => IndividualTrustee::fromBusiness($application->primaryBusiness())->toArray(),
             ApplicationType::commercialPartnership()->value => Partner::fromBusiness($application->primaryBusiness())->toArray(),
-            default => ['not found' => 'yes'],
+            ApplicationType::commercialSoleTrader()->value => Applicant::fromPerson($application->primaryApplicant())->toArray(),
+            default => [],
         };
     }
 }

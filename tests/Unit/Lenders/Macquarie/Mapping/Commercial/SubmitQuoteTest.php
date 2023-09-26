@@ -52,6 +52,22 @@ final class SubmitQuoteTest extends ApplicationSubmission
         $this->assertSame($expected, (string) SubmitQuote::fromLoan($this->application->loan)->toArray()['asset_known']);
     }
 
+    /** @test */
+    public function it_correctly_set_property_ownership(): void
+    {
+        $this->assertNotEmpty($this->application->assets->first->isProperty()->toArray());
+
+        $this->assertSame((string) YesNo::yes(), SubmitQuote::fromLoan($this->application->loan)->toArray()['property_ownership']);
+    }
+
+    /** @test */
+    public function it_correctly_set_property_ownership_if_no_assets(): void
+    {
+        $this->application->assets()->delete();
+
+        $this->assertSame((string) YesNo::no(), SubmitQuote::fromLoan($this->application->loan)->toArray()['property_ownership']);
+    }
+
     public function nvicProvider(): array
     {
         return [

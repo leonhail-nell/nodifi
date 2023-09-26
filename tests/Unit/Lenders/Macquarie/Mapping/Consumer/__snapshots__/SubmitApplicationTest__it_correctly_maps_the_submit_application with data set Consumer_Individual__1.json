@@ -22,7 +22,8 @@
                         "address_3": "Balcatta",
                         "postcode": "6021",
                         "state": "WESTERN_AUSTRALIA"
-                    }
+                    },
+                    "business_activity": "Test Business"
                 },
                 "financial_statement": {
                     "financial_assets": [

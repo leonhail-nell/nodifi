@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace App\Lenders\Integrations\Macquarie\DataTransferObjects\Commercial\Applicant;
 
 use App\Http\Helpers\DataHelpers;
-use App\Lenders\Integrations\Macquarie\DataTransferObjects\Applicant\Employment;
 use App\Lenders\Integrations\Macquarie\DataTransferObjects\Applicant\FinancialStatement;
 use App\Lenders\Integrations\Macquarie\DataTransferObjects\Applicant\IndividualApplicant as BaseIndividualApplicant;
 use App\Lenders\Integrations\Macquarie\DataTransferObjects\OtherAddress;
@@ -30,8 +29,6 @@ final class IndividualApplicant extends BaseIndividualApplicant
     public OtherAddress $address;
 
     public ?string $relatedPartyOccupation;
-
-    public Employment $employment;
 
     public function __construct(array $parameters = [])
     {
@@ -62,7 +59,6 @@ final class IndividualApplicant extends BaseIndividualApplicant
             'licenceType' => $person->lender->macquarie->driversLicenceType,
             'licenceState' => State::fromNodifi($person->drivers_licence_state),
             'mobile' => $person->mobile_phone,
-            // 'telephone' => $person->other_phone,
             'workPhone' => $person->incomes->first->isCurrent()->employer_contact_phone,
             'residentialStatus' => ResidentialStatus::fromNodifi($person->occupancies->first->isCurrent()->residential_situation),
             'landlordName' => $landlord?->name,
@@ -72,7 +68,6 @@ final class IndividualApplicant extends BaseIndividualApplicant
             'financialStatement' => FinancialStatement::fromModel($person),
             'relatedPartyOccupation' => $person->application->primaryBusiness()?->nature_of_business,
             'address' => OtherAddress::fromOccupancy($person->occupancies->first->isCurrent()),
-            'employment' => Employment::fromPerson($person),
         ]);
     }
 

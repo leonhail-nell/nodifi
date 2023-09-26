@@ -22,27 +22,6 @@
                             "months_at_address": 10
                         },
                         "related_party_occupation": "Test Business",
-                        "employment": {
-                            "abn": "85661663681",
-                            "business_num": null,
-                            "employer_contact_name": "Halie Okuneva",
-                            "employer_contact_phone": "1300989493",
-                            "employer_name": "Test Employer",
-                            "employment_type": "SELF_EMPLOYED_CONTRACTOR",
-                            "occupation": "Director",
-                            "previous_employer_name": null,
-                            "previous_years_employed": 0,
-                            "previous_months_employed": 0,
-                            "years_employed": 21,
-                            "months_employed": 3,
-                            "employer_address": {
-                                "address_1": "262 Marion Road",
-                                "address_2": "",
-                                "address_3": "Netley",
-                                "postcode": "5037",
-                                "state": "SOUTH_AUSTRALIA"
-                            }
-                        },
                         "title": "MR",
                         "first_name": "Christopher",
                         "middle_name": "FFFPPPFFFPFP RSONE",

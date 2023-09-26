@@ -15,6 +15,7 @@ use App\Lenders\Integrations\Macquarie\Enum\ResidentialStatus;
 use App\Lenders\Integrations\Macquarie\Enum\State;
 use App\Lenders\Integrations\Macquarie\Enum\YesNo;
 use App\Models\Application\Person;
+use App\Nodifi\Enum\Values\ApplicationType;
 use Illuminate\Support\Collection;
 
 final class IndividualApplicant extends BaseIndividualApplicant
@@ -29,7 +30,7 @@ final class IndividualApplicant extends BaseIndividualApplicant
 
     public OtherAddress $address;
 
-    public OtherAddress $previousAddress;
+    public ?OtherAddress $previousAddress;
 
     public function __construct(array $parameters = [])
     {
@@ -56,18 +57,17 @@ final class IndividualApplicant extends BaseIndividualApplicant
             'licenceType' => $person->lender->macquarie->driversLicenceType,
             'licenceState' => State::fromNodifi($person->drivers_licence_state),
             'mobile' => $person->mobile_phone,
-            // 'telephone' => $person->other_phone,
             'workPhone' => $person->incomes->first?->isCurrent()?->employer_contact_phone,
             'residentialStatus' => ResidentialStatus::fromNodifi($person->occupancies->first->isCurrent()->residential_situation),
             'landlordName' => $landlord?->name,
             'landlordPhone' => $landlord?->phone,
             'auResidencyStatus' => AuResidencyStatus::citizenship($person->primary_country_of_citizenship),
-            'soleTrader' => YesNo::no(),
+            'soleTrader' => (string) $person->application->calculation->application_type === ApplicationType::commercialSoleTrader()->value ? YesNo::yes() : YesNo::no(),
             'guarantorFlag' => YesNo::no(),
             'employment' => Employment::fromPerson($person),
             'financialStatement' => FinancialStatement::fromModel($person),
             'address' => OtherAddress::fromOccupancy($person->occupancies->first->isCurrent()),
-            'previousAddress' => OtherAddress::fromOccupancy($person->occupancies->first->isPrevious()),
+            'previousAddress' => ($person->occupancies->first->isPrevious()) ? OtherAddress::fromOccupancy($person->occupancies->first->isPrevious()) : null,
         ]);
     }
 
@@ -77,6 +77,7 @@ final class IndividualApplicant extends BaseIndividualApplicant
             DataHelpers::arrayKeysToCase(array_merge(parent::toArray()), 'snake')
         )
             ->unless($this->address->yearsAtAddress < 3, fn (Collection $fields) => $fields->except('previous_address'))
+            ->unless(! is_null($this->previousAddress), fn (Collection $fields) => $fields->except('previous_address'))
             ->unless(ResidentialStatus::from($this->residentialStatus)->equals(ResidentialStatus::renting()),
                 fn (Collection $fields) => $fields->except(['landlord_name', 'landlord_phone'])
             )

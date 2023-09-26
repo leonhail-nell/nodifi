@@ -24,13 +24,13 @@ final class StreamlineProcessingTest extends ApplicationSubmission
     /** @test */
     public function it_correctly_maps_the_streamline_processing(): void
     {
-        $this->assertMatchesJsonSnapshot(StreamlineProcessing::fromBusiness($this->application->primaryBusiness())->toArray());
+        $this->assertMatchesJsonSnapshot(StreamlineProcessing::fromLoan($this->application->loan)->toArray());
     }
 
     /** @test */
     public function it_returns_financial_reference_and_account_reference_if_loan_statement_is_no(): void
     {
-        $streamline = StreamlineProcessing::fromBusiness($this->application->primaryBusiness())->toArray();
+        $streamline = StreamlineProcessing::fromLoan($this->application->loan)->toArray();
 
         $this->assertArrayHasKey('financial_reference', $streamline);
         $this->assertArrayHasKey('account_reference', $streamline);
@@ -51,7 +51,7 @@ final class StreamlineProcessingTest extends ApplicationSubmission
             ],
         ]);
 
-        $streamline = StreamlineProcessing::fromBusiness($this->application->primaryBusiness())->toArray();
+        $streamline = StreamlineProcessing::fromLoan($this->application->loan)->toArray();
 
         $this->assertArrayNotHasKey('financial_reference', $streamline);
         $this->assertArrayNotHasKey('account_reference', $streamline);

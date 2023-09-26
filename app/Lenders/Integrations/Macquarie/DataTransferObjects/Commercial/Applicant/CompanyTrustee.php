@@ -9,7 +9,6 @@ use App\Lenders\Integrations\Macquarie\DataTransferObjects\Commercial\Trust\Bene
 use App\Lenders\Integrations\Macquarie\DataTransferObjects\Commercial\Trust\Trust;
 use App\Models\Application\Application;
 use App\Models\Application\Business;
-use App\Models\Application\Person;
 
 final class CompanyTrustee extends Trust
 {
@@ -24,7 +23,9 @@ final class CompanyTrustee extends Trust
             'organisationABN' => $business->abn_number,
             'organisationType' => $business->lender->macquarie->organisationType,
             'trusteeBusinessName' => $business->registered_business_name,
-            'beneficiaries' => self::mapBeneficiaries($business->application),
+            'beneficiaries' => [
+                Beneficiaries::fromPerson($business->application->getPrimaryPerson()),
+            ],
             'companyTrustee' => self::mapCompanyTrustee($business->application),
         ]);
     }
@@ -34,15 +35,6 @@ final class CompanyTrustee extends Trust
         return $application->businesses
             ->filter->isTrustee()
             ->map(fn (Business $business) => Company::fromBusiness($business))
-            ->values()
-            ->toArray();
-    }
-
-    private static function mapBeneficiaries(Application $application)
-    {
-        return $application->people
-            ->filter->isTrustee()
-            ->map(fn (Person $person) => Beneficiaries::fromPerson($person))
             ->values()
             ->toArray();
     }

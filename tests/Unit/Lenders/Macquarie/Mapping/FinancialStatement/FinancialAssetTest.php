@@ -38,4 +38,15 @@ final class FinancialAssetTest extends ApplicationSubmission
         $this->assertNotEmpty($asset->liabilities->first());
         $this->assertFalse($financialAsset['owned_outright_flag']);
     }
+
+    /** @test */
+    public function it_sets_owned_outright_flag_to_true_if_asset_not_linked_to_liabilities(): void
+    {
+        $asset = $this->application->getPrimaryPerson()->assets->first();
+        $asset->liabilities()->delete();
+        $financialAsset = FinancialAsset::fromAsset($asset)->withSequence(1)->toArray();
+
+        $this->assertEmpty($asset->liabilities->first());
+        $this->assertTrue($financialAsset['owned_outright_flag']);
+    }
 }

@@ -7,7 +7,7 @@ namespace App\Lenders\Integrations\Macquarie\DataTransferObjects\Commercial;
 use App\Http\Helpers\DataHelpers;
 use App\Lenders\Integrations\Macquarie\Enum\CreditOption;
 use App\Lenders\Integrations\Macquarie\Enum\YesNo;
-use App\Models\Application\Business;
+use App\Models\Application\Loan;
 use Illuminate\Support\Collection;
 use Spatie\DataTransferObject\DataTransferObject;
 
@@ -23,17 +23,17 @@ final class StreamlineProcessing extends DataTransferObject
 
     public ?string $accountReference;
 
-    public static function fromBusiness(Business $business): self
+    public static function fromLoan(Loan $loan): self
     {
         return new self([
-            'repaymentAffordability' => $business->application->loan->lender->macquarie->repaymentAffordability,
-            'creditOption' => $business->application->loan->lender->macquarie->creditOption,
-            'loanStatement' => $business->application->loan->lender->macquarie->loanStatement,
-            'financialReference' => YesNo::tryFrom($business->application->loan->lender->macquarie->loanStatement)?->equals(YesNo::no())
-                                    ? $business->application->loan->lender->macquarie->financialReference
+            'repaymentAffordability' => $loan->lender->macquarie->repaymentAffordability,
+            'creditOption' => $loan->lender->macquarie->creditOption,
+            'loanStatement' => $loan->lender->macquarie->loanStatement ?: YesNo::no(),
+            'financialReference' => YesNo::tryFrom($loan->lender->macquarie->loanStatement)?->equals(YesNo::no())
+                                    ? $loan->lender->macquarie->financialReference
                                     : null,
-            'accountReference' => YesNo::tryFrom($business->application->loan->lender->macquarie->loanStatement)?->equals(YesNo::no())
-                                    ? $business->application->loan->lender->macquarie->accountReference
+            'accountReference' => YesNo::tryFrom($loan->lender->macquarie->loanStatement)?->equals(YesNo::no())
+                                    ? $loan->lender->macquarie->accountReference
                                     : null,
         ]);
     }

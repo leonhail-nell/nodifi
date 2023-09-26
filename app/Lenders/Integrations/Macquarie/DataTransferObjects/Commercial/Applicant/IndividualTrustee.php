@@ -24,7 +24,9 @@ final class IndividualTrustee extends Trust
             'organisationABN' => $business->abn_number,
             'organisationType' => $business->lender->macquarie->organisationType,
             'trusteeBusinessName' => $business->registered_business_name,
-            'beneficiaries' => self::mapBeneficiaries($business->application),
+            'beneficiaries' => [
+                Beneficiaries::fromPerson($business->application->getPrimaryPerson()),
+            ],
             'individualTrustee' => self::mapIndividualTrustee($business->application),
         ]);
     }
@@ -34,15 +36,6 @@ final class IndividualTrustee extends Trust
         return $application->people
             ->filter->isTrustee()
             ->map(fn (Person $person) => IndividualApplicant::fromPerson($person))
-            ->values()
-            ->toArray();
-    }
-
-    private static function mapBeneficiaries(Application $application)
-    {
-        return $application->people
-            ->filter->isTrustee()
-            ->map(fn (Person $person) => Beneficiaries::fromPerson($person))
             ->values()
             ->toArray();
     }

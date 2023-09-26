@@ -21,7 +21,9 @@ final class CompanyPartner extends Trust
             'organisationABN' => $business->abn_number,
             'organisationType' => $business->lender->macquarie->organisationType,
             'trusteeBusinessName' => $business->registered_business_name,
-            'beneficiaries' => Beneficiaries::fromPerson($business->application->people->first()),
+            'beneficiaries' => [
+                Beneficiaries::fromPerson($business->application->getPrimaryPerson()),
+            ],
             'companyTrustee' => Company::fromBusiness($business->application->businesses->first->isTrustee()),
         ]);
     }

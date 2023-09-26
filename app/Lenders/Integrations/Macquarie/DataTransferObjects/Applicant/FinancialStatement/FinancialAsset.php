@@ -36,7 +36,7 @@ final class FinancialAsset extends DataTransferObject
         return new self([
             'type' => FinancialAssetType::fromNodifi($asset->kind->parent_kind_id),
             'amount' => $asset->asset_value,
-            'ownedOutrightFlag' => ! ($asset->isOwnerOccupied() || ! $asset->liabilities->isEmpty()),
+            'ownedOutrightFlag' => ($asset->liabilities->isEmpty()),
         ]);
     }
 

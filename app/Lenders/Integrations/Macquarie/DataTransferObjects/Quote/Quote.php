@@ -138,9 +138,9 @@ abstract class Quote extends DataTransferObject
         ]), 'snake');
     }
 
-    public static function hasPropertyOwnership(Application $application)
+    public static function hasPropertyOwnership(Application $application): bool
     {
         return $application->people()->has('parentParts')->get()
-            ->filter(fn (Person $person) => $person?->assets->filter->isProperty())->isNotEmpty();
+            ->filter(fn (Person $person) => $person?->assets->first->isProperty())->isNotEmpty();
     }
 }

@@ -31,7 +31,7 @@ final class CompanyTrusteeTest extends ApplicationSubmission
     {
         $company = CompanyTrustee::fromBusiness($this->application->primaryBusiness())->toArray();
 
-        $this->assertNotEmpty($company['beneficiaries']);
+        $this->assertNotEmpty($company['beneficiaries'][0]);
         $this->assertNotEmpty($company['company_trustee']);
     }
 
@@ -55,5 +55,13 @@ final class CompanyTrusteeTest extends ApplicationSubmission
         $company = CompanyTrustee::fromBusiness($this->application->primaryBusiness())->toArray();
 
         $this->assertEquals(10, strlen($company['company_trustee'][0]['accountant_contact_phone']));
+    }
+
+    /** @test */
+    public function it_returns_primary_person_as_beneficiaries(): void
+    {
+        $company = CompanyTrustee::fromBusiness($this->application->primaryBusiness())->toArray();
+
+        $this->assertSame($company['beneficiaries'][0]['name'], $this->application->getPrimaryPerson()->lender->macquarie->name);
     }
 }

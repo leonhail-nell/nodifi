@@ -63,6 +63,14 @@ final class IndividualTrusteeTest extends ApplicationSubmission
     {
         $company = IndividualTrustee::fromBusiness($this->application->primaryBusiness())->toArray();
 
-        $this->assertNotEmpty($company['beneficiaries']);
+        $this->assertNotEmpty($company['beneficiaries'][0]);
+    }
+
+    /** @test */
+    public function it_returns_primary_person_as_beneficiaries(): void
+    {
+        $company = IndividualTrustee::fromBusiness($this->application->primaryBusiness())->toArray();
+
+        $this->assertSame($company['beneficiaries'][0]['name'], $this->application->getPrimaryPerson()->lender->macquarie->name);
     }
 }

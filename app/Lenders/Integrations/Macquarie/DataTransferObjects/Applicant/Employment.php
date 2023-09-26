@@ -8,6 +8,7 @@ use App\Http\Helpers\DataHelpers;
 use App\Lenders\Integrations\Macquarie\DataTransferObjects\Address;
 use App\Lenders\Integrations\Macquarie\Enum\EmploymentType;
 use App\Models\Application\Person;
+use Illuminate\Support\Collection;
 use Illuminate\Support\Str;
 use Illuminate\Support\Stringable;
 use Spatie\DataTransferObject\DataTransferObject;
@@ -38,7 +39,9 @@ final class Employment extends DataTransferObject
 
     public int $monthsEmployed;
 
-    public Address $employerAddress;
+    public ?Address $employerAddress;
+
+    public ?string $businessActivity;
 
     public function __construct(array $parameters = [])
     {
@@ -66,19 +69,24 @@ final class Employment extends DataTransferObject
             'previousMonthsEmployed' => $previous?->months ?: 0,
             'yearsEmployed' => $current->years,
             'monthsEmployed' => $current->months,
-            'employerAddress' => Address::fromAddress($current->address),
+            'employerAddress' => self::getEmployerAddress($current),
+            'businessActivity' => $current->nature_of_business ?: $current->kind?->name,
         ]);
     }
 
     public function toArray(): array
     {
-        return DataHelpers::arrayKeysToCase(array_merge(array_of_strings(parent::toArray(), except: [
-            'businessNum',
-            'previousYearsEmployed',
-            'previousMonthsEmployed',
-            'yearsEmployed',
-            'monthsEmployed',
-            'previousEmployerName',
-        ])), 'snake');
+        return collect(
+            DataHelpers::arrayKeysToCase(array_merge(parent::toArray()), 'snake')
+        )
+            ->unless(! is_null($this->employerAddress), fn (Collection $fields) => $fields->except('employer_address'))
+            ->toArray();
+    }
+
+    private static function getEmployerAddress($income): ?Address
+    {
+        return (EmploymentType::fromNodifi($income->employment_job_status)->equals(EmploymentType::other()))
+            ? null
+            : Address::fromAddress($income->address);
     }
 }
