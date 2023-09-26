@@ -55,7 +55,7 @@ class Debt extends FlexibleDataTransferObject
 
         return new static([
             'type' => $type,
-            'financialInstitution' => $liability->financial_institution,
+            'financialInstitution' => $liability->financial_institution ?: $liability->kind->name,
             'consolidate' => $type->equals(DebtType::mortgage()),
             'limit' => $liability->credit_limit ?: 0,
             'amountOwing' => $liability->amount_owing ?: 0,
