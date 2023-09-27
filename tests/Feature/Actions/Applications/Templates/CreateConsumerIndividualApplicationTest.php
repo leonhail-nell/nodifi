@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Tests\Feature\Actions\TickFlick;
+namespace Tests\Feature\Actions\Applications\Templates;
 
 use App\Actions\Applications\Templates\CreateConsumerIndividualApplication;
 use App\Enums\YesNo;

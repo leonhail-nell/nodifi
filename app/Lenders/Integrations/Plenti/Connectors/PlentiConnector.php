@@ -4,16 +4,16 @@ declare(strict_types=1);
 
 namespace App\Lenders\Integrations\Plenti\Connectors;
 
-use Sammyjo20\Saloon\Http\SaloonConnector;
-use Sammyjo20\Saloon\Traits\Plugins\AcceptsJson;
-use Sammyjo20\Saloon\Traits\Plugins\HasJsonBody;
+use Saloon\Http\Connector;
+use Saloon\Traits\Body\HasJsonBody;
+use Saloon\Traits\Plugins\AcceptsJson;
 
-class PlentiConnector extends SaloonConnector
+class PlentiConnector extends Connector
 {
     use AcceptsJson;
     use HasJsonBody;
 
-    public function defineBaseUrl(): string
+    public function resolveBaseUrl(): string
     {
         return config('services.plenti.url');
     }

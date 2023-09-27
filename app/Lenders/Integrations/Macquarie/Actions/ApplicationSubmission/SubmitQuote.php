@@ -19,7 +19,6 @@ final class SubmitQuote extends ApplicationSubmission
         );
 
         if (($error = $this->traveler->getLastResponse())->failed()) {
-
             Log::error('Validation errors encountered when quoting to Macquarie', [
                 'message' => $error->json('errors')[0]['message'],
                 'errors' => $error->json('errors'),

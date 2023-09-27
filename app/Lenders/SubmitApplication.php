@@ -12,17 +12,17 @@ use App\Nodifi\Enum\Values\ApplicationStatus;
 use App\Nodifi\Enum\Values\LenderSubmissionStatus;
 use App\User;
 use Illuminate\Validation\ValidationException;
-use Sammyjo20\Saloon\Http\SaloonRequest;
-use Sammyjo20\Saloon\Http\SaloonResponse;
+use Saloon\Contracts\Response;
+use Saloon\Http\Request;
 use Throwable;
 
 abstract class SubmitApplication extends BaseApi
 {
     abstract protected function lender(): ?Lender;
 
-    abstract protected function makeRequest(): ?SaloonRequest;
+    abstract protected function makeRequest(): ?Request;
 
-    abstract protected function responseId(SaloonResponse $response): string;
+    abstract protected function responseId(Response $response): string;
 
     public function __construct(
         protected Application $application,
@@ -87,7 +87,7 @@ abstract class SubmitApplication extends BaseApi
         return true;
     }
 
-    protected function runRequest(SaloonRequest $request): ?SaloonResponse
+    protected function runRequest(Request $request): ?Response
     {
         $response = $request->send();
 
@@ -95,7 +95,7 @@ abstract class SubmitApplication extends BaseApi
 
         if ($response->failed()) {
             $this->failed('Lender submission request failed', [
-                'response' => $response->json() ?: $response->body(),
+                'response' => rescue(fn () => $response->json(), fn () => $response->body(), report: false),
                 'headers' => $response->headers(),
                 'status' => $response->status(),
             ]);

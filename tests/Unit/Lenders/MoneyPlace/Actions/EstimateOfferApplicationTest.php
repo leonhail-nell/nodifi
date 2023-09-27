@@ -6,8 +6,8 @@ use App\Lenders\Integrations\MoneyPlace\Actions\ApplicationSubmission\EstimateOf
 use App\Lenders\Integrations\MoneyPlace\Exceptions\EstimateOfferException;
 use Illuminate\Http\Response;
 use Illuminate\Support\Facades\Cache;
-use Sammyjo20\Saloon\Http\MockResponse;
-use Sammyjo20\SaloonLaravel\Facades\Saloon;
+use Saloon\Http\Faking\MockResponse;
+use Saloon\Laravel\Facades\Saloon;
 use Tests\Unit\Lenders\MoneyPlace\ApplicationSubmission;
 
 /**

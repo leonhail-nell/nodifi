@@ -124,13 +124,13 @@ class WisrTest extends TenantedTestCase
             'test-offer-id'
         );
 
-        $this->assertMatchesJsonSnapshot($request->defaultData());
+        $this->assertMatchesJsonSnapshot($request->body()->all());
     }
 
     private function rateEstimateRequestFromApplication(Application $application)
     {
         $request = new RequestRateEstimateRequest($application->lenderSubmission);
 
-        $this->assertMatchesJsonSnapshot($request->defaultData());
+        $this->assertMatchesJsonSnapshot($request->body()->all());
     }
 }

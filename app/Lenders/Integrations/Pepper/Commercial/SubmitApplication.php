@@ -9,7 +9,7 @@ use App\Lenders\Contracts\SubmitsApplications;
 use App\Lenders\Integrations\Pepper\Requests\Commercial\SubmitApplicationRequest;
 use App\Lenders\SubmitApplication as BaseSubmitApplication;
 use App\Models\Application\Lender;
-use Sammyjo20\Saloon\Http\SaloonResponse;
+use Saloon\Contracts\Response;
 
 class SubmitApplication extends BaseSubmitApplication implements SubmitsApplications
 {
@@ -23,7 +23,7 @@ class SubmitApplication extends BaseSubmitApplication implements SubmitsApplicat
         return SubmitApplicationRequest::make($this->lenderSubmission);
     }
 
-    protected function responseId(SaloonResponse $response): string
+    protected function responseId(Response $response): string
     {
         return $response->dto()?->applicationNo ?: '';
     }

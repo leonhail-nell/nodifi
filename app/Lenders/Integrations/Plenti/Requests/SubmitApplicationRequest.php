@@ -10,10 +10,11 @@ use App\Lenders\Integrations\Plenti\Connectors\PlentiConnector;
 use App\Lenders\Integrations\Plenti\DataTransferObjects\PlentiSecured;
 use App\Lenders\Integrations\Plenti\DataTransferObjects\PlentiUnsecured;
 use App\Lenders\Requests\AuthenticatedLenderRequest;
-use Sammyjo20\Saloon\Constants\Saloon;
-use Sammyjo20\Saloon\Traits\Plugins\HasJsonBody;
+use Saloon\Contracts\Body\HasBody;
+use Saloon\Enums\Method;
+use Saloon\Traits\Body\HasJsonBody;
 
-class SubmitApplicationRequest extends AuthenticatedLenderRequest implements ShouldTraceRequest
+class SubmitApplicationRequest extends AuthenticatedLenderRequest implements ShouldTraceRequest, HasBody
 {
     use HasJsonBody;
 
@@ -22,7 +23,7 @@ class SubmitApplicationRequest extends AuthenticatedLenderRequest implements Sho
     /** @var \App\Lenders\Integrations\Plenti\Credentials\Plenti */
     protected Credentials $credentials;
 
-    protected ?string $method = Saloon::POST;
+    protected Method $method = Method::POST;
 
     public function defaultHeaders(): array
     {
@@ -33,7 +34,7 @@ class SubmitApplicationRequest extends AuthenticatedLenderRequest implements Sho
         ];
     }
 
-    public function defineEndpoint(): string
+    public function resolveEndpoint(): string
     {
         return '/lenderApplication';
     }
@@ -47,7 +48,7 @@ class SubmitApplicationRequest extends AuthenticatedLenderRequest implements Sho
         return ['version' => 2];
     }
 
-    public function payload(): array
+    protected function defaultBody(): array
     {
         if ($this->application->loan->isUnsecured()) {
             return PlentiUnsecured::fromModel($this->application)->toArray();

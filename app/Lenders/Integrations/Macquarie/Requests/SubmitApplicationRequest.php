@@ -12,10 +12,11 @@ use App\Lenders\Integrations\Macquarie\DataTransferObjects\Consumer\SubmitApplic
 use App\Lenders\Integrations\Macquarie\DataTransferObjects\Response\Quote;
 use App\Lenders\Requests\AuthenticatedLenderRequest;
 use App\Models\Application\LenderSubmission;
-use Sammyjo20\Saloon\Constants\Saloon;
-use Sammyjo20\Saloon\Traits\Plugins\HasJsonBody;
+use Saloon\Contracts\Body\HasBody;
+use Saloon\Enums\Method;
+use Saloon\Traits\Body\HasJsonBody;
 
-final class SubmitApplicationRequest extends AuthenticatedLenderRequest implements ShouldTraceRequest
+final class SubmitApplicationRequest extends AuthenticatedLenderRequest implements ShouldTraceRequest, HasBody
 {
     use HasJsonBody;
 
@@ -24,7 +25,7 @@ final class SubmitApplicationRequest extends AuthenticatedLenderRequest implemen
     /** @var \App\Lenders\Integrations\Macquarie\Credentials\Macquarie */
     protected Credentials $credentials;
 
-    protected ?string $method = Saloon::POST;
+    protected Method $method = Method::POST;
 
     public function __construct(
         LenderSubmission $submission,
@@ -42,12 +43,12 @@ final class SubmitApplicationRequest extends AuthenticatedLenderRequest implemen
         ];
     }
 
-    public function defineEndpoint(): string
+    public function resolveEndpoint(): string
     {
         return '/leasing/v4/applications';
     }
 
-    public function payload(): array
+    protected function defaultBody(): array
     {
         $request = $this->application->isCommercial()
             ? CommercialSubmitApplication::fromApplicationQuote($this->application, $this->quote)

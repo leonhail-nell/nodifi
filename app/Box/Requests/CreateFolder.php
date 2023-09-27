@@ -5,31 +5,32 @@ namespace App\Box\Requests;
 use App\Box\Connector\BoxConnector;
 use App\Box\DataTransferObjects\Folder;
 use Exception;
-use Illuminate\Http\Response;
-use Sammyjo20\Saloon\Http\SaloonRequest;
-use Sammyjo20\Saloon\Http\SaloonResponse;
-use Sammyjo20\Saloon\Traits\Plugins\CastsToDto;
-use Sammyjo20\Saloon\Traits\Plugins\HasJsonBody;
+use Illuminate\Http\Response as IlluminateResponse;
+use Saloon\Contracts\Body\HasBody;
+use Saloon\Contracts\Response;
+use Saloon\Enums\Method;
+use Saloon\Traits\Body\HasJsonBody;
+use Saloon\Traits\Request\HasConnector;
 
-class CreateFolder extends BoxRequest
+class CreateFolder extends BoxRequest implements HasBody
 {
-    use CastsToDto;
+    use HasConnector;
     use HasJsonBody;
 
     protected ?string $connector = BoxConnector::class;
 
-    protected ?string $method = 'POST';
+    protected Method $method = Method::POST;
 
     public function __construct(private string $name, private int $parentFolderId)
     {
     }
 
-    public function defineEndpoint(): string
+    public function resolveEndpoint(): string
     {
         return '/folders';
     }
 
-    public function defaultData(): array
+    protected function defaultBody(): array
     {
         return [
             'name' => $this->name,
@@ -40,19 +41,9 @@ class CreateFolder extends BoxRequest
         ];
     }
 
-    /**
-     * We need to overwrite this method, we always want to try and set the DTO
-     */
-    public function bootCastsToDto(SaloonRequest $request): void
+    public function createDtoFromResponse(Response $response): mixed
     {
-        $this->addResponseInterceptor(function (SaloonRequest $request, SaloonResponse $response) {
-            return $response->setDto($this->castToDto($response));
-        });
-    }
-
-    protected function castToDto(SaloonResponse $response): Folder
-    {
-        if ($response->status() == Response::HTTP_CONFLICT) {
+        if ($response->status() == IlluminateResponse::HTTP_CONFLICT) {
             return Folder::make(['id' => (int) $response->json('context_info.conflicts.0.id'), 'name' => $this->name]);
         }
 

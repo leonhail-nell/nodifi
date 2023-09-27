@@ -14,16 +14,17 @@ use App\Lenders\Integrations\FinanceOne\DataTransferObjects\Commercial\TrustIndi
 use App\Lenders\Integrations\FinanceOne\Requests\FinanceOneRequest;
 use App\Models\Application\LenderSubmission;
 use App\Nodifi\Enum\Values\ApplicationType;
-use Sammyjo20\Saloon\Constants\Saloon;
-use Sammyjo20\Saloon\Traits\Plugins\HasJsonBody;
+use Saloon\Contracts\Body\HasBody;
+use Saloon\Enums\Method;
+use Saloon\Traits\Body\HasJsonBody;
 
-final class SubmitApplicationRequest extends FinanceOneRequest implements ShouldTraceRequest
+final class SubmitApplicationRequest extends FinanceOneRequest implements ShouldTraceRequest, HasBody
 {
     use HasJsonBody;
 
     protected ?string $connector = FinanceOneConnector::class;
 
-    protected ?string $method = Saloon::POST;
+    protected Method $method = Method::POST;
 
     protected $class;
 
@@ -43,9 +44,9 @@ final class SubmitApplicationRequest extends FinanceOneRequest implements Should
         return ['brokerId' => $this->credentials->brokerId];
     }
 
-    public function defineEndpoint(): string
+    public function resolveEndpoint(): string
     {
-        return match (ApplicationType::tryFrom($this->submission->calculation->application_type)) {
+        return match (ApplicationType::tryFrom($this->application->calculation->application_type)) {
             ApplicationType::commercialSoleTrader() => 'applications/soleTrader',
             ApplicationType::commercialTrustIndividualTrustee() => 'applications/individualTrust',
             ApplicationType::commercialTrustCompanyTrustee() => 'applications/companyTrust',
@@ -54,7 +55,7 @@ final class SubmitApplicationRequest extends FinanceOneRequest implements Should
         };
     }
 
-    public function payload(): array
+    protected function defaultBody(): array
     {
         return (match (ApplicationType::tryFrom($this->application->calculation->application_type)) {
             ApplicationType::commercialSoleTrader() => SoleTrader::fromApplication($this->application),

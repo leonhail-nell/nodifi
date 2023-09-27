@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace App\Nodifi\SimpleKyc\Verify\Requests;
 
 use App\Nodifi\SimpleKyc\Verify\Resources\SearchApiResponse;
-use Sammyjo20\Saloon\Http\SaloonResponse;
+use Saloon\Contracts\Response;
 
 class Search extends Request
 {
@@ -23,17 +23,17 @@ class Search extends Request
     ) {
     }
 
-    public function defineEndpoint(): string
+    public function resolveEndpoint(): string
     {
         return '/search';
     }
 
-    protected function castToDto(SaloonResponse $response): SearchApiResponse
+    public function createDtoFromResponse(Response $response): mixed
     {
         return SearchApiResponse::make($response->json());
     }
 
-    public function defaultData(): array
+    protected function defaultBody(): array
     {
         return [
             'search' => $this->searchTerm,

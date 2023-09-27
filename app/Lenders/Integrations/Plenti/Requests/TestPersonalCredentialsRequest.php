@@ -6,22 +6,23 @@ namespace App\Lenders\Integrations\Plenti\Requests;
 
 use App\Lenders\Integrations\Plenti\Connectors\PlentiConnector;
 use App\Lenders\Requests\TestCredentialsRequest as BaseTestCredentialsRequest;
-use Sammyjo20\Saloon\Constants\Saloon;
-use Sammyjo20\Saloon\Traits\Plugins\HasJsonBody;
-use Sammyjo20\Saloon\Traits\Plugins\HasTimeout;
+use Saloon\Contracts\Body\HasBody;
+use Saloon\Enums\Method;
+use Saloon\Traits\Body\HasJsonBody;
+use Saloon\Traits\Plugins\HasTimeout;
 
-class TestPersonalCredentialsRequest extends BaseTestCredentialsRequest
+class TestPersonalCredentialsRequest extends BaseTestCredentialsRequest implements HasBody
 {
     use HasJsonBody;
     use HasTimeout;
 
     protected ?string $connector = PlentiConnector::class;
 
-    protected ?string $method = Saloon::POST;
+    protected Method $method = Method::POST;
 
     protected int $requestTimeout = 120;
 
-    public function defineEndpoint(): string
+    public function resolveEndpoint(): string
     {
         return '/FinanceQuote/application/quote';
     }
@@ -33,7 +34,7 @@ class TestPersonalCredentialsRequest extends BaseTestCredentialsRequest
         ];
     }
 
-    public function defaultData(): array
+    protected function defaultBody(): array
     {
         return [
             'experience' => 'Standard',

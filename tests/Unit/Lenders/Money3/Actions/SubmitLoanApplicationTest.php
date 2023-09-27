@@ -5,8 +5,8 @@ namespace Tests\Unit\Lenders\Money3\Actions;
 use App\Lenders\Integrations\Money3\Actions\ApplicationSubmission\SubmitLoanApplication;
 use App\Lenders\Integrations\Money3\Exceptions\LoanApplicationException;
 use Illuminate\Http\Response;
-use Sammyjo20\Saloon\Http\MockResponse;
-use Sammyjo20\SaloonLaravel\Saloon;
+use Saloon\Http\Faking\MockResponse;
+use Saloon\Laravel\Saloon;
 use Tests\Unit\Lenders\Money3\ApplicationSubmissionTest;
 
 /**

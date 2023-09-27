@@ -3,9 +3,9 @@
 namespace Tests\Unit\SMS;
 
 use App\SMS\Requests\SendSMSRequest;
-use Sammyjo20\Saloon\Helpers\MockConfig;
-use Sammyjo20\Saloon\Http\MockResponse;
-use Sammyjo20\SaloonLaravel\Saloon;
+use Saloon\Helpers\MockConfig;
+use Saloon\Http\Faking\MockResponse;
+use Saloon\Laravel\Saloon;
 use Spatie\Snapshots\MatchesSnapshots;
 use Tests\TestCase;
 
@@ -24,7 +24,7 @@ class SmsRequestTest extends TestCase
 
         $request = new SendSMSRequest('0423350768', 'This is a test of the computers navigational systems.', 'Nodifi');
 
-        $this->assertMatchesSnapshot($request->defaultData());
+        $this->assertMatchesSnapshot($request->body()->all());
 
         $response = $request->send();
 

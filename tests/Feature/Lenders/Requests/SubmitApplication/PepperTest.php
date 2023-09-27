@@ -46,7 +46,7 @@ class PepperTest extends TenantedTestCase
         $request = new SubmitApplicationRequest($application->lenderSubmission);
 
         $data = Arr::except(
-            $request->defaultData(),
+            $request->body()->all(),
             [
                 'additionalIndividualApplicant.addresses.currentAddress.addressId',
                 'additionalIndividualApplicant.addresses.previousAddress.0.addressId',

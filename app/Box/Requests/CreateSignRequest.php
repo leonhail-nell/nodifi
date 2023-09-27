@@ -7,18 +7,18 @@ namespace App\Box\Requests;
 use App\Box\Connector\BoxConnector;
 use App\Box\DataTransferObjects\SignRequest;
 use Ramsey\Uuid\Uuid;
-use Sammyjo20\Saloon\Http\SaloonResponse;
-use Sammyjo20\Saloon\Traits\Plugins\CastsToDto;
-use Sammyjo20\Saloon\Traits\Plugins\HasJsonBody;
+use Saloon\Contracts\Body\HasBody;
+use Saloon\Contracts\Response;
+use Saloon\Enums\Method;
+use Saloon\Traits\Body\HasJsonBody;
 
-class CreateSignRequest extends BoxRequest
+class CreateSignRequest extends BoxRequest implements HasBody
 {
-    use CastsToDto;
     use HasJsonBody;
 
     protected ?string $connector = BoxConnector::class;
 
-    protected ?string $method = 'POST';
+    protected Method $method = Method::POST;
 
     public function __construct(
         private readonly string $email,
@@ -29,12 +29,12 @@ class CreateSignRequest extends BoxRequest
     ) {
         $this->externalId ??= Uuid::uuid4()->__toString();
     }
-    public function defineEndpoint(): string
+    public function resolveEndpoint(): string
     {
         return '/sign_requests';
     }
 
-    public function defaultData(): array
+    protected function defaultBody(): array
     {
         return [
             'signers' => array_merge([
@@ -59,7 +59,7 @@ class CreateSignRequest extends BoxRequest
         ];
     }
 
-    protected function castToDto(SaloonResponse $response): SignRequest
+    public function createDtoFromResponse(Response $response): mixed
     {
         return new SignRequest(
             id: $response->json('id'),

@@ -5,7 +5,7 @@ namespace Tests\Feature\Controllers;
 use App\Models\Application\KycLookup;
 use Illuminate\Support\Facades\URL;
 use Saloon;
-use Sammyjo20\Saloon\Http\MockResponse;
+use Saloon\Http\Faking\MockResponse;
 use Tests\TenantedTestCase;
 
 /**

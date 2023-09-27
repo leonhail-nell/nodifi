@@ -11,7 +11,7 @@ use Database\Seeders\Tests\TestingSeeder;
 use Illuminate\Foundation\Testing\DatabaseTransactions;
 use Illuminate\Routing\Middleware\ThrottleRequests;
 use Illuminate\Support\Facades\App;
-use Sammyjo20\Saloon\Helpers\MockConfig;
+use Saloon\Helpers\MockConfig;
 use Tests\Concerns\AuthenticatesApiUsers;
 use Tests\Concerns\CleansUpTenants;
 use Tests\Concerns\CreatesTenants;

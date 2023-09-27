@@ -6,7 +6,7 @@ namespace App\Nodifi\SimpleKyc\Verify\Requests;
 
 use App\Nodifi\Enum\Kyc\SimpleKyc\ApplicationResponseType;
 use App\Nodifi\SimpleKyc\Verify\Resources\CreateApplicationApiResponse;
-use Sammyjo20\Saloon\Http\SaloonResponse;
+use Saloon\Contracts\Response;
 
 class CreateApplication extends Request
 {
@@ -21,12 +21,12 @@ class CreateApplication extends Request
     ) {
     }
 
-    public function defineEndpoint(): string
+    public function resolveEndpoint(): string
     {
         return '/create-app';
     }
 
-    protected function castToDto(SaloonResponse $response): CreateApplicationApiResponse
+    public function createDtoFromResponse(Response $response): mixed
     {
         return CreateApplicationApiResponse::make($response->json());
     }
@@ -45,7 +45,7 @@ class CreateApplication extends Request
         return $this;
     }
 
-    public function defaultData(): array
+    protected function defaultBody(): array
     {
         return [
             'force' => 'yes',

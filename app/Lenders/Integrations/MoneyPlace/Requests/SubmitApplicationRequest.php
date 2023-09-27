@@ -9,16 +9,17 @@ use App\Lenders\Integrations\MoneyPlace\Connectors\MoneyPlaceConnector;
 use App\Lenders\Integrations\MoneyPlace\DataTransferObjects\SubmitApplication;
 use App\Lenders\Requests\LenderRequest;
 use App\Models\Application\LenderSubmission;
-use Sammyjo20\Saloon\Constants\Saloon;
-use Sammyjo20\Saloon\Traits\Plugins\HasJsonBody;
+use Saloon\Contracts\Body\HasBody;
+use Saloon\Enums\Method;
+use Saloon\Traits\Body\HasJsonBody;
 
-final class SubmitApplicationRequest extends LenderRequest implements ShouldTraceRequest
+final class SubmitApplicationRequest extends LenderRequest implements ShouldTraceRequest, HasBody
 {
     use HasJsonBody;
 
     protected ?string $connector = MoneyPlaceConnector::class;
 
-    protected ?string $method = Saloon::POST;
+    protected Method $method = Method::POST;
 
     public function __construct(
         LenderSubmission $submission,
@@ -34,12 +35,12 @@ final class SubmitApplicationRequest extends LenderRequest implements ShouldTrac
         ];
     }
 
-    public function defineEndpoint(): string
+    public function resolveEndpoint(): string
     {
         return 'application';
     }
 
-    public function payload(): array
+    protected function defaultBody(): array
     {
         return SubmitApplication::fromApplication($this->application)
             ->withPartnerCode(config('services.money-place.partner-code'))

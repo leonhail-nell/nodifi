@@ -6,19 +6,22 @@ namespace App\Lenders\Integrations\Macquarie\Requests;
 
 use App\Lenders\Integrations\Macquarie\Connectors\MacquarieConnector;
 use App\Lenders\Integrations\Macquarie\Credentials\Macquarie;
-use Sammyjo20\Saloon\Constants\Saloon;
-use Sammyjo20\Saloon\Http\SaloonRequest;
-use Sammyjo20\Saloon\Traits\AuthenticatesRequests;
-use Sammyjo20\Saloon\Traits\Plugins\HasJsonBody;
+use Saloon\Contracts\Body\HasBody;
+use Saloon\Enums\Method;
+use Saloon\Http\Request;
+use Saloon\Traits\Auth\AuthenticatesRequests;
+use Saloon\Traits\Body\HasJsonBody;
+use Saloon\Traits\Request\HasConnector;
 
-class TestQuoteRequest extends SaloonRequest
+class TestQuoteRequest extends Request implements HasBody
 {
     use AuthenticatesRequests;
+    use HasConnector;
     use HasJsonBody;
 
     protected ?string $connector = MacquarieConnector::class;
 
-    protected ?string $method = Saloon::POST;
+    protected Method $method = Method::POST;
 
     public function __construct(
         protected Macquarie $credentials,
@@ -34,12 +37,12 @@ class TestQuoteRequest extends SaloonRequest
         ];
     }
 
-    public function defineEndpoint(): string
+    public function resolveEndpoint(): string
     {
         return '/leasing/v4/quotes';
     }
 
-    public function defaultData(): array
+    protected function defaultBody(): array
     {
         return [
             'asset_cost' => '25000.00',

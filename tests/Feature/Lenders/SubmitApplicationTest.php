@@ -17,8 +17,8 @@ use Database\Seeders\Tests\SubmittableCommercialApplicationsTestSeeder;
 use Database\Seeders\Tests\SubmittableConsumerApplicationsTestSeeder;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Storage;
-use Sammyjo20\Saloon\Http\MockResponse;
-use Sammyjo20\SaloonLaravel\Facades\Saloon;
+use Saloon\Http\Faking\MockResponse;
+use Saloon\Laravel\Facades\Saloon;
 use Spatie\Enum\Phpunit\EnumAssertions;
 use Tests\TenantedTestCase;
 

@@ -6,7 +6,7 @@ namespace App\Lenders\Integrations\Wisr\Exceptions;
 
 use App\Lenders\Integrations\Wisr\Exceptions\Concerns\HasResponseExceptions;
 use RuntimeException;
-use Sammyjo20\Saloon\Http\SaloonResponse;
+use Saloon\Contracts\Response;
 
 class LoanApplicationException extends RuntimeException
 {
@@ -22,7 +22,7 @@ class LoanApplicationException extends RuntimeException
         return new static('Unable to draft a loan application. `wisrOfferId` is blank.');
     }
 
-    public static function submissionFailed(SaloonResponse $response): static
+    public static function submissionFailed(Response $response): static
     {
         return static::fromResponse(
             'Wisr loan application was unsuccessful',
@@ -30,7 +30,7 @@ class LoanApplicationException extends RuntimeException
         );
     }
 
-    public static function unableToCheckStatus(SaloonResponse $response): static
+    public static function unableToCheckStatus(Response $response): static
     {
         dump($response->json());
 
@@ -40,7 +40,7 @@ class LoanApplicationException extends RuntimeException
         );
     }
 
-    public static function unableToDraftLoanApplication(SaloonResponse $response): static
+    public static function unableToDraftLoanApplication(Response $response): static
     {
         return static::fromResponse(
             "Unable to draft Wisr loan application: {$response->json('title')}",
@@ -48,7 +48,7 @@ class LoanApplicationException extends RuntimeException
         );
     }
 
-    public static function loanApplicationStatusOutcomeTimedOut(SaloonResponse $response): static
+    public static function loanApplicationStatusOutcomeTimedOut(Response $response): static
     {
         return static::fromResponse(
             'Timed out waiting to obtain a Wisr loan application status outcome',

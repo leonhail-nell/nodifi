@@ -7,49 +7,50 @@ namespace App\Box\Requests;
 use App\Box\Connector\BoxUploadConnector;
 use App\Box\DataTransferObjects\File;
 use Illuminate\Support\Arr;
-use Sammyjo20\Saloon\Http\SaloonResponse;
-use Sammyjo20\Saloon\Traits\Plugins\CastsToDto;
-use Sammyjo20\Saloon\Traits\Plugins\HasMultipartBody;
+use Saloon\Contracts\Body\HasBody;
+use Saloon\Contracts\Response;
+use Saloon\Data\MultipartValue;
+use Saloon\Enums\Method;
+use Saloon\Traits\Body\HasMultipartBody;
 
-class UploadFile extends BoxRequest
+class UploadFile extends BoxRequest implements HasBody
 {
     use HasMultipartBody;
-    use CastsToDto;
 
     protected ?string $connector = BoxUploadConnector::class;
 
-    protected ?string $method = 'POST';
+    protected Method $method = Method::POST;
 
     public function __construct(private string $fileName, private string $content, private int $folderId)
     {
     }
 
-    public function defineEndpoint(): string
+    public function resolveEndpoint(): string
     {
         return '/files/content';
     }
 
-    public function defaultData(): array
+    protected function defaultBody(): array
     {
         return [
-            [
-                'name' => 'attributes',
-                'contents' => json_encode([
+            new MultipartValue(
+                name: 'attributes',
+                value: json_encode([
                     'name' => $this->fileName,
                     'parent' => [
                         'id' => $this->folderId,
                     ],
                 ]),
-            ],
-            [
-                'name' => 'file',
-                'contents' => $this->content,
-                'filename' => $this->fileName,
-            ],
+            ),
+            new MultipartValue(
+                name: 'file',
+                value: $this->content,
+                filename: $this->fileName,
+            ),
         ];
     }
 
-    protected function castToDto(SaloonResponse $response): File
+    public function createDtoFromResponse(Response $response): mixed
     {
         return File::make(Arr::only($response->json('entries.0'), ['id', 'name']));
     }

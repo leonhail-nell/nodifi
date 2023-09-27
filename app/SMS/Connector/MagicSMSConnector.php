@@ -2,11 +2,11 @@
 
 namespace App\SMS\Connector;
 
-use Sammyjo20\Saloon\Http\SaloonConnector;
+use Saloon\Http\Connector;
 
-class MagicSMSConnector extends SaloonConnector
+class MagicSMSConnector extends Connector
 {
-    public function defineBaseUrl(): string
+    public function resolveBaseUrl(): string
     {
         return config('sms.url');
     }

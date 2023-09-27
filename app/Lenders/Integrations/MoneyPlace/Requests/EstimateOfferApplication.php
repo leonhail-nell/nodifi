@@ -10,14 +10,13 @@ use App\Lenders\Integrations\MoneyPlace\Connectors\MoneyPlaceConnector;
 use App\Lenders\Integrations\MoneyPlace\DataTransferObjects\EstimateOffer;
 use App\Lenders\Integrations\MoneyPlace\DataTransferObjects\Response\EstimateOfferApplication as EstimateOfferApplicationResponse;
 use App\Lenders\Requests\AuthenticatedLenderRequest;
-use Sammyjo20\Saloon\Constants\Saloon;
-use Sammyjo20\Saloon\Http\SaloonResponse;
-use Sammyjo20\Saloon\Traits\Plugins\CastsToDto;
-use Sammyjo20\Saloon\Traits\Plugins\HasJsonBody;
+use Saloon\Contracts\Body\HasBody;
+use Saloon\Contracts\Response;
+use Saloon\Enums\Method;
+use Saloon\Traits\Body\HasJsonBody;
 
-final class EstimateOfferApplication extends AuthenticatedLenderRequest implements ShouldTraceRequest
+final class EstimateOfferApplication extends AuthenticatedLenderRequest implements ShouldTraceRequest, HasBody
 {
-    use CastsToDto;
     use HasJsonBody;
 
     protected ?string $connector = MoneyPlaceConnector::class;
@@ -25,9 +24,9 @@ final class EstimateOfferApplication extends AuthenticatedLenderRequest implemen
     /** @var \App\Lenders\Integrations\MoneyPlace\Credentials\MoneyPlace */
     protected Credentials $credentials;
 
-    protected ?string $method = Saloon::POST;
+    protected Method $method = Method::POST;
 
-    protected function castToDto(SaloonResponse $response): EstimateOfferApplicationResponse
+    public function createDtoFromResponse(Response $response): mixed
     {
         return EstimateOfferApplicationResponse::fromSaloon($response);
     }
@@ -39,12 +38,12 @@ final class EstimateOfferApplication extends AuthenticatedLenderRequest implemen
         ];
     }
 
-    public function defineEndpoint(): string
+    public function resolveEndpoint(): string
     {
         return 'estimate';
     }
 
-    public function payload(): array
+    protected function defaultBody(): array
     {
         return EstimateOffer::fromApplication($this->application)
             ->withPartnerCode(config('services.money-place.partner-code'))

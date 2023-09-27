@@ -4,11 +4,11 @@ declare(strict_types=1);
 
 namespace App\Nodifi\SimpleKyc\Verify\Requests;
 
-use Sammyjo20\Saloon\Http\SaloonConnector;
-use Sammyjo20\Saloon\Traits\Plugins\AcceptsJson;
-use Sammyjo20\Saloon\Traits\Plugins\HasJsonBody;
+use Saloon\Http\Connector as BaseConnector;
+use Saloon\Traits\Body\HasJsonBody;
+use Saloon\Traits\Plugins\AcceptsJson;
 
-class Connector extends SaloonConnector
+class Connector extends BaseConnector
 {
     use AcceptsJson;
     use HasJsonBody;
@@ -26,7 +26,7 @@ class Connector extends SaloonConnector
         return $this;
     }
 
-    public function defineBaseUrl(): string
+    public function resolveBaseUrl(): string
     {
         return $this->baseUrl;
     }

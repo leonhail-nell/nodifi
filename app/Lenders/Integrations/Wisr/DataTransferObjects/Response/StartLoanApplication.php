@@ -11,5 +11,5 @@ final class StartLoanApplication extends FlexibleDataTransferObject
 {
     use CastsFromSaloon;
 
-    public string $wisrApplicationId;
+    public ?string $wisrApplicationId;
 }

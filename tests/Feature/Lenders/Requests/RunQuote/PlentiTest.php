@@ -39,7 +39,7 @@ class PlentiTest extends TenantedTestCase
 
         $request = new RunQuoteRequest($application);
 
-        $this->assertMatchesJsonSnapshot($request->defaultData());
+        $this->assertMatchesJsonSnapshot($request->body()->all());
     }
 
     /**
@@ -58,7 +58,7 @@ class PlentiTest extends TenantedTestCase
 
         $request = new RunQuoteRequest($application);
 
-        $this->assertSame($expected, data_get($request->defaultData(), 'housing.ownershipStatus'));
+        $this->assertSame($expected, data_get($request->body()->all(), 'housing.ownershipStatus'));
     }
 
     public function residentialSituationProvider(): iterable

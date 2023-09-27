@@ -17,24 +17,18 @@ use App\Lenders\Integrations\MoneyPlace\Enum\Product;
 use App\Lenders\Integrations\MoneyPlace\Enum\Purpose;
 use App\Lenders\Requests\LenderQuoteRequest;
 use Illuminate\Validation\Rule;
-use Sammyjo20\Saloon\Constants\Saloon;
-use Sammyjo20\Saloon\Http\SaloonResponse;
-use Sammyjo20\Saloon\Traits\Plugins\CastsToDto;
-use Sammyjo20\Saloon\Traits\Plugins\HasJsonBody;
+use Saloon\Contracts\Body\HasBody;
+use Saloon\Contracts\Response;
+use Saloon\Enums\Method;
+use Saloon\Traits\Body\HasJsonBody;
 
-class RunQuoteRequest extends LenderQuoteRequest implements ShouldTraceRequest
+class RunQuoteRequest extends LenderQuoteRequest implements ShouldTraceRequest, HasBody
 {
-    use CastsToDto;
     use HasJsonBody;
 
     protected ?string $connector = MoneyPlaceConnector::class;
 
-    protected ?string $method = Saloon::POST;
-
-    public function defaultData(): array
-    {
-        return $this->payload();
-    }
+    protected Method $method = Method::POST;
 
     public function defaultHeaders(): array
     {
@@ -44,17 +38,17 @@ class RunQuoteRequest extends LenderQuoteRequest implements ShouldTraceRequest
         ];
     }
 
-    public function defineEndpoint(): string
+    public function resolveEndpoint(): string
     {
         return 'quote';
     }
 
-    protected function castToDto(SaloonResponse $response): RunQuoteResponse
+    public function createDtoFromResponse(Response $response): mixed
     {
         return RunQuoteResponse::fromMoneyPlace($response->json());
     }
 
-    protected function payload(): array
+    protected function defaultBody(): array
     {
         return RunQuote::fromApplication($this->application)
             ->withPartnerCode(config('services.money-place.partner-code'))

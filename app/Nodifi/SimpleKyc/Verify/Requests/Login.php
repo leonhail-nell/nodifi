@@ -5,27 +5,30 @@ declare(strict_types=1);
 namespace App\Nodifi\SimpleKyc\Verify\Requests;
 
 use App\Nodifi\SimpleKyc\Verify\Resources\LoginApiResponse;
-use Sammyjo20\Saloon\Http\SaloonResponse;
+use Saloon\Contracts\Response;
+use Saloon\Traits\Request\HasConnector;
 
 class Login extends Request
 {
+    use HasConnector;
+
     public function __construct(
         private string $username,
         private string $password,
     ) {
     }
 
-    public function defineEndpoint(): string
+    public function resolveEndpoint(): string
     {
         return '/login';
     }
 
-    protected function castToDto(SaloonResponse $response): LoginApiResponse
+    public function createDtoFromResponse(Response $response): mixed
     {
         return LoginApiResponse::make($response->json());
     }
 
-    public function defaultData(): array
+    protected function defaultBody(): array
     {
         return [
             'username' => $this->username,

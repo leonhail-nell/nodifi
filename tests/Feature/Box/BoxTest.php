@@ -7,11 +7,20 @@ use App\Box\Enums\BoxScope;
 use App\Box\Jobs\CreateFoldersForApplication;
 use App\Box\Requests\CancelSignRequest;
 use App\Box\Requests\CreateSignRequest;
+use App\Box\Requests\DownscopeTokenRequest;
+use App\Box\Requests\ListItemsInFolderRequest;
+use App\Box\Requests\TokenRequest;
+use App\Box\Requests\UploadFile;
 use App\Models\Application\Application;
 use App\User;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 use Illuminate\Testing\TestResponse;
+use Lcobucci\JWT\Configuration;
+use Lcobucci\JWT\Signer\Blake2b;
+use Lcobucci\JWT\Signer\Key\InMemory;
+use Saloon\Http\Faking\MockResponse;
+use Saloon\Laravel\Facades\Saloon;
 use Spatie\Snapshots\MatchesSnapshots;
 use Tests\Concerns\AuthenticatesApiUsers;
 use Tests\TenantedTestCase;
@@ -24,17 +33,24 @@ class BoxTest extends TenantedTestCase
     const BOX_SIGN_TEST_FILE = 1226356990681;
     const BOX_TEST_FOLDER = 203635431518;
 
-    public function setUp(): void
+    protected function setUp(): void
     {
         parent::setUp();
-        if (! file_exists(config('boxapi.private_key_file'))) {
-            $this->markTestSkipped();
-        }
+
+        $this->app->singleton(Configuration::class, fn () => Configuration::forSymmetricSigner(
+            new Blake2b,
+            InMemory::base64Encoded('MXQwTUJIMTdnTzBsRGpVcHhDVmpNcE1JSnB4VkJkMjg=') // This was generated with base64_encode(Str::random(32))
+        ));
     }
 
     /** @test */
     public function it_returns_a_list_of_files()
     {
+        Saloon::fake([
+            TokenRequest::class => MockResponse::fixture('box_token_request'),
+            ListItemsInFolderRequest::class => MockResponse::fixture('it_returns_a_list_of_files'),
+        ]);
+
         /** @var Box $box */
         $box = app(Box::class);
 
@@ -47,6 +63,15 @@ class BoxTest extends TenantedTestCase
     /** @test */
     public function it_can_create_box_folder()
     {
+        Saloon::fake([
+            TokenRequest::class => MockResponse::fixture('box_token_request'),
+            MockResponse::fixture('create_box_folder_nodifi_cloud'),
+            MockResponse::fixture('create_box_folder_tenant'),
+            MockResponse::fixture('create_box_folder_applications'),
+            MockResponse::fixture('create_box_folder_partner'),
+            MockResponse::fixture('create_box_folder_client'),
+        ]);
+
         /** @var \App\Models\Application\Application */
         $application = Application::factory()->targetAssister()->consumerIndividual()->create();
         $application->box()->delete();
@@ -63,10 +88,20 @@ class BoxTest extends TenantedTestCase
     /** @test */
     public function it_uploads_a_file_to_box()
     {
+        Saloon::fake([
+            TokenRequest::class => MockResponse::fixture('box_token_request'),
+            MockResponse::fixture('create_box_folder_nodifi_cloud'),
+            MockResponse::fixture('create_box_folder_tenant'),
+            MockResponse::fixture('create_box_folder_applications'),
+            MockResponse::fixture('create_box_folder_partner'),
+            MockResponse::fixture('create_box_folder_client'),
+            UploadFile::class => MockResponse::fixture('upload_testfile'),
+        ]);
+
         $application = Application::factory()->targetAssister()->withBox()->consumerIndividual()->create();
         $application->box()->delete();
 
-        dispatch_sync(new CreateFoldersForApplication($application));
+        CreateFoldersForApplication::dispatch($application);
 
         $application->refresh();
 
@@ -78,12 +113,15 @@ class BoxTest extends TenantedTestCase
         $file = $box->uploadFromStorage('testfile.txt', $application->box->folder);
 
         $this->assertNotNull($file);
-
     }
 
     /** @test */
     public function it_returns_box_token()
     {
+        Saloon::fake([
+            TokenRequest::class => MockResponse::fixture('box_token_request'),
+        ]);
+
         $this
             ->getJson(route('box-token'), $this->authenticateAs(User::firstWhere('username', 'testing.admin')))
             ->assertOk()
@@ -95,6 +133,12 @@ class BoxTest extends TenantedTestCase
     /** @test */
     public function it_creates_an_esign_request()
     {
+        Saloon::fake([
+            TokenRequest::class => MockResponse::fixture('box_token_request'),
+            CreateSignRequest::class => MockResponse::fixture('it_creates_an_esign_request_create_sign_request'),
+            CancelSignRequest::class => MockResponse::fixture('it_creates_an_esign_request_cancel_sign_request'),
+        ]);
+
         $response = CreateSignRequest::make('sam@samgreenwood.me', [self::BOX_SIGN_TEST_FILE], self::BOX_TEST_FOLDER)->send();
 
         $this->assertTrue($response->successful());
@@ -110,6 +154,11 @@ class BoxTest extends TenantedTestCase
      */
     public function it_downscopes_a_token(): void
     {
+        Saloon::fake([
+            TokenRequest::class => MockResponse::fixture('box_token_request'),
+            DownscopeTokenRequest::class => MockResponse::fixture('it_downscopes_a_token'),
+        ]);
+
         /** @var Box $box */
         $box = app(Box::class);
 
@@ -127,6 +176,11 @@ class BoxTest extends TenantedTestCase
      */
     public function it_downscopes_a_token_with_empty_values(): void
     {
+        Saloon::fake([
+            TokenRequest::class => MockResponse::fixture('box_token_request'),
+            DownscopeTokenRequest::class => MockResponse::fixture('it_downscopes_a_token_with_empty_values'),
+        ]);
+
         /** @var Box $box */
         $box = app(Box::class);
 

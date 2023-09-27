@@ -6,22 +6,23 @@ namespace App\Lenders\Integrations\Macquarie\Requests;
 
 use App\Lenders\Integrations\Macquarie\Connectors\MacquarieConnector;
 use App\Lenders\Requests\TestCredentialsRequest as BaseTestCredentialsRequest;
-use Sammyjo20\Saloon\Constants\Saloon;
-use Sammyjo20\Saloon\Http\Auth\BasicAuthenticator;
-use Sammyjo20\Saloon\Interfaces\AuthenticatorInterface;
-use Sammyjo20\Saloon\Traits\AuthenticatesRequests;
-use Sammyjo20\Saloon\Traits\Plugins\HasJsonBody;
+use Saloon\Contracts\Authenticator;
+use Saloon\Contracts\Body\HasBody;
+use Saloon\Enums\Method;
+use Saloon\Http\Auth\BasicAuthenticator;
+use Saloon\Traits\Auth\AuthenticatesRequests;
+use Saloon\Traits\Body\HasJsonBody;
 
-class TestAuthRequest extends BaseTestCredentialsRequest
+class TestAuthRequest extends BaseTestCredentialsRequest implements HasBody
 {
     use AuthenticatesRequests;
     use HasJsonBody;
 
     protected ?string $connector = MacquarieConnector::class;
 
-    protected ?string $method = Saloon::POST;
+    protected Method $method = Method::POST;
 
-    public function defaultAuth(): ?AuthenticatorInterface
+    public function defaultAuth(): ?Authenticator
     {
         return new BasicAuthenticator(
             config('services.macquarie.api-key'),
@@ -37,7 +38,7 @@ class TestAuthRequest extends BaseTestCredentialsRequest
         ];
     }
 
-    public function defineEndpoint(): string
+    public function resolveEndpoint(): string
     {
         return '/macquarie/v1/oauth20/token';
     }

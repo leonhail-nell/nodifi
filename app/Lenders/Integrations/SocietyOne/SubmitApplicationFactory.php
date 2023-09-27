@@ -10,7 +10,7 @@ use App\Lenders\Integrations\SocietyOne\Requests\SubmitApplicationQuoteRequest;
 use App\Lenders\Integrations\SocietyOne\Requests\SubmitApplicationRequest;
 use App\Lenders\SubmitApplication as BaseSubmitApplication;
 use App\Models\Application\Lender;
-use Sammyjo20\Saloon\Http\SaloonResponse;
+use Saloon\Contracts\Response;
 
 class SubmitApplicationFactory extends BaseSubmitApplication implements SubmitsApplications
 {
@@ -28,7 +28,7 @@ class SubmitApplicationFactory extends BaseSubmitApplication implements SubmitsA
         return SubmitApplicationRequest::make($this->lenderSubmission, $applicationQuoteId);
     }
 
-    protected function responseId(SaloonResponse $response): string
+    protected function responseId(Response $response): string
     {
         return $response->json('application.applicationId') ?: '';
     }

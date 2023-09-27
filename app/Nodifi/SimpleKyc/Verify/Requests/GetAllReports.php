@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace App\Nodifi\SimpleKyc\Verify\Requests;
 
 use App\Nodifi\SimpleKyc\Verify\Resources\GetAllReportsResponse;
-use Sammyjo20\Saloon\Http\SaloonResponse;
+use Saloon\Contracts\Response;
 
 class GetAllReports extends Request
 {
@@ -14,17 +14,17 @@ class GetAllReports extends Request
     ) {
     }
 
-    public function defineEndpoint(): string
+    public function resolveEndpoint(): string
     {
         return '/get-all-reports';
     }
 
-    protected function castToDto(SaloonResponse $response): GetAllReportsResponse
+    public function createDtoFromResponse(Response $response): mixed
     {
         return GetAllReportsResponse::make($response->json());
     }
 
-    public function defaultData(): array
+    protected function defaultBody(): array
     {
         return [
             'applicationId' => $this->applicationId,

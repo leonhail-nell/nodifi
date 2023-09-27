@@ -5,21 +5,21 @@ declare(strict_types=1);
 namespace App\Lenders\Integrations\Westpac\Connectors;
 
 use App\Http\Integrations\Auth\CertificateAuthenticator;
-use Sammyjo20\Saloon\Http\SaloonConnector;
-use Sammyjo20\Saloon\Interfaces\AuthenticatorInterface;
+use Saloon\Contracts\Authenticator;
+use Saloon\Http\Connector;
 
-class WestpacConnector extends SaloonConnector
+class WestpacConnector extends Connector
 {
-    private array $config;
+    private array $westpacConfig;
 
     public function __construct()
     {
-        $this->config = config('services.westpac');
+        $this->westpacConfig = config('services.westpac');
     }
 
-    public function defineBaseUrl(): string
+    public function resolveBaseUrl(): string
     {
-        return $this->config['url'];
+        return $this->westpacConfig['url'];
     }
 
     public function defaultHeaders(): array
@@ -30,8 +30,8 @@ class WestpacConnector extends SaloonConnector
         ];
     }
 
-    public function defaultAuth(): ?AuthenticatorInterface
+    public function defaultAuth(): ?Authenticator
     {
-        return new CertificateAuthenticator($this->config['api_cert']);
+        return new CertificateAuthenticator($this->westpacConfig['api_cert']);
     }
 }

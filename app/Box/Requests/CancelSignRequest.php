@@ -6,27 +6,25 @@ namespace App\Box\Requests;
 
 use App\Box\Connector\BoxConnector;
 use App\Box\DataTransferObjects\SignRequest;
-use Sammyjo20\Saloon\Http\SaloonResponse;
-use Sammyjo20\Saloon\Traits\Plugins\CastsToDto;
+use Saloon\Contracts\Response;
+use Saloon\Enums\Method;
 
 class CancelSignRequest extends BoxRequest
 {
-    use CastsToDto;
-
     protected ?string $connector = BoxConnector::class;
 
-    protected ?string $method = 'POST';
+    protected Method $method = Method::POST;
 
     public function __construct(private string $signRequestId)
     {
     }
 
-    public function defineEndpoint(): string
+    public function resolveEndpoint(): string
     {
         return "/sign_requests/{$this->signRequestId}/cancel";
     }
 
-    protected function castToDto(SaloonResponse $response): SignRequest
+    public function createDtoFromResponse(Response $response): mixed
     {
         return new SignRequest(
             id: $response->json('id'),

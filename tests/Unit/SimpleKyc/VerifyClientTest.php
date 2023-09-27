@@ -17,8 +17,8 @@ use App\Nodifi\SimpleKyc\Verify\Resources\GetReportResponse;
 use App\Nodifi\SimpleKyc\Verify\Resources\SearchApiResponse;
 use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\Cache;
-use Sammyjo20\Saloon\Http\MockResponse;
-use Sammyjo20\SaloonLaravel\Facades\Saloon;
+use Saloon\Http\Faking\MockResponse;
+use Saloon\Laravel\Facades\Saloon;
 use Spatie\Snapshots\MatchesSnapshots;
 use Tests\Concerns\HasPayloads;
 use Tests\TestCase;
@@ -252,7 +252,7 @@ class VerifyClientTest extends TestCase
     }
 
     /** @test */
-    public function it_uses_user_credentials(): void
+    public function it_handles_invalid_user_credentials(): void
     {
         $this->client->setCredentials(SimpleKyc::make([
             'username' => 'i-dont-work',
@@ -261,7 +261,11 @@ class VerifyClientTest extends TestCase
         ]));
 
         $this->assertFalse($this->client->test());
+    }
 
+    /** @test */
+    public function it_handles_valid_user_credentials(): void
+    {
         $this->client->setCredentials(SimpleKyc::default());
 
         $this->assertTrue($this->client->test());

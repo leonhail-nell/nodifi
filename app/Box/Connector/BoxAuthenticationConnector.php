@@ -2,11 +2,11 @@
 
 namespace App\Box\Connector;
 
-use Sammyjo20\Saloon\Http\SaloonConnector;
+use Saloon\Http\Connector;
 
-class BoxAuthenticationConnector extends SaloonConnector
+class BoxAuthenticationConnector extends Connector
 {
-    public function defineBaseUrl(): string
+    public function resolveBaseUrl(): string
     {
         return config('boxapi.auth_url');
     }

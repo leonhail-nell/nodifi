@@ -4,14 +4,14 @@ declare(strict_types=1);
 
 namespace App\Lenders\Integrations\FinanceOne\Connectors;
 
-use Sammyjo20\Saloon\Http\SaloonConnector;
-use Sammyjo20\Saloon\Traits\Plugins\AcceptsJson;
+use Saloon\Http\Connector;
+use Saloon\Traits\Plugins\AcceptsJson;
 
-class FinanceOneConnector extends SaloonConnector
+class FinanceOneConnector extends Connector
 {
     use AcceptsJson;
 
-    public function defineBaseUrl(): string
+    public function resolveBaseUrl(): string
     {
         return config('services.finance-one.url');
     }

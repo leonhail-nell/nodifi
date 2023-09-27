@@ -47,6 +47,8 @@ class SubmitApplicationTest extends ActualSubmissionTest
      */
     public function it_submits_individual_consumer_application(): void
     {
+        $this->setupFake(__FUNCTION__);
+
         $this->application->calculation->forceFill([
             'application_type' => (string) ApplicationType::consumerIndividual(),
         ])->save();
@@ -78,6 +80,8 @@ class SubmitApplicationTest extends ActualSubmissionTest
      */
     public function it_submits_nbs_consumer_application(): void
     {
+        $this->setupFake(__FUNCTION__);
+
         $this->application->calculation->forceFill([
             'application_type' => (string) ApplicationType::consumerIndividualNonBorrowingSpouse(),
         ])->save();
@@ -110,6 +114,8 @@ class SubmitApplicationTest extends ActualSubmissionTest
      */
     public function it_submits_joint_consumer_application(): void
     {
+        $this->setupFake(__FUNCTION__);
+
         $this->application->loan->update([
             'customer_discount_rate' => 1.00,
         ]);
@@ -131,6 +137,8 @@ class SubmitApplicationTest extends ActualSubmissionTest
      */
     public function it_submits_individual_consumer_application_with_other_asset(): void
     {
+        $this->setupFake(__FUNCTION__);
+
         $this->application->calculation->forceFill([
             'application_type' => (string) ApplicationType::consumerIndividual(),
         ])->save();
@@ -175,6 +183,8 @@ class SubmitApplicationTest extends ActualSubmissionTest
      */
     public function it_submits_nbs_consumer_application_with_other_asset(): void
     {
+        $this->setupFake(__FUNCTION__);
+
         $this->application->calculation->forceFill([
             'application_type' => (string) ApplicationType::consumerIndividualNonBorrowingSpouse(),
         ])->save();
@@ -231,6 +241,8 @@ class SubmitApplicationTest extends ActualSubmissionTest
      */
     public function it_submits_individual_consumer_application_with_renting_as_residential_status(): void
     {
+        $this->setupFake(__FUNCTION__);
+
         $this->application->calculation->forceFill([
             'application_type' => (string) ApplicationType::consumerIndividual(),
         ])->save();
@@ -257,6 +269,8 @@ class SubmitApplicationTest extends ActualSubmissionTest
      */
     public function it_submits_individual_consumer_application_with_own_mortgage_as_residential_status(): void
     {
+        $this->setupFake(__FUNCTION__);
+
         $this->application->calculation->forceFill([
             'application_type' => (string) ApplicationType::consumerIndividual(),
         ])->save();
@@ -288,6 +302,8 @@ class SubmitApplicationTest extends ActualSubmissionTest
      */
     public function it_submits_individual_consumer_application_with_nvic_in_quote(): void
     {
+        $this->setupFake(__FUNCTION__);
+
         $this->application->calculation->forceFill([
             'application_type' => (string) ApplicationType::consumerIndividual(),
         ])->save();
@@ -302,6 +318,8 @@ class SubmitApplicationTest extends ActualSubmissionTest
      */
     public function it_submits_individual_consumer_application_with_sale_type_dealer(): void
     {
+        $this->setupFake(__FUNCTION__);
+
         $this->application->calculation->forceFill([
             'application_type' => (string) ApplicationType::consumerIndividual(),
         ])->save();
@@ -318,6 +336,8 @@ class SubmitApplicationTest extends ActualSubmissionTest
     /** @test */
     public function it_can_submit_new_motor_vehicle_with_nvic(): void
     {
+        $this->setupFake(__FUNCTION__);
+
         $purchase = $this->application->purchases->first();
 
         $purchase->update([

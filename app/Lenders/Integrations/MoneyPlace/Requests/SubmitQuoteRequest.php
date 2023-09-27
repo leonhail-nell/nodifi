@@ -8,16 +8,17 @@ use App\Lenders\Contracts\ShouldTraceRequest;
 use App\Lenders\Integrations\MoneyPlace\Connectors\MoneyPlaceConnector;
 use App\Lenders\Integrations\MoneyPlace\DataTransferObjects\SubmitQuote;
 use App\Lenders\Requests\LenderRequest;
-use Sammyjo20\Saloon\Constants\Saloon;
-use Sammyjo20\Saloon\Traits\Plugins\HasJsonBody;
+use Saloon\Contracts\Body\HasBody;
+use Saloon\Enums\Method;
+use Saloon\Traits\Body\HasJsonBody;
 
-final class SubmitQuoteRequest extends LenderRequest implements ShouldTraceRequest
+final class SubmitQuoteRequest extends LenderRequest implements ShouldTraceRequest, HasBody
 {
     use HasJsonBody;
 
     protected ?string $connector = MoneyPlaceConnector::class;
 
-    protected ?string $method = Saloon::POST;
+    protected Method $method = Method::POST;
 
     public function defaultHeaders(): array
     {
@@ -26,12 +27,12 @@ final class SubmitQuoteRequest extends LenderRequest implements ShouldTraceReque
         ];
     }
 
-    public function defineEndpoint(): string
+    public function resolveEndpoint(): string
     {
         return 'quote';
     }
 
-    public function payload(): array
+    protected function defaultBody(): array
     {
         return SubmitQuote::fromApplication($this->application)
             ->withPartnerCode(config('services.money-place.partner-code'))

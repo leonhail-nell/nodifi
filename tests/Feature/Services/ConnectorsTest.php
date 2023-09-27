@@ -7,8 +7,8 @@ use App\Models\Application\Connector;
 use App\Models\Application\ConnectorType;
 use Illuminate\Http\Response;
 use Illuminate\Support\Str;
-use Sammyjo20\Saloon\Http\MockResponse;
-use Sammyjo20\SaloonLaravel\Facades\Saloon;
+use Saloon\Http\Faking\MockResponse;
+use Saloon\Laravel\Facades\Saloon;
 use Tests\TenantedTestCase;
 
 /**

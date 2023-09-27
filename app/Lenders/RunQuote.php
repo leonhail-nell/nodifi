@@ -37,7 +37,7 @@ abstract class RunQuote extends BaseApi
         }
 
         if (! ($response->dto()->actualPayment ?? null)) {
-            $this->payload = $request->getData();
+            $this->payload = $request->body()->get();
 
             $this->failed('Application is not quotable.');
 

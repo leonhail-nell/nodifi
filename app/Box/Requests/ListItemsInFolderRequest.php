@@ -4,28 +4,25 @@ namespace App\Box\Requests;
 
 use App\Box\Connector\BoxConnector;
 use App\Box\DataTransferObjects\File;
-use Illuminate\Support\Collection;
-use Sammyjo20\Saloon\Http\SaloonResponse;
-use Sammyjo20\Saloon\Traits\Plugins\CastsToDto;
+use Saloon\Contracts\Response;
+use Saloon\Enums\Method;
 
 class ListItemsInFolderRequest extends BoxRequest
 {
-    use CastsToDto;
-
     protected ?string $connector = BoxConnector::class;
 
-    protected ?string $method = 'GET';
+    protected Method $method = Method::GET;
 
     public function __construct(protected int $folderId)
     {
     }
 
-    public function defineEndpoint(): string
+    public function resolveEndpoint(): string
     {
         return "/folders/{$this->folderId}/items";
     }
 
-    protected function castToDto(SaloonResponse $response): Collection
+    public function createDtoFromResponse(Response $response): mixed
     {
         return collect($response->json('entries'))
             ->filter(fn ($entry) => $entry['type'] == 'file')

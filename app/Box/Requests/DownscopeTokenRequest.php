@@ -5,22 +5,24 @@ declare(strict_types=1);
 namespace App\Box\Requests;
 
 use App\Box\Connector\BoxAuthenticationConnector;
-use Sammyjo20\Saloon\Http\SaloonRequest;
-use Sammyjo20\Saloon\Http\SaloonResponse;
-use Sammyjo20\Saloon\Traits\Plugins\CastsToDto;
-use Sammyjo20\Saloon\Traits\Plugins\HasFormParams;
+use Saloon\Contracts\Body\HasBody;
+use Saloon\Contracts\Response;
+use Saloon\Enums\Method;
+use Saloon\Http\Request;
+use Saloon\Traits\Body\HasFormBody;
+use Saloon\Traits\Request\HasConnector;
 
 /**
  * https://developer.box.com/guides/authentication/tokens/downscope/
  */
-class DownscopeTokenRequest extends SaloonRequest
+class DownscopeTokenRequest extends Request implements HasBody
 {
-    use CastsToDto;
-    use HasFormParams;
+    use HasConnector;
+    use HasFormBody;
 
     protected ?string $connector = BoxAuthenticationConnector::class;
 
-    protected ?string $method = 'POST';
+    protected Method $method = Method::POST;
 
     public function __construct(
         private string $token = '',
@@ -29,12 +31,12 @@ class DownscopeTokenRequest extends SaloonRequest
     ) {
     }
 
-    public function defineEndpoint(): string
+    public function resolveEndpoint(): string
     {
         return '/';
     }
 
-    public function defaultData(): array
+    protected function defaultBody(): array
     {
         $payload = [
             'subject_token' => $this->token,
@@ -50,7 +52,7 @@ class DownscopeTokenRequest extends SaloonRequest
         return $payload;
     }
 
-    protected function castToDto(SaloonResponse $response): ?string
+    public function createDtoFromResponse(Response $response): mixed
     {
         return $response->json('access_token');
     }

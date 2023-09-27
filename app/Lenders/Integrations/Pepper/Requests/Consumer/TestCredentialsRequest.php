@@ -6,27 +6,28 @@ namespace App\Lenders\Integrations\Pepper\Requests\Consumer;
 
 use App\Lenders\Integrations\Pepper\Connectors\PepperConnector;
 use App\Lenders\Requests\TestCredentialsRequest as BaseTestCredentialsRequest;
-use Sammyjo20\Saloon\Constants\Saloon;
-use Sammyjo20\Saloon\Http\Auth\BasicAuthenticator;
-use Sammyjo20\Saloon\Interfaces\AuthenticatorInterface;
-use Sammyjo20\Saloon\Traits\AuthenticatesRequests;
-use Sammyjo20\Saloon\Traits\Plugins\HasJsonBody;
+use Saloon\Contracts\Authenticator;
+use Saloon\Contracts\Body\HasBody;
+use Saloon\Enums\Method;
+use Saloon\Http\Auth\BasicAuthenticator;
+use Saloon\Traits\Auth\AuthenticatesRequests;
+use Saloon\Traits\Body\HasJsonBody;
 
-class TestCredentialsRequest extends BaseTestCredentialsRequest
+class TestCredentialsRequest extends BaseTestCredentialsRequest implements HasBody
 {
     use AuthenticatesRequests;
     use HasJsonBody;
 
     protected ?string $connector = PepperConnector::class;
 
-    protected ?string $method = Saloon::POST;
+    protected Method $method = Method::POST;
 
-    public function defineEndpoint(): string
+    public function resolveEndpoint(): string
     {
         return 'applications/pricingPlan';
     }
 
-    public function defaultAuth(): ?AuthenticatorInterface
+    protected function defaultAuth(): ?Authenticator
     {
         return new BasicAuthenticator(
             config('services.pepper.client-id'),
@@ -34,7 +35,7 @@ class TestCredentialsRequest extends BaseTestCredentialsRequest
         );
     }
 
-    public function defaultData(): array
+    protected function defaultBody(): array
     {
         return [
             'brokerage' => 0,

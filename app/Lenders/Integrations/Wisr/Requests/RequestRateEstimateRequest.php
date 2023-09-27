@@ -10,14 +10,13 @@ use App\Lenders\Integrations\Wisr\Connectors\WisrConnector;
 use App\Lenders\Integrations\Wisr\DataTransferObjects\RateEstimate;
 use App\Lenders\Integrations\Wisr\DataTransferObjects\Response\StartLoanApplication;
 use App\Lenders\Requests\AuthenticatedLenderRequest;
-use Sammyjo20\Saloon\Constants\Saloon;
-use Sammyjo20\Saloon\Http\SaloonResponse;
-use Sammyjo20\Saloon\Traits\Plugins\CastsToDto;
-use Sammyjo20\Saloon\Traits\Plugins\HasJsonBody;
+use Saloon\Contracts\Body\HasBody;
+use Saloon\Contracts\Response;
+use Saloon\Enums\Method;
+use Saloon\Traits\Body\HasJsonBody;
 
-final class RequestRateEstimateRequest extends AuthenticatedLenderRequest implements ShouldTraceRequest
+final class RequestRateEstimateRequest extends AuthenticatedLenderRequest implements ShouldTraceRequest, HasBody
 {
-    use CastsToDto;
     use HasJsonBody;
 
     protected ?string $connector = WisrConnector::class;
@@ -25,11 +24,11 @@ final class RequestRateEstimateRequest extends AuthenticatedLenderRequest implem
     /** @var \App\Lenders\Integrations\Wisr\Credentials\Wisr */
     protected Credentials $credentials;
 
-    protected ?string $method = Saloon::POST;
+    protected Method $method = Method::POST;
 
-    protected function castToDto(SaloonResponse $response): StartLoanApplication
+    public function createDtoFromResponse(Response $response): mixed
     {
-        return StartLoanApplication::fromSaloon($response);
+        return rescue(fn () => StartLoanApplication::fromSaloon($response));
     }
 
     public function defaultHeaders(): array
@@ -40,12 +39,12 @@ final class RequestRateEstimateRequest extends AuthenticatedLenderRequest implem
         ];
     }
 
-    public function defineEndpoint(): string
+    public function resolveEndpoint(): string
     {
         return 'application/rateestimate';
     }
 
-    public function payload(): array
+    protected function defaultBody(): array
     {
         return RateEstimate::fromModel($this->application)->toArray();
     }

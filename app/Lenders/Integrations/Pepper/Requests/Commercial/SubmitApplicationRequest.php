@@ -11,16 +11,15 @@ use App\Lenders\Integrations\Pepper\DataTransferObjects\Commercial\SubmitApplica
 use App\Lenders\Integrations\Pepper\DataTransferObjects\Commercial\SubmitApplicationResponse;
 use App\Lenders\Requests\AuthenticatedLenderRequest;
 use App\Nodifi\Concerns\Makeable;
-use Sammyjo20\Saloon\Constants\Saloon;
-use Sammyjo20\Saloon\Http\Auth\BasicAuthenticator;
-use Sammyjo20\Saloon\Http\SaloonResponse;
-use Sammyjo20\Saloon\Interfaces\AuthenticatorInterface;
-use Sammyjo20\Saloon\Traits\Plugins\CastsToDto;
-use Sammyjo20\Saloon\Traits\Plugins\HasJsonBody;
+use Saloon\Contracts\Authenticator;
+use Saloon\Contracts\Body\HasBody;
+use Saloon\Contracts\Response;
+use Saloon\Enums\Method;
+use Saloon\Http\Auth\BasicAuthenticator;
+use Saloon\Traits\Body\HasJsonBody;
 
-final class SubmitApplicationRequest extends AuthenticatedLenderRequest implements ShouldTraceRequest
+final class SubmitApplicationRequest extends AuthenticatedLenderRequest implements ShouldTraceRequest, HasBody
 {
-    use CastsToDto;
     use HasJsonBody;
     use Makeable;
 
@@ -29,14 +28,14 @@ final class SubmitApplicationRequest extends AuthenticatedLenderRequest implemen
     /** @var \App\Lenders\Integrations\Pepper\Credentials\Pepper */
     protected Credentials $credentials;
 
-    protected ?string $method = Saloon::POST;
+    protected Method $method = Method::POST;
 
-    protected function castToDto(SaloonResponse $response): SubmitApplicationResponse
+    public function createDtoFromResponse(Response $response): mixed
     {
-        return SubmitApplicationResponse::fromSaloonResponse($response);
+        return SubmitApplicationResponse::fromResponse($response);
     }
 
-    public function getAuthenticator(): ?AuthenticatorInterface
+    public function getAuthenticator(): ?Authenticator
     {
         return new BasicAuthenticator(
             config('services.pepper.client-id'),
@@ -44,12 +43,12 @@ final class SubmitApplicationRequest extends AuthenticatedLenderRequest implemen
         );
     }
 
-    public function defineEndpoint(): string
+    public function resolveEndpoint(): string
     {
         return 'applications/commercial';
     }
 
-    public function payload(): array
+    protected function defaultBody(): array
     {
         return SubmitApplication::fromApplication($this->application)
             ->withLoanWriter($this->credentials->loanWriter)

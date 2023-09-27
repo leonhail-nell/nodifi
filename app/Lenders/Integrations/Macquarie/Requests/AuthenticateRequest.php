@@ -6,24 +6,25 @@ namespace App\Lenders\Integrations\Macquarie\Requests;
 
 use App\Lenders\Integrations\Macquarie\Connectors\MacquarieConnector;
 use App\Lenders\Integrations\Macquarie\DataTransferObjects\Response\Authenticate;
-use Sammyjo20\Saloon\Constants\Saloon;
-use Sammyjo20\Saloon\Http\Auth\BasicAuthenticator;
-use Sammyjo20\Saloon\Http\SaloonRequest;
-use Sammyjo20\Saloon\Http\SaloonResponse;
-use Sammyjo20\Saloon\Interfaces\AuthenticatorInterface;
-use Sammyjo20\Saloon\Traits\Plugins\CastsToDto;
-use Sammyjo20\Saloon\Traits\Plugins\HasJsonBody;
+use Saloon\Contracts\Authenticator;
+use Saloon\Contracts\Body\HasBody;
+use Saloon\Contracts\Response;
+use Saloon\Enums\Method;
+use Saloon\Http\Auth\BasicAuthenticator;
+use Saloon\Http\Request;
+use Saloon\Traits\Body\HasJsonBody;
+use Saloon\Traits\Request\HasConnector;
 
-final class AuthenticateRequest extends SaloonRequest
+final class AuthenticateRequest extends Request implements HasBody
 {
     use HasJsonBody;
-    use CastsToDto;
+    use HasConnector;
 
     protected ?string $connector = MacquarieConnector::class;
 
-    protected ?string $method = Saloon::POST;
+    protected Method $method = Method::POST;
 
-    public function defaultAuth(): ?AuthenticatorInterface
+    public function defaultAuth(): ?Authenticator
     {
         return new BasicAuthenticator(
             config('services.macquarie.api-key'),
@@ -39,17 +40,17 @@ final class AuthenticateRequest extends SaloonRequest
         ];
     }
 
-    public function defineEndpoint(): string
+    public function resolveEndpoint(): string
     {
         return '/macquarie/v1/oauth20/token';
     }
 
-    public function payload(): array
+    protected function defaultBody(): array
     {
         return [];
     }
 
-    protected function castToDto(SaloonResponse $response): Authenticate
+    public function createDtoFromResponse(Response $response): mixed
     {
         return Authenticate::fromSaloon($response);
     }

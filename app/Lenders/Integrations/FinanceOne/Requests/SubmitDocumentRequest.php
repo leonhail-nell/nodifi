@@ -8,36 +8,30 @@ use App\Lenders\Contracts\ShouldTraceRequest;
 use App\Lenders\Integrations\FinanceOne\Connectors\FinanceOneConnector;
 use App\Lenders\Integrations\FinanceOne\DataTransferObjects\Response\Document;
 use App\Lenders\Integrations\FinanceOne\DataTransferObjects\SubmitDocument;
-use Sammyjo20\Saloon\Constants\Saloon;
-use Sammyjo20\Saloon\Http\SaloonResponse;
-use Sammyjo20\Saloon\Traits\Plugins\CastsToDto;
-use Sammyjo20\Saloon\Traits\Plugins\HasMultipartBody;
+use Saloon\Contracts\Body\HasBody;
+use Saloon\Contracts\Response;
+use Saloon\Enums\Method;
+use Saloon\Traits\Body\HasMultipartBody;
 
-final class SubmitDocumentRequest extends FinanceOneRequest implements ShouldTraceRequest
+final class SubmitDocumentRequest extends FinanceOneRequest implements ShouldTraceRequest, HasBody
 {
     use HasMultipartBody;
-    use CastsToDto;
 
     protected ?string $connector = FinanceOneConnector::class;
 
-    protected ?string $method = Saloon::POST;
+    protected Method $method = Method::POST;
 
-    public function defineEndpoint(): string
+    public function resolveEndpoint(): string
     {
         return '/documents';
     }
 
-    public function defaultData(): array
+    protected function defaultBody(): array
     {
         return SubmitDocument::fromApplication($this->application);
     }
 
-    public function payload(): array
-    {
-        return [];
-    }
-
-    protected function castToDto(SaloonResponse $response): Document
+    public function createDtoFromResponse(Response $response): mixed
     {
         return Document::fromSaloon($response);
     }

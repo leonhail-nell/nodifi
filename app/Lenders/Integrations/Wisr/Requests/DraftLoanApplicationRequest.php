@@ -9,10 +9,11 @@ use App\Lenders\Integrations\Wisr\Connectors\WisrConnector;
 use App\Lenders\Integrations\Wisr\DataTransferObjects\SubmitApplication;
 use App\Lenders\Requests\AuthenticatedLenderRequest;
 use App\Models\Application\LenderSubmission;
-use Sammyjo20\Saloon\Constants\Saloon;
-use Sammyjo20\Saloon\Traits\Plugins\HasJsonBody;
+use Saloon\Contracts\Body\HasBody;
+use Saloon\Enums\Method;
+use Saloon\Traits\Body\HasJsonBody;
 
-final class DraftLoanApplicationRequest extends AuthenticatedLenderRequest
+final class DraftLoanApplicationRequest extends AuthenticatedLenderRequest implements HasBody
 {
     use HasJsonBody;
 
@@ -21,7 +22,7 @@ final class DraftLoanApplicationRequest extends AuthenticatedLenderRequest
     /** @var \App\Lenders\Integrations\Wisr\Credentials\Wisr */
     protected Credentials $credentials;
 
-    protected ?string $method = Saloon::PUT;
+    protected Method $method = Method::PUT;
 
     public function __construct(
         LenderSubmission $submission,
@@ -39,12 +40,12 @@ final class DraftLoanApplicationRequest extends AuthenticatedLenderRequest
         ];
     }
 
-    public function defineEndpoint(): string
+    public function resolveEndpoint(): string
     {
         return "application/{$this->wisrApplicationId}";
     }
 
-    public function payload(): array
+    protected function defaultBody(): array
     {
         return SubmitApplication::forRateEstimateOffer($this->offerId, $this->application)->toArray();
     }

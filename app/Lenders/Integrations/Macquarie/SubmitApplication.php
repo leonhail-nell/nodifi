@@ -14,7 +14,7 @@ use App\Lenders\SubmitApplication as BaseSubmitApplication;
 use App\Models\Application\Lender;
 use Illuminate\Pipeline\Pipeline;
 use Illuminate\Support\Facades\App;
-use Sammyjo20\Saloon\Http\SaloonResponse;
+use Saloon\Contracts\Response;
 use Throwable;
 
 class SubmitApplication extends BaseSubmitApplication implements SubmitsApplications
@@ -47,10 +47,14 @@ class SubmitApplication extends BaseSubmitApplication implements SubmitsApplicat
         } catch (Throwable $e) {
 
             $this->payload = [
-                'headers' => $traveler->getLastRequest()?->getHeaders(),
-                'query' => $traveler->getLastRequest()?->getQuery(),
-                'body' => $traveler->getLastRequest()?->defaultData(),
-                'response' => $traveler->getLastResponse()?->json() ?: $traveler->getLastResponse()?->body(),
+                'headers' => $traveler->getLastRequest()?->headers()->all(),
+                'query' => $traveler->getLastRequest()?->query()->all(),
+                'body' => $traveler->getLastRequest()?->body()->all(),
+                'response' => rescue(
+                    fn () => $traveler->getLastResponse()?->json(),
+                    fn () => $traveler->getLastResponse()?->body(),
+                    report: false
+                ),
             ];
 
             $this->failed("Unable to submit Macquarie application: {$e->getMessage()}");
@@ -59,7 +63,7 @@ class SubmitApplication extends BaseSubmitApplication implements SubmitsApplicat
         }
     }
 
-    protected function responseId(SaloonResponse $response): string
+    protected function responseId(Response $response): string
     {
         return $response->json('application_id') ?: '';
     }

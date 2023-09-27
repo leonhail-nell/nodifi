@@ -28,7 +28,7 @@ use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Str;
 use RuntimeException;
-use Sammyjo20\Saloon\Http\SaloonRequest;
+use Saloon\Http\Request;
 use Throwable;
 
 abstract class BaseApi
@@ -158,7 +158,7 @@ abstract class BaseApi
         }
     }
 
-    protected function saveLenderData(string $direction, string $data, SaloonRequest $request): void
+    protected function saveLenderData(string $direction, string $data, Request $request): void
     {
         try {
             $localIdentifier = Str::of($request::class)->classBasename()->snake()->toString();

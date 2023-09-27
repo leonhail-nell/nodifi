@@ -10,23 +10,22 @@ use App\Lenders\Requests\LenderQuoteRequest;
 use App\Models\Application\ConnectorType;
 use App\Nodifi\Enum\Values\Lookups\NowFinance\BillingFrequency;
 use Illuminate\Validation\Rule;
-use Sammyjo20\Saloon\Constants\Saloon;
-use Sammyjo20\Saloon\Http\Auth\TokenAuthenticator;
-use Sammyjo20\Saloon\Http\SaloonResponse;
-use Sammyjo20\Saloon\Interfaces\AuthenticatorInterface;
-use Sammyjo20\Saloon\Traits\Plugins\CastsToDto;
-use Sammyjo20\Saloon\Traits\Plugins\HasJsonBody;
+use Saloon\Contracts\Authenticator;
+use Saloon\Contracts\Body\HasBody;
+use Saloon\Contracts\Response;
+use Saloon\Enums\Method;
+use Saloon\Http\Auth\TokenAuthenticator;
+use Saloon\Traits\Body\HasJsonBody;
 
-class RunQuoteRequest extends LenderQuoteRequest implements ShouldTraceRequest
+class RunQuoteRequest extends LenderQuoteRequest implements ShouldTraceRequest, HasBody
 {
-    use CastsToDto;
     use HasJsonBody;
 
     protected ?string $connector = NowFinanceConnector::class;
 
-    protected ?string $method = Saloon::POST;
+    protected Method $method = Method::POST;
 
-    public function defaultAuth(): ?AuthenticatorInterface
+    public function defaultAuth(): ?Authenticator
     {
         $credentials = Credentials::forApplicationQuote(
             $this->application,
@@ -36,17 +35,12 @@ class RunQuoteRequest extends LenderQuoteRequest implements ShouldTraceRequest
         return new TokenAuthenticator($credentials->tokenKey);
     }
 
-    public function defaultData(): array
-    {
-        return $this->payload();
-    }
-
-    public function defineEndpoint(): string
+    public function resolveEndpoint(): string
     {
         return '/getCustomerRate';
     }
 
-    protected function castToDto(SaloonResponse $response): RunQuoteResponse
+    public function createDtoFromResponse(Response $response): mixed
     {
         return RunQuoteResponse::fromNowFinance($response->json());
     }
@@ -74,7 +68,7 @@ class RunQuoteRequest extends LenderQuoteRequest implements ShouldTraceRequest
         return min($this->application->loan->requested_broker_fee ?: 0, $criteriaBasedFee);
     }
 
-    protected function payload(): array
+    protected function defaultBody(): array
     {
         return [
             'score' => $this->application->primaryApplicant()->comprehensive_credit_score,

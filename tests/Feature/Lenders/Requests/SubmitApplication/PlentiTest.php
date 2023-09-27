@@ -158,7 +158,7 @@ class PlentiTest extends TenantedTestCase
 
         $request = new SubmitApplicationRequest($application->lenderSubmission);
 
-        $this->assertEquals('Factory consumer application', data_get($request->defaultData(), 'Application.termsAndConditions.additionalComments'));
+        $this->assertEquals('Factory consumer application', data_get($request->body()->all(), 'Application.termsAndConditions.additionalComments'));
     }
 
     /** @test */
@@ -169,8 +169,8 @@ class PlentiTest extends TenantedTestCase
 
         $request = new SubmitApplicationRequest($application->lenderSubmission);
 
-        $this->assertEmpty(data_get($request->defaultData(), 'Application.bank.accountNumber'));
-        $this->assertEmpty(data_get($request->defaultData(), 'Application.bank.bsb.inputString'));
+        $this->assertEmpty(data_get($request->body()->all(), 'Application.bank.accountNumber'));
+        $this->assertEmpty(data_get($request->body()->all(), 'Application.bank.bsb.inputString'));
     }
 
     /** @test */
@@ -181,8 +181,8 @@ class PlentiTest extends TenantedTestCase
 
         $request = new SubmitApplicationRequest($application->lenderSubmission);
 
-        $this->assertEmpty('', data_get($request->defaultData(), 'Application.bank.accountNumber'));
-        $this->assertEmpty('', data_get($request->defaultData(), 'Application.bank.bsb.inputString'));
+        $this->assertEmpty('', data_get($request->body()->all(), 'Application.bank.accountNumber'));
+        $this->assertEmpty('', data_get($request->body()->all(), 'Application.bank.bsb.inputString'));
     }
 
     /** @test */
@@ -193,8 +193,8 @@ class PlentiTest extends TenantedTestCase
 
         $request = new SubmitApplicationRequest($application->lenderSubmission);
 
-        $this->assertEmpty('', data_get($request->defaultData(), 'Application.bank.accountNumber'));
-        $this->assertEmpty('', data_get($request->defaultData(), 'Application.bank.bsb.inputString'));
+        $this->assertEmpty('', data_get($request->body()->all(), 'Application.bank.accountNumber'));
+        $this->assertEmpty('', data_get($request->body()->all(), 'Application.bank.bsb.inputString'));
     }
 
     /** @test */
@@ -205,7 +205,7 @@ class PlentiTest extends TenantedTestCase
 
         $request = new SubmitApplicationRequest($application->lenderSubmission);
 
-        $this->assertNull(data_get($request->defaultData(), 'Application.bank'));
+        $this->assertNull(data_get($request->body()->all(), 'Application.bank'));
     }
 
     /** @test */
@@ -216,7 +216,7 @@ class PlentiTest extends TenantedTestCase
 
         $request = new SubmitApplicationRequest($application->lenderSubmission);
 
-        $this->assertNull(data_get($request->defaultData(), 'Application.bank'));
+        $this->assertNull(data_get($request->body()->all(), 'Application.bank'));
     }
 
     /**
@@ -237,7 +237,7 @@ class PlentiTest extends TenantedTestCase
 
         $request = new SubmitApplicationRequest($application->lenderSubmission);
 
-        $this->assertSame($expected, data_get($request->defaultData(), 'Application.housing.ownershipStatus'));
+        $this->assertSame($expected, data_get($request->body()->all(), 'Application.housing.ownershipStatus'));
     }
 
     /**
@@ -267,7 +267,7 @@ class PlentiTest extends TenantedTestCase
 
         $request = new SubmitApplicationRequest($application->lenderSubmission);
 
-        $this->assertSame($expected, data_get($request->defaultData(), 'Application.housing.ownershipStatus'));
+        $this->assertSame($expected, data_get($request->body()->all(), 'Application.housing.ownershipStatus'));
     }
 
     /** @test */
@@ -285,7 +285,7 @@ class PlentiTest extends TenantedTestCase
 
         $request = new SubmitApplicationRequest($application->lenderSubmission);
 
-        $this->assertSame('12345', data_get($request->defaultData(), 'Application.income.netIncome'));
+        $this->assertSame('12345', data_get($request->body()->all(), 'Application.income.netIncome'));
     }
 
     /** @test */
@@ -314,8 +314,8 @@ class PlentiTest extends TenantedTestCase
 
         $request = new SubmitApplicationRequest($application->lenderSubmission);
 
-        $this->assertSame('12345', data_get($request->defaultData(), 'Application.income.netIncome'));
-        $this->assertSame('54321', data_get($request->defaultData(), 'Application.income.spouseNetIncome'));
+        $this->assertSame('12345', data_get($request->body()->all(), 'Application.income.netIncome'));
+        $this->assertSame('54321', data_get($request->body()->all(), 'Application.income.spouseNetIncome'));
     }
 
     /**
@@ -338,7 +338,7 @@ class PlentiTest extends TenantedTestCase
 
         $request = new SubmitApplicationRequest($application->lenderSubmission);
 
-        $this->assertSame($expected, data_get($request->defaultData(), 'Application.balloonPayment.balloonPaymentPercentage'));
+        $this->assertSame($expected, data_get($request->body()->all(), 'Application.balloonPayment.balloonPaymentPercentage'));
     }
 
     /** @test */
@@ -354,7 +354,7 @@ class PlentiTest extends TenantedTestCase
 
         $this->assertSame(
             (string) EmploymentType::selfEmployed(),
-            data_get($request->defaultData(), 'Application.employment.0.type')
+            data_get($request->body()->all(), 'Application.employment.0.type')
         );
     }
 
@@ -371,14 +371,14 @@ class PlentiTest extends TenantedTestCase
 
         $request = new SubmitApplicationRequest($application->lenderSubmission);
 
-        $this->assertSame('SA', data_get($request->defaultData(), 'Application.address.previousAddress.state'));
+        $this->assertSame('SA', data_get($request->body()->all(), 'Application.address.previousAddress.state'));
     }
 
     private function requestFromApplication(Application $application)
     {
         $request = new SubmitApplicationRequest($application->lenderSubmission);
 
-        $this->assertMatchesJsonSnapshot($request->defaultData());
+        $this->assertMatchesJsonSnapshot($request->body()->all());
     }
 
     public function residentialSituationProvider(): iterable

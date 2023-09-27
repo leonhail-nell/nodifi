@@ -13,11 +13,11 @@ final class CheckRateEstimateStatus extends FlexibleDataTransferObject
 {
     use CastsFromSaloon;
 
-    public bool $allowApplication;
+    public ?bool $allowApplication;
 
     public ?string $applyUrl;
 
-    public string $description;
+    public ?string $description;
 
     public ?string $disclaimer;
 
@@ -27,14 +27,14 @@ final class CheckRateEstimateStatus extends FlexibleDataTransferObject
 
     public ?RateEstimate $rateEstimate;
 
-    public RateEstimateStatus $status;
+    public ?RateEstimateStatus $status;
 
-    public string $wisrApplicationId;
+    public ?string $wisrApplicationId;
 
     public function __construct(array $parameters = [])
     {
         parent::__construct(array_merge($parameters, [
-            'status' => RateEstimateStatus::from($parameters['status']),
+            'status' => RateEstimateStatus::tryFrom($parameters['status'] ?? null),
         ]));
     }
 }

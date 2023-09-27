@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace App\Nodifi\SimpleKyc\Verify\Requests;
 
 use App\Nodifi\SimpleKyc\Verify\Resources\GetApplicationDataApiResponse;
-use Sammyjo20\Saloon\Http\SaloonResponse;
+use Saloon\Contracts\Response;
 
 class GetApplicationData extends Request
 {
@@ -14,17 +14,17 @@ class GetApplicationData extends Request
     ) {
     }
 
-    public function defineEndpoint(): string
+    public function resolveEndpoint(): string
     {
         return '/get-data';
     }
 
-    protected function castToDto(SaloonResponse $response): GetApplicationDataApiResponse
+    public function createDtoFromResponse(Response $response): mixed
     {
         return new GetApplicationDataApiResponse($response->json());
     }
 
-    public function defaultData(): array
+    protected function defaultBody(): array
     {
         return [
             'applicationId' => $this->applicationId,

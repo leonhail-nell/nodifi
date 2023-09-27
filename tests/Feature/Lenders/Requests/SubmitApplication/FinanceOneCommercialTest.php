@@ -154,7 +154,7 @@ class FinanceOneCommercialTest extends TenantedTestCase
         );
 
         $data = Arr::except(
-            $request->defaultData(),
+            $request->body()->all(),
             [
                 'soleTrader.residential.postal.address',
                 'directors.0.residential.postal.address',
@@ -205,7 +205,7 @@ class FinanceOneCommercialTest extends TenantedTestCase
         );
 
         $data = Arr::except(
-            $request->defaultData(),
+            $request->body()->all(),
             [
                 'soleTrader.residential.postal.address',
                 'directors.0.residential.postal.address',

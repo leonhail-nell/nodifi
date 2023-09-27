@@ -9,16 +9,17 @@ use App\Lenders\Integrations\FinanceOne\Connectors\FinanceOneConnector;
 use App\Lenders\Integrations\FinanceOne\DataTransferObjects\SubmitApplication;
 use App\Lenders\Integrations\FinanceOne\Requests\FinanceOneRequest;
 use App\Models\Application\LenderSubmission;
-use Sammyjo20\Saloon\Constants\Saloon;
-use Sammyjo20\Saloon\Traits\Plugins\HasJsonBody;
+use Saloon\Contracts\Body\HasBody;
+use Saloon\Enums\Method;
+use Saloon\Traits\Body\HasJsonBody;
 
-final class SubmitApplicationRequest extends FinanceOneRequest implements ShouldTraceRequest
+final class SubmitApplicationRequest extends FinanceOneRequest implements ShouldTraceRequest, HasBody
 {
     use HasJsonBody;
 
     protected ?string $connector = FinanceOneConnector::class;
 
-    protected ?string $method = Saloon::POST;
+    protected Method $method = Method::POST;
 
     public function __construct(
         LenderSubmission $submission,
@@ -36,12 +37,12 @@ final class SubmitApplicationRequest extends FinanceOneRequest implements Should
         return ['brokerId' => $this->credentials->brokerId];
     }
 
-    public function defineEndpoint(): string
+    public function resolveEndpoint(): string
     {
         return 'applications/individual';
     }
 
-    public function payload(): array
+    protected function defaultBody(): array
     {
         return SubmitApplication::fromApplication($this->application)
             ->withDocumentId($this->documentId)

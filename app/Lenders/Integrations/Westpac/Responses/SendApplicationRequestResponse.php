@@ -5,9 +5,9 @@ declare(strict_types=1);
 namespace App\Lenders\Integrations\Westpac\Responses;
 
 use Illuminate\Support\Arr;
-use Sammyjo20\Saloon\Http\SaloonResponse;
+use Saloon\Http\Response;
 
-class SendApplicationRequestResponse extends SaloonResponse
+class SendApplicationRequestResponse extends Response
 {
     public string $applicationId;
 
@@ -17,7 +17,7 @@ class SendApplicationRequestResponse extends SaloonResponse
 
     public string $url;
 
-    public function json($key = null, $default = null)
+    public function json(string|int|null $key = null, mixed $default = null): mixed
     {
         if (($response = $this->xml()) === false) {
             return $this->body();

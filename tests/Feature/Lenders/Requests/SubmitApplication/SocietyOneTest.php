@@ -94,7 +94,7 @@ class SocietyOneTest extends TenantedTestCase
             'test-quote-id'
         );
 
-        $this->assertMatchesJsonSnapshot($request->defaultData());
+        $this->assertMatchesJsonSnapshot($request->body()->all());
     }
 
     private function applicationQuoteRequestFromApplication(Application $application)
@@ -103,6 +103,6 @@ class SocietyOneTest extends TenantedTestCase
             $application->lenderSubmission
         );
 
-        $this->assertMatchesJsonSnapshot($request->defaultData());
+        $this->assertMatchesJsonSnapshot($request->body()->all());
     }
 }

@@ -6,7 +6,7 @@ namespace App\Lenders\Integrations\Money3\Exceptions;
 
 use App\Lenders\Integrations\Wisr\Exceptions\Concerns\HasResponseExceptions;
 use Exception;
-use Sammyjo20\Saloon\Http\SaloonResponse;
+use Saloon\Contracts\Response;
 
 class LoanApplicationException extends Exception
 {
@@ -22,7 +22,7 @@ class LoanApplicationException extends Exception
         return new static('Unable to submit a loan application. No file has been uploaded.');
     }
 
-    public static function unableToSubmitLoanApplication(SaloonResponse $response): static
+    public static function unableToSubmitLoanApplication(Response $response): static
     {
         return static::fromResponse(
             "Unable to submit Money 3 loan application: {$response->json('title')}",
@@ -30,7 +30,7 @@ class LoanApplicationException extends Exception
         );
     }
 
-    public static function unableToUploadDocument(SaloonResponse $response): static
+    public static function unableToUploadDocument(Response $response): static
     {
         return static::fromResponse(
             "Unable to submit Money 3 document for application: {$response->json('title')}",

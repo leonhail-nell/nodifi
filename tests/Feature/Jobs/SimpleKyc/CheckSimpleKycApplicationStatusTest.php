@@ -11,7 +11,7 @@ use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\Bus;
 use Illuminate\Support\Facades\Date;
 use Saloon;
-use Sammyjo20\Saloon\Http\MockResponse;
+use Saloon\Http\Faking\MockResponse;
 use Tests\TenantedTestCase;
 
 class CheckSimpleKycApplicationStatusTest extends TenantedTestCase

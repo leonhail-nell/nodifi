@@ -13,10 +13,14 @@ use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Str;
-use Sammyjo20\Saloon\Http\SaloonRequest;
+use Saloon\Contracts\PendingRequest;
+use Saloon\Http\Request;
+use Saloon\Traits\Request\HasConnector;
 
-abstract class LenderRequest extends SaloonRequest
+abstract class LenderRequest extends Request
 {
+    use HasConnector;
+
     protected Application $application;
 
     protected Encrypter $encrypter;
@@ -34,17 +38,18 @@ abstract class LenderRequest extends SaloonRequest
         $this->filesystem = Storage::disk();
     }
 
-    abstract protected function payload(): array;
-
-    public function boot(SaloonRequest $request): void
+    public function boot(PendingRequest $request): void
     {
         $localIdentifier = Str::of(static::class)->classBasename()->snake()->toString();
-        $request->addHeader('Nodifi-Request', "application:submission:{$localIdentifier}:{$this->submission->external_identifier}");
+        $request->headers()->add(
+            'Nodifi-Request',
+            "application:submission:{$localIdentifier}:{$this->submission->external_identifier}"
+        );
 
         if ($this instanceof ShouldTraceRequest) {
             [$payload, $contentType] = match (true) {
-                ! is_null($body = $request->getConfig('body')) => [$body, $request->getHeader('content-type')],
-                ! is_null($json = $request->getConfig('json')) => [json_encode($json), 'application/json'],
+                ! is_null($body = $request->config()->get('body')) => [$body, $request->headers()->get('content-type')],
+                ! is_null($json = $request->config()->get('json')) => [json_encode($json), 'application/json'],
                 default => null,
             };
 
@@ -66,16 +71,13 @@ abstract class LenderRequest extends SaloonRequest
         return [];
     }
 
-    public function defaultData(): array
-    {
-        return $this->payload();
-    }
-
     /**
      * @throws \Illuminate\Validation\ValidationException
      */
     protected function validate(): void
     {
-        Validator::validate($this->payload(), $this->rules());
+        if (method_exists($this, 'defaultBody')) {
+            Validator::validate($this->defaultBody(), $this->rules());
+        }
     }
 }

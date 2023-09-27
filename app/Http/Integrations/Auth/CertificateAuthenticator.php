@@ -4,10 +4,10 @@ declare(strict_types=1);
 
 namespace App\Http\Integrations\Auth;
 
-use Sammyjo20\Saloon\Http\SaloonRequest;
-use Sammyjo20\Saloon\Interfaces\AuthenticatorInterface;
+use Saloon\Contracts\Authenticator;
+use Saloon\Contracts\PendingRequest;
 
-class CertificateAuthenticator implements AuthenticatorInterface
+class CertificateAuthenticator implements Authenticator
 {
     /**
      * @param  string  $certificate  Absolute path to PEM-formatted certificate.
@@ -17,8 +17,8 @@ class CertificateAuthenticator implements AuthenticatorInterface
     ) {
     }
 
-    public function set(SaloonRequest $request): void
+    public function set(PendingRequest $request): void
     {
-        $request->addConfig('cert', $this->certificate);
+        $request->config()->add('cert', $this->certificate);
     }
 }

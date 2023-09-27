@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Tests\Browser\Components;
+namespace Tests\Browser;
 
 use App\Models\Application\Application;
 use App\User;

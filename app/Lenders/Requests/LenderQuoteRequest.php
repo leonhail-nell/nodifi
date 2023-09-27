@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace App\Lenders\Requests;
 
 use App\Lenders\Contracts\ShouldTraceRequest;
-use App\Lenders\DataTransferObjects\RunQuoteResponse;
 use App\Models\Application\Application;
 use App\Models\Application\Income;
 use App\Models\Application\Occupancy;
@@ -17,8 +16,7 @@ use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\Date;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
-use Sammyjo20\Saloon\Http\SaloonRequest;
-use Sammyjo20\Saloon\Http\SaloonResponse;
+use Saloon\Contracts\PendingRequest;
 
 abstract class LenderQuoteRequest extends LenderRequest
 {
@@ -30,15 +28,18 @@ abstract class LenderQuoteRequest extends LenderRequest
         $this->filesystem = Storage::disk();
     }
 
-    public function boot(SaloonRequest $request): void
+    public function boot(PendingRequest $request): void
     {
         $localIdentifier = Str::of(static::class)->classBasename()->snake()->toString();
-        $request->addHeader('Nodifi-Request', "application:quote:{$localIdentifier}:{$this->application->guid}");
+        $request->headers()->add(
+            'Nodifi-Request',
+            "application:quote:{$localIdentifier}:{$this->application->guid}"
+        );
 
         if ($this instanceof ShouldTraceRequest) {
             [$payload, $contentType] = match (true) {
-                ! is_null($body = $request->getConfig('body')) => [$body, $request->getHeader('content-type')],
-                ! is_null($json = $request->getConfig('json')) => [json_encode($json), 'application/json'],
+                ! is_null($body = $request->config()->get('body')) => [$body, $request->headers()->get('content-type')],
+                ! is_null($json = $request->config()->get('json')) => [json_encode($json), 'application/json'],
                 default => null,
             };
 
@@ -54,8 +55,6 @@ abstract class LenderQuoteRequest extends LenderRequest
             );
         }
     }
-
-    abstract protected function castToDto(SaloonResponse $response): RunQuoteResponse;
 
     protected function occupancy(Person $applicant, ?OccupancySituation $situation = null): ?Occupancy
     {

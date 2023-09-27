@@ -72,6 +72,6 @@ class MacquarieTest extends TenantedTestCase
             )
         );
 
-        $this->assertMatchesJsonSnapshot($request->defaultData());
+        $this->assertMatchesJsonSnapshot($request->body()->all());
     }
 }

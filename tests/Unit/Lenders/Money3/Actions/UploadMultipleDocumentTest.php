@@ -7,8 +7,8 @@ use App\Lenders\Integrations\Money3\Exceptions\LoanApplicationException;
 use Illuminate\Http\Response;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Storage;
-use Sammyjo20\Saloon\Http\MockResponse;
-use Sammyjo20\SaloonLaravel\Saloon;
+use Saloon\Http\Faking\MockResponse;
+use Saloon\Laravel\Saloon;
 use Tests\Unit\Lenders\Money3\ApplicationSubmissionTest;
 
 /**

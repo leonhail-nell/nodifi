@@ -18,8 +18,8 @@ use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
-use Sammyjo20\Saloon\Http\SaloonRequest;
-use Sammyjo20\Saloon\Http\SaloonResponse;
+use Saloon\Contracts\Response;
+use Saloon\Http\Request;
 
 class SubmitApplication extends BaseSubmitApplication implements SubmitsApplications
 {
@@ -42,14 +42,18 @@ class SubmitApplication extends BaseSubmitApplication implements SubmitsApplicat
         return new Lender;
     }
 
-    protected function makeRequest(): ?SaloonRequest
+    protected function makeRequest(): ?Request
     {
-        return new class extends SaloonRequest
+        return new class extends Request
         {
+            public function resolveEndpoint(): string
+            {
+                return '';
+            }
         };
     }
 
-    protected function responseId(SaloonResponse $response): string
+    protected function responseId(Response $response): string
     {
         return '';
     }

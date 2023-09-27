@@ -6,18 +6,18 @@ namespace App\Lenders\Integrations\Wisr\Requests;
 
 use App\Lenders\Integrations\Wisr\Connectors\WisrConnector;
 use App\Lenders\Integrations\Wisr\DataTransferObjects\Partner;
-use Sammyjo20\Saloon\Constants\Saloon;
-use Sammyjo20\Saloon\Http\SaloonRequest;
-use Sammyjo20\Saloon\Http\SaloonResponse;
-use Sammyjo20\Saloon\Traits\Plugins\CastsToDto;
+use Saloon\Contracts\Response;
+use Saloon\Enums\Method;
+use Saloon\Http\Request;
+use Saloon\Traits\Request\HasConnector;
 
-final class GetPartners extends SaloonRequest
+final class GetPartners extends Request
 {
-    use CastsToDto;
+    use HasConnector;
 
     protected ?string $connector = WisrConnector::class;
 
-    protected ?string $method = Saloon::GET;
+    protected Method $method = Method::GET;
 
     public function __construct(
         private readonly string $partnerCompanyId,
@@ -32,7 +32,7 @@ final class GetPartners extends SaloonRequest
         ];
     }
 
-    public function defineEndpoint(): string
+    public function resolveEndpoint(): string
     {
         return 'partners';
     }
@@ -45,11 +45,11 @@ final class GetPartners extends SaloonRequest
     }
 
     /**
-     * @return Partner[]
+     * @return \App\Lenders\Integrations\Wisr\DataTransferObjects\Partner[]
      */
-    protected function castToDto(SaloonResponse $response): array
+    public function createDtoFromResponse(Response $response): mixed
     {
-        return collect($response->json())
+        return collect(rescue(fn () => $response->json(), fn () => []))
             ->map(fn ($data) => new Partner(...array_values(array_merge($data, [
                 $this->partnerCompanyId,
             ]))))

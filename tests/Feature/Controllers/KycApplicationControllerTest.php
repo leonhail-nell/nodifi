@@ -11,7 +11,7 @@ use App\Nodifi\Enum\Kyc\LookupStatus;
 use App\Nodifi\Enum\Kyc\Source;
 use Laravel\Passport\Passport;
 use Saloon;
-use Sammyjo20\Saloon\Http\MockResponse;
+use Saloon\Http\Faking\MockResponse;
 use Tests\TenantedTestCase;
 
 /**

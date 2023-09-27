@@ -2,11 +2,11 @@
 
 namespace Tests\Feature\LenderIntegrations\Wisr;
 
-use App\Lenders\Integrations\Wisr\DataTransferObjects\Partner;
 use App\Lenders\Integrations\Wisr\Requests\GetPartners;
+use Illuminate\Http\Response;
 use Laravel\Passport\Passport;
-use Sammyjo20\Saloon\Http\MockResponse;
-use Sammyjo20\SaloonLaravel\Saloon;
+use Saloon\Http\Faking\MockResponse;
+use Saloon\Laravel\Saloon;
 use Spatie\Snapshots\MatchesSnapshots;
 use Tests\TenantedTestCase;
 
@@ -23,13 +23,10 @@ class GetPartnersTest extends TenantedTestCase
 
         $response = (new GetPartners(
             partnerCompanyId: config('services.wisr.partner-company-id'),
-            email: 'elliot.bloem@nodifi.com.au'
+            email: 'elliot.bloem@nodifi.test'
         ))->send();
 
-        /** @var Partner $partner */
-        $partner = $response->dto()[0];
-
-        $this->assertMatchesSnapshot($partner);
+        $this->assertMatchesSnapshot($response->dto()[0]);
     }
 
     /** @test */
@@ -41,10 +38,22 @@ class GetPartnersTest extends TenantedTestCase
 
         Passport::actingAs($this->resolveActor('admin'));
 
-        $response = $this->get(route('wisr.partners', ['email' => 'elliot.bloem@nodifi.com.au']));
-
-        $response->assertOk();
+        $response = $this
+            ->get(route('wisr.partners', ['email' => 'elliot.bloem@nodifi.test']))
+            ->assertOk();
 
         $this->assertMatchesSnapshot($response->json());
+    }
+
+    /** @test */
+    public function it_handles_a_failure_in_response()
+    {
+        Saloon::fake([
+            GetPartners::class => MockResponse::make('', Response::HTTP_NOT_FOUND),
+        ]);
+
+        $this->assertEmpty(
+            GetPartners::make('testing', 'elliot.bloem@nodifi.test')->send()->dto()
+        );
     }
 }

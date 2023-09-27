@@ -10,8 +10,8 @@ use App\Nodifi\Enum\Values\LenderSubmissionStatus;
 use Database\Seeders\Tests\Money3ActualApplicationSubmissionTest;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Storage;
-use Sammyjo20\Saloon\Http\MockResponse;
-use Sammyjo20\SaloonLaravel\Facades\Saloon;
+use Saloon\Http\Faking\MockResponse;
+use Saloon\Laravel\Facades\Saloon;
 use Spatie\Enum\Phpunit\EnumAssertions;
 use Tests\TenantedTestCase;
 
@@ -53,7 +53,7 @@ class SubmitApplicationTest extends TenantedTestCase
 
             $this->assertNotEquals('Lender Submission Failed', $response);
         },
-            fn () => $this->markTestSkipped("{$application->lenderSubmissions->last()->lender->name} is likely not responding at this time."),
+            fn () => $this->markTestSkipped('Money3 is likely not responding at this time.'),
             report: false
         );
 

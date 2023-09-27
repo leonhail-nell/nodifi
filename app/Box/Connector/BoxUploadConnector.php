@@ -2,11 +2,9 @@
 
 namespace App\Box\Connector;
 
-use Sammyjo20\Saloon\Http\SaloonConnector;
-
-class BoxUploadConnector extends SaloonConnector
+class BoxUploadConnector extends BoxConnector
 {
-    public function defineBaseUrl(): string
+    public function resolveBaseUrl(): string
     {
         return config('boxapi.upload_url');
     }

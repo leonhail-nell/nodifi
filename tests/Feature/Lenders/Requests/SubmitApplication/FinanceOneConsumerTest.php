@@ -227,7 +227,7 @@ class FinanceOneConsumerTest extends TenantedTestCase
         );
 
         $data = Arr::except(
-            $request->defaultData(),
+            $request->body()->all(),
             [
                 'individuals.0.residential.postal.address',
                 'individuals.1.residential.postal.address',

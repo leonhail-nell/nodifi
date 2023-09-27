@@ -10,8 +10,8 @@ use App\Nodifi\Enum\Kinds\Income as IncomeKind;
 use GuzzleHttp\Psr7\Response;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Testing\TestResponse;
-use Sammyjo20\Saloon\Http\MockResponse;
-use Sammyjo20\SaloonLaravel\Facades\Saloon;
+use Saloon\Http\Faking\MockResponse;
+use Saloon\Laravel\Facades\Saloon;
 use Tests\Concerns\MocksGuzzle;
 use Tests\TenantedTestCase;
 

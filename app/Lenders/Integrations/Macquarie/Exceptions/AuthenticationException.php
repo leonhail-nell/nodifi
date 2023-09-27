@@ -6,13 +6,13 @@ namespace App\Lenders\Integrations\Macquarie\Exceptions;
 
 use App\Lenders\Integrations\Macquarie\Exceptions\Concerns\HasResponseExceptions;
 use Exception;
-use Sammyjo20\Saloon\Http\SaloonResponse;
+use Saloon\Contracts\Response;
 
 class AuthenticationException extends Exception
 {
     use HasResponseExceptions;
 
-    public static function submissionFailed(SaloonResponse $response): static
+    public static function submissionFailed(Response $response): static
     {
         return static::fromResponse(
             'Macquarie authenticate request was not successful',
@@ -20,7 +20,7 @@ class AuthenticationException extends Exception
         );
     }
 
-    public static function unableToAuthenticate(SaloonResponse $response): static
+    public static function unableToAuthenticate(Response $response): static
     {
         return static::fromResponse(
             'Unable to get access_token from Macquarie',

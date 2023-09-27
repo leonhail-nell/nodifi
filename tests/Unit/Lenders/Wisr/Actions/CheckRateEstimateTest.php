@@ -7,8 +7,8 @@ use App\Lenders\Integrations\Wisr\Exceptions\RateEstimateException;
 use Illuminate\Http\Response;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Date;
-use Sammyjo20\Saloon\Http\MockResponse;
-use Sammyjo20\SaloonLaravel\Facades\Saloon;
+use Saloon\Http\Faking\MockResponse;
+use Saloon\Laravel\Facades\Saloon;
 use Tests\Unit\Lenders\Wisr\ApplicationSubmission;
 
 /**

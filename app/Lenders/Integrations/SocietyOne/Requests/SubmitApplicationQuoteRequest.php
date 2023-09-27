@@ -9,10 +9,11 @@ use App\Lenders\Credentials\Credentials;
 use App\Lenders\Integrations\SocietyOne\Connectors\SocietyOneConnector;
 use App\Lenders\Integrations\SocietyOne\DataTransferObjects\SubmitApplicationQuote;
 use App\Lenders\Requests\AuthenticatedLenderRequest;
-use Sammyjo20\Saloon\Constants\Saloon;
-use Sammyjo20\Saloon\Traits\Plugins\HasJsonBody;
+use Saloon\Contracts\Body\HasBody;
+use Saloon\Enums\Method;
+use Saloon\Traits\Body\HasJsonBody;
 
-class SubmitApplicationQuoteRequest extends AuthenticatedLenderRequest implements ShouldTraceRequest
+class SubmitApplicationQuoteRequest extends AuthenticatedLenderRequest implements ShouldTraceRequest, HasBody
 {
     use HasJsonBody;
 
@@ -21,7 +22,7 @@ class SubmitApplicationQuoteRequest extends AuthenticatedLenderRequest implement
     /** @var \App\Lenders\Integrations\SocietyOne\Credentials\SocietyOne */
     protected Credentials $credentials;
 
-    protected ?string $method = Saloon::POST;
+    protected Method $method = Method::POST;
 
     public function defaultHeaders(): array
     {
@@ -32,12 +33,12 @@ class SubmitApplicationQuoteRequest extends AuthenticatedLenderRequest implement
         ];
     }
 
-    public function defineEndpoint(): string
+    public function resolveEndpoint(): string
     {
         return '/get-quote';
     }
 
-    public function payload(): array
+    protected function defaultBody(): array
     {
         return SubmitApplicationQuote::fromModel($this->application)->toArray();
     }

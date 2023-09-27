@@ -9,22 +9,17 @@ use App\Lenders\Integrations\Wisr\Connectors\WisrConnector;
 use App\Lenders\Integrations\Wisr\DataTransferObjects\Response\CheckRateEstimateStatus;
 use App\Lenders\Requests\AuthenticatedLenderRequest;
 use App\Models\Application\LenderSubmission;
-use Sammyjo20\Saloon\Constants\Saloon;
-use Sammyjo20\Saloon\Http\SaloonResponse;
-use Sammyjo20\Saloon\Traits\Plugins\CastsToDto;
-use Sammyjo20\Saloon\Traits\Plugins\HasJsonBody;
+use Saloon\Contracts\Response;
+use Saloon\Enums\Method;
 
 final class CheckRateEstimateStatusRequest extends AuthenticatedLenderRequest
 {
-    use CastsToDto;
-    use HasJsonBody;
-
     protected ?string $connector = WisrConnector::class;
 
     /** @var \App\Lenders\Integrations\Wisr\Credentials\Wisr */
     protected Credentials $credentials;
 
-    protected ?string $method = Saloon::GET;
+    protected Method $method = Method::GET;
 
     public function __construct(
         LenderSubmission $submission,
@@ -33,9 +28,9 @@ final class CheckRateEstimateStatusRequest extends AuthenticatedLenderRequest
         parent::__construct($submission);
     }
 
-    protected function castToDto(SaloonResponse $response): CheckRateEstimateStatus
+    public function createDtoFromResponse(Response $response): mixed
     {
-        return CheckRateEstimateStatus::fromSaloon($response);
+        return rescue(fn () => CheckRateEstimateStatus::fromSaloon($response));
     }
 
     public function defaultHeaders(): array
@@ -46,13 +41,8 @@ final class CheckRateEstimateStatusRequest extends AuthenticatedLenderRequest
         ];
     }
 
-    public function defineEndpoint(): string
+    public function resolveEndpoint(): string
     {
         return "application/{$this->wisrApplicationId}/rateestimate";
-    }
-
-    public function payload(): array
-    {
-        return [];
     }
 }

@@ -228,12 +228,15 @@ jobs:
           SALESFORCE_PASSWORD: '${{secrets.SALESFORCE_PASSWORD}}'
           SALESFORCE_API_CLIENT_ID: '${{secrets.SALESFORCE_API_CLIENT_ID}}'
           SALESFORCE_API_CLIENT_SECRET: ${{secrets.SALESFORCE_API_CLIENT_SECRET}}
+          WESTPAC_API_URL: https://gw-partner.uat1.api.westpac.com.au
           WESTPAC_API_CLIENT_ID: 'test.westpac'
           WESTPAC_API_CLIENT_PASSWORD: 'supersecret'
           WESTPAC_API_USER_ID: 'test.westpac'
           CAPITAL_API_CLIENT_ID: 'test.capital'
           CAPITAL_API_CLIENT_PASSWORD: 'alsosupersecret'
           CAPITAL_API_USER_ID: 'test.capital'
+          BOX_AU_CLIENT_ID: 'test.box.au.client.id'
+          BOX_APP_USER_ID: 'test.box.au.user.id'
         run: |
           sudo apt-get update
           sudo apt-get install wkhtmltopdf -y

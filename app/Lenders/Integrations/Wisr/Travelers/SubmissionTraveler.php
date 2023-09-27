@@ -7,8 +7,8 @@ namespace App\Lenders\Integrations\Wisr\Travelers;
 use App\Models\Application\Application;
 use App\Models\Application\LenderSubmission;
 use App\Nodifi\Concerns\Makeable;
-use Sammyjo20\Saloon\Http\SaloonRequest;
-use Sammyjo20\Saloon\Http\SaloonResponse;
+use Saloon\Contracts\Response;
+use Saloon\Http\Request;
 use Spatie\DataTransferObject\DataTransferObject;
 
 final class SubmissionTraveler
@@ -17,9 +17,9 @@ final class SubmissionTraveler
 
     protected Application $application;
 
-    protected ?SaloonRequest $lastRequest = null;
+    protected ?Request $lastRequest = null;
 
-    protected ?SaloonResponse $lastResponse = null;
+    protected ?Response $lastResponse = null;
 
     protected ?string $wisrApplicationId = null;
 
@@ -36,12 +36,12 @@ final class SubmissionTraveler
         return $this->application;
     }
 
-    public function getLastRequest(): ?SaloonRequest
+    public function getLastRequest(): ?Request
     {
         return $this->lastRequest;
     }
 
-    public function getLastResponse(): ?SaloonResponse
+    public function getLastResponse(): ?Response
     {
         return $this->lastResponse;
     }
@@ -61,7 +61,7 @@ final class SubmissionTraveler
         return $this->wisrOfferId;
     }
 
-    public function sendRequest(SaloonRequest $request): ?DataTransferObject
+    public function sendRequest(Request $request): ?DataTransferObject
     {
         $this->lastRequest = $request;
         $this->lastResponse = $request->send();

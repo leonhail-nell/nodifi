@@ -10,7 +10,7 @@ use App\Lenders\Credentials\Soap\WsSecurityHeaders;
 use App\Lenders\Integrations\Westpac\Connectors\WestpacConnector;
 use App\Lenders\Requests\AuthenticatedLenderRequest;
 use App\Models\Application\LenderSubmission;
-use Sammyjo20\Saloon\Constants\Saloon;
+use Saloon\Enums\Method;
 use Spatie\ArrayToXml\ArrayToXml;
 
 abstract class WestpacSoapRequest extends AuthenticatedLenderRequest implements ShouldTraceRequest
@@ -26,7 +26,7 @@ abstract class WestpacSoapRequest extends AuthenticatedLenderRequest implements 
 
     protected WsSecurityHeaders $header;
 
-    protected ?string $method = Saloon::POST;
+    protected Method $method = Method::POST;
 
     public function __construct(
         LenderSubmission $submission
@@ -42,11 +42,13 @@ abstract class WestpacSoapRequest extends AuthenticatedLenderRequest implements 
     public static function forSubmission(LenderSubmission $submission): self
     {
         return tap(new static($submission), function (WestpacSoapRequest $request) {
-            $request->addConfig('body', $request->defineXMLBody());
+            $request->config()->add('body', $request->defineXmlBody());
         });
     }
 
     abstract public function soapAction(): string;
+
+    abstract public function defaultData(): array;
 
     public function defaultHeaders(): array
     {
@@ -55,7 +57,7 @@ abstract class WestpacSoapRequest extends AuthenticatedLenderRequest implements 
         ];
     }
 
-    public function defineXMLBody(): ?string
+    public function defineXmlBody(): ?string
     {
         return (new ArrayToXml([
             '_attributes' => [

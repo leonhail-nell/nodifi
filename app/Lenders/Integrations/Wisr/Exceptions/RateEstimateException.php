@@ -6,13 +6,13 @@ namespace App\Lenders\Integrations\Wisr\Exceptions;
 
 use App\Lenders\Integrations\Wisr\Exceptions\Concerns\HasResponseExceptions;
 use RuntimeException;
-use Sammyjo20\Saloon\Http\SaloonResponse;
+use Saloon\Contracts\Response;
 
 class RateEstimateException extends RuntimeException
 {
     use HasResponseExceptions;
 
-    public static function applicationNotAllowed(SaloonResponse $response): static
+    public static function applicationNotAllowed(Response $response): static
     {
         return static::fromResponse(
             'Wisr application not permitted to proceed without lender intervention',
@@ -20,7 +20,7 @@ class RateEstimateException extends RuntimeException
         );
     }
 
-    public static function rateEstimateOutcomeTimedOut(SaloonResponse $response): static
+    public static function rateEstimateOutcomeTimedOut(Response $response): static
     {
         return static::fromResponse(
             'Timed out waiting to obtain a Wisr rate estimate outcome',
@@ -33,7 +33,7 @@ class RateEstimateException extends RuntimeException
         return new static('Wisr application not yet ready to provide rate estimate status');
     }
 
-    public static function submissionFailed(SaloonResponse $response): static
+    public static function submissionFailed(Response $response): static
     {
         return static::fromResponse(
             'Wisr rate estimate request was not successful',
@@ -41,7 +41,7 @@ class RateEstimateException extends RuntimeException
         );
     }
 
-    public static function unableToStart(SaloonResponse $response): static
+    public static function unableToStart(Response $response): static
     {
         return static::fromResponse(
             'Unable to start Wisr rate estimate',

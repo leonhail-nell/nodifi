@@ -7,59 +7,48 @@ namespace App\Lenders\Integrations\Money3\Requests;
 use App\Lenders\Contracts\ShouldTraceRequest;
 use App\Lenders\Integrations\Money3\Connectors\Money3Connector;
 use App\Lenders\Integrations\Money3\DataTransferObjects\Response\UploadDocument as UploadDocumentResponse;
-use App\Lenders\Integrations\Money3\DataTransferObjects\SubmitDocument;
 use App\Lenders\Requests\LenderRequest;
 use App\Models\Application\LenderSubmission;
-use Sammyjo20\Saloon\Constants\Saloon;
-use Sammyjo20\Saloon\Http\Auth\TokenAuthenticator;
-use Sammyjo20\Saloon\Http\SaloonResponse;
-use Sammyjo20\Saloon\Interfaces\AuthenticatorInterface;
-use Sammyjo20\Saloon\Traits\Plugins\CastsToDto;
-use Sammyjo20\Saloon\Traits\Plugins\HasMultipartBody;
+use Illuminate\Support\Facades\Storage;
+use Saloon\Contracts\Body\HasBody;
+use Saloon\Contracts\Response;
+use Saloon\Data\MultipartValue;
+use Saloon\Enums\Method;
+use Saloon\Traits\Body\HasMultipartBody;
 
-final class SubmitDocumentRequest extends LenderRequest implements ShouldTraceRequest
+final class SubmitDocumentRequest extends LenderRequest implements ShouldTraceRequest, HasBody
 {
-    use CastsToDto;
     use HasMultipartBody;
 
     protected ?string $connector = Money3Connector::class;
 
-    protected ?string $method = Saloon::POST;
+    protected Method $method = Method::POST;
 
     public function __construct(
         LenderSubmission $submission,
         protected string $path,
-        protected string $loanId
+        protected int $loanId
     ) {
         parent::__construct($submission);
+
+        $this->withTokenAuth(config('services.money-3.secret'));
     }
 
-    protected function castToDto(SaloonResponse $response): UploadDocumentResponse
+    public function createDtoFromResponse(Response $response): mixed
     {
         return UploadDocumentResponse::fromSaloon($response);
     }
 
-    public function getAuthenticator(): ?AuthenticatorInterface
-    {
-        return new TokenAuthenticator(
-            config('services.money-3.secret')
-        );
-    }
-
-    public function defineEndpoint(): string
+    public function resolveEndpoint(): string
     {
         return 'documents';
     }
 
-    public function defaultData(): array
+    protected function defaultBody(): array
     {
-        return SubmitDocument::fromFiles($this->path)
-            ->withLoanId($this->loanId)
-            ->toArray()['files'] ?? [];
-    }
-
-    public function payload(): array
-    {
-        return [];
+        return [
+            new MultipartValue(name: 'file', value: Storage::get($this->path), filename: basename($this->path)),
+            new MultipartValue(name: 'loanId', value: $this->loanId),
+        ];
     }
 }

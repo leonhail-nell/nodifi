@@ -6,18 +6,19 @@ namespace App\Lenders\Integrations\SocietyOne\Requests;
 
 use App\Lenders\Integrations\SocietyOne\Connectors\SocietyOneConnector;
 use App\Lenders\Requests\TestCredentialsRequest as BaseTestCredentialsRequest;
-use Sammyjo20\Saloon\Constants\Saloon;
-use Sammyjo20\Saloon\Traits\Plugins\HasJsonBody;
+use Saloon\Contracts\Body\HasBody;
+use Saloon\Enums\Method;
+use Saloon\Traits\Body\HasJsonBody;
 
-class TestCredentialsRequest extends BaseTestCredentialsRequest
+class TestCredentialsRequest extends BaseTestCredentialsRequest implements HasBody
 {
     use HasJsonBody;
 
     protected ?string $connector = SocietyOneConnector::class;
 
-    protected ?string $method = Saloon::POST;
+    protected Method $method = Method::POST;
 
-    public function defineEndpoint(): string
+    public function resolveEndpoint(): string
     {
         return '/get-rate-estimate';
     }
@@ -31,7 +32,7 @@ class TestCredentialsRequest extends BaseTestCredentialsRequest
         ];
     }
 
-    public function defaultData(): array
+    protected function defaultBody(): array
     {
         return [
             'loan' => [

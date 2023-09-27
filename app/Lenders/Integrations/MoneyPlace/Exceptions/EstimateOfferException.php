@@ -6,13 +6,13 @@ namespace App\Lenders\Integrations\MoneyPlace\Exceptions;
 
 use App\Lenders\Integrations\MoneyPlace\Exceptions\Concerns\HasResponseExceptions;
 use Exception;
-use Sammyjo20\Saloon\Http\SaloonResponse;
+use Saloon\Contracts\Response;
 
 class EstimateOfferException extends Exception
 {
     use HasResponseExceptions;
 
-    public static function submissionFailed(SaloonResponse $response): static
+    public static function submissionFailed(Response $response): static
     {
         return static::fromResponse(
             'Money Place estimate offer request was not successful',
@@ -20,7 +20,7 @@ class EstimateOfferException extends Exception
         );
     }
 
-    public static function unableToEstimate(SaloonResponse $response): static
+    public static function unableToEstimate(Response $response): static
     {
         return static::fromResponse(
             'Unable to estimate Money Place offer',
@@ -28,7 +28,7 @@ class EstimateOfferException extends Exception
         );
     }
 
-    public static function noOffer(SaloonResponse $response): static
+    public static function noOffer(Response $response): static
     {
         $mainError = $response->json('contributing_factors')
             ? 'contributing_factors: '.implode(', ', $response->json('contributing_factors') ?: [])
@@ -40,7 +40,7 @@ class EstimateOfferException extends Exception
         );
     }
 
-    public static function invalidEstimateStatus(SaloonResponse $response): static
+    public static function invalidEstimateStatus(Response $response): static
     {
         $mainError = $response->json('contributing_factors')
             ? 'contributing_factors: '.implode(', ', $response->json('contributing_factors') ?: [])

@@ -16,7 +16,7 @@ use Illuminate\Support\Facades\Date;
 use Illuminate\Testing\TestResponse;
 use Laravel\Passport\Passport;
 use Saloon;
-use Sammyjo20\Saloon\Http\MockResponse;
+use Saloon\Http\Faking\MockResponse;
 use Tests\TenantedTestCase;
 
 /**

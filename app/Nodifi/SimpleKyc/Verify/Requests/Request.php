@@ -4,21 +4,22 @@ declare(strict_types=1);
 
 namespace App\Nodifi\SimpleKyc\Verify\Requests;
 
-use Sammyjo20\Saloon\Constants\Saloon;
-use Sammyjo20\Saloon\Http\Auth\TokenAuthenticator;
-use Sammyjo20\Saloon\Http\SaloonRequest;
-use Sammyjo20\Saloon\Interfaces\AuthenticatorInterface;
-use Sammyjo20\Saloon\Traits\Plugins\CastsToDto;
-use Sammyjo20\Saloon\Traits\Plugins\HasJsonBody;
+use Saloon\Contracts\Authenticator;
+use Saloon\Contracts\Body\HasBody;
+use Saloon\Enums\Method;
+use Saloon\Http\Auth\TokenAuthenticator;
+use Saloon\Http\Request as BaseRequest;
+use Saloon\Traits\Body\HasJsonBody;
+use Saloon\Traits\Request\HasConnector;
 
-abstract class Request extends SaloonRequest
+abstract class Request extends BaseRequest implements HasBody
 {
-    use CastsToDto;
+    use HasConnector;
     use HasJsonBody;
 
     private string $token = '';
 
-    protected ?string $method = Saloon::POST;
+    protected Method $method = Method::POST;
 
     public function setToken(string $token): self
     {
@@ -27,7 +28,7 @@ abstract class Request extends SaloonRequest
         return $this;
     }
 
-    public function defaultAuth(): ?AuthenticatorInterface
+    public function defaultAuth(): ?Authenticator
     {
         return new TokenAuthenticator($this->token);
     }

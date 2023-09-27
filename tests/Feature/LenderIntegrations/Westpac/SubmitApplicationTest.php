@@ -9,8 +9,9 @@ use App\Models\Application\LenderSubmission;
 use App\Nodifi\Enum\Values\ApplicationStage;
 use App\Nodifi\Enum\Values\ApplicationStatus;
 use Database\Seeders\Scenarios;
-use Sammyjo20\Saloon\Http\MockResponse;
-use Sammyjo20\SaloonLaravel\Facades\Saloon;
+use Illuminate\Support\Str;
+use Saloon\Http\Faking\MockResponse;
+use Saloon\Laravel\Facades\Saloon;
 use Spatie\Enum\Phpunit\EnumAssertions;
 use Tests\TenantedTestCase;
 
@@ -20,15 +21,6 @@ use Tests\TenantedTestCase;
  */
 class SubmitApplicationTest extends TenantedTestCase
 {
-    protected function setUp(): void
-    {
-        parent::setUp();
-
-        if (blank(config('services.westpac.url'))) {
-            $this->markTestSkipped('Westpac is not configured to submit applications in this environment.');
-        }
-    }
-
     /**
      * @test
      *
@@ -38,13 +30,18 @@ class SubmitApplicationTest extends TenantedTestCase
      */
     public function it_submits_application_to_westpac(string $seeder)
     {
+        Saloon::fake([
+            SubmitApplicationRequest::class => MockResponse::fixture(
+                'it_submits_application_to_westpac_'.Str::of($seeder)->classBasename()->snake()->toString()
+            ),
+        ]);
+
         $application = $this->seedScenario($seeder);
         $submission = $application->lenderSubmissions()->save(
             LenderSubmission::factory()->activeLender(LenderSlug::from($application->loan->actualLender->slug))->make()
         );
 
         $request = SubmitApplicationRequest::forSubmission($submission);
-
         $response = $request->send();
 
         $this->assertTrue($response->ok());

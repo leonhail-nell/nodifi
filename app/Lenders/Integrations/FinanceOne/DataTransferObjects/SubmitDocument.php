@@ -7,6 +7,7 @@ namespace App\Lenders\Integrations\FinanceOne\DataTransferObjects;
 use App\Models\Application\Application;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
+use Saloon\Data\MultipartValue;
 use Spatie\DataTransferObject\DataTransferObject;
 
 final class SubmitDocument extends DataTransferObject
@@ -15,12 +16,11 @@ final class SubmitDocument extends DataTransferObject
     {
         return collect(Storage::allFiles("files/{$application->guid}"))
             ->filter(fn ($file) => Str::startsWith(basename($file), 'finance-one'))
-            ->map(function (string $path) {
-                return [
-                    'name' => basename($path),
-                    'filename' => basename($path),
-                    'contents' => Storage::get($path),
-                ];
-            })->toArray();
+            ->map(fn (string $path) => new MultipartValue(
+                name: basename($path),
+                value: Storage::get($path),
+                filename: basename($path)
+            ))
+            ->toArray();
     }
 }

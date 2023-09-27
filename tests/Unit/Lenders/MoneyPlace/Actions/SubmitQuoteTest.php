@@ -5,8 +5,8 @@ namespace Tests\Unit\Lenders\MoneyPlace\Actions;
 use App\Lenders\Integrations\MoneyPlace\Actions\ApplicationSubmission\SubmitQuoteApplication;
 use App\Lenders\Integrations\MoneyPlace\Exceptions\QuoteSubmissionException;
 use Illuminate\Http\Response;
-use Sammyjo20\Saloon\Http\MockResponse;
-use Sammyjo20\SaloonLaravel\Facades\Saloon;
+use Saloon\Http\Faking\MockResponse;
+use Saloon\Laravel\Facades\Saloon;
 use Tests\Unit\Lenders\MoneyPlace\ApplicationSubmission;
 
 /**

@@ -6,7 +6,7 @@ namespace App\Nodifi\SimpleKyc\Verify\Requests;
 
 use App\Nodifi\Enum\Kyc\SimpleKyc\ReportType;
 use App\Nodifi\SimpleKyc\Verify\Resources\GetReportResponse;
-use Sammyjo20\Saloon\Http\SaloonResponse;
+use Saloon\Contracts\Response;
 
 class GetReport extends Request
 {
@@ -17,17 +17,17 @@ class GetReport extends Request
     ) {
     }
 
-    public function defineEndpoint(): string
+    public function resolveEndpoint(): string
     {
         return '/get-report';
     }
 
-    protected function castToDto(SaloonResponse $response): GetReportResponse
+    public function createDtoFromResponse(Response $response): mixed
     {
         return GetReportResponse::make($response->json());
     }
 
-    public function defaultData(): array
+    protected function defaultBody(): array
     {
         return [
             'applicationId' => $this->applicationId,

@@ -4,16 +4,20 @@ namespace App\SMS\Requests;
 
 use App\SMS\Connector\MagicSMSConnector;
 use Illuminate\Support\Str;
-use Sammyjo20\Saloon\Http\SaloonRequest;
-use Sammyjo20\Saloon\Traits\Plugins\HasJsonBody;
+use Saloon\Contracts\Body\HasBody;
+use Saloon\Enums\Method;
+use Saloon\Http\Request;
+use Saloon\Traits\Body\HasJsonBody;
+use Saloon\Traits\Request\HasConnector;
 
-class SendSMSRequest extends SaloonRequest
+class SendSMSRequest extends Request implements HasBody
 {
+    use HasConnector;
     use HasJsonBody;
 
     protected ?string $connector = MagicSMSConnector::class;
 
-    protected ?string $method = 'POST';
+    protected Method $method = Method::POST;
 
     public function __construct(
         private readonly string $to,
@@ -29,12 +33,12 @@ class SendSMSRequest extends SaloonRequest
         ];
     }
 
-    public function defineEndpoint(): string
+    public function resolveEndpoint(): string
     {
         return '/sms/send';
     }
 
-    public function defaultData(): array
+    protected function defaultBody(): array
     {
         return [
             'mobile_number' => Str::of($this->to)->toMobileNumber()->toString(),

@@ -15,24 +15,18 @@ use App\Nodifi\Enum\Values\Lookups\Plenti\OwnershipStatus;
 use App\Nodifi\Enum\Values\Lookups\Plenti\Purpose;
 use App\Nodifi\Support\OriginationFee;
 use Illuminate\Validation\Rule;
-use Sammyjo20\Saloon\Constants\Saloon;
-use Sammyjo20\Saloon\Http\SaloonResponse;
-use Sammyjo20\Saloon\Traits\Plugins\CastsToDto;
-use Sammyjo20\Saloon\Traits\Plugins\HasJsonBody;
+use Saloon\Contracts\Body\HasBody;
+use Saloon\Contracts\Response;
+use Saloon\Enums\Method;
+use Saloon\Traits\Body\HasJsonBody;
 
-class RunQuoteRequest extends LenderQuoteRequest implements ShouldTraceRequest
+class RunQuoteRequest extends LenderQuoteRequest implements ShouldTraceRequest, HasBody
 {
-    use CastsToDto;
     use HasJsonBody;
 
     protected ?string $connector = PlentiConnector::class;
 
-    protected ?string $method = Saloon::POST;
-
-    public function defaultData(): array
-    {
-        return $this->payload();
-    }
+    protected Method $method = Method::POST;
 
     public function defaultHeaders(): array
     {
@@ -46,19 +40,19 @@ class RunQuoteRequest extends LenderQuoteRequest implements ShouldTraceRequest
         ];
     }
 
-    public function defineEndpoint(): string
+    public function resolveEndpoint(): string
     {
         return '/FinanceQuote/application/quote';
     }
 
-    protected function castToDto(SaloonResponse $response): RunQuoteResponse
+    public function createDtoFromResponse(Response $response): mixed
     {
         return RunQuoteResponse::fromPlenti($response->json(), [
             'term' => $this->application->loan->requested_term_months,
         ]);
     }
 
-    protected function payload(): array
+    protected function defaultBody(): array
     {
         $primaryApplicant = $this->application->primaryApplicant();
         $income = $primaryApplicant->incomes()->firstWhere('income_situation', 'Current');

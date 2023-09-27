@@ -5,8 +5,8 @@ namespace Tests\Feature\Api\Contracts\Services;
 use App\Models\Application\Connector;
 use App\Models\Application\ConnectorType;
 use Laravel\Passport\Passport;
-use Sammyjo20\Saloon\Http\MockResponse;
-use Sammyjo20\SaloonLaravel\Facades\Saloon;
+use Saloon\Http\Faking\MockResponse;
+use Saloon\Laravel\Facades\Saloon;
 use Tests\TenantedTestCase;
 
 class LenderApiConnectorServiceTest extends TenantedTestCase

@@ -10,19 +10,18 @@ use App\Lenders\Integrations\MoneyPlace\DataTransferObjects\Response\UpdateEstim
 use App\Lenders\Integrations\MoneyPlace\DataTransferObjects\UpdateEstimateOffer;
 use App\Lenders\Requests\LenderRequest;
 use App\Models\Application\LenderSubmission;
-use Sammyjo20\Saloon\Constants\Saloon;
-use Sammyjo20\Saloon\Http\SaloonResponse;
-use Sammyjo20\Saloon\Traits\Plugins\CastsToDto;
-use Sammyjo20\Saloon\Traits\Plugins\HasJsonBody;
+use Saloon\Contracts\Body\HasBody;
+use Saloon\Contracts\Response;
+use Saloon\Enums\Method;
+use Saloon\Traits\Body\HasJsonBody;
 
-final class UpdateEstimateOfferApplication extends LenderRequest implements ShouldTraceRequest
+final class UpdateEstimateOfferApplication extends LenderRequest implements ShouldTraceRequest, HasBody
 {
-    use CastsToDto;
     use HasJsonBody;
 
     protected ?string $connector = MoneyPlaceConnector::class;
 
-    protected ?string $method = Saloon::POST;
+    protected Method $method = Method::POST;
 
     public function __construct(
         LenderSubmission $submission,
@@ -31,7 +30,7 @@ final class UpdateEstimateOfferApplication extends LenderRequest implements Shou
         parent::__construct($submission);
     }
 
-    protected function castToDto(SaloonResponse $response): UpdateEstimateOfferApplicationResponse
+    public function createDtoFromResponse(Response $response): mixed
     {
         return UpdateEstimateOfferApplicationResponse::fromSaloon($response);
     }
@@ -43,12 +42,12 @@ final class UpdateEstimateOfferApplication extends LenderRequest implements Shou
         ];
     }
 
-    public function defineEndpoint(): string
+    public function resolveEndpoint(): string
     {
         return 'estimate/update';
     }
 
-    public function payload(): array
+    protected function defaultBody(): array
     {
         return UpdateEstimateOffer::fromApplication($this->application)
             ->withPartnerCode(config('services.money-place.partner-code'))

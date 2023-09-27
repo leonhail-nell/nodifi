@@ -5,8 +5,8 @@ namespace Tests\Unit\Lenders\Wisr\Actions;
 use App\Lenders\Integrations\Wisr\Actions\ApplicationSubmission\SubmitLoanApplication;
 use App\Lenders\Integrations\Wisr\Exceptions\LoanApplicationException;
 use Illuminate\Http\Response;
-use Sammyjo20\Saloon\Http\MockResponse;
-use Sammyjo20\SaloonLaravel\Facades\Saloon;
+use Saloon\Http\Faking\MockResponse;
+use Saloon\Laravel\Facades\Saloon;
 use Tests\Unit\Lenders\Wisr\ApplicationSubmission;
 
 /**

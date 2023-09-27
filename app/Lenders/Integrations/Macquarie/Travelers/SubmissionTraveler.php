@@ -8,8 +8,8 @@ use App\Lenders\Integrations\Macquarie\DataTransferObjects\Response\Quote;
 use App\Models\Application\Application;
 use App\Models\Application\LenderSubmission;
 use App\Nodifi\Concerns\Makeable;
-use Sammyjo20\Saloon\Http\SaloonRequest;
-use Sammyjo20\Saloon\Http\SaloonResponse;
+use Saloon\Contracts\Response;
+use Saloon\Http\Request;
 use Spatie\DataTransferObject\DataTransferObject;
 
 final class SubmissionTraveler
@@ -18,9 +18,9 @@ final class SubmissionTraveler
 
     protected Application $application;
 
-    protected ?SaloonRequest $lastRequest = null;
+    protected ?Request $lastRequest = null;
 
-    protected ?SaloonResponse $lastResponse = null;
+    protected ?Response $lastResponse = null;
 
     protected ?string $macquarieApplicationId = null;
 
@@ -39,12 +39,12 @@ final class SubmissionTraveler
         return $this->application;
     }
 
-    public function getLastRequest(): ?SaloonRequest
+    public function getLastRequest(): ?Request
     {
         return $this->lastRequest;
     }
 
-    public function getLastResponse(): ?SaloonResponse
+    public function getLastResponse(): ?Response
     {
         return $this->lastResponse;
     }
@@ -69,12 +69,12 @@ final class SubmissionTraveler
         return $this->macquarieQuote;
     }
 
-    public function sendRequest(SaloonRequest $request): ?DataTransferObject
+    public function sendRequest(Request $request): ?DataTransferObject
     {
         $this->lastRequest = $request;
         $this->lastResponse = $request->send();
 
-        return $this->lastResponse->dto();
+        return rescue(fn () => $this->lastResponse->dto());
     }
 
     public function setMacquarieApplicationId(string $id): void

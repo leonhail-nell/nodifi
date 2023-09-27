@@ -14,9 +14,9 @@ class SubmitApplicationRequest extends WestpacSoapRequest
 {
     protected ?string $response = SendApplicationRequestResponse::class;
 
-    protected function payload(): array
+    public function resolveEndpoint(): string
     {
-        return [];
+        return '/ptr/partner/vendor/westpac/equipfinprodsrvcelgbltyassmnt/v1';
     }
 
     public function defaultData(): array

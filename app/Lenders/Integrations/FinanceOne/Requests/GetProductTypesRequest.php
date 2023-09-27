@@ -7,10 +7,11 @@ namespace App\Lenders\Integrations\FinanceOne\Requests;
 use App\Lenders\Credentials\Credentials;
 use App\Lenders\Integrations\FinanceOne\Connectors\FinanceOneConnector;
 use App\Lenders\Requests\TestCredentialsRequest;
-use Sammyjo20\Saloon\Constants\Saloon;
-use Sammyjo20\Saloon\Traits\Plugins\HasJsonBody;
+use Saloon\Contracts\Body\HasBody;
+use Saloon\Enums\Method;
+use Saloon\Traits\Body\HasJsonBody;
 
-final class GetProductTypesRequest extends TestCredentialsRequest
+final class GetProductTypesRequest extends TestCredentialsRequest implements HasBody
 {
     use HasJsonBody;
 
@@ -19,7 +20,7 @@ final class GetProductTypesRequest extends TestCredentialsRequest
 
     protected ?string $connector = FinanceOneConnector::class;
 
-    protected ?string $method = Saloon::GET;
+    protected Method $method = Method::GET;
 
     public function defaultQuery(): array
     {
@@ -28,7 +29,7 @@ final class GetProductTypesRequest extends TestCredentialsRequest
         ];
     }
 
-    public function defineEndpoint(): string
+    public function resolveEndpoint(): string
     {
         return 'products';
     }

@@ -10,16 +10,15 @@ use App\Lenders\Integrations\Money3\Connectors\Money3Connector;
 use App\Lenders\Integrations\Money3\DataTransferObjects\Response\SubmitLoanApplication;
 use App\Lenders\Integrations\Money3\DataTransferObjects\SubmitApplication;
 use App\Lenders\Requests\AuthenticatedLenderRequest;
-use Sammyjo20\Saloon\Constants\Saloon;
-use Sammyjo20\Saloon\Http\Auth\TokenAuthenticator;
-use Sammyjo20\Saloon\Http\SaloonResponse;
-use Sammyjo20\Saloon\Interfaces\AuthenticatorInterface;
-use Sammyjo20\Saloon\Traits\Plugins\CastsToDto;
-use Sammyjo20\Saloon\Traits\Plugins\HasJsonBody;
+use Saloon\Contracts\Authenticator;
+use Saloon\Contracts\Body\HasBody;
+use Saloon\Contracts\Response;
+use Saloon\Enums\Method;
+use Saloon\Http\Auth\TokenAuthenticator;
+use Saloon\Traits\Body\HasJsonBody;
 
-final class SubmitApplicationRequest extends AuthenticatedLenderRequest implements ShouldTraceRequest
+final class SubmitApplicationRequest extends AuthenticatedLenderRequest implements ShouldTraceRequest, HasBody
 {
-    use CastsToDto;
     use HasJsonBody;
 
     protected ?string $connector = Money3Connector::class;
@@ -27,26 +26,26 @@ final class SubmitApplicationRequest extends AuthenticatedLenderRequest implemen
     /** @var \App\Lenders\Integrations\Money3\Credentials\Money3 */
     protected Credentials $credentials;
 
-    protected ?string $method = Saloon::POST;
+    protected Method $method = Method::POST;
 
-    protected function castToDto(SaloonResponse $response): SubmitLoanApplication
+    public function createDtoFromResponse(Response $response): mixed
     {
         return SubmitLoanApplication::fromSaloon($response);
     }
 
-    public function getAuthenticator(): ?AuthenticatorInterface
+    public function getAuthenticator(): ?Authenticator
     {
         return new TokenAuthenticator(
             config('services.money-3.secret')
         );
     }
 
-    public function defineEndpoint(): string
+    public function resolveEndpoint(): string
     {
         return 'loans';
     }
 
-    public function payload(): array
+    protected function defaultBody(): array
     {
         return SubmitApplication::fromModel($this->application)
             ->withBroker($this->application->userConnector, $this->credentials)

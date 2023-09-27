@@ -46,7 +46,7 @@ class Money3Test extends TenantedTestCase
         $request = new SubmitApplicationRequest($application->lenderSubmission);
 
         $data = Arr::except(
-            $request->defaultData(),
+            $request->body()->all(),
             [
                 'brokerLoanReferenceId',
                 'applicants.0.id',

@@ -10,10 +10,11 @@ use App\Lenders\Integrations\SocietyOne\Connectors\SocietyOneConnector;
 use App\Lenders\Integrations\SocietyOne\DataTransferObjects\SubmitApplication;
 use App\Lenders\Requests\AuthenticatedLenderRequest;
 use App\Models\Application\LenderSubmission;
-use Sammyjo20\Saloon\Constants\Saloon;
-use Sammyjo20\Saloon\Traits\Plugins\HasJsonBody;
+use Saloon\Contracts\Body\HasBody;
+use Saloon\Enums\Method;
+use Saloon\Traits\Body\HasJsonBody;
 
-class SubmitApplicationRequest extends AuthenticatedLenderRequest implements ShouldTraceRequest
+class SubmitApplicationRequest extends AuthenticatedLenderRequest implements ShouldTraceRequest, HasBody
 {
     use HasJsonBody;
 
@@ -22,7 +23,7 @@ class SubmitApplicationRequest extends AuthenticatedLenderRequest implements Sho
     /** @var \App\Lenders\Integrations\SocietyOne\Credentials\SocietyOne */
     protected Credentials $credentials;
 
-    protected ?string $method = Saloon::POST;
+    protected Method $method = Method::POST;
 
     public function __construct(
         LenderSubmission $submission,
@@ -40,12 +41,12 @@ class SubmitApplicationRequest extends AuthenticatedLenderRequest implements Sho
         ];
     }
 
-    public function defineEndpoint(): string
+    public function resolveEndpoint(): string
     {
         return '/submit-application';
     }
 
-    public function payload(): array
+    protected function defaultBody(): array
     {
         return SubmitApplication::fromModel(
             $this->application,

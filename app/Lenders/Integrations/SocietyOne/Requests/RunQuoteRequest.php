@@ -14,19 +14,18 @@ use App\Lenders\Requests\LenderQuoteRequest;
 use App\Models\Application\ConnectorType;
 use App\Models\Application\Person;
 use Illuminate\Validation\Rule;
-use Sammyjo20\Saloon\Constants\Saloon;
-use Sammyjo20\Saloon\Http\SaloonResponse;
-use Sammyjo20\Saloon\Traits\Plugins\CastsToDto;
-use Sammyjo20\Saloon\Traits\Plugins\HasJsonBody;
+use Saloon\Contracts\Body\HasBody;
+use Saloon\Contracts\Response;
+use Saloon\Enums\Method;
+use Saloon\Traits\Body\HasJsonBody;
 
-class RunQuoteRequest extends LenderQuoteRequest implements ShouldTraceRequest
+class RunQuoteRequest extends LenderQuoteRequest implements ShouldTraceRequest, HasBody
 {
-    use CastsToDto;
     use HasJsonBody;
 
     protected ?string $connector = SocietyOneConnector::class;
 
-    protected ?string $method = Saloon::POST;
+    protected Method $method = Method::POST;
 
     public function defaultHeaders(): array
     {
@@ -42,17 +41,12 @@ class RunQuoteRequest extends LenderQuoteRequest implements ShouldTraceRequest
         ];
     }
 
-    public function defaultData(): array
-    {
-        return $this->payload();
-    }
-
-    public function defineEndpoint(): string
+    public function resolveEndpoint(): string
     {
         return '/get-rate-estimate';
     }
 
-    protected function castToDto(SaloonResponse $response): RunQuoteResponse
+    public function createDtoFromResponse(Response $response): mixed
     {
         return RunQuoteResponse::fromSocietyOne($response->json());
     }
@@ -62,7 +56,7 @@ class RunQuoteRequest extends LenderQuoteRequest implements ShouldTraceRequest
         return (float) min(990, $requestedBrokerFee ?: 0);
     }
 
-    protected function payload(): array
+    protected function defaultBody(): array
     {
         $applicant = $this->applicant();
         $occupancy = $this->occupancy($applicant);

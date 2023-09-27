@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace App\Lenders\Integrations\Pepper\DataTransferObjects\Commercial;
 
-use Sammyjo20\Saloon\Http\SaloonResponse;
+use Saloon\Contracts\Response;
 use Spatie\DataTransferObject\DataTransferObject;
 
 class SubmitApplicationResponse extends DataTransferObject
@@ -13,7 +13,7 @@ class SubmitApplicationResponse extends DataTransferObject
 
     public string $requestId;
 
-    public static function fromSaloonResponse(SaloonResponse $response): static
+    public static function fromResponse(Response $response): static
     {
         return new static([
             'applicationNo' => (string) $response->json('application.applicationNo'),

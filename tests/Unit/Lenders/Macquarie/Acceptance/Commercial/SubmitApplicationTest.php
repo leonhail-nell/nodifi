@@ -46,6 +46,8 @@ final class SubmitApplicationTest extends ActualSubmissionTest
     /** @test */
     public function it_can_submit_motor_vehicle_as_solve_trader_with_abn(): void
     {
+        $this->setupFake(__FUNCTION__);
+
         $purchase = $this->application->purchases->first();
 
         $this->assertSame((string) Condition::new(), $purchase->condition);
@@ -60,6 +62,8 @@ final class SubmitApplicationTest extends ActualSubmissionTest
     /** @test */
     public function it_can_submit_motor_vehicle_as_solve_trader_without_abn(): void
     {
+        $this->setupFake(__FUNCTION__);
+
         $purchase = $this->application->purchases->first();
         $loan = $this->application->loan;
         $loan->update([
@@ -83,6 +87,8 @@ final class SubmitApplicationTest extends ActualSubmissionTest
     /** @test */
     public function it_can_submit_partnership_application_with_two_partners(): void
     {
+        $this->setupFake(__FUNCTION__);
+
         $this->application->primaryBusiness()->update([
             'kind_id' => (string) BusinessKind::partnership(),
         ]);
@@ -166,6 +172,8 @@ final class SubmitApplicationTest extends ActualSubmissionTest
     /** @test */
     public function it_can_submit_partnership_application_with_company_partner(): void
     {
+        $this->setupFake(__FUNCTION__);
+
         $business = $this->application->primaryBusiness();
         $business->update([
             'kind_id' => (string) BusinessKind::partnership(),
@@ -194,6 +202,8 @@ final class SubmitApplicationTest extends ActualSubmissionTest
     /** @test */
     public function it_can_submit_trust_company_with_trustee_directors(): void
     {
+        $this->setupFake(__FUNCTION__);
+
         $business = $this->application->primaryBusiness();
         $business->update([
             'kind_id' => (string) BusinessKind::trust(),
@@ -213,6 +223,8 @@ final class SubmitApplicationTest extends ActualSubmissionTest
     /** @test */
     public function it_can_submit_trust_with_individual_trustee(): void
     {
+        $this->setupFake(__FUNCTION__);
+
         $business = $this->application->primaryBusiness();
         $business->update([
             'kind_id' => (string) BusinessKind::trust(),
@@ -228,6 +240,8 @@ final class SubmitApplicationTest extends ActualSubmissionTest
     /** @test */
     public function it_can_submit_company_with_directors_and_beneficial_ownners(): void
     {
+        $this->setupFake(__FUNCTION__);
+
         $secondDirectorPerson = $this->application->people()->save(
             Person::factory()->primaryPerson()->create([
                 'date_of_birth' => Date::parse('1986-11-10'),
@@ -307,6 +321,8 @@ final class SubmitApplicationTest extends ActualSubmissionTest
     /** @test */
     public function it_can_submit_new_motor_vehicle_with_nvic(): void
     {
+        $this->setupFake(__FUNCTION__);
+
         $purchase = $this->application->purchases->first();
 
         $purchase->update([
