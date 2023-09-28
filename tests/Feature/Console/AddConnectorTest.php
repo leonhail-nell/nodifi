@@ -16,6 +16,7 @@ use Tests\TestCase;
 
 /**
  * @group Slow
+ * @group Lenders
  * @group LenderConnectors
  */
 class AddConnectorTest extends TestCase
