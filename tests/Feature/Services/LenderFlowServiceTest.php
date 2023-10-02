@@ -375,6 +375,42 @@ class LenderFlowServiceTest extends TenantedTestCase
             ]);
     }
 
+    /**
+     * @test
+     */
+    public function it_handles_assister_application_with_no_lender(): void
+    {
+        Event::fake(TriggeredService::class);
+
+        Passport::actingAs($actor = $this->resolveActor('admin'));
+
+        $application = Application::factory()
+            ->consumerIndividual()
+            ->targetAssister()
+            ->withLoanSelectedLenderPlentiAsset()
+            ->create([
+                'owner_user_id' => $actor->id,
+            ]);
+
+        Connector::factory()->active()->plentiSecured()->create([
+            'owner_user_id' => $actor->id,
+        ]);
+
+        $this
+            ->postJson(route('run-service', 'lender-flow'), [
+                'application' => $application->guid,
+            ])
+            ->assertStatus(422)
+            ->assertJson([
+                'message' => CredentialsException::noLenderSelected()->getMessage(),
+            ]);
+
+        Event::assertDispatched(
+            TriggeredService::class,
+            fn (TriggeredService $event) => $event->eventName === 'run.lenderFlow'
+        );
+    }
+
     public function applicationTargetProvider(): iterable
     {
         yield 'Assister' => ['target-assister'];

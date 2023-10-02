@@ -172,6 +172,11 @@ abstract class Credentials implements Arrayable, Jsonable, Stringable
             return static::$connector->settings;
         }
 
+        throw_if(
+            is_null($application->loan->actualLender),
+            CredentialsException::noLenderSelected(),
+        );
+
         return static::defaultFor($application->loan->actualLender->slug, $application->loan->isSecured());
     }
 
