@@ -3,6 +3,7 @@
 namespace Tests\Unit\Enum;
 
 use App\Nodifi\Enum\Kinds\Income;
+use App\Nodifi\Enum\Values\EmploymentJobStatus;
 use Tests\TestCase;
 
 class IncomeTest extends TestCase
@@ -15,6 +16,69 @@ class IncomeTest extends TestCase
     public function it_identifies_property_income(callable $kind, bool $expected): void
     {
         $this->assertSame($expected, $kind()->isProperty());
+    }
+
+    /**
+     * @test
+     *
+     * @dataProvider constructsFromEmploymentJobStatusProvider
+     */
+    public function it_constructs_from_employment_job_status($expected, $employmentJobStatus): void
+    {
+        $this->assertEquals($expected(), Income::fromEmploymentJobStatus($employmentJobStatus()));
+    }
+
+    public function constructsFromEmploymentJobStatusProvider(): iterable
+    {
+        yield [
+            fn () => Income::PAYGEmployment(),
+            fn () => EmploymentJobStatus::fullTime(),
+        ];
+
+        yield [
+            fn () => Income::PAYGEmployment(),
+            fn () => EmploymentJobStatus::partTime(),
+        ];
+
+        yield [
+            fn () => Income::PAYGEmployment(),
+            fn () => EmploymentJobStatus::casual(),
+        ];
+
+        yield [
+            fn () => Income::PAYGEmployment(),
+            fn () => EmploymentJobStatus::contract(),
+        ];
+
+        yield [
+            fn () => Income::selfEmployed(),
+            fn () => EmploymentJobStatus::selfEmployedSoleTrader(),
+        ];
+
+        yield [
+            fn () => Income::selfEmployed(),
+            fn () => EmploymentJobStatus::selfEmployedCompany(),
+        ];
+
+        yield [
+            fn () => Income::selfEmployed(),
+            fn () => EmploymentJobStatus::selfEmployedOther(),
+        ];
+
+        yield [
+            fn () => Income::noIncome(),
+            fn () => EmploymentJobStatus::notGainFullyEmployed(),
+        ];
+
+        yield [
+            fn () => Income::otherIncome(),
+            fn () => EmploymentJobStatus::otherIncome(),
+        ];
+
+        yield 'Null' => [
+            fn () => Income::otherIncome(),
+            fn () => null,
+        ];
     }
 
     public function propertyIncomeProvider(): iterable

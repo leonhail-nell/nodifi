@@ -7,6 +7,7 @@ namespace Tests\Browser;
 use App\Models\Application\Application;
 use App\User;
 use Laravel\Dusk\Browser;
+use Tests\Browser\Components\ApplicationActions;
 use Tests\Browser\Pages\ApplicationPeoplePage;
 use Tests\Browser\Pages\ApplicationRolesPage;
 use Tests\TenantedDuskTestCase;

@@ -2,6 +2,7 @@
 
 namespace App\Nodifi\Enum\Kinds;
 
+use App\Nodifi\Enum\Values\EmploymentJobStatus;
 use App\TypeScriptTransformer\AsConstEnumTransformer;
 use Spatie\TypeScriptTransformer\Attributes\TypeScript;
 use Spatie\TypeScriptTransformer\Attributes\TypeScriptTransformer;
@@ -72,6 +73,21 @@ use Spatie\TypeScriptTransformer\Attributes\TypeScriptTransformer;
 #[TypeScriptTransformer(AsConstEnumTransformer::class)]
 class Income extends Kind
 {
+    public static function fromEmploymentJobStatus(?EmploymentJobStatus $employmentJobStatus): self
+    {
+        return match ($employmentJobStatus) {
+            EmploymentJobStatus::fullTime() => static::PAYGEmployment(),
+            EmploymentJobStatus::partTime() => static::PAYGEmployment(),
+            EmploymentJobStatus::casual() => static::PAYGEmployment(),
+            EmploymentJobStatus::contract() => static::PAYGEmployment(),
+            EmploymentJobStatus::selfEmployedSoleTrader() => static::selfEmployed(),
+            EmploymentJobStatus::selfEmployedCompany() => static::selfEmployed(),
+            EmploymentJobStatus::selfEmployedOther() => static::selfEmployed(),
+            EmploymentJobStatus::notGainFullyEmployed() => static::noIncome(),
+            default => static::otherIncome()
+        };
+    }
+
     public function isProperty(): bool
     {
         return in_array($this->value, [

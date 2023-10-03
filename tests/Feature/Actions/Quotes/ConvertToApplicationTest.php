@@ -137,6 +137,7 @@ class ConvertToApplicationTest extends TenantedTestCase
         ]));
 
         $this->assertMatchesSnapshot($application->incomes->first()->only([
+            'kind_id',
             'income_situation',
             'employment_job_status',
             'start_date',

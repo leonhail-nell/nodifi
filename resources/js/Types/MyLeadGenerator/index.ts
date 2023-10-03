@@ -163,16 +163,24 @@ export const ResidentialSituation: Record<ResidentialSituationKeys, App.Nodifi.E
 
 export type ResidentialSituationType = keyof typeof ResidentialSituation;
 
-export type EmploymentJobStatusKeys = 'FullTime' | 'PartTime' | 'SoleTrader' | 'Casual';
-
-export const EmploymentJobStatus: Record<EmploymentJobStatusKeys, App.Nodifi.Enum.Values.EmploymentJobStatus> = {
-  FullTime: 'Full-Time',
-  PartTime: 'Part-Time',
-  SoleTrader: 'Self-Employed - Sole-Trader',
-  Casual: 'Casual',
+export const EmploymentType = {
+  PAYG: 'PAYG',
+  SelfEmployed: 'Self Employed',
+  Other: 'Other',
 } as const;
 
-export type EmploymentJobStatusType = keyof typeof EmploymentJobStatus;
+export const PayGEmploymentType: { [key: string]: App.Nodifi.Enum.Values.EmploymentJobStatus } = {
+  FullTime: 'Full-Time',
+  PartTime: 'Part-Time',
+  Casual: 'Casual',
+  Contract: 'Contract',
+} as const;
+
+export const SelfEmployedEmploymentType: { [key: string]: App.Nodifi.Enum.Values.EmploymentJobStatus } = {
+  SoleTrader: 'Self-Employed - Sole-Trader',
+  Company: 'Self-Employed - Company',
+  Other: 'Self-Employed - Other',
+} as const;
 
 export type CreditStatusKeys = 'NoInfringements' | 'PaidInfringements' | 'UnpaidInfringements';
 

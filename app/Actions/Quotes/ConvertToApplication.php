@@ -63,6 +63,9 @@ class ConvertToApplication
         ]);
 
         $income = $application->incomes()->forceCreate([
+            'kind_id' => Kinds\Income::fromEmploymentJobStatus(
+                Values\EmploymentJobStatus::tryFrom($quoteSetting->employment_type)
+            ),
             'income_situation' => Values\IncomeSituation::current(),
             'employment_job_status' => $quoteSetting->employment_type,
             'start_date' => $quoteSetting->term_current_employment,
