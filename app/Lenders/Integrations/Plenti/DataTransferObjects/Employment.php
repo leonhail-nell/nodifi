@@ -43,8 +43,8 @@ class Employment extends PlentiSubmitApplicationRequest
             'employer' => $income->employer_name ?: 'N/A',
             'industry' => Industry::fromIncome($income),
             'occupation' => Occupation::fromIncome($income),
-            'years' => $income->years ?: 0,
-            'months' => $income->months ?: 0,
+            'years' => static::termYears($income),
+            'months' => static::termMonths($income),
             'isCurrent' => $income->isCurrent(),
         ]);
     }
@@ -58,6 +58,16 @@ class Employment extends PlentiSubmitApplicationRequest
             'type' => (string) $this->type,
             'years' => (string) $this->years,
         ]);
+    }
+
+    private static function termYears(Income $income): int
+    {
+        return $income->years >= 25 ? 24 : $income->years;
+    }
+
+    private static function termMonths(Income $income): int
+    {
+        return $income->years >= 25 ? 11 : $income->months;
     }
 
     protected static function rules(): array

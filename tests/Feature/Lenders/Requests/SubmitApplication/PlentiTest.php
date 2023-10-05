@@ -2,6 +2,7 @@
 
 namespace Tests\Feature\Lenders\Requests\SubmitApplication;
 
+use App\Lenders\Integrations\Plenti\DataTransferObjects\Employment;
 use App\Lenders\Integrations\Plenti\Requests\SubmitApplicationRequest;
 use App\Models\Application\Application;
 use App\Models\Application\Expense;
@@ -15,6 +16,7 @@ use App\Nodifi\Enum\Values\ResidentialSituation;
 use App\Nodifi\Enum\Values\State;
 use Database\Seeders\Tests\SubmittableConsumerApplicationsTestSeeder;
 use Illuminate\Support\Carbon;
+use Illuminate\Support\Facades\Date;
 use Illuminate\Support\Facades\Storage;
 use Spatie\Snapshots\MatchesSnapshots;
 use Tests\Concerns\HasPayloads;
@@ -374,6 +376,34 @@ class PlentiTest extends TenantedTestCase
         $this->assertSame('SA', data_get($request->body()->all(), 'Application.address.previousAddress.state'));
     }
 
+    /**
+     * @test
+     *
+     * @dataProvider yearsProvider
+     */
+    public function it_correctly_sets_employment_years_and_months(
+        string $date,
+        int $expectedYears,
+        int $expectedMonths,
+    ): void {
+        Date::setTestNow('2023-09-25');
+
+        $application = Application::firstWhere('guid', SubmittableConsumerApplicationsTestSeeder::APPLICATION_SECURED_PLENTI);
+        $application->businesses()->delete();
+        $application->primaryApplicant()->incomes()->delete();
+
+        $application->primaryApplicant()->incomes()->save(
+            Income::factory()->currentPaygEmployment()->make([
+                'start_date' => $date,
+            ])
+        )->application()->associate($application)->save();
+
+        $employment = Employment::fromModel($application->primaryApplicant()->incomes->first());
+
+        $this->assertSame($expectedYears, $employment->years);
+        $this->assertSame($expectedMonths, $employment->months);
+    }
+
     private function requestFromApplication(Application $application)
     {
         $request = new SubmitApplicationRequest($application->lenderSubmission);
@@ -468,5 +498,14 @@ class PlentiTest extends TenantedTestCase
         yield 'Defaults to 35% if Balloon is null' => [48, null, 10000, 35];
 
         yield 'Defaults to 35% if Balloon > 50' => [60, 10000, 20000, 35];
+    }
+
+    public function yearsProvider(): iterable
+    {
+        yield '< 25 years' => ['2015-03-01', 8, 6];
+
+        yield 'exactly 25 years' => ['1998-09-25', 24, 11];
+
+        yield '> 25 years' => ['1997-03-01', 24, 11];
     }
 }
