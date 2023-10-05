@@ -175,7 +175,7 @@ function onClickRecalculate() {
               <div>
                 <div class="nd-my-4">
                   <div class="nd-mb-1 nd-text-sm nd-font-thin nd-tracking-wide">Interest Rate</div>
-                  <div class="nd-mb-1 nd-font-light">{{ data.interestRate }}%</div>
+                  <div class="nd-mb-1 nd-font-light">{{ data.customerRate }}%</div>
                 </div>
                 <div class="nd-my-4">
                   <div class="nd-mb-1 nd-text-sm nd-font-thin nd-tracking-wide">Comparison Rate</div>
