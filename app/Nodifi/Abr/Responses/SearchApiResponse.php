@@ -6,13 +6,10 @@ namespace App\Nodifi\Abr\Responses;
 
 use Saloon\Contracts\Response;
 use Spatie\LaravelData\Data;
-use Spatie\LaravelData\DataCollection;
 use Vyuldashev\XmlToArray\XmlToArray;
 
 abstract class SearchApiResponse extends Data
 {
-    public DataCollection $results;
-
     abstract public static function fromAbr(Response $response): SearchApiResponse;
 
     protected static function extractResults(Response $response, string $key): array

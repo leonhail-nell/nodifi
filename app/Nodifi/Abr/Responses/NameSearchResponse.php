@@ -6,11 +6,12 @@ namespace App\Nodifi\Abr\Responses;
 
 use App\Nodifi\Abr\Data\SearchResult;
 use Saloon\Contracts\Response;
+use Spatie\LaravelData\Attributes\DataCollectionOf;
 use Spatie\LaravelData\DataCollection;
 
 class NameSearchResponse extends SearchApiResponse
 {
-    /** @var \App\Nodifi\Abr\Data\SearchResult[] */
+    #[DataCollectionOf(SearchResult::class)]
     public DataCollection $results;
 
     protected static function entity(): string
