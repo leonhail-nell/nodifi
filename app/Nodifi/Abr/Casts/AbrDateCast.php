@@ -1,0 +1,40 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Nodifi\Abr\Casts;
+
+use Illuminate\Support\Arr;
+use Illuminate\Support\Facades\Date;
+use Spatie\LaravelData\Casts\Cast;
+use Spatie\LaravelData\Support\DataProperty;
+
+class AbrDateCast implements Cast
+{
+    public function cast(DataProperty $property, mixed $value, array $context): mixed
+    {
+        if (blank($value)) {
+            return null;
+        }
+
+        if ($value === '0001-01-01') {
+            return null;
+        }
+
+        $format = $context['format'] ?? 'Y-m-d';
+
+        if (is_array($value) && Arr::has($value, ['Hour', 'Minute', 'Second'])) {
+            $format = 'Y-m-d H:i:s';
+            $value = vsprintf('%s-%s-%s %s:%s:%s', [
+                $value['Year'],
+                $value['Month'],
+                $value['Day'],
+                $value['Hour'],
+                $value['Minute'],
+                $value['Second'],
+            ]);
+        }
+
+        return rescue(fn () => Date::createFromFormat($format, $value), report: false)?->startOfDay();
+    }
+}

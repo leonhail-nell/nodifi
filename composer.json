@@ -67,8 +67,8 @@
         "predis/predis": "^2.1.2",
         "ricorocks-digital-agency/soap": "^1.7",
         "rob-lester-jr04/eloquent-sales-force": "^2.15",
-        "saloonphp/saloon": "^2.0",
         "saloonphp/laravel-plugin": "^2.0",
+        "saloonphp/saloon": "^2.0",
         "setasign/fpdf": "^1.8",
         "setasign/fpdi": "^2.3",
         "socialiteproviders/okta": "^4.2.1",
@@ -86,7 +86,8 @@
         "symfony/psr-http-message-bridge": "^2.2.0",
         "tightenco/ziggy": "^1.5",
         "vinkla/hashids": "^11.0",
-        "visanduma/nova-two-factor": "^2.2.5"
+        "visanduma/nova-two-factor": "^2.2.5",
+        "vyuldashev/xml-to-array": "^1.1"
     },
     "require-dev": {
         "barryvdh/laravel-ide-helper": "^2.13.0",

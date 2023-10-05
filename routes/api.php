@@ -15,6 +15,7 @@
 //    return $request->user();
 //});
 
+use App\Http\Controllers\Api\AbrSearchController;
 use App\Http\Controllers\Api\Auth\ForgotPasswordController;
 use App\Http\Controllers\Api\Auth\ResetPasswordController;
 use App\Http\Controllers\Api\BrokerBibleController;
@@ -144,6 +145,9 @@ Route::middleware([
                 Route::post('/{lookup}/applications', KycApplicationController::class)->name('lookups.applications.store');
                 Route::get('/{lookup}', [KycLookupController::class, 'show'])->name('lookups.show');
             });
+
+            // Abn
+            Route::get('/abr/search/{type?}', AbrSearchController::class)->name('abr.search');
 
             Route::get('applications/{application:guid}/supporting-documents', SupportingDocumentsController::class)->name('applications.supporting-documents');
 

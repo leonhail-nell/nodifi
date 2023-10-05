@@ -1,0 +1,19 @@
+{
+    "statusCode": 200,
+    "headers": {
+        "Cache-Control": "private, max-age=0",
+        "Content-Type": "text/xml; charset=utf-8",
+        "X-XSS-Protection": "1",
+        "X-Content-Type-Options": "nosniff",
+        "Content-Security-Policy": "upgrade-insecure-requests; default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.googletagmanager.com/ https://www.google-analytics.com/ https://www.google.com https://www.gstatic.com; style-src 'self' https://tagmanager.google.com/ https://www.googletagmanager.com/ https://fonts.googleapis.com/ 'unsafe-inline'; connect-src 'self' https://www.google-analytics.com/ https://www.googletagmanager.com https://fonts.gstatic.com; img-src 'self' data: https://fonts.gstatic.com https://www.googletagmanager.com; frame-src https://www.google.com/;",
+        "X-Frame-Options": "SAMEORIGIN",
+        "Referrer-Policy": "same-origin",
+        "Permissions-Policy": "sync-xhr=*",
+        "Access-Control-Allow-Origin": "*",
+        "Date": "Wed, 04 Oct 2023 01:58:55 GMT",
+        "Content-Length": "2413",
+        "Strict-Transport-Security": "max-age=16070400",
+        "Access-Control-Allow-Methods": "GET, POST, HEAD, PROPFIND, OPTIONS"
+    },
+    "data": "<?xml version=\"1.0\" encoding=\"utf-8\"?>\r\n<ABRPayloadSearchResults xmlns:xsd=\"http://www.w3.org/2001/XMLSchema\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xmlns=\"http://abr.business.gov.au/ABRXMLSearch/\">\r\n  <request>\r\n    <identifierSearchRequest>\r\n      <authenticationGUID>REDACTED</authenticationGUID>\r\n      <identifierType>ABN</identifierType>\r\n      <identifierValue>85661663681</identifierValue>\r\n      <history>Y</history>\r\n    </identifierSearchRequest>\r\n  </request>\r\n  <response>\r\n    <usageStatement>The Registrar of the ABR monitors the quality of the information available on this website and updates the information regularly. However, neither the Registrar of the ABR nor the Commonwealth guarantee that the information available through this service (including search results) is accurate, up to date, complete or accept any liability arising from the use of or reliance upon this site.</usageStatement>\r\n    <dateRegisterLastUpdated>2023-10-04</dateRegisterLastUpdated>\r\n    <dateTimeRetrieved>2023-10-04T12:58:56.1933978+11:00</dateTimeRetrieved>\r\n    <businessEntity202001>\r\n      <recordLastUpdatedDate>2022-08-12</recordLastUpdatedDate>\r\n      <ABN>\r\n        <identifierValue>85661663681</identifierValue>\r\n        <isCurrentIndicator>Y</isCurrentIndicator>\r\n        <replacedFrom>0001-01-01</replacedFrom>\r\n      </ABN>\r\n      <entityStatus>\r\n        <entityStatusCode>Active</entityStatusCode>\r\n        <effectiveFrom>2022-08-12</effectiveFrom>\r\n        <effectiveTo>0001-01-01</effectiveTo>\r\n      </entityStatus>\r\n      <ASICNumber>661663681</ASICNumber>\r\n      <entityType>\r\n        <entityTypeCode>PRV</entityTypeCode>\r\n        <entityDescription>Australian Private Company</entityDescription>\r\n      </entityType>\r\n      <goodsAndServicesTax>\r\n        <effectiveFrom>2022-08-12</effectiveFrom>\r\n        <effectiveTo>0001-01-01</effectiveTo>\r\n      </goodsAndServicesTax>\r\n      <mainName>\r\n        <organisationName>ELEGANT BRICKWORX PTY LTD</organisationName>\r\n        <effectiveFrom>2022-08-12</effectiveFrom>\r\n      </mainName>\r\n      <mainBusinessPhysicalAddress>\r\n        <stateCode>NSW</stateCode>\r\n        <postcode>2163</postcode>\r\n        <effectiveFrom>2022-08-12</effectiveFrom>\r\n        <effectiveTo>0001-01-01</effectiveTo>\r\n      </mainBusinessPhysicalAddress>\r\n    </businessEntity202001>\r\n  </response>\r\n</ABRPayloadSearchResults>"
+}

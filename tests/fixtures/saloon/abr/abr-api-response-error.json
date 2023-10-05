@@ -1,0 +1,19 @@
+{
+    "statusCode": 200,
+    "headers": {
+        "Cache-Control": "private, max-age=0",
+        "Content-Type": "text/xml; charset=utf-8",
+        "X-XSS-Protection": "1",
+        "X-Content-Type-Options": "nosniff",
+        "Content-Security-Policy": "upgrade-insecure-requests; default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.googletagmanager.com/ https://www.google-analytics.com/ https://www.google.com https://www.gstatic.com; style-src 'self' https://tagmanager.google.com/ https://www.googletagmanager.com/ https://fonts.googleapis.com/ 'unsafe-inline'; connect-src 'self' https://www.google-analytics.com/ https://www.googletagmanager.com https://fonts.gstatic.com; img-src 'self' data: https://fonts.gstatic.com https://www.googletagmanager.com; frame-src https://www.google.com/;",
+        "X-Frame-Options": "SAMEORIGIN",
+        "Referrer-Policy": "same-origin",
+        "Permissions-Policy": "sync-xhr=*",
+        "Access-Control-Allow-Origin": "*",
+        "Date": "Wed, 04 Oct 2023 02:00:35 GMT",
+        "Content-Length": "886",
+        "Strict-Transport-Security": "max-age=16070400",
+        "Access-Control-Allow-Methods": "GET, POST, HEAD, PROPFIND, OPTIONS"
+    },
+    "data": "<?xml version=\"1.0\" encoding=\"utf-8\"?>\r\n<ABRPayloadSearchResults xmlns:xsd=\"http://www.w3.org/2001/XMLSchema\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xmlns=\"http://abr.business.gov.au/ABRXMLSearch/\">\r\n  <request>\r\n    <identifierSearchRequest>\r\n      <authenticationGUID>REDACTED</authenticationGUID>\r\n      <identifierType>ABN</identifierType>\r\n      <identifierValue>nodifi</identifierValue>\r\n      <history>Y</history>\r\n    </identifierSearchRequest>\r\n  </request>\r\n  <response>\r\n    <dateRegisterLastUpdated>0001-01-01</dateRegisterLastUpdated>\r\n    <dateTimeRetrieved>2023-10-04T13:00:35.9066756+11:00</dateTimeRetrieved>\r\n    <exception>\r\n      <exceptionDescription>Search text is not a valid ABN or ACN</exceptionDescription>\r\n      <exceptionCode>WEBSERVICES</exceptionCode>\r\n    </exception>\r\n  </response>\r\n</ABRPayloadSearchResults>"
+}

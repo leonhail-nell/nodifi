@@ -1,0 +1,80 @@
+{
+    "results": [
+        {
+            "recordLastUpdatedDate": "2023-01-11T00:00:00+00:00",
+            "ABN": [
+                {
+                    "identifierValue": "19619419028",
+                    "isCurrentIndicator": "Yes",
+                    "replacedIdentifierValue": null,
+                    "replacedFrom": null
+                }
+            ],
+            "entityStatus": [
+                {
+                    "entityStatusCode": "Active",
+                    "effectiveFrom": "2018-12-18T00:00:00+00:00",
+                    "effectiveTo": null
+                }
+            ],
+            "ASICNumber": "619419028",
+            "entityType": {
+                "entityTypeCode": "PRV",
+                "entityDescription": "Australian Private Company"
+            },
+            "goodsAndServicesTax": [
+                {
+                    "effectiveFrom": "2019-04-01T00:00:00+00:00",
+                    "effectiveTo": null
+                }
+            ],
+            "legalName": [],
+            "mainName": [
+                {
+                    "effectiveFrom": "2018-12-20T00:00:00+00:00",
+                    "effectiveTo": null,
+                    "effectiveToBlank": null,
+                    "organisationName": "NODIFI PTY LTD"
+                },
+                {
+                    "effectiveFrom": "2018-12-18T00:00:00+00:00",
+                    "effectiveTo": "2018-12-20T00:00:00+00:00",
+                    "effectiveToBlank": null,
+                    "organisationName": "ONLINE LOANS AND INSURANCE PTY LTD"
+                }
+            ],
+            "mainTradingName": [],
+            "otherTradingName": [],
+            "mainBusinessPhysicalAddress": [
+                {
+                    "effectiveFrom": "2022-12-05T00:00:00+00:00",
+                    "effectiveTo": null,
+                    "stateCode": "SA",
+                    "postcode": "5037"
+                },
+                {
+                    "effectiveFrom": "2018-12-18T00:00:00+00:00",
+                    "effectiveTo": "2022-12-05T00:00:00+00:00",
+                    "stateCode": "SA",
+                    "postcode": "5039"
+                }
+            ],
+            "mainPostalPhysicalAddress": null,
+            "businessName": [
+                {
+                    "effectiveFrom": "2023-01-11T00:00:00+00:00",
+                    "effectiveTo": null,
+                    "effectiveToBlank": null,
+                    "organisationName": "Nodifi"
+                },
+                {
+                    "effectiveFrom": "2018-12-18T00:00:00+00:00",
+                    "effectiveTo": "2022-08-09T00:00:00+00:00",
+                    "effectiveToBlank": null,
+                    "organisationName": "Nodifi"
+                }
+            ],
+            "ACNCRegistration": []
+        }
+    ]
+}

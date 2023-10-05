@@ -140,6 +140,8 @@ jobs:
           MYSQL_ALLOW_EMPTY_PASSWORD: true
         options: --health-cmd="mysqladmin ping" --health-interval=10s --health-timeout=5s --health-retries=3
         ports: ['3306:3306']
+        volumes:
+          - /dev/shm/mysqldata:/var/lib/mysql
     steps:
       - name: Checkout
         uses: actions/checkout@v3
@@ -237,6 +239,8 @@ jobs:
           CAPITAL_API_USER_ID: 'test.capital'
           BOX_AU_CLIENT_ID: 'test.box.au.client.id'
           BOX_APP_USER_ID: 'test.box.au.user.id'
+          ABR_API_BASE_URL: ${{secrets.ABR_API_BASE_URL}}
+          ABR_API_AUTH_GUID: ${{secrets.ABR_API_AUTH_GUID}}
         run: |
           sudo apt-get update
           sudo apt-get install wkhtmltopdf -y

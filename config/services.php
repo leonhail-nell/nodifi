@@ -67,6 +67,11 @@ return [
         ],
     ],
 
+    'abr' => [
+        'base_url' => env('ABR_API_BASE_URL'),
+        'auth_guid' => env('ABR_API_AUTH_GUID'),
+    ],
+
     /**
      * Box
      *
