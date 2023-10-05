@@ -48,4 +48,47 @@ final class PrimaryIncomeTest extends ApplicationSubmissionTest
 
         $this->assertEquals(Money::make($spouseIncome->gross_annual_income), $primaryIncome->partnerIncome);
     }
+
+    /**
+     * @test
+     *
+     * @dataProvider employmentJobStatusProvider
+     */
+    public function it_correctly_sets_income_type(string $employmentJobStatus, string $expected): void
+    {
+        $application = Application::factory()->consumerIndividual()->create();
+        $application->primaryApplicant()->incomes()->delete();
+
+        $application->primaryApplicant()->incomes()->save(
+            Income::factory()->centrelink()->create([
+                'income_situation' => 'Current',
+                'employment_job_status' => $employmentJobStatus,
+                'gross_annual_income' => 10000,
+                'net_monthly_amount' => 23000,
+                'start_date' => '2018-01-01',
+                'end_date' => null,
+                'estimated_term_in_months' => null,
+                'net_income' => 56200,
+            ])
+        )->application()->associate($application)->save();
+
+        $primaryIncome = PrimaryIncome::fromModel($application)->toArray();
+
+        $this->assertSame($expected, $primaryIncome['type']);
+    }
+
+    public function employmentJobStatusProvider(): array
+    {
+        return [
+            'Full-Time' => ['Full-Time', 'Full-time'],
+            'Part-Time' => ['Part-Time', 'Part-time'],
+            'Casual' => ['Casual', 'Casual'],
+            'Contract' => ['Contract', 'Seasonal'],
+            'Self-Employed - Sole-Trader' => ['Self-Employed - Sole-Trader', 'Self-employed'],
+            'Self-Employed - Company' => ['Self-Employed - Company', 'Self-employed'],
+            'Self-Employed - Other' => ['Self-Employed - Other', 'Self-employed'],
+            'Not Gainfully Employed' => ['Not Gainfully Employed', 'Other'],
+            'Other Income' => ['Other Income', 'Other'],
+        ];
+    }
 }

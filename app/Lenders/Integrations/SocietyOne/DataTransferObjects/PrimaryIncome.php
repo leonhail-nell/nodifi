@@ -42,7 +42,7 @@ class PrimaryIncome extends SubmitApplicationRequest
         $currentIncome = ProxyHelpers::getCurrentIncome($primaryPerson->incomes);
 
         return new static([
-            'type' => static::employmentJobStatus($primaryPerson, $currentIncome),
+            'type' => IncomeType::fromNodifi($currentIncome->employment_job_status),
             'name' => $currentIncome->employer_name ?? 'N/A',
             'amount' => static::netMonthlyAmount($primaryPerson, $primaryBusiness),
             'frequency' => Frequency::monthly(),

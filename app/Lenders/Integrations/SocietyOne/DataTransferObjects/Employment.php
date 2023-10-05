@@ -33,7 +33,7 @@ class Employment extends SubmitApplicationRequest
 
         return new static([
             'occupation' => data_get($currentIncome, 'lender_society_one_occupation'),
-            'employmentType' => static::employmentJobStatus($primaryPerson, $currentIncome),
+            'employmentType' => EmploymentType::fromNodifi($currentIncome->employment_job_status) ?: EmploymentType::unemployed(),
             'currentEmploymentTimeYears' => $currentIncome->years,
             'currentEmploymentTimeMonths' => $currentIncome->months,
         ]);
