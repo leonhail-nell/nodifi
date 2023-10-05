@@ -43,7 +43,7 @@ class UpdateSalesforceLeadFields implements ShouldQueue
         ));
 
         try {
-            Lead::find($leadId)
+            Lead::findOrFail($leadId)
                 ->update([
                     'B2C_Flow_Name__c' => $this->flowStatus->flow->slug,
                     'Current_Flow_Step__c' => $this->flowStatus->current_step,
