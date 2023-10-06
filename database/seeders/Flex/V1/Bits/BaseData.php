@@ -194,6 +194,7 @@ class BaseData
         ['name' => 'WestpacEntities1'],
         ['name' => 'WestpacSecurity1'],
         ['name' => 'WestpacSubmit1'],
+        ['name' => 'NowFinanceDebtConsolidation1'],
     ];
 
     // !! IMPORTANT : ALWAYS PUT NEW RECORDS ON THE END OF THE SUBSCRIPTIONS ARRAY.
@@ -253,6 +254,7 @@ class BaseData
         ['side' => 'server', 'name' => 'doesApplicantHaveCreditCardOrPersonalLoanMethod'],
         ['side' => 'server', 'name' => 'IsApplicationTypeCommercial'],
         ['side' => 'server', 'name' => 'IsApplicationTypeConsumer'],
+        ['side' => 'server', 'name' => 'isDebtConsolidationMethod'],
     ];
 
     // !! IMPORTANT : ALWAYS PUT NEW RECORDS ON THE END OF THE METHOD TYPES ARRAY.
