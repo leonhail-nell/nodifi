@@ -6,10 +6,19 @@ use App\Http\Resources\MyCrm\Application as ApplicationResource;
 use App\Models\Application\Application;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
+use Illuminate\Support\Facades\Storage;
 
 class MyCrmApplicationController
 {
-    public function __invoke(Request $request, Application $application)
+    public function index(Request $request)
+    {
+        abort_unless($request->headers->contains('Accept', 'application/schema+json'), Response::HTTP_NOT_FOUND);
+
+        return response()
+            ->json(Storage::disk('schemas')->get('mycrm/application.json'), Response::HTTP_OK, ['Content-Type' => 'application/schema+json']);
+    }
+
+    public function show(Request $request, Application $application)
     {
         $application->load(['purchases.kind.parent', 'loan', 'creditOfficer']);
 

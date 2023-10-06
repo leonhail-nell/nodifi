@@ -2,6 +2,7 @@
 
 namespace App\Http\Resources\MyCrm;
 
+use App\Models\Application\Purchase;
 use Illuminate\Http\Resources\Json\JsonResource;
 use Illuminate\Support\Str;
 
@@ -18,7 +19,11 @@ class Application extends JsonResource
             'lixi-id' => $this->lixiId(),
             'mycrm-external-id' => $this->myCrmExternalReference(),
             'type' => $this->loan->loan_type,
+            'application-type' => $this->calculation?->application_type,
+            'loan-type' => $this->calculation?->app_loan_type,
+            'brokerage' => $this->loan->actual_broker_commission_inc_gst,
             'status' => $this->status,
+            'submitted-date' => $this->target?->isAssister() ? $this->submitted_to_assister_date : $this->submitted_to_lender_date,
             'approval-date' => $this->approval_date,
             'settlement-date' => $this->settlement_date,
             'closed-reason' => $this->closed_reason,
@@ -35,6 +40,21 @@ class Application extends JsonResource
             'referrer-commission' => $this->loan->actual_partner_split ?: null,
             'referral-id' => sprintf('%s-%s', Str::of(tenant()->name)->replace(' ', '')->lower(), $this->id),
             'referral-agent' => $this->creditOfficer?->name,
+            'origination-fee' => $this->loan->actual_broker_fee,
+            'lender-fees' => $this->loan->actual_bank_fees,
+            'rate-type' => 'Fixed',
+            'base-rate' => $this->loan->actual_base_rate,
+            'writing-rate' => $this->loan->actual_writing_rate,
+            'repayment-type' => 'Principal and Interest',
+            'repayment-terms' => $this->loan->actual_repayment_terms ?? 'In Arrears',
+            'purchases' => $this->purchases->map(fn (Purchase $p) => [
+                'description' => $p->formatted_description,
+                'price' => $p->purchase_price,
+                'deposit' => $p->cash_deposit,
+                'trade-in-amount' => $p->trade_in_amount,
+                'payout' => $p->payout_amount,
+                'required-loan-amount' => $p->required_loan_amount,
+            ]),
         ];
     }
 }

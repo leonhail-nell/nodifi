@@ -12,6 +12,7 @@ use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\MorphMany;
+use Illuminate\Support\Str;
 
 /**
  * @property \App\DataTransferObjects\Lender\Purchase $lender
@@ -280,5 +281,14 @@ class Purchase extends Model
     public function isOtherEquipment(): bool
     {
         return PurchaseKind::tryFrom($this->kind?->parent?->name)?->equals(PurchaseKind::otherEquipment()) ?: false;
+    }
+
+    public function formattedDescription(): Attribute
+    {
+        return Attribute::make(
+            get: fn () => match (true) {
+                $this->isMotorVehicle() => Str::of(collect([$this->year_of_manufacture, $this->make, $this->model, $this->variant])->implode(' '))->trim()->toString(),
+                default => $this->purchase_kind?->label,
+            });
     }
 }

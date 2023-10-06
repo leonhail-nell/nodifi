@@ -36,6 +36,12 @@ return [
             'throw' => false,
         ],
 
+        'schemas' => [
+            'driver' => 'local',
+            'root' => base_path('schemas'),
+            'throw' => false,
+        ],
+
         'public' => [
             'driver' => 'local',
             'root' => storage_path('app/public'),

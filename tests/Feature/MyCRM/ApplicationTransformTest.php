@@ -7,7 +7,9 @@ use App\Models\Application\Lender;
 use App\Models\Application\LenderSubmission;
 use App\Models\Application\Loan;
 use App\Models\Application\Purchase;
+use App\Nodifi\CalculationEngine;
 use App\User;
+use DateTime;
 use Laravel\Passport\Passport;
 use Tests\TenantedTestCase;
 
@@ -40,12 +42,12 @@ class ApplicationTransformTest extends TenantedTestCase
 
         $data = $response['data'];
 
-        $this->assertEquals($application->id, data_get($response, 'data.id'));
-        $this->assertEquals($application->guid, data_get($response, 'data.guid'));
-        $this->assertEquals('edcf2e5b-9ddd-4d59-bd90-23413ce82f34', data_get($response, 'data.lixi-id'));
-        $this->assertEquals('LoanScenario-4726320-', data_get($response, 'data.mycrm-external-id'));
-        $this->assertEquals('Asset Finance', data_get($response, 'data.type'));
-        $this->assertEquals('Draft', data_get($response, 'data.status'));
+        $this->assertEquals($application->id, $response['data']['id']);
+        $this->assertEquals($application->guid, $response['data']['guid']);
+        $this->assertEquals('edcf2e5b-9ddd-4d59-bd90-23413ce82f34', $response['data']['lixi-id']);
+        $this->assertEquals('LoanScenario-4726320-', $response['data']['mycrm-external-id']);
+        $this->assertEquals('Asset Finance', $response['data']['type']);
+        $this->assertEquals('Draft', $response['data']['status']);
         $this->assertNull($data['purpose']);
         $this->assertNull($data['security-type']);
         $this->assertNull($data['lender-reference']);
@@ -56,8 +58,8 @@ class ApplicationTransformTest extends TenantedTestCase
         $this->assertNull($data['repayment-frequency']);
         $this->assertNull($data['loan-term']);
         $this->assertNull($data['referrer-commission']);
-        $this->assertEquals(sprintf('nodifitestingtenant-%s', $loan->application->id), data_get($response, 'data.referral-id'));
-        $this->assertEquals($user->name, data_get($response, 'data.referral-agent'));
+        $this->assertEquals(sprintf('nodifitestingtenant-%s', $loan->application->id), $response['data']['referral-id']);
+        $this->assertEquals($user->name, $response['data']['referral-agent']);
     }
 
     /**
@@ -69,12 +71,14 @@ class ApplicationTransformTest extends TenantedTestCase
 
         $user = User::factory()->create();
 
-        $lender = Lender::factory()->create();
+        $lender = Lender::factory()->create(['name' => 'Pepper']);
 
         $application = Application::factory()->create([
             'credit_officer_name' => $user->name,
             'credit_officer_user_id' => $user->id,
             'source_external_reference' => 'Lixi-edcf2e5b-9ddd-4d59-bd90-23413ce82f34 (LoanScenario-4726320-)',
+            'target' => 'Assister',
+            'submitted_to_assister_date' => new DateTime('2023-01-01'),
         ]);
 
         $loan = Loan::factory()
@@ -91,12 +95,21 @@ class ApplicationTransformTest extends TenantedTestCase
                 'external_reference' => 'edcf2e5b-9ddd-4d59-bd90-23413ce82f34',
             ]);
 
-        Purchase::factory()
+        $purchase = Purchase::factory()
             ->motorVehicle()
             ->withApplication($loan->application)
             ->create([
                 'kind_id' => '9-2',
+                'make' => 'BMW',
+                'model' => 'M5',
+                'variant' => 'Competition',
+                'year_of_manufacture' => 2022,
+                'purchase_price' => 150000,
+                'cash_deposit' => null,
+                'payout_amount' => 100000,
             ]);
+
+        CalculationEngine::calculateValuesInApplication($application);
 
         $response = $this
             ->getJson(route('mycrm.application', [$loan->application->id]))
@@ -104,25 +117,44 @@ class ApplicationTransformTest extends TenantedTestCase
             ->assertJsonSchema('schemas/mycrm/application.json')
             ->json();
 
-        $this->assertEquals($loan->application->id, data_get($response, 'data.id'));
-        $this->assertEquals($loan->application->guid, data_get($response, 'data.guid'));
-        $this->assertEquals('edcf2e5b-9ddd-4d59-bd90-23413ce82f34', data_get($response, 'data.lixi-id'));
-        $this->assertEquals('LoanScenario-4726320-', data_get($response, 'data.mycrm-external-id'));
-        $this->assertEquals('Asset Finance', data_get($response, 'data.type'));
-        $this->assertEquals('Draft', data_get($response, 'data.status'));
-        $this->assertEquals('Car Loan', data_get($response, 'data.purpose'));
-        $this->assertEquals('Motor Vehicle', data_get($response, 'data.security-type'));
-        $this->assertEquals('Sample Reference', data_get($response, 'data.lender-reference'));
-        $this->assertEquals('edcf2e5b-9ddd-4d59-bd90-23413ce82f34', data_get($response, 'data.lender-submission-reference'));
-        $this->assertEquals(39000, data_get($response, 'data.loan-amount'));
-        $this->assertEquals($lender->name, data_get($response, 'data.lender'));
-        $this->assertEquals(88296, data_get($response, 'data.purchase-price'));
-        $this->assertEquals(29000, data_get($response, 'data.repayment-amount'));
-        $this->assertEquals('Monthly', data_get($response, 'data.repayment-frequency'));
-        $this->assertEquals(60, data_get($response, 'data.loan-term'));
-        $this->assertEquals(39000, data_get($response, 'data.referrer-commission'));
-        $this->assertEquals(sprintf('nodifitestingtenant-%s', $loan->application->id), data_get($response, 'data.referral-id'));
-        $this->assertEquals($user->name, data_get($response, 'data.referral-agent'));
+        $this->assertEquals($loan->application->id, $response['data']['id']);
+        $this->assertEquals($loan->application->guid, $response['data']['guid']);
+        $this->assertEquals('edcf2e5b-9ddd-4d59-bd90-23413ce82f34', $response['data']['lixi-id']);
+        $this->assertEquals('LoanScenario-4726320-', $response['data']['mycrm-external-id']);
+        $this->assertEquals('Asset Finance', $response['data']['type']);
+        $this->assertEquals('Draft', $response['data']['status']);
+        $this->assertEquals('Car Loan', $response['data']['purpose']);
+        $this->assertEquals('Motor Vehicle', $response['data']['security-type']);
+        $this->assertEquals('Sample Reference', $response['data']['lender-reference']);
+        $this->assertEquals('edcf2e5b-9ddd-4d59-bd90-23413ce82f34', $response['data']['lender-submission-reference']);
+        $this->assertEquals(39000, $response['data']['loan-amount']);
+        $this->assertEquals($lender->name, $response['data']['lender']);
+        $this->assertEquals(150000, $response['data']['purchase-price']);
+        $this->assertEquals(29000, $response['data']['repayment-amount']);
+        $this->assertEquals('Monthly', $response['data']['repayment-frequency']);
+        $this->assertEquals(60, $response['data']['loan-term']);
+        $this->assertEquals(39000, $response['data']['referrer-commission']);
+        $this->assertEquals(sprintf('nodifitestingtenant-%s', $loan->application->id), $response['data']['referral-id']);
+        $this->assertEquals($user->name, $response['data']['referral-agent']);
+        $this->assertEquals($loan->actual_broker_commission_inc_gst, $response['data']['brokerage']);
+        $this->assertEquals($loan->actual_broker_fee, $response['data']['origination-fee']);
+        $this->assertEquals($loan->actual_bank_fees, $response['data']['lender-fees']);
+        $this->assertEquals('Fixed', $response['data']['rate-type']);
+        $this->assertEquals($loan->actual_base_rate, $response['data']['base-rate']);
+        $this->assertEquals($loan->actual_writing_rate, $response['data']['writing-rate']);
+        $this->assertEquals('In Arrears', $response['data']['repayment-terms']);
+        $this->assertEquals('Principal and Interest', $response['data']['repayment-type']);
+        $this->assertIsArray($response['data']['purchases']);
+        $this->assertCount(1, $response['data']['purchases']);
+        $this->assertEquals('2022 BMW M5 Competition', $response['data']['purchases'][0]['description']);
+        $this->assertEquals(150000, $response['data']['purchases'][0]['price']);
+        $this->assertNull($response['data']['purchases'][0]['deposit']);
+        $this->assertEquals($purchase->trade_in_amount, $response['data']['purchases'][0]['trade-in-amount']);
+        $this->assertEquals(100000, $response['data']['purchases'][0]['payout']);
+        $this->assertEquals($purchase->required_loan_amount, $response['data']['purchases'][0]['required-loan-amount']);
+        $this->assertEquals($application->calculation->app_loan_type, $response['data']['loan-type']);
+        $this->assertEquals($application->calculation->application_type, $response['data']['application-type']);
+        $this->assertEquals('2023-01-01T00:00:00.000000Z', $response['data']['submitted-date']);
     }
 
     /** @test */
@@ -301,5 +333,22 @@ class ApplicationTransformTest extends TenantedTestCase
             ->assertSuccessful();
 
         $this->assertEquals('Real Estate - Established', $response->json('data.security-type'));
+    }
+
+    /** @test */
+    public function it_returns_json_schema()
+    {
+        Passport::actingAs($this->resolveActor('admin'));
+
+        $response = $this->getJson(route('mycrm.application.schema'), ['Accept' => 'application/schema+json']);
+
+        $response->assertOk();
+    }
+
+    /** @test */
+    public function it_doesnt_return_schema_on_index_without_content_type()
+    {
+        Passport::actingAs($this->resolveActor('admin'));
+        $this->getJson(route('mycrm.application.schema'))->assertNotFound();
     }
 }

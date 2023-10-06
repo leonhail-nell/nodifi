@@ -1129,7 +1129,6 @@ class Application extends Model
 
         return $this->owner();
     }
-
     public function lixiId(): ?string
     {
         if (! ($lixiId = Str::of($this->source_external_reference))->startsWith('Lixi-')) {

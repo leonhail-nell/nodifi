@@ -131,7 +131,8 @@ Route::middleware([
             });
 
             Route::prefix('mycrm')->group(function () {
-                Route::get('application/{application}', MyCrmApplicationController::class)->name('mycrm.application');
+                Route::get('application', [MyCrmApplicationController::class, 'index'])->name('mycrm.application.schema');
+                Route::get('application/{application}', [MyCrmApplicationController::class, 'show'])->name('mycrm.application');
             });
 
             Route::get('dashboard', DashboardController::class)->name('dashboard');

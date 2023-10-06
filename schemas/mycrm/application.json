@@ -25,12 +25,64 @@
                     "type": "string",
                     "example": "LoanScenario-472630-"
                 },
-                "type": {
+                "loan-type": {
                     "type": ["string", "null"],
+                    "enum": [
+                        "Commercial Asset",
+                        "Consumer Asset",
+                        "Business Funding",
+                        "Personal Loan",
+                        null
+                    ]
+                },
+                "application-type": {
+                    "type": ["string", "null"],
+                    "enum": [
+                        "Consumer - Individual",
+                        "Consumer - Individual - Non Borrowing Spouse",
+                        "Consumer - Joint",
+                        "Commercial - Company",
+                        "Commercial - Partnership",
+                        "Commercial - PAYG Chattel Mortgage",
+                        "Commercial - Sole Trader",
+                        "Commercial - Trust - Individual Trustee",
+                        "Commercial - Trust - Company Trustee",
+                        null
+                    ]
+                },
+               "type": {
                     "enum": [
                         "Unsecured",
                         "Asset Finance",
                         null
+                    ]
+                },
+                "brokerage": {
+                    "type": ["integer", "null"]
+                },
+                "origination-fee": {
+                    "type": ["integer", "null"]
+                },
+                "lender-fees": {
+                    "type": ["integer", "null"]
+                },
+                "base-rate": {
+                    "type": ["number", "null"]
+                },
+                "writing-rate": {
+                    "type": ["number", "null"]
+                },
+                "repayment-type": {
+                    "type": ["string", "null"]
+                },
+                "repayment-terms": {
+                    "type": ["string", "null"]
+                },
+                "rate-type": {
+                    "type": ["string", "null"],
+                    "enum": [
+                        "Fixed",
+                        "Variable"
                     ]
                 },
                 "status": {
@@ -44,6 +96,11 @@
                         "Submitted",
                         "Committed"
                     ]
+                },
+                "submitted-date": {
+                    "type": ["string", "null"],
+                    "pattern": "\\d{4}-\\d{2}-\\d{2}",
+                    "example": "2023-03-01"
                 },
                 "approval-date": {
                     "type": ["string", "null"],
@@ -114,7 +171,36 @@
                     "type": ["number", "null"]
                 },
                 "lender": {
-                    "type": ["string", "null"]
+                    "type": ["string", "null"],
+                    "enum": [
+                        "Angle",
+                        "ANZ",
+                        "Macquarie",
+                        "Pepper",
+                        "Metro",
+                        "Capital",
+                        "First Mac",
+                        "NAB",
+                        "Westpac",
+                        "Plenti",
+                        "Liberty",
+                        "AMMF",
+                        "AFS",
+                        "Latitude",
+                        "Wisr",
+                        "Resimac",
+                        "Morris",
+                        "Society One",
+                        "Now Finance",
+                        "Grow",
+                        "Flexi Commercial",
+                        "Selfco Leasing",
+                        "Finance One",
+                        "Money 3",
+                        "Money Place",
+                        "Alex Bank",
+                        null
+                    ]
                 },
                 "purchase-price": {
                     "type": ["number", "null"]
@@ -144,6 +230,32 @@
                 "referral-agent": {
                     "type": ["string", "null"],
                     "example": "Johnny Writer"
+                },
+                "purchases": {
+                    "type": ["array"],
+                    "items": {
+                        "type": "object",
+                        "properties": {
+                            "description": {
+                                "type": ["string", "null"]
+                            },
+                            "price": {
+                                "type": ["number", "null"]
+                            },
+                            "deposit": {
+                                "type": ["number", "null"]
+                            },
+                            "trade-in-amount": {
+                                "type": ["number", "null"]
+                            },
+                            "payout": {
+                                "type": ["number", "null"]
+                            },
+                            "required-loan-amount": {
+                                "type": ["number", "null"]
+                            }
+                        }
+                    }
                 }
             }
         }
