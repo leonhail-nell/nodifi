@@ -41,8 +41,12 @@ final class SimpleAddress extends DataTransferObject
         ]));
     }
 
-    public static function fromModel(Address $address): self
+    public static function fromModel(Address $address): ?self
     {
+        if ($address->isOutsideAustralia()) {
+            return null;
+        }
+
         return new self([
             'streetNumber' => $address->street_number,
             'streetName' => $address->street_name,

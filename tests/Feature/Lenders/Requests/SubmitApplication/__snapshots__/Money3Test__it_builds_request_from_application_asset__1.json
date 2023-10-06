@@ -117,6 +117,7 @@
                     "identificationType": "Drivers Licence"
                 },
                 {
+                    "countryOfIssue": "Australia",
                     "dateOfIssue": "2022-11-01",
                     "expiryDate": "2022-12-31",
                     "identificationNumber": "A123456",
@@ -213,6 +214,7 @@
                     "identificationType": "Drivers Licence"
                 },
                 {
+                    "countryOfIssue": "Australia",
                     "dateOfIssue": "2022-11-01",
                     "expiryDate": "2022-12-31",
                     "identificationNumber": "A123456",

@@ -5,6 +5,7 @@ namespace App\Models\Application;
 use App\DataTransferObjects\Lender\Address as LenderAddress;
 use App\Models\Application\Concerns\ExternallyIdentifiable;
 use App\Models\Model;
+use App\Nodifi\Enum\Values\State;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -232,5 +233,14 @@ class Address extends Model
                 'lender' => $value ? json_encode((array) $value) : $value,
             ]
         );
+    }
+
+    public function isOutsideAustralia(): bool
+    {
+        if (is_null($state = State::tryFrom($this->state))) {
+            return true;
+        }
+
+        return $state->equals(State::outsideAustralia());
     }
 }

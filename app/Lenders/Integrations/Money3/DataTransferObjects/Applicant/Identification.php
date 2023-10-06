@@ -56,7 +56,7 @@ final class Identification extends DataTransferObject
         return new self([
             'identificationType' => IdentificationType::passport(),
             'identificationNumber' => $person->passport_number,
-            'stateOfIssue' => $person->passport_country_of_issue,
+            'countryOfIssue' => $person->passport_country_of_issue,
             'expiryDate' => $person->passport_expiry,
         ]);
     }
