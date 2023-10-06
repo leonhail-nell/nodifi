@@ -269,4 +269,50 @@ final class EmploymentTest extends ApplicationSubmission
 
         $this->assertEquals(1, count($employments));
     }
+
+    /** @test */
+    public function it_should_only_includes_employed_type_for_secondary_income(): void
+    {
+        $this->traveler->getApplication()->primaryApplicant()->incomes()->delete();
+        $this->traveler->getApplication()->primaryApplicant()->incomes()->save(
+            Income::factory()->make([
+                'kind_id' => (string) IncomeKind::PAYGEmployment(),
+                'income_situation' => (string) IncomeSituation::current(),
+                'start_date' => '2016-08-01',
+                'end_date' => null,
+                'employment_job_status' => 'Full-Time',
+                'lender_wisr_occupation' => Occupation::professional(),
+                'lender_wisr_industry' => Industry::technology(),
+            ])
+        )->application()->associate($this->traveler->getApplication());
+
+        $this->traveler->getApplication()->primaryApplicant()->incomes()->save(
+            Income::factory()->make([
+                'kind_id' => (string) IncomeKind::selfEmployed(),
+                'income_situation' => (string) IncomeSituation::secondary(),
+                'start_date' => '2018-08-02',
+                'end_date' => null,
+                'lender_wisr_occupation' => Occupation::sales(),
+                'lender_wisr_industry' => Industry::financeInsurance(),
+                'employment_job_status' => 'Part-Time',
+            ])
+        )->application()->associate($this->traveler->getApplication());
+
+        $this->traveler->getApplication()->primaryApplicant()->incomes()->save(
+            Income::factory()->make([
+                'kind_id' => (string) IncomeKind::rentalIncome(),
+                'income_situation' => (string) IncomeSituation::secondary(),
+                'start_date' => '2018-01-02',
+                'end_date' => null,
+                'employment_job_status' => 'Other Income',
+                'gross_annual_income' => null,
+            ])
+        )->application()->associate($this->traveler->getApplication());
+
+        $employments = Employment::fromPerson(
+            $this->traveler->getApplication()->primaryApplicant()
+        );
+
+        $this->assertEquals(2, count($employments));
+    }
 }

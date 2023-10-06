@@ -400,8 +400,8 @@ class Income extends Model
         );
     }
 
-    public function isSecondaryCentrelink(): bool
+    public function isSecondaryNonEmployed(): bool
     {
-        return $this->isCentrelink() && $this->isSecondary();
+        return ! $this->isEmployed() && $this->isSecondary();
     }
 }

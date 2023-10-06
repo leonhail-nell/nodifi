@@ -266,12 +266,17 @@ class IncomeTest extends TenantedTestCase
         ])->abn);
     }
 
-    /** @test */
-    public function it_identifies_centrelink_secondary_incomes(): void
+    /**
+     * @test
+     *
+     * @dataProvider secondaryIncomeProvider
+     */
+    public function it_identifies_non_employed_secondary_incomes(callable $incomeKind, bool $expected): void
     {
-        $income = Income::factory()->centrelink()->make(['income_situation' => 'Secondary']);
-
-        $this->assertTrue($income->isSecondaryCentrelink());
+        $this->assertSame($expected, Income::make([
+            'kind_id' => $incomeKind(),
+            'income_situation' => 'Secondary',
+        ])->isSecondaryNonEmployed());
     }
 
     public function employerContactPhone(): array
@@ -336,5 +341,14 @@ class IncomeTest extends TenantedTestCase
         yield 'With front spaces' => [' 89 105230019'];
         yield 'With back spaces' => ['89 105230 019 '];
         yield 'With non-numeric values' => [' ab89 cde 105 fg230 019hi j'];
+    }
+
+    public function secondaryIncomeProvider(): iterable
+    {
+        yield 'PAYG Employment' => [fn () => IncomeKind::PAYGEmployment(), false];
+        yield 'Self Employed' => [fn () => IncomeKind::selfEmployed(), false];
+        yield 'Other Income' => [fn () => IncomeKind::otherIncome(), true];
+        yield 'Rental Income' => [fn () => IncomeKind::rentalIncome(), true];
+        yield 'Age Pension' => [fn () => IncomeKind::agePension(), true];
     }
 }

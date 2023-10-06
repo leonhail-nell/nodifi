@@ -47,7 +47,7 @@ abstract class Employment extends DataTransferObject
         return $person->incomes
             ->sortByDesc('start_date')
             ->reject->isNoIncome()
-            ->reject->isSecondaryCentrelink()
+            ->reject->isSecondaryNonEmployed()
             ->map(fn (Income $income) => static::fromModel($income))
             ->values()
             ->toArray();
