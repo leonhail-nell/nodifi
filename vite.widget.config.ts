@@ -25,6 +25,7 @@ export default defineConfig({
     alias: {
       '@': '/resources/js',
       '~': '/node_modules',
+      '@react-ui': '/react-ui',
     },
   },
   plugins: [
