@@ -57,9 +57,9 @@ jobs:
         run: |
           yarn pdf
           yarn generate
+          yarn react-ui:build
           yarn build
           yarn widget:build
-          yarn react-ui:build
       - name: Upload Sourcemaps to Datadog
         env:
           DATADOG_API_KEY: ${{ secrets.DATADOG_API_KEY }}
