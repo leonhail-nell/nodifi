@@ -38,14 +38,18 @@ class Authenticate extends Auth
      *
      * @throws \Illuminate\Auth\AuthenticationException
      */
-    protected function authenticate($request, array $guards): void
+    protected function authenticate($request, array $guards)
     {
         if (empty($guards)) {
             $guards = [null];
         }
 
         foreach ($guards as $guard) {
-            ($authGuard = $this->auth->guard($guard))->check();
+            $authGuard = $this->auth->guard($guard);
+
+            if ($authGuard->check()) {
+                return $this->auth->shouldUse($guard);
+            }
 
             if ($authGuard->guest() && config('auth.token.active')) {
                 return;

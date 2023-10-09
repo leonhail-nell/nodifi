@@ -2,11 +2,13 @@
 
 namespace App\Providers;
 
+use App\Auth\MyCrmGuard;
 use App\Policies\TenantPolicy;
 use App\Policies\UserPolicy;
 use App\Tenant;
 use App\User;
 use Illuminate\Foundation\Support\Providers\AuthServiceProvider as ServiceProvider;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
 use Laravel\Passport\Passport;
 use Stancl\Tenancy\Middleware\InitializeTenancyByDomain;
@@ -52,5 +54,7 @@ class AuthServiceProvider extends ServiceProvider
         ], function () {
             $this->loadRoutesFrom(base_path('vendor/laravel/passport/routes/web.php'));
         });
+
+        Auth::extend('mycrm', fn () => new MyCrmGuard(request()->bearerToken() ?? ''));
     }
 }

@@ -96,7 +96,7 @@ Route::middleware([
         });
 
         // Proxies
-        Route::middleware(['auth.token', 'auth:api', 'nodifi.services', 'request.identify'])->group(function () {
+        Route::middleware(['auth.token', 'auth:api,mycrm', 'nodifi.services', 'request.identify'])->group(function () {
             Route::get('box-token', [BoxController::class, 'token'])->name('box-token');
 
             Route::prefix('run')->group(function () {
