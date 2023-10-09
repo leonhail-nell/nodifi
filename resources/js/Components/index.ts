@@ -7,4 +7,5 @@ export * from '@/Components/Home';
 export * from '@/Components/Integrations';
 export * from '@/Components/Layout';
 export * from '@/Components/MyApps';
+export * from '@/Components/React';
 export * from '@/Components/TickFlick';

@@ -17,15 +17,26 @@ class GenerateTypeScript extends Command
 
     public function handle(TypeScriptTransformerConfig $config)
     {
-        $this->info('Transforming PHP types to TypeScript typedefs.');
+        $this->info('Transforming PHP types to TypeScript typedefs for Vue.');
         $config->outputFile(resource_path('js/Types/generated.d.ts'));
         $config->writer(\App\TypeScriptTransformer\TypeWriter::class);
         $this->runTransformer($config);
 
-        $this->info('Transforming PHP enums to TypeScript constants.');
+        $this->info('Transforming PHP enums to TypeScript constants for Vue.');
         $config->outputFile(resource_path('js/Types/enums.ts'));
         $config->writer(\App\TypeScriptTransformer\EnumWriter::class);
         $this->runTransformer($config);
+
+        $this->info('Transforming PHP types to TypeScript typedefs for React.');
+        $config->outputFile(resource_path('../react-ui/src/types/generated.d.ts'));
+        $config->writer(\App\TypeScriptTransformer\TypeWriter::class);
+        $this->runTransformer($config);
+
+        $this->info('Transforming PHP enums to TypeScript constants for React.');
+        $config->outputFile(resource_path('../react-ui/src/types/enums.ts'));
+        $config->writer(\App\TypeScriptTransformer\EnumWriter::class);
+        $this->runTransformer($config);
+
     }
 
     private function runTransformer(TypeScriptTransformerConfig $config): void

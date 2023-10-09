@@ -15,16 +15,16 @@ export * from './Modals';
 export * from './Page';
 export * from './Stepper';
 export {
-  GroupSelect,
-  PersonCards,
   Card,
   ColumnItem,
-  GridItem,
-  Notification,
   DropdownMenu,
+  GridItem,
+  GroupLogo,
+  GroupSelect,
+  Logo,
+  Notification,
+  PersonCards,
   SettingsTabs,
   Tabs,
-  GroupLogo,
-  Logo,
   UserSelect,
 };

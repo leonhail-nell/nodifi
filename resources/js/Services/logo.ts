@@ -113,4 +113,4 @@ function fromConnectorSlug(slug: string): LogoType {
   }
 }
 
-export { LogoList, isLogo, fromLenderSlug, fromConnectorSlug, fromAssister };
+export { LogoList, fromAssister, fromConnectorSlug, fromLenderSlug, isLogo };

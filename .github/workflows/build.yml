@@ -45,7 +45,8 @@ jobs:
       - name: Install Node Dependencies
         run: |
           echo "//npm.pkg.github.com/:_authToken=${{secrets.NPM_TOKEN}}" > ~/.npmrc
-          npm install
+          npm install -g yarn
+          yarn
       - name: Add Release Name to Environment
         run: echo "RELEASE_NAME=$(date +"%Y%m%d%H%M%S")" >> $GITHUB_ENV
       - name: Generate Front-end Assets
@@ -54,10 +55,11 @@ jobs:
           VITE_WIDGET_NAME: ${{ vars.WIDGET_NAME }}
           VITE_WIDGET_DATA_URL: ${{ vars.WIDGET_DATA_URL }}
         run: |
-          npm run pdf
-          npm run generate
-          npm run build
-          npm run widget:build
+          yarn pdf
+          yarn generate
+          yarn build
+          yarn widget:build
+          yarn react-ui:build
       - name: Upload Sourcemaps to Datadog
         env:
           DATADOG_API_KEY: ${{ secrets.DATADOG_API_KEY }}

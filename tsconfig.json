@@ -21,10 +21,11 @@
     "lib": ["ESNext", "DOM"],
     "skipLibCheck": true,
     "noEmit": true,
-    "types": ["unplugin-vue-define-options/macros-global", "vite/client", "@types/node", "@types/ziggy-js"],
+    "types": ["unplugin-vue-define-options/macros-global", "vite/client"],
     "paths": {
       "@/*": ["./resources/js/*"],
-      "@test/*": ["./resources/test/*"]
+      "@test/*": ["./resources/test/*"],
+      "@react-ui": ["./react-ui"]
     },
     "baseUrl": ".",
     "rootDir": "./resources/",
@@ -32,10 +33,11 @@
   },
   "typeRoots": ["./node_modules/@types", "resources/js/Types"],
   "include": [
+    "@react-ui",
     "resources/js/**/*.ts",
     "resources/js/**/*.d.ts",
     "resources/js/**/*.vue",
     "resources/test/**/*.ts"
   ],
-  "exclude": ["node_modules", "public"]
+  "exclude": ["node_modules", "public", "@react-ui/node_modules"]
 }

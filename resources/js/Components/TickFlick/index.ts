@@ -5,4 +5,4 @@ import SuccessStep from './SuccessStep.vue';
 import TickFlick from './TickFlick.vue';
 
 export * from './types';
-export { CustomerDetailsStep, LoanTypeStep, RequirementsStep, TickFlick, SuccessStep };
+export { CustomerDetailsStep, LoanTypeStep, RequirementsStep, SuccessStep, TickFlick };

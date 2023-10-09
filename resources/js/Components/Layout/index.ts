@@ -6,4 +6,4 @@ import PageContainer from './PageContainer.vue';
 import PageContent from './PageContent.vue';
 import Sidebar from './Sidebar.vue';
 
-export { NavItem, ApplicationLayout, EmbedLayout, NavigationBar, Sidebar, PageContent, PageContainer };
+export { ApplicationLayout, EmbedLayout, NavItem, NavigationBar, PageContainer, PageContent, Sidebar };

@@ -44,7 +44,7 @@ const emits = defineEmits<{
   (e: 'update:model', event: Option): void;
   (e: 'update:variant', event: Option): void;
   (e: 'update:kilometers', event: string): void;
-  (e: 'clicked-update-kilometers', event: string): void;
+  (e: 'clicked-update-kilometers'): void;
   (e: 'clicked-info-icon'): void;
 }>();
 </script>

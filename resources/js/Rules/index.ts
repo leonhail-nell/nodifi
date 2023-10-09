@@ -3,4 +3,4 @@ import { validEmail } from './validEmail';
 import { validHex } from './validHex';
 import { validMobile } from './validMobile';
 
-export { validMobile, validAbn, validHex, validEmail };
+export { validAbn, validEmail, validHex, validMobile };

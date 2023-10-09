@@ -25,7 +25,7 @@ withDefaults(
   }
 );
 
-defineEmits<{
+const emits = defineEmits<{
   (e: 'submit-clicked'): void;
   (e: 'update:code', code: string): void;
   (e: 'update:recoveryCode', recovery_code: string): void;
@@ -38,6 +38,14 @@ const authenticateWithKey = ref(false);
 const authenticateSwitchLabel = computed(() =>
   authenticateWithKey.value ? 'Try with authenticator app' : 'Try with recovery code'
 );
+
+function onUpdate(event: string) {
+  if (authenticateWithKey.value) {
+    emits('update:recoveryCode', event);
+  } else {
+    emits('update:code', event);
+  }
+}
 </script>
 
 <template>
@@ -78,7 +86,7 @@ const authenticateSwitchLabel = computed(() =>
                   :disabled="disabled"
                   :feedback="false"
                   :placeholder="authenticateWithKey ? 'Recovery Code' : 'Authenticator Code'"
-                  @update:model-value="$emit(!authenticateWithKey ? 'update:code' : 'update:recoveryCode', $event)"
+                  @update:model-value="onUpdate($event)"
                 />
 
                 <small class="c-error" id="code-error">{{ codeError || recoveryCodeError || '&nbsp;' }}</small>

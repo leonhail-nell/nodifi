@@ -1,4 +1,4 @@
 import CarDetailsSkeleton from './CarDetailsSkeleton.vue';
 import GlassesGuide from './GlassesGuide.vue';
 
-export { GlassesGuide, CarDetailsSkeleton };
+export { CarDetailsSkeleton, GlassesGuide };

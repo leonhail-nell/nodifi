@@ -1,11 +1,12 @@
-<script setup lang="ts">
-import { ActivePipelineChart, InformationDisplayBlock, PageContainer, StatCard } from '@/Components';
+<script setup lang="tsx">
+import { ActivePipelineChart, InformationDisplayBlock, PageContainer, ReactWrapper, StatCard } from '@/Components';
 import { Title } from '@/Components/Common/Page';
 import { useSharedData } from '@/Composables';
 import { DefaultLayout } from '@/Layouts';
 import { CheckBadgeIcon, DocumentTextIcon } from '@heroicons/vue/24/outline';
 import { ChatBubbleLeftEllipsisIcon } from '@heroicons/vue/24/solid';
 import { Head, router } from '@inertiajs/vue3';
+import { BrokerHub } from '@react-ui';
 import Dropdown from 'primevue/dropdown';
 import { computed, ref } from 'vue';
 
@@ -75,6 +76,7 @@ function onClickStartApp() {
     <Title :sub-page="dashboard.greeting" page="Home" />
     <div class="col-span-6 md:col-span-6">
       <div class="mb-2 flex">
+        <ReactWrapper :component="BrokerHub" />
         <h3 class="bold h-fit self-end text-2xl font-bold text-gray-800">Overview</h3>
         <div class="ml-auto">
           <Dropdown

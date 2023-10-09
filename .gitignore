@@ -11,6 +11,11 @@ resources/js/Types/routes.d.ts
 resources/js/Types/generated.d.ts
 resources/js/Types/enums.ts
 
+react-ui/build
+react-ui/src/types/routes.d.ts
+react-ui/src/types/generated.d.ts
+react-ui/src/types/enums.ts
+
 /coverage
 /node_modules
 /public/build
@@ -19,6 +24,7 @@ resources/js/Types/enums.ts
 /public/storage
 /public/vendor/xhprof
 /public/widget
+/public/nodifi
 /storage/*.key
 /storage/*.pem
 /storage/tenant*

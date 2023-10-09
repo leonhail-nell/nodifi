@@ -1,0 +1,54 @@
+import federation from '@originjs/vite-plugin-federation';
+import react from '@vitejs/plugin-react-swc';
+import { resolve } from 'path';
+import { defineConfig } from 'vite';
+import dts from 'vite-plugin-dts';
+
+export default defineConfig({
+  plugins: [
+    react(),
+    dts({
+      rollupTypes: true,
+      tsconfigPath: './tsconfig.json',
+    }),
+    federation({
+      name: 'react-ui',
+      filename: 'remoteEntry.js',
+      exposes: {
+        './BrokerHub': './src/features/BrokerHub.tsx',
+        './CardButton': './src/components/buttons/CardButton/CardButton.component.tsx',
+        './withBaseProviders': './src/utils/common/withBaseProviders.tsx',
+        './MyCrmClient': './src/utils/http/myCrmClient.ts',
+      },
+      shared: [],
+    }),
+  ],
+  build: {
+    target: 'esnext',
+    outDir: 'build',
+    sourcemap: true,
+    emptyOutDir: true,
+    copyPublicDir: false,
+    lib: {
+      entry: resolve(__dirname, 'src/index.ts'),
+      formats: ['es'],
+    },
+    rollupOptions: {
+      input: resolve(__dirname, 'src/index.ts'),
+      output: {
+        entryFileNames: `[name].js`,
+        chunkFileNames: `[name].js`,
+        assetFileNames: `[name].[ext]`,
+      },
+      external: ['react', 'react-dom', 'react-router-dom'],
+    },
+  },
+  resolve: {
+    alias: {
+      '@': '/src',
+    },
+  },
+  optimizeDeps: {
+    include: ['@mui/material', 'react', 'react-dom'],
+  },
+});

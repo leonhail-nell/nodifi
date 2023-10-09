@@ -1,0 +1,8 @@
+export type HttpMethod = 'get' | 'post' | 'patch' | 'delete';
+
+export interface HttpClientInterface {
+  get<ResponsePayload, RequestPayload>(endpoint: string, data?: RequestPayload): Promise<ResponsePayload>;
+  post<ResponsePayload, RequestPayload>(endpoint: string, data?: RequestPayload): Promise<ResponsePayload>;
+  patch<ResponsePayload, RequestPayload>(endpoint: string, data?: RequestPayload): Promise<ResponsePayload>;
+  delete<ResponsePayload, RequestPayload>(endpoint: string, data?: RequestPayload): Promise<ResponsePayload>;
+}

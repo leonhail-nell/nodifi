@@ -272,9 +272,12 @@ jobs:
       - uses: actions/setup-node@v3
         with:
           node-version: 18
-      - run: npm ci
-      - run: npm run generate
-      - run: npm run typecheck
+      - run: npm install -g yarn
+      - run: yarn
+      - run: yarn generate
+      - run: yarn react-ui:build
+      - run: yarn typecheck
+      - run: yarn react-ui:typecheck
   vitest:
     runs-on: ubuntu-20.04
     needs: ['changed-files']
@@ -303,13 +306,13 @@ jobs:
       - uses: actions/setup-node@v3
         with:
           node-version: 18
-      - run: npm ci
-      - run: npm run generate
+      - run: yarn
+      - run: yarn generate
       # https://github.com/laravel/vite-plugin/issues/164
       - name: Run Vitest
         env:
           LARAVEL_BYPASS_ENV_CHECK: 1
-        run: npm run test
+        run: yarn test
   lint:
     runs-on: ubuntu-20.04
     needs: ['changed-files']
@@ -319,8 +322,22 @@ jobs:
       - uses: actions/setup-node@v3
         with:
           node-version: 18
-      - run: npm ci
-      - run: npm run lint
+      - run: npm install -g yarn
+      - run: yarn
+      - run: yarn react-ui:lint
+      - run: yarn lint
+  cypress:
+    runs-on: ubuntu-20.04
+    needs: ['changed-files']
+    if: needs.changed-files.outputs.frontend-files == 'true'
+    steps:
+      - uses: actions/checkout@v3
+      - uses: actions/setup-node@v3
+        with:
+          node-version: 18
+      - run: npm install -g yarn
+      - run: yarn
+      - run: yarn react-ui:cypress
   dusk:
     runs-on: ubuntu-20.04
     needs: ['changed-files']
@@ -343,7 +360,7 @@ jobs:
       MAIL_DRIVER: log
       MAIL_MAILER: log
       MAIL_ENABLED: false
-      QUEUE_CONNECTION: "null"
+      QUEUE_CONNECTION: 'null'
       NOWFINANCE_URL: https://nowfinance.lender.test
       NOWFINANCE_TOKEN_KEY: default-token-key
       PLENTI_MODE: development
@@ -432,9 +449,10 @@ jobs:
           node-version: 18
       - name: Build Frontend
         run: |
-          npm ci
-          npm run generate
-          npm run build
+          yarn
+          yarn generate
+          yarn react-ui:build
+          yarn build
       - name: Upgrade Chrome Driver
         run: php artisan dusk:chrome-driver --detect
       - name: Start Chrome Driver

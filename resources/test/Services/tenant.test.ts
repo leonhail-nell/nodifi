@@ -9,6 +9,7 @@ describe('fallbackLogo', () => {
         name: '',
         subdomain: '',
         nodifiCloudUrl: '',
+        nodifiDataUrl: '',
         theme: {
           logo: 'notalogo',
           primaryColour: '',
@@ -30,6 +31,7 @@ describe('fallbackLogo', () => {
         name: '',
         subdomain: '',
         nodifiCloudUrl: '',
+        nodifiDataUrl: '',
         theme: {
           logo: 'first-mac',
           primaryColour: '',
