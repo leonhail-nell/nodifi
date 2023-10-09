@@ -11,6 +11,7 @@ use App\Box\Requests\DownscopeTokenRequest;
 use App\Box\Requests\ListItemsInFolderRequest;
 use App\Box\Requests\TokenRequest;
 use App\Box\Requests\UploadFile;
+use App\Documents\Exceptions\DocumentGenerationFailed;
 use App\Models\Application\Application;
 use App\User;
 use Illuminate\Support\Facades\Storage;
@@ -187,5 +188,27 @@ class BoxTest extends TenantedTestCase
         $token = $box->scopedToken();
 
         $this->assertNotNull($token);
+    }
+
+    /** @test */
+    public function it_will_error_if_unable_to_upload()
+    {
+        $this->expectException(DocumentGenerationFailed::class);
+
+        Saloon::fake([
+            TokenRequest::class => MockResponse::fixture('box_token_request'),
+            Box::class => MockResponse::fixture('box-response-error'),
+        ]);
+
+        Storage::put('testfile.txt', Str::random(512));
+
+        /** @var Box $box */
+        $box = app(Box::class);
+
+        $box->uploadFromContent(
+            'testfile.txt',
+            'test content ignore',
+            12345678
+        );
     }
 }

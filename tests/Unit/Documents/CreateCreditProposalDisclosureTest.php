@@ -7,6 +7,8 @@ namespace Tests\Unit\Documents;
 use App\Box\Box;
 use App\Box\DataTransferObjects\File;
 use App\Box\DataTransferObjects\SignRequest;
+use App\Box\Requests\TokenRequest;
+use App\Box\Requests\UploadFile;
 use App\Documents\DataTransferObjects\Loan;
 use App\Documents\Exceptions\DocumentGenerationFailed;
 use App\Documents\Jobs\CreateCreditProposalDisclosure;
@@ -14,6 +16,8 @@ use App\Models\Application as Models;
 use Illuminate\Foundation\Testing\WithFaker;
 use Illuminate\Support\Facades\Date;
 use Mockery\MockInterface;
+use Saloon\Http\Faking\MockResponse;
+use Saloon\Laravel\Facades\Saloon;
 use Tests\TenantedTestCase;
 
 /**
@@ -85,5 +89,30 @@ class CreateCreditProposalDisclosureTest extends TenantedTestCase
                 Models\CreditProposalDisclosure::factory()->void()
             )->create()
         );
+    }
+
+    /** @test */
+    public function it_will_error_if_disclosure_is_unable_to_upload()
+    {
+        $this->expectException(DocumentGenerationFailed::class);
+
+        Saloon::fake([
+            TokenRequest::class => MockResponse::make([
+                'access_token' => 'somefaketoken',
+            ]),
+            UploadFile::class => MockResponse::fixture('box-response-error'),
+        ]);
+
+        /** @var \App\Models\Application\Application */
+        $application = Models\Application::factory()->consumerIndividual()->targetAssister()->create();
+
+        $application->creditProposalDisclosures()->save(
+            Models\CreditProposalDisclosure::factory()->current([
+                'lender_id' => $application->loan->actual_lender_id,
+                'fingerprint' => Loan::fromLoan($application->loan)->fingerprint(),
+            ])->make()
+        );
+
+        CreateCreditProposalDisclosure::dispatch($application);
     }
 }

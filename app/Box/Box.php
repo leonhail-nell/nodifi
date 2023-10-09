@@ -13,6 +13,7 @@ use App\Box\Requests\DownscopeTokenRequest;
 use App\Box\Requests\ListItemsInFolderRequest;
 use App\Box\Requests\TokenRequest;
 use App\Box\Requests\UploadFile;
+use App\Documents\Exceptions\DocumentGenerationFailed;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Storage;
@@ -91,11 +92,11 @@ class Box
                 $destinationFolderId
             )->send()->dto(),
             null,
-            fn (Throwable $e) => Log::error('Unable to upload content {file} to Box folder `{folder}` - {exception}', [
-                'file' => $filename,
-                'folder' => $destinationFolderId,
-                'exception' => $e->getMessage(),
-            ])
+            fn (Throwable $e) => throw DocumentGenerationFailed::unableToUploadToBox(
+                $filename,
+                $destinationFolderId,
+                $e->getMessage(),
+            ),
         );
     }
 

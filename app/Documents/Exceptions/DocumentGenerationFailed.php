@@ -24,4 +24,9 @@ final class DocumentGenerationFailed extends RuntimeException
 
         return new self("There is no {$document} for application {$application->guid}");
     }
+
+    public static function unableToUploadToBox(string $filename, int $destinationFolderId, string $error): static
+    {
+        return new self("Unable to upload content `{$filename}` to Box folder `{$destinationFolderId}`: {$error}");
+    }
 }

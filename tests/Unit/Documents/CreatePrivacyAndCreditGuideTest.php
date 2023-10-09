@@ -7,6 +7,7 @@ namespace Tests\Unit\Documents;
 use App\Box\Box;
 use App\Box\DataTransferObjects\File;
 use App\Box\DataTransferObjects\SignRequest;
+use App\Box\Requests\UploadFile;
 use App\Documents\Exceptions\DocumentGenerationFailed;
 use App\Documents\Jobs\CreatePrivacyAndCreditGuide;
 use App\Models\Application\Application;
@@ -14,6 +15,8 @@ use App\Models\Application\PrivacyDisclosure;
 use Illuminate\Foundation\Testing\WithFaker;
 use Illuminate\Support\Facades\Date;
 use Mockery\MockInterface;
+use Saloon\Http\Faking\MockResponse;
+use Saloon\Laravel\Facades\Saloon;
 use Tests\TenantedTestCase;
 
 /**
@@ -86,6 +89,25 @@ class CreatePrivacyAndCreditGuideTest extends TenantedTestCase
 
         $application->primaryApplicant()->privacyDisclosures()->save(
             PrivacyDisclosure::factory()->expired()->make()
+        );
+
+        CreatePrivacyAndCreditGuide::dispatch($application->primaryApplicant());
+    }
+
+    /** @test */
+    public function it_will_error_if_privacy_disclosure_is_unable_to_upload()
+    {
+        $this->expectException(DocumentGenerationFailed::class);
+
+        Saloon::fake([
+            UploadFile::class => MockResponse::fixture('box-response-error'),
+        ]);
+
+        /** @var Application $application */
+        $application = Application::factory()->consumerIndividual()->targetAssister()->create();
+
+        $application->primaryApplicant()->privacyDisclosures()->save(
+            PrivacyDisclosure::factory()->current()->make()
         );
 
         CreatePrivacyAndCreditGuide::dispatch($application->primaryApplicant());
