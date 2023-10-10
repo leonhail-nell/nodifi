@@ -42,6 +42,17 @@ class ServiceabilityInputTest extends TestCase
         $this->assertSame(0.4, $inputs->nonBorrowingSpouseIncomeSplit());
     }
 
+    /** @test */
+    public function it_calculates_non_borrowing_spouse_income_split_on_decimal(): void
+    {
+        $inputs = $this->serviceabilityInput([
+            'netMonthlyTotalIncomePrimaryApplicant' => 10_000.50,
+            'netMonthlyTotalIncomeNonBorrowingSpouse' => 4_000.50,
+        ]);
+
+        $this->assertSame(0.4, $inputs->nonBorrowingSpouseIncomeSplit());
+    }
+
     /**
      * @test
      *

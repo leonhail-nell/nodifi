@@ -91,7 +91,7 @@ class ServiceabilityInput extends DataTransferObject
     public function nonBorrowingSpouseIncomeSplit(): float
     {
         return (float) $this->netMonthlyTotalIncomeNonBorrowingSpouse->ratioOf(
-            $this->netMonthlyTotalIncomePrimaryApplicant
+            Money::make($this->netMonthlyTotalIncomePrimaryApplicant->toInteger())
         );
     }
 
