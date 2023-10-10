@@ -32,7 +32,7 @@ final class SubmitApplication extends BaseSubmitApplication
             'privacyDisclosure' => YesNo::yes(),
             'assetSubtype' => $purchase->lender->macquarie->assetSubtype,
             'financeType' => FinanceType::consumerLoan(),
-            'foreseeableChanges' => $primaryApplicant->lender->macquarie->otherHasCircumstancesChanging,
+            'foreseeableChanges' => $primaryApplicant->lender->macquarie->otherHasCircumstancesChanging ?: YesNo::no(),
             'applicants' => self::mapApplicants($application),
             'assets' => [
                 Asset::fromPurchase($purchase),

@@ -41,7 +41,7 @@ final class SubmitApplication extends BaseSubmitApplication
             'privacyDisclosure' => YesNo::yes(),
             'assetSubtype' => $purchase->lender->macquarie->assetSubtype,
             'financeType' => FinanceType::chattelMortgage(),
-            'foreseeableChanges' => $application->getPrimaryPerson()->lender->macquarie->otherHasCircumstancesChanging,
+            'foreseeableChanges' => $application->getPrimaryPerson()->lender->macquarie->otherHasCircumstancesChanging ?: YesNo::no(),
             'applicants' => [
                 self::mapApplicants($application),
             ],

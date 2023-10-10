@@ -4,30 +4,30 @@
     "accountant_firm_name": "Brayan Gorczany",
     "bo_flag": "NO",
     "address": {
-        "address_1": "6 Halton St",
+        "address_1": "262 Marion Road",
         "address_2": "",
-        "address_3": "Balcatta",
-        "postcode": "6021",
-        "state": "WESTERN_AUSTRALIA",
+        "address_3": "Netley",
+        "postcode": "5037",
+        "state": "SOUTH_AUSTRALIA",
         "overseas_address_flag": "NO",
-        "years_at_address": 1,
+        "years_at_address": 13,
         "months_at_address": 6
     },
-    "related_party_occupation": "",
+    "related_party_occupation": "Test Business",
     "title": "MR",
-    "first_name": "Kenneth",
+    "first_name": "Christopher",
     "middle_name": "FFFPPPFFFPFP RSONE",
     "other_name": "",
-    "surname": "Change",
-    "date_of_birth": "10\/12\/1990",
-    "email": "johnsmith@emailaddress.com",
+    "surname": "Simsarelli",
+    "date_of_birth": "10\/11\/1990",
+    "email": "chris@simsarelli.test",
     "licence_number": "DT5566889",
     "licence_type": "FULL",
     "licence_card_number": "7410515",
-    "licence_state": "TASMANIA",
-    "mobile": "0413688493",
+    "licence_state": "SOUTH_AUSTRALIA",
+    "mobile": "0413688492",
     "work_phone": "1300989493",
-    "residential_status": "OWN_MORTGAGED",
+    "residential_status": "RENTING",
     "landlord_name": "Landlord",
     "landlord_phone": "0484371494",
     "au_residency_status": "CITIZEN",
@@ -36,69 +36,25 @@
         "financial_assets": [
             {
                 "sequence": 1,
-                "type": "INVESTMENT_PROPERTY",
-                "amount": "123456.00",
-                "owned_outright_flag": false
-            },
-            {
-                "sequence": 2,
-                "type": "CASH",
-                "amount": "54321.00",
-                "owned_outright_flag": true
-            },
-            {
-                "sequence": 3,
-                "type": "HOME_PROPERTY",
-                "amount": "4321.00",
+                "type": "MOTOR_VEHICLE",
+                "amount": "45000.00",
                 "owned_outright_flag": false
             }
         ],
         "financial_liabilities": [
             {
                 "sequence": 1,
-                "type": "INVESTMENT_PROPERTY_LOAN",
-                "balance": "99000.00",
+                "type": "MOTOR_VEHICLE_LOAN",
+                "balance": "10000.00",
                 "asset_sequence_link": 1,
-                "monthly_payment": "8666.67",
+                "monthly_payment": "3000.00",
                 "financier": "AMP",
                 "payout_flag": true,
-                "end_date": "01\/12\/2001",
-                "limit_amount": "12345.00"
-            },
-            {
-                "sequence": 2,
-                "type": "HOME_PROPERTY_LOAN",
-                "balance": "99000.00",
-                "asset_sequence_link": 3,
-                "monthly_payment": "8666.67",
-                "financier": "AMP",
-                "payout_flag": false,
-                "end_date": "01\/12\/2001",
-                "limit_amount": "12345.00"
+                "end_date": "06\/08\/2009",
+                "limit_amount": "0.00"
             }
         ],
-        "financial_expense": {
-            "monthly_rent_board": "0.00",
-            "general_living": "800.00",
-            "household_reason": "LIVING_WITH_FAMILY",
-            "all_household_expenses_declared": true,
-            "vehicle_running_cost": "100.00",
-            "all_vehicle_cost_declared": true,
-            "private_education_childcare": "100.00",
-            "other_expenses": "100.00",
-            "spouse_no_additional_expense_flag": false,
-            "all_liabilities_disclosed": true
-        },
-        "financial_income": {
-            "net_income_verification": "PAYG",
-            "monthly_net_income": "119442.00",
-            "government_benefits": "0.00",
-            "superannuation": "0.00",
-            "investment_property": "0.00",
-            "investment_income": "0.00",
-            "other_income": "238884.00",
-            "spouse_gross_income": "0.00",
-            "spouse_net_income": "0.00"
-        }
+        "financial_expense": null,
+        "financial_income": null
     }
 }

@@ -276,7 +276,7 @@ class MacquarieCommercialApplicationTestSeeder extends Seeder
                 'acn_number' => '661663681',
                 'nature_of_business' => 'Test Business',
                 'registered_business_name' => 'Quantum Inc',
-                'business_phone_number' => '0298765432',
+                'business_phone_number' => null,
                 'date_registered_abn' => '2011-10-02',
                 'business_legal_name' => 'Quantum Inc',
                 'lender' => [
@@ -297,6 +297,7 @@ class MacquarieCommercialApplicationTestSeeder extends Seeder
                 'registered_business_name' => 'Quantum and Time Inc',
                 'business_phone_number' => '0298765432',
                 'date_registered_abn' => '2010-10-02',
+                'business_legal_name' => 'Converge Inc',
                 'lender' => [
                     'macquarie' => [
                         'isProprietaryCompany' => YesNo::yes(),
@@ -388,6 +389,7 @@ class MacquarieCommercialApplicationTestSeeder extends Seeder
                 'job_title' => 'Director',
                 'end_date' => null,
                 'employer_name' => 'Test Employer',
+                'nature_of_business' => 'IT',
             ])
         )->application()->associate($application)->save();
 
@@ -401,6 +403,7 @@ class MacquarieCommercialApplicationTestSeeder extends Seeder
                 'job_title' => 'Director',
                 'end_date' => null,
                 'employer_name' => 'Test Employer',
+                'nature_of_business' => 'IT',
             ])
         )->application()->associate($application)->save();
 

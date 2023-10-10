@@ -11,6 +11,7 @@ use App\Lenders\Integrations\Macquarie\DataTransferObjects\Applicant\IndividualA
 use App\Lenders\Integrations\Macquarie\DataTransferObjects\OtherAddress;
 use App\Lenders\Integrations\Macquarie\Enum\ApplicantType;
 use App\Lenders\Integrations\Macquarie\Enum\AuResidencyStatus;
+use App\Lenders\Integrations\Macquarie\Enum\LicenceType;
 use App\Lenders\Integrations\Macquarie\Enum\ResidentialStatus;
 use App\Lenders\Integrations\Macquarie\Enum\State;
 use App\Lenders\Integrations\Macquarie\Enum\YesNo;
@@ -54,7 +55,7 @@ final class IndividualApplicant extends BaseIndividualApplicant
             'email' => $person->email,
             'licenceNumber' => $person->drivers_licence_number,
             'licenceCardNumber' => $person->drivers_licence_card_number,
-            'licenceType' => $person->lender->macquarie->driversLicenceType,
+            'licenceType' => $person->lender->macquarie->driversLicenceType ?: LicenceType::full(),
             'licenceState' => State::fromNodifi($person->drivers_licence_state),
             'mobile' => $person->mobile_phone,
             'workPhone' => $person->incomes->first?->isCurrent()?->employer_contact_phone,

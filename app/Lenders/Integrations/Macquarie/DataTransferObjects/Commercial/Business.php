@@ -15,7 +15,7 @@ abstract class Business extends DataTransferObject
 {
     public string $abn;
 
-    public string $businessNum;
+    public ?string $businessNum;
 
     public string $industry;
 
@@ -34,7 +34,7 @@ abstract class Business extends DataTransferObject
     public function __construct(array $parameters = [])
     {
         parent::__construct(array_merge($parameters, [
-            'telephone' => Str::of($parameters['telephone'] ?? null)->toAustralianPhoneNumber(),
+            'telephone' => Str::of($parameters['telephone'] ?? null)->toMobileNumber(),
         ]));
     }
 

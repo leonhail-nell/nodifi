@@ -7,7 +7,7 @@ namespace Tests\Unit\Lenders\Macquarie\Mapping\Commercial\Applicant;
 use App\Lenders\Integrations\Macquarie\DataTransferObjects\Commercial\Applicant\IndividualApplicant;
 use App\Lenders\Integrations\Macquarie\Enum\YesNo;
 use Spatie\Snapshots\MatchesSnapshots;
-use Tests\Unit\Lenders\Macquarie\ApplicationSubmission;
+use Tests\Unit\Lenders\Macquarie\Commercial\ApplicationSubmission;
 
 /**
  * @group Lenders
@@ -41,5 +41,25 @@ final class IndividualApplicantTest extends ApplicationSubmission
         $company = IndividualApplicant::fromPerson($this->application->getPrimaryPerson())->toArray();
 
         $this->assertArrayHasKey('financial_statement', $company);
+    }
+
+    /** @test */
+    public function it_should_not_return_employment_if_not_trustee_or_partner(): void
+    {
+        $director = IndividualApplicant::fromPerson($this->application->getPrimaryPerson())->toArray();
+
+        $this->assertTrue($this->application->getPrimaryPerson()->isDirector());
+
+        $this->assertArrayNotHasKey('employment', $director);
+    }
+
+    /** @test */
+    public function it_should_return_employment_if_trustee_or_partner(): void
+    {
+        $trustee = IndividualApplicant::fromPerson($this->application->people->first->isTrustee())->toArray();
+        $partner = IndividualApplicant::fromPerson($this->application->people->first->isPartner())->toArray();
+
+        $this->assertArrayHasKey('employment', $trustee);
+        $this->assertArrayHasKey('employment', $partner);
     }
 }

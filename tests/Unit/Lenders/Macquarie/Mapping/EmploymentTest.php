@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Tests\Unit\Lenders\Macquarie\Mapping;
 
 use App\Lenders\Integrations\Macquarie\DataTransferObjects\Applicant\Employment;
+use App\Lenders\Integrations\Macquarie\Enum\EmploymentType;
 use App\Models\Application\Address;
 use App\Models\Application\Income;
 use App\Nodifi\Enum\Values\EmploymentJobStatus;
@@ -60,6 +61,19 @@ final class EmploymentTest extends ApplicationSubmission
         )->application()->associate($this->application)->save();
 
         $this->assertArrayNotHasKey('employer_address', Employment::fromPerson($person)->toArray());
+    }
+
+    /** @test */
+    public function it_will_set_the_employment_type_to_self_employed_by_default(): void
+    {
+        $person = $this->application->primaryApplicant();
+
+        $income = $person->incomes->first->isCurrent();
+        $income->update([
+            'employment_job_status' => null,
+        ]);
+
+        $this->assertSame((string) EmploymentType::selfEmployedContractor(), (string) Employment::fromPerson($person)->toArray()['employment_type']);
     }
 
     public function jobStatusProvider(): iterable

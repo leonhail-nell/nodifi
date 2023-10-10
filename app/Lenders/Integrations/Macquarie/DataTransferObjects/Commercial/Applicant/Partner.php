@@ -40,7 +40,7 @@ final class Partner extends Business
             'isPpbRba' => YesNo::yes(),
             'isProprietaryCompany' => $business->lender->macquarie->isProprietaryCompany,
             'fullName' => $business->business_legal_name,
-            'telephone' => $business->business_phone_number,
+            'telephone' => $business->application->getPrimaryPerson()?->mobile_phone,
             'address' => Address::fromAddress($business->addresses->first()),
             'yearsEstablised' => $business->years_active,
             'individualPartner' => self::mapIndividualPartners($business->application),

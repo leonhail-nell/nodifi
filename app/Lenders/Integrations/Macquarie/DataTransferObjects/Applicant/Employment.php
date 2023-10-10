@@ -53,8 +53,8 @@ final class Employment extends DataTransferObject
 
     public static function fromPerson(Person $person): self
     {
-        $current = $person->incomes->filter->isCurrent()->first();
-        $previous = $person->incomes->filter->isPrevious()->first();
+        $current = $person->incomes->first->isCurrent();
+        $previous = $person->incomes->first->isPrevious();
 
         return new self([
             'abn' => $current->abn,
@@ -62,8 +62,8 @@ final class Employment extends DataTransferObject
             'employerContactName' => $current->employment_contact_person,
             'employerContactPhone' => $current->employer_contact_phone,
             'employerName' => $current->employer_name,
-            'employmentType' => EmploymentType::fromNodifi($current->employment_job_status),
-            'occupation' => $current->job_title,
+            'employmentType' => EmploymentType::fromNodifi($current->employment_job_status) ?: EmploymentType::selfEmployedContractor(),
+            'occupation' => $current->job_title ?: $person?->parentParts->first()->kind?->name,
             'previousEmployerName' => $previous?->employer_name,
             'previousYearsEmployed' => $previous?->years ?: 0,
             'previousMonthsEmployed' => $previous?->months ?: 0,
@@ -85,8 +85,8 @@ final class Employment extends DataTransferObject
 
     private static function getEmployerAddress($income): ?Address
     {
-        return (EmploymentType::fromNodifi($income->employment_job_status)->equals(EmploymentType::other()))
+        return (EmploymentType::fromNodifi($income->employment_job_status)?->equals(EmploymentType::other()))
             ? null
-            : Address::fromAddress($income->address);
+            : Address::fromAddress($income->address ?: $income->application->primaryBusiness()?->address);
     }
 }

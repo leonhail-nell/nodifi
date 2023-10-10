@@ -5,14 +5,17 @@ declare(strict_types=1);
 namespace App\Lenders\Integrations\Macquarie\DataTransferObjects\Commercial\Applicant;
 
 use App\Http\Helpers\DataHelpers;
+use App\Lenders\Integrations\Macquarie\DataTransferObjects\Applicant\Employment;
 use App\Lenders\Integrations\Macquarie\DataTransferObjects\Applicant\FinancialStatement;
 use App\Lenders\Integrations\Macquarie\DataTransferObjects\Applicant\IndividualApplicant as BaseIndividualApplicant;
 use App\Lenders\Integrations\Macquarie\DataTransferObjects\OtherAddress;
 use App\Lenders\Integrations\Macquarie\Enum\AuResidencyStatus;
+use App\Lenders\Integrations\Macquarie\Enum\LicenceType;
 use App\Lenders\Integrations\Macquarie\Enum\ResidentialStatus;
 use App\Lenders\Integrations\Macquarie\Enum\State;
 use App\Lenders\Integrations\Macquarie\Enum\YesNo;
 use App\Models\Application\Person;
+use Illuminate\Support\Collection;
 use Illuminate\Support\Str;
 use Illuminate\Support\Stringable;
 
@@ -29,6 +32,8 @@ final class IndividualApplicant extends BaseIndividualApplicant
     public OtherAddress $address;
 
     public ?string $relatedPartyOccupation;
+
+    public ?Employment $employment;
 
     public function __construct(array $parameters = [])
     {
@@ -56,7 +61,7 @@ final class IndividualApplicant extends BaseIndividualApplicant
             'email' => $person->email,
             'licenceNumber' => $person->drivers_licence_number,
             'licenceCardNumber' => $person->drivers_licence_card_number,
-            'licenceType' => $person->lender->macquarie->driversLicenceType,
+            'licenceType' => $person->lender->macquarie->driversLicenceType ?: LicenceType::full(),
             'licenceState' => State::fromNodifi($person->drivers_licence_state),
             'mobile' => $person->mobile_phone,
             'workPhone' => $person->incomes->first->isCurrent()->employer_contact_phone,
@@ -68,11 +73,16 @@ final class IndividualApplicant extends BaseIndividualApplicant
             'financialStatement' => FinancialStatement::fromModel($person),
             'relatedPartyOccupation' => $person->application->primaryBusiness()?->nature_of_business,
             'address' => OtherAddress::fromOccupancy($person->occupancies->first->isCurrent()),
+            'employment' => $person->isTrustee() || $person->isPartnership() ? Employment::fromPerson($person) : null,
         ]);
     }
 
     public function toArray(): array
     {
-        return DataHelpers::arrayKeysToCase(parent::toArray(), 'snake');
+        return collect(
+            DataHelpers::arrayKeysToCase(array_merge(parent::toArray()), 'snake')
+        )
+            ->unless(! is_null($this->employment), fn (Collection $fields) => $fields->except('employment'))
+            ->toArray();
     }
 }

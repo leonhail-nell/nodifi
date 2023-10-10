@@ -23,7 +23,7 @@ final class CompanyTrusteeTest extends ApplicationSubmission
     /** @test */
     public function it_correctly_maps_the_trust_applicant(): void
     {
-        $this->assertMatchesJsonSnapshot(CompanyTrustee::fromBusiness($this->application->primaryBusiness())->toArray());
+        $this->assertMatchesJsonSnapshot(CompanyTrustee::fromBusiness($this->application->businesses->first->isTrust())->toArray());
     }
 
     /** @test */

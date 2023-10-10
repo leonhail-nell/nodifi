@@ -110,7 +110,7 @@
             "industry": "Test Business",
             "is_postal_rba": "YES",
             "full_name": "Vandelay Industries",
-            "telephone": "0298765432",
+            "telephone": "0413688492",
             "address": {
                 "address_1": "262 Marion Road",
                 "address_2": "",
@@ -123,10 +123,10 @@
         }
     ],
     "activity_purpose": "Test Business",
-    "full_name": "Quantum Inc",
+    "full_name": "Converge Inc",
     "organisationabn": "85661663681",
     "organisation_type": "FAMILY_TRUST",
-    "trustee_business_name": "Quantum Inc",
+    "trustee_business_name": "Quantum and Time Inc",
     "beneficiaries": [
         {
             "beneficiary_type": "CLASS",

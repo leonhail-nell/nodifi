@@ -19,6 +19,28 @@
                             "months_at_address": 6
                         },
                         "related_party_occupation": "Test Business",
+                        "employment": {
+                            "abn": "85661663681",
+                            "business_num": null,
+                            "employer_contact_name": "Abbigail Casper",
+                            "employer_contact_phone": "1300989493",
+                            "employer_name": "Test Employer",
+                            "employment_type": "SELF_EMPLOYED_CONTRACTOR",
+                            "occupation": "Manager",
+                            "previous_employer_name": null,
+                            "previous_years_employed": 0,
+                            "previous_months_employed": 0,
+                            "years_employed": 11,
+                            "months_employed": 11,
+                            "employer_address": {
+                                "address_1": "262 Marion Road",
+                                "address_2": "",
+                                "address_3": "Netley",
+                                "postcode": "5037",
+                                "state": "SOUTH_AUSTRALIA"
+                            },
+                            "business_activity": "Test Business"
+                        },
                         "title": "MS",
                         "first_name": "Jane",
                         "middle_name": "FFFPPPFFFPFP RSONE",
@@ -85,7 +107,7 @@
                 "industry": "Test Business",
                 "is_postal_rba": "YES",
                 "full_name": "Quantum Inc",
-                "telephone": "0298765432",
+                "telephone": "0413688492",
                 "address": {
                     "address_1": "262 Marion Road",
                     "address_2": "",
