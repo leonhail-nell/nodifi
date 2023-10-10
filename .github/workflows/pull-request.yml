@@ -30,7 +30,7 @@ jobs:
         id: backend-files
         uses: tj-actions/changed-files@v37
         with:
-          files: 'app/**/*'
+          files: '{app,tests}/**/*'
 
   php-security:
     runs-on: ubuntu-20.04

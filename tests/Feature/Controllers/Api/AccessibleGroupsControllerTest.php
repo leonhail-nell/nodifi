@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Tests\Feature\Controllers\Api;
 
 use App\Models\Application\Group;
+use Illuminate\Support\Facades\Date;
 use Tests\Concerns\MatchesSnapshots;
 use Tests\TenantedTestCase;
 
@@ -23,6 +24,8 @@ class AccessibleGroupsControllerTest extends TenantedTestCase
             'id' => 101,
             'name' => 'Not attached!',
             'slug' => 'not-attached',
+            'created_at' => Date::now()->addMinute(),
+            'updated_at' => Date::now()->addMinute(),
         ]);
 
         $this
