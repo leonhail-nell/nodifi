@@ -1,4 +1,4 @@
 build
 cypress
-src/types/routes.d.ts
-src/types/generated.d.ts
+src/types/*.d.ts
+src/types/enums.ts

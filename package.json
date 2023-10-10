@@ -7,7 +7,7 @@
     "typecheck": "vue-tsc",
     "test": "vitest run",
     "pdf": "npx mix",
-    "generate": "php artisan app:generate-typescript && php artisan trail:generate && yarn lint --fix && yarn react-ui:lint --fix",
+    "generate": "php artisan app:generate-typescript && php artisan trail:generate",
     "build": "vite build",
     "dev": "vite",
     "widget:build": "vite build --config=vite.widget.config.ts",
