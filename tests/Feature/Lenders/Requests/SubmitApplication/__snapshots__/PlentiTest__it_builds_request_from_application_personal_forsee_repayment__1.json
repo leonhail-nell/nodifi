@@ -43,7 +43,7 @@
             "sourceFromApi": true
         },
         "broker": {
-            "brokerEmail": "carol.he+positivelending2@plenti.com.au",
+            "brokerEmail": "plenti.user@nodifi.test",
             "brokerageAmount": "1100",
             "rateDiscount": "65"
         },
