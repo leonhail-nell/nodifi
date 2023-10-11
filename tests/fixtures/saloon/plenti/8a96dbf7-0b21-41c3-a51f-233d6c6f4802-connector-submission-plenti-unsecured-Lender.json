@@ -1,0 +1,19 @@
+{
+    "statusCode": 201,
+    "headers": {
+        "Date": "Mon, 09 Oct 2023 05:51:24 GMT",
+        "Content-Type": "application/json; charset=utf-8",
+        "Content-Length": "167",
+        "Connection": "keep-alive",
+        "Cache-Control": "private",
+        "Location": "/application/720221b8-7844-41b3-bfed-bd9c5ac10989",
+        "Referrer-Policy": "strict-origin",
+        "Server": "Kestrel",
+        "Strict-Transport-Security": "max-age=15768000;includeSubdomains",
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "X-Ua-Compatible": "IE=Edge,chrome=1",
+        "X-Xss-Protection": "1; mode=block"
+    },
+    "data": "{\"Id\":\"720221b8-7844-41b3-bfed-bd9c5ac10989\",\"Errors\":{},\"IsCompleted\":false,\"Type\":0,\"_links\":[{\"Rel\":\"\",\"Href\":\"/application/720221b8-7844-41b3-bfed-bd9c5ac10989\"}]}"
+}

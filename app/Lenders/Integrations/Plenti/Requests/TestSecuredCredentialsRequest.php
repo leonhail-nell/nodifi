@@ -39,26 +39,27 @@ class TestSecuredCredentialsRequest extends BaseTestCredentialsRequest implement
         return [
             'experience' => 'Standard',
             'platform' => 'Warehouse',
+            'applicant' => [
+                'creditScore' => 995,
+            ],
             'loan' => [
                 'amount' => 10000,
                 'purpose' => 'Car',
                 'securedLoan' => true,
             ],
-            'applicant' => [
-                'creditScore' => 995,
-                'dateOfBirth' => '2023-02-21',
-                'maritalStatus' => 'Single',
-            ],
-            'finances' => [
-                'employment' => 'FullTime',
-                'income' => 85000,
-                'numberOfDependants' => 2,
+            'employment' => [
+                [
+                    'employment' => 'FullTime',
+                    'years' => 10,
+                    'months' => 2,
+                    'isCurrent' => true,
+                ],
             ],
             'housing' => [
                 'ownershipStatus' => 'OwnAHomeWithMortgage',
             ],
             'extraFields' => [
-                'modelYear' => 2019,
+                'modelYear' => date('Y'), // If we hardcode a year, eventually year will be incompatible with 'New'
                 'vehicleCondition' => 'New',
                 'vehicleDeposit' => 1000,
                 'vehicleAddon' => 2000,

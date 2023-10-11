@@ -37,22 +37,23 @@ class TestPersonalCredentialsRequest extends BaseTestCredentialsRequest implemen
     protected function defaultBody(): array
     {
         return [
-            'experience' => 'Standard',
+            'experience' => 'PersonalLoanBroker',
             'platform' => 'Retail',
-            'loan' => [
-                'amount' => 10000,
-                'purpose' => 'DebtConsolidation',
-                'securedLoan' => false,
-            ],
             'applicant' => [
                 'creditScore' => 995,
-                'dateOfBirth' => '2023-02-21',
-                'maritalStatus' => 'Single',
             ],
-            'finances' => [
-                'employment' => 'FullTime',
-                'income' => 85000,
-                'numberOfDependants' => 2,
+            'loan' => [
+                'amount' => 35000,
+                'purpose' => 'HomeImprovement',
+                'securedLoan' => false,
+            ],
+            'employment' => [
+                [
+                    'employment' => 'FullTime',
+                    'years' => 10,
+                    'months' => 2,
+                    'isCurrent' => true,
+                ],
             ],
             'housing' => [
                 'ownershipStatus' => 'OwnAHomeWithMortgage',

@@ -32,7 +32,6 @@ use Tests\TenantedTestCase;
  * @group Lenders-Money3
  * @group Lenders-MoneyPlace
  * @group Lenders-Pepper
- * @group Lenders-Plenti
  * @group Lenders-SocietyOne
  * @group Lenders-Wisr
  * @group SubmitApplication
@@ -295,18 +294,6 @@ class SubmitApplicationTest extends TenantedTestCase
             fn () => ApplicationTarget::assister(),
         ];
 
-        yield 'Plenti Secured - Direct - Owner' => [
-            SubmittableConsumerApplicationsTestSeeder::APPLICATION_SECURED_PLENTI,
-            ConnectorType::PLENTI_SECURED,
-            fn () => ApplicationTarget::lender(),
-        ];
-
-        yield 'Plenti Secured - Assister - Credit Officer' => [
-            SubmittableConsumerApplicationsTestSeeder::APPLICATION_SECURED_PLENTI,
-            ConnectorType::PLENTI_SECURED,
-            fn () => ApplicationTarget::assister(),
-        ];
-
         yield 'Macquarie Consumer - Direct - Owner' => [
             SubmittableConsumerApplicationsTestSeeder::APPLICATION_SECURED_MACQUARIE,
             ConnectorType::MACQUARIE,
@@ -331,18 +318,6 @@ class SubmitApplicationTest extends TenantedTestCase
             ConnectorType::FINANCE_ONE,
             fn () => ApplicationTarget::assister(),
             'finance-one_privacy_consent',
-        ];
-
-        yield 'Plenti Unsecured - Direct - Owner' => [
-            SubmittableConsumerApplicationsTestSeeder::APPLICATION_UNSECURED_PLENTI,
-            ConnectorType::PLENTI_UNSECURED,
-            fn () => ApplicationTarget::lender(),
-        ];
-
-        yield 'Plenti Unsecured - Assister - Credit Officer' => [
-            SubmittableConsumerApplicationsTestSeeder::APPLICATION_UNSECURED_PLENTI,
-            ConnectorType::PLENTI_UNSECURED,
-            fn () => ApplicationTarget::assister(),
         ];
 
         yield 'Money Place Unsecured - Direct - Owner' => [
@@ -372,16 +347,6 @@ class SubmitApplicationTest extends TenantedTestCase
 
         yield 'Wisr Unsecured' => [
             SubmittableConsumerApplicationsTestSeeder::APPLICATION_UNSECURED_WISR,
-            'firstName',
-        ];
-
-        yield 'Plenti Unsecured' => [
-            SubmittableConsumerApplicationsTestSeeder::APPLICATION_UNSECURED_PLENTI,
-            'firstName',
-        ];
-
-        yield 'Plenti Secured' => [
-            SubmittableConsumerApplicationsTestSeeder::APPLICATION_SECURED_PLENTI,
             'firstName',
         ];
     }
