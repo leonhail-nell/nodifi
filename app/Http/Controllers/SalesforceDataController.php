@@ -61,7 +61,7 @@ class SalesforceDataController extends Controller
         }
 
         if ($data['Lead_Loan_Amount__c'] != 0) {
-            array_push($condition, "Lead_Loan_Amount__c  != '{$data['Lead_Loan_Amount__c']}'");
+            array_push($condition, "Lead_Loan_Amount__c  != {$data['Lead_Loan_Amount__c']}");
         }
 
         $query_input_data = [
