@@ -5,23 +5,40 @@ declare(strict_types=1);
 namespace App\Lenders\Integrations\FinanceOne\DataTransferObjects\Individual\Employment\StandardEmployment;
 
 use App\Models\Application\Income;
+use Illuminate\Support\Facades\Validator;
 use Spatie\DataTransferObject\DataTransferObject;
 
 final class PointOfContact extends DataTransferObject
 {
     public string $name;
 
-    public ?string $phone;
+    public string $phone;
 
-    public static function fromIncome(Income $income): ?self
+    public function __construct(array $parameters)
     {
-        if (empty($income->employer_contact_phone)) {
-            return null;
-        }
+        parent::__construct(tap(
+            $parameters,
+            fn ($parameters) => Validator::validate($parameters, self::rules())
+        ));
+    }
 
+    public static function fromIncome(Income $income): self
+    {
         return new self([
             'name' => $income->employment_contact_person,
             'phone' => $income->employer_contact_phone,
         ]);
+    }
+
+    protected static function rules(): array
+    {
+        return [
+            'name' => [
+                'filled',
+            ],
+            'phone' => [
+                'filled',
+            ],
+        ];
     }
 }

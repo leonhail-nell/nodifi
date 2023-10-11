@@ -5,6 +5,7 @@ namespace Tests\Unit\Lenders\FinanceOne\Mapping\Individual\Employment;
 use App\Lenders\Integrations\FinanceOne\DataTransferObjects\Individual\Employment\Current\StandardEmployment as CurrentStandardEmployment;
 use App\Lenders\Integrations\FinanceOne\DataTransferObjects\Individual\Employment\Previous\StandardEmployment as PreviousStandardEmployment;
 use App\Lenders\Integrations\FinanceOne\Enum\State;
+use Illuminate\Validation\ValidationException;
 use Spatie\Snapshots\MatchesSnapshots;
 use Tests\Unit\Lenders\FinanceOne\ApplicationSubmissionTest;
 
@@ -85,20 +86,45 @@ final class StandardEmploymentTest extends ApplicationSubmissionTest
         $this->assertNull(CurrentStandardEmployment::fromIncome($income)->toArray()['endDate']);
     }
 
-    /** @test */
-    public function it_set_the_contact_to_null_if_no_employer_contact_phone()
-    {
+    /**
+     * @test
+     *
+     * @dataProvider employmentProvider
+     */
+    public function it_set_the_contact_correctly(
+        string $incomeSituation,
+        ?string $endDate,
+        $class
+    ) {
+        $income = $this->application->incomes->first->isPAYGEmployment();
+
+        $this->assertNotNull($class::fromIncome($income)->toArray()['contact']);
+        $this->assertNotNull($class::fromIncome($income)->toArray()['contact']['phone']);
+    }
+
+    /**
+     * @test
+     *
+     * @dataProvider employmentProvider
+     */
+    public function it_returns_error_if_contact_phone_null(
+        string $incomeSituation,
+        ?string $endDate,
+        $class
+    ) {
+        $this->expectException(ValidationException::class);
+
         $income = $this->application->incomes->first->isPAYGEmployment();
         $income->update(
             [
-                'end_date' => '2012-01-01',
-                'income_situation' => 'previous',
                 'employment_contact_phone' => null,
                 'contact_person_direct_mobile' => null,
             ]
         );
 
-        $this->assertNull(CurrentStandardEmployment::fromIncome($income)->toArray()['contact']);
+        $class::fromIncome($income)->toArray();
+
+        $this->expectExceptionMessage('The phone field must have a value');
     }
 
     public function employmentProvider(): array
