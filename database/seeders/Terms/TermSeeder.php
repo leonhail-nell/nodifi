@@ -65,11 +65,15 @@ class TermSeeder extends Seeder
     private function seedTermGroup($termGroupData)
     {
         foreach ($termGroupData as $group) {
-            TermGroup::updateOrCreate([
-                'slug' => $group['slug'],
-                'source' => 'seed',
-                'description' => $group['description'],
-            ]);
+            TermGroup::updateOrCreate(
+                [
+                    'slug' => $group['slug'],
+                ],
+                [
+                    'source' => 'seed',
+                    'description' => $group['description'],
+                ]
+            );
         }
     }
 
