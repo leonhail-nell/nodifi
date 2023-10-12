@@ -6,13 +6,12 @@ namespace App\Documents;
 
 use App\Documents\DataTransferObjects\Applicant;
 use App\Documents\DataTransferObjects\Broker;
-use App\Documents\Document\Document;
 use App\Documents\Enums\Template;
 use App\Models\Application\Person;
 use App\Models\Salesforce\Partner;
 use App\Models\Salesforce\Relationship;
 
-class PrivacyDisclosure extends Document
+class PrivacyDisclosure extends DocxDocument
 {
     protected Template $template = Template::PrivacyDisclosure;
 
@@ -22,7 +21,7 @@ class PrivacyDisclosure extends Document
     ) {
     }
 
-    public function map(): array
+    public function data(): array
     {
         return [
             'broker_name' => $this->broker->name,

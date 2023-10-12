@@ -2,8 +2,10 @@
 
 declare(strict_types=1);
 
-namespace App\Documents\Document;
+namespace App\Documents;
 
+use App\Documents\Contracts\CanGenerateDocx;
+use App\Documents\Contracts\Document;
 use App\Documents\DataTransferObjects\Broker;
 use App\Documents\Enums\Section;
 use App\Documents\Enums\Template;
@@ -14,7 +16,7 @@ use Ramsey\Uuid\Uuid;
 use RuntimeException;
 use SplFileInfo;
 
-abstract class Document
+abstract class DocxDocument implements Document, CanGenerateDocx
 {
     protected Template $template;
 
@@ -29,7 +31,12 @@ abstract class Document
         Section::CreditRepresentativeTrust,
     ];
 
-    abstract protected function map(): array;
+    abstract public function data(): array;
+
+    public function name(): string
+    {
+        return $this->template->name;
+    }
 
     public function generate(string $filename = null): ?SplFileInfo
     {
@@ -40,7 +47,7 @@ abstract class Document
         try {
             $templateProcessor = new TemplateProcessor($this->template->template());
 
-            foreach ($this->map() as $key => $value) {
+            foreach ($this->data() as $key => $value) {
                 $templateProcessor->setValue($key, $value);
             }
 

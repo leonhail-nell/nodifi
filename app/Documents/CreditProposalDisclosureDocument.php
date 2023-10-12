@@ -9,14 +9,13 @@ use App\Documents\DataTransferObjects\Broker;
 use App\Documents\DataTransferObjects\Lender;
 use App\Documents\DataTransferObjects\Loan;
 use App\Documents\DataTransferObjects\Referrer;
-use App\Documents\Document\Document;
 use App\Documents\Enums\Template;
 use App\Models\Application as Models;
 use App\Models\Salesforce\Partner;
 use App\Models\Salesforce\Relationship;
 use App\Nodifi\Money\Money;
 
-class CreditProposalDisclosureDocument extends Document
+class CreditProposalDisclosureDocument extends DocxDocument
 {
     protected Template $template = Template::CreditProposalDisclosureDocument;
 
@@ -32,7 +31,7 @@ class CreditProposalDisclosureDocument extends Document
     ) {
     }
 
-    protected function map(): array
+    public function data(): array
     {
         return [
             'broker_name' => $this->broker->name,

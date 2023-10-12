@@ -13,6 +13,17 @@ class AccessibleUsersControllerTest extends TenantedTestCase
 {
     use MatchesSnapshots;
 
+    public function setUp(): void
+    {
+        parent::setUp();
+
+        $now = Date::now();
+        User::query()->update([
+            'created_at' => $now,
+            'updated_at' => $now,
+        ]);
+    }
+
     /**
      * @test
      *
