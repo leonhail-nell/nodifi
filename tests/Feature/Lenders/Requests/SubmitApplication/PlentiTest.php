@@ -404,6 +404,44 @@ class PlentiTest extends TenantedTestCase
         $this->assertSame($expectedMonths, $employment->months);
     }
 
+    /**
+     * @test
+     *
+     * @dataProvider residentialSituationNoMortgageProvider
+     */
+    public function it_omits_monthly_mortgage_when_no_mortgage(
+        string $residentialSituation,
+    ): void {
+        $application = Application::firstWhere('guid', SubmittableConsumerApplicationsTestSeeder::APPLICATION_SECURED_PLENTI);
+        $application->primaryApplicant()->liabilities()->delete();
+        $application->primaryApplicant()->occupancies->first->isCurrent()->update([
+            'residential_situation' => (string) ResidentialSituation::$residentialSituation(),
+        ]);
+
+        $body = SubmitApplicationRequest::make($application->lenderSubmission)->body()->get('Application');
+
+        $this->assertArrayHasKey('monthlyRent', $body['housing']);
+        $this->assertArrayNotHasKey('propertyValue', $body['housing']);
+        $this->assertArrayNotHasKey('monthlyMortgage', $body['housing']);
+        $this->assertArrayNotHasKey('mortgageBalance', $body['housing']);
+    }
+
+    /** @test */
+    public function it_omits_monthly_mortgage_and_monthly_rent_when_residential_situation_is_living_with_parents(): void
+    {
+        $application = Application::firstWhere('guid', SubmittableConsumerApplicationsTestSeeder::APPLICATION_SECURED_PLENTI);
+        $application->primaryApplicant()->occupancies->first->isCurrent()->update([
+            'residential_situation' => (string) ResidentialSituation::livingWithParents(),
+        ]);
+
+        $body = SubmitApplicationRequest::make($application->lenderSubmission)->body()->get('Application');
+
+        $this->assertArrayNotHasKey('monthlyRent', $body['housing']);
+        $this->assertArrayNotHasKey('propertyValue', $body['housing']);
+        $this->assertArrayNotHasKey('monthlyMortgage', $body['housing']);
+        $this->assertArrayNotHasKey('mortgageBalance', $body['housing']);
+    }
+
     private function requestFromApplication(Application $application)
     {
         $request = new SubmitApplicationRequest($application->lenderSubmission);
@@ -507,5 +545,16 @@ class PlentiTest extends TenantedTestCase
         yield 'exactly 25 years' => ['1998-09-25', 24, 11];
 
         yield '> 25 years' => ['1997-03-01', 24, 11];
+    }
+
+    public function residentialSituationNoMortgageProvider(): iterable
+    {
+        yield 'Renter - Agent' => ['renterAgent'];
+
+        yield 'Renter - Private' => ['renterPrivate'];
+
+        yield 'Employer Provided' => ['employerProvided'];
+
+        yield 'Boarder' => ['boarder'];
     }
 }

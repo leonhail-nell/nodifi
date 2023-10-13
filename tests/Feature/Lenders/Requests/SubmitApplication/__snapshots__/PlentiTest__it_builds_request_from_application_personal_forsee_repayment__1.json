@@ -116,7 +116,6 @@
         },
         "housing": {
             "monthlyMortgage": "17332",
-            "monthlyRent": "0",
             "mortgageBalance": "198000",
             "ownershipStatus": "OwnAHomeWithMortgage",
             "propertyValue": "127777"

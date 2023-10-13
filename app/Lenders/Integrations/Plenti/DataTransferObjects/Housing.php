@@ -56,13 +56,15 @@ class Housing extends PlentiSubmitApplicationRequest
 
     public function toArray(): array
     {
-        return array_merge(parent::toArray(), [
+        return collect(array_merge(parent::toArray(), [
             'ownershipStatus' => (string) $this->ownershipStatus,
             'propertyValue' => (string) $this->propertyValue->toInteger(),
             'monthlyMortgage' => (string) $this->monthlyMortgage->toInteger(),
             'mortgageBalance' => (string) $this->mortgageBalance->toInteger(),
             'monthlyRent' => (string) $this->monthlyRent->toInteger(),
-        ]);
+        ]))
+            ->filter(fn ($value) => (! empty($value) || ($value > 0)))
+            ->toArray();
     }
 
     private static function propertyValue(Person $primaryPerson, Occupancy $occupancy): Money
