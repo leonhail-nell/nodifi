@@ -48,13 +48,16 @@ class Application extends JsonResource
             'repayment-type' => 'Principal and Interest',
             'repayment-terms' => $this->loan->actual_repayment_terms ?? 'In Arrears',
             'purchases' => $this->purchases->map(fn (Purchase $p) => [
+                'id' => $p->id,
                 'description' => $p->formatted_description,
                 'price' => $p->purchase_price,
                 'deposit' => $p->cash_deposit,
                 'trade-in-amount' => $p->trade_in_amount,
                 'payout' => $p->payout_amount,
                 'required-loan-amount' => $p->required_loan_amount,
+                'security-type' => $p->securityType(),
             ]),
+            'updated-at' => max($this->updated_at, $this->loan->updated_at, $this->purchases->max('updated_at')),
         ];
     }
 }

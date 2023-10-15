@@ -82,6 +82,7 @@
         "spatie/laravel-webhook-server": "^3.4.3",
         "spatie/url": "^2.2",
         "stancl/tenancy": "^3.7",
+        "swaggest/json-schema": "^0.12.42",
         "symfony/cache": "^6.3",
         "symfony/process": "^6.2.10",
         "symfony/psr-http-message-bridge": "^2.2.0",

@@ -351,4 +351,101 @@ class ApplicationTransformTest extends TenantedTestCase
         Passport::actingAs($this->resolveActor('admin'));
         $this->getJson(route('mycrm.application.schema'))->assertNotFound();
     }
+
+    /** @test */
+    public function it_updates_an_application()
+    {
+        Passport::actingAs($this->resolveActor('admin'));
+
+        $user = User::factory()->create();
+
+        $application = Application::factory()->create([
+            'credit_officer_name' => $user->name,
+            'credit_officer_user_id' => $user->id,
+            'source_external_reference' => 'Lixi-edcf2e5b-9ddd-4d59-bd90-23413ce82f34 (LoanScenario-4726320-)',
+        ]);
+
+        Loan::factory()
+            ->consumerIndividual()
+            ->withApplication($application)
+            ->create([
+                'actual_lender_quote_algorithm_slug' => 'api-personal-now-finance',
+            ]);
+
+        $purchase = Purchase::factory()
+            ->motorVehicle()
+            ->withApplication($application)
+            ->create([
+                'kind_id' => '9-38',
+            ]);
+
+        $response = $this->putJson(route('mycrm.application.update', $application), [
+            'data' => [
+                'approval-date' => '2022-01-01',
+                'settlement-date' => '2022-01-01',
+                'closed-reason' => 'Won',
+                'purchases' => [[
+                    'id' => $purchase->id,
+                    'description' => 'test',
+                    'price' => 100_000,
+                    'required-loan-amount' => 100_000,
+                ]],
+            ],
+        ]);
+
+        $response->assertOk();
+
+        $application->refresh();
+
+        $this->assertSame('2022-01-01', $application->approval_date->format('Y-m-d'));
+        $this->assertCount(1, $application->purchases);
+        $this->assertSame('test', $application->purchases[0]->description);
+    }
+
+    /** @test */
+    public function it_adds_a_purchase_if_no_id_specified()
+    {
+        Passport::actingAs($this->resolveActor('admin'));
+
+        $user = User::factory()->create();
+
+        $application = Application::factory()->create([
+            'credit_officer_name' => $user->name,
+            'credit_officer_user_id' => $user->id,
+            'source_external_reference' => 'Lixi-edcf2e5b-9ddd-4d59-bd90-23413ce82f34 (LoanScenario-4726320-)',
+        ]);
+
+        Loan::factory()
+            ->consumerIndividual()
+            ->withApplication($application)
+            ->create([
+                'actual_lender_quote_algorithm_slug' => 'api-personal-now-finance',
+            ]);
+
+        Purchase::factory()
+            ->motorVehicle()
+            ->withApplication($application)
+            ->create([
+                'kind_id' => '9-38',
+            ]);
+
+        $response = $this->putJson(route('mycrm.application.update', $application), [
+            'data' => [
+                'purchases' => [[
+                    'description' => 'test',
+                    'security-type' => 'Motor Vehicle',
+                    'price' => 100_000,
+                ]],
+            ],
+        ]);
+
+        $response->assertOk();
+
+        $application->refresh();
+
+        $this->assertCount(2, $application->purchases);
+        $this->assertEquals('9-2', $application->purchases[1]->kind_id);
+        $this->assertEquals(100000, $application->purchases[1]->purchase_price);
+        $this->assertEquals('test', $application->purchases[1]->description);
+    }
 }

@@ -291,4 +291,14 @@ class Purchase extends Model
                 default => $this->purchase_kind?->label,
             });
     }
+
+    public function securityType(): ?string
+    {
+        if ($this->kind_id == PurchaseKind::motorVehicle()->value) {
+            return PurchaseKind::motorVehicle()->label;
+        }
+
+        return $this->kind->parent?->name;
+    }
+
 }

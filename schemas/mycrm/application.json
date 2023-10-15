@@ -10,20 +10,24 @@
             "properties": {
                 "id": {
                     "type": "integer",
-                    "example": 1
+                    "example": 1,
+                    "readOnly": true
                 },
                 "guid": {
                     "type": "string",
                     "format": "uuid",
-                    "example": "0deda609-09c5-42fe-bdca-24d22635bcd8"
+                    "example": "0deda609-09c5-42fe-bdca-24d22635bcd8",
+                    "readOnly": true
                 },
                 "lixi-id": {
                     "type": "string",
-                    "example": "Lixi-edcf2e5b-9ddd-4d59-bd90-23413ce82f34"
+                    "example": "Lixi-edcf2e5b-9ddd-4d59-bd90-23413ce82f34",
+                    "readOnly": true
                 },
                 "mycrm-external-id": {
                     "type": "string",
-                    "example": "LoanScenario-472630-"
+                    "example": "LoanScenario-472630-",
+                    "readOnly": true
                 },
                 "loan-type": {
                     "type": ["string", "null"],
@@ -33,7 +37,8 @@
                         "Business Funding",
                         "Personal Loan",
                         null
-                    ]
+                    ],
+                    "readOnly": true
                 },
                 "application-type": {
                     "type": ["string", "null"],
@@ -48,14 +53,16 @@
                         "Commercial - Trust - Individual Trustee",
                         "Commercial - Trust - Company Trustee",
                         null
-                    ]
+                    ],
+                    "readOnly": true
                 },
                "type": {
                     "enum": [
                         "Unsecured",
                         "Asset Finance",
                         null
-                    ]
+                    ],
+                    "readOnly": true
                 },
                 "brokerage": {
                     "type": ["integer", "null"]
@@ -73,17 +80,27 @@
                     "type": ["number", "null"]
                 },
                 "repayment-type": {
-                    "type": ["string", "null"]
+                    "type": ["string", "null"],
+                    "enum": [
+                        "Principal and Interest",
+                        null
+                    ],
+                    "readOnly": true
                 },
                 "repayment-terms": {
-                    "type": ["string", "null"]
+                    "type": ["string", "null"],
+                    "enum": [
+                        "In Advance",
+                        "In Arrears",
+                        null
+                    ]
                 },
                 "rate-type": {
                     "type": ["string", "null"],
                     "enum": [
-                        "Fixed",
-                        "Variable"
-                    ]
+                        "Fixed"
+                    ],
+                    "readOnly": true
                 },
                 "status": {
                     "type": "string",
@@ -108,6 +125,11 @@
                     "example": "2023-03-01"
                 },
                 "settlement-date": {
+                    "type": ["string", "null"],
+                    "pattern": "\\d{4}-\\d{2}-\\d{2}",
+                    "example": "2023-03-01"
+                },
+                "updated-at": {
                     "type": ["string", "null"],
                     "pattern": "\\d{4}-\\d{2}-\\d{2}",
                     "example": "2023-03-01"
@@ -159,13 +181,15 @@
                         "Yellow Goods",
                         "Other Equipment",
                         null
-                    ]
+                    ],
+                    "readOnly": true
                 },
                 "lender-reference": {
                     "type": ["string", "null"]
                 },
                 "lender-submission-reference": {
-                    "type": ["string", "null"]
+                    "type": ["string", "null"],
+                    "readOnly": true
                 },
                 "loan-amount": {
                     "type": ["number", "null"]
@@ -225,17 +249,22 @@
                     "type": ["number", "null"]
                 },
                 "referral-id": {
-                    "type": ["string", "null"]
+                    "type": ["string", "null"],
+                    "readOnly": true
                 },
                 "referral-agent": {
                     "type": ["string", "null"],
-                    "example": "Johnny Writer"
+                    "example": "Johnny Writer",
+                    "readOnly": true
                 },
                 "purchases": {
                     "type": ["array"],
                     "items": {
                         "type": "object",
                         "properties": {
+                            "id": {
+                                "type": ["integer"]
+                            },
                             "description": {
                                 "type": ["string", "null"]
                             },
@@ -253,6 +282,17 @@
                             },
                             "required-loan-amount": {
                                 "type": ["number", "null"]
+                            },
+                            "security-type": {
+                              "type": ["string"],
+                              "enum": [
+                                  "Motor Vehicle",
+                                  "Lesiure Good",
+                                  "Heavy Vehicles",
+                                  "Agricultural Machinery",
+                                  "Yellow Goods",
+                                  "Other Equipment"
+                              ]
                             }
                         }
                     }

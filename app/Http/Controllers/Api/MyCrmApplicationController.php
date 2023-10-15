@@ -2,8 +2,13 @@
 
 namespace App\Http\Controllers\Api;
 
+use App\Http\Requests\MyCRM\UpdateApplicationRequest;
 use App\Http\Resources\MyCrm\Application as ApplicationResource;
 use App\Models\Application\Application;
+use App\Models\Application\Kind;
+use App\Models\Application\Lender;
+use App\Models\Application\Purchase;
+use App\Nodifi\CalculationEngine;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Support\Facades\Storage;
@@ -20,7 +25,7 @@ class MyCrmApplicationController
 
     public function show(Request $request, Application $application)
     {
-        $application->load(['purchases.kind.parent', 'loan', 'creditOfficer']);
+        $application->load(['purchases.kind.parent', 'loan', 'creditOfficer', 'purchases']);
 
         abort_if(
             is_null($application->loan),
@@ -35,5 +40,64 @@ class MyCrmApplicationController
         );
 
         return ApplicationResource::make($application);
+    }
+
+    // This will be short lived, as MyCRM will be using Nodifi as the source of truth (reading directly from our API and using our frontend components
+    // for the asset deal by the end of T2 (Febuary 2024), this is a temporary endpoint to allow them to keep our record up to date
+    public function update(UpdateApplicationRequest $request, Application $application)
+    {
+        abort_unless(
+            $application->accessible('update', $request->user()),
+            Response::HTTP_FORBIDDEN,
+            'You do not have permission to update this resource.'
+        );
+
+        $application->load(['loan', 'purchases']);
+
+        $application->update(collect([
+            'approval_date' => $request->json('data.approval-date'),
+            'settlement_date' => $request->json('data.settlement-date'),
+            'closed_reason' => $request->json('data.closed-reason'),
+            'status' => $request->json('data.status'),
+            'actualLender' => Lender::firstWhere('name', $request->json('data.lender')),
+        ])->filter()->all());
+
+        $application->loan->update(collect([
+            'actual_broker_commission_inc_gst' => $request->json('data.brokerage'),
+            'actual_broker_fee' => $request->json('data.origination-fee'),
+            'actual_bank_fees' => $request->json('data.lender-fees'),
+            'actual_base_rate' => $request->json('data.base-rate'),
+            'actual_writing_rate' => $request->json('data.writing-rate'),
+            'actual_repament_terms' => $request->json('data.repayment-terms'),
+            'submitted_to_lender_date' => $request->json('data.submitted-date'),
+            'lead_purpose' => $request->json('data.purpose'),
+            'actual_lender_reference' => $request->json('data.lender-reference'),
+            'actual_total_amount_financed' => $request->json('data.loan-amount'),
+            'actual_monthly_payments' => $request->json('data.repayment-amount'),
+            'actual_payment_frequency' => $request->json('data.repayment-frequency'),
+            'actual_repayment_terms' => $request->json('data.loan-term'),
+            'actual_partner_split' => $request->json('data.referrer-comission'),
+        ])->filter()->all());
+
+        collect($request->json('data.purchases'))
+            ->map(fn (array $purchase) => $application->purchases()->save(
+                Purchase::updateOrCreate(
+                    ['id' => data_get($purchase, 'id')],
+                    collect([
+                        'kind_id' => Kind::firstWhere([
+                            'name' => data_get($purchase, 'security-type'),
+                            'resource' => 'purchases',
+                        ])?->id,
+                        'purchase_price' => data_get($purchase, 'price'),
+                        'description' => data_get($purchase, 'description'),
+                    ])->filter()->all()
+                )
+            ));
+
+        $application->save();
+        CalculationEngine::calculateValuesInApplication($application);
+
+        return ApplicationResource::make($application->refresh());
+
     }
 }
