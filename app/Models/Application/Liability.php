@@ -191,6 +191,13 @@ class Liability extends Model
         ]);
     }
 
+    public function isRealEstate(): bool
+    {
+        return Kinds\Liability::tryFrom($this->kind?->parent?->name)?->equals(
+            Kinds\Liability::loanRealEstate()
+        ) ?: false;
+    }
+
     public function getLiabilityKindAttribute(): ?Kinds\Liability
     {
         return $this->getEnum(Kinds\Liability::class, $this->kind_id);
@@ -233,10 +240,9 @@ class Liability extends Model
 
     protected function financialInstitutionName(): Attribute
     {
-        return Attribute::make(fn ($value) => (
-            $this->financial_institution === FinancialInstitution::other()->value
-                ? $this->other_institution
-                : $this->financial_institution
+        return Attribute::make(fn ($value) => ($this->financial_institution === FinancialInstitution::other()->value
+            ? $this->other_institution
+            : $this->financial_institution
         ) ?: '');
     }
 

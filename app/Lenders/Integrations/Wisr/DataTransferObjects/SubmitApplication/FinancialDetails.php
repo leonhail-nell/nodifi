@@ -92,7 +92,7 @@ final class FinancialDetails extends DataTransferObject
     private static function mapPersonalLoans(Person $person): array
     {
         return $person->liabilities
-            ->filter(fn (Liability $liability) => $liability->isUnsecuredPersonalLoan())
+            ->reject(fn (Liability $liability) => $liability->isCreditCard() || $liability->isRealEstate())
             ->map(fn (Liability $liability) => PersonalLoan::fromModel($liability))
             ->values()
             ->toArray();

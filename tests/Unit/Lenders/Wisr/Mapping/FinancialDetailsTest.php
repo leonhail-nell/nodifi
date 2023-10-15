@@ -10,11 +10,14 @@ use App\Lenders\Integrations\Wisr\DataTransferObjects\SubmitApplication\Applican
 use App\Lenders\Integrations\Wisr\DataTransferObjects\SubmitApplication\Applicant\FinancialDetails\PersonalLoan;
 use App\Lenders\Integrations\Wisr\DataTransferObjects\SubmitApplication\Applicant\FinancialDetails\Rent;
 use App\Lenders\Integrations\Wisr\DataTransferObjects\SubmitApplication\Applicant\FinancialDetails\TaxableIncome;
+use App\Lenders\Integrations\Wisr\DataTransferObjects\SubmitApplication\FinancialDetails;
 use App\Models\Application\Application;
 use App\Models\Application\Asset;
 use App\Models\Application\Income;
+use App\Models\Application\Liability;
 use App\Models\Application\Person;
 use App\Nodifi\Enum\Kinds\Asset as AssetKind;
+use App\Nodifi\Enum\Kinds\Liability as LiabilityKind;
 use Illuminate\Support\Arr;
 use Spatie\Snapshots\MatchesSnapshots;
 use Tests\Unit\Lenders\Wisr\ApplicationSubmission;
@@ -213,6 +216,26 @@ final class FinancialDetailsTest extends ApplicationSubmission
         $this->assertEquals(10.00, $otherIncome['amount']);
     }
 
+    /**
+     * @test
+     *
+     * @dataProvider liabilityProvider
+     */
+    public function it_handles_non_real_estate_and_credit_card_liabilities_as_personal_loan(string $kind, int $expected): void
+    {
+        $person = $this->traveler->getApplication()->getPrimaryPerson();
+        $person->liabilities()->delete();
+        $person->liabilities()->save(
+            Liability::factory()->make([
+                'kind_id' => LiabilityKind::$kind(),
+            ])
+        );
+
+        $details = FinancialDetails::fromModel($person)->toArray();
+
+        $this->assertEquals($expected, count($details['personalLoans']));
+    }
+
     public function nonMonthlyFrequencyProvider(): iterable
     {
         return [
@@ -235,6 +258,25 @@ final class FinancialDetailsTest extends ApplicationSubmission
             'Industrial plant' => [fn () => AssetKind::industrialPlantLathesEtc(), 6547, 'otherAssets', 'isOther'],
             'Superannuation' => [fn () => AssetKind::superannuation(), 9875, 'superannuation', 'isSuperannuation'],
             'Motor Vehicle' => [fn () => AssetKind::motorVehicle(), 4321, 'vehicles', 'isVehicle'],
+        ];
+    }
+
+    public function liabilityProvider(): array
+    {
+        return [
+            'Interest-Free (non-card)' => ['interestFreeNonCard', 1],
+            'Loan as Guarantor' => ['loanAsGuarantor', 1],
+            'Other Loan' => ['otherLoan', 1],
+            'Pay-Day Loan' => ['payDayLoan', 1],
+            'Unsecured Personal Loan' => ['unsecuredPersonalLoan', 1],
+            'Car Loan' => ['carLoan', 1],
+            'Other Asset Loan' => ['otherAssetLoan', 1],
+            'Novated Lease' => ['novatedLease', 1],
+            'HECS-HELP' => ['HECSHELP', 1],
+            'Other Liability' => ['otherLiability', 1],
+            'Outstanding Taxation' => ['outstandingTaxation', 1],
+            'Mortgage - Investment' => ['mortgageInvestment', 0],
+            'Credit Card' => ['creditCard', 0],
         ];
     }
 }

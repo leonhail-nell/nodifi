@@ -66,6 +66,16 @@ class LiabilityTest extends TenantedTestCase
         );
     }
 
+    /**
+     * @test
+     *
+     * @dataProvider realEstateProvider
+     */
+    public function it_identifies_loan_real_estate(callable $kind, bool $assertion): void
+    {
+        $this->assertSame($assertion, Liability::make(['kind_id' => $kind()])->isRealEstate());
+    }
+
     public function creditCardProvider(): array
     {
         return [
@@ -123,6 +133,16 @@ class LiabilityTest extends TenantedTestCase
         return [
             'Owner occupied' => [fn () => Kinds\Liability::mortgageOwnerOccupied()],
             'Investment property' => [fn () => Kinds\Liability::mortgageInvestment()],
+        ];
+    }
+
+    public function realEstateProvider(): array
+    {
+        return [
+            'Line of Credit - Secured' => [fn () => Kinds\Liability::lineOfCreditSecured(), true],
+            'Mortgage Investment' => [fn () => Kinds\Liability::mortgageInvestment(), true],
+            'Mortgage Owner Occupied' => [fn () => Kinds\Liability::mortgageOwnerOccupied(), true],
+            'Null' => [fn () => null, false],
         ];
     }
 }
