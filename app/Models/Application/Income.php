@@ -255,7 +255,7 @@ class Income extends Model
         };
     }
 
-    public function scopeCurrent($query): void
+    public function scopeCurrent(Builder $query): void
     {
         $query->where('income_situation', IncomeSituation::current()->value);
     }

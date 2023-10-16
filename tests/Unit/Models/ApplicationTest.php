@@ -5,6 +5,7 @@ namespace Tests\Unit\Models;
 use App\Models\Application\Application;
 use App\Models\Application\Business;
 use App\Models\Application\CreditProposalDisclosure;
+use App\Models\Application\Income;
 use App\Models\Application\Kind;
 use App\Models\Application\Lead;
 use App\Models\Application\LenderQuoteAlgorithm;
@@ -771,6 +772,25 @@ class ApplicationTest extends TenantedTestCase
         $this->assertTrue($application->lenderSubmission->is(
             $application->lenderSubmissions()->active()->latest()->first()
         ));
+    }
+
+    /** @test */
+    public function it_identifies_employment_linked_to_an_application()
+    {
+        /** @var \App\Models\Application\Application */
+        $application = Application::factory()->create();
+
+        $application->incomes()->saveMany([
+            $payg = Income::factory()->currentPaygEmployment()->create(),
+            $self = Income::factory()->currentSelfEmployed()->create(),
+            Income::factory()->rental()->current()->create(),
+            Income::factory()->centrelink()->current()->create(),
+        ]);
+
+        $this->assertSame(4, $application->incomes()->count());
+
+        $this->assertSame(2, $application->employments()->whereIn('id', [$payg->id, $self->id])->count());
+        $this->assertSame(0, $application->employments()->whereNotIn('id', [$payg->id, $self->id])->count());
     }
 
     public function commercialApplicationTypeProvider(): array

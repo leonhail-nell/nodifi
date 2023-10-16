@@ -275,6 +275,11 @@ class Person extends Model implements Nameable
         //            ->withPivot('start_date', 'end_date', 'situation'); TODO: Notifi Dave that `situation` field does not exist in `incomeables` table
     }
 
+    public function employments(): MorphToMany
+    {
+        return $this->morphToMany(Employment::class, 'incomeable', relatedPivotKey: 'income_id');
+    }
+
     /**
      * Return assets attached.
      */

@@ -433,6 +433,25 @@ class PersonTest extends TenantedTestCase
         );
     }
 
+    /** @test */
+    public function it_identifies_a_persons_employment()
+    {
+        /** @var \App\Models\Application\Person */
+        $person = Person::factory()->create();
+
+        $person->incomes()->saveMany([
+            $payg = Income::factory()->currentPaygEmployment()->create(),
+            $self = Income::factory()->currentSelfEmployed()->create(),
+            Income::factory()->rental()->current()->create(),
+            Income::factory()->centrelink()->current()->create(),
+        ]);
+
+        $this->assertSame(4, $person->incomes()->count());
+
+        $this->assertSame(2, $person->employments()->whereIn('id', [$payg->id, $self->id])->count());
+        $this->assertSame(0, $person->employments()->whereNotIn('id', [$payg->id, $self->id])->count());
+    }
+
     public function personTitleProvider(): iterable
     {
         yield 'Male - Unmarried' => [

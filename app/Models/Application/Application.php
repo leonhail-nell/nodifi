@@ -365,6 +365,11 @@ class Application extends Model
         return $this->hasMany(Income::class);
     }
 
+    public function employments(): HasMany
+    {
+        return $this->hasMany(Employment::class);
+    }
+
     /**
      * Return expenses attached.
      */
