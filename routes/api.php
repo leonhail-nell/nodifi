@@ -16,6 +16,7 @@
 //});
 
 use App\Http\Controllers\Api\AbrSearchController;
+use App\Http\Controllers\Api\AccessibleUsersController;
 use App\Http\Controllers\Api\Auth\ForgotPasswordController;
 use App\Http\Controllers\Api\Auth\ResetPasswordController;
 use App\Http\Controllers\Api\BrokerBibleController;
@@ -162,6 +163,8 @@ Route::middleware([
             Route::get('applications/{application:guid}/credit-proposal-disclosure', [CreditProposalDisclosureController::class, 'show'])->name('applications.credit-proposal-disclosures.show');
 
             Route::get('/wisr-partners', WisrPartnerController::class)->name('wisr.partners');
+
+            Route::get('accessible-users', AccessibleUsersController::class)->name('accessible-users');
 
             Route::get('ping', fn () => ['ping' => 'pong']);
             Route::post('ping', fn () => ['ping' => 'pong']);

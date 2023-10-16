@@ -25,7 +25,7 @@ jobs:
         id: frontend-files
         uses: tj-actions/changed-files@v37
         with:
-          files: 'resources/**/*'
+          files: '{resources,react-ui}/**/*'
       - name: Get Changed Backend Files
         id: backend-files
         uses: tj-actions/changed-files@v37

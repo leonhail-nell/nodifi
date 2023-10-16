@@ -7,6 +7,7 @@ export class NodifiClient implements HttpClientInterface {
   public constructor(baseUrl: string, bearerToken: string) {
     this.axios = axios.create({
       baseURL: baseUrl,
+      withCredentials: false,
       headers: {
         Accept: 'application/json',
         'Content-Type': 'application/json',

@@ -34,19 +34,23 @@ export class MockClient implements HttpClientInterface {
   }
 
   public async get<ResponsePayload>(endpoint: string): Promise<ResponsePayload> {
-    return this.resolveMockedResponse('get', endpoint) as ResponsePayload;
+    return (await this.imitateAsyncDelay()).resolveMockedResponse('get', endpoint) as ResponsePayload;
   }
 
   public async post<ResponsePayload>(endpoint: string): Promise<ResponsePayload> {
-    return this.resolveMockedResponse('post', endpoint) as ResponsePayload;
+    return (await this.imitateAsyncDelay()).resolveMockedResponse('post', endpoint) as ResponsePayload;
   }
 
   public async patch<ResponsePayload>(endpoint: string): Promise<ResponsePayload> {
-    return this.resolveMockedResponse('patch', endpoint) as ResponsePayload;
+    return (await this.imitateAsyncDelay()).resolveMockedResponse('patch', endpoint) as ResponsePayload;
   }
 
   public async delete<ResponsePayload>(endpoint: string): Promise<ResponsePayload> {
-    return this.resolveMockedResponse('delete', endpoint) as ResponsePayload;
+    return (await this.imitateAsyncDelay()).resolveMockedResponse('delete', endpoint) as ResponsePayload;
+  }
+
+  private async imitateAsyncDelay(): Promise<MockClient> {
+    return new Promise((resolve) => setTimeout(() => resolve(this), Math.random() * 1000));
   }
 
   private resolveMockedResponse(method: HttpMethod, endpoint: string): unknown {
