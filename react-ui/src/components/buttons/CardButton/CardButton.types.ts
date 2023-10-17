@@ -1,7 +1,7 @@
+import { SvgIconComponent } from '@mui/icons-material';
 import { ButtonProps } from '@mui/material';
-import { ReactElement } from 'react';
 
 export interface CardButtonProps extends ButtonProps {
-  icon?: ReactElement;
+  icon?: SvgIconComponent;
   direction?: 'back' | 'forward';
 }

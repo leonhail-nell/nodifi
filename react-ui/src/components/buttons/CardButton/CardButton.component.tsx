@@ -1,7 +1,8 @@
 import { CardButtonProps } from '@/components/buttons';
+import { IconTile } from '@/components/common';
 import { usePing } from '@/hooks';
 import { ChevronLeft, ChevronRight } from '@mui/icons-material';
-import { Box, Button, PaletteColorOptions, Stack, Typography, styled } from '@mui/material';
+import { Box, Button, Stack, styled } from '@mui/material';
 import { useEffect } from 'react';
 
 const StyledButton = styled(Button)(({ theme }) => ({
@@ -26,22 +27,12 @@ export const CardButton = ({ icon, direction = 'forward', ...rest }: CardButtonP
     <StyledButton {...(rest as typeof Button)}>
       <Stack
         direction={direction === 'forward' ? 'row' : 'row-reverse'}
-        spacing={1}
+        spacing={2}
         justifyItems="start"
         alignItems="center"
         width={'100%'}
       >
-        <Box
-          sx={(theme) => ({
-            bgcolor: theme.palette[(rest.color as keyof PaletteColorOptions) || 'primary']['main'],
-            borderRadius: 1,
-            p: 1,
-          })}
-          alignItems={'center'}
-          justifyItems={'center'}
-        >
-          <Typography sx={(theme) => ({ color: theme.palette.background.paper, lineHeight: 0 })}>{icon}</Typography>
-        </Box>
+        {icon && <IconTile icon={icon} />}
         <Box sx={(theme) => ({ flex: 1, flexGrow: 1, textAlign: 'left', color: theme.palette.primary.dark })}>
           {rest.children}
         </Box>

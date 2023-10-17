@@ -6,13 +6,13 @@ import { withNodifiTheme } from '../../../utils/common/withNodifiTheme';
 import { CardButton } from './CardButton.component';
 
 const meta = {
-  title: 'Components/Buttons/CardButton',
+  title: 'Components/Buttons/Card Button',
   component: CardButton,
   parameters: {
     layout: 'centered',
   },
   decorators: [(Story, args) => withBaseProviders(Story, client)(args) as ReactElement, withNodifiTheme],
-  tags: ['buttons', 'cards'],
+  tags: ['autodocs', 'buttons', 'cards'],
 } satisfies Meta<typeof CardButton>;
 
 const client = new MockClient().mockEndpoint('get', 'ping').withResponse({
@@ -26,7 +26,7 @@ export default meta;
 export const Default: Story = {
   args: {
     children: 'Commercial Asset',
-    icon: <Person />,
+    icon: Person,
     variant: 'outlined',
   },
 };
