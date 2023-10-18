@@ -8,6 +8,7 @@ import { trail } from 'momentum-trail';
 import PrimeVue from 'primevue/config';
 import ConfirmationService from 'primevue/confirmationservice';
 import DialogService from 'primevue/dialogservice';
+import 'primevue/resources/primevue.min.css';
 import ToastService from 'primevue/toastservice';
 import Tooltip from 'primevue/tooltip';
 import { createApp, h, type DefineComponent } from 'vue';

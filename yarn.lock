@@ -12962,10 +12962,10 @@ pretty-time@^1.1.0:
   resolved "https://registry.yarnpkg.com/pretty-time/-/pretty-time-1.1.0.tgz#ffb7429afabb8535c346a34e41873adf3d74dd0e"
   integrity sha512-28iF6xPQrP8Oa6uxE6a1biz+lWeTOAPKggvjB8HAs6nVMKZwf5bG++632Dx614hIWgUPkgivRfG+a8uAXGTIbA==
 
-primevue@^3.36.0:
-  version "3.36.0"
-  resolved "https://registry.yarnpkg.com/primevue/-/primevue-3.36.0.tgz#643af698fdd99a5bca4eafd12b7823d6d8606add"
-  integrity sha512-si+pcbh+Y2by8cn4UrPFkC+ncS5fcv3ShKbTGINOsloKParRbSiqgBsqI8QmVkmutSLyABe6v5Kutjdenw2JFw==
+primevue@3.34.1:
+  version "3.34.1"
+  resolved "https://registry.yarnpkg.com/primevue/-/primevue-3.34.1.tgz#2f95428424d7805bd49cbea75707862988b8427d"
+  integrity sha512-5QPy8I+TMYSQgC0Bs/9vINsOVjgCOQFAr6uz49Wzcj8u04qJ2mG/z6OhAana+f4yKTTHVwHLVnuGkrIp/nI9DA==
 
 process-nextick-args@~2.0.0:
   version "2.0.1"

@@ -1,6 +1,7 @@
 import '@/../css/widget.css';
 import { getElementAttribute } from '@/Services/widget';
 import PrimeVue from 'primevue/config';
+import 'primevue/resources/primevue.min.css';
 import Tooltip from 'primevue/tooltip';
 import { createApp } from 'vue';
 import WebFont from 'webfontloader';
