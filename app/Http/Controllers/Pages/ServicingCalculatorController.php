@@ -4,15 +4,22 @@ declare(strict_types=1);
 
 namespace App\Http\Controllers\Pages;
 
-use Illuminate\Http\Request;
+use App\Actions\ServicingCalculator\CalculateServiceability;
+use App\Http\Requests\LoanServiceabilityRequest;
+use Illuminate\Support\Facades\Session;
 use Inertia\Inertia;
 
 class ServicingCalculatorController
 {
-    public function __invoke(Request $request)
+    public function index()
     {
         return Inertia::render('ServicingCalculatorPage', [
-            'nodifiCloudAccessToken' => $request->user()->createToken('embed')->accessToken,
+            'lenders' => Session::get('lenderResults') ?: [],
         ]);
+    }
+
+    public function calculate(LoanServiceabilityRequest $request, CalculateServiceability $calculator)
+    {
+        return back()->with('lenderResults', $calculator($request));
     }
 }

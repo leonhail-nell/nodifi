@@ -15,7 +15,7 @@ class MoneyData extends Data
     ) {
     }
 
-    public static function fromValue(int|float|null $value): MoneyData
+    public static function fromValue(Money|int|float|null $value): MoneyData
     {
         return new self(
             Money::make($value)->toDecimal(),

@@ -2,7 +2,10 @@
 
 namespace App\Nodifi\Serviceability\Enum;
 
+use App\TypeScriptTransformer\AsConstEnumTransformer;
 use Spatie\Enum\Enum;
+use Spatie\TypeScriptTransformer\Attributes\TypeScript;
+use Spatie\TypeScriptTransformer\Attributes\TypeScriptTransformer;
 
 /**
  * @method static self boarder()
@@ -20,6 +23,8 @@ use Spatie\Enum\Enum;
  * @method static bool isRenterAgent(int|string $value = null)
  * @method static bool isRenterPrivate(int|string $value = null)
  */
+#[TypeScript]
+#[TypeScriptTransformer(AsConstEnumTransformer::class)]
 class ResidentialStatus extends Enum
 {
     protected static function labels(): array

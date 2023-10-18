@@ -174,7 +174,7 @@ function toolConfig(): NavItemType[] {
     },
     {
       id: '8',
-      href: route('inertia.servicing-calculator'),
+      href: route('inertia.servicing-calculator.index'),
       linkElement: Link,
       label: 'Servicing Calculator',
       children: [],

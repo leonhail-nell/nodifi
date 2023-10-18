@@ -2,7 +2,10 @@
 
 namespace App\Nodifi\Serviceability\Enum;
 
+use App\TypeScriptTransformer\AsConstEnumTransformer;
 use Spatie\Enum\Enum;
+use Spatie\TypeScriptTransformer\Attributes\TypeScript;
+use Spatie\TypeScriptTransformer\Attributes\TypeScriptTransformer;
 
 /**
  * @method static self partnered()
@@ -10,6 +13,8 @@ use Spatie\Enum\Enum;
  * @method static bool isPartnered(int_string $value = null)
  * @method static bool isSingle(int|string $value = null)
  */
+#[TypeScript]
+#[TypeScriptTransformer(AsConstEnumTransformer::class)]
 class RelationshipStatus extends Enum
 {
     protected static function labels(): array
