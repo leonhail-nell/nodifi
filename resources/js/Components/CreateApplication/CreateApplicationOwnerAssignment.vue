@@ -1,9 +1,10 @@
 <script setup lang="ts">
 import { useSharedData } from '@/Composables';
 import { features } from '@/Services/features';
+import SelectButton from 'primevue/selectbutton';
 import { computed, onMounted, ref } from 'vue';
 import { GroupSelect, UserSelect } from '../Common';
-import CreateApplicationSelector, { type Option } from './CreateApplicationSelector.vue';
+import { type Option } from './CreateApplicationSelector.vue';
 
 type User = App.Data.UserData | App.Data.UserListData;
 type Group = App.Data.Groups.GroupData | App.Data.Groups.GroupListData;
@@ -21,23 +22,28 @@ const selectedGroup = ref<Group | undefined>();
 const submissionOption = ref<Option>();
 const submissionOptions = ref<Option[]>([
   { display: 'Me', value: true, disable: !features.selectAppOwnerOwn(user) },
-  { display: 'Another User', value: false, disable: !features.selectAppOwnerOthers(user) },
+  { display: 'Other User', value: false, disable: !features.selectAppOwnerOthers(user) },
 ]);
 const isOwnSubmission = computed(() => submissionOption?.value?.value === true);
 
 async function onChangeOwnerSubmission(option: Option) {
   submissionOption.value = option;
   selectedGroup.value = undefined;
-  if (isOwnSubmission.value) {
-    assignUser(user);
-  } else {
-    assignUser(undefined);
-  }
+  emit('selectedGroup', undefined);
+  assignUser(user);
 }
 
 function assignUser(user?: User) {
   selectedUser.value = user;
   emit('selectedUser', user);
+}
+
+function handleSelectGroup(group?: Group) {
+  emit('selectedGroup', group);
+  if (!isOwnSubmission.value) {
+    selectedUser.value = undefined;
+    emit('selectedUser', undefined);
+  }
 }
 
 function setInitialState() {
@@ -53,37 +59,47 @@ function setInitialState() {
 onMounted(() => {
   setInitialState();
 });
-
-function handleSelectUser(user?: User) {
-  selectedGroup.value = undefined;
-  emit('selectedUser', user);
-}
 </script>
 
 <template>
   <div>
-    <div class="text-3xl font-bold text-neutral-800">Select Application Owner</div>
-    <div class="mt-7 flex w-full flex-row flex-wrap gap-y-4">
-      <CreateApplicationSelector
-        :model-value="submissionOption"
-        :options="submissionOptions"
-        @clicked="onChangeOwnerSubmission($event)"
-      />
-      <UserSelect
-        v-if="!isOwnSubmission"
-        class="ml-16 min-w-96"
-        v-model="selectedUser"
-        @update:model-value="handleSelectUser"
-      />
+    <div class="text-xl font-semibold text-neutral-800">Application Owner</div>
+    <div></div>
+    <div class="mt-7 flex flex-wrap gap-x-5 gap-y-3">
+      <div class="min-w-80">
+        <div class="text-sm font-semibold">Owner</div>
+        <SelectButton
+          id="ownerAssignment"
+          :model-value="submissionOption"
+          @update:model-value="onChangeOwnerSubmission($event)"
+          :unselectable="true"
+          :options="submissionOptions"
+          option-label="display"
+          class="mt-2"
+          :pt="{
+            button: () => ({
+              class: '!w-1/2 !min-h-11 !text-sm font-bold',
+            }),
+          }"
+        />
+      </div>
+      <div class="w-80" v-if="groups.length === 0 || groups.length > 1">
+        <div class="text-sm font-semibold">Group</div>
+        <GroupSelect
+          class="mt-2"
+          v-model="selectedGroup"
+          :user="selectedUser?.id"
+          @update:model-value="handleSelectGroup"
+        />
+      </div>
     </div>
-    <div class="mt-9" v-if="groups.length === 0 || groups.length > 1">
-      <div class="text-3xl font-bold text-neutral-800">Select Application Group</div>
-      <GroupSelect
-        class="mt-7 max-w-sm"
-        v-model="selectedGroup"
-        :user="selectedUser?.id"
-        :disabled="!selectedUser"
-        @update:model-value="emit('selectedGroup', $event)"
+    <div class="mt-2" v-if="!isOwnSubmission">
+      <div class="text-sm font-semibold">Other User</div>
+      <UserSelect
+        class="mt-2"
+        v-model="selectedUser"
+        :group="selectedGroup"
+        @update:model-value="emit('selectedUser', $event)"
       />
     </div>
   </div>

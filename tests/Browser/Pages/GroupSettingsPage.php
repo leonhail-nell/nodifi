@@ -45,8 +45,7 @@ class GroupSettingsPage extends Page
             ->click('@select-group-input .group-select-input')
             ->waitForTransition()
             ->type('.p-dropdown-panel .group-select-filter-input', $group)
-            ->waitForTransition()
-            ->waitUntilGroupsNotLoading();
+            ->waitForTransition();
 
         $browser
             ->element('.p-dropdown-panel .p-dropdown-items li:first-child')
@@ -54,12 +53,6 @@ class GroupSettingsPage extends Page
 
         $browser
             ->waitForInertia()
-            ->waitForTransition()
-            ->waitUntilGroupsNotLoading();
-    }
-
-    public function waitUntilGroupsNotLoading(Browser $browser)
-    {
-        $browser->waitUntilMissing('@select-group-input .group-select-input.p-disabled', 2);
+            ->waitForTransition();
     }
 }

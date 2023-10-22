@@ -7,6 +7,7 @@ import GroupSelect from './GroupSelect.vue';
 import Logo from './Logo.vue';
 import Notification from './Notification.vue';
 import PersonCards from './PersonCards.vue';
+import RadioButtonSelection from './RadioButtonSelection.vue';
 import SettingsTabs from './SettingsTabs.vue';
 import Tabs from './Tabs.vue';
 import UserSelect from './UserSelect.vue';
@@ -24,6 +25,7 @@ export {
   Logo,
   Notification,
   PersonCards,
+  RadioButtonSelection,
   SettingsTabs,
   Tabs,
   UserSelect,

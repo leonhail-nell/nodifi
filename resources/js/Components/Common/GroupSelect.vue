@@ -3,7 +3,7 @@ import { useHttp } from '@/Composables';
 import { camelCase, debounce } from 'lodash';
 import Dropdown from 'primevue/dropdown';
 import InputText from 'primevue/inputtext';
-import { onMounted, ref, watch } from 'vue';
+import { onMounted, ref } from 'vue';
 
 const props = withDefaults(
   defineProps<{
@@ -15,8 +15,7 @@ const props = withDefaults(
 );
 
 const emits = defineEmits<{
-  (e: 'update:modelValue', group: App.Data.Groups.GroupListData): void;
-  (e: 'changed', group: App.Data.Groups.GroupListData): void;
+  (e: 'update:modelValue', group?: App.Data.Groups.GroupListData): void;
 }>();
 
 const { getAccessibleGroups } = useHttp();
@@ -28,13 +27,17 @@ const groupsFilter = ref('');
 async function getGroups() {
   loading.value = true;
   groups.value = await getAccessibleGroups(props.user, groupsFilter.value ?? undefined);
+
+  if (groups.value.length === 1) {
+    handleUpdate(groups.value[0]);
+  }
+
   loading.value = false;
 }
 
-watch(
-  () => props.user,
-  async () => await getGroups()
-);
+const handleUpdate = (group?: App.Data.Groups.GroupListData) => {
+  emits('update:modelValue', group);
+};
 
 onMounted(() => getGroups());
 
@@ -46,12 +49,13 @@ const onFilterGroups = debounce(() => getGroups(), 300);
     <Dropdown
       :loading="loading"
       class="group-select-input w-full"
-      :disabled="disabled || loading"
+      :disabled="disabled || loading || groups.length === 1"
       :options="groups"
       option-label="name"
       aria-describedby="select-group-error"
+      placeholder="Select Group"
       :model-value="modelValue"
-      @update:model-value="(group: App.Data.Groups.GroupListData) => emits('update:modelValue', group)"
+      @update:model-value="handleUpdate"
       empty-message="No available groups."
     >
       <template #header>

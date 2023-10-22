@@ -15,7 +15,8 @@ class AccessibleUsersController
     ) {
         return $getAccessibleUsers(
             $request->user(),
-            $request->string('filter')->toString()
+            $request->string('filter')->toString(),
+            $request->has('groupId') ? (int) $request->groupId : null
         );
     }
 }

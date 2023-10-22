@@ -5,12 +5,10 @@ import { type Option } from '@/Components/CreateApplication/CreateApplicationSel
 import { useSharedData } from '@/Composables';
 import { BusinessApplicantType, ConsumerApplicantType, loanTypes } from '@/Constants/Applications/createApplication';
 import { NodifiEnumValuesAppLoanType } from '@/Types';
-import { ChevronRightIcon } from '@heroicons/vue/24/solid';
 import { Head, useForm } from '@inertiajs/vue3';
 import { route } from 'momentum-trail';
 import Button from 'primevue/button';
 import Checkbox from 'primevue/checkbox';
-import Divider from 'primevue/divider';
 import { computed, ref } from 'vue';
 
 defineProps<{
@@ -43,10 +41,23 @@ const applicantTypes = computed(() => {
   }
 });
 
-function onSelectLoanType(loanType: Option) {
+const createApplicationDisabled = computed(
+  () =>
+    (isBusinessUse.value && !confirmBusinessUse.value) ||
+    !selectedUser.value ||
+    !selectedGroup.value ||
+    !selectedLoanType.value ||
+    !selectedApplicantType.value
+);
+
+function onSelectLoanType(loanType: Option | undefined) {
   selectedLoanType.value = loanType;
   selectedApplicantType.value = undefined;
   confirmBusinessUse.value = false;
+}
+
+function onSelectApplicantType(loanType: Option | undefined) {
+  selectedApplicantType.value = loanType;
 }
 
 const form = useForm({});
@@ -66,50 +77,55 @@ function handleSubmit() {
   <div class="h-full">
     <Head title="Create Application" />
 
-    <div class="mt-6 h-full p-6" v-if="!application.guid">
+    <div class="mx-auto mt-6 w-[620px] p-6" v-if="!application.guid">
       <div class="text-4xl font-bold text-neutral-800">New Application</div>
       <div class="mt-9 flex flex-col space-y-9">
         <div>
-          <div class="text-3xl font-bold text-neutral-800">Loan Type</div>
-          <div class="mt-2 text-neutral-800">Please select type of loan:</div>
+          <CreateApplicationOwnerAssignment
+            @selected-user="selectedUser = $event"
+            @selected-group="selectedGroup = $event"
+          />
+        </div>
+        <div>
+          <div class="text-xl font-semibold text-neutral-800">Loan Type</div>
           <CreateApplicationSelector
-            class="mt-7"
+            class="mt-4"
             :model-value="selectedLoanType"
             :disabled="false"
             :options="loanTypes(user)"
-            @clicked="onSelectLoanType($event)"
+            @on-changed="onSelectLoanType($event)"
           ></CreateApplicationSelector>
         </div>
         <div v-if="selectedLoanType">
-          <div class="text-3xl font-bold text-neutral-800">Applicant Type</div>
-          <div class="my-7 flex" v-if="isBusinessUse">
-            <Checkbox id="confirmBusinessUse" v-model="confirmBusinessUse" :binary="true" />
-            <div class="ml-2 leading-6">I confirm that the asset being purchased is for more than 50% business use</div>
+          <div class="text-xl font-semibold text-neutral-800">Applicant Type</div>
+          <div class="my-4 flex" v-if="isBusinessUse">
+            <Checkbox
+              class="confirmBusinessUse"
+              input-id="confirmBusinessUse"
+              v-model="confirmBusinessUse"
+              :binary="true"
+            />
+            <label for="confirmBusinessUse" class="ml-2 cursor-pointer leading-6">
+              I confirm that the asset being purchased is for more than 50% business use
+            </label>
           </div>
           <CreateApplicationSelector
             class="mt-7"
             :model-value="selectedApplicantType"
             :disabled="isBusinessUse && !confirmBusinessUse"
             :options="applicantTypes"
-            @clicked="($event) => (selectedApplicantType = $event)"
+            @on-changed="onSelectApplicantType($event)"
           ></CreateApplicationSelector>
         </div>
-        <div v-if="selectedApplicantType">
-          <CreateApplicationOwnerAssignment
-            @selected-user="selectedUser = $event"
-            @selected-group="selectedGroup = $event"
-          />
-        </div>
-        <div v-if="selectedLoanType && selectedApplicantType">
-          <Divider class="!mb-0 !mt-0" />
+        <div class="flex justify-end pb-6">
           <Button
             id="createApplication"
             size="small"
-            class="!mt-9 !font-bold"
+            class="!font-bold"
             @click="handleSubmit"
-            :disabled="(isBusinessUse && !confirmBusinessUse) || !selectedUser || !selectedGroup"
-            ><slot>Create Application<ChevronRightIcon class="ml-1 h-5 w-5" /></slot
-          ></Button>
+            :disabled="createApplicationDisabled"
+            >Create Application</Button
+          >
         </div>
       </div>
     </div>

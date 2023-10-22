@@ -1,6 +1,6 @@
-<script setup lang="ts" generic="T extends string | number">
-import { camelCase } from 'lodash';
-import Button from 'primevue/button';
+<script setup lang="ts">
+import { RadioButtonSelection } from '@/Components';
+import { computed } from 'vue';
 
 export type Option = {
   value: string | boolean;
@@ -9,30 +9,37 @@ export type Option = {
   hide?: boolean;
 };
 
-defineProps<{
+const props = defineProps<{
   modelValue?: Option;
   options: Option[];
 }>();
 
-defineEmits<{
-  (e: 'clicked', option: Option): void;
+const selected = computed(() => props.modelValue?.value);
+
+const handleChange = (value: string | boolean) => {
+  emits(
+    'onChanged',
+    props.options.find((option) => option.value === value)
+  );
+};
+
+const emits = defineEmits<{
+  (e: 'onChanged', option: Option | undefined): void;
 }>();
 </script>
 
 <template>
-  <div class="flex flex-wrap gap-x-2 gap-y-2">
-    <Button
+  <div class="grid grid-cols-2 gap-x-5 gap-y-3">
+    <RadioButtonSelection
       v-for="option in options"
-      :id="camelCase(option.display)"
       :key="option.display"
-      class="cursor-pointer rounded-md !border-0 px-4 py-3 !font-bold leading-5"
-      :class="[modelValue?.value === option.value ? '!bg-primary-500 !text-white' : '!bg-primary-100 !text-black']"
-      size="small"
-      :label="option.display"
-      @click="$emit('clicked', option)"
-      :disabled="option.disable"
-      v-show="!option.hide"
-      rounded
+      class="min-h-12 min-w-80"
+      :model-value="selected"
+      :value="option.value"
+      :display="option.display"
+      :disable="option.disable"
+      :hide="option.hide"
+      @update:model-value="handleChange"
     />
   </div>
 </template>

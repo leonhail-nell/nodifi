@@ -269,13 +269,15 @@ class User extends Authenticatable
         return $this
             ->roles
             ->where('active', 1)
-            ->filter(fn ($role) => $role
-                ->permissions
-                ->filter(fn ($permission) => $permission->action === $action
-                    && $permission->resource === $resource
-                    && $permission->level === $level
-                )
-                ->isNotEmpty()
+            ->filter(
+                fn ($role) => $role
+                    ->permissions
+                    ->filter(
+                        fn ($permission) => $permission->action === $action
+                            && $permission->resource === $resource
+                            && $permission->level === $level
+                    )
+                    ->isNotEmpty()
             )
             ->isNotEmpty();
     }
@@ -362,9 +364,10 @@ class User extends Authenticatable
 
     public function scopeWhereNameLike(Builder $query, string $name): void
     {
-        $query->where(fn ($query) => $query
-            ->where('username', 'like', '%'.$name.'%')
-            ->orWhere('email', 'like', '%'.$name.'%')
+        $query->where(
+            fn ($query) => $query
+                ->where('username', 'like', '%'.$name.'%')
+                ->orWhere('email', 'like', '%'.$name.'%')
         );
     }
 
@@ -409,5 +412,10 @@ class User extends Authenticatable
     public function isInternal(): bool
     {
         return Str::of($this->email)->contains(['@nodifi.com.au', '@positivelendingsolutions.com.au']);
+    }
+
+    public function scopeUsersForGroup(Builder $query, int $groupId)
+    {
+        $query->whereHas('groups', fn ($q) => $q->where('groups.id', $groupId));
     }
 }

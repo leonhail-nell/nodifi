@@ -3,36 +3,40 @@ import { useHttp } from '@/Composables';
 import { camelCase, debounce } from 'lodash';
 import Dropdown from 'primevue/dropdown';
 import InputText from 'primevue/inputtext';
-import { onMounted, ref } from 'vue';
+import { onMounted, ref, watch } from 'vue';
 
 type User = App.Data.UserData | App.Data.UserListData;
 
-defineProps<{
+const props = defineProps<{
   modelValue?: User;
+  group?: App.Data.Groups.GroupListData;
 }>();
 
 const emits = defineEmits<{
-  (e: 'update:modelValue', user: User): void;
-  (e: 'changed', user: User): void;
+  (e: 'update:modelValue', user?: User): void;
 }>();
 
 const { getAccessibleUsers } = useHttp();
 
 const loading = ref(false);
-const selectedUser = ref<User | undefined>();
 const users = ref<User[]>([]);
 const usersFilter = ref('');
 
 async function getUsers() {
   loading.value = true;
-  users.value = await getAccessibleUsers(usersFilter.value ?? undefined);
+  users.value = await getAccessibleUsers(usersFilter.value ?? undefined, props.group?.id ?? undefined);
   if (users.value.length === 1) {
-    selectedUser.value = users.value[0];
+    emits('update:modelValue', users.value[0]);
   }
   loading.value = false;
 }
 
 onMounted(() => getUsers());
+
+watch(
+  () => props.group,
+  async () => await getUsers()
+);
 
 const onFilterUsers = debounce(() => getUsers(), 300);
 </script>
@@ -42,11 +46,12 @@ const onFilterUsers = debounce(() => getUsers(), 300);
     <Dropdown
       :loading="loading"
       class="user-select-input w-full"
-      :disabled="loading"
+      :disabled="loading || users.length === 1"
       :options="users"
       option-label="username"
       aria-describedby="select-user-error"
       :model-value="modelValue"
+      placeholder="Select User"
       @update:model-value="(user: User) => emits('update:modelValue', user)"
       empty-message="No available users."
     >

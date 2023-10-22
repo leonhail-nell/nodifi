@@ -4,7 +4,7 @@ import { getCurrentInstance } from 'vue';
 
 export function useHttp(): {
   http: Axios;
-  getAccessibleUsers: (filter?: string) => Promise<App.Data.UserListData[]>;
+  getAccessibleUsers: (filter?: string, groupId?: number) => Promise<App.Data.UserListData[]>;
   getAccessibleGroups: (user?: number, filter?: string) => Promise<App.Data.Groups.GroupListData[]>;
 } {
   const vm = getCurrentInstance();
@@ -14,11 +14,12 @@ export function useHttp(): {
     throw new Error('Failed to initialise http client!');
   }
 
-  const getAccessibleUsers = async (filter = '') => {
+  const getAccessibleUsers = async (filter = '', groupId?: number) => {
     return (
       await http.get(route('api.v2.accessible-users'), {
         params: {
           filter,
+          groupId,
         },
       })
     ).data;
