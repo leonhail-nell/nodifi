@@ -42,12 +42,14 @@ trait BidPDF
                     'firstname' => $person->first_name,
                     'lastname' => $person->last_name,
                     'address' => self::getAddress($primary_address),
+                    'email' => $person->email,
                 ];
             } else {
                 $borrower['borrower'][] = [
                     'firstname' => $person->first_name,
                     'lastname' => $person->last_name,
                     'address' => self::getAddress($primary_address),
+                    'email' => $person->email,
                 ];
             }
         }

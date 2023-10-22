@@ -39,6 +39,7 @@ use App\Http\Controllers\Api\Widget\SubmitController;
 use App\Http\Controllers\Api\WisrPartnerController;
 use App\Http\Controllers\ApiDocsController;
 use App\Http\Controllers\ApplicationsController;
+use App\Http\Controllers\BidPdfSignController;
 use App\Http\Controllers\BoxController;
 use App\Http\Controllers\CreditProposalDisclosureController;
 use App\Http\Controllers\FlowStatusController;
@@ -95,6 +96,9 @@ Route::middleware([
             Route::post('forgot-password', [ForgotPasswordController::class, 'forgotPassword']);
             Route::post('reset', [ResetPasswordController::class, 'resetPassword']);
         });
+
+        //Bid Docu Sign
+        Route::post('bid/{application:guid}/sign', BidPdfSignController::class)->name('bid-sign');
 
         // Proxies
         Route::middleware(['auth.token', 'auth:api,mycrm', 'nodifi.services', 'request.identify'])->group(function () {

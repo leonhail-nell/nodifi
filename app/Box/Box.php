@@ -112,10 +112,21 @@ class Box
         );
     }
 
-    public function createSignRequest(string $email, array $fileIds, int $destinationFolderId, array $recipients): ?SignRequest
-    {
+    public function createSignRequest(
+        array|string $email,
+        array $fileIds,
+        int $destinationFolderId,
+        array $recipients,
+        ?string $externalId = null,
+    ): ?SignRequest {
         return rescue(
-            fn () => (new CreateSignRequest(email: $email, fileIds: $fileIds, destinationFolderId: $destinationFolderId, recipients: $recipients))->send()->dto(),
+            fn () => (new CreateSignRequest(
+                email: $email,
+                fileIds: $fileIds,
+                destinationFolderId: $destinationFolderId,
+                recipients: $recipients,
+                externalId: $externalId,
+            ))->send()->dto(),
             null,
             fn (Throwable $e) => Log::error('Unable to create sign request for files `{fileIds}` to `{email}', [
                 'fileIds' => implode(',', $fileIds),

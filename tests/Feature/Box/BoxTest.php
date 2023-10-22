@@ -140,7 +140,7 @@ class BoxTest extends TenantedTestCase
             CancelSignRequest::class => MockResponse::fixture('it_creates_an_esign_request_cancel_sign_request'),
         ]);
 
-        $response = CreateSignRequest::make('sam@samgreenwood.me', [self::BOX_SIGN_TEST_FILE], self::BOX_TEST_FOLDER)->send();
+        $response = CreateSignRequest::make(['sam@samgreenwood.me'], [self::BOX_SIGN_TEST_FILE], self::BOX_TEST_FOLDER)->send();
 
         $this->assertTrue($response->successful());
 

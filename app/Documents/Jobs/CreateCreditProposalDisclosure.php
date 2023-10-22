@@ -68,7 +68,8 @@ class CreateCreditProposalDisclosure implements ShouldQueue
             email: $disclosure->broker->email,
             fileIds: [$disclosureFile->id],
             destinationFolderId: $this->tempFolderId,
-            recipients: [$disclosure->broker->email]
+            recipients: [$disclosure->broker->email],
+            externalId: $this->application->guid
         );
 
         $this->creditProposalDisclosure->update([

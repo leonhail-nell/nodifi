@@ -3,10 +3,12 @@
 namespace App\Models\Application;
 
 use App\Models\Model;
+use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\MorphMany;
+use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Storage;
 use League\Flysystem\AwsS3V3\AwsS3V3Adapter;
 
@@ -40,6 +42,8 @@ class Bid extends Model
         'tmd_client_fit',
         'tmd_client_recommendation_reason',
         'tmd_client_recommendation_reason_other',
+        'document_id',
+        'document_sent_at',
     ];
 
     /**
@@ -72,6 +76,8 @@ class Bid extends Model
         'tmd_client_fit' => 'string',
         'tmd_client_recommendation_reason' => 'string',
         'tmd_client_recommendation_reason_other' => 'string',
+        'document_id' => 'string',
+        'document_sent_at' => 'datetime',
         'created_at' => 'datetime',
         'updated_at' => 'datetime',
     ];
@@ -137,5 +143,29 @@ class Bid extends Model
     public static function generatedPdfEvent()
     {
         return 'run.bid';
+    }
+
+    public function bidFilename(): Attribute
+    {
+
+        return Attribute::make(
+            get: function ($value) {
+                $borrowers = $this->borrowers()->first();
+
+                return vsprintf('%s-%s %s-%s.pdf', [
+                    config('tenants.'.getCurrentTenantSubDomain().'.bid.document_name'),
+                    $borrowers->first_name,
+                    $borrowers->last_name,
+                    $this->updated_at->format('YmdHis'),
+                ]);
+            }
+        );
+
+    }
+
+    public function borrowers(): Collection
+    {
+        return $this->application->people
+            ->filter->isBorrower();
     }
 }

@@ -6,7 +6,8 @@ namespace App\Box\Requests;
 
 use App\Box\Connector\BoxConnector;
 use App\Box\DataTransferObjects\SignRequest;
-use Ramsey\Uuid\Uuid;
+use Illuminate\Support\Arr;
+use Illuminate\Support\Collection;
 use Saloon\Contracts\Body\HasBody;
 use Saloon\Contracts\Response;
 use Saloon\Enums\Method;
@@ -20,14 +21,16 @@ class CreateSignRequest extends BoxRequest implements HasBody
 
     protected Method $method = Method::POST;
 
+    private readonly array $emails;
+
     public function __construct(
-        private readonly string $email,
+        array|string $email,
         private readonly array $fileIds,
         private readonly int $destinationFolderId,
         private array $recipients = ['integrations@nodifi.com.au'],
-        private ?string $externalId = null
+        private ?string $externalId = null,
     ) {
-        $this->externalId ??= Uuid::uuid4()->__toString();
+        $this->emails = Arr::wrap($email);
     }
     public function resolveEndpoint(): string
     {
@@ -36,18 +39,8 @@ class CreateSignRequest extends BoxRequest implements HasBody
 
     protected function defaultBody(): array
     {
-        return [
-            'signers' => array_merge([
-                [
-                    'role' => 'signer',
-                    'email' => $this->email,
-                    'embed_url_external_user_id' => $this->externalId, // we set this so Box sign does not send an email
-                ],
-            ],
-                array_map(fn ($recipient) => [
-                    'role' => 'final_copy_reader',
-                    'email' => $recipient,
-                ], $this->recipients)),
+        $data = [
+            'signers' => $this->signers()->merge($this->recipients())->all(),
             'source_files' => array_map(fn ($id) => [
                 'type' => 'file',
                 'id' => (string) $id,
@@ -57,6 +50,19 @@ class CreateSignRequest extends BoxRequest implements HasBody
                 'id' => (string) $this->destinationFolderId,
             ],
         ];
+
+        return $data;
+
+    }
+
+    private function signers(): Collection
+    {
+        return collect($this->emails)->unique()->map(fn ($email, $key) => [
+            'order' => $key,
+            'role' => 'signer',
+            'email' => $email,
+            'embed_url_external_user_id' => $this->externalId,
+        ]);
     }
 
     public function createDtoFromResponse(Response $response): mixed
@@ -66,5 +72,13 @@ class CreateSignRequest extends BoxRequest implements HasBody
             url: $response->json('signers.1.embed_url'),
             status: $response->json('status')
         );
+    }
+
+    private function recipients(): Collection
+    {
+        return collect($this->recipients)->unique()->map(fn ($recipient) => [
+            'role' => 'final_copy_reader',
+            'email' => $recipient,
+        ]);
     }
 }
