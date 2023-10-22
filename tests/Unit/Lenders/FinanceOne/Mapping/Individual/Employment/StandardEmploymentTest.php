@@ -127,6 +127,46 @@ final class StandardEmploymentTest extends ApplicationSubmissionTest
         $this->expectExceptionMessage('The phone field must have a value');
     }
 
+    /**
+     * @test
+     *
+     * @dataProvider employmentProvider
+     */
+    public function it_returns_NA_if_emploment_contact_person_is_null(
+        string $incomeSituation,
+        ?string $endDate,
+        $class
+    ) {
+        $income = $this->application->incomes->first->isPAYGEmployment();
+        $income->update(
+            [
+                'employment_contact_person' => null,
+            ]
+        );
+
+        $this->assertSame('N/A', $class::fromIncome($income)->toArray()['contact']['name']);
+    }
+
+    /**
+     * @test
+     *
+     * @dataProvider employmentProvider
+     */
+    public function it_returns_correct_employment_contact_person(
+        string $incomeSituation,
+        ?string $endDate,
+        $class
+    ) {
+        $income = $this->application->incomes->first->isPAYGEmployment();
+        $income->update(
+            [
+                'employment_contact_person' => 'Jane Smith',
+            ]
+        );
+
+        $this->assertSame('Jane Smith', $class::fromIncome($income)->toArray()['contact']['name']);
+    }
+
     public function employmentProvider(): array
     {
         return [

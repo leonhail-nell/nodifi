@@ -25,7 +25,7 @@ final class PointOfContact extends DataTransferObject
     public static function fromIncome(Income $income): self
     {
         return new self([
-            'name' => $income->employment_contact_person,
+            'name' => $income->employment_contact_person ?: 'N/A',
             'phone' => $income->employer_contact_phone,
         ]);
     }
