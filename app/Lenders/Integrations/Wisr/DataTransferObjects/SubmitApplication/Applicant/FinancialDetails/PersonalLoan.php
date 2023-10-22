@@ -16,7 +16,7 @@ final class PersonalLoan extends DataTransferObject
 {
     public ?Money $balance;
 
-    public ?string $financialInstitution;
+    public string $financialInstitution;
 
     public ?bool $isForConsolidation;
 
@@ -38,7 +38,7 @@ final class PersonalLoan extends DataTransferObject
     public static function fromModel(Liability $liability): self
     {
         return new self([
-            'financialInstitution' => $liability->financial_institution,
+            'financialInstitution' => $liability->financial_institution ?: 'N/A',
             'balance' => $liability->amount_owing,
             'repaymentAmount' => $liability->expenses->sum(
                 fn (Expense $item) => NormalisePaymentFrequency::make(

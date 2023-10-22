@@ -236,6 +236,23 @@ final class FinancialDetailsTest extends ApplicationSubmission
         $this->assertEquals($expected, count($details['personalLoans']));
     }
 
+    /** @test */
+    public function it_defaults_financial_institution_to_NA_when_empty(): void
+    {
+        $person = $this->traveler->getApplication()->getPrimaryPerson();
+        $person->liabilities()->delete();
+        $person->liabilities()->save(
+            Liability::factory()->make([
+                'kind_id' => LiabilityKind::HECSHELP(),
+                'financial_institution' => null,
+            ])
+        );
+
+        $details = FinancialDetails::fromModel($person)->toArray();
+
+        $this->assertSame('N/A', $details['personalLoans'][0]['financialInstitution']);
+    }
+
     public function nonMonthlyFrequencyProvider(): iterable
     {
         return [
