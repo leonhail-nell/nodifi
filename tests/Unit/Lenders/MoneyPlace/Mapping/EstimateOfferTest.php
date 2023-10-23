@@ -3,14 +3,17 @@
 namespace Tests\Unit\Lenders\MoneyPlace\Mapping;
 
 use App\Lenders\Integrations\MoneyPlace\DataTransferObjects\EstimateOffer;
+use App\Lenders\Integrations\MoneyPlace\Enum\AddressStatus;
 use App\Lenders\Integrations\MoneyPlace\Enum\AssetPurchaseType;
 use App\Lenders\Integrations\MoneyPlace\Enum\Channel;
 use App\Lenders\Integrations\MoneyPlace\Enum\Product;
 use App\Lenders\Integrations\MoneyPlace\Enum\Purpose;
 use App\Lenders\Integrations\MoneyPlace\Enum\State;
+use App\Models\Application\Address;
 use App\Models\Application\Asset;
 use App\Models\Application\Income;
 use App\Models\Application\Liability;
+use App\Models\Application\Occupancy;
 use App\Nodifi\Enum\Kinds\Liability as LiabilityKind;
 use App\Nodifi\Enum\Kinds\Purchase as PurchaseKind;
 use App\Nodifi\Enum\Values\Condition;
@@ -346,6 +349,41 @@ final class EstimateOfferTest extends ApplicationSubmission
         $this->assertSame(83, $submitApp['employment_months']);
     }
 
+    /**
+     * @test
+     *
+     * @dataProvider addressStatusProvider
+     */
+    public function it_returns_correct_enums_for_address_status(
+        string $enum,
+        string $occupancyType
+    ): void {
+        $application = $this->traveler->getApplication();
+        $application->getPrimaryPerson()->occupancies()->delete();
+
+        $currentOccupancy = $application->getPrimaryPerson()->occupancies()->save(
+            Occupancy::factory()->current()->create([
+                'residential_situation' => $occupancyType,
+                'application_id' => $application->id,
+            ])
+        );
+
+        $currentAddress = $application->addresses()->save(
+            Address::factory()->create([
+                'street_number' => '6',
+                'street_name' => 'Halton',
+                'street_type' => 'St',
+                'suburb' => 'Balcatta',
+                'state' => 'Western Australia',
+                'postcode' => '6021',
+                'country' => 'Australia',
+            ])
+        );
+        $currentAddress->occupancies()->save($currentOccupancy);
+
+        EnumAssertions::assertSameEnum(AddressStatus::$enum(), EstimateOffer::fromApplication($application)->addressStatus);
+    }
+
     public function productProvider(): array
     {
         return [
@@ -361,6 +399,15 @@ final class EstimateOfferTest extends ApplicationSubmission
             '2000' => [2000, 2000],
             '2015' => [2015, 2015],
             '2023' => [2023, 2021],
+        ];
+    }
+
+    public function addressStatusProvider(): array
+    {
+        return [
+            'homeOwnerWithMortgage' => ['homeowner with mortgage', 'Mortgage - Owner Occupied'],
+            'homeOwnerWithoutMortgage' => ['homeowner without mortgage', 'Own Outright'],
+            'renting' => ['renting', 'Renter - Agent'],
         ];
     }
 }

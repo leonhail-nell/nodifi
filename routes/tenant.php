@@ -7,7 +7,6 @@ use App\Features\Scenario;
 use App\Features\TickNFlick;
 use App\Http\Controllers\Api\AccessibleGroupsController;
 use App\Http\Controllers\Api\AccessibleUsersController;
-use App\Http\Controllers\Api\ServiceabilityCalculatorController;
 use App\Http\Controllers\Auth;
 use App\Http\Controllers\Pages\AbnLookupController;
 use App\Http\Controllers\Pages\ApplicationController;
@@ -156,7 +155,7 @@ Route::middleware(['universal', 'tenant', 'web'])->group(function () {
             Route::get('abn-lookup', AbnLookupController::class)->name('abn-lookup');
             Route::get('broker-hub', BrokerHubController::class)->name('broker-hub');
             Route::get('servicing-calculator', [ServicingCalculatorController::class, 'index'])->name('servicing-calculator.index');
-            Route::post('servicing-calculator', [ServicingCalculatorController::class,'calculate'])->name('servicing-calculator.calculate');
+            Route::post('servicing-calculator', [ServicingCalculatorController::class, 'calculate'])->name('servicing-calculator.calculate');
             Route::get('simplekyc', SimpleKycController::class)->name('simplekyc');
         });
 

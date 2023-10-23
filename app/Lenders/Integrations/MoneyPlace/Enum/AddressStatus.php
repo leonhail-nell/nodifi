@@ -51,8 +51,8 @@ class AddressStatus extends Enum implements Nodifiable
     protected static function values(): array
     {
         return [
-            'homeOwnerWithMortgage' => 'home owner with mortgage',
-            'homeOwnerWithoutMortgage' => 'home owner without mortgage',
+            'homeOwnerWithMortgage' => 'homeowner with mortgage',
+            'homeOwnerWithoutMortgage' => 'homeowner without mortgage',
             'employerSupplied' => 'employer supplied',
             'livingWithParents' => 'living with parents',
         ];
