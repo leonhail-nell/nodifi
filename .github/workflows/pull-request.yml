@@ -4,7 +4,7 @@ on:
   pull_request:
     types: [opened, ready_for_review, reopened, synchronize]
     paths-ignore:
-      - '.github/workflows/**.yml'
+      - ".github/workflows/**.yml"
 
 concurrency:
   group: ${{ github.head_ref }}
@@ -25,16 +25,16 @@ jobs:
         id: frontend-files
         uses: tj-actions/changed-files@v37
         with:
-          files: '{resources,react-ui}/**/*'
+          files: "{resources,nodifi-react}/**/*"
       - name: Get Changed Backend Files
         id: backend-files
         uses: tj-actions/changed-files@v37
         with:
-          files: '{app,tests}/**/*'
+          files: "{app,tests}/**/*"
 
   php-security:
     runs-on: ubuntu-20.04
-    needs: ['changed-files']
+    needs: ["changed-files"]
     if: needs.changed-files.outputs.backend-files == 'true'
     steps:
       - uses: actions/checkout@v2
@@ -45,9 +45,9 @@ jobs:
   pint:
     strategy:
       matrix:
-        php-versions: ['8.2']
+        php-versions: ["8.2"]
     runs-on: ubuntu-20.04
-    needs: ['changed-files']
+    needs: ["changed-files"]
     if: needs.changed-files.outputs.backend-files == 'true'
     steps:
       - name: Checkout
@@ -82,9 +82,9 @@ jobs:
   static-analysis:
     strategy:
       matrix:
-        php-versions: ['8.2']
+        php-versions: ["8.2"]
     runs-on: ubuntu-20.04
-    needs: ['changed-files']
+    needs: ["changed-files"]
     if: needs.changed-files.outputs.backend-files == 'true'
     steps:
       - name: Checkout
@@ -120,16 +120,16 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        php-versions: ['8.2']
+        php-versions: ["8.2"]
         test-group:
-          - '--parallel tests/Unit'
-          - '--parallel tests/Feature --group FAM,Slow --exclude-group Lenders'
-          - '--parallel tests/Feature --group Lixi,Serviceability'
-          - '--parallel tests/Feature --group Lenders'
-          - '--parallel tests/Feature --exclude-group FAM,Slow,Lixi,Serviceability,Lenders,ExcludeParallel,Browser'
-          - 'tests/Feature --group ExcludeParallel'
+          - "--parallel tests/Unit"
+          - "--parallel tests/Feature --group FAM,Slow --exclude-group Lenders"
+          - "--parallel tests/Feature --group Lixi,Serviceability"
+          - "--parallel tests/Feature --group Lenders"
+          - "--parallel tests/Feature --exclude-group FAM,Slow,Lixi,Serviceability,Lenders,ExcludeParallel,Browser"
+          - "tests/Feature --group ExcludeParallel"
     runs-on: ubuntu-20.04
-    needs: ['changed-files']
+    needs: ["changed-files"]
     if: needs.changed-files.outputs.backend-files == 'true' && github.ref != 'refs/heads/master' && github.event.pull_request.draft == false
     # Docs: https://docs.github.com/en/actions/using-containerized-services
     services:
@@ -139,7 +139,7 @@ jobs:
           MYSQL_DATABASE: test_central
           MYSQL_ALLOW_EMPTY_PASSWORD: true
         options: --health-cmd="mysqladmin ping" --health-interval=10s --health-timeout=5s --health-retries=3
-        ports: ['3306:3306']
+        ports: ["3306:3306"]
         volumes:
           - /dev/shm/mysqldata:/var/lib/mysql
     steps:
@@ -197,10 +197,10 @@ jobs:
           PEPPER_MERCHANT: ${{secrets.PEPPER_MERCHANT}}
           SIMPLEKYC_API_BASE_URL: https://sandbox-aus-api.simplekyc.com
           SIMPLEKYC_OCP_APIM_SUBSCRIPTION_KEY: ${{secrets.SIMPLEKYC_OCP_APIM_SUBSCRIPTION_KEY}}
-          SIMPLEKYC_API_USERNAME: '${{secrets.SIMPLEKYC_API_USERNAME}}'
+          SIMPLEKYC_API_USERNAME: "${{secrets.SIMPLEKYC_API_USERNAME}}"
           SIMPLEKYC_API_PASSWORD: ${{secrets.SIMPLEKYC_API_PASSWORD}}
           SIMPLEKYC_VERIFY_API_BASE_URL: https://api-uat.simplekyc.com/nodifi/verify/v1
-          SIMPLEKYC_VERIFY_API_USERNAME: '${{secrets.SIMPLEKYC_VERIFY_API_USERNAME}}'
+          SIMPLEKYC_VERIFY_API_USERNAME: "${{secrets.SIMPLEKYC_VERIFY_API_USERNAME}}"
           SIMPLEKYC_VERIFY_API_PASSWORD: ${{secrets.SIMPLEKYC_VERIFY_API_PASSWORD}}
           SIMPLEKYC_VERIFY_API_SUBSCRIPTION_KEY: ${{secrets.SIMPLEKYC_VERIFY_API_SUBSCRIPTION_KEY}}
           MONEY3_URL: https://brokerapi-qa.money3.com.au/api/v1
@@ -227,18 +227,18 @@ jobs:
           SALESFORCE_URL: https://test.salesforce.com
           SALESFORCE_API_URL: https://test.salesforce.com/services
           SALESFORCE_USERNAME: ${{secrets.SALESFORCE_USERNAME}}
-          SALESFORCE_PASSWORD: '${{secrets.SALESFORCE_PASSWORD}}'
-          SALESFORCE_API_CLIENT_ID: '${{secrets.SALESFORCE_API_CLIENT_ID}}'
+          SALESFORCE_PASSWORD: "${{secrets.SALESFORCE_PASSWORD}}"
+          SALESFORCE_API_CLIENT_ID: "${{secrets.SALESFORCE_API_CLIENT_ID}}"
           SALESFORCE_API_CLIENT_SECRET: ${{secrets.SALESFORCE_API_CLIENT_SECRET}}
           WESTPAC_API_URL: https://gw-partner.uat1.api.westpac.com.au
-          WESTPAC_API_CLIENT_ID: 'test.westpac'
-          WESTPAC_API_CLIENT_PASSWORD: 'supersecret'
-          WESTPAC_API_USER_ID: 'test.westpac'
-          CAPITAL_API_CLIENT_ID: 'test.capital'
-          CAPITAL_API_CLIENT_PASSWORD: 'alsosupersecret'
-          CAPITAL_API_USER_ID: 'test.capital'
-          BOX_AU_CLIENT_ID: 'test.box.au.client.id'
-          BOX_APP_USER_ID: 'test.box.au.user.id'
+          WESTPAC_API_CLIENT_ID: "test.westpac"
+          WESTPAC_API_CLIENT_PASSWORD: "supersecret"
+          WESTPAC_API_USER_ID: "test.westpac"
+          CAPITAL_API_CLIENT_ID: "test.capital"
+          CAPITAL_API_CLIENT_PASSWORD: "alsosupersecret"
+          CAPITAL_API_USER_ID: "test.capital"
+          BOX_AU_CLIENT_ID: "test.box.au.client.id"
+          BOX_APP_USER_ID: "test.box.au.user.id"
           ABR_API_BASE_URL: ${{secrets.ABR_API_BASE_URL}}
           ABR_API_AUTH_GUID: ${{secrets.ABR_API_AUTH_GUID}}
         run: |
@@ -247,7 +247,7 @@ jobs:
           php artisan test --verbose ${{ matrix.test-group }} -c phpunit.parallel.xml
   typecheck:
     runs-on: ubuntu-20.04
-    needs: ['changed-files']
+    needs: ["changed-files"]
     if: needs.changed-files.outputs.frontend-files == 'true'
     steps:
       - uses: actions/checkout@v3
@@ -275,12 +275,13 @@ jobs:
       - run: npm install -g yarn
       - run: yarn
       - run: yarn generate
-      - run: yarn react-ui:build
-      - run: yarn typecheck
-      - run: yarn react-ui:typecheck
+      - run: yarn workspace nodifi-react build
+      - run: yarn workspace nodifi-react typecheck
+      - run: yarn workspace nodifi-inertia typecheck
+
   vitest:
     runs-on: ubuntu-20.04
-    needs: ['changed-files']
+    needs: ["changed-files"]
     if: needs.changed-files.outputs.frontend-files == 'true' && github.ref != 'refs/heads/master' && github.event.pull_request.draft == false
     steps:
       - uses: actions/checkout@v3
@@ -312,10 +313,13 @@ jobs:
       - name: Run Vitest
         env:
           LARAVEL_BYPASS_ENV_CHECK: 1
-        run: yarn test
+        run: |
+          yarn workspace nodifi-inertia test
+          yarn workspace nodifi-react test
+
   lint:
     runs-on: ubuntu-20.04
-    needs: ['changed-files']
+    needs: ["changed-files"]
     if: needs.changed-files.outputs.frontend-files == 'true'
     steps:
       - uses: actions/checkout@v3
@@ -324,11 +328,11 @@ jobs:
           node-version: 18
       - run: npm install -g yarn
       - run: yarn
-      - run: yarn react-ui:lint
-      - run: yarn lint
+      - run: yarn workspace nodifi-react lint
+      - run: yarn workspace nodifi-inertia lint
   cypress:
     runs-on: ubuntu-20.04
-    needs: ['changed-files']
+    needs: ["changed-files"]
     if: needs.changed-files.outputs.frontend-files == 'true'
     steps:
       - uses: actions/checkout@v3
@@ -356,10 +360,10 @@ jobs:
       - run: npm install -g yarn
       - run: yarn
       - run: yarn generate
-      - run: yarn react-ui:cypress
+      - run: yarn workspace nodifi-react cypress
   dusk:
     runs-on: ubuntu-20.04
-    needs: ['changed-files']
+    needs: ["changed-files"]
     if: needs.changed-files.outputs.frontend-files == 'true' && github.ref != 'refs/heads/master' && github.event.pull_request.draft == false
     services:
       mysql:
@@ -368,7 +372,7 @@ jobs:
           MYSQL_DATABASE: test_central
           MYSQL_ALLOW_EMPTY_PASSWORD: true
         options: --health-cmd="mysqladmin ping" --health-interval=10s --health-timeout=5s --health-retries=3
-        ports: ['3306:3306']
+        ports: ["3306:3306"]
     env:
       APP_ENV: browser-testing
       APP_URL: http://127.0.0.1:8000
@@ -379,7 +383,7 @@ jobs:
       MAIL_DRIVER: log
       MAIL_MAILER: log
       MAIL_ENABLED: false
-      QUEUE_CONNECTION: 'null'
+      QUEUE_CONNECTION: "null"
       NOWFINANCE_URL: https://nowfinance.lender.test
       NOWFINANCE_TOKEN_KEY: default-token-key
       PLENTI_MODE: development
@@ -404,10 +408,10 @@ jobs:
       PEPPER_MERCHANT: ${{secrets.PEPPER_MERCHANT}}
       SIMPLEKYC_API_BASE_URL: https://sandbox-aus-api.simplekyc.com
       SIMPLEKYC_OCP_APIM_SUBSCRIPTION_KEY: ${{secrets.SIMPLEKYC_OCP_APIM_SUBSCRIPTION_KEY}}
-      SIMPLEKYC_API_USERNAME: '${{secrets.SIMPLEKYC_API_USERNAME}}'
+      SIMPLEKYC_API_USERNAME: "${{secrets.SIMPLEKYC_API_USERNAME}}"
       SIMPLEKYC_API_PASSWORD: ${{secrets.SIMPLEKYC_API_PASSWORD}}
       SIMPLEKYC_VERIFY_API_BASE_URL: https://api-uat.simplekyc.com/nodifi/verify/v1
-      SIMPLEKYC_VERIFY_API_USERNAME: '${{secrets.SIMPLEKYC_VERIFY_API_USERNAME}}'
+      SIMPLEKYC_VERIFY_API_USERNAME: "${{secrets.SIMPLEKYC_VERIFY_API_USERNAME}}"
       SIMPLEKYC_VERIFY_API_PASSWORD: ${{secrets.SIMPLEKYC_VERIFY_API_PASSWORD}}
       SIMPLEKYC_VERIFY_API_SUBSCRIPTION_KEY: ${{secrets.SIMPLEKYC_VERIFY_API_SUBSCRIPTION_KEY}}
       MONEY3_URL: https://brokerapi-qa.money3.com.au/api/v1
@@ -434,8 +438,8 @@ jobs:
       SALESFORCE_URL: https://test.salesforce.com
       SALESFORCE_API_URL: https://test.salesforce.com/services
       SALESFORCE_USERNAME: ${{secrets.SALESFORCE_USERNAME}}
-      SALESFORCE_PASSWORD: '${{secrets.SALESFORCE_PASSWORD}}'
-      SALESFORCE_API_CLIENT_ID: '${{secrets.SALESFORCE_API_CLIENT_ID}}'
+      SALESFORCE_PASSWORD: "${{secrets.SALESFORCE_PASSWORD}}"
+      SALESFORCE_API_CLIENT_ID: "${{secrets.SALESFORCE_API_CLIENT_ID}}"
       SALESFORCE_API_CLIENT_SECRET: ${{secrets.SALESFORCE_API_CLIENT_SECRET}}
     steps:
       - name: Checkout
@@ -443,7 +447,7 @@ jobs:
       - name: Setup PHP
         uses: shivammathur/setup-php@v2
         with:
-          php-version: '8.2'
+          php-version: "8.2"
       - name: Get composer cache directory
         id: composer-cache
         run: echo "dir=$(composer config cache-files-dir)" >> $GITHUB_OUTPUT
@@ -470,8 +474,8 @@ jobs:
         run: |
           yarn
           yarn generate
-          yarn react-ui:build
-          yarn build
+          yarn workspace nodifi-react build
+          yarn workspace nodifi-inertia build
       - name: Upgrade Chrome Driver
         run: php artisan dusk:chrome-driver --detect
       - name: Start Chrome Driver

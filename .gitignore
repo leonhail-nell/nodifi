@@ -6,15 +6,17 @@
 .idea/
 .DS_Store
 box_private_key.pem
+resources/node_modules
 resources/js/routes.json
 resources/js/Types/routes.d.ts
 resources/js/Types/generated.d.ts
 resources/js/Types/enums.ts
 
-react-ui/build
-react-ui/src/types/routes.d.ts
-react-ui/src/types/generated.d.ts
-react-ui/src/types/enums.ts
+nodifi-react/node_modules
+nodifi-react/build
+nodifi-react/src/types/routes.d.ts
+nodifi-react/src/types/generated.d.ts
+nodifi-react/src/types/enums.ts
 
 /coverage
 /node_modules

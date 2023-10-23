@@ -4,7 +4,7 @@ module.exports = {
   parserOptions: {
     parser: '@typescript-eslint/parser',
     project: './tsconfig.json',
-    tsconfigRootDir: __dirname,
+    tsconfigRootDir: './',
   },
   env: {
     'vue/setup-compiler-macros': true,
@@ -33,6 +33,6 @@ module.exports = {
     'vue/no-multiple-template-root': 'off', // Not compatible with Inertia.
     'no-undef': 'off', // Not needed as typechecks pick this up.
     'padded-blocks': ['error', 'never'],
-    'brace-style': ['error', '1tbs']
+    'brace-style': ['error', '1tbs'],
   },
 };

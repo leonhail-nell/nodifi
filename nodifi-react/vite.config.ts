@@ -12,7 +12,7 @@ export default defineConfig({
       tsconfigPath: './tsconfig.json',
     }),
     federation({
-      name: 'react-ui',
+      name: 'nodifi-react',
       filename: 'remoteEntry.js',
       exposes: {
         './BrokerHub': './src/features/BrokerHub.tsx',
@@ -23,6 +23,9 @@ export default defineConfig({
       shared: [],
     }),
   ],
+  test: {
+    include: ['src/**/*.{test,spec}.?(c|m)[jt]s?(x)'],
+  },
   build: {
     target: 'esnext',
     outDir: 'build',
@@ -40,7 +43,7 @@ export default defineConfig({
         chunkFileNames: `[name].js`,
         assetFileNames: `[name].[ext]`,
       },
-      external: ['react', 'react-dom', 'react-router-dom'],
+      external: ['nodifi-data', 'react', 'react-dom', 'react-router-dom'],
     },
   },
   resolve: {

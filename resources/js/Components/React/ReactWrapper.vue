@@ -1,6 +1,6 @@
 <script setup lang="tsx">
 import { useSharedData } from '@/Composables';
-import { NodifiClient, withBaseProviders } from '@react-ui';
+import { NodifiClient, withBaseProviders } from 'nodifi-react';
 import { createElement, type FC, type ReactElement } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { onBeforeUnmount, onMounted, ref } from 'vue';

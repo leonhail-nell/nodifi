@@ -1,4 +1,3 @@
-import '@/../css/app.css';
 import { DefaultLayout } from '@/Layouts';
 import embed from '@/Plugins/embed';
 import http from '@/Plugins/http';
@@ -12,7 +11,8 @@ import 'primevue/resources/primevue.min.css';
 import ToastService from 'primevue/toastservice';
 import Tooltip from 'primevue/tooltip';
 import { createApp, h, type DefineComponent } from 'vue';
-import '../../public/css/themes/lara-light/theme.css';
+import '../css/app.css';
+import '../css/themes/lara-light/theme.css';
 import { datadog } from './Plugins/datadog';
 import eventCounter from './Plugins/eventCounter';
 

@@ -1,9 +1,9 @@
-import { CardButtonProps } from '@/components/buttons';
 import { IconTile } from '@/components/common';
 import { usePing } from '@/hooks';
 import { ChevronLeft, ChevronRight } from '@mui/icons-material';
 import { Box, Button, Stack, styled } from '@mui/material';
 import { useEffect } from 'react';
+import { CardButtonProps } from './CardButton.types';
 
 const StyledButton = styled(Button)(({ theme }) => ({
   minWidth: 300,

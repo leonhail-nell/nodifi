@@ -23,21 +23,14 @@
     "noEmit": true,
     "types": ["unplugin-vue-define-options/macros-global", "vite/client"],
     "paths": {
-      "@/*": ["./resources/js/*"],
-      "@test/*": ["./resources/test/*"],
-      "@react-ui": ["./react-ui"]
+      "@/*": ["./js/*"],
+      "@test/*": ["./test/*"]
     },
     "baseUrl": ".",
-    "rootDir": "./resources/",
-    "outDir": "./public/js"
+    "rootDir": "./",
+    "outDir": "../public/js"
   },
-  "typeRoots": ["./node_modules/@types", "resources/js/Types"],
-  "include": [
-    "@react-ui",
-    "resources/js/**/*.ts",
-    "resources/js/**/*.d.ts",
-    "resources/js/**/*.vue",
-    "resources/test/**/*.ts"
-  ],
-  "exclude": ["node_modules", "public", "@react-ui/node_modules"]
+  "typeRoots": ["./node_modules/@types", "js/Types"],
+  "include": ["js/**/*.ts", "js/**/*.d.ts", "js/**/*.vue", "test/**/*.ts"],
+  "exclude": ["node_modules", "./public"]
 }

@@ -57,9 +57,9 @@ jobs:
         run: |
           yarn pdf
           yarn generate
-          yarn react-ui:build
-          yarn build
-          yarn widget:build
+          yarn workspace nodifi-react build
+          yarn workspace nodifi-inertia widget:build
+          yarn workspace nodifi-inertia build
       - name: Upload Sourcemaps to Datadog
         env:
           DATADOG_API_KEY: ${{ secrets.DATADOG_API_KEY }}
@@ -76,7 +76,7 @@ jobs:
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           custom_tag: ${{ env.RELEASE_NAME }}
-          tag_prefix: ""
+          tag_prefix: ''
       - name: Create Release
         # https://github.com/softprops/action-gh-release
         uses: softprops/action-gh-release@v1

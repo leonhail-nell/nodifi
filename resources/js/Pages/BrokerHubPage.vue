@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import FlexAppIFrame from '@/Components/Common/FlexAppIFrame.vue';
+import { FlexAppIFrame } from '@/Components';
 import { Head } from '@inertiajs/vue3';
 
 defineProps<{

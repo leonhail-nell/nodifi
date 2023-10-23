@@ -1,13 +1,13 @@
 {
-  "name": "react-ui",
+  "name": "nodifi-react",
   "private": true,
   "main": "./build/index.js",
   "types": "./build/index.d.ts",
-  "version": "0.0.0",
+  "version": "1.0.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build --config=vite.config.ts && cp -r ./build/ ../public/nodifi",
+    "build": "vite build --config=vite.config.ts",
     "lint": "eslint . --ext ts,tsx --report-unused-disable-directives --max-warnings 0",
     "preview": "vite preview",
     "storybook": "storybook dev -p 6006",
@@ -15,7 +15,7 @@
     "lint:fix": "eslint . --ext ts,tsx --report-unused-disable-directives --max-warnings 0 --fix",
     "typecheck": "tsc --noEmit",
     "watch": "vite build --config=vite.config.ts --watch",
-    "test": "vitest --config=vite.config.ts",
+    "test": "vitest run --config=vite.config.ts",
     "cypress:component": "cypress run --component",
     "cypress:e2e": "cypress run --e2e"
   },

@@ -6,7 +6,7 @@ import { DefaultLayout } from '@/Layouts';
 import { CheckBadgeIcon, DocumentTextIcon } from '@heroicons/vue/24/outline';
 import { ChatBubbleLeftEllipsisIcon } from '@heroicons/vue/24/solid';
 import { Head, router } from '@inertiajs/vue3';
-import { BrokerHub } from '@react-ui';
+import { BrokerHub } from 'nodifi-react';
 import Dropdown from 'primevue/dropdown';
 import { computed, ref } from 'vue';
 

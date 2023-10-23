@@ -26,9 +26,9 @@
     "baseUrl": ".",
     "rootDir": "./"
   },
-  "typeRoots": ["./node_modules/@types", "react-ui/src/types"],
-  "include": ["./src/", "./vitest.setup.ts", "cypress.d.ts"],
-  "exclude": ["./node_modules/", "public/federationuild", "./src/**/*.test.tsx", "./src/**/*.stories.ts"],
+  "typeRoots": ["./node_modules/@types", "nodifi-react/src/types"],
+  "include": ["src/**/*.ts", "src/**/*.d.ts", "src/**/*.tsx", "./vitest.setup.ts", "cypress.d.ts"],
+  "exclude": ["node_modules", "public/federationuild", "./src/**/*.test.tsx", "./src/**/*.stories.ts"],
   "references": [
     {
       "path": "./tsconfig.node.json"

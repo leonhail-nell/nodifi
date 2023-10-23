@@ -1,11 +1,11 @@
-import '@/../css/widget.css';
 import { getElementAttribute } from '@/Services/widget';
 import PrimeVue from 'primevue/config';
 import 'primevue/resources/primevue.min.css';
 import Tooltip from 'primevue/tooltip';
 import { createApp } from 'vue';
 import WebFont from 'webfontloader';
-import '../../public/css/themes/lara-light/theme.css';
+import '../css/themes/lara-light/theme.css';
+import '../css/widget.css';
 import Widget from './Components/MyLeadGenerator/Widget.vue';
 import { datadog } from './Plugins/MyLeadGenerator/datadog';
 

@@ -1,6 +1,7 @@
 import Card from './Card.vue';
 import ColumnItem from './ColumnItem.vue';
 import DropdownMenu from './DropdownMenu.vue';
+import FlexAppIFrame from './FlexAppIFrame.vue';
 import GridItem from './GridItem.vue';
 import GroupLogo from './GroupLogo.vue';
 import GroupSelect from './GroupSelect.vue';
@@ -19,6 +20,7 @@ export {
   Card,
   ColumnItem,
   DropdownMenu,
+  FlexAppIFrame,
   GridItem,
   GroupLogo,
   GroupSelect,

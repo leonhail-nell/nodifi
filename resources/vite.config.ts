@@ -8,22 +8,22 @@ export default defineConfig({
   build: {
     target: 'esnext',
     sourcemap: true,
+    outDir: '../public/build',
   },
   resolve: {
     alias: {
-      '@': '/resources/js',
+      '@': '/js',
       '~': '/node_modules',
-      '@react-ui': '/react-ui',
     },
   },
   test: {
-    include: ['resources/test/**/*.{test,spec}.?(c|m)[jt]s?(x)', 'react-ui/**/*.{test,spec}.?(c|m)[jt]s?(x)'],
+    include: ['test/**/*.{test,spec}.?(c|m)[jt]s?(x)'],
   },
   plugins: [
     laravel({
-      publicDirectory: './public',
-      hotFile: './public/hot',
-      input: './resources/js/app.ts',
+      publicDirectory: '../public',
+      hotFile: '../public/hot',
+      input: './js/app.ts',
       refresh: true,
     }),
     react(),
@@ -36,13 +36,13 @@ export default defineConfig({
       },
     }),
     watch({
-      pattern: 'app/{Data,Enums}/**/*.php',
-      command: 'php artisan app:generate-typescript',
+      pattern: '../app/{Data,Enums}/**/*.php',
+      command: 'cd .. && php artisan app:generate-typescript',
       onInit: true,
     }),
     watch({
-      pattern: 'routes/*.php',
-      command: 'php artisan trail:generate',
+      pattern: '../routes/*.php',
+      command: 'cd .. && php artisan trail:generate',
       onInit: true,
     }),
   ],

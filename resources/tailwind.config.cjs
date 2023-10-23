@@ -1,6 +1,6 @@
 /** @type {import('tailwindcss').Config} */
 module.exports = {
-  content: ['./storage/framework/views/*.php', './resources/views/**/*.blade.php', './resources/js/**/*.vue'],
+  content: ['../storage/framework/views/*.php', './views/**/*.blade.php', './js/**/*.vue'],
   theme: {
     extend: {
       minWidth: {

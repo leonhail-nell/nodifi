@@ -8,7 +8,7 @@ export const BrokerHub = (): ReactElement => {
 
   const { getPing } = usePing();
 
-  console.log('data is: ', getPing);
+  console.log('ping: ', getPing);
 
   const RouteOne = () => <h1>Route One</h1>;
   const RouteTwo = () => <h1>Route Two</h1>;
@@ -31,15 +31,13 @@ export const BrokerHub = (): ReactElement => {
   );
 
   return (
-    <>
-      <BrowserRouter>
-        <Routes>
-          <Route path="/broker-hub" element={<BrokerHubIndex />} />
-          <Route path="/broker-hub/route-one" element={<RouteOne />} />
-          <Route path="/broker-hub/route-two" element={<RouteTwo />} />
-          <Route path="/broker-hub/route-three" element={<RouteThree />} />
-        </Routes>
-      </BrowserRouter>
-    </>
+    <BrowserRouter>
+      <Routes>
+        <Route path="/broker-hub" element={<BrokerHubIndex />} />
+        <Route path="/broker-hub/route-one" element={<RouteOne />} />
+        <Route path="/broker-hub/route-two" element={<RouteTwo />} />
+        <Route path="/broker-hub/route-three" element={<RouteThree />} />
+      </Routes>
+    </BrowserRouter>
   );
 };
