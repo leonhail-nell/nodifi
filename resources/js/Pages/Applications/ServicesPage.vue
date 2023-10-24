@@ -2,7 +2,12 @@
 import { ApplicationActions, PageContainer, Tabs, Title } from '@/Components';
 import { useApplicationTabs } from '@/Composables';
 import { ApplicationPages, ExpenseCategories, ExpenseItems } from '@/Constants';
-import { NodifiEnumValuesIncomeSituation, type TypeOfExpenseCategories } from '@/Types';
+import {
+  NodifiEnumKindsIncome,
+  NodifiEnumValuesIncomeSituation,
+  type TypeOfExpenseCategories,
+  type TypeOfNodifiEnumValuesIncomeSituation,
+} from '@/Types';
 import { Head } from '@inertiajs/vue3';
 import Column from 'primevue/column';
 import ColumnGroup from 'primevue/columngroup';
@@ -74,6 +79,24 @@ const generalExpenses = computed(() => [
     value: props.application.totalExpenses.totalLivingExpenses.currency,
   },
 ]);
+
+function getIncomeValue(
+  incomes: App.Data.Applications.IncomeData[],
+  incomeSituationType: TypeOfNodifiEnumValuesIncomeSituation
+) {
+  const income = incomes.find((i: App.Data.Applications.IncomeData) => i.incomeSituation === incomeSituationType);
+
+  if (income?.kind && income.kind.id === NodifiEnumKindsIncome.RentalIncome && income.primaryIncomeSplit) {
+    const incomeValue = income.netMonthlyAmount?.value || '0';
+    const splitAmount = (parseInt(incomeValue) * (income.primaryIncomeSplit / 100)).toLocaleString('en-AU', {
+      minimumFractionDigits: 2,
+      maximumFractionDigits: 2,
+    });
+    return `$${splitAmount}`;
+  }
+
+  return income?.netMonthlyAmount?.currency || '-';
+}
 </script>
 
 <template>
@@ -118,24 +141,14 @@ const generalExpenses = computed(() => [
           >
             <template #body="{ data }">
               <p>
-                {{
-                  data.incomes.find(
-                    (i: App.Data.Applications.IncomeData) =>
-                      i.incomeSituation === NodifiEnumValuesIncomeSituation.Current
-                  )?.netMonthlyAmount?.currency || '-'
-                }}
+                {{ getIncomeValue(data.incomes, NodifiEnumValuesIncomeSituation.Current) }}
               </p>
             </template>
           </Column>
           <Column header="Secondary Income" class="!text-right" :pt="{ headerContent: { class: 'justify-end' } }">
             <template #body="{ data }">
               <p>
-                {{
-                  data.incomes.find(
-                    (i: App.Data.Applications.IncomeData) =>
-                      i.incomeSituation === NodifiEnumValuesIncomeSituation.Secondary
-                  )?.netMonthlyAmount.currency || '-'
-                }}
+                {{ getIncomeValue(data.incomes, NodifiEnumValuesIncomeSituation.Secondary) }}
               </p>
             </template>
           </Column>

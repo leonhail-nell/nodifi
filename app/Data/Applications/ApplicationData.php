@@ -86,7 +86,7 @@ class ApplicationData extends Data
             MoneyData::from($assets->sum('asset_value')),
             MoneyData::from($liabilities->sum('amount_financed')),
             MoneyData::from($liabilities->sum('amount_owing')),
-            MoneyData::from(SumOfExpenses::make($expenses)->monthlyHouseholdExpenses()),
+            MoneyData::from(SumOfExpenses::make($expenses)->monthlyTotalExpenses()),
             MoneyData::from($incomes->sum('net_monthly_amount')),
             MoneyData::from(
                 Money::make($incomes->sum('net_monthly_amount'), 'AUD')

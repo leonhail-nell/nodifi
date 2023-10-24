@@ -6,6 +6,7 @@ import { currencyFormat } from '@/Services/currency';
 import { parseAssetsData } from '@/Services/data';
 import { type ApplicationConfiguration, type KeyOfAssetsConfiguration } from '@/Types';
 import Badge from 'primevue/badge';
+import Checkbox from 'primevue/checkbox';
 import Chip from 'primevue/chip';
 import Column from 'primevue/column';
 import ColumnGroup from 'primevue/columngroup';
@@ -18,9 +19,6 @@ const expandedRows = ref([]);
 defineProps<{
   person: PersonData | ApplicationData;
 }>();
-
-const checkPaidOut = (liabilities: App.Data.Applications.LiabilityData[]): boolean =>
-  liabilities?.some((l) => !l.toBePaidOut);
 
 const showRowItem = (key: KeyOfAssetsConfiguration, item: string) => {
   const configObj = AssetsConfiguration[key];
@@ -171,7 +169,12 @@ const showChildRowItem = (key: KeyOfAssetsConfiguration, kind: string, item: str
         </Column>
         <Column
           :header="`${
-            [AssetParent.CashInBank, AssetParent.Investments, AssetParent.OtherLiabilities].includes(item.data.title)
+            [
+              AssetParent.CashInBank,
+              AssetParent.Investments,
+              AssetParent.OtherLiabilities,
+              AssetParent.HomeContents,
+            ].includes(item.data.title)
               ? ''
               : 'Amt Financed'
           }`"
@@ -189,7 +192,7 @@ const showChildRowItem = (key: KeyOfAssetsConfiguration, kind: string, item: str
           </template>
         </Column>
         <Column
-          :header="`${[AssetParent.CashInBank].includes(item.data.title) ? '' : 'Amt Owing'}`"
+          :header="`${[AssetParent.CashInBank, AssetParent.HomeContents].includes(item.data.title) ? '' : 'Amt Owing'}`"
           class="w-1/6"
           :pt="{
             headerContent: { class: 'justify-end' },
@@ -204,7 +207,9 @@ const showChildRowItem = (key: KeyOfAssetsConfiguration, kind: string, item: str
           </template>
         </Column>
         <Column
-          :header="`${[AssetParent.CashInBank].includes(item.data.title) ? '' : 'Monthly Exp'}`"
+          :header="`${
+            [AssetParent.CashInBank, AssetParent.HomeContents].includes(item.data.title) ? '' : 'Monthly Exp'
+          }`"
           class="w-1/6"
           :pt="{
             headerContent: { class: 'justify-end' },
@@ -218,11 +223,14 @@ const showChildRowItem = (key: KeyOfAssetsConfiguration, kind: string, item: str
             />
           </template>
         </Column>
-        <Column :header="`${[AssetParent.CashInBank].includes(item.data.title) ? '' : 'TBPO'}`" class="w-1/6">
+        <Column
+          :header="`${[AssetParent.CashInBank, AssetParent.HomeContents].includes(item.data.title) ? '' : 'TBPO'}`"
+          class="w-1/6"
+        >
           <template #body="{ data }">
             <Checkbox
               v-if="showChildRowItem(item.data.title, data.kind.id, LiabilityRows.ToBePaidOut)"
-              :model-value="checkPaidOut(data.liabilities)"
+              :model-value="data.toBePaidOut"
               :binary="true"
               disabled
             />

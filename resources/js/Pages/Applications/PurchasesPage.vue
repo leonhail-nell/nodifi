@@ -3,6 +3,7 @@ import { ApplicationActions, ColumnItem, GridItem, PageContainer, Tabs, Title } 
 import { useApplicationTabs } from '@/Composables';
 import { ApplicationPages, PurchaseDetails, PurchaseRows } from '@/Constants';
 import { PurchaseConfiguration } from '@/Constants/Applications/purchase';
+import { formatDate } from '@/Services/string';
 import { type KeyOfPurchaseConfiguration } from '@/Types';
 import { Head } from '@inertiajs/vue3';
 import Chip from 'primevue/chip';
@@ -212,7 +213,7 @@ const showDetailItem = (kind: KeyOfPurchaseConfiguration, item: string) => {
             <GridItem
               v-if="showDetailItem(purchase.data.kind?.id, PurchaseDetails.BuildDate)"
               title="Build Date"
-              :value="purchase.data.buildDate || '-'"
+              :value="formatDate('dd/MM/yyyy', purchase.data.buildDate)"
             />
             <GridItem
               v-if="showDetailItem(purchase.data.kind?.id, PurchaseDetails.RegistrationNumber)"
@@ -227,7 +228,7 @@ const showDetailItem = (kind: KeyOfPurchaseConfiguration, item: string) => {
             <GridItem
               v-if="showDetailItem(purchase.data.kind?.id, PurchaseDetails.ComplianceDate)"
               title="Compliance Date"
-              :value="purchase.data.complianceDate || '-'"
+              :value="formatDate('dd/MM/yyyy', purchase.data.complianceDate)"
             />
             <GridItem
               v-if="showDetailItem(purchase.data.kind?.id, PurchaseDetails.Colour)"

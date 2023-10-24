@@ -279,6 +279,11 @@ class Income extends Model
         return $this->diffDates($this->start_date, $this->end_date ?: Date::now(), true);
     }
 
+    public function getTotalMonthsAttribute(): int
+    {
+        return $this->diffDatesAsMonths($this->start_date, $this->end_date ?: Date::now());
+    }
+
     public function isCurrent(): bool
     {
         return IncomeSituation::tryFrom($this->income_situation)?->equals(IncomeSituation::current()) ?: false;

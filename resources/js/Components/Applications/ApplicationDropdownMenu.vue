@@ -56,7 +56,7 @@ function show() {
 }
 
 function edit() {
-  router.visit(route('inertia.applications.show', props.application.guid));
+  router.visit(route('inertia.applications.edit', props.application.guid));
 }
 
 function print() {

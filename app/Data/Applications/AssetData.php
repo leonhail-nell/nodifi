@@ -46,7 +46,7 @@ class AssetData extends Data
             $asset->make ?: '',
             $asset->model ?: '',
             $asset->year_of_manufacture ?: '',
-            MoneyData::from($liabilities->sum('amouint_financed')),
+            MoneyData::from($liabilities->sum('amount_financed')),
             MoneyData::from($liabilities->sum('amount_owing')),
             MoneyData::from($asset->monthlyExpensePayment()),
         );

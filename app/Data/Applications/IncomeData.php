@@ -54,7 +54,8 @@ class IncomeData extends Data
         public string $reportingPeriod,
         public ?MoneyData $revenue,
         public ?MoneyData $depreciation,
-        public ?MoneyData $profitBeforeTaxAnnual
+        public ?MoneyData $profitBeforeTaxAnnual,
+        public ?int $primaryIncomeSplit
     ) {
     }
 
@@ -100,6 +101,7 @@ class IncomeData extends Data
             MoneyData::from($income->revenue),
             MoneyData::from($income->depreciation),
             MoneyData::from($income->profit_before_tax_annual),
+            $income->primary_income_split,
         );
     }
 }

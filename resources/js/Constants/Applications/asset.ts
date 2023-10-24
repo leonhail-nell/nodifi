@@ -362,7 +362,7 @@ export const AssetsConfiguration: ApplicationConfiguration = {
     rows: [AssetParentRows.Value],
     details: {
       [NodifiEnumKindsAsset.HomeContents]: {
-        rows: [],
+        rows: [AssetRows.AssetValue],
         details: [],
       },
     },
