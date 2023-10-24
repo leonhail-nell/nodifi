@@ -19,3 +19,4 @@ requested_broker_fee: '500'
 previous_bankrupt: 'No'
 date_of_birth: '1994-06-24T00:00:00+00:00'
 customer_discount_rate: '0.2'
+comparison_rate: null

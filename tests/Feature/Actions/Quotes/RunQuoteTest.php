@@ -41,6 +41,8 @@ class RunQuoteTest extends TenantedTestCase
         $this->mockGuzzle([
             new Response(200, [], json_encode(['data' => ['token' => 'thisisthetoken']])),
             new Response(200, [], $this->fixture('lightning-response-run-quote-consumer-individual', false)),
+            new Response(200, [], json_encode(['data' => ['token' => 'thisisthetoken']])),
+            new Response(200, [], $this->fixture('lightning-response-run-quote-consumer-individual-comparisonrate', false)),
         ]);
     }
 
@@ -103,6 +105,7 @@ class RunQuoteTest extends TenantedTestCase
                 'previous_bankrupt',
                 'date_of_birth',
                 'customer_discount_rate',
+                'comparison_rate',
             ]));
         });
     }
