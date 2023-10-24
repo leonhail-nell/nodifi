@@ -1,11 +1,10 @@
 <script setup lang="ts">
 import { EmploymentType, PayGEmploymentType, SelfEmployedEmploymentType, StepNames } from '@/Types/MyLeadGenerator';
 import { RadioGroup, RadioGroupOption } from '@headlessui/vue';
-import { CalendarIcon } from '@heroicons/vue/24/outline';
 import useVuelidate from '@vuelidate/core';
 import { helpers, required } from '@vuelidate/validators';
-import Calendar from 'primevue/calendar';
 import { computed, ref } from 'vue';
+import { NodDatePicker } from '../Common';
 
 defineProps<{
   title: string;
@@ -117,18 +116,15 @@ function onUpdateEmploymentSubType() {
       <div class="nd-flex nd-flex-col nd-gap-y-6 nd-w-full nd-mb-6">
         <div class="nd-text-center nd-text-lg nd-font-semibold nd-leading-5 nd-text-gray-600">When did you start?</div>
         <div class="nd-w-full @3xl:nd-w-80 nd-text-center nd-place-self-center">
-          <Calendar
+          <NodDatePicker
             id="nod-calendar"
-            v-model="employmentStartDate"
-            show-icon
+            auto-apply
             class="nd-w-full"
-            :class="{
-              'p-invalid': v.employmentStartDate.$errors?.length,
-            }"
+            v-model="employmentStartDate"
+            placeholder="DD/MM/YYYY"
             :max-date="new Date()"
-            date-format="dd/mm/yy"
-            ><template #dropdownicon> <component :is="CalendarIcon" class="nd-h-6 nd-w-6"></component> </template
-          ></Calendar>
+            :enable-time-picker="false"
+          />
           <div class="nd-flex nd-justify-center">
             <small class="p-error" id="input-error">{{ v.employmentStartDate.$errors[0]?.$message || '&nbsp;' }}</small>
           </div>

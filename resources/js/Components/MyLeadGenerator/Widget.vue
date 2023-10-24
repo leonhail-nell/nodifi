@@ -364,8 +364,9 @@ watch(stepper.index, () => {
                   :title="stepper.current.value.title"
                   :is-complete="isComplete"
                   :loan-purpose="v.loanPurpose?.assetType?.$model?.label"
-                  :logo-url="initializeData?.user?.defaultGroup?.logoUrl"
+                  :logo-url="initializeData?.user?.defaultGroup?.logoUrl ?? ''"
                   :logo-fallback="getFallbackLogo(initializeData.tenant)"
+                  :target="initializeData.group?.widget?.target"
                   @on-click-start-new-quote="resetForm"
                 />
               </KeepAlive>

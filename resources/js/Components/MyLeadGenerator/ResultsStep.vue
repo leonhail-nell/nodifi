@@ -166,7 +166,10 @@ function onClickRecalculate() {
               </div>
               <div class="nd-h-20 nd-grid nd-place-content-center">
                 <div class="nd-flex nd-w-32 nd-align-center nd-justify-center nd-text-center">
-                  <Logo :logo="isLogo(data.lenderSlug) ? data.lenderSlug : 'nodifi'" />
+                  <Logo v-if="isLogo(data.lenderSlug)" :logo="data.lenderSlug" />
+                  <div v-else class="nd-uppercase nd-font-bold nd-text-xl nd-text-gray-800">
+                    {{ data.name }}
+                  </div>
                 </div>
               </div>
               <div class="nd-m-2 nd-rounded-lg nd-bg-primary-100 nd-p-2 fixed">
@@ -205,6 +208,20 @@ function onClickRecalculate() {
       </div>
       <div class="nd-mt-2 nd-mb-2">
         <small class="p-error" id="input-error">{{ v.quote.$errors[0]?.$message || '&nbsp;' }}</small>
+      </div>
+      <div class="nd-max-w-2xl nd-mt-3 nd-text-center nd-flex nd-flex-col nd-space-y-2">
+        <small class="nd-block">
+          The information provided on this site is on the understanding that it is for illustrative and discussion
+          purposes only. Whilst all care and attention is taken in its preparation, before you accept a loan offer you
+          should check it carefully to ensure that the terms of the loan meet your requirements. The comparison rate is
+          based on a loan of $30,000 over a term of 5 years.
+        </small>
+        <small>
+          <b>WARNING :</b> This comparison rate is true only for the examples given and may not include all fees and
+          charges. Different terms, fees or other loan amounts might result in a different comparison rate. LMG Asset
+          Finance, Credit Representative of Nodifi Pty Ltd | Australian Credit Licence 518444
+        </small>
+        <small> LMG Asset Finance, Credit Representative of Nodifi Pty Ltd | Australian Credit Licence 518444 </small>
       </div>
     </div>
   </div>

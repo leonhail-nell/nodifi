@@ -1,11 +1,10 @@
 <script setup lang="ts">
 import { BinaryQuestion, CreditStatus, StepNames, type CreditStatusType } from '@/Types/MyLeadGenerator';
 import { RadioGroup, RadioGroupOption } from '@headlessui/vue';
-import { CalendarIcon } from '@heroicons/vue/24/outline';
 import useVuelidate from '@vuelidate/core';
 import { helpers, required } from '@vuelidate/validators';
-import Calendar from 'primevue/calendar';
 import { ref } from 'vue';
+import { NodDatePicker } from '../Common';
 
 defineProps<{
   title: string;
@@ -48,18 +47,15 @@ const v = useVuelidate(
           What is your date of birth?
         </div>
         <div class="nd-w-full @3xl:nd-w-80 nd-place-self-center">
-          <Calendar
+          <NodDatePicker
             id="nod-calendar"
-            v-model="dateOfBirth"
-            show-icon
+            auto-apply
             class="nd-w-full"
-            :class="{
-              'p-invalid': v.dateOfBirth.$errors?.length,
-            }"
+            v-model="dateOfBirth"
+            placeholder="DD/MM/YYYY"
             :max-date="new Date()"
-            date-format="dd/mm/yy"
-            ><template #dropdownicon> <component :is="CalendarIcon" class="nd-h-6 nd-w-6"></component> </template
-          ></Calendar>
+            :enable-time-picker="false"
+          />
           <div class="nd-flex nd-justify-center">
             <small class="p-error" id="input-error">{{ v.dateOfBirth.$errors[0]?.$message || '&nbsp;' }}</small>
           </div>

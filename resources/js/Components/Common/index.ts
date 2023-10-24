@@ -6,6 +6,7 @@ import GridItem from './GridItem.vue';
 import GroupLogo from './GroupLogo.vue';
 import GroupSelect from './GroupSelect.vue';
 import Logo from './Logo.vue';
+import NodDatePicker from './NodDatePicker.vue';
 import Notification from './Notification.vue';
 import PersonCards from './PersonCards.vue';
 import RadioButtonSelection from './RadioButtonSelection.vue';
@@ -25,6 +26,7 @@ export {
   GroupLogo,
   GroupSelect,
   Logo,
+  NodDatePicker,
   Notification,
   PersonCards,
   RadioButtonSelection,

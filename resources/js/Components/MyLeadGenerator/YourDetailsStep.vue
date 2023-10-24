@@ -9,12 +9,14 @@ import InputMask from 'primevue/inputmask';
 import InputText from 'primevue/inputtext';
 import { ref } from 'vue';
 
-defineProps<{
+const props = defineProps<{
   title: string;
   isComplete: boolean;
   logoFallback: LogoType;
   logoUrl?: string;
   loanPurpose?: string;
+  target?: string;
+  companyName?: string;
 }>();
 
 const emits = defineEmits<{
@@ -59,6 +61,19 @@ const v = useVuelidate(
       <h1 v-if="!isComplete" class="nd-mb-5 nd-text-3xl nd-font-bold nd-leading-10 nd-text-primary-500">
         {{ title }}
       </h1>
+      <div
+        v-if="props.target === 'Submit as Tick n Flick then Invite' || props.target === 'Invite Applicant'"
+        class="nd-text-left nd-flex nd-flex-col nd-space-y-5 nd-max-w-xl nd-text-center nd-mb-8"
+      >
+        <div>
+          Once you submit your details a link will be sent to your email to complete additional information required for
+          the application process.
+        </div>
+        <div>You will also receive an SMS with a link to digitally sign a privacy disclosure statement.</div>
+      </div>
+      <div v-else class="nd-text-left nd-flex nd-flex-col nd-space-y-5 nd-max-w-xl nd-text-center nd-mb-8">
+        <div>Please add your details so we can get in contact with you to continue the application process.</div>
+      </div>
       <div v-if="!isComplete" class="nd-grid nd-w-full @3xl:nd-grid-cols-2 nd-gap-3 nd-mb-6">
         <div class="nd-w-full">
           <div class="nd-mb-3 nd-text-center nd-font-semibold">First Name</div>
@@ -105,30 +120,58 @@ const v = useVuelidate(
       </div>
       <div v-else class="nd-min-h-96 nd-flex nd-flex-col">
         <div class="nd-grow nd-grid nd-place-content-center">
-          <div class="nd-mb-10 nd-text-5xl nd-font-bold nd-leading-10 nd-text-primary-500 nd-text-center">
-            Thank You, {{ firstName }}!
-          </div>
-          <div class="nd-text-left nd-flex nd-flex-col nd-space-y-5 nd-max-w-lg">
-            <div>We'll get to work on helping you secure those funds.</div>
-            <div>
-              A member from our trusted {{ loanPurpose?.toLowerCase() }} finance team, LMG Asset Finance, will reach out
-              to you shortly.
+          <div v-if="props.target === 'Submit as Tick n Flick then Invite' || props.target === 'Invite Applicant'">
+            <div class="nd-mb-10 nd-text-5xl nd-font-bold nd-leading-10 nd-text-primary-500 nd-text-center">
+              Account Setup Link Sent
             </div>
-            <div>
-              <div class="nd-overflow-hidden nd-w-32 nd-flex">
-                <GroupLogo :fallback="logoFallback" :logo-url="logoUrl" />
+            <div class="nd-text-left nd-flex nd-flex-col nd-space-y-5 nd-max-w-lg">
+              <div>Please check your emails to continue the application process</div>
+              <div>
+                Once you have completed the application a member from our trusted
+                {{ loanPurpose?.toLowerCase() }} finance team at LMG Asset Finance, will reach out to you regarding next
+                steps for your loan approval.
+              </div>
+              <div>
+                <div class="nd-overflow-hidden nd-w-32 nd-flex">
+                  <GroupLogo :fallback="logoFallback" :logo-url="logoUrl" />
+                </div>
+              </div>
+              <div>
+                <div>Powered by</div>
+                <div class="nd-overflow-hidden nd-w-32 nd-flex">
+                  <Logo logo="lmgaf" />
+                </div>
               </div>
             </div>
-            <div>
-              <div>powered by</div>
-              <div class="nd-overflow-hidden nd-w-32 nd-flex">
-                <Logo logo="lmgaf" />
+          </div>
+          <div v-else>
+            <div class="nd-mb-10 nd-text-5xl nd-font-bold nd-leading-10 nd-text-primary-500 nd-text-center">
+              Thank You, {{ firstName }}!
+            </div>
+            <div class="nd-text-left nd-text-center nd-flex nd-flex-col nd-space-y-5 nd-max-w-lg">
+              <div>We'll get to work on helping you secure those funds.</div>
+              <div>
+                Once we have reviewed your request a member of our team will reach out to you to continue the
+                application process.
               </div>
             </div>
           </div>
         </div>
         <div class="nd-flex nd-justify-center">
           <Button label="Start New Quote" @click="emits('onClickStartNewQuote')" />
+        </div>
+        <div class="nd-flex nd-mt-12 nd-justify-between nd-items-center">
+          <div>
+            <div class="nd-overflow-hidden nd-w-36 nd-flex">
+              <GroupLogo :fallback="logoFallback" :logo-url="logoUrl" />
+            </div>
+          </div>
+          <div>
+            <div class="nd-text-xs nd-mb-1">Powered by</div>
+            <div class="nd-overflow-hidden nd-w-36 nd-flex">
+              <Logo logo="lmgaf" />
+            </div>
+          </div>
         </div>
       </div>
     </div>
