@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace App\Data\Applications;
+namespace App\Data;
 
-use App\Data\Data;
+use App\Data\Applications\AddressData;
 use App\Models\Application\Lender;
 
 class LenderData extends Data
@@ -13,6 +13,8 @@ class LenderData extends Data
         public int $id,
         public string $name,
         public string $slug,
+        public string $businessName,
+        public ?AddressData $address
     ) {
     }
 
@@ -21,7 +23,9 @@ class LenderData extends Data
         return new self(
             $lender->id,
             $lender->name,
-            $lender->slug
+            $lender->slug,
+            $lender->business_name ?: '',
+            $lender->address ? AddressData::from($lender->address) : null
         );
     }
 }

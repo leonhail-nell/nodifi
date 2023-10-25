@@ -7,6 +7,7 @@ use App\Models\Application\Concerns\SupportsFeatures;
 use App\Models\Model;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
 /**
@@ -81,6 +82,11 @@ class Lender extends Model
     public function lenderSubmissions(): HasMany
     {
         return $this->hasMany(LenderSubmission::class);
+    }
+
+    public function address(): BelongsTo
+    {
+        return $this->belongsTo(Address::class);
     }
 
     public function scopeSlug($query, $slug)

@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Data\Applications;
 
+use App\Data\LenderData;
 use App\Models\Application\LenderSubmission;
 use App\Nodifi\Enum\Values\LenderSubmissionStatus;
 use DateTimeImmutable;

@@ -14,6 +14,7 @@ use App\Nodifi\Enum\Values\Country;
 use App\Nodifi\Enum\Values\Gender;
 use App\Nodifi\Enum\Values\MaritalStatus;
 use App\Nodifi\Enum\Values\MedicareColourOfCard;
+use App\Nodifi\Enum\Values\OccupancySituation;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -24,6 +25,9 @@ use Illuminate\Database\Eloquent\Relations\MorphToMany;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Str;
 
+/**
+ * @property-read \App\Models\Application\Address|null $current_address
+ */
 class Person extends Model implements Nameable
 {
     use CastsEnums;
@@ -591,5 +595,17 @@ class Person extends Model implements Nameable
     public function ownsProperty(): bool
     {
         return $this->assets->filter->isProperty()->isNotEmpty();
+    }
+
+    protected function currentAddress(): Attribute
+    {
+        return Attribute::make(
+            get: fn () => $this
+                ->occupancies
+                ->where('occupancy_situation', OccupancySituation::current()->value)
+                ->sortByDesc->created_at
+                ->first()
+                ?->address
+        );
     }
 }

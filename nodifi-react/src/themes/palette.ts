@@ -2,6 +2,9 @@ import { alpha } from '@mui/material';
 
 export const usePaletteTheme = () => {
   return {
+    typography: {
+      fontFamily: ['Inter', 'sans-serif'].join(','),
+    },
     palette: {
       primary: {
         main: '#1128B3',

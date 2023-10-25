@@ -17,6 +17,7 @@ class AddressData extends Data
         public string $state,
         public string $postcode,
         public string $country,
+        public string $full
     ) {
     }
 
@@ -30,6 +31,7 @@ class AddressData extends Data
             $address->state ?: '',
             $address->postcode ?: '',
             $address->country ?: '',
+            $address->fullAddress() ?: ''
         );
     }
 }

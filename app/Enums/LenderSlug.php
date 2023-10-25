@@ -2,8 +2,13 @@
 
 namespace App\Enums;
 
+use App\TypeScriptTransformer\AsConstEnumTransformer;
 use ArchTech\Enums\Options;
+use Spatie\TypeScriptTransformer\Attributes\TypeScript;
+use Spatie\TypeScriptTransformer\Attributes\TypeScriptTransformer;
 
+#[TypeScript]
+#[TypeScriptTransformer(AsConstEnumTransformer::class)]
 enum LenderSlug: string
 {
     use Options;

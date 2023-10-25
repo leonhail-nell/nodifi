@@ -22,6 +22,7 @@ use Illuminate\Support\Str;
  * @property string|null $acn_number
  * @property string|null $previous_abn
  * @property \App\DataTransferObjects\Lender\Business $lender
+ * @property-read \App\Models\Application\Address|null $current_address
  */
 class Business extends Model
 {
@@ -332,6 +333,16 @@ class Business extends Model
         return Attribute::make(
             get: fn ($abn) => Str::of($abn)->toAbn()->toString() ?: null,
             set: fn ($abn) => Str::of($abn)->toAbn()->toString() ?: null
+        );
+    }
+
+    protected function currentAddress(): Attribute
+    {
+        return Attribute::make(
+            get: fn () => $this
+                ->addresses
+                ->sortByDesc->created_at
+                ->first()
         );
     }
 }

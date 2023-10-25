@@ -2,18 +2,22 @@
 
 namespace Tests\Unit\Models;
 
+use App\Models\Application\Address;
 use App\Models\Application\Application;
 use App\Models\Application\Business;
 use App\Models\Application\Part;
 use App\Models\Application\Person;
 use App\Nodifi\Enum\Kinds;
 use CloudCreativity\LaravelJsonApi\Testing\MakesJsonApiRequests;
+use Date;
+use Illuminate\Foundation\Testing\Concerns\InteractsWithTime;
 use Illuminate\Support\Collection;
 use Tests\TenantedTestCase;
 
 class BusinessTest extends TenantedTestCase
 {
     use MakesJsonApiRequests;
+    use InteractsWithTime;
 
     /** @test */
     public function it_identifies_primary_business(): void
@@ -229,6 +233,39 @@ class BusinessTest extends TenantedTestCase
                 'kind_id' => (string) Kinds\Part::applicant(),
             ]),
         ]))->isTrustApplicant());
+    }
+
+    /** @test */
+    public function it_resolves_current_address(): void
+    {
+        $this->freezeTime();
+
+        $business = Business::factory()
+            ->withAddress()
+            ->withAddress()
+            ->withAddress()
+            ->create();
+
+        $this->travelTo(Date::now()->addDay());
+
+        $business->addresses()->save(
+            $address = Address::factory()->make()
+        );
+
+        $this->travelTo(Date::now()->subDays(2));
+
+        $business->addresses()->save(
+            Address::factory()->make()
+        );
+
+        $this->assertInstanceOf(Address::class, $business->current_address);
+        $this->assertEquals($address->id, $business->current_address->id);
+    }
+
+    /** @test */
+    public function it_resolves_current_address_with_no_addresses(): void
+    {
+        $this->assertNull(Business::factory()->create()->current_address);
     }
 
     public function abnProvider(): iterable

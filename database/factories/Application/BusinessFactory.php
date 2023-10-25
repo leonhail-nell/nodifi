@@ -3,6 +3,7 @@
 namespace Database\Factories\Application;
 
 use App\Lenders\Integrations\Pepper\Enum\IndustryType;
+use App\Models\Application\Address;
 use App\Models\Application\Application;
 use App\Models\Application\Business;
 use App\Models\Application\Part;
@@ -87,6 +88,13 @@ class BusinessFactory extends Factory
         return $this->state(fn () => [
             'kind_id' => (string) BusinessKind::company(),
         ]);
+    }
+
+    public function withAddress()
+    {
+        return $this->afterCreating(
+            fn (Business $business) => $business->addresses()->save(Address::factory()->create())
+        );
     }
 
     public function lmgaf()

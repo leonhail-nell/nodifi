@@ -1,14 +1,9 @@
 import { Button, Typography, useTheme } from '@mui/material';
 import { ReactElement } from 'react';
 import { BrowserRouter, Link, Route, Routes } from 'react-router-dom';
-import { usePing } from '../hooks';
 
 export const BrokerHub = (): ReactElement => {
   const theme = useTheme();
-
-  const { getPing } = usePing();
-
-  console.log('ping: ', getPing);
 
   const RouteOne = () => <h1>Route One</h1>;
   const RouteTwo = () => <h1>Route Two</h1>;

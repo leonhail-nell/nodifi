@@ -1,8 +1,6 @@
 import { IconTile } from '@/components/common';
-import { usePing } from '@/hooks';
 import { ChevronLeft, ChevronRight } from '@mui/icons-material';
 import { Box, Button, Stack, styled } from '@mui/material';
-import { useEffect } from 'react';
 import { CardButtonProps } from './CardButton.types';
 
 const StyledButton = styled(Button)(({ theme }) => ({
@@ -15,14 +13,6 @@ const StyledButton = styled(Button)(({ theme }) => ({
 }));
 
 export const CardButton = ({ icon, direction = 'forward', ...rest }: CardButtonProps) => {
-  const { getPing } = usePing();
-
-  useEffect(() => {
-    if (getPing.status !== 'success') return;
-
-    console.log('data is: ', getPing);
-  }, [getPing]);
-
   return (
     <StyledButton {...(rest as typeof Button)}>
       <Stack

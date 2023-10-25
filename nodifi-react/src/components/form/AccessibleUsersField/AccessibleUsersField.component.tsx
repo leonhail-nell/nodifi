@@ -17,8 +17,9 @@ export const AccessibleUsersInput = (props: AccessibleUsersProps) => {
   return (
     <Autocomplete
       {...props}
+      isOptionEqualToValue={(option, value) => option.id === value.id}
       loading={isFetching}
-      getOptionLabel={(option) => (typeof option === 'string' ? '' : option.email)}
+      getOptionLabel={(option) => option.email}
       onInputChange={(_, newInputValue) => {
         debouncedSetFilter(newInputValue);
       }}

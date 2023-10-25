@@ -85,6 +85,11 @@ export const useComponentTheme = () => {
           popupIcon: <ExpandMore />,
         },
       },
+      MuiSelect: {
+        defaultProps: {
+          IconComponent: ExpandMore,
+        },
+      },
       MuiToggleButton: {
         styleOverrides: {
           root: {

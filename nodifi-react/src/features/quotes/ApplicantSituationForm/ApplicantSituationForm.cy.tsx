@@ -2,7 +2,7 @@ import { MockClient, withBaseProviders } from '@/utils';
 import { ApplicantSituationForm } from './ApplicantSituationForm.component';
 
 describe('ApplicantSituationForm', () => {
-  const client = new MockClient().mockEndpoint('get', 'ping').withResponse({ ping: 'pong' });
+  const client = new MockClient();
   const WrappedComponent = withBaseProviders(ApplicantSituationForm, client);
   beforeEach(() => cy.mount(<WrappedComponent />));
 

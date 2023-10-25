@@ -16,6 +16,9 @@ class AddressTest extends TenantedTestCase
         parent::setUp();
 
         Passport::actingAs($this->resolveActor('admin'));
+
+        // Remove addresses created by initial seeder.
+        Address::query()->delete();
     }
 
     /** @test */

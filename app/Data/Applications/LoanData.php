@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Data\Applications;
 
 use App\Data\KindData;
+use App\Data\LenderData;
 use App\Data\MoneyData;
 use App\Enums\YesNo;
 use App\Models\Application\Loan;

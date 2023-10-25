@@ -3,6 +3,7 @@
 namespace Tests\Unit\Models;
 
 use App\Enums\Person\Title;
+use App\Models\Application\Address;
 use App\Models\Application\Application;
 use App\Models\Application\Asset;
 use App\Models\Application\Income;
@@ -13,11 +14,14 @@ use App\Models\Application\Part as PartModel;
 use App\Models\Application\Person;
 use App\Models\Application\PrivacyDisclosure;
 use App\Nodifi\Enum\Kinds as Kinds;
+use Illuminate\Foundation\Testing\Concerns\InteractsWithTime;
 use Illuminate\Support\Facades\Date;
 use Tests\TenantedTestCase;
 
 class PersonTest extends TenantedTestCase
 {
+    use InteractsWithTime;
+
     /** @test */
     public function it_identifies_the_primary_applicant(): void
     {
@@ -450,6 +454,55 @@ class PersonTest extends TenantedTestCase
 
         $this->assertSame(2, $person->employments()->whereIn('id', [$payg->id, $self->id])->count());
         $this->assertSame(0, $person->employments()->whereNotIn('id', [$payg->id, $self->id])->count());
+    }
+
+    /** @test */
+    public function it_resolves_current_address(): void
+    {
+        $this->freezeTime();
+
+        $person = Person::factory()
+            ->withPreviousOccupancy()
+            ->withPreviousOccupancy()
+            ->withCurrentOccupancy()
+            ->withCurrentOccupancy()
+            ->create();
+
+        $this->travelTo(Date::now()->addDay());
+
+        $address = Address::factory()->create();
+        $occupancy = Occupancy::factory()->current()->create();
+        $occupancy->address()->associate($address);
+        $person->occupancies()->save($occupancy);
+
+        $this->travelTo(Date::now()->subDays(2));
+
+        $occupancy = Occupancy::factory()->current()->create();
+        $occupancy->address()->associate(Address::factory()->create());
+        $person->occupancies()->save($occupancy);
+
+        $this->assertInstanceOf(Address::class, $person->current_address);
+        $this->assertEquals($address->id, $person->current_address->id);
+    }
+
+    /** @test */
+    public function it_resolves_current_address_with_no_occupancies(): void
+    {
+        $this->assertNull(Person::factory()->create()->current_address);
+    }
+
+    /** @test */
+    public function it_resolves_current_address_with_no_address(): void
+    {
+        $person = Person::factory()->create();
+        $person->occupancies()->save(Occupancy::factory()->current()->make());
+        $this->assertNull($person->current_address);
+    }
+
+    /** @test */
+    public function it_resolves_current_address_no_current_occupancies(): void
+    {
+        $this->assertNull(Person::factory()->withPreviousOccupancy()->create()->current_address);
     }
 
     public function personTitleProvider(): iterable

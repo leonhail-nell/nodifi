@@ -6,6 +6,6 @@ export const useAccessibleUsers = (filter: string) => {
 
   return useQuery<Array<App.Data.UserListData>>({
     queryKey: ['getAccessibleUsers', filter],
-    queryFn: () => client.get('accessible-users', { filter }),
+    queryFn: () => client.get('users/accessible-users', { filter }),
   });
 };

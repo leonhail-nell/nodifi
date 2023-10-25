@@ -15,9 +15,7 @@ const meta = {
   tags: ['autodocs', 'buttons', 'cards'],
 } satisfies Meta<typeof CardButton>;
 
-const client = new MockClient().mockEndpoint('get', 'ping').withResponse({
-  ping: 'pong',
-});
+const client = new MockClient();
 
 type Story = StoryObj<typeof CardButton>;
 

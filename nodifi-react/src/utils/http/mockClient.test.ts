@@ -5,7 +5,7 @@ describe('mockClient', () => {
   it('returns mocked data', async () => {
     const mockClient = new MockClient();
 
-    mockClient.mockEndpoint('get', 'foo/bar').withResponse({
+    mockClient.mockEndpoint('get', 'foo/bar', {
       foo: 'bar',
       lorem: 'ipsum',
     });
@@ -18,6 +18,16 @@ describe('mockClient', () => {
     });
   });
 
+  it('returns null data', async () => {
+    const mockClient = new MockClient();
+
+    mockClient.mockEndpoint('get', 'foo/bar', null);
+
+    const data = await mockClient.get('foo/bar');
+
+    expect(data).toBeNull();
+  });
+
   it('fails if there are no mocked responses', async () => {
     const mockClient = new MockClient();
 
@@ -27,7 +37,9 @@ describe('mockClient', () => {
   it('handles multiple responses', async () => {
     const mockClient = new MockClient();
 
-    mockClient.mockEndpoint('get', 'foo/bar').withResponse(
+    mockClient.mockEndpoint(
+      'get',
+      'foo/bar',
       {
         foo: 'bar',
         lorem: 'ipsum',
@@ -41,11 +53,5 @@ describe('mockClient', () => {
     const data = await mockClient.get<{ foo: string }>('foo/bar');
 
     expect(['bar', 'bar2'].includes(data.foo)).toBe(true);
-  });
-
-  it('fails if it is scaffolded incorrectly', () => {
-    const mockClient = new MockClient();
-
-    expect(() => mockClient.withResponse({})).toThrowError();
   });
 });

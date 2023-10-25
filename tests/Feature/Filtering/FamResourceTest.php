@@ -2,6 +2,7 @@
 
 namespace Tests\Feature\Filtering;
 
+use App\Models\Application\Address;
 use CloudCreativity\LaravelJsonApi\Testing\MakesJsonApiRequests;
 use Laravel\Passport\Passport;
 use Tests\Concerns\FiltersJsonApiRequests;
@@ -23,6 +24,9 @@ final class FamResourceTest extends TenantedTestCase
         parent::setUp();
 
         Passport::actingAs($this->resolveActor('admin'));
+
+        // Remove FAM resources created by test seeder.
+        Address::query()->delete();
     }
 
     /**

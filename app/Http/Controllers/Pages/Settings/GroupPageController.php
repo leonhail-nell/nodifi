@@ -5,8 +5,8 @@ declare(strict_types=1);
 namespace App\Http\Controllers\Pages\Settings;
 
 use App\Actions\Widget\GenerateEmbedCode;
-use App\Data\Applications\LenderData;
 use App\Data\Groups\GroupData;
+use App\Data\LenderData;
 use App\Enums\Widget\Target;
 use App\Features\InternalUser;
 use App\Http\Controllers\Controller;

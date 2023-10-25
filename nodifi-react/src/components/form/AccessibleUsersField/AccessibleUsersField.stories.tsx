@@ -1,9 +1,10 @@
-import { AccessibleUsersInput, GetAccessibleUsersResponse } from '@/components';
+import { AccessibleUsersInput } from '@/components';
 import { MockClient, withBaseProviders, withNodifiTheme } from '@/utils';
+import { TestUsers } from '@/utils/http/fixtures';
 import { Meta, StoryObj } from '@storybook/react';
 import { ReactElement } from 'react';
 
-const client = new MockClient().mockEndpoint('get', 'accessible-users').withResponse(GetAccessibleUsersResponse);
+const client = new MockClient().mockEndpoint('get', 'accessible-users', TestUsers);
 
 const meta = {
   title: 'Components/Form/Accessible Users Field',

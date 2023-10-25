@@ -23,7 +23,7 @@ import { onBeforeMount, ref } from 'vue';
 const { user, tenant } = useSharedData();
 
 const props = defineProps<{
-  lenders: App.Data.Applications.LenderData[];
+  lenders: App.Data.LenderData[];
   group: App.Data.Groups.GroupData;
   widgetScript: string;
   widgetTargets: App.Enums.Widget.Target[];
@@ -53,7 +53,7 @@ const topSixLendersRules = {
   },
 };
 
-const topSixLendersForm = useForm<{ lenders: App.Data.Applications.LenderData[] | [] }>({
+const topSixLendersForm = useForm<{ lenders: App.Data.LenderData[] | [] }>({
   lenders: [],
 });
 

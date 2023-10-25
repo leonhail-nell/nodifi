@@ -4,6 +4,7 @@ namespace Database\Factories\Application;
 
 use App\Models\Application\Application;
 use App\Models\Application\Income;
+use App\Models\Application\Occupancy;
 use App\Models\Application\Part;
 use App\Models\Application\Person;
 use App\Nodifi\Enum\Kinds\Person as PersonKind;
@@ -312,6 +313,20 @@ class PersonFactory extends Factory
             'passport_issue_date' => null,
             'passport_country_of_issue' => null,
         ]);
+    }
+
+    public function withPreviousOccupancy()
+    {
+        return $this->afterCreating(function (Person $person) {
+            $person->occupancies()->save(Occupancy::factory()->previous()->withAddress()->make());
+        });
+    }
+
+    public function withCurrentOccupancy()
+    {
+        return $this->afterCreating(function (Person $person) {
+            $person->occupancies()->save(Occupancy::factory()->current()->withAddress()->make());
+        });
     }
 
     public function null()

@@ -2,7 +2,7 @@ import { AssetInformationForm } from '@/features';
 import { MockClient, withBaseProviders } from '@/utils';
 
 describe('AssetInformationForm', () => {
-  const client = new MockClient().mockEndpoint('get', 'ping').withResponse({ ping: 'pong' });
+  const client = new MockClient();
   const WrappedComponent = withBaseProviders(AssetInformationForm, client);
   beforeEach(() => cy.mount(<WrappedComponent />));
 

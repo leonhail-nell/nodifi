@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace App\Data\Groups;
 
-use App\Data\Applications\LenderData;
+use App\Data\LenderData;
 use App\Models\Application\Group;
 use App\Models\Application\Lender;
 use Illuminate\Support\Facades\Storage;

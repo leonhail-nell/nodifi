@@ -12,9 +12,7 @@ const meta = {
   tags: ['autodocs', 'quotes', 'form'],
 } satisfies Meta<typeof AssetInformationForm>;
 
-const client = new MockClient().mockEndpoint('get', 'ping').withResponse({
-  ping: 'pong',
-});
+const client = new MockClient();
 
 export default meta;
 

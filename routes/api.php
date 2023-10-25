@@ -23,6 +23,7 @@ use App\Http\Controllers\Api\BrokerBibleController;
 use App\Http\Controllers\Api\ConnectorsController;
 use App\Http\Controllers\Api\ConnectorTypesController;
 use App\Http\Controllers\Api\DashboardController;
+use App\Http\Controllers\Api\Document\TaxInvoiceRequest;
 use App\Http\Controllers\Api\FillApplicationRolesController;
 use App\Http\Controllers\Api\KycSearchController;
 use App\Http\Controllers\Api\MyCrmApplicationController;
@@ -32,6 +33,7 @@ use App\Http\Controllers\Api\Proxies\Nodifi\GlassesGuideController;
 use App\Http\Controllers\Api\Proxies\Nodifi\QuoteController;
 use App\Http\Controllers\Api\ServiceabilityCalculatorController;
 use App\Http\Controllers\Api\TransferApplicationController;
+use App\Http\Controllers\Api\User\CurrentUser;
 use App\Http\Controllers\Api\Widget\InitializeController;
 use App\Http\Controllers\Api\Widget\RunQuoteController;
 use App\Http\Controllers\Api\Widget\ServeScriptController;
@@ -143,6 +145,8 @@ Route::middleware([
 
             Route::get('dashboard', DashboardController::class)->name('dashboard');
 
+            Route::get('/wisr-partners', WisrPartnerController::class)->name('wisr.partners');
+
             // Simple KYC Tool.
             Route::prefix('kyc')->name('kyc.')->group(function () {
                 Route::post('/search', KycSearchController::class)->name('search');
@@ -153,25 +157,27 @@ Route::middleware([
                 Route::get('/{lookup}', [KycLookupController::class, 'show'])->name('lookups.show');
             });
 
-            // Abn
             Route::get('/abr/search/{type?}', AbrSearchController::class)->name('abr.search');
 
-            Route::get('applications/{application:guid}/supporting-documents', SupportingDocumentsController::class)->name('applications.supporting-documents');
+            Route::prefix('applications')->name('applications.')->group(function () {
+                Route::get('{application:guid}/supporting-documents', SupportingDocumentsController::class)->name('supporting-documents');
+                Route::post('{application:guid}/people/{person}/privacy-disclosures', [PrivacyDisclosureController::class, 'store'])->name('people.privacy-disclosures.store');
+                Route::get('{application:guid}/people/{person}/privacy-disclosure', [PrivacyDisclosureController::class, 'show'])->name('people.privacy-disclosures.show');
+                Route::get('{application:guid}/people/{person}/privacy-disclosures', [PrivacyDisclosureController::class, 'index'])->name('people.privacy-disclosures.index');
+                Route::post('{application:guid}/credit-proposal-disclosures', [CreditProposalDisclosureController::class, 'store'])->name('credit-proposal-disclosures.store');
+                Route::get('{application:guid}/credit-proposal-disclosures', [CreditProposalDisclosureController::class, 'index'])->name('credit-proposal-disclosures.index');
+                Route::get('{application:guid}/credit-proposal-disclosure', [CreditProposalDisclosureController::class, 'show'])->name('credit-proposal-disclosures.show');
+            });
 
-            Route::post('applications/{application:guid}/people/{person}/privacy-disclosures', [PrivacyDisclosureController::class, 'store'])->name('applications.people.privacy-disclosures.store');
-            Route::get('applications/{application:guid}/people/{person}/privacy-disclosure', [PrivacyDisclosureController::class, 'show'])->name('applications.people.privacy-disclosures.show');
-            Route::get('applications/{application:guid}/people/{person}/privacy-disclosures', [PrivacyDisclosureController::class, 'index'])->name('applications.people.privacy-disclosures.index');
+            Route::prefix('users')->name('users.')->group(function () {
+                Route::get('current-user', CurrentUser::class)->name('current-user');
+                Route::get('accessible-users', AccessibleUsersController::class)->name('accessible-users');
+            });
 
-            Route::post('applications/{application:guid}/credit-proposal-disclosures', [CreditProposalDisclosureController::class, 'store'])->name('applications.credit-proposal-disclosures.store');
-            Route::get('applications/{application:guid}/credit-proposal-disclosures', [CreditProposalDisclosureController::class, 'index'])->name('applications.credit-proposal-disclosures.index');
-            Route::get('applications/{application:guid}/credit-proposal-disclosure', [CreditProposalDisclosureController::class, 'show'])->name('applications.credit-proposal-disclosures.show');
-
-            Route::get('/wisr-partners', WisrPartnerController::class)->name('wisr.partners');
-
-            Route::get('accessible-users', AccessibleUsersController::class)->name('accessible-users');
-
-            Route::get('ping', fn () => ['ping' => 'pong']);
-            Route::post('ping', fn () => ['ping' => 'pong']);
+            Route::prefix('documents')->name('documents.')->group(function () {
+                Route::get('tax-invoice-request/customer', TaxInvoiceRequest\GetCustomerController::class)->name('tax-invoice-request.customer');
+                Route::get('tax-invoice-request/lenders', TaxInvoiceRequest\GetLendersController::class)->name('tax-invoice-request.lenders');
+            });
         });
     });
 

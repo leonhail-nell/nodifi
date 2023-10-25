@@ -1,34 +1,16 @@
 import { HttpClientInterface, HttpMethod } from '@/utils';
 
 export class MockClient implements HttpClientInterface {
-  private currentMethod: HttpMethod = 'post';
-  private currentEndpoint: string = '';
-  private mockResponses: Array<{ method: string; endpoint: string; response: object }> = [];
+  private mockResponses: Array<{ method: string; endpoint: string; response: object | null }> = [];
 
-  public mockEndpoint(method: HttpMethod, endpoint: string): MockClient {
-    this.currentMethod = method;
-    this.currentEndpoint = endpoint;
-
-    return this;
-  }
-
-  public withResponse(...responses: object[]): MockClient {
-    if (!this.currentEndpoint.length) {
-      throw new Error(
-        'Cannot add mock response as no endpoint has been set! You may need to call MockClient.mockEndpoint() first.'
-      );
-    }
-
+  public mockEndpoint(method: HttpMethod, endpoint: string, ...responses: (object | null)[]): MockClient {
     responses.forEach((response) => {
       this.mockResponses.push({
-        method: this.currentMethod,
-        endpoint: this.currentEndpoint,
+        method,
+        endpoint,
         response,
       });
     });
-
-    this.currentMethod = 'get';
-    this.currentEndpoint = '';
 
     return this;
   }
