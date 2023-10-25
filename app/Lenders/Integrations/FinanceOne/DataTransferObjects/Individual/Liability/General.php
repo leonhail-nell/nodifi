@@ -36,7 +36,7 @@ final class General extends DataTransferObject
         return new self([
             'type' => StandardLiability::fromNodifi($liability->liability_kind),
             'balance' => $liability->amount_owing,
-            'owedTo' => $liability->financial_institution,
+            'owedTo' => $liability->financial_institution ?: 'N/A',
             'monthlyPayment' => $liability->expenses->bcsum(
                 fn (NodifiExpense $expense) => NormalisePaymentFrequency::make(
                     NodifiFrequency::tryFrom($expense->payment_frequency),

@@ -43,4 +43,50 @@ final class GeneralTest extends ApplicationSubmissionTest
         );
 
     }
+
+    /** @test */
+    public function it_returns_NA_if_residential_status_is_null()
+    {
+        $person = $this->application->primaryApplicant();
+
+        $person->liabilities()->delete();
+
+        $liability = $person->liabilities()->save(
+            Liability::factory()->mortgageOwner()->create([
+                'financial_institution' => null,
+            ])
+        );
+
+        // Expenses
+        $expense = $person->expenses()->save(
+            Expense::factory()->mortgageOwner()->create()
+        );
+        $this->application->expenses()->save($expense);
+        $liability->expenses()->save($expense);
+
+        $this->assertSame('N/A', General::fromLiability($this->application->primaryApplicant()->liabilities->first())->toArray()['owedTo']);
+    }
+
+    /** @test */
+    public function it_returns_correct_residential_status_if_not_null()
+    {
+        $person = $this->application->primaryApplicant();
+
+        $person->liabilities()->delete();
+
+        $liability = $person->liabilities()->save(
+            Liability::factory()->mortgageOwner()->create([
+                'financial_institution' => 'ANZ',
+            ])
+        );
+
+        // Expenses
+        $expense = $person->expenses()->save(
+            Expense::factory()->mortgageOwner()->create()
+        );
+        $this->application->expenses()->save($expense);
+        $liability->expenses()->save($expense);
+
+        $this->assertSame('ANZ', General::fromLiability($this->application->primaryApplicant()->liabilities->first())->toArray()['owedTo']);
+    }
 }
