@@ -3,6 +3,7 @@
 namespace Tests\Feature\Services;
 
 use App\Lenders\Credentials\Credentials;
+use App\Lenders\Integrations\FinanceOne\Enum\Aggregator;
 use App\Models\Application\Connector;
 use App\Models\Application\ConnectorType;
 use Illuminate\Http\Response;
@@ -769,6 +770,11 @@ class ConnectorsTest extends TenantedTestCase
             'connector-submission-pepper',
             ['loan-writer' => 'bar@baz', 'merchant' => '1234'],
         ];
+
+        yield 'Finance One' => [
+            'connector-submission-finance-one',
+            ['broker-id' => 'invalidbrokerid'],
+        ];
     }
 
     public function createConnectorDataProvider(): iterable
@@ -796,6 +802,13 @@ class ConnectorsTest extends TenantedTestCase
             'connector-submission-pepper',
             ['loan-writer' => 'test@nodifi.com.au', 'merchant' => '123'],
             ['loan_writer' => 'test@nodifi.com.au', 'merchant' => 123],
+        ];
+
+        yield 'Finance One' => [
+            'connector-submission-finance-one',
+            ['broker-id' => 'broker id'],
+            ['aggregator' => Aggregator::Nodifi->value, 'broker-id' => 'broker id'],
+            ['data' => [['name' => 'testing', 'brokerId' => 'broker id']]],
         ];
     }
 
@@ -845,6 +858,15 @@ class ConnectorsTest extends TenantedTestCase
             ],
             ['loan-writer', 'merchant'],
         ];
+
+        yield 'Finance One - Invalid settings' => [
+            [
+                'connector-type' => 'connector-submission-finance-one',
+                'settings' => ['aggregator' => 'invalid', 'broker-id' => ''],
+                'users' => [static::ACTOR_ID],
+            ],
+            ['broker-id'],
+        ];
     }
 
     public function updatesWorkingConnectorDataProvider(): iterable
@@ -886,6 +908,15 @@ class ConnectorsTest extends TenantedTestCase
                 'merchant' => $credentials->merchant,
             ],
         ];
+
+        yield 'Finance One' => [
+            'finance-one',
+            ['aggregator' => 'nodifi', 'broker-id' => 'some broker'],
+            fn ($credentials) => [
+                'aggregator' => $credentials->aggregator,
+                'broker-id' => $credentials->brokerId,
+            ],
+        ];
     }
 
     public function failsToUpdateConnectorThatDoesntWorkDataProvider(): iterable
@@ -909,6 +940,13 @@ class ConnectorsTest extends TenantedTestCase
             ['loan-writer' => 'bar@baz', 'merchant' => '123'],
             ['loan-writer' => 'bar_updated@baz', 'merchant' => '1234'],
             ['loan_writer' => 'bar@baz', 'merchant' => 123],
+        ];
+
+        yield 'Finance One' => [
+            'connector-submission-finance-one',
+            ['aggregator' => 'nodifi', 'broker-id' => 'broker'],
+            ['aggregator' => 'nodifi', 'broker-id' => 'another broker'],
+            ['aggregator' => 'nodifi', 'broker-id' => 'broker'],
         ];
     }
 
@@ -943,6 +981,14 @@ class ConnectorsTest extends TenantedTestCase
             ['loan-writer' => 'test_updated@nodifi.com.au', 'merchant' => '1234'],
             ['loan_writer' => 'test_updated@nodifi.com.au', 'merchant' => 1234],
         ];
+
+        yield 'Finance One' => [
+            'connector-submission-finance-one',
+            ['aggregator' => 'nodifi', 'broker-id' => 'the broker'],
+            ['aggregator' => 'lmg', 'broker-id' => 'another broker'],
+            ['aggregator' => 'lmg', 'broker-id' => 'another broker'],
+            ['data' => [['name' => '', 'brokerId' => 'another broker']]],
+        ];
     }
 
     public function deleteConnectorDataProvider(): iterable
@@ -965,6 +1011,11 @@ class ConnectorsTest extends TenantedTestCase
         yield 'Pepper' => [
             'connector-submission-pepper',
             ['loan-writer' => 'test@nodifi.com.au', 'merchant' => '123'],
+        ];
+
+        yield 'Finance One' => [
+            'connector-submission-finance-one',
+            ['aggregator' => 'nodifi', 'broker-id' => 'the broker'],
         ];
     }
 
@@ -1000,6 +1051,14 @@ class ConnectorsTest extends TenantedTestCase
             ['loan-writer' => 'bar@baz', 'merchant' => ''],
             ['loan_writer' => 'bar@baz', 'merchant' => 123],
             ['merchant'],
+        ];
+
+        yield 'Finance One' => [
+            'connector-submission-finance-one',
+            ['aggregator' => 'nodifi', 'broker-id' => 'the broker'],
+            ['aggregator' => 'lmg', 'broker-id' => ''],
+            ['aggregator' => 'nodifi', 'broker-id' => 'the broker'],
+            ['broker-id'],
         ];
     }
 
