@@ -55,6 +55,7 @@ const StateOptions = Object.values(EnumsAuState);
         }),
       }"
       unselectable
+      :allow-empty="false"
     />
 
     <label class="mt-4 block text-sm font-semibold leading-normal tracking-tight text-gray-900"
@@ -72,6 +73,7 @@ const StateOptions = Object.values(EnumsAuState);
         }),
       }"
       unselectable
+      :allow-empty="false"
     />
 
     <label class="mt-4 block text-sm font-semibold leading-normal tracking-tight text-gray-900"
