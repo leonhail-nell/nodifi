@@ -14,7 +14,7 @@ export const assetInformationFormSchema = yup.object({
     .default('')
     .when('assetType', {
       is: (assetType: TypeOfEnumsQuoteAssetType) =>
-        assetType === 'LeisureGoods' || assetType === 'HeavyVehicles' || assetType === 'OtherEquipment',
+        assetType === 'Leisure Goods' || assetType === 'Heavy Vehicles' || assetType === 'Other Equipment',
       then: (schema) => schema.oneOf(Object.values(NodifiEnumKindsPurchase)).required(),
       otherwise: (schema) => schema.notRequired(),
     }),

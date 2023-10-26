@@ -82,7 +82,7 @@ export const AssetInformationForm = forwardRef<AssetInformationFormHandle, Asset
             />
           </FieldWrapper>
         </Grid>
-        {assetType === 'LeisureGoods' || assetType === 'HeavyVehicles' || assetType === 'OtherEquipment' ? (
+        {assetType === 'Leisure Goods' || assetType === 'Heavy Vehicles' || assetType === 'Other Equipment' ? (
           <Grid item sm={6}>
             <FieldWrapper
               fieldId="assetSubtype"

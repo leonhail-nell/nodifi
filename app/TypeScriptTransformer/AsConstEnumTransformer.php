@@ -29,15 +29,14 @@ class AsConstEnumTransformer implements Transformer
 
     private function transformSpatieEnum(ReflectionClass $class): AsConstTransformedType
     {
-        /** @var \Spatie\Enum\Enum $enum */
-        $enum = $class->getName();
-
-        $members = $enum::toArray();
+        // We reach into the enum class to resolve the true names of the enum
+        // keys and values.
+        $definition = $class->getMethod('resolveDefinition')->invoke(null);
 
         $options = array_map(
-            fn ($key, $value) => sprintf("'%s': '%s'", $this->formatKey($value), $key),
-            array_keys($members),
-            array_values($members)
+            fn ($key, $value) => sprintf("'%s': '%s'", $this->formatKey($key), $value->value),
+            array_keys($definition),
+            array_values($definition)
         );
 
         return AsConstTransformedType::make(
@@ -56,7 +55,7 @@ class AsConstEnumTransformer implements Transformer
         }
 
         $options = array_map(
-            fn (ReflectionEnumBackedCase $case) => sprintf("'%s': '%s'", $this->formatKey($case->getBackingValue()), $case->getName()),
+            fn (ReflectionEnumBackedCase $case) => sprintf("'%s': '%s'", $this->formatKey($case->getName()), $case->getBackingValue()),
             $enum->getCases(),
         );
 

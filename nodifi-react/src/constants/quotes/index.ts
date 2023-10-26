@@ -1,8 +1,8 @@
 import {
   EnumsQuoteAssetPurchaseType,
   EnumsQuoteAssetType,
-  KeyOfEnumsQuoteAssetType,
   NodifiEnumKindsPurchase,
+  TypeOfEnumsQuoteAssetType,
   TypeOfNodifiEnumKindsPurchase,
 } from '@/types/enums';
 
@@ -132,10 +132,10 @@ export const assetConditionOptions = [
   },
 ];
 
-export const getAssetSubtypeOptions = (assetType: KeyOfEnumsQuoteAssetType) => {
-  if (assetType === 'LeisureGoods') return leisureGoodsSubtypeOptions;
-  if (assetType === 'HeavyVehicles') return heavyVehicleSubtypeOptions;
-  if (assetType === 'OtherEquipment') return otherEquipmentSubtypeOptions;
+export const getAssetSubtypeOptions = (assetType: TypeOfEnumsQuoteAssetType) => {
+  if (assetType === 'Leisure Goods') return leisureGoodsSubtypeOptions;
+  if (assetType === 'Heavy Vehicles') return heavyVehicleSubtypeOptions;
+  if (assetType === 'Other Equipment') return otherEquipmentSubtypeOptions;
   else return [];
 };
 

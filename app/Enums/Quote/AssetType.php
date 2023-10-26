@@ -18,9 +18,9 @@ enum AssetType: string
 
     case HeavyVehicles = 'Heavy Vehicles';
 
-    case AgriculturalMachinery = 'AgriculturalMachinery';
+    case AgriculturalMachinery = 'Agricultural Machinery';
 
-    case YellowGoods = 'YellowGoods';
+    case YellowGoods = 'Yellow Goods';
 
-    case OtherEquipment = 'OtherEquipment';
+    case OtherEquipment = 'Other Equipment';
 }
