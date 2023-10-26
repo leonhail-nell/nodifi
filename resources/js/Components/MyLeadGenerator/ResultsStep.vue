@@ -206,7 +206,7 @@ function onClickRecalculate() {
           </template>
         </Carousel>
       </div>
-      <div class="nd-mt-2 nd-mb-2">
+      <div class="nd-mt-2 nd-mb-2" v-if="quotes.length > 0">
         <small class="p-error" id="input-error">{{ v.quote.$errors[0]?.$message || '&nbsp;' }}</small>
       </div>
       <div class="nd-max-w-2xl nd-mt-3 nd-text-center nd-flex nd-flex-col nd-space-y-2">
@@ -218,10 +218,9 @@ function onClickRecalculate() {
         </small>
         <small>
           <b>WARNING :</b> This comparison rate is true only for the examples given and may not include all fees and
-          charges. Different terms, fees or other loan amounts might result in a different comparison rate. LMG Asset
-          Finance, Credit Representative of Nodifi Pty Ltd | Australian Credit Licence 518444
+          charges. Different terms, fees or other loan amounts might result in a different comparison rate.
         </small>
-        <small> LMG Asset Finance, Credit Representative of Nodifi Pty Ltd | Australian Credit Licence 518444 </small>
+        <small>LMG Asset Finance, Credit Representative of Nodifi Pty Ltd | Australian Credit Licence 518444</small>
       </div>
     </div>
   </div>

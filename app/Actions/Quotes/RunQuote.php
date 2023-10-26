@@ -109,6 +109,6 @@ class RunQuote
 
     private function assetBroker(CanRunQuotes $request): bool
     {
-        return $request->quoteUser()->userSetting?->asset_broker ?: false;
+        return (bool) $request->quoteUser()->userSetting?->asset_broker ?: false;
     }
 }
