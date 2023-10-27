@@ -1,10 +1,10 @@
 import { AccessibleUsersInput } from '@/components';
 import { MockClient, withBaseProviders, withNodifiTheme } from '@/utils';
-import { TestUsers } from '@/utils/http/fixtures';
+import { UserListDataFactory } from '@/utils/factories/data/userListDataFactory';
 import { Meta, StoryObj } from '@storybook/react';
 import { ReactElement } from 'react';
 
-const client = new MockClient().mockEndpoint('get', 'accessible-users', TestUsers);
+const client = new MockClient().mockEndpoint('get', 'users/accessible-users', UserListDataFactory.createMany(8));
 
 const meta = {
   title: 'Components/Form/Accessible Users Field',

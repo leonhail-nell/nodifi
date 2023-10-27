@@ -1,22 +1,21 @@
 import { MockClient, withBaseProviders, withNodifiTheme } from '@/utils';
-import {
-  AdminUser,
-  BusinessCustomer,
-  EmptyCustomer,
-  ExampleLenders,
-  PersonCustomer,
-  TestUsers,
-} from '@/utils/http/fixtures';
+import { CustomerDataFactory, LenderDataFactory, UserDataFactory, UserListDataFactory } from '@/utils/factories';
 import { Container } from '@mui/material';
 import { Meta, StoryObj } from '@storybook/react';
 import { ReactElement } from 'react';
 import { TaxInvoiceRequest } from './TaxInvoiceRequest.component';
 
 const client = new MockClient()
-  .mockEndpoint('get', 'users/accessible-users', TestUsers)
-  .mockEndpoint('get', 'users/current-user', AdminUser)
-  .mockEndpoint('get', 'documents/tax-invoice-request/lenders', ExampleLenders)
-  .mockEndpoint('get', 'documents/tax-invoice-request/customer', PersonCustomer, BusinessCustomer, EmptyCustomer);
+  .mockEndpoint('get', 'users/accessible-users', UserListDataFactory.createMany(8))
+  .mockEndpoint('get', 'users/current-user', UserDataFactory.create())
+  .mockEndpoint('get', 'documents/tax-invoice-request/lenders', LenderDataFactory.createMany(5))
+  .mockEndpoint(
+    'get',
+    'documents/tax-invoice-request/customer',
+    CustomerDataFactory.person().create(),
+    CustomerDataFactory.business().create(),
+    null
+  );
 
 const meta = {
   title: 'Feature/Documents/Tax Invoice Request',

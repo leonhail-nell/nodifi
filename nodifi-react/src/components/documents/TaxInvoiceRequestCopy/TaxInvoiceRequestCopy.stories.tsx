@@ -1,6 +1,6 @@
 import { TaxInvoiceRequestInvoiceTo } from '@/features';
 import { MockClient, withBaseProviders, withNodifiTheme } from '@/utils';
-import { ExampleLenders, PersonCustomer, TestUsers } from '@/utils/http/fixtures';
+import { CustomerDataFactory, LenderDataFactory, UserListDataFactory } from '@/utils/factories';
 import { Container } from '@mui/material';
 import { Meta, StoryObj } from '@storybook/react';
 import { ReactElement } from 'react';
@@ -27,36 +27,36 @@ export default meta;
 
 export const ToCustomer: Story = {
   args: {
-    replyTo: TestUsers.at(0),
-    customer: PersonCustomer,
-    lender: ExampleLenders.at(0),
+    replyTo: UserListDataFactory.create(),
+    customer: CustomerDataFactory.person().create(),
+    lender: LenderDataFactory.create(),
     invoiceTo: TaxInvoiceRequestInvoiceTo.Customer,
   },
 };
 
 export const ToLender: Story = {
   args: {
-    replyTo: TestUsers.at(0),
-    customer: PersonCustomer,
-    lender: ExampleLenders.at(0),
+    replyTo: UserListDataFactory.create(),
+    customer: CustomerDataFactory.business().create(),
+    lender: LenderDataFactory.create(),
     invoiceTo: TaxInvoiceRequestInvoiceTo.Lender,
   },
 };
 
 export const NoCustomerToCustomer: Story = {
   args: {
-    replyTo: TestUsers.at(0),
+    replyTo: UserListDataFactory.create(),
     customer: null,
-    lender: ExampleLenders.at(0),
+    lender: LenderDataFactory.create(),
     invoiceTo: TaxInvoiceRequestInvoiceTo.Customer,
   },
 };
 
 export const NoCustomerToLender: Story = {
   args: {
-    replyTo: TestUsers.at(0),
+    replyTo: UserListDataFactory.create(),
     customer: null,
-    lender: ExampleLenders.at(0),
+    lender: LenderDataFactory.create(),
     invoiceTo: TaxInvoiceRequestInvoiceTo.Lender,
   },
 };
