@@ -1,5 +1,5 @@
+import { Factory } from '@/utils/factories/factory';
 import { faker } from '@faker-js/faker';
-import { Factory } from '../../factory';
 
 export const GroupDataFactory = new (class extends Factory<App.Data.Groups.GroupData> {
   public override definition() {

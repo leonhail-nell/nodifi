@@ -1,4 +1,4 @@
-import { Factory } from '@/utils/factories';
+import { Factory } from '@/utils/factories/factory';
 import { faker, fakerEN_AU } from '@faker-js/faker';
 
 export const AddressDataFactory = new (class extends Factory<App.Data.Applications.AddressData> {

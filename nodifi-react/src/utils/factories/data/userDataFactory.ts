@@ -1,7 +1,6 @@
+import { GroupDataFactory, UserSettingDataFactory } from '@/utils/factories';
+import { Factory } from '@/utils/factories/factory';
 import { faker } from '@faker-js/faker';
-import { Factory } from '../factory';
-import { GroupDataFactory } from './groups/groupDataFactory';
-import { UserSettingDataFactory } from './userSettingDataFactory';
 
 export const UserDataFactory = new (class extends Factory<App.Data.UserData> {
   protected override definition() {

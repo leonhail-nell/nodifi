@@ -1,6 +1,6 @@
+import { AddressDataFactory } from '@/utils/factories';
+import { Factory } from '@/utils/factories/factory';
 import { faker } from '@faker-js/faker';
-import { Factory } from '../factory';
-import { AddressDataFactory } from './applications/addressDataFactory';
 
 export const LenderDataFactory = new (class extends Factory<App.Data.LenderData> {
   protected override definition() {
